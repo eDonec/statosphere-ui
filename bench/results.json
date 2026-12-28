@@ -6,9 +6,9 @@
   },
   "base": {
     "ours": {
-      "raw": 10161,
-      "gzip": 2800,
-      "brotli": 2435
+      "raw": 10388,
+      "gzip": 2868,
+      "brotli": 2498
     },
     "theirs": {
       "raw": 8946,
@@ -27,8 +27,8 @@
         },
         "style": {
           "raw": 10862,
-          "gzip": 1499,
-          "brotli": 1322
+          "gzip": 1496,
+          "brotli": 1329
         },
         "html": {
           "raw": 356,
@@ -51,6 +51,39 @@
       "merger": []
     },
     {
+      "name": "context-menu",
+      "ours": {
+        "script": {
+          "raw": 7964,
+          "gzip": 4453,
+          "brotli": 3878
+        },
+        "style": {
+          "raw": 19169,
+          "gzip": 2748,
+          "brotli": 2448
+        },
+        "html": {
+          "raw": 5329,
+          "gzip": 1120,
+          "brotli": 901
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 181235,
+          "gzip": 63729,
+          "brotli": 55665
+        },
+        "style": {
+          "raw": 15880,
+          "gzip": 2243,
+          "brotli": 1986
+        }
+      },
+      "merger": []
+    },
+    {
       "name": "dialog",
       "ours": {
         "script": {
@@ -60,8 +93,8 @@
         },
         "style": {
           "raw": 19208,
-          "gzip": 2700,
-          "brotli": 2383
+          "gzip": 2697,
+          "brotli": 2400
         },
         "html": {
           "raw": 2217,
@@ -87,14 +120,14 @@
       "name": "dropdown-menu",
       "ours": {
         "script": {
-          "raw": 7735,
-          "gzip": 3999,
-          "brotli": 3544
+          "raw": 7713,
+          "gzip": 4295,
+          "brotli": 3787
         },
         "style": {
-          "raw": 22235,
-          "gzip": 2902,
-          "brotli": 2567
+          "raw": 22556,
+          "gzip": 2919,
+          "brotli": 2583
         },
         "html": {
           "raw": 5679,
@@ -109,9 +142,42 @@
           "brotli": 55031
         },
         "style": {
-          "raw": 18348,
-          "gzip": 2386,
-          "brotli": 2104
+          "raw": 18378,
+          "gzip": 2392,
+          "brotli": 2111
+        }
+      },
+      "merger": []
+    },
+    {
+      "name": "menubar",
+      "ours": {
+        "script": {
+          "raw": 9872,
+          "gzip": 5500,
+          "brotli": 4850
+        },
+        "style": {
+          "raw": 34581,
+          "gzip": 3472,
+          "brotli": 2955
+        },
+        "html": {
+          "raw": 6038,
+          "gzip": 1303,
+          "brotli": 1059
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 187461,
+          "gzip": 65514,
+          "brotli": 57116
+        },
+        "style": {
+          "raw": 29227,
+          "gzip": 2833,
+          "brotli": 2462
         }
       },
       "merger": []
@@ -120,14 +186,14 @@
       "name": "tabs",
       "ours": {
         "script": {
-          "raw": 4017,
+          "raw": 4015,
           "gzip": 2506,
-          "brotli": 2176
+          "brotli": 2175
         },
         "style": {
           "raw": 11766,
-          "gzip": 1778,
-          "brotli": 1598
+          "gzip": 1775,
+          "brotli": 1601
         },
         "html": {
           "raw": 4383,
@@ -154,31 +220,31 @@
     "name": "all",
     "ours": {
       "script": {
-        "raw": 10849,
-        "gzip": 5900,
-        "brotli": 5187
+        "raw": 16163,
+        "gzip": 9366,
+        "brotli": 8178
       },
       "style": {
-        "raw": 57035,
-        "gzip": 8255,
-        "brotli": 7163
+        "raw": 78483,
+        "gzip": 9212,
+        "brotli": 7703
       },
       "html": {
-        "raw": 12635,
-        "gzip": 3043,
-        "brotli": 2436
+        "raw": 24002,
+        "gzip": 5466,
+        "brotli": 4396
       }
     },
     "theirs": {
       "script": {
-        "raw": 213007,
-        "gzip": 73233,
-        "brotli": 63472
+        "raw": 224221,
+        "gzip": 75639,
+        "brotli": 65271
       },
       "style": {
-        "raw": 49807,
-        "gzip": 7167,
-        "brotli": 6248
+        "raw": 68805,
+        "gzip": 7974,
+        "brotli": 6702
       }
     }
   },

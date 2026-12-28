@@ -11,9 +11,7 @@ Syntax highlighting is optional and lives in a separate function, so a block tha
 
 ## Installation
 
-```bash
-npm install @statosphere/ui
-```
+<Install name="code-block" />
 
 [Syntax highlighting](#syntax-highlighting) needs Shiki, which is not installed with the library:
 
@@ -33,7 +31,7 @@ import {
   CodeBlockHeader,
   CodeBlockLine,
   CodeBlockTitle,
-} from "@statosphere/ui/code-block"
+} from "@/components/ui/code-block"
 ```
 
 ```tsx showLineNumbers
@@ -232,7 +230,7 @@ Code always reads left to right. The header follows the page direction.
 
 <ComponentPreview name="code-block-highlighting" previewClassName="h-auto" />
 
-```tsx showLineNumbers
+```tsx showLineNumbers fragment
 import { highlightCode } from "@statosphere/ui/lib/highlight-code"
 
 const lines = await highlightCode(code, "json")
@@ -268,7 +266,7 @@ ANSI colors do not carry from one line to the next.
 
 `highlightCode` is async and runs in the build, in any component without state of its own or with it.
 
-```tsx showLineNumbers
+```tsx showLineNumbers fragment
 import { highlightCode } from "@statosphere/ui/lib/highlight-code"
 
 export async function ServerCode({ code }: { code: string }) {

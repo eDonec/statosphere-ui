@@ -213,7 +213,7 @@ import autoplay from "@statosphere/ui/behaviours/carousel-autoplay"
 
 export function Example() {
   return (
-    <Carousel plugins={[[autoplay, { delay: 2000 }]]}>
+    <Carousel plugins={[autoplay.with({ delay: 2000 })]}>
       <CarouselContent>
         <CarouselItem>One</CarouselItem>
         <CarouselItem>Two</CarouselItem>

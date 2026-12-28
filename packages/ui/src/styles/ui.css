@@ -227,6 +227,23 @@
   justify-self: anchor-center;
 }
 
+@position-try --to-edge {
+  position-area: var(--area) span-all;
+  justify-self: var(--edge, self-end);
+  margin-inline: 5px;
+}
+
+@utility within-window {
+  &:where(.side-top, .side-bottom) {
+    position-try-fallbacks:
+      --to-edge, flip-block, flip-block --to-edge;
+  }
+
+  &:where(.along-x-end) {
+    --edge: self-start;
+  }
+}
+
 @utility at-cursor {
   position-try-fallbacks:
     flip-block, flip-inline, flip-block flip-inline, --shift-y, flip-inline --shift-y, --fit, flip-block --fit;

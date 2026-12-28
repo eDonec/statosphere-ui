@@ -28,3 +28,10 @@ export function flip(popup: HTMLElement, open: boolean, first: Element | undefin
   const wanted = side === "bottom" || side === "right" || side === (isRtl(popup) ? "inline-start" : "inline-end");
   if (after !== wanted) popup.dataset.side = opposite[side]!;
 }
+
+export type Point = readonly [number, number];
+
+export const inside = ([x, y]: Point, a: Point, b: Point, c: Point): boolean => {
+  const side = (p: Point, q: Point): boolean => (x - q[0]) * (p[1] - q[1]) - (p[0] - q[0]) * (y - q[1]) < 0;
+  return side(a, b) === side(b, c) && side(b, c) === side(c, a);
+};

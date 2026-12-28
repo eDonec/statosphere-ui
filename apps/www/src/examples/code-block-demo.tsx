@@ -1,0 +1,84 @@
+import { DownloadIcon, FileCodeIcon, WrapTextIcon } from "@statosphere/ui/icons/lucide"
+
+import { highlightCode } from "@statosphere/ui/lib/highlight-code"
+import { Button } from "@statosphere/ui/button"
+import {
+  CodeBlock,
+  CodeBlockActions,
+  CodeBlockContent,
+  CodeBlockCopyButton,
+  CodeBlockHeader,
+  CodeBlockLine,
+  CodeBlockTitle,
+} from "@statosphere/ui/code-block"
+
+const code = `import { streamText } from "ai"
+
+export async function POST(request: Request) {
+  const { messages } = await request.json()
+
+  const result = streamText({
+    model: "anthropic/claude-sonnet-4.5",
+    system: "You are a helpful assistant. Answer in one short paragraph.",
+    messages,
+  })
+
+  return result.toUIMessageStreamResponse()
+}`
+
+function download(value: string, filename: string) {
+  const url = URL.createObjectURL(new Blob([value], { type: "text/plain" }))
+  const link = document.createElement("a")
+  link.href = url
+  link.download = filename
+  link.click()
+  URL.revokeObjectURL(url)
+}
+
+export default async function CodeBlockDemo() {
+  let wrap = $state(false)
+  const lines = await highlightCode(code, "ts")
+
+  return (
+    <div class="w-full max-w-lg">
+      <CodeBlock>
+        <CodeBlockHeader>
+          <CodeBlockTitle>
+            <FileCodeIcon />
+            app/api/chat/route.ts
+          </CodeBlockTitle>
+          <CodeBlockActions>
+            <Button
+              variant="ghost"
+              size="icon-xs"
+              aria-label="Wrap lines"
+              aria-pressed={wrap}
+              class="aria-pressed:text-foreground"
+              onClick={() => (wrap = !wrap)}
+            >
+              <WrapTextIcon />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon-xs"
+              aria-label="Download"
+              onClick={() => download(code, "route.ts")}
+            >
+              <DownloadIcon />
+            </Button>
+            <CodeBlockCopyButton value={code} />
+          </CodeBlockActions>
+        </CodeBlockHeader>
+        <CodeBlockContent wrap={wrap} lineNumbers>
+          {lines.map((line, index) => (
+            <CodeBlockLine
+              variant={index >= 5 && index <= 9 ? "highlighted" : "default"}
+            >
+              {line}
+            </CodeBlockLine>
+          ))}
+        </CodeBlockContent>
+      </CodeBlock>
+    </div>
+  )
+}

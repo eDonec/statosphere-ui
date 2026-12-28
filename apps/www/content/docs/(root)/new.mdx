@@ -1,0 +1,105 @@
+---
+title: Your project is ready!
+description: You've created a new project with StatoSphere UI.
+---
+
+Here are a few things you can do to get started building with StatoSphere UI.
+
+## Add Components
+
+Use the CLI to add components to your project.
+
+```bash
+npx @statosphere/ui-cli@latest add button
+```
+
+Then import and use it in your code.
+
+```tsx title="src/pages/index.tsx"
+import { Button } from "@/components/ui/button"
+
+export default function Home() {
+  return <Button>Click me</Button>
+}
+```
+
+Unlike traditional component libraries, the CLI adds the component source code directly to your project under `src/components/ui/`. You own the code and can customize it however you want.
+
+You can add multiple components at once or add all available components.
+
+```bash
+npx @statosphere/ui-cli@latest add button card input label
+```
+
+```bash
+npx @statosphere/ui-cli@latest add --all
+```
+
+Browse all components on the [Components](/docs/components) page.
+
+## See Your Site
+
+Start the dev server, and check your code whenever you like. `check` reports type errors and what the compiler refuses, all at once.
+
+```bash
+npm run dev
+```
+
+```bash
+npx statosphere check
+```
+
+## Customize Your Theme
+
+You can edit your theme directly in your CSS file. Learn more about [Theming](/docs/theming) and how to use CSS variables or utility classes.
+
+If you want to try a new preset, you can create a custom theme visually on [the create page](/create) and apply it to your project using a preset code.
+
+```bash
+npx @statosphere/ui-cli@latest apply --preset [CODE]
+```
+
+## Add a block
+
+You can add a block to your project using the CLI.
+
+```bash
+npx @statosphere/ui-cli@latest add login-03
+```
+
+This will add the `login-03` block to your project. It comes with a page, and with the components the page is made of.
+
+Browse the [Blocks](/blocks) for a list of what is available.
+
+## Install from Registries
+
+The CLI reads the registry format of shadcn/ui. You can install components from any registry URL.
+
+```bash
+npx @statosphere/ui-cli@latest add @[registry]/[name]
+```
+
+<Callout>
+  A registry may hold React components. Those do not run in a StatoSphere site.
+  Themes, fonts, CSS and other plain files work from any registry.
+</Callout>
+
+## Use AI to Build
+
+StatoSphere UI is designed to work with AI. Your AI assistant can read the component source code in your project, understand the APIs, and compose them together to build pages and features.
+
+Here are some example prompts to try:
+
+- _"Create a signup page with a form for entering name, email and password."_
+- _"Create a settings page with a form for updating profile information."_
+- _"Build a dashboard with a header, stats cards, and a data table."_
+
+## Connect the MCP Server
+
+The MCP server gives your AI assistant access to the full component registry and search. Connect it in your editor for the best experience.
+
+```bash
+npx @statosphere/ui-cli@latest mcp init
+```
+
+Learn more on the [MCP Server](/docs/mcp) page.

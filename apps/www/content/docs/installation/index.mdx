@@ -1,0 +1,101 @@
+---
+title: Installation
+description: How to install dependencies and structure your app.
+---
+
+Choose the setup that matches your starting point.
+
+<div className="mt-6 grid gap-4 sm:grid-cols-3 sm:gap-6">
+  <LinkedCard
+    href="#use-create"
+    className="items-start gap-1 p-6 text-sm md:p-6"
+  >
+    <div className="font-medium">Use the create page</div>
+    <div className="leading-relaxed text-muted-foreground">
+      Build your preset visually and generate a setup command.
+    </div>
+  </LinkedCard>
+  <LinkedCard href="#use-cli" className="items-start gap-1 p-6 text-sm md:p-6">
+    <div className="font-medium">Use the CLI</div>
+    <div className="leading-relaxed text-muted-foreground">
+      Start a new site directly from the terminal.
+    </div>
+  </LinkedCard>
+  <LinkedCard
+    href="#existing-project"
+    className="items-start gap-1 p-6 text-sm md:p-6"
+  >
+    <div className="font-medium">Existing Project</div>
+    <div className="leading-relaxed text-muted-foreground">
+      Add the components to a site you already have.
+    </div>
+  </LinkedCard>
+</div>
+
+You need Node 22 or later.
+
+<div id="use-create" className="scroll-mt-24" />
+## Use the create page
+
+Build your preset visually, preview your choices, and generate a setup command.
+
+<Button href="/create" size="sm" className="mt-6">Open the create page</Button>
+
+<div id="use-cli" className="scroll-mt-24" />
+## Use the CLI
+
+Use the CLI to start a new site directly from the terminal:
+
+```bash
+npx @statosphere/ui-cli@latest init
+```
+
+It asks for a name and a preset, writes a StatoSphere site with Tailwind CSS and your theme, and installs what it needs. The components you add are files in `src/components/ui`, and they are yours:
+
+```bash
+npx @statosphere/ui-cli@latest add button
+```
+
+```tsx title="src/pages/index.tsx"
+import { Button } from "@/components/ui/button"
+
+export default function Home() {
+  return <Button>Click me</Button>
+}
+```
+
+<div id="existing-project" className="scroll-mt-24" />
+## Existing Project
+
+In a StatoSphere site with Tailwind CSS, run the same command. It finds your CSS file and your import alias, and leaves your pages alone.
+
+```bash
+npx @statosphere/ui-cli@latest init
+```
+
+To set everything up by hand, or to use the components from the npm package without copying them, follow [Manual Installation](/docs/installation/manual).
+
+## Choose Your Framework
+
+The components are StatoSphere source code. They cannot be imported into a React, Vue or Svelte component. But what a StatoSphere site builds is plain files, and those can stand beside any app: the marketing pages, the docs or the blog of a product whose app is made with something else.
+
+<div className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-6">
+  <LinkedCard href="/docs/installation/manual">
+    <p className="font-medium">StatoSphere</p>
+    <p className="text-sm text-muted-foreground">By hand, or from the npm package</p>
+  </LinkedCard>
+  <LinkedCard href="/docs/installation/laravel">
+    <p className="font-medium">Laravel</p>
+    <p className="text-sm text-muted-foreground">Static pages in `public`</p>
+  </LinkedCard>
+  <LinkedCard href="/docs/installation/astro">
+    <p className="font-medium">Astro</p>
+    <p className="text-sm text-muted-foreground">One output folder for both</p>
+  </LinkedCard>
+  <LinkedCard href="/docs/installation/next">
+    <p className="font-medium">Next.js</p>
+    <p className="text-sm text-muted-foreground">Static pages behind a rewrite</p>
+  </LinkedCard>
+</div>
+
+For Vite, React Router, TanStack Start, Remix or Gatsby, use [shadcn/ui](https://ui.shadcn.com/docs/installation) itself. It is made for them.

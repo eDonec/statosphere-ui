@@ -1,0 +1,107 @@
+---
+title: Tailwind v4
+description: How StatoSphere UI uses Tailwind v4, and how to bring a theme from Tailwind v3.
+---
+
+StatoSphere UI is on Tailwind v4 only. There is no config file: the theme, the variants and the sources are CSS.
+
+## What's New
+
+This is what the components rely on, for those who come from a shadcn/ui project on Tailwind v3:
+
+- The `@theme inline` directive maps the CSS variables of your theme to utilities.
+- Every part has a `data-slot` attribute for styling.
+- Colors are OKLCH.
+- Animations come from `tw-animate-css`, which `@statosphere/ui` brings with it.
+- The look of a component is in a class such as `cn-button`, which a style file fills in. Utilities you write always win over it.
+
+## Try It Out
+
+A new site starts on Tailwind v4 by itself. See [Installation](/docs/installation) for a new site and [Manual Installation](/docs/installation/manual) for one you have.
+
+The one line to know is this one. It tells Tailwind to look for class names in your `src` folder, and nowhere else:
+
+```css title="src/styles.css"
+@import "tailwindcss" source("./");
+```
+
+If you import the components from the package, name it as a source too, so that its utilities are in your CSS:
+
+```css title="src/styles.css"
+@source "../node_modules/@statosphere/ui/src";
+```
+
+## Upgrade Your Project
+
+A theme from a shadcn/ui project on Tailwind v3 needs a few changes.
+
+<Callout className="mt-6 mb-6">
+  **Important:** Tailwind v4 is designed for modern browsers. Read the [Tailwind
+  v4 Compatibility Docs](https://tailwindcss.com/docs/compatibility) first.
+</Callout>
+
+### 1. Follow the Tailwind v4 Upgrade Guide
+
+The official [upgrade guide](https://tailwindcss.com/docs/upgrade-guide) covers what changed in the utilities, and its codemod changes them in your files.
+
+### 2. Update your CSS variables
+
+A theme for Tailwind v3 holds bare HSL values:
+
+```css showLineNumbers
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+  }
+}
+```
+
+1. Move `:root` and `.dark` out of the `@layer` base.
+2. Wrap the color values in `hsl()`.
+3. Leave out what you did not change: `@statosphere/ui/styles/ui.css` holds a default for each variable.
+
+```css showLineNumbers title="src/styles.css"
+@import "tailwindcss" source("./");
+@import "@statosphere/ui/styles/ui.css";
+@import "@statosphere/ui/styles/style-nova.css";
+
+:root {
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(0 0% 3.9%);
+}
+
+.dark {
+  --background: hsl(0 0% 3.9%);
+  --foreground: hsl(0 0% 98%);
+}
+```
+
+The `@theme inline` block that maps these variables to utilities is in `ui.css` as well. You only write one for [tokens of your own](/docs/theming#adding-new-tokens).
+
+### 3. Update colors for charts
+
+The theme colors now come with `hsl()` or `oklch()`, so a chart uses the variable without a wrapper:
+
+```diff
+- color: "hsl(var(--chart-1))"
++ color: "var(--chart-1)"
+```
+
+### 4. Use new `size-*` utility
+
+`cn()` knows the `size-*` utility. You can replace `w-* h-*` with it:
+
+```diff
+- w-4 h-4
++ size-4
+```
+
+### 5. Replace `tailwindcss-animate`
+
+```diff
+- @plugin 'tailwindcss-animate';
++ @import "@statosphere/ui/styles/ui.css";
+```
+
+`ui.css` imports `tw-animate-css`, which has the same class names.

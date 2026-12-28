@@ -1,0 +1,163 @@
+---
+title: Manual Installation
+description: Add dependencies to your project manually.
+---
+
+<Steps>
+
+### Add Tailwind CSS
+
+Components are styled using Tailwind CSS. A new site can start with it:
+
+```bash
+npx create-stato-site@latest my-site --style tailwind
+```
+
+In a site you already have, install Tailwind CSS and add the plugin to your config:
+
+```bash
+npm install -D tailwindcss @tailwindcss/postcss postcss
+```
+
+```ts showLineNumbers title="stato.config.ts"
+import { readFile } from "node:fs/promises"
+import { dirname } from "node:path"
+import tailwind from "@tailwindcss/postcss"
+import postcss from "postcss"
+import { defineConfig } from "statosphere"
+
+export default defineConfig({
+  site: "https://example.com",
+  esbuildPlugins: [
+    {
+      name: "tailwind",
+      setup(build) {
+        const base = build.initialOptions.absWorkingDir ?? process.cwd()
+        const processor = postcss([tailwind({ base, optimize: false })])
+        build.onLoad({ filter: /\.css$/ }, async ({ path }) => {
+          const source = await readFile(path, "utf8")
+          if (!/@import\s+["']tailwindcss|@reference|@apply/.test(source)) {
+            return undefined
+          }
+          const { css } = await processor.process(source, { from: path })
+          return { contents: css, loader: "css", resolveDir: dirname(path) }
+        })
+      },
+    },
+  ],
+})
+```
+
+### Add dependencies
+
+Add the components to your project:
+
+```bash
+npm install @statosphere/ui
+```
+
+### Configure import aliases
+
+You need an alias only if you add components with the CLI. Choose one of the following setups.
+
+#### Option A: `tsconfig.json` paths
+
+```json {3-5} title="tsconfig.json" showLineNumbers
+{
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  }
+}
+```
+
+#### Option B: `package.json#imports`
+
+```json title="package.json" showLineNumbers
+{
+  "imports": {
+    "#components/*": "./src/components/*.tsx",
+    "#lib/*": "./src/lib/*.ts",
+    "#hooks/*": "./src/hooks/*.ts"
+  }
+}
+```
+
+The `@` alias is a preference. You can use other aliases if you want. If you use `package.json#imports`, keep the matching alias roots in `components.json`. See the [package imports guide](/docs/package-imports).
+
+### Configure styles
+
+Import the theme and one of the eight styles, and tell Tailwind that the components have class names too. You can learn more about the variables in the [theming section](/docs/theming).
+
+```css showLineNumbers title="src/styles.css"
+@import "tailwindcss" source("./");
+@import "@statosphere/ui/styles/ui.css";
+@import "@statosphere/ui/styles/style-nova.css";
+
+@source "../node_modules/@statosphere/ui/src";
+```
+
+The styles are `nova`, `vega`, `maia`, `lyra`, `mira`, `luma`, `rhea` and `sera`. The class `style-nova` on the document turns the style on:
+
+```tsx {7} showLineNumbers title="src/pages/_layout.tsx"
+import type { LayoutProps } from "statosphere"
+
+import "../styles.css"
+
+export default function Root({ children }: LayoutProps) {
+  return (
+    <html lang="en" class="style-nova">
+      <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+      </head>
+      <body>{children}</body>
+    </html>
+  )
+}
+```
+
+### Use a component
+
+```tsx title="src/pages/index.tsx"
+import { Button } from "@statosphere/ui/button"
+
+export default function Home() {
+  return <Button>Click me</Button>
+}
+```
+
+### Create a components.json file
+
+This is for the CLI only. With the file below, `npx @statosphere/ui-cli@latest add` copies components into your project instead, and you import them from `@/components/ui`.
+
+```json showLineNumbers title="components.json"
+{
+  "$schema": "https://ui.statosphere.dev/schema.json",
+  "style": "nova",
+  "rsc": false,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "src/styles.css",
+    "baseColor": "neutral",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "aliases": {
+    "components": "@/components",
+    "utils": "@/lib/utils",
+    "ui": "@/components/ui",
+    "lib": "@/lib",
+    "hooks": "@/hooks"
+  },
+  "iconLibrary": "lucide"
+}
+```
+
+### That's it
+
+You can now start adding components to your project. Both ways work side by side: a component from the package here, a file of your own there.
+
+</Steps>

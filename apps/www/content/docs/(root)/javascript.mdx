@@ -1,0 +1,38 @@
+---
+title: JavaScript
+description: How to use StatoSphere UI with JavaScript
+---
+
+This project and the components are written in TypeScript, and a StatoSphere site is too. The compiler reads the types: they tell it which value may follow state and what may be written into a page. We recommend TypeScript for your own code as well.
+
+You do not have to write types to begin. A page and a component without props need none.
+
+```tsx title="src/pages/index.tsx" showLineNumbers
+import { Button } from "@/components/ui/button"
+
+export default function Home() {
+  return <Button>Click me</Button>
+}
+```
+
+Props need a type, because a value of type `any` is refused where the compiler has to know what it is.
+
+```tsx title="src/components/greeting.tsx" showLineNumbers
+export function Greeting({ name }: { name: string }) {
+  return <p>Hello {name}</p>
+}
+```
+
+There is no JavaScript version of the components. The `tsx` option of [`components.json`](/docs/components-json) stays `true`.
+
+To configure import aliases, use `tsconfig.json`:
+
+```json {4} title="tsconfig.json" showLineNumbers
+{
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  }
+}
+```

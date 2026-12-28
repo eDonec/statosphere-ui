@@ -1,0 +1,101 @@
+---
+title: Laravel
+description: Serve pages made with StatoSphere UI from a Laravel app.
+---
+
+A Laravel app serves whatever stands in its `public` folder before it asks a route. A StatoSphere site builds plain files, so it can live there: the home page, the pricing or the docs of a product whose app is Laravel.
+
+<Callout className="mt-6">
+  The components become HTML when you build the site, not when Laravel answers a
+  request. For components inside Inertia pages use
+  [shadcn/ui](https://ui.shadcn.com/docs/installation/laravel), which has a guide
+  for Laravel.
+</Callout>
+
+## Create Project
+
+<Steps>
+
+### Create a site inside the app
+
+Start a new Laravel project with `laravel new my-app`, or go to the one you have. Then create the site in a folder beside `resources`:
+
+```bash
+npx @statosphere/ui-cli@latest init --name site
+```
+
+### Build it into `public`
+
+`base` is the address the site is served from, and `outDir` is where its files go.
+
+```ts {5-6} title="site/stato.config.ts" showLineNumbers fragment
+import { defineConfig } from "statosphere"
+
+export default defineConfig({
+  site: "https://example.com",
+  base: "/site/",
+  outDir: "../public/site",
+  esbuildPlugins: [
+    // The Tailwind CSS plugin that is already here.
+  ],
+})
+```
+
+<Callout icon="warning">
+  The build replaces the whole of `outDir`. Give it a folder of its own, never
+  `public` itself.
+</Callout>
+
+### Add Components
+
+```bash
+npx @statosphere/ui-cli@latest add switch --cwd site
+```
+
+```tsx title="site/src/pages/index.tsx" showLineNumbers {1,6}
+import { Switch } from "@/components/ui/switch"
+
+export default function Home() {
+  return (
+    <main>
+      <Switch aria-label="Airplane mode" />
+    </main>
+  )
+}
+```
+
+### Build
+
+```bash
+npm run build --prefix site
+```
+
+The page is at `/site/`. Run this in the same place as your Vite build when you deploy, and add `public/site` to your `.gitignore`.
+
+</Steps>
+
+## Existing Project
+
+The steps are the same. If a route of your app begins with `/site`, choose another folder: a file in `public` always answers first.
+
+## Send a form to Laravel
+
+A form in a static page can post to a route of the app. The page has no CSRF token, because it is the same file for everyone, so either leave the route out of the CSRF check and protect it in another way, or send the request to an API route.
+
+```tsx title="site/src/pages/contact.tsx" showLineNumbers
+import { Button } from "@/components/ui/button"
+import { Field, FieldLabel } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+
+export default function Contact() {
+  return (
+    <form method="post" action="/api/contact">
+      <Field>
+        <FieldLabel for="email">Email</FieldLabel>
+        <Input id="email" name="email" type="email" required />
+      </Field>
+      <Button type="submit">Send</Button>
+    </form>
+  )
+}
+```

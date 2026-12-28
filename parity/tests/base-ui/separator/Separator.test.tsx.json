@@ -1,25 +1,59 @@
 {
   "source": "packages/react/src/separator/Separator.test.tsx",
   "cases": {
-    "<Separator /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Separator /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Separator /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<Separator /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Separator /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Separator /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Separator /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/unit/conformance.tsx > Separator > forwards custom props to the default element"
+    },
+    "<Separator /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "ported": "packages/ui/test/unit/conformance.tsx > Separator > forwards custom props to the element a function renders"
+    },
+    "<Separator /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "ported": "packages/ui/test/unit/conformance.tsx > Separator > forwards custom props to the component in render"
+    },
+    "<Separator /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/unit/conformance.tsx > Separator > forwards the custom style defined on the component"
+    },
+    "<Separator /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "ported": "packages/ui/test/unit/conformance.tsx > Separator > keeps the style of the element a function renders"
+    },
+    "<Separator /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "ported": "packages/ui/test/unit/conformance.tsx > Separator > keeps the style of the component in render"
+    },
     "<Separator /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Separator /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Separator /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Separator /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Separator /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Separator /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Separator /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Separator /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<Separator /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Separator /> > renders a div with the `separator` role": "open",
-    "<Separator /> > prop: orientation > horizontal": "open",
-    "<Separator /> > prop: orientation > vertical": "open"
+    "<Separator /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "ported": "packages/ui/test/unit/conformance.tsx > Separator > renders the root with a function"
+    },
+    "<Separator /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "ported": "packages/ui/test/unit/conformance.tsx > Separator > renders the root with a component"
+    },
+    "<Separator /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "ported": "packages/ui/test/unit/conformance.tsx > Separator > renders the root with a component that is given nothing"
+    },
+    "<Separator /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Separator /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Separator /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "ported": "packages/ui/test/unit/conformance.tsx > Separator > merges the class of the part and of the component in render"
+    },
+    "<Separator /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
+    },
+    "<Separator /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/unit/conformance.tsx > Separator > applies the class"
+    },
+    "<Separator /> > renders a div with the `separator` role": {
+      "ported": "packages/ui/test/browser/static.test.ts > Separator > is a visible separator"
+    },
+    "<Separator /> > prop: orientation > horizontal": {
+      "ported": "packages/ui/test/browser/static.test.ts > Separator > says and shows its orientation"
+    },
+    "<Separator /> > prop: orientation > vertical": {
+      "ported": "packages/ui/test/browser/static.test.ts > Separator > says and shows its orientation"
+    }
   }
 }

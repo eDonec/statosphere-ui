@@ -1,25 +1,59 @@
 {
   "source": "packages/react/src/progress/indicator/ProgressIndicator.test.tsx",
   "cases": {
-    "<Progress.Indicator /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Progress.Indicator /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Progress.Indicator /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<Progress.Indicator /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Progress.Indicator /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Progress.Indicator /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Progress.Indicator /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/unit/conformance.tsx > ProgressIndicator > forwards custom props to the default element"
+    },
+    "<Progress.Indicator /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Progress.Indicator /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Progress.Indicator /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/unit/conformance.tsx > ProgressIndicator > forwards the custom style defined on the component"
+    },
+    "<Progress.Indicator /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Progress.Indicator /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
     "<Progress.Indicator /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Progress.Indicator /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Progress.Indicator /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Progress.Indicator /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Progress.Indicator /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Progress.Indicator /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Progress.Indicator /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Progress.Indicator /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<Progress.Indicator /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Progress.Indicator /> > internal styles > determinate": "open",
-    "<Progress.Indicator /> > internal styles > sets zero width when value is 0": "open",
-    "<Progress.Indicator /> > internal styles > indeterminate": "open"
+    "<Progress.Indicator /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Progress.Indicator /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Progress.Indicator /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Progress.Indicator /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Progress.Indicator /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Progress.Indicator /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Progress.Indicator /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
+    },
+    "<Progress.Indicator /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/unit/conformance.tsx > ProgressIndicator > applies the class"
+    },
+    "<Progress.Indicator /> > internal styles > determinate": {
+      "ported": "packages/ui/test/browser/static.test.ts > ProgressIndicator > takes its share of the track"
+    },
+    "<Progress.Indicator /> > internal styles > sets zero width when value is 0": {
+      "ported": "packages/ui/test/browser/static.test.ts > ProgressIndicator > has no width at 0"
+    },
+    "<Progress.Indicator /> > internal styles > indeterminate": {
+      "ported": "packages/ui/test/browser/static.test.ts > ProgressIndicator > has no style of its own while the end is not known"
+    }
   }
 }

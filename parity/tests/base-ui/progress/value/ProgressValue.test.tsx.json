@@ -1,26 +1,62 @@
 {
   "source": "packages/react/src/progress/value/ProgressValue.test.tsx",
   "cases": {
-    "<Progress.Value /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Progress.Value /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Progress.Value /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<Progress.Value /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Progress.Value /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Progress.Value /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Progress.Value /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/unit/conformance.tsx > ProgressValue > forwards custom props to the default element"
+    },
+    "<Progress.Value /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Progress.Value /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Progress.Value /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/unit/conformance.tsx > ProgressValue > forwards the custom style defined on the component"
+    },
+    "<Progress.Value /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Progress.Value /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
     "<Progress.Value /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Progress.Value /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Progress.Value /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Progress.Value /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Progress.Value /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Progress.Value /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Progress.Value /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Progress.Value /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<Progress.Value /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Progress.Value /> > prop: children > renders the value when children is not provided": "open",
-    "<Progress.Value /> > prop: children > renders a formatted value when a format is provided": "open",
-    "<Progress.Value /> > prop: children > it accepts a render function > numerical value": "open",
-    "<Progress.Value /> > prop: children > it accepts a render function > indeterminate value": "open"
+    "<Progress.Value /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Progress.Value /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Progress.Value /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Progress.Value /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Progress.Value /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Progress.Value /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Progress.Value /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
+    },
+    "<Progress.Value /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/unit/conformance.tsx > ProgressValue > applies the class"
+    },
+    "<Progress.Value /> > prop: children > renders the value when children is not provided": {
+      "ported": "packages/ui/test/unit/static.test.tsx > Progress > shows the value as a percentage when it has no children"
+    },
+    "<Progress.Value /> > prop: children > renders a formatted value when a format is provided": {
+      "ported": "packages/ui/test/unit/static.test.tsx > Progress > formats the value"
+    },
+    "<Progress.Value /> > prop: children > it accepts a render function > numerical value": {
+      "ported": "packages/ui/test/unit/static.test.tsx > Progress > gives the formatted and the plain value to its children"
+    },
+    "<Progress.Value /> > prop: children > it accepts a render function > indeterminate value": {
+      "ported": "packages/ui/test/unit/static.test.tsx > Progress > gives the formatted and the plain value to its children"
+    }
   }
 }

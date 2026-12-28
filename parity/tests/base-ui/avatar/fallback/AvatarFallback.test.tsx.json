@@ -1,31 +1,80 @@
 {
   "source": "packages/react/src/avatar/fallback/AvatarFallback.test.tsx",
   "cases": {
-    "<Avatar.Fallback /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Avatar.Fallback /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Avatar.Fallback /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<Avatar.Fallback /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Avatar.Fallback /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Avatar.Fallback /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Avatar.Fallback /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/unit/conformance.tsx > AvatarFallback > forwards custom props to the default element"
+    },
+    "<Avatar.Fallback /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Avatar.Fallback /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Avatar.Fallback /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/unit/conformance.tsx > AvatarFallback > forwards the custom style defined on the component"
+    },
+    "<Avatar.Fallback /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Avatar.Fallback /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
     "<Avatar.Fallback /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Avatar.Fallback /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Avatar.Fallback /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Avatar.Fallback /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Avatar.Fallback /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Avatar.Fallback /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Avatar.Fallback /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Avatar.Fallback /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<Avatar.Fallback /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Avatar.Fallback /> > should not render the children if the image loaded": "open",
-    "<Avatar.Fallback /> > should render the fallback if the image fails to load": "open",
-    "<Avatar.Fallback /> > shows the fallback when a loaded image is unmounted": "open",
-    "<Avatar.Fallback /> > prop: delay > shows the fallback when the delay has elapsed": "open",
-    "<Avatar.Fallback /> > prop: delay > shows the fallback when delay changes to undefined": "open",
-    "<Avatar.Fallback /> > prop: delay > keeps the fallback visible when delay changes from undefined to a number": "open",
-    "<Avatar.Fallback /> > prop: delay > keeps the fallback visible across a number -> undefined -> number delay change": "open",
-    "<Avatar.Fallback /> > keeps fallback mounted and image unmounted while the image is loading": "open",
-    "<Avatar.Fallback /> > regression > keeps only one of image or fallback mounted when switching to image": "open"
+    "<Avatar.Fallback /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Avatar.Fallback /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Avatar.Fallback /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Avatar.Fallback /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Avatar.Fallback /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Avatar.Fallback /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Avatar.Fallback /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
+    },
+    "<Avatar.Fallback /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/unit/conformance.tsx > AvatarFallback > applies the class"
+    },
+    "<Avatar.Fallback /> > should not render the children if the image loaded": {
+      "ported": "packages/ui/test/browser/avatar.test.ts > AvatarFallback > is gone when the image has loaded",
+      "difference": "Image and fallback both stay in the page and exactly one is displayed, so the page needs no script to mount one. The hidden one is not seen, not read out and takes no focus."
+    },
+    "<Avatar.Fallback /> > should render the fallback if the image fails to load": {
+      "ported": "packages/ui/test/browser/avatar.test.ts > AvatarFallback > shows when the image fails to load"
+    },
+    "<Avatar.Fallback /> > shows the fallback when a loaded image is unmounted": {
+      "ported": "packages/ui/test/browser/avatar.test.ts > AvatarFallback > shows when a loaded image is removed"
+    },
+    "<Avatar.Fallback /> > prop: delay > shows the fallback when the delay has elapsed": {
+      "ported": "packages/ui/test/browser/avatar.test.ts > AvatarFallback > shows when its delay has passed"
+    },
+    "<Avatar.Fallback /> > prop: delay > shows the fallback when delay changes to undefined": {
+      "ported": "packages/ui/test/browser/avatar.test.ts > AvatarFallback > shows at once when its delay is taken away, and stays when it comes back"
+    },
+    "<Avatar.Fallback /> > prop: delay > keeps the fallback visible when delay changes from undefined to a number": {
+      "ported": "packages/ui/test/browser/avatar.test.ts > AvatarFallback > stays when it is given a delay"
+    },
+    "<Avatar.Fallback /> > prop: delay > keeps the fallback visible across a number -> undefined -> number delay change": {
+      "ported": "packages/ui/test/browser/avatar.test.ts > AvatarFallback > shows at once when its delay is taken away, and stays when it comes back"
+    },
+    "<Avatar.Fallback /> > keeps fallback mounted and image unmounted while the image is loading": {
+      "ported": "packages/ui/test/browser/avatar.test.ts > AvatarFallback > shows and the image does not while it loads",
+      "difference": "Image and fallback both stay in the page and exactly one is displayed, so the page needs no script to mount one. The hidden one is not seen, not read out and takes no focus."
+    },
+    "<Avatar.Fallback /> > regression > keeps only one of image or fallback mounted when switching to image": {
+      "ported": "packages/ui/test/browser/avatar.test.ts > AvatarFallback > shows one of image and fallback at a time when the image comes",
+      "difference": "Image and fallback both stay in the page and exactly one is displayed, so the page needs no script to mount one. The hidden one is not seen, not read out and takes no focus."
+    }
   }
 }

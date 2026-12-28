@@ -1,0 +1,151 @@
+import keys from "../behaviours/tabs.client";
+import { cn } from "../lib/cn";
+import type { Props } from "../lib/props";
+import { type VariantProps, variants } from "../lib/variants";
+
+type Value = string | number;
+type Orientation = "horizontal" | "vertical";
+type Direction = "none" | "left" | "right" | "up" | "down";
+
+const TabsContext = $context.live<{ picked: Value | null; asked: Value | null; fresh: boolean }>();
+const TabsRoot = $context<{ id: string; orientation: Orientation; first: { value?: Value } }>();
+
+function claim(first: { value?: Value }, value: Value, disabled: boolean): boolean {
+  if (!disabled) first.value ??= value;
+  return first.value === value;
+}
+
+const idOf = (id: string, part: "tab" | "panel", value: Value): string => `${id}-${part}-${encodeURIComponent(value)}`;
+
+export type TabsProps = Props<"div"> & {
+  orientation?: Orientation;
+  defaultValue?: Value | null;
+  onValueChange?: (value: Value, event: MouseEvent) => void;
+};
+
+export function Tabs({ class: look, orientation = "horizontal", defaultValue, onValueChange, onClick, children, ...props }: TabsProps) {
+  const id = $id();
+  const chosen = defaultValue ?? null;
+  const implicit = defaultValue === undefined;
+  let picked = $state(chosen);
+  let fresh = $state(implicit);
+  let asked = $state<Value | null>(null);
+  let direction = $state<Direction>("none");
+  return (
+    <div
+      data-slot="tabs"
+      data-orientation={orientation}
+      class={cn("cn-tabs group/tabs flex data-horizontal:flex-col", look)}
+      {...props}
+      data-activation-direction={direction}
+      onClick={(event) => {
+        onClick?.(event);
+        const tab = (event.target as Element).closest("[role=tab]");
+        if (asked === null || !tab) return;
+        const next = asked;
+        asked = null;
+        if (tab.ariaSelected === "true") return;
+        onValueChange?.(next, event);
+        if (event.defaultPrevented) return;
+        const from = tab.parentElement!.querySelector("[aria-selected=true]")?.getBoundingClientRect();
+        const to = tab.getBoundingClientRect();
+        if (from) direction = orientation === "vertical" ? (to.top > from.top ? "down" : "up") : to.left > from.left ? "right" : "left";
+        picked = next;
+        fresh = false;
+      }}
+    >
+      <TabsRoot.Provider value={{ id, orientation, first: {} }}>
+        <TabsContext.Provider value={{ picked, asked, fresh }}>{children}</TabsContext.Provider>
+      </TabsRoot.Provider>
+    </div>
+  );
+}
+
+const looks = {
+  variant: {
+    default: "cn-tabs-list-variant-default bg-muted",
+    line: "cn-tabs-list-variant-line gap-1 bg-transparent",
+  },
+};
+
+export const tabsListVariants = variants(
+  "cn-tabs-list group/tabs-list inline-flex w-fit items-center justify-center text-muted-foreground group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col",
+  { variants: looks, defaults: { variant: "default" } },
+);
+
+export type TabsListProps = Props<"div"> & VariantProps<typeof tabsListVariants> & { activateOnFocus?: boolean; loopFocus?: boolean };
+
+export function TabsList({ class: look, variant = "default", activateOnFocus = false, loopFocus = true, ...props }: TabsListProps) {
+  const { orientation } = $use(TabsRoot);
+  const vertical = orientation === "vertical" || undefined;
+  return (
+    <div
+      role="tablist"
+      data-slot="tabs-list"
+      data-variant={variant}
+      data-orientation={orientation}
+      aria-orientation={vertical && "vertical"}
+      class={cn(tabsListVariants({ variant }), look)}
+      {...props}
+      use={keys.with({ activate: activateOnFocus || undefined, still: !loopFocus || undefined, vertical })}
+    />
+  );
+}
+
+export type TabsTriggerProps = Omit<Props<"button">, "disabled"> & { value: Value; disabled?: boolean };
+
+export function TabsTrigger({ class: look, value, disabled = false, onClick, children, ...props }: TabsTriggerProps) {
+  const { id, orientation, first } = $use(TabsRoot);
+  const tabs = $use(TabsContext);
+  const leads = claim(first, value, disabled);
+  return (
+    <button
+      type="button"
+      role="tab"
+      id={idOf(id, "tab", value)}
+      aria-controls={idOf(id, "panel", value)}
+      data-slot="tabs-trigger"
+      data-orientation={orientation}
+      class={cn(
+        "cn-tabs-trigger relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center whitespace-nowrap text-foreground/60 transition-all group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 dark:text-muted-foreground dark:hover:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent dark:group-data-[variant=line]/tabs-list:data-active:border-transparent dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent",
+        "data-active:bg-background data-active:text-foreground dark:data-active:border-input dark:data-active:bg-input/30 dark:data-active:text-foreground",
+        "after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-[-5px] group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-right-1 group-data-vertical/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100",
+        look,
+      )}
+      {...props}
+      aria-disabled={disabled || undefined}
+      aria-selected={tabs.fresh ? leads : tabs.picked === value}
+      onClick={(event) => {
+        if (disabled) return;
+        onClick?.(event);
+        if (!event.defaultPrevented) tabs.asked = value;
+      }}
+    >
+      {children}
+    </button>
+  );
+}
+
+export type TabsContentProps = Props<"div"> & { value: Value };
+
+export function TabsContent({ class: look, value, children, ...props }: TabsContentProps) {
+  const { id, orientation, first } = $use(TabsRoot);
+  const tabs = $use(TabsContext);
+  const leads = first.value === value;
+  return (
+    <div
+      role="tabpanel"
+      id={idOf(id, "panel", value)}
+      aria-labelledby={idOf(id, "tab", value)}
+      tabindex={0}
+      data-slot="tabs-content"
+      data-orientation={orientation}
+      class={cn("cn-tabs-content flex-1 outline-none", look)}
+      {...props}
+      hidden={tabs.fresh ? !leads : tabs.picked !== value}
+    >
+      {children}
+    </div>
+  );
+}

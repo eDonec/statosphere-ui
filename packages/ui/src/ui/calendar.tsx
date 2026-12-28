@@ -2,6 +2,7 @@ import type { Children } from "statosphere";
 import { Icon } from "../icons/icon";
 import {
   type Bounds,
+  boundsFrom,
   boundsOf,
   choose,
   clampMonth,
@@ -9,8 +10,10 @@ import {
   type DateRule,
   type Day,
   daysOf,
+  defaultLabels,
   firstMonth,
   type Formatters,
+  formattersOf,
   type Head,
   headsOf,
   type Labels,
@@ -31,6 +34,7 @@ import {
   weekdaysOf,
   yearOptions,
 } from "../lib/calendar";
+import type { TurnNames } from "../lib/calendar-animation";
 import { cn } from "../lib/cn";
 import { addMonths, type CalendarDate, type DateFormat, type DateRange, formatDate, startOfMonth, today as visitorsToday } from "../lib/dates";
 import type { Props } from "../lib/props";
@@ -40,6 +44,7 @@ const parts = [
   "root", "chevron", "day", "day_button", "caption_label", "dropdowns", "dropdown", "dropdown_root", "footer", "month_grid", "month_caption",
   "months_dropdown", "month", "months", "nav", "button_next", "button_previous", "week", "weeks", "weekday", "weekdays", "week_number",
   "week_number_header", "years_dropdown", "disabled", "hidden", "outside", "focused", "today", "range_end", "range_middle", "range_start", "selected",
+  "caption_after_enter", "caption_after_exit", "caption_before_enter", "caption_before_exit", "weeks_after_enter", "weeks_after_exit", "weeks_before_enter", "weeks_before_exit",
 ] as const;
 
 type Part = (typeof parts)[number];
@@ -99,8 +104,10 @@ export type CalendarOptions = Omit<Props<"div">, "onSelect" | "hidden"> &
     showOutsideDays?: boolean;
     showWeekNumber?: boolean;
     autoFocus?: boolean;
+    animate?: boolean;
     buttonVariant?: ButtonProps["variant"];
     classNames?: Partial<ClassNames>;
+    styles?: Partial<ClassNames>;
     labels?: Labels;
     formatters?: Formatters;
     footer?: Children;
@@ -136,24 +143,24 @@ const Chevron = ({ to, look = "" }: { to: "left" | "right" | "down"; look?: stri
     <Icon lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDownIcon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" class={cn("size-4", look)} />
   );
 
-function TurnButton({ month, to, label, look, chevron, onTurn }: { month: string; to: "left" | "right"; label: string; look: string; chevron: string; onTurn: (month: string) => void }) {
+function TurnButton({ month, to, label, look, css, chevron, onTurn }: { css: string | undefined; month: string; to: "left" | "right"; label: string; look: string; chevron: string; onTurn: (month: string) => void }) {
   return (
-    <button type="button" class={look} tabindex={month ? undefined : -1} aria-disabled={month ? undefined : "true"} aria-label={label} onClick={() => month && onTurn(month)}>
+    <button type="button" class={look} style={css} tabindex={month ? undefined : -1} aria-disabled={month ? undefined : "true"} aria-label={label} onClick={() => month && onTurn(month)}>
       <Chevron to={to} look={chevron} />
     </button>
   );
 }
 
-function CalendarSelect({ options, value, label, look, disabled, classes, onPick }: { options: Option[]; value: string; label: string; look: string; disabled: boolean; classes: ClassNames; onPick: (value: string) => void }) {
+function CalendarSelect({ options, value, label, look, disabled, classes, styles, onPick }: { styles: Partial<ClassNames>; options: Option[]; value: string; label: string; look: string; disabled: boolean; classes: ClassNames; onPick: (value: string) => void }) {
   const shown = $derived(options.find((option) => option.value === value)?.label ?? "");
   return (
-    <span data-disabled={`${disabled}`} class={classes.dropdown_root}>
-      <select class={`${classes.dropdown} ${look}`} aria-label={label} disabled={disabled} value={value} onChange={(event) => onPick(event.currentTarget.value)}>
+    <span data-disabled={`${disabled}`} class={classes.dropdown_root} style={styles.dropdown_root}>
+      <select class={`${classes.dropdown} ${look}`} style={styles.dropdown} aria-label={label} disabled={disabled} value={value} onChange={(event) => onPick(event.currentTarget.value)}>
         {options.map((option) => (
           <option key={option.value} value={option.value} disabled={option.disabled}>{option.label}</option>
         ))}
       </select>
-      <span class={classes.caption_label} aria-hidden="true">
+      <span class={classes.caption_label} style={styles.caption_label} aria-hidden="true">
         <span>{shown}</span>
         <Chevron to="down" look={classes.chevron} />
       </span>
@@ -173,7 +180,8 @@ interface MonthProps {
   previous: string;
   next: string;
   classes: ClassNames;
-  labels: Labels;
+  styles: Partial<ClassNames>;
+  labels: Required<Labels>;
   monthFormat: DateFormat;
   interactive: boolean;
   many: boolean;
@@ -183,6 +191,7 @@ interface MonthProps {
   weekNumbers: boolean;
   weekdayRow: boolean;
   weekNumberHeader: string;
+  animate: boolean;
   onTurn: (month: string) => void;
   onMonth: (index: number, month: string) => void;
   onYear: (index: number, year: string) => void;
@@ -194,29 +203,29 @@ interface MonthProps {
   onOut: (index: number, event: MouseEvent) => void;
 }
 
-function CalendarMonth({ index, last, days, heads, weekdays, years, bounds, system, previous, next, classes, labels, monthFormat, interactive, many, captionLayout, navLayout, still, weekNumbers, weekdayRow, weekNumberHeader, onTurn, onMonth, onYear, onPick, onEnter, onLeave, onKey, onOver, onOut }: MonthProps) {
+function CalendarMonth({ index, last, days, heads, weekdays, years, bounds, system, previous, next, classes, styles, labels, monthFormat, interactive, many, captionLayout, navLayout, still, weekNumbers, weekdayRow, weekNumberHeader, animate, onTurn, onMonth, onYear, onPick, onEnter, onLeave, onKey, onOver, onOut }: MonthProps) {
   const names = captionLayout === "dropdown" || captionLayout === "dropdown-months";
   const numbers = captionLayout === "dropdown" || captionLayout === "dropdown-years";
   const month = $derived(heads[index]!.month);
   const options = $derived(monthOptions(month, bounds, system, monthFormat));
   const year = $derived(formatDate(month, { year: "numeric" }, { calendar: system.calendar }));
   return (
-    <div class={classes.month} hidden={heads[index]!.rows === 0}>
+    <div data-animated-month={animate ? "true" : undefined} class={classes.month} style={styles.month} hidden={heads[index]!.rows === 0}>
       {navLayout === "around" && index === 0 && (
-        <TurnButton month={previous} to="left" label={labels.labelPrevious ?? "Go to the Previous Month"} look={classes.button_previous} chevron={classes.chevron} onTurn={onTurn} />
+        <TurnButton month={previous} to="left" label={labels.labelPrevious} look={classes.button_previous} css={styles.button_previous} chevron={classes.chevron} onTurn={onTurn} />
       )}
-      <div class={classes.month_caption}>
+      <div data-animated-caption={animate ? "true" : undefined} class={classes.month_caption} style={styles.month_caption}>
         {captionLayout === "label" ? (
-          <span class={classes.caption_label} role="status" aria-live="polite">{heads[index]!.label}</span>
+          <span class={classes.caption_label} style={styles.caption_label} role="status" aria-live="polite">{heads[index]!.label}</span>
         ) : (
-          <div class={classes.dropdowns}>
+          <div class={classes.dropdowns} style={styles.dropdowns}>
             {names ? (
-              <CalendarSelect options={options} value={month} label={labels.labelMonthDropdown ?? "Choose the Month"} look={classes.months_dropdown} disabled={still} classes={classes} onPick={(value) => onMonth(index, value)} />
+              <CalendarSelect options={options} value={month} label={labels.labelMonthDropdown} look={classes.months_dropdown} disabled={still} classes={classes} styles={styles} onPick={(value) => onMonth(index, value)} />
             ) : (
               <span>{heads[index]!.monthText}</span>
             )}
             {numbers ? (
-              <CalendarSelect options={years} value={year} label={labels.labelYearDropdown ?? "Choose the Year"} look={classes.years_dropdown} disabled={still} classes={classes} onPick={(value) => onYear(index, value)} />
+              <CalendarSelect options={years} value={year} label={labels.labelYearDropdown} look={classes.years_dropdown} disabled={still} classes={classes} styles={styles} onPick={(value) => onYear(index, value)} />
             ) : (
               <span>{heads[index]!.yearText}</span>
             )}
@@ -225,25 +234,25 @@ function CalendarMonth({ index, last, days, heads, weekdays, years, bounds, syst
         )}
       </div>
       {navLayout === "around" && last && (
-        <TurnButton month={next} to="right" label={labels.labelNext ?? "Go to the Next Month"} look={classes.button_next} chevron={classes.chevron} onTurn={onTurn} />
+        <TurnButton month={next} to="right" label={labels.labelNext} look={classes.button_next} css={styles.button_next} chevron={classes.chevron} onTurn={onTurn} />
       )}
-      {navLayout === "after" && last && <CalendarNav previous={previous} next={next} classes={classes} labels={labels} onTurn={onTurn} />}
-      <table role="grid" aria-multiselectable={many} aria-label={heads[index]!.label} class={classes.month_grid}>
+      {navLayout === "after" && last && <CalendarNav animate={animate} previous={previous} next={next} classes={classes} styles={styles} labels={labels} onTurn={onTurn} />}
+      <table role="grid" aria-multiselectable={many} aria-label={heads[index]!.label} class={classes.month_grid} style={styles.month_grid}>
         {weekdayRow && (
-          <thead aria-hidden="true">
-            <tr class={classes.weekdays}>
-              {weekNumbers && <th aria-label={labels.labelWeekNumberHeader ?? "Week Number"} class={classes.week_number_header} scope="col">{weekNumberHeader}</th>}
+          <thead data-animated-weekdays={animate ? "true" : undefined} aria-hidden="true">
+            <tr class={classes.weekdays} style={styles.weekdays}>
+              {weekNumbers && <th aria-label={labels.labelWeekNumberHeader} class={classes.week_number_header} style={styles.week_number_header} scope="col">{weekNumberHeader}</th>}
               {columns.map((column) => (
-                <th class={classes.weekday} scope="col" aria-label={weekdays[column]!.label}>{weekdays[column]!.text}</th>
+                <th class={classes.weekday} style={styles.weekday} scope="col" aria-label={weekdays[column]!.label}>{weekdays[column]!.text}</th>
               ))}
             </tr>
           </thead>
         )}
-        <tbody class={classes.weeks}>
+        <tbody data-animated-weeks={animate ? "true" : undefined} class={classes.weeks} style={styles.weeks}>
           {rows.map((row) => (
-            <tr class={classes.week} hidden={row >= heads[index]!.rows}>
+            <tr class={classes.week} style={styles.week} hidden={row >= heads[index]!.rows}>
               {weekNumbers && (
-                <td class={classes.week_number} scope="row" role="rowheader" aria-label={heads[index]!.numberLabels[row] ?? ""}>
+                <td class={classes.week_number} style={styles.week_number} scope="row" role="rowheader" aria-label={heads[index]!.numberLabels[row] ?? ""}>
                   <div class="flex size-(--cell-size) items-center justify-center text-center">{heads[index]!.numbers[row] ?? ""}</div>
                 </td>
               )}
@@ -266,7 +275,7 @@ function CalendarMonth({ index, last, days, heads, weekdays, years, bounds, syst
                   {interactive ? (
                     <button
                       type="button"
-                      class={classes.day_button}
+                      class={classes.day_button} style={styles.day_button}
                       hidden={days[at]!.hidden}
                       disabled={days[at]!.disabled}
                       tabindex={days[at]!.tab ? 0 : -1}
@@ -298,11 +307,11 @@ function CalendarMonth({ index, last, days, heads, weekdays, years, bounds, syst
   );
 }
 
-function CalendarNav({ previous, next, classes, labels, onTurn }: { previous: string; next: string; classes: ClassNames; labels: Labels; onTurn: (month: string) => void }) {
+function CalendarNav({ previous, next, classes, styles, labels, animate, onTurn }: { styles: Partial<ClassNames>; animate: boolean; previous: string; next: string; classes: ClassNames; labels: Required<Labels>; onTurn: (month: string) => void }) {
   return (
-    <nav class={classes.nav} aria-label={labels.labelNav ?? ""}>
-      <TurnButton month={previous} to="left" label={labels.labelPrevious ?? "Go to the Previous Month"} look={classes.button_previous} chevron={classes.chevron} onTurn={onTurn} />
-      <TurnButton month={next} to="right" label={labels.labelNext ?? "Go to the Next Month"} look={classes.button_next} chevron={classes.chevron} onTurn={onTurn} />
+    <nav data-animated-nav={animate ? "true" : undefined} class={classes.nav} style={styles.nav} aria-label={labels.labelNav}>
+      <TurnButton month={previous} to="left" label={labels.labelPrevious} look={classes.button_previous} css={styles.button_previous} chevron={classes.chevron} onTurn={onTurn} />
+      <TurnButton month={next} to="right" label={labels.labelNext} look={classes.button_next} css={styles.button_next} chevron={classes.chevron} onTurn={onTurn} />
     </nav>
   );
 }
@@ -394,10 +403,12 @@ export function Calendar({
   showOutsideDays = true,
   showWeekNumber = false,
   autoFocus = false,
+  animate = false,
   buttonVariant = "ghost",
   classNames = {},
-  labels = {},
-  formatters = {},
+  styles = {},
+  labels: ownLabels = {},
+  formatters: ownFormatters = {},
   footer,
   children,
   locale = "en-US",
@@ -426,7 +437,13 @@ export function Calendar({
   let last = $state("");
   const root = $ref<HTMLDivElement>();
   const classes = classesOf(captionLayout, showWeekNumber, buttonVariant, classNames);
+  const labels = { ...defaultLabels, ...ownLabels };
+  const turnNames = Object.fromEntries(parts.slice(-8).map((part) => [part, classes[part]])) as TurnNames;
+  const dayStyles: Record<string, string> = { ...styles, ...modifiersStyles };
   const looks: Record<string, string> = { ...Object.fromEntries(flags.map((name) => [name, classes[name]])), ...modifiersClassNames };
+  const formatters = formattersOf(ownFormatters);
+  const yearFormat = formatters.formatYearDropdown ?? null;
+  const numberText = formatters.formatWeekNumber ?? "{}";
   const marks = marksOf(modifiers);
   const dayFormat = formatters.formatDay ?? null;
   const choice = mode ?? null;
@@ -439,11 +456,10 @@ export function Calendar({
   const system: System = { locale, calendar, numerals, weekStartsOn, firstWeekContainsDate, ISOWeek, broadcastCalendar };
   const weekdays = weekdaysOf(system, formatters);
 
-  const legacyStart = fromMonth || (fromYear ? `${fromYear}-01-01` : "");
-  const legacyEnd = toMonth || (toYear ? `${toYear}-12-31` : "");
+  const { start: earliest, end: latest } = boundsFrom({ fromMonth, toMonth, fromYear, toYear });
 
-  const startMonth = $derived(givenStart || legacyStart);
-  const endMonth = $derived(givenEnd || legacyEnd);
+  const startMonth = $derived(givenStart || earliest);
+  const endMonth = $derived(givenEnd || latest);
   const chosen = $derived(controlled ? selected : own);
   const clock = $derived(now || visitorsToday(timeZone));
   const bounds = $derived(boundsOf(startMonth, endMonth, years, clock, calendar));
@@ -451,9 +467,9 @@ export function Calendar({
   const shown = $derived(given ? firstMonth(given, paging) : first || firstMonth(defaultMonth || clock, paging));
   const months = $derived(monthsFrom(shown, numberOfMonths, reverseMonths, calendar));
   const grid = $derived({ startMonth, endMonth, system, fixedWeeks, showOutsideDays, disabled, hidden, marks });
-  const heads = $derived(headsOf(months, bounds, system, fixedWeeks, labels, captionFormat, monthFormat));
-  const days = $derived(daysOf(months, grid, choice ? chosen : null, now, focused, last, looks, modifiersStyles, labels, dayFormat));
-  const yearList = $derived(years ? yearOptions(bounds, system) : []);
+  const heads = $derived(headsOf(months, bounds, system, fixedWeeks, labels, captionFormat, monthFormat, numberText));
+  const days = $derived(daysOf(months, grid, choice ? chosen : null, now, focused, last, looks, dayStyles, labels, dayFormat));
+  const yearList = $derived(years ? yearOptions(bounds, system, yearFormat) : []);
   const previous = $derived(turnMonth(shown, -1, paging));
   const next = $derived(turnMonth(shown, 1, paging));
 
@@ -523,6 +539,11 @@ export function Calendar({
     now = fixedToday || visitorsToday(timeZone);
   });
 
+  $effect(() => {
+    const [month, all, still] = [shown, days, focused !== ""];
+    if (animate && all.length > 0) void import("../lib/calendar-animation").then(({ animateTurn }) => animateTurn(root, month, turnNames, still));
+  });
+
   $client(() => {
     const target = days.find((day) => day.tab);
     if (autoFocus && target) focused = target.date + target.month;
@@ -552,8 +573,8 @@ export function Calendar({
       {...props}
       data-pending={floating && now === "" ? "" : undefined}
     >
-      <div class={classes.months}>
-        {!hideNavigation && !navLayout && <CalendarNav previous={previous} next={next} classes={classes} labels={labels} onTurn={turn} />}
+      <div class={classes.months} style={styles.months}>
+        {!hideNavigation && !navLayout && <CalendarNav animate={animate} previous={previous} next={next} classes={classes} styles={styles} labels={labels} onTurn={turn} />}
         {Array.from({ length: numberOfMonths }, (_, index) => index).map((index) => (
           <CalendarMonth
             index={index}
@@ -567,6 +588,7 @@ export function Calendar({
             previous={previous}
             next={next}
             classes={classes}
+            styles={styles}
             labels={labels}
             monthFormat={monthFormat}
             interactive={interactive}
@@ -576,7 +598,8 @@ export function Calendar({
             still={disableNavigation}
             weekNumbers={showWeekNumber}
             weekdayRow={!hideWeekdays}
-            weekNumberHeader=""
+            weekNumberHeader={formatters.formatWeekNumberHeader ?? ""}
+            animate={animate}
             onTurn={turn}
             onMonth={(at, value) => go(addMonths(value, -at, calendar))}
             onYear={(at, value) => go(addMonths(months[at]!, (Number(value) - Number(formatDate(months[at]!, { year: "numeric" }))) * 12 - at, calendar))}
@@ -590,7 +613,7 @@ export function Calendar({
         ))}
       </div>
       {(footer || children) && (
-        <div class={classes.footer} role="status" aria-live="polite">{footer ?? children}</div>
+        <div class={classes.footer} style={styles.footer} role="status" aria-live="polite">{footer ?? children}</div>
       )}
     </div>
   );

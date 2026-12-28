@@ -202,12 +202,35 @@ export interface Labels {
   labelSelected?: string;
 }
 
+export const defaultLabels: Required<Labels> = {
+  labelNav: "",
+  labelPrevious: "Go to the Previous Month",
+  labelNext: "Go to the Next Month",
+  labelMonthDropdown: "Choose the Month",
+  labelYearDropdown: "Choose the Year",
+  labelWeekNumber: "Week {}",
+  labelWeekNumberHeader: "Week Number",
+  labelToday: "Today, {}",
+  labelSelected: "{}, selected",
+};
+
 export interface Formatters {
   formatCaption?: DateFormat;
   formatDay?: DateFormat;
   formatMonthDropdown?: DateFormat;
   formatWeekdayName?: DateFormat;
+  formatYearDropdown?: DateFormat;
+  formatWeekNumber?: string;
+  formatWeekNumberHeader?: string;
+  formatMonthCaption?: DateFormat;
+  formatYearCaption?: DateFormat;
 }
+
+export const formattersOf = ({ formatMonthCaption, formatYearCaption, ...own }: Formatters): Formatters => ({
+  formatCaption: formatMonthCaption,
+  formatYearDropdown: formatYearCaption,
+  ...own,
+});
 
 export const caption = (month: CalendarDate, system: System, options?: DateFormat | null): string =>
   options ? formatDate(month, options, system) : `${formatDate(month, { month: "long" }, system)} ${formatNumber(yearOf(month, system.calendar), system.numerals)}`;
@@ -221,7 +244,7 @@ export function weekdayName(date: CalendarDate, system: System, options?: DateFo
 
 export const fill = (text: string, value: string | number): string => text.replace("{}", `${value}`);
 
-export function dayLabel(date: CalendarDate, modifiers: Modifiers, system: System, { labelToday = "Today, {}", labelSelected = "{}, selected" }: Labels = {}): string {
+export function dayLabel(date: CalendarDate, modifiers: Modifiers, system: System, { labelToday, labelSelected }: Required<Labels> = defaultLabels): string {
   let label = formatDate(date, "full", system);
   if (modifiers.today) label = fill(labelToday, label);
   return modifiers.selected ? fill(labelSelected, label) : label;
@@ -243,12 +266,12 @@ export function monthOptions(month: CalendarDate, { startMonth, endMonth }: Boun
   return list;
 }
 
-export function yearOptions({ startMonth, endMonth }: Bounds, system: System): Option[] {
+export function yearOptions({ startMonth, endMonth }: Bounds, system: System, options?: DateFormat | null): Option[] {
   if (!startMonth || !endMonth) return [];
   const first = yearOf(startMonth, system.calendar);
   return Array.from({ length: yearOf(endMonth, system.calendar) - first + 1 }, (_, index) => ({
     value: `${first + index}`,
-    label: formatNumber(first + index, system.numerals),
+    label: options ? formatDate(addMonths(startMonth, index * 12, system.calendar), options, system) : formatNumber(first + index, system.numerals),
     disabled: false,
   }));
 }
@@ -343,7 +366,7 @@ export const monthsFrom = (first: CalendarDate, count: number, reverse: boolean,
   return reverse ? months.reverse() : months;
 };
 
-export const headsOf = (months: CalendarDate[], bounds: Bounds, system: System, fixedWeeks: boolean, labels: Labels, captionFormat: DateFormat | null, monthFormat: DateFormat): Head[] =>
+export const headsOf = (months: CalendarDate[], bounds: Bounds, system: System, fixedWeeks: boolean, labels: Required<Labels>, captionFormat: DateFormat | null, monthFormat: DateFormat, numberText = "{}"): Head[] =>
   months.map((month) => {
     const dates = monthDates(month, { ...system, fixedWeeks });
     const numbers = rows.slice(0, dates.length / 7).map((row) => weekNumber(dates[row * 7] as string, system));
@@ -353,8 +376,8 @@ export const headsOf = (months: CalendarDate[], bounds: Bounds, system: System, 
       monthText: formatDate(month, monthFormat, system),
       yearText: formatDate(month, { year: "numeric" }, system),
       rows: away(month, bounds) ? 0 : numbers.length,
-      numbers: numbers.map((number) => formatNumber(number, system.numerals, 2)),
-      numberLabels: numbers.map((number) => fill(labels.labelWeekNumber ?? "Week {}", number)),
+      numbers: numbers.map((number) => fill(numberText, formatNumber(number, system.numerals, 2))),
+      numberLabels: numbers.map((number) => fill(labels.labelWeekNumber, number)),
     };
   });
 
@@ -386,7 +409,7 @@ export interface Grid extends Bounds {
 export const modifiersOf = (date: CalendarDate, month: CalendarDate, grid: Grid, selected: Selected, now: string, focused = "") =>
   selectionModifiers(date, dayModifiers(date, month, { ...grid, ...grid.system, modifiers: gather(grid.marks) }, now, focused), selected, now);
 
-const joined = (names: string[], values: Record<string, string>, by: string) => names.map((name) => values[name]).filter(Boolean).join(by);
+export const joined = (names: string[], values: Record<string, string>, by: string) => names.map((name) => values[name]).filter(Boolean).join(by);
 
 export const daysOf = (
   months: CalendarDate[],
@@ -397,7 +420,7 @@ export const daysOf = (
   last: string,
   looks: Record<string, string>,
   styles: Record<string, string>,
-  labels: Labels,
+  labels: Required<Labels>,
   formatDay: DateFormat | null,
 ): Day[] => {
   const { system } = grid;
@@ -420,7 +443,7 @@ export const daysOf = (
       text: formatDay ? formatDate(date, formatDay, system) : formatNumber(dayOf(date, system.calendar), system.numerals),
       label: dayLabel(date, modifiers, system, labels),
       look: joined(["day", ...names], looks, " "),
-      css: joined(names, styles, "; "),
+      css: joined(["day", ...names], styles, "; "),
       tab: index === target,
       focused: modifiers.focused === true,
       disabled: modifiers.disabled === true,
@@ -441,6 +464,11 @@ export const weekdaysOf = (system: System, formatters: Formatters): Weekday[] =>
     const date = addDays(startOfWeek("2024-01-07", system), column);
     return { label: formatDate(date, { weekday: "long" }, system), text: weekdayName(date, system, formatters.formatWeekdayName) };
   });
+
+export const boundsFrom = ({ fromMonth, toMonth, fromYear, toYear }: { fromMonth?: CalendarDate; toMonth?: CalendarDate; fromYear?: number; toYear?: number }) => ({
+  start: fromMonth || (fromYear ? `${fromYear}-01-01` : ""),
+  end: toMonth || (toYear ? `${toYear}-12-31` : ""),
+});
 
 export const boundsOf = (startMonth: string, endMonth: string, years: boolean, now: string, calendar?: string): Bounds => ({
   startMonth: startMonth ? startOfMonth(startMonth, calendar) : years ? startOfYear(addMonths(now, -1200, calendar), calendar) : undefined,

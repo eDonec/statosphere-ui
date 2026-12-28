@@ -1,6 +1,8 @@
 {
   "source": "packages/react/src/accordion/root/AccordionRoot.spec.tsx",
   "cases": {
-    "types": "open"
+    "types": {
+      "excluded": "Asserts only types."
+    }
   }
 }

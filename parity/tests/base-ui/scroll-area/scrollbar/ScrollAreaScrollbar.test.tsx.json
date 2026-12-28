@@ -1,38 +1,100 @@
 {
   "source": "packages/react/src/scroll-area/scrollbar/ScrollAreaScrollbar.test.tsx",
   "cases": {
-    "<ScrollArea.Scrollbar /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<ScrollArea.Scrollbar /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<ScrollArea.Scrollbar /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<ScrollArea.Scrollbar /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<ScrollArea.Scrollbar /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<ScrollArea.Scrollbar /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<ScrollArea.Scrollbar /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > API > forwards props, class and style to the area and the bar"
+    },
+    "<ScrollArea.Scrollbar /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > API > RenderFunction: render gives the area and the bar another element, and they work"
+    },
+    "<ScrollArea.Scrollbar /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > API > RenderElement: render gives the area and the bar another element, and they work"
+    },
+    "<ScrollArea.Scrollbar /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > API > forwards props, class and style to the area and the bar"
+    },
+    "<ScrollArea.Scrollbar /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > API > RenderFunction: render gives the area and the bar another element, and they work"
+    },
+    "<ScrollArea.Scrollbar /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > API > RenderFunction: render gives the area and the bar another element, and they work"
+    },
     "<ScrollArea.Scrollbar /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<ScrollArea.Scrollbar /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<ScrollArea.Scrollbar /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<ScrollArea.Scrollbar /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<ScrollArea.Scrollbar /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<ScrollArea.Scrollbar /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<ScrollArea.Scrollbar /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<ScrollArea.Scrollbar /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<ScrollArea.Scrollbar /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<ScrollArea.Scrollbar /> > data-scrolling attribute > adds [data-scrolling] attribute when viewport is scrolled in the correct direction": "open",
-    "<ScrollArea.Scrollbar /> > data-hovering attribute > adds [data-hovering] when the synthetic pointer target differs from the native path": "open",
-    "<ScrollArea.Scrollbar /> > track pointer down > ignores thumb clicks when the native path differs from the synthetic target": "open",
-    "<ScrollArea.Scrollbar /> > track pointer down > marks the scroll area as scrolling when pressing the track": "open",
-    "<ScrollArea.Scrollbar /> > track pointer down > clears track drag state on pointer cancel": "open",
-    "<ScrollArea.Scrollbar /> > wheel > allows horizontal scrolling away from the RTL start edge": "open",
-    "<ScrollArea.Scrollbar /> > wheel > clamps horizontal LTR wheel scrolling at both edges": "open",
-    "<ScrollArea.Scrollbar /> > wheel > clamps horizontal RTL wheel scrolling at both edges": "open",
-    "<ScrollArea.Scrollbar /> > wheel > clamps vertical wheel scrolling at both edges": "open",
-    "<ScrollArea.Scrollbar /> > wheel > preventDefaults only when it consumes the scroll, allowing chaining at edges": "open",
-    "<ScrollArea.Scrollbar /> > wheel > ignores zero-delta wheel events": "open",
-    "<ScrollArea.Scrollbar /> > wheel > marks the scroll area as scrolling when wheeling over the scrollbar": "open",
-    "<ScrollArea.Scrollbar /> > wheel > marks the scroll area as scrolling when wheeling over the horizontal scrollbar": "open",
-    "<ScrollArea.Scrollbar /> > wheel > does not mark the scroll area as scrolling when chaining at an edge": "open",
-    "<ScrollArea.Scrollbar /> > wheel > registers after the horizontal scrollbar becomes visible": "open",
-    "<ScrollArea.Scrollbar /> > data overflow attributes (scrollbars) > applies data attributes on vertical and horizontal scrollbars": "open"
+    "<ScrollArea.Scrollbar /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > API > RenderFunction: render gives the area and the bar another element, and they work"
+    },
+    "<ScrollArea.Scrollbar /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > API > RenderElement: render gives the area and the bar another element, and they work"
+    },
+    "<ScrollArea.Scrollbar /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > API > RenderElement: render gives the area and the bar another element, and they work"
+    },
+    "<ScrollArea.Scrollbar /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<ScrollArea.Scrollbar /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<ScrollArea.Scrollbar /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > API > RenderElement: render gives the area and the bar another element, and they work"
+    },
+    "<ScrollArea.Scrollbar /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > API > RenderElement: render gives the area and the bar another element, and they work"
+    },
+    "<ScrollArea.Scrollbar /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > API > forwards props, class and style to the area and the bar"
+    },
+    "<ScrollArea.Scrollbar /> > data-scrolling attribute > adds [data-scrolling] attribute when viewport is scrolled in the correct direction": {
+      "ported": [
+        "packages/ui/test/browser/scroll-area.test.ts > data-scrolling attribute > marks the root, the viewport, and the bar and thumb of the direction, for half a second"
+      ]
+    },
+    "<ScrollArea.Scrollbar /> > data-hovering attribute > adds [data-hovering] when the synthetic pointer target differs from the native path": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > the pointer > adds [data-hovering] to the bars while a mouse is over the area"
+    },
+    "<ScrollArea.Scrollbar /> > track pointer down > ignores thumb clicks when the native path differs from the synthetic target": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > the pointer > a press on the thumb does not move it, and a drag does"
+    },
+    "<ScrollArea.Scrollbar /> > track pointer down > marks the scroll area as scrolling when pressing the track": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > the pointer > a press on the track moves the thumb there, marks the area as scrolling and starts a drag"
+    },
+    "<ScrollArea.Scrollbar /> > track pointer down > clears track drag state on pointer cancel": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > the pointer > a cancelled pointer ends the drag of the track"
+    },
+    "<ScrollArea.Scrollbar /> > wheel > allows horizontal scrolling away from the RTL start edge": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > wheel > allows horizontal scrolling away from the RTL start edge"
+    },
+    "<ScrollArea.Scrollbar /> > wheel > clamps horizontal LTR wheel scrolling at both edges": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > wheel > clamps horizontal LTR wheel scrolling at both edges"
+    },
+    "<ScrollArea.Scrollbar /> > wheel > clamps horizontal RTL wheel scrolling at both edges": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > wheel > clamps horizontal RTL wheel scrolling at both edges"
+    },
+    "<ScrollArea.Scrollbar /> > wheel > clamps vertical wheel scrolling at both edges": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > wheel > clamps vertical wheel scrolling at both edges"
+    },
+    "<ScrollArea.Scrollbar /> > wheel > preventDefaults only when it consumes the scroll, allowing chaining at edges": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > wheel > preventDefaults only when it consumes the scroll, allowing chaining at edges"
+    },
+    "<ScrollArea.Scrollbar /> > wheel > ignores zero-delta wheel events": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > wheel > ignores zero-delta wheel events"
+    },
+    "<ScrollArea.Scrollbar /> > wheel > marks the scroll area as scrolling when wheeling over the scrollbar": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > wheel > marks the scroll area as scrolling when wheeling over the vertical scrollbar"
+    },
+    "<ScrollArea.Scrollbar /> > wheel > marks the scroll area as scrolling when wheeling over the horizontal scrollbar": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > wheel > marks the scroll area as scrolling when wheeling over the horizontal scrollbar"
+    },
+    "<ScrollArea.Scrollbar /> > wheel > does not mark the scroll area as scrolling when chaining at an edge": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > wheel > does not mark the scroll area as scrolling when chaining at an edge"
+    },
+    "<ScrollArea.Scrollbar /> > wheel > registers after the horizontal scrollbar becomes visible": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > wheel > works after the scrollbar becomes visible"
+    },
+    "<ScrollArea.Scrollbar /> > data overflow attributes (scrollbars) > applies data attributes on vertical and horizontal scrollbars": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > overflow data attributes > applies data attributes on root, viewport and scrollbars based on overflow and edges"
+    }
   }
 }

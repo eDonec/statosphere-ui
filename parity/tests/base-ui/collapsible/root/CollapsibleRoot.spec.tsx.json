@@ -1,6 +1,8 @@
 {
   "source": "packages/react/src/collapsible/root/CollapsibleRoot.spec.tsx",
   "cases": {
-    "types": "open"
+    "types": {
+      "excluded": "Asserts only types."
+    }
   }
 }

@@ -1,41 +1,109 @@
 {
   "source": "packages/react/src/scroll-area/root/ScrollAreaRoot.test.tsx",
   "cases": {
-    "<ScrollArea.Root /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<ScrollArea.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<ScrollArea.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<ScrollArea.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<ScrollArea.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<ScrollArea.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<ScrollArea.Root /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > API > forwards props, class and style to the area and the bar"
+    },
+    "<ScrollArea.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > API > RenderFunction: render gives the area and the bar another element, and they work"
+    },
+    "<ScrollArea.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > API > RenderElement: render gives the area and the bar another element, and they work"
+    },
+    "<ScrollArea.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > API > forwards props, class and style to the area and the bar"
+    },
+    "<ScrollArea.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > API > RenderFunction: render gives the area and the bar another element, and they work"
+    },
+    "<ScrollArea.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > API > RenderFunction: render gives the area and the bar another element, and they work"
+    },
     "<ScrollArea.Root /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<ScrollArea.Root /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<ScrollArea.Root /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<ScrollArea.Root /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<ScrollArea.Root /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<ScrollArea.Root /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<ScrollArea.Root /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<ScrollArea.Root /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<ScrollArea.Root /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<ScrollArea.Root /> > data-scrolling attribute > adds [data-scrolling] attribute when viewport is scrolled": "open",
-    "<ScrollArea.Root /> > sizing > recomputes thumb size when becoming visible without requiring scroll": "open",
-    "<ScrollArea.Root /> > sizing > shows scrollbars after mount compute before the first ResizeObserver measurement": "open",
-    "<ScrollArea.Root /> > sizing > shows keepMounted scrollbar track and thumb after mount compute": "open",
-    "<ScrollArea.Root /> > sizing > recomputes corner size when content starts overflowing": "open",
-    "<ScrollArea.Root /> > sizing > should correctly set thumb height and width based on scrollable content": "open",
-    "<ScrollArea.Root /> > sizing > should not add padding for overlay scrollbars": "open",
-    "<ScrollArea.Root /> > sizing > accounts for scrollbar padding": "open",
-    "<ScrollArea.Root /> > sizing > accounts for scrollbar margin": "open",
-    "<ScrollArea.Root /> > sizing > accounts for thumb margin": "open",
-    "<ScrollArea.Root /> > overflow data attributes > recomputes horizontal overflow edges when direction changes": "open",
-    "<ScrollArea.Root /> > overflow data attributes > measures content mounted after the viewport initial measurement": "open",
-    "<ScrollArea.Root /> > overflow data attributes > applies data attributes on root, viewport and scrollbars based on overflow and edges": "open",
-    "<ScrollArea.Root /> > overflow data attributes > treats near-edge scroll offsets as fully scrolled": "open",
-    "<ScrollArea.Root /> > overflow data attributes > respects overflowEdgeThreshold and exposes scroll metrics": "open",
-    "<ScrollArea.Root /> > overflow data attributes > applies numeric overflowEdgeThreshold to every edge": "open",
-    "<ScrollArea.Root /> > overflow data attributes > recomputes overflow edges when overflowEdgeThreshold changes": "open",
-    "<ScrollArea.Root /> > overflow data attributes > does not add state attributes when content does not overflow": "open",
-    "<ScrollArea.Root /> > overflow data attributes > correctly handles RTL": "open"
+    "<ScrollArea.Root /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > API > RenderFunction: render gives the area and the bar another element, and they work"
+    },
+    "<ScrollArea.Root /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > API > RenderElement: render gives the area and the bar another element, and they work"
+    },
+    "<ScrollArea.Root /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > API > RenderElement: render gives the area and the bar another element, and they work"
+    },
+    "<ScrollArea.Root /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<ScrollArea.Root /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<ScrollArea.Root /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > API > RenderElement: render gives the area and the bar another element, and they work"
+    },
+    "<ScrollArea.Root /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > API > RenderElement: render gives the area and the bar another element, and they work"
+    },
+    "<ScrollArea.Root /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > API > forwards props, class and style to the area and the bar"
+    },
+    "<ScrollArea.Root /> > data-scrolling attribute > adds [data-scrolling] attribute when viewport is scrolled": {
+      "ported": [
+        "packages/ui/test/browser/scroll-area.test.ts > data-scrolling attribute > marks the root, the viewport, and the bar and thumb of the direction, for half a second"
+      ]
+    },
+    "<ScrollArea.Root /> > sizing > recomputes thumb size when becoming visible without requiring scroll": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > sizing > recomputes thumb size when becoming visible without requiring scroll"
+    },
+    "<ScrollArea.Root /> > sizing > shows scrollbars after mount compute before the first ResizeObserver measurement": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > sizing > shows scrollbars once they are measured"
+    },
+    "<ScrollArea.Root /> > sizing > shows keepMounted scrollbar track and thumb after mount compute": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > sizing > keepMounted shows a scrollbar that has nothing to scroll"
+    },
+    "<ScrollArea.Root /> > sizing > recomputes corner size when content starts overflowing": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > sizing > recomputes corner size when content starts overflowing"
+    },
+    "<ScrollArea.Root /> > sizing > should correctly set thumb height and width based on scrollable content": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > sizing > should correctly set thumb height and width based on scrollable content"
+    },
+    "<ScrollArea.Root /> > sizing > should not add padding for overlay scrollbars": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > sizing > should not add padding for overlay scrollbars"
+    },
+    "<ScrollArea.Root /> > sizing > accounts for scrollbar padding": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > sizing > accounts for scrollbar padding"
+    },
+    "<ScrollArea.Root /> > sizing > accounts for scrollbar margin": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > sizing > accounts for scrollbar margin"
+    },
+    "<ScrollArea.Root /> > sizing > accounts for thumb margin": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > sizing > accounts for thumb margin"
+    },
+    "<ScrollArea.Root /> > overflow data attributes > recomputes horizontal overflow edges when direction changes": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > overflow data attributes > recomputes horizontal overflow edges when direction changes"
+    },
+    "<ScrollArea.Root /> > overflow data attributes > measures content mounted after the viewport initial measurement": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > overflow data attributes > measures content mounted after the viewport initial measurement"
+    },
+    "<ScrollArea.Root /> > overflow data attributes > applies data attributes on root, viewport and scrollbars based on overflow and edges": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > overflow data attributes > applies data attributes on root, viewport and scrollbars based on overflow and edges"
+    },
+    "<ScrollArea.Root /> > overflow data attributes > treats near-edge scroll offsets as fully scrolled": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > overflow data attributes > treats near-edge scroll offsets as fully scrolled"
+    },
+    "<ScrollArea.Root /> > overflow data attributes > respects overflowEdgeThreshold and exposes scroll metrics": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > overflow data attributes > respects overflowEdgeThreshold and exposes scroll metrics"
+    },
+    "<ScrollArea.Root /> > overflow data attributes > applies numeric overflowEdgeThreshold to every edge": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > overflow data attributes > applies numeric overflowEdgeThreshold to every edge"
+    },
+    "<ScrollArea.Root /> > overflow data attributes > recomputes overflow edges when overflowEdgeThreshold changes": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<ScrollArea.Root /> > overflow data attributes > does not add state attributes when content does not overflow": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > overflow data attributes > does not add state attributes when content does not overflow"
+    },
+    "<ScrollArea.Root /> > overflow data attributes > correctly handles RTL": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > overflow data attributes > correctly handles RTL"
+    }
   }
 }

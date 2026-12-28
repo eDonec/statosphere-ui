@@ -1,25 +1,61 @@
 {
   "source": "packages/react/src/scroll-area/thumb/ScrollAreaThumb.test.tsx",
   "cases": {
-    "<ScrollArea.Thumb /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<ScrollArea.Thumb /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<ScrollArea.Thumb /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<ScrollArea.Thumb /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<ScrollArea.Thumb /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<ScrollArea.Thumb /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<ScrollArea.Thumb /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "excluded": "shadcn's ScrollArea draws the thumb itself and gives the page no way to it."
+    },
+    "<ScrollArea.Thumb /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "excluded": "shadcn's ScrollArea draws the thumb itself and gives the page no way to it."
+    },
+    "<ScrollArea.Thumb /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "excluded": "shadcn's ScrollArea draws the thumb itself and gives the page no way to it."
+    },
+    "<ScrollArea.Thumb /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "excluded": "shadcn's ScrollArea draws the thumb itself and gives the page no way to it."
+    },
+    "<ScrollArea.Thumb /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "excluded": "shadcn's ScrollArea draws the thumb itself and gives the page no way to it."
+    },
+    "<ScrollArea.Thumb /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "excluded": "shadcn's ScrollArea draws the thumb itself and gives the page no way to it."
+    },
     "<ScrollArea.Thumb /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<ScrollArea.Thumb /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<ScrollArea.Thumb /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<ScrollArea.Thumb /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<ScrollArea.Thumb /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<ScrollArea.Thumb /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<ScrollArea.Thumb /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<ScrollArea.Thumb /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<ScrollArea.Thumb /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<ScrollArea.Thumb /> > clears scrolling state on pointer cancel without releasing stale capture": "open",
-    "<ScrollArea.Thumb /> > clears horizontal scrolling state on pointer cancel": "open",
-    "<ScrollArea.Thumb /> > data-scrolling attribute > adds [data-scrolling] attribute when viewport is scrolled in the correct direction": "open"
+    "<ScrollArea.Thumb /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "excluded": "shadcn's ScrollArea draws the thumb itself and gives the page no way to it."
+    },
+    "<ScrollArea.Thumb /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "excluded": "shadcn's ScrollArea draws the thumb itself and gives the page no way to it."
+    },
+    "<ScrollArea.Thumb /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "excluded": "shadcn's ScrollArea draws the thumb itself and gives the page no way to it."
+    },
+    "<ScrollArea.Thumb /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<ScrollArea.Thumb /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<ScrollArea.Thumb /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "excluded": "shadcn's ScrollArea draws the thumb itself and gives the page no way to it."
+    },
+    "<ScrollArea.Thumb /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "shadcn's ScrollArea draws the thumb itself and gives the page no way to it."
+    },
+    "<ScrollArea.Thumb /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "excluded": "shadcn's ScrollArea draws the thumb itself and gives the page no way to it."
+    },
+    "<ScrollArea.Thumb /> > clears scrolling state on pointer cancel without releasing stale capture": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > the pointer > clears vertical scrolling state on pointer cancel"
+    },
+    "<ScrollArea.Thumb /> > clears horizontal scrolling state on pointer cancel": {
+      "ported": "packages/ui/test/browser/scroll-area.test.ts > the pointer > clears horizontal scrolling state on pointer cancel"
+    },
+    "<ScrollArea.Thumb /> > data-scrolling attribute > adds [data-scrolling] attribute when viewport is scrolled in the correct direction": {
+      "ported": [
+        "packages/ui/test/browser/scroll-area.test.ts > data-scrolling attribute > marks the root, the viewport, and the bar and thumb of the direction, for half a second"
+      ]
+    }
   }
 }

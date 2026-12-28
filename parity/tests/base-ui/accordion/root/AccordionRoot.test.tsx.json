@@ -1,53 +1,154 @@
 {
   "source": "packages/react/src/accordion/root/AccordionRoot.test.tsx",
   "cases": {
-    "<Accordion.Root /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Accordion.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Accordion.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<Accordion.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Accordion.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Accordion.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Accordion.Root /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/browser/accordion.test.ts > forwards props, class and style to every part"
+    },
+    "<Accordion.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Accordion.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Accordion.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/browser/accordion.test.ts > forwards props, class and style to every part"
+    },
+    "<Accordion.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Accordion.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
     "<Accordion.Root /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Accordion.Root /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Accordion.Root /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Accordion.Root /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Accordion.Root /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Accordion.Root /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Accordion.Root /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Accordion.Root /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<Accordion.Root /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Accordion.Root /> > ARIA attributes > renders correct ARIA attributes": "open",
-    "<Accordion.Root /> > ARIA attributes > references manual panel id in trigger aria-controls": "open",
-    "<Accordion.Root /> > ARIA attributes > references manual trigger id in panel aria-labelledby": "open",
-    "<Accordion.Root /> > ARIA attributes > updates panel labeling when a manual trigger id is added or changed": "open",
-    "<Accordion.Root /> > ARIA attributes > restores panel labeling when a manual trigger id is removed": "open",
-    "<Accordion.Root /> > uncontrolled > open state": "open",
-    "<Accordion.Root /> > uncontrolled > prop: defaultValue > custom item value": "open",
-    "<Accordion.Root /> > controlled > open state": "open",
-    "<Accordion.Root /> > controlled > prop: value > custom item value": "open",
-    "<Accordion.Root /> > prop: disabled > can disable the whole accordion": "open",
-    "<Accordion.Root /> > prop: disabled > can disable one accordion item": "open",
-    "<Accordion.Root /> > prop: disabled > does not toggle or fire callbacks when the root is disabled": "open",
-    "<Accordion.Root /> > prop: disabled > does not toggle or fire callbacks when the item is disabled": "open",
-    "<Accordion.Root /> > allows onMouseUp to call preventBaseUIHandler on the trigger": "open",
-    "<Accordion.Root /> > keyboard interactions > rendering interactive triggers > key: Enter toggles the Accordion open state": "open",
-    "<Accordion.Root /> > keyboard interactions > rendering interactive triggers > key: Space toggles the Accordion open state": "open",
-    "<Accordion.Root /> > keyboard interactions > rendering non-interactive triggers > key: Enter toggles the Accordion open state": "open",
-    "<Accordion.Root /> > keyboard interactions > rendering non-interactive triggers > key: Space toggles the Accordion open state": "open",
-    "<Accordion.Root /> > keyboard activation timing > opens and closes on Space keyup when rendering interactive triggers": "open",
-    "<Accordion.Root /> > keyboard activation timing > opens and closes on Space keyup when rendering non-interactive triggers": "open",
-    "<Accordion.Root /> > BaseUIChangeEventDetails > onOpenChange cancel() prevents opening while uncontrolled": "open",
-    "<Accordion.Root /> > BaseUIChangeEventDetails > onValueChange cancel() prevents opening while uncontrolled": "open",
-    "<Accordion.Root /> > BaseUIChangeEventDetails > onOpenChange cancel() prevents onValueChange while controlled": "open",
-    "<Accordion.Root /> > BaseUIChangeEventDetails > onValueChange cancel() prevents opening while controlled": "open",
-    "<Accordion.Root /> > BaseUIChangeEventDetails > onValueChange cancel() prevents opening while multiple": "open",
-    "<Accordion.Root /> > BaseUIChangeEventDetails > onValueChange cancel() prevents closing while multiple": "open",
-    "<Accordion.Root /> > prop: multiple > multiple items can be open when `multiple = true`": "open",
-    "<Accordion.Root /> > prop: multiple > when false only one item can be open": "open",
-    "<Accordion.Root /> > prop: onValueChange > default item value": "open",
-    "<Accordion.Root /> > prop: onValueChange > custom item value": "open",
-    "<Accordion.Root /> > prop: onValueChange > `multiple` is false": "open"
+    "<Accordion.Root /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Accordion.Root /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Accordion.Root /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Accordion.Root /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Accordion.Root /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Accordion.Root /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Accordion.Root /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Accordion.Root /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/browser/accordion.test.ts > forwards props, class and style to every part"
+    },
+    "<Accordion.Root /> > ARIA attributes > renders correct ARIA attributes": {
+      "covered": "packages/ui/test/browser/accordion.test.ts > ARIA attributes > the panel is a region with the name of its heading, in the summary of a details",
+      "difference": "The trigger is a summary with the heading inside, and the browser tells its state. The region takes its name from the heading, whose id the page cannot change."
+    },
+    "<Accordion.Root /> > ARIA attributes > references manual panel id in trigger aria-controls": {
+      "covered": "packages/ui/test/browser/accordion.test.ts > ARIA attributes > ids of the page stay and leave the name of the panel whole",
+      "difference": "The trigger is a summary with the heading inside, and the browser tells its state. The region takes its name from the heading, whose id the page cannot change."
+    },
+    "<Accordion.Root /> > ARIA attributes > references manual trigger id in panel aria-labelledby": {
+      "covered": "packages/ui/test/browser/accordion.test.ts > ARIA attributes > ids of the page stay and leave the name of the panel whole",
+      "difference": "The trigger is a summary with the heading inside, and the browser tells its state. The region takes its name from the heading, whose id the page cannot change."
+    },
+    "<Accordion.Root /> > ARIA attributes > updates panel labeling when a manual trigger id is added or changed": {
+      "covered": "packages/ui/test/browser/accordion.test.ts > ARIA attributes > ids of the page stay and leave the name of the panel whole",
+      "difference": "The trigger is a summary with the heading inside, and the browser tells its state. The region takes its name from the heading, whose id the page cannot change."
+    },
+    "<Accordion.Root /> > ARIA attributes > restores panel labeling when a manual trigger id is removed": {
+      "covered": "packages/ui/test/browser/accordion.test.ts > ARIA attributes > ids of the page stay and leave the name of the panel whole",
+      "difference": "The trigger is a summary with the heading inside, and the browser tells its state. The region takes its name from the heading, whose id the page cannot change."
+    },
+    "<Accordion.Root /> > uncontrolled > open state": {
+      "ported": "packages/ui/test/browser/accordion.test.ts > open state > uncontrolled",
+      "difference": "The closed panel stays in the page and is hidden, where Base UI takes it out. The text is there without script, and in an accordion the search of the browser finds it and opens it."
+    },
+    "<Accordion.Root /> > uncontrolled > prop: defaultValue > custom item value": {
+      "ported": "packages/ui/test/browser/accordion.test.ts > open state > defaultValue opens the item with that value",
+      "difference": "The closed panel stays in the page and is hidden, where Base UI takes it out. The text is there without script, and in an accordion the search of the browser finds it and opens it."
+    },
+    "<Accordion.Root /> > controlled > open state": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<Accordion.Root /> > controlled > prop: value > custom item value": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<Accordion.Root /> > prop: disabled > can disable the whole accordion": {
+      "ported": "packages/ui/test/browser/accordion.test.ts > disabled > can disable the whole accordion"
+    },
+    "<Accordion.Root /> > prop: disabled > can disable one accordion item": {
+      "ported": "packages/ui/test/browser/accordion.test.ts > disabled > can disable one accordion item"
+    },
+    "<Accordion.Root /> > prop: disabled > does not toggle or fire callbacks when the root is disabled": {
+      "ported": "packages/ui/test/browser/accordion.test.ts > disabled > DisabledRootChanges: does not toggle or fire callbacks"
+    },
+    "<Accordion.Root /> > prop: disabled > does not toggle or fire callbacks when the item is disabled": {
+      "ported": "packages/ui/test/browser/accordion.test.ts > disabled > DisabledChanges: does not toggle or fire callbacks"
+    },
+    "<Accordion.Root /> > allows onMouseUp to call preventBaseUIHandler on the trigger": {
+      "excluded": "Tests that Base UI adds a method to the event of React. A page prevents the event itself."
+    },
+    "<Accordion.Root /> > keyboard interactions > rendering interactive triggers > key: Enter toggles the Accordion open state": {
+      "ported": "packages/ui/test/browser/accordion.test.ts > keyboard > key: Enter toggles the Accordion open state"
+    },
+    "<Accordion.Root /> > keyboard interactions > rendering interactive triggers > key: Space toggles the Accordion open state": {
+      "ported": "packages/ui/test/browser/accordion.test.ts > keyboard > key: Space toggles the Accordion open state"
+    },
+    "<Accordion.Root /> > keyboard interactions > rendering non-interactive triggers > key: Enter toggles the Accordion open state": {
+      "excluded": "The trigger is always the summary of a details element, which nothing can stand in for. The browser gives it focus and keys."
+    },
+    "<Accordion.Root /> > keyboard interactions > rendering non-interactive triggers > key: Space toggles the Accordion open state": {
+      "excluded": "The trigger is always the summary of a details element, which nothing can stand in for. The browser gives it focus and keys."
+    },
+    "<Accordion.Root /> > keyboard activation timing > opens and closes on Space keyup when rendering interactive triggers": {
+      "ported": "packages/ui/test/browser/accordion.test.ts > keyboard > opens and closes on Space keyup"
+    },
+    "<Accordion.Root /> > keyboard activation timing > opens and closes on Space keyup when rendering non-interactive triggers": {
+      "excluded": "The trigger is always the summary of a details element, which nothing can stand in for. The browser gives it focus and keys."
+    },
+    "<Accordion.Root /> > BaseUIChangeEventDetails > onOpenChange cancel() prevents opening while uncontrolled": {
+      "ported": "packages/ui/test/browser/accordion.test.ts > change handlers > onOpenChange prevents opening, and onValueChange is not called",
+      "difference": "A change is refused with event.preventDefault()."
+    },
+    "<Accordion.Root /> > BaseUIChangeEventDetails > onValueChange cancel() prevents opening while uncontrolled": {
+      "ported": "packages/ui/test/browser/accordion.test.ts > change handlers > onValueChange prevents opening",
+      "difference": "A change is refused with event.preventDefault()."
+    },
+    "<Accordion.Root /> > BaseUIChangeEventDetails > onOpenChange cancel() prevents onValueChange while controlled": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<Accordion.Root /> > BaseUIChangeEventDetails > onValueChange cancel() prevents opening while controlled": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<Accordion.Root /> > BaseUIChangeEventDetails > onValueChange cancel() prevents opening while multiple": {
+      "ported": "packages/ui/test/browser/accordion.test.ts > change handlers > onValueChange prevents opening and closing while multiple",
+      "difference": "A change is refused with event.preventDefault()."
+    },
+    "<Accordion.Root /> > BaseUIChangeEventDetails > onValueChange cancel() prevents closing while multiple": {
+      "ported": "packages/ui/test/browser/accordion.test.ts > change handlers > onValueChange prevents opening and closing while multiple",
+      "difference": "A change is refused with event.preventDefault()."
+    },
+    "<Accordion.Root /> > prop: multiple > multiple items can be open when `multiple = true`": {
+      "ported": "packages/ui/test/browser/accordion.test.ts > open state > multiple items can be open when `multiple = true`"
+    },
+    "<Accordion.Root /> > prop: multiple > when false only one item can be open": {
+      "ported": "packages/ui/test/browser/accordion.test.ts > open state > when false only one item can be open"
+    },
+    "<Accordion.Root /> > prop: onValueChange > default item value": {
+      "ported": "packages/ui/test/browser/accordion.test.ts > change handlers > default item value"
+    },
+    "<Accordion.Root /> > prop: onValueChange > custom item value": {
+      "ported": "packages/ui/test/browser/accordion.test.ts > change handlers > custom item value"
+    },
+    "<Accordion.Root /> > prop: onValueChange > `multiple` is false": {
+      "ported": "packages/ui/test/browser/accordion.test.ts > change handlers > `multiple` is false"
+    }
   }
 }

@@ -1,38 +1,104 @@
 {
   "source": "packages/react/src/collapsible/root/CollapsibleRoot.test.tsx",
   "cases": {
-    "<Collapsible.Root /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Collapsible.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Collapsible.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<Collapsible.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Collapsible.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Collapsible.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Collapsible.Root /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > API > forwards props, class and style to every part"
+    },
+    "<Collapsible.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Collapsible.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Collapsible.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > API > forwards props, class and style to every part"
+    },
+    "<Collapsible.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Collapsible.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
     "<Collapsible.Root /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Collapsible.Root /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Collapsible.Root /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Collapsible.Root /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Collapsible.Root /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Collapsible.Root /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Collapsible.Root /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Collapsible.Root /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<Collapsible.Root /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Collapsible.Root /> > ARIA attributes > sets ARIA attributes": "open",
-    "<Collapsible.Root /> > ARIA attributes > references manual panel id in trigger aria-controls": "open",
-    "<Collapsible.Root /> > collapsible status > disabled status": "open",
-    "<Collapsible.Root /> > collapsible status > does not toggle or call onOpenChange when clicked while disabled": "open",
-    "<Collapsible.Root /> > BaseUIChangeEventDetails > calls onOpenChange with eventDetails": "open",
-    "<Collapsible.Root /> > BaseUIChangeEventDetails > eventDetails.cancel() prevents opening while uncontrolled": "open",
-    "<Collapsible.Root /> > BaseUIChangeEventDetails > eventDetails.cancel() prevents closing while uncontrolled": "open",
-    "<Collapsible.Root /> > open state > controlled trigger presses request open and close state changes": "open",
-    "<Collapsible.Root /> > open state > does not change controlled open state without an external update": "open",
-    "<Collapsible.Root /> > open state > controlled mode": "open",
-    "<Collapsible.Root /> > open state > uncontrolled mode": "open",
-    "<Collapsible.Root /> > state callbacks > passes state to className and style callbacks": "open",
-    "<Collapsible.Root /> > keyboard interactions > key: Enter does not toggle or call onOpenChange when disabled": "open",
-    "<Collapsible.Root /> > keyboard interactions > key: Space does not toggle or call onOpenChange when disabled": "open",
-    "<Collapsible.Root /> > keyboard interactions > key: Enter should toggle the Collapsible": "open",
-    "<Collapsible.Root /> > keyboard interactions > key: Space should toggle the Collapsible": "open"
+    "<Collapsible.Root /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Collapsible.Root /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Collapsible.Root /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Collapsible.Root /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Collapsible.Root /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Collapsible.Root /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Collapsible.Root /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Collapsible.Root /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > API > forwards props, class and style to every part"
+    },
+    "<Collapsible.Root /> > ARIA attributes > sets ARIA attributes": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > ARIA attributes > sets ARIA attributes"
+    },
+    "<Collapsible.Root /> > ARIA attributes > references manual panel id in trigger aria-controls": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > ARIA attributes > references manual panel id in trigger aria-controls"
+    },
+    "<Collapsible.Root /> > collapsible status > disabled status": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > disabled > does not toggle or call onOpenChange when clicked"
+    },
+    "<Collapsible.Root /> > collapsible status > does not toggle or call onOpenChange when clicked while disabled": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > disabled > does not toggle or call onOpenChange when clicked"
+    },
+    "<Collapsible.Root /> > BaseUIChangeEventDetails > calls onOpenChange with eventDetails": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > change handler > calls onOpenChange with the value and the event",
+      "difference": "The handler gets the event, whose type tells the reason."
+    },
+    "<Collapsible.Root /> > BaseUIChangeEventDetails > eventDetails.cancel() prevents opening while uncontrolled": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > change handler > a prevented event prevents opening while uncontrolled",
+      "difference": "A change is refused with event.preventDefault()."
+    },
+    "<Collapsible.Root /> > BaseUIChangeEventDetails > eventDetails.cancel() prevents closing while uncontrolled": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > change handler > a prevented event prevents closing while uncontrolled",
+      "difference": "A change is refused with event.preventDefault()."
+    },
+    "<Collapsible.Root /> > open state > controlled trigger presses request open and close state changes": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > open state > controlled trigger presses request open and close state changes",
+      "difference": "The closed panel stays in the page and is hidden, where Base UI takes it out. The text is there without script, and in an accordion the search of the browser finds it and opens it."
+    },
+    "<Collapsible.Root /> > open state > does not change controlled open state without an external update": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > open state > does not change controlled open state without an external update"
+    },
+    "<Collapsible.Root /> > open state > controlled mode": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > open state > controlled mode: the page opens and closes it",
+      "difference": "The closed panel stays in the page and is hidden, where Base UI takes it out. The text is there without script, and in an accordion the search of the browser finds it and opens it."
+    },
+    "<Collapsible.Root /> > open state > uncontrolled mode": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > open state > uncontrolled mode",
+      "difference": "The closed panel stays in the page and is hidden, where Base UI takes it out. The text is there without script, and in an accordion the search of the browser finds it and opens it."
+    },
+    "<Collapsible.Root /> > state callbacks > passes state to className and style callbacks": {
+      "excluded": "A class or a style that is a function of the state is an API of React components. The parts carry data-open, data-closed and data-panel-open, and CSS reads them."
+    },
+    "<Collapsible.Root /> > keyboard interactions > key: Enter does not toggle or call onOpenChange when disabled": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > disabled > does not toggle or call onOpenChange on Enter"
+    },
+    "<Collapsible.Root /> > keyboard interactions > key: Space does not toggle or call onOpenChange when disabled": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > disabled > does not toggle or call onOpenChange on Space"
+    },
+    "<Collapsible.Root /> > keyboard interactions > key: Enter should toggle the Collapsible": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > key: Enter should toggle the Collapsible"
+    },
+    "<Collapsible.Root /> > keyboard interactions > key: Space should toggle the Collapsible": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > key: Space should toggle the Collapsible"
+    }
   }
 }

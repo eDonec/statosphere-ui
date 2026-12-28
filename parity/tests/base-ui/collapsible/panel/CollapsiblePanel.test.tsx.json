@@ -1,43 +1,121 @@
 {
   "source": "packages/react/src/collapsible/panel/CollapsiblePanel.test.tsx",
   "cases": {
-    "<Collapsible.Panel /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Collapsible.Panel /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Collapsible.Panel /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<Collapsible.Panel /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Collapsible.Panel /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Collapsible.Panel /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Collapsible.Panel /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > API > forwards props, class and style to every part"
+    },
+    "<Collapsible.Panel /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Collapsible.Panel /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Collapsible.Panel /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > API > forwards props, class and style to every part"
+    },
+    "<Collapsible.Panel /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Collapsible.Panel /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
     "<Collapsible.Panel /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Collapsible.Panel /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Collapsible.Panel /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Collapsible.Panel /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Collapsible.Panel /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Collapsible.Panel /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Collapsible.Panel /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Collapsible.Panel /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<Collapsible.Panel /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Collapsible.Panel /> > prop: keepMounted > does not unmount the panel when true": "open",
-    "<Collapsible.Panel /> > prop: keepMounted > hides the panel after external controlled close when true and no animations are applied": "open",
-    "<Collapsible.Panel /> > CSS transitions > applies data-starting-style while opening": "open",
-    "<Collapsible.Panel /> > CSS transitions > restores a measured height before applying closing transition styles": "open",
-    "<Collapsible.Panel /> > CSS animations > does not run the mount animation when initially open": "open",
-    "<Collapsible.Panel /> > CSS animations > still animates on close and reopen after being initially open": "open",
-    "<Collapsible.Panel /> > CSS animations > still animates on reopen after being initially open when only open keyframes are defined": "open",
-    "<Collapsible.Panel /> > server-side rendering > suppresses the initial keyframe animation when rendered open": "open",
-    "<Collapsible.Panel /> > server-side rendering > suppresses the initial keyframe animation from inline styles when rendered open": "open",
-    "<Collapsible.Panel /> > React.Activity > does not replay open transitions when revealing an initially open panel": "open",
-    "<Collapsible.Panel /> > React.Activity > does not replay open transitions when revealing a panel opened by the user": "open",
-    "<Collapsible.Panel /> > React.Activity > does not replay open keyframe animations when revealing an initially open panel": "open",
-    "<Collapsible.Panel /> > React.Activity > does not replay open keyframe animations when revealing a panel opened by the user": "open",
-    "<Collapsible.Panel /> > React.Activity > does not replay open keyframe animations from inline styles when revealing a panel opened by the user": "open",
-    "<Collapsible.Panel /> > interrupted beforematch opens > keeps the temporary zero animation duration until the panel closes": "open",
-    "<Collapsible.Panel /> > interrupted beforematch opens > restores the transition duration before the first close after a beforematch open": "open",
-    "<Collapsible.Panel /> > interrupted beforematch opens > does not suppress a later animated open after a no-motion beforematch open": "open",
-    "<Collapsible.Panel /> > interrupted beforematch opens > restores the inline transition duration when an instant open is interrupted": "open",
-    "<Collapsible.Panel /> > interrupted beforematch opens > does not keep a hidden transition running after a hiddenUntilFound panel closes": "open",
-    "<Collapsible.Panel /> > prop: hiddenUntilFound > does not open or suppress the next trigger open when beforematch is canceled": "open",
-    "<Collapsible.Panel /> > prop: hiddenUntilFound > uses `hidden=\"until-found\" to hide panel when true": "open"
+    "<Collapsible.Panel /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Collapsible.Panel /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Collapsible.Panel /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Collapsible.Panel /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Collapsible.Panel /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Collapsible.Panel /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Collapsible.Panel /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Collapsible.Panel /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > API > forwards props, class and style to every part"
+    },
+    "<Collapsible.Panel /> > prop: keepMounted > does not unmount the panel when true": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > open state > controlled trigger presses request open and close state changes"
+    },
+    "<Collapsible.Panel /> > prop: keepMounted > hides the panel after external controlled close when true and no animations are applied": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > open state > controlled mode: the page opens and closes it"
+    },
+    "<Collapsible.Panel /> > CSS transitions > applies data-starting-style while opening": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > CSS transitions > applies data-starting-style while opening"
+    },
+    "<Collapsible.Panel /> > CSS transitions > restores a measured height before applying closing transition styles": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > CSS transitions > restores a measured height before applying closing transition styles"
+    },
+    "<Collapsible.Panel /> > CSS animations > does not run the mount animation when initially open": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > CSS animations > AnimationOpening: does not run the mount animation when initially open"
+    },
+    "<Collapsible.Panel /> > CSS animations > still animates on close and reopen after being initially open": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > CSS animations > still animates on close and reopen after being initially open"
+    },
+    "<Collapsible.Panel /> > CSS animations > still animates on reopen after being initially open when only open keyframes are defined": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > CSS animations > still animates on reopen after being initially open when only open keyframes are defined"
+    },
+    "<Collapsible.Panel /> > server-side rendering > suppresses the initial keyframe animation when rendered open": {
+      "covered": "packages/ui/test/browser/collapsible.test.ts > CSS animations > AnimationOpen: does not run the mount animation when initially open"
+    },
+    "<Collapsible.Panel /> > server-side rendering > suppresses the initial keyframe animation from inline styles when rendered open": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > CSS animations > AnimationInline: does not run the mount animation when initially open"
+    },
+    "<Collapsible.Panel /> > React.Activity > does not replay open transitions when revealing an initially open panel": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > hidden and shown again with what is around it > TransitionOpen does not replay",
+      "difference": "React.Activity hides with display: none. The test hides what is around the panel and shows it again."
+    },
+    "<Collapsible.Panel /> > React.Activity > does not replay open transitions when revealing a panel opened by the user": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > hidden and shown again with what is around it > Transition does not replay",
+      "difference": "React.Activity hides with display: none. The test hides what is around the panel and shows it again."
+    },
+    "<Collapsible.Panel /> > React.Activity > does not replay open keyframe animations when revealing an initially open panel": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > hidden and shown again with what is around it > AnimationOpen does not replay",
+      "difference": "React.Activity hides with display: none. The test hides what is around the panel and shows it again."
+    },
+    "<Collapsible.Panel /> > React.Activity > does not replay open keyframe animations when revealing a panel opened by the user": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > hidden and shown again with what is around it > Animation does not replay",
+      "difference": "React.Activity hides with display: none. The test hides what is around the panel and shows it again."
+    },
+    "<Collapsible.Panel /> > React.Activity > does not replay open keyframe animations from inline styles when revealing a panel opened by the user": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > hidden and shown again with what is around it > AnimationInline does not replay",
+      "difference": "React.Activity hides with display: none. The test hides what is around the panel and shows it again."
+    },
+    "<Collapsible.Panel /> > interrupted beforematch opens > keeps the temporary zero animation duration until the panel closes": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > found in the page > keeps the animation off until the panel closes",
+      "difference": "The animation has no name until then, where Base UI gives it no duration."
+    },
+    "<Collapsible.Panel /> > interrupted beforematch opens > restores the transition duration before the first close after a beforematch open": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > found in the page > restores the transition before the first close, and animates a later open"
+    },
+    "<Collapsible.Panel /> > interrupted beforematch opens > does not suppress a later animated open after a no-motion beforematch open": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > found in the page > restores the transition before the first close, and animates a later open"
+    },
+    "<Collapsible.Panel /> > interrupted beforematch opens > restores the inline transition duration when an instant open is interrupted": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > found in the page > hiding what is around it right after it was found leaves it open",
+      "difference": "React.Activity hides with display: none. The test hides what is around the panel and shows it again."
+    },
+    "<Collapsible.Panel /> > interrupted beforematch opens > does not keep a hidden transition running after a hiddenUntilFound panel closes": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > found in the page > does not keep a hidden transition running after the panel closes"
+    },
+    "<Collapsible.Panel /> > prop: hiddenUntilFound > does not open or suppress the next trigger open when beforematch is canceled": {
+      "ported": "packages/ui/test/browser/collapsible.test.ts > found in the page > does not open or suppress the next trigger open when beforematch is canceled",
+      "difference": "A change is refused with event.preventDefault()."
+    },
+    "<Collapsible.Panel /> > prop: hiddenUntilFound > uses `hidden=\"until-found\" to hide panel when true": {
+      "open": "docs/upstream/hidden-until-found.md"
+    }
   }
 }

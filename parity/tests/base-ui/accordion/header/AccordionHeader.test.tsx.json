@@ -1,22 +1,50 @@
 {
   "source": "packages/react/src/accordion/header/AccordionHeader.test.tsx",
   "cases": {
-    "<Accordion.Header /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Accordion.Header /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Accordion.Header /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<Accordion.Header /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Accordion.Header /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Accordion.Header /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Accordion.Header /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "excluded": "shadcn writes the header itself, inside the trigger, and gives the page no way to it."
+    },
+    "<Accordion.Header /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "excluded": "shadcn writes the header itself, inside the trigger, and gives the page no way to it."
+    },
+    "<Accordion.Header /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "excluded": "shadcn writes the header itself, inside the trigger, and gives the page no way to it."
+    },
+    "<Accordion.Header /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "excluded": "shadcn writes the header itself, inside the trigger, and gives the page no way to it."
+    },
+    "<Accordion.Header /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "excluded": "shadcn writes the header itself, inside the trigger, and gives the page no way to it."
+    },
+    "<Accordion.Header /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "excluded": "shadcn writes the header itself, inside the trigger, and gives the page no way to it."
+    },
     "<Accordion.Header /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Accordion.Header /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Accordion.Header /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Accordion.Header /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Accordion.Header /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Accordion.Header /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Accordion.Header /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Accordion.Header /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<Accordion.Header /> > Base UI component API > prop: className > should apply the className when passed as a string": "open"
+    "<Accordion.Header /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "excluded": "shadcn writes the header itself, inside the trigger, and gives the page no way to it."
+    },
+    "<Accordion.Header /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "excluded": "shadcn writes the header itself, inside the trigger, and gives the page no way to it."
+    },
+    "<Accordion.Header /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "excluded": "shadcn writes the header itself, inside the trigger, and gives the page no way to it."
+    },
+    "<Accordion.Header /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Accordion.Header /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Accordion.Header /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "excluded": "shadcn writes the header itself, inside the trigger, and gives the page no way to it."
+    },
+    "<Accordion.Header /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "shadcn writes the header itself, inside the trigger, and gives the page no way to it."
+    },
+    "<Accordion.Header /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "excluded": "shadcn writes the header itself, inside the trigger, and gives the page no way to it."
+    }
   }
 }

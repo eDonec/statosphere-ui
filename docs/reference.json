@@ -1,4 +1,50 @@
 {
   "repository": "https://github.com/shadcn-ui/ui",
-  "commit": "42c55c5e1be513ae0229df1a328816b6bd116e62"
+  "commit": "42c55c5e1be513ae0229df1a328816b6bd116e62",
+  "libraries": {
+    "base-ui": {
+      "repository": "https://github.com/mui/base-ui",
+      "commit": "b34551d644f2e58ebf8fc1050d949f6654ceca6c"
+    },
+    "cmdk": {
+      "repository": "https://github.com/pacocoursey/cmdk",
+      "commit": "fb4ea04e9ec211777fbb39c6104e3c5f2ee107d2"
+    },
+    "day-picker": {
+      "repository": "https://github.com/gpbl/react-day-picker",
+      "commit": "5c0ccef22a46f5dcfb7e284db4bc49501c29da56"
+    },
+    "dnd-kit": {
+      "repository": "https://github.com/clauderic/dnd-kit",
+      "commit": "e9215e820798459ae036896fce7fd9a6fe855772"
+    },
+    "embla": {
+      "repository": "https://github.com/davidjerleke/embla-carousel",
+      "commit": "5ee3c4ed0251dc685198d0ac21dc3e754b865476"
+    },
+    "input-otp": {
+      "repository": "https://github.com/guilhermerodz/input-otp",
+      "commit": "cf81845e59ff43c5885c66b4755085a36f071cc1"
+    },
+    "recharts": {
+      "repository": "https://github.com/recharts/recharts",
+      "commit": "a1044db23740c177e2c07198ae0c1f2ec57b0000"
+    },
+    "resizable": {
+      "repository": "https://github.com/bvaughn/react-resizable-panels",
+      "commit": "a2680126a90c032f045a1c80fcf197a976b9792f"
+    },
+    "sonner": {
+      "repository": "https://github.com/emilkowalski/sonner",
+      "commit": "3ba7aa17ab7e8101b9cf4893936f873b0d4769b3"
+    },
+    "streamdown": {
+      "repository": "https://github.com/vercel/streamdown",
+      "commit": "3cb4202e9ee92632a9b3e986fb8cfb0639403bd1"
+    },
+    "vaul": {
+      "repository": "https://github.com/emilkowalski/vaul",
+      "commit": "73d06cdd3fd990bf4b83214cfe240c246908af0d"
+    }
+  }
 }

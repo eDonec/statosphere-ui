@@ -1,0 +1,22 @@
+# Porting the tests
+
+Every test scenario behind shadcn's components is ported, so that no edge case is lost. This is part of "done".
+
+## Sources
+
+| Source | Where | Covers |
+| --- | --- | --- |
+| shadcn's own tests | `.reference/ui`: 157 files | CLI, registry, presets, helpers, message scroller, questionnaire, create page, calendar and config |
+| The libraries its components are made of | `.reference/libs`: `base-ui`, `cmdk`, `sonner`, `vaul`, `input-otp`, `resizable`, `embla`, `day-picker`, `recharts`, `streamdown`, `dnd-kit` | Keyboard, focus, ARIA, forms, dismissal, nesting, RTL and touch of the components. shadcn has no tests of its own for these |
+
+Repositories and commits are in `docs/reference.json`. The checkouts are not committed.
+
+## Rules
+
+1. Read the source's tests of a component before you design it. They are the list of its edge cases.
+2. Each case is an entry in `parity/tests/<source>/<file>.json` with the name of the original and one of: `ported`, with the file and name of our test; `covered`, by a named test of ours that asserts at least as much; `excluded`, with a reason.
+3. A case is excluded only when what it tests cannot exist here: a React mechanism such as `ref` forwarding, StrictMode, hydration or re-render counts, or an option that shadcn's component does not expose and passes nowhere. "Hard", "flaky" and "the framework cannot" are not reasons. The last goes to `docs/upstream/`, and the case stays open.
+4. The assertion keeps the strength of the original. Never loosen a test to pass: no weaker matcher, wider tolerance, longer timeout, removed step, `skip`, `todo` or changed expectation. When ours differs on purpose, the entry says why the difference is no loss for a user, and the test asserts the new behaviour just as exactly.
+5. A failing port stays red and is reported until the component is fixed.
+6. Behaviour runs in a real browser against built pages. Logic runs in `node:test`.
+7. A check fails when a case of a source has no entry, when a named test does not exist, and when a named test did not run and pass.

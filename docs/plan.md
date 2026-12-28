@@ -9,6 +9,7 @@ Port all of shadcn/ui, its component library and its website, to StatoSphere. Th
 3. For every component, the script a browser receives is strictly smaller than that of the shadcn component, minified and compressed, with React left out of shadcn's figure. The same holds for all components together. A test measures both sides from real builds.
 4. The website has every page of ui.shadcn.com except the registry directory, built with StatoSphere and with these components.
 5. `@statosphere/ui` is on npm, and a new site can install and use it from its docs.
+6. Every test scenario of shadcn and of the libraries its components are made of is ported with its full strength, or excluded with a reason, by the rules of `docs/tests.md`.
 
 ## Decisions
 

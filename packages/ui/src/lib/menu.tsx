@@ -112,12 +112,16 @@ export function MenuPopup({ sub = false, side = "bottom", align = "start", sideO
     class: cn(placed(side, align), atCursor && "at-cursor", "outline-none", look, color.startsWith("inverted") && "dark", color.endsWith("translucent") && "cn-menu-translucent"),
     style: { ...offsets(anchorOf(id), sideOffset, alignOffset), ...(style as object | undefined) },
   } as const;
-  return sub || (atCursor && disabled) ? (
-    <div {...attributes} {...props} />
-  ) : atCursor ? (
-    <div {...attributes} data-modal="" {...props} use={contextMenu.with(options)} />
-  ) : (
-    <div {...attributes} data-modal={modal || undefined} {...props} use={menu.with(options)} />
+  return (
+    <div class="anchoring">
+      {sub || (atCursor && disabled) ? (
+        <div {...attributes} {...props} />
+      ) : atCursor ? (
+        <div {...attributes} data-modal="" {...props} use={contextMenu.with(options)} />
+      ) : (
+        <div {...attributes} data-modal={modal || undefined} {...props} use={menu.with(options)} />
+      )}
+    </div>
   );
 }
 

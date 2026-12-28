@@ -145,6 +145,8 @@ An indicator that shows only when ticked is in the page from the start: `<span c
 
 CSS anchor positioning, no script. `placed(side, align)` gives the classes and `offsets(anchor, sideOffset, alignOffset)` the style, both from `lib/placement.ts`. The trigger has `style={{ "anchor-name": "--" + id }}`. shadcn's variables keep their names: `--anchor-width`, `--available-height`, `--transform-origin`. When the popup had to flip, `reflect()` of `behaviours/popup.ts` corrects `data-side`; it also sets `aria-expanded` on the triggers.
 
+The popup stands alone in a `<div class="anchoring">`. Firefox places an anchored element by the direction of its parent and is wrong when the page runs the other way (`docs/upstream/firefox-anchor-in-rtl-parent.md`). The wrapper has the direction of the page and takes no room; `placed()` gives the popup its own direction back. See `MenuPopup`.
+
 ## Exit animation
 
 Nothing to do. `ui.css` keeps a closing `<dialog>` or popover on the screen while `data-closed:animate-out` runs, through `transition-behavior: allow-discrete`. Never wait for `animationend`.

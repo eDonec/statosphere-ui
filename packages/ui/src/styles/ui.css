@@ -170,6 +170,15 @@
   }
 }
 
+@utility anchoring {
+  position: fixed;
+  direction: ltr;
+
+  &:where(:root:dir(rtl) *) {
+    direction: rtl;
+  }
+}
+
 @utility anchored {
   --anchor-width: anchor-size(width);
   --anchor-height: anchor-size(height);
@@ -179,6 +188,14 @@
   position-area: var(--area) var(--along);
   position-try-fallbacks:
     flip-block, flip-inline, flip-block flip-inline, --fit, flip-block --fit;
+
+  &:dir(ltr) {
+    direction: ltr;
+  }
+
+  &:dir(rtl) {
+    direction: rtl;
+  }
 }
 
 @utility side-top {

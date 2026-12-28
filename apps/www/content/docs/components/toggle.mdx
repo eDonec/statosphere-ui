@@ -57,6 +57,6 @@ A `<button>` with `aria-pressed`.
 | `size` | `"default" \| "sm" \| "lg"` | `"default"` |
 | `pressed` | `boolean \| null` | `null` |
 | `defaultPressed` | `boolean` | `false` |
-| `onPressedChange` | `(pressed: boolean, details: ChangeDetails) => void` | - |
+| `onPressedChange` | `(pressed: boolean, event: MouseEvent) => void` | - |
 
-`details` is the second argument of every change handler. `details.cancel()` refuses the change, and `details.event` is the event of the browser.
+Every change handler gets the event of the browser as its second argument. `event.preventDefault()` refuses the change.

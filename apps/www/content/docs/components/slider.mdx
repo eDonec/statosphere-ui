@@ -63,8 +63,8 @@ Each thumb is a native `<input type="range">`, so a form sends its value.
 | --- | --- | --- |
 | `value` | `number \| number[] \| null` | `null` |
 | `defaultValue` | `number \| number[] \| null` | `null` |
-| `onValueChange` | `(value: number \| number[], details: SliderChangeDetails) => void` | - |
-| `onValueCommitted` | `(value: number \| number[], details: ChangeDetails) => void` | - |
+| `onValueChange` | `(value: number \| number[], event: Event, thumb: number) => void` | - |
+| `onValueCommitted` | `(value: number \| number[], event: Event) => void` | - |
 | `min` | `number` | `0` |
 | `max` | `number` | `100` |
 | `step` | `number` | `1` |
@@ -77,4 +77,4 @@ Each thumb is a native `<input type="range">`, so a form sends its value.
 | `locale` | `string \| null` | `null` |
 | `thumbAlignment` | `"center" \| "edge" \| "edge-client-only"` | `"edge"` |
 
-`details` is the second argument of every change handler. `details.cancel()` refuses the change, and `details.event` is the event of the browser.
+Every change handler gets the event of the browser as its second argument. `event.preventDefault()` refuses the change.

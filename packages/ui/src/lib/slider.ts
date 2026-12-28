@@ -28,7 +28,7 @@ export const spaced = (values: readonly number[], gap: number): boolean => value
 
 export const percent = (value: number, { min, max }: Pick<Scale, "min" | "max">): number => ((clamp(value, min, max) - min) * 100) / (max - min);
 
-const push = (values: readonly number[], index: number, value: number, { min, max, gap }: Scale, first: readonly number[] = values): number[] => {
+export const push = (values: readonly number[], index: number, value: number, { min, max, gap }: Scale, first: readonly number[] = values): number[] => {
   const next = [...values];
   const last = values.length - 1;
   next[index] = clamp(value, min + index * gap, max - (last - index) * gap);

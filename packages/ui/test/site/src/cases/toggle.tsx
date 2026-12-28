@@ -29,3 +29,5 @@ export function Disabled() {
     </Toggle>
   );
 }
+
+export const Forwards = () => <Toggle lang="fr" data-foobar="given" data-testid="root" style={{ color: "green" }} class="test-class">Bold</Toggle>;

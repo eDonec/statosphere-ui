@@ -135,3 +135,13 @@ export function CancelsItem() {
     </ToggleGroup>
   );
 }
+
+export const Spaced = () => <ToggleGroup spacing={4} data-testid="root" />;
+
+export const Forwards = () => (
+  <ToggleGroup lang="fr" data-foobar="given" data-testid="root" style={{ color: "green" }} class="test-class">
+    <ToggleGroupItem value="a" lang="fr" data-foobar="given" data-testid="item" style={{ color: "green" }} class="test-class">
+      A
+    </ToggleGroupItem>
+  </ToggleGroup>
+);

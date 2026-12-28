@@ -188,3 +188,5 @@ export const InFormDefaultChecked = () => (
     <Switch aria-label="Box" name="field" defaultChecked />
   </Form>
 );
+
+export const Forwards = () => <Switch aria-label="Box" lang="fr" data-foobar="given" data-testid="root" style={{ color: "green" }} class="test-class" />;

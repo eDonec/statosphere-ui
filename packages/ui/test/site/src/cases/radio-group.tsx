@@ -216,3 +216,26 @@ export function InFormToggledItem() {
     </div>
   );
 }
+
+export const Forwards = () => (
+  <RadioGroup lang="fr" data-foobar="given" data-testid="root" style={{ color: "green" }} class="test-class">
+    <RadioGroupItem value="a" lang="fr" data-foobar="given" data-testid="item" style={{ color: "green" }} class="test-class" />
+  </RadioGroup>
+);
+
+export function InFormAllDisabled() {
+  let off = $state(true);
+  return (
+    <div>
+      <Form>
+        <RadioGroup name="group" required>
+          <RadioGroupItem value="a" data-testid="a" disabled={off} />
+          <RadioGroupItem value="b" data-testid="b" disabled={off} />
+        </RadioGroup>
+      </Form>
+      <button type="button" onClick={() => (off = false)}>
+        Enable
+      </button>
+    </div>
+  );
+}

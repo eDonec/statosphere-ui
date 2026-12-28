@@ -202,3 +202,5 @@ export function IndeterminateToggles() {
     </div>
   );
 }
+
+export const Forwards = () => <Checkbox aria-label="Box" lang="fr" data-foobar="given" data-testid="root" style={{ color: "green" }} class="test-class" />;

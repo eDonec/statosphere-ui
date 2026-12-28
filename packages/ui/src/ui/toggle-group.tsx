@@ -10,7 +10,7 @@ const Group = $context<Look & { spacing: number; value: readonly string[]; disab
 
 const itemsOf = (group: HTMLElement) => [...group.querySelectorAll<HTMLButtonElement>("[data-slot=toggle-group-item]")];
 
-export type ToggleGroupProps = Omit<Props<"div">, "onClick" | "onKeyDown" | "style"> &
+export type ToggleGroupProps = Omit<Props<"div">, "onClick" | "onKeyDown"> &
   Look & {
     spacing?: number;
     orientation?: "horizontal" | "vertical";
@@ -68,10 +68,10 @@ export function ToggleGroup({
       data-spacing={spacing}
       data-orientation={orientation}
       data-multiple={multiple || undefined}
+      style={{ "--gap": spacing }}
       {...props}
       ref={group}
       data-disabled={disabled || undefined}
-      style={{ "--gap": spacing }}
       class={cn(
         "cn-toggle-group group/toggle-group flex w-fit flex-row items-center gap-[--spacing(var(--gap))] data-vertical:flex-col data-vertical:items-stretch",
         look,
@@ -118,6 +118,7 @@ export function ToggleGroupItem({
   const group = $use(Group);
   const id = $id();
   const own = value || id;
+  if (!value && group.value.length > 0) console.error("ToggleGroupItem needs a value when its ToggleGroup has one.");
   const drawn = { variant: group.variant ?? variant, size: group.size ?? size };
   return (
     <button

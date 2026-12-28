@@ -5,6 +5,22 @@ const pressed = (page: Page) => page.getByRole("button").evaluateAll((buttons) =
 const buttons = (page: Page) => page.getByRole("button").all();
 
 test.describe("ToggleGroup", () => {
+  test("spacing sets the gap", async ({ page, visit }) => {
+    await visit("toggle-group/Spaced");
+    await expect(page.getByTestId("root")).toHaveCSS("gap", "16px");
+  });
+
+  test("Base UI component API > forwards attributes, `style` and `class`", async ({ page, visit }) => {
+    await visit("toggle-group/Forwards");
+    for (const id of ["root", "item"]) {
+      const part = page.getByTestId(id);
+      await expect(part).toHaveAttribute("lang", "fr");
+      await expect(part).toHaveAttribute("data-foobar", "given");
+      await expect(part).toHaveAttribute("style", /color:\s*green/);
+      await expect(part).toHaveClass(/(^| )test-class( |$)/);
+    }
+  });
+
   test("renders a `group`", async ({ page, visit }) => {
     await visit("toggle-group/Labelled");
     await expect(page.getByRole("group", { name: "My Toggle Group" })).toHaveCount(1);

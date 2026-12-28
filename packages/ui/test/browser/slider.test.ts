@@ -65,6 +65,17 @@ const input = (page: Page, value: string, at = 0) =>
     }, value);
 
 test.describe("Slider", () => {
+  test("Base UI component API > forwards attributes, `style` and `class`", async ({ page, visit }) => {
+    await visit("slider/Forwards");
+    for (const id of ["root"]) {
+      const part = page.getByTestId(id);
+      await expect(part).toHaveAttribute("lang", "fr");
+      await expect(part).toHaveAttribute("data-foobar", "given");
+      await expect(part).toHaveAttribute("style", /color:\s*green/);
+      await expect(part).toHaveClass(/(^| )test-class( |$)/);
+    }
+  });
+
   test("should not break when initial value is out of range", async ({ page, visit }) => {
     await visit("slider/HeldOutside");
     const finger = await touch(page);
@@ -875,6 +886,52 @@ test.describe("Slider", () => {
     expect(await calls("submit")).toEqual([[["50"], "submit"]]);
   });
 
+  test("overlapping thumbs > a press moves the upper thumb", async ({ page, visit }) => {
+    await visit("slider/Overlapping");
+    const pointer = await mouse(page);
+    await pointer.down(25);
+    await pointer.to(100);
+    await pointer.up();
+    expect(await values(page)).toEqual([25, 100]);
+  });
+
+  test("overlapping thumbs > at the maximum a press moves the lower thumb", async ({ page, visit }) => {
+    await visit("slider/BothMax");
+    const pointer = await mouse(page);
+    await pointer.down(100);
+    await pointer.to(50);
+    await pointer.up();
+    expect(await values(page)).toEqual([50, 100]);
+  });
+
+  test("inset thumbs > the edges reach the ends and a drag from the middle of the thumb is exact", async ({ page, visit }) => {
+    await visit("slider/Edge");
+    expect(await values(page)).toEqual([30]);
+    const pointer = await mouse(page);
+    await pointer.down(1);
+    await pointer.up();
+    expect(await values(page)).toEqual([0]);
+    await pointer.down(99);
+    await pointer.up();
+    expect(await values(page)).toEqual([100]);
+    await pointer.down(94);
+    await pointer.to(76.4);
+    await pointer.up();
+    expect(await values(page)).toEqual([80]);
+  });
+
+  test("prop: onValueChange > should handle keyboard changes inside a shadow root", async ({ page, visit, calls }) => {
+    await visit("slider/Shadow");
+    await page.getByTestId("root").evaluate((root) => {
+      const host = document.createElement("div");
+      document.body.append(host);
+      host.attachShadow({ mode: "open" }).append(root);
+      root.querySelector("input")!.focus();
+    });
+    await page.keyboard.press("ArrowRight");
+    expect((await calls("change")).map((call) => call.slice(0, 3))).toEqual([[4, "keydown", 0]]);
+  });
+
   test("a reset brings the first value back", async ({ page, visit }) => {
     await visit("slider/InForm");
     await thumbs(page).press("End");
@@ -883,6 +940,19 @@ test.describe("Slider", () => {
     await expect(thumbs(page)).toHaveAttribute("aria-valuenow", "50");
     expect(await middles(page.getByTestId("root"))).toEqual([50]);
   });
+});
+
+test.describe("Slider before its script", () => {
+  for (const [title, name, places] of [
+    ["single thumb", "Edge", [32.4]],
+    ["multiple thumbs", "ThirtyForty", [30, 40]],
+  ] as const)
+    test(`server-side rendering > ${title}`, async ({ page }) => {
+      await page.route("**/*.js", (route) => route.abort());
+      await page.goto(`/slider/${name}/`);
+      expect(await middles(page.getByTestId("root"))).toEqual(places);
+      await expect(page.getByTestId("root").locator("script")).toHaveCount(0);
+    });
 });
 
 test.describe("Slider without script", () => {

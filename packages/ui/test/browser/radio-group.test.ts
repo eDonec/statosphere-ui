@@ -5,6 +5,17 @@ const radio = (page: Page, name: string) => page.getByRole("radio", { name, exac
 const submit = (page: Page) => page.getByRole("button", { name: "Submit" }).click();
 
 test.describe("RadioGroup", () => {
+  test("Base UI component API > forwards attributes, `style` and `class`", async ({ page, visit }) => {
+    await visit("radio-group/Forwards");
+    for (const id of ["root", "item"]) {
+      const part = page.getByTestId(id);
+      await expect(part).toHaveAttribute("lang", "fr");
+      await expect(part).toHaveAttribute("data-foobar", "given");
+      await expect(part).toHaveAttribute("style", /color:\s*green/);
+      await expect(part).toHaveClass(/(^| )test-class( |$)/);
+    }
+  });
+
   test("extra props > can override the built-in attributes", async ({ page, visit }) => {
     await visit("radio-group/Role");
     await expect(page.getByTestId("group")).toHaveAttribute("role", "switch");
@@ -288,6 +299,15 @@ test.describe("RadioGroup", () => {
     await toggle.click();
     await submit(page);
     expect((await calls("submit")).map(([values]) => values)).toEqual([[], ["a"]]);
+  });
+
+  test("Form > focuses the first enabled radio when all radios start disabled", async ({ page, visit, calls }) => {
+    await visit("radio-group/InFormAllDisabled");
+    await page.getByRole("button", { name: "Enable" }).click();
+    await expect(page.getByTestId("a")).toBeEnabled();
+    await page.getByRole("button", { name: "Submit" }).click();
+    await expect(page.getByTestId("a")).toBeFocused();
+    expect(await calls("submit")).toEqual([]);
   });
 
   test("a reset brings the first value back", async ({ page, visit }) => {

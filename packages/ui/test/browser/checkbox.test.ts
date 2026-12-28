@@ -12,6 +12,17 @@ const mixed = async (page: import("@playwright/test").Page) => {
 };
 
 test.describe("Checkbox", () => {
+  test("Base UI component API > forwards attributes, `style` and `class`", async ({ page, visit }) => {
+    await visit("checkbox/Forwards");
+    for (const id of ["root"]) {
+      const part = page.getByTestId(id);
+      await expect(part).toHaveAttribute("lang", "fr");
+      await expect(part).toHaveAttribute("data-foobar", "given");
+      await expect(part).toHaveAttribute("style", /color:\s*green/);
+      await expect(part).toHaveClass(/(^| )test-class( |$)/);
+    }
+  });
+
   test("interactions > does not activate with Enter key", async ({ page, visit }) => {
     await visit("checkbox/Plain");
     await page.keyboard.press("Tab");

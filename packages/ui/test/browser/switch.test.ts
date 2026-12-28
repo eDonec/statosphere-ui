@@ -4,6 +4,17 @@ import { expect, test } from "./support.ts";
 checks("Switch", "switch", "switch");
 
 test.describe("Switch", () => {
+  test("Base UI component API > forwards attributes, `style` and `class`", async ({ page, visit }) => {
+    await visit("switch/Forwards");
+    for (const id of ["root"]) {
+      const part = page.getByTestId(id);
+      await expect(part).toHaveAttribute("lang", "fr");
+      await expect(part).toHaveAttribute("data-foobar", "given");
+      await expect(part).toHaveAttribute("style", /color:\s*green/);
+      await expect(part).toHaveClass(/(^| )test-class( |$)/);
+    }
+  });
+
   test("interactions > can be activated with Enter key", async ({ page, visit }) => {
     await visit("switch/Plain");
     const box = page.getByRole("switch");

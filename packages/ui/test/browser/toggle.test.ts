@@ -1,6 +1,17 @@
 import { expect, test } from "./support.ts";
 
 test.describe("Toggle", () => {
+  test("Base UI component API > forwards attributes, `style` and `class`", async ({ page, visit }) => {
+    await visit("toggle/Forwards");
+    for (const id of ["root"]) {
+      const part = page.getByTestId(id);
+      await expect(part).toHaveAttribute("lang", "fr");
+      await expect(part).toHaveAttribute("data-foobar", "given");
+      await expect(part).toHaveAttribute("style", /color:\s*green/);
+      await expect(part).toHaveClass(/(^| )test-class( |$)/);
+    }
+  });
+
   test("pressed state > controlled", async ({ page, visit }) => {
     await visit("toggle/Controlled");
     const button = page.getByRole("button");

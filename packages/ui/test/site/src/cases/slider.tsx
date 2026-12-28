@@ -281,3 +281,9 @@ export const Keys_ltr_horizontal = () => <Keys dir="ltr" orientation="horizontal
 export const Keys_ltr_vertical = () => <Keys dir="ltr" orientation="vertical" />;
 export const Keys_rtl_horizontal = () => <Keys dir="rtl" orientation="horizontal" />;
 export const Keys_rtl_vertical = () => <Keys dir="rtl" orientation="vertical" />;
+
+export const Forwards = () => <Slider defaultValue={50} lang="fr" data-foobar="given" data-testid="root" style={{ color: "green" }} class="test-class" />;
+export const Overlapping = () => <Watched start={[25, 30]} />;
+export const BothMax = () => <Watched start={[100, 100]} />;
+export const ThirtyForty = () => <Watched start={[30, 40]} />;
+export const Shadow = () => <Held value={3} />;

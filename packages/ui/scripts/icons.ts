@@ -70,7 +70,7 @@ const inner = (svg: string): string =>
     .trim();
 
 interface Family {
-  shared: string;
+  shared: (name: string) => string;
   own: (name: string) => string;
   body: (name: string) => string | undefined;
 }
@@ -97,7 +97,7 @@ const square = `width="24" height="24" viewBox="0 0 24 24"`;
 
 const families: Record<Library, Family> = {
   lucide: {
-    shared: `${square} ${stroke}`,
+    shared: () => `${square} ${stroke}`,
     own: (name) => `lucide lucide-${kebab(name.replace(/Icon$/, ""))}`,
     body: (name) => {
       const icon = lucide[name] ?? lucide[name.replace(/Icon$/, "")] ?? lucide[name.replace(/^Lucide/, "")];
@@ -105,12 +105,12 @@ const families: Record<Library, Family> = {
     },
   },
   tabler: {
-    shared: `${square} ${stroke}`,
+    shared: (name) => `${square} ${name.endsWith("Filled") ? `fill="currentColor" stroke="none"` : stroke}`,
     own: (name) => `tabler-icon tabler-icon-${kebab(name.slice(4))}`,
     body: (name) => read(tabler.get(name)),
   },
   hugeicons: {
-    shared: `${square} fill="none" color="currentColor"`,
+    shared: () => `${square} fill="none" color="currentColor"`,
     own: () => "",
     body: (name) =>
       hugeicons[name] &&
@@ -122,11 +122,11 @@ const families: Record<Library, Family> = {
       ),
   },
   phosphor: {
-    shared: `width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256"`,
+    shared: () => `width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256"`,
     own: () => "",
     body: (name) => read(phosphor.get(phosphorAliases[name] ?? name) ?? phosphor.get(`${name}Icon`)),
   },
-  remixicon: { shared: `${square} fill="currentColor"`, own: () => "remixicon", body: (name) => read(remix.get(name)) },
+  remixicon: { shared: () => `${square} fill="currentColor"`, own: () => "remixicon", body: (name) => read(remix.get(name)) },
 };
 
 let missing = 0;
@@ -141,7 +141,7 @@ for (const [library, family] of Object.entries(families) as [Library, Family][])
     }
     const own = family.own(name);
     const look = own ? ` class={["${own}", look]}` : ` class={look}`;
-    const tag = family.shared.replace(`stroke-width="2"`, "stroke-width={2}");
+    const tag = family.shared(name).replace(`stroke-width="2"`, "stroke-width={2}");
     lines.push(
       `export const ${name} = ({ class: look, ...props }: Props) => (`,
       `  <svg xmlns="http://www.w3.org/2000/svg" ${tag}${look} aria-hidden={props["aria-label"] || props["aria-labelledby"] || props.role ? undefined : "true"} {...props}>${body}</svg>`,

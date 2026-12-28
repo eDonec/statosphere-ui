@@ -1,0 +1,41 @@
+# A live component cannot choose its root by a prop that is fixed in the build
+
+Severity: high. `statosphere` 0.4.0.
+
+## Smallest code
+
+```tsx
+import type { Children } from "statosphere";
+
+type Render = (props: { children?: Children }) => JSX.Element;
+
+function Slot({ render, children }: { render: Render; children?: Children }) {
+  return <>{render({ children })}</>;
+}
+
+function Badge({ render, children, ...props }: { render?: Render; children?: Children } & Omit<JSX.IntrinsicElements["span"], "children">) {
+  return render ? <Slot render={render}>{children}</Slot> : <span {...props}>{children}</span>;
+}
+
+export function Filter() {
+  let on = $state(false);
+  return (
+    <div>
+      <Badge aria-pressed={on} onClick={() => (on = !on)}>Open</Badge>
+      <Badge render={(props) => <a href="/">{props.children}</a>}>Link</Badge>
+    </div>
+  );
+}
+```
+
+## Expected
+
+It compiles. `render` never follows state, so each use has one root, known in the build. The use that passes `onClick` has the `span`, and its attach function binds the `span`. The use with `render` is static.
+
+## What happened
+
+`SS1001 Badge is a live component and must return one HTML element.` One use anywhere in the site that passes a handler or a value from state makes the component illegal for every use.
+
+## Blocks
+
+`onClick` and attributes that follow state on every part with `render`: `Badge`, `Item`, `BreadcrumbLink`, `ButtonGroupText`, and all triggers and closes of the overlays. `null` for a root has the same cause: `FieldError` returns nothing when it is given nothing, and may not once its `errors` follow state.

@@ -1,0 +1,164 @@
+import { createHash } from "node:crypto";
+import { existsSync } from "node:fs";
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { basename, dirname, join, relative, sep } from "node:path";
+import { stylesheet } from "./highlight";
+import { markdown } from "./markdown";
+import { type Context, parse, type Source } from "./mdx";
+import type { Page } from "./model";
+import { navigation } from "./navigation";
+import { parts } from "./parts";
+
+interface Loaded {
+  contents: string;
+  loader: "js" | "css";
+  resolveDir: string;
+  watchFiles?: string[];
+  watchDirs?: string[];
+}
+
+interface PluginBuild {
+  onResolve(options: { filter: RegExp }, callback: (args: { path: string }) => { path: string; namespace: string }): void;
+  onLoad(options: { filter: RegExp; namespace: string }, callback: (args: { path: string }) => Promise<Loaded>): void;
+}
+
+export interface DocsOptions {
+  site: string;
+  docs: string;
+  examples: readonly string[];
+  source: (name: string) => string;
+  fresh?: readonly string[];
+}
+
+interface Built {
+  page: Page;
+  files: string[];
+}
+
+const digest = (...texts: string[]) => createHash("sha256").update(texts.join("\0")).digest("hex").slice(0, 24);
+const slash = (path: string) => path.split(sep).join("/");
+const text = async (path: string) => (await readFile(path, "utf8")).replaceAll("\r\n", "\n");
+
+const walk = async (folder: string, ending: string): Promise<string[]> => {
+  const names = existsSync(folder) ? await readdir(folder, { recursive: true }) : [];
+  return names.filter((name) => name.endsWith(ending)).map(slash).sort();
+};
+
+const slugOf = (file: string) =>
+  file
+    .replace(/\.mdx$/, "")
+    .replace(/^\([^)]*\)\//, "")
+    .replace(/(^|\/)index$/, "");
+
+const checkLinks = (pages: readonly Page[]) => {
+  const byUrl = new Map(pages.map((page) => [page.url, page]));
+  const problems = pages.flatMap((from) =>
+    [...JSON.stringify(from.body).matchAll(/(?: href=\\"|"href":")((?:\/docs\/|#)[^"\\]*)/g)].flatMap(([, href = ""]) => {
+      const [path = "", anchor] = href.split("#");
+      const target = path === "" ? from : byUrl.get(path);
+      if (!target) return path.includes(".") || path === "/docs/changelog/" ? [] : [`${from.url} links to ${href}, which is no page`];
+      return anchor && !JSON.stringify(target.body).includes(`id=\\"${anchor}\\"`) ? [`${from.url} links to ${href}, which has no such heading`] : [];
+    }),
+  );
+  if (problems.length > 0) throw new Error(`Broken links in the documentation:\n${[...new Set(problems)].join("\n")}`);
+};
+
+export function docs({ site, docs: folder, examples: places, source, fresh = [] }: DocsOptions) {
+  const root = process.cwd();
+  const cache = join(root, "node_modules", ".cache", "docs-engine");
+  const engine = join(root, "docs-engine");
+  const content = join(root, folder);
+
+  const exampleFiles = async (): Promise<Map<string, string>> => {
+    const found = new Map<string, string>();
+    for (const place of places) {
+      for (const file of await walk(join(root, place), ".tsx")) {
+        const name = basename(file, ".tsx");
+        const path = join(root, place, file);
+        if (found.has(name)) throw new Error(`Two examples are called ${name}: ${found.get(name)} and ${path}`);
+        found.set(name, path);
+      }
+    }
+    return found;
+  };
+
+  const build = async (file: string, stamp: string, examples: ReadonlyMap<string, string>): Promise<Built> => {
+    const raw = await text(join(content, file));
+    const stored = join(cache, `${digest(file)}.json`);
+    const keyOf = async (files: readonly string[]) => digest(stamp, raw, ...(await Promise.all(files.map(text))));
+    try {
+      const { key, built } = JSON.parse(await readFile(stored, "utf8")) as { key: string; built: Built };
+      if (key === (await keyOf(built.files))) return built;
+    } catch {}
+
+    const files = new Set<string>();
+    const load = async (path: string): Promise<Source> => {
+      files.add(path);
+      try {
+        return { code: await text(path), file: slash(relative(root, path)) };
+      } catch {
+        throw new Error(`${file}: ${path} cannot be read`);
+      }
+    };
+    const context: Context = {
+      file,
+      site,
+      parts,
+      example: (name) => {
+        const path = examples.get(name);
+        if (!path) throw new Error(`${file}: there is no example called ${name}`);
+        return load(path);
+      },
+      source: ({ name, src }) => load(join(root, src ?? source(name ?? ""))),
+    };
+    const slug = slugOf(file);
+    const page: Page = { slug, url: slug ? `/docs/${slug}/` : "/docs/", ...(await parse(raw, context)), markdown: await markdown(raw, context) };
+    const built = { page, files: [...files] };
+    await writeFile(stored, JSON.stringify({ key: await keyOf(built.files), built }));
+    return built;
+  };
+
+  const examplesModule = async (): Promise<Loaded> => {
+    const found = [...(await exampleFiles())];
+    const imports = found.map(([, file], index) => `import e${index} from ${JSON.stringify(slash(file))};`);
+    const entries = found.map(([name], index) => `${JSON.stringify(name)}: e${index}`);
+    return {
+      contents: `${imports.join("\n")}\nexport const examples = { ${entries.join(", ")} };`,
+      loader: "js",
+      resolveDir: root,
+      watchDirs: places.map((place) => join(root, place)),
+    };
+  };
+
+  const contentModule = async (): Promise<Loaded> => {
+    await mkdir(cache, { recursive: true });
+    const [files, orders, examples, stamp] = await Promise.all([
+      walk(content, ".mdx"),
+      walk(content, "meta.json"),
+      exampleFiles(),
+      walk(engine, ".ts").then(async (names) => digest(site, ...(await Promise.all(names.map((name) => text(join(engine, name))))))),
+    ]);
+    const built = await Promise.all(files.map((file) => build(file, stamp, examples)));
+    const pages = built.map(({ page }) => page);
+    checkLinks(pages);
+    const groups = await navigation(content, pages, new Set(fresh));
+    const own = [...files, ...orders].map((file) => join(content, file));
+    return {
+      contents: `export const pages = ${JSON.stringify(pages)};\nexport const groups = ${JSON.stringify(groups)};`,
+      loader: "js",
+      resolveDir: root,
+      watchFiles: [...own, ...new Set(built.flatMap(({ files }) => files))],
+      watchDirs: [...new Set([content, ...own.map(dirname)])],
+    };
+  };
+
+  return {
+    name: "docs",
+    setup(build: PluginBuild) {
+      build.onResolve({ filter: /^docs:/ }, ({ path }) => ({ path: path.slice("docs:".length), namespace: "docs" }));
+      build.onLoad({ filter: /^palette\.css$/, namespace: "docs" }, async () => ({ contents: await stylesheet(), loader: "css", resolveDir: root }));
+      build.onLoad({ filter: /^examples$/, namespace: "docs" }, examplesModule);
+      build.onLoad({ filter: /^content$/, namespace: "docs" }, contentModule);
+    },
+  };
+}

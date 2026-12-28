@@ -64,6 +64,24 @@ Base UI's `render={<Button variant="outline" />}` stays. The outer part hands it
 
 `<Icon lucide="XIcon" tabler="IconX" hugeicons="Cancel01Icon" phosphor="XIcon" remixicon="RiCloseLine" />` from `../icons/icon` is shadcn's `IconPlaceholder`. The library comes from the context `IconLibrary`; Lucide is the default. Examples import the icon itself: `import { ArrowUpIcon } from "@statosphere/ui/icons/lucide"`.
 
+## Examples
+
+A file in `apps/www/src/examples/` is what a docs page shows live and as code: `<ComponentPreview name="button-demo" />`. Import components by package name.
+
+An RTL example, `<name>-rtl.tsx`, has its texts in the file and asks which language it is rendered in. The preview renders it once for each language and shows one, so it needs no state:
+
+```tsx
+import { Translation } from "../lib/language";
+
+const texts = { en: { save: "Save" }, ar: { save: "حفظ" }, he: { save: "שמירה" } };
+
+export default function ButtonRtl() {
+  const { language, dir } = $use(Translation);
+  const t = texts[language];
+  return <Button>{t.save}</Button>;
+}
+```
+
 ## Names that change from React
 
 `className` is `class`, `htmlFor` is `for`, `onChange` of a text field is `onInput`. Everything else keeps shadcn's name.

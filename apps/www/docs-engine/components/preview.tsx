@@ -1,0 +1,124 @@
+import { examples } from "docs:examples";
+import { raw } from "statosphere";
+import { type Language, languages, Translation } from "../../src/lib/language";
+import { CopyButton } from "./code";
+import { IconInfoCircle } from "@statosphere/ui/icons/tabler";
+
+export interface PreviewProps {
+  name: string;
+  html?: string;
+  type?: "block" | "component" | "example";
+  align?: "center" | "start" | "end";
+  direction?: "ltr" | "rtl";
+  className?: string;
+  previewClassName?: string;
+  caption?: string;
+  hideCode?: boolean;
+  chromeLessOnMobile?: boolean;
+}
+
+function Stage({ name, align = "center", chromeLessOnMobile = false, previewClassName }: PreviewProps) {
+  const Example = examples[name];
+  if (!Example) throw new Error(`There is no example called ${name}`);
+  return (
+    <div
+      data-align={align}
+      data-chromeless={chromeLessOnMobile}
+      class={[
+        "preview relative flex w-full justify-center p-10 data-[align=center]:items-center data-[align=end]:items-start data-[align=start]:items-start data-[chromeless=true]:h-auto data-[chromeless=true]:p-0 sm:data-[align=end]:items-end",
+        previewClassName?.includes("h-") ? undefined : "h-72",
+        previewClassName,
+      ]}
+    >
+      <Example />
+    </div>
+  );
+}
+
+function Translated(props: PreviewProps) {
+  let language = $state<Language>("ar");
+  return (
+    <div>
+      <div class="flex h-16 items-center border-b px-4">
+        <select
+          aria-label="Language"
+          class="h-8 w-36 rounded-md border border-input bg-transparent px-2 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          value={language}
+          onChange={(event) => (language = event.currentTarget.value as Language)}
+        >
+          {languages.map(({ value, label }) => (
+            <option value={value}>{label}</option>
+          ))}
+        </select>
+        <p class="ml-auto flex items-center gap-2 text-xs text-muted-foreground [&_svg]:size-4">
+          <IconInfoCircle /> Translated by a machine, as a demonstration.
+        </p>
+      </div>
+      {languages.map(({ value, dir }) => (
+        <div data-slot="preview" dir={dir} lang={value} data-lang={value} hidden={language !== value}>
+          <Translation.Provider value={{ language: value, dir }}>
+            <Stage {...props} />
+          </Translation.Provider>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+const Code = ({ html }: { html: string }) => (
+  <div
+    data-slot="code"
+    data-code
+    data-state="closed"
+    class="group/code relative overflow-hidden **:data-[slot=copy-button]:right-4 data-[state=closed]:**:data-[slot=copy-button]:hidden"
+  >
+    <figure data-rehype-pretty-code-figure data-not-typeset class="m-0! rounded-t-none! border-t!">
+      <CopyButton />
+      <pre
+        tabindex={0}
+        data-language="tsx"
+        class="no-scrollbar max-h-72 min-w-0 overflow-auto overscroll-contain py-3.5 outline-none group-data-[state=closed]/code:max-h-24 group-data-[state=closed]/code:overflow-hidden"
+      >
+        <code data-line-numbers>{raw(html)}</code>
+      </pre>
+    </figure>
+    <div data-code-cover class="absolute inset-0 hidden items-center justify-center bg-linear-to-t from-code via-code/60 to-transparent pb-4 group-data-[state=closed]/code:flex">
+      <button
+        type="button"
+        data-code-open
+        class="relative z-10 inline-flex h-8 cursor-pointer items-center rounded-lg border bg-background px-3 text-sm font-medium text-foreground hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+      >
+        View Code
+      </button>
+    </div>
+  </div>
+);
+
+export function ComponentPreview(props: PreviewProps) {
+  const { name, html, type, direction = "ltr", className, caption, hideCode = false } = props;
+  const content =
+    type === "block" ? (
+      <div data-not-typeset class="relative mt-6 aspect-[4/2.5] w-full overflow-hidden rounded-2xl border md:-mx-1">
+        <iframe src={`/view/${name}/`} title={name} loading="lazy" class="absolute inset-0 h-full w-[1600px] max-w-none bg-background" />
+      </div>
+    ) : (
+      <div data-slot="component-preview" data-not-typeset class={["group relative mt-4 mb-12 flex flex-col overflow-hidden rounded-2xl border", className]}>
+        {direction === "rtl" ? (
+          <Translated {...props} />
+        ) : (
+          <div data-slot="preview" dir="ltr">
+            <Stage {...props} />
+          </div>
+        )}
+        {html && !hideCode ? <Code html={html} /> : null}
+      </div>
+    );
+  return caption ? (
+    <figure data-hide-code={hideCode} class="flex flex-col data-[hide-code=true]:gap-4">
+      {content}
+      <figcaption class="-mt-8 text-center text-sm text-muted-foreground data-[hide-code=true]:mt-0">{caption}</figcaption>
+    </figure>
+  ) : (
+    content
+  );
+}

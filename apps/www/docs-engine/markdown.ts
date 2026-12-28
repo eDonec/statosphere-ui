@@ -1,0 +1,22 @@
+import { address } from "./address";
+import type { Context, Source } from "./mdx";
+
+const attribute = (tag: string, name: string) => new RegExp(`\\s${name}="([^"]*)"`).exec(tag)?.[1];
+const fence = ({ code, file }: Source) => `\`\`\`${file.split(".").at(-1)}\n${code.trimEnd()}\n\`\`\``;
+
+export async function markdown(raw: string, context: Context): Promise<string> {
+  const pieces: string[] = [];
+  let at = 0;
+  for (const match of raw.matchAll(/<(ComponentPreview|ComponentSource)\b[^>]*?\/>/g)) {
+    const [tag, part] = match;
+    const name = attribute(tag, "name");
+    const src = attribute(tag, "src");
+    pieces.push(raw.slice(at, match.index));
+    at = match.index + tag.length;
+    if (attribute(tag, "type") === "block") pieces.push(`[${name}](${context.site}/view/${name}/)`);
+    else if (part === "ComponentPreview") pieces.push(fence(await context.example(name ?? "")));
+    else pieces.push(fence(await context.source({ name, src })));
+  }
+  pieces.push(raw.slice(at));
+  return pieces.join("").replace(/\]\((\/[^)\s]*)\)/g, (_, path: string) => `](${context.site}${address(path)})`);
+}

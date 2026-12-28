@@ -1,1 +1,1 @@
-{ "extends": "../../tsconfig.json", "include": ["src", "stato.config.ts"] }
+{ "extends": "../../tsconfig.json", "include": ["src", "docs-engine", "stato.config.ts"] }

@@ -131,7 +131,8 @@
   :root:has([data-modal]:popover-open:not([data-hovered])) body {
     pointer-events: none;
 
-    [popovertarget][aria-expanded="true"] {
+    [popovertarget][aria-expanded="true"],
+    [role="menubar"]:has([aria-expanded="true"]) [popovertarget] {
       pointer-events: auto;
     }
   }
@@ -147,6 +148,26 @@
 @position-try --fit {
   min-height: 8rem;
   max-height: calc(100% - var(--side-offset, 0px) - 5px);
+}
+
+@position-try --shift-y {
+  position-area: var(--area) span-all;
+  align-self: anchor-center;
+}
+
+@position-try --shift-x {
+  position-area: var(--area) span-all;
+  justify-self: anchor-center;
+}
+
+@utility at-cursor {
+  position-try-fallbacks:
+    flip-block, flip-inline, flip-block flip-inline, --shift-y, flip-inline --shift-y, --fit, flip-block --fit;
+
+  &:where(.side-top, .side-bottom) {
+    position-try-fallbacks:
+      flip-block, flip-inline, flip-block flip-inline, --shift-x, flip-block --shift-x, --fit, flip-block --fit;
+  }
 }
 
 @utility anchored {

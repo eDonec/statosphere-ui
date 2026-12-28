@@ -1,0 +1,173 @@
+import { isRtl, reflect, triggersOf } from "./popup";
+
+export interface MenuOptions {
+  still?: boolean;
+  plain?: boolean;
+  escapeAll?: boolean;
+  horizontal?: boolean;
+}
+
+export type Listen = <Name extends keyof HTMLElementEventMap>(to: EventTarget, name: Name, run: (event: HTMLElementEventMap[Name]) => void, capture?: boolean) => void;
+
+export type Openers = (
+  show: (popup: HTMLElement, at?: number) => void,
+  isOpen: (popup: Element | null) => boolean,
+  itemOf: (node: EventTarget | null) => HTMLElement | null,
+  listen: Listen,
+) => void;
+
+export type Timer = ReturnType<typeof setTimeout> | undefined;
+type Point = readonly [number, number];
+
+const inside = ([x, y]: Point, a: Point, b: Point, c: Point): boolean => {
+  const side = (p: Point, q: Point): boolean => (x - q[0]) * (p[1] - q[1]) - (p[0] - q[0]) * (y - q[1]) < 0;
+  return side(a, b) === side(b, c) && side(b, c) === side(c, a);
+};
+
+export function startMenu(menu: HTMLElement, { still, plain, escapeAll, horizontal }: MenuOptions, openers: Openers): () => void {
+  const stop = new AbortController();
+  const { signal } = stop;
+  let typed = "";
+  let forget: Timer;
+  let wait: Timer;
+  let apex: Point = [0, 0];
+
+  const popupOf = (node: EventTarget | null): HTMLElement => (node as Element).closest<HTMLElement>("[role=menu]")!;
+  const itemOf = (node: EventTarget | null): HTMLElement | null => (node as Element).closest<HTMLElement>("[role^=menuitem]");
+  const itemsOf = (popup: HTMLElement): HTMLElement[] =>
+    [...popup.querySelectorAll<HTMLElement>("[role^=menuitem]")].filter((item) => popupOf(item) === popup && item.checkVisibility());
+  const subOf = (item: Element | null): HTMLElement | null => (item?.ariaHasPopup ? document.getElementById(item.getAttribute("aria-controls")!) : null);
+  const isOpen = (popup: Element | null): boolean => !!popup?.matches(":popover-open");
+  const off = (item: Element): boolean => !!item.closest("[aria-disabled=true]");
+
+  const show = (popup: HTMLElement, at?: number): void => {
+    clearTimeout(wait);
+    if (!isOpen(popup)) popup.showPopover();
+    if (!isOpen(popup)) return;
+    reflect(popup, true);
+    if (at !== undefined) (itemsOf(popup).at(at) ?? popup).focus();
+    else if (popup === menu) popup.focus({ preventScroll: true });
+  };
+  const close = (popup: HTMLElement): void => {
+    popup.hidePopover();
+    if (popup !== menu) triggersOf(popup)[0]?.focus();
+  };
+  const openSub = (popup: HTMLElement): HTMLElement | null => popup.querySelector<HTMLElement>("[role=menu]:popover-open");
+
+  const listen: Listen = (to, name, run, capture = false) => to.addEventListener(name, run as EventListener, { signal, capture });
+
+  listen(
+    menu,
+    "toggle",
+    (event) => {
+      const popup = event.target as HTMLElement;
+      const open = (event as ToggleEvent).newState === "open";
+      if (popup.role !== "menu") return;
+      reflect(popup, open);
+      if (!open) delete popup.dataset.hovered;
+    },
+    true,
+  );
+
+  for (const name of ["click", "keydown", "keyup"] as const)
+    listen(
+      menu,
+      name,
+      (event) => {
+        const item = itemOf(event.target);
+        if (!item || !off(item) || ("key" in event && event.key !== "Enter" && (event.key !== " " || typed))) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      },
+      true,
+    );
+  listen(menu, "click", (event) => {
+    const item = itemOf(event.target);
+    const sub = subOf(item);
+    if (sub) show(sub, event.detail ? undefined : 0);
+    else if (item && !event.defaultPrevented && !("keepOpen" in item.dataset)) menu.hidePopover();
+  });
+
+  listen(menu, "keydown", (event) => {
+    const popup = popupOf(event.target);
+    const item = itemOf(event.target);
+    if (event.target !== popup && !item) return;
+    const items = itemsOf(popup);
+    const at = item ? items.indexOf(item) : -1;
+    const move = (to: number): void => items[still ? Math.max(0, Math.min(to, items.length - 1)) : (to + items.length) % items.length]?.focus();
+    const rtl = isRtl(popup);
+    const forward = rtl ? "ArrowLeft" : "ArrowRight";
+    const back = rtl ? "ArrowRight" : "ArrowLeft";
+    const lying = horizontal && popup === menu;
+    const { key } = event;
+
+    if (key === (lying ? forward : "ArrowDown")) move(at + 1);
+    else if (key === (lying ? back : "ArrowUp")) move(at < 0 ? items.length - 1 : at - 1);
+    else if (key === "Home") items[0]?.focus();
+    else if (key === "End") items.at(-1)?.focus();
+    else if (key === "Enter" || (key === " " && !typed)) item?.click();
+    else if (key === (lying ? "ArrowDown" : forward) && subOf(item) && !off(item!)) show(subOf(item)!, 0);
+    else if (key === back && popup !== menu) close(popup);
+    else if (key === "Escape") close(escapeAll ? menu : popup);
+    else if (key === "Tab") {
+      menu.hidePopover();
+      if (!event.shiftKey) return;
+    } else if (key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      clearTimeout(forget);
+      typed += key.toLowerCase();
+      forget = setTimeout(() => (typed = ""), 500);
+      const same = [...typed].every((letter) => letter === typed[0]);
+      const seek = (text: string, from: number): HTMLElement | undefined =>
+        [...items.slice(from), ...items.slice(0, from)].find((other) => (other.dataset.label ?? other.textContent).trim().toLowerCase().startsWith(text));
+      const start = Math.max(at, 0) + (typed.length === 1 && at >= 0 ? 1 : 0);
+      (seek(typed, start) ?? (same ? seek(typed[0]!, at + 1) : undefined))?.focus();
+    } else return;
+    event.preventDefault();
+    event.stopPropagation();
+  });
+
+  const enter = (item: HTMLElement): void => {
+    const popup = popupOf(item);
+    const sub = subOf(item);
+    item.focus({ preventScroll: true });
+    clearTimeout(wait);
+    if (sub && isOpen(sub)) return;
+    wait = setTimeout(() => {
+      openSub(popup)?.hidePopover();
+      if (sub && item.dataset.hover !== "false" && !off(item)) show(sub);
+    }, Number((sub ? item.dataset.delay : popup.querySelector<HTMLElement>("[aria-expanded=true]")?.dataset.closeDelay) ?? (sub ? 100 : 0)));
+  };
+
+  listen(menu, "pointermove", (event) => {
+    if (event.pointerType === "touch" || plain) return;
+    const item = itemOf(event.target);
+    const from = apex;
+    apex = [event.clientX, event.clientY];
+    if (!item || item === document.activeElement) return;
+    const open = openSub(popupOf(item));
+    if (open) {
+      const box = open.getBoundingClientRect();
+      const near = box.left >= from[0] ? box.left : box.right;
+      if (inside(apex, from, [near, box.top], [near, box.bottom])) {
+        apex = from;
+        clearTimeout(wait);
+        wait = setTimeout(() => item.matches(":hover") && enter(item), 100);
+        return;
+      }
+    }
+    enter(item);
+  });
+  listen(menu, "pointerout", (event) => {
+    if (event.pointerType === "touch" || plain) return;
+    const item = itemOf(event.target);
+    const to = event.relatedTarget as Element | null;
+    if (!item || item !== document.activeElement || (to && item.contains(to)) || isOpen(subOf(item))) return;
+    clearTimeout(wait);
+    if (isOpen(popupOf(item))) popupOf(item).focus({ preventScroll: true });
+  });
+
+  openers(show, isOpen, itemOf, listen);
+  reflect(menu, isOpen(menu));
+
+  return () => stop.abort();
+}

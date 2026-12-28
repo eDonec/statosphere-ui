@@ -1,13 +1,15 @@
 import type { Children } from "statosphere";
+import contextMenu from "../behaviours/context-menu.client";
 import menu, { type MenuOptions } from "../behaviours/menu.client";
 import { cn } from "./cn";
 import { type Placement, offsets, placed } from "./placement";
 import type { Props } from "./props";
-import { type Attributes, ButtonPart, type PartProps } from "./slot";
+import { type Attributes, ButtonPart, Part, type PartProps, type Render } from "./slot";
 
 interface Root {
   id: string;
   modal: boolean;
+  atCursor: boolean;
   options: MenuOptions;
 }
 
@@ -15,6 +17,8 @@ type Choice = string | number;
 type Change<Value> = (value: Value, event: MouseEvent) => void;
 
 const MenuContext = $context<Root>();
+export const MenuDisabled = $context<boolean>(false);
+export const MenuBar = $context<{ modal: boolean } | null>(null);
 const GroupContext = $context<string | null>(null);
 const RadioContext = $context.live<{ picked: Choice | null; asked: Choice | null }>();
 export const MenuColor = $context<"default" | "inverted" | "default-translucent" | "inverted-translucent">("default");
@@ -22,6 +26,7 @@ export const MenuColor = $context<"default" | "inverted" | "default-translucent"
 const anchorOf = (id: string): string => `--${id}`;
 
 export interface MenuRootProps {
+  disabled?: boolean;
   modal?: boolean;
   loopFocus?: boolean;
   highlightItemOnHover?: boolean;
@@ -30,25 +35,40 @@ export interface MenuRootProps {
   children?: Children;
 }
 
-export function MenuRoot({ modal = true, loopFocus = true, highlightItemOnHover = true, closeParentOnEsc = false, orientation = "vertical", children }: MenuRootProps) {
+export function MenuRoot({
+  disabled = false,
+  modal = true,
+  loopFocus = true,
+  highlightItemOnHover = true,
+  closeParentOnEsc = false,
+  orientation = "vertical",
+  atCursor = false,
+  children,
+}: MenuRootProps & { atCursor?: boolean }) {
   const id = $id();
+  const bar = $use(MenuBar);
+  const off = $use(MenuDisabled);
   return (
     <MenuContext.Provider
-      value={{ id, modal, options: { still: !loopFocus || undefined, plain: !highlightItemOnHover || undefined, escapeAll: closeParentOnEsc || undefined, horizontal: orientation === "horizontal" || undefined } }}
+      value={{ id, modal: bar?.modal ?? modal, atCursor, options: { still: !loopFocus || undefined, plain: !highlightItemOnHover || undefined, escapeAll: closeParentOnEsc || undefined, horizontal: orientation === "horizontal" || undefined } }}
     >
-      {children}
+      <MenuDisabled.Provider value={disabled || off}>{children}</MenuDisabled.Provider>
     </MenuContext.Provider>
   );
 }
 
 export type MenuTriggerProps = PartProps & { openOnHover?: boolean; delay?: number; closeDelay?: number };
 
-export function MenuTrigger({ openOnHover = false, delay, closeDelay, ...props }: MenuTriggerProps) {
+export function MenuTrigger({ openOnHover = false, delay, closeDelay, disabled = false, ...props }: MenuTriggerProps) {
   const { id } = $use(MenuContext);
+  const off = $use(MenuDisabled);
+  const bar = $use(MenuBar);
   return (
     <ButtonPart
       attributes={{
         id: `${id}-trigger`,
+        ...(bar ? { role: "menuitem" } : {}),
+        ...(disabled || off ? { disabled: true } : {}),
         "aria-haspopup": "menu",
         popovertarget: id,
         style: { "anchor-name": anchorOf(id) },
@@ -59,23 +79,46 @@ export function MenuTrigger({ openOnHover = false, delay, closeDelay, ...props }
   );
 }
 
+export type MenuAreaProps = Props<"div"> & { render?: Render };
+
+export function MenuArea({ render, style, children, ...props }: MenuAreaProps) {
+  const { id } = $use(MenuContext);
+  const attributes = { id: `${id}-trigger`, style: { "-webkit-touch-callout": "none", ...(style as object | undefined) } };
+  return render ? (
+    <Part render={render} attributes={{ ...attributes, ...(props as Attributes) }}>
+      {children}
+    </Part>
+  ) : (
+    <div {...attributes} {...props}>
+      {children}
+    </div>
+  );
+}
+
 export type MenuPopupProps = Props<"div"> & Placement & { sub?: boolean };
 
 export function MenuPopup({ sub = false, side = "bottom", align = "start", sideOffset = 0, alignOffset = 0, class: look, style, ...props }: MenuPopupProps) {
-  const { id, modal, options } = $use(MenuContext);
+  const { id, modal, atCursor, options } = $use(MenuContext);
+  const disabled = $use(MenuDisabled);
   const color = $use(MenuColor);
   const attributes = {
     id,
-    popover: "auto",
+    popover: atCursor ? "manual" : "auto",
     role: "menu",
     tabindex: -1,
-    "aria-labelledby": `${id}-trigger`,
+    ...(atCursor ? {} : { "aria-labelledby": `${id}-trigger` }),
     "data-side": side,
     "data-align": align,
-    class: cn(placed(side, align), "outline-none", look, color.startsWith("inverted") && "dark", color.endsWith("translucent") && "cn-menu-translucent"),
+    class: cn(placed(side, align), atCursor && "at-cursor", "outline-none", look, color.startsWith("inverted") && "dark", color.endsWith("translucent") && "cn-menu-translucent"),
     style: { ...offsets(anchorOf(id), sideOffset, alignOffset), ...(style as object | undefined) },
   } as const;
-  return sub ? <div {...attributes} {...props} /> : <div {...attributes} data-modal={modal || undefined} {...props} use={menu.with(options)} />;
+  return sub || (atCursor && disabled) ? (
+    <div {...attributes} {...props} />
+  ) : atCursor ? (
+    <div {...attributes} data-modal="" {...props} use={contextMenu.with(options)} />
+  ) : (
+    <div {...attributes} data-modal={modal || undefined} {...props} use={menu.with(options)} />
+  );
 }
 
 export type MenuItemProps = Omit<Props<"div">, "disabled"> & { disabled?: boolean; closeOnClick?: boolean; label?: string };
@@ -89,16 +132,18 @@ const itemAttributes = (role: string, disabled: boolean, closeOnClick: boolean, 
 });
 
 export function MenuItem({ disabled = false, closeOnClick = true, label, ...props }: MenuItemProps) {
-  return <div {...itemAttributes("menuitem", disabled, closeOnClick, label)} {...props} />;
+  const off = $use(MenuDisabled);
+  return <div {...itemAttributes("menuitem", disabled || off, closeOnClick, label)} {...props} />;
 }
 
 export type MenuSubTriggerProps = Omit<Props<"div">, "disabled"> & { disabled?: boolean; label?: string; openOnHover?: boolean; delay?: number; closeDelay?: number };
 
 export function MenuSubTrigger({ disabled = false, label, openOnHover = true, delay, closeDelay, style, ...props }: MenuSubTriggerProps) {
   const { id } = $use(MenuContext);
+  const off = $use(MenuDisabled);
   return (
     <div
-      {...itemAttributes("menuitem", disabled, false, label)}
+      {...itemAttributes("menuitem", disabled || off, false, label)}
       id={`${id}-trigger`}
       aria-haspopup="menu"
       aria-controls={id}
@@ -143,11 +188,12 @@ export function MenuCheckboxItem({
   children,
   ...props
 }: MenuCheckboxItemProps) {
+  const off = $use(MenuDisabled);
   let own = $state(defaultChecked);
   const on = $derived(checked ?? own);
   return (
     <div
-      {...itemAttributes("menuitemcheckbox", disabled, closeOnClick, label)}
+      {...itemAttributes("menuitemcheckbox", disabled || off, closeOnClick, label)}
       {...props}
       aria-checked={on}
       onClick={(event) => {
@@ -191,9 +237,10 @@ export type MenuRadioItemProps = MenuItemProps & { value: Choice };
 
 export function MenuRadioItem({ value, onClick, disabled = false, closeOnClick = false, label, children, ...props }: MenuRadioItemProps) {
   const radio = $use(RadioContext);
+  const off = $use(MenuDisabled);
   return (
     <div
-      {...itemAttributes("menuitemradio", disabled, closeOnClick, label)}
+      {...itemAttributes("menuitemradio", disabled || off, closeOnClick, label)}
       {...props}
       aria-checked={radio.picked === value}
       onClick={(event) => {

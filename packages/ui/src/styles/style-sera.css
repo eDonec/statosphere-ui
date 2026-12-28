@@ -1047,7 +1047,7 @@
 }
 
 @utility cn-dropdown-menu-content {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/10 bg-popover text-popover-foreground min-w-48 rounded-none p-1.5 shadow-md ring-1 duration-100;
     }
@@ -1055,7 +1055,7 @@
 }
 
 @utility cn-dropdown-menu-content-logical {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply data-[side=inline-start]:slide-in-from-end-2 data-[side=inline-end]:slide-in-from-start-2;
     }
@@ -1063,7 +1063,7 @@
 }
 
 @utility cn-dropdown-menu-item {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply focus:bg-accent focus:text-accent-foreground data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 dark:data-[variant=destructive]:focus:bg-destructive/20 data-[variant=destructive]:focus:text-destructive data-[variant=destructive]:*:[svg]:text-destructive not-data-[variant=destructive]:focus:**:text-accent-foreground gap-2.5 rounded-none px-3 py-2 text-xs font-medium uppercase tracking-wider data-inset:ps-9.5 [&_svg:not([class*='size-'])]:size-3.5;
     }
@@ -1071,7 +1071,7 @@
 }
 
 @utility cn-dropdown-menu-checkbox-item {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground gap-2.5 rounded-none py-2 pe-8 ps-3 text-xs font-medium uppercase tracking-wider data-inset:ps-9.5 [&_svg:not([class*='size-'])]:size-3.5;
     }
@@ -1079,7 +1079,7 @@
 }
 
 @utility cn-dropdown-menu-radio-item {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground gap-2.5 rounded-none py-2 pe-8 ps-3 text-xs font-medium uppercase tracking-wider data-inset:ps-9.5 [&_svg:not([class*='size-'])]:size-3.5;
     }
@@ -1087,7 +1087,7 @@
 }
 
 @utility cn-dropdown-menu-item-indicator {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply absolute end-2 flex items-center justify-center;
     }
@@ -1095,7 +1095,7 @@
 }
 
 @utility cn-dropdown-menu-label {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply px-3 py-2 text-xs uppercase tracking-wider data-inset:ps-9.5 font-semibold text-muted-foreground;
     }
@@ -1103,7 +1103,7 @@
 }
 
 @utility cn-dropdown-menu-separator {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply bg-border/50 -mx-1.5 my-1.5 h-px;
     }
@@ -1111,7 +1111,7 @@
 }
 
 @utility cn-dropdown-menu-shortcut {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply text-muted-foreground group-focus/dropdown-menu-item:text-accent-foreground ms-auto text-xs tracking-widest;
     }
@@ -1119,7 +1119,7 @@
 }
 
 @utility cn-dropdown-menu-sub-trigger {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply focus:bg-accent focus:text-accent-foreground data-open:bg-accent data-open:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground gap-2 rounded-none px-3 py-2 text-xs font-medium uppercase tracking-wider data-inset:ps-9.5 [&_svg:not([class*='size-'])]:size-3.5;
     }
@@ -1127,7 +1127,7 @@
 }
 
 @utility cn-dropdown-menu-sub-content {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/10 bg-popover text-popover-foreground min-w-36 rounded-none p-1.5 shadow-md ring-1 duration-100;
     }
@@ -1135,7 +1135,7 @@
 }
 
 @utility cn-dropdown-menu-subcontent {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply shadow-md;
     }
@@ -3463,7 +3463,7 @@
 }
 
 @utility cn-dropdown-menu-content-aria {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply data-entering:animate-in data-exiting:animate-out data-exiting:fade-out-0 data-entering:fade-in-0 data-exiting:zoom-out-95 data-entering:zoom-in-95 data-[placement=bottom]:slide-in-from-top-2 data-[placement=left]:slide-in-from-right-2 data-[placement=right]:slide-in-from-left-2 data-[placement=top]:slide-in-from-bottom-2 ring-foreground/10 bg-popover text-popover-foreground min-w-48 rounded-none p-1.5 shadow-md ring-1 duration-100;
     }
@@ -3511,7 +3511,7 @@
 }
 
 @utility cn-dropdown-menu-sub-content-aria {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply ring-foreground/10 bg-popover text-popover-foreground min-w-36 rounded-none p-1.5 shadow-md ring-1 duration-100;
     }

@@ -4,8 +4,7 @@ export const triggersOf = (popup: HTMLElement): NodeListOf<HTMLElement> => docum
 
 export const isRtl = (element: Element): boolean => getComputedStyle(element).direction === "rtl";
 
-export function reflect(popup: HTMLElement, open: boolean): void {
-  const [first] = triggersOf(popup);
+export function reflect(popup: HTMLElement, open: boolean, first: Element | undefined = triggersOf(popup)[0]): void {
   for (const trigger of triggersOf(popup)) trigger.ariaExpanded = `${open}`;
   const side = (popup.dataset.wanted ??= popup.dataset.side ?? "");
   popup.dataset.side = side;

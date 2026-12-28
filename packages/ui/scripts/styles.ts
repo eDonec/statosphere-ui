@@ -10,7 +10,7 @@ const drawn = new Map([
   ["cn-checkbox-indicator", "checkbox"],
   ["cn-radio-group-indicator-icon", "radio-group-item"],
 ]);
-const stoodOn = /^cn-(?:(?:button|toggle)(?:-(?:variant|size)-.+)?|input|textarea|label|separator|badge)$/;
+const stoodOn = /^cn-(?:(?:button|toggle)(?:-(?:variant|size)-.+)?|input|textarea|label|separator|badge|dropdown-menu-.+)$/;
 const applied = (name: string, params: string): string => {
   const group = drawn.get(name);
   return params

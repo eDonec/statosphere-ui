@@ -89,7 +89,10 @@ function Parts() {
 
 export type SliderChangeDetails = ChangeDetails & { activeThumbIndex: number };
 
-export type SliderProps = Omit<Props<"div">, "children"> & {
+export type SliderProps = Omit<Props<"div">, "children" | "aria-label" | "aria-labelledby" | "aria-describedby"> & {
+  "aria-label"?: string;
+  "aria-labelledby"?: string;
+  "aria-describedby"?: string;
   value?: Value | null;
   defaultValue?: Value | null;
   min?: number;

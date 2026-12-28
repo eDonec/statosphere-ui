@@ -1,1 +1,1 @@
-{ "lucide": [], "tabler": [], "hugeicons": [], "phosphor": [], "remixicon": [] }
+{ "lucide": ["ClipboardIcon", "FullscreenIcon", "SmartphoneIcon", "TabletIcon"], "tabler": [], "hugeicons": [], "phosphor": [], "remixicon": [] }

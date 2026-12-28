@@ -70,12 +70,7 @@ export function ModalOverlay({ class: look, ...props }: Props<"button">) {
   );
 }
 
-export interface Naming {
-  role?: Props<"dialog">["role"];
-  "aria-label"?: string;
-  "aria-labelledby"?: string;
-  "aria-describedby"?: string;
-}
+export type Naming = Pick<Props<"dialog">, "role" | "aria-label" | "aria-labelledby" | "aria-describedby">;
 
 export function naming({ role, "aria-label": label, "aria-labelledby": labelledby, "aria-describedby": describedby }: Naming, id: string) {
   return {

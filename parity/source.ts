@@ -98,7 +98,8 @@ export function parse(path: string): Module {
         if (init?.type === "ArrowFunctionExpression" || init?.type === "FunctionExpression") part(name, init, init.params as Node[]);
         else if (init?.type === "CallExpression" && /^(cva|variants)$/.test(slice(init.callee))) {
           const groups = slice(init);
-          const source = /variants: looks/.test(groups) ? (/const looks = ({[\s\S]*?\n})/.exec(text)?.[1] ?? "") : groups;
+          const named = /variants: (\w+)[,}\s]/.exec(groups)?.[1];
+          const source = named ? (new RegExp(`const ${named} = ({[\\s\\S]*?\\n})`).exec(text)?.[1] ?? "") : groups;
           found.variants[name] = groupsOf(source);
         } else part(name, item, []);
       }

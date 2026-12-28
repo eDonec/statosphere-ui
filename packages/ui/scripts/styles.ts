@@ -16,7 +16,7 @@ const applied = (name: string, params: string): string => {
   return params
     .split(/\s+/)
     .map((utility) => {
-      if (!group) return utility;
+      if (!group) return name === "cn-slider-thumb" ? utility.replace("focus-visible:", "has-focus-visible:") : utility;
       const [variants, look] = split(utility);
       const own = variants.replaceAll(/group-(data-\[[^\]]*\])\/([\w-]+):/g, (all, state: string, of: string) => (of === group ? `${state}:` : all));
       return `${own.replace("[&>svg]:", "")}before:${look}`;

@@ -2425,7 +2425,7 @@
 @utility cn-slider-thumb {
   @layer components {
     &:where(.style-mira *) {
-      @apply border-ring ring-ring/30 relative size-3 rounded-md border bg-white transition-[color,box-shadow] after:absolute after:-inset-2 hover:ring-2 focus-visible:ring-2 focus-visible:outline-hidden active:ring-2;
+      @apply border-ring ring-ring/30 relative size-3 rounded-md border bg-white transition-[color,box-shadow] after:absolute after:-inset-2 hover:ring-2 has-focus-visible:ring-2 has-focus-visible:outline-hidden active:ring-2;
     }
   }
 }

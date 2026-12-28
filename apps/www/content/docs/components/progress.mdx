@@ -1,0 +1,99 @@
+---
+title: Progress
+description: Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.
+---
+
+<ComponentPreview name="progress-demo" />
+
+## Installation
+
+<Install name="progress" />
+
+## Usage
+
+```tsx showLineNumbers
+import { Progress } from "@/components/ui/progress"
+```
+
+```tsx showLineNumbers
+<Progress value={33} />
+```
+
+## Composition
+
+### With label and value
+
+Use `ProgressLabel` and `ProgressValue` to add a label and value display.
+
+```tsx showLineNumbers
+import {
+  Progress,
+  ProgressLabel,
+  ProgressValue,
+} from "@/components/ui/progress"
+
+export function Example() {
+  return (
+    <Progress value={56} class="w-full max-w-sm">
+      <ProgressLabel>Upload progress</ProgressLabel>
+      <ProgressValue />
+    </Progress>
+  )
+}
+```
+
+```text
+Progress
+├── ProgressLabel
+├── ProgressValue
+└── ProgressTrack
+    └── ProgressIndicator
+```
+
+## Label
+
+Use `ProgressLabel` and `ProgressValue` to add a label and value display.
+
+<ComponentPreview name="progress-label" />
+
+## Controlled
+
+A progress bar that can be controlled by a slider.
+
+<ComponentPreview name="progress-controlled" />
+
+## RTL
+
+To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
+
+<ComponentPreview name="progress-rtl" direction="rtl" />
+
+## API Reference
+
+### Progress
+
+Has the role `progressbar`. With `value={null}` it shows that work goes on, without how far it is.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `number \| null` | - |
+| `min` | `number` | `0` |
+| `max` | `number` | `100` |
+| `format` | `Intl.NumberFormatOptions` | - |
+| `locale` | `string` | `"en-US"` |
+
+### ProgressLabel
+
+The name of the bar.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `class` | `string` | - |
+
+### ProgressValue
+
+The value as text. Its children may be a function of the text and the value.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `children` | `(text: string, value: number \| null) => Children` | - |

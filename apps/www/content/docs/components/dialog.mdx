@@ -1,0 +1,127 @@
+---
+title: Dialog
+description: A window overlaid on either the primary window or another dialog window, rendering the content underneath inert.
+---
+
+<ComponentPreview name="dialog-demo" />
+
+## Installation
+
+<Install name="dialog" />
+
+## Usage
+
+```tsx showLineNumbers
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+```
+
+```tsx showLineNumbers
+<Dialog>
+  <DialogTrigger>Open</DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Are you absolutely sure?</DialogTitle>
+      <DialogDescription>
+        This action cannot be undone. This will permanently delete your account
+        and remove your data from our servers.
+      </DialogDescription>
+    </DialogHeader>
+  </DialogContent>
+</Dialog>
+```
+
+## Composition
+
+Use the following composition to build a `Dialog`:
+
+```text
+Dialog
+├── DialogTrigger
+└── DialogContent
+    ├── DialogHeader
+    │   ├── DialogTitle
+    │   └── DialogDescription
+    └── DialogFooter
+```
+
+## Custom Close Button
+
+Replace the default close control with your own button.
+
+<ComponentPreview name="dialog-close-button" />
+
+## No Close Button
+
+Use `showCloseButton={false}` to hide the close button.
+
+<ComponentPreview name="dialog-no-close-button" />
+
+## Sticky Footer
+
+Keep actions visible while the content scrolls.
+
+<ComponentPreview name="dialog-sticky-footer" />
+
+## Scrollable Content
+
+Long content can scroll while the header stays in view.
+
+<ComponentPreview name="dialog-scrollable-content" />
+
+## RTL
+
+To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
+
+<ComponentPreview name="dialog-rtl" direction="rtl" />
+
+## API Reference
+
+### Dialog
+
+The root. It renders no element. It opens and closes with the `command` attribute of its buttons, so a dialog needs no script.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `modal` | `boolean` | `true` |
+| `disablePointerDismissal` | `boolean` | `false` |
+
+### DialogTrigger, DialogClose
+
+A `<button>`, or the element in `render`.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `Render` | - |
+
+### DialogContent
+
+The window, inside a native `<dialog>`. The browser moves the focus into it, keeps it there and gives it back.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `showCloseButton` | `boolean` | `true` |
+| `class` | `string` | - |
+
+### DialogFooter
+
+A row of buttons at the bottom.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `showCloseButton` | `boolean` | `false` |
+| `class` | `string` | - |
+
+### DialogHeader, DialogTitle, DialogDescription
+
+The title and the description name the dialog for assistive technology.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `class` | `string` | - |

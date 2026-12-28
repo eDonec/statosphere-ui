@@ -13,7 +13,7 @@ export default defineConfig({
   csp: { "img-src": "'self' data: https://github.com https://avatars.githubusercontent.com" },
   redirects: docsRedirects("content/docs"),
   esbuildPlugins: [
-    docs({ site, docs: "content/docs", examples: ["src/examples"], source: (name) => `../../packages/ui/src/ui/${name}.tsx`, strict: false }),
+    docs({ site, docs: "content/docs", examples: ["src/examples"], source: (name) => `../../packages/ui/src/ui/${name}.tsx`, strict: false, fresh: ["components/code-block", "components/toast"] }),
     {
       name: "tailwind",
       setup(build) {

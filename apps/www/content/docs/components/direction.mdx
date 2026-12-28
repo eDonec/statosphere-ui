@@ -1,0 +1,45 @@
+---
+title: Direction
+description: A provider component that sets the text direction for your application.
+---
+
+The `DirectionProvider` component is used to set the text direction (`ltr` or `rtl`) for your application. This is essential for supporting right-to-left languages like Arabic, Hebrew, and Persian.
+
+Here's a preview of the component in RTL mode. Use the language selector to switch the language. To see more examples, look for the RTL section on components pages.
+
+<ComponentPreview name="card-rtl" direction="rtl" previewClassName="h-auto" hideCode />
+
+## Installation
+
+<Install name="direction" />
+
+## Usage
+
+```tsx showLineNumbers
+import { DirectionProvider } from "@/components/ui/direction"
+```
+
+```tsx showLineNumbers
+<html dir="rtl">
+  <body>
+    <DirectionProvider direction="rtl">
+      {children}
+    </DirectionProvider>
+  </body>
+</html>
+```
+
+## useDirection
+
+There are no hooks in StatoSphere. A component reads the direction from the `Direction` context.
+
+```tsx showLineNumbers
+import { Direction } from "@/components/ui/direction"
+
+export function MyComponent() {
+  const direction = $use(Direction)
+  return <div>Current direction: {direction}</div>
+}
+```
+
+The styles do not need the provider. They follow the `dir` attribute of the page.

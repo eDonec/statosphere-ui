@@ -1,0 +1,80 @@
+---
+title: Slider
+description: An input where the user selects a value from within a given range.
+---
+
+<ComponentPreview name="slider-demo" />
+
+## Installation
+
+<Install name="slider" />
+
+## Usage
+
+```tsx
+import { Slider } from "@/components/ui/slider"
+```
+
+```tsx
+<Slider defaultValue={[33]} max={100} step={1} />
+```
+
+## Range
+
+Use an array with two values for a range slider.
+
+<ComponentPreview name="slider-range" />
+
+## Multiple Thumbs
+
+Use an array with multiple values for multiple thumbs.
+
+<ComponentPreview name="slider-multiple" />
+
+## Vertical
+
+Use `orientation="vertical"` for a vertical slider.
+
+<ComponentPreview name="slider-vertical" />
+
+## Controlled
+
+<ComponentPreview name="slider-controlled" />
+
+## Disabled
+
+Use the `disabled` prop to disable the slider.
+
+<ComponentPreview name="slider-disabled" />
+
+## RTL
+
+To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
+
+<ComponentPreview name="slider-rtl" direction="rtl" />
+
+## API Reference
+
+### Slider
+
+Each thumb is a native `<input type="range">`, so a form sends its value.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `number \| number[] \| null` | `null` |
+| `defaultValue` | `number \| number[] \| null` | `null` |
+| `onValueChange` | `(value: number \| number[], details: SliderChangeDetails) => void` | - |
+| `onValueCommitted` | `(value: number \| number[], details: ChangeDetails) => void` | - |
+| `min` | `number` | `0` |
+| `max` | `number` | `100` |
+| `step` | `number` | `1` |
+| `largeStep` | `number` | `10` |
+| `minStepsBetweenValues` | `number` | `0` |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+| `disabled` | `boolean` | `false` |
+| `name` | `string` | - |
+| `format` | `Intl.NumberFormatOptions \| null` | `null` |
+| `locale` | `string \| null` | `null` |
+| `thumbAlignment` | `"center" \| "edge" \| "edge-client-only"` | `"edge"` |
+
+`details` is the second argument of every change handler. `details.cancel()` refuses the change, and `details.event` is the event of the browser.

@@ -1,0 +1,56 @@
+---
+title: Label
+description: Renders an accessible label associated with controls.
+---
+
+<ComponentPreview name="label-demo" />
+
+<Callout>
+  For form fields, use the [Field](/docs/components/field) component which
+  includes built-in label, description, and error handling.
+</Callout>
+
+## Installation
+
+<Install name="label" />
+
+## Usage
+
+```tsx
+import { Label } from "@/components/ui/label"
+```
+
+```tsx
+<Label for="email">Your email address</Label>
+```
+
+## Label in Field
+
+For form fields, use the [Field](/docs/components/field) component which
+includes built-in `FieldLabel`, `FieldDescription`, and `FieldError` components.
+
+```tsx
+<Field>
+  <FieldLabel for="email">Your email address</FieldLabel>
+  <Input id="email" />
+</Field>
+```
+
+<ComponentPreview name="field-demo" previewClassName="h-[44rem]" />
+
+## RTL
+
+To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
+
+<ComponentPreview name="label-rtl" direction="rtl" />
+
+## API Reference
+
+### Label
+
+A native `<label>`. It takes every attribute of one.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `for` | `string` | - |
+| `class` | `string` | - |

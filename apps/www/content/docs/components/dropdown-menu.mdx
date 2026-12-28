@@ -1,0 +1,232 @@
+---
+title: Dropdown Menu
+description: Displays a menu to the user, such as a set of actions or functions, triggered by a button.
+---
+
+<ComponentPreview name="dropdown-menu-demo" />
+
+## Installation
+
+<Install name="dropdown-menu" />
+
+## Usage
+
+```tsx showLineNumbers
+import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+```
+
+```tsx showLineNumbers
+<DropdownMenu>
+  <DropdownMenuTrigger render={<Button variant="outline" />}>
+    Open
+  </DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuGroup>
+      <DropdownMenuLabel>My Account</DropdownMenuLabel>
+      <DropdownMenuItem>Profile</DropdownMenuItem>
+      <DropdownMenuItem>Billing</DropdownMenuItem>
+    </DropdownMenuGroup>
+    <DropdownMenuSeparator />
+    <DropdownMenuGroup>
+      <DropdownMenuItem>Team</DropdownMenuItem>
+      <DropdownMenuItem>Subscription</DropdownMenuItem>
+    </DropdownMenuGroup>
+  </DropdownMenuContent>
+</DropdownMenu>
+```
+
+## Composition
+
+Use the following composition to build a `DropdownMenu`:
+
+```text
+DropdownMenu
+├── DropdownMenuTrigger
+└── DropdownMenuContent
+    ├── DropdownMenuGroup
+    │   ├── DropdownMenuLabel
+    │   ├── DropdownMenuItem
+    │   └── DropdownMenuItem
+    ├── DropdownMenuSeparator
+    ├── DropdownMenuGroup
+    │   ├── DropdownMenuLabel
+    │   ├── DropdownMenuCheckboxItem
+    │   └── DropdownMenuCheckboxItem
+    ├── DropdownMenuSeparator
+    ├── DropdownMenuGroup
+    │   ├── DropdownMenuLabel
+    │   └── DropdownMenuRadioGroup
+    │       ├── DropdownMenuRadioGroupItem
+    │       └── DropdownMenuRadioGroupItem
+    └── DropdownMenuSub
+        ├── DropdownMenuSubTrigger
+        └── DropdownMenuSubContent
+            └── DropdownMenuGroup
+                ├── DropdownMenuLabel
+                ├── DropdownMenuItem
+                └── DropdownMenuItem
+```
+
+## Basic
+
+A basic dropdown menu with labels and separators.
+
+<ComponentPreview name="dropdown-menu-basic" />
+
+## Submenu
+
+Use `DropdownMenuSub` to nest secondary actions.
+
+<ComponentPreview name="dropdown-menu-submenu" />
+
+## Shortcuts
+
+Add `DropdownMenuShortcut` to show keyboard hints.
+
+<ComponentPreview name="dropdown-menu-shortcuts" />
+
+## Icons
+
+Combine icons with labels for quick scanning.
+
+<ComponentPreview name="dropdown-menu-icons" />
+
+## Checkboxes
+
+Use `DropdownMenuCheckboxItem` for toggles.
+
+<ComponentPreview name="dropdown-menu-checkboxes" />
+
+## Checkboxes Icons
+
+Add icons to checkbox items.
+
+<ComponentPreview name="dropdown-menu-checkboxes-icons" />
+
+## Radio Group
+
+Use `DropdownMenuRadioGroup` for exclusive choices.
+
+<ComponentPreview name="dropdown-menu-radio-group" />
+
+## Radio Icons
+
+Show radio options with icons.
+
+<ComponentPreview name="dropdown-menu-radio-icons" />
+
+## Destructive
+
+Use `variant="destructive"` for irreversible actions.
+
+<ComponentPreview name="dropdown-menu-destructive" />
+
+## Avatar
+
+An account switcher dropdown triggered by an avatar.
+
+<ComponentPreview name="dropdown-menu-avatar" />
+
+## Complex
+
+A richer example combining groups, icons, and submenus.
+
+<ComponentPreview name="dropdown-menu-complex" />
+
+## RTL
+
+To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
+
+<ComponentPreview name="dropdown-menu-rtl" direction="rtl" />
+
+## API Reference
+
+### DropdownMenu, DropdownMenuSub
+
+The root. It renders no element.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `modal` | `boolean` | `true` |
+| `loopFocus` | `boolean` | `true` |
+| `highlightItemOnHover` | `boolean` | `true` |
+| `closeParentOnEsc` | `boolean` | `false` |
+| `orientation` | `"horizontal" \| "vertical"` | `"vertical"` |
+
+### DropdownMenuTrigger
+
+A `<button>`, or the element in `render`.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `Render` | - |
+| `openOnHover` | `boolean` | `false` |
+| `delay` | `number` | - |
+| `closeDelay` | `number` | - |
+
+### DropdownMenuContent, DropdownMenuSubContent
+
+A `popover`, placed with CSS anchor positioning. It turns to the other side where there is no room.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `side` | `"top" \| "bottom" \| "left" \| "right" \| "inline-start" \| "inline-end"` | `"bottom"` |
+| `align` | `"start" \| "center" \| "end"` | `"start"` |
+| `sideOffset` | `number` | `4` |
+| `alignOffset` | `number` | `0` |
+
+### DropdownMenuItem
+
+Its `onClick` is where the action goes. `event.preventDefault()` in it keeps the menu open.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"default" \| "destructive"` | `"default"` |
+| `inset` | `boolean` | - |
+| `disabled` | `boolean` | `false` |
+| `closeOnClick` | `boolean` | `true` |
+| `label` | `string` | - |
+
+### DropdownMenuCheckboxItem
+
+Takes the props of an item, with `closeOnClick` off, and:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `checked` | `boolean \| null` | `null` |
+| `defaultChecked` | `boolean` | `false` |
+| `onCheckedChange` | `(checked: boolean, event: MouseEvent) => void` | - |
+
+### DropdownMenuRadioGroup
+
+Holds the choice of its `DropdownMenuRadioItem`s, each of which has a `value`.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `defaultValue` | `string \| number \| null` | `null` |
+| `onValueChange` | `(value: string \| number, event: MouseEvent) => void` | - |
+
+### DropdownMenuSubTrigger
+
+The item that opens a submenu.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `inset` | `boolean` | - |
+| `disabled` | `boolean` | `false` |
+| `openOnHover` | `boolean` | `true` |
+| `delay` | `number` | - |
+| `closeDelay` | `number` | - |
+
+### DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut
+
+A heading, a line and a key hint. The label takes `inset`. A change handler that calls `event.preventDefault()` refuses the change.

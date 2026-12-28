@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { basename, dirname, join, relative, sep } from "node:path";
 import { stylesheet } from "./highlight";
+import { install, published } from "./install";
 import { markdown } from "./markdown";
 import { type Context, parse, type Source } from "./mdx";
 import type { Page } from "./model";
@@ -154,13 +155,14 @@ export function docs({ site, docs: folder, examples: places, source, strict = tr
       },
       source: ({ name, src }) => {
         const path = join(root, src ?? source(name ?? ""));
-        if (existsSync(path)) return load(path);
+        if (existsSync(path)) return load(path).then((found) => (name ? { ...found, code: published(found.code) } : found));
         missing.add(slash(relative(root, path)));
         return Promise.resolve(undefined);
       },
     };
     const slug = slugOf(file);
-    const page: Page = { slug, url: slug ? `/docs/${slug}/` : "/docs/", ...(await parse(raw, context)), markdown: await markdown(raw, context) };
+    const full = await install(raw, context);
+    const page: Page = { slug, url: slug ? `/docs/${slug}/` : "/docs/", ...(await parse(full, context)), markdown: await markdown(full, context) };
     const built = { page, files: [...files], missing: [...missing] };
     await writeFile(stored, JSON.stringify({ key: await keyOf(built.files), built }));
     return built;

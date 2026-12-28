@@ -1,0 +1,71 @@
+---
+title: Switch
+description: A control that allows the user to toggle between checked and not checked.
+---
+
+<ComponentPreview name="switch-demo" />
+
+## Installation
+
+<Install name="switch" />
+
+## Usage
+
+```tsx
+import { Switch } from "@/components/ui/switch"
+```
+
+```tsx
+<Switch />
+```
+
+## Description
+
+<ComponentPreview name="switch-description" />
+
+## Choice Card
+
+Card-style selection where `FieldLabel` wraps the entire `Field` for a clickable card pattern.
+
+<ComponentPreview name="switch-choice-card" />
+
+## Disabled
+
+Add the `disabled` prop to the `Switch` component to disable the switch. Add the `data-disabled` prop to the `Field` component for styling.
+
+<ComponentPreview name="switch-disabled" />
+
+## Invalid
+
+Add the `aria-invalid` prop to the `Switch` component to indicate an invalid state. Add the `data-invalid` prop to the `Field` component for styling.
+
+<ComponentPreview name="switch-invalid" />
+
+## Size
+
+Use the `size` prop to change the size of the switch.
+
+<ComponentPreview name="switch-sizes" />
+
+## RTL
+
+To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
+
+<ComponentPreview name="switch-rtl" direction="rtl" />
+
+## API Reference
+
+### Switch
+
+One native `<input type="checkbox">` with the role `switch`. It takes every attribute of an `<input>`, and:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `"sm" \| "default"` | `"default"` |
+| `checked` | `boolean \| null` | `null` |
+| `defaultChecked` | `boolean` | `false` |
+| `onCheckedChange` | `(checked: boolean, details: ChangeDetails) => void` | - |
+| `readOnly` | `boolean` | `false` |
+| `uncheckedValue` | `string \| null` | `null` |
+
+`details` is the second argument of every change handler. `details.cancel()` refuses the change, and `details.event` is the event of the browser.

@@ -14,6 +14,8 @@ interface Exclusions {
 const flags = new Set(process.argv.slice(2).filter((flag) => flag.startsWith("--")));
 const wanted = process.argv.slice(2).filter((flag) => !flag.startsWith("--"));
 const ledger = JSON.parse(read("parity/ledger.json")) as Item[];
+const asks = (item: Item, name: string): boolean => item.id === name || item.kind === name || item.id.endsWith(`/${name}`);
+for (const name of wanted) if (!ledger.some((item) => asks(item, name))) throw new Error(`Nothing in the ledger is called ${name}`);
 const { categories, rules } = JSON.parse(read("parity/exclusions.json")) as Exclusions;
 const exclusions = rules.map((entry) => ({ ...entry, test: glob(entry.match), count: 0 }));
 for (const { match, category, reason } of rules) if (!categories[category] || !reason) throw new Error(`The exclusion ${match} needs a reason and a category of the list`);
@@ -144,7 +146,7 @@ for (const item of ledger) {
       missing.push(need);
     }
   }
-  if (missing.length === 0 || (wanted.length > 0 && !wanted.some((name) => item.id === name || item.kind === name))) continue;
+  if (missing.length === 0 || (wanted.length > 0 && !wanted.some((name) => asks(item, name)))) continue;
   missingInWanted += missing.length;
   report.push(`${item.id} (${item.from}): ${missing.includes("file") || missing.includes("route") ? "not there" : missing.join(", ")}`);
 }

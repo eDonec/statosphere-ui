@@ -39,6 +39,7 @@
     { "match": "docs/utils/shimmer#{heading:With Marker,preview:shimmer-marker}", "category": "chat", "reason": "Marker belongs to chat" },
     { "match": "docs/changelog/2023-12-new-components#preview:sonner-demo", "category": "guides", "reason": "Toast took its place, as in shadcn" },
     { "match": "docs/react-19#*", "category": "react", "reason": "Peer dependencies of React 19" },
+    { "match": "ui/direction#export:useDirection", "category": "react", "reason": "A hook that reads a context: `$use(Direction)` stands for it" },
     { "match": "ui/*#prop:*.{actionsRef,ref,inputRef,nativeButton}", "category": "react", "reason": "Refs, and telling a hook which tag React rendered" },
     { "match": "ui/*#prop:*.{keepMounted,container}", "category": "platform", "reason": "Content is always in the HTML and shows in the top layer, so nothing is mounted late or moved to another parent" },
     { "match": "ui/{checkbox,radio-group,switch}#slot:*={checkbox-indicator,radio-group-indicator,switch-thumb}", "category": "platform", "reason": "The control is one native input, which has no children: its mark is its ::before, with the same look" },

@@ -9,7 +9,8 @@ export default (chooser: HTMLElement) => {
       sessionStorage.palette = select.value;
     } catch {}
   };
-  select.value = current() ?? "neutral";
+  const kept = current();
+  if (kept && kept !== "default") select.value = kept;
   select.addEventListener("change", change);
   return () => select.removeEventListener("change", change);
 };

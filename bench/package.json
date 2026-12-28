@@ -1,1 +1,27 @@
-{ "name": "bench", "private": true, "type": "module" }
+{
+  "name": "bench",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bench": "node src/run.ts",
+    "test": "node --test --test-reporter=spec src/bench.test.ts"
+  },
+  "devDependencies": {
+    "@base-ui/react": "1.6.0",
+    "@statosphere/ui": "*",
+    "class-variance-authority": "^0.7.1",
+    "cmdk": "^1.1.1",
+    "cn": "^0.2.2",
+    "embla-carousel-react": "8.5.2",
+    "esbuild": "*",
+    "input-otp": "^1.4.2",
+    "lucide-react": "0.474.0",
+    "next-themes": "0.4.6",
+    "react": "19.2.3",
+    "react-day-picker": "^9.7.0",
+    "react-dom": "19.2.3",
+    "react-resizable-panels": "^4",
+    "sonner": "^2.0.0",
+    "vaul": "1.1.2"
+  }
+}

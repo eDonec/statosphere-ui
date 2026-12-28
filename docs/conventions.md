@@ -167,6 +167,15 @@ ENGINES=chromium,firefox,webkit npm run test:browser  # before you call it done
 - WebKit moves focus with `Alt+Tab` and does not focus a button that is clicked.
 - Then fill in the ledger: `npm run parity:tests -- <name>`, as in `parity/tests/README.md`.
 
+## Bench
+
+```sh
+npm run bench        # sizes, written to bench/results.json
+npm run test:bench   # fails when ours is not strictly smaller
+```
+
+A component joins the bench with a page `bench/site/src/pages/<name>.tsx` that uses every part of it, in a `<main>`. The script and the CSS of that page stand against shadcn's file, bundled for production with everything it imports except React. Script alone and script with CSS must be smaller, minified, with gzip and with Brotli, for each component and for all together. A chunk that holds the class merger fails: see Classes. shadcn's side keeps its `cn-*` names, which makes it smaller than what its users ship.
+
 ## Still to come
 
-The bench and the pictures beside the reference.
+The pictures beside the reference.

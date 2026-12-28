@@ -1,0 +1,188 @@
+{
+  "react": {
+    "raw": 192458,
+    "gzip": 60100,
+    "brotli": 51700
+  },
+  "base": {
+    "ours": {
+      "raw": 9914,
+      "gzip": 2710,
+      "brotli": 2346
+    },
+    "theirs": {
+      "raw": 8946,
+      "gzip": 2391,
+      "brotli": 2046
+    }
+  },
+  "rows": [
+    {
+      "name": "button",
+      "ours": {
+        "script": {
+          "raw": 0,
+          "gzip": 0,
+          "brotli": 0
+        },
+        "style": {
+          "raw": 10862,
+          "gzip": 1503,
+          "brotli": 1332
+        },
+        "html": {
+          "raw": 356,
+          "gzip": 221,
+          "brotli": 161
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 35544,
+          "gzip": 14508,
+          "brotli": 12857
+        },
+        "style": {
+          "raw": 10862,
+          "gzip": 1532,
+          "brotli": 1366
+        }
+      },
+      "merger": []
+    },
+    {
+      "name": "dialog",
+      "ours": {
+        "script": {
+          "raw": 0,
+          "gzip": 0,
+          "brotli": 0
+        },
+        "style": {
+          "raw": 19208,
+          "gzip": 2716,
+          "brotli": 2396
+        },
+        "html": {
+          "raw": 2217,
+          "gzip": 761,
+          "brotli": 614
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 97991,
+          "gzip": 35198,
+          "brotli": 31533
+        },
+        "style": {
+          "raw": 18203,
+          "gzip": 2678,
+          "brotli": 2357
+        }
+      },
+      "merger": []
+    },
+    {
+      "name": "dropdown-menu",
+      "ours": {
+        "script": {
+          "raw": 7490,
+          "gzip": 3672,
+          "brotli": 3269
+        },
+        "style": {
+          "raw": 22235,
+          "gzip": 2919,
+          "brotli": 2585
+        },
+        "html": {
+          "raw": 5679,
+          "gzip": 1186,
+          "brotli": 956
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 178920,
+          "gzip": 63070,
+          "brotli": 55031
+        },
+        "style": {
+          "raw": 18348,
+          "gzip": 2386,
+          "brotli": 2104
+        }
+      },
+      "merger": []
+    }
+  ],
+  "all": {
+    "name": "all",
+    "ours": {
+      "script": {
+        "raw": 7490,
+        "gzip": 3672,
+        "brotli": 3269
+      },
+      "style": {
+        "raw": 47801,
+        "gzip": 7277,
+        "brotli": 6311
+      },
+      "html": {
+        "raw": 8252,
+        "gzip": 2168,
+        "brotli": 1731
+      }
+    },
+    "theirs": {
+      "script": {
+        "raw": 194159,
+        "gzip": 67262,
+        "brotli": 58484
+      },
+      "style": {
+        "raw": 41962,
+        "gzip": 6355,
+        "brotli": 5507
+      }
+    }
+  },
+  "missing": [
+    "alert",
+    "aspect-ratio",
+    "avatar",
+    "badge",
+    "breadcrumb",
+    "button-group",
+    "card",
+    "carousel",
+    "checkbox",
+    "direction",
+    "empty",
+    "field",
+    "input",
+    "input-group",
+    "input-otp",
+    "item",
+    "kbd",
+    "label",
+    "native-select",
+    "pagination",
+    "progress",
+    "radio-group",
+    "separator",
+    "skeleton",
+    "slider",
+    "spinner",
+    "switch",
+    "table",
+    "textarea",
+    "toggle",
+    "toggle-group"
+  ],
+  "ownOnly": [
+    "code-block"
+  ]
+}

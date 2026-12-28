@@ -22,7 +22,9 @@
     "test:browser": "npm run build:cases && playwright test -c packages/ui/playwright.config.ts",
     "themes": "node packages/ui/scripts/themes.ts",
     "parity:tests": "node parity/tests/src/cli.ts",
-    "parity:tests:self": "node --test \"parity/tests/src/*.test.ts\""
+    "parity:tests:self": "node --test \"parity/tests/src/*.test.ts\"",
+    "bench": "npm run bench -w bench",
+    "test:bench": "npm test -w bench"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",

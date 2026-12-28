@@ -49,6 +49,8 @@ Port all of shadcn/ui, its component library and its website, to StatoSphere. Th
 
 ## Working in parallel
 
+`docs/parallel.md` holds the rules for each agent.
+
 - Each agent has its own git worktree and owns the paths in its brief. It commits small, rebases on `master` and pushes to it.
 - Shared files (conventions, styles pipeline, docs engine, `package.json`) have one owner. Others ask for a change.
 - A fault or a missing ability of StatoSphere is not worked around. It goes to `docs/upstream/<slug>.md` with the smallest code that shows it, what was expected and what happened. The framework is fixed, a new version is published and the code is then written the straight way.

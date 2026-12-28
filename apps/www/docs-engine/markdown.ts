@@ -17,7 +17,7 @@ export async function markdown(raw: string, context: Context): Promise<string> {
     const src = attribute(tag, "src");
     pieces.push(raw.slice(at, match.index));
     at = match.index + tag.length;
-    if (attribute(tag, "type") === "block") pieces.push(`[${name}](${context.site}/view/${name}/)`);
+    if (attribute(tag, "type") === "block") pieces.push(`[${name}](${context.site}/view/vega/${name}/)`);
     else if (part === "ComponentPreview") pieces.push(fence(await context.example(name ?? "")));
     else pieces.push(fence(await context.source({ name, src })));
   }

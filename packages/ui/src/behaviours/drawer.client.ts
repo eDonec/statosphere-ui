@@ -26,7 +26,7 @@ interface Hold {
 }
 
 const popups = "[data-slot=drawer-popup]";
-const ignored = "[data-swipe-ignore],[data-base-ui-swipe-ignore]";
+const ignored = "[data-base-ui-swipe-ignore]";
 const controls = `button,a,input,select,textarea,label,[role=button],[data-slot=drawer-content],${ignored}`;
 
 const clamp = (value: number, low: number, high: number): number => Math.min(Math.max(value, low), high);
@@ -46,6 +46,7 @@ export default (popup: HTMLElement, { points = [], start = points[0], step }: Dr
   let offset = 0;
   let swipe: Swipe | undefined;
   let waiting = false;
+  let pen = false;
   let hold: Hold | undefined;
 
   const direction = (): string => popup.dataset.swipeDirection!;
@@ -84,6 +85,7 @@ export default (popup: HTMLElement, { points = [], start = points[0], step }: Dr
     value = clamp(value || 0, 0, 1);
     if (parents.length === 0) put(overlay, "swipe-progress", value);
     else for (const parent of parents) put(parent, "swipe-progress", swipe ? value : 0);
+    if (value === 0) flag(parents, "nested-drawer-swiping", false);
   };
 
   const settle = (): void => {
@@ -161,8 +163,8 @@ export default (popup: HTMLElement, { points = [], start = points[0], step }: Dr
     swipe.along = along;
     const next = offset + along;
     put(popup, `swipe-movement-${upright() ? "y" : "x"}`, `${((next < 0 && snaps() ? -Math.sqrt(-next) - offset : along) + swipe.lead) * sign()}px`);
-    if (Math.abs(along) >= 10) flag(parents, "nested-drawer-swiping", true);
     progress(along);
+    if (along >= 10) flag(parents, "nested-drawer-swiping", true);
   };
 
   const dismiss = (velocity: number, along: number): void => {
@@ -240,6 +242,7 @@ export default (popup: HTMLElement, { points = [], start = points[0], step }: Dr
   };
 
   on("pointerdown", (event) => {
+    pen = event.pointerType === "pen";
     if (event.pointerType === "touch" || event.button || !open || busy() || event.defaultPrevented) return;
     if (inside(event.target as Element, `[data-slot=drawer-content],${ignored}`)) return;
     waiting = !grab(event);
@@ -274,7 +277,7 @@ export default (popup: HTMLElement, { points = [], start = points[0], step }: Dr
     (event) => {
       const target = event.target as Element;
       const touch = event.touches[0];
-      if (swipe || !touch || !open || busy() || target.matches("input[type=range]") || inside(target, ignored)) return;
+      if (swipe || pen || !touch || !open || busy() || target.matches("input[type=range]") || inside(target, ignored)) return;
       const scroller = scrolls(target, upright());
       hold = { x: touch.clientX, y: touch.clientY, scroller, crossable: !!scrolls(target, !upright()), allowed: !scroller, crossed: false };
     },

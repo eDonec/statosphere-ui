@@ -1,4 +1,6 @@
 import type { Children } from "statosphere";
+import { AlertDialog, AlertDialogContent, AlertDialogTitle, AlertDialogTrigger } from "@statosphere/ui/alert-dialog";
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@statosphere/ui/dialog";
 import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger, type DrawerProps } from "@statosphere/ui/drawer";
 
 function Sample({ name = "Drawer", children, ...props }: DrawerProps & { name?: string; children?: Children }) {
@@ -77,8 +79,51 @@ export const Scroll = () => (
     </div>
     <input type="range" aria-label="Range" />
     <input aria-label="Name" value="Some text" />
-    <div data-swipe-ignore data-testid="ignored" style="height: 20px">
+    <div data-base-ui-swipe-ignore data-testid="ignored" style="height: 20px">
       Ignored
     </div>
+    <div data-swipe-ignore data-testid="legacy" style="height: 20px">
+      Not ignored
+    </div>
+    <div contenteditable data-testid="editable" style="user-select: text">
+      Editable
+    </div>
+    <textarea aria-label="Notes">Some notes</textarea>
+    <p data-testid="text">Plain text</p>
+    <button type="button">Action</button>
+  </Sample>
+);
+
+export const Edges = () => (
+  <div>
+    {(["up", "down", "left", "right"] as const).map((direction) => (
+      <Sample name={direction} swipeDirection={direction} {...(direction === "down" ? { snapPoints: ["500px", 1] } : {})}>
+        <div data-testid={`${direction} tall`} style="width: 80px; height: 60px; overflow-y: auto">
+          <div style="height: 600px">Tall</div>
+        </div>
+        <div data-testid={`${direction} wide`} style="width: 80px; height: 60px; overflow-x: auto">
+          <div style="width: 600px; height: 40px">Wide</div>
+        </div>
+      </Sample>
+    ))}
+  </div>
+);
+
+export const Others = () => (
+  <Sample name="first">
+    <Sample name="second">
+      <Dialog>
+        <DialogTrigger>Open dialog</DialogTrigger>
+        <DialogContent>
+          <DialogTitle>Dialog</DialogTitle>
+        </DialogContent>
+      </Dialog>
+      <AlertDialog>
+        <AlertDialogTrigger>Open alert</AlertDialogTrigger>
+        <AlertDialogContent>
+          <AlertDialogTitle>Alert</AlertDialogTitle>
+        </AlertDialogContent>
+      </AlertDialog>
+    </Sample>
   </Sample>
 );

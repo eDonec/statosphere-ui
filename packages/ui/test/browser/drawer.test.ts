@@ -364,6 +364,67 @@ test.describe("Drawer nested", () => {
     await expect(popup(page, "first")).toBeVisible();
   });
 
+  test("a dialog in a nested drawer is no drawer", async ({ page, visit }) => {
+    await visit("drawer/Others");
+    const [first, second] = [page.locator("[data-slot=drawer-popup]").nth(0), page.locator("[data-slot=drawer-popup]").nth(1)];
+    await open(page, "first");
+    await open(page, "second");
+    for (const [name, role] of [
+      ["dialog", "dialog"],
+      ["alert", "alertdialog"],
+    ] as const) {
+      await page.getByRole("button", { name: `Open ${name}` }).click();
+      await expect(page.getByRole(role, { name: name === "alert" ? "Alert" : "Dialog", exact: true })).toBeVisible();
+      expect(await place(first, "--nested-drawers")).toBe("1");
+      await expect(second).not.toHaveAttribute("data-nested-drawer-open");
+      expect(await place(second, "--nested-drawers")).toBe("0");
+      await page.keyboard.press("Escape");
+    }
+    await expect(popup(page, "second")).toBeVisible();
+  });
+
+  test("keeps its height in pixels while the one in front closes and when it opens again", async ({ page, visit }) => {
+    await visit("drawer/Nested");
+    const first = page.locator("[data-slot=drawer-popup]").nth(0);
+    await open(page, "first");
+    const height = `${await first.evaluate((element) => (element as HTMLElement).offsetHeight)}px`;
+    await open(page, "second");
+    expect(await place(first, "--drawer-height")).toBe(height);
+    expect(
+      await page.evaluate(() => {
+        const [first, second] = document.querySelectorAll<HTMLElement>("[data-slot=drawer-popup]");
+        const dialog = second!.closest("dialog")!;
+        const state = (): unknown[] => [first!.style.getPropertyValue("--drawer-height"), first!.hasAttribute("data-nested-drawer-open")];
+        dialog.close();
+        const closing = state();
+        dialog.showModal();
+        return [closing, state()];
+      }),
+    ).toEqual([
+      [height, false],
+      [height, true],
+    ]);
+  });
+
+  test("the swipe that turns back before it is let go is none", async ({ page, visit }) => {
+    await visit("drawer/Nested");
+    const first = page.locator("[data-slot=drawer-popup]").nth(0);
+    await open(page, "first");
+    await open(page, "second");
+    const [x, y] = await middle(handle(page, "second"));
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x, y + 5);
+    await expect(popup(page, "second")).toHaveAttribute("data-swiping", "");
+    await expect(first).not.toHaveAttribute("data-nested-drawer-swiping");
+    await page.mouse.move(x, y + 20);
+    await expect(first).toHaveAttribute("data-nested-drawer-swiping", "");
+    await page.mouse.move(x, y);
+    await expect(first).not.toHaveAttribute("data-nested-drawer-swiping");
+    await page.mouse.up();
+    await expect(popup(page, "second")).toBeVisible();
+  });
+
   test("the swipe that turns back leaves the one behind as it was", async ({ page, visit }) => {
     await visit("drawer/Nested");
     const first = page.locator("[data-slot=drawer-popup]").nth(0);
@@ -441,13 +502,168 @@ test.describe("Drawer touch", () => {
     ] as const;
     expect(await finger(page.getByRole("slider"), down)).toEqual([false, false]);
     expect(await finger(page.getByTestId("ignored"), down)).toEqual([false, false]);
-    const name = page.getByRole("textbox");
+    const name = page.getByRole("textbox", { name: "Name" });
     await name.selectText();
     expect(await finger(name, down)).toEqual([false, false]);
     await expect(popup(page)).toBeVisible();
     await name.evaluate((element: HTMLInputElement) => element.setSelectionRange(0, 0));
     await finger(name, down);
     await gone(page);
+  });
+});
+
+test.describe("Drawer touch on a scroller", () => {
+  const swiping = (page: Page, name: string): Promise<boolean> => popup(page, name).evaluate((element) => element.hasAttribute("data-swiping"));
+  const touch = async (at: Locator, moves: readonly (readonly [number, number])[]): Promise<[boolean, boolean]> => {
+    const drawer = at.locator("xpath=ancestor::*[@data-slot='drawer-popup'][1]");
+    await drawer.evaluate((element) => {
+      new MutationObserver(() => element.hasAttribute("data-swiping") && element.setAttribute("data-swiped", "")).observe(element, { attributeFilter: ["data-swiping"] });
+      element.removeAttribute("data-swiped");
+    });
+    const prevented = await finger(at, moves);
+    const swiped = await drawer.evaluate((element) => element.hasAttribute("data-swiped"));
+    return [prevented.some(Boolean), swiped];
+  };
+
+  for (const [name, axis, edge, x, y] of [
+    ["up", "tall", 540, 0, -1],
+    ["down", "tall", 0, 0, 1],
+    ["left", "wide", 520, -1, 0],
+    ["right", "wide", 0, 1, 0],
+  ] as const)
+    test(`with ${name} the ${axis} scroller swipes from its ${edge === 0 ? "start" : "end"} edge only, and only that way`, async ({ page, visit }) => {
+      await visit("drawer/Edges");
+      await open(page, name);
+      const scroller = page.getByTestId(`${name} ${axis}`);
+      const scroll = (to: number): Promise<void> => scroller.evaluate((element, [to, axis]) => element.scrollTo(axis === "tall" ? { top: to } : { left: to }), [to, axis] as const);
+      await scroll(260);
+      expect(await touch(scroller, [[x * 5, y * 5], [x * 20, y * 20]])).toEqual([false, false]);
+      await scroll(edge);
+      expect(await touch(scroller, [[-x * 5, -y * 5], [-x * 20, -y * 20]])).toEqual([false, false]);
+      const cross = page.getByTestId(`${name} ${axis === "tall" ? "wide" : "tall"}`);
+      await cross.evaluate((element) => element.scrollTo(100, 100));
+      expect(await touch(cross, [[y * 8, x * 8], [y * 60, x * 60]])).toEqual([false, false]);
+      expect(await touch(cross, [[x * 3 + y * 4, y * 3 + x * 4], [x * 28 + y * 4, y * 28 + x * 4]])).toEqual([true, true]);
+      await expect(popup(page, name)).toBeVisible();
+      await settled(page);
+      expect(await touch(scroller, [[x * 5, y * 5], [x * 200, y * 400], [x * 260, y * 560]])).toEqual([true, true]);
+      await gone(page, name);
+    });
+
+  test("the swipe begins once the list has scrolled back to its edge", async ({ page, visit }) => {
+    await visit("drawer/Scroll");
+    await open(page);
+    const list = page.getByTestId("scroller");
+    const states = await list.evaluate(async (element) => {
+      const box = element.getBoundingClientRect();
+      const drawer = element.closest("[data-slot=drawer-popup]")!;
+      const send = (type: string, dy: number): boolean => {
+        const event = new Event(type, { bubbles: true, cancelable: true });
+        Object.defineProperty(event, "touches", { value: type === "touchend" ? [] : [{ clientX: box.x + 5, clientY: box.y + 5 + dy }] });
+        return !element.dispatchEvent(event);
+      };
+      element.scrollTop = 30;
+      send("touchstart", 0);
+      const first = [send("touchmove", 10), drawer.hasAttribute("data-swiping")];
+      element.scrollTop = 0;
+      const second = [send("touchmove", 20), drawer.hasAttribute("data-swiping")];
+      send("touchend", 20);
+      return [first, second];
+    });
+    expect(states).toEqual([
+      [false, false],
+      [true, true],
+    ]);
+    expect(await swiping(page, "Drawer")).toBe(false);
+  });
+
+  test("a finger that comes from outside does not make it jump, and swipes on", async ({ page, visit }) => {
+    await visit("drawer/Basic");
+    await open(page);
+    const box = (await popup(page).boundingBox())!;
+    const [moved, shut] = await page.locator("[data-slot=drawer-overlay]").evaluate(
+      async (element, from) => {
+        const drawer = document.querySelector<HTMLElement>("[data-slot=drawer-popup]")!;
+        const send = (type: string, y: number): void => {
+          const event = new Event(type, { bubbles: true, cancelable: true });
+          Object.defineProperty(event, "touches", { value: type === "touchend" ? [] : [{ clientX: 640, clientY: y }] });
+          element.dispatchEvent(event);
+        };
+        send("touchstart", from - 50);
+        send("touchmove", from + 20);
+        const moved = [drawer.hasAttribute("data-swiping"), drawer.style.getPropertyValue("--drawer-swipe-movement-y")];
+        send("touchmove", from + 200);
+        send("touchend", 0);
+        await new Promise((done) => requestAnimationFrame(done));
+        return [moved, !drawer.closest("dialog")!.open];
+      },
+      box.y,
+    );
+    expect(moved).toEqual([true, "0px"]);
+    expect(shut).toBe(true);
+  });
+});
+
+test.describe("Drawer pointers", () => {
+  const send = (at: Locator, events: readonly (readonly [string, object])[]): Promise<boolean[]> =>
+    at.evaluate((element, events) => {
+      const box = element.getBoundingClientRect();
+      const drawer = element.closest("[data-slot=drawer-popup]")!;
+      return events.map(([type, { dy = 0, ...init }]: readonly [string, { dy?: number }]) => {
+        const at = { clientX: box.x + box.width / 2, clientY: box.y + box.height / 2 + dy };
+        const event = type.startsWith("touch") ? new Event(type, { bubbles: true, cancelable: true }) : new PointerEvent(type, { bubbles: true, cancelable: true, isPrimary: true, ...at, ...init });
+        if (type.startsWith("touch")) Object.defineProperty(event, "touches", { value: [at] });
+        element.dispatchEvent(event);
+        return drawer.hasAttribute("data-swiping");
+      });
+    }, events);
+
+  test("a swipe ends when another button takes over, and a pen selects text", async ({ page, visit }) => {
+    await visit("drawer/Scroll");
+    await open(page);
+    const [x, y] = await middle(handle(page));
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x, y + 8);
+    await expect(popup(page)).toHaveAttribute("data-swiping", "");
+    expect(await send(handle(page), [["pointermove", { buttons: 2, dy: 12 }], ["pointermove", { buttons: 0, dy: 30 }]])).toEqual([false, false]);
+    await page.mouse.up();
+    expect(
+      await send(page.getByRole("button", { name: "Action" }), [
+        ["pointerdown", { pointerType: "pen", buttons: 1 }],
+        ["touchstart", {}],
+        ["touchmove", { dy: 10 }],
+      ]),
+    ).toEqual([false, false, false]);
+  });
+
+  test("a mouse swipe clears the selection, a finger keeps it and does not swipe", async ({ page, visit }) => {
+    await visit("drawer/Scroll");
+    await open(page);
+    const selected = (): Promise<string> => page.evaluate(() => getSelection()!.toString());
+    for (const name of ["text", "editable"]) {
+      await page.getByTestId(name).selectText();
+      expect(await selected()).not.toBe("");
+      expect(await finger(page.getByTestId(name), [[0, 10], [0, 60]])).toEqual([false, false]);
+      expect(await selected()).not.toBe("");
+    }
+    await page.getByTestId("text").selectText();
+    await drag(page, handle(page), 0, 30);
+    expect(await selected()).toBe("");
+    const notes = page.getByRole("textbox", { name: "Notes" });
+    await notes.selectText();
+    expect(await finger(notes, [[0, 10], [0, 60]])).toEqual([false, false]);
+  });
+
+  test("a finger swipes from a button and from data-swipe-ignore, and a tap is a click", async ({ page, visit }) => {
+    await visit("drawer/Scroll");
+    await open(page);
+    expect(await finger(page.getByRole("button", { name: "Action" }), [[0, 10], [0, 30]])).toEqual([true, true]);
+    expect(await finger(page.getByTestId("legacy"), [[0, 5], [0, 30]])).toEqual([true, true]);
+    await expect(popup(page)).toBeVisible();
+    await finger(page.getByTestId("text"), []);
+    await expect(popup(page)).not.toHaveAttribute("data-swiping");
+    await expect(popup(page)).toBeVisible();
   });
 });
 

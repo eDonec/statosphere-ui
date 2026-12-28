@@ -1,23 +1,11 @@
 {
   "source": "packages/embla-carousel/src/__tests__/events.test.ts",
   "cases": {
-    "➡️ Events > Events added with on(): > Calls the provided callback when its associated event are emitted": {
-      "ported": "packages/ui/test/carousel/events.test.ts > Events > Events added with on(): > Calls the provided callback when its associated event are emitted"
-    },
-    "➡️ Events > Events added with on(): > Calls all callbacks associated with a specific event": {
-      "ported": "packages/ui/test/carousel/events.test.ts > Events > Events added with on(): > Calls all callbacks associated with a specific event"
-    },
-    "➡️ Events > Events added with on(): > Calls the provided callback when emit() is triggered by the user": {
-      "ported": "packages/ui/test/carousel/events.test.ts > Events > Events added with on(): > Calls the provided callback when emit() is triggered by the user"
-    },
-    "➡️ Events > Events added with on(): > Will NOT fire a callback when a different event is emitted": {
-      "ported": "packages/ui/test/carousel/events.test.ts > Events > Events added with on(): > Will NOT fire a callback when a different event is emitted"
-    },
-    "➡️ Events > Events added with on(): > Will NOT fire a callback anymore when it has been removed with off()": {
-      "ported": "packages/ui/test/carousel/events.test.ts > Events > Events added with on(): > Will NOT fire a callback anymore when it has been removed with off()"
-    },
-    "➡️ Events > Events added with on(): > Will NOT fire any callback anymore when event store is destroyed": {
-      "ported": "packages/ui/test/carousel/events.test.ts > Events > Events added with on(): > Will NOT fire any callback anymore when event store is destroyed"
-    }
+    "➡️ Events > Events added with on(): > Calls the provided callback when its associated event are emitted": "open",
+    "➡️ Events > Events added with on(): > Calls all callbacks associated with a specific event": "open",
+    "➡️ Events > Events added with on(): > Calls the provided callback when emit() is triggered by the user": "open",
+    "➡️ Events > Events added with on(): > Will NOT fire a callback when a different event is emitted": "open",
+    "➡️ Events > Events added with on(): > Will NOT fire a callback anymore when it has been removed with off()": "open",
+    "➡️ Events > Events added with on(): > Will NOT fire any callback anymore when event store is destroyed": "open"
   }
 }

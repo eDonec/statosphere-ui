@@ -1,29 +1,13 @@
 {
   "source": "packages/embla-carousel/src/__tests__/align-ltr.test.ts",
   "cases": {
-    "➡️ Align - Horizontal LTR > Is correct for slides WITHOUT MARGINS and ALIGN is: > Start": {
-      "ported": "packages/ui/test/carousel/align-ltr.test.ts > Align - Horizontal LTR > Is correct for slides WITHOUT MARGINS and ALIGN is: > Start"
-    },
-    "➡️ Align - Horizontal LTR > Is correct for slides WITHOUT MARGINS and ALIGN is: > Center": {
-      "ported": "packages/ui/test/carousel/align-ltr.test.ts > Align - Horizontal LTR > Is correct for slides WITHOUT MARGINS and ALIGN is: > Center"
-    },
-    "➡️ Align - Horizontal LTR > Is correct for slides WITHOUT MARGINS and ALIGN is: > End": {
-      "ported": "packages/ui/test/carousel/align-ltr.test.ts > Align - Horizontal LTR > Is correct for slides WITHOUT MARGINS and ALIGN is: > End"
-    },
-    "➡️ Align - Horizontal LTR > Is correct for slides WITHOUT MARGINS and ALIGN is: > Custom": {
-      "ported": "packages/ui/test/carousel/align-ltr.test.ts > Align - Horizontal LTR > Is correct for slides WITHOUT MARGINS and ALIGN is: > Custom"
-    },
-    "➡️ Align - Horizontal LTR > Is correct for slides WITH MARGINS and ALIGN is: > Start": {
-      "ported": "packages/ui/test/carousel/align-ltr.test.ts > Align - Horizontal LTR > Is correct for slides WITH MARGINS and ALIGN is: > Start"
-    },
-    "➡️ Align - Horizontal LTR > Is correct for slides WITH MARGINS and ALIGN is: > Center": {
-      "ported": "packages/ui/test/carousel/align-ltr.test.ts > Align - Horizontal LTR > Is correct for slides WITH MARGINS and ALIGN is: > Center"
-    },
-    "➡️ Align - Horizontal LTR > Is correct for slides WITH MARGINS and ALIGN is: > End": {
-      "ported": "packages/ui/test/carousel/align-ltr.test.ts > Align - Horizontal LTR > Is correct for slides WITH MARGINS and ALIGN is: > End"
-    },
-    "➡️ Align - Horizontal LTR > Is correct for slides WITH MARGINS and ALIGN is: > Custom": {
-      "ported": "packages/ui/test/carousel/align-ltr.test.ts > Align - Horizontal LTR > Is correct for slides WITH MARGINS and ALIGN is: > Custom"
-    }
+    "➡️ Align - Horizontal LTR > Is correct for slides WITHOUT MARGINS and ALIGN is: > Start": "open",
+    "➡️ Align - Horizontal LTR > Is correct for slides WITHOUT MARGINS and ALIGN is: > Center": "open",
+    "➡️ Align - Horizontal LTR > Is correct for slides WITHOUT MARGINS and ALIGN is: > End": "open",
+    "➡️ Align - Horizontal LTR > Is correct for slides WITHOUT MARGINS and ALIGN is: > Custom": "open",
+    "➡️ Align - Horizontal LTR > Is correct for slides WITH MARGINS and ALIGN is: > Start": "open",
+    "➡️ Align - Horizontal LTR > Is correct for slides WITH MARGINS and ALIGN is: > Center": "open",
+    "➡️ Align - Horizontal LTR > Is correct for slides WITH MARGINS and ALIGN is: > End": "open",
+    "➡️ Align - Horizontal LTR > Is correct for slides WITH MARGINS and ALIGN is: > Custom": "open"
   }
 }

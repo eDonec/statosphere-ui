@@ -1,11 +1,7 @@
 {
   "source": "packages/embla-carousel/src/__tests__/scrollProgress-vertical.test.ts",
   "cases": {
-    "➡️ ScrollProgress - Vertical > Is correct for each snap point when: > Slides are WITHOUT MARGINS": {
-      "ported": "packages/ui/test/carousel/scrollProgress-vertical.test.ts > ScrollProgress - Vertical > Is correct for each snap point when: > Slides are WITHOUT MARGINS"
-    },
-    "➡️ ScrollProgress - Vertical > Is correct for each snap point when: > Slides are WITH MARGINS": {
-      "ported": "packages/ui/test/carousel/scrollProgress-vertical.test.ts > ScrollProgress - Vertical > Is correct for each snap point when: > Slides are WITH MARGINS"
-    }
+    "➡️ ScrollProgress - Vertical > Is correct for each snap point when: > Slides are WITHOUT MARGINS": "open",
+    "➡️ ScrollProgress - Vertical > Is correct for each snap point when: > Slides are WITH MARGINS": "open"
   }
 }

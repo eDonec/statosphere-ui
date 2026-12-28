@@ -1,281 +1,97 @@
 {
   "source": "packages/embla-carousel/src/__tests__/loop-ltr.test.ts",
   "cases": {
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Position when align is START and the carousel is scrolled: > Ahead of wrap around location:": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Position when align is START and the carousel is scrolled: > Ahead of wrap around location:"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Position when align is START and the carousel is scrolled: > Just before wrap around location:": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Position when align is START and the carousel is scrolled: > Just before wrap around location:"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 0": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 0"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 1": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 1"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 2": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 2"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 3": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 3"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 4": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 4"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 5": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 5"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 6": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 6"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 0": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 0"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 1": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 1"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 2": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 2"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 3": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 3"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 4": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 4"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 5": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 5"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 6": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 6"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Position when align is CENTER and the carousel is scrolled: > Ahead of wrap around location:": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Position when align is CENTER and the carousel is scrolled: > Ahead of wrap around location:"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Position when align is CENTER and the carousel is scrolled: > Just before wrap around location:": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Position when align is CENTER and the carousel is scrolled: > Just before wrap around location:"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 0": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 0"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 1": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 1"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 2": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 2"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 3": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 3"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 4": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 4"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 5": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 5"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 6": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 6"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 0": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 0"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 1": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 1"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 2": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 2"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 3": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 3"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 4": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 4"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 5": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 5"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 6": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 6"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Position when align is END and the carousel is scrolled: > Ahead of wrap around location:": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Position when align is END and the carousel is scrolled: > Ahead of wrap around location:"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Position when align is END and the carousel is scrolled: > Just before wrap around location:": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Position when align is END and the carousel is scrolled: > Just before wrap around location:"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 0": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 0"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 1": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 1"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 2": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 2"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 3": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 3"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 4": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 4"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 5": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 5"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 6": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 6"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 0": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 0"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 1": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 1"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 2": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 2"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 3": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 3"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 4": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 4"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 5": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 5"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 6": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 6"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Position when align is START and the carousel is scrolled: > Ahead of wrap around location:": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Position when align is START and the carousel is scrolled: > Ahead of wrap around location:"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Position when align is START and the carousel is scrolled: > Just before wrap around location:": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Position when align is START and the carousel is scrolled: > Just before wrap around location:"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 0": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 0"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 1": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 1"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 2": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 2"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 3": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 3"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 4": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 4"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 5": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 5"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 0": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 0"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 1": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 1"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 2": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 2"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 3": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 3"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 4": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 4"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 5": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 5"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Position when align is CENTER and the carousel is scrolled: > Ahead of wrap around location:": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Position when align is CENTER and the carousel is scrolled: > Ahead of wrap around location:"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Position when align is CENTER and the carousel is scrolled: > Just before wrap around location:": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Position when align is CENTER and the carousel is scrolled: > Just before wrap around location:"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 0": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 0"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 1": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 1"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 2": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 2"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 3": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 3"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 4": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 4"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 5": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 5"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 6": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 6"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 0": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 0"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 1": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 1"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 2": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 2"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 3": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 3"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 4": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 4"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 5": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 5"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 6": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 6"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Position when align is END and the carousel is scrolled: > Ahead of wrap around location:": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Position when align is END and the carousel is scrolled: > Ahead of wrap around location:"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Position when align is END and the carousel is scrolled: > Just before wrap around location:": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Position when align is END and the carousel is scrolled: > Just before wrap around location:"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 0": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 0"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 1": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 1"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 2": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 2"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 3": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 3"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 4": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 4"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 5": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 5"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 0": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 0"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 1": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 1"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 2": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 2"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 3": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 3"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 4": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 4"
-    },
-    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 5": {
-      "ported": "packages/ui/test/carousel/loop-ltr.test.ts > Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 5"
-    }
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Position when align is START and the carousel is scrolled: > Ahead of wrap around location:": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Position when align is START and the carousel is scrolled: > Just before wrap around location:": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 0": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 1": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 2": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 3": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 4": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 5": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 6": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 0": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 1": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 2": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 3": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 4": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 5": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 6": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Position when align is CENTER and the carousel is scrolled: > Ahead of wrap around location:": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Position when align is CENTER and the carousel is scrolled: > Just before wrap around location:": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 0": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 1": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 2": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 3": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 4": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 5": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 6": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 0": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 1": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 2": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 3": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 4": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 5": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 6": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Position when align is END and the carousel is scrolled: > Ahead of wrap around location:": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Position when align is END and the carousel is scrolled: > Just before wrap around location:": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 0": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 1": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 2": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 3": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 4": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 5": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 6": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 0": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 1": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 2": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 3": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 4": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 5": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITHOUT MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 6": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Position when align is START and the carousel is scrolled: > Ahead of wrap around location:": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Position when align is START and the carousel is scrolled: > Just before wrap around location:": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 0": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 1": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 2": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 3": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 4": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > To loop point location: > 5": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 0": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 1": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 2": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 3": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 4": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is START and the carousel is scrolled: > Just before loop point location (0.01px): > 5": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Position when align is CENTER and the carousel is scrolled: > Ahead of wrap around location:": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Position when align is CENTER and the carousel is scrolled: > Just before wrap around location:": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 0": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 1": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 2": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 3": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 4": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 5": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > To loop point location: > 6": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 0": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 1": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 2": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 3": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 4": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 5": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is CENTER and the carousel is scrolled: > Just before loop point location (0.01px): > 6": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Position when align is END and the carousel is scrolled: > Ahead of wrap around location:": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Position when align is END and the carousel is scrolled: > Just before wrap around location:": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 0": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 1": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 2": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 3": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 4": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > To loop point location: > 5": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 0": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 1": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 2": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 3": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 4": "open",
+    "➡️ Loop - Horizontal LTR > Carousel with slides WITH MARGINS has correct: > Slide positions when align is END and the carousel is scrolled: > Just before loop point location (0.01px): > 5": "open"
   }
 }

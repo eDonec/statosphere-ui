@@ -1,53 +1,21 @@
 {
   "source": "packages/embla-carousel/src/__tests__/selectedAndPreviousSnap-rtl.test.ts",
   "cases": {
-    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:FALSE when: > startIndex is NOT set": {
-      "ported": "packages/ui/test/carousel/selectedAndPreviousSnap-rtl.test.ts > SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:FALSE when: > startIndex is NOT set"
-    },
-    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:FALSE when: > startIndex is set": {
-      "ported": "packages/ui/test/carousel/selectedAndPreviousSnap-rtl.test.ts > SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:FALSE when: > startIndex is set"
-    },
-    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:FALSE when: > User tries to scrollNext() past the last slide": {
-      "ported": "packages/ui/test/carousel/selectedAndPreviousSnap-rtl.test.ts > SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:FALSE when: > User tries to scrollNext() past the last slide"
-    },
-    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:FALSE when: > User tries to scrollPrev before the first slide": {
-      "ported": "packages/ui/test/carousel/selectedAndPreviousSnap-rtl.test.ts > SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:FALSE when: > User tries to scrollPrev before the first slide"
-    },
-    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:FALSE when: > User tries to scrollTo() an index more than last index": {
-      "ported": "packages/ui/test/carousel/selectedAndPreviousSnap-rtl.test.ts > SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:FALSE when: > User tries to scrollTo() an index more than last index"
-    },
-    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:FALSE when: > User tries to scrollTo() an index less than first index": {
-      "ported": "packages/ui/test/carousel/selectedAndPreviousSnap-rtl.test.ts > SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:FALSE when: > User tries to scrollTo() an index less than first index"
-    },
-    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:FALSE when: > Stepping forward one snap at a time from the beginning": {
-      "ported": "packages/ui/test/carousel/selectedAndPreviousSnap-rtl.test.ts > SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:FALSE when: > Stepping forward one snap at a time from the beginning"
-    },
-    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:FALSE when: > Stepping backward one snap at a time from the end": {
-      "ported": "packages/ui/test/carousel/selectedAndPreviousSnap-rtl.test.ts > SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:FALSE when: > Stepping backward one snap at a time from the end"
-    },
-    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:TRUE when: > startIndex is NOT set": {
-      "ported": "packages/ui/test/carousel/selectedAndPreviousSnap-rtl.test.ts > SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:TRUE when: > startIndex is NOT set"
-    },
-    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:TRUE when: > startIndex is set": {
-      "ported": "packages/ui/test/carousel/selectedAndPreviousSnap-rtl.test.ts > SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:TRUE when: > startIndex is set"
-    },
-    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:TRUE when: > User tries to scrollNext() past the last slide": {
-      "ported": "packages/ui/test/carousel/selectedAndPreviousSnap-rtl.test.ts > SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:TRUE when: > User tries to scrollNext() past the last slide"
-    },
-    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:TRUE when: > User tries to scrollPrev before the first slide": {
-      "ported": "packages/ui/test/carousel/selectedAndPreviousSnap-rtl.test.ts > SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:TRUE when: > User tries to scrollPrev before the first slide"
-    },
-    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:TRUE when: > User tries to scrollTo() an index more than last index": {
-      "ported": "packages/ui/test/carousel/selectedAndPreviousSnap-rtl.test.ts > SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:TRUE when: > User tries to scrollTo() an index more than last index"
-    },
-    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:TRUE when: > User tries to scrollTo() an index less than first index": {
-      "ported": "packages/ui/test/carousel/selectedAndPreviousSnap-rtl.test.ts > SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:TRUE when: > User tries to scrollTo() an index less than first index"
-    },
-    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:TRUE when: > Stepping forward one snap at a time from the beginning": {
-      "ported": "packages/ui/test/carousel/selectedAndPreviousSnap-rtl.test.ts > SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:TRUE when: > Stepping forward one snap at a time from the beginning"
-    },
-    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:TRUE when: > Stepping backward one snap at a time from the end": {
-      "ported": "packages/ui/test/carousel/selectedAndPreviousSnap-rtl.test.ts > SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:TRUE when: > Stepping backward one snap at a time from the end"
-    }
+    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:FALSE when: > startIndex is NOT set": "open",
+    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:FALSE when: > startIndex is set": "open",
+    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:FALSE when: > User tries to scrollNext() past the last slide": "open",
+    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:FALSE when: > User tries to scrollPrev before the first slide": "open",
+    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:FALSE when: > User tries to scrollTo() an index more than last index": "open",
+    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:FALSE when: > User tries to scrollTo() an index less than first index": "open",
+    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:FALSE when: > Stepping forward one snap at a time from the beginning": "open",
+    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:FALSE when: > Stepping backward one snap at a time from the end": "open",
+    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:TRUE when: > startIndex is NOT set": "open",
+    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:TRUE when: > startIndex is set": "open",
+    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:TRUE when: > User tries to scrollNext() past the last slide": "open",
+    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:TRUE when: > User tries to scrollPrev before the first slide": "open",
+    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:TRUE when: > User tries to scrollTo() an index more than last index": "open",
+    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:TRUE when: > User tries to scrollTo() an index less than first index": "open",
+    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:TRUE when: > Stepping forward one snap at a time from the beginning": "open",
+    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal RTL > Is correct when LOOP:TRUE when: > Stepping backward one snap at a time from the end": "open"
   }
 }

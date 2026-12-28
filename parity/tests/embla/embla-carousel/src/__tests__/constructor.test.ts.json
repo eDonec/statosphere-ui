@@ -1,17 +1,9 @@
 {
   "source": "packages/embla-carousel/src/__tests__/constructor.test.ts",
   "cases": {
-    "➡️ EmblaCarousel > Does NOT TRHOW when initialized and > All necessary nodes are provided": {
-      "ported": "packages/ui/test/carousel/constructor.test.ts > EmblaCarousel > Does NOT TRHOW when initialized and > All necessary nodes are provided"
-    },
-    "➡️ EmblaCarousel > Does NOT TRHOW when initialized and > The slide nodes are omitted": {
-      "ported": "packages/ui/test/carousel/constructor.test.ts > EmblaCarousel > Does NOT TRHOW when initialized and > The slide nodes are omitted"
-    },
-    "➡️ EmblaCarousel > Does TRHOW when initialized and > The root node parameter is omitted": {
-      "ported": "packages/ui/test/carousel/constructor.test.ts > EmblaCarousel > Does TRHOW when initialized and > The root node parameter is omitted"
-    },
-    "➡️ EmblaCarousel > Does TRHOW when initialized and > The container node is omitted": {
-      "ported": "packages/ui/test/carousel/constructor.test.ts > EmblaCarousel > Does TRHOW when initialized and > The container node is omitted"
-    }
+    "➡️ EmblaCarousel > Does NOT TRHOW when initialized and > All necessary nodes are provided": "open",
+    "➡️ EmblaCarousel > Does NOT TRHOW when initialized and > The slide nodes are omitted": "open",
+    "➡️ EmblaCarousel > Does TRHOW when initialized and > The root node parameter is omitted": "open",
+    "➡️ EmblaCarousel > Does TRHOW when initialized and > The container node is omitted": "open"
   }
 }

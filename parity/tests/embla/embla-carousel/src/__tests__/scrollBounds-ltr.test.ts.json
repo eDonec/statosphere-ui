@@ -1,17 +1,9 @@
 {
   "source": "packages/embla-carousel/src/__tests__/scrollBounds-ltr.test.ts",
   "cases": {
-    "➡️ ScrollBounds - Horizontal LTR > When the carousel is outside its bounds and its location is past the START bounds: > It does NOT settle": {
-      "ported": "packages/ui/test/carousel/scrollBounds-ltr.test.ts > ScrollBounds - Horizontal LTR > When the carousel is outside its bounds and its location is past the START bounds: > It does NOT settle"
-    },
-    "➡️ ScrollBounds - Horizontal LTR > When the carousel is outside its bounds and its location is past the START bounds: > Target is set to equal the START bound": {
-      "ported": "packages/ui/test/carousel/scrollBounds-ltr.test.ts > ScrollBounds - Horizontal LTR > When the carousel is outside its bounds and its location is past the START bounds: > Target is set to equal the START bound"
-    },
-    "➡️ ScrollBounds - Horizontal LTR > When the carousel is outside its bounds and its location is past the END bounds: > It does NOT settle": {
-      "ported": "packages/ui/test/carousel/scrollBounds-ltr.test.ts > ScrollBounds - Horizontal LTR > When the carousel is outside its bounds and its location is past the END bounds: > It does NOT settle"
-    },
-    "➡️ ScrollBounds - Horizontal LTR > When the carousel is outside its bounds and its location is past the END bounds: > Target is set to equal the END bound": {
-      "ported": "packages/ui/test/carousel/scrollBounds-ltr.test.ts > ScrollBounds - Horizontal LTR > When the carousel is outside its bounds and its location is past the END bounds: > Target is set to equal the END bound"
-    }
+    "➡️ ScrollBounds - Horizontal LTR > When the carousel is outside its bounds and its location is past the START bounds: > It does NOT settle": "open",
+    "➡️ ScrollBounds - Horizontal LTR > When the carousel is outside its bounds and its location is past the START bounds: > Target is set to equal the START bound": "open",
+    "➡️ ScrollBounds - Horizontal LTR > When the carousel is outside its bounds and its location is past the END bounds: > It does NOT settle": "open",
+    "➡️ ScrollBounds - Horizontal LTR > When the carousel is outside its bounds and its location is past the END bounds: > Target is set to equal the END bound": "open"
   }
 }

@@ -1,17 +1,9 @@
 {
   "source": "packages/embla-carousel/src/__tests__/breakpoints.test.ts",
   "cases": {
-    "➡️ Breakpoints > Applies options at the root level when no media query match": {
-      "ported": "packages/ui/test/carousel/breakpoints.test.ts > Breakpoints > Applies options at the root level when no media query match"
-    },
-    "➡️ Breakpoints > Applies options for a matching media query": {
-      "ported": "packages/ui/test/carousel/breakpoints.test.ts > Breakpoints > Applies options for a matching media query"
-    },
-    "➡️ Breakpoints > Applies options for the last matching query if multiple queries match and options are in conflict": {
-      "ported": "packages/ui/test/carousel/breakpoints.test.ts > Breakpoints > Applies options for the last matching query if multiple queries match and options are in conflict"
-    },
-    "➡️ Breakpoints > Merges options when multiple queries match and options are not in conflict": {
-      "ported": "packages/ui/test/carousel/breakpoints.test.ts > Breakpoints > Merges options when multiple queries match and options are not in conflict"
-    }
+    "➡️ Breakpoints > Applies options at the root level when no media query match": "open",
+    "➡️ Breakpoints > Applies options for a matching media query": "open",
+    "➡️ Breakpoints > Applies options for the last matching query if multiple queries match and options are in conflict": "open",
+    "➡️ Breakpoints > Merges options when multiple queries match and options are not in conflict": "open"
   }
 }

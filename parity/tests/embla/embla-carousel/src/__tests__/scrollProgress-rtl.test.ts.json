@@ -1,11 +1,7 @@
 {
   "source": "packages/embla-carousel/src/__tests__/scrollProgress-rtl.test.ts",
   "cases": {
-    "➡️ ScrollProgress - Horizontal RTL > Is correct for each snap point when: > Slides are WITHOUT MARGINS": {
-      "ported": "packages/ui/test/carousel/scrollProgress-rtl.test.ts > ScrollProgress - Horizontal RTL > Is correct for each snap point when: > Slides are WITHOUT MARGINS"
-    },
-    "➡️ ScrollProgress - Horizontal RTL > Is correct for each snap point when: > Slides are WITH MARGINS": {
-      "ported": "packages/ui/test/carousel/scrollProgress-rtl.test.ts > ScrollProgress - Horizontal RTL > Is correct for each snap point when: > Slides are WITH MARGINS"
-    }
+    "➡️ ScrollProgress - Horizontal RTL > Is correct for each snap point when: > Slides are WITHOUT MARGINS": "open",
+    "➡️ ScrollProgress - Horizontal RTL > Is correct for each snap point when: > Slides are WITH MARGINS": "open"
   }
 }

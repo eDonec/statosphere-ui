@@ -1,29 +1,13 @@
 {
   "source": "packages/embla-carousel/src/__tests__/align-vertical.test.ts",
   "cases": {
-    "➡️ Align - Vertical > Is correct for slides WITHOUT MARGINS and ALIGN is: > Start": {
-      "ported": "packages/ui/test/carousel/align-vertical.test.ts > Align - Vertical > Is correct for slides WITHOUT MARGINS and ALIGN is: > Start"
-    },
-    "➡️ Align - Vertical > Is correct for slides WITHOUT MARGINS and ALIGN is: > Center": {
-      "ported": "packages/ui/test/carousel/align-vertical.test.ts > Align - Vertical > Is correct for slides WITHOUT MARGINS and ALIGN is: > Center"
-    },
-    "➡️ Align - Vertical > Is correct for slides WITHOUT MARGINS and ALIGN is: > End": {
-      "ported": "packages/ui/test/carousel/align-vertical.test.ts > Align - Vertical > Is correct for slides WITHOUT MARGINS and ALIGN is: > End"
-    },
-    "➡️ Align - Vertical > Is correct for slides WITHOUT MARGINS and ALIGN is: > Custom": {
-      "ported": "packages/ui/test/carousel/align-vertical.test.ts > Align - Vertical > Is correct for slides WITHOUT MARGINS and ALIGN is: > Custom"
-    },
-    "➡️ Align - Vertical > Is correct for slides WITH MARGINS and ALIGN is: > Start": {
-      "ported": "packages/ui/test/carousel/align-vertical.test.ts > Align - Vertical > Is correct for slides WITH MARGINS and ALIGN is: > Start"
-    },
-    "➡️ Align - Vertical > Is correct for slides WITH MARGINS and ALIGN is: > Center": {
-      "ported": "packages/ui/test/carousel/align-vertical.test.ts > Align - Vertical > Is correct for slides WITH MARGINS and ALIGN is: > Center"
-    },
-    "➡️ Align - Vertical > Is correct for slides WITH MARGINS and ALIGN is: > End": {
-      "ported": "packages/ui/test/carousel/align-vertical.test.ts > Align - Vertical > Is correct for slides WITH MARGINS and ALIGN is: > End"
-    },
-    "➡️ Align - Vertical > Is correct for slides WITH MARGINS and ALIGN is: > Custom": {
-      "ported": "packages/ui/test/carousel/align-vertical.test.ts > Align - Vertical > Is correct for slides WITH MARGINS and ALIGN is: > Custom"
-    }
+    "➡️ Align - Vertical > Is correct for slides WITHOUT MARGINS and ALIGN is: > Start": "open",
+    "➡️ Align - Vertical > Is correct for slides WITHOUT MARGINS and ALIGN is: > Center": "open",
+    "➡️ Align - Vertical > Is correct for slides WITHOUT MARGINS and ALIGN is: > End": "open",
+    "➡️ Align - Vertical > Is correct for slides WITHOUT MARGINS and ALIGN is: > Custom": "open",
+    "➡️ Align - Vertical > Is correct for slides WITH MARGINS and ALIGN is: > Start": "open",
+    "➡️ Align - Vertical > Is correct for slides WITH MARGINS and ALIGN is: > Center": "open",
+    "➡️ Align - Vertical > Is correct for slides WITH MARGINS and ALIGN is: > End": "open",
+    "➡️ Align - Vertical > Is correct for slides WITH MARGINS and ALIGN is: > Custom": "open"
   }
 }

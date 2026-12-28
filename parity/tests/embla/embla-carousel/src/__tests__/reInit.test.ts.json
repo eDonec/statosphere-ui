@@ -1,11 +1,7 @@
 {
   "source": "packages/embla-carousel/src/__tests__/reInit.test.ts",
   "cases": {
-    "➡️ ReInit > Picks up changes in element dimensions": {
-      "ported": "packages/ui/test/carousel/reInit.test.ts > ReInit > Picks up changes in element dimensions"
-    },
-    "➡️ ReInit > Picks up changes in slide count changes": {
-      "ported": "packages/ui/test/carousel/reInit.test.ts > ReInit > Picks up changes in slide count changes"
-    }
+    "➡️ ReInit > Picks up changes in element dimensions": "open",
+    "➡️ ReInit > Picks up changes in slide count changes": "open"
   }
 }

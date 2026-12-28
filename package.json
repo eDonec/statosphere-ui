@@ -20,6 +20,7 @@
     "parity": "node parity/check.ts",
     "build:cases": "node packages/ui/test/cases.ts && stato build --config packages/ui/test/site/stato.config.ts",
     "test:browser": "npm run build:cases && playwright test -c packages/ui/playwright.config.ts",
+    "test:www": "playwright test -c apps/www/playwright.config.ts",
     "themes": "node packages/ui/scripts/themes.ts",
     "parity:tests": "node parity/tests/src/cli.ts",
     "parity:tests:self": "node --test \"parity/tests/src/*.test.ts\"",

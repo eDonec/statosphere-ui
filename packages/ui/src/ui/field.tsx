@@ -102,14 +102,15 @@ export function FieldSeparator({ children, class: look, ...props }: Props<"div">
 const messages = (errors: readonly ({ message?: string } | null)[]): string[] => [...new Set(errors.map((error) => error?.message ?? ""))];
 
 export function FieldError({ class: look, children, errors = [], ...props }: Props<"div"> & { errors?: ({ message?: string } | null)[] }) {
-  const all = $derived(messages(errors));
+  const given = Boolean(children);
+  const all = $derived(messages(given ? [] : errors));
   const shown = $derived(all.filter((message) => message !== ""));
   return (
-    <div role="alert" data-slot="field-error" class={cn("cn-field-error font-normal empty:hidden", look)} {...props}>
+    <div role="alert" data-slot="field-error" class={cn("cn-field-error font-normal", look)} {...props} hidden={!given && shown.length === 0}>
       {children}
       {all.length === 1 ? (all[0] ?? "") : ""}
       {all.length > 1 && (
-        <ul class="ml-4 flex list-disc flex-col gap-1">
+        <ul class="ms-4 flex list-disc flex-col gap-1">
           {shown.map((message) => (
             <li key={message}>{message}</li>
           ))}

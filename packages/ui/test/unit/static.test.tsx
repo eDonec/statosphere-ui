@@ -1,0 +1,220 @@
+import assert from "node:assert/strict";
+import { describe, test } from "node:test";
+import { render } from "statosphere/test";
+import { Avatar, AvatarFallback, AvatarImage } from "@statosphere/ui/avatar";
+import { Badge } from "@statosphere/ui/badge";
+import { BreadcrumbLink } from "@statosphere/ui/breadcrumb";
+import { ButtonGroup, ButtonGroupText } from "@statosphere/ui/button-group";
+import { Direction, DirectionProvider } from "@statosphere/ui/direction";
+import { Field, FieldError, FieldSeparator } from "@statosphere/ui/field";
+import { Input } from "@statosphere/ui/input";
+import { Item } from "@statosphere/ui/item";
+import { Label } from "@statosphere/ui/label";
+import { PaginationLink } from "@statosphere/ui/pagination";
+import { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from "@statosphere/ui/progress";
+import { Separator } from "@statosphere/ui/separator";
+import { conformance } from "./conformance";
+
+const inProgress = (part: JSX.Element) => <Progress value={40}>{part}</Progress>;
+const inAvatar = (part: JSX.Element) => <Avatar>{part}</Avatar>;
+
+conformance("Separator", Separator);
+conformance("Avatar", Avatar);
+conformance("AvatarImage", AvatarImage, { props: { src: "/test.png" }, wrap: inAvatar, render: false });
+conformance("AvatarFallback", AvatarFallback, { wrap: inAvatar, render: false });
+conformance("Input", Input, { render: false });
+conformance("Badge", Badge);
+conformance("BreadcrumbLink", BreadcrumbLink);
+conformance("ButtonGroupText", ButtonGroupText);
+conformance("Item", Item);
+conformance("Progress", Progress, { props: { value: 50 }, render: false });
+conformance("ProgressTrack", ProgressTrack, { wrap: inProgress });
+conformance("ProgressIndicator", ProgressIndicator, { wrap: inProgress, render: false });
+conformance("ProgressLabel", ProgressLabel, { wrap: inProgress });
+conformance("ProgressValue", ProgressValue, { wrap: inProgress, render: false });
+
+const show = async (element: JSX.Element) => (await render(element)).html;
+const attribute = (html: string, slot: string, name: string): string | undefined => {
+  const tag = new RegExp(`<\\w+[^>]*data-slot="${slot}"[^>]*>`).exec(html)?.[0] ?? "";
+  return new RegExp(` ${name}="([^"]*)"`).exec(tag)?.[1];
+};
+const textOf = (html: string, slot: string): string => new RegExp(`data-slot="${slot}"[^>]*>(.*?)</`).exec(html)?.[1]?.replace(/<[^>]*>/g, "") ?? "";
+
+describe("render", () => {
+  test("an element that a function returns takes the look of the part", async () => {
+    const { html, live } = await render(
+      <Badge variant="outline" render={(props) => <a href="#link" {...props} />}>
+        Open
+      </Badge>,
+    );
+    assert.match(html, /^<a href="#link" data-slot="badge" data-variant="outline" class="[^"]*cn-badge-variant-outline[^"]*">Open<\/a>$/);
+    assert.deepEqual(live, []);
+  });
+
+  test("a label stands in for the text of a button group", async () => {
+    const html = await show(<ButtonGroupText render={<Label for="url" />}>https://</ButtonGroupText>);
+    assert.match(html, /^<label [^>]*for="url"/);
+    assert.match(html, /cn-button-group-text/);
+    assert.match(html, /cn-label/);
+    assert.match(html, />https:\/\/<\/label>$/);
+  });
+});
+
+describe("Progress", () => {
+  test("sets the ARIA attributes", async () => {
+    const html = await show(
+      <Progress value={30}>
+        <ProgressLabel>Downloading</ProgressLabel>
+        <ProgressValue />
+      </Progress>,
+    );
+    assert.equal(attribute(html, "progress", "role"), "progressbar");
+    assert.equal(attribute(html, "progress", "aria-valuenow"), "30");
+    assert.equal(attribute(html, "progress", "aria-valuemin"), "0");
+    assert.equal(attribute(html, "progress", "aria-valuemax"), "100");
+    assert.equal(attribute(html, "progress", "aria-valuetext"), (0.3).toLocaleString("en-US", { style: "percent" }));
+    assert.ok(attribute(html, "progress-label", "id"));
+    assert.equal(attribute(html, "progress", "aria-labelledby"), attribute(html, "progress-label", "id"));
+    assert.equal(textOf(html, "progress-label"), "Downloading");
+  });
+
+  test("shows the value as a percentage when it has no children", async () => {
+    const html = await show(
+      <Progress value={30}>
+        <ProgressValue />
+      </Progress>,
+    );
+    assert.equal(textOf(html, "progress-value"), (0.3).toLocaleString("en-US", { style: "percent" }));
+  });
+
+  test("formats the value", async () => {
+    const format: Intl.NumberFormatOptions = { style: "currency", currency: "USD" };
+    const expected = new Intl.NumberFormat("en-US", format).format(30);
+    const html = await show(
+      <Progress value={30} format={format}>
+        <ProgressValue />
+      </Progress>,
+    );
+    assert.equal(textOf(html, "progress-value"), expected);
+    assert.equal(attribute(html, "progress", "aria-valuetext"), expected);
+  });
+
+  test("formats in the locale", async () => {
+    const html = await show(
+      <Progress value={70.51} format={{ style: "decimal", minimumFractionDigits: 2, maximumFractionDigits: 2 }} locale="de-DE">
+        <ProgressValue />
+      </Progress>,
+    );
+    assert.equal(textOf(html, "progress-value"), new Intl.NumberFormat("de-DE").format(70.51));
+  });
+
+  test("gives the formatted and the plain value to its children", async () => {
+    const format: Intl.NumberFormatOptions = { style: "currency", currency: "USD" };
+    const given: unknown[][] = [];
+    const note = (...args: unknown[]) => {
+      given.push(args);
+      return "";
+    };
+    await show(
+      <Progress value={30} format={format}>
+        <ProgressValue children={note} />
+      </Progress>,
+    );
+    await show(
+      <Progress value={null} format={format}>
+        <ProgressValue children={note} />
+      </Progress>,
+    );
+    assert.deepEqual(given, [
+      [new Intl.NumberFormat("en-US", format).format(30), 30],
+      ["indeterminate", null],
+    ]);
+  });
+
+  test("is indeterminate, progressing or complete", async () => {
+    for (const [value, status] of [
+      [null, "indeterminate"],
+      [40, "progressing"],
+      [100, "complete"],
+    ] as const)
+      assert.equal(attribute(await show(<Progress value={value} />), "progress", `data-${status}`), "");
+    assert.equal(attribute(await show(<Progress value={null} />), "progress", "aria-valuenow"), undefined);
+    assert.equal(attribute(await show(<Progress value={null} />), "progress", "aria-valuetext"), "indeterminate progress");
+  });
+
+  test("counts from min to max", async () => {
+    const html = await show(<Progress value={15} min={10} max={20} />);
+    assert.match(attribute(html, "progress-indicator", "style") ?? "", /width: ?50%/);
+  });
+});
+
+function Probe() {
+  const direction = $use(Direction);
+  return <span>{direction}</span>;
+}
+
+describe("DirectionProvider", () => {
+  test("is ltr outside a provider", async () => {
+    assert.equal(await show(<Probe />), "<span>ltr</span>");
+  });
+
+  test("gives its direction to what is inside", async () => {
+    for (const direction of ["rtl", "ltr"] as const)
+      assert.equal(
+        await show(
+          <DirectionProvider direction={direction}>
+            <Probe />
+          </DirectionProvider>,
+        ),
+        `<span>${direction}</span>`,
+      );
+  });
+});
+
+describe("FieldError", () => {
+  const items = (html: string) => [...html.matchAll(/<li[^>]*>(.*?)<\/li>/g)].map(([, text]) => text);
+
+  test("shows its children before the errors", async () => {
+    const html = await show(<FieldError errors={[{ message: "No" }]}>Yes</FieldError>);
+    assert.equal(html.replace(/<template[\s\S]*<\/template>/g, "").replace(/<[^>]*>/g, ""), "Yes");
+  });
+
+  test("shows one message as text, also when it comes twice", async () => {
+    const html = await show(<FieldError errors={[{ message: "Too short" }, { message: "Too short" }]} />);
+    assert.equal(html.replace(/<template[\s\S]*<\/template>/g, "").replace(/<[^>]*>/g, ""), "Too short");
+  });
+
+  test("shows several messages as a list, each once, and leaves out errors without one", async () => {
+    assert.deepEqual(items(await show(<FieldError errors={[{ message: "a" }, null, { message: "b" }, { message: "a" }, {}]} />)), ["a", "b"]);
+  });
+});
+
+describe("Field", () => {
+  test("writes its marks as the words that the styles ask for", async () => {
+    const html = await show(<Field data-invalid data-disabled="false" orientation="horizontal" />);
+    assert.equal(attribute(html, "field", "data-invalid"), "true");
+    assert.equal(attribute(html, "field", "data-disabled"), undefined);
+    assert.equal(attribute(html, "field", "data-orientation"), "horizontal");
+  });
+
+  test("a separator says whether it has content", async () => {
+    assert.equal(attribute(await show(<FieldSeparator />), "field-separator", "data-content"), "false");
+    assert.equal(attribute(await show(<FieldSeparator>Or</FieldSeparator>), "field-separator", "data-content"), "true");
+  });
+});
+
+describe("classes", () => {
+  test("the class of the author wins over the layout of an orientation", async () => {
+    const field = attribute(await show(<Field class="flex-row" />), "field", "class")?.split(" ") ?? [];
+    assert.ok(field.includes("flex-row") && !field.includes("flex-col"));
+    const group = attribute(await show(<ButtonGroup orientation="vertical" class="flex-row" />), "button-group", "class")?.split(" ") ?? [];
+    assert.ok(group.includes("flex-row") && !group.includes("flex-col"));
+  });
+
+  test("the current page of a pagination looks and says so", async () => {
+    const html = await show(<PaginationLink href="#" isActive />);
+    assert.equal(attribute(html, "pagination-link", "aria-current"), "page");
+    assert.equal(attribute(html, "pagination-link", "data-active"), "true");
+    assert.match(attribute(html, "pagination-link", "class") ?? "", /cn-button-variant-outline/);
+  });
+});

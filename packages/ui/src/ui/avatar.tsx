@@ -1,6 +1,8 @@
 import imageStatus from "../behaviours/image-status.client";
 import { cn } from "../lib/cn";
 import type { Props } from "../lib/props";
+import { styleText } from "../lib/style";
+import { type Attributes, Part, type Render } from "../lib/slot";
 
 export type ImageLoadingStatus = "loading" | "loaded" | "error";
 
@@ -12,17 +14,19 @@ declare global {
   }
 }
 
-export function Avatar({ class: look, size = "default", ...props }: Props<"span"> & { size?: "default" | "sm" | "lg" }) {
-  return (
-    <span
-      data-slot="avatar"
-      class={cn(
-        "cn-avatar group/avatar relative flex shrink-0 select-none after:absolute after:inset-0 after:border after:border-border after:mix-blend-darken dark:after:mix-blend-lighten",
-        look,
-      )}
-      {...props}
-      data-size={size}
-    />
+export function Avatar({ class: look, size = "default", render, children, ...props }: Props<"span"> & { size?: "default" | "sm" | "lg"; render?: Render }) {
+  const own = cn(
+    "cn-avatar group/avatar relative flex shrink-0 select-none after:absolute after:inset-0 after:border after:border-border after:mix-blend-darken dark:after:mix-blend-lighten",
+    look,
+  );
+  return render ? (
+    <Part render={render} attributes={{ "data-slot": "avatar", "data-size": size, ...(props as Attributes), class: own }}>
+      {children}
+    </Part>
+  ) : (
+    <span data-slot="avatar" use={imageStatus} {...props} class={own} data-size={size}>
+      {children}
+    </span>
   );
 }
 
@@ -38,28 +42,23 @@ export function AvatarImage({ class: look, ...props }: AvatarImageProps) {
         "cn-avatar-image absolute inset-0 aspect-square size-full object-cover text-transparent data-[status=error]:invisible data-[status=loading]:invisible",
         look,
       )}
-      use={imageStatus}
       {...props}
     />
   );
 }
 
-export function AvatarFallback({
-  class: look,
-  delay,
-  style,
-  ...props
-}: Omit<Props<"span">, "style"> & { delay?: number; style?: Record<string, string | number> }) {
+export function AvatarFallback({ class: look, delay = null, style, ...props }: Props<"span"> & { delay?: number | null }) {
+  const own = styleText(style);
   return (
     <span
       data-slot="avatar-fallback"
       class={cn(
-        "cn-avatar-fallback flex size-full items-center justify-center text-sm group-data-[size=sm]/avatar:text-xs group-has-data-[status=loaded]/avatar:hidden data-delay:[transition:visibility_0s_var(--delay)] data-delay:starting:invisible",
+        "cn-avatar-fallback flex size-full items-center justify-center text-sm group-data-[size=sm]/avatar:text-xs group-has-data-[status=loaded]/avatar:hidden data-delay:not-data-ready:[animation:appear_var(--delay)_steps(1)]",
         look,
       )}
       {...props}
       data-delay={delay}
-      style={{ ...style, "--delay": delay === undefined ? undefined : `${delay}ms` }}
+      style={`${own}${delay === null ? "" : `--delay:${delay}ms`}`}
     />
   );
 }
@@ -69,7 +68,7 @@ export function AvatarBadge({ class: look, ...props }: Props<"span">) {
     <span
       data-slot="avatar-badge"
       class={cn(
-        "cn-avatar-badge absolute right-0 bottom-0 z-10 inline-flex items-center justify-center rounded-full bg-blend-color ring-2 select-none",
+        "cn-avatar-badge absolute end-0 bottom-0 z-10 inline-flex items-center justify-center rounded-full bg-blend-color ring-2 select-none",
         "group-data-[size=sm]/avatar:size-2 group-data-[size=sm]/avatar:[&>svg]:hidden",
         "group-data-[size=default]/avatar:size-2.5 group-data-[size=default]/avatar:[&>svg]:size-2",
         "group-data-[size=lg]/avatar:size-3 group-data-[size=lg]/avatar:[&>svg]:size-2",

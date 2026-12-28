@@ -1,17 +1,18 @@
 import type { Children } from "statosphere";
 import { cn } from "../lib/cn";
 import type { Props } from "../lib/props";
+import { styleText } from "../lib/style";
+import { type Attributes, Part, type Render } from "../lib/slot";
 
 interface Shown {
   value: number | null;
   text: string;
   percent: number | null;
-  status: Status;
   label: string;
 }
 type Status = "indeterminate" | "progressing" | "complete";
 
-const Bar = $context<Shown>({ value: null, text: "", percent: null, status: "indeterminate", label: "" });
+const Bar = $context<Shown>({ value: null, text: "", percent: null, label: "" });
 
 export type ProgressProps = Props<"div"> & {
   value: number | null;
@@ -31,8 +32,6 @@ export function Progress({ class: look, children, value, min = 0, max = 100, for
   const label = $id();
   const options = JSON.stringify(format ?? { style: "percent" });
   const scale = format ? 1 : 100;
-  const text = $derived(write(value, locale, options, scale));
-  const status = $derived(statusOf(value, max));
   return (
     <div
       data-slot="progress"
@@ -43,12 +42,12 @@ export function Progress({ class: look, children, value, min = 0, max = 100, for
       class={cn("cn-progress-root flex flex-wrap gap-3", look)}
       {...props}
       aria-valuenow={value ?? undefined}
-      aria-valuetext={value == null ? "indeterminate progress" : text}
-      data-indeterminate={status === "indeterminate" ? "" : undefined}
-      data-progressing={status === "progressing" ? "" : undefined}
-      data-complete={status === "complete" ? "" : undefined}
+      aria-valuetext={value == null ? "indeterminate progress" : write(value, locale, options, scale)}
+      data-indeterminate={statusOf(value, max) === "indeterminate" ? "" : undefined}
+      data-progressing={statusOf(value, max) === "progressing" ? "" : undefined}
+      data-complete={statusOf(value, max) === "complete" ? "" : undefined}
     >
-      <Bar.Provider value={{ value, text, percent: value == null ? null : ((value - min) * 100) / (max - min), status, label }}>
+      <Bar.Provider value={{ value, text: write(value, locale, options, scale), percent: value == null ? null : ((value - min) * 100) / (max - min), label }}>
         {children}
         <ProgressTrack>
           <ProgressIndicator />
@@ -61,25 +60,44 @@ export function Progress({ class: look, children, value, min = 0, max = 100, for
   );
 }
 
-export function ProgressTrack({ class: look, ...props }: Props<"div">) {
-  return <div data-slot="progress-track" class={cn("cn-progress-track relative flex w-full items-center overflow-x-hidden", look)} {...props} />;
+export function ProgressTrack({ class: look, render, children, ...props }: Props<"div"> & { render?: Render }) {
+  const own = cn("cn-progress-track relative flex w-full items-center overflow-x-hidden", look);
+  return render ? (
+    <Part render={render} attributes={{ "data-slot": "progress-track", ...(props as Attributes), class: own }}>
+      {children}
+    </Part>
+  ) : (
+    <div data-slot="progress-track" class={own} {...props}>
+      {children}
+    </div>
+  );
 }
 
-export function ProgressIndicator({ class: look, ...props }: Props<"div">) {
+export function ProgressIndicator({ class: look, style, ...props }: Props<"div">) {
   const bar = $use(Bar);
+  const own = styleText(style);
   return (
     <div
       data-slot="progress-indicator"
       class={cn("cn-progress-indicator h-full transition-all", look)}
       {...props}
-      style={bar.percent == null ? {} : { "inset-inline-start": "0", height: "inherit", width: `${bar.percent}%` }}
+      style={`${bar.percent == null ? "" : `inset-inline-start:0;height:inherit;width:${bar.percent}%;`}${own}`}
     />
   );
 }
 
-export function ProgressLabel({ class: look, ...props }: Props<"span">) {
+export function ProgressLabel({ class: look, render, children, ...props }: Props<"span"> & { render?: Render }) {
   const bar = $use(Bar);
-  return <span data-slot="progress-label" id={bar.label} role="presentation" class={cn("cn-progress-label", look)} {...props} />;
+  const own = cn("cn-progress-label", look);
+  return render ? (
+    <Part render={render} attributes={{ "data-slot": "progress-label", id: bar.label, role: "presentation", ...(props as Attributes), class: own }}>
+      {children}
+    </Part>
+  ) : (
+    <span data-slot="progress-label" id={bar.label} role="presentation" class={own} {...props}>
+      {children}
+    </span>
+  );
 }
 
 export function ProgressValue({

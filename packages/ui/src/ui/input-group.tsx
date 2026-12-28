@@ -11,6 +11,7 @@ export function InputGroup({ class: look, ...props }: Props<"div">) {
   return (
     <div
       data-slot="input-group"
+      use={focusControl}
       role="group"
       class={cn("group/input-group cn-input-group relative flex w-full min-w-0 items-center outline-none has-[>textarea]:h-auto", look)}
       {...props}
@@ -39,7 +40,6 @@ export function InputGroupAddon({ class: look, align = "inline-start", children,
       data-slot="input-group-addon"
       data-align={align}
 
-      use={focusControl}
       {...slot?.attributes}
       {...props}
       class={inputGroupAddonVariants({ align, class: [slot?.attributes.class, look] })}

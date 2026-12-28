@@ -20,7 +20,7 @@ export function Contents({ headings }: { headings: readonly Heading[] }) {
       {headings.map(({ id, depth, title }) => (
         <a
           href={`#${id}`}
-          class="text-[0.8rem] text-muted-foreground no-underline transition-colors hover:text-foreground data-[active=true]:font-medium data-[active=true]:text-foreground data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+          class="text-[0.8rem] text-muted-foreground no-underline transition-colors hover:text-foreground data-[active]:font-medium data-[active]:text-foreground data-[depth=3]:pl-4 data-[depth=4]:pl-6"
           data-active={active === id}
           data-depth={depth}
         >

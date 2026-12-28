@@ -14,7 +14,7 @@ const sections = [
 ];
 const leftOutGroups = new Set(["installation", "dark-mode", "changelog", "rtl"]);
 const leftOutPages = new Set(["/docs/", "/docs/changelog/", "/docs/rtl/", "/docs/new/"]);
-const restore = `{const box=document.currentScript.previousElementSibling,key="docs-sidebar-scroll",path=location.pathname;let kept;try{kept=JSON.parse(sessionStorage.getItem(key))}catch{}if(kept?.path===path)box.scrollTop=kept.top;else{const active=[...box.querySelectorAll("[aria-current=page]")].at(-1);if(active&&active.offsetTop+active.offsetHeight>box.clientHeight)box.scrollTop=active.offsetTop-(box.clientHeight-active.offsetHeight)/2}addEventListener("pagehide",()=>{try{sessionStorage.setItem(key,JSON.stringify({path,top:box.scrollTop}))}catch{}})}`;
+const restore = `{const box=document.currentScript.previousElementSibling,key="docs-sidebar-scroll",path=location.pathname;let kept;try{kept=JSON.parse(sessionStorage.getItem(key))}catch{}if(kept?.path===path)box.scrollTop=kept.top;else{const active=[...box.querySelectorAll("[aria-current=page]")].at(-1);const at=active?active.getBoundingClientRect().top-box.getBoundingClientRect().top:0;if(at>box.clientHeight-60)box.scrollTop=at-box.clientHeight/2}addEventListener("pagehide",()=>{try{sessionStorage.setItem(key,JSON.stringify({path,top:box.scrollTop}))}catch{}})}`;
 
 const Entry = ({ title, url, fresh, active, current }: Omit<NavPage, "fresh"> & { fresh?: boolean; active: boolean; current: boolean }) => (
   <li data-slot="sidebar-menu-item" class="relative">
@@ -23,7 +23,7 @@ const Entry = ({ title, url, fresh, active, current }: Omit<NavPage, "fresh"> & 
       data-slot="sidebar-menu-button"
       data-active={active}
       aria-current={current ? "page" : undefined}
-      class="relative flex h-[30px] w-fit items-center gap-2 overflow-visible rounded-md border border-transparent px-2 text-[0.8rem] font-medium whitespace-nowrap outline-none after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md hover:bg-accent hover:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48"
+      class="relative flex h-[30px] w-fit items-center gap-2 overflow-visible rounded-md border border-transparent px-2 text-[0.8rem] font-medium whitespace-nowrap outline-none after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md hover:bg-accent hover:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 data-[active]:border-accent data-[active]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48"
     >
       <span class="absolute inset-0 flex w-(--sidebar-menu-width) bg-transparent" />
       {title}

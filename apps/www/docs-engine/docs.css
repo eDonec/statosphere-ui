@@ -162,19 +162,20 @@
   }
 
   [data-manager-panel]:not([data-manager-panel="pnpm"]),
-  [data-installation-panel="manual"] {
+  [data-installation-panel]:not([data-installation-panel="cli"]) {
     display: none;
   }
 
   :root[data-manager="npm"] [data-manager-panel="npm"],
   :root[data-manager="yarn"] [data-manager-panel="yarn"],
   :root[data-manager="bun"] [data-manager-panel="bun"],
+  :root[data-installation="package"] [data-installation-panel="package"],
   :root[data-installation="manual"] [data-installation-panel="manual"] {
     display: block;
   }
 
   :root:is([data-manager="npm"], [data-manager="yarn"], [data-manager="bun"]) [data-manager-panel="pnpm"],
-  :root[data-installation="manual"] [data-installation-panel="cli"] {
+  :root:is([data-installation="package"], [data-installation="manual"]) [data-installation-panel="cli"] {
     display: none;
   }
 }

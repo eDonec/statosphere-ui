@@ -35,6 +35,7 @@
     "table",
     "textarea",
     "toggle",
-    "toggle-group"
+    "toggle-group",
+    "typography"
   ]
 }

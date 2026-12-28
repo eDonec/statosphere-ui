@@ -27,17 +27,25 @@ Parsed pages are kept in `node_modules/.cache/docs-engine/`. The key covers the 
 | Code | Shiki at build time, with shadcn's themes: `github-light-default` and `vesper` in prose, `github-light` and `github-dark` for sources. Colours are classes and not styles on each token, which makes the HTML smaller |
 | Copying code | One listener on the article reads the text of the block. The text is not in the page a second time |
 | Copy Page | Fetches the `.md` file of the page on click |
-| Package manager, and CLI or manual | A store, reflected to `<html>`, so the chosen command shows before the first paint, on every page and in every tab |
+| Package manager, and command, package or manual | A store, reflected to `<html>`, so the chosen command shows before the first paint, on every page and in every tab |
 | Previews | One file is both the live example and the code shown |
 | RTL previews | The example is rendered once for each language at build time, with `$use(Translation)`. The selector shows one of them. No translation is sent as data |
 | Three base libraries | One. `/docs/components/button/` is the address. `/docs/components/base/button`, and the same with `radix` and `aria`, are redirects |
 | Links | `/docs/a` is written `/docs/a/`. A link to a page or a heading that does not exist stops the build |
+| Breadcrumb | Not shown. shadcn has the component and its pages do not use it |
+| Installing a component | `<Install name="button" />` writes the three tabs from the source of the component: what it is built on, and its code with the import paths that work outside the package. It is text before the page is parsed, so the Markdown copy has it too |
+| Previews that are missing | `strict: false` in `stato.config.ts` lists missing examples, sources and links in `node_modules/.cache/docs-engine/problems.txt`, while components are still being written. Remove it when they are here, and set `links` back to `"error"` |
+| Old addresses | `docsRedirects` sends the addresses of shadcn that have no page here to the page that took their place, when that page exists |
 | Without script | Code is shown whole, both ways to install are shown, and buttons that need script are hidden |
 
 ## Writing a page
 
 Front matter needs `title` and `description`, a changelog entry also `date`, and `origin: shadcn/ui` when it is theirs. Add the page to the `meta.json` of its folder: a page that is missing there stops the build.
 
-Parts: `Callout`, `Steps`, `Step`, `Tabs`, `CodeTabs`, `TabsList`, `TabsTrigger`, `TabsContent`, `LinkedCard`, `Image`, `Kbd`, `Button`, `Accordion` and its parts, `ComponentsList`, `ComponentPreview`, `ComponentSource`.
+Parts: `Callout`, `Steps`, `Step`, `Tabs`, `CodeTabs`, `TabsList`, `TabsTrigger`, `TabsContent`, `LinkedCard`, `Image`, `Kbd`, `Button`, `Accordion` and its parts, `ComponentsList`, `ComponentPreview`, `ComponentSource`, `Install`.
 
-Code blocks take `title="…"`, `showLineNumbers`, `{1,4-6}`, `/word/` and `prompt`. A `bash` block that starts with `npm install`, `npm run`, `npm create` or `npx` becomes one block with a tab for each package manager.
+Code blocks take `title="…"`, `showLineNumbers`, `{1,4-6}`, `/word/`, `collapsible` and `prompt`. A `bash` block that starts with `npm install`, `npm run`, `npm create` or `npx` becomes one block with a tab for each package manager.
+
+## Checking the samples
+
+`node docs-engine/samples.ts [part of an address]`, in `apps/www`, writes every `ts` and `tsx` block that has an `import` or an `export` to a site of its own and runs `stato check` on it. `@/components/ui/x` is read as `@statosphere/ui/x`. A block that is not a whole module says `fragment` after its language. shadcn's changelog is left out, because its code is React.

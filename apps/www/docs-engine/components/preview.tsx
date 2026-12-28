@@ -21,10 +21,11 @@ function Stage({ name, align = "center", chromeLessOnMobile = false, previewClas
   const Example = examples[name];
   return (
     <div
+      data-preview={name in examples ? name : undefined}
       data-align={align}
       data-chromeless={chromeLessOnMobile}
       class={[
-        "preview relative flex w-full justify-center p-10 data-[align=center]:items-center data-[align=end]:items-start data-[align=start]:items-start data-[chromeless=true]:h-auto data-[chromeless=true]:p-0 sm:data-[align=end]:items-end",
+        "preview relative flex w-full justify-center p-10 data-[align=center]:items-center data-[align=end]:items-start data-[align=start]:items-start data-[chromeless]:h-auto data-[chromeless]:p-0 sm:data-[align=end]:items-end",
         previewClassName?.includes("h-") ? undefined : "h-72",
         previewClassName,
       ]}
@@ -113,9 +114,9 @@ export function ComponentPreview(props: PreviewProps) {
       </div>
     );
   return caption ? (
-    <figure data-hide-code={hideCode} class="flex flex-col data-[hide-code=true]:gap-4">
+    <figure data-hide-code={hideCode} class="flex flex-col data-[hide-code]:gap-4">
       {content}
-      <figcaption class="-mt-8 text-center text-sm text-muted-foreground data-[hide-code=true]:mt-0">{caption}</figcaption>
+      <figcaption class="-mt-8 text-center text-sm text-muted-foreground data-[hide-code]:mt-0">{caption}</figcaption>
     </figure>
   ) : (
     content

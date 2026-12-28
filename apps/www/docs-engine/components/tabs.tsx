@@ -1,5 +1,5 @@
 import type { Children } from "statosphere";
-import { preferences } from "../preferences";
+import { type Installation, preferences } from "../preferences";
 
 const list = "relative inline-flex w-fit items-center justify-start gap-4 text-muted-foreground";
 const trigger =
@@ -53,7 +53,7 @@ export const TabsList = ({ children }: { children: Children }) => (
   </div>
 );
 
-function InstallationTrigger({ id, value, children }: { id: string; value: "cli" | "manual"; children: Children }) {
+function InstallationTrigger({ id, value, children }: { id: string; value: Installation; children: Children }) {
   return (
     <button
       type="button"
@@ -91,7 +91,7 @@ function ChosenTrigger({ id, value, children }: { id: string; value: string; chi
 export function TabsTrigger({ value, children }: { value: string; children: Children }) {
   const { id, installation } = $use(Kind);
   return installation ? (
-    <InstallationTrigger id={id} value={value as "cli" | "manual"}>{children}</InstallationTrigger>
+    <InstallationTrigger id={id} value={value as Installation}>{children}</InstallationTrigger>
   ) : (
     <ChosenTrigger id={id} value={value}>{children}</ChosenTrigger>
   );

@@ -19,11 +19,11 @@ Port all of shadcn/ui, its component library and its website, to StatoSphere. Th
 | Styles | Keep the `cn-*` class contract and port the eight `style-*.css` files, so the look is shadcn's own |
 | Behaviour | The platform first: `<dialog>`, `popover`, invoker commands, `<details>`, anchor positioning, `:has()`, scroll snap, form controls. Script only for what the platform does not do or does not do accessibly |
 | Composition | shadcn's compound parts stay: `<Dialog><DialogTrigger/><DialogContent/></Dialog>` |
-| Third-party widgets (recharts, cmdk, embla, vaul, sonner, day-picker, resizable-panels, input-otp, tanstack-table, dnd-kit, streamdown) | Written anew for what shadcn uses of them |
+| Third-party widgets (recharts, cmdk, embla, vaul, sonner, day-picker, resizable-panels, input-otp, tanstack-table, dnd-kit) | Written anew for what shadcn uses of them |
 | Class merging | At build time, so that no merger ships to the browser unless a class follows state |
 | Code comments | None. Documentation is Markdown |
 | React-only docs (Next.js install, react-hook-form, React 19) | Keep the page and its address where a StatoSphere counterpart exists and write that; otherwise `excluded` with a reason |
-| AI | Components and helpers are ported. A demo plays a recorded answer, since a static site has no key |
+| Chat and AI | Left out: `docs/exclusions/chat.md` |
 
 ## Layout
 
@@ -31,7 +31,6 @@ Port all of shadcn/ui, its component library and its website, to StatoSphere. Th
 | --- | --- |
 | `packages/ui` | `@statosphere/ui`: components, styles, hooks and lib as StatoSphere source |
 | `packages/cli` | `@statosphere/ui-cli`: registry schema and engine, presets, and the commands (`init`, `add`, `diff`, `search`, `view`, `build`, `mcp` and the others) |
-| `packages/helpers` | `@statosphere/ui-helpers`: the counterparts of `@shadcn/helpers` and of the logic in `@shadcn/react` |
 | `apps/www` | The website |
 | `parity/` | The ledger, its generator and the checks |
 | `bench/` | The size comparison with shadcn |
@@ -42,7 +41,7 @@ Port all of shadcn/ui, its component library and its website, to StatoSphere. Th
 | Phase | Work | Exit |
 | --- | --- | --- |
 | 0 Foundation | Monorepo, site skeleton, styles pipeline, icons, ledger, size bench, browser tests, conventions. Proved on Button, Dialog, Dropdown Menu, Select, Tabs, Combobox | The six pass parity, behaviour and size |
-| 1 Components | The others, in families: forms, overlays, menus, navigation, layout, data and dates, chat and AI, charts engine | Ledger: `ui`, `hooks`, `lib` done |
+| 1 Components | The others, in families: forms, overlays, menus, navigation, layout, data and dates, charts engine | Ledger: `ui`, `hooks`, `lib` done |
 | 2 Website | Shell and docs engine first. Then docs text, examples, blocks, charts, colours, themes, create, typeset, home, example apps, registry endpoints, search, feeds, `llms.txt` | Ledger: site done |
 | 3 CLI and registry | Commands, schema, MCP, templates, skills | A new site made from the published package |
 | 4 Proof | Side by side pictures with the reference, accessibility, keyboard, sizes, links, docs walk-through by an agent that has seen nothing | All of "Done means" |

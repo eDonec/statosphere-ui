@@ -6,8 +6,8 @@ Every test scenario behind shadcn's components is ported, so that no edge case i
 
 | Source | Where | Covers |
 | --- | --- | --- |
-| shadcn's own tests | `.reference/ui`: 157 files | CLI, registry, presets, helpers, message scroller, questionnaire, create page, calendar and config |
-| The libraries its components are made of | `.reference/libs`: `base-ui`, `cmdk`, `sonner`, `vaul`, `input-otp`, `resizable`, `embla`, `day-picker`, `recharts`, `streamdown`, `dnd-kit` | Keyboard, focus, ARIA, forms, dismissal, nesting, RTL and touch of the components. shadcn has no tests of its own for these |
+| shadcn's own tests | `.reference/ui`: 157 files | CLI, registry, presets, create page, calendar and config |
+| The libraries its components are made of | `.reference/libs`: `base-ui`, `cmdk`, `sonner`, `vaul`, `input-otp`, `resizable`, `embla`, `day-picker`, `recharts`, `dnd-kit` | Keyboard, focus, ARIA, forms, dismissal, nesting, RTL and touch of the components. shadcn has no tests of its own for these |
 
 Repositories and commits are in `docs/reference.json`. The checkouts are not committed.
 

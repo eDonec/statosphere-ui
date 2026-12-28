@@ -51,6 +51,12 @@ return <button {...props} class={`${own} ${looks.variant[variant]} ${looks.size[
 - `variants(base, { variants, defaults })` stands for `cva`. It is exported where shadcn exports a `*Variants` function, for authors to call at build time. The map of names is a constant of its own, `looks`, which the component reads. See `button.tsx`.
 - An author whose class follows state writes a fixed class and an attribute: `data-busy={busy}` with `class="data-busy:opacity-50"`.
 
+## Direction and drawn parts
+
+- `npm run styles` writes the `cn-*` classes in their logical form, as shadcn's own RTL build does: `pl-2` is `ps-2`, and `translate-x-*` gets its `rtl:` mirror. Write the utilities in a component the same way: `ps-2`, `start-1/2`, `-translate-x-1/2 rtl:translate-x-1/2`. Then one component serves both directions.
+- A checkbox, a radio and a switch are one native `<input>`, and their mark is its `::before`. The styles script moves `cn-checkbox-indicator`, `cn-radio-group-indicator-icon` and `cn-switch-thumb` there. Where a page of shadcn styles `[data-slot=switch-thumb]`, write `before:`.
+- `data-checked:`, `data-unchecked:`, `data-indeterminate:`, `data-disabled:` and `aria-checked:` also match the native states, on the element and in `has-*`, `group-*` and `peer-*`. Never write such an attribute on an input yourself.
+
 ## `render`: another element in place of ours
 
 Base UI's `render={<Button variant="outline" />}` stays. The outer part hands its attributes and children down in the context `Slot`, and the component in `render` takes them.

@@ -4,7 +4,7 @@
     "directory": "The registry directory, which the owner left out",
     "other-base": "Exists only to serve the bases Radix, React Aria and UI SDK; there is one base here",
     "react": "A mechanism of React with no counterpart",
-    "platform": "A detail of how Base UI mounts and links popups, which the platform does by itself"
+    "platform": "A detail of how Base UI builds a control or mounts and links a popup, which the platform does by itself"
   },
   "rules": [
     { "match": "ui/{message,message-scroller,bubble,attachment,marker,trace,questionnaire}#*", "category": "chat", "reason": "A chat component" },
@@ -16,7 +16,11 @@
     { "match": "style/*#class:cn-*-{aria,ui-sdk}", "category": "other-base", "reason": "Selectors of another base" },
     { "match": "route/examples/[base]/[name]#*", "category": "other-base", "reason": "A frame for the base switcher" },
     { "match": "docs/react-19#*", "category": "react", "reason": "Peer dependencies of React 19" },
-    { "match": "ui/*#prop:*.{actionsRef,ref,nativeButton}", "category": "react", "reason": "Refs, and telling a hook which tag React rendered" },
-    { "match": "ui/*#prop:*.{keepMounted,container}", "category": "platform", "reason": "Content is always in the HTML and shows in the top layer, so nothing is mounted late or moved to another parent" }
+    { "match": "ui/*#prop:*.{actionsRef,ref,inputRef,nativeButton}", "category": "react", "reason": "Refs, and telling a hook which tag React rendered" },
+    { "match": "ui/*#prop:*.{keepMounted,container}", "category": "platform", "reason": "Content is always in the HTML and shows in the top layer, so nothing is mounted late or moved to another parent" },
+    { "match": "ui/{checkbox,radio-group,switch}#slot:*={checkbox-indicator,radio-group-indicator,switch-thumb}", "category": "platform", "reason": "The control is one native input, which has no children: its mark is its ::before, with the same look" },
+    { "match": "ui/radio-group#class:*=cn-radio-group-indicator", "category": "platform", "reason": "The box around the dot, which nothing shows" },
+    { "match": "ui/{checkbox,radio-group,switch}#prop:{Checkbox,RadioGroupItem,Switch}.render", "category": "platform", "reason": "The control is a native input, and no other element carries its form value, validity and keys" },
+    { "match": "ui/checkbox#prop:Checkbox.parent", "category": "platform", "reason": "Works only inside Base UI's CheckboxGroup, which shadcn does not have" }
   ]
 }

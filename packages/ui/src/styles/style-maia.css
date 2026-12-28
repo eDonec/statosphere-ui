@@ -17,7 +17,7 @@
 @utility cn-accordion-trigger {
   @layer components {
     &:where(.style-maia *) {
-      @apply **:data-[slot=accordion-trigger-icon]:text-muted-foreground gap-6 p-4 text-left text-sm font-medium hover:underline **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-4;
+      @apply **:data-[slot=accordion-trigger-icon]:text-muted-foreground gap-6 p-4 text-start text-sm font-medium hover:underline **:data-[slot=accordion-trigger-icon]:ms-auto **:data-[slot=accordion-trigger-icon]:size-4;
     }
   }
 }
@@ -57,7 +57,7 @@
 @utility cn-alert-dialog-header {
   @layer components {
     &:where(.style-maia *) {
-      @apply grid grid-rows-[auto_1fr] place-items-center gap-1.5 text-center has-data-[slot=alert-dialog-media]:grid-rows-[auto_auto_1fr] has-data-[slot=alert-dialog-media]:gap-x-6 sm:group-data-[size=default]/alert-dialog-content:place-items-start sm:group-data-[size=default]/alert-dialog-content:text-left sm:group-data-[size=default]/alert-dialog-content:has-data-[slot=alert-dialog-media]:grid-rows-[auto_1fr];
+      @apply grid grid-rows-[auto_1fr] place-items-center gap-1.5 text-center has-data-[slot=alert-dialog-media]:grid-rows-[auto_auto_1fr] has-data-[slot=alert-dialog-media]:gap-x-6 sm:group-data-[size=default]/alert-dialog-content:place-items-start sm:group-data-[size=default]/alert-dialog-content:text-start sm:group-data-[size=default]/alert-dialog-content:has-data-[slot=alert-dialog-media]:grid-rows-[auto_1fr];
     }
   }
 }
@@ -89,7 +89,7 @@
 @utility cn-alert {
   @layer components {
     &:where(.style-maia *) {
-      @apply grid gap-0.5 rounded-lg border px-4 py-3 text-left text-sm has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-18 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2.5 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg]:text-current *:[svg:not([class*='size-'])]:size-4;
+      @apply grid gap-0.5 rounded-lg border px-4 py-3 text-start text-sm has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pe-18 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2.5 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg]:text-current *:[svg:not([class*='size-'])]:size-4;
     }
   }
 }
@@ -129,7 +129,7 @@
 @utility cn-alert-action {
   @layer components {
     &:where(.style-maia *) {
-      @apply absolute top-2.5 right-3;
+      @apply absolute top-2.5 end-3;
     }
   }
 }
@@ -177,7 +177,7 @@
 @utility cn-badge {
   @layer components {
     &:where(.style-maia *) {
-      @apply h-5 gap-1 rounded-4xl border border-transparent px-2 py-0.5 text-xs font-medium transition-all has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&>svg]:size-3!;
+      @apply h-5 gap-1 rounded-4xl border border-transparent px-2 py-0.5 text-xs font-medium transition-all has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&>svg]:size-3!;
     }
   }
 }
@@ -337,7 +337,7 @@
 @utility cn-button-size-xs {
   @layer components {
     &:where(.style-maia *) {
-      @apply h-6 gap-1 px-2.5 text-xs has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 [&_svg:not([class*='size-'])]:size-3;
+      @apply h-6 gap-1 px-2.5 text-xs has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 [&_svg:not([class*='size-'])]:size-3;
     }
   }
 }
@@ -345,7 +345,7 @@
 @utility cn-button-size-sm {
   @layer components {
     &:where(.style-maia *) {
-      @apply h-8 gap-1 px-3 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2;
+      @apply h-8 gap-1 px-3 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2;
     }
   }
 }
@@ -353,7 +353,7 @@
 @utility cn-button-size-default {
   @layer components {
     &:where(.style-maia *) {
-      @apply h-9 gap-1.5 px-3 has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5;
+      @apply h-9 gap-1.5 px-3 has-data-[icon=inline-end]:pe-2.5 has-data-[icon=inline-start]:ps-2.5;
     }
   }
 }
@@ -361,7 +361,7 @@
 @utility cn-button-size-lg {
   @layer components {
     &:where(.style-maia *) {
-      @apply h-10 gap-1.5 px-4 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3;
+      @apply h-10 gap-1.5 px-4 has-data-[icon=inline-end]:pe-3 has-data-[icon=inline-start]:ps-3;
     }
   }
 }
@@ -473,7 +473,7 @@
 @utility cn-calendar-caption-label {
   @layer components {
     &:where(.style-maia *) {
-      @apply h-8 pr-2 pl-3;
+      @apply h-8 pe-2 ps-3;
     }
   }
 }
@@ -569,7 +569,7 @@
 @utility cn-checkbox-indicator {
   @layer components {
     &:where(.style-maia *) {
-      @apply [&>svg]:size-3.5;
+      @apply before:size-3.5;
     }
   }
 }
@@ -585,7 +585,7 @@
 @utility cn-combobox-content-logical {
   @layer components {
     &:where(.style-maia *) {
-      @apply data-[side=inline-start]:slide-in-from-right-2 data-[side=inline-end]:slide-in-from-left-2;
+      @apply data-[side=inline-start]:slide-in-from-end-2 data-[side=inline-end]:slide-in-from-start-2;
     }
   }
 }
@@ -601,7 +601,7 @@
 @utility cn-combobox-item {
   @layer components {
     &:where(.style-maia *) {
-      @apply data-highlighted:bg-accent data-highlighted:text-accent-foreground not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground gap-2.5 rounded-xl py-2 pr-8 pl-3 text-sm [&_svg:not([class*='size-'])]:size-4;
+      @apply data-highlighted:bg-accent data-highlighted:text-accent-foreground not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground gap-2.5 rounded-xl py-2 pe-8 ps-3 text-sm [&_svg:not([class*='size-'])]:size-4;
     }
   }
 }
@@ -617,7 +617,7 @@
 @utility cn-combobox-item-indicator {
   @layer components {
     &:where(.style-maia *) {
-      @apply pointer-events-none absolute right-2 flex size-4 items-center justify-center;
+      @apply pointer-events-none absolute end-2 flex size-4 items-center justify-center;
     }
   }
 }
@@ -681,7 +681,7 @@
 @utility cn-combobox-chip {
   @layer components {
     &:where(.style-maia *) {
-      @apply bg-muted-foreground/10 text-foreground flex h-[calc(--spacing(5.5))] w-fit items-center justify-center gap-1 rounded-4xl px-2 text-xs font-medium whitespace-nowrap has-data-[slot=combobox-chip-remove]:pr-0;
+      @apply bg-muted-foreground/10 text-foreground flex h-[calc(--spacing(5.5))] w-fit items-center justify-center gap-1 rounded-4xl px-2 text-xs font-medium whitespace-nowrap has-data-[slot=combobox-chip-remove]:pe-0;
     }
   }
 }
@@ -689,7 +689,7 @@
 @utility cn-combobox-chip-remove {
   @layer components {
     &:where(.style-maia *) {
-      @apply -ml-1 opacity-50 hover:opacity-100;
+      @apply -ms-1 opacity-50 hover:opacity-100;
     }
   }
 }
@@ -801,7 +801,7 @@
 @utility cn-command-shortcut {
   @layer components {
     &:where(.style-maia *) {
-      @apply text-muted-foreground group-data-selected/command-item:text-foreground ml-auto text-xs tracking-widest;
+      @apply text-muted-foreground group-data-selected/command-item:text-foreground ms-auto text-xs tracking-widest;
     }
   }
 }
@@ -833,7 +833,7 @@
 @utility cn-context-menu-content-logical {
   @layer components {
     &:where(.style-maia *) {
-      @apply data-[side=inline-start]:slide-in-from-right-2 data-[side=inline-end]:slide-in-from-left-2;
+      @apply data-[side=inline-start]:slide-in-from-end-2 data-[side=inline-end]:slide-in-from-start-2;
     }
   }
 }
@@ -841,7 +841,7 @@
 @utility cn-context-menu-item {
   @layer components {
     &:where(.style-maia *) {
-      @apply focus:bg-accent focus:text-accent-foreground data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 dark:data-[variant=destructive]:focus:bg-destructive/20 data-[variant=destructive]:focus:text-destructive data-[variant=destructive]:*:[svg]:text-destructive focus:*:[svg]:text-accent-foreground gap-2.5 rounded-xl px-3 py-2 text-sm data-inset:pl-9.5 [&_svg:not([class*='size-'])]:size-4;
+      @apply focus:bg-accent focus:text-accent-foreground data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 dark:data-[variant=destructive]:focus:bg-destructive/20 data-[variant=destructive]:focus:text-destructive data-[variant=destructive]:*:[svg]:text-destructive focus:*:[svg]:text-accent-foreground gap-2.5 rounded-xl px-3 py-2 text-sm data-inset:ps-9.5 [&_svg:not([class*='size-'])]:size-4;
     }
   }
 }
@@ -849,7 +849,7 @@
 @utility cn-context-menu-checkbox-item {
   @layer components {
     &:where(.style-maia *) {
-      @apply focus:bg-accent focus:text-accent-foreground gap-2 rounded-xl py-2 pr-8 pl-3 text-sm data-inset:pl-9.5 [&_svg:not([class*='size-'])]:size-4;
+      @apply focus:bg-accent focus:text-accent-foreground gap-2 rounded-xl py-2 pe-8 ps-3 text-sm data-inset:ps-9.5 [&_svg:not([class*='size-'])]:size-4;
     }
   }
 }
@@ -857,7 +857,7 @@
 @utility cn-context-menu-radio-item {
   @layer components {
     &:where(.style-maia *) {
-      @apply focus:bg-accent focus:text-accent-foreground gap-2 rounded-xl py-2 pr-8 pl-3 text-sm data-inset:pl-9.5 [&_svg:not([class*='size-'])]:size-4;
+      @apply focus:bg-accent focus:text-accent-foreground gap-2 rounded-xl py-2 pe-8 ps-3 text-sm data-inset:ps-9.5 [&_svg:not([class*='size-'])]:size-4;
     }
   }
 }
@@ -865,7 +865,7 @@
 @utility cn-context-menu-item-indicator {
   @layer components {
     &:where(.style-maia *) {
-      @apply absolute right-2;
+      @apply absolute end-2;
     }
   }
 }
@@ -873,7 +873,7 @@
 @utility cn-context-menu-label {
   @layer components {
     &:where(.style-maia *) {
-      @apply text-muted-foreground px-3 py-2.5 text-xs data-inset:pl-9.5;
+      @apply text-muted-foreground px-3 py-2.5 text-xs data-inset:ps-9.5;
     }
   }
 }
@@ -889,7 +889,7 @@
 @utility cn-context-menu-shortcut {
   @layer components {
     &:where(.style-maia *) {
-      @apply text-muted-foreground group-focus/context-menu-item:text-accent-foreground ml-auto text-xs tracking-widest;
+      @apply text-muted-foreground group-focus/context-menu-item:text-accent-foreground ms-auto text-xs tracking-widest;
     }
   }
 }
@@ -897,7 +897,7 @@
 @utility cn-context-menu-sub-trigger {
   @layer components {
     &:where(.style-maia *) {
-      @apply focus:bg-accent focus:text-accent-foreground data-open:bg-accent data-open:text-accent-foreground rounded-xl px-3 py-2 text-sm data-inset:pl-9.5 [&_svg:not([class*='size-'])]:size-4;
+      @apply focus:bg-accent focus:text-accent-foreground data-open:bg-accent data-open:text-accent-foreground rounded-xl px-3 py-2 text-sm data-inset:ps-9.5 [&_svg:not([class*='size-'])]:size-4;
     }
   }
 }
@@ -937,7 +937,7 @@
 @utility cn-dialog-close {
   @layer components {
     &:where(.style-maia *) {
-      @apply absolute top-4 right-4;
+      @apply absolute top-4 end-4;
     }
   }
 }
@@ -1017,7 +1017,7 @@
 @utility cn-drawer-header {
   @layer components {
     &:where(.style-maia *) {
-      @apply gap-0.5 p-4 md:gap-1.5 md:text-left;
+      @apply gap-0.5 p-4 md:gap-1.5 md:text-start;
     }
   }
 }
@@ -1025,7 +1025,7 @@
 @utility cn-drawer-header-base {
   @layer components {
     &:where(.style-maia *) {
-      @apply gap-0.5 p-4 pb-0 md:gap-1.5 md:text-left;
+      @apply gap-0.5 p-4 pb-0 md:gap-1.5 md:text-start;
     }
   }
 }
@@ -1073,7 +1073,7 @@
 @utility cn-dropdown-menu-content-logical {
   @layer components {
     &:where(.style-maia *) {
-      @apply data-[side=inline-start]:slide-in-from-right-2 data-[side=inline-end]:slide-in-from-left-2;
+      @apply data-[side=inline-start]:slide-in-from-end-2 data-[side=inline-end]:slide-in-from-start-2;
     }
   }
 }
@@ -1081,7 +1081,7 @@
 @utility cn-dropdown-menu-item {
   @layer components {
     &:where(.style-maia *) {
-      @apply focus:bg-accent focus:text-accent-foreground data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 dark:data-[variant=destructive]:focus:bg-destructive/20 data-[variant=destructive]:focus:text-destructive data-[variant=destructive]:*:[svg]:text-destructive not-data-[variant=destructive]:focus:**:text-accent-foreground gap-2.5 rounded-xl px-3 py-2 text-sm data-inset:pl-9.5 [&_svg:not([class*='size-'])]:size-4;
+      @apply focus:bg-accent focus:text-accent-foreground data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 dark:data-[variant=destructive]:focus:bg-destructive/20 data-[variant=destructive]:focus:text-destructive data-[variant=destructive]:*:[svg]:text-destructive not-data-[variant=destructive]:focus:**:text-accent-foreground gap-2.5 rounded-xl px-3 py-2 text-sm data-inset:ps-9.5 [&_svg:not([class*='size-'])]:size-4;
     }
   }
 }
@@ -1089,7 +1089,7 @@
 @utility cn-dropdown-menu-checkbox-item {
   @layer components {
     &:where(.style-maia *) {
-      @apply focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground gap-2.5 rounded-xl py-2 pr-8 pl-3 text-sm data-inset:pl-9.5 [&_svg:not([class*='size-'])]:size-4;
+      @apply focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground gap-2.5 rounded-xl py-2 pe-8 ps-3 text-sm data-inset:ps-9.5 [&_svg:not([class*='size-'])]:size-4;
     }
   }
 }
@@ -1097,7 +1097,7 @@
 @utility cn-dropdown-menu-radio-item {
   @layer components {
     &:where(.style-maia *) {
-      @apply focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground gap-2.5 rounded-xl py-2 pr-8 pl-3 text-sm data-inset:pl-9.5 [&_svg:not([class*='size-'])]:size-4;
+      @apply focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground gap-2.5 rounded-xl py-2 pe-8 ps-3 text-sm data-inset:ps-9.5 [&_svg:not([class*='size-'])]:size-4;
     }
   }
 }
@@ -1105,7 +1105,7 @@
 @utility cn-dropdown-menu-item-indicator {
   @layer components {
     &:where(.style-maia *) {
-      @apply absolute right-2 flex items-center justify-center;
+      @apply absolute end-2 flex items-center justify-center;
     }
   }
 }
@@ -1113,7 +1113,7 @@
 @utility cn-dropdown-menu-label {
   @layer components {
     &:where(.style-maia *) {
-      @apply text-muted-foreground px-3 py-2.5 text-xs data-inset:pl-9.5;
+      @apply text-muted-foreground px-3 py-2.5 text-xs data-inset:ps-9.5;
     }
   }
 }
@@ -1129,7 +1129,7 @@
 @utility cn-dropdown-menu-shortcut {
   @layer components {
     &:where(.style-maia *) {
-      @apply text-muted-foreground group-focus/dropdown-menu-item:text-accent-foreground ml-auto text-xs tracking-widest;
+      @apply text-muted-foreground group-focus/dropdown-menu-item:text-accent-foreground ms-auto text-xs tracking-widest;
     }
   }
 }
@@ -1137,7 +1137,7 @@
 @utility cn-dropdown-menu-sub-trigger {
   @layer components {
     &:where(.style-maia *) {
-      @apply focus:bg-accent focus:text-accent-foreground data-open:bg-accent data-open:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground gap-2 rounded-xl px-3 py-2 text-sm data-inset:pl-9.5 [&_svg:not([class*='size-'])]:size-4;
+      @apply focus:bg-accent focus:text-accent-foreground data-open:bg-accent data-open:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground gap-2 rounded-xl px-3 py-2 text-sm data-inset:ps-9.5 [&_svg:not([class*='size-'])]:size-4;
     }
   }
 }
@@ -1289,7 +1289,7 @@
 @utility cn-field-description {
   @layer components {
     &:where(.style-maia *) {
-      @apply text-muted-foreground text-left text-sm [[data-variant=legend]+&]:-mt-1.5;
+      @apply text-muted-foreground text-start text-sm [[data-variant=legend]+&]:-mt-1.5;
     }
   }
 }
@@ -1329,7 +1329,7 @@
 @utility cn-hover-card-content-logical {
   @layer components {
     &:where(.style-maia *) {
-      @apply data-[side=inline-start]:slide-in-from-right-2 data-[side=inline-end]:slide-in-from-left-2;
+      @apply data-[side=inline-start]:slide-in-from-end-2 data-[side=inline-end]:slide-in-from-start-2;
     }
   }
 }
@@ -1361,7 +1361,7 @@
 @utility cn-input-otp-slot {
   @layer components {
     &:where(.style-maia *) {
-      @apply bg-input/30 border-input data-[active=true]:border-ring data-[active=true]:ring-ring/50 data-[active=true]:aria-invalid:ring-destructive/20 dark:data-[active=true]:aria-invalid:ring-destructive/40 aria-invalid:border-destructive data-[active=true]:aria-invalid:border-destructive size-9 border-y border-r text-sm transition-all outline-none first:rounded-l-4xl first:border-l last:rounded-r-4xl data-[active=true]:ring-[3px];
+      @apply bg-input/30 border-input data-[active=true]:border-ring data-[active=true]:ring-ring/50 data-[active=true]:aria-invalid:ring-destructive/20 dark:data-[active=true]:aria-invalid:ring-destructive/40 aria-invalid:border-destructive data-[active=true]:aria-invalid:border-destructive size-9 border-y border-e text-sm transition-all outline-none first:rounded-s-4xl first:border-s last:rounded-e-4xl data-[active=true]:ring-[3px];
     }
   }
 }
@@ -1489,7 +1489,7 @@
 @utility cn-item-description {
   @layer components {
     &:where(.style-maia *) {
-      @apply text-muted-foreground text-left text-sm;
+      @apply text-muted-foreground text-start text-sm;
     }
   }
 }
@@ -1593,7 +1593,7 @@
 @utility cn-menubar-content-logical {
   @layer components {
     &:where(.style-maia *) {
-      @apply data-[side=inline-start]:slide-in-from-right-2 data-[side=inline-end]:slide-in-from-left-2;
+      @apply data-[side=inline-start]:slide-in-from-end-2 data-[side=inline-end]:slide-in-from-start-2;
     }
   }
 }
@@ -1601,7 +1601,7 @@
 @utility cn-menubar-item {
   @layer components {
     &:where(.style-maia *) {
-      @apply focus:bg-accent focus:text-accent-foreground data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 dark:data-[variant=destructive]:focus:bg-destructive/20 data-[variant=destructive]:focus:text-destructive data-[variant=destructive]:*:[svg]:text-destructive! not-data-[variant=destructive]:focus:**:text-accent-foreground gap-2.5 rounded-xl px-3 py-2 text-sm data-disabled:opacity-50 data-inset:pl-9.5 [&_svg:not([class*='size-'])]:size-4;
+      @apply focus:bg-accent focus:text-accent-foreground data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 dark:data-[variant=destructive]:focus:bg-destructive/20 data-[variant=destructive]:focus:text-destructive data-[variant=destructive]:*:[svg]:text-destructive! not-data-[variant=destructive]:focus:**:text-accent-foreground gap-2.5 rounded-xl px-3 py-2 text-sm data-disabled:opacity-50 data-inset:ps-9.5 [&_svg:not([class*='size-'])]:size-4;
     }
   }
 }
@@ -1609,7 +1609,7 @@
 @utility cn-menubar-checkbox-item {
   @layer components {
     &:where(.style-maia *) {
-      @apply focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground gap-2.5 rounded-xl py-2 pr-3 pl-9.5 text-sm data-inset:pl-9.5;
+      @apply focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground gap-2.5 rounded-xl py-2 pe-3 ps-9.5 text-sm data-inset:ps-9.5;
     }
   }
 }
@@ -1617,7 +1617,7 @@
 @utility cn-menubar-checkbox-item-indicator {
   @layer components {
     &:where(.style-maia *) {
-      @apply left-3 size-4 [&_svg:not([class*='size-'])]:size-4;
+      @apply start-3 size-4 [&_svg:not([class*='size-'])]:size-4;
     }
   }
 }
@@ -1625,7 +1625,7 @@
 @utility cn-menubar-radio-item {
   @layer components {
     &:where(.style-maia *) {
-      @apply focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground gap-2.5 rounded-xl py-2 pr-3 pl-9.5 text-sm data-disabled:opacity-50 data-inset:pl-9.5 [&_svg:not([class*='size-'])]:size-4;
+      @apply focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground gap-2.5 rounded-xl py-2 pe-3 ps-9.5 text-sm data-disabled:opacity-50 data-inset:ps-9.5 [&_svg:not([class*='size-'])]:size-4;
     }
   }
 }
@@ -1633,7 +1633,7 @@
 @utility cn-menubar-radio-item-indicator {
   @layer components {
     &:where(.style-maia *) {
-      @apply left-3 size-4 [&_svg:not([class*='size-'])]:size-4;
+      @apply start-3 size-4 [&_svg:not([class*='size-'])]:size-4;
     }
   }
 }
@@ -1641,7 +1641,7 @@
 @utility cn-menubar-label {
   @layer components {
     &:where(.style-maia *) {
-      @apply text-muted-foreground px-3.5 py-2.5 text-xs data-inset:pl-9.5;
+      @apply text-muted-foreground px-3.5 py-2.5 text-xs data-inset:ps-9.5;
     }
   }
 }
@@ -1665,7 +1665,7 @@
 @utility cn-menubar-sub-trigger {
   @layer components {
     &:where(.style-maia *) {
-      @apply focus:bg-accent focus:text-accent-foreground data-open:bg-accent data-open:text-accent-foreground gap-2 rounded-xl px-3 py-2 text-sm data-inset:pl-9.5 [&_svg:not([class*='size-'])]:size-4;
+      @apply focus:bg-accent focus:text-accent-foreground data-open:bg-accent data-open:text-accent-foreground gap-2 rounded-xl px-3 py-2 text-sm data-inset:ps-9.5 [&_svg:not([class*='size-'])]:size-4;
     }
   }
 }
@@ -1713,7 +1713,7 @@
 @utility cn-navigation-menu-trigger-icon {
   @layer components {
     &:where(.style-maia *) {
-      @apply relative top-px ml-1 size-3 transition duration-300 group-data-open/navigation-menu-trigger:rotate-180 group-data-popup-open/navigation-menu-trigger:rotate-180;
+      @apply relative top-px ms-1 size-3 transition duration-300 group-data-open/navigation-menu-trigger:rotate-180 group-data-popup-open/navigation-menu-trigger:rotate-180;
     }
   }
 }
@@ -1721,7 +1721,7 @@
 @utility cn-navigation-menu-content {
   @layer components {
     &:where(.style-maia *) {
-      @apply data-[motion^=from-]:animate-in data-[motion^=to-]:animate-out data-[motion^=from-]:fade-in data-[motion^=to-]:fade-out data-[motion=from-end]:slide-in-from-right-52 data-[motion=from-start]:slide-in-from-left-52 data-[motion=to-end]:slide-out-to-right-52 data-[motion=to-start]:slide-out-to-left-52 group-data-[viewport=false]/navigation-menu:bg-popover group-data-[viewport=false]/navigation-menu:text-popover-foreground group-data-[viewport=false]/navigation-menu:data-open:animate-in group-data-[viewport=false]/navigation-menu:data-closed:animate-out group-data-[viewport=false]/navigation-menu:data-closed:zoom-out-95 group-data-[viewport=false]/navigation-menu:data-open:zoom-in-95 group-data-[viewport=false]/navigation-menu:data-open:fade-in-0 group-data-[viewport=false]/navigation-menu:data-closed:fade-out-0 group-data-[viewport=false]/navigation-menu:ring-foreground/5 p-2.5 pr-3 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[viewport=false]/navigation-menu:rounded-2xl group-data-[viewport=false]/navigation-menu:shadow-2xl group-data-[viewport=false]/navigation-menu:ring-1 group-data-[viewport=false]/navigation-menu:duration-300 isolate z-50;
+      @apply data-[motion^=from-]:animate-in data-[motion^=to-]:animate-out data-[motion^=from-]:fade-in data-[motion^=to-]:fade-out data-[motion=from-end]:slide-in-from-right-52 data-[motion=from-start]:slide-in-from-left-52 data-[motion=to-end]:slide-out-to-right-52 data-[motion=to-start]:slide-out-to-left-52 group-data-[viewport=false]/navigation-menu:bg-popover group-data-[viewport=false]/navigation-menu:text-popover-foreground group-data-[viewport=false]/navigation-menu:data-open:animate-in group-data-[viewport=false]/navigation-menu:data-closed:animate-out group-data-[viewport=false]/navigation-menu:data-closed:zoom-out-95 group-data-[viewport=false]/navigation-menu:data-open:zoom-in-95 group-data-[viewport=false]/navigation-menu:data-open:fade-in-0 group-data-[viewport=false]/navigation-menu:data-closed:fade-out-0 group-data-[viewport=false]/navigation-menu:ring-foreground/5 p-2.5 pe-3 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[viewport=false]/navigation-menu:rounded-2xl group-data-[viewport=false]/navigation-menu:shadow-2xl group-data-[viewport=false]/navigation-menu:ring-1 group-data-[viewport=false]/navigation-menu:duration-300 isolate z-50;
     }
   }
 }
@@ -1745,7 +1745,7 @@
 @utility cn-navigation-menu-indicator-arrow {
   @layer components {
     &:where(.style-maia *) {
-      @apply bg-border rounded-tl-sm shadow-md;
+      @apply bg-border rounded-ss-sm shadow-md;
     }
   }
 }
@@ -1753,7 +1753,7 @@
 @utility cn-navigation-menu-positioner {
   @layer components {
     &:where(.style-maia *) {
-      @apply transition-[top,left,right,bottom] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] data-[side=bottom]:before:top-[-10px] data-[side=bottom]:before:right-0 data-[side=bottom]:before:left-0;
+      @apply transition-[top,left,right,bottom] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] data-[side=bottom]:before:top-[-10px] data-[side=bottom]:before:end-0 data-[side=bottom]:before:start-0;
     }
   }
 }
@@ -1769,7 +1769,7 @@
 @utility cn-native-select {
   @layer components {
     &:where(.style-maia *) {
-      @apply border-input bg-input/30 placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 dark:hover:bg-input/50 focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 h-9 w-full min-w-0 appearance-none rounded-4xl border py-1 pr-8 pl-3 text-sm transition-colors select-none focus-visible:ring-[3px] aria-invalid:ring-[3px] data-[size=sm]:h-8;
+      @apply border-input bg-input/30 placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 dark:hover:bg-input/50 focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 h-9 w-full min-w-0 appearance-none rounded-4xl border py-1 pe-8 ps-3 text-sm transition-colors select-none focus-visible:ring-[3px] aria-invalid:ring-[3px] data-[size=sm]:h-8;
     }
   }
 }
@@ -1777,7 +1777,7 @@
 @utility cn-native-select-icon {
   @layer components {
     &:where(.style-maia *) {
-      @apply text-muted-foreground top-1/2 right-3.5 size-4 -translate-y-1/2;
+      @apply text-muted-foreground top-1/2 end-3.5 size-4 -translate-y-1/2;
     }
   }
 }
@@ -1801,7 +1801,7 @@
 @utility cn-pagination-previous {
   @layer components {
     &:where(.style-maia *) {
-      @apply pl-2!;
+      @apply ps-2!;
     }
   }
 }
@@ -1809,7 +1809,7 @@
 @utility cn-pagination-next {
   @layer components {
     &:where(.style-maia *) {
-      @apply pr-2!;
+      @apply pe-2!;
     }
   }
 }
@@ -1825,7 +1825,7 @@
 @utility cn-popover-content-logical {
   @layer components {
     &:where(.style-maia *) {
-      @apply data-[side=inline-start]:slide-in-from-right-2 data-[side=inline-end]:slide-in-from-left-2;
+      @apply data-[side=inline-start]:slide-in-from-end-2 data-[side=inline-end]:slide-in-from-start-2;
     }
   }
 }
@@ -1889,7 +1889,7 @@
 @utility cn-progress-value {
   @layer components {
     &:where(.style-maia *) {
-      @apply text-muted-foreground ml-auto text-sm tabular-nums;
+      @apply text-muted-foreground ms-auto text-sm tabular-nums;
     }
   }
 }
@@ -1929,7 +1929,7 @@
 @utility cn-radio-group-indicator-icon {
   @layer components {
     &:where(.style-maia *) {
-      @apply bg-primary-foreground absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full;
+      @apply before:bg-primary-foreground before:absolute before:top-1/2 before:start-1/2 before:size-2 before:-translate-x-1/2 rtl:before:translate-x-1/2 before:-translate-y-1/2 before:rounded-full;
     }
   }
 }
@@ -1945,7 +1945,7 @@
 @utility cn-scroll-area-scrollbar {
   @layer components {
     &:where(.style-maia *) {
-      @apply data-horizontal:h-2.5 data-horizontal:flex-col data-horizontal:border-t data-horizontal:border-t-transparent data-vertical:h-full data-vertical:w-2.5 data-vertical:border-l data-vertical:border-l-transparent;
+      @apply data-horizontal:h-2.5 data-horizontal:flex-col data-horizontal:border-t data-horizontal:border-t-transparent data-vertical:h-full data-vertical:w-2.5 data-vertical:border-s data-vertical:border-s-transparent;
     }
   }
 }
@@ -1969,7 +1969,7 @@
 @utility cn-select-value {
   @layer components {
     &:where(.style-maia *) {
-      @apply flex flex-1 text-left;
+      @apply flex flex-1 text-start;
     }
   }
 }
@@ -2001,7 +2001,7 @@
 @utility cn-select-content-logical {
   @layer components {
     &:where(.style-maia *) {
-      @apply data-[side=inline-start]:slide-in-from-right-2 data-[side=inline-end]:slide-in-from-left-2;
+      @apply data-[side=inline-start]:slide-in-from-end-2 data-[side=inline-end]:slide-in-from-start-2;
     }
   }
 }
@@ -2017,7 +2017,7 @@
 @utility cn-select-item {
   @layer components {
     &:where(.style-maia *) {
-      @apply focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground gap-2.5 rounded-xl py-2 pr-8 pl-3 text-sm [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2;
+      @apply focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground gap-2.5 rounded-xl py-2 pe-8 ps-3 text-sm [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2;
     }
   }
 }
@@ -2033,7 +2033,7 @@
 @utility cn-select-item-indicator {
   @layer components {
     &:where(.style-maia *) {
-      @apply pointer-events-none absolute right-2 flex size-4 items-center justify-center;
+      @apply pointer-events-none absolute end-2 flex size-4 items-center justify-center;
     }
   }
 }
@@ -2121,7 +2121,7 @@
 @utility cn-sheet-content {
   @layer components {
     &:where(.style-maia *) {
-      @apply bg-popover text-popover-foreground fixed z-50 flex flex-col bg-clip-padding text-sm shadow-lg transition duration-200 ease-in-out data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:border-t data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:border-b data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm;
+      @apply bg-popover text-popover-foreground fixed z-50 flex flex-col bg-clip-padding text-sm shadow-lg transition duration-200 ease-in-out data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:border-t data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:border-e data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:border-s data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:border-b data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm;
     }
   }
 }
@@ -2129,7 +2129,7 @@
 @utility cn-sheet-close {
   @layer components {
     &:where(.style-maia *) {
-      @apply absolute top-4 right-4;
+      @apply absolute top-4 end-4;
     }
   }
 }
@@ -2193,7 +2193,7 @@
 @utility cn-sidebar-inset {
   @layer components {
     &:where(.style-maia *) {
-      @apply bg-background md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2;
+      @apply bg-background md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ms-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ms-2;
     }
   }
 }
@@ -2273,7 +2273,7 @@
 @utility cn-sidebar-group-action {
   @layer components {
     &:where(.style-maia *) {
-      @apply text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground absolute top-3.5 right-3 w-5 rounded-md p-0 focus-visible:ring-2 [&>svg]:size-4;
+      @apply text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground absolute top-3.5 end-3 w-5 rounded-md p-0 focus-visible:ring-2 [&>svg]:size-4;
     }
   }
 }
@@ -2281,7 +2281,7 @@
 @utility cn-sidebar-menu-button {
   @layer components {
     &:where(.style-maia *) {
-      @apply ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground active:bg-sidebar-accent active:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground gap-2 rounded-lg px-3 py-2 text-left text-sm transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 data-active:font-medium;
+      @apply ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground active:bg-sidebar-accent active:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground gap-2 rounded-lg px-3 py-2 text-start text-sm transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pe-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 data-active:font-medium;
     }
   }
 }
@@ -2337,7 +2337,7 @@
 @utility cn-sidebar-menu-action {
   @layer components {
     &:where(.style-maia *) {
-      @apply text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground peer-hover/menu-button:text-sidebar-accent-foreground absolute top-1.5 right-1 aspect-square w-5 rounded-md p-0 peer-data-[size=default]/menu-button:top-2 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 focus-visible:ring-2 [&>svg]:size-4;
+      @apply text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground peer-hover/menu-button:text-sidebar-accent-foreground absolute top-1.5 end-1 aspect-square w-5 rounded-md p-0 peer-data-[size=default]/menu-button:top-2 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 focus-visible:ring-2 [&>svg]:size-4;
     }
   }
 }
@@ -2345,7 +2345,7 @@
 @utility cn-sidebar-menu-badge {
   @layer components {
     &:where(.style-maia *) {
-      @apply text-sidebar-foreground peer-hover/menu-button:text-sidebar-accent-foreground peer-data-active/menu-button:text-sidebar-accent-foreground pointer-events-none absolute right-1 flex h-5 min-w-5 rounded-md px-1 text-xs font-medium peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1;
+      @apply text-sidebar-foreground peer-hover/menu-button:text-sidebar-accent-foreground peer-data-active/menu-button:text-sidebar-accent-foreground pointer-events-none absolute end-1 flex h-5 min-w-5 rounded-md px-1 text-xs font-medium peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1;
     }
   }
 }
@@ -2377,7 +2377,7 @@
 @utility cn-sidebar-menu-sub {
   @layer components {
     &:where(.style-maia *) {
-      @apply border-sidebar-border mx-3.5 translate-x-px gap-1 border-l px-2.5 py-0.5 group-data-[collapsible=icon]:hidden;
+      @apply border-sidebar-border mx-3.5 translate-x-px rtl:-translate-x-px gap-1 border-s px-2.5 py-0.5 group-data-[collapsible=icon]:hidden;
     }
   }
 }
@@ -2457,7 +2457,7 @@
 @utility cn-switch-thumb {
   @layer components {
     &:where(.style-maia *) {
-      @apply bg-background dark:data-unchecked:bg-foreground dark:data-checked:bg-primary-foreground rounded-full group-data-[size=default]/switch:size-4 group-data-[size=sm]/switch:size-3 group-data-[size=default]/switch:data-checked:translate-x-[calc(100%-2px)] group-data-[size=sm]/switch:data-checked:translate-x-[calc(100%-2px)] group-data-[size=default]/switch:data-unchecked:translate-x-0 group-data-[size=sm]/switch:data-unchecked:translate-x-0;
+      @apply before:bg-background dark:data-unchecked:before:bg-foreground dark:data-checked:before:bg-primary-foreground before:rounded-full data-[size=default]:before:size-4 data-[size=sm]:before:size-3 data-[size=default]:data-checked:before:translate-x-[calc(100%-2px)] rtl:data-[size=default]:data-checked:before:-translate-x-[calc(100%-2px)] data-[size=sm]:data-checked:before:translate-x-[calc(100%-2px)] rtl:data-[size=sm]:data-checked:before:-translate-x-[calc(100%-2px)] data-[size=default]:data-unchecked:before:translate-x-0 rtl:data-[size=default]:data-unchecked:before:-translate-x-0 data-[size=sm]:data-unchecked:before:translate-x-0 rtl:data-[size=sm]:data-unchecked:before:-translate-x-0;
     }
   }
 }
@@ -2465,7 +2465,7 @@
 @utility cn-switch-thumb-aria {
   @layer components {
     &:where(.style-maia *) {
-      @apply dark:not-data-selected:bg-foreground dark:data-selected:bg-primary-foreground group-data-[size=default]/switch:data-selected:translate-x-[calc(100%-2px)] group-data-[size=sm]/switch:data-selected:translate-x-[calc(100%-2px)] group-data-[size=default]/switch:not-data-selected:translate-x-0 group-data-[size=sm]/switch:not-data-selected:translate-x-0;
+      @apply dark:not-data-selected:bg-foreground dark:data-selected:bg-primary-foreground group-data-[size=default]/switch:data-selected:translate-x-[calc(100%-2px)] rtl:group-data-[size=default]/switch:data-selected:-translate-x-[calc(100%-2px)] group-data-[size=sm]/switch:data-selected:translate-x-[calc(100%-2px)] rtl:group-data-[size=sm]/switch:data-selected:-translate-x-[calc(100%-2px)] group-data-[size=default]/switch:not-data-selected:translate-x-0 rtl:group-data-[size=default]/switch:not-data-selected:-translate-x-0 group-data-[size=sm]/switch:not-data-selected:translate-x-0 rtl:group-data-[size=sm]/switch:not-data-selected:-translate-x-0;
     }
   }
 }
@@ -2529,7 +2529,7 @@
 @utility cn-table-head {
   @layer components {
     &:where(.style-maia *) {
-      @apply text-foreground h-12 px-3 text-left align-middle font-medium whitespace-nowrap [&:has([role=checkbox])]:pr-0;
+      @apply text-foreground h-12 px-3 text-start align-middle font-medium whitespace-nowrap [&:has([role=checkbox])]:pr-0;
     }
   }
 }
@@ -2585,7 +2585,7 @@
 @utility cn-tabs-trigger {
   @layer components {
     &:where(.style-maia *) {
-      @apply gap-1.5 rounded-xl border border-transparent px-2 py-1 text-sm font-medium group-data-vertical/tabs:px-2.5 group-data-vertical/tabs:py-1.5 [&_svg:not([class*='size-'])]:size-4 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5;
+      @apply gap-1.5 rounded-xl border border-transparent px-2 py-1 text-sm font-medium group-data-vertical/tabs:px-2.5 group-data-vertical/tabs:py-1.5 [&_svg:not([class*='size-'])]:size-4 has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5;
     }
   }
 }
@@ -2641,7 +2641,7 @@
 @utility cn-toggle-size-default {
   @layer components {
     &:where(.style-maia *) {
-      @apply h-9 min-w-9 px-3 has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5;
+      @apply h-9 min-w-9 px-3 has-data-[icon=inline-end]:pe-2.5 has-data-[icon=inline-start]:ps-2.5;
     }
   }
 }
@@ -2649,7 +2649,7 @@
 @utility cn-toggle-size-sm {
   @layer components {
     &:where(.style-maia *) {
-      @apply h-8 min-w-8 px-3 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2;
+      @apply h-8 min-w-8 px-3 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2;
     }
   }
 }
@@ -2657,7 +2657,7 @@
 @utility cn-toggle-size-lg {
   @layer components {
     &:where(.style-maia *) {
-      @apply h-10 min-w-10 px-4 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3;
+      @apply h-10 min-w-10 px-4 has-data-[icon=inline-end]:pe-3 has-data-[icon=inline-start]:ps-3;
     }
   }
 }
@@ -2673,7 +2673,7 @@
 @utility cn-toggle-group-item {
   @layer components {
     &:where(.style-maia *) {
-      @apply data-[state=on]:bg-muted group-data-[spacing=0]/toggle-group:rounded-none group-data-[spacing=0]/toggle-group:px-3 group-data-[spacing=0]/toggle-group:shadow-none group-data-[spacing=0]/toggle-group:has-data-[icon=inline-end]:pr-2.5 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-start]:pl-2.5 group-data-horizontal/toggle-group:data-[spacing=0]:first:rounded-l-3xl group-data-vertical/toggle-group:data-[spacing=0]:first:rounded-t-3xl group-data-horizontal/toggle-group:data-[spacing=0]:last:rounded-r-3xl group-data-vertical/toggle-group:data-[spacing=0]:last:rounded-b-3xl;
+      @apply data-[state=on]:bg-muted group-data-[spacing=0]/toggle-group:rounded-none group-data-[spacing=0]/toggle-group:px-3 group-data-[spacing=0]/toggle-group:shadow-none group-data-[spacing=0]/toggle-group:has-data-[icon=inline-end]:pe-2.5 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-start]:ps-2.5 group-data-horizontal/toggle-group:data-[spacing=0]:first:rounded-s-3xl group-data-vertical/toggle-group:data-[spacing=0]:first:rounded-t-3xl group-data-horizontal/toggle-group:data-[spacing=0]:last:rounded-e-3xl group-data-vertical/toggle-group:data-[spacing=0]:last:rounded-b-3xl;
     }
   }
 }
@@ -2681,7 +2681,7 @@
 @utility cn-tooltip-content {
   @layer components {
     &:where(.style-maia *) {
-      @apply data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-[state=delayed-open]:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 inline-flex items-center gap-1.5 rounded-2xl px-3 py-1.5 text-xs has-data-[slot=kbd]:pr-1.5 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-4xl;
+      @apply data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-[state=delayed-open]:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 inline-flex items-center gap-1.5 rounded-2xl px-3 py-1.5 text-xs has-data-[slot=kbd]:pe-1.5 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-4xl;
     }
   }
 }
@@ -2689,7 +2689,7 @@
 @utility cn-tooltip-content-logical {
   @layer components {
     &:where(.style-maia *) {
-      @apply data-[side=inline-start]:slide-in-from-right-2 data-[side=inline-end]:slide-in-from-left-2;
+      @apply data-[side=inline-start]:slide-in-from-end-2 data-[side=inline-end]:slide-in-from-start-2;
     }
   }
 }
@@ -2697,7 +2697,7 @@
 @utility cn-tooltip-arrow {
   @layer components {
     &:where(.style-maia *) {
-      @apply size-2.5 translate-y-[calc(-50%-2px)] rotate-45 rounded-[2px] data-[side=left]:translate-x-[-1.5px] data-[side=right]:translate-x-[1.5px];
+      @apply size-2.5 translate-y-[calc(-50%-2px)] rotate-45 rounded-[2px] data-[side=left]:translate-x-[-1.5px] rtl:data-[side=left]:-translate-x-[-1.5px] data-[side=right]:translate-x-[1.5px] rtl:data-[side=right]:-translate-x-[1.5px];
     }
   }
 }
@@ -2705,7 +2705,7 @@
 @utility cn-tooltip-arrow-logical {
   @layer components {
     &:where(.style-maia *) {
-      @apply data-[side=inline-end]:top-1/2! data-[side=inline-end]:-left-1 data-[side=inline-end]:translate-x-[1.5px] data-[side=inline-end]:-translate-y-1/2 data-[side=inline-start]:top-1/2! data-[side=inline-start]:-right-1 data-[side=inline-start]:translate-x-[-1.5px] data-[side=inline-start]:-translate-y-1/2;
+      @apply data-[side=inline-end]:top-1/2! data-[side=inline-end]:-left-1 data-[side=inline-end]:translate-x-[1.5px] rtl:data-[side=inline-end]:-translate-x-[1.5px] data-[side=inline-end]:-translate-y-1/2 data-[side=inline-start]:top-1/2! data-[side=inline-start]:-right-1 data-[side=inline-start]:translate-x-[-1.5px] rtl:data-[side=inline-start]:-translate-x-[-1.5px] data-[side=inline-start]:-translate-y-1/2;
     }
   }
 }
@@ -2729,7 +2729,7 @@
 @utility cn-input-group-addon-align-inline-start {
   @layer components {
     &:where(.style-maia *) {
-      @apply pl-3 has-[>button]:-ml-1 has-[>kbd]:ml-[-0.15rem];
+      @apply ps-3 has-[>button]:-ms-1 has-[>kbd]:ms-[-0.15rem];
     }
   }
 }
@@ -2737,7 +2737,7 @@
 @utility cn-input-group-addon-align-inline-end {
   @layer components {
     &:where(.style-maia *) {
-      @apply pr-3 has-[>button]:-mr-1 has-[>kbd]:mr-[-0.15rem];
+      @apply pe-3 has-[>button]:-me-1 has-[>kbd]:me-[-0.15rem];
     }
   }
 }
@@ -2929,7 +2929,7 @@
 @utility cn-bubble-reactions-align-start {
   @layer components {
     &:where(.style-maia *) {
-      @apply left-3;
+      @apply start-3;
     }
   }
 }
@@ -2937,7 +2937,7 @@
 @utility cn-bubble-reactions-align-end {
   @layer components {
     &:where(.style-maia *) {
-      @apply right-3;
+      @apply end-3;
     }
   }
 }
@@ -3041,7 +3041,7 @@
 @utility cn-attachment-actions {
   @layer components {
     &:where(.style-maia *) {
-      @apply group-data-[orientation=vertical]/attachment:absolute group-data-[orientation=vertical]/attachment:top-3 group-data-[orientation=vertical]/attachment:right-3 relative z-20 group-data-[orientation=vertical]/attachment:gap-1;
+      @apply group-data-[orientation=vertical]/attachment:absolute group-data-[orientation=vertical]/attachment:top-3 group-data-[orientation=vertical]/attachment:end-3 relative z-20 group-data-[orientation=vertical]/attachment:gap-1;
     }
   }
 }
@@ -3065,7 +3065,7 @@
 @utility cn-marker {
   @layer components {
     &:where(.style-maia *) {
-      @apply gap-2 text-sm text-muted-foreground [a]:hover:text-foreground [a]:underline-offset-3 [a]:underline [&_svg:not([class*='size-'])]:size-4 min-h-4 text-left;
+      @apply gap-2 text-sm text-muted-foreground [a]:hover:text-foreground [a]:underline-offset-3 [a]:underline [&_svg:not([class*='size-'])]:size-4 min-h-4 text-start;
     }
   }
 }
@@ -3073,7 +3073,7 @@
 @utility cn-marker-variant-separator {
   @layer components {
     &:where(.style-maia *) {
-      @apply before:h-px before:min-w-0 before:flex-1 before:bg-border after:h-px after:min-w-0 after:flex-1 after:bg-border before:mr-1 after:ml-1;
+      @apply before:h-px before:min-w-0 before:flex-1 before:bg-border after:h-px after:min-w-0 after:flex-1 after:bg-border before:me-1 after:ms-1;
     }
   }
 }
@@ -3281,7 +3281,7 @@
 @utility cn-trace-collapsible-content-inner {
   @layer components {
     &:where(.style-maia *) {
-      @apply mt-2.5 mb-1 ml-[calc(--spacing(2)-1px)] border-l pr-1 pl-4 leading-relaxed;
+      @apply mt-2.5 mb-1 ms-[calc(--spacing(2)-1px)] border-s pe-1 ps-4 leading-relaxed;
     }
   }
 }
@@ -3529,7 +3529,7 @@
 @utility cn-tooltip-content-aria {
   @layer components {
     &:where(.style-maia *) {
-      @apply data-entering:animate-in data-entering:fade-in-0 data-entering:zoom-in-95 data-exiting:animate-out data-exiting:fade-out-0 data-exiting:zoom-out-95 data-[placement=bottom]:slide-in-from-top-2 data-[placement=left]:slide-in-from-right-2 data-[placement=right]:slide-in-from-left-2 data-[placement=top]:slide-in-from-bottom-2 inline-flex items-center gap-1.5 rounded-2xl px-3 py-1.5 text-xs has-data-[slot=kbd]:pr-1.5 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-4xl;
+      @apply data-entering:animate-in data-entering:fade-in-0 data-entering:zoom-in-95 data-exiting:animate-out data-exiting:fade-out-0 data-exiting:zoom-out-95 data-[placement=bottom]:slide-in-from-top-2 data-[placement=left]:slide-in-from-right-2 data-[placement=right]:slide-in-from-left-2 data-[placement=top]:slide-in-from-bottom-2 inline-flex items-center gap-1.5 rounded-2xl px-3 py-1.5 text-xs has-data-[slot=kbd]:pe-1.5 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-4xl;
     }
   }
 }

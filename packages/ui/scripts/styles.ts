@@ -1,8 +1,28 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import postcss, { type AtRule, type Rule } from "postcss";
+import { directed, split } from "./utilities.ts";
 
 const from = new URL("../../../.reference/ui/apps/v4/registry/styles/", import.meta.url);
 const to = new URL("../src/styles/", import.meta.url);
+
+const drawn = new Map([
+  ["cn-switch-thumb", "switch"],
+  ["cn-checkbox-indicator", "checkbox"],
+  ["cn-radio-group-indicator-icon", "radio-group-item"],
+]);
+const applied = (name: string, params: string): string => {
+  const group = drawn.get(name);
+  return params
+    .split(/\s+/)
+    .map((utility) => {
+      if (!group) return utility;
+      const [variants, look] = split(utility);
+      const own = variants.replaceAll(/group-(data-\[[^\]]*\])\/([\w-]+):/g, (all, state: string, of: string) => (of === group ? `${state}:` : all));
+      return `${own.replace("[&>svg]:", "")}before:${look}`;
+    })
+    .flatMap(directed)
+    .join(" ");
+};
 
 for (const file of readdirSync(from).filter((name) => /^style-\w+\.css$/.test(name))) {
   const style = file.slice(0, -4);
@@ -11,8 +31,8 @@ for (const file of readdirSync(from).filter((name) => /^style-\w+\.css$/.test(na
     if (rule.selector === `.${style}`) return;
     const [, name, rest = ""] = /^\.(cn-[\w-]+)(.*)$/.exec(rule.selector) ?? [];
     if (!name) throw new Error(`${file}: ${rule.selector}`);
-    const applied = rule.nodes.filter((node): node is AtRule => node.type === "atrule").map((node) => `@apply ${node.params};`);
-    const block = rest ? [`&${rest} {`, ...applied.map((line) => `  ${line}`), "}"] : applied;
+    const lines = rule.nodes.filter((node): node is AtRule => node.type === "atrule").map((node) => `@apply ${applied(name, node.params)};`);
+    const block = rest ? [`&${rest} {`, ...lines.map((line) => `  ${line}`), "}"] : lines;
     parts.set(name, [...(parts.get(name) ?? []), ...block]);
   });
   const utilities = [...parts].map(
@@ -33,4 +53,22 @@ const block = (selector: string, values: Record<string, string>): string =>
 writeFileSync(
   new URL("theme.css", to),
   `${block(":root", { ...light, "font-sans": "ui-sans-serif, system-ui, sans-serif", "font-heading": "var(--font-sans)", "font-mono": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" })}\n${block(".dark", dark)}`,
+);
+
+const checks = { lucide: "CheckIcon", tabler: "IconCheck", hugeicons: "Tick02Icon", phosphor: "CheckIcon", remixicon: "RiCheckLine" };
+writeFileSync(
+  new URL("checks.css", to),
+  Object.entries(checks)
+    .map(([library, name]) => {
+      const text = readFileSync(new URL(`../src/icons/${library}.tsx`, import.meta.url), "utf8");
+      const svg = new RegExp(`const ${name} = [^\\n]*\\n\\s*(<svg.*</svg>)`).exec(text)?.[1];
+      if (!svg) throw new Error(`${library} has no ${name}`);
+      const image = svg
+        .replace(/ (?:width|height|color|class|aria-hidden)=(?:"[^"]*"|\{[^}]*\})/g, "")
+        .replace(" {...props}", "")
+        .replace(/=\{(\d+)\}/g, '="$1"')
+        .replaceAll("currentColor", "black");
+      return `@utility cn-check-${library} {\n  &::before {\n    mask: url('data:image/svg+xml,${encodeURIComponent(image).replace(/%20|%22|%2F|%3A|%3D/g, (code) => decodeURIComponent(code))}') center / contain no-repeat;\n  }\n}\n`;
+    })
+    .join("\n"),
 );

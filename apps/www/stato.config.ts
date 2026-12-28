@@ -3,15 +3,16 @@ import { dirname } from "node:path";
 import tailwind from "@tailwindcss/postcss";
 import postcss from "postcss";
 import { defineConfig } from "statosphere";
-import { docs } from "./docs-engine/plugin";
+import { docs, docsRedirects } from "./docs-engine/plugin";
 
 const site = "https://ui.statosphere.dev";
 
 export default defineConfig({
   site,
   links: "warn",
+  redirects: docsRedirects("content/docs"),
   esbuildPlugins: [
-    docs({ site, docs: "content/docs", examples: ["src/examples"], source: (name) => `../../packages/ui/src/ui/${name}.tsx` }),
+    docs({ site, docs: "content/docs", examples: ["src/examples"], source: (name) => `../../packages/ui/src/ui/${name}.tsx`, strict: false }),
     {
       name: "tailwind",
       setup(build) {

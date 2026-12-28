@@ -6,6 +6,7 @@ import code from "./code.client";
 import { Contents } from "./contents";
 import { CopyPage } from "./copy-page";
 import { IconArrowLeft, IconArrowRight } from "@statosphere/ui/icons/tabler";
+import { Origin } from "./origin";
 import "../palette.css";
 import "../docs.css";
 
@@ -77,6 +78,7 @@ export function Article({ page, address }: { page: Page; address: string }) {
           </div>
         </div>
         <p class="text-[1.05rem] text-muted-foreground sm:text-base sm:text-balance md:max-w-[80%]">{page.meta.description}</p>
+        <Origin page={page} />
       </div>
       <div class="typeset w-full flex-1 pb-16 *:data-[slot=alert]:first:mt-0 sm:pb-0">
         <Body content={page.body} />

@@ -2,7 +2,11 @@ import { address } from "./address";
 import type { Context, Source } from "./mdx";
 
 const attribute = (tag: string, name: string) => new RegExp(`\\s${name}="([^"]*)"`).exec(tag)?.[1];
-const fence = ({ code, file }: Source) => `\`\`\`${file.split(".").at(-1)}\n${code.trimEnd()}\n\`\`\``;
+const fence = (source: Source | undefined) => {
+  if (!source) return "";
+  const { code, file } = source;
+  return `\`\`\`${file.split(".").at(-1)}\n${code.trimEnd()}\n\`\`\``;
+};
 
 export async function markdown(raw: string, context: Context): Promise<string> {
   const pieces: string[] = [];

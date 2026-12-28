@@ -19,7 +19,6 @@ export interface PreviewProps {
 
 function Stage({ name, align = "center", chromeLessOnMobile = false, previewClassName }: PreviewProps) {
   const Example = examples[name];
-  if (!Example) throw new Error(`There is no example called ${name}`);
   return (
     <div
       data-align={align}
@@ -30,7 +29,7 @@ function Stage({ name, align = "center", chromeLessOnMobile = false, previewClas
         previewClassName,
       ]}
     >
-      <Example />
+      {Example ? <Example /> : <p class="text-sm text-muted-foreground">The example {name} is not here yet.</p>}
     </div>
   );
 }

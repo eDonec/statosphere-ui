@@ -2,6 +2,7 @@ import { Head } from "statosphere";
 import { changes } from "../changelog";
 import { Body } from "./body";
 import { IconRss } from "@statosphere/ui/icons/tabler";
+import { Origin } from "./origin";
 import { Frame } from "./page";
 
 const latest = changes.slice(0, 5);
@@ -40,12 +41,12 @@ export const Changelog = () => (
       </p>
     </div>
     <div class="w-full flex-1 pb-16 sm:pb-0">
-      {latest.map(({ meta, body }) => (
+      {latest.map((page) => (
         <article class="mb-12 border-b pb-12">
-          <h2 class="font-heading text-xl font-semibold tracking-tight">{meta.title}</h2>
-          <Origin of={meta.origin} />
+          <h2 class="font-heading text-xl font-semibold tracking-tight">{page.meta.title}</h2>
+          <Origin page={page} />
           <div class="typeset mt-6 *:first:mt-0">
-            <Body content={body} />
+            <Body content={page.body} />
           </div>
         </article>
       ))}
@@ -66,5 +67,3 @@ export const Changelog = () => (
     </div>
   </Frame>
 );
-
-export const Origin = ({ of }: { of?: string | undefined }) => (of ? <p class="mt-1 text-sm text-muted-foreground">From the changelog of {of}, written by its team</p> : null);

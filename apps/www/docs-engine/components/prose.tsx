@@ -1,3 +1,5 @@
+import { buttonVariants } from "@statosphere/ui/button";
+import type { VariantProps } from "@statosphere/ui/lib/variants";
 import type { Children } from "statosphere";
 import { groups } from "docs:content";
 import { IconAlertTriangle, IconInfoCircle } from "@statosphere/ui/icons/tabler";
@@ -50,14 +52,8 @@ export const Kbd = ({ children }: { children: Children }) => (
   </kbd>
 );
 
-export const Button = ({ href, target, className, children }: Prose & { href: string; target?: string }) => (
-  <a
-    href={href}
-    target={target}
-    rel={target ? "noopener noreferrer" : undefined}
-    data-slot="button"
-    class={["not-typeset inline-flex h-8 w-fit shrink-0 items-center justify-center gap-1.5 rounded-md bg-primary px-3 text-sm font-medium whitespace-nowrap text-primary-foreground transition-all hover:bg-primary/90", className]}
-  >
+export const Button = ({ href, target, variant, size, className, children }: Prose & { href: string; target?: string } & VariantProps<typeof buttonVariants>) => (
+  <a href={href} target={target} rel={target ? "noopener noreferrer" : undefined} data-slot="button" class={buttonVariants({ variant, size, class: ["not-typeset", className] })}>
     {children}
   </a>
 );

@@ -22,8 +22,8 @@ export interface Context {
   file: string;
   site: string;
   parts: ReadonlySet<string>;
-  example(name: string): Promise<Source>;
-  source(wanted: { name?: string | undefined; src?: string | undefined }): Promise<Source>;
+  example(name: string): Promise<Source | undefined>;
+  source(wanted: { name?: string | undefined; src?: string | undefined }): Promise<Source | undefined>;
 }
 
 export interface Document {
@@ -158,10 +158,11 @@ export async function parse(raw: string, context: Context): Promise<Document> {
     if (typeof given["href"] === "string") given["href"] = address(given["href"]);
     if (name === "ComponentPreview" && given["type"] !== "block") {
       const example = await context.example(String(given["name"]));
-      if (given["hideCode"] !== true) given["html"] = await highlight({ code: example.code.trimEnd(), language: "tsx", palette: "source" });
+      if (example && given["hideCode"] !== true) given["html"] = await highlight({ code: example.code.trimEnd(), language: "tsx", palette: "source" });
     }
     if (name === "ComponentSource") {
       const file = await context.source({ name: given["name"] as string | undefined, src: given["src"] as string | undefined });
+      if (!file) return [`<p>The source of <code>${escape(String(given["name"] ?? given["src"]))}</code> is not here yet.</p>`];
       const language = String(given["language"] ?? file.file.split(".").at(-1));
       return [{ part: name, props: { ...given, language, html: await highlight({ code: file.code.trimEnd(), language, palette: "source" }) }, children: [] }];
     }

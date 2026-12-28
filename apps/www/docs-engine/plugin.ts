@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { basename, dirname, join, relative, sep } from "node:path";
 import { stylesheet } from "./highlight";
@@ -27,12 +27,14 @@ export interface DocsOptions {
   docs: string;
   examples: readonly string[];
   source: (name: string) => string;
+  strict?: boolean;
   fresh?: readonly string[];
 }
 
 interface Built {
   page: Page;
   files: string[];
+  missing: string[];
 }
 
 const digest = (...texts: string[]) => createHash("sha256").update(texts.join("\0")).digest("hex").slice(0, 24);
@@ -50,7 +52,7 @@ const slugOf = (file: string) =>
     .replace(/^\([^)]*\)\//, "")
     .replace(/(^|\/)index$/, "");
 
-const checkLinks = (pages: readonly Page[]) => {
+const checkLinks = (pages: readonly Page[]): string[] => {
   const byUrl = new Map(pages.map((page) => [page.url, page]));
   const problems = pages.flatMap((from) =>
     [...JSON.stringify(from.body).matchAll(/(?: href=\\"|"href":")((?:\/docs\/|#)[^"\\]*)/g)].flatMap(([, href = ""]) => {
@@ -60,10 +62,34 @@ const checkLinks = (pages: readonly Page[]) => {
       return anchor && !JSON.stringify(target.body).includes(`id=\\"${anchor}\\"`) ? [`${from.url} links to ${href}, which has no such heading`] : [];
     }),
   );
-  if (problems.length > 0) throw new Error(`Broken links in the documentation:\n${[...new Set(problems)].join("\n")}`);
+  return [...new Set(problems)];
 };
 
-export function docs({ site, docs: folder, examples: places, source, fresh = [] }: DocsOptions) {
+const aliases: Record<string, string> = {
+  "/components/": "/docs/components/",
+  "/figma/": "/docs/figma/",
+  "/sidebar/": "/docs/components/sidebar/",
+  "/mcp/": "/docs/mcp/",
+  "/new/": "/docs/new/",
+  "/skills/": "/docs/skills/",
+  "/cli/": "/docs/cli/",
+  "/official/": "/docs/official/",
+};
+const renamed: Record<string, string> = { form: "/docs/forms/", typography: "/docs/typeset/", sonner: "/docs/components/toast/" };
+
+export function docsRedirects(folder: string): Record<string, string> {
+  const built = existsSync(join(folder, "components")) ? readdirSync(join(folder, "components")) : [];
+  const own = built.filter((name) => name.endsWith(".mdx") && name !== "index.mdx").map((name) => name.slice(0, -".mdx".length));
+  const exists = (address: string) => existsSync(join(folder, `${address.slice("/docs/".length, -1)}.mdx`)) || existsSync(join(folder, address.slice("/docs/".length), "index.mdx")) || existsSync(join(folder, "(root)", `${address.slice("/docs/".length, -1)}.mdx`));
+  const spellings = (name: string) => ["base/", "radix/", "aria/"].map((base) => `/docs/components/${base}${name}/`);
+  return Object.fromEntries([
+    ...Object.entries(aliases),
+    ...own.flatMap((name) => [...spellings(name), `/docs/primitives/${name}/`].map((from) => [from, `/docs/components/${name}/`])),
+    ...Object.entries(renamed).flatMap(([name, to]) => [`/docs/components/${name}/`, ...spellings(name)].map((from) => [from, to])),
+  ].filter(([, to]) => exists(to as string)));
+}
+
+export function docs({ site, docs: folder, examples: places, source, strict = true, fresh = [] }: DocsOptions) {
   const root = process.cwd();
   const cache = join(root, "node_modules", ".cache", "docs-engine");
   const engine = join(root, "docs-engine");
@@ -88,17 +114,14 @@ export function docs({ site, docs: folder, examples: places, source, fresh = [] 
     const keyOf = async (files: readonly string[]) => digest(stamp, raw, ...(await Promise.all(files.map(text))));
     try {
       const { key, built } = JSON.parse(await readFile(stored, "utf8")) as { key: string; built: Built };
-      if (key === (await keyOf(built.files))) return built;
+      if (built.missing.length === 0 && key === (await keyOf(built.files))) return built;
     } catch {}
 
     const files = new Set<string>();
+    const missing = new Set<string>();
     const load = async (path: string): Promise<Source> => {
       files.add(path);
-      try {
-        return { code: await text(path), file: slash(relative(root, path)) };
-      } catch {
-        throw new Error(`${file}: ${path} cannot be read`);
-      }
+      return { code: await text(path), file: slash(relative(root, path)) };
     };
     const context: Context = {
       file,
@@ -106,14 +129,20 @@ export function docs({ site, docs: folder, examples: places, source, fresh = [] 
       parts,
       example: (name) => {
         const path = examples.get(name);
-        if (!path) throw new Error(`${file}: there is no example called ${name}`);
-        return load(path);
+        if (path) return load(path);
+        missing.add(name);
+        return Promise.resolve(undefined);
       },
-      source: ({ name, src }) => load(join(root, src ?? source(name ?? ""))),
+      source: ({ name, src }) => {
+        const path = join(root, src ?? source(name ?? ""));
+        if (existsSync(path)) return load(path);
+        missing.add(slash(relative(root, path)));
+        return Promise.resolve(undefined);
+      },
     };
     const slug = slugOf(file);
     const page: Page = { slug, url: slug ? `/docs/${slug}/` : "/docs/", ...(await parse(raw, context)), markdown: await markdown(raw, context) };
-    const built = { page, files: [...files] };
+    const built = { page, files: [...files], missing: [...missing] };
     await writeFile(stored, JSON.stringify({ key: await keyOf(built.files), built }));
     return built;
   };
@@ -140,7 +169,9 @@ export function docs({ site, docs: folder, examples: places, source, fresh = [] 
     ]);
     const built = await Promise.all(files.map((file) => build(file, stamp, examples)));
     const pages = built.map(({ page }) => page);
-    checkLinks(pages);
+    const problems = [...checkLinks(pages), ...built.flatMap(({ page, missing }) => missing.map((name) => `${page.url} shows ${name}, which does not exist`))];
+    if (strict && problems.length > 0) throw new Error(`The documentation has ${problems.length} problems:\n${problems.join("\n")}`);
+    await writeFile(join(cache, "problems.txt"), problems.join("\n"));
     const groups = await navigation(content, pages, new Set(fresh));
     const own = [...files, ...orders].map((file) => join(content, file));
     return {

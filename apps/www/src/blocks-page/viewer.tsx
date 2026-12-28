@@ -15,16 +15,25 @@ const tab =
   "inline-flex h-6 cursor-pointer items-center justify-center rounded-sm border border-transparent px-2 text-xs font-medium whitespace-nowrap text-foreground/60 transition-all outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-selected:bg-background aria-selected:text-foreground aria-selected:shadow-sm dark:text-muted-foreground dark:aria-selected:border-input dark:aria-selected:bg-input/30 dark:aria-selected:text-foreground";
 const small = "size-6 rounded-sm p-0";
 
+const turn = (event: KeyboardEvent & { currentTarget: HTMLElement }) => {
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  const next = event.currentTarget.querySelector<HTMLElement>("[aria-selected=false]");
+  next?.focus();
+  next?.click();
+};
+
 function Frame({ name, description, height, first, code, tree: files, picture }: { name: string; description: string; height: string; first: string; code: Children; tree: Children; picture: Children }) {
   let view = $state<"preview" | "code">("preview");
   let file = $state(first);
+  let width = $state("100%");
   const frame = $ref<HTMLIFrameElement>();
   const panel = `${name}-panel`;
   const address = `/view/${viewStyle}/${name}/`;
 
-  const resize = (width: string) => {
+  const resize = (next = width) => {
     view = "preview";
-    panelApi(panel).resize(width);
+    width = next;
+    panelApi(panel).resize(next);
   };
 
   return (
@@ -36,11 +45,11 @@ function Frame({ name, description, height, first, code, tree: files, picture }:
     >
       <Viewer.Provider value={{ view, file }}>
         <div class="hidden w-full items-center gap-2 ps-2 md:pe-6 lg:flex">
-          <div role="tablist" aria-label="View" class="grid h-8 grid-cols-2 items-center rounded-lg bg-muted p-1 text-muted-foreground">
-            <button type="button" role="tab" aria-selected={view === "preview"} class={tab} onClick={() => (view = "preview")}>
+          <div role="tablist" aria-label="View" onKeyDown={turn} class="grid h-8 grid-cols-2 items-center rounded-lg bg-muted p-1 text-muted-foreground">
+            <button type="button" role="tab" aria-selected={view === "preview"} tabindex={view === "preview" ? 0 : -1} class={tab} onClick={() => (view = "preview")}>
               Preview
             </button>
-            <button type="button" role="tab" aria-selected={view === "code"} class={tab} onClick={() => (view = "code")}>
+            <button type="button" role="tab" aria-selected={view === "code"} tabindex={view === "code" ? 0 : -1} class={tab} onClick={() => (view = "code")}>
               Code
             </button>
           </div>
@@ -54,8 +63,8 @@ function Frame({ name, description, height, first, code, tree: files, picture }:
             <div class="flex h-8 items-center gap-1 rounded-md border p-[3px] shadow-none">
               <ToggleGroup
                 aria-label="Width of the preview"
-                defaultValue={["100%"]}
-                onValueChange={([width]) => resize(width ?? "100%")}
+                value={[width]}
+                onValueChange={([next]) => resize(next)}
                 spacing={1}
                 class="*:data-[slot=toggle-group-item]:size-6! *:data-[slot=toggle-group-item]:min-w-0! *:data-[slot=toggle-group-item]:rounded-sm! *:data-[slot=toggle-group-item]:p-0!"
               >
@@ -129,8 +138,8 @@ function Frame({ name, description, height, first, code, tree: files, picture }:
 
 const Picture = ({ name }: { name: string }) => (
   <a href={`/view/${viewStyle}/${name}/`} class="block overflow-hidden rounded-xl border">
-    <img src={`/blocks/${name}-light.webp`} alt={name} width={1440} height={900} loading="lazy" class="object-cover dark:hidden" />
-    <img src={`/blocks/${name}-dark.webp`} alt={name} width={1440} height={900} loading="lazy" class="hidden object-cover dark:block" />
+    <img src={`/blocks/${name}-light.png`} alt={name} width={1440} height={900} loading="lazy" class="object-cover dark:hidden" />
+    <img src={`/blocks/${name}-dark.png`} alt={name} width={1440} height={900} loading="lazy" class="hidden object-cover dark:block" />
   </a>
 );
 

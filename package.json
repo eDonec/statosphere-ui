@@ -2,13 +2,25 @@
   "name": "statosphere-ui",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.18" },
-  "workspaces": ["packages/*", "apps/*", "bench"],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "bench"
+  ],
   "scripts": {
     "build": "npm run build -w www",
     "dev": "npm run dev -w www",
     "check": "npm run check -w www",
     "icons": "node packages/ui/scripts/icons.ts",
-    "styles": "node packages/ui/scripts/styles.ts"
+    "styles": "node packages/ui/scripts/styles.ts",
+    "ledger": "node parity/ledger.ts",
+    "parity": "node parity/check.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "oxc-parser": "^0.165.1"
   }
 }

@@ -78,6 +78,13 @@ const aliases: Record<string, string> = {
 };
 const renamed: Record<string, string> = { form: "/docs/forms/", typography: "/docs/typeset/", sonner: "/docs/components/toast/" };
 
+const moved: Record<string, readonly string[]> = {
+  "/docs/installation/": ["vite", "react-router", "remix", "gatsby", "tanstack", "tanstack-router"].map((name) => `/docs/installation/${name}/`),
+  "/docs/dark-mode/": ["next", "vite", "astro", "remix", "tanstack-start"].map((name) => `/docs/dark-mode/${name}/`),
+  "/docs/rtl/": ["next", "vite", "start"].map((name) => `/docs/rtl/${name}/`),
+  "/docs/forms/": ["next", "react-hook-form", "tanstack-form", "formisch"].map((name) => `/docs/forms/${name}/`),
+};
+
 export function docsRedirects(folder: string): Record<string, string> {
   const built = existsSync(join(folder, "components")) ? readdirSync(join(folder, "components")) : [];
   const own = built.filter((name) => name.endsWith(".mdx") && name !== "index.mdx").map((name) => name.slice(0, -".mdx".length));
@@ -85,6 +92,7 @@ export function docsRedirects(folder: string): Record<string, string> {
   const spellings = (name: string) => ["base/", "radix/", "aria/"].map((base) => `/docs/components/${base}${name}/`);
   return Object.fromEntries([
     ...Object.entries(aliases),
+    ...Object.entries(moved).flatMap(([to, from]) => from.map((old) => [old, to])),
     ...own.flatMap((name) => [...spellings(name), `/docs/primitives/${name}/`].map((from) => [from, `/docs/components/${name}/`])),
     ...Object.entries(renamed).flatMap(([name, to]) => [`/docs/components/${name}/`, ...spellings(name)].map((from) => [from, to])),
   ].filter(([, to]) => exists(to as string)));

@@ -41,6 +41,8 @@ export function CardTitle({ class: look, ...props }: Props<"div">) {
 
 - `cn()` runs in the build. It merges an author's `class` over ours, as in shadcn.
 - `cn-*` classes live in a lower layer than utilities, so they never need merging and never win over a utility.
+- A part that other parts are built on (`Button`, `Input`, `Textarea`, `Label`, `Separator`, `Toggle`, `Badge`) has its look in `components.base`, so the look of the part built on it wins, as the merger decides in shadcn. The list is `stoodOn` in `packages/ui/scripts/styles.ts`.
+- An area of a page has one `style-<name>` class. Two styles never stand inside each other: their rules weigh the same.
 - Never call `cn()` or a `variants()` function on something that may follow state: that sends the merger, 11 kB, to every page. Merge what is fixed in a constant and add the rest as text:
 
 ```tsx

@@ -167,7 +167,7 @@
 }
 
 @utility cn-badge {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply gap-1.5 rounded-none border-0 bg-transparent px-0 py-0 text-[0.625rem] font-semibold uppercase tracking-widest transition-colors has-data-[icon=inline-end]:pe-0 has-data-[icon=inline-start]:ps-0 [&>svg]:size-3!;
     }
@@ -271,7 +271,7 @@
 }
 
 @utility cn-button {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-none border border-transparent bg-clip-padding text-xs font-semibold uppercase tracking-widest focus-visible:ring-2 aria-invalid:ring-2 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-3.5;
     }
@@ -279,7 +279,7 @@
 }
 
 @utility cn-button-variant-default {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply bg-primary text-primary-foreground hover:bg-primary/80;
     }
@@ -287,7 +287,7 @@
 }
 
 @utility cn-button-variant-outline {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply border-border bg-transparent hover:bg-muted hover:text-foreground dark:hover:bg-input/30 aria-expanded:bg-muted aria-expanded:text-foreground;
     }
@@ -295,7 +295,7 @@
 }
 
 @utility cn-button-variant-secondary {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground;
     }
@@ -303,7 +303,7 @@
 }
 
 @utility cn-button-variant-ghost {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground;
     }
@@ -311,7 +311,7 @@
 }
 
 @utility cn-button-variant-destructive {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply bg-destructive/10 hover:bg-destructive/20 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/20 text-destructive focus-visible:border-destructive/40 dark:hover:bg-destructive/30;
     }
@@ -319,7 +319,7 @@
 }
 
 @utility cn-button-variant-link {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply text-primary underline-offset-4 hover:underline underline;
     }
@@ -327,7 +327,7 @@
 }
 
 @utility cn-button-size-xs {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply h-7 gap-1 px-3 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 [&_svg:not([class*='size-'])]:size-3;
     }
@@ -335,7 +335,7 @@
 }
 
 @utility cn-button-size-sm {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply h-9 gap-1 px-4 has-data-[icon=inline-end]:pe-3 has-data-[icon=inline-start]:ps-3;
     }
@@ -343,7 +343,7 @@
 }
 
 @utility cn-button-size-default {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply h-10 gap-1.5 px-6 has-data-[icon=inline-end]:pe-4 has-data-[icon=inline-start]:ps-4;
     }
@@ -351,7 +351,7 @@
 }
 
 @utility cn-button-size-lg {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply h-11 gap-1.5 px-8 has-data-[icon=inline-end]:pe-5 has-data-[icon=inline-start]:ps-5;
     }
@@ -359,7 +359,7 @@
 }
 
 @utility cn-button-size-icon-xs {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply size-7 [&_svg:not([class*='size-'])]:size-3;
     }
@@ -367,7 +367,7 @@
 }
 
 @utility cn-button-size-icon-sm {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply size-9;
     }
@@ -375,7 +375,7 @@
 }
 
 @utility cn-button-size-icon {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply size-10;
     }
@@ -383,7 +383,7 @@
 }
 
 @utility cn-button-size-icon-lg {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply size-11;
     }
@@ -1319,7 +1319,7 @@
 }
 
 @utility cn-input {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply border-transparent border-b-input bg-transparent focus-visible:border-b-ring aria-invalid:border-b-destructive dark:aria-invalid:border-b-destructive/50 h-10 border px-0 py-1 text-base transition-[color,border-color] file:h-7 file:text-sm file:font-medium md:text-sm;
     }
@@ -1535,7 +1535,7 @@
 }
 
 @utility cn-label {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply gap-2 font-semibold peer-data-[slot=checkbox]:text-sm peer-data-[slot=radio-group-item]:text-sm peer-data-[slot=radio]:text-sm peer-data-[slot=switch]:text-sm leading-relaxed group-data-[disabled=true]:opacity-50 peer-disabled:opacity-50 peer-data-[slot=checkbox]:font-normal peer-data-[slot=radio-group-item]:font-normal peer-data-[slot=switch]:font-normal uppercase text-xs tracking-wide peer-data-[slot=checkbox]:normal-case peer-data-[slot=checkbox]:tracking-normal peer-data-[slot=radio-group-item]:normal-case peer-data-[slot=radio-group-item]:tracking-normal peer-data-[slot=switch]:normal-case peer-data-[slot=switch]:tracking-normal;
     }
@@ -2071,7 +2071,7 @@
 }
 
 @utility cn-separator {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply bg-border shrink-0;
     }
@@ -2583,7 +2583,7 @@
 }
 
 @utility cn-textarea {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply border-transparent border-b-input bg-transparent focus-visible:border-b-ring aria-invalid:border-b-destructive dark:aria-invalid:border-b-destructive/50 resize-none rounded-none border px-0 py-3 text-base transition-[color,border-color] md:text-sm;
     }
@@ -2591,7 +2591,7 @@
 }
 
 @utility cn-toggle {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply hover:text-foreground aria-pressed:bg-muted focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive gap-1.5 rounded-none text-xs font-semibold uppercase tracking-widest transition-colors [&_svg:not([class*='size-'])]:size-3.5;
     }
@@ -2607,7 +2607,7 @@
 }
 
 @utility cn-toggle-variant-default {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply bg-transparent;
     }
@@ -2615,7 +2615,7 @@
 }
 
 @utility cn-toggle-variant-outline {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply border-input hover:bg-muted border bg-transparent;
     }
@@ -2623,7 +2623,7 @@
 }
 
 @utility cn-toggle-size-default {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply h-10 min-w-10 px-6 has-data-[icon=inline-end]:pe-4 has-data-[icon=inline-start]:ps-4;
     }
@@ -2631,7 +2631,7 @@
 }
 
 @utility cn-toggle-size-sm {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply h-9 min-w-9 px-4 has-data-[icon=inline-end]:pe-3 has-data-[icon=inline-start]:ps-3;
     }
@@ -2639,7 +2639,7 @@
 }
 
 @utility cn-toggle-size-lg {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply h-11 min-w-11 px-8 has-data-[icon=inline-end]:pe-5 has-data-[icon=inline-start]:ps-5;
     }

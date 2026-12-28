@@ -10,6 +10,7 @@ const drawn = new Map([
   ["cn-checkbox-indicator", "checkbox"],
   ["cn-radio-group-indicator-icon", "radio-group-item"],
 ]);
+const stoodOn = /^cn-(?:(?:button|toggle)(?:-(?:variant|size)-.+)?|input|textarea|label|separator|badge)$/;
 const applied = (name: string, params: string): string => {
   const group = drawn.get(name);
   return params
@@ -37,7 +38,7 @@ for (const file of readdirSync(from).filter((name) => /^style-\w+\.css$/.test(na
   });
   const utilities = [...parts].map(
     ([name, lines]) =>
-      `@utility ${name} {\n  @layer components {\n    &:where(.${style} *) {\n${lines.map((line) => `      ${line}`).join("\n")}\n    }\n  }\n}\n`,
+      `@utility ${name} {\n  @layer ${stoodOn.test(name) ? "components.base" : "components"} {\n    &:where(.${style} *) {\n${lines.map((line) => `      ${line}`).join("\n")}\n    }\n  }\n}\n`,
   );
   writeFileSync(new URL(file, to), utilities.join("\n"));
 }

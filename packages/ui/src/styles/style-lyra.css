@@ -167,7 +167,7 @@
 }
 
 @utility cn-badge {
-  @layer components {
+  @layer components.base {
     &:where(.style-lyra *) {
       @apply h-5 gap-1 rounded-none border border-transparent px-2 py-0.5 text-xs font-medium transition-all has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&>svg]:size-3!;
     }
@@ -271,7 +271,7 @@
 }
 
 @utility cn-button {
-  @layer components {
+  @layer components.base {
     &:where(.style-lyra *) {
       @apply focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-none border border-transparent bg-clip-padding text-xs font-medium focus-visible:ring-1 aria-invalid:ring-1 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4;
     }
@@ -279,7 +279,7 @@
 }
 
 @utility cn-button-variant-default {
-  @layer components {
+  @layer components.base {
     &:where(.style-lyra *) {
       @apply bg-primary text-primary-foreground hover:bg-primary/80;
     }
@@ -287,7 +287,7 @@
 }
 
 @utility cn-button-variant-outline {
-  @layer components {
+  @layer components.base {
     &:where(.style-lyra *) {
       @apply border-border bg-background hover:bg-muted hover:text-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 aria-expanded:bg-muted aria-expanded:text-foreground;
     }
@@ -295,7 +295,7 @@
 }
 
 @utility cn-button-variant-secondary {
-  @layer components {
+  @layer components.base {
     &:where(.style-lyra *) {
       @apply bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground;
     }
@@ -303,7 +303,7 @@
 }
 
 @utility cn-button-variant-ghost {
-  @layer components {
+  @layer components.base {
     &:where(.style-lyra *) {
       @apply hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground;
     }
@@ -311,7 +311,7 @@
 }
 
 @utility cn-button-variant-destructive {
-  @layer components {
+  @layer components.base {
     &:where(.style-lyra *) {
       @apply bg-destructive/10 hover:bg-destructive/20 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/20 text-destructive focus-visible:border-destructive/40 dark:hover:bg-destructive/30;
     }
@@ -319,7 +319,7 @@
 }
 
 @utility cn-button-variant-link {
-  @layer components {
+  @layer components.base {
     &:where(.style-lyra *) {
       @apply text-primary underline-offset-4 hover:underline;
     }
@@ -327,7 +327,7 @@
 }
 
 @utility cn-button-size-xs {
-  @layer components {
+  @layer components.base {
     &:where(.style-lyra *) {
       @apply h-6 gap-1 rounded-none px-2 text-xs has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&_svg:not([class*='size-'])]:size-3;
     }
@@ -335,7 +335,7 @@
 }
 
 @utility cn-button-size-sm {
-  @layer components {
+  @layer components.base {
     &:where(.style-lyra *) {
       @apply h-7 gap-1 rounded-none px-2.5 has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&_svg:not([class*='size-'])]:size-3.5;
     }
@@ -343,7 +343,7 @@
 }
 
 @utility cn-button-size-default {
-  @layer components {
+  @layer components.base {
     &:where(.style-lyra *) {
       @apply h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2;
     }
@@ -351,7 +351,7 @@
 }
 
 @utility cn-button-size-lg {
-  @layer components {
+  @layer components.base {
     &:where(.style-lyra *) {
       @apply h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2;
     }
@@ -359,7 +359,7 @@
 }
 
 @utility cn-button-size-icon-xs {
-  @layer components {
+  @layer components.base {
     &:where(.style-lyra *) {
       @apply size-6 rounded-none [&_svg:not([class*='size-'])]:size-3;
     }
@@ -367,7 +367,7 @@
 }
 
 @utility cn-button-size-icon-sm {
-  @layer components {
+  @layer components.base {
     &:where(.style-lyra *) {
       @apply size-7 rounded-none;
     }
@@ -375,7 +375,7 @@
 }
 
 @utility cn-button-size-icon {
-  @layer components {
+  @layer components.base {
     &:where(.style-lyra *) {
       @apply size-8;
     }
@@ -383,7 +383,7 @@
 }
 
 @utility cn-button-size-icon-lg {
-  @layer components {
+  @layer components.base {
     &:where(.style-lyra *) {
       @apply size-9;
     }
@@ -1271,7 +1271,7 @@
 }
 
 @utility cn-input {
-  @layer components {
+  @layer components.base {
     &:where(.style-lyra *) {
       @apply dark:bg-input/30 border-input focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 disabled:bg-input/50 dark:disabled:bg-input/80 h-8 rounded-none border bg-transparent px-2.5 py-1 text-xs transition-colors file:h-6 file:text-xs file:font-medium focus-visible:ring-1 aria-invalid:ring-1 md:text-xs;
     }
@@ -1487,7 +1487,7 @@
 }
 
 @utility cn-label {
-  @layer components {
+  @layer components.base {
     &:where(.style-lyra *) {
       @apply gap-2 text-xs leading-none group-data-[disabled=true]:opacity-50 peer-disabled:opacity-50;
     }
@@ -2023,7 +2023,7 @@
 }
 
 @utility cn-separator {
-  @layer components {
+  @layer components.base {
     &:where(.style-lyra *) {
       @apply bg-border shrink-0;
     }
@@ -2535,7 +2535,7 @@
 }
 
 @utility cn-textarea {
-  @layer components {
+  @layer components.base {
     &:where(.style-lyra *) {
       @apply border-input dark:bg-input/30 focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 disabled:bg-input/50 dark:disabled:bg-input/80 rounded-none border bg-transparent px-2.5 py-2 text-xs transition-colors focus-visible:ring-1 aria-invalid:ring-1 md:text-xs;
     }
@@ -2543,7 +2543,7 @@
 }
 
 @utility cn-toggle {
-  @layer components {
+  @layer components.base {
     &:where(.style-lyra *) {
       @apply hover:text-foreground aria-pressed:bg-muted focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive data-[state=on]:bg-muted gap-1 rounded-none text-xs font-medium transition-all [&_svg:not([class*='size-'])]:size-4;
     }
@@ -2559,7 +2559,7 @@
 }
 
 @utility cn-toggle-variant-default {
-  @layer components {
+  @layer components.base {
     &:where(.style-lyra *) {
       @apply bg-transparent;
     }
@@ -2567,7 +2567,7 @@
 }
 
 @utility cn-toggle-variant-outline {
-  @layer components {
+  @layer components.base {
     &:where(.style-lyra *) {
       @apply border-input hover:bg-muted border bg-transparent;
     }
@@ -2575,7 +2575,7 @@
 }
 
 @utility cn-toggle-size-default {
-  @layer components {
+  @layer components.base {
     &:where(.style-lyra *) {
       @apply h-8 min-w-8 px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2;
     }
@@ -2583,7 +2583,7 @@
 }
 
 @utility cn-toggle-size-sm {
-  @layer components {
+  @layer components.base {
     &:where(.style-lyra *) {
       @apply h-7 min-w-7 rounded-none px-2.5 has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5;
     }
@@ -2591,7 +2591,7 @@
 }
 
 @utility cn-toggle-size-lg {
-  @layer components {
+  @layer components.base {
     &:where(.style-lyra *) {
       @apply h-9 min-w-9 px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2;
     }

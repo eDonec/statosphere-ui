@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.reference/
+.npmrc
+.env*
+*.log
+.tmp/
+.DS_Store
+test-results/

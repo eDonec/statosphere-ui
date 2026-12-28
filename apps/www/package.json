@@ -17,6 +17,7 @@
     "@types/mdast": "^4.0.4",
     "@types/node": "^24",
     "github-slugger": "^2.0.0",
+    "marked": "^18.4.4",
     "mdast-util-mdx-jsx": "^3.2.2",
     "mdast-util-to-string": "^4.0.0",
     "postcss": "^8.5.35",
@@ -27,6 +28,7 @@
     "shiki": "^4.8.2",
     "tailwindcss": "^4.3.5",
     "unified": "^11.0.5",
+    "valibot": "^1.6.0",
     "yaml": "^2.9.1"
   }
 }

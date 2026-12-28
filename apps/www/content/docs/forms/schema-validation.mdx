@@ -1,0 +1,216 @@
+---
+title: Schema validation
+description: Validate a form with a schema of Valibot, Zod or any library with Standard Schema.
+---
+
+This guide validates a form with a schema. The rules are in one place, and the same schema can check the values again where they arrive.
+
+## Demo
+
+We'll build the following form. On submit, the schema checks the values and each field shows its own errors.
+
+<ComponentPreview name="form-schema-demo" className="sm:[&_[data-slot=preview]]:h-[700px]" />
+
+## Approach
+
+- The schema is written with [Valibot](https://valibot.dev). You send only the parts of it that you use, which suits a page that wants little script.
+- It is called through [Standard Schema](https://standardschema.dev), which Zod, ArkType and others have too. Change the library, and the form stays as it is.
+- `FormData` gives the values, so the fields need no state. The errors are the only state there is.
+
+## Form
+
+### Create a form schema
+
+```bash
+npm install valibot
+```
+
+```ts title="src/lib/bug-report.ts" showLineNumbers
+import * as v from "valibot"
+
+export const bugReport = v.object({
+  title: v.pipe(
+    v.string(),
+    v.minLength(5, "Bug title must be at least 5 characters."),
+    v.maxLength(32, "Bug title must be at most 32 characters.")
+  ),
+  description: v.pipe(
+    v.string(),
+    v.minLength(20, "Description must be at least 20 characters."),
+    v.maxLength(100, "Description must be at most 100 characters.")
+  ),
+})
+```
+
+With Zod the same file is:
+
+```ts showLineNumbers fragment
+import * as z from "zod/mini"
+
+export const bugReport = z.object({
+  title: z
+    .string()
+    .check(z.minLength(5, "Bug title must be at least 5 characters.")),
+  description: z
+    .string()
+    .check(z.minLength(20, "Description must be at least 20 characters.")),
+})
+```
+
+### Collect the errors
+
+A schema returns a list of issues, each with the path of its field. This function sorts them by field. It works for every library with Standard Schema.
+
+```ts title="src/lib/validate.ts" showLineNumbers
+interface Issue {
+  message: string
+  path?: readonly (PropertyKey | { key: PropertyKey })[]
+}
+
+interface Schema {
+  "~standard": {
+    validate(value: unknown): Result | Promise<Result>
+  }
+}
+
+type Result = { issues?: readonly Issue[] }
+
+export type Errors = Record<string, string>
+
+export async function validate(schema: Schema, form: HTMLFormElement): Promise<Errors> {
+  const values = Object.fromEntries(new FormData(form))
+  const { issues = [] } = await schema["~standard"].validate(values)
+  const errors: Errors = {}
+  for (const { path = [], message } of issues) {
+    const name = path
+      .map((part) => String(typeof part === "object" ? part.key : part))
+      .join(".")
+    errors[name] ??= message
+  }
+  return errors
+}
+```
+
+### Build the form
+
+```tsx title="src/components/bug-report-form.tsx" showLineNumbers {14,16-23}
+import { Button } from "@/components/ui/button"
+import {
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+import { Textarea } from "@/components/ui/textarea"
+import { bugReport } from "@/lib/bug-report"
+import { type Errors, validate } from "@/lib/validate"
+
+export function BugReportForm() {
+  let errors = $state<Errors>({})
+
+  async function send(event: SubmitEvent) {
+    event.preventDefault()
+    const form = event.currentTarget as HTMLFormElement
+    errors = await validate(bugReport, form)
+    if (Object.keys(errors).length > 0) return
+    console.log(Object.fromEntries(new FormData(form)))
+    form.reset()
+  }
+
+  return (
+    <form novalidate onSubmit={send}>
+      <FieldGroup>
+        <Field data-invalid={"title" in errors}>
+          <FieldLabel for="title">Bug Title</FieldLabel>
+          <Input
+            id="title"
+            name="title"
+            aria-invalid={"title" in errors}
+            aria-describedby="title-error"
+            autocomplete="off"
+          />
+          <FieldError id="title-error">{errors["title"] ?? ""}</FieldError>
+        </Field>
+        <Field data-invalid={"description" in errors}>
+          <FieldLabel for="description">Description</FieldLabel>
+          <Textarea
+            id="description"
+            name="description"
+            rows={6}
+            aria-invalid={"description" in errors}
+            aria-describedby="description-error"
+          />
+          <FieldError id="description-error">
+            {errors["description"] ?? ""}
+          </FieldError>
+        </Field>
+        <Button type="submit">Submit</Button>
+      </FieldGroup>
+    </form>
+  )
+}
+```
+
+### Done
+
+## Validation
+
+### Validate on submit
+
+The form above does this. `currentTarget` is read before the first `await`, because the event has none afterwards.
+
+### Validate as they type
+
+Call the same function from `onInput` on the form. An event of any field reaches it:
+
+```tsx showLineNumbers fragment
+<form
+  novalidate
+  onSubmit={send}
+  onInput={async (event) => {
+    if (tried) errors = await validate(bugReport, event.currentTarget)
+  }}
+>
+```
+
+`tried` is a state that `send` sets, so that nothing turns red before the first try.
+
+### In the build
+
+A schema is a plain object, so your pages can use it too: check the Markdown or the JSON your site is made from, and stop the build when an entry is wrong.
+
+```ts title="src/lib/reports.ts" showLineNumbers
+import * as v from "valibot"
+
+import { bugReport } from "@/lib/bug-report"
+
+export const reports = v.parse(v.array(bugReport), [
+  {
+    title: "Login fails",
+    description: "The login button does nothing on mobile.",
+  },
+])
+```
+
+This runs in the build only, and nothing of it is sent.
+
+## Displaying Errors
+
+`FieldError` takes one text as its content, or a list in `errors`. To show every issue of a field and not only the first, keep the lists apart in `validate` and pass them on:
+
+```tsx showLineNumbers
+<FieldError errors={errors["title"]} />
+```
+
+## Working with Different Field Types
+
+`FormData` knows the fields by `name`. [Select](/docs/components/select), [Checkbox](/docs/components/checkbox), [Radio Group](/docs/components/radio-group) and [Switch](/docs/components/switch) take part when you give them one.
+
+- A checkbox or a switch that is off is not in the form at all, so its rule is optional: `v.optional(v.literal("on"))`.
+- Several checkboxes with one name need `form.getAll("tasks")`. Add them to the values by hand: `{ ...values, tasks: data.getAll("tasks") }`.
+- Every value is a text. Turn numbers and dates in the schema: `v.pipe(v.string(), v.transform(Number), v.minValue(1))`.
+
+## Resetting the Form
+
+`form.reset()` puts the fields back, and `errors = {}` takes the messages away.

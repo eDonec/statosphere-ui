@@ -1,0 +1,9 @@
+{
+  "title": "Login 01",
+  "description": "A simple login form.",
+  "page": "login",
+  "categories": [
+    "authentication",
+    "login"
+  ]
+}

@@ -38,11 +38,15 @@ export default function Root({ children, url }: LayoutProps) {
         <link rel="alternate" type="application/rss+xml" title={`${site.name} Changelog`} href={`${site.url}/rss.xml`} />
       </head>
       <body class="group/body overscroll-none antialiased">
-        <div data-slot="layout" class="group/layout relative z-10 flex min-h-svh flex-col bg-background has-data-[slot=designer]:h-svh has-data-[slot=designer]:overflow-hidden">
-          <Header path={url.pathname} />
-          <main class={["flex min-h-0 flex-1 flex-col", !styledByPage.test(url.pathname) && "style-nova"]}>{children}</main>
-          <Footer />
-        </div>
+        {url.pathname.startsWith("/view/") ? (
+          children
+        ) : (
+          <div data-slot="layout" class="group/layout relative z-10 flex min-h-svh flex-col bg-background has-data-[slot=designer]:h-svh has-data-[slot=designer]:overflow-hidden">
+            <Header path={url.pathname} />
+            <main class={["flex min-h-0 flex-1 flex-col", !styledByPage.test(url.pathname) && "style-nova"]}>{children}</main>
+            <Footer />
+          </div>
+        )}
       </body>
     </html>
   );

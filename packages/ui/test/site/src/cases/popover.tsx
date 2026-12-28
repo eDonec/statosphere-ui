@@ -1,0 +1,107 @@
+import type { Children } from "statosphere";
+import { Button } from "@statosphere/ui/button";
+import { Popover, PopoverContent, type PopoverContentProps, PopoverDescription, PopoverHeader, type PopoverProps, PopoverTitle, PopoverTrigger, type PopoverTriggerProps } from "@statosphere/ui/popover";
+
+function Sample({ name = "Popover", root, trigger, content, children }: { name?: string; root?: PopoverProps; trigger?: PopoverTriggerProps; content?: PopoverContentProps; children?: Children }) {
+  return (
+    <Popover {...root}>
+      <PopoverTrigger {...trigger}>{`Open ${name}`}</PopoverTrigger>
+      <PopoverContent {...content}>
+        <PopoverHeader>
+          <PopoverTitle>{name}</PopoverTitle>
+          <PopoverDescription>Description</PopoverDescription>
+        </PopoverHeader>
+        {children}
+      </PopoverContent>
+    </Popover>
+  );
+}
+
+const Fields = () => (
+  <>
+    <input aria-label="Off" disabled />
+    <input aria-label="First" />
+    <input aria-label="Last" />
+  </>
+);
+
+export const Basic = () => (
+  <div>
+    <button type="button">Before</button>
+    <Sample>
+      <Fields />
+    </Sample>
+    <button type="button">After</button>
+  </div>
+);
+
+export const Empty = () => <Sample />;
+export const Start = () => (
+  <Sample>
+    <input aria-label="First" />
+    <input aria-label="Chosen" autofocus />
+  </Sample>
+);
+export const Opened = () => (
+  <Sample root={{ defaultOpen: true }}>
+    <Fields />
+  </Sample>
+);
+export const Modal = () => (
+  <div style="height: 3000px">
+    <Sample root={{ modal: true }}>
+      <Fields />
+    </Sample>
+    <button type="button">After</button>
+  </div>
+);
+export const Off = () => (
+  <div>
+    <Sample trigger={{ disabled: true }} />
+    <Sample name="hovered" trigger={{ disabled: true, openOnHover: true, delay: 0 }} />
+  </div>
+);
+
+export const Hover = () => (
+  <div>
+    <button type="button">Before</button>
+    <Sample trigger={{ openOnHover: true, delay: 100 }}>
+      <Fields />
+    </Sample>
+    <Sample name="slow" trigger={{ openOnHover: true, delay: 0, closeDelay: 300 }} />
+  </div>
+);
+
+export const Several = () => (
+  <Popover>
+    <PopoverTrigger>One</PopoverTrigger>
+    <PopoverTrigger render={<Button variant="outline" />}>Two</PopoverTrigger>
+    <PopoverContent>
+      <PopoverTitle>Several</PopoverTitle>
+    </PopoverContent>
+  </Popover>
+);
+
+export const Nested = () => (
+  <Sample name="outer">
+    <Sample name="inner">
+      <input aria-label="Deep" />
+    </Sample>
+  </Sample>
+);
+
+export const Places = () => (
+  <div style="display: grid; place-items: center; height: 600px">
+    <div>
+      {(["top", "right", "bottom", "left", "inline-start", "inline-end"] as const).map((side) => (
+        <Sample name={side} content={{ side, sideOffset: 10, alignOffset: 5, align: "start" }} />
+      ))}
+    </div>
+  </div>
+);
+
+export const Corner = () => (
+  <div style="position: absolute; top: 0; left: 200px">
+    <Sample content={{ side: "top" }} />
+  </div>
+);

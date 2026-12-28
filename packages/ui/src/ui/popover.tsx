@@ -1,0 +1,89 @@
+import hover from "../behaviours/hover.client";
+import popover from "../behaviours/popover.client";
+import type { Children } from "statosphere";
+import { cn } from "../lib/cn";
+import { type Placement, offsets, placed } from "../lib/placement";
+import type { Props } from "../lib/props";
+import { ButtonPart, type PartProps } from "../lib/slot";
+
+interface Root {
+  id: string;
+  modal: boolean;
+  open: boolean;
+}
+
+const PopoverContext = $context<Root>();
+
+export interface PopoverProps {
+  modal?: boolean;
+  defaultOpen?: boolean;
+  children?: Children;
+}
+
+export function Popover({ modal = false, defaultOpen = false, children }: PopoverProps) {
+  return <PopoverContext.Provider value={{ id: $id(), modal, open: defaultOpen }}>{children}</PopoverContext.Provider>;
+}
+
+export type PopoverTriggerProps = PartProps & { openOnHover?: boolean; delay?: number; closeDelay?: number };
+
+function PopoverHover({ id }: { id: string }) {
+  return <span hidden use={hover.with({ for: id })} />;
+}
+
+export function PopoverTrigger({ openOnHover = false, delay = 300, closeDelay = 0, disabled, style, ...props }: PopoverTriggerProps) {
+  const { id } = $use(PopoverContext);
+  return (
+    <>
+      <ButtonPart
+        data-slot="popover-trigger"
+        attributes={{
+          "aria-haspopup": "dialog",
+          popovertarget: id,
+          disabled: !!disabled,
+          style: { "anchor-name": `--${id}`, ...(style as object | undefined) },
+          ...(openOnHover ? { "data-popup": id, "data-delay": delay, "data-close-delay": closeDelay, "data-off": disabled ? "" : undefined } : {}),
+        }}
+        {...props}
+      />
+      {openOnHover && <PopoverHover id={id} />}
+    </>
+  );
+}
+
+export type PopoverContentProps = Props<"div"> & Placement;
+
+export function PopoverContent({ side = "bottom", align = "center", sideOffset = 4, alignOffset = 0, class: look, style, ...props }: PopoverContentProps) {
+  const { id, modal, open } = $use(PopoverContext);
+  return (
+    <div
+      id={id}
+      popover="auto"
+      role="dialog"
+      tabindex={-1}
+      aria-labelledby={`${id}-title`}
+      aria-describedby={`${id}-description`}
+      data-slot="popover-content"
+      data-side={side}
+      data-align={align}
+      data-modal={modal ? "" : undefined}
+      class={cn(placed(side, align), "cn-popover-content cn-popover-content-logical z-50 w-72 origin-(--transform-origin) outline-hidden", look)}
+      style={{ ...offsets(`--${id}`, sideOffset, alignOffset), ...(style as object | undefined) }}
+      {...props}
+      use={popover.with({ open: open || undefined })}
+    />
+  );
+}
+
+export function PopoverHeader({ class: look, ...props }: Props<"div">) {
+  return <div data-slot="popover-header" class={cn("cn-popover-header", look)} {...props} />;
+}
+
+export function PopoverTitle({ class: look, ...props }: Props<"h2">) {
+  const { id } = $use(PopoverContext);
+  return <h2 id={`${id}-title`} data-slot="popover-title" class={cn("cn-popover-title", look)} {...props} />;
+}
+
+export function PopoverDescription({ class: look, ...props }: Props<"p">) {
+  const { id } = $use(PopoverContext);
+  return <p id={`${id}-description`} data-slot="popover-description" class={cn("cn-popover-description", look)} {...props} />;
+}

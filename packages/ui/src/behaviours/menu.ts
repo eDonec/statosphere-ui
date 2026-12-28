@@ -1,4 +1,4 @@
-import { isRtl, reflect, triggersOf } from "./popup";
+import { inside, isRtl, type Point, reflect, triggersOf } from "./popup";
 
 export interface MenuOptions {
   still?: boolean;
@@ -17,12 +17,6 @@ export type Openers = (
 ) => void;
 
 export type Timer = ReturnType<typeof setTimeout> | undefined;
-type Point = readonly [number, number];
-
-const inside = ([x, y]: Point, a: Point, b: Point, c: Point): boolean => {
-  const side = (p: Point, q: Point): boolean => (x - q[0]) * (p[1] - q[1]) - (p[0] - q[0]) * (y - q[1]) < 0;
-  return side(a, b) === side(b, c) && side(b, c) === side(c, a);
-};
 
 export function startMenu(menu: HTMLElement, { still, plain, escapeAll, horizontal }: MenuOptions, openers: Openers): () => void {
   const stop = new AbortController();

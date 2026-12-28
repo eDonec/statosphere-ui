@@ -1,0 +1,32 @@
+import { Button } from "@statosphere/ui/button";
+import {
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+} from "@statosphere/ui/hover-card";
+
+const HOVER_CARD_SIDES = ["left", "top", "bottom", "right"] as const
+
+export default function HoverCardSides() {
+  return (
+    <div class="flex flex-wrap justify-center gap-2">
+      {HOVER_CARD_SIDES.map((side) => (
+        <HoverCard>
+          <HoverCardTrigger
+            delay={100}
+            closeDelay={100}
+            render={<Button variant="outline" class="capitalize" />}
+          >
+            {side}
+          </HoverCardTrigger>
+          <HoverCardContent side={side}>
+            <div class="flex flex-col gap-1">
+              <h4 class="font-medium">Hover Card</h4>
+              <p>This hover card appears on the {side} side of the trigger.</p>
+            </div>
+          </HoverCardContent>
+        </HoverCard>
+      ))}
+    </div>
+  );
+}

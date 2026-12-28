@@ -1,0 +1,252 @@
+import type { Locator, Page } from "@playwright/test";
+import { expect, finish, restyle, settled, test } from "./support.ts";
+
+const button = (page: Page, name: string): Locator => page.getByRole("button", { name, exact: true });
+const popup = (page: Page, name = "Popover"): Locator => page.getByRole("dialog", { name, exact: true });
+const tab = (browserName: string): string => (browserName === "webkit" ? "Alt+Tab" : "Tab");
+
+test.describe("Popover", () => {
+  test("opens from its trigger, named and described, and closes with it", async ({ page, visit }) => {
+    await visit("popover/Basic");
+    const trigger = button(page, "Open Popover");
+    await expect(trigger).toHaveAttribute("aria-haspopup", "dialog");
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    await expect(popup(page)).toHaveCount(0);
+    await trigger.click();
+    await expect(popup(page)).toBeVisible();
+    await expect(popup(page)).toHaveAccessibleDescription("Description");
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    await expect(trigger).toHaveAttribute("data-popup-open", "");
+    expect(await trigger.getAttribute("popovertarget")).toBe(await popup(page).getAttribute("id"));
+    await trigger.click();
+    await expect(popup(page)).toHaveCount(0);
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    await expect(trigger).not.toHaveAttribute("data-popup-open");
+    await trigger.click();
+    await expect(popup(page)).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(popup(page)).toHaveCount(0);
+  });
+
+  test("focuses the first field that takes it, and gives the focus back", async ({ page, visit }) => {
+    await visit("popover/Basic");
+    await button(page, "Open Popover").focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByLabel("First")).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(button(page, "Open Popover")).toBeFocused();
+  });
+
+  test("focuses the popup when nothing in it takes it, and autofocus before the first", async ({ page, visit }) => {
+    await visit("popover/Empty");
+    await button(page, "Open Popover").click();
+    await expect(popup(page)).toBeFocused();
+    await visit("popover/Start");
+    await button(page, "Open Popover").click();
+    await expect(page.getByLabel("Chosen")).toBeFocused();
+  });
+
+  test("Tab leaves it for what follows the trigger and closes it, Shift+Tab goes to the trigger", async ({ page, visit, browserName }) => {
+    await visit("popover/Basic");
+    await button(page, "Open Popover").focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByLabel("First")).toBeFocused();
+    await page.keyboard.press(`Shift+${tab(browserName)}`);
+    if (await popup(page).evaluate((element) => element === document.activeElement)) await page.keyboard.press(`Shift+${tab(browserName)}`);
+    await expect(button(page, "Open Popover")).toBeFocused();
+    await expect(popup(page)).toBeVisible();
+    await page.keyboard.press("Escape");
+    await page.keyboard.press("Enter");
+    await expect(page.getByLabel("First")).toBeFocused();
+    await page.keyboard.press(tab(browserName));
+    await expect(page.getByLabel("Last")).toBeFocused();
+    await page.keyboard.press(tab(browserName));
+    await expect(button(page, "After")).toBeFocused();
+    await expect(popup(page)).toHaveCount(0);
+  });
+
+  test("a press outside closes it, on the release", async ({ page, visit }) => {
+    await visit("popover/Basic");
+    await button(page, "Open Popover").click();
+    await page.mouse.move(900, 600);
+    await page.mouse.down();
+    await expect(popup(page)).toBeVisible();
+    await page.mouse.up();
+    await expect(popup(page)).toHaveCount(0);
+    await button(page, "Open Popover").click();
+    await page.getByLabel("Last").click();
+    await expect(popup(page)).toBeVisible();
+    await page.keyboard.press("Escape");
+  });
+
+  test("defaultOpen is open at the start and closes as usual", async ({ page, visit }) => {
+    await visit("popover/Opened");
+    await expect(popup(page)).toBeVisible();
+    await expect(button(page, "Open Popover")).toHaveAttribute("aria-expanded", "true");
+    await page.mouse.move(100, 100);
+    await page.mouse.move(900, 600);
+    await expect(popup(page)).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(popup(page)).toHaveCount(0);
+  });
+
+  test("modal locks the page, and a press outside closes without reaching it", async ({ page, visit }) => {
+    await visit("popover/Modal");
+    await button(page, "Open Popover").click();
+    await expect(page.locator("html")).toHaveCSS("overflow", "hidden");
+    await expect(page.locator("body")).toHaveCSS("pointer-events", "none");
+    await page.mouse.click(900, 600);
+    await expect(popup(page)).toHaveCount(0);
+    await expect(page.locator("html")).not.toHaveCSS("overflow", "hidden");
+    await visit("popover/Basic");
+    await button(page, "Open Popover").click();
+    await expect(page.locator("html")).not.toHaveCSS("overflow", "hidden");
+  });
+
+  test("a disabled trigger does not open it, by click or hover", async ({ page, visit }) => {
+    await visit("popover/Off");
+    for (const name of ["Open Popover", "Open hovered"]) {
+      await expect(button(page, name)).toBeDisabled();
+      await button(page, name).hover({ force: true });
+      await button(page, name).click({ force: true });
+    }
+    await page.waitForTimeout(100);
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  });
+
+  test("opens from any of its triggers", async ({ page, visit }) => {
+    await visit("popover/Several");
+    for (const name of ["One", "Two"]) {
+      await button(page, name).focus();
+      await page.keyboard.press("Enter");
+      await expect(popup(page, "Several")).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(popup(page, "Several")).toHaveCount(0);
+      await expect(button(page, name)).toBeFocused();
+    }
+  });
+
+  test("nested ones close from the inside, and a press in the outer closes the inner", async ({ page, visit }) => {
+    await visit("popover/Nested");
+    await button(page, "Open outer").click();
+    await button(page, "Open inner").click();
+    await expect(page.getByLabel("Deep")).toBeFocused();
+    await expect(popup(page, "outer")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(popup(page, "inner")).toHaveCount(0);
+    await expect(button(page, "Open inner")).toBeFocused();
+    await button(page, "Open inner").click();
+    await expect(popup(page, "inner")).toBeVisible();
+    await page.getByText("outer", { exact: true }).click();
+    await expect(popup(page, "inner")).toHaveCount(0);
+    await expect(popup(page, "outer")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(popup(page, "outer")).toHaveCount(0);
+    await expect(button(page, "Open outer")).toBeFocused();
+  });
+
+  test("stands at its side with the offsets", async ({ page, visit }) => {
+    await visit("popover/Places");
+    await restyle(page, "[popover]{animation:none!important}");
+    for (const side of ["top", "right", "bottom", "left", "inline-start", "inline-end"]) {
+      await button(page, `Open ${side}`).click();
+      await settled(page);
+      const [from, to] = [(await button(page, `Open ${side}`).boundingBox())!, (await popup(page, side).boundingBox())!];
+      const at = { "inline-start": "left", "inline-end": "right" }[side] ?? side;
+      const gap = { top: from.y - to.y - to.height, bottom: to.y - from.y - from.height, left: from.x - to.x - to.width, right: to.x - from.x - from.width }[at]!;
+      expect(gap).toBeCloseTo(10, 0);
+      expect(at === "top" || at === "bottom" ? to.x - from.x : to.y - from.y).toBeCloseTo(5, 0);
+      await expect(popup(page, side)).toHaveAttribute("data-side", side);
+      await page.keyboard.press("Escape");
+    }
+  });
+
+  test("turns to the other side where there is no room", async ({ page, visit }) => {
+    await visit("popover/Corner");
+    await button(page, "Open Popover").click();
+    await expect(popup(page)).toHaveAttribute("data-side", "bottom");
+  });
+
+  test("is gone at the end of its exit animation, or at once without one", async ({ page, visit }) => {
+    await visit("popover/Basic");
+    const element = page.locator("[data-slot=popover-content]");
+    await restyle(page, "[data-slot=popover-content]{--tw-duration:5s!important;animation-duration:5s!important;transition-duration:5s!important}");
+    await button(page, "Open Popover").click();
+    await finish(page);
+    await page.keyboard.press("Escape");
+    await expect(element).toHaveCSS("animation-name", "exit");
+    await expect(element).toBeVisible();
+    await finish(page);
+    await expect(element).toBeHidden();
+    await restyle(page, "[data-slot=popover-content]{animation:none!important;transition:none!important}");
+    await button(page, "Open Popover").click();
+    await page.keyboard.press("Escape");
+    await expect(element).toBeHidden();
+  });
+});
+
+test.describe("Popover openOnHover", () => {
+  test("opens after its delay without taking the focus, and closes when left", async ({ page, visit }) => {
+    await visit("popover/Hover");
+    await button(page, "Before").focus();
+    const waited = await button(page, "Open Popover").evaluate(async (trigger) => {
+      const start = performance.now();
+      const shown = new Promise((done) => document.querySelector("[popover]")!.addEventListener("beforetoggle", done, { once: true }));
+      trigger.dispatchEvent(new PointerEvent("pointerover", { bubbles: true, pointerType: "mouse" }));
+      await shown;
+      return performance.now() - start;
+    });
+    expect(waited).toBeGreaterThanOrEqual(95);
+    await expect(popup(page)).toBeVisible();
+    await expect(button(page, "Before")).toBeFocused();
+    await page.getByLabel("First").hover();
+    await page.waitForTimeout(150);
+    await expect(popup(page)).toBeVisible();
+    await page.mouse.move(900, 600);
+    await expect(popup(page)).toHaveCount(0);
+    await expect(button(page, "Before")).toBeFocused();
+  });
+
+  test("waits for closeDelay", async ({ page, visit }) => {
+    await visit("popover/Hover");
+    await button(page, "Open slow").hover();
+    await expect(popup(page, "slow")).toBeVisible();
+    const waited = await page.evaluate(async () => {
+      const element = document.querySelector<HTMLElement>("[popover]:popover-open")!;
+      const start = performance.now();
+      document.body.dispatchEvent(new PointerEvent("pointermove", { bubbles: true, clientX: 900, clientY: 600, pointerType: "mouse" }));
+      await new Promise((done) => element.addEventListener("beforetoggle", done, { once: true }));
+      return performance.now() - start;
+    });
+    expect(waited).toBeGreaterThanOrEqual(295);
+  });
+
+  test("a quick click keeps it open for good, a later one closes it", async ({ page, visit }) => {
+    await visit("popover/Hover");
+    await button(page, "Open slow").evaluate((trigger: HTMLElement) => {
+      trigger.dispatchEvent(new PointerEvent("pointerover", { bubbles: true, pointerType: "mouse" }));
+      trigger.click();
+    });
+    await expect(popup(page, "slow")).toBeVisible();
+    await page.mouse.move(900, 600);
+    await page.waitForTimeout(400);
+    await expect(popup(page, "slow")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await button(page, "Open slow").hover();
+    await expect(popup(page, "slow")).toBeVisible();
+    await page.waitForTimeout(520);
+    await button(page, "Open slow").click();
+    await expect(popup(page, "slow")).toHaveCount(0);
+  });
+
+  test("a click before the delay opens it for good, and the focus goes back", async ({ page, visit, browserName }) => {
+    await visit("popover/Hover");
+    await button(page, "Open Popover").click();
+    await expect(page.getByLabel("First")).toBeFocused();
+    await page.mouse.move(900, 600);
+    await page.waitForTimeout(150);
+    await expect(popup(page)).toBeVisible();
+    await page.keyboard.press("Escape");
+    if (browserName !== "webkit") await expect(button(page, "Open Popover")).toBeFocused();
+  });
+});

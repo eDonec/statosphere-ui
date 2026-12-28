@@ -1,0 +1,115 @@
+import type { Children } from "statosphere";
+import hover, { type HoverOptions } from "../behaviours/hover.client";
+import { cn } from "../lib/cn";
+import { type Placement, offsets, placed } from "../lib/placement";
+import type { Props } from "../lib/props";
+import { ButtonPart, type PartProps } from "../lib/slot";
+
+interface Group {
+  id: string;
+  delay: number;
+  closeDelay: number;
+  timeout: number;
+}
+
+const TooltipGroup = $context<Group | null>(null);
+const TooltipContext = $context<{ id: string; disabled: boolean; options: HoverOptions }>();
+
+export interface TooltipProviderProps {
+  delay?: number;
+  closeDelay?: number;
+  timeout?: number;
+  children?: Children;
+}
+
+export function TooltipProvider({ delay = 0, closeDelay = 0, timeout = 400, children }: TooltipProviderProps) {
+  return <TooltipGroup.Provider value={{ id: $id(), delay, closeDelay, timeout }}>{children}</TooltipGroup.Provider>;
+}
+
+export interface TooltipProps {
+  disabled?: boolean;
+  defaultOpen?: boolean;
+  disableHoverablePopup?: boolean;
+  trackCursorAxis?: "none" | "x" | "y" | "both";
+  children?: Children;
+}
+
+export function Tooltip({ disabled = false, defaultOpen = false, disableHoverablePopup = false, trackCursorAxis = "none", children }: TooltipProps) {
+  const group = $use(TooltipGroup);
+  return (
+    <TooltipContext.Provider
+      value={{
+        id: $id(),
+        disabled,
+        options: {
+          group: group?.id,
+          timeout: group && group.timeout !== 400 ? group.timeout : undefined,
+          still: disableHoverablePopup || undefined,
+          track: trackCursorAxis === "none" ? undefined : trackCursorAxis,
+          open: (defaultOpen && !disabled) || undefined,
+        },
+      }}
+    >
+      {children}
+    </TooltipContext.Provider>
+  );
+}
+
+export type TooltipTriggerProps = PartProps & { delay?: number; closeDelay?: number; closeOnClick?: boolean };
+
+export function TooltipTrigger({ delay, closeDelay, closeOnClick = true, disabled = false, style, ...props }: TooltipTriggerProps) {
+  const { id, disabled: off } = $use(TooltipContext);
+  const group = $use(TooltipGroup);
+  return (
+    <ButtonPart
+      data-slot="tooltip-trigger"
+      attributes={{
+        "data-popup": id,
+        "data-delay": delay ?? group?.delay ?? 600,
+        "data-close-delay": closeDelay ?? group?.closeDelay ?? 0,
+        "data-keep": closeOnClick ? undefined : "",
+        "data-off": off || disabled ? "" : undefined,
+        style: { "anchor-name": `--${id}`, ...(style as object | undefined) },
+      }}
+      {...props}
+    />
+  );
+}
+
+export type TooltipContentProps = Props<"div"> & Placement;
+
+function TooltipPopup({ children, options, ...props }: Props<"div"> & { options: HoverOptions; children?: Children }) {
+  return (
+    <div popover="manual" data-slot="tooltip-content" {...props} use={hover.with(options)}>
+      {children}
+    </div>
+  );
+}
+
+export function TooltipContent({ side = "top", align = "center", sideOffset = 4, alignOffset = 0, class: look, style, children, ...props }: TooltipContentProps) {
+  const { id, options } = $use(TooltipContext);
+  return (
+    <TooltipPopup
+      id={id}
+      options={options}
+      data-side={side}
+      data-align={align}
+      class={cn(
+        placed(side, align),
+        "cn-tooltip-content cn-tooltip-content-logical z-50 w-fit max-w-xs origin-(--transform-origin) bg-foreground text-background",
+        options.still && "pointer-events-none",
+        look,
+      )}
+      style={{ ...offsets(`--${id}`, sideOffset, alignOffset), ...(style as object | undefined) }}
+      {...props}
+    >
+      {children}
+      <div
+        aria-hidden="true"
+        data-slot="tooltip-arrow"
+        data-side={side}
+        class="absolute left-[calc(var(--arrow-x,50%)-0.3125rem)] cn-tooltip-arrow cn-tooltip-arrow-logical z-50 bg-foreground fill-foreground data-[side=bottom]:top-1 data-[side=left]:left-auto data-[side=left]:top-1/2! data-[side=left]:-right-1 data-[side=left]:-translate-y-1/2 data-[side=right]:top-1/2! data-[side=right]:-left-1 data-[side=right]:-translate-y-1/2 data-[side=top]:-bottom-2.5 data-[side=inline-end]:left-auto data-[side=inline-start]:left-auto"
+      />
+    </TooltipPopup>
+  );
+}

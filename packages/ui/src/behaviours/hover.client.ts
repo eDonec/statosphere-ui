@@ -1,0 +1,199 @@
+import { flip, inside, type Point } from "./popup";
+
+export interface HoverOptions {
+  for?: string;
+  card?: boolean;
+  group?: string;
+  timeout?: number;
+  still?: boolean;
+  track?: "x" | "y" | "both";
+  open?: boolean;
+}
+
+interface Group {
+  until: number;
+  close?: (() => void) | undefined;
+}
+
+const groups = new Map<string, Group>();
+const layers = "[data-popup]:not([data-off]),[popover]";
+
+export default (element: HTMLElement, { for: id, card, group: name, timeout = 400, still, track, open }: HoverOptions) => {
+  const stop = new AbortController();
+  const { signal } = stop;
+  const popup = id ? document.getElementById(id)! : element;
+  const triggers = document.querySelectorAll<HTMLElement>(`[data-popup="${popup.id}"]`);
+  const group = name ? (groups.get(name) ?? { until: 0 }) : undefined;
+  if (name) groups.set(name, group!);
+  let source = triggers[0];
+  let wait: ReturnType<typeof setTimeout> | undefined;
+  let leaving: ReturnType<typeof setTimeout> | undefined;
+  let focused = false;
+  let blocked = false;
+  let hovered = 0;
+  let apex: Point = [0, 0];
+
+  const isOpen = (): boolean => popup.matches(":popover-open");
+  const on = <Name extends keyof HTMLElementEventMap>(to: EventTarget, type: Name, run: (event: HTMLElementEventMap[Name]) => void, capture = false): void =>
+    to.addEventListener(type, run as EventListener, { signal, capture });
+  const layer = (event: Event): Element | null => (event.target as Element).closest?.(layers) ?? null;
+
+  const follow = ({ clientX, clientY }: PointerEvent): void => {
+    if (!track || !source) return;
+    const box = source.getBoundingClientRect();
+    const [x, y] = [clientX - box.left - box.width / 2, clientY - box.top - box.height / 2];
+    popup.style.translate = `${track === "y" ? 0 : x}px ${track === "x" ? 0 : y}px`;
+  };
+
+  const hide = (): void => {
+    clearTimeout(wait);
+    clearTimeout(leaving);
+    wait = leaving = undefined;
+    if (isOpen()) popup.hidePopover();
+  };
+  const show = (trigger: HTMLElement): void => {
+    clearTimeout(wait);
+    wait = undefined;
+    if (trigger.dataset.off !== undefined || (isOpen() && source === trigger)) return;
+    if (triggers.length > 1) for (const other of triggers) other.style.setProperty("anchor-name", other === trigger ? `--${popup.id}` : "none");
+    source?.removeAttribute("data-popup-open");
+    source = trigger;
+    popup.toggleAttribute("data-instant", warm());
+    if (group?.close !== hide) group?.close?.();
+    if (group) group.close = hide;
+    if (!isOpen()) popup.showPopover();
+    trigger.toggleAttribute("data-popup-open", true);
+    flip(popup, true, trigger);
+    const arrow = popup.querySelector<HTMLElement>("[data-slot=tooltip-arrow]");
+    if (!arrow) return;
+    arrow.dataset.side = popup.dataset.side;
+    const box = trigger.getBoundingClientRect();
+    popup.style.setProperty("--arrow-x", `${box.left + box.width / 2 - popup.offsetLeft}px`);
+  };
+  const warm = (): boolean => !!group && (!!group.close || performance.now() < group.until);
+
+  on(popup, "toggle", (event) => {
+    if (event.target !== popup || (event as ToggleEvent).newState === "open") return;
+    focused = false;
+    hovered = 0;
+    flip(popup, false, source);
+    source?.removeAttribute("data-popup-open");
+  });
+  on(popup, "beforetoggle", (event) => {
+    if (event.target !== popup || (event as ToggleEvent).newState === "open" || group?.close !== hide) return;
+    group.close = undefined;
+    group.until = performance.now() + timeout;
+  });
+
+  const enter = (trigger: HTMLElement, event: PointerEvent): void => {
+    clearTimeout(leaving);
+    leaving = undefined;
+    if (blocked || wait || (isOpen() && source === trigger)) return;
+    const delay = warm() ? 0 : Number(trigger.dataset.delay);
+    const run = (): void => {
+      if (!isOpen()) hovered = performance.now();
+      if (id && hovered) popup.dataset.hovered = "";
+      show(trigger);
+      follow(event);
+    };
+    if (delay) wait = setTimeout(run, delay);
+    else run();
+  };
+  const leave = (soon = 0): void => {
+    if (!isOpen() || focused || !hovered || leaving) return;
+    const delay = Math.max(soon, Number(source!.dataset.closeDelay));
+    if (delay) leaving = setTimeout(hide, delay);
+    else hide();
+  };
+
+  on(document, "pointermove", (event) => {
+    if (!hovered || !isOpen() || event.pointerType === "touch") return;
+    const at: Point = [event.clientX, event.clientY];
+    const over = popup.contains(event.target as Node);
+    if ((over && !still) || layer(event) === source) {
+      clearTimeout(leaving);
+      leaving = undefined;
+      apex = at;
+      if (!over) follow(event);
+      return;
+    }
+    const box = popup.getBoundingClientRect();
+    const across = apex[1] <= box.top || apex[1] >= box.bottom;
+    const y = apex[1] <= box.top ? box.top : box.bottom;
+    const x = apex[0] <= box.left ? box.left : box.right;
+    const toward = !still && !source!.contains(event.target as Node) && inside(at, apex, across ? [box.left, y] : [x, box.top], across ? [box.right, y] : [x, box.bottom]);
+    if (toward) {
+      clearTimeout(leaving);
+      leaving = undefined;
+    }
+    leave(toward ? 40 : 0);
+  });
+  on(document.documentElement, "pointerleave", () => leave());
+
+  for (const trigger of triggers) {
+    on(trigger, "pointerover", (event) => {
+      if (event.pointerType === "touch") return;
+      if (layer(event) === trigger) return enter(trigger, event);
+      clearTimeout(wait);
+      wait = undefined;
+    });
+    on(trigger, "pointermove", (event) => {
+      if (!wait || event.pointerType === "touch" || layer(event) !== trigger || Math.abs(event.movementX) + Math.abs(event.movementY) < 2) return;
+      clearTimeout(wait);
+      wait = undefined;
+      enter(trigger, event);
+    });
+    on(trigger, "pointerleave", () => {
+      clearTimeout(wait);
+      wait = undefined;
+      blocked = false;
+    });
+    if (id) {
+      on(trigger, "click", (event) => {
+        clearTimeout(wait);
+        wait = undefined;
+        if (!isOpen() || !hovered) return;
+        if (event.timeStamp - hovered < 500) event.preventDefault();
+        hovered = 0;
+        delete popup.dataset.hovered;
+      });
+      continue;
+    }
+    on(trigger, "focusin", (event) => {
+      if (blocked || layer(event) !== trigger || !(event.target as Element).matches(":focus-visible")) return;
+      show(trigger);
+      focused = true;
+    });
+  }
+  if (id) return () => stop.abort();
+
+  const blur = (event: FocusEvent): void => {
+    if (focused && !popup.contains(event.relatedTarget as Node | null) && !source!.contains(event.relatedTarget as Node | null)) hide();
+  };
+  for (const area of [popup, ...triggers]) on(area, "focusout", blur);
+  on(
+    document,
+    "keydown",
+    (event) => {
+      if (event.key !== "Escape" || !isOpen()) return;
+      event.preventDefault();
+      event.stopPropagation();
+      blocked = !!source?.matches(":hover");
+      hide();
+    },
+    true,
+  );
+  on(document, "pointerdown", (event) => {
+    const target = event.target as Node;
+    const trigger = [...triggers].find((other) => other.contains(target));
+    if (popup.contains(target) || (trigger && (card || trigger.dataset.keep !== undefined))) return;
+    blocked = !!trigger;
+    hide();
+  });
+  if (open && source) show(source);
+
+  return () => {
+    stop.abort();
+    hide();
+  };
+};

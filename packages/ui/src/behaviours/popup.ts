@@ -4,8 +4,19 @@ export const triggersOf = (popup: HTMLElement): NodeListOf<HTMLElement> => docum
 
 export const isRtl = (element: Element): boolean => getComputedStyle(element).direction === "rtl";
 
+export type Point = readonly [number, number];
+
+export const inside = ([x, y]: Point, a: Point, b: Point, c: Point): boolean => {
+  const side = (p: Point, q: Point): boolean => (x - q[0]) * (p[1] - q[1]) - (p[0] - q[0]) * (y - q[1]) < 0;
+  return side(a, b) === side(b, c) && side(b, c) === side(c, a);
+};
+
 export function reflect(popup: HTMLElement, open: boolean, first: Element | undefined = triggersOf(popup)[0]): void {
   for (const trigger of triggersOf(popup)) trigger.ariaExpanded = `${open}`;
+  flip(popup, open, first);
+}
+
+export function flip(popup: HTMLElement, open: boolean, first: Element | undefined): void {
   const side = (popup.dataset.wanted ??= popup.dataset.side ?? "");
   popup.dataset.side = side;
   if (!open || !first || !side) return;

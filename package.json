@@ -16,13 +16,16 @@
     "check": "npm run check -w www",
     "icons": "node packages/ui/scripts/icons.ts",
     "styles": "node packages/ui/scripts/styles.ts",
-    "themes": "node packages/ui/scripts/themes.ts",
     "ledger": "node parity/ledger.ts",
     "parity": "node parity/check.ts",
+    "build:cases": "stato build --config packages/ui/test/site/stato.config.ts",
+    "test:browser": "npm run build:cases && playwright test -c packages/ui/playwright.config.ts",
+    "themes": "node packages/ui/scripts/themes.ts",
     "parity:tests": "node parity/tests/src/cli.ts",
     "parity:tests:self": "node --test \"parity/tests/src/*.test.ts\""
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@types/node": "^24.19.5",
     "oxc-parser": "^0.165.1"
   }

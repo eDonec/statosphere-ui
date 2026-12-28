@@ -71,4 +71,157 @@
   [hidden] {
     display: none !important;
   }
+
+  :where(dialog, [popover]) {
+    inset: auto;
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+    background: none;
+    color: inherit;
+    font-weight: 400;
+    letter-spacing: normal;
+    text-align: start;
+    white-space: normal;
+    cursor: auto;
+    pointer-events: auto;
+    transition:
+      display var(--tw-duration, 200ms) allow-discrete,
+      overlay var(--tw-duration, 200ms) allow-discrete;
+  }
+
+  dialog {
+    inset: 0;
+    width: auto;
+    height: auto;
+    overflow: auto;
+  }
+
+  dialog[popover] {
+    pointer-events: none;
+
+    > * {
+      pointer-events: auto;
+    }
+  }
+
+  [popover]:not(:popover-open),
+  dialog:not([open], :popover-open),
+  dialog:not([open], :popover-open) * {
+    pointer-events: none;
+    animation-fill-mode: forwards;
+  }
+
+  :root:has(dialog:modal, [data-modal]:popover-open) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+
+  :root:has([data-modal]:popover-open) body {
+    pointer-events: none;
+  }
+}
+
+@position-try --fit {
+  min-height: 8rem;
+  max-height: 100%;
+}
+
+@utility anchored {
+  --anchor-width: anchor-size(width);
+  --anchor-height: anchor-size(height);
+  --available-width: 100vw;
+  --available-height: 100dvh;
+  position: fixed;
+  position-area: var(--area) var(--along);
+  position-try-fallbacks:
+    flip-block, flip-inline, flip-block flip-inline, --fit, flip-block --fit;
+}
+
+@utility side-top {
+  --area: top;
+  --transform-origin: bottom var(--origin-x, center);
+  margin-bottom: var(--side-offset, 0px);
+}
+
+@utility side-bottom {
+  --area: bottom;
+  --transform-origin: top var(--origin-x, center);
+  margin-top: var(--side-offset, 0px);
+}
+
+@utility side-left {
+  --area: left;
+  --transform-origin: right var(--origin-y, center);
+  margin-right: var(--side-offset, 0px);
+}
+
+@utility side-right {
+  --area: right;
+  --transform-origin: left var(--origin-y, center);
+  margin-left: var(--side-offset, 0px);
+}
+
+@utility side-inline-start {
+  --area: self-x-start;
+  --transform-origin: right var(--origin-y, center);
+  margin-inline-end: var(--side-offset, 0px);
+
+  &:where([dir="rtl"], [dir="rtl"] *) {
+    --transform-origin: left var(--origin-y, center);
+  }
+}
+
+@utility side-inline-end {
+  --area: self-x-end;
+  --transform-origin: left var(--origin-y, center);
+  margin-inline-start: var(--side-offset, 0px);
+
+  &:where([dir="rtl"], [dir="rtl"] *) {
+    --transform-origin: right var(--origin-y, center);
+  }
+}
+
+@utility along-x-start {
+  --along: span-self-x-end;
+  --origin-x: left;
+  margin-inline-start: var(--align-offset, 0px);
+
+  &:where([dir="rtl"], [dir="rtl"] *) {
+    --origin-x: right;
+  }
+}
+
+@utility along-x-center {
+  --along: span-all;
+  justify-self: anchor-center;
+  translate: var(--align-offset, 0px) 0;
+}
+
+@utility along-x-end {
+  --along: span-self-x-start;
+  --origin-x: right;
+  margin-inline-end: var(--align-offset, 0px);
+
+  &:where([dir="rtl"], [dir="rtl"] *) {
+    --origin-x: left;
+  }
+}
+
+@utility along-y-start {
+  --along: span-self-y-end;
+  --origin-y: top;
+  margin-block-start: var(--align-offset, 0px);
+}
+
+@utility along-y-center {
+  --along: span-all;
+  align-self: anchor-center;
+  translate: 0 var(--align-offset, 0px);
+}
+
+@utility along-y-end {
+  --along: span-self-y-start;
+  --origin-y: bottom;
+  margin-block-end: var(--align-offset, 0px);
 }

@@ -136,11 +136,13 @@ function check(component: string | undefined) {
   const verify = createVerifier();
   const problems: string[] = [];
   let open = 0;
+  let later = 0;
 
   for (const { origin, file, name, entry } of rowsOf(component)) {
     const where = `${origin}: ${file} > ${name}`;
     const state = stateOf(entry);
     if (state === "open") open += 1;
+    if (state === "later") later += 1;
     if (typeof entry === "string") {
       if (entry !== "open") problems.push(`${where}\n    unknown entry ${JSON.stringify(entry)}`);
       continue;
@@ -167,8 +169,9 @@ function check(component: string | undefined) {
 
   for (const problem of problems) print(problem);
   if (open > 0) print(`${open} open.`);
+  if (later > 0) print(`${later} later: the port is not complete without them.`);
   if (problems.length > 0) print(`${problems.length} not proved.`);
-  if (problems.length > 0 || (open > 0 && !values.claims)) process.exit(1);
+  if (problems.length > 0 || (open + later > 0 && !values.claims)) process.exit(1);
   print("Every claim is proved.");
 }
 

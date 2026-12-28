@@ -20,3 +20,5 @@ Repositories and commits are in `docs/reference.json`. The checkouts are not com
 5. A failing port stays red and is reported until the component is fixed.
 6. Behaviour runs in a real browser against built pages. Logic runs in `node:test`.
 7. A check fails when a case of a source has no entry, when a named test does not exist, and when a named test did not run and pass.
+
+How to list, fill in and check the entries: `parity/tests/README.md`.

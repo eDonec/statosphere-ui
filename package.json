@@ -17,7 +17,9 @@
     "icons": "node packages/ui/scripts/icons.ts",
     "styles": "node packages/ui/scripts/styles.ts",
     "ledger": "node parity/ledger.ts",
-    "parity": "node parity/check.ts"
+    "parity": "node parity/check.ts",
+    "parity:tests": "node parity/tests/src/cli.ts",
+    "parity:tests:self": "node --test \"parity/tests/src/*.test.ts\""
   },
   "devDependencies": {
     "@types/node": "^24.19.5",

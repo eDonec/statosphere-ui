@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { basename, dirname, join, relative, sep } from "node:path";
 import { stylesheet } from "./highlight";
@@ -18,6 +18,7 @@ interface Loaded {
 }
 
 interface PluginBuild {
+  onStart(callback: () => void): void;
   onResolve(options: { filter: RegExp }, callback: (args: { path: string }) => { path: string; namespace: string }): void;
   onLoad(options: { filter: RegExp; namespace: string }, callback: (args: { path: string }) => Promise<Loaded>): void;
 }
@@ -95,10 +96,10 @@ export function docs({ site, docs: folder, examples: places, source, strict = tr
   const engine = join(root, "docs-engine");
   const content = join(root, folder);
 
-  const exampleFiles = async (): Promise<Map<string, string>> => {
+  const exampleFiles = (): Map<string, string> => {
     const found = new Map<string, string>();
     for (const place of places) {
-      for (const file of await walk(join(root, place), ".tsx")) {
+      for (const file of readdirSync(join(root, place), { recursive: true, encoding: "utf8" }).filter((name) => name.endsWith(".tsx")).sort()) {
         const name = basename(file, ".tsx");
         const path = join(root, place, file);
         if (found.has(name)) throw new Error(`Two examples are called ${name}: ${found.get(name)} and ${path}`);
@@ -107,6 +108,16 @@ export function docs({ site, docs: folder, examples: places, source, strict = tr
     }
     return found;
   };
+
+  const writeExamples = (): void => {
+    const file = join(engine, "examples.generated.ts");
+    const found = [...exampleFiles()].sort(([a], [b]) => (a < b ? -1 : 1));
+    const imports = found.map(([, path], index) => `import e${index} from ${JSON.stringify(slash(relative(engine, path)).replace(/\.tsx$/, ""))};`);
+    const entries = found.map(([name], index) => `  ${JSON.stringify(name)}: e${index},`);
+    const next = `${imports.join("\n")}\n\nexport const examples: Readonly<Record<string, () => JSX.Element>> = {\n${entries.join("\n")}\n};\n`;
+    if (!existsSync(file) || readFileSync(file, "utf8") !== next) writeFileSync(file, next);
+  };
+  writeExamples();
 
   const build = async (file: string, stamp: string, examples: ReadonlyMap<string, string>): Promise<Built> => {
     const raw = await text(join(content, file));
@@ -147,25 +158,13 @@ export function docs({ site, docs: folder, examples: places, source, strict = tr
     return built;
   };
 
-  const examplesModule = async (): Promise<Loaded> => {
-    const found = [...(await exampleFiles())];
-    const imports = found.map(([, file], index) => `import e${index} from ${JSON.stringify(slash(file))};`);
-    const entries = found.map(([name], index) => `${JSON.stringify(name)}: e${index}`);
-    return {
-      contents: `${imports.join("\n")}\nexport const examples = { ${entries.join(", ")} };`,
-      loader: "js",
-      resolveDir: root,
-      watchDirs: places.map((place) => join(root, place)),
-    };
-  };
-
   const contentModule = async (): Promise<Loaded> => {
     await mkdir(cache, { recursive: true });
     const [files, orders, examples, stamp] = await Promise.all([
       walk(content, ".mdx"),
       walk(content, "meta.json"),
       exampleFiles(),
-      walk(engine, ".ts").then(async (names) => digest(site, ...(await Promise.all(names.map((name) => text(join(engine, name))))))),
+      walk(engine, ".ts").then(async (names) => digest(site, ...(await Promise.all(names.filter((name) => !name.endsWith(".generated.ts")).map((name) => text(join(engine, name))))))),
     ]);
     const built = await Promise.all(files.map((file) => build(file, stamp, examples)));
     const pages = built.map(({ page }) => page);
@@ -179,16 +178,16 @@ export function docs({ site, docs: folder, examples: places, source, strict = tr
       loader: "js",
       resolveDir: root,
       watchFiles: [...own, ...new Set(built.flatMap(({ files }) => files))],
-      watchDirs: [...new Set([content, ...own.map(dirname)])],
+      watchDirs: [...new Set([content, ...own.map(dirname), ...places.map((place) => join(root, place))])],
     };
   };
 
   return {
     name: "docs",
     setup(build: PluginBuild) {
+      build.onStart(writeExamples);
       build.onResolve({ filter: /^docs:/ }, ({ path }) => ({ path: path.slice("docs:".length), namespace: "docs" }));
       build.onLoad({ filter: /^palette\.css$/, namespace: "docs" }, async () => ({ contents: await stylesheet(), loader: "css", resolveDir: root }));
-      build.onLoad({ filter: /^examples$/, namespace: "docs" }, examplesModule);
       build.onLoad({ filter: /^content$/, namespace: "docs" }, contentModule);
     },
   };

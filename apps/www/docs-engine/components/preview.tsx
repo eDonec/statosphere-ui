@@ -1,6 +1,6 @@
-import { examples } from "docs:examples";
 import { raw } from "statosphere";
 import { type Language, languages, Translation } from "../../src/lib/language";
+import { examples } from "../examples.generated";
 import { CopyButton } from "./code";
 import { IconInfoCircle } from "@statosphere/ui/icons/tabler";
 

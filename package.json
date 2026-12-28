@@ -1,0 +1,14 @@
+{
+  "name": "statosphere-ui",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "workspaces": ["packages/*", "apps/*", "bench"],
+  "scripts": {
+    "build": "npm run build -w www",
+    "dev": "npm run dev -w www",
+    "check": "npm run check -w www",
+    "icons": "node packages/ui/scripts/icons.ts",
+    "styles": "node packages/ui/scripts/styles.ts"
+  }
+}

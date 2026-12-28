@@ -1,6 +1,7 @@
 @import "tw-animate-css";
 @import "./tailwind.css";
 @import "./checks.css";
+@import "./drawer.css";
 @import "./theme.css";
 
 @custom-variant dark (&:is(.dark *));

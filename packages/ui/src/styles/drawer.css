@@ -1,0 +1,99 @@
+@property --drawer-swipe-movement-x {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --drawer-swipe-movement-y {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --drawer-snap-point-offset {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --drawer-swipe-progress {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --drawer-swipe-strength {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --nested-drawers {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --drawer-height {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --drawer-frontmost-height {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --drawer-content-width {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --drawer-content-max-height {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --translate-x {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --translate-y {
+  syntax: "*";
+  inherits: false;
+}
+
+@layer base {
+  [data-vaul-drawer-wrapper] {
+    transform-origin: top;
+    transition:
+      transform 500ms cubic-bezier(0.32, 0.72, 0, 1),
+      border-radius 500ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  :root:has(dialog[data-scale-background][open]) {
+    body {
+      background: black;
+    }
+
+    [data-vaul-drawer-wrapper] {
+      transform: translateY(calc(env(safe-area-inset-top) + 14px)) scale(0.96);
+      transform: translateY(calc(env(safe-area-inset-top) + 14px))
+        scale(calc(1 - 26px / 100vw));
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    &:has(
+        dialog[data-scale-background][open]
+          > *
+          > :is([data-swipe-direction="left"], [data-swipe-direction="right"])
+      )
+      [data-vaul-drawer-wrapper] {
+      transform-origin: left;
+      transform: translateX(14px) scale(0.96);
+      transform: translateX(14px) scale(calc(1 - 26px / 100vw));
+    }
+  }
+}

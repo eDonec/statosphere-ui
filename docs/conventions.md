@@ -163,6 +163,8 @@ What each engine can do, in `ui.css`:
 
 A dialog-like component (alert dialog, sheet, drawer) is built from the parts of `src/lib/modal.tsx`.
 
+What is nested stays nested in the page: a drawer in a drawer is inside its element, with no portal. So `group-data-*` and inherited variables reach the inner one too. For a direct child write `[[data-state]>&]:` in place of `group-data-[state]/name:`, and register a variable with `inherits: false`, as `src/styles/drawer.css` does.
+
 ## Forms
 
 A form control is the native control, or has one inside it with the `name`, so that a form sends it, resets it and checks it without script. What is drawn follows it with `:checked`, `:user-invalid` and `:disabled`.

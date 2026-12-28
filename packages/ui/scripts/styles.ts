@@ -12,6 +12,7 @@ const drawn = new Map([
 ]);
 const stoodOn = /^cn-(?:(?:button|toggle)(?:-(?:variant|size)-.+)?|input|textarea|label|separator|badge|dropdown-menu-.+)$/;
 const applied = (name: string, params: string): string => {
+  if (name === "cn-drawer-swipe-handle") params = params.replaceAll(/group-data-(\[[^\]]*\])\/drawer-popup:/g, (_, state: string) => `[[data-${state.slice(1)}>&]:`);
   const group = drawn.get(name);
   return params
     .split(/\s+/)

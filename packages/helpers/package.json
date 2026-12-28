@@ -1,0 +1,35 @@
+{
+  "name": "@statosphere/ui-helpers",
+  "version": "0.1.0",
+  "description": "Scripted chats, a small chat client, streaming Markdown and the logic of the chat components of @statosphere/ui.",
+  "license": "MIT",
+  "author": "eDonec",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eDonec/statosphere-ui.git",
+    "directory": "packages/helpers"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "files": ["dist", "NOTICE.md"],
+  "exports": {
+    "./ai-sdk": { "types": "./dist/ai-sdk/index.d.ts", "default": "./dist/ai-sdk/index.js" },
+    "./tanstack-ai": { "types": "./dist/tanstack-ai/index.d.ts", "default": "./dist/tanstack-ai/index.js" },
+    "./chat": { "types": "./dist/chat/index.d.ts", "default": "./dist/chat/index.js" }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "check": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "publishConfig": { "access": "public" },
+  "devDependencies": {
+    "@tanstack/ai": "0.40.0",
+    "@tanstack/ai-client": "0.20.0",
+    "@types/node": "^22",
+    "ai": "7.0.0-canary.159",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.7",
+    "zod": "3.25.76"
+  }
+}

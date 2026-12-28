@@ -1,4 +1,5 @@
 import { site } from "../config";
+import { Cards } from "../home/cards";
 import { Meta } from "../shell/meta";
 import { Hero } from "../shell/page-header";
 import { texts } from "../shell/texts";
@@ -18,7 +19,7 @@ const data = {
 
 export default function Home() {
   return (
-    <div class="style-luma flex flex-1 flex-col">
+    <div class="flex flex-1 flex-col">
       <Meta title={title} whole={`${site.name} - ${title}`} description={description} picture="home" />
       <script type="application/ld+json">{JSON.stringify(data).replaceAll("<", "\\u003c")}</script>
       <Hero
@@ -29,6 +30,11 @@ export default function Home() {
         first={{ href: "/docs/installation/", label: "Get Started" }}
         second={{ href: "/docs/components/", label: "View Components" }}
       />
+      <div class="container-wrapper flex-1 p-0">
+        <div class="container overflow-hidden px-0 lg:max-w-none">
+          <Cards />
+        </div>
+      </div>
     </div>
   );
 }

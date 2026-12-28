@@ -51,9 +51,12 @@ export function RadioGroup({
     return () => form?.removeEventListener("reset", reset);
   });
   $effect(() => {
-    if (value === null) return;
-    last = value;
-    for (const item of group.querySelectorAll<HTMLInputElement>("input[type=radio]")) if (item.name === shared) item.checked = item.value === value;
+    if (value !== null) last = value;
+    for (const item of group.querySelectorAll<HTMLInputElement>("input[type=radio]")) {
+      if (item.name !== shared) continue;
+      if (value !== null) item.checked = item.value === value;
+      item.disabled = disabled || item.hasAttribute("data-disabled");
+    }
   });
 
   return (
@@ -100,6 +103,7 @@ export function RadioGroupItem({ class: look, value, disabled = false, readOnly 
       value={value}
       checked={group?.value === value}
       disabled={disabled || group?.disabled}
+      data-disabled={disabled || undefined}
       aria-readonly={readOnly || undefined}
       class={cn(
         "cn-radio-group-item cn-radio-group-indicator-icon group/radio-group-item peer relative aspect-square shrink-0 appearance-none border outline-none before:hidden after:absolute after:-inset-x-3 after:-inset-y-2 disabled:cursor-not-allowed disabled:opacity-50 data-checked:before:block",

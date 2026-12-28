@@ -246,7 +246,7 @@ export function SidebarGroupLabel({ class: look, render, children, ...props }: P
     </Part>
   ) : (
     <div {...attributes} {...(slot?.attributes as object | undefined)} {...props} class={cn(own, slot?.attributes.class)}>
-      {children ?? slot?.children}
+      <Slot.Provider value={null}>{children ?? slot?.children}</Slot.Provider>
     </div>
   );
 }
@@ -264,7 +264,7 @@ export function SidebarGroupAction({ class: look, render, children, ...props }: 
     </Part>
   ) : (
     <button type="button" {...attributes} {...slot?.attributes} {...props} class={cn(own, slot?.attributes.class)}>
-      {children ?? slot?.children}
+      <Slot.Provider value={null}>{children ?? slot?.children}</Slot.Provider>
     </button>
   );
 }
@@ -335,7 +335,7 @@ export function SidebarMenuButton({
       data-active={isActive || undefined}
       class={`${cn(own, slot?.attributes.class)} ${looks.variant[variant]} ${looks.size[size]}`}
     >
-      {children ?? slot?.children}
+      <Slot.Provider value={null}>{children ?? slot?.children}</Slot.Provider>
     </button>
   );
 }
@@ -356,7 +356,7 @@ export function SidebarMenuAction({ class: look, render, showOnHover = false, ch
     </Part>
   ) : (
     <button type="button" {...attributes} {...slot?.attributes} {...props} class={cn(own, slot?.attributes.class)}>
-      {children ?? slot?.children}
+      <Slot.Provider value={null}>{children ?? slot?.children}</Slot.Provider>
     </button>
   );
 }
@@ -415,7 +415,7 @@ export function SidebarMenuSubButton({
     </Part>
   ) : (
     <a {...attributes} {...(slot?.attributes as object | undefined)} {...props} data-active={isActive || undefined} class={cn(own, slot?.attributes.class)}>
-      {children ?? slot?.children}
+      <Slot.Provider value={null}>{children ?? slot?.children}</Slot.Provider>
     </a>
   );
 }

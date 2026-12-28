@@ -28,7 +28,9 @@ Port all of shadcn/ui, its component library and its website, to StatoSphere. Th
 
 | Path | Holds |
 | --- | --- |
-| `packages/ui` | `@statosphere/ui`: components, styles, hooks and lib as StatoSphere source, registry, and the CLI (`init`, `add`, `diff`, `search`, `view`, `build`, `mcp` and the others) |
+| `packages/ui` | `@statosphere/ui`: components, styles, hooks and lib as StatoSphere source |
+| `packages/cli` | `@statosphere/ui-cli`: registry schema and engine, presets, and the commands (`init`, `add`, `diff`, `search`, `view`, `build`, `mcp` and the others) |
+| `packages/helpers` | `@statosphere/ui-helpers`: the counterparts of `@shadcn/helpers` and of the logic in `@shadcn/react` |
 | `apps/www` | The website |
 | `parity/` | The ledger, its generator and the checks |
 | `bench/` | The size comparison with shadcn |

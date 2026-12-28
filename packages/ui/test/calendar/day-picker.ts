@@ -123,7 +123,7 @@ export function calculateFocusTarget(days: CalendarDay[], modifiersOf: (day: Cal
 }
 
 export function createGetModifiers(_days: CalendarDay[], props: Bounds & { disabled: Rules; hidden: Rules; modifiers: Record<string, Rules>; showOutsideDays: boolean; today: CalendarDate }, lib: DateLib) {
-  return ({ date, displayMonth }: CalendarDay) => selectionModifiers(date, dayModifiers(date, displayMonth, { ...lib.system, ...props }, props.today), null, props.today);
+  return ({ date, displayMonth }: CalendarDay) => selectionModifiers(date, dayModifiers(date, displayMonth, { ...lib.system, ...props }, props.today), null);
 }
 
 export const getDates = (months: CalendarDate[], max: CalendarDate | undefined, { fixedWeeks, ISOWeek }: Options, lib: DateLib) => {

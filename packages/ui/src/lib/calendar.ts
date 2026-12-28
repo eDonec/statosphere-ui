@@ -74,23 +74,33 @@ export const inRange = ({ from, to }: DateRange, date: CalendarDate, excludeEnds
   return excludeEnds ? date > first && date < last : date >= first && date <= last;
 };
 
-const at = (date: CalendarDate, now: CalendarDate) => (date === "today" ? now : date);
+export const isRelative = (date: CalendarDate): boolean => /today|X/.test(date);
+export const resolve = (date: CalendarDate, now: CalendarDate): CalendarDate =>
+  isRelative(date) ? now && (date === "today" ? now : date.replace(/X/g, (_, index: number) => now.charAt(index))) : date;
+
+export function resolveAll(selected: Selected | undefined, now: CalendarDate): Selected {
+  if (!selected) return null;
+  if (typeof selected === "string") return resolve(selected, now) || null;
+  if (Array.isArray(selected)) return selected.map((date) => resolve(date, now));
+  const { from, to } = selected;
+  return { from: from && resolve(from, now), to: to && resolve(to, now) };
+}
 
 export function matches(date: CalendarDate, matcher: Matcher | readonly Matcher[] | undefined, now = ""): boolean {
   if (Array.isArray(matcher)) return matcher.some((each: Matcher) => matches(date, each, now));
   const rule = matcher as Matcher | undefined;
   if (typeof rule === "function") return rule(date);
-  if (typeof rule === "string") return at(rule, now) === date;
+  if (typeof rule === "string") return resolve(rule, now) === date;
   if (!rule || typeof rule !== "object") return rule === true;
   if ("dayOfWeek" in rule) return [rule.dayOfWeek].flat().includes(weekdayOf(date));
   if ("before" in rule || "after" in rule) {
     const { before = "", after = "" } = rule as { before?: string; after?: string };
-    const early = before !== "" && date < at(before, now);
-    const late = after !== "" && date > at(after, now);
-    return before && after && at(before, now) > at(after, now) ? early && late : early || late;
+    const early = before !== "" && date < resolve(before, now);
+    const late = after !== "" && date > resolve(after, now);
+    return before && after && resolve(before, now) > resolve(after, now) ? early && late : early || late;
   }
   const { from, to } = rule as DateRange;
-  return inRange({ from: from && at(from, now), to: to && at(to, now) }, date);
+  return inRange({ from: from && resolve(from, now), to: to && resolve(to, now) }, date);
 }
 
 export function rangeMatches({ from, to }: { from: CalendarDate; to: CalendarDate }, matcher: Matcher | readonly Matcher[], now = ""): boolean {
@@ -120,18 +130,17 @@ export interface Choosing {
   disabled?: Matcher | readonly Matcher[];
 }
 
-export function isSelected(selected: Selected | undefined, date: CalendarDate, now = ""): boolean {
-  if (!selected) return false;
-  if (typeof selected === "string") return at(selected, now) === date;
-  return Array.isArray(selected) ? selected.some((each) => at(each, now) === date) : inRange(selected, date);
+export function isSelected(selected: Selected | undefined, date: CalendarDate): boolean {
+  if (!selected || typeof selected === "string") return selected === date;
+  return Array.isArray(selected) ? selected.includes(date) : inRange(selected, date);
 }
 
 export function choose(date: CalendarDate, selected: Selected, { mode, required, min, max, excludeDisabled, disabled }: Choosing, now = ""): Selected {
-  if (mode === "single") return !required && isSelected(selected, date, now) ? null : date;
+  if (mode === "single") return !required && isSelected(selected, date) ? null : date;
   if (mode === "multiple") {
     const dates = (selected ?? []) as CalendarDate[];
-    if (!isSelected(dates, date, now)) return dates.length === max ? [date] : [...dates, date];
-    return dates.length === min || (required && dates.length === 1) ? dates : dates.filter((each) => at(each, now) !== date);
+    if (!isSelected(dates, date)) return dates.length === max ? [date] : [...dates, date];
+    return dates.length === min || (required && dates.length === 1) ? dates : dates.filter((each) => each !== date);
   }
   const range = addToRange(date, (selected ?? {}) as DateRange, min, max, required);
   return excludeDisabled && disabled && range?.from && range.to && rangeMatches({ from: range.from, to: range.to }, disabled, now) ? { from: date } : range;
@@ -303,8 +312,8 @@ export function dayModifiers(date: CalendarDate, month: CalendarDate, options: G
   return all;
 }
 
-export function selectionModifiers(date: CalendarDate, all: Modifiers, selected: Selected | undefined, now = ""): Modifiers {
-  const chosen = isSelected(selected, date, now) || all.selected === true;
+export function selectionModifiers(date: CalendarDate, all: Modifiers, selected: Selected | undefined): Modifiers {
+  const chosen = isSelected(selected, date) || all.selected === true;
   if (!selected || typeof selected === "string" || Array.isArray(selected)) return { ...all, selected: chosen };
   const { from, to } = selected;
   const whole = Boolean(from && to);
@@ -326,6 +335,7 @@ export interface Day {
   month: CalendarDate;
   stamp: string;
   text: string;
+  note: string;
   label: string;
   look: string;
   css: string;
@@ -407,7 +417,7 @@ export interface Grid extends Bounds {
 }
 
 export const modifiersOf = (date: CalendarDate, month: CalendarDate, grid: Grid, selected: Selected, now: string, focused = "") =>
-  selectionModifiers(date, dayModifiers(date, month, { ...grid, ...grid.system, modifiers: gather(grid.marks) }, now, focused), selected, now);
+  selectionModifiers(date, dayModifiers(date, month, { ...grid, ...grid.system, modifiers: gather(grid.marks) }, now, focused), selected);
 
 export const joined = (names: string[], values: Record<string, string>, by: string) => names.map((name) => values[name]).filter(Boolean).join(by);
 
@@ -422,6 +432,7 @@ export const daysOf = (
   styles: Record<string, string>,
   labels: Required<Labels>,
   formatDay: DateFormat | null,
+  notes: Mark[] = [],
 ): Day[] => {
   const { system } = grid;
   const found = months.flatMap((month) => {
@@ -441,6 +452,7 @@ export const daysOf = (
       month,
       stamp: formatDate(date, {}, system),
       text: formatDay ? formatDate(date, formatDay, system) : formatNumber(dayOf(date, system.calendar), system.numerals),
+      note: (!modifiers.outside && notes.find(({ rule }) => matches(date, rule, now))?.name) || "",
       label: dayLabel(date, modifiers, system, labels),
       look: joined(["day", ...names], looks, " "),
       css: joined(["day", ...names], styles, "; "),

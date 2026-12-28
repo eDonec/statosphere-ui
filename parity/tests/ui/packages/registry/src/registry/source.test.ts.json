@@ -1,0 +1,25 @@
+{
+  "source": "packages/registry/src/registry/source.test.ts",
+  "cases": {
+    "loadRegistryCatalogFromSource: probe / happy paths > loads a single registry.json with no include and no files": "open",
+    "loadRegistryCatalogFromSource: probe / happy paths > loads two items from a single flat registry.json": "open",
+    "loadRegistryCatalogFromSource: probe / happy paths > flattens items from a single include": "open",
+    "loadRegistryCatalogFromSource: probe / happy paths > flattens items from a two-level nested include": "open",
+    "loadRegistryItemFromSource: happy paths > loads item file content from inside the chunk directory": "open",
+    "loadRegistryItemFromSource: happy paths > throws RegistryItemNotFoundError for an unknown item name": "open",
+    "root registry validation > requires name and homepage on the root registry.json": "open",
+    "root registry validation > requires the root file to be named registry.json when it uses include": "open",
+    "include guards > rejects an absolute include path": "open",
+    "include guards > rejects an include path with parent-directory traversal": "open",
+    "include guards > rejects an include path not named registry.json": "open",
+    "include guards > rejects a root registry file that resolves outside the source root": "open",
+    "include guards > rejects an include cycle": "open",
+    "include guards > rejects the same registry.json included twice from different parents": "open",
+    "include guards > rejects an include tree deeper than the maximum depth of 32": "open",
+    "item file guards > rejects a URL item file path": "open",
+    "item file guards > rejects an absolute item file path": "open",
+    "item file guards > rejects an item file path with parent-directory traversal": "open",
+    "item file guards > rejects an item file path that resolves to the chunk directory itself": "open",
+    "item name guards > rejects a duplicate item name across two included files": "open"
+  }
+}

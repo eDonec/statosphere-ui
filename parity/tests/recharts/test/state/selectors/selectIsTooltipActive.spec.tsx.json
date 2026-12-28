@@ -1,0 +1,18 @@
+{
+  "source": "test/state/selectors/selectIsTooltipActive.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "selectIsTooltipActive > default Tooltip props > should select false before any interactions",
+    "selectIsTooltipActive > default Tooltip props > should select true after mouse hover, and then false again on mouse leave",
+    "selectIsTooltipActive > with defaultIndex=number > should select true before any interactions",
+    "selectIsTooltipActive > with defaultIndex=number > should select true after mouse hover, and then false on mouse leave",
+    "selectIsTooltipActive > in ScatterChart without defaultIndex > should select false before any interactions",
+    "selectIsTooltipActive > in ScatterChart without defaultIndex > should select true after mouse hover, and then false on mouse leave",
+    "selectIsTooltipActive > with defaultIndex, and in ScatterChart > should select true before any interactions",
+    "selectIsTooltipActive > with defaultIndex, and in ScatterChart > should select true after mouse hover, and then false on mouse leave",
+    "selectIsTooltipActive > with active=true > should select false before any interactions",
+    "selectIsTooltipActive > with active=true > should select true after mouse hover, and then continue returning true after mouse leave"
+  ]
+}

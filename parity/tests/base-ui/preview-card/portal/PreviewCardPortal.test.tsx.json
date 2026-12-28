@@ -1,0 +1,22 @@
+{
+  "source": "packages/react/src/preview-card/portal/PreviewCardPortal.test.tsx",
+  "cases": {
+    "<PreviewCard.Portal /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
+    "<PreviewCard.Portal /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
+    "<PreviewCard.Portal /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
+    "<PreviewCard.Portal /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
+    "<PreviewCard.Portal /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
+    "<PreviewCard.Portal /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<PreviewCard.Portal /> > Base UI component API > ref > attaches the ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<PreviewCard.Portal /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
+    "<PreviewCard.Portal /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
+    "<PreviewCard.Portal /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
+    "<PreviewCard.Portal /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
+    "<PreviewCard.Portal /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
+    "<PreviewCard.Portal /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
+    "<PreviewCard.Portal /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
+    "<PreviewCard.Portal /> > Base UI component API > prop: className > should apply the className when passed as a string": "open"
+  }
+}

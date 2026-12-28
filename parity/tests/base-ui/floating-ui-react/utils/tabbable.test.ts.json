@@ -1,0 +1,31 @@
+{
+  "source": "packages/react/src/floating-ui-react/utils/tabbable.test.ts",
+  "cases": {
+    "includes basic tabbable controls and excludes hidden inputs": "open",
+    "includes embedded focusable elements in the tab order": "open",
+    "excludes disabled controls from the tab order": "open",
+    "includes slotted light DOM elements in the tab order": "open",
+    "excludes unslotted light DOM elements from a shadow host tab order": "open",
+    "keeps the summary tabbable but excludes closed details content": "open",
+    "keeps only the first summary tabbable and includes details without a summary": "open",
+    "keeps aria-disabled elements in the tab order": "open",
+    "excludes elements hidden with CSS visibility from the tab order": "open",
+    "keeps descendants of display: contents ancestors in the tab order": "open",
+    "keeps visible descendants of display: contents ancestors in the tab order in Chromium": "open",
+    "excludes descendants of hidden display: contents ancestors from the tab order": "open",
+    "keeps descendants that override ancestor visibility in the tab order": "open",
+    "excludes display: contents candidates when checkVisibility reports them hidden": "open",
+    "excludes display: contents candidates when checkVisibility is unavailable": "open",
+    "excludes descendants of display: none ancestors from the tab order": "open",
+    "excludes descendants of block content-visibility:hidden ancestors from the tab order": "open",
+    "keeps descendants of display: contents content-visibility:hidden ancestors in the tab order": "open",
+    "keeps descendants of inline content-visibility:hidden ancestors in the tab order": "open",
+    "keeps content-visibility:hidden candidates in the tab order": "open",
+    "keeps zero-size elements in the tab order": "open",
+    "keeps visuallyHidden elements in the tab order": "open",
+    "keeps visuallyHiddenInput elements in the tab order": "open",
+    "keeps only the checked radio in a named group": "open",
+    "keeps only the first radio when a named group has no checked item": "open",
+    "treats slotted elements inside inert shadow content as untabbable": "open"
+  }
+}

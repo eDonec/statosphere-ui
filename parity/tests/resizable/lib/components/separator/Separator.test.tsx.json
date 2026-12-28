@@ -1,0 +1,8 @@
+{
+  "source": "lib/components/separator/Separator.test.tsx",
+  "cases": {
+    "Separator > HTML attributes > should expose id and data-testid": "open",
+    "Separator > HTML attributes > should pass through ...rest attributes": "open",
+    "Separator > HTML attributes > ARIA attributes > should identify its primary panel if and only if it has an explicit id": "open"
+  }
+}

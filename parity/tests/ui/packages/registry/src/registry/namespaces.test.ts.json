@@ -1,0 +1,23 @@
+{
+  "source": "packages/registry/src/registry/namespaces.test.ts",
+  "cases": {
+    "resolveRegistryNamespaces > should discover namespaces from direct components": "open",
+    "resolveRegistryNamespaces > should skip built-in registries": "open",
+    "resolveRegistryNamespaces > should discover namespaces from registry dependencies": "open",
+    "resolveRegistryNamespaces > should handle circular dependencies": "open",
+    "resolveRegistryNamespaces > should handle RegistryNotConfiguredError gracefully": "open",
+    "resolveRegistryNamespaces > should continue processing on other errors": "open",
+    "resolveRegistryNamespaces > should handle deeply nested dependencies": "open",
+    "resolveRegistryNamespaces > should return unique namespaces": "open",
+    "resolveRegistryNamespaces > should handle components without namespace": "open",
+    "resolveRegistryNamespaces > should handle empty input": "open",
+    "resolveRegistryNamespaces > should discover namespaces from components without namespaces but with registryDependencies": "open",
+    "resolveRegistryNamespaces > should discover namespaces from URL components with registryDependencies": "open",
+    "checkNamespaceConfiguration > should identify configured namespaces": "open",
+    "checkNamespaceConfiguration > should identify missing namespaces": "open",
+    "checkNamespaceConfiguration > should handle built-in registries as configured": "open",
+    "checkNamespaceConfiguration > should handle empty input": "open",
+    "checkNamespaceConfiguration > should handle config without registries": "open",
+    "checkNamespaceConfiguration > should handle mixed configured and missing namespaces": "open"
+  }
+}

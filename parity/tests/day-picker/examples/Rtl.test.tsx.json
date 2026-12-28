@@ -1,0 +1,8 @@
+{
+  "source": "examples/Rtl.test.tsx",
+  "cases": {
+    "should have the rtl dir attribute": "open",
+    "when clicking the next month button > should display the next month": "open",
+    "when clicking the previous month button > should display the previous month": "open"
+  }
+}

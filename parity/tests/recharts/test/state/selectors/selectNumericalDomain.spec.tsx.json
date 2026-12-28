@@ -1,0 +1,11 @@
+{
+  "source": "test/state/selectors/selectNumericalDomain.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "selectNumericalDomain > should return undefined when called out of Recharts context",
+    "selectNumericalDomain > should return undefined when called with initial state",
+    "selectNumericalDomain > should be stable between renders"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "source": "packages/react/src/floating-ui-react/hooks/useHover.test.tsx",
+  "cases": {
+    "useHover > opens on mouseenter": "open",
+    "useHover > closes on mouseleave": "open",
+    "useHover > prop: delay > symmetric number": "open",
+    "useHover > prop: delay > open": "open",
+    "useHover > prop: delay > close": "open",
+    "useHover > prop: delay > open with close 0": "open",
+    "useHover > prop: delay > restMs + nullish open delay should respect restMs": "open",
+    "useHover > restMs": "open",
+    "useHover > restMs is always 0 for touch input": {
+      "excluded": "The source skips this case itself."
+    },
+    "useHover > restMs does not reset timer for minor mouse movement": "open",
+    "useHover > mouseleave on the floating element closes it (mouse)": "open",
+    "useHover > does not show after delay if domReference changes": "open",
+    "useHover > reason string": "open",
+    "useHover > does not treat a synthetic child target as inactive when the native path differs": "open",
+    "useHover > cleans up blockPointerEvents if trigger changes": "open"
+  }
+}

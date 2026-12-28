@@ -1,0 +1,7 @@
+{
+  "source": "examples/Controlled.test.tsx",
+  "cases": {
+    "when the \"Today\" button is clicked > the button should be disabled": "open",
+    "when the \"Today\" button is clicked > should display the current month": "open"
+  }
+}

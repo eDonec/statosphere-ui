@@ -1,0 +1,9 @@
+{
+  "source": "test-vr/tests/Bar.6192.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "ComposedChart with stacked Area and Bar"
+  ]
+}

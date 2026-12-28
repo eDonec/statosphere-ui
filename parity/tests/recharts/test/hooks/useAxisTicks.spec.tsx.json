@@ -1,0 +1,14 @@
+{
+  "source": "test/hooks/useAxisTicks.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "new axis hooks > useXAxisInverseTickSnapScale > in simple chart with categorical x-axis > should return an inverse scale function",
+    "new axis hooks > useXAxisInverseTickSnapScale > in simple chart with categorical x-axis > should snap to the closest tick",
+    "new axis hooks > useYAxisInverseTickSnapScale > in simple chart with numerical y-axis > should return an inverse scale function",
+    "new axis hooks > useYAxisInverseTickSnapScale > in simple chart with numerical y-axis > should snap to the closest tick",
+    "new axis hooks > useXAxisTicks > in simple chart with categorical x-axis > should return ticks",
+    "new axis hooks > useYAxisTicks > in simple chart with numerical y-axis > should return ticks"
+  ]
+}

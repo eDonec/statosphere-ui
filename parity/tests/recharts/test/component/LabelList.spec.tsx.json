@@ -1,0 +1,10 @@
+{
+  "source": "test/component/LabelList.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "<LabelList /> > Render labels in ScatterChart",
+    "<LabelList /> > Render labels in BarChart with an offset"
+  ]
+}

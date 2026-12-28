@@ -1,0 +1,11 @@
+{
+  "source": "examples/Input.test.tsx",
+  "cases": {
+    "renders a textbox": "open",
+    "updates the calendar when a date is typed in": "open",
+    "updates the input when a day is picked from the calendar": "open",
+    "clears the selected days when an invalid date is entered": "open",
+    "updates the month when a date is typed in": "open",
+    "reset the selected date when the field is emptied": "open"
+  }
+}

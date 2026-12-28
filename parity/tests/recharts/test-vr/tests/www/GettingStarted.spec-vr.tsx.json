@@ -1,0 +1,13 @@
+{
+  "source": "test-vr/tests/www/GettingStarted.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "GettingStarted Step1",
+    "GettingStarted Step2",
+    "GettingStarted Step3",
+    "GettingStarted Step4",
+    "GettingStarted Step5"
+  ]
+}

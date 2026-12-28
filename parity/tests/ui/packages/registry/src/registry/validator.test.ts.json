@@ -1,0 +1,14 @@
+{
+  "source": "packages/registry/src/registry/validator.test.ts",
+  "cases": {
+    "extractEnvVarsFromRegistryConfig > should extract vars from string config": "open",
+    "extractEnvVarsFromRegistryConfig > should extract vars from object config": "open",
+    "extractEnvVarsFromRegistryConfig > should handle config without params or headers": "open",
+    "validateRegistryConfig > built-in registries > should not throw for @shadcn since it's now a built-in registry": "open",
+    "validateRegistryConfig > built-in registries > should not throw for non-built-in registry names": "open",
+    "validateRegistryConfig > built-in registries > should not throw for similar but different registry names": "open",
+    "validateRegistryConfig > should pass when all env vars are set": "open",
+    "validateRegistryConfig > should throw when env vars are missing": "open",
+    "validateRegistryConfig > should list all missing variables": "open"
+  }
+}

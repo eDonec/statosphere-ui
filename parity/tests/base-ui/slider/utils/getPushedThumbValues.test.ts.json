@@ -1,0 +1,11 @@
+{
+  "source": "packages/react/src/slider/utils/getPushedThumbValues.test.ts",
+  "cases": {
+    "getPushedThumbValues > pushes the next thumb forward when moving past it": "open",
+    "getPushedThumbValues > ensures minimum distance between thumbs while pushing forward": "open",
+    "getPushedThumbValues > pushes previous thumbs backward when moving before them": "open",
+    "getPushedThumbValues > pushes multiple thumbs in sequence": "open",
+    "getPushedThumbValues > allows fractional minimum distances": "open",
+    "getPushedThumbValues > restores pushed thumbs towards their initial value when space allows": "open"
+  }
+}

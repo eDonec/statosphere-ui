@@ -1,0 +1,11 @@
+{
+  "source": "packages/react/src/floating-ui-react/components/FloatingPortal.test.tsx",
+  "cases": {
+    "FloatingPortal > allows custom containers": "open",
+    "FloatingPortal > allows refs as containers": "open",
+    "FloatingPortal > allows containers to be initially null": "open",
+    "FloatingPortal > reattaches the portal when the container changes": "open",
+    "FloatingPortal > forwards HTML props to the portal element": "open",
+    "FloatingPortal > FloatingPortalLite forwards HTML props to the portal element": "open"
+  }
+}

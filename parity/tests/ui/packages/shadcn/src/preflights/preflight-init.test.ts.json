@@ -1,0 +1,7 @@
+{
+  "source": "packages/shadcn/src/preflights/preflight-init.test.ts",
+  "cases": {
+    "preFlightInit > accepts package import aliases detected from package.json#imports": "open",
+    "preFlightInit > reports missing aliases for tsconfig paths and package imports": "open"
+  }
+}

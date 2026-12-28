@@ -1,0 +1,33 @@
+{
+  "source": "packages/registry/src/codemod/object-literals.test.ts",
+  "cases": {
+    "insertPropertyAssignment > writes the property on its own line, at the object's child indentation": "open",
+    "insertPropertyAssignment > breaks a one-line object": "open",
+    "insertPropertyAssignment > counts comment nodes in the index": "open",
+    "insertPropertyAssignment > keeps a JSDoc comment with the property after it": "open",
+    "insertPropertyAssignment > keeps every JSDoc comment with the property after them": "open",
+    "insertPropertyAssignment > keeps a trailing comment with the property before it": "open",
+    "addPropertyAssignment > adds the property after the last one, with a comma": "open",
+    "addPropertyAssignment > adds the property to an empty object": "open",
+    "addPropertyAssignment > indents the other lines of the initializer one more level": "open",
+    "addPropertyAssignment > indents with four spaces per level of the object's indentation": "open",
+    "addPropertyAssignment > keeps the comments after the last property in front of it": "open",
+    "addPropertyAssignment > writes a second comma after a comment node that follows a comma, as ts-morph did": "open",
+    "addPropertyAssignment > throws after an empty /**/ comment node, as ts-morph did": "open",
+    "insertSpreadAssignment > inserts the spread like a property": "open",
+    "removeProperty > throws when the rest of the line goes onto a comment's, which ts-morph rejected: \"const c = {\\n // c\\n a: 1, b: 2\\n}\\n\"": "open",
+    "removeProperty > throws when the rest of the line goes onto a comment's, which ts-morph rejected: \"const c = {\\n // c\\n a: 1, ...\\n b\\n}\\n\"": "open",
+    "removeProperty > removes the property with its comma and the line break before it": "open",
+    "removeProperty > removes the comma before the last property": "open",
+    "removeProperty > removes the only property": "open",
+    "removeProperty > removes the comments after the previous comma, but not comment nodes": "open",
+    "edits next to a comma TypeScript skips > inserts a property before, after or between the properties around it": "open",
+    "edits next to a comma TypeScript skips > removes the property before it with only its own comma": "open",
+    "edits next to a comma TypeScript skips > removes the last property with the comma right before it": "open",
+    "edits next to a comma TypeScript skips > keeps one before the first property, as a child before it": "open",
+    "edits next to a comma TypeScript skips > keeps a JSDoc comment after it with the property after it": "open",
+    "edits next to a comma TypeScript skips > does not take a comment before it for a comment node": "open",
+    "getPropertyName > is the key's text, with the brackets of a computed key": "open",
+    "getProperty > finds shorthand properties and methods, but not quoted names": "open"
+  }
+}

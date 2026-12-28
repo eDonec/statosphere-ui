@@ -1,0 +1,7 @@
+{
+  "source": "examples/StartEndMonths.test.tsx",
+  "cases": {
+    "the first month should be January 2024": "open",
+    "when navigating to the last month > the last month should be December 2025": "open"
+  }
+}

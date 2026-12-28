@@ -1,0 +1,10 @@
+{
+  "source": "test/component/Tooltip/Tooltip.content.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Tooltip.content > should be called and receive payload before any user interactions",
+    "Tooltip.content > should be called and receive payload on hover"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "source": "packages/shadcn/src/utils/registries.test.ts",
+  "cases": {
+    "ensureRegistriesInConfig > does not write to disk when writeFile is false": "open",
+    "ensureRegistriesInConfig > writes to disk when writeFile is true": "open",
+    "ensureRegistriesInConfig > writes to disk by default (writeFile not specified)": "open",
+    "ensureRegistriesInConfig > does not write when no new registries are found": "open",
+    "ensureRegistriesInConfig > resolves registries from package.json without fetching the index": "open",
+    "ensureRegistriesInConfig > resolves from package.json and falls back to the index": "open",
+    "ensureRegistriesInConfig > does not persist in-memory registries from a previous run": "open",
+    "ensureRegistriesInConfig > returns package.json registries when the index is unavailable": "open",
+    "ensureRegistriesInConfig > skips the write when components.json does not exist": "open",
+    "ensureRegistriesInConfig > preserves unrelated fields in components.json when writing": "open"
+  }
+}

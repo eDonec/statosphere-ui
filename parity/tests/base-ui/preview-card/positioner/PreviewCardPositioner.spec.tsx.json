@@ -1,0 +1,6 @@
+{
+  "source": "packages/react/src/preview-card/positioner/PreviewCardPositioner.spec.tsx",
+  "cases": {
+    "types": "open"
+  }
+}

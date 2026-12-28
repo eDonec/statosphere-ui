@@ -1,0 +1,30 @@
+{
+  "source": "test/cartesian/ErrorBar.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "<ErrorBar /> > Renders Error Bars in Bar",
+    "<ErrorBar /> > Renders Multiple Error Bars in Bar",
+    "<ErrorBar /> > Renders Error Bars in stacked Bar",
+    "<ErrorBar /> > Renders Error Bars in Line",
+    "<ErrorBar /> > Renders Multiple Error Bars in Line",
+    "<ErrorBar /> > Renders Error Bars with animation",
+    "<ErrorBar /> > Renders Error Bars without animation",
+    "<ErrorBar /> > Renders Error Bars with animation delay",
+    "<ErrorBar /> > Renders Error Bars with animation duration",
+    "<ErrorBar /> > Renders Error Bars with animation easing",
+    "<ErrorBar /> > renders two ErrorBars in ScatterChart, one for XAxis another for YAxis",
+    "<ErrorBar /> > renders two ErrorBars in vertical ScatterChart, one for XAxis another for YAxis",
+    "<ErrorBar /> > does not render anything when direction=x and XAxis id type=category",
+    "<ErrorBar /> > does not render anything when direction=x and XAxis id type=undefined",
+    "<ErrorBar /> > ErrorBar and axis domain interaction > should extend YAxis domain",
+    "<ErrorBar /> > ErrorBar and axis domain interaction > should extend YAxis domain when data is defined on the graphical item",
+    "<ErrorBar /> > ErrorBar and axis domain interaction > should extend XAxis domain",
+    "<ErrorBar /> > ErrorBar and axis domain interaction > should extend XAxis domain when data is defined on the graphical item",
+    "<ErrorBar /> > ErrorBar and axis domain interaction > should extend domains to negative values > should select XAxis domain",
+    "<ErrorBar /> > ErrorBar and axis domain interaction > should extend domains to negative values > should select YAxis domain",
+    "<ErrorBar /> > ErrorBar and axis domain interaction > should extend domains to negative values > should render XAxis ticks",
+    "<ErrorBar /> > ErrorBar and axis domain interaction > should extend domains to negative values > should render YAxis ticks"
+  ]
+}

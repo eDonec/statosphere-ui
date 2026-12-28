@@ -1,0 +1,11 @@
+{
+  "source": "packages/react/src/autocomplete/item/AutocompleteItem.test.tsx",
+  "standing": {
+    "excluded": "shadcn has no component made of Base UI's Autocomplete, and none of its components passes an option on to it."
+  },
+  "cases": [
+    "<Autocomplete.Item /> > prop: onClick > calls onClick when clicked with a pointer",
+    "<Autocomplete.Item /> > prop: onClick > calls onClick when selected with Enter key (via root interaction)",
+    "<Autocomplete.Item /> > does not expose data-selected when reopening after a value is chosen"
+  ]
+}

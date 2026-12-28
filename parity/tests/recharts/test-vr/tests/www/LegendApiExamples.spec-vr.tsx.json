@@ -1,0 +1,10 @@
+{
+  "source": "test-vr/tests/www/LegendApiExamples.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "LegendEffectOpacity",
+    "LegendExample"
+  ]
+}

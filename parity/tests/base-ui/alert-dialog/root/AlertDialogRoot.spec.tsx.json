@@ -1,0 +1,6 @@
+{
+  "source": "packages/react/src/alert-dialog/root/AlertDialogRoot.spec.tsx",
+  "cases": {
+    "types": "open"
+  }
+}

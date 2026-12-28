@@ -1,0 +1,9 @@
+{
+  "source": "packages/embla-carousel/src/__tests__/scrollBounds-ltr.test.ts",
+  "cases": {
+    "➡️ ScrollBounds - Horizontal LTR > When the carousel is outside its bounds and its location is past the START bounds: > It does NOT settle": "open",
+    "➡️ ScrollBounds - Horizontal LTR > When the carousel is outside its bounds and its location is past the START bounds: > Target is set to equal the START bound": "open",
+    "➡️ ScrollBounds - Horizontal LTR > When the carousel is outside its bounds and its location is past the END bounds: > It does NOT settle": "open",
+    "➡️ ScrollBounds - Horizontal LTR > When the carousel is outside its bounds and its location is past the END bounds: > Target is set to equal the END bound": "open"
+  }
+}

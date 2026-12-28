@@ -1,0 +1,15 @@
+{
+  "source": "lib/global/dom/calculateHitRegions.test.ts",
+  "cases": {
+    "calculateHitRegions > empty panels": "open",
+    "calculateHitRegions > one panel": "open",
+    "calculateHitRegions > two panels": "open",
+    "calculateHitRegions > three panels": "open",
+    "calculateHitRegions > panels and explicit separators": "open",
+    "calculateHitRegions > panels and some explicit separators": "open",
+    "calculateHitRegions > mixed panels and non-panel children": "open",
+    "calculateHitRegions > CSS styles (e.g. padding and flex gap)": "open",
+    "calculateHitRegions > out of order children (e.g. dynamic rendering)": "open",
+    "calculateHitRegions > should sort elements and separators by offset": "open"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "source": "packages/shadcn/src/utils/file-helper.test.ts",
+  "cases": {
+    "withFileBackup > should restore the original file when the task throws": "open",
+    "withFileBackup > should remove the backup after a successful task": "open",
+    "withFileBackup > should abort when backup creation fails": "open"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "source": "src/helpers/getInitialMonth.test.ts",
+  "cases": {
+    "return start of month": "open",
+    "when no startMonth or endMonth is given > when month is in context > return that month": "open",
+    "when no startMonth or endMonth is given > when defaultMonth is in context and no month is given > return that month": "open",
+    "when no startMonth or endMonth is given > when no month or defaultMonth > return the today month": "open",
+    "when startMonth is given and is after the default initial month > return the startMonth": "open",
+    "when endMonth is given > when endMonth is before the default initial month > when the number of month is 1 > return the endMonth": "open",
+    "when endMonth is given > when endMonth is before the default initial month > when the number of month is 3 > return the endMonth plus the number of months": "open"
+  }
+}

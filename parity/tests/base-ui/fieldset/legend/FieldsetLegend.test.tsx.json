@@ -1,0 +1,28 @@
+{
+  "source": "packages/react/src/fieldset/legend/FieldsetLegend.test.tsx",
+  "standing": {
+    "excluded": "shadcn has no component made of Base UI's Fieldset: its own FieldSet is plain markup, and none of its components passes an option on to it."
+  },
+  "cases": [
+    "<Fieldset.Legend /> > Base UI component API > prop forwarding > forwards custom props to the default element",
+    "<Fieldset.Legend /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function",
+    "<Fieldset.Legend /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX",
+    "<Fieldset.Legend /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component",
+    "<Fieldset.Legend /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function",
+    "<Fieldset.Legend /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)",
+    "<Fieldset.Legend /> > Base UI component API > ref > attaches the ref",
+    "<Fieldset.Legend /> > Base UI component API > prop: render > renders a customized root element with a function",
+    "<Fieldset.Legend /> > Base UI component API > prop: render > renders a customized root element with an element",
+    "<Fieldset.Legend /> > Base UI component API > prop: render > renders a customized root element with an element (2)",
+    "<Fieldset.Legend /> > Base UI component API > prop: render > should pass the ref to the custom component",
+    "<Fieldset.Legend /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref",
+    "<Fieldset.Legend /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className",
+    "<Fieldset.Legend /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className",
+    "<Fieldset.Legend /> > Base UI component API > prop: className > should apply the className when passed as a string",
+    "<Fieldset.Legend /> > should set aria-labelledby on the fieldset automatically",
+    "<Fieldset.Legend /> > should set aria-labelledby on the fieldset with custom id",
+    "<Fieldset.Legend /> > throws a descriptive error when rendered outside <Fieldset.Root>",
+    "<Fieldset.Legend /> > does not set `aria-labelledby` during SSR when legend is absent",
+    "<Fieldset.Legend /> > sets `aria-labelledby` after hydration without a custom legend id"
+  ]
+}

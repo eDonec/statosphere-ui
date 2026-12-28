@@ -1,0 +1,9 @@
+{
+  "source": "packages/shadcn/src/commands/registry/validate.test.ts",
+  "cases": {
+    "registry validate command > prints success with checked counts": "open",
+    "registry validate command > prints grouped diagnostics and sets a failing exit code": "open",
+    "registry validate command > validates a GitHub source registry": "open",
+    "registry validate command > does not treat an existing local path as a GitHub source registry": "open"
+  }
+}

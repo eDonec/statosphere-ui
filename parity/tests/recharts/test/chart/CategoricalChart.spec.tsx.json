@@ -1,0 +1,16 @@
+{
+  "source": "test/chart/CategoricalChart.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "CategoricalChart > AreaChart > should call corresponding callback on mouse events",
+    "CategoricalChart > ComposedChart > should call corresponding callback on mouse events",
+    "CategoricalChart > FunnelChart > should call corresponding callback on mouse events",
+    "CategoricalChart > LineChart > should call corresponding callback on mouse events",
+    "CategoricalChart > PieChart > should call corresponding callback on mouse events",
+    "CategoricalChart > RadarChart > should call corresponding callback on mouse events",
+    "CategoricalChart > RadialBarChart > should call corresponding callback on mouse events",
+    "CategoricalChart > ScatterChart > should call corresponding callback on mouse events"
+  ]
+}

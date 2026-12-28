@@ -1,0 +1,9 @@
+{
+  "source": "test/component/Text.typed.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Text types > should allow calling getRelativeCoordinate with the type provided by Recharts event handler"
+  ]
+}

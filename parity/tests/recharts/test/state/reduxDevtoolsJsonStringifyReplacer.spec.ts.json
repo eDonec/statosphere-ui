@@ -1,0 +1,11 @@
+{
+  "source": "test/state/reduxDevtoolsJsonStringifyReplacer.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "reduxDevtoolsJsonStringifyReplacer > should return the original value if the value is not an object",
+    "reduxDevtoolsJsonStringifyReplacer > should return string if the value is an HTML element",
+    "reduxDevtoolsJsonStringifyReplacer > should return string if the value is a global window object"
+  ]
+}

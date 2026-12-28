@@ -1,0 +1,32 @@
+{
+  "source": "packages/shadcn/src/mcp/utils.test.ts",
+  "cases": {
+    "formatSearchResultsWithPagination > renders a runnable add command": "open",
+    "formatSearchResultsWithPagination > includes a header without query or registries": "open",
+    "formatSearchResultsWithPagination > includes the query in the header when provided": "open",
+    "formatSearchResultsWithPagination > includes registries in the header when provided": "open",
+    "formatSearchResultsWithPagination > includes both query and registries in the header when provided": "open",
+    "formatSearchResultsWithPagination > clamps the showing range to the total": "open",
+    "formatSearchResultsWithPagination > shows the full range when there is no clamping needed": "open",
+    "formatSearchResultsWithPagination > adds an offset hint when hasMore is true": "open",
+    "formatSearchResultsWithPagination > does not add an offset hint when hasMore is false": "open",
+    "formatSearchResultsWithPagination > includes type, description, and registry in item lines": "open",
+    "formatSearchResultsWithPagination > omits the registry bracket when registry is not present": "open",
+    "findUnknownTypesMessage > returns null for undefined": "open",
+    "findUnknownTypesMessage > returns null for an empty array": "open",
+    "findUnknownTypesMessage > returns null when all types are valid": "open",
+    "findUnknownTypesMessage > returns a singular message for one unknown type": "open",
+    "findUnknownTypesMessage > returns a plural message for multiple unknown types": "open",
+    "formatSkippedRegistries > returns an empty string when there are no errors": "open",
+    "formatSkippedRegistries > returns singular wording for one error": "open",
+    "formatSkippedRegistries > returns plural wording with one line per error": "open",
+    "formatRegistryItems > renders all lines for a full item": "open",
+    "formatRegistryItems > renders just the heading and type for a minimal item": "open",
+    "formatRegistryItems > produces no dependency/file lines for empty arrays": "open",
+    "formatItemExamples > includes a tsx fence for files with content": "open",
+    "formatItemExamples > omits files without content": "open",
+    "formatItemExamples > joins two items with a --- separator": "open",
+    "formatItemExamples > uses singular wording for one example": "open",
+    "formatItemExamples > uses plural wording for multiple examples": "open"
+  }
+}

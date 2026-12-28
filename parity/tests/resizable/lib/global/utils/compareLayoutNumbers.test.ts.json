@@ -1,0 +1,12 @@
+{
+  "source": "lib/global/utils/compareLayoutNumbers.test.ts",
+  "cases": {
+    "compareLayoutNumbers > compare: 0, 0 -> 0": "open",
+    "compareLayoutNumbers > compare: 0, 1 -> -1": "open",
+    "compareLayoutNumbers > compare: 0, 25 -> -1": "open",
+    "compareLayoutNumbers > compare: 50, 100 -> -1": "open",
+    "compareLayoutNumbers > compare: 0, -1 -> 1": "open",
+    "compareLayoutNumbers > compare: 50, 25 -> 1": "open",
+    "compareLayoutNumbers > compare: -50, -100 -> 1": "open"
+  }
+}

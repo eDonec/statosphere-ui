@@ -1,0 +1,39 @@
+{
+  "source": "packages/react/src/field/error/FieldError.test.tsx",
+  "standing": {
+    "excluded": "shadcn has no component made of Base UI's Field: its own Field is plain markup, and none of its components passes an option on to it."
+  },
+  "cases": [
+    "<Field.Error /> > Base UI component API > prop forwarding > forwards custom props to the default element",
+    "<Field.Error /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function",
+    "<Field.Error /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX",
+    "<Field.Error /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component",
+    "<Field.Error /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function",
+    "<Field.Error /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)",
+    "<Field.Error /> > Base UI component API > ref > attaches the ref",
+    "<Field.Error /> > Base UI component API > prop: render > renders a customized root element with a function",
+    "<Field.Error /> > Base UI component API > prop: render > renders a customized root element with an element",
+    "<Field.Error /> > Base UI component API > prop: render > renders a customized root element with an element (2)",
+    "<Field.Error /> > Base UI component API > prop: render > should pass the ref to the custom component",
+    "<Field.Error /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref",
+    "<Field.Error /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className",
+    "<Field.Error /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className",
+    "<Field.Error /> > Base UI component API > prop: className > should apply the className when passed as a string",
+    "<Field.Error /> > should set aria-describedby on the control automatically",
+    "<Field.Error /> > should show error messages by default",
+    "<Field.Error /> > prop: match > should only render when `match` matches constraint validation",
+    "<Field.Error /> > prop: match > should show custom errors",
+    "<Field.Error /> > prop: match > uses `match={false}` as the default slot for Form errors",
+    "<Field.Error /> > prop: match > uses an omitted `match` as the default slot for Form errors",
+    "<Field.Error /> > prop: match > uses the Field.Control name fallback for Form errors",
+    "<Field.Error /> > prop: match > ignores inherited Form error properties",
+    "<Field.Error /> > prop: match > renders Form error arrays as a list",
+    "<Field.Error /> > prop: match > renders single-item Form error arrays as text",
+    "<Field.Error /> > prop: match > ignores empty Form error arrays",
+    "<Field.Error /> > prop: match > uses `match={false}` as the default slot for client validation errors",
+    "<Field.Error /> > prop: match > uses the client validation path for specific matches when Form errors are present",
+    "<Field.Error /> > prop: match > always renders the error message when `match` is true",
+    "<Field.Error /> > animations > triggers enter animation via data-starting-style when mounting",
+    "<Field.Error /> > animations > applies data-ending-style before unmount"
+  ]
+}

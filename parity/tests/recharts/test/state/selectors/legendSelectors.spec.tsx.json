@@ -1,0 +1,17 @@
+{
+  "source": "test/state/selectors/legendSelectors.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "selectLegendSettings > should return undefined when called out of Recharts context",
+    "selectLegendSettings > should return {\"layout\":\"horizontal\",\"align\":\"center\",\"verticalAlign\":\"middle\",\"itemSorter\":\"value\"} when called with initial state",
+    "selectLegendSettings > should return Legend settings",
+    "selectLegendSize > should return undefined when called out of Recharts context",
+    "selectLegendSize > should return {\"width\":0,\"height\":0} when called with initial state",
+    "selectLegendSize > should return Legend size",
+    "selectLegendPayload > should return undefined when called out of Recharts context",
+    "selectLegendPayload > should return [] when called with initial state",
+    "selectLegendPayload > should return Legend payload"
+  ]
+}

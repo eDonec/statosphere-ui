@@ -1,0 +1,6 @@
+{
+  "source": "packages/utils/src/addEventListener.test.ts",
+  "cases": {
+    "addEventListener > adds the listener and returns an unsubscribe function": "open"
+  }
+}

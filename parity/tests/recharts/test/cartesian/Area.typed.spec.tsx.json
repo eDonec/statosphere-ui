@@ -1,0 +1,23 @@
+{
+  "source": "test/cartesian/Area.typed.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Area with strong typing > with all implicit types > should render Area with correct data and correct dataKey",
+    "Area with strong typing > with all implicit types > should allow using incorrect type dataKey",
+    "Area with strong typing > with all implicit types > should allow using non-existent dataKey",
+    "Area with strong typing > with all implicit types > should error when using dataKey function that returns wrong value",
+    "Area with strong typing > with all implicit types > should error when using dataKey function that accesses non-existent property",
+    "Area with strong typing > with all implicit types > should allow when Area data is matching Area dataKey as string",
+    "Area with strong typing > with all implicit types > should allow when Area data is matching Area dataKey as function",
+    "Area with strong typing > with all implicit types > should error when Area data is not matching Area dataKey",
+    "Area with strong typing > with explicit Area type parameters > should allow correct dataKey when I type the Area to my data type",
+    "Area with strong typing > with explicit Area type parameters > should allow correct dataKey function when I inline type the dataKey function to my data type",
+    "Area with strong typing > with explicit Area type parameters > should allow correct dataKey function when I type the dataKey function to my data type",
+    "Area with strong typing > with explicit Area type parameters > should show error if I type the Area to my type explicitly but use wrong dataKey",
+    "Area with strong typing > with explicit Area type parameters > should show error when dataKey is inline typed to return wrong value",
+    "Area with strong typing > with explicit Area type parameters > should show error when dataKey is const typed to return wrong value",
+    "event handlers > should allow calling getRelativeCoordinate with the type provided by Recharts event handler"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "source": "test/shape/Curve.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "<Curve /> > all points defined > renders 1 curve",
+    "<Curve /> > all points defined > renders 1 vertical layout area",
+    "<Curve /> > all points defined > renders 1 horizontal layout area",
+    "<Curve /> > all points defined > renders 1 area",
+    "<Curve /> > all points defined > Not render when points is empty",
+    "<Curve /> > all points defined > renders a path when path prop is passed",
+    "<Curve /> > connectNulls > renders a broken line when connectNulls is false and points have nulls",
+    "<Curve /> > connectNulls > renders a single connected line when connectNulls is true and points have nulls",
+    "<Curve /> > connectNulls > should not throw when connectNulls is true and baseLine has nulls",
+    "<Curve /> > connectNulls > should render a broken area when connectNulls is false and baseLine has nulls",
+    "type prop > renders a linear curve as fallback for invalid type",
+    "type prop > renders a curve when type is a custom function",
+    "type prop > renders a basis curve",
+    "type prop > renders a basisClosed curve",
+    "type prop > renders a basisOpen curve",
+    "type prop > renders a bumpX curve",
+    "type prop > renders a bumpY curve",
+    "type prop > renders a linear curve",
+    "type prop > renders a linearClosed curve",
+    "type prop > renders a natural curve",
+    "type prop > renders a monotoneX curve",
+    "type prop > renders a monotoneY curve",
+    "type prop > renders a step curve",
+    "type prop > renders a stepBefore curve",
+    "type prop > renders a stepAfter curve",
+    "event handlers and refs > calls onClick handler when curve is clicked",
+    "event handlers and refs > sets the pathRef to the path element",
+    "getPath > should return null when called without parameters",
+    "getPath > should return null when points is an empty array",
+    "getPath > should return path if points has some points in it",
+    "getPath > should return same path for vertical layout",
+    "getPath > should return new path if baseLine is an array",
+    "getPath > should return yet different path in vertical layout if baseLine is an array",
+    "getPath > should return path when baseLine is undefined",
+    "getPath > should return null when point.y is null"
+  ]
+}

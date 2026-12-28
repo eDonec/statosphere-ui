@@ -1,0 +1,9 @@
+{
+  "source": "test/shape/Dot.typed.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Dot types > should allow calling getRelativeCoordinate with the type provided by Recharts event handler"
+  ]
+}

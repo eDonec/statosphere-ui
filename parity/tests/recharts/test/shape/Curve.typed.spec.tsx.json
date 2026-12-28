@@ -1,0 +1,9 @@
+{
+  "source": "test/shape/Curve.typed.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Curve types > should allow calling getRelativeCoordinate with the type provided by Recharts event handler"
+  ]
+}

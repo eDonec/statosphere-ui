@@ -1,0 +1,23 @@
+{
+  "source": "lib/global/cursor/getCursorStyle.test.ts",
+  "cases": {
+    "getCursorStyle > state: inactive > should return null": "open",
+    "getCursorStyle > state: hover > horizontal": "open",
+    "getCursorStyle > state: hover > vertical": "open",
+    "getCursorStyle > state: hover > horizontal and vertical": "open",
+    "getCursorStyle > state: hover > cursor flags should be ignored": "open",
+    "getCursorStyle > state: hover > disabled groups": "open",
+    "getCursorStyle > state: active > horizontal": "open",
+    "getCursorStyle > state: active > vertical": "open",
+    "getCursorStyle > state: active > horizontal and vertical": "open",
+    "getCursorStyle > state: active > cursor flags: 1 -> e-resize": "open",
+    "getCursorStyle > state: active > cursor flags: NaN -> se-resize": "open",
+    "getCursorStyle > state: active > cursor flags: NaN -> ne-resize": "open",
+    "getCursorStyle > state: active > cursor flags: 2 -> w-resize": "open",
+    "getCursorStyle > state: active > cursor flags: NaN -> sw-resize": "open",
+    "getCursorStyle > state: active > cursor flags: NaN -> nw-resize": "open",
+    "getCursorStyle > state: active > cursor flags: 4 -> s-resize": "open",
+    "getCursorStyle > state: active > cursor flags: 8 -> n-resize": "open",
+    "getCursorStyle > state: active > disabled groups": "open"
+  }
+}

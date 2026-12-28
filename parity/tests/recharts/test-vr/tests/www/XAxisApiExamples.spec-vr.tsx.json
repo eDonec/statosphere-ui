@@ -1,0 +1,9 @@
+{
+  "source": "test-vr/tests/www/XAxisApiExamples.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "MultiXAxisExample"
+  ]
+}

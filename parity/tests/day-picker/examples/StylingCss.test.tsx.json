@@ -1,0 +1,6 @@
+{
+  "source": "examples/StylingCss.test.tsx",
+  "cases": {
+    "the caption should use the custom class name": "open"
+  }
+}

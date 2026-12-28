@@ -1,0 +1,6 @@
+{
+  "source": "packages/react/src/toggle-group/ToggleGroup.spec.tsx",
+  "cases": {
+    "types": "open"
+  }
+}

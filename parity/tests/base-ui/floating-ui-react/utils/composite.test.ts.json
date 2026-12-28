@@ -1,0 +1,7 @@
+{
+  "source": "packages/react/src/floating-ui-react/utils/composite.test.ts",
+  "cases": {
+    "treats hidden visibility styles as hidden": "open",
+    "uses CSS visibility fallbacks when checkVisibility is unavailable": "open"
+  }
+}

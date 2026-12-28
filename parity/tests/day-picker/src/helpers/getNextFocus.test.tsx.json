@@ -1,0 +1,9 @@
+{
+  "source": "src/helpers/getNextFocus.test.tsx",
+  "cases": {
+    "should return `undefined` if `attempt` exceeds 365": "open",
+    "should return the focus date if it is not disabled or hidden": "open",
+    "should return the next focus date if it is disabled": "open",
+    "should return the next focus date if it is hidden": "open"
+  }
+}

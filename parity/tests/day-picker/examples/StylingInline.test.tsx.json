@@ -1,0 +1,6 @@
+{
+  "source": "examples/StylingInline.test.tsx",
+  "cases": {
+    "the caption should apply the custom style": "open"
+  }
+}

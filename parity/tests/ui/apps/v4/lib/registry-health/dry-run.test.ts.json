@@ -1,0 +1,12 @@
+{
+  "source": "apps/v4/lib/registry-health/dry-run.test.ts",
+  "standing": {
+    "excluded": "The registry directory of the website is left out of the port: docs/plan.md."
+  },
+  "cases": [
+    "getDryRunEnvironment > allowlists process variables and excludes credentials",
+    "runLocalCliDryRun > creates a TypeScript project the CLI can load",
+    "runLocalCliDryRun > captures bounded sanitized CLI errors",
+    "runLocalCliDryRun > force kills a CLI process that ignores SIGTERM"
+  ]
+}

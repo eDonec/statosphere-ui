@@ -1,0 +1,17 @@
+{
+  "source": "test-vr/tests/www/PieChartApiExamples.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "PieChartNavExample",
+    "PieChartInFlexbox",
+    "PieChartWithNeedle",
+    "PieChartWithPaddingAngle",
+    "PieChartWithCustomizedLabel",
+    "CustomActiveShapePieChart",
+    "StraightAnglePieChart",
+    "TwoLevelPieChart",
+    "PieWithGradient"
+  ]
+}

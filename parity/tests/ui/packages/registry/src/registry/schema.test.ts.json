@@ -1,0 +1,20 @@
+{
+  "source": "packages/registry/src/registry/schema.test.ts",
+  "cases": {
+    "registryConfigSchema > should accept valid registry names starting with @": "open",
+    "registryConfigSchema > should reject registry names not starting with @": "open",
+    "registryConfigSchema > should reject URLs without {name} placeholder": "open",
+    "registrySchema > should accept registry chunks with includes": "open",
+    "registrySchema > should require name and homepage for root registries": "open",
+    "registrySchema > should reject registries without items or include": "open",
+    "registrySchema > should accept registries with pagination": "open",
+    "registrySchema > should accept registries without pagination": "open",
+    "registrySchema > should reject registries with invalid pagination": "open",
+    "registrySchema > should reject invalid items": "open",
+    "rawConfigSchema > should apply defaults to required fields": "open",
+    "rawConfigSchema > should leave optional fields unset": "open",
+    "registryBaseConfigSchema > should not apply defaults": "open",
+    "registryBaseConfigSchema > should parse registry:base config without defaults": "open",
+    "registryBaseConfigSchema > should reject unknown keys": "open"
+  }
+}

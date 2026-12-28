@@ -1,0 +1,6 @@
+{
+  "source": "packages/react/src/slider/utils/roundValueToStep.test.ts",
+  "cases": {
+    "roundValueToStep > preserves precision from the step origin": "open"
+  }
+}

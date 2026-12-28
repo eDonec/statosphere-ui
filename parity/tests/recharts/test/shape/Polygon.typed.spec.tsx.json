@@ -1,0 +1,9 @@
+{
+  "source": "test/shape/Polygon.typed.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Polygon types > should allow calling getRelativeCoordinate with the type provided by Recharts event handler"
+  ]
+}

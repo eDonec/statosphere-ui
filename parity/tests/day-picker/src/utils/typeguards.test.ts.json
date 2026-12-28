@@ -1,0 +1,17 @@
+{
+  "source": "src/utils/typeguards.test.ts",
+  "cases": {
+    "isDateInterval return true for valid DateInterval": "open",
+    "isDateInterval return false for invalid DateInterval": "open",
+    "isDateRange return true for valid DateRange": "open",
+    "isDateRange return false for invalid DateRange": "open",
+    "isDateAfterType return true for valid DateAfter": "open",
+    "isDateAfterType return false for invalid DateAfter": "open",
+    "isDateBeforeType return true for valid DateBefore": "open",
+    "isDateBeforeType return false for invalid DateBefore": "open",
+    "isDayOfWeekType return true for valid DayOfWeek": "open",
+    "isDayOfWeekType return false for invalid DayOfWeek": "open",
+    "isDatesArray return true for valid array of dates": "open",
+    "isDatesArray return false for invalid array of dates": "open"
+  }
+}

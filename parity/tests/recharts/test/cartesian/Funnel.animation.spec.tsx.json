@@ -1,0 +1,15 @@
+{
+  "source": "test/cartesian/Funnel.animation.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Funnel animation > with isAnimationActive=false > should render all trapezoids without animation",
+    "Funnel animation > initial animation with simple props > should render paths with animation",
+    "Funnel animation > when changing dataKey prop > should animate the trapezoid paths",
+    "Funnel animation > when the Funnel has a key prop to force re-animation > should re-run the initial animation from the beginning",
+    "Funnel animation > tests that change data array > should animate from 2 to 3 trapezoids",
+    "Funnel animation > when the funnel element hides during the animation > should not crash when the funnel hides during the animation",
+    "Funnel animation > when the funnel element hides during the animation > should restart the animation from the beginning when the funnel appears again"
+  ]
+}

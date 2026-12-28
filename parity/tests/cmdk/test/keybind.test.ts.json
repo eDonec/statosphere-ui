@@ -1,0 +1,16 @@
+{
+  "source": "test/keybind.test.ts",
+  "cases": {
+    "arrow keybinds > arrow up/down changes selected item": "open",
+    "arrow keybinds > meta arrow up/down goes to first and last item": "open",
+    "arrow keybinds > alt arrow up/down goes to next and prev item": "open",
+    "vim jk keybinds > ctrl j/k changes selected item": "open",
+    "vim jk keybinds > meta ctrl j/k goes to first and last item": "open",
+    "vim jk keybinds > alt ctrl j/k goes to next and prev item": "open",
+    "vim np keybinds > ctrl n/p changes selected item": "open",
+    "vim np keybinds > meta ctrl n/p goes to first and last item": "open",
+    "vim np keybinds > alt ctrl n/p goes to next and prev item": "open",
+    "no-vim keybinds > ctrl j/k does nothing": "open",
+    "no-vim keybinds > ctrl n/p does nothing": "open"
+  }
+}

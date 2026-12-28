@@ -1,0 +1,13 @@
+{
+  "source": "test/polar/Radar.typed.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Radar with strong typing > with all implicit types > should render Radar with correct data and correct dataKey",
+    "Radar with strong typing > with all implicit types > should allow incorrect or non-existent dataKeys in implicit mode",
+    "Radar with strong typing > with explicit Radar type parameters > should allow correct dataKey when typed explicitly",
+    "Radar with strong typing > with explicit Radar type parameters > should show errors when dataKey does not match explicit typing",
+    "Radar event handlers > should allow calling getRelativeCoordinate with the type provided by Recharts event handler"
+  ]
+}

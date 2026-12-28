@@ -1,0 +1,12 @@
+{
+  "source": "test-vr/tests/Treemap.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "simple treemap",
+    "nested treemap",
+    "custom aspect ratio",
+    "custom content"
+  ]
+}

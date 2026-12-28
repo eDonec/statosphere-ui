@@ -1,0 +1,21 @@
+{
+  "source": "test/state/selectors/radarSelectors.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "selectRadarPoints > should return undefined when called out of Recharts context",
+    "selectRadarPoints > should return undefined when called with initial state",
+    "selectRadarPoints > should return radar points in a chart",
+    "selectRadarPoints > should return new data after interaction",
+    "selectRadiusAxisForBandSize > should return undefined when called out of Recharts context",
+    "selectRadiusAxisForBandSize > should return undefined when called with initial state",
+    "selectRadiusAxisForBandSize > should return axis object in radar chart",
+    "selectAngleAxisForBandSize > should return undefined when called out of Recharts context",
+    "selectAngleAxisForBandSize > should return undefined when called with initial state",
+    "selectAngleAxisForBandSize > should return axis object in radar chart",
+    "selectAngleAxisWithScaleAndViewport > should return undefined when called out of Recharts context",
+    "selectAngleAxisWithScaleAndViewport > should return undefined when called with initial state",
+    "selectAngleAxisWithScaleAndViewport > should return angle axis object"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "source": "packages/react/src/number-field/scrub-area-cursor/NumberFieldScrubAreaCursor.test.tsx",
+  "standing": {
+    "excluded": "shadcn has no component made of Base UI's NumberField, and none of its components passes an option on to it."
+  },
+  "cases": [
+    "<NumberField.ScrubAreaCursor /> > Base UI component API > prop forwarding > forwards custom props to the default element",
+    "<NumberField.ScrubAreaCursor /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function",
+    "<NumberField.ScrubAreaCursor /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX",
+    "<NumberField.ScrubAreaCursor /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component",
+    "<NumberField.ScrubAreaCursor /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function",
+    "<NumberField.ScrubAreaCursor /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)",
+    "<NumberField.ScrubAreaCursor /> > Base UI component API > ref > attaches the ref",
+    "<NumberField.ScrubAreaCursor /> > Base UI component API > prop: render > renders a customized root element with a function",
+    "<NumberField.ScrubAreaCursor /> > Base UI component API > prop: render > renders a customized root element with an element",
+    "<NumberField.ScrubAreaCursor /> > Base UI component API > prop: render > renders a customized root element with an element (2)",
+    "<NumberField.ScrubAreaCursor /> > Base UI component API > prop: render > should pass the ref to the custom component",
+    "<NumberField.ScrubAreaCursor /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref",
+    "<NumberField.ScrubAreaCursor /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className",
+    "<NumberField.ScrubAreaCursor /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className",
+    "<NumberField.ScrubAreaCursor /> > Base UI component API > prop: className > should apply the className when passed as a string",
+    "<NumberField.ScrubAreaCursor /> > has presentation role",
+    "<NumberField.ScrubAreaCursor /> > renders when using mouse input",
+    "<NumberField.ScrubAreaCursor /> > only renders a cursor for the active scrub area",
+    "<NumberField.ScrubAreaCursor /> > does not render when using touch input",
+    "<NumberField.ScrubAreaCursor /> > handles pointer lock denial through requestPointerLock API",
+    "<NumberField.ScrubAreaCursor /> > does not render after a quick tap when pointer lock resolves later"
+  ]
+}

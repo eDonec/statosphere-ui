@@ -1,0 +1,11 @@
+{
+  "source": "test/state/selectors/combiners/combineDisplayedStackedData.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "combineDisplayedStackedData > should return empty array when no cartesian items are provided",
+    "combineDisplayedStackedData > should stack data points by stack identifier",
+    "combineDisplayedStackedData > should ignore stackIds because another selected down the road handles that"
+  ]
+}

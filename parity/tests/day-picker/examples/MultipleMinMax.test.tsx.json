@@ -1,0 +1,16 @@
+{
+  "source": "examples/MultipleMinMax.test.tsx",
+  "cases": {
+    "when a day is clicked > should appear as selected": "open",
+    "when a day is clicked > when a second day is clicked > the first day should appear as selected": "open",
+    "when a day is clicked > when a second day is clicked > the second day should appear as selected": "open",
+    "when a day is clicked > when a second day is clicked > when clicked again > the first day should still appear as selected": "open",
+    "when a day is clicked > when a second day is clicked > when clicked again > the second day should still appear as selected": "open",
+    "when the first 5 days are clicked > the 2021-11-09T23:00:00.000Z day should appear as selected": "open",
+    "when the first 5 days are clicked > the %s day should appear as selected": "open",
+    "when the first 5 days are clicked > the %s day should appear as selected (2)": "open",
+    "when the first 5 days are clicked > the %s day should appear as selected (3)": "open",
+    "when the first 5 days are clicked > the %s day should appear as selected (4)": "open",
+    "when the first 5 days are clicked > the sixth day should not appear as selected": "open"
+  }
+}

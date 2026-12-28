@@ -1,0 +1,22 @@
+{
+  "source": "test/polar/Pie/Pie.animation.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Pie animation > with isAnimationActive=false > should render sectors without animation",
+    "Pie animation > with isAnimationActive=false > should not call animation start or end callbacks",
+    "Pie animation > initial animation with simple props > should first render nothing",
+    "Pie animation > initial animation with simple props > should call onAnimationStart callback when the animation begins",
+    "Pie animation > initial animation with simple props > should call onAnimationEnd callback when the animation ends",
+    "Pie animation > initial animation with simple props > should render sectors with animation",
+    "Pie animation > initial animation with simple props > should render sectors with animated angles",
+    "Pie animation > when changing dataKey prop > interaction after initial animation completes > should animate the pie sector angles",
+    "Pie animation > when changing dataKey prop > interaction in the middle of the initial animation > should animate the pie sector angles from the intermediate state",
+    "Pie animation > when the Pie has a key prop to force re-animation > should re-run the initial animation from the beginning",
+    "Pie animation > tests that change data array > interaction after initial animation completes > should animate from 2 to 3 sectors",
+    "Pie animation > tests that change data array > interaction in the middle of the initial animation > should animate from 2 to 3 sectors from the intermediate state",
+    "Pie animation > when the pie element hides during the animation > should not crash when the pie hides during the animation",
+    "Pie animation > when the pie element hides during the animation > should restart the animation from the beginning when the pie appears again"
+  ]
+}

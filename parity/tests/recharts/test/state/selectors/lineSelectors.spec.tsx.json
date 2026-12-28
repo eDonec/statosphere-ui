@@ -1,0 +1,12 @@
+{
+  "source": "test/state/selectors/lineSelectors.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "selectLinePoints > should return undefined when called out of Recharts context",
+    "selectLinePoints > should return undefined when called with initial state",
+    "selectLinePoints > when in Line chart > should call one more time after re-render with different dataKey",
+    "selectLinePoints > when in Line chart > should return the same points after rendering the same chart"
+  ]
+}

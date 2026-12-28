@@ -1,0 +1,9 @@
+{
+  "source": "src/helpers/getPreviousMonth.test.ts",
+  "cases": {
+    "should return undefined if navigation is disabled": "open",
+    "should return the previous month if startMonth is not provided": "open",
+    "should return undefined if the previous month is before the startMonth": "open",
+    "should return the correct previous month when pagedNavigation is true": "open"
+  }
+}

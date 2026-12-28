@@ -1,0 +1,11 @@
+{
+  "source": "test/state/selectors/selectRealScaleType.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "selectRealScaleType > should return undefined when called out of Recharts context",
+    "selectRealScaleType > should return \"band\" when called with initial state",
+    "selectRealScaleType > should be stable between renders"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "source": "examples/FixedWeeks.test.tsx",
+  "cases": {
+    "should render 7 rows": "open"
+  }
+}

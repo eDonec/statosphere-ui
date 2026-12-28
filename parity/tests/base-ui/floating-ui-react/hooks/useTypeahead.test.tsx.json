@@ -1,0 +1,16 @@
+{
+  "source": "packages/react/src/floating-ui-react/hooks/useTypeahead.test.tsx",
+  "cases": {
+    "useTypeahead > rapidly focuses list items when they start with the same letter": "open",
+    "useTypeahead > bails out of rapid focus of first letter if the list contains a string that starts with two of the same letter": "open",
+    "useTypeahead > starts from the current activeIndex and correctly loops": "open",
+    "useTypeahead > capslock characters continue to match": "open",
+    "useTypeahead > does not depend on locale-sensitive lowercasing": "open",
+    "useTypeahead > matches when focus is within reference": "open",
+    "useTypeahead > matches when focus is within floating": "open",
+    "useTypeahead > onTyping is called with typing activity": "open",
+    "useTypeahead > skips hidden items when matching with elementsRef": "open",
+    "useTypeahead > does not let hidden double-letter items block rapid cycling with elementsRef": "open",
+    "useTypeahead > skips visibility:hidden items when matching with elementsRef": "open"
+  }
+}

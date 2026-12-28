@@ -1,0 +1,10 @@
+{
+  "source": "test/polar/Pie/Pie-TwoLevelPieChart.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "TwoLevelPieChart with activeShape > should only show active shape for the hovered pie component",
+    "TwoLevelPieChart with activeShape > should correctly identify sectors from different pies when they have different dataKeys"
+  ]
+}

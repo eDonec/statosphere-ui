@@ -1,0 +1,7 @@
+{
+  "source": "packages/registry/src/registry/context.test.ts",
+  "cases": {
+    "registry context > isolates headers between concurrent operations": "open",
+    "registry context > isolates environment variables between concurrent operations": "open"
+  }
+}

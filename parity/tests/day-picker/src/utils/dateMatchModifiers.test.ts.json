@@ -1,0 +1,17 @@
+{
+  "source": "src/utils/dateMatchModifiers.test.ts",
+  "cases": {
+    "when the matcher is a boolean > should return the boolean": "open",
+    "when matching the same day > should return true": "open",
+    "when matching an array of dates including the day > should return true": "open",
+    "when matching date range > should return true": "open",
+    "when matching the day of week > should return true": "open",
+    "when matching date interval (closed) > should return true for the included day": "open",
+    "when matching date interval (open) > should return false": "open",
+    "when matching date interval (open) > should return true for the days before": "open",
+    "when matching date interval (open) > should return true for the days after": "open",
+    "when matching the date after > should return true": "open",
+    "when matching the date before > should return true": "open",
+    "when the matcher is a function > should return the result of the function": "open"
+  }
+}

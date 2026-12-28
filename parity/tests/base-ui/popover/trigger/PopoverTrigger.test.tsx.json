@@ -1,0 +1,36 @@
+{
+  "source": "packages/react/src/popover/trigger/PopoverTrigger.test.tsx",
+  "cases": {
+    "<Popover.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
+    "<Popover.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
+    "<Popover.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
+    "<Popover.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
+    "<Popover.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
+    "<Popover.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Popover.Trigger /> > Base UI component API > ref > attaches the ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Popover.Trigger /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
+    "<Popover.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
+    "<Popover.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
+    "<Popover.Trigger /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
+    "<Popover.Trigger /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
+    "<Popover.Trigger /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
+    "<Popover.Trigger /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
+    "<Popover.Trigger /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
+    "<Popover.Trigger /> > prop: disabled > disables the popover": "open",
+    "<Popover.Trigger /> > prop: disabled > custom element": "open",
+    "<Popover.Trigger /> > prop: disabled > does not open on hover when disabled": "open",
+    "<Popover.Trigger /> > style hooks > should have the data-popup-open and data-pressed attributes when open by clicking": "open",
+    "<Popover.Trigger /> > style hooks > should have the data-popup-open but not the data-pressed attribute when open by hover": "open",
+    "<Popover.Trigger /> > style hooks > should not have the data-popup-open and data-pressed attributes when open by click when `openOnHover=true` and `delay=0`": "open",
+    "<Popover.Trigger /> > style hooks > should have the data-popup-open and data-pressed attributes when open by click when `openOnHover=true`": "open",
+    "<Popover.Trigger /> > impatient clicks with `openOnHover=true` > does not close the popover if the user clicks too quickly": "open",
+    "<Popover.Trigger /> > impatient clicks with `openOnHover=true` > closes the popover if the user clicks patiently": "open",
+    "<Popover.Trigger /> > impatient clicks with `openOnHover=true` > sticks if the user clicks impatiently": "open",
+    "<Popover.Trigger /> > impatient clicks with `openOnHover=true` > does not stick if the user clicks patiently": "open",
+    "<Popover.Trigger /> > impatient clicks with `openOnHover=true` > sticks when clicked before the hover delay completes": "open",
+    "<Popover.Trigger /> > impatient clicks with `openOnHover=true` > should keep the popover open when re-hovered and clicked within the patient threshold": "open",
+    "<Popover.Trigger /> > should toggle closed with Enter or Space when rendering a <div>": "open"
+  }
+}

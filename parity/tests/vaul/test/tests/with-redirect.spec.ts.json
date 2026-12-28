@@ -1,0 +1,6 @@
+{
+  "source": "test/tests/with-redirect.spec.ts",
+  "cases": {
+    "With redirect > should restore body position settings": "open"
+  }
+}

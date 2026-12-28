@@ -1,0 +1,29 @@
+{
+  "source": "packages/react/src/toggle/Toggle.test.tsx",
+  "cases": {
+    "<Toggle /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
+    "<Toggle /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
+    "<Toggle /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
+    "<Toggle /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
+    "<Toggle /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
+    "<Toggle /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Toggle /> > Base UI component API > ref > attaches the ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Toggle /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
+    "<Toggle /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
+    "<Toggle /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
+    "<Toggle /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
+    "<Toggle /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
+    "<Toggle /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
+    "<Toggle /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
+    "<Toggle /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
+    "<Toggle /> > pressed state > controlled": "open",
+    "<Toggle /> > pressed state > uncontrolled": "open",
+    "<Toggle /> > prop: onPressedChange > is called when the pressed state changes": "open",
+    "<Toggle /> > prop: onPressedChange > does not change the pressed state when the event is canceled": "open",
+    "<Toggle /> > prop: onPressedChange > canceling in a grouped Toggle prevents the group value from changing": "open",
+    "<Toggle /> > prop: disabled > disables the component": "open",
+    "<Toggle /> > prop: render > should pass composite props": "open"
+  }
+}

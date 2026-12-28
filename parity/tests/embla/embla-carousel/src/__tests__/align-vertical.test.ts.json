@@ -1,0 +1,13 @@
+{
+  "source": "packages/embla-carousel/src/__tests__/align-vertical.test.ts",
+  "cases": {
+    "➡️ Align - Vertical > Is correct for slides WITHOUT MARGINS and ALIGN is: > Start": "open",
+    "➡️ Align - Vertical > Is correct for slides WITHOUT MARGINS and ALIGN is: > Center": "open",
+    "➡️ Align - Vertical > Is correct for slides WITHOUT MARGINS and ALIGN is: > End": "open",
+    "➡️ Align - Vertical > Is correct for slides WITHOUT MARGINS and ALIGN is: > Custom": "open",
+    "➡️ Align - Vertical > Is correct for slides WITH MARGINS and ALIGN is: > Start": "open",
+    "➡️ Align - Vertical > Is correct for slides WITH MARGINS and ALIGN is: > Center": "open",
+    "➡️ Align - Vertical > Is correct for slides WITH MARGINS and ALIGN is: > End": "open",
+    "➡️ Align - Vertical > Is correct for slides WITH MARGINS and ALIGN is: > Custom": "open"
+  }
+}

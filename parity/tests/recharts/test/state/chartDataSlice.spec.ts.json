@@ -1,0 +1,12 @@
+{
+  "source": "test/state/chartDataSlice.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "chartDataSlice > should start with undefined chartData",
+    "chartDataSlice > should set chartData array with start and end index",
+    "chartDataSlice > should set empty array with start and end index",
+    "chartDataSlice > should clear the state when set undefined"
+  ]
+}

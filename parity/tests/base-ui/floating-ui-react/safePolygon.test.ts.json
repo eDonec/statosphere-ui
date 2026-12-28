@@ -1,0 +1,17 @@
+{
+  "source": "packages/react/src/floating-ui-react/safePolygon.test.ts",
+  "cases": {
+    "safePolygon > does not close when a nested child is open": "open",
+    "safePolygon > does not close when an open nested child is behind a contextless intermediary node": "open",
+    "safePolygon > closes after intent timeout when no nested child is open": "open",
+    "safePolygon > keeps open while moving through the trough on top placement": "open",
+    "safePolygon > keeps open while moving through the trough on bottom placement": "open",
+    "safePolygon > keeps open while moving through the trough on left placement": "open",
+    "safePolygon > keeps open while moving through the trough on right placement": "open",
+    "safePolygon > closes when moving away from corridor on top placement": "open",
+    "safePolygon > closes when moving away from corridor on bottom placement": "open",
+    "safePolygon > closes when moving away from corridor on left placement": "open",
+    "safePolygon > closes when moving away from corridor on right placement": "open",
+    "safePolygon > resets traversal state for a new handler invocation": "open"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "source": "examples/Persian.test.tsx",
+  "cases": {
+    "should render دی 1403": "open"
+  }
+}

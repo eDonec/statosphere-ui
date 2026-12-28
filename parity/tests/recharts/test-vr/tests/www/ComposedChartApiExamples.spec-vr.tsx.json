@@ -1,0 +1,17 @@
+{
+  "source": "test-vr/tests/www/ComposedChartApiExamples.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "TargetPriceChart",
+    "ComposedChartNavExample",
+    "BandedChart",
+    "ScatterAndLineOfBestFit",
+    "ComposedChartWithAxisLabels",
+    "VerticalComposedChart",
+    "SameDataComposedChart",
+    "LineBarAreaComposedChart",
+    "ComposedChartExample"
+  ]
+}

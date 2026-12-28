@@ -1,0 +1,17 @@
+{
+  "source": "docs/src/utils/getGitHubDemoUrl.test.ts",
+  "standing": {
+    "excluded": "Tests the tools of the Base UI website, which is not ported."
+  },
+  "cases": [
+    "getGitHubDemoUrl > converts a Unix file URL to a GitHub directory URL",
+    "getGitHubDemoUrl > converts a Windows file URL to a GitHub directory URL",
+    "getGitHubDemoUrl > appends the kebab-cased variant subdirectory for CssModules",
+    "getGitHubDemoUrl > appends the variant subdirectory for Tailwind",
+    "getGitHubDemoUrl > does not append a subdirectory for the Default variant",
+    "getGitHubDemoUrl > returns null for undefined url",
+    "getGitHubDemoUrl > returns null for empty string",
+    "getGitHubDemoUrl > returns null when /docs/ is not in the path",
+    "getGitHubDemoUrl > handles encoded URI components"
+  ]
+}

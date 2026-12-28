@@ -1,0 +1,13 @@
+{
+  "source": "test/shape/Dot.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "<Dot /> > Render 1 circle in simple Dot",
+    "<Dot /> > Don't Render any circle when cx is invalid",
+    "<Dot /> > Don't Render any circle when cy is invalid",
+    "<Dot /> > Don't Render any circle when r is invalid",
+    "<Dot /> > does not pass event handler props to circle"
+  ]
+}

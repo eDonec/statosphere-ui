@@ -1,0 +1,27 @@
+{
+  "source": "packages/react/src/meter/value/MeterValue.test.tsx",
+  "standing": {
+    "excluded": "shadcn has no component made of Base UI's Meter, and none of its components passes an option on to it."
+  },
+  "cases": [
+    "<Meter.Value /> > Base UI component API > prop forwarding > forwards custom props to the default element",
+    "<Meter.Value /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function",
+    "<Meter.Value /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX",
+    "<Meter.Value /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component",
+    "<Meter.Value /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function",
+    "<Meter.Value /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)",
+    "<Meter.Value /> > Base UI component API > ref > attaches the ref",
+    "<Meter.Value /> > Base UI component API > prop: render > renders a customized root element with a function",
+    "<Meter.Value /> > Base UI component API > prop: render > renders a customized root element with an element",
+    "<Meter.Value /> > Base UI component API > prop: render > renders a customized root element with an element (2)",
+    "<Meter.Value /> > Base UI component API > prop: render > should pass the ref to the custom component",
+    "<Meter.Value /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref",
+    "<Meter.Value /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className",
+    "<Meter.Value /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className",
+    "<Meter.Value /> > Base UI component API > prop: className > should apply the className when passed as a string",
+    "<Meter.Value /> > prop: children > renders the value when children is not provided",
+    "<Meter.Value /> > prop: children > renders a formatted value when a format is provided",
+    "<Meter.Value /> > prop: children > accepts a render function",
+    "<Meter.Value /> > prop: children > passes updated arguments to the render function when value changes"
+  ]
+}

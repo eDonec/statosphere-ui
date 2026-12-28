@@ -1,0 +1,12 @@
+{
+  "source": "test/cartesian/YAxis/YAxis.interval-zero.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "YAxis interval={0} with custom ticks - comprehensive tests > should display all 9 ticks with interval={0} - standard size",
+    "YAxis interval={0} with custom ticks - comprehensive tests > should display all 9 ticks with interval={0} - small height",
+    "YAxis interval={0} with custom ticks - comprehensive tests > should display all 9 ticks with interval={0} and large minTickGap",
+    "YAxis interval={0} with custom ticks - comprehensive tests > should respect interval={1} and skip every other tick"
+  ]
+}

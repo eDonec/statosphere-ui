@@ -1,0 +1,19 @@
+{
+  "source": "scripts/treeshaking.test.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "tree-shaking groups > ${componentName}",
+    "tree-shaking: bundle sizes > cartesian components bundle size",
+    "tree-shaking: bundle sizes > polar components bundle size",
+    "tree-shaking: bundle sizes > Treemap bundle size",
+    "tree-shaking: bundle sizes > SunburstChart bundle size",
+    "tree-shaking: bundle sizes > Sankey bundle size",
+    "tree-shaking: bundle sizes > chart components bundle size",
+    "tree-shaking: bundle sizes > returns bundle size report with es6 baseline, tree-shaken, minified and gzip stages",
+    "bundle size formatting > formats bytes into human readable units",
+    "bundle size formatting > calculates reduction percentage",
+    "matchComponentNamesInBundle > should return matched component names in the bundle"
+  ]
+}

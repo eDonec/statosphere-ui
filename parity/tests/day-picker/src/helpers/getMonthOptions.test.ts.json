@@ -1,0 +1,13 @@
+{
+  "source": "src/helpers/getMonthOptions.test.ts",
+  "cases": {
+    "return correct dropdown options > when navStart and navEnd are defined": "open",
+    "return correct dropdown options > when navStart and navEnd are undefined": "open",
+    "return correct dropdown options > when less than 12 months between start and end month": "open",
+    "return correct dropdown options > return undefined when navStart is undefined": "open",
+    "return correct dropdown options > return undefined when navEnd is undefined": "open",
+    "return correct dropdown options > when navStart is after displayMonth": "open",
+    "return correct dropdown options > when navEnd is before displayMonth": "open",
+    "return correct dropdown options > when navStart and navEnd are within the same year": "open"
+  }
+}

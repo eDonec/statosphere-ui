@@ -1,0 +1,10 @@
+{
+  "source": "packages/shadcn/src/commands/docs.test.ts",
+  "cases": {
+    "resolveDocsBase > accepts aria explicitly": "open",
+    "resolveDocsBase > infers aria from the project style": "open",
+    "resolveDocsBase > rejects unsupported bases": "open",
+    "normalizeLinks > points ui.shadcn.com links at SHADCN_URL": "open",
+    "normalizeLinks > leaves other hosts alone": "open"
+  }
+}

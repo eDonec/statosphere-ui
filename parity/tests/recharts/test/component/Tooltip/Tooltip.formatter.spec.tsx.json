@@ -1,0 +1,12 @@
+{
+  "source": "test/component/Tooltip/Tooltip.formatter.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Tooltip.formatter reproducing https://github.com/recharts/recharts/issues/5658 > with a name prop > should render inside tooltip value what the formatter returned",
+    "Tooltip.formatter reproducing https://github.com/recharts/recharts/issues/5658 > with a name prop > should select payload",
+    "Tooltip.formatter reproducing https://github.com/recharts/recharts/issues/5658 > without name prop > should render inside tooltip value what the formatter returned",
+    "Tooltip.formatter reproducing https://github.com/recharts/recharts/issues/5658 > without name prop > should select payload"
+  ]
+}

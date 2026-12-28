@@ -1,0 +1,22 @@
+{
+  "source": "test-vr/tests/BarChart/BarChart.stackOffset.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "BarChart with default stackOffset",
+    "BarChart with stackOffset=expand",
+    "BarChart with stackOffset=sign",
+    "BarChart with stackOffset=none",
+    "BarChart with stackOffset=wiggle",
+    "BarChart with stackOffset=silhouette",
+    "BarChart with stackOffset=positive",
+    "BarStack with default stackOffset",
+    "BarStack with stackOffset=expand",
+    "BarStack with stackOffset=sign",
+    "BarStack with stackOffset=none",
+    "BarStack with stackOffset=wiggle",
+    "BarStack with stackOffset=silhouette",
+    "BarStack with stackOffset=positive"
+  ]
+}

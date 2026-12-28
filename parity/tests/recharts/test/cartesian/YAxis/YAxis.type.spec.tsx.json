@@ -1,0 +1,16 @@
+{
+  "source": "test/cartesian/YAxis/YAxis.type.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "YAxis type > in vertical chart > with default type > should default to \"number\" type",
+    "YAxis type > in vertical chart > with explicit \"number\" type > should set type to \"number\"",
+    "YAxis type > in vertical chart > with explicit \"category\" type > should set type to \"category\"",
+    "YAxis type > in vertical chart > with type=\"auto\" > should infer type as \"category\"",
+    "YAxis type > in horizontal chart > with default type > should default to \"number\" type",
+    "YAxis type > in horizontal chart > with explicit \"number\" type > should set type to \"number\"",
+    "YAxis type > in horizontal chart > with explicit \"category\" type > should set type to \"category\"",
+    "YAxis type > in horizontal chart > with type=\"auto\" > should infer type as \"number\""
+  ]
+}

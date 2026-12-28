@@ -1,0 +1,6 @@
+{
+  "source": "test/tests/with-handle.spec.ts",
+  "cases": {
+    "With handle > click should cycle to the next snap point": "open"
+  }
+}

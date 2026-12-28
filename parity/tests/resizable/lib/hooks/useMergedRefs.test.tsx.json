@@ -1,0 +1,7 @@
+{
+  "source": "lib/hooks/useMergedRefs.test.tsx",
+  "cases": {
+    "useMergedRefs > should support ref objects and callback refs": "open",
+    "useMergedRefs > should gracefully ignore undefined refs": "open"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "source": "test/cartesian/ReferenceArea.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "<ReferenceArea /> > Render 1 rect in ReferenceArea",
+    "<ReferenceArea /> > should render nothing if neither XAxis not Bar are present",
+    "<ReferenceArea /> > should render nothing if neither YAxis not Bar are present",
+    "<ReferenceArea /> > should hallucinate XAxis props from Bar",
+    "<ReferenceArea /> > Don't render any rect in ReferenceArea when no x1, x2, y1 or y2 is set",
+    "<ReferenceArea /> > Render a rect in ReferenceArea when x1, x2, y1 or y2 is set",
+    "<ReferenceArea /> > Don't render any line or label when reference area is outside domain in ReferenceArea",
+    "<ReferenceArea /> > Render line and label when ifOverflow is \"extendDomain\" in ReferenceArea",
+    "<ReferenceArea /> > label > should render label defined as a string",
+    "<ReferenceArea /> > label > should render label defined as a number",
+    "<ReferenceArea /> > label > should render label defined as a Label props object",
+    "<ReferenceArea /> > label > Render 1 line and 1 label when label is a function",
+    "<ReferenceArea /> > label > should not render label when label=true",
+    "<ReferenceArea /> > label > should not render label when label=false",
+    "<ReferenceArea /> > label > Render custom label when label is react element",
+    "<ReferenceArea /> > shape > should render rectangle when shape is not defined",
+    "<ReferenceArea /> > shape > should render when shape is a React Element",
+    "<ReferenceArea /> > shape > should inject extra props if shape is a React element",
+    "<ReferenceArea /> > shape > should render if shape is a function",
+    "<ReferenceArea /> > shape > should pass arguments to the shape function",
+    "<ReferenceArea /> > shape > should pass clip-path when ifOverflow=hidden",
+    "<ReferenceArea /> > shape > should pass no clip-path when ifOverflow=discard",
+    "<ReferenceArea /> > shape > should pass no clip-path when ifOverflow=extendDomain",
+    "<ReferenceArea /> > shape > should pass no clip-path when ifOverflow=visible",
+    "<ReferenceArea /> > shape > should discard rect shape if it does not fit on the domain and ifOverflow=discard",
+    "<ReferenceArea /> > shape > should draw the shape if it does not fit on the domain and ifOverflow=extendDomain",
+    "<ReferenceArea /> > shape > should draw the shape if it does not fit on the domain and ifOverflow=visible",
+    "<ReferenceArea /> > shape > should draw the shape if it does not fit on the domain and ifOverflow=hidden",
+    "<ReferenceArea /> > events > should fire event handlers when provided",
+    "<ReferenceArea /> > state integration > should report its settings to Redux state, and remove it after removing from DOM"
+  ]
+}

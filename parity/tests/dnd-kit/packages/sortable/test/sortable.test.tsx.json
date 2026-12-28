@@ -1,0 +1,6 @@
+{
+  "source": "packages/sortable/test/sortable.test.tsx",
+  "cases": {
+    "@dnd-kit/sortable > works": "open"
+  }
+}

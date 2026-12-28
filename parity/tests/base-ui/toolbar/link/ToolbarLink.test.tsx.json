@@ -1,0 +1,24 @@
+{
+  "source": "packages/react/src/toolbar/link/ToolbarLink.test.tsx",
+  "standing": {
+    "excluded": "shadcn has no component made of Base UI's Toolbar, and none of its components passes an option on to it."
+  },
+  "cases": [
+    "<Toolbar.Link /> > Base UI component API > prop forwarding > forwards custom props to the default element",
+    "<Toolbar.Link /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function",
+    "<Toolbar.Link /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX",
+    "<Toolbar.Link /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component",
+    "<Toolbar.Link /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function",
+    "<Toolbar.Link /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)",
+    "<Toolbar.Link /> > Base UI component API > ref > attaches the ref",
+    "<Toolbar.Link /> > Base UI component API > prop: render > renders a customized root element with a function",
+    "<Toolbar.Link /> > Base UI component API > prop: render > renders a customized root element with an element",
+    "<Toolbar.Link /> > Base UI component API > prop: render > renders a customized root element with an element (2)",
+    "<Toolbar.Link /> > Base UI component API > prop: render > should pass the ref to the custom component",
+    "<Toolbar.Link /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref",
+    "<Toolbar.Link /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className",
+    "<Toolbar.Link /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className",
+    "<Toolbar.Link /> > Base UI component API > prop: className > should apply the className when passed as a string",
+    "<Toolbar.Link /> > ARIA attributes > renders an anchor"
+  ]
+}

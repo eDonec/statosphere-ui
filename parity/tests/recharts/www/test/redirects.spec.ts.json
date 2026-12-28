@@ -1,0 +1,9 @@
+{
+  "source": "www/test/redirects.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "redirects > should have complete redirect mappings"
+  ]
+}

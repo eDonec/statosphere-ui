@@ -1,0 +1,26 @@
+{
+  "source": "packages/react/src/popover/root/PopoverRoot.detached-triggers.test.tsx",
+  "cases": {
+    "<Popover.Root /> > multiple triggers within Root > should open the popover with any trigger": "open",
+    "<Popover.Root /> > multiple triggers within Root > should set the payload and render content based on its value": "open",
+    "<Popover.Root /> > multiple triggers within Root > synchronizes ARIA attributes in controlled mode": "open",
+    "<Popover.Root /> > multiple triggers within Root > synchronizes ARIA attributes for a controlled open single trigger without triggerId": "open",
+    "<Popover.Root /> > multiple triggers within Root > should reuse the popup and positioner DOM nodes when switching triggers": "open",
+    "<Popover.Root /> > multiple triggers within Root > should allow controlling the popover state programmatically": "open",
+    "<Popover.Root /> > multiple triggers within Root > returns focus to the active trigger when opening programmatically from body focus": "open",
+    "<Popover.Root /> > multiple triggers within Root > returns focus to the previous element when the trigger unmounts while open": "open",
+    "<Popover.Root /> > multiple triggers within Root > allows setting an initially open popover": "open",
+    "<Popover.Root /> > multiple detached triggers > should open the popover with any trigger": "open",
+    "<Popover.Root /> > multiple detached triggers > should set the payload and render content based on its value": "open",
+    "<Popover.Root /> > multiple detached triggers > keeps detached triggers clickable when reparented (remove wrappers)": "open",
+    "<Popover.Root /> > multiple detached triggers > keeps detached triggers clickable when reparented (add wrappers)": "open",
+    "<Popover.Root /> > multiple detached triggers > keeps detached triggers clickable when reparented during Fast Refresh-like handle recreation": "open",
+    "<Popover.Root /> > multiple detached triggers > should reuse the popup and positioner DOM nodes when switching triggers": "open",
+    "<Popover.Root /> > multiple detached triggers > should allow controlling the popover state programmatically": "open",
+    "<Popover.Root /> > multiple detached triggers > allows setting an initially open popover": "open",
+    "<Popover.Root /> > multiple detached triggers > should not have inline scale style after switching triggers": "open",
+    "<Popover.Root /> > multiple detached triggers > keeps positioning correct when conditional triggers unmount and the tree remounts": "open",
+    "<Popover.Root /> > imperative actions on the handle > opens and closes the dialog": "open",
+    "<Popover.Root /> > imperative actions on the handle > sets the payload assosiated with the trigger": "open"
+  }
+}

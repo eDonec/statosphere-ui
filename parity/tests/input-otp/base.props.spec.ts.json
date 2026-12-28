@@ -1,0 +1,6 @@
+{
+  "source": "apps/playground/src/tests/base.props.spec.ts",
+  "cases": {
+    "Props tests > should receive props accordingly": "open"
+  }
+}

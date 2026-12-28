@@ -1,0 +1,11 @@
+{
+  "source": "test/chart/PieChart.typed.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "PieChart with strong typing > should allow implicit chart typing",
+    "PieChart with strong typing > should allow explicit chart typing",
+    "PieChart with strong typing > should show error when chart data shape does not match explicit generic type"
+  ]
+}

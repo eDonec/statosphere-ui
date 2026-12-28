@@ -1,0 +1,27 @@
+{
+  "source": "packages/utils/src/store/ReactStore.test.tsx",
+  "cases": {
+    "ReactStore > syncs internal state from controlled prop": "open",
+    "ReactStore > syncs internal state from controlled prop when the store changes": "open",
+    "ReactStore > warns on switching from uncontrolled to controlled": "open",
+    "ReactStore > warns on switching from controlled to uncontrolled": "open",
+    "ReactStore > useProp updates a single key when the passed value changes": "open",
+    "ReactStore > useProp syncs the same value when the store changes": "open",
+    "ReactStore > useProps applies multiple keys from a props object": "open",
+    "ReactStore > useSyncedValues depends on entries instead of object identity": "open",
+    "ReactStore > warns if useSyncedValues keys change between renders": "open",
+    "ReactStore > useSyncedValueWithCleanup synchronizes value and resets on cleanup": "open",
+    "ReactStore > useStateSetter returns a stable callback that updates the store state": "open",
+    "ReactStore > supports nested stores as state values": "open",
+    "ReactStore > updates useState result when selector arguments change in a fast component": "open",
+    "ReactStore > observeSelector > accepts selector functions": "open",
+    "ReactStore > observeSelector > calls listener immediately with current selector result on subscription": "open",
+    "ReactStore > observeSelector > calls listener when selector result changes": "open",
+    "ReactStore > observeSelector > does not call listener when selector result is unchanged": "open",
+    "ReactStore > observeSelector > calls listener when any dependency of the selector changes": "open",
+    "ReactStore > observeSelector > provides the store instance to the listener": "open",
+    "ReactStore > observeSelector > returns an unsubscribe function that stops observing": "open",
+    "ReactStore > observeSelector > supports multiple observers on the same selector": "open",
+    "ReactStore > observeSelector > supports observers on different selectors": "open"
+  }
+}

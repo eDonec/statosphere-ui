@@ -1,0 +1,24 @@
+{
+  "source": "packages/registry/src/registry/loader.test.ts",
+  "cases": {
+    "readRegistryWithIncludes > resolves explicit registry.json includes before local items": "open",
+    "readRegistryWithIncludes > rejects root registries without name and homepage": "open",
+    "readRegistryWithIncludes > reports invalid registry JSON as a parse error": "open",
+    "readRegistryWithIncludes > rejects include targets that are not registry.json files": "open",
+    "readRegistryWithIncludes > rejects remote include paths": "open",
+    "readRegistryWithIncludes > rejects absolute include paths": "open",
+    "readRegistryWithIncludes > rejects include cycles": "open",
+    "readRegistryWithIncludes > rejects include trees that exceed the maximum depth": "open",
+    "readRegistryWithIncludes > rejects duplicate include files before duplicate item validation": "open",
+    "readRegistryWithIncludes > rejects duplicate item names in the resolved catalog": "open",
+    "readRegistryWithIncludes > rejects parent traversal in item file paths for include composition": "open",
+    "readRegistryWithIncludes > keeps legacy single-file registries compatible": "open",
+    "readRegistryWithIncludes > keeps legacy file paths cwd-relative for nested single-file registries": "open",
+    "readRegistryWithIncludes > preserves registry dependencies for install-time resolution": "open",
+    "readRegistryWithIncludes > resolves a local registry catalog for dynamic registry routes": "open",
+    "readRegistryWithIncludes > resolves a local registry item for dynamic item routes": "open",
+    "readRegistryWithIncludes > reports missing item files with item and source context": "open",
+    "readRegistryWithIncludes > uses the selected item source when duplicate names exist in a flat registry": "open",
+    "readRegistryWithIncludes > throws a typed error when a registry item is not found": "open"
+  }
+}

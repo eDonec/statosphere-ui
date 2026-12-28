@@ -1,0 +1,12 @@
+{
+  "source": "test/state/selectors/selectCartesianItemsSettings.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "selectCartesianItemsSettings > should return undefined when called out of Recharts context",
+    "selectCartesianItemsSettings > should return [] when called with initial state",
+    "selectCartesianItemsSettings > should be stable between renders",
+    "selectCartesianItemsSettings > should return one item from a simple chart"
+  ]
+}

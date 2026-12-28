@@ -1,0 +1,10 @@
+{
+  "source": "packages/registry/src/test-helpers/index.test.ts",
+  "cases": {
+    "getFixturesDir > resolves an absolute path into test/fixtures": "open",
+    "withTempDir > passes an existing directory to the callback": "open",
+    "withTempDir > removes the directory after the callback resolves": "open",
+    "withTempDir > passes through the callback's return value": "open",
+    "withTempDir > cleans up the directory even when the callback throws": "open"
+  }
+}

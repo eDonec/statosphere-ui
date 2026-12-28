@@ -1,0 +1,6 @@
+{
+  "source": "test/dialog.test.ts",
+  "cases": {
+    "dialog > dialog renders in portal": "open"
+  }
+}

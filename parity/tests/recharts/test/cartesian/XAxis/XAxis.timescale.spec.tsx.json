@@ -1,0 +1,10 @@
+{
+  "source": "test/cartesian/XAxis/XAxis.timescale.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "time scale > should render ticks of when XAxis.scale=time",
+    "time scale > should render ticks of when the scale of XAxis is a function"
+  ]
+}

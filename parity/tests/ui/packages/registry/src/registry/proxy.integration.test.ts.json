@@ -1,0 +1,15 @@
+{
+  "source": "packages/registry/src/registry/proxy.integration.test.ts",
+  "cases": {
+    "test proxy server contract > responds 502 to direct (non-CONNECT) HTTP requests": "open",
+    "proxy dispatcher integration > makes direct requests when no proxy env is set": "open",
+    "proxy dispatcher integration > routes HTTP requests through the proxy via CONNECT tunnel when HTTP_PROXY is set": "open",
+    "proxy dispatcher integration > routes HTTP requests through the proxy via CONNECT tunnel when http_proxy is set": "open",
+    "proxy dispatcher integration > bypasses the proxy when NO_PROXY matches the destination host": "open",
+    "proxy dispatcher integration > bypasses the proxy when no_proxy matches the destination host": "open",
+    "proxy dispatcher integration > routes through the proxy when destination is not in NO_PROXY list": "open",
+    "proxy dispatcher integration > SOCKS via ALL_PROXY > routes HTTP requests through the SOCKS5 proxy when ALL_PROXY=socks5://...": "open",
+    "proxy dispatcher integration > SOCKS via ALL_PROXY > routes HTTP requests through the SOCKS5 proxy when all_proxy=socks5://...": "open",
+    "proxy dispatcher integration > SOCKS via ALL_PROXY > does not invoke SOCKS when ALL_PROXY scheme is http (falls through to direct)": "open"
+  }
+}

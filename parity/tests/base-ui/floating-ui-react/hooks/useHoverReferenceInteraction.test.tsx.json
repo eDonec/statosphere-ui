@@ -1,0 +1,10 @@
+{
+  "source": "packages/react/src/floating-ui-react/hooks/useHoverReferenceInteraction.test.tsx",
+  "cases": {
+    "useHoverReferenceInteraction > does not treat child target as inactive when handlers are on a wrapper": "open",
+    "useHoverReferenceInteraction > does not treat a synthetic child target as inactive when the native path differs": "open",
+    "useHoverReferenceInteraction > treats disabled child trigger as inactive in wrapper fallback mode": "open",
+    "useHoverReferenceInteraction > reopens immediately for same trigger in delegated wrapper mode during close transition": "open",
+    "useHoverReferenceInteraction > reopens immediately when close transition state is provided externally": "open"
+  }
+}

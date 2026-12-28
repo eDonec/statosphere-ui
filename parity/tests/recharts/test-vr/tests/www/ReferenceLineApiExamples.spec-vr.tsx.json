@@ -1,0 +1,10 @@
+{
+  "source": "test-vr/tests/www/ReferenceLineApiExamples.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "ReferenceLineExample",
+    "ReferenceLinePositionExample"
+  ]
+}

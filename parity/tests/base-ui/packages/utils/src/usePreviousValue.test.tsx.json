@@ -1,0 +1,13 @@
+{
+  "source": "packages/utils/src/usePreviousValue.test.tsx",
+  "cases": {
+    "usePrevious > should return null on the first render": "open",
+    "usePrevious > should return the previous value on subsequent renders": "open",
+    "usePrevious > should work with primitive values": "open",
+    "usePrevious > should ignore renders where the value does not change": "open",
+    "usePrevious > should work with object values": "open",
+    "usePrevious > should handle undefined and null values": "open",
+    "usePrevious > should handle rapid value changes": "open",
+    "usePrevious > should maintain type safety": "open"
+  }
+}

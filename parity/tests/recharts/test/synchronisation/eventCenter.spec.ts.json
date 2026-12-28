@@ -1,0 +1,9 @@
+{
+  "source": "test/synchronisation/eventCenter.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "eventCenter > should send and receive events"
+  ]
+}

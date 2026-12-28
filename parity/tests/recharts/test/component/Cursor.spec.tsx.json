@@ -1,0 +1,15 @@
+{
+  "source": "test/component/Cursor.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Cursor > Internal component > should render a custom cursor",
+    "Cursor > Internal component > should render rectangle cursor for bar chart",
+    "Cursor > Internal component > should render sector cursor for radial layout charts",
+    "Cursor > Connected component > should render curve cursor by default",
+    "Cursor > Connected component > should render a custom cursor",
+    "Cursor > Connected component > should render cross cursor for scatter chart",
+    "Cursor > Connected component > should render sector cursor for radial layout charts"
+  ]
+}

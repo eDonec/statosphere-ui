@@ -1,0 +1,23 @@
+{
+  "source": "test/cartesian/Funnel.typed.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Funnel with strong typing > with all implicit types > should render Funnel with correct data and correct dataKey",
+    "Funnel with strong typing > with all implicit types > should allow using incorrect type dataKey",
+    "Funnel with strong typing > with all implicit types > should allow using non-existent dataKey",
+    "Funnel with strong typing > with all implicit types > should allow using dataKey function that returns wrong value",
+    "Funnel with strong typing > with all implicit types > should allow using dataKey function that accesses non-existent property",
+    "Funnel with strong typing > with all implicit types > should allow when Funnel data is matching Funnel dataKey as string",
+    "Funnel with strong typing > with all implicit types > should allow when Funnel data is matching Funnel dataKey as function",
+    "Funnel with strong typing > with all implicit types > should allow when Funnel data is not matching Funnel dataKey",
+    "Funnel with strong typing > with explicit Funnel type parameters > should allow correct dataKey when I type the Funnel to my data type",
+    "Funnel with strong typing > with explicit Funnel type parameters > should allow correct dataKey function when I inline type the dataKey function",
+    "Funnel with strong typing > with explicit Funnel type parameters > should allow correct dataKey function when I type the dataKey function",
+    "Funnel with strong typing > with explicit Funnel type parameters > should show error if I type the Funnel explicitly but use wrong dataKey",
+    "Funnel with strong typing > with explicit Funnel type parameters > should show error when dataKey is inline typed to return wrong value",
+    "Funnel with strong typing > with explicit Funnel type parameters > should show error when dataKey is const typed to return wrong value",
+    "Funnel event handlers > should allow calling getRelativeCoordinate with the type provided by Recharts event handler"
+  ]
+}

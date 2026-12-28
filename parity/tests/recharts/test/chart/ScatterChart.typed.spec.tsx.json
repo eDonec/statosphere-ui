@@ -1,0 +1,11 @@
+{
+  "source": "test/chart/ScatterChart.typed.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "ScatterChart with strong typing > should allow implicit chart typing",
+    "ScatterChart with strong typing > should allow explicit chart typing",
+    "ScatterChart with strong typing > should show error when chart data shape does not match explicit generic type"
+  ]
+}

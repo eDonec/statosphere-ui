@@ -1,0 +1,11 @@
+{
+  "source": "test/state/selectors/selectChartOffset.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "selectChartOffset > should return undefined when called out of Recharts context",
+    "selectChartOffset > should return {\"bottom\":5,\"brushBottom\":5,\"height\":0,\"left\":5,\"right\":5,\"top\":5,\"width\":0} when called with initial state",
+    "selectChartOffset > should be stable"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "source": "test/util/ReactUtils.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "ReactUtils > getDisplayName > getDisplayName return empty string when has a null as input",
+    "ReactUtils > getDisplayName > getDisplayName return the same string when has a string as input",
+    "ReactUtils > getDisplayName > getDisplayName return the \"Component\" when has an object as input",
+    "ReactUtils > adaptEventHandlers > adaptEventHandlers return event attributes",
+    "ReactUtils > adaptEventHandlers > adaptEventHandlers return null when input is not a react element",
+    "ReactUtils > adaptEventHandlers > adaptEventHandlers skips event props that are not functions",
+    "ReactUtils > adaptEventsOfChild > adaptEventsOfChild return null when input is not a props",
+    "ReactUtils > toArray > basic",
+    "ReactUtils > toArray > Array",
+    "ReactUtils > toArray > Ignores `undefined` and `null`",
+    "ReactUtils > toArray > Iterable",
+    "ReactUtils > toArray > Fragment",
+    "ReactUtils > findAllByType > findAllByType returns children that matched the type",
+    "ReactUtils > findAllByType > findAllByType includes children inside of the fragment"
+  ]
+}

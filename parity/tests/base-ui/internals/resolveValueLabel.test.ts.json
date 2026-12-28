@@ -1,0 +1,14 @@
+{
+  "source": "packages/react/src/internals/resolveValueLabel.test.ts",
+  "cases": {
+    "resolveValueLabel > hasNullItemLabel > returns true when grouped items contain a null-valued item with a label": "open",
+    "resolveValueLabel > hasNullItemLabel > returns false when grouped items contain a null-valued item without a label": "open",
+    "resolveValueLabel > hasNullItemLabel > returns false when grouped items do not contain a null-valued item": "open",
+    "resolveValueLabel > hasNullItemLabel > supports grouped items with custom heading keys": "open",
+    "resolveValueLabel > hasNullItemLabel > returns true when flat items contain a null-valued item with a label": "open",
+    "resolveValueLabel > hasNullItemLabel > returns false when flat items do not contain a null-valued item": "open",
+    "resolveValueLabel > hasNullItemLabel > returns false when items is a Record without a \"null\" key": "open",
+    "resolveValueLabel > hasNullItemLabel > returns true when items is a Record with a \"null\" key": "open",
+    "resolveValueLabel > hasNullItemLabel > returns false when items is undefined": "open"
+  }
+}

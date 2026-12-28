@@ -1,0 +1,13 @@
+{
+  "source": "packages/registry/src/codemod/rename.test.ts",
+  "cases": {
+    "renameVariable > renames references, shorthand properties and exports": "open",
+    "renameVariable > leaves a shadowing binding and a redeclaration as they are": "open",
+    "renameVariable > leaves #private names and property names as they are": "open",
+    "renameVariable > renames a capitalized JSX tag, but not an intrinsic one": "open",
+    "renameVariable > throws like ts-morph for a destructured declaration": "open",
+    "renameVariable > turns Babel's redeclaration check back on after renaming": "open",
+    "renameFunction > renames references, but not a parameter of the same name": "open",
+    "renameFunction > renames overloads and a duplicate declaration, which TypeScript merges": "open"
+  }
+}

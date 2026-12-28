@@ -1,0 +1,6 @@
+{
+  "source": "examples/DefaultMonth.test.tsx",
+  "cases": {
+    "should display September 1979": "open"
+  }
+}

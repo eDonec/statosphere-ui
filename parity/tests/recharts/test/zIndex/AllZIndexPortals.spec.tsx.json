@@ -1,0 +1,10 @@
+{
+  "source": "test/zIndex/AllZIndexPortals.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "AllZIndexPortals > should add z-index portal when z-index consumer is registered",
+    "AllZIndexPortals > should render one child for each of the registered elements"
+  ]
+}

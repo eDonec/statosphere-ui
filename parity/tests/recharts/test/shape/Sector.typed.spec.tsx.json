@@ -1,0 +1,9 @@
+{
+  "source": "test/shape/Sector.typed.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Sector types > should allow calling getRelativeCoordinate with the type provided by Recharts event handler"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "source": "lib/global/styles/sizeStyleToPixels.test.ts",
+  "cases": {
+    "sizeStyleToPixels > implicit units > % units": "open",
+    "sizeStyleToPixels > implicit units > px units": "open",
+    "sizeStyleToPixels > explicit units > % units": "open",
+    "sizeStyleToPixels > explicit units > px units": "open",
+    "sizeStyleToPixels > explicit units > rem units": "open",
+    "sizeStyleToPixels > explicit units > em units": "open",
+    "sizeStyleToPixels > explicit units > vh units": "open",
+    "sizeStyleToPixels > explicit units > vw units": "open"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "source": "packages/shadcn/src/commands/build.test.ts",
+  "cases": {
+    "build command > writes flattened registries for source registries that use include": "open",
+    "build command > creates nested output directories for item names with path segments": "open"
+  }
+}

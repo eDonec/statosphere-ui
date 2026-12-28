@@ -1,0 +1,13 @@
+{
+  "source": "packages/registry/src/codemod/statements.test.ts",
+  "cases": {
+    "addImportDeclaration > adds the import after the last import": "open",
+    "addImportDeclaration > adds the import after a leading block comment": "open",
+    "addImportDeclaration > adds the import above a leading JSDoc or line comment": "open",
+    "addImportDeclaration > adds the import above a directive": "open",
+    "addImportDeclaration > adds the import to an empty file": "open",
+    "insertStatement > separates the statement from neighbors of another kind with a blank line": "open",
+    "insertStatement > puts no blank line between statements of the same kind": "open",
+    "insertStatement > ends the file with a line break": "open"
+  }
+}

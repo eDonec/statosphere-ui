@@ -1,0 +1,8 @@
+{
+  "source": "lib/global/utils/calculateDefaultLayout.test.ts",
+  "cases": {
+    "calculateDefaultLayout > inferred": "open",
+    "calculateDefaultLayout > explicit": "open",
+    "calculateDefaultLayout > mix of explicit and inferred": "open"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "source": "test/component/Customized.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "<Customized /> > Render customized component by React.element",
+    "<Customized /> > Render customized component by Function"
+  ]
+}

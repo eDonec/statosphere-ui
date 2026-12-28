@@ -1,0 +1,9 @@
+{
+  "source": "test/util/cursor/getRadialCursorPoints.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "getRadialCursorPoints > should add startPoint and endPoint to activeCoordinate"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "source": "test/state/selectors/radialBarSelectors.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "selectRadialBarSectors > should return the same instance on re-render if inputs are stable"
+  ]
+}

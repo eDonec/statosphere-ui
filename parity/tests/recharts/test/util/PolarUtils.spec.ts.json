@@ -1,0 +1,24 @@
+{
+  "source": "test/util/PolarUtils.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "degreeToRadian > 0 degrees should be 0 rad",
+    "degreeToRadian > 180 degrees should be 3.141592653589793 rad",
+    "degreeToRadian > 360 degrees should be 6.283185307179586 rad",
+    "degreeToRadian > 90 degrees should be 1.5707963267948966 rad",
+    "polarToCartesian > should convert zero",
+    "polarToCartesian > should convert (0, 0, 1, 0.008726646259971648) => {x: 1, y: 0}",
+    "polarToCartesian > should convert (0, 0, 1, 0.017453292519943295) => {x: 1, y: 0}",
+    "polarToCartesian > should convert (5, 7, 1, 0.017453292519943295) => {x: 6, y: 7}",
+    "polarToCartesian > should convert (0, 0, 15, 0) => {x: 15, y: 0}",
+    "getMaxRadius > should return 0 in trivial case",
+    "getMaxRadius > w: 10 h: 10 => 5",
+    "getMaxRadius > w: 4 h: 10 => 2",
+    "getMaxRadius > w: 10 h: 6 => 3",
+    "getMaxRadius > w: -10 h: 10 => 5",
+    "getMaxRadius > w: -10 h: -10 => 5",
+    "getMaxRadius > should include offset"
+  ]
+}

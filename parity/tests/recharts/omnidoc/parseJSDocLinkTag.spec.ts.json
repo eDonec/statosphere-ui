@@ -1,0 +1,18 @@
+{
+  "source": "omnidoc/parseJSDocLinkTag.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "parseJSDocLinkTag > should parse external url > input: https://example.com",
+    "parseJSDocLinkTag > should parse external url > input: {@link https://example.com}",
+    "parseJSDocLinkTag > should parse external URL with custom name > input: {@link https://example.com|Example Site}",
+    "parseJSDocLinkTag > should parse external URL with custom name > input: {@link https://example.com Example Site}",
+    "parseJSDocLinkTag > should parse reference to Recharts component > input: SomeComponent",
+    "parseJSDocLinkTag > should parse reference to Recharts component > input: {@link SomeComponent}",
+    "parseJSDocLinkTag > should parse Recharts website URL > input: https://recharts.github.io/en-US/guide/",
+    "parseJSDocLinkTag > should parse Recharts website URL > input: {@link https://recharts.github.io/en-US/guide/}",
+    "parseJSDocLinkTag > should parse Recharts website URL with custom name > input: {@link https://recharts.github.io/en-US/guide/|Recharts Guide}",
+    "parseJSDocLinkTag > should parse Recharts website URL with custom name > input: {@link https://recharts.github.io/en-US/guide/ Recharts Guide}"
+  ]
+}

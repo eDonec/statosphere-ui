@@ -1,0 +1,33 @@
+{
+  "source": "packages/shadcn/src/styles/transform-style-map.test.ts",
+  "cases": {
+    "transformStyleMap > adds tailwind classes to existing cn call": "open",
+    "transformStyleMap > adds tailwind classes to cn calls nested in className expressions": "open",
+    "transformStyleMap > adds tailwind classes to string literal className": "open",
+    "transformStyleMap > applies base classes to cva base string": "open",
+    "transformStyleMap > applies variant classes to cva variant entries": "open",
+    "transformStyleMap > handles multiple cn-* classes in one className": "open",
+    "transformStyleMap > does not apply base-specific hooks that are absent from the component": "open",
+    "transformStyleMap > skips cn-* classes not in styleMap": "open",
+    "transformStyleMap > handles className with no cn-* classes": "open",
+    "transformStyleMap > handles multiple cn-* classes in cn() arguments": "open",
+    "transformStyleMap > handles size variants in cva": "open",
+    "transformStyleMap > handles button with base, variant, and size classes": "open",
+    "transformStyleMap > removes empty string arguments from cn() calls": "open",
+    "transformStyleMap > prevents duplicate application when cn-* class is in both cva and className": "open",
+    "transformStyleMap > applies styles to multiple occurrences of the same cn-* class": "open",
+    "transformStyleMap > applies styles to cn-* classes inside mergeProps within useRender": "open",
+    "transformStyleMap > applies styles to cn-* classes inside render prop objects": "open",
+    "transformStyleMap > preserves allowlisted classes even when not in styleMap": "open",
+    "transformStyleMap > preserves allowlisted classes even when in styleMap": "open",
+    "transformStyleMap > preserves allowlisted classes in mergeProps within useRender": "open",
+    "transformStyleMap > deduplicates classes when style map classes overlap with existing": "open",
+    "transformStyleMap > handles conflicting tailwind classes with tailwind-merge": "open",
+    "transformStyleMap > handles conflicting color classes with tailwind-merge": "open",
+    "transformStyleMap > handles conflicting size classes with tailwind-merge": "open",
+    "transformStyleMap > handles multiple duplicates in cva base and variants": "open",
+    "transformStyleMap > handles conflicting spacing classes with tailwind-merge": "open",
+    "transformStyleMap > handles arbitrary values with tailwind-merge": "open",
+    "transformStyleMap > preserves allowlisted classes in cva base string": "open"
+  }
+}

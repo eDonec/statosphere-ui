@@ -1,0 +1,10 @@
+{
+  "source": "test/util/CartesianUtils/rectWithPoints.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "rectWithPoints > should convert two points into a starting point + width + height",
+    "rectWithPoints > should convert rectangles with negative coordinates"
+  ]
+}

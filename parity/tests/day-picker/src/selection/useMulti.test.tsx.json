@@ -1,0 +1,7 @@
+{
+  "source": "src/selection/useMulti.test.tsx",
+  "cases": {
+    "useMulti > uses the selected value from props when onSelect is provided": "open",
+    "useMulti > uses the internally selected value when onSelect is not provided": "open"
+  }
+}

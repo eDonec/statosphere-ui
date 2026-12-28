@@ -1,0 +1,22 @@
+{
+  "source": "packages/react/src/navigation-menu/list/NavigationMenuList.test.tsx",
+  "cases": {
+    "<NavigationMenu.List /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
+    "<NavigationMenu.List /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
+    "<NavigationMenu.List /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
+    "<NavigationMenu.List /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
+    "<NavigationMenu.List /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
+    "<NavigationMenu.List /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<NavigationMenu.List /> > Base UI component API > ref > attaches the ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<NavigationMenu.List /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
+    "<NavigationMenu.List /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
+    "<NavigationMenu.List /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
+    "<NavigationMenu.List /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
+    "<NavigationMenu.List /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
+    "<NavigationMenu.List /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
+    "<NavigationMenu.List /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
+    "<NavigationMenu.List /> > Base UI component API > prop: className > should apply the className when passed as a string": "open"
+  }
+}

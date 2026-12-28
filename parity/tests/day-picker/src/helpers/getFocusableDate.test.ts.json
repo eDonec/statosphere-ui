@@ -1,0 +1,19 @@
+{
+  "source": "src/helpers/getFocusableDate.test.ts",
+  "cases": {
+    "should move after by day": "open",
+    "should move before by day": "open",
+    "should move after by month": "open",
+    "should move before by month": "open",
+    "should move after by week": "open",
+    "should move before by week": "open",
+    "should move after by year": "open",
+    "should move before by year": "open",
+    "should move after by endOfWeek": "open",
+    "should move after by startOfWeek": "open",
+    "should move after by endOfWeek when ISOWeek is true": "open",
+    "should move after by startOfWeek when ISOWeek is true": "open",
+    "should not move before startMonth": "open",
+    "should not move after endMonth": "open"
+  }
+}

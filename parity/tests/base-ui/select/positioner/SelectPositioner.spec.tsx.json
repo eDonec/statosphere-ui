@@ -1,0 +1,6 @@
+{
+  "source": "packages/react/src/select/positioner/SelectPositioner.spec.tsx",
+  "cases": {
+    "types": "open"
+  }
+}

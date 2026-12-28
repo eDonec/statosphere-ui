@@ -1,0 +1,8 @@
+{
+  "source": "examples/ModifiersClassnames.test.tsx",
+  "cases": {
+    "the day 2021-06-07T23:00:00.000Z should have the `my-booked-class` class": "open",
+    "the day 2021-06-08T23:00:00.000Z should have the `my-booked-class` class": "open",
+    "the day 2021-06-10T23:00:00.000Z should have the `my-booked-class` class": "open"
+  }
+}

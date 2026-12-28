@@ -1,0 +1,6 @@
+{
+  "source": "packages/accessibility/test/accessibility.test.tsx",
+  "cases": {
+    "@dnd-kit/accessibility > works": "open"
+  }
+}

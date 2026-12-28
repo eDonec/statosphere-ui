@@ -1,0 +1,6 @@
+{
+  "source": "src/formatters/formatYearDropdown.test.ts",
+  "cases": {
+    "should return the formatted weekday name": "open"
+  }
+}

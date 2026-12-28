@@ -1,0 +1,6 @@
+{
+  "source": "packages/react/src/internals/clamp.test.ts",
+  "cases": {
+    "clamp > clamps a value based on min and max": "open"
+  }
+}

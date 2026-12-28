@@ -1,0 +1,35 @@
+{
+  "source": "apps/v4/lib/registry-health/directory.test.ts",
+  "standing": {
+    "excluded": "The registry directory of the website is left out of the port: docs/plan.md."
+  },
+  "cases": [
+    "createRegistryDirectoryView > sorts old snapshots by health score before ranking metadata is published",
+    "createRegistryDirectoryView > does not mix raw health scores with size-adjusted rankings",
+    "createRegistryDirectoryView > uses health scores when all ranking metadata has an unknown version",
+    "createRegistryDirectoryView > sorts by exact ranking scores rather than rounded health scores",
+    "createRegistryDirectoryView > breaks ranking ties alphabetically",
+    "createRegistryDirectoryView > does not apply a second penalty to degraded registries",
+    "createRegistryDirectoryView > keeps provisional registries in a neutral alphabetical group",
+    "createRegistryDirectoryView > keeps unavailable registries searchable at the end, even when hidden is true",
+    "createRegistryDirectoryView > merges only health and ranking metadata from exact known namespaces",
+    "createRegistryDirectoryView > falls back to alphabetical order for unusable metadata: undefined",
+    "createRegistryDirectoryView > falls back to alphabetical order for unusable metadata: \"null\"",
+    "createRegistryDirectoryView > falls back to alphabetical order for unusable metadata: \"{}\"",
+    "createRegistryDirectoryView > falls back to alphabetical order for unusable metadata: \"bad\"",
+    "createRegistryDirectoryView > falls back to alphabetical order for unusable metadata: \"null\" (2)",
+    "createRegistryDirectoryView > ignores stale, future, or invalid health: \"{ checkedAt: '2026-09-30T05:59:59.999Z' }\"",
+    "createRegistryDirectoryView > ignores stale, future, or invalid health: \"{ checkedAt: '2026-09-30T12:00:00.001Z' }\"",
+    "createRegistryDirectoryView > ignores stale, future, or invalid health: \"{ score: 101 }\"",
+    "createRegistryDirectoryView > ignores stale, future, or invalid health: \"{ scoreVersion: 2 }\"",
+    "createRegistryDirectoryView > ignores stale, future, or invalid health: \"{ hidden: 'true' }\"",
+    "createRegistryDirectoryView > accepts health at the six-hour freshness boundary",
+    "createRegistryDirectoryView > retains valid health without usable ranking: undefined",
+    "createRegistryDirectoryView > retains valid health without usable ranking: \"{ version: 2, score: 90, itemCount: 100 }\"",
+    "createRegistryDirectoryView > retains valid health without usable ranking: \"{ version: 1, score: 101, itemCount: 100 }\"",
+    "getRegistryDirectoryPage > sorts before pagination and includes every registry exactly once",
+    "getRegistryDirectoryPage > searches authored names and descriptions without losing ranked order",
+    "getRegistryDirectoryPage > clamps invalid pages and keeps an empty search on page one",
+    "getRegistryDirectoryPage > does not give newly observed registries a separate section or duplicate them"
+  ]
+}

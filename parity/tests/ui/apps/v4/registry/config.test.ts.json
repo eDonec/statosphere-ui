@@ -1,0 +1,27 @@
+{
+  "source": "apps/v4/registry/config.test.ts",
+  "cases": {
+    "buildRegistryBase > declares the ui-sdk layer and installs ui-sdk for the ui-sdk base": "open",
+    "buildRegistryBase > does not declare extra layers for other bases": "open",
+    "buildRegistryBase > seeds a font-heading fallback when heading inherits the body font": "open",
+    "buildRegistryBase > adds a heading font dependency when a distinct heading font is selected": "open",
+    "buildRegistryBase > normalizes a matching heading font back to inherit": "open",
+    "buildRegistryBase > inherits the selected body font variable for non-sans body fonts": "open",
+    "buildRegistryBase > defaults chartColor to neutral when omitted": "open",
+    "buildRegistryBase > defaults pointer to false when omitted": "open",
+    "buildRegistryBase > does not include pointer cursor css by default": "open",
+    "buildRegistryBase > includes pointer cursor css when pointer is enabled": "open",
+    "buildRegistryBase > defaults chartColor to the selected theme when omitted": "open",
+    "buildRegistryBase > keeps the public schema style enum in sync with presets": "open",
+    "buildRegistryBase > defines every base and style preset exactly once": "open",
+    "buildRegistryBase > rejects chartColor values that are unavailable for the selected base color": "open",
+    "buildThemeForPreset > builds a copyable registry theme item": "open",
+    "parseRegistryBaseParts > returns undefined parts when only is omitted": "open",
+    "parseRegistryBaseParts > normalizes and dedupes only values": "open",
+    "parseRegistryBaseParts > rejects invalid only values": "open",
+    "buildPartialRegistryBase > builds a sparse theme payload": "open",
+    "buildPartialRegistryBase > builds a sparse font payload": "open",
+    "buildPartialRegistryBase > adds a heading fallback when font heading inherits": "open",
+    "buildPartialRegistryBase > merges combined partial payloads": "open"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "source": "lib/global/utils/formatLayoutNumber.test.ts",
+  "cases": {
+    "formatLayoutNumber > format: 0 -> 0": "open",
+    "formatLayoutNumber > format: 0 -> 0 (2)": "open",
+    "formatLayoutNumber > format: 0 -> 0 (3)": "open",
+    "formatLayoutNumber > format: 0 -> 0 (4)": "open",
+    "formatLayoutNumber > format: 0 -> 0 (5)": "open",
+    "formatLayoutNumber > format: 0 -> 0 (6)": "open",
+    "formatLayoutNumber > format: 0 -> 0 (7)": "open",
+    "formatLayoutNumber > format: -0 -> -0": "open",
+    "formatLayoutNumber > format: -0 -> -0 (2)": "open",
+    "formatLayoutNumber > format: -0 -> -0 (3)": "open",
+    "formatLayoutNumber > format: -0 -> -0 (4)": "open",
+    "formatLayoutNumber > format: -0 -> -0 (5)": "open",
+    "formatLayoutNumber > format: -0 -> -0 (6)": "open",
+    "formatLayoutNumber > format: -0 -> -0 (7)": "open"
+  }
+}

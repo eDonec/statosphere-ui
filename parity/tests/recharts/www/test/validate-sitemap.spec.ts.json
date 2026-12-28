@@ -1,0 +1,12 @@
+{
+  "source": "www/test/validate-sitemap.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "validate-sitemap URL count validation > should calculate total URLs correctly (canonical + alternates)",
+    "validate-sitemap URL count validation > should accept sitemap with exactly 1000 total URLs",
+    "validate-sitemap URL count validation > should reject sitemap with more than 1000 total URLs",
+    "validate-sitemap URL count validation > should count alternates in total URL count"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "source": "packages/react/src/index.test.ts",
+  "cases": {
+    "@base-ui/react > should have exports": "open",
+    "@base-ui/react > should not have undefined exports": "open",
+    "@base-ui/react > should resolve internals and auxiliary exports": "open",
+    "@base-ui/react > should have the correct root exports": "open"
+  }
+}

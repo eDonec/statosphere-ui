@@ -1,0 +1,6 @@
+{
+  "source": "apps/playground/src/tests/with-on-complete.spec.ts",
+  "cases": {
+    "With on complete tests > should change the input value": "open"
+  }
+}

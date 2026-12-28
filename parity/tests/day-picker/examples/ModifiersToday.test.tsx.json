@@ -1,0 +1,9 @@
+{
+  "source": "examples/ModifiersToday.test.tsx",
+  "cases": {
+    "when rendering a month that contains today > it should add the default class name for today": "open",
+    "when rendering a month that contains today > it should have exactly one \".day_today\" class": "open",
+    "when the today date is clicked > should update the footer": "open",
+    "when another date is clicked > should update the footer": "open"
+  }
+}

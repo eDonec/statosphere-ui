@@ -1,0 +1,14 @@
+{
+  "source": "packages/shadcn/src/styles/create-style-map.test.ts",
+  "cases": {
+    "parseStyle > extracts tailwind classes from @apply directives": "open",
+    "parseStyle > handles multiple @apply directives": "open",
+    "parseStyle > handles variant classes": "open",
+    "parseStyle > handles nested selectors": "open",
+    "parseStyle > ignores rules without @apply": "open",
+    "parseStyle > handles size variants": "open",
+    "parseStyle > handles nested variant selectors with &": "open",
+    "parseStyle > merges duplicate class names": "open",
+    "parseStyle > ignores non-cn- classes": "open"
+  }
+}

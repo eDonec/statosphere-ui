@@ -1,0 +1,32 @@
+{
+  "source": "test/cartesian/ReferenceLine/getEndPoints.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "getEndPoints > should return null if X, Y are not fixed and isSegment is false too",
+    "getEndPoints > fixed Y location when out of range > should return null when set to discard overflow",
+    "getEndPoints > fixed Y location when out of range > should return gibberish when viewBox is empty",
+    "getEndPoints > fixed Y location when out of range > should return coordinates when set to display overflow when orientation is \"right\"",
+    "getEndPoints > fixed Y location when out of range > should reverse first and second point if yAxis orientation is \"left\"",
+    "getEndPoints > fixed Y location when in range > should return coordinates when set to discard overflow",
+    "getEndPoints > fixed Y location when in range > should return coordinates when set to display overflow when orientation is \"right\"",
+    "getEndPoints > fixed Y location when in range > should reverse first and second point if yAxis orientation is \"left\"",
+    "getEndPoints > fixed X location when out of range > should return null when set to discard overflow",
+    "getEndPoints > fixed X location when out of range > should return coordinates when set to display overflow when orientation is \"top\"",
+    "getEndPoints > fixed X location when out of range > should reverse first and second point if xAxis orientation is \"top\"",
+    "getEndPoints > fixed X location when in range > should return coordinates when set to discard overflow",
+    "getEndPoints > fixed X location when in range > should return coordinates when set to display overflow when orientation is \"top\"",
+    "getEndPoints > fixed X location when in range > should reverse first and second point if xAxis orientation is \"top\"",
+    "getEndPoints > segment > should return null if segment array is empty",
+    "getEndPoints > segment > should pass every segment into scales function",
+    "getEndPoints > segment > should return null if outside of range and overflow = discard",
+    "getEndPoints > segment > should return point if outside of range and overflow = hidden",
+    "getEndPoints > segment > should return point if outside of range and overflow = visible",
+    "getEndPoints > segment > should return point if outside of range and overflow = extendDomain",
+    "getEndPoints > segment > should return whatever scales returned if in range and ifOverflow = hidden",
+    "getEndPoints > segment > should return whatever scales returned if in range and ifOverflow = visible",
+    "getEndPoints > segment > should return whatever scales returned if in range and ifOverflow = extendDomain",
+    "getEndPoints > segment > should return whatever scales returned if in range and ifOverflow = discard"
+  ]
+}

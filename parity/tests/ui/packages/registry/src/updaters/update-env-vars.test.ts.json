@@ -1,0 +1,11 @@
+{
+  "source": "packages/registry/src/updaters/update-env-vars.test.ts",
+  "cases": {
+    "updateEnvVars > should create new .env.local file when none exists": "open",
+    "updateEnvVars > should update existing .env.local file with new variables": "open",
+    "updateEnvVars > should skip when all variables already exist": "open",
+    "updateEnvVars > should find and use .env.local when .env doesn't exist": "open",
+    "updateEnvVars > should return early when no env vars provided": "open",
+    "updateEnvVars > should return early when empty env vars object provided": "open"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@statosphere/parity-tests",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "ledger": "node src/cli.ts",
+    "test": "node --test \"src/*.test.ts\""
+  },
+  "devDependencies": {
+    "oxc-parser": "^0.165.1"
+  }
+}

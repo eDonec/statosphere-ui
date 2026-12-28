@@ -1,0 +1,10 @@
+{
+  "source": "packages/react/src/floating-ui-react/components/FloatingDelayGroup.test.tsx",
+  "cases": {
+    "FloatingDelayGroup > groups delays correctly": "open",
+    "FloatingDelayGroup > timeoutMs": "open",
+    "FloatingDelayGroup > keeps the active context when an inactive consumer unmounts": "open",
+    "FloatingDelayGroup > keeps the timeout active when the last closed consumer unmounts": "open",
+    "FloatingDelayGroup > does not re-render unrelated consumers": "open"
+  }
+}

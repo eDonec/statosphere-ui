@@ -1,0 +1,29 @@
+{
+  "source": "packages/embla-carousel/src/__tests__/containScroll-vertical.test.ts",
+  "cases": {
+    "➡️ ContainScroll - Vertical > \"trimSnaps\" is correct for slides WITHOUT MARGINS and ALIGN is: > Start": "open",
+    "➡️ ContainScroll - Vertical > \"trimSnaps\" is correct for slides WITHOUT MARGINS and ALIGN is: > Center": "open",
+    "➡️ ContainScroll - Vertical > \"trimSnaps\" is correct for slides WITHOUT MARGINS and ALIGN is: > End": "open",
+    "➡️ ContainScroll - Vertical > \"trimSnaps\" is correct for slides WITHOUT MARGINS and ALIGN is: > Custom": "open",
+    "➡️ ContainScroll - Vertical > \"trimSnaps\" is correct for slides WITH MARGINS and ALIGN is: > Start": "open",
+    "➡️ ContainScroll - Vertical > \"trimSnaps\" is correct for slides WITH MARGINS and ALIGN is: > Center": "open",
+    "➡️ ContainScroll - Vertical > \"trimSnaps\" is correct for slides WITH MARGINS and ALIGN is: > End": "open",
+    "➡️ ContainScroll - Vertical > \"trimSnaps\" is correct for edge cases when: > Content size is 2 pixels wider than viewport": "open",
+    "➡️ ContainScroll - Vertical > \"trimSnaps\" is correct for edge cases when: > Content size is 3 pixels wider than viewport": "open",
+    "➡️ ContainScroll - Vertical > \"trimSnaps\" is correct for edge cases when: > Content size is less than viewport": "open",
+    "➡️ ContainScroll - Vertical > \"trimSnaps\" is correct for edge cases when: > Snaps at the START diff less than 1 pixel": "open",
+    "➡️ ContainScroll - Vertical > \"trimSnaps\" is correct for edge cases when: > Snaps at the END diff less than 1 pixel": "open",
+    "➡️ ContainScroll - Vertical > \"trimSnaps\" is correct for edge cases when: > Unexpected 1 pixel snaps are NOT present at the end of the carousel": "open",
+    "➡️ ContainScroll - Vertical > \"keepSnaps\" is correct for slides WITHOUT MARGINS and ALIGN is: > Start": "open",
+    "➡️ ContainScroll - Vertical > \"keepSnaps\" is correct for slides WITHOUT MARGINS and ALIGN is: > Center": "open",
+    "➡️ ContainScroll - Vertical > \"keepSnaps\" is correct for slides WITHOUT MARGINS and ALIGN is: > End": "open",
+    "➡️ ContainScroll - Vertical > \"keepSnaps\" is correct for slides WITHOUT MARGINS and ALIGN is: > Custom": "open",
+    "➡️ ContainScroll - Vertical > \"keepSnaps\" is correct for slides WITH MARGINS and ALIGN is: > Start": "open",
+    "➡️ ContainScroll - Vertical > \"keepSnaps\" is correct for slides WITH MARGINS and ALIGN is: > Center": "open",
+    "➡️ ContainScroll - Vertical > \"keepSnaps\" is correct for slides WITH MARGINS and ALIGN is: > End": "open",
+    "➡️ ContainScroll - Vertical > \"keepSnaps\" is correct for slides WITH MARGINS and ALIGN is: > Custom": "open",
+    "➡️ ContainScroll - Vertical > \"keepSnaps\" is correct for edge cases when content size is: > 2 pixels wider than viewport": "open",
+    "➡️ ContainScroll - Vertical > \"keepSnaps\" is correct for edge cases when content size is: > 3 pixels wider than viewport": "open",
+    "➡️ ContainScroll - Vertical > \"keepSnaps\" is correct for edge cases when content size is: > Less than viewport": "open"
+  }
+}

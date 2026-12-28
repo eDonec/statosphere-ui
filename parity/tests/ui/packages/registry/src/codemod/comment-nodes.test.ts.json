@@ -1,0 +1,10 @@
+{
+  "source": "packages/registry/src/codemod/comment-nodes.test.ts",
+  "cases": {
+    "getNodesWithComments > makes the comments on their own lines nodes, but not trailing ones": "open",
+    "getNodesWithComments > leaves a JSDoc comment to the node after it": "open",
+    "getNodesWithComments > lists a directive as a statement": "open",
+    "getNodesWithComments > lists the comments of a container without nodes": "open",
+    "getNodesWithComments > keeps a comment before an object literal's closing brace": "open"
+  }
+}

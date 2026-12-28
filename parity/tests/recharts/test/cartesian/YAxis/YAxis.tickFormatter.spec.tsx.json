@@ -1,0 +1,10 @@
+{
+  "source": "test/cartesian/YAxis/YAxis.tickFormatter.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "YAxis with custom tickFormatter > should render ticks formatted with tickFormatter",
+    "YAxis with custom tickFormatter > should call the tickFormatter with the correct parameters"
+  ]
+}

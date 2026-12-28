@@ -1,0 +1,13 @@
+{
+  "source": "test/shape/Rectangle.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "<Rectangle /> > Should render 1 rectangle in simple Rectangle when radius is [ 5, 10, 8, 15 ]",
+    "<Rectangle /> > Should render 1 rectangle in simple Rectangle when radius is 5",
+    "<Rectangle /> > Should render 4 arc when height < 0",
+    "<Rectangle /> > Shouldn't render anything when height === 0 || width === 0",
+    "<Rectangle /> > Shouldn't render any path when x, y, width or height is not a number"
+  ]
+}

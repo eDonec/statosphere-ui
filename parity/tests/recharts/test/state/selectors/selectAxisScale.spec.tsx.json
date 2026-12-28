@@ -1,0 +1,15 @@
+{
+  "source": "test/state/selectors/selectAxisScale.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "selectAxisScale > should return undefined when called out of Recharts context",
+    "selectAxisScale > should return implicit scale if there is no XAxis with this ID",
+    "selectAxisScale > should return scale if there is an Axis in the chart",
+    "selectAxisScale > should be stable between renders",
+    "selectAxisScale > should be stable even when there are calls in-between to another axis",
+    "selectAxisScale > should not recompute when an irrelevant property in the state changes",
+    "selectAxisScale > should set the scale domain and range based on the axis type, and data"
+  ]
+}

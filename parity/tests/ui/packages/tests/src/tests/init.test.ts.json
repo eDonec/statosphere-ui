@@ -1,0 +1,27 @@
+{
+  "source": "packages/tests/src/tests/init.test.ts",
+  "cases": {
+    "shadcn init - next-app > should init with default configuration": "open",
+    "shadcn init - next-app > should init without CSS variables": "open",
+    "shadcn init - next-app > should init with components": "open",
+    "shadcn init - vite-app > should init with custom alias and src": "open",
+    "shadcn init - custom style > should init with style that extends shadcn": "open",
+    "shadcn init - custom style > should init with style that extends another style": "open",
+    "shadcn init - custom style > should init with custom style extended none": "open",
+    "shadcn init - unsupported framework > should init with --defaults on unsupported framework": "open",
+    "shadcn init - unsupported framework > should init with --defaults and components on unsupported framework": "open",
+    "shadcn init - template flag > should reject invalid template": "open",
+    "shadcn init - template flag > should accept valid template with --defaults": "open",
+    "shadcn init - --name flag > should create a new project with the specified name": "open",
+    "shadcn init - --name flag > should create a new project with --name and -t vite": "open",
+    "shadcn init - rtl flags > should set rtl to true with --rtl": "open",
+    "shadcn init - rtl flags > should set rtl to false with --no-rtl": "open",
+    "shadcn init - rtl flags > should default rtl to false when no flag is passed": "open",
+    "shadcn init - deprecated --src-dir > should reject --src-dir as unknown option": "open",
+    "shadcn init - existing components.json > should override existing components.json when using --force": {
+      "excluded": "The source skips this case itself."
+    },
+    "shadcn init - existing components.json > should restore backup components.json on error": "open",
+    "shadcn init - existing components.json > should preserve registries in components.json when using --force": "open"
+  }
+}

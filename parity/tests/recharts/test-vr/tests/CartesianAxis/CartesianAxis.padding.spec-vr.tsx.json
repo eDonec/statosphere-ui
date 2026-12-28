@@ -1,0 +1,16 @@
+{
+  "source": "test-vr/tests/CartesianAxis/CartesianAxis.padding.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "padding with Area > default",
+    "padding with Area > no-gap",
+    "padding with Area > gap",
+    "padding with Area > custom padding",
+    "padding with Bar > default",
+    "padding with Bar > no-gap",
+    "padding with Bar > gap",
+    "padding with Bar > custom padding"
+  ]
+}

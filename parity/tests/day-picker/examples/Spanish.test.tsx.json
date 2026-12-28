@@ -1,0 +1,6 @@
+{
+  "source": "examples/Spanish.test.tsx",
+  "cases": {
+    "should localize the caption in Spanish": "open"
+  }
+}

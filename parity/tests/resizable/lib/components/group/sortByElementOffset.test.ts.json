@@ -1,0 +1,10 @@
+{
+  "source": "lib/components/group/sortByElementOffset.test.ts",
+  "cases": {
+    "sortByElementOffset > orientation: horizontal > should handle empty elements array": "open",
+    "sortByElementOffset > orientation: horizontal > should sort horizontal elements": "open",
+    "sortByElementOffset > orientation: horizontal > should prioritize smaller elements if offsets are the same": "open",
+    "sortByElementOffset > orientation: vertical > should sort vertical elements": "open",
+    "sortByElementOffset > orientation: vertical > should prioritize smaller elements if offsets are the same": "open"
+  }
+}

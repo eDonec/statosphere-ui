@@ -1,0 +1,11 @@
+{
+  "source": "www/test/navigation.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "normalizePathnameToLocale > should return the same pathname if it already includes locale",
+    "normalizePathnameToLocale > should prepend default locale if pathname does not include locale",
+    "ColorModePicker > should render on both mobile and desktop navs"
+  ]
+}

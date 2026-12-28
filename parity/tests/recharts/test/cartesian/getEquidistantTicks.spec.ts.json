@@ -1,0 +1,22 @@
+{
+  "source": "test/cartesian/getEquidistantTicks.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "getEquidistantTicks > should return empty array if no ticks are passed",
+    "getEquidistantTicks > Show only every n-th tick that fits, but always show the first.",
+    "getEquidistantTicks > Show only every n-th tick that fits, but always show the first. (2)",
+    "getEquidistantTicks > Show only every n-th tick that fits, but always show the first. (3)",
+    "getEquidistantTicks > Show only every n-th tick that fits, but always show the first. (4)",
+    "getEquidistantTicks > Show only every n-th tick that fits, but always show the first. (5)",
+    "getEquidistantTicks > Show only every n-th tick that fits, but always show the first. (6)",
+    "getEquidistantTicks > Show only every n-th tick that fits, but always show the first. (7)",
+    "getEquidistantTicks > Show only every n-th tick that fits, but always show the first. (8)",
+    "getEquidistantTicks > Show only every n-th tick that fits, but always show the first. (9)",
+    "getEquidistantTicks > Show only every n-th tick that fits, but always show the first. (10)",
+    "getEquidistantTicks > Show only every n-th tick that fits, but always show the first. (11)",
+    "getEquidistantPreserveEndTicks > should return empty array if no ticks are passed",
+    "getEquidistantPreserveEndTicks > should skip ticks to satisfy minTickGap while preserving the end tick"
+  ]
+}

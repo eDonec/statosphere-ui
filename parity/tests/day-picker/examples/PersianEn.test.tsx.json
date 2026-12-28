@@ -1,0 +1,7 @@
+{
+  "source": "examples/PersianEn.test.tsx",
+  "cases": {
+    "should render Farvardin 1404": "open",
+    "should render 6 rows": "open"
+  }
+}

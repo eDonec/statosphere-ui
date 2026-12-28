@@ -1,0 +1,13 @@
+{
+  "source": "test-vr/tests/www/DomainAndTicks.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "MassBarChart",
+    "MassBarChartCategoricalY",
+    "MassBarChartCustomYDomain",
+    "MassBarChartLogScale",
+    "MassBarChartCustomTicks"
+  ]
+}

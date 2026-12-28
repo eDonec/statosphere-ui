@@ -1,0 +1,12 @@
+{
+  "source": "test/cartesian/XAxis/XAxis.datatypes.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "XAxis with different data types > string data > should render string data correctly",
+    "XAxis with different data types > number data > should render number data correctly",
+    "XAxis with different data types > number data with time scale > should render number data with time scale correctly",
+    "XAxis with different data types > Date data > should render Date data correctly"
+  ]
+}

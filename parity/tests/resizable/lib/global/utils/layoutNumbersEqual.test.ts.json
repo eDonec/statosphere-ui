@@ -1,0 +1,12 @@
+{
+  "source": "lib/global/utils/layoutNumbersEqual.test.ts",
+  "cases": {
+    "layoutNumbersEqual > compare: 0, 0 -> true": "open",
+    "layoutNumbersEqual > compare: -1, -1 -> true": "open",
+    "layoutNumbersEqual > compare: 1, 1 -> true": "open",
+    "layoutNumbersEqual > compare: 0, 1 -> false": "open",
+    "layoutNumbersEqual > compare: 0, -1 -> false": "open",
+    "layoutNumbersEqual > compare: 1, -1 -> false": "open",
+    "layoutNumbersEqual > compare: -1, 1 -> false": "open"
+  }
+}

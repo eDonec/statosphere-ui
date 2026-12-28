@@ -1,0 +1,29 @@
+{
+  "source": "test/chart/Treemap.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "<Treemap /> > renders 20 rectangles in simple TreemapChart",
+    "<Treemap /> > renders 21 rectangles in simple TreemapChart",
+    "<Treemap /> > navigates through nested nodes correctly",
+    "<Treemap /> > breadcrumb navigation allows going back to root",
+    "<Treemap /> > renders custom nestIndexContent when provided as function",
+    "<Treemap /> > clicking leaf nodes in nest mode does not navigate",
+    "<Treemap /> > with Tooltip trigger=hover > should display Tooltip on mouse enter on a Node and hide it on mouse leave",
+    "<Treemap /> > with Tooltip trigger=hover > should display/hide Tooltip on mouse enter/leave when custom content is passed as a function",
+    "<Treemap /> > with Tooltip trigger=hover > should display/hide Tooltip on mouse enter/leave when custom content is passed as React component",
+    "<Treemap /> > with Tooltip trigger=hover > should not display Tooltip when clicking on a Node",
+    "<Treemap /> > with Tooltip trigger=click > should display Tooltip on mouse enter on a Node and keep it on mouse leave",
+    "<Treemap /> > with Tooltip trigger=click > should do nothing on hover over Node",
+    "<Treemap /> > Treemap layout context > should set width and height and margin in state",
+    "<Treemap /> > Treemap layout context > should not throw if axes are provided - they are not an allowed child",
+    "addToTreemapNodeIndex + treemapPayloadSearcher tandem > should return index for root node and then look it up",
+    "addToTreemapNodeIndex + treemapPayloadSearcher tandem > should return index for nested node and then look it up",
+    "<Treemap /> mouse events > renders a treemap with basic data",
+    "<Treemap /> mouse events > should call onMouseEnter with correct arguments",
+    "<Treemap /> mouse events > should call onMouseLeave when moving between nodes",
+    "<Treemap /> mouse events > should call onClick with correct arguments",
+    "<Treemap /> mouse events > should not call touch event handlers"
+  ]
+}

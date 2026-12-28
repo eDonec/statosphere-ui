@@ -1,0 +1,6 @@
+{
+  "source": "packages/react/src/internals/composite/list/CompositeList.test.tsx",
+  "cases": {
+    "<CompositeList /> > prop: elementsRef > cleans up refs on unmount": "open"
+  }
+}

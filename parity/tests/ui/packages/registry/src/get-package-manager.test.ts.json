@@ -1,0 +1,8 @@
+{
+  "source": "packages/registry/src/get-package-manager.test.ts",
+  "cases": {
+    "getPackageManager > get package manager": "open",
+    "getPackageManagerFromUserAgent > get package manager from user agent": "open",
+    "getPackageRunnerCommand > get package runner command": "open"
+  }
+}

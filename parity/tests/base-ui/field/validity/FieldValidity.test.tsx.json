@@ -1,0 +1,12 @@
+{
+  "source": "packages/react/src/field/validity/FieldValidity.test.tsx",
+  "standing": {
+    "excluded": "shadcn has no component made of Base UI's Field: its own Field is plain markup, and none of its components passes an option on to it."
+  },
+  "cases": [
+    "<Field.Validity /> > validationMode=onSubmit > should pass validity data",
+    "<Field.Validity /> > validationMode=onBlur > should pass validity data",
+    "<Field.Validity /> > validationMode=onBlur > should correctly pass errors when validate function returns a string",
+    "<Field.Validity /> > validationMode=onBlur > should correctly pass errors when validate function returns an array of strings"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "source": "test/chart/RechartsWrapper.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "RechartsWrapper > should call onMouseEnter, and onMouseLeave handlers"
+  ]
+}

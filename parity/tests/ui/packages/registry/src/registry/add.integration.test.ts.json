@@ -1,0 +1,8 @@
+{
+  "source": "packages/registry/src/registry/add.integration.test.ts",
+  "cases": {
+    "addRegistryItems package.json registries > installs a universal item with a registries-only config": "open",
+    "addRegistryItems package.json registries > installs a non-universal item with a full project config": "open",
+    "addRegistryItems package.json registries > requires custom registry namespaces to be configured": "open"
+  }
+}

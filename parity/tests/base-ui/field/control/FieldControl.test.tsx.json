@@ -1,0 +1,27 @@
+{
+  "source": "packages/react/src/field/control/FieldControl.test.tsx",
+  "standing": {
+    "excluded": "shadcn has no component made of Base UI's Field: its own Field is plain markup, and none of its components passes an option on to it."
+  },
+  "cases": [
+    "<Field.Control /> > Base UI component API > prop forwarding > forwards custom props to the default element",
+    "<Field.Control /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function",
+    "<Field.Control /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX",
+    "<Field.Control /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component",
+    "<Field.Control /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function",
+    "<Field.Control /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)",
+    "<Field.Control /> > Base UI component API > ref > attaches the ref",
+    "<Field.Control /> > Base UI component API > prop: render > renders a customized root element with a function",
+    "<Field.Control /> > Base UI component API > prop: render > renders a customized root element with an element",
+    "<Field.Control /> > Base UI component API > prop: render > renders a customized root element with an element (2)",
+    "<Field.Control /> > Base UI component API > prop: render > should pass the ref to the custom component",
+    "<Field.Control /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref",
+    "<Field.Control /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className",
+    "<Field.Control /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className",
+    "<Field.Control /> > Base UI component API > prop: className > should apply the className when passed as a string",
+    "<Field.Control /> > avoids rerendering for uncontrolled input changes",
+    "<Field.Control /> > validates once when changed by the user",
+    "<Field.Control /> > shows a required error when a prefilled value is cleared",
+    "<Field.Control /> > should sync focused state when autoFocus is used with SSR"
+  ]
+}

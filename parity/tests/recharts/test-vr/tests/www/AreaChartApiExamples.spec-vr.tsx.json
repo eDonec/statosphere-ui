@@ -1,0 +1,20 @@
+{
+  "source": "test-vr/tests/www/AreaChartApiExamples.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "AreaChartNavExample",
+    "AreaChartFillByValue",
+    "TinyAreaChart",
+    "SynchronizedAreaChart",
+    "PercentAreaChart",
+    "CardinalAreaChart",
+    "AreaChartConnectNulls",
+    "StackedAreaChart",
+    "SimpleAreaChart",
+    "AreaChartExample",
+    "AreaChartRangeExample",
+    "CrosshairExample"
+  ]
+}

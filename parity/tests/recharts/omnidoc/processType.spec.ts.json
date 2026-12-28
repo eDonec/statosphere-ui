@@ -1,0 +1,14 @@
+{
+  "source": "omnidoc/processType.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "processType > should handle simple unions",
+    "processType > should handle unions with object types containing unions",
+    "processType > should handle complex nested structures",
+    "processType > should deduplicate types",
+    "processType > should filter undefined strings",
+    "processType > should remove the readonly modified because it is not useful in the docs"
+  ]
+}

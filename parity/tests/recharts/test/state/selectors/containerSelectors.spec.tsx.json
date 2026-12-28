@@ -1,0 +1,25 @@
+{
+  "source": "test/state/selectors/containerSelectors.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "selectContainerScale > should return undefined when called out of Recharts context",
+    "selectContainerScale > should return 1 when called with initial state",
+    "selectContainerScale > should return 1 in an initial state",
+    "selectContainerScale > should return scale after it was set using an action",
+    "selectContainerScale > should return scale as the ratio of DOMRect / offsetWidth",
+    "selectContainerScale > should return scale: 1 in jsdom because jsdom returns zeroes everywhere",
+    "selectMargin > should return undefined when called out of Recharts context",
+    "selectMargin > should return {\"top\":5,\"right\":5,\"bottom\":5,\"left\":5} when called with initial state",
+    "selectMargin > should return margin from root chart props, and update it when props change",
+    "selectChartWidth > should return undefined when called out of Recharts context",
+    "selectChartWidth > should return 0 when called with initial state",
+    "selectChartWidth > should return width when set from action",
+    "selectChartWidth > should return width from root chart props, and update it when props change",
+    "selectChartHeight > should return undefined when called out of Recharts context",
+    "selectChartHeight > should return 0 when called with initial state",
+    "selectChartHeight > should return height when set from action",
+    "selectChartHeight > should return height from root chart props, and update it when props change"
+  ]
+}

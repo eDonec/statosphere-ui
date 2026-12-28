@@ -1,0 +1,9 @@
+{
+  "source": "integrations/vite/tests/default-sizes.spec.tsx",
+  "cases": {
+    "default panel sizes > percentages": "open",
+    "default panel sizes > pixels": "open",
+    "default panel sizes > rems": "open",
+    "default panel sizes > vw": "open"
+  }
+}

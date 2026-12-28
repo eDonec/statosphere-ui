@@ -1,0 +1,23 @@
+{
+  "source": "packages/react/src/utils/useSwipeDismiss.test.tsx",
+  "cases": {
+    "useSwipeDismiss > does not start swiping within a scrollable element when ignoreScrollableAncestors is true": "open",
+    "useSwipeDismiss > does not prevent touch scrolling during swipe interactions": "open",
+    "useSwipeDismiss > fires onProgress relative to the element size": "open",
+    "useSwipeDismiss > continues firing onProgress when swipe progress is clamped": "open",
+    "useSwipeDismiss > applies exponential damping for opposite-direction movement": "open",
+    "useSwipeDismiss > preserves inline transform and transition when resetting drag styles": "open",
+    "useSwipeDismiss > applies the drag transform imperatively while swiping": "open",
+    "useSwipeDismiss > respects custom swipeThreshold": "open",
+    "useSwipeDismiss > fires onSwipingChange on start and end": "open",
+    "useSwipeDismiss > cancels pointer swipe when the primary mouse button is released without pointerup": "open",
+    "useSwipeDismiss > commits the swipe when the primary button is released past the threshold without pointerup": "open",
+    "useSwipeDismiss > uses the final buttons:0 release move to decide dismissal when it crosses the threshold": "open",
+    "useSwipeDismiss > resets swiping when touch ends over a scrollable descendant": "open",
+    "useSwipeDismiss > allows onRelease to override dismissal": "open",
+    "useSwipeDismiss > provides swipe velocity on release": "open",
+    "useSwipeDismiss > provides release velocity from the latest swipe movement": "open",
+    "useSwipeDismiss > clamps short swipe durations when computing velocity": "open",
+    "useSwipeDismiss > ignores pointer interactions that were default prevented": "open"
+  }
+}

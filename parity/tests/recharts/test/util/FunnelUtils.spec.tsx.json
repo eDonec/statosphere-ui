@@ -1,0 +1,10 @@
+{
+  "source": "test/util/FunnelUtils.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "funnelUtils > <FunnelTrapezoid /> returns a trapezoid shape with no options",
+    "funnelUtils > <FunnelTrapezoid /> returns a trapezoid shape with x & y from options"
+  ]
+}

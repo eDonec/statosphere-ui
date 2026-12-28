@@ -1,0 +1,7 @@
+{
+  "source": "lib/hooks/useStableCallback.test.tsx",
+  "cases": {
+    "useStableCallback > should not execute the callback": "open",
+    "useStableCallback > should call the callback when the event is triggered": "open"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "source": "test/state/selectors/selectBarRectangles.stackOffset.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=none > should render bars",
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=none > should select rectangles for first bar",
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=none > should select rectangles for second bar",
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=none > should select rectangles for third bar",
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=none > selectBarPosition",
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=none > selectStackedDataOfItem",
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=none > selectDisplayedStackedData",
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=none > getStackedData",
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=sign > should render bars",
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=sign > should select rectangles for first bar",
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=sign > should select rectangles for second bar",
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=sign > should select rectangles for third bar",
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=sign > selectBarPosition",
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=sign > selectStackedDataOfItem",
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=sign > selectDisplayedStackedData",
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=sign > getStackedData",
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=positive > should render bars",
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=positive > should select rectangles for first bar",
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=positive > should select rectangles for second bar",
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=positive > should select rectangles for third bar",
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=positive > selectBarPosition",
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=positive > selectStackedDataOfItem",
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=positive > selectDisplayedStackedData",
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=positive > getStackedData"
+  ]
+}

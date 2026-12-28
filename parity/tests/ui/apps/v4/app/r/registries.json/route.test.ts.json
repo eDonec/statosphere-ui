@@ -1,0 +1,21 @@
+{
+  "source": "apps/v4/app/r/registries.json/route.test.ts",
+  "standing": {
+    "excluded": "The registry directory of the website is left out of the port: docs/plan.md."
+  },
+  "cases": [
+    "GET /r/registries.json > uses static ISR so requests do not read Blob directly",
+    "GET /r/registries.json > merges fresh health by exact namespace",
+    "GET /r/registries.json > falls back to the default Blob store ID",
+    "GET /r/registries.json > adds ranking metadata without reordering or replacing authored fields",
+    "GET /r/registries.json > continues to serve health from snapshots without ranking metadata",
+    "GET /r/registries.json > omits health for a registry missing from the snapshot",
+    "GET /r/registries.json > returns the original payload when health is disabled",
+    "GET /r/registries.json > fails open for a stale snapshot",
+    "GET /r/registries.json > fails open for a malformed snapshot",
+    "GET /r/registries.json > fails open for an unknown version",
+    "GET /r/registries.json > fails open for a Blob 500",
+    "GET /r/registries.json > fails open when the snapshot request times out",
+    "GET /r/registries.json > fails open when the snapshot is missing"
+  ]
+}

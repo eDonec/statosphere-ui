@@ -1,0 +1,42 @@
+{
+  "source": "packages/react/src/menu/positioner/MenuPositioner.test.tsx",
+  "cases": {
+    "<Menu.Positioner /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
+    "<Menu.Positioner /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
+    "<Menu.Positioner /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
+    "<Menu.Positioner /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
+    "<Menu.Positioner /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
+    "<Menu.Positioner /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Menu.Positioner /> > Base UI component API > ref > attaches the ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Menu.Positioner /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
+    "<Menu.Positioner /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
+    "<Menu.Positioner /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
+    "<Menu.Positioner /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
+    "<Menu.Positioner /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
+    "<Menu.Positioner /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
+    "<Menu.Positioner /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
+    "<Menu.Positioner /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
+    "<Menu.Positioner /> > prop: anchor > should be placed near the specified element when a ref is passed": "open",
+    "<Menu.Positioner /> > prop: anchor > should be placed near the specified element when an element is passed": "open",
+    "<Menu.Positioner /> > prop: anchor > should be placed near the specified element when a function returning an element is passed": "open",
+    "<Menu.Positioner /> > prop: anchor > should be placed at the specified position": "open",
+    "<Menu.Positioner /> > prop: anchor > should accept a non-memoized function as an anchor": "open",
+    "<Menu.Positioner /> > prop: anchor > should react to the anchor changing from a ref to undefined and back": "open",
+    "<Menu.Positioner /> > prop: keepMounted > when keepMounted=true, should keep the content mounted when closed": "open",
+    "<Menu.Positioner /> > prop: keepMounted > when keepMounted=false, should unmount the content when closed": "open",
+    "<Menu.Positioner /> > Menubar parent > uses bottom as the default side when the menubar is horizontal": "open",
+    "<Menu.Positioner /> > Menubar parent > uses inline-end as the default side when the menubar is vertical": "open",
+    "<Menu.Positioner /> > prop: sideOffset > offsets the side when a number is specified": "open",
+    "<Menu.Positioner /> > prop: sideOffset > offsets the side when a function is specified": "open",
+    "<Menu.Positioner /> > prop: sideOffset > can read the latest side inside sideOffset": "open",
+    "<Menu.Positioner /> > prop: sideOffset > can read the latest align inside sideOffset": "open",
+    "<Menu.Positioner /> > prop: sideOffset > reads logical side inside sideOffset": "open",
+    "<Menu.Positioner /> > prop: alignOffset > offsets the align when a number is specified": "open",
+    "<Menu.Positioner /> > prop: alignOffset > offsets the align when a function is specified": "open",
+    "<Menu.Positioner /> > prop: alignOffset > can read the latest side inside alignOffset": "open",
+    "<Menu.Positioner /> > prop: alignOffset > can read the latest align inside alignOffset": "open",
+    "<Menu.Positioner /> > prop: alignOffset > reads logical side inside alignOffset": "open"
+  }
+}

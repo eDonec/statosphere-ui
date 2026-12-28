@@ -1,0 +1,43 @@
+{
+  "source": "packages/react/src/select/item/SelectItem.test.tsx",
+  "cases": {
+    "<Select.Item /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
+    "<Select.Item /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
+    "<Select.Item /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
+    "<Select.Item /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
+    "<Select.Item /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
+    "<Select.Item /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Select.Item /> > Base UI component API > ref > attaches the ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Select.Item /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
+    "<Select.Item /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
+    "<Select.Item /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
+    "<Select.Item /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
+    "<Select.Item /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
+    "<Select.Item /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
+    "<Select.Item /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
+    "<Select.Item /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
+    "<Select.Item /> > should select the item and close popup when clicked": "open",
+    "<Select.Item /> > navigating with keyboard should focus item": "open",
+    "<Select.Item /> > should select item when Enter key is pressed": "open",
+    "<Select.Item /> > should focus disabled items": "open",
+    "<Select.Item /> > should not select disabled item": "open",
+    "<Select.Item /> > should call onClick exactly once for a regular click": "open",
+    "<Select.Item /> > should select an unhighlighted item with the mouse": "open",
+    "<Select.Item /> > should ignore an unhighlighted item with a generic virtual click": "open",
+    "<Select.Item /> > should focus the selected item upon opening the popup": "open",
+    "<Select.Item /> > should allow pointer click after a typeahead sequence that ends with Space": "open",
+    "<Select.Item /> > quick selection > should not select an item on quick mouseup when showing a placeholder (no null item)": "open",
+    "<Select.Item /> > quick selection > should not select an unselected item within the selected delay when aligned with the trigger": "open",
+    "<Select.Item /> > quick selection > should call onClick when selecting via drag-to-select (mousedown on trigger, mouseup on item)": "open",
+    "<Select.Item /> > quick selection > should accumulate drag-to-select movement across items": "open",
+    "<Select.Item /> > quick selection > should select via drag-to-select when hover highlighting is disabled": "open",
+    "<Select.Item /> > quick selection > should not treat small pointer movement as drag-to-select": "open",
+    "<Select.Item /> > quick selection > should allow small pointer movement to select after the opening delay": "open",
+    "<Select.Item /> > quick selection > should ignore an opening click that did not start on the item": "open",
+    "<Select.Item /> > quick selection > should not select item when onClick calls preventBaseUIHandler during drag-to-select": "open",
+    "<Select.Item /> > style hooks > should apply data-highlighted attribute when item is highlighted": "open",
+    "<Select.Item /> > style hooks > should apply data-selected attribute when item is selected": "open"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "source": "src/formatters/formatCaption.test.ts",
+  "cases": {
+    "should return the formatted caption": "open",
+    "when a locale is passed in through dateLib argument > should format using the locale": "open",
+    "when a locale is passed in from options > should format using the locale": "open"
+  }
+}

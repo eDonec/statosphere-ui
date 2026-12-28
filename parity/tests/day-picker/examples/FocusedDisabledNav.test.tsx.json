@@ -1,0 +1,7 @@
+{
+  "source": "examples/FocusedDisabledNav.test.tsx",
+  "cases": {
+    "FocusedDisabledNav > should not focus the aria-disabled navigation button": "open",
+    "FocusedDisabledNav > should keep focus on the disabled navigation button": "open"
+  }
+}

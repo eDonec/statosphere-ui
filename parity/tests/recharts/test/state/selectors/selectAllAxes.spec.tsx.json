@@ -1,0 +1,12 @@
+{
+  "source": "test/state/selectors/selectAllAxes.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "selectAllXAxes > should return undefined when called out of Recharts context",
+    "selectAllXAxes > should return [] when called with initial state",
+    "selectAllYAxes > should return undefined when called out of Recharts context",
+    "selectAllYAxes > should return [] when called with initial state"
+  ]
+}

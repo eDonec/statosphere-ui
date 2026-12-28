@@ -1,0 +1,13 @@
+{
+  "source": "packages/shadcn/src/preset/resolve.test.ts",
+  "cases": {
+    "resolveProjectPreset > derives preset values and code from project css": "open",
+    "resolveProjectPreset > resolves self-referential theme font vars from root vars": "open",
+    "resolveProjectPreset > matches serif font imports against the serif root variable": "open",
+    "resolveProjectPreset > falls back to preset defaults when css values cannot be matched": "open",
+    "resolveProjectPreset > derives body and heading fonts from next/font declarations in layout.tsx": "open",
+    "resolveProjectPreset > derives body font from next-pages _app when only one root font is defined": "open",
+    "resolveProjectPreset > returns an empty preset for unsupported legacy styles": "open",
+    "resolveProjectPreset > resolves presets from aria styles": "open"
+  }
+}

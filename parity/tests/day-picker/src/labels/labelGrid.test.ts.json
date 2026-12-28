@@ -1,0 +1,6 @@
+{
+  "source": "src/labels/labelGrid.test.ts",
+  "cases": {
+    "return the label": "open"
+  }
+}

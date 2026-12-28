@@ -1,0 +1,9 @@
+{
+  "source": "packages/utils/src/getReactElementRef.test.tsx",
+  "cases": {
+    "getReactElementRef > returns null when not provided a React element": "open",
+    "getReactElementRef > returns the ref of a React element": "open",
+    "getReactElementRef > returns null for a fragment": "open",
+    "getReactElementRef > returns null for an element without a ref": "open"
+  }
+}

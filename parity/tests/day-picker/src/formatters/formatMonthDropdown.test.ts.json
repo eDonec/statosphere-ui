@@ -1,0 +1,7 @@
+{
+  "source": "src/formatters/formatMonthDropdown.test.ts",
+  "cases": {
+    "should return the formatted month dropdown label": "open",
+    "when a locale is passed in > should format using the locale": "open"
+  }
+}

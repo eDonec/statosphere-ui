@@ -1,0 +1,19 @@
+{
+  "source": "packages/react/src/use-render/useRender.test.tsx",
+  "cases": {
+    "useRender > render props does not overwrite className in a render function when unspecified": "open",
+    "useRender > refs are handled as expected": "open",
+    "useRender > param: defaultTagName > renders div by default if no defaultTagName and no render params are provided": "open",
+    "useRender > param: defaultTagName > renders the element with the default tag with no render prop": "open",
+    "useRender > param: defaultTagName > is overwritten by the render prop": "open",
+    "useRender > state to data attributes > converts state to data attributes automatically": "open",
+    "useRender > state to data attributes > handles undefined values in state": "open",
+    "useRender > state to data attributes > merges state-based data attributes with existing props": "open",
+    "useRender > state to data attributes > props override state-based data attributes": "open",
+    "useRender > state to data attributes > handles empty state": "open",
+    "useRender > state to data attributes > handles undefined state": "open",
+    "useRender > state to data attributes > converts boolean values in state to data attributes": "open",
+    "useRender > state to data attributes > converts number values in state to data attributes": "open",
+    "useRender > state to data attributes > supports custom stateAttributesMapping for kebab-case conversion": "open"
+  }
+}

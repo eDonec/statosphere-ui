@@ -1,0 +1,6 @@
+{
+  "source": "packages/react/src/tooltip/positioner/TooltipPositioner.spec.tsx",
+  "cases": {
+    "types": "open"
+  }
+}

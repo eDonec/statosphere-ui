@@ -1,0 +1,12 @@
+{
+  "source": "storybook/storybook-addon-recharts/removeInspectorFromSource.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "removeInspectorFromSource > should do nothing in story source code that does not have the inspector",
+    "removeInspectorFromSource > should remove the RechartsHookInspector from the source code, and remove its import too",
+    "removeInspectorFromSource > should remove the RechartsHookInspector if it is formatted on multiple lines",
+    "removeInspectorFromSource > should remove the RechartsHookInspector if it has no props"
+  ]
+}

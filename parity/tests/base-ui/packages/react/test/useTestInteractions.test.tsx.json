@@ -1,0 +1,12 @@
+{
+  "source": "packages/react/test/useTestInteractions.test.tsx",
+  "cases": {
+    "useTestInteractions > correctly merges functions": "open",
+    "useTestInteractions > does not error with undefined user supplied functions": "open",
+    "useTestInteractions > does not break props that start with `on`": "open",
+    "useTestInteractions > does not break props that return values": "open",
+    "useTestInteractions > adds focusable props to floating elements": "open",
+    "useTestInteractions > strips active and selected from item props passed to item callbacks": "open",
+    "useTestInteractions > prop getters are memoized": "open"
+  }
+}

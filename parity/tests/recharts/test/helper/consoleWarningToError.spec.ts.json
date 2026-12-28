@@ -1,0 +1,12 @@
+{
+  "source": "test/helper/consoleWarningToError.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "consoleWarningToError > should throw on console.warn if it is not included in IGNORE list",
+    "consoleWarningToError > should suppress warnings that match IGNORE_WARNINGS substring",
+    "consoleWarningToError > should allow RegExp patterns",
+    "consoleWarningToError > should handle console.error similarly"
+  ]
+}

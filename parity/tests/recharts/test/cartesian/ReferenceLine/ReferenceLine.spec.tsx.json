@@ -1,0 +1,31 @@
+{
+  "source": "test/cartesian/ReferenceLine/ReferenceLine.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "<ReferenceLine /> > Renders 1 line in each ReferenceLine",
+    "<ReferenceLine /> > Renders 1 line in ReferenceLine in vertical barchart",
+    "<ReferenceLine /> > Renders line segment in ReferenceLine when segment is set",
+    "<ReferenceLine /> > Don't renders 1 line in ReferenceLine when no x or y is set",
+    "<ReferenceLine /> > Don't render any line or label when reference line is outside domain in ReferenceLine",
+    "<ReferenceLine /> > Render line and label when ifOverflow is extendDomain in ReferenceLine",
+    "<ReferenceLine /> > Render line and label when ifOverflow is \"extendDomain\" in ReferenceLine",
+    "<ReferenceLine /> > Render 1 line and 1 label when label is set to be a function in ReferenceLine",
+    "<ReferenceLine /> > Don't Render 1 label when label=true",
+    "<ReferenceLine /> > Render custom label when label is set to react element",
+    "<ReferenceLine /> > should not render anything when used without any axes",
+    "<ReferenceLine /> > should not render anything when rendered without YAxis",
+    "<ReferenceLine /> > should not render anything when rendered without XAxis",
+    "<ReferenceLine /> > should not render anything when passed in invalid xAxisId",
+    "<ReferenceLine /> > should not render anything when passed in invalid yAxisId",
+    "<ReferenceLine /> > should not render anything when rendered alone, outside of context",
+    "<ReferenceLine /> > should not return anything when rendered as a nested child",
+    "<ReferenceLine /> > should render one line when there is a duplicated category",
+    "<ReferenceLine /> > extends the domain when ifOverflow=\"extendDomain\" and y value is out of normal bounds",
+    "<ReferenceLine /> > state integration > should report its settings to Redux state, and remove it after removing from DOM",
+    "<ReferenceLine /> > state integration > should report segment prop to Redux state",
+    "<ReferenceLine /> > panorama > should render two ReferenceLines in a Brush panorama",
+    "<ReferenceLine /> > events > should fire event handlers when provided"
+  ]
+}

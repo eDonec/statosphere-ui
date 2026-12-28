@@ -1,0 +1,7 @@
+{
+  "source": "packages/shadcn/src/utils/updaters/update-tailwind-content.test.ts",
+  "cases": {
+    "transformTailwindContent -> content property > should add content property if not in config": "open",
+    "transformTailwindContent -> content property > should NOT add content property if already in config": "open"
+  }
+}

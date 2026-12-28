@@ -1,0 +1,7 @@
+{
+  "source": "packages/react/src/navigation-menu/root/NavigationMenuRoot.webkit.test.tsx",
+  "cases": {
+    "<NavigationMenu.Root /> (Safari) > blocks top-level pointer events for hover-open menus": "open",
+    "<NavigationMenu.Root /> (Safari) > keeps nested safePolygon pointer events scoped on WebKit": "open"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "source": "test/state/selectors/selectAxisRangeWithReverse.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "selectAxisRangeWithReverse > should return undefined when called out of Recharts context",
+    "selectAxisRangeWithReverse > should return [5,5] when called with initial state",
+    "selectAxisRangeWithReverse > should be stable between rerenders",
+    "selectAxisRangeWithReverse > should not recompute when an irrelevant property in the state changes"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "source": "apps/playground/src/tests/base.typing.spec.ts",
+  "cases": {
+    "Base tests - Typing > should start as empty value": "open",
+    "Base tests - Typing > should change the input value": "open",
+    "Base tests - Typing > should prevent typing greater than max length": "open"
+  }
+}

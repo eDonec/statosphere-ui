@@ -1,0 +1,11 @@
+{
+  "source": "packages/react/src/context-menu/root/ContextMenuRoot.test.tsx",
+  "cases": {
+    "<ContextMenu.Root /> > interactions > closes nested submenus when releasing the context menu pointer over an item": "open",
+    "<ContextMenu.Root /> > interactions > ignores mouseup directly under the cursor when the context menu spawns there": "open",
+    "<ContextMenu.Root /> > interactions > ignores mouseup directly under the cursor when alignOffset is negative": "open",
+    "<ContextMenu.Root /> > interactions > allows mouseup after leaving the initial cursor point": "open",
+    "<ContextMenu.Root /> > interactions > does not open when disabled": "open",
+    "<ContextMenu.Root /> > prop: collisionAvoidance > flips to the opposite side when side: flip is set and there is no space": "open"
+  }
+}

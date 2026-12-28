@@ -1,0 +1,11 @@
+{
+  "source": "test/state/selectors/selectAxisDomain.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "selectAxisDomain stable rendering > should return undefined when called out of Recharts context",
+    "selectAxisDomain stable rendering > should return undefined when called with initial state",
+    "selectAxisDomain stable rendering > should be stable between renders"
+  ]
+}

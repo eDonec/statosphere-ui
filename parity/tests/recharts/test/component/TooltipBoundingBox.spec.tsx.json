@@ -1,0 +1,15 @@
+{
+  "source": "test/component/TooltipBoundingBox.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "TooltipBoundingBox > should render children when active prop is true",
+    "TooltipBoundingBox > should hide children when active prop is false",
+    "TooltipBoundingBox > should hide children when there is no payload",
+    "TooltipBoundingBox > should hide children when dismissed using Escape key",
+    "TooltipBoundingBox > offset prop > should accept number offset",
+    "TooltipBoundingBox > offset prop > should accept Coordinate offset with different x and y values",
+    "TooltipBoundingBox > offset prop > should accept Coordinate offset with negative values"
+  ]
+}

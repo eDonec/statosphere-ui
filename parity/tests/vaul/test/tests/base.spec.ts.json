@@ -1,0 +1,13 @@
+{
+  "source": "test/tests/base.spec.ts",
+  "cases": {
+    "Base tests > should open drawer": "open",
+    "Base tests > should close on background interaction": "open",
+    "Base tests > should close when `Drawer.Close` is clicked": "open",
+    "Base tests > should close when controlled": "open",
+    "Base tests > should be open by defafult when `defaultOpen` is true": "open",
+    "Base tests > should close when dragged down": "open",
+    "Base tests > should not close when dragged up": "open",
+    "should close when dragged down and cancelled": "open"
+  }
+}

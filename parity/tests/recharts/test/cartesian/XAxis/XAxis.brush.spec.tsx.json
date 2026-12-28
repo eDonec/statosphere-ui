@@ -1,0 +1,10 @@
+{
+  "source": "test/cartesian/XAxis/XAxis.brush.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "brush and startIndex + endIndex > should hide ticks when Brush renders with startIndex and endIndex",
+    "brush and startIndex + endIndex > should hide ticks when Brush travellers move"
+  ]
+}

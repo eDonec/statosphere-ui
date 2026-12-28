@@ -1,0 +1,22 @@
+{
+  "source": "packages/registry/src/transformers/transform-rsc.test.ts",
+  "cases": {
+    "transform rsc": "open",
+    "transformRsc > resets the regex on a CSS file, which ts-morph tested and failed": "open",
+    "transformRsc > consecutive removals alternate because the regex is global": "open",
+    "transformRsc > keeps \"use client\"; with a semicolon": "open",
+    "transformRsc > removes 'use client' with single quotes": "open",
+    "transformRsc > removes the directive after a leading line comment": "open",
+    "transformRsc > removes a JSDoc block before the directive": "open",
+    "transformRsc > removes a trailing comment on the directive line": "open",
+    "transformRsc > removes \"use client\" when it is not the first statement": "open",
+    "transformRsc > keeps \"use client\" after another expression statement": "open",
+    "transformRsc > keeps the directive when rsc is true": "open",
+    "transformRsc > keeps other directives": "open",
+    "transformRsc > CRLF input": "open",
+    "transformRsc > a file that only contains the directive": "open",
+    "transformRsc > separates the statements around it: \"function a() {}\\n\\n\\\"use client\\\"\\n\\nfunction b() {}\\n\"": "open",
+    "transformRsc > separates the statements around it: \"import a from \\\"a\\\"\\n\\\"use client\\\"\\nimport b from \\\"b\\\"\\n\"": "open",
+    "transformRsc > separates the statements around it: \"#!/usr/bin/env node\\n\\\"use client\\\"\\n\\nconsole.log(1)\\n\"": "open"
+  }
+}

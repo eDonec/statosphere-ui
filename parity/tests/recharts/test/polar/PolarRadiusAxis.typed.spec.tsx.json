@@ -1,0 +1,11 @@
+{
+  "source": "test/polar/PolarRadiusAxis.typed.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "PolarRadiusAxis with strong typing > should allow implicit dataKey typing",
+    "PolarRadiusAxis with strong typing > should allow explicit dataKey typing and reject invalid values",
+    "PolarRadiusAxis event handlers > should allow calling getRelativeCoordinate with the type provided by Recharts event handler"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "source": "packages/shadcn/src/preflights/preflight-migrate.test.ts",
+  "cases": {
+    "preFlightMigrate > requires components.json for config migrations": "open",
+    "preFlightMigrate > requires package.json": "open"
+  }
+}

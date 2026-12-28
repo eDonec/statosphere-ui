@@ -1,0 +1,11 @@
+{
+  "source": "test/cartesian/XAxis/XAxis.dataKey.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "XAxis dataKey > should render array indexes when dataKey is not specified",
+    "XAxis dataKey > should not render any ticks when dataKey is specified but does not match the data",
+    "XAxis dataKey > Render 1 x-CartesianAxis and 1 y-CartesianAxis ticks in ScatterChart"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "source": "examples/ModifiersStyle.test.tsx",
+  "cases": {
+    "The day 2021-06-22T23:00:00.000Z should have the proper inline style": "open",
+    "The day 2021-06-23T23:00:00.000Z should have the proper inline style": "open"
+  }
+}

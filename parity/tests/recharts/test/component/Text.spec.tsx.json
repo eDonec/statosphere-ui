@@ -1,0 +1,32 @@
+{
+  "source": "test/component/Text.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "<Text /> > Does not wrap long text if enough width",
+    "<Text /> > renders number children",
+    "<Text /> > renders boolean children",
+    "<Text /> > renders the string \"NaN\" when children is NaN",
+    "<Text /> > Renders nothing when children is null",
+    "<Text /> > Renders nothing when children is undefined",
+    "<Text /> > renders object object when children are React elements",
+    "<Text /> > Wraps long text if not enough width",
+    "<Text /> > Wraps long text if styled but would have had enough room",
+    "<Text /> > Does not perform word length calculation if width or scaleToFit props not set",
+    "<Text /> > Render 0 successfully when width is specified",
+    "<Text /> > Render 0 successfully when width is not specified",
+    "<Text /> > Renders nothing when x or y is a percentage",
+    "<Text /> > Don't Render text when x or y is NaN",
+    "<Text /> > Only split contents on breaking spaces",
+    "<Text /> > maxLines > does not do anything when maxLines are not exceeded",
+    "<Text /> > maxLines > limits the output to maxLines",
+    "<Text /> > maxLines > adds an ellipsis at the end of the truncated line",
+    "getWordsByLines > returns the original text if it does not overflow",
+    "getWordsByLines > returns the original text if it does not overflow and an additional character is narrower than the suffix",
+    "getWordsByLines > truncates the text if it overflows and find the largest string with ellipsis that fits",
+    "scaleToFit=true > scales text to fit the width",
+    "scaleToFit=true > does not scale text to fit if width is not provided",
+    "scaleToFit=true > should not throw errors if no children are provided"
+  ]
+}

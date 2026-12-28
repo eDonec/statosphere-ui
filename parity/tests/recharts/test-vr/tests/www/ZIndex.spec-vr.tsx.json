@@ -1,0 +1,10 @@
+{
+  "source": "test-vr/tests/www/ZIndex.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "ZIndex PrahaMetro",
+    "ShadowDomExample"
+  ]
+}

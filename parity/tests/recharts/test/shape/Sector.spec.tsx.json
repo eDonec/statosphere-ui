@@ -1,0 +1,11 @@
+{
+  "source": "test/shape/Sector.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "<Sector /> > Render 1 sector in simple Sector",
+    "<Sector /> > Render 1 sector when cornerRadius > 0",
+    "<Sector /> > Don't render any sector when props is invalid"
+  ]
+}

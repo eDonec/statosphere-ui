@@ -1,0 +1,7 @@
+{
+  "source": "apps/playground/src/tests/base.render.spec.ts",
+  "cases": {
+    "Base tests - Render > should expose focus flags": "open",
+    "Base tests - Render > should expose hover flags": "open"
+  }
+}

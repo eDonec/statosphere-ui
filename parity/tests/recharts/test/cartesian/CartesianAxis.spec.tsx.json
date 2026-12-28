@@ -1,0 +1,26 @@
+{
+  "source": "test/cartesian/CartesianAxis.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "<CartesianAxis /> > Renders 5 ticks in simple CartesianAxis",
+    "<CartesianAxis /> > Renders no ticks in simple CartesianAxis",
+    "<CartesianAxis /> > Renders ticks when interval=\"preserveStartEnd\"",
+    "<CartesianAxis /> > gets font states from its ComputedStyle",
+    "<CartesianAxis /> > Renders ticks when interval=\"preserveStart\"",
+    "<CartesianAxis /> > Renders 5 ticks in a CartesianAxis which has orientation top",
+    "<CartesianAxis /> > Renders 5 ticks in a CartesianAxis which has orientation left",
+    "<CartesianAxis /> > Renders 5 ticks in a CartesianAxis which has orientation right",
+    "<CartesianAxis /> > Renders label when label is a function",
+    "<CartesianAxis /> > Renders label when label is a react element",
+    "<CartesianAxis /> > Render customized ticks when tick is set to be a ReactElement",
+    "<CartesianAxis /> > Render customized ticks when ticks is an array of strings and interval is 0",
+    "<CartesianAxis /> > Render customized ticks when tick is set to be a function",
+    "<CartesianAxis /> > Renders no ticks when tick is set to false",
+    "<CartesianAxis /> > Renders additional classname when passed via tick options",
+    "<CartesianAxis /> > Renders with merged className when customized tick is provided",
+    "<CartesianAxis /> > Respects user-provided textAnchor prop on horizontal axis",
+    "<CartesianAxis /> > Uses default textAnchor when not provided"
+  ]
+}

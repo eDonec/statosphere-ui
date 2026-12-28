@@ -1,0 +1,14 @@
+{
+  "source": "packages/registry/src/codemod/import-declarations.test.ts",
+  "cases": {
+    "getImportDeclarationSources > lists the top-level import declarations only": "open",
+    "getImportDeclarationSources > finds the imports around a line Babel cannot parse": "open",
+    "getImportDeclarationSources > parses a type assertion that JSX cannot parse": "open",
+    "getImportDeclarationSources > leaves out an import inside an unclosed block": "open",
+    "rewriteImportDeclarationSources > keeps each specifier's quotes": "open",
+    "rewriteImportDeclarationSources > escapes the quote character and line breaks, not backslashes": "open",
+    "rewriteImportDeclarationSources > rewrites only import declarations and keeps everything else": "open",
+    "rewriteImportDeclarationSources > rewrites the imports around a line Babel cannot parse": "open",
+    "rewriteImportDeclarationSources > drops a byte order mark only when it rewrites": "open"
+  }
+}

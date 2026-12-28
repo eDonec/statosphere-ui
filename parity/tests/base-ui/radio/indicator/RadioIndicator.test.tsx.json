@@ -1,0 +1,26 @@
+{
+  "source": "packages/react/src/radio/indicator/RadioIndicator.test.tsx",
+  "cases": {
+    "<Radio.Indicator /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
+    "<Radio.Indicator /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
+    "<Radio.Indicator /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
+    "<Radio.Indicator /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
+    "<Radio.Indicator /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
+    "<Radio.Indicator /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Radio.Indicator /> > Base UI component API > ref > attaches the ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Radio.Indicator /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
+    "<Radio.Indicator /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
+    "<Radio.Indicator /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
+    "<Radio.Indicator /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
+    "<Radio.Indicator /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
+    "<Radio.Indicator /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
+    "<Radio.Indicator /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
+    "<Radio.Indicator /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
+    "<Radio.Indicator /> > should remove the indicator when there is no exit animation defined": "open",
+    "<Radio.Indicator /> > should remove the indicator when the animation finishes": "open",
+    "<Radio.Indicator /> > animations > triggers enter animation via data-starting-style when mounting": "open",
+    "<Radio.Indicator /> > animations > applies data-ending-style before unmount": "open"
+  }
+}

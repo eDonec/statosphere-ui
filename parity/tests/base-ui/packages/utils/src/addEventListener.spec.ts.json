@@ -1,0 +1,6 @@
+{
+  "source": "packages/utils/src/addEventListener.spec.ts",
+  "cases": {
+    "types": "open"
+  }
+}

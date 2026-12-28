@@ -1,0 +1,6 @@
+{
+  "source": "packages/utils/src/store/ReactStore.spec.ts",
+  "cases": {
+    "types": "open"
+  }
+}

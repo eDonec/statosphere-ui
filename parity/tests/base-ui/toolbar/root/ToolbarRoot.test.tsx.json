@@ -1,0 +1,34 @@
+{
+  "source": "packages/react/src/toolbar/root/ToolbarRoot.test.tsx",
+  "standing": {
+    "excluded": "shadcn has no component made of Base UI's Toolbar, and none of its components passes an option on to it."
+  },
+  "cases": [
+    "<Toolbar.Root /> > Base UI component API > prop forwarding > forwards custom props to the default element",
+    "<Toolbar.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function",
+    "<Toolbar.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX",
+    "<Toolbar.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component",
+    "<Toolbar.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function",
+    "<Toolbar.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)",
+    "<Toolbar.Root /> > Base UI component API > ref > attaches the ref",
+    "<Toolbar.Root /> > Base UI component API > prop: render > renders a customized root element with a function",
+    "<Toolbar.Root /> > Base UI component API > prop: render > renders a customized root element with an element",
+    "<Toolbar.Root /> > Base UI component API > prop: render > renders a customized root element with an element (2)",
+    "<Toolbar.Root /> > Base UI component API > prop: render > should pass the ref to the custom component",
+    "<Toolbar.Root /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref",
+    "<Toolbar.Root /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className",
+    "<Toolbar.Root /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className",
+    "<Toolbar.Root /> > Base UI component API > prop: className > should apply the className when passed as a string",
+    "<Toolbar.Root /> > ARIA attributes > has role=\"toolbar\"",
+    "<Toolbar.Root /> > keyboard navigation > ltr > orientation: horizontal",
+    "<Toolbar.Root /> > keyboard navigation > ltr > orientation: vertical",
+    "<Toolbar.Root /> > keyboard navigation > rtl > orientation: horizontal",
+    "<Toolbar.Root /> > keyboard navigation > rtl > orientation: vertical",
+    "<Toolbar.Root /> > prop: disabled > disables all toolbar items except links",
+    "<Toolbar.Root /> > prop: focusableWhenDisabled > toolbar items can be focused when disabled by default",
+    "<Toolbar.Root /> > prop: focusableWhenDisabled > toolbar items can individually disable focusableWhenDisabled",
+    "<Toolbar.Root /> > prop: focusableWhenDisabled > moves the initial tab stop off a disabled, non-focusable first item",
+    "<Toolbar.Root /> > prop: focusableWhenDisabled > keeps an enabled item with focusableWhenDisabled={false} navigable",
+    "<Toolbar.Root /> > prop: focusableWhenDisabled > skips a disabled Toolbar.Input with focusableWhenDisabled={false}"
+  ]
+}

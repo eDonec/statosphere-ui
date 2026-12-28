@@ -1,0 +1,33 @@
+{
+  "source": "packages/react/src/tabs/indicator/TabsIndicator.test.tsx",
+  "cases": {
+    "<Tabs.Indicator /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
+    "<Tabs.Indicator /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
+    "<Tabs.Indicator /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
+    "<Tabs.Indicator /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
+    "<Tabs.Indicator /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
+    "<Tabs.Indicator /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Tabs.Indicator /> > Base UI component API > ref > attaches the ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Tabs.Indicator /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
+    "<Tabs.Indicator /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
+    "<Tabs.Indicator /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
+    "<Tabs.Indicator /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
+    "<Tabs.Indicator /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
+    "<Tabs.Indicator /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
+    "<Tabs.Indicator /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
+    "<Tabs.Indicator /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
+    "<Tabs.Indicator /> > exposes null active tab state when the selected value has no matching tab": "open",
+    "<Tabs.Indicator /> > rendering > should not render when no tab is active": "open",
+    "<Tabs.Indicator /> > rendering > should set CSS variables corresponding to the active tab": "open",
+    "<Tabs.Indicator /> > rendering > should update the position and movement variables when the active tab changes": "open",
+    "<Tabs.Indicator /> > rendering > should update the position variables when the tab list is resized": "open",
+    "<Tabs.Indicator /> > rendering > should account for scroll and border when the tab list is transformed": "open",
+    "<Tabs.Indicator /> > rendering > updates position when a different tab resizes": "open",
+    "<Tabs.Indicator /> > rendering > updates position when a new tab is inserted and then resized": "open",
+    "<Tabs.Indicator /> > rendering > updates all indicators when a different tab resizes": "open",
+    "<Tabs.Indicator /> > rendering > perf: single tab resize does not fan out excessive indicator rerenders": "open",
+    "<Tabs.Indicator /> > pre-hydration rendering > renders the inline pre-hydration script during server-side rendering": "open"
+  }
+}

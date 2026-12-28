@@ -1,0 +1,8 @@
+{
+  "source": "src/helpers/broadcastCalendar.test.ts",
+  "cases": {
+    "broadcastCalendar > getBroadcastWeeksInMonth should return correct number of weeks": "open",
+    "broadcastCalendar > startOfBroadcastWeek should return correct start date": "open",
+    "broadcastCalendar > endOfBroadcastWeek should return correct end date": "open"
+  }
+}

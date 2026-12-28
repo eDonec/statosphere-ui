@@ -1,0 +1,10 @@
+{
+  "source": "test-vr/tests/BarChart.reverseStackOrder.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "StackedBarChart with reverseStackOrder=false",
+    "StackedBarChart with reverseStackOrder=true"
+  ]
+}

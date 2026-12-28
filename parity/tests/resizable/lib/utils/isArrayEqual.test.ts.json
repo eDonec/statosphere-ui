@@ -1,0 +1,6 @@
+{
+  "source": "lib/utils/isArrayEqual.test.ts",
+  "cases": {
+    "isArrayEqual > should work": "open"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "source": "packages/registry/src/registry/add.test.ts",
+  "cases": {
+    "addRegistryItems > uses a full project config to install registry items": "open",
+    "addRegistryItems > uses a registries-only config for universal items": "open",
+    "addRegistryItems > uses default config for universal URL items": "open",
+    "addRegistryItems > uses the config cwd when cwd is omitted": "open",
+    "addRegistryItems > defaults cwd to process.cwd()": "open",
+    "addRegistryItems > rejects a cwd that conflicts with a full project config": "open",
+    "addRegistryItems > rejects empty cwd values that conflict with a full project config": "open",
+    "addRegistryItems > reports partial configs with resolvedPaths as invalid": "open",
+    "addRegistryItems > reports invalid attempted full configs": "open",
+    "addRegistryItems > reports missing fields in attempted full configs": "open",
+    "addRegistryItems > reports invalid resolvedPaths cwd values": "open",
+    "addRegistryItems > rejects non-universal items without a full project config": "open",
+    "addRegistryItems > rejects unresolved target aliases without a full project config": "open",
+    "addRegistryItems > reports unresolved registry items without a full project config": "open",
+    "addRegistryItems > propagates installation errors": "open",
+    "addRegistryItems > does nothing when no items are provided": "open"
+  }
+}

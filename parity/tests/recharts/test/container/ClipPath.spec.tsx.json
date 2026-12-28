@@ -1,0 +1,32 @@
+{
+  "source": "test/container/ClipPath.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "clip paths > in chart root > should render clipPath with rect based on margin",
+    "clip paths > in Line > should render no clipPaths by default, and not clip the curve",
+    "clip paths > in Line > should clip in X dimension if xAxis has allowDataOverflow = true, and should clip the curve",
+    "clip paths > in Line > should clip in Y dimension if yAxis has allowDataOverflow = true",
+    "clip paths > in Line > should clip in both dimensions if both axes have allowDataOverflow = true",
+    "clip paths > in Line > should render another clipPath when dot has clipDot = false",
+    "clip paths > in Line > should change the dimensions of the second clipPath based on strokeWidth",
+    "clip paths > in Line > should change the dimensions of the second clipPath based on r",
+    "clip paths > in Bar > should render no clipPaths by default, and not clip its layer",
+    "clip paths > in Bar > should clip in X dimension if xAxis has allowDataOverflow = true, and clip its layer",
+    "clip paths > in Bar > should clip in Y dimension if yAxis has allowDataOverflow = true",
+    "clip paths > in Bar > should clip in both dimensions if both axes have allowDataOverflow = true",
+    "clip paths > in Scatter > should render no clipPaths by default, and not clip its layer",
+    "clip paths > in Scatter > should clip in X dimension if xAxis has allowDataOverflow = true, and clip its layer",
+    "clip paths > in Scatter > should clip in Y dimension if yAxis has allowDataOverflow = true",
+    "clip paths > in Scatter > should clip in both dimensions if both axes have allowDataOverflow = true",
+    "clip paths > in Area > should render one animation clipPaths by default",
+    "clip paths > in Area > should not render any clipPaths if isAnimationActive=false",
+    "clip paths > in Area > should clip in X dimension if xAxis has allowDataOverflow = true",
+    "clip paths > in Area > should clip in Y dimension if yAxis has allowDataOverflow = true",
+    "clip paths > in Area > should clip in both dimensions if both axes have allowDataOverflow = true",
+    "clip paths > in Area > should render another clipPath when dot has clipDot = false",
+    "clip paths > in Area > should change the dimensions of the second clipPath based on strokeWidth",
+    "clip paths > in Area > should change the dimensions of the second clipPath based on r"
+  ]
+}

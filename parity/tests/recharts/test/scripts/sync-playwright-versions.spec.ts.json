@@ -1,0 +1,9 @@
+{
+  "source": "test/scripts/sync-playwright-versions.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "replacePlaywrightVersion > replaces the version in the given content"
+  ]
+}

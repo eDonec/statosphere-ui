@@ -1,0 +1,19 @@
+{
+  "source": "test/chart/FunnelChart.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "<FunnelChart /> > Renders 1 funnel in simple FunnelChart",
+    "<FunnelChart /> > Renders 1 funnel in FunnelChart with animation",
+    "<FunnelChart /> > Renders 2 funnel in nest FunnelChart",
+    "<FunnelChart /> > should fire click event",
+    "<FunnelChart /> > should fire mouseEnter event",
+    "<FunnelChart /> > should fire mouseMove event",
+    "<FunnelChart /> > should fire mouseLeave event",
+    "<FunnelChart /> > FunnelChart layout context > should provide viewBox",
+    "<FunnelChart /> > FunnelChart layout context > should provide clipPathId",
+    "<FunnelChart /> > FunnelChart layout context > should provide width",
+    "<FunnelChart /> > FunnelChart layout context > should provide height"
+  ]
+}

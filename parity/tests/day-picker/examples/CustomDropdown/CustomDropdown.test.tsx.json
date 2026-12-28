@@ -1,0 +1,8 @@
+{
+  "source": "examples/CustomDropdown/CustomDropdown.test.tsx",
+  "cases": {
+    "should display the month dropdown": "open",
+    "should display the year dropdown": "open",
+    "change month": "open"
+  }
+}

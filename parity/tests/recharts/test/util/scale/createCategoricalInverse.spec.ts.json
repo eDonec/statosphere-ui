@@ -1,0 +1,18 @@
+{
+  "source": "test/util/scale/createCategoricalInverse.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "bisect > should return the correct insertion index in an ascending array",
+    "bisect > should return the correct insertion index in a descending array",
+    "bisect > should return 0 when the haystack has two identical elements",
+    "bisect > should return 0 for an empty array",
+    "bisect > should return 0 for a single-element array",
+    "createCategoricalInverse > should return undefined when scale is undefined",
+    "createCategoricalInverse > should return undefined when domain is empty",
+    "createCategoricalInverse > should return undefined when range has less than two elements",
+    "createCategoricalInverse > should return a function that maps pixel values to domain values",
+    "createCategoricalInverse > should use allDataPointsOnAxis if provided"
+  ]
+}

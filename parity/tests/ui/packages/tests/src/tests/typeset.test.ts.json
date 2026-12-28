@@ -1,0 +1,18 @@
+{
+  "source": "packages/tests/src/tests/typeset.test.ts",
+  "cases": {
+    "typeset.css append-stability contract > never uses :last-child": "open",
+    "typeset.css append-stability contract > never uses :last-of-type": "open",
+    "typeset.css append-stability contract > never uses :nth-last-child": "open",
+    "typeset.css append-stability contract > never uses :nth-last-of-type": "open",
+    "typeset.css append-stability contract > never uses :only-child": "open",
+    "typeset.css append-stability contract > never uses :only-of-type": "open",
+    "typeset.css append-stability contract > never uses :has(": "open",
+    "typeset.css append-stability contract > never uses :empty": "open",
+    "typeset.css append-stability contract > only spaces forward: no margin-bottom, margin-block-end always 0": "open",
+    "typeset.css append-stability contract > does not use the margin shorthand (hides a block-end value)": "open",
+    "typeset.css append-stability contract > guards every element rule with the not-typeset escape": "open",
+    "typeset.css invariants > keeps the config knobs": "open",
+    "typeset.css invariants > separates table rows on cells, not on row position": "open"
+  }
+}

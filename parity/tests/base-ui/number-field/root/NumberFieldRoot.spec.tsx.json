@@ -1,0 +1,9 @@
+{
+  "source": "packages/react/src/number-field/root/NumberFieldRoot.spec.tsx",
+  "standing": {
+    "excluded": "shadcn has no component made of Base UI's NumberField, and none of its components passes an option on to it."
+  },
+  "cases": [
+    "types"
+  ]
+}

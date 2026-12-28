@@ -1,0 +1,9 @@
+{
+  "source": "omnidoc/cross-component-prop-comments.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "types"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "source": "apps/v4/app/(app)/(create)/lib/parse-preset-input.test.ts",
+  "cases": {
+    "parsePresetInput > accepts a raw preset code": "open",
+    "parsePresetInput > accepts a --preset flag": "open",
+    "parsePresetInput > rejects invalid preset input": "open"
+  }
+}

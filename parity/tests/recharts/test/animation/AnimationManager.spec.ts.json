@@ -1,0 +1,19 @@
+{
+  "source": "test/animation/AnimationManager.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "createAnimateManager > should not start animation before calling start()",
+    "createAnimateManager > should do nothing with empty input",
+    "createAnimateManager > when given objects > should call handleChange once, without timeouts, with one style on the input",
+    "createAnimateManager > when given objects > should wait for timeout before calling handleChange with multiple styles",
+    "createAnimateManager > when given objects > should interrupt animation after calling stop()",
+    "createAnimateManager > when given objects > should wait for timeout if it is on the first item",
+    "createAnimateManager > when given objects > should unsubscribe but keep the loop running",
+    "createAnimateManager > when given objects > should allow to stop and then start again, and it should forget all state from before the stop",
+    "createAnimateManager > when given functions > should call the function immediately, with no arguments",
+    "createAnimateManager > when given functions > should call functions in the queue",
+    "createAnimateManager > when given functions > should allow to stop and then start again, and it should forget all state from before the stop"
+  ]
+}

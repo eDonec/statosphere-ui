@@ -1,0 +1,7 @@
+{
+  "source": "examples/DropdownMonths.test.tsx",
+  "cases": {
+    "should display the month dropdown": "open",
+    "should allow all months": "open"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "source": "test/util/propsAreEqual.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "propsAreEqual > should return true for identical props",
+    "propsAreEqual > should return false for different props",
+    "propsAreEqual > should return false for different nested props",
+    "propsAreEqual > should return true for same reference nested props",
+    "propsAreEqual > should return true for same value, different reference, allowlisted nested props",
+    "propsAreEqual > should return false for different value, different reference, allowlisted nested props",
+    "propsAreEqual > should treat undefined and null as if they were equal",
+    "propsAreEqual > should treat positive and negative zero as equal",
+    "propsAreEqual > should treat NaN values as equal",
+    "propsAreEqual > should not attempt to shallow compare prop data",
+    "propsAreEqual > should not attempt to shallow compare prop points"
+  ]
+}

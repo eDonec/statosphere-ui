@@ -1,0 +1,12 @@
+{
+  "source": "test/util/cursor/getCursorRectangle.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "getCursorRectangle > horizontal layout > should return rectangle props",
+    "getCursorRectangle > vertical layout > should return rectangle props",
+    "getCursorRectangle > centric layout > should return rectangle props",
+    "getCursorRectangle > radial layout > should return rectangle props"
+  ]
+}

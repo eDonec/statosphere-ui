@@ -1,0 +1,17 @@
+{
+  "source": "test/zIndex/DefaultZIndexes.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "DefaultZIndexes > zIndex ordering > should have barBackground below grid",
+    "DefaultZIndexes > zIndex ordering > should have barBackground below all other elements",
+    "DefaultZIndexes > zIndex ordering > should maintain correct ordering of all zIndex values",
+    "DefaultZIndexes > value types > should have all values as numbers",
+    "DefaultZIndexes > value types > should not have any NaN values",
+    "DefaultZIndexes > value types > should have integer values only",
+    "DefaultZIndexes > specific use cases > should provide appropriate zIndex for Bar and RadialBar backgrounds",
+    "DefaultZIndexes > specific use cases > should ensure active elements appear on top",
+    "DefaultZIndexes > specific use cases > should ensure grid appears behind all chart elements"
+  ]
+}

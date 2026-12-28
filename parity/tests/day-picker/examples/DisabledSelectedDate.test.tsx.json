@@ -1,0 +1,6 @@
+{
+  "source": "examples/DisabledSelectedDate.test.tsx",
+  "cases": {
+    "selected days should render with 'selected' modifier when disabled": "open"
+  }
+}

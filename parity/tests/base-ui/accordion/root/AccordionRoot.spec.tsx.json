@@ -1,0 +1,6 @@
+{
+  "source": "packages/react/src/accordion/root/AccordionRoot.spec.tsx",
+  "cases": {
+    "types": "open"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "source": "test/e2e/index.test.ts",
+  "cases": {
+    "e2e > <Field /> > validationMode=onChange > <Field.Control />": {
+      "excluded": "shadcn has no component made of Base UI's Field, and none of its components passes an option on to it."
+    },
+    "e2e > <Field /> > validationMode=onChange > <Select />": {
+      "excluded": "shadcn has no component made of Base UI's Field, and none of its components passes an option on to it."
+    },
+    "e2e > <Radio /> > loops focus by default": "open",
+    "e2e > <Slider /> > overlapping thumbs": "open",
+    "e2e > <Slider /> > overlapping thumbs at max": "open",
+    "e2e > <Slider /> > inset thumbs": "open",
+    "e2e > <Menu /> > <Menu.LinkItem /> > navigates on click": "open",
+    "e2e > <Menu /> > <Menu.LinkItem /> > navigates on Enter key press": "open",
+    "e2e > <Menu /> > <Menu.LinkItem /> > navigates when rendering React Router Link component": "open",
+    "e2e > <NavigationMenu /> > keeps the inline branch open while moving across the submenu gap into the popup": "open"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "source": "packages/registry/src/registry/proxy.test.ts",
+  "cases": {
+    "createProxyDispatcher > returns undefined when no proxy env vars are set": "open",
+    "createProxyDispatcher > returns undefined when only no_proxy is set (no proxy to bypass)": "open",
+    "createProxyDispatcher > returns an EnvHttpProxyAgent when https_proxy is set": "open",
+    "createProxyDispatcher > returns an EnvHttpProxyAgent when HTTPS_PROXY is set": "open",
+    "createProxyDispatcher > returns an EnvHttpProxyAgent when http_proxy is set": "open",
+    "createProxyDispatcher > returns an EnvHttpProxyAgent when HTTP_PROXY is set": "open",
+    "createProxyDispatcher > ignores empty proxy env var values": "open",
+    "createProxyDispatcher > returns an EnvHttpProxyAgent when multiple proxy vars are set": "open",
+    "createProxyDispatcher > defaults to process.env when no env argument is passed": "open",
+    "createProxyDispatcher > SOCKS via ALL_PROXY > returns a SOCKS-routed Agent (not EnvHttpProxyAgent) when ALL_PROXY=socks5://proxy.example.com:1080": "open",
+    "createProxyDispatcher > SOCKS via ALL_PROXY > returns a SOCKS-routed Agent (not EnvHttpProxyAgent) when all_proxy=socks5://proxy.example.com:1080": "open",
+    "createProxyDispatcher > SOCKS via ALL_PROXY > returns a SOCKS-routed Agent (not EnvHttpProxyAgent) when ALL_PROXY=socks4://proxy.example.com:1080": "open",
+    "createProxyDispatcher > SOCKS via ALL_PROXY > returns a SOCKS-routed Agent (not EnvHttpProxyAgent) when ALL_PROXY=socks://proxy.example.com:1080": "open",
+    "createProxyDispatcher > SOCKS via ALL_PROXY > returns a SOCKS-routed Agent (not EnvHttpProxyAgent) when ALL_PROXY=socks5h://proxy.example.com:1080": "open",
+    "createProxyDispatcher > SOCKS via ALL_PROXY > does NOT trigger SOCKS path when ALL_PROXY scheme is http": "open",
+    "createProxyDispatcher > SOCKS via ALL_PROXY > ignores empty ALL_PROXY values": "open",
+    "createProxyDispatcher > SOCKS via ALL_PROXY > ignores ALL_PROXY values that don't parse as URLs": "open",
+    "createProxyDispatcher > priority ordering > prefers SOCKS over HTTP when both are set": "open",
+    "fetchWithProxy > returns a direct (non-redirect) response as-is": "open",
+    "fetchWithProxy > keeps custom headers on a same-origin redirect": "open",
+    "fetchWithProxy > keeps custom headers on a relative (path-only) same-origin redirect": "open",
+    "fetchWithProxy > drops custom headers on a cross-origin redirect": "open",
+    "fetchWithProxy > throws when the redirect chain exceeds the limit": "open",
+    "fetchWithProxy > Authorization across redirect chains > keeps Authorization on a same-origin api.github.com redirect": "open",
+    "fetchWithProxy > Authorization across redirect chains > removes Authorization on every cross-origin hop": "open",
+    "fetchWithProxy > Authorization across redirect chains > restores Authorization only after a chain returns to the original origin": "open"
+  }
+}

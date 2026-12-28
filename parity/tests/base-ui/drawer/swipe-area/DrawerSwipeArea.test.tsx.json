@@ -1,0 +1,33 @@
+{
+  "source": "packages/react/src/drawer/swipe-area/DrawerSwipeArea.test.tsx",
+  "cases": {
+    "<Drawer.SwipeArea /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
+    "<Drawer.SwipeArea /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
+    "<Drawer.SwipeArea /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
+    "<Drawer.SwipeArea /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
+    "<Drawer.SwipeArea /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
+    "<Drawer.SwipeArea /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Drawer.SwipeArea /> > Base UI component API > ref > attaches the ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Drawer.SwipeArea /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
+    "<Drawer.SwipeArea /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
+    "<Drawer.SwipeArea /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
+    "<Drawer.SwipeArea /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
+    "<Drawer.SwipeArea /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
+    "<Drawer.SwipeArea /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
+    "<Drawer.SwipeArea /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
+    "<Drawer.SwipeArea /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
+    "<Drawer.SwipeArea /> > opens the drawer when swiped in the open direction": "open",
+    "<Drawer.SwipeArea /> > does not open when the swipe direction never locks to the open direction": "open",
+    "<Drawer.SwipeArea /> > prevents default pointer down for non-touch swipes": "open",
+    "<Drawer.SwipeArea /> > does not open the drawer when disabled": "open",
+    "<Drawer.SwipeArea /> > respects custom swipeDirection": "open",
+    "<Drawer.SwipeArea /> > opens the drawer when swiped with touch events": "open",
+    "<Drawer.SwipeArea /> > applies data-swiping during an active swipe gesture": "open",
+    "<Drawer.SwipeArea /> > re-enables outside press dismissal after opening by swipe": "open",
+    "<Drawer.SwipeArea /> > re-enables outside press dismissal after an interrupted swipe-open gesture": "open",
+    "<Drawer.SwipeArea /> > re-enables outside press dismissal after a context menu interrupts swipe-open": "open",
+    "<Drawer.SwipeArea /> > uses a size-based swipe threshold by default": "open"
+  }
+}

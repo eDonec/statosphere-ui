@@ -1,0 +1,28 @@
+{
+  "source": "test/state/selectors/rootPropsSelectors.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "selectRootMaxBarSize > should return undefined when called out of Recharts context",
+    "selectRootMaxBarSize > should return undefined when called with initial state",
+    "selectRootMaxBarSize > should return undefined in an empty chart",
+    "selectRootMaxBarSize > should return and update maxBarSize defined on chart root",
+    "selectBarGap > should return undefined when called out of Recharts context",
+    "selectBarGap > should return 4 when called with initial state",
+    "selectBarGap > should return default value in a chart without barGap prop",
+    "selectBarGap > should return and update barGap defined on chart root",
+    "selectBarCategoryGap > should return undefined when called out of Recharts context",
+    "selectBarCategoryGap > should return \"10%\" when called with initial state",
+    "selectBarCategoryGap > should return undefined when called outside of Redux context",
+    "selectBarCategoryGap > should return default value for initial state",
+    "selectBarCategoryGap > should return default value in an empty chart",
+    "selectBarCategoryGap > should return and update barCategoryGap defined on chart root",
+    "selectRootBarSize > should return undefined when called out of Recharts context",
+    "selectRootBarSize > should return undefined when called with initial state",
+    "selectRootBarSize > should return undefined in an empty chart",
+    "selectRootBarSize > should return and update barSize defined on chart root",
+    "selectSyncMethod > should return \"index\" by default",
+    "selectSyncMethod > should return and update syncMethod defined on chart root"
+  ]
+}

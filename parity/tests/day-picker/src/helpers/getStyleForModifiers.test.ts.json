@@ -1,0 +1,9 @@
+{
+  "source": "src/helpers/getStyleForModifiers.test.ts",
+  "cases": {
+    "applies modifier styles to the base style": "open",
+    "ignores modifiers that are not active": "open",
+    "combines multiple active modifier styles": "open",
+    "applies the most recent modifier style when there are conflicts": "open"
+  }
+}

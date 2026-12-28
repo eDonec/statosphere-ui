@@ -1,0 +1,6 @@
+{
+  "source": "test/tests/initial-snap.spec.ts",
+  "cases": {
+    "Initial-snap > should be open and snapped on initial load": "open"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "source": "packages/registry/src/registry/config.test.ts",
+  "cases": {
+    "configWithDefaults > should merge built-in registries with user registries": "open",
+    "configWithDefaults > should preserve user registries when merging": "open",
+    "configWithDefaults > should use FALLBACK_STYLE when style is new-york and tailwind.config is empty": "open",
+    "configWithDefaults > should keep new-york style when tailwind.config is not empty": "open",
+    "configWithDefaults > should preserve non-new-york styles regardless of tailwind config": "open",
+    "configWithDefaults > should use FALLBACK_STYLE when no style is provided": "open",
+    "configWithDefaults > should deeply merge nested config properties": "open",
+    "configWithDefaults > should preserve all user config properties": "open",
+    "configWithDefaults > should handle empty registries object": "open",
+    "configWithDefaults > should override built-in registries if user provides same key": "open",
+    "configWithDefaults > should validate the final config with configSchema": "open"
+  }
+}

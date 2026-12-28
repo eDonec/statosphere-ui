@@ -1,0 +1,26 @@
+{
+  "source": "packages/react/src/tooltip/root/TooltipRoot.detached-triggers.test.tsx",
+  "cases": {
+    "<Tooltip.Root /> > multiple triggers within Root > should open the tooltip with any trigger on hover": "open",
+    "<Tooltip.Root /> > multiple triggers within Root > should open the tooltip with any trigger on focus": "open",
+    "<Tooltip.Root /> > multiple triggers within Root > should set the payload and render content based on its value": "open",
+    "<Tooltip.Root /> > multiple triggers within Root > should close when the active trigger unmounts": "open",
+    "<Tooltip.Root /> > multiple triggers within Root > should remain open when the active trigger unmount close is canceled": "open",
+    "<Tooltip.Root /> > multiple triggers within Root > should reuse the popup and positioner DOM nodes when switching triggers": "open",
+    "<Tooltip.Root /> > multiple triggers within Root > should allow controlling the tooltip state programmatically": "open",
+    "<Tooltip.Root /> > multiple triggers within Root > allows setting an initially open tooltip": "open",
+    "<Tooltip.Root /> > multiple detached triggers > should open the tooltip with any trigger on hover": "open",
+    "<Tooltip.Root /> > multiple detached triggers > should open the tooltip with any trigger on focus": "open",
+    "<Tooltip.Root /> > multiple detached triggers > should close when focusing a disabled trigger while another trigger is open": "open",
+    "<Tooltip.Root /> > multiple detached triggers > should set the payload and render content based on its value": "open",
+    "<Tooltip.Root /> > multiple detached triggers > should close when the active detached trigger unmounts": "open",
+    "<Tooltip.Root /> > multiple detached triggers > should close when hovering a disabled trigger while another trigger is open": "open",
+    "<Tooltip.Root /> > multiple detached triggers > should switch to a rendered disabled button trigger when trigger hover is enabled": "open",
+    "<Tooltip.Root /> > multiple detached triggers > should reuse the popup and positioner DOM nodes when switching triggers": "open",
+    "<Tooltip.Root /> > multiple detached triggers > should allow controlling the tooltip state programmatically": "open",
+    "<Tooltip.Root /> > multiple detached triggers > allows setting an initially open tooltip": "open",
+    "<Tooltip.Root /> > multiple detached triggers > should not have inline scale style after switching triggers": "open",
+    "<Tooltip.Root /> > imperative actions on the handle > opens and closes the tooltip": "open",
+    "<Tooltip.Root /> > imperative actions on the handle > sets the payload associated with the trigger": "open"
+  }
+}

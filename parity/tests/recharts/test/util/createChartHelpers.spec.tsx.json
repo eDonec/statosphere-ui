@@ -1,0 +1,22 @@
+{
+  "source": "test/util/createChartHelpers.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Chart Helpers > createHorizontalChart > should return the same component references at runtime, but no others",
+    "Chart Helpers > createHorizontalChart > should accept all supported cartesian chart components except Funnel and FunnelChart",
+    "Chart Helpers > createHorizontalChart > should not accept FunnelChart because funnels can only be vertical",
+    "Chart Helpers > createHorizontalChart > should not accept Funnel because funnels can only be vertical",
+    "Chart Helpers > createHorizontalChart > should set layout to horizontal and prevent overriding",
+    "Chart Helpers > createHorizontalChart > should show error when dataKey does not match the returned component context",
+    "Chart Helpers > createHorizontalChart > should show error when data type does not match the returned component context",
+    "Chart Helpers > createVerticalChart > should include all chart components, PLUS FunnelChart because funnels can only be vertical",
+    "Chart Helpers > createVerticalChart > should set layout to vertical and prevent overriding",
+    "Chart Helpers > createCentricChart > should not accept RadialBar, RadialBarChart, Pie, or PieChart as they are radial only",
+    "Chart Helpers > createCentricChart > should set layout to centric and prevent overriding",
+    "Chart Helpers > createRadialChart > should not accept Radar or RadarChart as they are centric only",
+    "Chart Helpers > createRadialChart > should set layout to radial and prevent overriding",
+    "Chart Helpers > untracked components > should render standard components seamlessly alongside Typed charts"
+  ]
+}

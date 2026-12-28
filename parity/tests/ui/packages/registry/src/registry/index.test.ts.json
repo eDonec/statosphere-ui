@@ -1,0 +1,6 @@
+{
+  "source": "packages/registry/src/registry/index.test.ts",
+  "cases": {
+    "bundles the API without ts-morph or typescript": "open"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "source": "test/util/svgPropertiesAndEvents.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "svgPropertiesAndEvents > should return an empty object when called with an empty object",
+    "svgPropertiesAndEvents > should include SVG attributes",
+    "svgPropertiesAndEvents > should include data-* attributes",
+    "svgPropertiesAndEvents > should include event handlers",
+    "svgPropertiesAndEvents > should include a mix of SVG attributes, data-* attributes, and event handlers",
+    "svgPropertiesAndEvents > should refine the type of the returned object",
+    "svgPropertiesAndEvents > should filter out function properties that are not event handlers",
+    "svgPropertiesAndEvents > should exclude symbols and numbers as keys"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "source": "packages/react/src/floating-ui-react/hooks/useClick.test.tsx",
+  "cases": {
+    "useClick > opens and closes on repeated clicks": "open",
+    "useClick > keeps open on repeated clicks when toggle is false": "open",
+    "useClick > opens from the mousedown event path": "open",
+    "useClick > closes from the mousedown event path": "open",
+    "useClick > ignores the click event after mousedown when event is mousedown-only": "open",
+    "useClick > ignores mouse input when ignoreMouse is true": "open",
+    "useClick > delays touch opening when touchOpenDelay is set": "open",
+    "useClick > delays touch opening from the deferred mousedown event path": "open",
+    "useClick > does not delay touch closing": "open",
+    "useClick > uses the configured reason": "open",
+    "useClick > stickIfOpen true keeps a hover-opened popup open on first click": "open",
+    "useClick > stickIfOpen false closes a hover-opened popup on first click": "open"
+  }
+}

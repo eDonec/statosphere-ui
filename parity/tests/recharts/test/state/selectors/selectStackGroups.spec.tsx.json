@@ -1,0 +1,17 @@
+{
+  "source": "test/state/selectors/selectStackGroups.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "selectStackGroups > should return undefined when called out of Recharts context",
+    "selectStackGroups > should return {} when called with initial state",
+    "selectStackGroups > should return empty object in an empty BarChart",
+    "selectStackGroups > should return object keyed by stack IDs, with bar settings and stacked data",
+    "selectStackGroups > should return empty object for Bars without stackId",
+    "selectStackGroups > when items in chart get hidden and then displayed again > on initial render > should select two graphical items in stack group in the DOM insertion order",
+    "selectStackGroups > when items in chart get hidden and then displayed again > after hiding one item and displaying it again > should keep the order of graphical items in stack group",
+    "selectStackGroups > reverseStackOrder > should reverse the order of graphical items and stacked data when reverseStackOrder is true",
+    "selectStackGroups > reverseStackOrder > should maintain original order when reverseStackOrder is false"
+  ]
+}

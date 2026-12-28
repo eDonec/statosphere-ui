@@ -1,0 +1,6 @@
+{
+  "source": "packages/react/src/utils/stringifyLocale.test.ts",
+  "cases": {
+    "stringifyLocale > stringifies Intl locale arguments for cache keys": "open"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "source": "test-vr/tests/www/BarChartApiExamples.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "CandlestickExample",
+    "TimelineExample",
+    "PopulationPyramidExample",
+    "BarChartNavExample",
+    "BarChartWithMultiXAxis",
+    "BarChartHasBackground",
+    "BiaxialBarChart",
+    "BarChartStackedBySign",
+    "BarChartWithMinHeight",
+    "BarChartWithCustomizedEvent",
+    "BrushBarChart",
+    "PositiveAndNegativeBarChart",
+    "CustomShapeBarChart",
+    "MixBarChart",
+    "StackedBarChart",
+    "SimpleBarChart",
+    "TinyBarChart",
+    "BarChartExample",
+    "BarChartRangeExample",
+    "RangedStackedBarChart",
+    "AnimatedBarWidthExample"
+  ]
+}

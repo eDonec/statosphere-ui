@@ -1,0 +1,31 @@
+{
+  "source": "test/chart/Sankey.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "<Sankey /> > renders 48 nodes in simple SankeyChart",
+    "<Sankey /> > renders 68 links in simple SankeyChart",
+    "<Sankey /> > re-renders links and nodes when data changes",
+    "<Sankey /> > Sankey layout context > should provide viewBox, but not clipPathId",
+    "<Sankey /> > Sankey layout context > should set width and height in context",
+    "<Sankey /> > Sankey layout context > should not throw if axes are provided - they are not an allowed child anyway",
+    "<Sankey /> > with Tooltip trigger=hover > should display Tooltip on mouse enter on Link and hide it on mouse leave",
+    "<Sankey /> > with Tooltip trigger=hover > should display Tooltip on mouse enter on a Node and hide it on mouse leave",
+    "<Sankey /> > with Tooltip trigger=hover > should not display Tooltip when clicking on a Link",
+    "<Sankey /> > with Tooltip trigger=hover > should not display Tooltip when clicking on a Node",
+    "<Sankey /> > with Tooltip trigger=click > should display Tooltip on mouse click on Link and keep it on second click",
+    "<Sankey /> > with Tooltip trigger=click > should display Tooltip on mouse enter on a Node and keep it on mouse leave",
+    "<Sankey /> > with Tooltip trigger=click > should do nothing on hover over Link or Node",
+    "<Sankey /> > tooltip state > should start with tooltip inactive, and activate it on hover and click on a link",
+    "<Sankey /> > tooltip state > should start with tooltip inactive, and activate it on hover and click on a node",
+    "<Sankey /> > events > should call onClick handler on links",
+    "<Sankey /> > events > should call onClick handler on nodes",
+    "<Sankey /> > events > should call onMouseEnter and onMouseLeave handlers on links",
+    "<Sankey /> > events > should do nothing onMouseMove on links",
+    "<Sankey /> > events > should call onMouseEnter and onMouseLeave handlers on nodes",
+    "<Sankey /> > events > should do nothing onMouseMove on nodes",
+    "<Sankey /> > events > should do nothing onTouchMove on links",
+    "<Sankey /> > events > should do nothing onTouchMove and onTouchEnd on nodes"
+  ]
+}

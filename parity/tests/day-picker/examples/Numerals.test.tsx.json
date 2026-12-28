@@ -1,0 +1,6 @@
+{
+  "source": "examples/Numerals.test.tsx",
+  "cases": {
+    "should use Devanagari numerals": "open"
+  }
+}

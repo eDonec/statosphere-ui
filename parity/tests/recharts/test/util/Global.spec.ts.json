@@ -1,0 +1,10 @@
+{
+  "source": "test/util/Global.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Global util > is an object",
+    "Global util > has property isSsr"
+  ]
+}

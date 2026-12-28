@@ -1,0 +1,25 @@
+{
+  "source": "packages/registry/src/registry/fetcher.test.ts",
+  "cases": {
+    "fetchRegistry > should fetch a single registry item": "open",
+    "fetchRegistry > should fetch multiple registry items in parallel": "open",
+    "fetchRegistry > should fetch from external URLs": "open",
+    "fetchRegistry > should use cache when enabled": "open",
+    "fetchRegistry > should separate cached responses by registry headers": "open",
+    "fetchRegistry > should not use cache when disabled": "open",
+    "fetchRegistry > should handle 404 errors": "open",
+    "fetchRegistry > should handle 401 errors": "open",
+    "fetchRegistry > should handle 403 errors": "open",
+    "fetchRegistry > should handle 410 errors": "open",
+    "fetchRegistry > should handle network errors": "open",
+    "fetchRegistry > should fetch registry data": "open",
+    "fetchRegistry > should use cache for subsequent requests": "open",
+    "fetchRegistry > should handle multiple paths": "open",
+    "fetchRegistry > should send specific Accept and User-Agent headers": "open",
+    "fetchRegistry > should allow per-registry headers to override the default Accept and User-Agent": "open",
+    "fetchRegistry > should allow lowercase per-registry headers to override the default Accept and User-Agent": "open",
+    "fetchRegistry > should send specific Accept header for direct external URLs": "open",
+    "fetchRegistry > should successfully fetch when the server requires the specific Shadcn Accept header (Content Negotiation)": "open",
+    "clearRegistryCache > should clear the cache": "open"
+  }
+}

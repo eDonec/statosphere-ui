@@ -1,0 +1,25 @@
+{
+  "source": "packages/registry/src/get-monorepo-info.test.ts",
+  "cases": {
+    "isMonorepoRoot > should detect pnpm-workspace.yaml": "open",
+    "isMonorepoRoot > should detect package.json with workspaces array": "open",
+    "isMonorepoRoot > should detect package.json with workspaces.packages": "open",
+    "isMonorepoRoot > should detect lerna.json": "open",
+    "isMonorepoRoot > should detect nx.json": "open",
+    "isMonorepoRoot > should return false for a regular project": "open",
+    "isMonorepoRoot > should return false for an empty directory": "open",
+    "getWorkspacePatterns > should read only the packages section from pnpm-workspace.yaml": "open",
+    "getMonorepoTargets > should find targets from pnpm-workspace.yaml": "open",
+    "getMonorepoTargets > should find targets from package.json workspaces": "open",
+    "getMonorepoTargets > should skip unreadable workspace directories": "open",
+    "getMonorepoTargets > should set hasConfig when components.json exists": "open",
+    "getMonorepoTargets > should find multiple targets": "open",
+    "getMonorepoTargets > should skip directories without package.json": "open",
+    "getMonorepoTargets > should skip directories without framework config or components.json": "open",
+    "getMonorepoTargets > should return empty for no workspace patterns": "open",
+    "getMonorepoTargets > should detect astro, remix, and svelte configs": "open",
+    "getMonorepoTargets > should deduplicate patterns from both pnpm-workspace.yaml and package.json": "open",
+    "formatMonorepoMessage > should log the monorepo message with targets": "open",
+    "formatMonorepoMessage > should use the correct command name": "open"
+  }
+}

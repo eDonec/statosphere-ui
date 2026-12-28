@@ -1,0 +1,9 @@
+{
+  "source": "packages/react/src/form/Form.spec.tsx",
+  "standing": {
+    "excluded": "shadcn has no component made of Base UI's Form, and none of its components passes an option on to it."
+  },
+  "cases": [
+    "types"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "source": "packages/react/src/autocomplete/value/AutocompleteValue.test.tsx",
+  "standing": {
+    "excluded": "shadcn has no component made of Base UI's Autocomplete, and none of its components passes an option on to it."
+  },
+  "cases": [
+    "<Autocomplete.Value /> > prop: children > renders current input value via function child",
+    "<Autocomplete.Value /> > prop: children > renders function child with empty string when no value typed",
+    "<Autocomplete.Value /> > prop: children > overrides the display when children is a static ReactNode",
+    "<Autocomplete.Value /> > prop: children > renders complex ReactNode children"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "source": "test/hooks/useAxisScale.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "axis scale hooks > useXAxisScale > in simple chart > should return the X-axis scale function",
+    "axis scale hooks > useXAxisScale > in simple chart > should map data values to pixel coordinates",
+    "axis scale hooks > useXAxisScale > with explicit axis ID > should return a scale function even when called with default ID (uses fallback)",
+    "axis scale hooks > useXAxisScale > with numerical axis > should return scale that can map numerical values",
+    "axis scale hooks > useYAxisScale > in simple chart > should return the Y-axis scale function",
+    "axis scale hooks > useYAxisScale > in simple chart > should map data values to pixel coordinates",
+    "axis scale hooks > useXAxisInverseScale > in simple chart with categorical x-axis > should return an inverse scale function",
+    "axis scale hooks > useXAxisInverseScale > in simple chart with categorical x-axis > should convert pixel coordinates back to data values",
+    "axis scale hooks > useYAxisInverseScale > in simple chart > should return an inverse scale function",
+    "axis scale hooks > useCartesianScale > in simple chart with categorical x-axis > should convert data coordinates to pixel coordinates",
+    "axis scale hooks > useCartesianScale > in simple chart with categorical x-axis > should return different pixel values for different data values",
+    "axis scale hooks > useCartesianScale > in chart with numerical x-axis > should convert numerical x value to pixel coordinates",
+    "axis scale hooks > useCartesianScale > with brush filtering data > should work with filtered data from brush"
+  ]
+}

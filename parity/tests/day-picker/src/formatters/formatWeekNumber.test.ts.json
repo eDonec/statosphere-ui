@@ -1,0 +1,8 @@
+{
+  "source": "src/formatters/formatWeekNumber.test.ts",
+  "cases": {
+    "should return the formatted week number": "open",
+    "should return the formatted week number with leading zero": "open",
+    "should format with the provided numeral system": "open"
+  }
+}

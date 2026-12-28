@@ -1,0 +1,16 @@
+{
+  "source": "test/component/Tooltip/Tooltip.multipleDataArrays.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Tooltip in chart with multiple data arrays > with default props > should select activeTooltipDataPoints",
+    "Tooltip in chart with multiple data arrays > with default props > should render two lines",
+    "Tooltip in chart with multiple data arrays > with default props > should select individual items data",
+    "Tooltip in chart with multiple data arrays > with default props > should select displayed data",
+    "Tooltip in chart with multiple data arrays > with default props > should select scale",
+    "Tooltip in chart with multiple data arrays > with default props > should highlight the first dot when hovering the first xaxis tick",
+    "Tooltip in chart with multiple data arrays > with default props > should highlight the last dot when hovering the last xaxis tick",
+    "Tooltip in chart with multiple data arrays > with defaultIndex=0 > should highlight the first dot"
+  ]
+}

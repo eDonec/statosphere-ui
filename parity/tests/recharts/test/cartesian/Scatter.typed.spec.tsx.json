@@ -1,0 +1,23 @@
+{
+  "source": "test/cartesian/Scatter.typed.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Scatter with strong typing > with all implicit types > should render Scatter with correct data and correct dataKey",
+    "Scatter with strong typing > with all implicit types > should allow using incorrect type dataKey",
+    "Scatter with strong typing > with all implicit types > should allow using non-existent dataKey",
+    "Scatter with strong typing > with all implicit types > should allow using dataKey function that returns wrong value",
+    "Scatter with strong typing > with all implicit types > should allow using dataKey function that accesses non-existent property",
+    "Scatter with strong typing > with all implicit types > should allow when Scatter data is matching Scatter dataKey as string",
+    "Scatter with strong typing > with all implicit types > should allow when Scatter data is matching Scatter dataKey as function",
+    "Scatter with strong typing > with all implicit types > should allow when Scatter data is not matching Scatter dataKey",
+    "Scatter with strong typing > with explicit Scatter type parameters > should allow correct dataKey when I type the Scatter to my data type",
+    "Scatter with strong typing > with explicit Scatter type parameters > should allow correct dataKey function when I inline type the dataKey function",
+    "Scatter with strong typing > with explicit Scatter type parameters > should allow correct dataKey function when I type the dataKey function",
+    "Scatter with strong typing > with explicit Scatter type parameters > should show error if I type the Scatter explicitly but use wrong dataKey",
+    "Scatter with strong typing > with explicit Scatter type parameters > should show error when dataKey is inline typed to return wrong value",
+    "Scatter with strong typing > with explicit Scatter type parameters > should show error when dataKey is const typed to return wrong value",
+    "Scatter event handlers > should allow calling getRelativeCoordinate with the type provided by Recharts event handler"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "source": "test/state/selectors/combiners/combineRealScaleType.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "combineRealScaleType > returns undefined when axis config is missing",
+    "combineRealScaleType > returns point for auto + category in LineChart/AreaChart",
+    "combineRealScaleType > returns point for auto + category in ComposedChart without bars, but band with bars",
+    "combineRealScaleType > returns band for auto + category in non-line-like charts",
+    "combineRealScaleType > returns linear for auto + number axes",
+    "combineRealScaleType > returns short names for log and symlog scales",
+    "combineRealScaleType > returns supported short scale names as-is",
+    "combineRealScaleType > falls back to point for already-prefixed names like scaleLog",
+    "combineRealScaleType > falls back to point for unknown string scales",
+    "combineRealScaleType > returns undefined for function scales"
+  ]
+}

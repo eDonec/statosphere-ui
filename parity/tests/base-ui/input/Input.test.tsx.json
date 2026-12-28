@@ -1,0 +1,22 @@
+{
+  "source": "packages/react/src/input/Input.test.tsx",
+  "cases": {
+    "<Input /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
+    "<Input /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
+    "<Input /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
+    "<Input /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
+    "<Input /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
+    "<Input /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Input /> > Base UI component API > ref > attaches the ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Input /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
+    "<Input /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
+    "<Input /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
+    "<Input /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
+    "<Input /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
+    "<Input /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
+    "<Input /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
+    "<Input /> > Base UI component API > prop: className > should apply the className when passed as a string": "open"
+  }
+}

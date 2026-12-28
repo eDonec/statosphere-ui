@@ -1,0 +1,14 @@
+{
+  "source": "lib/global/utils/validatePanelGroupLayout.test.ts",
+  "cases": {
+    "validatePanelGroupLayout > should accept requested layout if there are no constraints provided": "open",
+    "validatePanelGroupLayout > should normalize layouts that do not total 100%": "open",
+    "validatePanelGroupLayout > should reject layouts that do not match the number of panels": "open",
+    "validatePanelGroupLayout > minimum size constraints > should adjust the layout to account for minimum percentage sizes": "open",
+    "validatePanelGroupLayout > minimum size constraints > should account for multiple panels with minimum size constraints": "open",
+    "validatePanelGroupLayout > maximum size constraints > should adjust the layout to account for maximum percentage sizes": "open",
+    "validatePanelGroupLayout > maximum size constraints > should account for multiple panels with maximum size constraints": "open",
+    "validatePanelGroupLayout > collapsible panels > should not collapse a panel that's at or above the minimum size": "open",
+    "validatePanelGroupLayout > collapsible panels > should collapse a panel once it drops below the halfway point between collapsed and minimum percentage sizes": "open"
+  }
+}

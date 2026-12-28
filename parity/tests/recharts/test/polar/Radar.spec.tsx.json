@@ -1,0 +1,23 @@
+{
+  "source": "test/polar/Radar.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "<Radar /> > in simple chart with implicit axes > should select radial axis settings",
+    "<Radar /> > in simple chart with implicit axes > should render a polygon",
+    "<Radar /> > should render Radar in a custom component",
+    "<Radar /> > Render customized shape when shape is set to be a function",
+    "<Radar /> > Render customized shape when shape is set to be a element",
+    "<Radar /> > Render customized label when label is set to be a function",
+    "<Radar /> > Render customized label when label is set to be a react element",
+    "<Radar /> > Render customized dot when dot is set to be a function",
+    "<Radar /> > Render customized dot when dot is set to be a react element",
+    "<Radar /> > Don't render polygon when data is empty",
+    "<Radar /> > events > should fire onClick event when clicking on the radar polygon",
+    "<Radar /> > events > should fire onMouseEnter and onMouseLeave events when mouse enters and leaves the radar polygon",
+    "<Radar /> > events > should fire onMouseOver and onMouseMove events",
+    "<Radar /> > events > should fire onTouchMove and onTouchEnd events when touching the radar polygon",
+    "<Radar /> > state integration > should report its settings to Redux state, and remove it when removed from DOM"
+  ]
+}

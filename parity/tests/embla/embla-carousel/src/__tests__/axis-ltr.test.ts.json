@@ -1,0 +1,6 @@
+{
+  "source": "packages/embla-carousel/src/__tests__/axis-ltr.test.ts",
+  "cases": {
+    "➡️ Axis - Horizontal LTR > Translates correctly": "open"
+  }
+}

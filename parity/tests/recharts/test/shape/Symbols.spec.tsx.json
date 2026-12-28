@@ -1,0 +1,12 @@
+{
+  "source": "test/shape/Symbols.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "<Symbols /> > Render 1 symbol",
+    "<Symbols /> > Render 1 symbol when type is wrong",
+    "<Symbols /> > Don't render any symbol when cx is invalid",
+    "<Symbols /> > Expect no points attribute on path"
+  ]
+}

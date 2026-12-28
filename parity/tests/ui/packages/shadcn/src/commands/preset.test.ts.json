@@ -1,0 +1,29 @@
+{
+  "source": "packages/shadcn/src/commands/preset.test.ts",
+  "cases": {
+    "preset commands > decodes current preset codes": "open",
+    "preset commands > applies compatibility values for older preset codes": "open",
+    "preset commands > prints compatibility markers in human output": "open",
+    "preset commands > matches decoded preset output ordering to resolved preset output": "open",
+    "preset commands > prints decoded preset JSON with derived values": "open",
+    "preset commands > rejects invalid codes": "open",
+    "preset commands > rejects URLs": "open",
+    "preset commands > prints the create URL from preset url": "open",
+    "preset commands > prints the create URL before opening it": "open",
+    "preset commands > does not open invalid preset codes": "open",
+    "preset commands > fails when opening the browser fails": "open",
+    "preset commands > resolves a project preset using the existing resolver": "open",
+    "preset commands > prints fallback markers when resolving a project preset": "open",
+    "preset commands > prints the resolved preset as JSON": "open",
+    "preset commands > prints fallback metadata in resolved preset JSON": "open",
+    "preset commands > supports preset info as an alias for preset resolve": "open",
+    "preset commands > resolves presets from the provided cwd": "open",
+    "preset commands > prints no-config output when no components.json exists": "open",
+    "preset commands > prints null JSON when no components.json exists": "open",
+    "preset commands > prints null JSON when no preset can be resolved": "open",
+    "preset commands > matches info monorepo-root behavior": "open",
+    "preset commands > prints monorepo-root JSON for preset resolve --json": "open",
+    "preset commands > prints help when no preset subcommand is provided": "open",
+    "preset commands > errors on unknown preset subcommands": "open"
+  }
+}

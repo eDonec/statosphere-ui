@@ -1,0 +1,15 @@
+{
+  "source": "packages/react/src/floating-ui-react/hooks/useClientPoint.test.tsx",
+  "cases": {
+    "updates position from trigger props": "open",
+    "uses trigger element when dom reference is missing": "open",
+    "renders at mouse event coords": "open",
+    "cleans up window listener when closing or disabling": "open",
+    "clears virtual references on unmount without retaining a stale DOM reference": "open",
+    "axis x": "open",
+    "axis y": "open",
+    "removes window listener when cursor lands on floating element": "open",
+    "reattaches window listener after cursor returns from floating element to reference": "open",
+    "restores the DOM reference when opened by a non-mouse event": "open"
+  }
+}

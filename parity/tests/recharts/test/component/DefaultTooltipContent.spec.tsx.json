@@ -1,0 +1,12 @@
+{
+  "source": "test/component/DefaultTooltipContent.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "DefaultTooltipContent > renders without crashing, finds div with default class attr",
+    "DefaultTooltipContent > does not render any name or value when tooltip formatter returns null",
+    "DefaultTooltipContent > renders the value returned by the formatter as a recharts tooltip item",
+    "DefaultTooltipContent > renders the name and value returned by the formatter as a recharts tooltip item"
+  ]
+}

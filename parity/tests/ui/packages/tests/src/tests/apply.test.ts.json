@@ -1,0 +1,25 @@
+{
+  "source": "packages/tests/src/tests/apply.test.ts",
+  "cases": {
+    "shadcn apply > should apply a preset with --preset <code>": "open",
+    "shadcn apply > should apply a preset with positional <code>": "open",
+    "shadcn apply > should allow the same positional and flag preset values": "open",
+    "shadcn apply > should reject different positional and flag preset values": "open",
+    "shadcn apply > should offer the preset builder when no preset is provided": "open",
+    "shadcn apply > should print the preset builder url without prompting when no preset is provided with -y": "open",
+    "shadcn apply > should warn before applying and list detected components": "open",
+    "shadcn apply > should skip confirmation with -y": "open",
+    "shadcn apply > should suggest init when components.json is missing": "open",
+    "shadcn apply > should not show undefined in init guidance when components.json is missing and no preset is provided": "open",
+    "shadcn apply > should fail on invalid components.json": "open",
+    "shadcn apply > should restore components.json when applying a preset fails": "open",
+    "shadcn apply > should abort before applying when components.json cannot be backed up": "open",
+    "shadcn apply > should guide the user to a workspace when run from a monorepo root": "open",
+    "shadcn apply > should update the project config and reinstall detected components": "open",
+    "shadcn apply > should preserve rtl when applying a named preset": "open",
+    "shadcn apply > should preserve the current base for raw preset urls": "open",
+    "shadcn apply > should preserve rtl for raw preset urls": "open",
+    "shadcn apply > should preserve non-preset config when applying a preset": "open",
+    "shadcn apply > should keep vite component output rtl-aware when applying a new preset": "open"
+  }
+}

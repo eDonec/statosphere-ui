@@ -1,0 +1,10 @@
+{
+  "source": "www/test/sitemap.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "sitemap > should have routes that match the main navigation source",
+    "sitemap > should suffix every route with a trailing slash"
+  ]
+}

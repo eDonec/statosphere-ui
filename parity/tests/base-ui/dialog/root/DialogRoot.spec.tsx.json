@@ -1,0 +1,6 @@
+{
+  "source": "packages/react/src/dialog/root/DialogRoot.spec.tsx",
+  "cases": {
+    "types": "open"
+  }
+}

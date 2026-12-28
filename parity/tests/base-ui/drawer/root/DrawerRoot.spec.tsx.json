@@ -1,0 +1,6 @@
+{
+  "source": "packages/react/src/drawer/root/DrawerRoot.spec.tsx",
+  "cases": {
+    "types": "open"
+  }
+}

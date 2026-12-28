@@ -1,0 +1,31 @@
+{
+  "source": "packages/react/src/preview-card/root/PreviewCardRoot.detached-triggers.test.tsx",
+  "cases": {
+    "<PreviewCard.Root /> > multiple triggers within Root > should open the preview card with any trigger on hover": "open",
+    "<PreviewCard.Root /> > multiple triggers within Root > should open the preview card immediately when hovering another trigger": "open",
+    "<PreviewCard.Root /> > multiple triggers within Root > should open the preview card with any trigger on focus": "open",
+    "<PreviewCard.Root /> > multiple triggers within Root > should open again after escape when focusing another trigger": "open",
+    "<PreviewCard.Root /> > multiple triggers within Root > should switch immediately when focusing another trigger while open": "open",
+    "<PreviewCard.Root /> > multiple triggers within Root > should set the payload and render content based on its value": "open",
+    "<PreviewCard.Root /> > multiple triggers within Root > should close when the active trigger unmounts": "open",
+    "<PreviewCard.Root /> > multiple triggers within Root > should remain open when the active trigger unmount close is canceled": "open",
+    "<PreviewCard.Root /> > multiple triggers within Root > should reuse the popup and positioner DOM nodes when switching triggers": "open",
+    "<PreviewCard.Root /> > multiple triggers within Root > should allow controlling the preview card state programmatically": "open",
+    "<PreviewCard.Root /> > multiple triggers within Root > allows setting an initially open preview card": "open",
+    "<PreviewCard.Root /> > multiple detached triggers > should open the preview card with any trigger on hover": "open",
+    "<PreviewCard.Root /> > multiple detached triggers > should open the preview card with any trigger on focus": "open",
+    "<PreviewCard.Root /> > multiple detached triggers > should reposition to a different trigger when reopened with keepMounted=true": "open",
+    "<PreviewCard.Root /> > multiple detached triggers > should set the payload and render content based on its value": "open",
+    "<PreviewCard.Root /> > multiple detached triggers > should close when the active detached trigger unmounts": "open",
+    "<PreviewCard.Root /> > multiple detached triggers > should reuse the popup and positioner DOM nodes when switching triggers": "open",
+    "<PreviewCard.Root /> > multiple detached triggers > should allow controlling the preview card state programmatically": "open",
+    "<PreviewCard.Root /> > multiple detached triggers > allows setting an initially open preview card": "open",
+    "<PreviewCard.Root /> > multiple detached triggers > should not have inline scale style after switching triggers": "open",
+    "<PreviewCard.Root /> > multiple detached triggers > opens immediately when entering trigger B during trigger A close transition": "open",
+    "<PreviewCard.Root /> > multiple detached triggers > still respects trigger B open delay after trigger A close transition finishes": "open",
+    "<PreviewCard.Root /> > multiple detached triggers > reopens immediately when re-hovering trigger A during its close transition": "open",
+    "<PreviewCard.Root /> > multiple detached triggers > respects open delay on later same-trigger hovers after close lifecycle finishes": "open",
+    "<PreviewCard.Root /> > imperative actions on the handle > opens and closes the preview card": "open",
+    "<PreviewCard.Root /> > imperative actions on the handle > sets the payload associated with the trigger": "open"
+  }
+}

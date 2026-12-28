@@ -1,0 +1,19 @@
+{
+  "source": "apps/v4/lib/registry-health/score.test.ts",
+  "standing": {
+    "excluded": "The registry directory of the website is left out of the port: docs/plan.md."
+  },
+  "cases": [
+    "calculateRegistryHealth > derives the published total from rounded components",
+    "calculateRegistryHealth > explains when baseline observations are still being collected",
+    "calculateRegistryHealth > gives unknown hygiene signals half credit",
+    "calculateRegistryHealth > uses a cadence-scaled prior for weekly dry runs",
+    "calculateRegistryHealth > excludes challenge observations from availability",
+    "calculateRegistryHealth > hides a registry only after seven days unavailable",
+    "calculateRegistryHealth > keeps an unavailable registry visible before seven days",
+    "calculateRegistryHealth > keeps a long outage hidden through the first recovery success",
+    "calculateRegistryHealth > requires two successful checks to recover from availability degradation",
+    "calculateRegistryHealth > explains each degraded status condition",
+    "calculateRegistryHealth > recovers correctness degradation when its condition clears"
+  ]
+}

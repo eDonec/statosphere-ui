@@ -1,0 +1,12 @@
+{
+  "source": "test-vr/tests/RadarChart/RadarChart.datatypes.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "number angle type with explicit domain",
+    "number angle type with default domain",
+    "category angle type",
+    "should be correct angle with odd number of points"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "source": "packages/registry/src/add-components.test.ts",
+  "cases": {
+    "addComponents > throws when registry items cannot be resolved": "open",
+    "addComponents > passes non-interactive mode to prompt-capable updaters": "open",
+    "addComponents > leaves the warning for a skipped tailwind config to updateTailwindConfig": "open",
+    "addComponents > reuses a pre-resolved registry tree": "open",
+    "addComponents > passes pending heading font markers into updateFiles before CSS is written": "open",
+    "validateFilesTarget > rejects target-less file whose path escapes root": "open",
+    "validateFilesTarget > rejects target-less file with absolute escaping path": "open",
+    "validateFilesTarget > still rejects unsafe target": "open",
+    "validateFilesTarget > allows normal target-less file": "open",
+    "validateFilesTarget > allows normal nested target-less path": "open",
+    "validateFilesTarget > allows safe target": "open"
+  }
+}

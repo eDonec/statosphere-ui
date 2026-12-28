@@ -1,0 +1,10 @@
+{
+  "source": "apps/v4/registry/calendar.test.ts",
+  "cases": {
+    "calendar registry items > ${relative(appDir, file)} uses the react-day-picker v10 month_grid class key": "open",
+    "calendar registry items > ${relative(appDir, file)} uses the react-day-picker v10 month_grid class key (2)": "open",
+    "calendar registry items > ${relative(appDir, file)} uses the react-day-picker v10 month_grid class key (3)": "open",
+    "calendar registry items > ${relative(appDir, file)} publishes the react-day-picker v10 month_grid class key": "open",
+    "calendar registry items > ${relative(appDir, file)} publishes the react-day-picker v10 month_grid class key (2)": "open"
+  }
+}

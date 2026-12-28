@@ -1,0 +1,27 @@
+{
+  "source": "test-vr/tests/Text.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Text with default props",
+    "Text with verticalAnchor",
+    "Text with maxLines",
+    "Text with maxLines + width",
+    "Text with width + verticalAnchor",
+    "Text with scaleToFit and width",
+    "Text with scaleToFit without width (no effect)",
+    "Text with angle rotation around pivot point",
+    "Text with maxLines without width (no effect)",
+    "Text with scaleToFit bypassing maxLines",
+    "Text with ellipsis truncation",
+    "Text with breakAll character breaking",
+    "Text with different textAnchor alignments",
+    "Text with undefined and null children",
+    "Text with numeric children",
+    "Text with complex style and lineHeight combinations",
+    "Text with angle and textAnchor combinations",
+    "Text with scaleToFit and angle combination",
+    "Text with width + verticalAnchor + scaleToFit combination"
+  ]
+}

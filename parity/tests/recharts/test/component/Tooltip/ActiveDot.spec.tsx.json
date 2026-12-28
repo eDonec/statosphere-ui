@@ -1,0 +1,22 @@
+{
+  "source": "test/component/Tooltip/ActiveDot.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "ActiveDot > as a child of AreaChart > should render default activeDot and give it props",
+    "ActiveDot > as a child of AreaChart > should clone custom Dot element and inject extra sneaky props",
+    "ActiveDot > as a child of AreaChart > should render custom Dot component, give it props, and render what it returned",
+    "ActiveDot > as a child of LineChart > should render default activeDot and give it props",
+    "ActiveDot > as a child of LineChart > should clone custom Dot element and inject extra sneaky props",
+    "ActiveDot > as a child of LineChart > should render custom Dot component, give it props, and render what it returned",
+    "ActiveDot > LineChart domain visibility guard > should suppress active dot and tooltip when all data is outside the visible domain (allowDataOverflow=true)",
+    "ActiveDot > LineChart domain visibility guard > should suppress active dot and tooltip when all data is outside the visible domain (allowDataOverflow=false)",
+    "ActiveDot > as a child of ComposedChart with Line > should render default activeDot and give it props",
+    "ActiveDot > as a child of ComposedChart with Line > should clone custom Dot element and inject extra sneaky props",
+    "ActiveDot > as a child of ComposedChart with Line > should render custom Dot component, give it props, and render what it returned",
+    "ActiveDot > as a child of RadarChart > should render default activeDot and give it props",
+    "ActiveDot > as a child of RadarChart > should clone custom Dot element and inject extra sneaky props",
+    "ActiveDot > as a child of RadarChart > should render custom Dot component, give it props, and render what it returned"
+  ]
+}

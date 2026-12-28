@@ -1,0 +1,13 @@
+{
+  "source": "test/util/BarUtils.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "BarUtils > minPointSizeCallback > should return a number if number is passed",
+    "BarUtils > minPointSizeCallback > should return a number if a function is passed that returns a number",
+    "BarUtils > minPointSizeCallback > should return a number if a function is passed that takes null and returns a number",
+    "BarUtils > minPointSizeCallback > should return a number if a function is passed that takes undefined and returns a number",
+    "BarUtils > minPointSizeCallback > should throw an invariant when any other datatype is passed as value"
+  ]
+}

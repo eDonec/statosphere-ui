@@ -1,0 +1,6 @@
+{
+  "source": "src/labels/labelNext.test.ts",
+  "cases": {
+    "should return the label": "open"
+  }
+}

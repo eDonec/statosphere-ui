@@ -1,0 +1,32 @@
+{
+  "source": "packages/react/src/internals/composite/root/CompositeRoot.test.tsx",
+  "cases": {
+    "Composite > list > does not add aria-orientation when orientation is set": "open",
+    "Composite > list > controlled mode": "open",
+    "Composite > list > uncontrolled mode": "open",
+    "Composite > list > keeps native input behavior when the native target differs from the synthetic target": "open",
+    "Composite > list > updates the order of items": "open",
+    "Composite > list > Home and End keys > Home key moves focus to the first item": "open",
+    "Composite > list > Home and End keys > End key moves focus to the last item": "open",
+    "Composite > list > calls onLoop and uses its return value": "open",
+    "Composite > list > does not loop or call onLoop when loopFocus is disabled": "open",
+    "Composite > list > rtl > horizontal orientation": "open",
+    "Composite > list > rtl > both horizontal and vertical orientation": "open",
+    "Composite > grid > uniform 1x1 items": "open",
+    "Composite > grid > calls onLoop while navigating through grid cells": "open",
+    "Composite > grid > calls onLoop when looping vertically between rows": "open",
+    "Composite > grid > stays on the current item when onLoop returns prevIndex": "open",
+    "Composite > grid > does not loop or call onLoop when loopFocus is disabled": "open",
+    "Composite > grid > skips disabled indices": "open",
+    "Composite > grid > packs items into earlier gaps when dense": "open",
+    "Composite > grid > rtl > horizontal orientation": "open",
+    "Composite > grid > rtl > both horizontal and vertical orientation": "open",
+    "Composite > grid > rtl > uses the forward edge when navigating from a spanning item": "open",
+    "Composite > prop: disabledIndices > moves the initial tab stop to the first enabled item when the default item is disabled": "open",
+    "Composite > prop: disabledIndices > keeps the initial tab stop when all items are disabled": "open",
+    "Composite > prop: disabledIndices > disables navigating item when their index is included": "open",
+    "Composite > prop: disabledIndices > allows navigating items disabled in the DOM when their index is excluded": "open",
+    "Composite > prop: modifierKeys > prevents arrow key navigation when any modifier key is pressed by default": "open",
+    "Composite > prop: modifierKeys > specifies allowed modifier keys that do not prevent arrow key navigation when pressed": "open"
+  }
+}

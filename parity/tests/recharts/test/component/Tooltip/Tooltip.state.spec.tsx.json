@@ -1,0 +1,11 @@
+{
+  "source": "test/component/Tooltip/Tooltip.state.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Tooltip state integration > with explicit settings > should publish its settings to Redux store",
+    "Tooltip state integration > with default settings > should publish its settings to Redux store",
+    "Tooltip state integration > with implicit settings > should read initial settings from Redux store"
+  ]
+}

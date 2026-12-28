@@ -1,0 +1,13 @@
+{
+  "source": "test/cartesian/Bar.truncateByDomain.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Bar stacked with truncateByDomain > wins > selectBarRectangles",
+    "Bar stacked with truncateByDomain > wins > selectChartDataWithIndexesIfNotInPanorama",
+    "Bar stacked with truncateByDomain > wins > selectDisplayedStackedData",
+    "Bar stacked with truncateByDomain > wins > selectStackGroups",
+    "Bar stacked with truncateByDomain > should render bars"
+  ]
+}

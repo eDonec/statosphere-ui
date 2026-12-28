@@ -1,0 +1,7 @@
+{
+  "source": "test/tests/with-scaled-background.spec.ts",
+  "cases": {
+    "With scaled background > should scale background": "open",
+    "With scaled background > should scale background when dragging": "open"
+  }
+}

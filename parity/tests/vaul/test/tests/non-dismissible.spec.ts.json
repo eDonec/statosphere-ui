@@ -1,0 +1,8 @@
+{
+  "source": "test/tests/non-dismissible.spec.ts",
+  "cases": {
+    "Non-dismissible > should not close on background interaction": "open",
+    "Non-dismissible > should not close when dragged down": "open",
+    "Non-dismissible > should close when the dismiss button is clicked": "open"
+  }
+}

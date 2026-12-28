@@ -1,0 +1,12 @@
+{
+  "source": "test/state/selectors/scatterSelectors.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "selectScatterPoints > should return undefined when called out of Recharts context",
+    "selectScatterPoints > should return undefined when called with initial state",
+    "selectScatterPoints > in a chart that does not support Scatter > should return undefined",
+    "selectScatterPoints > when data is defined on Scatter child > should return computed scatter points"
+  ]
+}

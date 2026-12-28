@@ -1,0 +1,11 @@
+{
+  "source": "www/test/docs/api/api.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "API docs > ${componentName} > should have non-empty name",
+    "API docs > ${componentName} > prop ${prop.name} > should have non-empty name",
+    "API docs > ${componentName} > prop ${prop.name} > should have non-empty type"
+  ]
+}

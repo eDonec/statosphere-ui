@@ -1,0 +1,14 @@
+{
+  "source": "apps/v4/lib/registry-health/blob.test.ts",
+  "standing": {
+    "excluded": "The registry directory of the website is left out of the port: docs/plan.md."
+  },
+  "cases": [
+    "loadRegistryMonitorState > returns null on the first run",
+    "loadRegistryMonitorState > validates stored state before using it",
+    "loadRegistryHealthSnapshot > reads and validates the private latest snapshot",
+    "loadRegistryHealthSnapshot > rejects an invalid latest snapshot",
+    "publishRegistryHealth > publishes immutable history before overwriting state and latest",
+    "cleanRegistryHealthHistory > paginates listings and deletes expired history"
+  ]
+}

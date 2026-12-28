@@ -1,0 +1,11 @@
+{
+  "source": "test/chart/AreaChart.typed.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "AreaChart with strong typing > should allow implicit chart typing",
+    "AreaChart with strong typing > should allow explicit chart typing",
+    "AreaChart with strong typing > should show error when chart data shape does not match explicit generic type"
+  ]
+}

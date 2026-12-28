@@ -1,0 +1,21 @@
+{
+  "source": "packages/react/src/toast/createToastManager.test.tsx",
+  "cases": {
+    "createToastManager > add > adds a toast": "open",
+    "createToastManager > add > returns a toast id": "open",
+    "createToastManager > add > upserts a toast when adding with an existing id": "open",
+    "createToastManager > promise > adds a toast with the loading state that is updated with the success state": "open",
+    "createToastManager > promise > does not inherit a loading timeout when success does not specify one": "open",
+    "createToastManager > promise > adds a toast with the loading state that is updated with the error state": "open",
+    "createToastManager > promise > does not reopen a dismissed promise toast when it resolves": "open",
+    "createToastManager > update > updates a toast": "open",
+    "createToastManager > update > resets the auto-dismiss timer when updating with the same timeout value": "open",
+    "createToastManager > update > resets the auto-dismiss timer when updating from 0 to a timeout, then updating with the same timeout again": "open",
+    "createToastManager > update > auto-dismisses when updating timeout from 0 to a positive value": "open",
+    "createToastManager > update > schedules a timer when updating a loading toast to a non-loading type": "open",
+    "createToastManager > update > does not clear the auto-dismiss timer when updated twice before a re-render": "open",
+    "createToastManager > close > closes a toast": "open",
+    "createToastManager > close > closes all toasts": "open",
+    "createToastManager > close > does not call onClose when closing toasts that are already ending": "open"
+  }
+}

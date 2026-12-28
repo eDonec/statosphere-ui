@@ -1,0 +1,14 @@
+{
+  "source": "examples/Dropdown.test.tsx",
+  "cases": {
+    "should display the month dropdown": "open",
+    "should display the year dropdown": "open",
+    "should disable the months before startMonth": "open",
+    "should disable the months after endMonth": "open",
+    "when choosing a month > should display the month": "open",
+    "when choosing a year > should display the year": "open",
+    "when choosing a year > should display the first available month when selecting a month before startMonth": "open",
+    "when choosing a year > should display the last available month when selecting a month after endMonth": "open",
+    "when choosing a disabled month > should display the first available month": "open"
+  }
+}

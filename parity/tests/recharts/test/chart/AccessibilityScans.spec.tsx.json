@@ -1,0 +1,22 @@
+{
+  "source": "test/chart/AccessibilityScans.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Static scanning for accessibility markup issues > Area chart",
+    "Static scanning for accessibility markup issues > chart with accessibilityLayer",
+    "Static scanning for accessibility markup issues > chart with accessibilityLayer=false",
+    "Static scanning for accessibility markup issues > Chart with tooltip, legend, axes, brush, grid, margins",
+    "Static scanning for accessibility markup issues > Bar chart",
+    "Static scanning for accessibility markup issues > Funnel chart",
+    "Static scanning for accessibility markup issues > Line chart",
+    "Static scanning for accessibility markup issues > Pie chart",
+    "Static scanning for accessibility markup issues > Radar chart",
+    "Static scanning for accessibility markup issues > Radial bar chart",
+    "Static scanning for accessibility markup issues > Sankey chart",
+    "Static scanning for accessibility markup issues > Scatter chart",
+    "Static scanning for accessibility markup issues > Sunburst",
+    "Static scanning for accessibility markup issues > Treemap"
+  ]
+}

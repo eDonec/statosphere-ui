@@ -1,0 +1,9 @@
+{
+  "source": "lib/global/utils/findMatchingHitRegions.test.ts",
+  "cases": {
+    "findMatchingHitRegions > empty groups": "open",
+    "findMatchingHitRegions > group": "open",
+    "findMatchingHitRegions > nested groups": "open",
+    "findMatchingHitRegions > should skip disabled groups": "open"
+  }
+}

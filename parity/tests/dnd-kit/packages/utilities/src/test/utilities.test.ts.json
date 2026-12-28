@@ -1,0 +1,6 @@
+{
+  "source": "packages/utilities/src/test/utilities.test.ts",
+  "cases": {
+    "@dnd-kit/utilities > works": "open"
+  }
+}

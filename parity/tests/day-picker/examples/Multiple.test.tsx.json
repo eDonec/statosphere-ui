@@ -1,0 +1,9 @@
+{
+  "source": "examples/Multiple.test.tsx",
+  "cases": {
+    "when a day is clicked > should appear as selected": "open",
+    "when a day is clicked > when the same day is clicked again > should appear as not selected": "open",
+    "when a day is clicked > when a second day is clicked > the first day should appear as selected": "open",
+    "when a day is clicked > when a second day is clicked > the second day should appear as selected": "open"
+  }
+}

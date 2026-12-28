@@ -1,0 +1,6 @@
+{
+  "source": "packages/react/src/select/root/SelectRoot.spec.tsx",
+  "cases": {
+    "types": "open"
+  }
+}

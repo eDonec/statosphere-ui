@@ -1,0 +1,7 @@
+{
+  "source": "packages/registry/src/env-loader.test.ts",
+  "cases": {
+    "loadEnvFiles > can load project variables without mutating process.env": "open",
+    "loadEnvFiles > preserves existing values and env file priority": "open"
+  }
+}

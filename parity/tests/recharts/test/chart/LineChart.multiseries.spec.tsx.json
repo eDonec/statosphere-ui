@@ -1,0 +1,10 @@
+{
+  "source": "test/chart/LineChart.multiseries.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "LineChart with multiple data series > useActiveTooltipDataPoints",
+    "LineChart with multiple data series > should activate dots on both lines when hovering over the chart"
+  ]
+}

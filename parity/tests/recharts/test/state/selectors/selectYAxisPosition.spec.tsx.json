@@ -1,0 +1,11 @@
+{
+  "source": "test/state/selectors/selectYAxisPosition.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "selectYAxisPosition > should return undefined when called out of Recharts context",
+    "selectYAxisPosition > should return {\"x\":0,\"y\":5} when called with initial state",
+    "selectYAxisPosition > should be stable between renders"
+  ]
+}

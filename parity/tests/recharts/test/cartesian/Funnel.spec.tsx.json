@@ -1,0 +1,17 @@
+{
+  "source": "test/cartesian/Funnel.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "<Funnel /> > Render 5 Trapezoid in a simple funnel",
+    "<Funnel /> > Render 5 Trapezoid with animation in a simple funnel",
+    "<Funnel /> > Can render in a custom component",
+    "<Funnel /> > Don't render any Trapezoid when data is empty",
+    "<Funnel /> > Don't render any Trapezoid when set hide",
+    "<Funnel /> > active shape in simple funnel",
+    "<Funnel /> > Renders funnel custom cell in simple FunnelChart",
+    "<Funnel /> > Renders funnel custom label in simple FunnelChart",
+    "<Funnel /> > should assert the differences between a normal and reversed Funnel"
+  ]
+}

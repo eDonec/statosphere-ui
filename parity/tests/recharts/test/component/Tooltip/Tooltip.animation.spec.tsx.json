@@ -1,0 +1,16 @@
+{
+  "source": "test/component/Tooltip/Tooltip.animation.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Tooltip animation > with default content > when tooltip is displayed first time > should select isActive: true",
+    "Tooltip animation > with default content > when tooltip is displayed first time > should animate towards the final position",
+    "Tooltip animation > with default content > when tooltip is displayed first time > should start at 0,0",
+    "Tooltip animation > with default content > when tooltip hides, and then shows again > should animate towards the final position",
+    "Tooltip animation > with custom content > when tooltip is displayed first time > should select isActive: true",
+    "Tooltip animation > with custom content > when tooltip is displayed first time > should animate towards the final position",
+    "Tooltip animation > with custom content > when tooltip is displayed first time > should start at 0,0",
+    "Tooltip animation > with custom content > when tooltip hides, and then shows again > should animate towards the final position"
+  ]
+}

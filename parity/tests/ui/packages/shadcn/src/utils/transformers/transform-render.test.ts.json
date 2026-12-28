@@ -1,0 +1,17 @@
+{
+  "source": "packages/shadcn/src/utils/transformers/transform-render.test.ts",
+  "cases": {
+    "transformRender > DropdownMenuTrigger with Button render and text children > moves children into render prop component": "open",
+    "transformRender > render prop with multiple props > preserves all props on render component": "open",
+    "transformRender > render prop with no props on component > handles render component without props": "open",
+    "transformRender > complex children content > preserves complex children including JSX": "open",
+    "transformRender > parent with additional attributes > preserves parent attributes": "open",
+    "transformRender > no children > does not transform when there are no children": "open",
+    "transformRender > render prop already has children > does not transform when render component already has children": "open",
+    "transformRender > non-base style > does not transform when style is not base-*": "open",
+    "transformRender > multiple render elements > transforms multiple render elements in same file": "open",
+    "transformRender > idempotency > running twice produces same output": "open",
+    "transformRender > expression children > handles expression children": "open",
+    "transformRender > anchor render element > handles anchor tag as render element": "open"
+  }
+}

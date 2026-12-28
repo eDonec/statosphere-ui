@@ -1,0 +1,8 @@
+{
+  "source": "examples/Start.test.tsx",
+  "cases": {
+    "should display the next month button": "open",
+    "should display the previous month buttons": "open",
+    "when a day is clicked > should appear as selected": "open"
+  }
+}

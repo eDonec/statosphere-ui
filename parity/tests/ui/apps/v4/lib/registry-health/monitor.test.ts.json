@@ -1,0 +1,39 @@
+{
+  "source": "apps/v4/lib/registry-health/monitor.test.ts",
+  "standing": {
+    "excluded": "The registry directory of the website is left out of the port: docs/plan.md."
+  },
+  "cases": [
+    "runRegistryMonitor > publishes separate ranking metadata using unique catalog names",
+    "runRegistryMonitor > does not publish a catalog size before a valid index has been observed",
+    "runRegistryMonitor > distinguishes a valid empty catalog from missing catalog data",
+    "runRegistryMonitor > retains the last valid catalog count when the latest index is invalid",
+    "runRegistryMonitor > accepts schema-valid path item docs/expert with payload name expert",
+    "runRegistryMonitor > accepts schema-valid path item c-aspect-ratio/base-nova with payload name c-aspect-ratio",
+    "runRegistryMonitor > accepts schema-valid path item button with payload name button",
+    "runRegistryMonitor > still fails a flat catalog item whose payload name does not match",
+    "runRegistryMonitor > still validates the schema of path-based items",
+    "runRegistryMonitor > repairs legacy path-item history once while preserving other signals",
+    "runRegistryMonitor > selects the same shuffled CLI sample regardless of catalog order",
+    "runRegistryMonitor > allows another CLI check after every catalog item has been sampled",
+    "runRegistryMonitor > does not repeat the last CLI item when a small catalog has been fully sampled",
+    "runRegistryMonitor > records completion separately from the observation time",
+    "runRegistryMonitor > records a successful hourly index observation",
+    "runRegistryMonitor > starts an outage from the last successful index check",
+    "runRegistryMonitor > clears availability recovery after two valid index checks",
+    "runRegistryMonitor > records a challenge without lowering availability",
+    "runRegistryMonitor > allows an existing outage to become unavailable during a challenge",
+    "runRegistryMonitor > refreshes hygiene after a reachable invalid index",
+    "runRegistryMonitor > rotates enough daily items to cover a catalog in thirty days",
+    "runRegistryMonitor > excludes item challenges from validation rates",
+    "runRegistryMonitor > runs one rotating weekly dry-run item",
+    "runRegistryMonitor > discards invalid pre-tsconfig dry runs and reruns the weekly check",
+    "runRegistryMonitor > continues weekly rotation after dry-run history is trimmed",
+    "runRegistryMonitor > runs delayed auto checks using their last run timestamps",
+    "runRegistryMonitor > skips auto checks until their elapsed intervals",
+    "runRegistryMonitor > runs auto checks for state without last run timestamps",
+    "runRegistryMonitor > runs auto checks when last run timestamps are in the future",
+    "runRegistryMonitor > limits concurrent CLI dry runs to four",
+    "runRegistryMonitor > resolves {style} urls with the default style"
+  ]
+}

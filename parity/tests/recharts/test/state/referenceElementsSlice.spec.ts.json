@@ -1,0 +1,11 @@
+{
+  "source": "test/state/referenceElementsSlice.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "referenceElementsSlice > should add and remove reference dot",
+    "referenceElementsSlice > should add and remove reference area",
+    "referenceElementsSlice > should add and remove reference line"
+  ]
+}

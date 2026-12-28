@@ -1,0 +1,10 @@
+{
+  "source": "test-vr/tests/www/CoordinateSystems.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "DataSnapExample",
+    "AxisTickSnapExample"
+  ]
+}

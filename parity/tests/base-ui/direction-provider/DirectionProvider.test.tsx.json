@@ -1,0 +1,7 @@
+{
+  "source": "packages/react/src/direction-provider/DirectionProvider.test.tsx",
+  "cases": {
+    "<DirectionProvider /> > defaults useDirection to ltr outside a provider": "open",
+    "<DirectionProvider /> > provides the configured direction to descendants": "open"
+  }
+}

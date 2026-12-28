@@ -1,0 +1,10 @@
+{
+  "source": "omnidoc/verifyExamples.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Documentation Examples Coverage > Export: %s > has at least one example usage",
+    "Documentation Examples Coverage > Export: %s > Props > prop: %s has example usage"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "source": "apps/playground/src/tests/with-autofocus.spec.ts",
+  "cases": {
+    "With autofocus tests > should autofocus": "open"
+  }
+}

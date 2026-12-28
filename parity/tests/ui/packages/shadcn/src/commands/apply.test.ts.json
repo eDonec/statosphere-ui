@@ -1,0 +1,23 @@
+{
+  "source": "packages/shadcn/src/commands/apply.test.ts",
+  "cases": {
+    "resolveApplyInitUrl > should keep aria as the current base": "open",
+    "resolveApplyInitUrl > should include the inferred template for preset codes": "open",
+    "resolveApplyInitUrl > should include the inferred template for named presets": "open",
+    "resolveApplyInitUrl > should keep the current base for raw preset URLs without injecting a template": "open",
+    "resolveApplyInitUrl > should include only for preset codes": "open",
+    "resolveApplyInitUrl > should include only for named presets": "open",
+    "resolveApplyInitUrl > should include only for raw preset URLs": "open",
+    "resolveApplyInitUrl > should preserve only from raw preset URLs": "open",
+    "parseApplyOnlyParts > returns undefined when only is omitted": "open",
+    "parseApplyOnlyParts > rejects missing only values with allowed values": "open",
+    "parseApplyOnlyParts > normalizes explicit values and aliases": "open",
+    "parseApplyOnlyParts > dedupes and accepts plural aliases": "open",
+    "parseApplyOnlyParts > rejects invalid values": "open",
+    "getPresetUrlOnly > reads only from shadcn init URLs": "open",
+    "getPresetUrlOnly > reads only from non-shadcn init URLs": "open",
+    "getPresetUrlOnly > ignores only on non-init URLs": "open",
+    "validateApplyOnlyPreset > rejects only without a preset": "open",
+    "validateApplyOnlyPreset > allows only with a preset": "open"
+  }
+}

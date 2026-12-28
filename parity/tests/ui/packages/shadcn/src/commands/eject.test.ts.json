@@ -1,0 +1,11 @@
+{
+  "source": "packages/shadcn/src/commands/eject.test.ts",
+  "cases": {
+    "runEject > inlines shadcn/tailwind.css and removes the dependency": "open",
+    "runEject > removes shadcn from devDependencies": "open",
+    "runEject > skips dependency removal when shadcn is not in package.json": "open",
+    "runEject > removes shadcn from package.json for deno": "open",
+    "runEject > exits when shadcn/tailwind.css is not imported": "open",
+    "runEject > shows monorepo suggestions when run from a monorepo root": "open"
+  }
+}

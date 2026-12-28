@@ -1,0 +1,11 @@
+{
+  "source": "packages/react/src/utils/popups/popupTriggerMap.test.ts",
+  "cases": {
+    "PopupTriggerMap > adds and retrieves elements by id": "open",
+    "PopupTriggerMap > replaces an existing element when the id is reused": "open",
+    "PopupTriggerMap > deletes elements by id": "open",
+    "PopupTriggerMap > does not duplicate when the same element is added twice with the same id": "open",
+    "PopupTriggerMap > throws in non-production when the same element is registered under multiple ids": "open",
+    "PopupTriggerMap > does not throw in production when the same element is registered under multiple ids": "open"
+  }
+}

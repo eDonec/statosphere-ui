@@ -1,0 +1,31 @@
+{
+  "source": "packages/registry/src/codemod/string-literals.test.ts",
+  "cases": {
+    "StringLiterals > lists the string literals in source order, directives included": "open",
+    "StringLiterals > lists the templates without substitutions in source order": "open",
+    "StringLiterals > lists the literals inside a node": "open",
+    "StringLiterals > reads the value of \"x = \\\"a\\\\\\\"b\\\"\"": "open",
+    "StringLiterals > reads the value of \"x = 'it\\\\'s'\"": "open",
+    "StringLiterals > reads the value of \"x = \\\"a\\\\\\nb\\\"\"": "open",
+    "StringLiterals > reads the value of \"x = \\\"\\\\u0062g\\\"\"": "open",
+    "StringLiterals > reads the value of \"\\\"use \\\\x41\\\"\"": "open",
+    "StringLiterals > reads the value of \"x = <a b=\\\"&amp;\\\\n\\\" />\"": "open",
+    "StringLiterals > reads the value of \"x = `a\\\\nb`\"": "open",
+    "StringLiterals > reads the value of \"x = `a\\r\\nb`\"": "open",
+    "StringLiterals > reads the value of \"x = `a\\\\x`\"": "open",
+    "StringLiterals > sets the value of \"x = \\\"a\\\"\" to \"say \\\"hi\\\"\"": "open",
+    "StringLiterals > sets the value of \"x = 'a'\" to \"it's \\\"x\\\"\"": "open",
+    "StringLiterals > sets the value of \"x = \\\"a\\\"\" to \"a\\nb\"": "open",
+    "StringLiterals > sets the value of \"x = \\\"a\\\"\" to \"a\\r\\nb\"": "open",
+    "StringLiterals > sets the value of \"x = \\\"a\\\"\" to \"a\\\\b\"": "open",
+    "StringLiterals > sets the value of \"x = `a`\" to \"a\\nb`c\"": "open",
+    "StringLiterals > sets the value of \"x = <a b=\\\"a\\\" />\" to \"c\\\"d\"": "open",
+    "StringLiterals > sets the value of \"x = <a b='a' />\" to \"c\\nd\"": "open",
+    "StringLiterals > sets the value of \"\\\"use client\\\"\" to \"use 'x'\"": "open",
+    "StringLiterals > reads what TypeScript parses from \"x = \\\"a\\\"\" after setting \"\\\\x41\"": "open",
+    "StringLiterals > reads what TypeScript parses from \"x = <a b=\\\"a\\\" />\" after setting \"\\\\x41\"": "open",
+    "StringLiterals > reads what TypeScript parses from \"x = `a`\" after setting \"\\\\x41\"": "open",
+    "StringLiterals > reads what TypeScript parses from \"x = \\\"a\\\"\" after setting \"a\\nb\"": "open",
+    "StringLiterals > keeps the last value set": "open"
+  }
+}

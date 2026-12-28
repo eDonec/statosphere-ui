@@ -1,0 +1,17 @@
+{
+  "source": "www/test/color-mode.client.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "origin: system; mode: light",
+    "origin: system; mode: dark",
+    "origin: storage; mode: light",
+    "origin: storage; mode: dark",
+    "storage event",
+    "system color scheme change",
+    "listener",
+    "ColorModePicker",
+    "ColorModeWatcher"
+  ]
+}

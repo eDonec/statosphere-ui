@@ -1,0 +1,21 @@
+{
+  "source": "test/cartesian/Bar.animation.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Bar animation > with isAnimationActive=false > should render without animation",
+    "Bar animation > with isAnimationActive=false > should not call animation start or end callbacks",
+    "Bar animation > initial animation with simple props > should first render with no bars at all",
+    "Bar animation > initial animation with simple props > should call onAnimationStart callback when the animation begins",
+    "Bar animation > initial animation with simple props > should call onAnimationEnd callback when the animation ends",
+    "Bar animation > initial animation with simple props > should animate bars",
+    "Bar animation > when changing dataKey prop > interaction after initial animation completes > should animate bar heights",
+    "Bar animation > when changing dataKey prop > interaction in the middle of the initial animation > should animate the bar heights from the intermediate state",
+    "Bar animation > when the Bar has a key prop to force re-animation > should re-run the initial animation from the beginning",
+    "Bar animation > tests that change data array > interaction after initial animation completes > should animate from 2 to 10 bars",
+    "Bar animation > tests that change data array > interaction in the middle of the initial animation > should animate from 2 to 10 bars from the intermediate state",
+    "Bar animation > when the bar element hides during the animation > should not crash when the bar hides during the animation",
+    "Bar animation > when the bar element hides during the animation > should restart the animation from the beginning when the bar appears again"
+  ]
+}

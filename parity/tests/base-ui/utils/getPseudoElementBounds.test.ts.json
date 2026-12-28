@@ -1,0 +1,7 @@
+{
+  "source": "packages/react/src/utils/getPseudoElementBounds.test.ts",
+  "cases": {
+    "getPseudoElementBounds > does not read pseudo-element styles in jsdom": "open",
+    "getPseudoElementBounds > includes pseudo-element bounds in browsers": "open"
+  }
+}

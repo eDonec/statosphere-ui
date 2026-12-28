@@ -1,0 +1,9 @@
+{
+  "source": "test/regressions/index.test.ts",
+  "standing": {
+    "excluded": "Takes pictures of the Base UI website, which is not ported."
+  },
+  "cases": [
+    "visual regressions > creates screenshots of ${route}"
+  ]
+}

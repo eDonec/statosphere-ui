@@ -1,0 +1,6 @@
+{
+  "source": "packages/react/src/radio/root/RadioRoot.spec.tsx",
+  "cases": {
+    "types": "open"
+  }
+}

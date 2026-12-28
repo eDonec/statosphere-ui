@@ -1,0 +1,7 @@
+{
+  "source": "src/classes/CalendarDay.test.ts",
+  "cases": {
+    "should set `displayMonth` to undefined when date and `displayMonth` are in the same month": "open",
+    "should set `displayMonth` to the given `displayMonth` when date and `displayMonth` are not in the same month": "open"
+  }
+}

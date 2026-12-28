@@ -1,0 +1,30 @@
+{
+  "source": "test/chart/AreaChart.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "AreaChart > Renders 2 path in simple AreaChart",
+    "AreaChart > Renders 1 dot when data only have one element",
+    "AreaChart > Renders no path when dataKey does not match the source data",
+    "AreaChart > Renders customized active dot when activeDot is set to be a ReactElement",
+    "AreaChart > Renders customized active dot when activeDot is set to be a function",
+    "AreaChart > Renders 4 path in a stacked AreaChart",
+    "AreaChart > Renders a path in a vertical AreaChart",
+    "AreaChart > renders a stacked percentage chart",
+    "AreaChart > renders a stacked chart when x-axis is of type number",
+    "AreaChart > renders a stacked chart when stackId is a number",
+    "AreaChart > Renders dots and labels when dot is set to true",
+    "AreaChart > Render empty when data is empty",
+    "AreaChart > <AreaChart /> - Pure Rendering > should only render Area once when the mouse enters and moves",
+    "AreaChart > <AreaChart /> - Pure Rendering > should only render Area once when the brush moves but doesn't change start/end indices",
+    "AreaChart > <AreaChart /> + Brush > should only show the last data when the brush travelers all moved to the right",
+    "AreaChart > <AreaChart /> + Brush > should only show the first data when the brush travelers all moved to the left",
+    "AreaChart > AreaChart layout context > should provide viewBox",
+    "AreaChart > AreaChart layout context > should provide clipPathId",
+    "AreaChart > AreaChart layout context > should provide width",
+    "AreaChart > AreaChart layout context > should provide height",
+    "AreaChart > Renders null points as 0 if stacked and connectNulls is true",
+    "AreaChart > Renders two active dots for ranged Area chart on hover"
+  ]
+}

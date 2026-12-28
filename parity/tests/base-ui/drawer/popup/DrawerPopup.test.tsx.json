@@ -1,0 +1,31 @@
+{
+  "source": "packages/react/src/drawer/popup/DrawerPopup.test.tsx",
+  "cases": {
+    "<Drawer.Popup /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
+    "<Drawer.Popup /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
+    "<Drawer.Popup /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
+    "<Drawer.Popup /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
+    "<Drawer.Popup /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
+    "<Drawer.Popup /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Drawer.Popup /> > Base UI component API > ref > attaches the ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Drawer.Popup /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
+    "<Drawer.Popup /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
+    "<Drawer.Popup /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
+    "<Drawer.Popup /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
+    "<Drawer.Popup /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
+    "<Drawer.Popup /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
+    "<Drawer.Popup /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
+    "<Drawer.Popup /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
+    "<Drawer.Popup /> > warns in development when not rendered within a viewport": "open",
+    "<Drawer.Popup /> > defaults initial focus to the popup element": "open",
+    "<Drawer.Popup /> > includes border size in frontmost height CSS variable for nested drawers": "open",
+    "<Drawer.Popup /> > does not treat dialogs inside nested drawers as nested drawers": "open",
+    "<Drawer.Popup /> > does not treat alert dialogs inside nested drawers as nested drawers": "open",
+    "<Drawer.Popup /> > clears parent nested drawer state as soon as a nested drawer closes": "open",
+    "<Drawer.Popup /> > clears parent nested drawer state when a nested drawer starts closing before unmount": "open",
+    "<Drawer.Popup /> > keeps a fixed height applied while a nested drawer closes": "open",
+    "<Drawer.Popup /> > restores a fixed height before nested state when reopening a nested drawer": "open"
+  }
+}

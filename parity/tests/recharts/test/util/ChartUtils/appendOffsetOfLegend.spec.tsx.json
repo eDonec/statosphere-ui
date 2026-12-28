@@ -1,0 +1,15 @@
+{
+  "source": "test/util/ChartUtils/appendOffsetOfLegend.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "appendOffsetOfLegend > should add extra space for a vertical legend",
+    "appendOffsetOfLegend > should add extra space for a horizontal legend, middle aligned",
+    "appendOffsetOfLegend > should not modify the original offset that was passed as an argument",
+    "appendOffsetOfLegend > should add extra space for a horizontal legend",
+    "appendOffsetOfLegend > should add extra space for a vertical legend, center aligned",
+    "appendOffsetOfLegend > should do nothing for vertical legend with align: center",
+    "appendOffsetOfLegend > should add space for horizontal legend with verticalAlign: middle and align:left"
+  ]
+}

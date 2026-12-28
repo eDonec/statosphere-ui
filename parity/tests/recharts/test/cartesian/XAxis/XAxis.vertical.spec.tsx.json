@@ -1,0 +1,14 @@
+{
+  "source": "test/cartesian/XAxis/XAxis.vertical.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "<XAxis /> > layout=vertical > should render categorical XAxis when type=category",
+    "<XAxis /> > layout=vertical > should render categorical XAxis when type=undefined",
+    "<XAxis /> > layout=vertical > should render categorical XAxis, but ignore allowDuplicatedCategory when type=category",
+    "<XAxis /> > layout=vertical > should render categorical XAxis, but ignore allowDuplicatedCategory when type=undefined",
+    "<XAxis /> > layout=vertical > should allow switching to number",
+    "<XAxis /> > layout=vertical > should render with in LineChart VerticalWithSpecifiedDomain"
+  ]
+}

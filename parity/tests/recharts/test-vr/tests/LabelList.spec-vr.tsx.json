@@ -1,0 +1,24 @@
+{
+  "source": "test-vr/tests/LabelList.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Area > implicit LabelList",
+    "Area > explicit LabelList",
+    "Bar > implicit LabelList",
+    "Bar > explicit LabelList",
+    "Line > implicit LabelList",
+    "Line > explicit LabelList",
+    "Scatter > implicit LabelList",
+    "Scatter > explicit LabelList",
+    "Pie > implicit LabelList",
+    "Pie > explicit LabelList",
+    "Radar > implicit LabelList",
+    "Radar > explicit LabelList",
+    "RadialBar > implicit LabelList",
+    "RadialBar > explicit LabelList",
+    "Funnel > implicit LabelList",
+    "Funnel > explicit LabelList"
+  ]
+}

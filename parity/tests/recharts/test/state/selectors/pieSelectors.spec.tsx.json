@@ -1,0 +1,12 @@
+{
+  "source": "test/state/selectors/pieSelectors.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "selectPieSectors > should return undefined when called out of Recharts context",
+    "selectPieSectors > should return undefined when called with initial state",
+    "selectPieSectors > after interaction > should return new data",
+    "PieSectorData and PieSectorDataItem type should include data properties > should include custom data properties in PieSectorDataItem"
+  ]
+}

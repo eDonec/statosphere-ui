@@ -1,0 +1,11 @@
+{
+  "source": "test/cartesian/XAxis/XAxis.barSize.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "XAxis barSize > Render Bars with gap when there are duplicate values in the data",
+    "XAxis barSize > Render Bars for a single data point with barSize=50%",
+    "XAxis barSize > Render Bars for a single data point with barSize=20% and no-gap"
+  ]
+}

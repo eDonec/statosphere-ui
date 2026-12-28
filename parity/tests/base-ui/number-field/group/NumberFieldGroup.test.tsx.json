@@ -1,0 +1,24 @@
+{
+  "source": "packages/react/src/number-field/group/NumberFieldGroup.test.tsx",
+  "standing": {
+    "excluded": "shadcn has no component made of Base UI's NumberField, and none of its components passes an option on to it."
+  },
+  "cases": [
+    "<NumberField.Group /> > Base UI component API > prop forwarding > forwards custom props to the default element",
+    "<NumberField.Group /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function",
+    "<NumberField.Group /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX",
+    "<NumberField.Group /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component",
+    "<NumberField.Group /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function",
+    "<NumberField.Group /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)",
+    "<NumberField.Group /> > Base UI component API > ref > attaches the ref",
+    "<NumberField.Group /> > Base UI component API > prop: render > renders a customized root element with a function",
+    "<NumberField.Group /> > Base UI component API > prop: render > renders a customized root element with an element",
+    "<NumberField.Group /> > Base UI component API > prop: render > renders a customized root element with an element (2)",
+    "<NumberField.Group /> > Base UI component API > prop: render > should pass the ref to the custom component",
+    "<NumberField.Group /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref",
+    "<NumberField.Group /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className",
+    "<NumberField.Group /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className",
+    "<NumberField.Group /> > Base UI component API > prop: className > should apply the className when passed as a string",
+    "<NumberField.Group /> > has role prop"
+  ]
+}

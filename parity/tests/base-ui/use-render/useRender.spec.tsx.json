@@ -1,0 +1,6 @@
+{
+  "source": "packages/react/src/use-render/useRender.spec.tsx",
+  "cases": {
+    "types": "open"
+  }
+}

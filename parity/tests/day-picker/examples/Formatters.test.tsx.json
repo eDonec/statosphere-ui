@@ -1,0 +1,6 @@
+{
+  "source": "examples/Formatters.test.tsx",
+  "cases": {
+    "should display the autumn emoji": "open"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "source": "packages/react/src/meter/indicator/MeterIndicator.test.tsx",
+  "standing": {
+    "excluded": "shadcn has no component made of Base UI's Meter, and none of its components passes an option on to it."
+  },
+  "cases": [
+    "<Meter.Indicator /> > Base UI component API > prop forwarding > forwards custom props to the default element",
+    "<Meter.Indicator /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function",
+    "<Meter.Indicator /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX",
+    "<Meter.Indicator /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component",
+    "<Meter.Indicator /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function",
+    "<Meter.Indicator /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)",
+    "<Meter.Indicator /> > Base UI component API > ref > attaches the ref",
+    "<Meter.Indicator /> > Base UI component API > prop: render > renders a customized root element with a function",
+    "<Meter.Indicator /> > Base UI component API > prop: render > renders a customized root element with an element",
+    "<Meter.Indicator /> > Base UI component API > prop: render > renders a customized root element with an element (2)",
+    "<Meter.Indicator /> > Base UI component API > prop: render > should pass the ref to the custom component",
+    "<Meter.Indicator /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref",
+    "<Meter.Indicator /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className",
+    "<Meter.Indicator /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className",
+    "<Meter.Indicator /> > Base UI component API > prop: className > should apply the className when passed as a string",
+    "<Meter.Indicator /> > value bounds > clamps the width to 100% when the value exceeds max",
+    "<Meter.Indicator /> > value bounds > clamps the width to 0% when the value is below min",
+    "<Meter.Indicator /> > value bounds > produces a finite width when min equals max",
+    "<Meter.Indicator /> > internal styles > sets positioning styles",
+    "<Meter.Indicator /> > internal styles > sets zero width when value is 0"
+  ]
+}

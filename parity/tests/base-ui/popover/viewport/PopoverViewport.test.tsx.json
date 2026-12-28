@@ -1,0 +1,34 @@
+{
+  "source": "packages/react/src/popover/viewport/PopoverViewport.test.tsx",
+  "cases": {
+    "<Popover.Viewport /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
+    "<Popover.Viewport /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
+    "<Popover.Viewport /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
+    "<Popover.Viewport /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
+    "<Popover.Viewport /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
+    "<Popover.Viewport /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Popover.Viewport /> > Base UI component API > ref > attaches the ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Popover.Viewport /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
+    "<Popover.Viewport /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
+    "<Popover.Viewport /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
+    "<Popover.Viewport /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
+    "<Popover.Viewport /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
+    "<Popover.Viewport /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
+    "<Popover.Viewport /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
+    "<Popover.Viewport /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
+    "<Popover.Viewport /> > should render children in the `current` container by default": "open",
+    "<Popover.Viewport /> > should remount the `current` container when the active trigger changes": "open",
+    "<Popover.Viewport /> > morphing containers with multiple triggers and payloads > should create morphing containers during transitions": "open",
+    "<Popover.Viewport /> > morphing containers with multiple triggers and payloads > should create morphing containers after a kept-mounted popup closes and reopens": "open",
+    "<Popover.Viewport /> > morphing containers with multiple triggers and payloads > should handle rapid trigger changes": "open",
+    "<Popover.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"right down\" direction": "open",
+    "<Popover.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"left up\" direction": "open",
+    "<Popover.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"right\" direction (horizontal only)": "open",
+    "<Popover.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"down\" direction (vertical only)": "open",
+    "<Popover.Viewport /> > morphing containers with multiple triggers and payloads > should handle tolerance for small differences": "open",
+    "<Popover.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"left down\" direction": "open",
+    "<Popover.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"right up\" direction": "open"
+  }
+}

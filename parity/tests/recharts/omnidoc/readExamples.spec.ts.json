@@ -1,0 +1,15 @@
+{
+  "source": "omnidoc/readExamples.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "ExampleReader > should find examples for AreaChart",
+    "ExampleReader > should find examples for a prop",
+    "ExampleReader > should find examples for YAxis",
+    "ExampleReader > should find examples for YAxis width prop",
+    "ExampleReader > should find examples for LineChart from API examples",
+    "ExampleReader > should find examples for useChartWidth",
+    "ExampleReader > should find examples for a type"
+  ]
+}

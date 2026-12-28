@@ -1,0 +1,15 @@
+{
+  "source": "test/util/cursor/getCursorPoints.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "getCursorPoints > horizontal layout > should return coordinates based on X dimension",
+    "getCursorPoints > vertical layout > should return coordinates based on Y dimension",
+    "getCursorPoints > centric layout > should return undefined if cx or cy is not defined",
+    "getCursorPoints > centric layout > should return cartesian coordinates",
+    "getCursorPoints > centric layout > should ignore offset",
+    "getCursorPoints > radial layout > should return undefineds if cx or cy is not defined",
+    "getCursorPoints > radial layout > should call getRadialCursorPoints"
+  ]
+}

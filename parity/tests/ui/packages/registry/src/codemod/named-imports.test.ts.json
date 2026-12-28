@@ -1,0 +1,13 @@
+{
+  "source": "packages/registry/src/codemod/named-imports.test.ts",
+  "cases": {
+    "addNamedImport > appends to the named imports": "open",
+    "addNamedImport > keeps comments after the last named import in front of the new comma": "open",
+    "addNamedImport > reuses a trailing comma, keeping the comments around it": "open",
+    "addNamedImport > fills empty braces": "open",
+    "addNamedImport > adds braces after a default import": "open",
+    "addNamedImport > adds an import clause to a side-effect import": "open",
+    "addNamedImport > throws for a namespace import": "open",
+    "addNamedImport > throws like ts-morph when the name would land in a line comment": "open"
+  }
+}

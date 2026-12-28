@@ -1,0 +1,6 @@
+{
+  "source": "packages/react/src/combobox/root/ComboboxRoot.spec.tsx",
+  "cases": {
+    "types": "open"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "source": "apps/v4/lib/registry-health/rank.test.ts",
+  "standing": {
+    "excluded": "The registry directory of the website is left out of the port: docs/plan.md."
+  },
+  "cases": [
+    "calculateRegistryRanking > ranks a health score of 98 with 0 unique items",
+    "calculateRegistryRanking > ranks a health score of 98 with 1 unique items",
+    "calculateRegistryRanking > ranks a health score of 98 with 100 unique items",
+    "calculateRegistryRanking > ranks a health score of 98 with 500 unique items",
+    "calculateRegistryRanking > ranks a health score of 98 with 1000 unique items",
+    "calculateRegistryRanking > gives larger catalogs diminishing returns",
+    "calculateRegistryRanking > still rewards better health at the same catalog size",
+    "calculateRegistryRanking > keeps the published score between zero and 100",
+    "calculateRegistryRanking > rejects invalid ranking metadata: \"{ version: 2, score: 90, itemCount: 100 }\"",
+    "calculateRegistryRanking > rejects invalid ranking metadata: \"{ version: 1, score: 101, itemCount: 100 }\"",
+    "calculateRegistryRanking > rejects invalid ranking metadata: \"{ version: 1, score: NaN, itemCount: 100 }\"",
+    "calculateRegistryRanking > rejects invalid ranking metadata: \"{ version: 1, score: 90, itemCount: -1 }\"",
+    "calculateRegistryRanking > rejects invalid ranking metadata: \"{ version: 1, score: 90, itemCount: 1.5 }\"",
+    "calculateRegistryRanking > rejects invalid ranking metadata: \"{ version: 1, score: 90, itemCount: 100, homepage: 'https://example.com' }\""
+  ]
+}

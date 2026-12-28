@@ -1,0 +1,9 @@
+{
+  "source": "test/component/Cell.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "<Cell /> > Render empty dom"
+  ]
+}

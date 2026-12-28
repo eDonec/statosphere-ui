@@ -1,0 +1,25 @@
+{
+  "source": "packages/react/src/dialog/root/DialogRoot.detached-triggers.test.tsx",
+  "cases": {
+    "<Dialog.Root /> > multiple triggers within Root > opens the dialog with any trigger": "open",
+    "<Dialog.Root /> > multiple triggers within Root > sets the payload and renders content based on its value": "open",
+    "<Dialog.Root /> > multiple triggers within Root > reuses the popup DOM node when switching triggers": "open",
+    "<Dialog.Root /> > multiple triggers within Root > synchronizes ARIA attributes on the active trigger": "open",
+    "<Dialog.Root /> > multiple triggers within Root > synchronizes ARIA attributes in controlled mode": "open",
+    "<Dialog.Root /> > multiple triggers within Root > sets the payload when opening programmatically with a controlled triggerId": "open",
+    "<Dialog.Root /> > multiple triggers within Root > keeps the payload reactive": "open",
+    "<Dialog.Root /> > multiple detached triggers > opens the dialog with any trigger": "open",
+    "<Dialog.Root /> > multiple detached triggers > keeps detached triggers clickable when reparented (remove wrappers)": "open",
+    "<Dialog.Root /> > multiple detached triggers > keeps detached triggers clickable when reparented (add wrappers)": "open",
+    "<Dialog.Root /> > multiple detached triggers > keeps detached triggers clickable during Fast Refresh-like handle recreation": "open",
+    "<Dialog.Root /> > multiple detached triggers > keeps ARIA controls in sync when a detached handle is recreated while open": "open",
+    "<Dialog.Root /> > multiple detached triggers > keeps detached triggers clickable when reparented during Fast Refresh-like handle recreation": "open",
+    "<Dialog.Root /> > multiple detached triggers > sets the payload and renders content based on its value": "open",
+    "<Dialog.Root /> > multiple detached triggers > reuses the popup DOM node when switching triggers": "open",
+    "<Dialog.Root /> > multiple detached triggers > keeps the payload reactive": "open",
+    "<Dialog.Root /> > multiple detached triggers > closes a non-modal dialog with Escape from an inactive detached trigger": "open",
+    "<Dialog.Root /> > imperative actions on the handle > opens and closes the dialog": "open",
+    "<Dialog.Root /> > imperative actions on the handle > sets the payload assosiated with the trigger": "open",
+    "<Dialog.Root /> > imperative actions on the handle > sets the payload programmatically": "open"
+  }
+}

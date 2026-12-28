@@ -1,0 +1,15 @@
+{
+  "source": "lib/components/group/Group.test.tsx",
+  "cases": {
+    "Group > onLayoutChange > should not be called before layout has been initialized": "open",
+    "Group > onLayoutChange > should be called with default layout": "open",
+    "Group > onLayoutChange > should be called when panels change": "open",
+    "Group > onLayoutChange > should be called once per layout change": "open",
+    "Group > invariants > too many separators": "open",
+    "Group > invariants > duplicate panel ids": "open",
+    "Group > invariants > duplicate separator ids": "open",
+    "Group > HTML attributes > should expose explicit id and testid": "open",
+    "Group > HTML attributes > should pass through ...rest attributes": "open",
+    "Group > HTML attributes > problematic styles should be suppressed": "open"
+  }
+}

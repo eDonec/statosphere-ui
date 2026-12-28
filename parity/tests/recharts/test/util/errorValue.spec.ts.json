@@ -1,0 +1,18 @@
+{
+  "source": "test/util/errorValue.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "getErrorDomainByDataKey > when entry = null > should return empty array when errorBar.dataKey is string",
+    "getErrorDomainByDataKey > when entry = null > should return empty array even when errorBars.dataKey returns a number anyway; this behaviour is inherited from getValueByDataKey and is not technically required here but here we are",
+    "getErrorDomainByDataKey > when entry = undefined > should return empty array when errorBar.dataKey is string",
+    "getErrorDomainByDataKey > when entry = undefined > should return empty array even when errorBars.dataKey returns a number anyway; this behaviour is inherited from getValueByDataKey and is not technically required here but here we are",
+    "getErrorDomainByDataKey > should return empty array when errorBars is empty",
+    "getErrorDomainByDataKey > should return empty array when errorBars.dataKey is null",
+    "getErrorDomainByDataKey > should return empty array when errorBars.dataKey is undefined",
+    "getErrorDomainByDataKey > should return all ErrorValues in a single array when the errorBar.dataKey results in a number",
+    "getErrorDomainByDataKey > should return array of all errors when the errorBar.dataKey results in an array",
+    "getErrorDomainByDataKey > should return empty array if errorBars are undefined"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "source": "test/component/responsiveContainerUtils.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "calculateChartDimensions > should handle percentage width and height",
+    "calculateChartDimensions > should handle fixed width and height",
+    "calculateChartDimensions > should handle zero height correctly",
+    "calculateChartDimensions > should handle zero width correctly",
+    "calculateChartDimensions > should preserve aspect ratio when oversized",
+    "calculateChartDimensions > should preserve aspect ratio when undersized",
+    "calculateChartDimensions > should respect maxHeight when aspect ratio is used",
+    "calculateChartDimensions > should return container dimensions if width/height are 100%",
+    "calculateChartDimensions > should ignore negative aspect ratio",
+    "getInnerDivStyle > should return shrinkable object if both width and height are percentages",
+    "getInnerDivStyle > should return shrinkable object if width is percentage and height is fixed",
+    "getInnerDivStyle > should return shrinkable object if width is fixed and height is percentage",
+    "getInnerDivStyle > should return empty object if both width and height are fixed",
+    "getDefaultWidthAndHeight > should return 100% for both width and height if neither is provided",
+    "getDefaultWidthAndHeight > should return provided width and default height if only width is provided",
+    "getDefaultWidthAndHeight > should return 100% width and provided height if only height is provided but aspect is not",
+    "getDefaultWidthAndHeight > should return provided width and height if both are provided",
+    "getDefaultWidthAndHeight > should return default width and height if aspect is provided without width and height",
+    "getDefaultWidthAndHeight > should return provided width and no height if aspect is provided with width",
+    "getDefaultWidthAndHeight > should return undefined width and provided height if aspect is provided with height"
+  ]
+}

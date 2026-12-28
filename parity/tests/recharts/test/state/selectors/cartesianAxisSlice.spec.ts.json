@@ -1,0 +1,10 @@
+{
+  "source": "test/state/selectors/cartesianAxisSlice.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "cartesianAxisSlice > updateYAxisWidth > should stop updating width after oscillation is detected",
+    "cartesianAxisSlice > updateYAxisWidth > should keep updating if the oscillation is larger than 1 pixel because that is likely to be intentional"
+  ]
+}

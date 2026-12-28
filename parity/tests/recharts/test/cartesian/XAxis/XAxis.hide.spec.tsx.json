@@ -1,0 +1,10 @@
+{
+  "source": "test/cartesian/XAxis/XAxis.hide.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "XAxis hide > Don't render x-axis when hide is set to be true",
+    "XAxis hide > should not leave space for hidden axes"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "source": "packages/react/src/toast/useToastManager.spec.tsx",
+  "cases": {
+    "types": "open"
+  }
+}

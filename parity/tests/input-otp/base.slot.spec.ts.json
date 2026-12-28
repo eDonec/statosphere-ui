@@ -1,0 +1,6 @@
+{
+  "source": "apps/playground/src/tests/base.slot.spec.ts",
+  "cases": {
+    "Base tests - Slots > should expose the slot value": "open"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "source": "packages/registry/src/codemod/comma-lists.test.ts",
+  "cases": {
+    "appendCommaToText > appends a comma after the last token": "open",
+    "appendCommaToText > puts the comma before the whitespace and comments that end the text": "open",
+    "appendCommaToText > adds no comma after a comma, or to text without tokens": "open",
+    "appendCommaToText > does not read comments in strings and template literals": "open",
+    "appendCommaToText > ends an unterminated string at the line break": "open"
+  }
+}

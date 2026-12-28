@@ -1,0 +1,12 @@
+{
+  "source": "test-vr/tests/www/TreemapApiExamples.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "TreeMapNavExample",
+    "CustomContentTreemap",
+    "SimpleTreemap",
+    "TreemapExample"
+  ]
+}

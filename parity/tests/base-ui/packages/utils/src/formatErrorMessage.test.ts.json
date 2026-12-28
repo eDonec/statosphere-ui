@@ -1,0 +1,10 @@
+{
+  "source": "packages/utils/src/formatErrorMessage.test.ts",
+  "cases": {
+    "formatErrorMessage > default export > formats error message with code only": "open",
+    "formatErrorMessage > default export > formats error message with code and args": "open",
+    "formatErrorMessage > createFormatErrorMessage > creates a formatter with custom URL and prefix": "open",
+    "formatErrorMessage > createFormatErrorMessage > creates a formatter that handles args correctly": "open",
+    "formatErrorMessage > createFormatErrorMessage > handles special characters in args": "open"
+  }
+}

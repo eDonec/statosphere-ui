@@ -1,0 +1,11 @@
+{
+  "source": "docs/src/blocks/createCodeSandbox/packDemo.test.ts",
+  "standing": {
+    "excluded": "Tests the tools of the Base UI website, which is not ported."
+  },
+  "cases": [
+    "packDemo > transforms the files into an object and extracts dependencies",
+    "packDemo > flattens relative imports",
+    "packDemo > flattens relative imports from parent directories"
+  ]
+}

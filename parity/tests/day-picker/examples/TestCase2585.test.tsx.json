@@ -1,0 +1,6 @@
+{
+  "source": "examples/TestCase2585.test.tsx",
+  "cases": {
+    "should render 42*12 days": "open"
+  }
+}

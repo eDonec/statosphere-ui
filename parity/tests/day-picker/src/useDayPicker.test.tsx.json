@@ -1,0 +1,6 @@
+{
+  "source": "src/useDayPicker.test.tsx",
+  "cases": {
+    "useDayPicker > should return the context value when used within a DayPicker provider": "open"
+  }
+}

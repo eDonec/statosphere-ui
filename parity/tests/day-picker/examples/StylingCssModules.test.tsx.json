@@ -1,0 +1,6 @@
+{
+  "source": "examples/StylingCssModules.test.tsx",
+  "cases": {
+    "should match the snapshot": "open"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "source": "packages/react/src/csp-provider/CSPProvider.test.tsx",
+  "standing": {
+    "excluded": "shadcn has no component made of Base UI's CSPProvider, and none of its components passes an option on to it."
+  },
+  "cases": [
+    "<CSPProvider /> > does not render inline style tags when disableStyleElements is true",
+    "<CSPProvider /> > does not render Select inline style tags when disableStyleElements is true",
+    "<CSPProvider /> > applies nonce to inline style tags",
+    "<CSPProvider /> > renders inline style tags by default"
+  ]
+}

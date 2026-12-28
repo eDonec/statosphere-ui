@@ -1,0 +1,12 @@
+{
+  "source": "test-vr/tests/SankeyChart.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Sankey align justify",
+    "Sankey align left",
+    "Sankey verticalAlign justify",
+    "Sankey verticalAlign top"
+  ]
+}

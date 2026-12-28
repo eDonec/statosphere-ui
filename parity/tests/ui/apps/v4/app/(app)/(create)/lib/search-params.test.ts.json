@@ -1,0 +1,9 @@
+{
+  "source": "apps/v4/app/(app)/(create)/lib/search-params.test.ts",
+  "cases": {
+    "DEFAULT_PRESET_CODE > decodes to the default config": "open",
+    "buildPresetUrlUpdate > encodes design system params into preset and clears individual keys": "open",
+    "buildPresetUrlUpdate > preserves template when syncing preset from ?template=start": "open",
+    "buildPresetUrlUpdate > applies non-design-system updates from resolvedUpdates": "open"
+  }
+}

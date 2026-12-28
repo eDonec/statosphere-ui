@@ -1,0 +1,18 @@
+{
+  "source": "test-vr/tests/Label.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "XAxis > Label",
+    "YAxis > Label",
+    "ReferenceArea > Label",
+    "ReferenceDot > Label",
+    "ReferenceLine > Label",
+    "RadarChart > Label",
+    "PolarRadiusAxis > Label",
+    "PolarAngleAxis > Label",
+    "PieChart > Label",
+    "Pie > Label"
+  ]
+}

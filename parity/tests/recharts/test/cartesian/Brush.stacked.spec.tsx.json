@@ -1,0 +1,14 @@
+{
+  "source": "test/cartesian/Brush.stacked.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Brush in a stacked chart > before moving the brush traveller > should render Brush",
+    "Brush in a stacked chart > before moving the brush traveller > should select stack groups",
+    "Brush in a stacked chart > after moving the brush traveller > should display fewer bars after moving the brush traveller",
+    "Brush in a stacked chart > after moving the brush traveller > should select stack groups",
+    "Brush in a stacked chart > after moving the brush traveller > when narrowed down to last 3 pages > should display bars for the last 3 pages",
+    "Brush in a stacked chart > after moving the brush traveller > when narrowed down to last 3 pages > should select correct stack groups with proper data range"
+  ]
+}

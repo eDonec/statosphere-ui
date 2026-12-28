@@ -1,0 +1,32 @@
+{
+  "source": "packages/react/src/avatar/image/AvatarImage.test.tsx",
+  "cases": {
+    "<Avatar.Image /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
+    "<Avatar.Image /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
+    "<Avatar.Image /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
+    "<Avatar.Image /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
+    "<Avatar.Image /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
+    "<Avatar.Image /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Avatar.Image /> > Base UI component API > ref > attaches the ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Avatar.Image /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
+    "<Avatar.Image /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
+    "<Avatar.Image /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
+    "<Avatar.Image /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
+    "<Avatar.Image /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
+    "<Avatar.Image /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
+    "<Avatar.Image /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
+    "<Avatar.Image /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
+    "<Avatar.Image /> > passes native image props to the rendered image": "open",
+    "<Avatar.Image /> > shows the image when only srcSet is provided": "open",
+    "<Avatar.Image /> > passes responsive image props to the loading probe": "open",
+    "<Avatar.Image /> > prop: onLoadingStatusChange > fires when the image loads": "open",
+    "<Avatar.Image /> > prop: onLoadingStatusChange > fires when the image errors": "open",
+    "<Avatar.Image /> > prop: onLoadingStatusChange > fires for cached image errors without emitting idle": "open",
+    "<Avatar.Image /> > animations > triggers enter animation via data-starting-style when mounting": "open",
+    "<Avatar.Image /> > animations > applies data-ending-style before unmount": "open",
+    "<Avatar.Image /> > cached images > does not flash fallback for a cached image during SSR hydration": "open",
+    "<Avatar.Image /> > shows the image immediately for a cached src": "open"
+  }
+}

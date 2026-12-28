@@ -1,0 +1,6 @@
+{
+  "source": "packages/react/src/drawer/indent-background/DrawerIndentBackground.test.tsx",
+  "cases": {
+    "<Drawer.IndentBackground /> > sets data-active when any drawer is open": "open"
+  }
+}

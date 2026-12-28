@@ -1,0 +1,34 @@
+{
+  "source": "test/component/ResponsiveContainer.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "<ResponsiveContainer /> > Render a wrapper container in ResponsiveContainer",
+    "<ResponsiveContainer /> > Renders with minHeight and minWidth when provided",
+    "<ResponsiveContainer /> > Renders the component inside",
+    "<ResponsiveContainer /> > should ignore height completely if aspect+width are defined",
+    "<ResponsiveContainer /> > should calculate width from aspect+height if width=0",
+    "<ResponsiveContainer /> > Preserves aspect ratio when oversized",
+    "<ResponsiveContainer /> > Preserves aspect ratio when undersized",
+    "<ResponsiveContainer /> > Renders without an id attribute when not passed",
+    "<ResponsiveContainer /> > Renders with id attribute when passed",
+    "<ResponsiveContainer /> > should resize when ResizeObserver notify a change",
+    "<ResponsiveContainer /> > should resize when debounced",
+    "<ResponsiveContainer /> > should call onResize when ResizeObserver notifies one or many changes",
+    "<ResponsiveContainer /> > should have a min-width of 0 when no minWidth is set",
+    "<ResponsiveContainer /> > should accept and render the style prop if it is set",
+    "<ResponsiveContainer /> > should accept and render the style prop and any other specified outside of it",
+    "<ResponsiveContainer /> > should have a min-width of 200px when minWidth is 200",
+    "<ResponsiveContainer /> > should render multiple children, even when nested",
+    "<ResponsiveContainer /> > should not re-create ResizeObserver when onResize function instance changes",
+    "<ResponsiveContainer /> > should render children straight, without any detector divs, when width and height are both fixed numbers",
+    "<ResponsiveContainer /> > should warn when aspect is not greater than zero",
+    "<ResponsiveContainer /> > should respect maxHeight when aspect ratio is used",
+    "<ResponsiveContainer /> > should not re-render child if container size has not changed",
+    "<ResponsiveContainer /> > should expose container div via forwardRef",
+    "<ResponsiveContainer /> > Renders with id attribute when passed as a number",
+    "<ResponsiveContainer /> > Renders with minHeight and minWidth as percentages when provided",
+    "<ResponsiveContainer /> > should render with custom className"
+  ]
+}

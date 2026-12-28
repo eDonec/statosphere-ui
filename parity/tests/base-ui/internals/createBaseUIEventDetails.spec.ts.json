@@ -1,0 +1,6 @@
+{
+  "source": "packages/react/src/internals/createBaseUIEventDetails.spec.ts",
+  "cases": {
+    "types": "open"
+  }
+}

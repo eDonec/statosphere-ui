@@ -1,0 +1,7 @@
+{
+  "source": "src/classes/CalendarMonth.test.ts",
+  "cases": {
+    "should have a date property": "open",
+    "should have a weeks property": "open"
+  }
+}

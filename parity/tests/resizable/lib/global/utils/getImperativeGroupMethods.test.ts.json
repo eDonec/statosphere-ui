@@ -1,0 +1,11 @@
+{
+  "source": "lib/global/utils/getImperativeGroupMethods.test.ts",
+  "cases": {
+    "getImperativeGroupMethods > getLayout > throws if group not mounted": "open",
+    "getImperativeGroupMethods > getLayout > returns the current group layout": "open",
+    "getImperativeGroupMethods > setLayout > throws if group not mounted": "open",
+    "getImperativeGroupMethods > setLayout > ignores a no-op layout update": "open",
+    "getImperativeGroupMethods > setLayout > ignores an invalid layout update": "open",
+    "getImperativeGroupMethods > setLayout > validates and updates the group layout": "open"
+  }
+}

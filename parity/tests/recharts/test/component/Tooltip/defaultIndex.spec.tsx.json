@@ -1,0 +1,19 @@
+{
+  "source": "test/component/Tooltip/defaultIndex.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "defaultIndex > in BarChart > should select tooltip payload",
+    "defaultIndex > in BarChart > should update the payload after mouse hover",
+    "defaultIndex > in BarChart > should render tooltip before user interaction",
+    "defaultIndex > in LineChart with multiple XAxes > should select tooltip axis ticks",
+    "defaultIndex > in LineChart with multiple XAxes > should select active label",
+    "defaultIndex > in LineChart with multiple XAxes > should render tooltip before user interaction",
+    "defaultIndex > in PieChart > should select active index as the default",
+    "defaultIndex > in PieChart > should render sectors",
+    "defaultIndex > in PieChart > should update the active index after mouse hover",
+    "defaultIndex > in PieChart > should select tooltip payload",
+    "defaultIndex > in PieChart > should update the payload after mouse hover"
+  ]
+}

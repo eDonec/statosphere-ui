@@ -1,0 +1,6 @@
+{
+  "source": "packages/react/src/combobox/collection/ComboboxCollection.test.tsx",
+  "cases": {
+    "<Combobox.Collection /> > renders filtered items": "open"
+  }
+}

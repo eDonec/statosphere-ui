@@ -1,0 +1,9 @@
+{
+  "source": "storybook/storybook-addon-stackblitz/generateImports.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "generateImports > should add imports to the code snippet"
+  ]
+}

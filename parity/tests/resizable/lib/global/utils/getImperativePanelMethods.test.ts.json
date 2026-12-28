@@ -1,0 +1,23 @@
+{
+  "source": "lib/global/utils/getImperativePanelMethods.test.ts",
+  "cases": {
+    "getImperativePanelMethods > method 'collapse': throws if group or panel not mounted": "open",
+    "getImperativePanelMethods > method 'expand': throws if group or panel not mounted": "open",
+    "getImperativePanelMethods > method 'getSize': throws if group or panel not mounted": "open",
+    "getImperativePanelMethods > method 'isCollapsed': throws if group or panel not mounted": "open",
+    "getImperativePanelMethods > method 'resize': throws if group or panel not mounted": "open",
+    "getImperativePanelMethods > mounted > collapse > does nothing if panel is not collapsible": "open",
+    "getImperativePanelMethods > mounted > collapse > does nothing if panel is already collapsed": "open",
+    "getImperativePanelMethods > mounted > collapse > resizes panel to collapsed size": "open",
+    "getImperativePanelMethods > mounted > expand > does nothing if panel is not collapsible": "open",
+    "getImperativePanelMethods > mounted > expand > does nothing if panel is not collapsed": "open",
+    "getImperativePanelMethods > mounted > expand > expands panel to the minimum size": "open",
+    "getImperativePanelMethods > mounted > getSize > returns the current panel size": "open",
+    "getImperativePanelMethods > mounted > isCollapsed > returns true if collapsible and collapsed": "open",
+    "getImperativePanelMethods > mounted > isCollapsed > returns false if collapsible and expanded": "open",
+    "getImperativePanelMethods > mounted > isCollapsed > returns false if not collapsible": "open",
+    "getImperativePanelMethods > mounted > resize > ignores a no-op size update": "open",
+    "getImperativePanelMethods > mounted > resize > ignores an invalid size update": "open",
+    "getImperativePanelMethods > mounted > resize > validates and updates the panel size": "open"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "source": "packages/react/src/utils/scrollEdges.test.ts",
+  "cases": {
+    "normalizeScrollOffset > returns 0 when max is non-positive": "open",
+    "normalizeScrollOffset > snaps to the start edge within the tolerance": "open",
+    "normalizeScrollOffset > snaps to the end edge within the tolerance": "open",
+    "normalizeScrollOffset > keeps values away from edges unchanged": "open",
+    "normalizeScrollOffset > chooses the closest edge when tolerances overlap": "open"
+  }
+}

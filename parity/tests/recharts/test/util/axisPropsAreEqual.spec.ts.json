@@ -1,0 +1,22 @@
+{
+  "source": "test/util/axisPropsAreEqual.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "axisPropsAreEqual > should return true for identical props",
+    "axisPropsAreEqual > should return false for different props",
+    "axisPropsAreEqual > should return false for different nested props",
+    "axisPropsAreEqual > should return true for same reference nested props",
+    "axisPropsAreEqual > should return true for same value, different reference, allowlisted nested props",
+    "axisPropsAreEqual > should return false for different value, different reference, allowlisted nested props",
+    "axisPropsAreEqual > should treat undefined and null as if they were equal",
+    "axisPropsAreEqual > should treat positive and negative zero as equal",
+    "axisPropsAreEqual > should treat NaN values as equal",
+    "axisPropsAreEqual > should treat two equal domain arrays as equal",
+    "axisPropsAreEqual > should treat two different domain arrays as different",
+    "axisPropsAreEqual > should treat two equal range arrays as equal",
+    "axisPropsAreEqual > should treat two different range arrays as different",
+    "axisPropsAreEqual > should treat two same categorical domains as different"
+  ]
+}

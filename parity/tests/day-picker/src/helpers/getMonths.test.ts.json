@@ -1,0 +1,10 @@
+{
+  "source": "src/helpers/getMonths.test.ts",
+  "cases": {
+    "should return the correct months without ISO weeks and reverse months": "open",
+    "should handle ISO weeks": "open",
+    "should handle reverse months": "open",
+    "should handle fixed weeks": "open",
+    "should handle months with no dates": "open"
+  }
+}

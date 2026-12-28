@@ -1,0 +1,10 @@
+{
+  "source": "test/state/graphicalItemsSlice.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "graphicalItemsSlice > should add and remove graphical items from state",
+    "graphicalItemsSlice > should replace graphical items in state and keep the order"
+  ]
+}

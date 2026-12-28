@@ -1,0 +1,17 @@
+{
+  "source": "test-vr/tests/www/ScatterChartApiExamples.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "ScatterChartNavExample",
+    "ScatterChartWithCells",
+    "MultipleYAxesScatterChart",
+    "ScatterChartWithLabels",
+    "BubbleChart",
+    "JointLineScatterChart",
+    "ThreeDimScatterChart",
+    "SimpleScatterChart",
+    "ScatterChartExample"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "source": "packages/embla-carousel-reactive-utils/src/__tests__/utils.test.ts",
+  "cases": {
+    "isObject > Only returns true for objects": "open",
+    "isRecord > Only returns true for objects or arrays": "open",
+    "areOptionsEqual > Compares functions as strings > And returns true when they are equal stringified": "open",
+    "areOptionsEqual > Compares functions as strings > And returns false when they are not equal stringified": "open",
+    "areOptionsEqual > Compares all other types by strict equality > And returns true when both objects are equal": "open",
+    "areOptionsEqual > Compares all other types by strict equality > And returns false when both objects are not equal": "open",
+    "areOptionsEqual > Key order sensitive > Is key order sensitive for breakpoint option keys": "open",
+    "areOptionsEqual > Key order sensitive > Is not key order sensitive for any other option keys": "open"
+  }
+}

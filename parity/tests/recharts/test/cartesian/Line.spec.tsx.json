@@ -1,0 +1,26 @@
+{
+  "source": "test/cartesian/Line.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "<Line /> > Renders a path in a simple Line",
+    "<Line /> > Does not fall into infinite loop if strokeDasharray is 0",
+    "<Line /> > Can be rendered in custom component",
+    "<Line /> > Does not throw when dot is null",
+    "<Line /> > Does not render clip dot when clipDot is false",
+    "<Line /> > Does render clip dot when clipDot is true",
+    "<Line /> > with explicit ID prop > should pass id prop to an element in the DOM",
+    "<Line /> > with explicit ID prop > should set the ID on the clipPath, if it needs clipping",
+    "<Line /> > Don't render any path when data is empty",
+    "<Line /> > should report its ErrorBars to state",
+    "<Line /> > should report its ErrorBars to state in vertical chart",
+    "<Line /> > activeDot > Renders active dot when activeDot=true",
+    "<Line /> > activeDot > Renders no active dot when activeDot=false",
+    "<Line /> > activeDot > passes props to activeDot function",
+    "<Line /> > events > should fire onClick event when clicking on the line",
+    "<Line /> > events > should fire onMouseOver and onMouseOut events when hovering over the line",
+    "<Line /> > events > should fire onTouchMove and onTouchEnd events when touching the line",
+    "<Line /> > Tooltip integration > should select tooltip payload"
+  ]
+}

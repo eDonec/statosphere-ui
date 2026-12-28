@@ -1,0 +1,26 @@
+{
+  "source": "packages/shadcn/src/utils/scaffold.test.ts",
+  "cases": {
+    "defaultScaffold > should clone the repo with sparse checkout": "open",
+    "defaultScaffold > should move template directory to project path": "open",
+    "defaultScaffold > should clean up the temp directory after extraction": "open",
+    "defaultScaffold > should use local templates when SHADCN_TEMPLATE_DIR is set": "open",
+    "defaultScaffold > should exit on git clone failure": "open",
+    "defaultScaffold > should remove pnpm-lock.yaml for non-pnpm package managers": "open",
+    "defaultScaffold > should not remove pnpm-lock.yaml when using pnpm": "open",
+    "defaultScaffold > should run package manager install": "open",
+    "defaultScaffold > should pass --no-frozen-lockfile for pnpm": "open",
+    "defaultScaffold > should pass --no-immutable for yarn": "open",
+    "defaultScaffold > should strip packageManager field from package.json for non-pnpm non-monorepo": "open",
+    "defaultScaffold > should convert pnpm-workspace.yaml to workspaces field for non-pnpm monorepo": "open",
+    "defaultScaffold > should remove pnpm-only workspace config for non-pnpm templates": "open",
+    "defaultScaffold > should treat single-app workspace yaml (packages:[] + allowBuilds) as non-monorepo": "open",
+    "defaultScaffold > should rewrite workspace: protocol refs to * for npm monorepo": "open",
+    "defaultScaffold > should not rewrite workspace: protocol refs for bun": "open",
+    "defaultScaffold > should set packageManager to detected version for monorepo with bun": "open",
+    "defaultScaffold > should set packageManager to detected version for monorepo with npm": "open",
+    "defaultScaffold > should set packageManager to yarn version for monorepo with yarn": "open",
+    "defaultScaffold > should fallback to wildcard version if version detection fails": "open",
+    "defaultScaffold > should write project name to package.json": "open"
+  }
+}

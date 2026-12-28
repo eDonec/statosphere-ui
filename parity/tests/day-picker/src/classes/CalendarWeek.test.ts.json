@@ -1,0 +1,7 @@
+{
+  "source": "src/classes/CalendarWeek.test.ts",
+  "cases": {
+    "should have a weekNumber": "open",
+    "should have an array of days": "open"
+  }
+}

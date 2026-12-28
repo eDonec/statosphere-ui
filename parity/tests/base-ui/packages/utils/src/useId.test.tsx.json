@@ -1,0 +1,11 @@
+{
+  "source": "packages/utils/src/useId.test.tsx",
+  "cases": {
+    "useId > returns the provided ID": "open",
+    "useId > generates an ID if one isn't provided": "open",
+    "useId > can be suffixed": "open",
+    "useId > can be used in in IDREF attributes": "open",
+    "useId > provides an ID on server in React 18": "open",
+    "useId > can be prefixed": "open"
+  }
+}

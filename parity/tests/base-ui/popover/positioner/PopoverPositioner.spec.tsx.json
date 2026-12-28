@@ -1,0 +1,6 @@
+{
+  "source": "packages/react/src/popover/positioner/PopoverPositioner.spec.tsx",
+  "cases": {
+    "types": "open"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "source": "test-vr/tests/www/ChartSizing.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "ChartWithoutSize",
+    "StaticDimensionChart",
+    "SizeInPercentChart",
+    "SizeInStyleChart",
+    "ResponsiveChart",
+    "ResponsiveContainerResponsiveChart"
+  ]
+}

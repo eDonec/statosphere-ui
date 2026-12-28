@@ -1,0 +1,12 @@
+{
+  "source": "packages/registry/src/codemod/indentation.test.ts",
+  "cases": {
+    "getReplacementText > indents the lines after the first to the attribute": "open",
+    "getReplacementText > indents an attribute in nested JSX children": "open",
+    "getReplacementText > indents an attribute on its own line": "open",
+    "getIndentationLevel > indents an object literal like a block, to the line of its brace": "open",
+    "getIndentationLevel > indents an array literal for its context": "open",
+    "getIndentationLevel > counts a tab as four columns": "open",
+    "replaceWithText > indents the lines after the first to the node's line": "open"
+  }
+}

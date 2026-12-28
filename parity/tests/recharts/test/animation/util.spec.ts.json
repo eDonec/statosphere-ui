@@ -1,0 +1,19 @@
+{
+  "source": "test/animation/util.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "getDashCase > should convert camelCase to dash-case",
+    "getTransitionVal > should return correct transition string for multiple props",
+    "getTransitionVal > should handle empty props array",
+    "getTransitionVal > should handle numeric and string duration",
+    "getIntersectionKeys > should return keys present in both objects",
+    "getIntersectionKeys > should return empty array if no intersection",
+    "getIntersectionKeys > should return all keys if objects have same keys",
+    "getIntersectionKeys > should handle empty objects",
+    "mapObject > should map values using provided function",
+    "mapObject > should do nothing on an empty object",
+    "mapObject > should allow mapping keys to undefined"
+  ]
+}

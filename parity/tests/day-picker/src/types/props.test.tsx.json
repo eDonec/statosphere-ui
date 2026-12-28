@@ -1,0 +1,6 @@
+{
+  "source": "src/types/props.test.tsx",
+  "cases": {
+    "should type-check": "open"
+  }
+}

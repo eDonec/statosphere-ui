@@ -1,0 +1,10 @@
+{
+  "source": "integrations/vite/tests/pointer-interactions.spec.tsx",
+  "cases": {
+    "pointer interactions > drag separator to resize group": "open",
+    "pointer interactions > drag panel boundary to resize group": "open",
+    "pointer interactions > should not resize when disabled": "open",
+    "pointer interactions > dragging a handle should resize multiple panels": "open",
+    "pointer interactions > initial position should be the anchor while a drag is in progress": "open"
+  }
+}

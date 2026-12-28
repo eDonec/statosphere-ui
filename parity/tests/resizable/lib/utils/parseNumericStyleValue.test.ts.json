@@ -1,0 +1,10 @@
+{
+  "source": "lib/utils/parseNumericStyleValue.test.ts",
+  "cases": {
+    "parseNumericStyleValue > should handle undefined styles": "open",
+    "parseNumericStyleValue > should return numeric styles": "open",
+    "parseNumericStyleValue > should parse string pixels styles": "open",
+    "parseNumericStyleValue > should ignore string percentage styles": "open",
+    "parseNumericStyleValue > should ignore string relative styles": "open"
+  }
+}

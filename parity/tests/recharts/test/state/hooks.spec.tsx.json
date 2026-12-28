@@ -1,0 +1,14 @@
+{
+  "source": "test/state/hooks.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "useAppSelector > should return undefined when used outside of Redux context",
+    "useAppSelector > should not throw an error when used outside of Redux context",
+    "useAppSelector > should return state when inside a Redux context",
+    "useAppSelector > should trigger update after an action changes the state",
+    "useAppDispatch > should do nothing when called outside of Redux context",
+    "useAppDispatch > should dispatch actions in store when inside a Redux context"
+  ]
+}

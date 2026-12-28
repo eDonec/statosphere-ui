@@ -1,0 +1,10 @@
+{
+  "source": "test-vr/tests/Scatter.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Scatter with type in data array",
+    "Scatter with shape prop"
+  ]
+}

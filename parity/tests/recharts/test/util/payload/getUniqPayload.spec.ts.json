@@ -1,0 +1,11 @@
+{
+  "source": "test/util/payload/getUniqPayload.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "getUniqPayload > should return payload as-is if iteratee is false",
+    "getUniqPayload > should use defaultUniqBy parameter if iteratee is true",
+    "getUniqPayload > should use iteratee if it is a function"
+  ]
+}

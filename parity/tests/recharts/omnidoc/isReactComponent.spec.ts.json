@@ -1,0 +1,12 @@
+{
+  "source": "omnidoc/isReactComponent.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "isReactComponent > should return true for names starting with Uppercase",
+    "isReactComponent > should return false for names starting with lowercase",
+    "isReactComponent > should return false for hooks (starting with use)",
+    "isReactComponent > should return false for known non-component exports"
+  ]
+}

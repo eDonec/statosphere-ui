@@ -1,0 +1,8 @@
+{
+  "source": "lib/global/utils/getDistanceBetweenPointAndRect.test.ts",
+  "cases": {
+    "getDistanceBetweenPointAndRect > should report the distance between the nearest border and an external point": "open",
+    "getDistanceBetweenPointAndRect > should report the distance between the nearest border and an external point alt": "open",
+    "getDistanceBetweenPointAndRect > should report the distance between the nearest border and an internal point": "open"
+  }
+}

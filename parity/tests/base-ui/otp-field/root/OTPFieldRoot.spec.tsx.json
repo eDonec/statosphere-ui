@@ -1,0 +1,9 @@
+{
+  "source": "packages/react/src/otp-field/root/OTPFieldRoot.spec.tsx",
+  "standing": {
+    "excluded": "shadcn has no component made of Base UI's OTPField: InputOTP is made of input-otp, whose tests are listed, and none of its components passes an option on to it."
+  },
+  "cases": [
+    "types"
+  ]
+}

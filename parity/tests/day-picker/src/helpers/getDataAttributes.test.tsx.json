@@ -1,0 +1,8 @@
+{
+  "source": "src/helpers/getDataAttributes.test.tsx",
+  "cases": {
+    "return all data- attributes from the props": "open",
+    "return an empty object if there are no data- attributes": "open",
+    "handle props with undefined or null values": "open"
+  }
+}

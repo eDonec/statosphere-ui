@@ -1,0 +1,29 @@
+{
+  "source": "packages/react/src/combobox/empty/ComboboxEmpty.test.tsx",
+  "cases": {
+    "<Combobox.Empty /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
+    "<Combobox.Empty /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
+    "<Combobox.Empty /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
+    "<Combobox.Empty /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
+    "<Combobox.Empty /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
+    "<Combobox.Empty /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Combobox.Empty /> > Base UI component API > ref > attaches the ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Combobox.Empty /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
+    "<Combobox.Empty /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
+    "<Combobox.Empty /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
+    "<Combobox.Empty /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
+    "<Combobox.Empty /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
+    "<Combobox.Empty /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
+    "<Combobox.Empty /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
+    "<Combobox.Empty /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
+    "<Combobox.Empty /> > renders when there are no filtered items": "open",
+    "<Combobox.Empty /> > does not render when there are items": "open",
+    "<Combobox.Empty /> > renders when the search query matches no items": "open",
+    "<Combobox.Empty /> > does not render when the search query matches an item": "open",
+    "<Combobox.Empty /> > a11y > removes the initial text mutation after the reset delay": "open",
+    "<Combobox.Empty /> > a11y > updates the live region immediately when the empty content appears after mount": "open",
+    "<Combobox.Empty /> > a11y > preserves a custom render prop on the visible element": "open"
+  }
+}

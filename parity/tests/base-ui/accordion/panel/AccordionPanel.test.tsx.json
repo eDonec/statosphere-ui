@@ -1,0 +1,27 @@
+{
+  "source": "packages/react/src/accordion/panel/AccordionPanel.test.tsx",
+  "cases": {
+    "<Accordion.Panel /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
+    "<Accordion.Panel /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
+    "<Accordion.Panel /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
+    "<Accordion.Panel /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
+    "<Accordion.Panel /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
+    "<Accordion.Panel /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Accordion.Panel /> > Base UI component API > ref > attaches the ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Accordion.Panel /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
+    "<Accordion.Panel /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
+    "<Accordion.Panel /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
+    "<Accordion.Panel /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
+    "<Accordion.Panel /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
+    "<Accordion.Panel /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
+    "<Accordion.Panel /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
+    "<Accordion.Panel /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
+    "<Accordion.Panel /> > server-side rendering > suppresses the initial keyframe animation from inline styles when rendered open": "open",
+    "<Accordion.Panel /> > passes root keepMounted to closed panels": "open",
+    "<Accordion.Panel /> > passes root hiddenUntilFound to closed panels and allows panel overrides": "open",
+    "<Accordion.Panel /> > CSS transitions > keeps the closing panel visible until its exit transition completes when switching items": "open",
+    "<Accordion.Panel /> > React.Activity > does not replay open keyframe animations from inline styles when revealing a panel opened by the user": "open"
+  }
+}

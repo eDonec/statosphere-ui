@@ -1,0 +1,11 @@
+{
+  "source": "test-vr/tests/www/CustomAxisTicks.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "AxisTicksPlayground with linear scale",
+    "AxisTicksPlayground with symlog scale",
+    "CustomAxisTicks"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "source": "src/utils/addToRange.test.ts",
+  "cases": {
+    "addToRange > add a date to an undefined range": "open",
+    "addToRange > add a date to an empty range": "open",
+    "addToRange > add a date to an incomplete range with same start date": "open",
+    "addToRange > add a date to an incomplete range with earlier date": "open",
+    "addToRange > add a date to an incomplete range with later date": "open",
+    "addToRange > add a date to a complete range with same start and end date": "open",
+    "addToRange > add a date to a complete range with same start date": "open",
+    "addToRange > add a date to a complete range with same end date": "open",
+    "addToRange > add a date when inside the range": "open",
+    "addToRange > add an earlier date to a complete range": "open",
+    "addToRange > add a later date to a complete range": "open",
+    "addToRange > add a date with min > 0": "open",
+    "addToRange > add a date with max > 0": "open",
+    "addToRange > add a date with required set to true": "open",
+    "addToRange > when exceeding max, set the start of the range": "open",
+    "addToRange > when below min, set the start of the range": "open"
+  }
+}

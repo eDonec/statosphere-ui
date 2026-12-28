@@ -1,0 +1,6 @@
+{
+  "source": "examples/InvalidMonth.test.tsx",
+  "cases": {
+    "should display calendar in a valid month when month prop is invalid": "open"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "source": "test/cartesian/Scatter.animation.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Scatter Animation > with isAnimationActive={false} > should not start any animations",
+    "Scatter Animation > with isAnimationActive={false} > should render the scatter dots in final position",
+    "Scatter Animation > with isAnimationActive={false} > should render dots with final size",
+    "Scatter Animation > initial animation with simple props > should start the animation",
+    "Scatter Animation > initial animation with simple props > should not move dots during the animation",
+    "Scatter Animation > initial animation with simple props > should animate dots size",
+    "Scatter Animation > when changing dataKey prop > should start the animation",
+    "Scatter Animation > when changing dataKey prop > should animate dots positions after dataKey change",
+    "Scatter Animation > when the Scatter has a key prop to force re-animation > should start the animation",
+    "Scatter Animation > when the Scatter has a key prop to force re-animation > should not move dots during the animation",
+    "Scatter Animation > when the Scatter has a key prop to force re-animation > should animate dots size",
+    "Scatter Animation > when the scatter element hides during the animation > should start a new entrance animations when the scatter element appears again",
+    "Scatter Animation > when the scatter element hides during the animation > should not move dots during the animation",
+    "Scatter Animation > when the scatter element hides during the animation > should animate dots size",
+    "Scatter Animation > with <Legend /> sibling > should not move dots during the animation",
+    "Scatter Animation > with <Legend /> sibling > should animate dots size",
+    "Scatter Animation > with <YAxis width=\"auto\" /> sibling > should not move dots during the animation",
+    "Scatter Animation > with <YAxis width=\"auto\" /> sibling > should animate dots size"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "source": "packages/react/src/meter/root/MeterRoot.test.tsx",
+  "standing": {
+    "excluded": "shadcn has no component made of Base UI's Meter, and none of its components passes an option on to it."
+  },
+  "cases": [
+    "<Meter.Root /> > Base UI component API > prop forwarding > forwards custom props to the default element",
+    "<Meter.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function",
+    "<Meter.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX",
+    "<Meter.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component",
+    "<Meter.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function",
+    "<Meter.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)",
+    "<Meter.Root /> > Base UI component API > ref > attaches the ref",
+    "<Meter.Root /> > Base UI component API > prop: render > renders a customized root element with a function",
+    "<Meter.Root /> > Base UI component API > prop: render > renders a customized root element with an element",
+    "<Meter.Root /> > Base UI component API > prop: render > renders a customized root element with an element (2)",
+    "<Meter.Root /> > Base UI component API > prop: render > should pass the ref to the custom component",
+    "<Meter.Root /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref",
+    "<Meter.Root /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className",
+    "<Meter.Root /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className",
+    "<Meter.Root /> > Base UI component API > prop: className > should apply the className when passed as a string",
+    "<Meter.Root /> > ARIA attributes > sets the correct aria attributes",
+    "<Meter.Root /> > ARIA attributes > defaults aria-valuetext to the localized formatted value, matching Meter.Value",
+    "<Meter.Root /> > ARIA attributes > rounds the default aria-valuetext like the displayed value",
+    "<Meter.Root /> > ARIA attributes > refreshes aria-valuenow, aria-valuetext, the value text, and the indicator when value changes",
+    "<Meter.Root /> > prop: getAriaValueText > uses the returned text and receives the formatted and raw value",
+    "<Meter.Root /> > range > formats the value as its position within a custom range and keeps the indicator in sync",
+    "<Meter.Root /> > range > formats the value relative to a non-zero min",
+    "<Meter.Root /> > range > normalizes aria attributes when value exceeds max",
+    "<Meter.Root /> > range > normalizes aria attributes when value is below min",
+    "<Meter.Root /> > range > normalizes aria attributes when min equals max",
+    "<Meter.Root /> > range > normalizes aria attributes when value is NaN",
+    "<Meter.Root /> > prop: format > formats the value",
+    "<Meter.Root /> > prop: format > formats the raw value while clamping range attributes and indicator width",
+    "<Meter.Root /> > prop: locale > sets the locale when formatting the value"
+  ]
+}

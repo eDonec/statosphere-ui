@@ -1,0 +1,21 @@
+{
+  "source": "packages/embla-carousel/src/__tests__/selectedAndPreviousSnap-ltr.test.ts",
+  "cases": {
+    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal LTR > Is correct when LOOP:FALSE when: > startIndex is NOT set": "open",
+    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal LTR > Is correct when LOOP:FALSE when: > startIndex is set": "open",
+    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal LTR > Is correct when LOOP:FALSE when: > User tries to scrollNext() past the last slide": "open",
+    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal LTR > Is correct when LOOP:FALSE when: > User tries to scrollPrev before the first slide": "open",
+    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal LTR > Is correct when LOOP:FALSE when: > User tries to scrollTo() an index more than last index": "open",
+    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal LTR > Is correct when LOOP:FALSE when: > User tries to scrollTo() an index less than first index": "open",
+    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal LTR > Is correct when LOOP:FALSE when: > Stepping forward one snap at a time from the beginning": "open",
+    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal LTR > Is correct when LOOP:FALSE when: > Stepping backward one snap at a time from the end": "open",
+    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal LTR > Is correct when LOOP:TRUE when: > startIndex is NOT set": "open",
+    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal LTR > Is correct when LOOP:TRUE when: > startIndex is set": "open",
+    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal LTR > Is correct when LOOP:TRUE when: > User tries to scrollNext() past the last slide": "open",
+    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal LTR > Is correct when LOOP:TRUE when: > User tries to scrollPrev before the first slide": "open",
+    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal LTR > Is correct when LOOP:TRUE when: > User tries to scrollTo() an index more than last index": "open",
+    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal LTR > Is correct when LOOP:TRUE when: > User tries to scrollTo() an index less than first index": "open",
+    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal LTR > Is correct when LOOP:TRUE when: > Stepping forward one snap at a time from the beginning": "open",
+    "➡️ SelectedScrollSnap & PreviousScrollSnap - Horizontal LTR > Is correct when LOOP:TRUE when: > Stepping backward one snap at a time from the end": "open"
+  }
+}

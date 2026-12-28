@@ -1,0 +1,17 @@
+{
+  "source": "src/helpers/endOfBroadcastWeek.test.ts",
+  "cases": {
+    "endOfBroadcastWeek > 2022-12-31T23:00:00.000Z should return 2023-01-28T23:00:00.000Z": "open",
+    "endOfBroadcastWeek > 2023-01-31T23:00:00.000Z should return 2023-02-25T23:00:00.000Z": "open",
+    "endOfBroadcastWeek > 2023-02-28T23:00:00.000Z should return 2023-03-25T23:00:00.000Z": "open",
+    "endOfBroadcastWeek > 2023-03-31T23:00:00.000Z should return 2023-04-29T23:00:00.000Z": "open",
+    "endOfBroadcastWeek > 2023-04-30T23:00:00.000Z should return 2023-05-27T23:00:00.000Z": "open",
+    "endOfBroadcastWeek > 2023-05-31T23:00:00.000Z should return 2023-06-24T23:00:00.000Z": "open",
+    "endOfBroadcastWeek > 2023-06-30T23:00:00.000Z should return 2023-07-29T23:00:00.000Z": "open",
+    "endOfBroadcastWeek > 2023-07-31T23:00:00.000Z should return 2023-08-26T23:00:00.000Z": "open",
+    "endOfBroadcastWeek > 2023-08-31T23:00:00.000Z should return 2023-09-23T23:00:00.000Z": "open",
+    "endOfBroadcastWeek > 2023-09-30T23:00:00.000Z should return 2023-10-28T23:00:00.000Z": "open",
+    "endOfBroadcastWeek > 2023-10-31T23:00:00.000Z should return 2023-11-25T23:00:00.000Z": "open",
+    "endOfBroadcastWeek > 2023-11-30T23:00:00.000Z should return 2023-12-30T23:00:00.000Z": "open"
+  }
+}

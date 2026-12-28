@@ -1,0 +1,11 @@
+{
+  "source": "www/test/utils/LocaleUtils.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "getLocaleType > should return default locale if the params are empty",
+    "getLocaleType > should return the locale from params",
+    "getLocaleType > should return default locale for unsupported locale"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "source": "test/container/chartDimensions.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Chart dimensions > simple chart > should select accessibility layer",
+    "Chart dimensions > simple chart > should return chart width",
+    "Chart dimensions > simple chart > should return chart height",
+    "Chart dimensions > simple chart > should return chart offset",
+    "Chart dimensions > simple chart > should return clipPath ID",
+    "Chart dimensions > simple chart > should render 1 clipPath",
+    "Chart dimensions > simple chart > should select all brush dimensions = 0",
+    "Chart dimensions > simple chart > should render one root Surface",
+    "Chart dimensions > simple chart > should render title and desc",
+    "Chart dimensions > simple chart > should always say that the chart is not panorama",
+    "Chart dimensions > chart with brush and panorama > dimensions in the main chart > should select accessibility layer",
+    "Chart dimensions > chart with brush and panorama > dimensions in the main chart > should render title and desc",
+    "Chart dimensions > chart with brush and panorama > dimensions in the main chart > should return chart width",
+    "Chart dimensions > chart with brush and panorama > dimensions in the main chart > should return chart height",
+    "Chart dimensions > chart with brush and panorama > dimensions in the main chart > should return chart offset",
+    "Chart dimensions > chart with brush and panorama > dimensions in the main chart > should return clipPath ID",
+    "Chart dimensions > chart with brush and panorama > dimensions in the main chart > should render 1 clipPath",
+    "Chart dimensions > chart with brush and panorama > dimensions in the main chart > should select clipPath ID of the main chart",
+    "Chart dimensions > chart with brush and panorama > dimensions in the main chart > should select brush dimensions",
+    "Chart dimensions > chart with brush and panorama > dimensions in the main chart > should render two surfaces, one for main chart and another for panorama",
+    "Chart dimensions > chart with brush and panorama > dimensions in the main chart > should always say that the chart is not panorama",
+    "Chart dimensions > chart with brush and panorama > dimensions in the panorama chart > should select accessibility layer",
+    "Chart dimensions > chart with brush and panorama > dimensions in the panorama chart > should return chart width from the main chart",
+    "Chart dimensions > chart with brush and panorama > dimensions in the panorama chart > should return chart height from the main chart",
+    "Chart dimensions > chart with brush and panorama > dimensions in the panorama chart > should return chart offset from the main chart",
+    "Chart dimensions > chart with brush and panorama > dimensions in the panorama chart > should return clipPath ID from the main chart",
+    "Chart dimensions > chart with brush and panorama > dimensions in the panorama chart > should select clipPath ID of the main chart",
+    "Chart dimensions > chart with brush and panorama > dimensions in the panorama chart > should select brush dimensions",
+    "Chart dimensions > chart with brush and panorama > dimensions in the panorama chart > should always say that the chart is panorama"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "source": "src/utils/rangeOverlaps.test.ts",
+  "cases": {
+    "should return true when matching the \"from\" date": "open",
+    "should return true when matching the \"to\" date": "open",
+    "should return true when left date range contains right date range": "open",
+    "should return true when right date range contains left date range": "open",
+    "should return true when a date range is inverted": "open",
+    "should return false on the edge of the \"from\" date": "open",
+    "should return false on the edge of the \"to\" date": "open",
+    "should return false when a date range is inverted": "open"
+  }
+}

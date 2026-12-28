@@ -1,0 +1,9 @@
+{
+  "source": "test/state/legendSlice.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "legendSlice > should add and remove legend payload from state"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "source": "examples/CustomSingle.test.tsx",
+  "cases": {
+    "when a day is clicked > the gridcell should appear as selected": "open",
+    "when a day is clicked > should update the footer": "open",
+    "when a day is clicked > when clicking the day again > should not appear as selected": "open",
+    "when a day is clicked > when clicking the day again > should update the footer": "open"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "source": "lib/global/utils/calculateSeparatorAriaValues.test.ts",
+  "cases": {
+    "calculateSeparatorAriaValues > should calculate the correct min/max/now values for collapsible panels": "open",
+    "calculateSeparatorAriaValues > should consider other panel constraints when computing min/max values": "open",
+    "calculateSeparatorAriaValues > should assign aria-controls if an explicit id was passed as a prop": "open"
+  }
+}

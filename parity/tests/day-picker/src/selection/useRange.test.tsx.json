@@ -1,0 +1,12 @@
+{
+  "source": "src/selection/useRange.test.tsx",
+  "cases": {
+    "useRange > initialize with initiallySelected date range": "open",
+    "useRange > update the selected range on select": "open",
+    "useRange > reset range if new range exceeds max days": "open",
+    "useRange > reset range if new range is less than min days": "open",
+    "useRange > exclude disabled dates when selecting range": "open",
+    "useRange > uses the selected value from props when onSelect is provided": "open",
+    "useRange > uses the internally selected value when onSelect is not provided": "open"
+  }
+}

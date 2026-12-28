@@ -1,0 +1,15 @@
+{
+  "source": "packages/react/src/internals/RequestQueue.test.ts",
+  "cases": {
+    "RequestQueue > calls fetchFn for each queued key": "open",
+    "RequestQueue > reports correct request status": "open",
+    "RequestQueue > does not re-queue a key that is already pending": "open",
+    "RequestQueue > respects maxConcurrentRequests": "open",
+    "RequestQueue > processes next queued item on setRequestSettled": "open",
+    "RequestQueue > processes next queued item on clearPendingRequest": "open",
+    "RequestQueue > clears all queued and pending requests": "open",
+    "RequestQueue > continues processing when fetchFn rejects": "open",
+    "RequestQueue > supports custom getKeyId for complex key types": "open",
+    "RequestQueue > processes keys in FIFO order": "open"
+  }
+}

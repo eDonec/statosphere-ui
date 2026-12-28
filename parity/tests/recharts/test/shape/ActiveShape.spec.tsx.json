@@ -1,0 +1,17 @@
+{
+  "source": "test/shape/ActiveShape.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Active Shape > Funnel renders customized shape when shape is set to be a function",
+    "Active Shape > Funnel renders customized shape when shape is set to be an object",
+    "Active Shape > Funnel renders customized shape when shape is set to be a React Element",
+    "Active Shape > Funnel renders customized active shape when activeShape is set to be a function",
+    "Active Shape > Funnel renders customized active shape when activeShape is set to be an object",
+    "Active Shape > Funnel renders customized active shape when activeShape is set to be a React Element",
+    "Active Shape > Funnel renders customized active shape when activeShape is set to be a boolean",
+    "Active Shape > Funnel does not render customized active shape when activeShape is set to be a falsy boolean",
+    "Active Shape > Funnel does not render customized active shape when activeShape is not set"
+  ]
+}

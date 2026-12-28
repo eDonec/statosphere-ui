@@ -1,0 +1,10 @@
+{
+  "source": "test/chart/RadialBarChart.5966.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "RadialBarChart reproducing bug #5966 > should not render RadialBar",
+    "RadialBarChart reproducing bug #5966 > should not select any radius axis ticks"
+  ]
+}

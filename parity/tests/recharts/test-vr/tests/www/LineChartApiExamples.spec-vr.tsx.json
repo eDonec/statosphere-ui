@@ -1,0 +1,26 @@
+{
+  "source": "test-vr/tests/www/LineChartApiExamples.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "LineChartNegativeValuesWithReferenceLines",
+    "LineChartAxisInterval",
+    "LineChartHasMultiSeries",
+    "HighlightAndZoomLineChart",
+    "SynchronizedLineChart",
+    "CustomizedLabelLineChart",
+    "CustomizedDotLineChart",
+    "LineChartWithReferenceLines",
+    "LineChartWithXAxisPadding",
+    "LineChartConnectNulls",
+    "VerticalLineChartWithSpecifiedDomain",
+    "BiaxialLineChart",
+    "VerticalLineChart",
+    "DashedLineChart",
+    "TinyLineChart",
+    "LineChartExample",
+    "SimpleLineChart",
+    "LineChartNavExample"
+  ]
+}

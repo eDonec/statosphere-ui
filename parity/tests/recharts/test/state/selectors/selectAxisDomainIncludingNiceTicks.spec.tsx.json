@@ -1,0 +1,11 @@
+{
+  "source": "test/state/selectors/selectAxisDomainIncludingNiceTicks.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "selectAxisDomainIncludingNiceTicks > should return undefined when called out of Recharts context",
+    "selectAxisDomainIncludingNiceTicks > should return undefined when called with initial state",
+    "selectAxisDomainIncludingNiceTicks > should remain stable between re-renders"
+  ]
+}

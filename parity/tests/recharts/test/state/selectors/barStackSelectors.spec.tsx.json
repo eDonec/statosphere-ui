@@ -1,0 +1,22 @@
+{
+  "source": "test/state/selectors/barStackSelectors.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "BarStack Selectors > in chart with BarStack > selectAllBarsInStack",
+    "BarStack Selectors > in chart with BarStack > selectBarRectangles for first bar",
+    "BarStack Selectors > in chart with BarStack > selectBarRectangles for second bar",
+    "BarStack Selectors > in chart with BarStack > selectStackRects should select edges of all rectangles in this stack",
+    "BarStack Selectors > in chart with stackOffset=sign and negative values > selectStackRects should select edges of all rectangles in this stack",
+    "BarStack Selectors > in chart with stackOffset=sign and negative values > selectBarRectangles should select rectangles with negative height",
+    "BarStack Selectors > in chart with stackOffset=sign and negative values > selectBarRectangles should select rectangles with positive height",
+    "BarStack Selectors > with sparse BarStack data after zero-dimension filtering > selectStackRects should preserve original data indices when combining filtered bars",
+    "BarStack Selectors > expandRectangle > should return undefined if both rectangles are undefined",
+    "BarStack Selectors > expandRectangle > should return the other rectangle if one is undefined",
+    "BarStack Selectors > expandRectangle > should expand two rectangles that are touching each other",
+    "BarStack Selectors > expandRectangle > should expand two rectangles that have a gap between them",
+    "BarStack Selectors > expandRectangle > should expand two overlapping rectangles",
+    "BarStack Selectors > expandRectangle > should expand rectangles with negative height"
+  ]
+}

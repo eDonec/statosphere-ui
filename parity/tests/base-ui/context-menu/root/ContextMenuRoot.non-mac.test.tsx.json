@@ -1,0 +1,6 @@
+{
+  "source": "packages/react/src/context-menu/root/ContextMenuRoot.non-mac.test.tsx",
+  "cases": {
+    "<ContextMenu.Root /> (non-Mac) > interactions > ignores context menu mouseup on non-Mac platforms": "open"
+  }
+}

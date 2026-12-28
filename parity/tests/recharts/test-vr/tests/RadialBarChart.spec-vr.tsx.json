@@ -1,0 +1,22 @@
+{
+  "source": "test-vr/tests/RadialBarChart.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Stacked RadialBar Chart",
+    "Rings With Implicit Axes",
+    "Rings With Default Axes",
+    "Rings With Data Keys",
+    "Rings With Types",
+    "Rings With Data Keys And Types",
+    "Rings With Custom Domain",
+    "Rings With Radius Axis Vertically",
+    "Reversed Angle Axis",
+    "Reversed Radius Axis",
+    "Reversed Both Axes",
+    "Angled",
+    "Chart Reversed By Angles",
+    "Chart Reversed By Both Angles And Reverse Axis"
+  ]
+}

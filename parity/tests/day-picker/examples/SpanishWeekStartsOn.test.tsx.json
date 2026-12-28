@@ -1,0 +1,6 @@
+{
+  "source": "examples/SpanishWeekStartsOn.test.tsx",
+  "cases": {
+    "should have \"domingo\" as first day of week": "open"
+  }
+}

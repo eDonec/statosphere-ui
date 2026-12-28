@@ -1,0 +1,11 @@
+{
+  "source": "test/shape/Trapezoid.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "<Trapezoid /> > Render 1 Trapezoid in simple Trapezoid",
+    "<Trapezoid /> > Render 1 Trapezoid with animation in simple Trapezoid",
+    "<Trapezoid /> > Don't render any Trapezoid when props are invalid"
+  ]
+}

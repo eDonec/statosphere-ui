@@ -1,0 +1,6 @@
+{
+  "source": "packages/react/src/floating-ui-react/hooks/useFloating.test.tsx",
+  "cases": {
+    "preserves an externally synced floating element when the root context changes": "open"
+  }
+}

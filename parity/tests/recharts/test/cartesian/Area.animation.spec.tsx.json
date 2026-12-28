@@ -1,0 +1,23 @@
+{
+  "source": "test/cartesian/Area.animation.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Area animation > with isAnimationActive={false} > should render the area without animation",
+    "Area animation > initial animation with simple props > should start the area with fully generated path and do not change it during the animation",
+    "Area animation > initial animation with simple props > should animate area left-to-right by extending a clip path",
+    "Area animation > initial animation with simple props > should hide labels during the animation",
+    "Area animation > when changing dataKey prop > when interrupting the initial animation > should continue growing the clipPath rect where it left off",
+    "Area animation > when changing dataKey prop > when interrupting the initial animation > should hide labels during the animation",
+    "Area animation > when changing dataKey prop > when interrupting the initial animation > should animate the area path",
+    "Area animation > when changing dataKey prop > when interrupting the initial animation > should animate the dots",
+    "Area animation > when changing dataKey prop > when changing dataKey after the initial animation completed > should not modify the clip path when changing dataKey",
+    "Area animation > when changing dataKey prop > when changing dataKey after the initial animation completed > should animate the area path",
+    "Area animation > when the Area has a key prop to force re-animation > should not change the area path",
+    "Area animation > when the Area has a key prop to force re-animation > should animate clip path from the beginning",
+    "Area animation > when the area element hides during the animation > should not start any animations when the area element appears again",
+    "Area animation > with <Legend /> sibling > should not move the area path during the animation",
+    "Area animation > with <YAxis width=\"auto\" /> sibling > should not move the area path during the animation"
+  ]
+}

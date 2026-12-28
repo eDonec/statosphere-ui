@@ -1,0 +1,18 @@
+{
+  "source": "packages/shadcn/src/templates/create-template.test.ts",
+  "cases": {
+    "getInstallArgs > returns --no-frozen-lockfile for pnpm": "open",
+    "getInstallArgs > returns --no-immutable for yarn": "open",
+    "getInstallArgs > skips audit and fund for npm": "open",
+    "getInstallArgs > returns an empty array for bun": "open",
+    "rewriteWorkspaceProtocol > rewrites workspace: specifiers to * across dependencies, devDependencies, peerDependencies, and optionalDependencies": "open",
+    "rewriteWorkspaceProtocol > skips node_modules entirely": "open",
+    "rewriteWorkspaceProtocol > leaves package.json files without workspace: references byte-identical": "open",
+    "rewriteWorkspaceProtocol > writes rewritten package.json files with a trailing newline": "open",
+    "adaptWorkspaceConfig > no-ops for pnpm": "open",
+    "adaptWorkspaceConfig > adapts a monorepo for npm: removes lockfile/yaml, sets packageManager and workspaces, rewrites workspace: deps": "open",
+    "adaptWorkspaceConfig > adapts a monorepo for bun: sets packageManager and workspaces but does not rewrite workspace: deps": "open",
+    "adaptWorkspaceConfig > deletes packageManager and adds no workspaces for a single-package npm project": "open",
+    "adaptWorkspaceConfig > falls back to <pm>@* when execa rejects": "open"
+  }
+}

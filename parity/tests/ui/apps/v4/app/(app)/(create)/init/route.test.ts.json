@@ -1,0 +1,9 @@
+{
+  "source": "apps/v4/app/(app)/(create)/init/route.test.ts",
+  "cases": {
+    "GET /init > returns the full registry base when only is omitted": "open",
+    "GET /init > returns pointer cursor css when pointer is enabled": "open",
+    "GET /init > returns a sparse registry base when only is provided": "open",
+    "GET /init > rejects unsupported only values": "open"
+  }
+}

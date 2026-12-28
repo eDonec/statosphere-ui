@@ -1,0 +1,27 @@
+{
+  "source": "packages/react/src/otp-field/utils/otp.test.ts",
+  "standing": {
+    "excluded": "shadcn has no component made of Base UI's OTPField: InputOTP is made of input-otp, whose tests are listed, and none of its components passes an option on to it."
+  },
+  "cases": [
+    "otp utils > removes whitespace from pasted values",
+    "otp utils > returns an empty string when stripping nullish values",
+    "otp utils > normalizes, filters, and clamps numeric values",
+    "otp utils > normalizes alphabetic values",
+    "otp utils > normalizes alphanumeric values",
+    "otp utils > returns an empty string for nullish input values",
+    "otp utils > uses custom normalization when validationType is none",
+    "otp utils > applies custom normalization after built-in validation",
+    "otp utils > filters custom normalization output through built-in validation",
+    "otp utils > clamps values after custom normalization",
+    "otp utils > returns an empty string for negative lengths",
+    "otp utils > replaces values from the middle of the OTP",
+    "otp utils > replaces values from the first slot",
+    "otp utils > replaces values at the last slot",
+    "otp utils > applies custom normalization when replacing OTP values",
+    "otp utils > preserves suffix characters when custom normalization removes part of a middle replacement",
+    "otp utils > removes a character from the first slot",
+    "otp utils > removes a character from the last slot",
+    "otp utils > leaves the value unchanged when removing an out-of-bounds index"
+  ]
+}

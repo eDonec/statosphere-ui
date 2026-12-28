@@ -1,0 +1,8 @@
+{
+  "source": "packages/shadcn/src/utils/transformers/transform-legacy-icons.test.ts",
+  "cases": {
+    "transformIcons > transforms radix icons": "open",
+    "transformIcons > does not transform lucide icons": "open",
+    "transformIcons > preserves semicolon": "open"
+  }
+}

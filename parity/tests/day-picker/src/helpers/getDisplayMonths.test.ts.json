@@ -1,0 +1,8 @@
+{
+  "source": "src/helpers/getDisplayMonths.test.ts",
+  "cases": {
+    "getDisplayMonths > should return the months to display in the calendar": "open",
+    "getDisplayMonths > should return the months to display in the calendar when the number of months is greater than 1": "open",
+    "getDisplayMonths > should return the months to display in the calendar when passing a max date": "open"
+  }
+}

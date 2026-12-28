@@ -1,0 +1,10 @@
+{
+  "source": "packages/utils/src/getDefaultFormSubmitter.test.ts",
+  "cases": {
+    "getDefaultFormSubmitter > returns the first submit button associated with the form": "open",
+    "getDefaultFormSubmitter > returns a disabled submit button when it is first in form.elements": "open",
+    "getDefaultFormSubmitter > supports buttons with the default submit type": "open",
+    "getDefaultFormSubmitter > supports input submitters from form.elements and ignores non-submit controls": "open",
+    "getDefaultFormSubmitter > returns null when there is no default submitter": "open"
+  }
+}

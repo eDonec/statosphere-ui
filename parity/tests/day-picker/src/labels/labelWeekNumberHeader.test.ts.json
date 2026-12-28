@@ -1,0 +1,6 @@
+{
+  "source": "src/labels/labelWeekNumberHeader.test.ts",
+  "cases": {
+    "should return the label": "open"
+  }
+}

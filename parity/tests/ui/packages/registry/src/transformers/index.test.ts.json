@@ -1,0 +1,25 @@
+{
+  "source": "packages/registry/src/transformers/index.test.ts",
+  "cases": {
+    "transform() output text > drops a leading line comment": "open",
+    "transform() output text > drops a leading license block comment": "open",
+    "transform() output text > drops leading blank lines": "open",
+    "transform() output text > drops a byte order mark": "open",
+    "transform() output text > drops a shebang line": "open",
+    "transform() output text > drops leading merge conflict markers": "open",
+    "transform() output text > keeps comments that follow the first token and trailing whitespace": "open",
+    "transform() output text > keeps CRLF line endings": "open",
+    "transform() output text > returns an empty string for whitespace or comment only input": "open",
+    "transform() output text > transformJsx with tsx: true keeps leading comments and shebang": "open",
+    "transform() output text > transformJsx: false behaves like an omitted flag": "open",
+    "transform() transformer list > an empty transformer list returns the input text": "open",
+    "transform() transformer list > the default transformer list runs when no list is passed": "open",
+    "transform() transformer list > a filename with nested directories": "open",
+    "transform() non-TS inputs > a .css file": "open",
+    "transform() non-TS inputs > a .json file": "open",
+    "transform() non-TS inputs > an .mdx file with an IconPlaceholder inside a JSX block": "open",
+    "transform() non-TS inputs > an .mdx file with frontmatter and an IconPlaceholder": "open",
+    "transform() non-TS inputs > an .mdx file with an IconPlaceholder inline in prose": "open",
+    "transform() non-TS inputs > non-TS inputs throw on the transformJsx path (tsx: false)": "open"
+  }
+}

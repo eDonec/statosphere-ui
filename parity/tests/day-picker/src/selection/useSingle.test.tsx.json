@@ -1,0 +1,7 @@
+{
+  "source": "src/selection/useSingle.test.tsx",
+  "cases": {
+    "useSingle > uses the selected value from props when onSelect is provided": "open",
+    "useSingle > uses the internally selected value when onSelect is not provided": "open"
+  }
+}

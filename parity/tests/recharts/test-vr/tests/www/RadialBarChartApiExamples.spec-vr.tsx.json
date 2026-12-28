@@ -1,0 +1,12 @@
+{
+  "source": "test-vr/tests/www/RadialBarChartApiExamples.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "RadialBarChartNavExample",
+    "SimpleRadialBarChart",
+    "RadialBarChartExample",
+    "RadialBarChartClickToFocusLegendExample"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "source": "packages/embla-carousel/src/__tests__/containScroll-ltr.test.ts",
+  "cases": {
+    "➡️ ContainScroll - Horizontal LTR > \"trimSnaps\" is correct for slides WITHOUT MARGINS and ALIGN is: > Start": "open",
+    "➡️ ContainScroll - Horizontal LTR > \"trimSnaps\" is correct for slides WITHOUT MARGINS and ALIGN is: > Center": "open",
+    "➡️ ContainScroll - Horizontal LTR > \"trimSnaps\" is correct for slides WITHOUT MARGINS and ALIGN is: > End": "open",
+    "➡️ ContainScroll - Horizontal LTR > \"trimSnaps\" is correct for slides WITHOUT MARGINS and ALIGN is: > Custom": "open",
+    "➡️ ContainScroll - Horizontal LTR > \"trimSnaps\" is correct for slides WITH MARGINS and ALIGN is: > Start": "open",
+    "➡️ ContainScroll - Horizontal LTR > \"trimSnaps\" is correct for slides WITH MARGINS and ALIGN is: > Center": "open",
+    "➡️ ContainScroll - Horizontal LTR > \"trimSnaps\" is correct for slides WITH MARGINS and ALIGN is: > End": "open",
+    "➡️ ContainScroll - Horizontal LTR > \"trimSnaps\" is correct for slides WITH MARGINS and ALIGN is: > Custom": "open",
+    "➡️ ContainScroll - Horizontal LTR > \"trimSnaps\" is correct for edge cases when: > Content size is 2 pixels wider than viewport": "open",
+    "➡️ ContainScroll - Horizontal LTR > \"trimSnaps\" is correct for edge cases when: > Content size is 3 pixels wider than viewport": "open",
+    "➡️ ContainScroll - Horizontal LTR > \"trimSnaps\" is correct for edge cases when: > Content size is less than viewport": "open",
+    "➡️ ContainScroll - Horizontal LTR > \"trimSnaps\" is correct for edge cases when: > Snaps at the START diff less than 1 pixel": "open",
+    "➡️ ContainScroll - Horizontal LTR > \"trimSnaps\" is correct for edge cases when: > Snaps at the END diff less than 1 pixel": "open",
+    "➡️ ContainScroll - Horizontal LTR > \"trimSnaps\" is correct for edge cases when: > Unexpected 1 pixel snaps are NOT present at the end of the carousel": "open",
+    "➡️ ContainScroll - Horizontal LTR > \"keepSnaps\" is correct for slides WITHOUT MARGINS and ALIGN is: > Start": "open",
+    "➡️ ContainScroll - Horizontal LTR > \"keepSnaps\" is correct for slides WITHOUT MARGINS and ALIGN is: > Center": "open",
+    "➡️ ContainScroll - Horizontal LTR > \"keepSnaps\" is correct for slides WITHOUT MARGINS and ALIGN is: > End": "open",
+    "➡️ ContainScroll - Horizontal LTR > \"keepSnaps\" is correct for slides WITHOUT MARGINS and ALIGN is: > Custom": "open",
+    "➡️ ContainScroll - Horizontal LTR > \"keepSnaps\" is correct for slides WITH MARGINS and ALIGN is: > Start": "open",
+    "➡️ ContainScroll - Horizontal LTR > \"keepSnaps\" is correct for slides WITH MARGINS and ALIGN is: > Center": "open",
+    "➡️ ContainScroll - Horizontal LTR > \"keepSnaps\" is correct for slides WITH MARGINS and ALIGN is: > End": "open",
+    "➡️ ContainScroll - Horizontal LTR > \"keepSnaps\" is correct for slides WITH MARGINS and ALIGN is: > Custom": "open",
+    "➡️ ContainScroll - Horizontal LTR > \"keepSnaps\" is correct for edge cases when content size is: > 2 pixels wider than viewport": "open",
+    "➡️ ContainScroll - Horizontal LTR > \"keepSnaps\" is correct for edge cases when content size is: > 3 pixels wider than viewport": "open",
+    "➡️ ContainScroll - Horizontal LTR > \"keepSnaps\" is correct for edge cases when content size is: > Less than viewport": "open"
+  }
+}

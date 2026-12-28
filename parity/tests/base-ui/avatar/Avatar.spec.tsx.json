@@ -1,0 +1,6 @@
+{
+  "source": "packages/react/src/avatar/Avatar.spec.tsx",
+  "cases": {
+    "types": "open"
+  }
+}

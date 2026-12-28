@@ -1,0 +1,7 @@
+{
+  "source": "lib/hooks/useId.test.ts",
+  "cases": {
+    "useId > should prefer explicit id": "open",
+    "useId > should fallback ot React useId": "open"
+  }
+}

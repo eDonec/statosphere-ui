@@ -1,0 +1,25 @@
+{
+  "source": "packages/registry/src/transformers/transform-jsx.test.ts",
+  "cases": {
+    "transformJsx (tsx: false) > forwardRef component with a props interface": "open",
+    "transformJsx (tsx: false) > function component with inline props type": "open",
+    "transformJsx (tsx: false) > type and interface exports": "open",
+    "transformJsx (tsx: false) > generics": "open",
+    "transformJsx (tsx: false) > a bare <T> arrow generic": "open",
+    "transformJsx (tsx: false) > as casts, as const and non-null assertions": "open",
+    "transformJsx (tsx: false) > angle-bracket type assertions throw": "open",
+    "transformJsx (tsx: false) > satisfies": "open",
+    "transformJsx (tsx: false) > enums": "open",
+    "transformJsx (tsx: false) > import type": "open",
+    "transformJsx (tsx: false) > type-only import specifiers": "open",
+    "transformJsx (tsx: false) > imports used only as types are removed": "open",
+    "transformJsx (tsx: false) > a file whose only import is unused becomes export {}": "open",
+    "transformJsx (tsx: false) > class without decorators": "open",
+    "transformJsx (tsx: false) > declare class fields throw": "open",
+    "transformJsx (tsx: false) > optional chaining and nullish coalescing": "open",
+    "transformJsx (tsx: false) > JSX fragments": "open",
+    "transformJsx (tsx: false) > leading comment and use client directive are kept": "open",
+    "transformJsx (tsx: false) > CRLF input": "open",
+    "transformJsx (tsx: true) > returns the full text unchanged": "open"
+  }
+}

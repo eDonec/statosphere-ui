@@ -1,0 +1,22 @@
+{
+  "source": "packages/shadcn/src/migrations/migrate-icons.test.ts",
+  "cases": {
+    "migrateIconsFile > should replace radix icons with lucide icons": "open",
+    "migrateIconsFile > should return null if no radix icons are found": "open",
+    "migrateIconsFile > should handle mixed icon imports from different packages": "open",
+    "migrateIconsFile > should preserve all props and children on icons": "open",
+    "migrateIconsFile > should leave unmapped icons untouched": "open",
+    "migrateIconsFile > should migrate from lucide to radix": "open",
+    "migrateIconsFile > should handle aliased imports": "open",
+    "migrateIconsFile > should handle icons used as prop references": "open",
+    "migrateIconsFile (cross-library) > should migrate from lucide to tabler": "open",
+    "migrateIconsFile (cross-library) > should migrate lucide suffixed aliases (CheckIcon)": "open",
+    "migrateIconsFile (cross-library) > should migrate from lucide to hugeicons (wrapper target)": "open",
+    "migrateIconsFile (cross-library) > should migrate from hugeicons to lucide (wrapper source)": "open",
+    "migrateIconsFile (cross-library) > should migrate from lucide to phosphor with default props": "open",
+    "migrateIconsFile (cross-library) > should migrate from phosphor to lucide stripping template defaults": "open",
+    "migrateIconsFile (cross-library) > should migrate from radix to phosphor via the canonical name": "open",
+    "migrateIconsFile (cross-library) > should ignore type-only imports": "open",
+    "migrateIconsFile (cross-library) > should report skipped icons": "open"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "source": "www/test/color-mode.server.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "colorModeStore works server-side"
+  ]
+}

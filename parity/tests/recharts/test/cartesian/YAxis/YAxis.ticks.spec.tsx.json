@@ -1,0 +1,28 @@
+{
+  "source": "test/cartesian/YAxis/YAxis.ticks.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "YAxis ticks > with default props > should select YAxis settings",
+    "YAxis ticks > with default props > should select scale",
+    "YAxis ticks > with default props > should select niceTicks",
+    "YAxis ticks > with default props > should select ticks",
+    "YAxis ticks > with default props > should render 5 ticks",
+    "YAxis ticks > with domain=[dataMin, dataMax] > should select YAxis settings all the same except for the domain",
+    "YAxis ticks > with domain=[dataMin, dataMax] > should select scale",
+    "YAxis ticks > with domain=[dataMin, dataMax] > should select niceTicks",
+    "YAxis ticks > with domain=[dataMin, dataMax] > should select ticks",
+    "YAxis ticks > with domain=[dataMin, dataMax] > should render 5 ticks",
+    "YAxis ticks > with domain=[dataMin, dataMax] and tickCount=3 and allowDecimals=false > should select YAxis settings all the same except for the domain, and tick count",
+    "YAxis ticks > with domain=[dataMin, dataMax] and tickCount=3 and allowDecimals=false > should select scale",
+    "YAxis ticks > with domain=[dataMin, dataMax] and tickCount=3 and allowDecimals=false > should select niceTicks",
+    "YAxis ticks > with domain=[dataMin, dataMax] and tickCount=3 and allowDecimals=false > should select ticks",
+    "YAxis ticks > with domain=[dataMin, dataMax] and tickCount=3 and allowDecimals=false > should render 3 ticks",
+    "YAxis ticks > with domain=[0, 200] and tickCount=4 and allowDecimals=false > should select YAxis settings all the same except for the domain, and tick count",
+    "YAxis ticks > with domain=[0, 200] and tickCount=4 and allowDecimals=false > should select scale",
+    "YAxis ticks > with domain=[0, 200] and tickCount=4 and allowDecimals=false > should select niceTicks",
+    "YAxis ticks > with domain=[0, 200] and tickCount=4 and allowDecimals=false > should select ticks",
+    "YAxis ticks > with domain=[0, 200] and tickCount=4 and allowDecimals=false > should render 4 ticks"
+  ]
+}

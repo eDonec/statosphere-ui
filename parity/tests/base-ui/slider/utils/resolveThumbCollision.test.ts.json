@@ -1,0 +1,15 @@
+{
+  "source": "packages/react/src/slider/utils/resolveThumbCollision.test.ts",
+  "cases": {
+    "resolveThumbCollision > prevents thumbs from passing each other when behavior is \"none\"": "open",
+    "resolveThumbCollision > pushes thumbs forward without cling when behavior is \"push\"": "open",
+    "resolveThumbCollision > keeps pushed thumbs in place when moving backward in push mode": "open",
+    "resolveThumbCollision > swaps thumbs when behavior is \"swap\"": "open",
+    "resolveThumbCollision > maintains swap continuity with minimum steps when provided current and initial values": "open",
+    "resolveThumbCollision > does not swap before reaching neighbour value with minimum steps": "open",
+    "resolveThumbCollision > swaps once reaching the neighbour value with minimum steps": "open",
+    "resolveThumbCollision > does not swap backward before reaching neighbour value with minimum steps": "open",
+    "resolveThumbCollision > swaps backward once reaching the neighbour value with minimum steps": "open",
+    "resolveThumbCollision > does not move the clamped neighbour when swapping across with minimum steps": "open"
+  }
+}

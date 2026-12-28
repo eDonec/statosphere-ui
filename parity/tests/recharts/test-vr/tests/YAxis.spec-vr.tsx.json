@@ -1,0 +1,22 @@
+{
+  "source": "test-vr/tests/YAxis.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "YAxis with default width",
+    "YAxis with width={80}",
+    "YAxis with width=\"auto\"",
+    "YAxis with width=\"auto\" and long tick values",
+    "YAxis with width=\"auto\" and tick=true",
+    "YAxis with width=\"auto\" and smaller tick fontsize",
+    "YAxis with width=\"auto\" and bigger tick fontsize",
+    "YAxis with width=\"auto\" and tick textAnchor = start",
+    "YAxis with width=\"auto\" and angled ticks",
+    "YAxis with width=\"auto\" and two-line ticks",
+    "YAxis with default width and two-line ticks",
+    "YAxis with width=\"auto\" and long ticks",
+    "YAxis with width=\"auto\" and long ticks and tick object",
+    "YAxis with width=\"auto\" and long ticks and tick object and smaller font size and maxLines=1"
+  ]
+}

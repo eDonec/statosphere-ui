@@ -1,0 +1,6 @@
+{
+  "source": "packages/react/src/input/Input.spec.tsx",
+  "cases": {
+    "types": "open"
+  }
+}

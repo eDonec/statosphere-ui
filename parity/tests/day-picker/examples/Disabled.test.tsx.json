@@ -1,0 +1,8 @@
+{
+  "source": "examples/Disabled.test.tsx",
+  "cases": {
+    "should not display the previous button": "open",
+    "when the first day is focused > when the Arrow Left is pressed > should still display the same month": "open",
+    "when the last day is focused > when the Arrow Right is pressed > should still display the same month": "open"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "source": "packages/react/src/meter/label/MeterLabel.test.tsx",
+  "standing": {
+    "excluded": "shadcn has no component made of Base UI's Meter, and none of its components passes an option on to it."
+  },
+  "cases": [
+    "<Meter.Label /> > Base UI component API > prop forwarding > forwards custom props to the default element",
+    "<Meter.Label /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function",
+    "<Meter.Label /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX",
+    "<Meter.Label /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component",
+    "<Meter.Label /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function",
+    "<Meter.Label /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)",
+    "<Meter.Label /> > Base UI component API > ref > attaches the ref",
+    "<Meter.Label /> > Base UI component API > prop: render > renders a customized root element with a function",
+    "<Meter.Label /> > Base UI component API > prop: render > renders a customized root element with an element",
+    "<Meter.Label /> > Base UI component API > prop: render > renders a customized root element with an element (2)",
+    "<Meter.Label /> > Base UI component API > prop: render > should pass the ref to the custom component",
+    "<Meter.Label /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref",
+    "<Meter.Label /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className",
+    "<Meter.Label /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className",
+    "<Meter.Label /> > Base UI component API > prop: className > should apply the className when passed as a string"
+  ]
+}

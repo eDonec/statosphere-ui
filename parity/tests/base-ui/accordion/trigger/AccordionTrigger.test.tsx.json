@@ -1,0 +1,23 @@
+{
+  "source": "packages/react/src/accordion/trigger/AccordionTrigger.test.tsx",
+  "cases": {
+    "<Accordion.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
+    "<Accordion.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
+    "<Accordion.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
+    "<Accordion.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
+    "<Accordion.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
+    "<Accordion.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Accordion.Trigger /> > Base UI component API > ref > attaches the ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Accordion.Trigger /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
+    "<Accordion.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
+    "<Accordion.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
+    "<Accordion.Trigger /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
+    "<Accordion.Trigger /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
+    "<Accordion.Trigger /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
+    "<Accordion.Trigger /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
+    "<Accordion.Trigger /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
+    "<Accordion.Trigger /> > keeps a non-native trigger tabbable": "open"
+  }
+}

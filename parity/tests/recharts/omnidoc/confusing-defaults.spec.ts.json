@@ -1,0 +1,11 @@
+{
+  "source": "omnidoc/confusing-defaults.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "confusing defaults > never use primitives as strings, always use booleans > in project > %s",
+    "confusing defaults > never use primitives as strings, always use booleans > API docs > %s",
+    "confusing defaults > never use primitives as strings, always use booleans > Storybook > %s"
+  ]
+}

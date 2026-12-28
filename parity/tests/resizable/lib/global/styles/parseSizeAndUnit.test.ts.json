@@ -1,0 +1,13 @@
+{
+  "source": "lib/global/styles/parseSizeAndUnit.test.ts",
+  "cases": {
+    "parseSizeAndUnit > implicit units > % units": "open",
+    "parseSizeAndUnit > implicit units > px units": "open",
+    "parseSizeAndUnit > explicit units > % units": "open",
+    "parseSizeAndUnit > explicit units > px units": "open",
+    "parseSizeAndUnit > explicit units > rem units": "open",
+    "parseSizeAndUnit > explicit units > em units": "open",
+    "parseSizeAndUnit > explicit units > vh units": "open",
+    "parseSizeAndUnit > explicit units > vw units": "open"
+  }
+}

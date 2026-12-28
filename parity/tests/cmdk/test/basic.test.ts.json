@@ -1,0 +1,15 @@
+{
+  "source": "test/basic.test.ts",
+  "cases": {
+    "basic behavior > input props are forwarded": "open",
+    "basic behavior > item value is derived from textContent": "open",
+    "basic behavior > item value prop is preferred over textContent": "open",
+    "basic behavior > item onSelect is called on click": "open",
+    "basic behavior > first item is selected by default": "open",
+    "basic behavior > first item is selected when search changes": "open",
+    "basic behavior > items filter when searching": "open",
+    "basic behavior > items filter when searching by keywords": "open",
+    "basic behavior > empty component renders when there are no results": "open",
+    "basic behavior > className is applied to each part": "open"
+  }
+}

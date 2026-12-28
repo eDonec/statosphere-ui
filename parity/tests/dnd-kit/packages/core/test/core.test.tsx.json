@@ -1,0 +1,6 @@
+{
+  "source": "packages/core/test/core.test.tsx",
+  "cases": {
+    "@dnd-kit/core > works": "open"
+  }
+}

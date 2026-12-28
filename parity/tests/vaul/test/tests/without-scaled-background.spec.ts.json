@@ -1,0 +1,6 @@
+{
+  "source": "test/tests/without-scaled-background.spec.ts",
+  "cases": {
+    "Without scaled background > should not scale background": "open"
+  }
+}

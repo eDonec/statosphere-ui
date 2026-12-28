@@ -1,0 +1,8 @@
+{
+  "source": "packages/react/src/utils/popups/store.test.ts",
+  "cases": {
+    "popupStoreSelectors > isOpenedByTrigger > uses the controlled open state when present": "open",
+    "popupStoreSelectors > isOpenedByTrigger > uses the internal open state when uncontrolled": "open",
+    "popupStoreSelectors > isOpenedByTrigger > requires the trigger to be active": "open"
+  }
+}

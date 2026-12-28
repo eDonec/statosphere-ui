@@ -1,0 +1,10 @@
+{
+  "source": "packages/react/src/tooltip/provider/TooltipProvider.test.tsx",
+  "cases": {
+    "<Tooltip.Provider /> > prop: delay > waits for the delay before showing the tooltip": "open",
+    "<Tooltip.Provider /> > prop: delay > respects delay=0": "open",
+    "<Tooltip.Provider /> > prop: delay > respects trigger delay prop over provider delay prop": "open",
+    "<Tooltip.Provider /> > prop: closeDelay > waits for the closeDelay before hiding the tooltip": "open",
+    "<Tooltip.Provider /> > prop: closeDelay > uses the latest closeDelay after the prop updates": "open"
+  }
+}

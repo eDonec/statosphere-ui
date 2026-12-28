@@ -1,0 +1,33 @@
+{
+  "source": "packages/react/src/context-menu/trigger/ContextMenuTrigger.test.tsx",
+  "cases": {
+    "<ContextMenu.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
+    "<ContextMenu.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
+    "<ContextMenu.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
+    "<ContextMenu.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
+    "<ContextMenu.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
+    "<ContextMenu.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<ContextMenu.Trigger /> > Base UI component API > ref > attaches the ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<ContextMenu.Trigger /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
+    "<ContextMenu.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
+    "<ContextMenu.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
+    "<ContextMenu.Trigger /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
+    "<ContextMenu.Trigger /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
+    "<ContextMenu.Trigger /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
+    "<ContextMenu.Trigger /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
+    "<ContextMenu.Trigger /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
+    "<ContextMenu.Trigger /> > should open menu on right click (context menu event)": "open",
+    "<ContextMenu.Trigger /> > adds open state attributes": "open",
+    "<ContextMenu.Trigger /> > should call onOpenChange when menu is opened via right click": "open",
+    "<ContextMenu.Trigger /> > does not cancel opening menu on mouseup after mousedown outside before 500ms": "open",
+    "<ContextMenu.Trigger /> > cancels opening menu on mouseup after mousedown outside after 500ms": "open",
+    "<ContextMenu.Trigger /> > prop: disabled > does not open on right-click when disabled": "open",
+    "<ContextMenu.Trigger /> > prop: disabled > does not block the native context menu when disabled": "open",
+    "<ContextMenu.Trigger /> > long press > should open menu on long press on touchscreen devices": "open",
+    "<ContextMenu.Trigger /> > long press > should cancel long press when touch moves beyond threshold": "open",
+    "<ContextMenu.Trigger /> > long press > does not open on long press when disabled": "open",
+    "<ContextMenu.Trigger /> > should handle nested context menus correctly": "open"
+  }
+}

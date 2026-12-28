@@ -1,0 +1,18 @@
+{
+  "source": "packages/registry/src/resolve-import.test.ts",
+  "cases": {
+    "resolveImport > resolve import": "open",
+    "resolveImport > resolve import with base url": "open",
+    "resolveImport > resolve import without base url": "open",
+    "resolve package imports > resolves wildcard imports that preserve extensions": "open",
+    "resolve package imports > resolves wildcard imports that strip extensions": "open",
+    "resolve package imports > resolves the root alias for wildcard package imports": "open",
+    "resolve package imports > resolves exact imports and prefers local conditional targets": "open",
+    "resolve package imports > ignores package import targets outside the package": "open",
+    "resolve package imports > falls back to tsconfig paths when package imports do not match": "open",
+    "resolve package imports > resolves @/ via tsconfig paths and #/ via package imports in a mixed project": "open",
+    "resolve workspace package exports > resolves workspace package wildcard exports for file imports": "open",
+    "resolve workspace package exports > resolves bare alias roots from workspace package wildcard exports": "open",
+    "resolve workspace package exports > does not treat workspace package exports as local alias imports": "open"
+  }
+}

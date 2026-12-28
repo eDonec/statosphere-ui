@@ -1,0 +1,17 @@
+{
+  "source": "packages/shadcn/src/commands/registry/add.test.ts",
+  "cases": {
+    "parseRegistryArg > should parse namespace without URL": "open",
+    "parseRegistryArg > should parse namespace with URL": "open",
+    "parseRegistryArg > should handle URL with query params containing =": "open",
+    "parseRegistryArg > should handle URL with multiple = in query params": "open",
+    "parseRegistryArg > should handle URL with port number": "open",
+    "parseRegistryArg > should throw for namespace without @": "open",
+    "addRegistriesToConfig > should write registries to components.json when it exists": "open",
+    "addRegistriesToConfig > should prefer components.json over package.json when both exist": "open",
+    "addRegistriesToConfig > should write registries to package.json when components.json does not exist": "open",
+    "addRegistriesToConfig > should preserve existing registries when adding to package.json": "open",
+    "addRegistriesToConfig > should skip registries already configured in package.json": "open",
+    "addRegistriesToConfig > should throw when neither components.json nor package.json exists": "open"
+  }
+}

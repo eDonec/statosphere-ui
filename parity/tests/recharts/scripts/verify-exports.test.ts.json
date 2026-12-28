@@ -1,0 +1,10 @@
+{
+  "source": "scripts/verify-exports.test.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Public API Exports > should not export forbidden types",
+    "Public API Exports > should export all reachable types (strong reachability)"
+  ]
+}

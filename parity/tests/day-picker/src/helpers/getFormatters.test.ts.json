@@ -1,0 +1,11 @@
+{
+  "source": "src/helpers/getFormatters.test.ts",
+  "cases": {
+    "returns default formatters when custom formatters are not provided": "open",
+    "merges custom formatters with default formatters": "open",
+    "assigns `formatMonthCaption` to `formatCaption` if `formatCaption` is not defined": "open",
+    "does not overwrite `formatCaption` if already defined": "open",
+    "assigns `formatYearCaption` to `formatYearDropdown` if `formatYearDropdown` is not defined": "open",
+    "does not overwrite `formatYearDropdown` if already defined": "open"
+  }
+}

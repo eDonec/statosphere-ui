@@ -1,0 +1,14 @@
+{
+  "source": "test/state/selectors/dataSelectors.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "selectChartDataWithIndexes > should return undefined when called out of Recharts context",
+    "selectChartDataWithIndexes > should return {\"dataEndIndex\":0,\"dataStartIndex\":0} when called with initial state",
+    "selectChartDataWithIndexes > should return undefined in an empty chart",
+    "selectChartDataWithIndexes > should return none of the data defined on graphical items",
+    "selectChartDataWithIndexes > should return all data defined on the root chart element, and set default endIndex based on the data length",
+    "selectChartDataWithIndexes > should return indexes from Brush element"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "source": "test/hooks/useActiveTooltipDataPoints.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "useActiveTooltipDataPoints > when called outside of a chart > should return undefined",
+    "useActiveTooltipDataPoints > as a child of AreaChart > without Tooltip element > should return undefined before any interactions",
+    "useActiveTooltipDataPoints > as a child of AreaChart > without Tooltip element > should return data point after mouse hover",
+    "useActiveTooltipDataPoints > as a child of AreaChart > without Tooltip element > should again return undefined after mouse leave",
+    "useActiveTooltipDataPoints > as a child of AreaChart > without Tooltip element > should return undefined after click",
+    "useActiveTooltipDataPoints > as a child of AreaChart > with defaultIndex > should return data point before any interactions",
+    "useActiveTooltipDataPoints > as a child of AreaChart > with defaultIndex > should return new data point after mouse hover",
+    "useActiveTooltipDataPoints > as a child of AreaChart > with defaultIndex > should return undefined after mouse leave",
+    "useActiveTooltipDataPoints > as a child of AreaChart > with defaultIndex > should return the defaultIndex data point after click",
+    "useActiveTooltipDataPoints > as a child of AreaChart > with trigger=hover and active=true > should return undefined before any interactions",
+    "useActiveTooltipDataPoints > as a child of AreaChart > with trigger=hover and active=true > should return data point after hover",
+    "useActiveTooltipDataPoints > as a child of AreaChart > with trigger=hover and active=true > should continue returning the same payload after mouse leave",
+    "useActiveTooltipDataPoints > as a child of AreaChart > with trigger=hover and active=true > should return undefined after click",
+    "useActiveTooltipDataPoints > as a child of AreaChart > with Tooltip trigger=click > should return undefined before any interactions",
+    "useActiveTooltipDataPoints > as a child of AreaChart > with Tooltip trigger=click > should return data point after click",
+    "useActiveTooltipDataPoints > as a child of AreaChart > with Tooltip trigger=click > should continue returning the same payload after mouse leave",
+    "useActiveTooltipDataPoints > as a child of AreaChart > with Tooltip trigger=click > should return undefined after hover",
+    "useActiveTooltipDataPoints > as a child of ScatterChart > should deduplicate the data points and return only one element",
+    "useActiveTooltipDataPoints > as a child of ComposedChart with multiple graphical items sharing the same data > should return one deduplicated data point",
+    "useActiveTooltipDataPoints > as a child of ComposedChart with multiple graphical items each with their own data > should return one data point for each graphical item",
+    "useActiveTooltipDataPoints > when activeDot is defined as inline object > should render and show tooltip without infinite loop"
+  ]
+}

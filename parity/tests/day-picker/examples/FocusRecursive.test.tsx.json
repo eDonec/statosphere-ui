@@ -1,0 +1,6 @@
+{
+  "source": "examples/FocusRecursive.test.tsx",
+  "cases": {
+    "the first selected day should have focus": "open"
+  }
+}

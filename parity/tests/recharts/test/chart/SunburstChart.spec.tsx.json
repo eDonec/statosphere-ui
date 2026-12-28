@@ -1,0 +1,14 @@
+{
+  "source": "test/chart/SunburstChart.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "<Sunburst /> > renders each sector in order under the correct category",
+    "<Sunburst /> > fires callbacks upon hover and click events",
+    "<Sunburst /> > does not call touch event callbacks",
+    "<Sunburst /> > SunburstChart layout context > should provide viewBox but not clipPathId",
+    "<Sunburst /> > SunburstChart layout context > should set width and height in context",
+    "<Sunburst /> > tooltip state > should start with tooltip inactive, and activate it on hover and click on a link"
+  ]
+}

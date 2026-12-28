@@ -1,0 +1,22 @@
+{
+  "source": "test/context/chartLayoutContext.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "ClipPathIdContext > should generate unique clipPathId",
+    "ClipPathIdContext > should return undefined when using the hook outside of chart",
+    "useOffsetInternal > should return offset with all zeroes when used outside of chart",
+    "useOffsetInternal > should return default offset in an empty chart",
+    "useOffsetInternal > should add chart margin",
+    "useOffsetInternal > should include default Brush height (40) in bottom property",
+    "useOffsetInternal > should include explicit brush height in bottom property",
+    "useOffsetInternal > should include default width of YAxis",
+    "useOffsetInternal > should include explicit width of YAxis",
+    "useOffsetInternal > should exclude hidden YAxis dimensions",
+    "useOffsetInternal > should include default height of XAxis",
+    "useOffsetInternal > should include explicit height of XAxis",
+    "useOffsetInternal > should exclude hidden XAxis height",
+    "useOffsetInternal > should include computed width and height on Legend - see appendOffsetOfLegend for detailed behaviour"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "source": "test/util/LRUCache.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "LRUCache > should store and retrieve values",
+    "LRUCache > should return undefined for non-existent keys",
+    "LRUCache > should update existing values",
+    "LRUCache > should evict least recently used items when capacity is exceeded",
+    "LRUCache > should update LRU order when accessing items",
+    "LRUCache > should clear all items",
+    "LRUCache > should handle single-item capacity"
+  ]
+}

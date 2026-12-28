@@ -1,0 +1,6 @@
+{
+  "source": "src/formatters/formatDay.test.ts",
+  "cases": {
+    "should return the formatted day": "open"
+  }
+}

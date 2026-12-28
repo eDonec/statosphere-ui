@@ -1,0 +1,9 @@
+{
+  "source": "examples/ContainerAttributes.test.tsx",
+  "cases": {
+    "should have the \"id\" attribute": "open",
+    "should have the \"title\" attribute": "open",
+    "should have the \"lang\" attribute": "open",
+    "should have the data set attribute": "open"
+  }
+}

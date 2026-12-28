@@ -1,0 +1,28 @@
+{
+  "source": "packages/react/src/navigation-menu/trigger/NavigationMenuTrigger.test.tsx",
+  "cases": {
+    "<NavigationMenu.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
+    "<NavigationMenu.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
+    "<NavigationMenu.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
+    "<NavigationMenu.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
+    "<NavigationMenu.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
+    "<NavigationMenu.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<NavigationMenu.Trigger /> > Base UI component API > ref > attaches the ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<NavigationMenu.Trigger /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
+    "<NavigationMenu.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
+    "<NavigationMenu.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
+    "<NavigationMenu.Trigger /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
+    "<NavigationMenu.Trigger /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
+    "<NavigationMenu.Trigger /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
+    "<NavigationMenu.Trigger /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
+    "<NavigationMenu.Trigger /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
+    "<NavigationMenu.Trigger /> > opens a vertical menu with the mirrored arrow key in RTL mode": "open",
+    "<NavigationMenu.Trigger /> > handles focus and positioner height": "open",
+    "<NavigationMenu.Trigger /> > handles positioner width correctly": "open",
+    "<NavigationMenu.Trigger /> > repositions the positioner when switching triggers via hover": "open",
+    "<NavigationMenu.Trigger /> > does not let a previously hovered trigger reapply popup sizes after a later switch": "open",
+    "<NavigationMenu.Trigger /> > does not let interrupted mutation resizing reapply popup sizes after a later switch": "open"
+  }
+}

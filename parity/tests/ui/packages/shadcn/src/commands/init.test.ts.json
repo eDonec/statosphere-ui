@@ -1,0 +1,13 @@
+{
+  "source": "packages/shadcn/src/commands/init.test.ts",
+  "cases": {
+    "runInit > does not run template postInit for existing projects with an explicit template": "open",
+    "runInit > runs template postInit after creating a new project": "open",
+    "runInit > does not run template postInit when isNewProject is true but createProject was skipped": "open",
+    "init options > accepts aria as a base": "open",
+    "init options > accepts ui-sdk as a base": "open",
+    "init options > parses pointer flags": "open",
+    "init options > applies pointer to raw init urls": "open",
+    "init options > removes pointer from raw init urls when disabled": "open"
+  }
+}

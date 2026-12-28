@@ -1,0 +1,13 @@
+{
+  "source": "packages/shadcn/src/migrations/migrate-rtl.test.ts",
+  "cases": {
+    "migrateRtl > transformDirection > should transform className string literals": "open",
+    "migrateRtl > transformDirection > should transform cn() function arguments": "open",
+    "migrateRtl > transformDirection > should transform cva base classes and variants": "open",
+    "migrateRtl > transformDirection > should not transform when rtl is false": "open",
+    "migrateRtl > transformDirection > should skip classes with rtl: or ltr: prefixes": "open",
+    "migrateRtl > transformDirection > should add rtl: variants for translate-x classes": "open",
+    "migrateRtl > transformDirection > should add rtl:space-x-reverse for space-x classes": "open",
+    "migrateRtl > transformDirection > should transform cn-rtl-flip marker to rtl:rotate-180": "open"
+  }
+}

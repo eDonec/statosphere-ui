@@ -1,0 +1,13 @@
+{
+  "source": "test/polar/RadialBar/RadialBar.typed.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "RadialBar with strong typing > with all implicit types > should render RadialBar with correct data and correct dataKey",
+    "RadialBar with strong typing > with all implicit types > should allow incorrect or non-existent dataKeys in implicit mode",
+    "RadialBar with strong typing > with explicit RadialBar type parameters > should allow correct dataKey when typed explicitly",
+    "RadialBar with strong typing > with explicit RadialBar type parameters > should show errors when dataKey does not match explicit typing",
+    "RadialBar event handlers > should allow calling getRelativeCoordinate with the type provided by Recharts event handler"
+  ]
+}

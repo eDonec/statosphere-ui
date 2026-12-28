@@ -1,0 +1,14 @@
+{
+  "source": "test/cartesian/ZAxis.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "<ZAxis /> > should not render anything",
+    "<ZAxis /> > Renders Scatters symbols and tooltips with Z axis data",
+    "<ZAxis /> > should respect domain prop for calculating sizes",
+    "<ZAxis /> > should respect scale=\"log\" prop for calculating sizes",
+    "<ZAxis /> > state integration > should publish its configuration to redux store",
+    "<ZAxis /> > state integration > should remove old ID configuration when the ID changes"
+  ]
+}

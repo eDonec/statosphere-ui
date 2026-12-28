@@ -1,0 +1,6 @@
+{
+  "source": "packages/react/src/menu/positioner/MenuPositioner.spec.tsx",
+  "cases": {
+    "types": "open"
+  }
+}

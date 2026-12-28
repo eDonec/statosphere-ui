@@ -1,0 +1,23 @@
+{
+  "source": "packages/react/src/toast/close/ToastClose.test.tsx",
+  "cases": {
+    "<Toast.Close /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
+    "<Toast.Close /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
+    "<Toast.Close /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
+    "<Toast.Close /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
+    "<Toast.Close /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
+    "<Toast.Close /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Toast.Close /> > Base UI component API > ref > attaches the ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Toast.Close /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
+    "<Toast.Close /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
+    "<Toast.Close /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
+    "<Toast.Close /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
+    "<Toast.Close /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
+    "<Toast.Close /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
+    "<Toast.Close /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
+    "<Toast.Close /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
+    "<Toast.Close /> > closes the toast when clicked": "open"
+  }
+}

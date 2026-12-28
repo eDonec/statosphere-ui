@@ -1,0 +1,18 @@
+{
+  "source": "src/utils/rangeContainsDayOfWeek.test.ts",
+  "cases": {
+    "should return false > range from 2024-09-01T23:00:00.000Z to 2024-09-06T23:00:00.000Z should not contain 0": "open",
+    "should return false > range from 2024-09-01T23:00:00.000Z to 2024-09-05T23:00:00.000Z should not contain [0,6]": "open",
+    "should return false > range from 2024-08-31T23:00:00.000Z to 2024-09-05T23:00:00.000Z should not contain 6": "open",
+    "should return true > range from 2024-08-31T23:00:00.000Z to 2024-09-06T23:00:00.000Z should contain 0": "open",
+    "should return true > range from 2024-09-01T23:00:00.000Z to 2024-09-05T23:00:00.000Z should contain 1": "open",
+    "should return true > range from 2024-09-01T23:00:00.000Z to 2024-09-05T23:00:00.000Z should contain 2": "open",
+    "should return true > range from 2024-09-01T23:00:00.000Z to 2024-09-05T23:00:00.000Z should contain 3": "open",
+    "should return true > range from 2024-09-01T23:00:00.000Z to 2024-09-05T23:00:00.000Z should contain 4": "open",
+    "should return true > range from 2024-09-01T23:00:00.000Z to 2024-09-05T23:00:00.000Z should contain 5": "open",
+    "should return true > range from 2024-09-01T23:00:00.000Z to 2024-09-06T23:00:00.000Z should contain 6": "open",
+    "should return true > range from 2024-09-01T23:00:00.000Z to 2024-09-06T23:00:00.000Z should contain [0,6]": "open",
+    "should return true > range from 2024-09-01T23:00:00.000Z to 2024-09-07T23:00:00.000Z should contain 0": "open",
+    "should return true > range from 2024-09-01T23:00:00.000Z to 2024-09-07T23:00:00.000Z should contain 6": "open"
+  }
+}

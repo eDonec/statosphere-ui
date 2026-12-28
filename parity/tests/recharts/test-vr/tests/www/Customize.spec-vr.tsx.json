@@ -1,0 +1,13 @@
+{
+  "source": "test-vr/tests/www/Customize.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "CustomizeLabels",
+    "CustomizeBarShape",
+    "CustomizeTooltipContent",
+    "CustomizeSizeAndStroke",
+    "CustomizeLegendAndTooltipStyle"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "source": "test/synchronisation/useChartSynchronisation.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "useTooltipChartSynchronisation > when syncId is set and Tooltip is present > should select syncId from the state",
+    "useTooltipChartSynchronisation > when syncId is set and Tooltip is present > should send one sync event on the initial render",
+    "useTooltipChartSynchronisation > when syncId is set and Tooltip is present > should send a sync event after mouse move, and another after mouse leave",
+    "useTooltipChartSynchronisation > with XAxis and dataKey > should send the XAxis label as activeLabel",
+    "useTooltipChartSynchronisation > when syncId is set but Tooltip is not present > should select syncId from the state",
+    "useTooltipChartSynchronisation > when syncId is set but Tooltip is not present > should not send any sync events",
+    "useTooltipChartSynchronisation > when syncId is not set and Tooltip is not present > should select syncId from the state",
+    "useTooltipChartSynchronisation > when syncId is not set and Tooltip is not present > should not send any sync events",
+    "useTooltipChartSynchronisation > when syncId is not set but Tooltip is present > should select syncId from the state",
+    "useTooltipChartSynchronisation > when syncId is not set but Tooltip is present > should not send any sync events"
+  ]
+}

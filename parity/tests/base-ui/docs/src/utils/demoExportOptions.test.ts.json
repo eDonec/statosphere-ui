@@ -1,0 +1,16 @@
+{
+  "source": "docs/src/utils/demoExportOptions.test.ts",
+  "standing": {
+    "excluded": "Tests the tools of the Base UI website, which is not ported."
+  },
+  "cases": [
+    "exportOpts Tailwind class injection > uses the Tailwind v4 browser runtime for StackBlitz exports",
+    "exportOpts Tailwind class injection > injects classes referenced via concatenated className constants",
+    "exportOpts Tailwind class injection > injects classes from derived template literals referenced via className constants",
+    "exportOpts Tailwind class injection > injects classes from inline template expressions that reference constants",
+    "exportOpts Tailwind class injection > injects classes from highlighted HAST sources without stringifying them first",
+    "exportOpts Tailwind class injection > injects classes from highlighted HAST string literals",
+    "exportOpts Tailwind class injection > injects classes from extra files referenced via derived className constants",
+    "exportOpts Tailwind class injection > escapes the injected class attribute value to prevent HTML injection"
+  ]
+}

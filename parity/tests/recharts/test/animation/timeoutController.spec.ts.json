@@ -1,0 +1,15 @@
+{
+  "source": "test/animation/timeoutController.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "RequestAnimationFrameTimeoutController > should call requestAnimationFrame with a callback",
+    "RequestAnimationFrameTimeoutController > should cancel timeout",
+    "RequestAnimationFrameTimeoutController > should allow multiple timeouts to be set",
+    "RequestAnimationFrameTimeoutController > should allow setting a timeout with a delay",
+    "RequestAnimationFrameTimeoutController > should allow settings two callbacks with different delays",
+    "RequestAnimationFrameTimeoutController > should allow cancelling a timeout before it executes",
+    "RequestAnimationFrameTimeoutController > should allow cancelling a timeout before it executes, but after a bit of delay"
+  ]
+}

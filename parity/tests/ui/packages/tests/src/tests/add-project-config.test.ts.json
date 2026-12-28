@@ -1,0 +1,7 @@
+{
+  "source": "packages/tests/src/tests/add-project-config.test.ts",
+  "cases": {
+    "shadcn add edits project config > wires a font into the Next.js layout": "open",
+    "shadcn add edits project config > merges tailwind.config on Tailwind v3": "open"
+  }
+}

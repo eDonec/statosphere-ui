@@ -1,0 +1,22 @@
+{
+  "source": "packages/registry/src/add-components.workspace.test.ts",
+  "cases": {
+    "addComponents workspace routing > throws when workspace registry items cannot be resolved": "open",
+    "addComponents workspace routing > should route registry:hook files to workspaceConfig.hooks": "open",
+    "addComponents workspace routing > should route registry:lib files to workspaceConfig.lib": "open",
+    "addComponents workspace routing > should fall back to app config for unmapped types like registry:component": "open",
+    "addComponents workspace routing > should fall back to app config when workspace key is missing": "open",
+    "addComponents workspace routing > should route all three mapped types to their workspace configs": "open",
+    "addComponents workspace routing > should fall back to app config for registry:file": "open",
+    "addComponents workspace routing > should default files with no type to registry:ui": "open",
+    "addComponents workspace routing > should group multiple files of the same type into one updateFiles call": "open",
+    "addComponents workspace routing > should route hooks to separate package when aliases differ": "open",
+    "addComponents workspace routing > should rewrite cross-type imports when files target the same workspace package": "open",
+    "addComponents workspace routing > should call updateFonts with app config, not workspace config": "open",
+    "addComponents workspace routing > reports a layout updateFonts skipped, unless silent (false)": "open",
+    "addComponents workspace routing > reports a layout updateFonts skipped, unless silent (true)": "open",
+    "addComponents workspace routing > reports a tailwind config updateTailwindConfig skipped, unless silent, and does not list it as updated (skipped: false, silent: false)": "open",
+    "addComponents workspace routing > reports a tailwind config updateTailwindConfig skipped, unless silent, and does not list it as updated (skipped: true, silent: false)": "open",
+    "addComponents workspace routing > reports a tailwind config updateTailwindConfig skipped, unless silent, and does not list it as updated (skipped: true, silent: true)": "open"
+  }
+}

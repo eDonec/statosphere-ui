@@ -1,0 +1,7 @@
+{
+  "source": "packages/modifiers/test/modifiers.test.tsx",
+  "cases": {
+    "@dnd-kit/modifiers > restrictToHorizontalAxis": "open",
+    "@dnd-kit/modifiers > restrictToVerticalAxis": "open"
+  }
+}

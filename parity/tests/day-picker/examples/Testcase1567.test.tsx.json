@@ -1,0 +1,6 @@
+{
+  "source": "examples/Testcase1567.test.tsx",
+  "cases": {
+    "the button should have focus": "open"
+  }
+}

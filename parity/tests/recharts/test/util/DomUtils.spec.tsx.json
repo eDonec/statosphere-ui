@@ -1,0 +1,15 @@
+{
+  "source": "test/util/DomUtils.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "DOMUtils > getStringSize() returns 0",
+    "DOMUtils > getStringSize() with value returns mocked getBoundingClientRect values",
+    "DOMUtils > cache should store and retrieve values correctly",
+    "DOMUtils > clearStringCache should clear the cache",
+    "DOMUtils > cache should handle different styles separately",
+    "DOMUtils > configureTextMeasurement should update configuration",
+    "DOMUtils > should not cache when caching is disabled"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "source": "packages/react/src/internals/filter.test.ts",
+  "cases": {
+    "getFilter > caches different Intl.Locale objects separately": "open"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "source": "test/cartesian/ReferenceArea.typed.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "ReferenceArea with strong typing > with all implicit types > should render ReferenceArea with implicit coordinate types",
+    "ReferenceArea with strong typing > with explicit ReferenceArea type parameters > should allow matching explicit coordinate types",
+    "ReferenceArea with strong typing > with explicit ReferenceArea type parameters > should show errors when explicit coordinate types do not match",
+    "ReferenceArea event handlers > should allow calling getRelativeCoordinate with the type provided by Recharts event handler"
+  ]
+}

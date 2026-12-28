@@ -1,0 +1,11 @@
+{
+  "source": "test/cartesian/YAxis/YAxis.typed.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "YAxis with strong typing > should allow implicit dataKey typing",
+    "YAxis with strong typing > should allow explicit dataKey typing and reject invalid values",
+    "YAxis event handlers > should allow calling getRelativeCoordinate with the type provided by Recharts event handler"
+  ]
+}

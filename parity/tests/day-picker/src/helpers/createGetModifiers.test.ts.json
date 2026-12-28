@@ -1,0 +1,15 @@
+{
+  "source": "src/helpers/createGetModifiers.test.ts",
+  "cases": {
+    "createGetModifiers > default props > return the modifiers for a given day": "open",
+    "createGetModifiers > default props > return the custom modifiers for a given day": "open",
+    "createGetModifiers > default props > return the custom `selected` modifier for a given day": "open",
+    "createGetModifiers > default props > return the today modifier for a given day": "open",
+    "createGetModifiers > default props > return the hidden modifier for a given day": "open",
+    "createGetModifiers > default props > return the modifiers for a given day before the displayed month": "open",
+    "createGetModifiers > default props > return the modifiers for a given day after the displayed month": "open",
+    "createGetModifiers > with startMonth and endMonth props > return the modifiers for a given day": "open",
+    "createGetModifiers > with startMonth and endMonth props > return the modifiers for a given day before the displayed month": "open",
+    "createGetModifiers > with startMonth and endMonth props > return the modifiers for a given day after the displayed month": "open"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "source": "packages/utils/src/useControlled.test.tsx",
+  "cases": {
+    "useControlled > works correctly when is not controlled": "open",
+    "useControlled > works correctly when is controlled": "open",
+    "useControlled > warns when switching from uncontrolled to controlled": "open",
+    "useControlled > should warn when switching from controlled to uncontrolled": "open",
+    "useControlled > prop: defaultValue > warns when changed after initial rendering": "open",
+    "useControlled > prop: defaultValue > does not warn when controlled": "open",
+    "useControlled > prop: defaultValue > does not warn when NaN": "open",
+    "useControlled > prop: defaultValue > does not warn when an array": "open",
+    "useControlled > prop: defaultValue > does not throw when defaultValue has React elements": "open",
+    "useControlled > prop: defaultValue > does not throw when defaultValue has function": "open",
+    "useControlled > prop: defaultValue > does not throw when defaultValue has bigint": "open",
+    "useControlled > prop: defaultValue > should warn only when defaultValue changes": "open",
+    "useControlled > prop: defaultValue > should warn only when defaultValue has functions/components and changes": "open",
+    "useControlled > prop: defaultValue > should not fail on null values": "open"
+  }
+}

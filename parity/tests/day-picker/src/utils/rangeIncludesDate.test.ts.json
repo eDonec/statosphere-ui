@@ -1,0 +1,10 @@
+{
+  "source": "src/utils/rangeIncludesDate.test.ts",
+  "cases": {
+    "when range is missing the \"from\" date > should return false": "open",
+    "when range is missing the \"to\" date > should return true": "open",
+    "when the range dates are the same as date > should return true": "open",
+    "when the range dates are the same but not as date > should return false": "open",
+    "when the range is inverted > should return true": "open"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "source": "packages/react/src/utils/formatNumber.test.ts",
+  "cases": {
+    "NumberField format > getFormatter > caches the formatter based on options": "open",
+    "NumberField format > getFormatter > caches different Intl.Locale objects separately": "open",
+    "NumberField format > formatNumber > formats a number": "open",
+    "NumberField format > formatNumber > formats a number with different options": "open"
+  }
+}

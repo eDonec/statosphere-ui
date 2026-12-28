@@ -1,0 +1,9 @@
+{
+  "source": "examples/FromToMonth.test.tsx",
+  "cases": {
+    "the previous button should be disabled": "open",
+    "the next button should be enabled": "open",
+    "when navigating to the last month > the previous button should not be disabled": "open",
+    "when navigating to the last month > the next button should be disabled": "open"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "source": "test-vr/tests/AreaChart/stacked.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "data on chart root",
+    "single data array",
+    "single data array without XAxis dataKey",
+    "multiple data arrays, exclusive dataKey",
+    "multiple data arrays, repeated dataKey",
+    "multiple data arrays, repeated dataKey, without XAxis dataKey",
+    "dataKey on YAxis, multiple data arrays"
+  ]
+}

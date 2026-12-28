@@ -1,0 +1,9 @@
+{
+  "source": "lib/global/dom/calculateAvailableGroupSize.test.ts",
+  "cases": {
+    "calculateAvailableGroupSize > panel widths": "open",
+    "calculateAvailableGroupSize > panel widths, excluding separators": "open",
+    "calculateAvailableGroupSize > panel widths, excluding other DOM elements": "open",
+    "calculateAvailableGroupSize > panel widths, excluding flex padding, gap, or margins": "open"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "source": "src/helpers/getDefaultClassNames.test.ts",
+  "cases": {
+    "should return the default classnames": "open"
+  }
+}

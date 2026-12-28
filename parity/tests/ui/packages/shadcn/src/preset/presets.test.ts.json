@@ -1,0 +1,23 @@
+{
+  "source": "packages/shadcn/src/preset/presets.test.ts",
+  "cases": {
+    "promptForBase > should offer and return the aria base": "open",
+    "createPresetUrl > should not include rtl by default": "open",
+    "createPresetUrl > should append search params when provided": "open",
+    "buildInitUrl > should build url with all preset fields as query params": "open",
+    "buildInitUrl > should set rtl=true when preset.rtl is true": "open",
+    "buildInitUrl > should include template when provided": "open",
+    "buildInitUrl > should not include template when not provided": "open",
+    "buildInitUrl > should include chartColor when provided": "open",
+    "buildInitUrl > should not include chartColor when it is neutral": "open",
+    "buildInitUrl > should include chartColor from default presets": "open",
+    "buildInitUrl > should not include chartColor when not provided": "open",
+    "buildInitUrl > should include fontHeading when it is explicitly set": "open",
+    "buildInitUrl > should not include fontHeading when it inherits the body font": "open",
+    "buildInitUrl > should include preset code when provided": "open",
+    "buildInitUrl > should not include preset when not provided": "open",
+    "buildInitUrl > should include pointer when enabled": "open",
+    "buildInitUrl > should not include pointer when disabled": "open",
+    "buildInitUrl > should include pointer with preset codes": "open"
+  }
+}

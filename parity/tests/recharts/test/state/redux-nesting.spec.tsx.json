@@ -1,0 +1,12 @@
+{
+  "source": "test/state/redux-nesting.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "when a Recharts chart is used in another Redux app as a neighbour > should allow selecting data from recharts store",
+    "when a Recharts chart is used in another Redux app as a neighbour > should allow selecting data from the parent app store",
+    "when a Recharts chart is used in another Redux app as a parent > should allow selecting data from recharts store",
+    "when a Recharts chart is used in another Redux app as a parent > should allow selecting data from the parent app store"
+  ]
+}

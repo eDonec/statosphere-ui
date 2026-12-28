@@ -1,0 +1,12 @@
+{
+  "source": "test/state/selectors/areaSelectors.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "selectArea > should return undefined when called out of Recharts context",
+    "selectArea > should return undefined when called with initial state",
+    "selectArea > when in Area chart > should return points and baseline and inRange, and stay stable after re-render",
+    "selectArea > after re-render with different dataKey > should select one more time"
+  ]
+}

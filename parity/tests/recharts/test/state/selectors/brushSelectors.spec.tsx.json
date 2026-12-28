@@ -1,0 +1,11 @@
+{
+  "source": "test/state/selectors/brushSelectors.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "selectBrushHeight > should return undefined when called out of Recharts context",
+    "selectBrushHeight > should return 0 when called with initial state",
+    "selectBrushHeight > should return brush height if set"
+  ]
+}

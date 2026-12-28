@@ -1,0 +1,10 @@
+{
+  "source": "test/cartesian/ZAxis.typed.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "ZAxis with strong typing > should allow implicit dataKey typing",
+    "ZAxis with strong typing > should allow explicit dataKey typing and reject invalid values"
+  ]
+}

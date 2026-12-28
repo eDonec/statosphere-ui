@@ -1,0 +1,12 @@
+{
+  "source": "test/cartesian/ReferenceDot.typed.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "ReferenceDot with strong typing > with all implicit types > should render ReferenceDot with implicit coordinate types",
+    "ReferenceDot with strong typing > with explicit ReferenceDot type parameters > should allow matching explicit coordinate types",
+    "ReferenceDot with strong typing > with explicit ReferenceDot type parameters > should show errors when explicit coordinate types do not match",
+    "ReferenceDot event handlers > should allow calling getRelativeCoordinate with the type provided by Recharts event handler"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "source": "packages/react/src/internals/getStateAttributesProps.test.ts",
+  "cases": {
+    "getStateAttributesProps > converts the state fields to data attributes": "open",
+    "getStateAttributesProps > changes the fields names to lowercase": "open",
+    "getStateAttributesProps > changes true values to a data-attribute without a value": "open",
+    "getStateAttributesProps > does not include false values": "open",
+    "getStateAttributesProps > supports custom mapping": "open",
+    "getStateAttributesProps > supports nulls returned from custom mapping": "open"
+  }
+}

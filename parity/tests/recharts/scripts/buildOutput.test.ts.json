@@ -1,0 +1,18 @@
+{
+  "source": "scripts/buildOutput.test.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "expected folder structure > package.json > should include output files",
+    "expected folder structure > package.json > should point to a main file",
+    "expected folder structure > package.json > should point to a main module file",
+    "expected folder structure > package.json > should point to a jsnext:main file",
+    "expected folder structure > package.json > should point to a types file",
+    "expected folder structure > types folder output > should have expected files and no more",
+    "expected folder structure > es6 folder output > should have expected files and no more",
+    "expected folder structure > markdown files output > should have expected files and no more",
+    "expected folder structure > umd folder output > should have expected files and no more",
+    "expected folder structure > lib folder output > should have expected files and no more"
+  ]
+}

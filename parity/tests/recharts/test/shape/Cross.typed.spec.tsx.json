@@ -1,0 +1,9 @@
+{
+  "source": "test/shape/Cross.typed.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Cross types > should allow calling getRelativeCoordinate with the type provided by Recharts event handler"
+  ]
+}

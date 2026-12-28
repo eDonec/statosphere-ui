@@ -1,0 +1,36 @@
+{
+  "source": "apps/v4/lib/registry-health/network.test.ts",
+  "standing": {
+    "excluded": "The registry directory of the website is left out of the port: docs/plan.md."
+  },
+  "cases": [
+    "network destination safety > rejects non-public address 127.0.0.1",
+    "network destination safety > rejects non-public address 10.0.0.1",
+    "network destination safety > rejects non-public address 168.63.129.16",
+    "network destination safety > rejects non-public address 169.254.169.254",
+    "network destination safety > rejects non-public address 192.0.2.1",
+    "network destination safety > rejects non-public address 192.88.99.1",
+    "network destination safety > rejects non-public address 192.168.1.1",
+    "network destination safety > rejects non-public address ::1",
+    "network destination safety > rejects non-public address 64:ff9b::7f00:1",
+    "network destination safety > rejects non-public address 100::",
+    "network destination safety > rejects non-public address 2001::1",
+    "network destination safety > rejects non-public address 2002:7f00:1::",
+    "network destination safety > rejects non-public address fe80::1",
+    "network destination safety > rejects non-public address fec0::1",
+    "network destination safety > rejects non-public address fd00:ec2::254",
+    "network destination safety > rejects non-public address ::ffff:127.0.0.1",
+    "network destination safety > allows public address 1.1.1.1",
+    "network destination safety > allows public address 8.8.8.8",
+    "network destination safety > allows public address 2606:4700:4700::1111",
+    "network destination safety > rejects unsupported protocols and embedded credentials",
+    "network destination safety > pins the validated address used by the socket connector",
+    "network destination safety > rejects a hostname when DNS includes a private address",
+    "fetchRegistryJson > validates every manual redirect target",
+    "fetchRegistryJson > shares one timeout budget across redirects",
+    "fetchRegistryJson > retries a retryable response and honors Retry-After",
+    "fetchRegistryJson > enforces the response-size limit",
+    "detectBotChallenge > recognizes a provider challenge page",
+    "detectBotChallenge > does not classify an ordinary JSON 403 as a challenge"
+  ]
+}

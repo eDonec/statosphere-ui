@@ -1,0 +1,23 @@
+{
+  "source": "packages/registry/src/updaters/update-dependencies.test.ts",
+  "cases": {
+    "updateDependencies > npm without react-day-picker v8 includes no additional flags": "open",
+    "updateDependencies > npm with react-day-picker v8 applies force prompt when silent": "open",
+    "updateDependencies > npm with react-day-picker v8 applies force when non-interactive": "open",
+    "updateDependencies > npm with react-day-picker v8 prompts for flag when not silent": "open",
+    "updateDependencies > deno uses npm: package prefix": "open",
+    "updateDependencies > bun uses bun": "open",
+    "updateDependencies > pnpm uses pnpm": "open",
+    "updateDependencies > deduplicates input dependencies": "open",
+    "updateDependencies > skips bare dependencies already declared in package.json (#10525)": "open",
+    "updateDependencies > prefers explicit specs over duplicate bare requests": "open",
+    "updateDependencies > does not skip already declared deps for expo projects": "open",
+    "updateDependencies > rejects registry dependencies that begin with a dash (flag injection)": "open",
+    "assertSafeDependencies > does not throw for normal names and specifiers": "open",
+    "assertSafeDependencies > throws for a specifier starting with a dash": "open",
+    "assertSafeDependencies > throws when a dash follows leading whitespace": "open",
+    "dependency commands > installs dependencies from a cwd without a shadcn config": "open",
+    "dependency commands > removes only dependencies declared by the project": "open",
+    "dependency commands > uninstalls with npm without running audit or fund": "open"
+  }
+}

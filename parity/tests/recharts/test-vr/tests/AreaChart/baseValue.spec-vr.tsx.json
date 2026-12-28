@@ -1,0 +1,10 @@
+{
+  "source": "test-vr/tests/AreaChart/baseValue.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "AreaChart with root baseValue",
+    "AreaChart with Area.baseValue"
+  ]
+}

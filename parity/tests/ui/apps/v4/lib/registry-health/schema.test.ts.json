@@ -1,0 +1,10 @@
+{
+  "source": "apps/v4/lib/registry-health/schema.test.ts",
+  "standing": {
+    "excluded": "The registry directory of the website is left out of the port: docs/plan.md."
+  },
+  "cases": [
+    "registryMonitorEntryStateSchema > migrates legacy availability recovery state from retained history",
+    "registryMonitorEntryStateSchema > preserves the last success as the start of a legacy outage"
+  ]
+}

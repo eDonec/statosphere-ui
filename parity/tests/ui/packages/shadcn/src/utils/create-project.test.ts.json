@@ -1,0 +1,10 @@
+{
+  "source": "packages/shadcn/src/utils/create-project.test.ts",
+  "cases": {
+    "createProject > should create a Next.js project with default options": "open",
+    "createProject > should create a monorepo project with --monorepo flag": "open",
+    "createProject > should force next template for remote components": "open",
+    "createProject > should throw error if project path already exists": "open",
+    "createProject > should throw error if path is not writable": "open"
+  }
+}

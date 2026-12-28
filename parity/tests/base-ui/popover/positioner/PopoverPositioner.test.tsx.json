@@ -1,0 +1,37 @@
+{
+  "source": "packages/react/src/popover/positioner/PopoverPositioner.test.tsx",
+  "cases": {
+    "<Popover.Positioner /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
+    "<Popover.Positioner /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
+    "<Popover.Positioner /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
+    "<Popover.Positioner /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
+    "<Popover.Positioner /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
+    "<Popover.Positioner /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Popover.Positioner /> > Base UI component API > ref > attaches the ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Popover.Positioner /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
+    "<Popover.Positioner /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
+    "<Popover.Positioner /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
+    "<Popover.Positioner /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
+    "<Popover.Positioner /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
+    "<Popover.Positioner /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
+    "<Popover.Positioner /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
+    "<Popover.Positioner /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
+    "<Popover.Positioner /> > prop: sideOffset > offsets the side when a number is specified": "open",
+    "<Popover.Positioner /> > prop: sideOffset > offsets the side when a function is specified": "open",
+    "<Popover.Positioner /> > prop: sideOffset > can read the latest side inside sideOffset": "open",
+    "<Popover.Positioner /> > prop: sideOffset > can read the latest align inside sideOffset": "open",
+    "<Popover.Positioner /> > prop: sideOffset > reads logical side inside sideOffset": "open",
+    "<Popover.Positioner /> > prop: sideOffset > reads logical side inside sideOffset in RTL mode": "open",
+    "<Popover.Positioner /> > prop: alignOffset > offsets the align when a number is specified": "open",
+    "<Popover.Positioner /> > prop: alignOffset > offsets the align when a function is specified": "open",
+    "<Popover.Positioner /> > prop: alignOffset > can read the latest side inside alignOffset": "open",
+    "<Popover.Positioner /> > prop: alignOffset > can read the latest align inside alignOffset": "open",
+    "<Popover.Positioner /> > prop: alignOffset > reads logical side inside alignOffset": "open",
+    "<Popover.Positioner /> > remains anchored if keepMounted=false": "open",
+    "<Popover.Positioner /> > remains anchored if keepMounted=true": "open",
+    "<Popover.Positioner /> > observes a custom anchor for keepMounted auto-updates": "open",
+    "<Popover.Positioner /> > remains anchored to the trigger when closing from a tooltip trigger close": "open"
+  }
+}

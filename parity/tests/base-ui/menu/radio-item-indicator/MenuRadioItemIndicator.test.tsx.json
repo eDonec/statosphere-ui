@@ -1,0 +1,24 @@
+{
+  "source": "packages/react/src/menu/radio-item-indicator/MenuRadioItemIndicator.test.tsx",
+  "cases": {
+    "<Menu.RadioItemIndicator /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
+    "<Menu.RadioItemIndicator /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
+    "<Menu.RadioItemIndicator /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
+    "<Menu.RadioItemIndicator /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
+    "<Menu.RadioItemIndicator /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
+    "<Menu.RadioItemIndicator /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Menu.RadioItemIndicator /> > Base UI component API > ref > attaches the ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Menu.RadioItemIndicator /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
+    "<Menu.RadioItemIndicator /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
+    "<Menu.RadioItemIndicator /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
+    "<Menu.RadioItemIndicator /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
+    "<Menu.RadioItemIndicator /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
+    "<Menu.RadioItemIndicator /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
+    "<Menu.RadioItemIndicator /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
+    "<Menu.RadioItemIndicator /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
+    "<Menu.RadioItemIndicator /> > should remove the indicator when there is no exit animation defined": "open",
+    "<Menu.RadioItemIndicator /> > should remove the indicator when the animation finishes": "open"
+  }
+}

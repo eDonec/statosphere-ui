@@ -1,0 +1,11 @@
+{
+  "source": "packages/react/src/internals/TimeoutManager.test.ts",
+  "cases": {
+    "TimeoutManager > calls the callback after the specified delay": "open",
+    "TimeoutManager > replaces a timeout when start is called with the same key": "open",
+    "TimeoutManager > clears a pending timeout": "open",
+    "TimeoutManager > does not error when clearing a non-existent key": "open",
+    "TimeoutManager > clears all active timeouts": "open",
+    "TimeoutManager > allows safe clear after a timeout has fired": "open"
+  }
+}

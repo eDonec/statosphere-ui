@@ -1,0 +1,15 @@
+{
+  "source": "test/zIndex/zIndexSelectors.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "zIndexSelectors > selectZIndexPortalElement > should select zIndex portal elements correctly",
+    "zIndexSelectors > selectZIndexPortalElement > should return undefined for undefined zIndex",
+    "zIndexSelectors > selectZIndexPortalElement > should differentiate between panorama and main chart",
+    "zIndexSelectors > selectAllRegisteredZIndexes > should select all registered zIndexes correctly",
+    "zIndexSelectors > selectAllRegisteredZIndexes > should memoize results based on array contents",
+    "zIndexSelectors > selectAllRegisteredZIndexes > should not duplicate zIndex when registered multiple times",
+    "zIndexSelectors > selectAllRegisteredZIndexes > should not affect zIndex list when only registering/unregistering portal element"
+  ]
+}

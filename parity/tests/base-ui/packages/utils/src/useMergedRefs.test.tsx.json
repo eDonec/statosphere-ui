@@ -1,0 +1,11 @@
+{
+  "source": "packages/utils/src/useMergedRefs.test.tsx",
+  "cases": {
+    "useMergedRefs > returns a single ref-setter function that forks the ref to its inputs": "open",
+    "useMergedRefs > forks if only one of the branches requires a ref": "open",
+    "useMergedRefs > does nothing if none of the forked branches requires a ref": "open",
+    "useMergedRefs > changing refs > handles changing from no ref to some ref": "open",
+    "useMergedRefs > changing refs > cleans up detached refs": "open",
+    "useMergedRefs > calls clean up function if it exists": "open"
+  }
+}

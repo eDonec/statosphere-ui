@@ -1,0 +1,10 @@
+{
+  "source": "test/cartesian/XAxis/XAxis.multiaxis.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "XAxis multiaxis > should render multiple axes",
+    "XAxis multiaxis > should render multiple axes with some ticks mirrored"
+  ]
+}

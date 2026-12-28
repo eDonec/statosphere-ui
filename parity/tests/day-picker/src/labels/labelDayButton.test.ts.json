@@ -1,0 +1,8 @@
+{
+  "source": "src/labels/labelDayButton.test.ts",
+  "cases": {
+    "when the day is selected > return the label": "open",
+    "when the day is today > return the label": "open",
+    "should return the localized label": "open"
+  }
+}

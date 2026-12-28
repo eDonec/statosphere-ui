@@ -1,0 +1,33 @@
+{
+  "source": "packages/react/src/select/trigger/SelectTrigger.test.tsx",
+  "cases": {
+    "<Select.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
+    "<Select.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
+    "<Select.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
+    "<Select.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
+    "<Select.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
+    "<Select.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Select.Trigger /> > Base UI component API > ref > attaches the ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Select.Trigger /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
+    "<Select.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
+    "<Select.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
+    "<Select.Trigger /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
+    "<Select.Trigger /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
+    "<Select.Trigger /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
+    "<Select.Trigger /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
+    "<Select.Trigger /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
+    "<Select.Trigger /> > disabled state > cannot be focused when disabled": "open",
+    "<Select.Trigger /> > disabled state > does not toggle the popup when disabled": "open",
+    "<Select.Trigger /> > placeholder state > should have the data-placeholder attribute when provided `null` value": "open",
+    "<Select.Trigger /> > placeholder state > should have the data-placeholder attribute when provided custom property with `itemToStringValue`": "open",
+    "<Select.Trigger /> > placeholder state > should have the data-placeholder attribute when provided { value: null }": "open",
+    "<Select.Trigger /> > placeholder state > should not have the data-placeholder attribute when provided a value": "open",
+    "<Select.Trigger /> > placeholder state > should not have the data-placeholder attribute when multiple mode has a default value": "open",
+    "<Select.Trigger /> > style hooks > sets data-popup-side to the current popup side": "open",
+    "<Select.Trigger /> > style hooks > sets data-popup-side to the resolved side when alignItemWithTrigger is active": "open",
+    "<Select.Trigger /> > style hooks > should have the data-popup-open and data-pressed attributes when open": "open",
+    "<Select.Trigger /> > prop: required > sets aria-required attribute when required": "open"
+  }
+}

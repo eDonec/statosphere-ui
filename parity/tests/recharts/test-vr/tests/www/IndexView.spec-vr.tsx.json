@@ -1,0 +1,9 @@
+{
+  "source": "test-vr/tests/www/IndexView.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Index Line Chart"
+  ]
+}

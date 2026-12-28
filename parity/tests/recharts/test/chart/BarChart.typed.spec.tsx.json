@@ -1,0 +1,11 @@
+{
+  "source": "test/chart/BarChart.typed.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "BarChart with strong typing > should allow implicit chart typing",
+    "BarChart with strong typing > should allow explicit chart typing",
+    "BarChart with strong typing > should show error when chart data shape does not match explicit generic type"
+  ]
+}

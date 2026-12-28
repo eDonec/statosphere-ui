@@ -1,0 +1,15 @@
+{
+  "source": "packages/react/src/floating-ui-react/utils/markOthers.test.ts",
+  "cases": {
+    "single call": "open",
+    "multiple calls": "open",
+    "out of order cleanup": "open",
+    "multiple cleanups with differing controlAttribute": "open",
+    "mixed controlAttribute usage (aria-hidden/inert/none)": "open",
+    "tracks externally controlled attributes per control attribute": "open",
+    "preserves externally owned aria-hidden during concurrent aria-hidden and inert overlaps": "open",
+    "does not let mark-only overlap disturb control cleanup bookkeeping": "open",
+    "does not recurse infinitely with target inside anchor in shadow root": "open",
+    "uses shadow root host as avoid element when parent chain includes anchor": "open"
+  }
+}

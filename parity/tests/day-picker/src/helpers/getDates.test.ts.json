@@ -1,0 +1,17 @@
+{
+  "source": "src/helpers/getDates.test.ts",
+  "cases": {
+    "when the first month and the last month are the same > when the month has 6 weeks > when not using fixed weeks > should return 42 dates": "open",
+    "when the first month and the last month are the same > when the month has 6 weeks > when using fixed weeks > should return 42 dates": "open",
+    "when the first month and the last month are the same > when the month has 5 weeks > when not using fixed weeks > should return 35 dates": "open",
+    "when the first month and the last month are the same > when the month has 5 weeks > when using fixed weeks > should return 42 dates": "open",
+    "when the first month and the last month are the same > when the month has 4 weeks > when not using fixed weeks > should return 28 dates": "open",
+    "when the first month and the last month are the same > when the month has 4 weeks > when using fixed weeks > should return 42 dates": "open",
+    "when the first month and the last month are the same > when using Monday as first day of the week > the first day should be Monday": "open",
+    "when the first month and the last month are the same > when using a max date > the last day should be the max date": "open",
+    "when the first month and the last month are the same > when using ISO weeks > the first day should be Monday": "open",
+    "when the first month and the last month are different > when not using fixed weeks > should return an array of dates": "open",
+    "when the first month and the last month are different > when using a max date > the last day should be the max date": "open",
+    "when the first month and the last month are different > when using ISO weeks > the first day should be Monday": "open"
+  }
+}

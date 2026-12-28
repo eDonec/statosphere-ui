@@ -1,0 +1,17 @@
+{
+  "source": "test/cartesian/Bar.zeroDimensionFiltering.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "Bar zero-dimension filtering > should filter zero-dimension rectangles inside BarStack and preserve originalDataIndex",
+    "Bar zero-dimension filtering > should keep BarStack clip-path indices aligned after filtering sparse rectangles",
+    "Bar zero-dimension filtering > should filter out zero-dimension rectangles from selectBarRectangles",
+    "Bar zero-dimension filtering > should render only non-zero rectangles as DOM elements",
+    "Bar zero-dimension filtering > should reduce component tree size proportionally to sparsity",
+    "Bar zero-dimension filtering > should reduce rectangle count at selector level",
+    "Bar zero-dimension filtering > should handle sparse dashboard data efficiently",
+    "Bar zero-dimension filtering > should handle extreme sparsity efficiently",
+    "Bar zero-dimension filtering > should not filter out zero-height bars that have a custom shape (BoxPlot use case)"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "source": "packages/registry/src/registry/validate.test.ts",
+  "cases": {
+    "validateRegistry > validates a buildable source registry with include": "open",
+    "validateRegistry > validates an empty source registry": "open",
+    "validateRegistry > preserves cwd-relative files for legacy single-file registries": "open",
+    "validateRegistry > collects independent diagnostics across include branches": "open",
+    "validateRegistry > continues validating valid items when another item is invalid": "open",
+    "validateRegistry > reports all root-level issues for an empty object": "open",
+    "validateRegistry > filters internal registry item types from item type diagnostics": "open",
+    "validateRegistry > requires the root registry file to be named registry.json": "open",
+    "validateRegistry > reports missing root registry files as validation diagnostics": "open",
+    "validateRegistry > reports include cycles": "open",
+    "validateRegistry > reports include paths that are remote, absolute, or parent-traversing": "open",
+    "validateRegistry > reports root registry files outside cwd": "open",
+    "validateRegistry > reports include trees that are too deep": "open",
+    "validateRegistry > reports registry files included through multiple branches": "open",
+    "validateRegistry > reports missing root registry metadata": "open",
+    "validateRegistry > reports invalid JSON and missing includes without validating dependency names": "open",
+    "validateRegistry > reports remote and parent-traversing item file paths": "open"
+  }
+}

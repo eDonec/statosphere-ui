@@ -1,0 +1,11 @@
+{
+  "source": "lib/components/panel/Panel.test.tsx",
+  "cases": {
+    "Panel > should throw if rendered outside of a Group": "open",
+    "Panel > HTML attributes > should expose id as testid": "open",
+    "Panel > HTML attributes > should pass through ...rest attributes": "open",
+    "Panel > HTML attributes > problematic styles should be suppressed": "open",
+    "Panel > HTML attributes > ARIA attributes > should pass through explicit id prop": "open",
+    "Panel > HTML attributes > ARIA attributes > should assign an id prop to support the ARIA separator": "open"
+  }
+}

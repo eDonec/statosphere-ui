@@ -1,0 +1,11 @@
+{
+  "source": "test/util/LogUtils.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "LogUtils > dont log when condition is true",
+    "LogUtils > warn when condition is false",
+    "LogUtils > warns when format is undefined"
+  ]
+}

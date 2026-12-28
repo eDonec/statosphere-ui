@@ -1,0 +1,21 @@
+{
+  "source": "packages/react/src/checkbox-group/useCheckboxGroupParent.test.tsx",
+  "standing": {
+    "excluded": "shadcn has no component made of Base UI's CheckboxGroup, and none of its components passes an option on to it."
+  },
+  "cases": [
+    "useCheckboxGroupParent > should control child checkboxes",
+    "useCheckboxGroupParent > parent should be marked as mixed if some children are checked",
+    "useCheckboxGroupParent > updates uncontrolled parent-enabled groups from child clicks without duplicate callbacks",
+    "useCheckboxGroupParent > should correctly initialize the values array",
+    "useCheckboxGroupParent > should update the values array when a child checkbox is clicked",
+    "useCheckboxGroupParent > should apply space-separated aria-controls attribute with child names",
+    "useCheckboxGroupParent > preserves initial state if mixed when parent is clicked",
+    "useCheckboxGroupParent > lets a parent checkbox cancel a parent-enabled group change",
+    "useCheckboxGroupParent > lets a child checkbox cancel a parent-enabled group change",
+    "useCheckboxGroupParent > does not advance the parent toggle cycle when the group cancels a parent change",
+    "useCheckboxGroupParent > does not pollute the parent snapshot when the group cancels a child change",
+    "useCheckboxGroupParent > handles unchecked disabled checkboxes",
+    "useCheckboxGroupParent > handles checked disabled checkboxes"
+  ]
+}

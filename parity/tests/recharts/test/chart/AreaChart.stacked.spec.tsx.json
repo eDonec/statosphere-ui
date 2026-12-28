@@ -1,0 +1,43 @@
+{
+  "source": "test/chart/AreaChart.stacked.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "AreaChart stacked > with single data array > should select displayed data",
+    "AreaChart stacked > with single data array > should select stack groups for all areas",
+    "AreaChart stacked > with single data array > should select data stacks for the first area",
+    "AreaChart stacked > with single data array > should select data stacks for the second area",
+    "AreaChart stacked > with single data array > should select points for the first area",
+    "AreaChart stacked > with single data array > should select points for the second area",
+    "AreaChart stacked > with single data array > should render three stacked areas",
+    "AreaChart stacked > with single data array, and without explicit XAxis dataKey > should select displayed data",
+    "AreaChart stacked > with single data array, and without explicit XAxis dataKey > should select stack groups for all areas",
+    "AreaChart stacked > with single data array, and without explicit XAxis dataKey > should select data stacks for the first area",
+    "AreaChart stacked > with single data array, and without explicit XAxis dataKey > should select data stacks for the second area",
+    "AreaChart stacked > with single data array, and without explicit XAxis dataKey > should select points for the first area",
+    "AreaChart stacked > with single data array, and without explicit XAxis dataKey > should select points for the second area",
+    "AreaChart stacked > with single data array, and without explicit XAxis dataKey > should render three stacked areas",
+    "AreaChart stacked > with multiple data arrays but each has their own dataKey > should select displayed data",
+    "AreaChart stacked > with multiple data arrays but each has their own dataKey > should select stack groups for all areas",
+    "AreaChart stacked > with multiple data arrays but each has their own dataKey > should select data stacks for the first area",
+    "AreaChart stacked > with multiple data arrays but each has their own dataKey > should select data stacks for the second area",
+    "AreaChart stacked > with multiple data arrays but each has their own dataKey > should select points for the first area",
+    "AreaChart stacked > with multiple data arrays but each has their own dataKey > should select points for the second area",
+    "AreaChart stacked > with multiple data arrays but each has their own dataKey > should render three stacked areas",
+    "AreaChart stacked > with multiple data arrays with the same dataKey > should select displayed data",
+    "AreaChart stacked > with multiple data arrays with the same dataKey > should select stack groups for all areas",
+    "AreaChart stacked > with multiple data arrays with the same dataKey > should select data stacks for the first area",
+    "AreaChart stacked > with multiple data arrays with the same dataKey > should select data stacks for the second area",
+    "AreaChart stacked > with multiple data arrays with the same dataKey > should select points for the first area",
+    "AreaChart stacked > with multiple data arrays with the same dataKey > should select points for the second area",
+    "AreaChart stacked > with multiple data arrays with the same dataKey > should render three stacked areas",
+    "AreaChart stacked > with multiple data arrays with the same dataKey, and without explicit XAxis dataKey > should select displayed data",
+    "AreaChart stacked > with multiple data arrays with the same dataKey, and without explicit XAxis dataKey > should select stack groups for all areas",
+    "AreaChart stacked > with multiple data arrays with the same dataKey, and without explicit XAxis dataKey > should select data stacks for the first area",
+    "AreaChart stacked > with multiple data arrays with the same dataKey, and without explicit XAxis dataKey > should select data stacks for the second area",
+    "AreaChart stacked > with multiple data arrays with the same dataKey, and without explicit XAxis dataKey > should select points for the first area",
+    "AreaChart stacked > with multiple data arrays with the same dataKey, and without explicit XAxis dataKey > should select points for the second area",
+    "AreaChart stacked > with multiple data arrays with the same dataKey, and without explicit XAxis dataKey > should render three stacked areas"
+  ]
+}

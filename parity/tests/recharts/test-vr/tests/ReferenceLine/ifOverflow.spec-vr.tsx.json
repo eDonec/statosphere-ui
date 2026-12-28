@@ -1,0 +1,13 @@
+{
+  "source": "test-vr/tests/ReferenceLine/ifOverflow.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "ReferenceLine ifOverflow with segment > ifOverflow=\"hidden\" does not render overflowed parts",
+    "ReferenceLine ifOverflow with segment > ifOverflow=\"visible\" renders overflowed parts",
+    "ReferenceLine ifOverflow with segment > ifOverflow=\"discard\" does not render overflowed parts",
+    "ReferenceLine ifOverflow with segment > ifOverflow=\"extendDomain\" extends the domain to include overflowed parts",
+    "ReferenceLine ifOverflow with segment > ifOverflow default behavior is \"discard\""
+  ]
+}

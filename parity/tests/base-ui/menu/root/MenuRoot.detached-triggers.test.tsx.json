@@ -1,0 +1,26 @@
+{
+  "source": "packages/react/src/menu/root/MenuRoot.detached-triggers.test.tsx",
+  "cases": {
+    "<MenuRoot /> > multiple triggers within Root > should open the menu with any trigger": "open",
+    "<MenuRoot /> > multiple triggers within Root > should set the payload and render content based on its value": "open",
+    "<MenuRoot /> > multiple triggers within Root > should reuse the popup and positioner DOM nodes when switching triggers": "open",
+    "<MenuRoot /> > multiple triggers within Root > should allow controlling the menu state programmatically": "open",
+    "<MenuRoot /> > multiple triggers within Root > allows setting an initially open menu": "open",
+    "<MenuRoot /> > multiple triggers within Root > nested menus > supports keyboard navigation from any trigger": "open",
+    "<MenuRoot /> > multiple triggers within Root > nested menus > opens a submenu with the mouse when hover is disabled": "open",
+    "<MenuRoot /> > multiple triggers within Root > nested menus > closes every level when clicking outside the deepest submenu": "open",
+    "<MenuRoot /> > multiple triggers within Root > nested menus > allows selecting nested items via click, drag, release": "open",
+    "<MenuRoot /> > multiple detached triggers > should open the menu with any trigger": "open",
+    "<MenuRoot /> > multiple detached triggers > should set the payload and render content based on its value": "open",
+    "<MenuRoot /> > multiple detached triggers > should reuse the popup and positioner DOM nodes when switching triggers": "open",
+    "<MenuRoot /> > multiple detached triggers > should allow controlling the menu state programmatically": "open",
+    "<MenuRoot /> > multiple detached triggers > allows setting an initially open menu": "open",
+    "<MenuRoot /> > multiple detached triggers > should not have inline scale style after switching triggers": "open",
+    "<MenuRoot /> > multiple detached triggers > nested menus > supports keyboard navigation regardless of which trigger opened the menu": "open",
+    "<MenuRoot /> > multiple detached triggers > nested menus > opens submenus on click when hover is disabled": "open",
+    "<MenuRoot /> > multiple detached triggers > nested menus > closes the nested tree on outside click": "open",
+    "<MenuRoot /> > multiple detached triggers > nested menus > selects nested items with click, drag, release": "open",
+    "<MenuRoot /> > imperative actions on the handle > opens and closes the menu": "open",
+    "<MenuRoot /> > imperative actions on the handle > sets the payload associated with the trigger": "open"
+  }
+}

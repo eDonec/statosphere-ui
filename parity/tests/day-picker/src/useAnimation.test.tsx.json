@@ -1,0 +1,13 @@
+{
+  "source": "src/useAnimation.test.tsx",
+  "cases": {
+    "useAnimation > animate prop is falsy > should not render elements with data-animated-* attributes": "open",
+    "useAnimation > animate prop is true > should render elements with data-animated-* attributes": "open",
+    "useAnimation > animate prop is true > should add dom snapshots for each month for animation": "open",
+    "useAnimation > animate prop is true > should continue animating the same exiting month if month changed during animation": "open",
+    "useAnimation > animate prop is true > should handle month changes during animation to correctly animate the next month change": "open",
+    "useAnimation > animate prop is true > should apply the correct animation class when entering month is after the exiting month": "open",
+    "useAnimation > animate prop is true > should apply the correct animation class when entering month is before the exiting month": "open",
+    "useAnimation > animate prop is true > should clean up the exiting month after animation ends": "open"
+  }
+}

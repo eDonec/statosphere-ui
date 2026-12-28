@@ -1,0 +1,11 @@
+{
+  "source": "test/state/mouseEventsMiddleware.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "mouseClickMiddleware > should run immediately without requestAnimationFrame",
+    "mouseClickMiddleware > should handle multiple clicks without canceling each other",
+    "mouseMoveMiddleware > should debounce rapid mousemove events using requestAnimationFrame"
+  ]
+}

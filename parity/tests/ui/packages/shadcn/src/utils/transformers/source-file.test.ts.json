@@ -1,0 +1,13 @@
+{
+  "source": "packages/shadcn/src/utils/transformers/source-file.test.ts",
+  "cases": {
+    "fromTextTransformer > writes text with CRLF line endings back as it is": "open",
+    "fromTextTransformer > writes text with leading comments and blank lines back as it is": "open",
+    "fromTextTransformer > writes text with trailing whitespace back as it is": "open",
+    "fromTextTransformer > writes text with a shebang back as it is": "open",
+    "fromTextTransformer > leaves the SourceFile alone when the text is the same": "open",
+    "fromTextTransformer > leaves the tree ts-morph parses from the new text": "open",
+    "toTextTransformer > runs on a SourceFile of the text and returns its full text": "open",
+    "toTextTransformer > runs in transform(), between text transformers": "open"
+  }
+}

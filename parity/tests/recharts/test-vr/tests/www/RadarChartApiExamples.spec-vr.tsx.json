@@ -1,0 +1,12 @@
+{
+  "source": "test-vr/tests/www/RadarChartApiExamples.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "RadarChartNavExample",
+    "SpecifiedDomainRadarChart",
+    "SimpleRadarChart",
+    "RadarChartExample"
+  ]
+}

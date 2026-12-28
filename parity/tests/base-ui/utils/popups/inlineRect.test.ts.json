@@ -1,0 +1,22 @@
+{
+  "source": "packages/react/src/utils/popups/inlineRect.test.ts",
+  "cases": {
+    "inlineRect > clears stored coords on focus": "open",
+    "inlineRect > stores undefined when the trigger does not wrap": "open",
+    "inlineRect > updates stored coords on mouse move while closed": "open",
+    "inlineRect > does not update stored coords on mouse move while open": "open",
+    "inlineRect > does not update stored coords on mouse enter while open": "open",
+    "inlineRect > updates stored coords from a native mouse event while open": "open",
+    "inlineRect > creates inline middleware rects from the hovered line": "open",
+    "inlineRect > reuses the captured line index if client coordinates become stale": "open",
+    "inlineRect > uses the edge-aligned rect for right placements": "open",
+    "inlineRect > uses the edge-aligned rect for left placements": "open",
+    "inlineRect > uses the fallback rect for disjoint two-line rects when coords miss": "open",
+    "inlineRect > does not create inline rects when the reference does not wrap": "open",
+    "inlineRect > does not run when the reference has no client rects": "open",
+    "inlineRect > does not reset when the inline rect matches the current reference rect": "open",
+    "inlineRect > ignores stored coords from a different element": "open",
+    "inlineRect > accepts stored coords from a virtual reference context element": "open",
+    "inlineRect > converts client-space inline rects through the positioning platform": "open"
+  }
+}

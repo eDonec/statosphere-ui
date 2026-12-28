@@ -1,0 +1,13 @@
+{
+  "source": "test-vr/tests/www/LabelApiExamples.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "LabelCartesianPositions",
+    "LabelPiePositions",
+    "LabelRadialBarPositions",
+    "LabelBarChartExample",
+    "LabelFunnelPositions"
+  ]
+}

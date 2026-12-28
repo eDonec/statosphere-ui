@@ -1,0 +1,15 @@
+{
+  "source": "test/state/externalEventsMiddleware.spec.ts",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "externalEventsMiddleware > should not call handler when handler is undefined",
+    "externalEventsMiddleware > should call handler with state and event after requestAnimationFrame triggers",
+    "externalEventsMiddleware > should persist the event for React 16 users",
+    "externalEventsMiddleware > should cancel previous animation frame when dispatched multiple times with same event type",
+    "externalEventsMiddleware > should NOT cancel animation frames for different event types",
+    "externalEventsMiddleware > should handle multiple handlers with different events",
+    "externalEventsMiddleware > should have access to currentTarget in the async handler even if it is nullified on the original event"
+  ]
+}

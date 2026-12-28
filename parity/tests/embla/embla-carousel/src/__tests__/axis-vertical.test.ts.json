@@ -1,0 +1,7 @@
+{
+  "source": "packages/embla-carousel/src/__tests__/axis-vertical.test.ts",
+  "cases": {
+    "➡️ Axis - Vertical LTR > Translates correctly when direction is: > Vertical": "open",
+    "➡️ Axis - Vertical RTL > Translates correctly": "open"
+  }
+}

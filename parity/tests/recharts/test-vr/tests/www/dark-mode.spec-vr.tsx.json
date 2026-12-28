@@ -1,0 +1,10 @@
+{
+  "source": "test-vr/tests/www/dark-mode.spec-vr.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "dark mode: examples list",
+    "dark mode: Simple Line Chart"
+  ]
+}

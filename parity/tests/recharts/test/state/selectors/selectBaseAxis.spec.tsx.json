@@ -1,0 +1,15 @@
+{
+  "source": "test/state/selectors/selectBaseAxis.spec.tsx",
+  "standing": {
+    "later": "docs/exclusions/later.md"
+  },
+  "cases": [
+    "selectBaseAxis > should return undefined when called out of Recharts context",
+    "selectBaseAxis > should return implicit XAxis when called with initial state",
+    "selectBaseAxis > should return implicit YAxis when called with initial state",
+    "selectBaseAxis > should return implicit ZAxis when called with initial state",
+    "selectBaseAxis > should return implicit PolarAngleAxis when called with initial state",
+    "selectBaseAxis > should return implicit RadiusAxis when called with initial state",
+    "selectBaseAxis > should be stable between renders"
+  ]
+}

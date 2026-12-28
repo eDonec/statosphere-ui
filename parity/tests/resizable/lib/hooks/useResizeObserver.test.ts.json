@@ -1,0 +1,12 @@
+{
+  "source": "lib/hooks/useResizeObserver.test.ts",
+  "cases": {
+    "useResizeObserver > should use default width/height if disabled": "open",
+    "useResizeObserver > should update on mount with the measured dimensions": "open",
+    "useResizeObserver > should update when dimensions change": "open",
+    "useResizeObserver > should ignore resize events from other elements": "open",
+    "useResizeObserver > skip ResizeObserver > if an explicit pixel height is specified": "open",
+    "useResizeObserver > skip ResizeObserver > if an explicit pixel width is specified": "open",
+    "useResizeObserver > skip ResizeObserver > if an explicit pixel width and height are specified": "open"
+  }
+}

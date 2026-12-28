@@ -38,7 +38,7 @@ describe("handleError", () => {
 
   beforeEach(() => {
     vi.clearAllMocks()
-    process.argv = ["node", "shadcn", "add", "foo"]
+    process.argv = ["node", "stato-ui", "add", "foo"]
     process.env.npm_config_user_agent = "npm/10.0.0 node/v22"
   })
 
@@ -64,7 +64,7 @@ describe("handleError", () => {
 
   it("builds a previous minor command from the failed arguments", () => {
     expect(getPreviousMinorCommand("4.6.0", ["add", "foo"])).toBe(
-      "npx shadcn@4.5.0 add foo"
+      "npx @statosphere/ui-cli@4.5.0 add foo"
     )
   })
 
@@ -72,14 +72,14 @@ describe("handleError", () => {
     process.env.npm_config_user_agent = "pnpm/10.0.0 npm/? node/v22"
 
     expect(getPreviousMinorCommand("4.6.0", ["add", "foo"])).toBe(
-      "pnpm dlx shadcn@4.5.0 add foo"
+      "pnpm dlx @statosphere/ui-cli@4.5.0 add foo"
     )
   })
 
   it("quotes arguments that need shell escaping", () => {
     expect(
       getPreviousMinorCommand("4.6.0", ["add", "hello world", "it's-working"])
-    ).toBe("npx shadcn@4.5.0 add 'hello world' 'it'\\''s-working'")
+    ).toBe("npx @statosphere/ui-cli@4.5.0 add 'hello world' 'it'\\''s-working'")
   })
 
   it("prints the previous minor command before exiting", () => {

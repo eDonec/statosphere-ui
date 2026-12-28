@@ -10,6 +10,10 @@ export {
 } from "./resolve-file-imports.ts";
 
 export function isUrl(path: string) {
+  if (/^[a-zA-Z]:[\\/]/.test(path)) {
+    return false;
+  }
+
   try {
     new URL(path);
     return true;

@@ -47,6 +47,20 @@ const server = setupServer(
   })
 )
 
+function serveButtonAndCard() {
+  server.use(
+    ...["button", "card"].map((name) =>
+      http.get(`${REGISTRY_URL}/styles/new-york/${name}.json`, () =>
+        HttpResponse.json({
+          name,
+          type: "registry:ui",
+          dependencies: ["@radix-ui/react-slot"],
+        })
+      )
+    )
+  )
+}
+
 beforeAll(() => server.listen())
 afterEach(() => {
   server.resetHandlers()
@@ -171,6 +185,7 @@ describe("fetchRegistry", () => {
   })
 
   it("should fetch registry data", async () => {
+    serveButtonAndCard()
     const paths = ["styles/new-york/button.json"]
     const result = await fetchRegistry(paths)
 
@@ -224,6 +239,7 @@ describe("fetchRegistry", () => {
   })
 
   it("should handle multiple paths", async () => {
+    serveButtonAndCard()
     const paths = ["styles/new-york/button.json", "styles/new-york/card.json"]
     const result = await fetchRegistry(paths)
 
@@ -250,7 +266,7 @@ describe("fetchRegistry", () => {
     expect(acceptHeader).toBe(
       "application/vnd.shadcn.v1+json, application/json;q=0.9"
     )
-    expect(userAgentHeader).toBe("shadcn")
+    expect(userAgentHeader).toBe("stato-ui")
   })
 
   it("should allow per-registry headers to override the default Accept and User-Agent", async () => {

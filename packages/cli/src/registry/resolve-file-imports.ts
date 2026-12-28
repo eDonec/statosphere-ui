@@ -1,3 +1,4 @@
+import { relativePath } from "../relative-path.ts";
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import postcss from "postcss";
@@ -38,7 +39,7 @@ export async function recursivelyResolveFileImports(
   processedFiles: Set<string> = new Set(),
 ): Promise<Pick<z.infer<typeof registryItemSchema>, "files" | "dependencies">> {
   const resolvedFilePath = path.resolve(config.resolvedPaths.cwd, filePath);
-  const relativeRegistryFilePath = path.relative(config.resolvedPaths.cwd, resolvedFilePath);
+  const relativeRegistryFilePath = relativePath(config.resolvedPaths.cwd, resolvedFilePath);
 
   if (FILE_PATH_SKIP_LIST.includes(relativeRegistryFilePath)) {
     return { dependencies: [], files: [] };
@@ -119,7 +120,7 @@ export async function recursivelyResolveFileImports(
       }
     }
 
-    const nestedRelativeRegistryFilePath = path.relative(config.resolvedPaths.cwd, probableImportFilePath);
+    const nestedRelativeRegistryFilePath = relativePath(config.resolvedPaths.cwd, probableImportFilePath);
 
     if (
       processedFiles.has(nestedRelativeRegistryFilePath) ||

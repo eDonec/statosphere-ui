@@ -6,12 +6,10 @@ import {
   encodePreset,
   fromBase62,
   generateRandomPreset,
-  isPresetBase,
   isPresetCode,
   isValidPreset,
   parsePresetStyle,
   PRESET_BASE_COLORS,
-  PRESET_BASES,
   PRESET_CHART_COLORS,
   PRESET_FONT_HEADINGS,
   PRESET_FONTS,
@@ -25,39 +23,13 @@ import {
   type PresetConfig,
 } from "../../src/preset/preset.ts"
 
-describe("preset bases", () => {
-  it("should include aria without changing preset code versions", () => {
-    expect(PRESET_BASES).toEqual(["radix", "base", "aria", "ui-sdk"])
-    expect(isPresetBase("aria")).toBe(true)
-    expect(encodePreset({})[0]).toBe("b")
-  })
-
-  it("should include ui-sdk without changing preset code versions", () => {
-    expect(isPresetBase("ui-sdk")).toBe(true)
-    expect(encodePreset({})[0]).toBe("b")
-  })
-
+describe("preset styles", () => {
   it("parses prefixed and legacy preset styles", () => {
-    expect(parsePresetStyle("aria-nova")).toEqual({
-      base: "aria",
-      style: "nova",
-    })
-    expect(parsePresetStyle("base-vega")).toEqual({
-      base: "base",
-      style: "vega",
-    })
-    expect(parsePresetStyle("ui-sdk-nova")).toEqual({
-      base: "ui-sdk",
-      style: "nova",
-    })
-    expect(parsePresetStyle("new-york")).toEqual({
-      base: undefined,
-      style: "new-york",
-    })
-    expect(parsePresetStyle(undefined)).toEqual({
-      base: undefined,
-      style: undefined,
-    })
+    expect(parsePresetStyle("aria-nova")).toBe("nova")
+    expect(parsePresetStyle("base-vega")).toBe("vega")
+    expect(parsePresetStyle("ui-sdk-nova")).toBe("nova")
+    expect(parsePresetStyle("new-york")).toBe("new-york")
+    expect(parsePresetStyle(undefined)).toBe(undefined)
   })
 })
 

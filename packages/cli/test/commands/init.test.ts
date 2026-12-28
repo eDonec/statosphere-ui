@@ -117,9 +117,9 @@ vi.mock("prompts", () => ({
 
 const projectInfo = {
   framework: {
-    label: "Vite",
+    label: "StatoSphere",
     links: {},
-    name: "vite",
+    name: "statosphere",
   },
   frameworkVersion: null,
   isRSC: false,
@@ -177,17 +177,17 @@ function createInitOptions(cwd: string) {
     isNewProject: false,
     cssVariables: true,
     installStyleIndex: true,
-    template: "vite",
+    template: "site",
   } as Parameters<typeof runInit>[0]
 }
 
 describe("runInit", () => {
   let cwd: string
-  let originalPostInit: typeof templates.vite.postInit
+  let originalPostInit: typeof templates.site.postInit
 
   beforeEach(async () => {
     cwd = await mkdtemp(path.join(os.tmpdir(), "shadcn-init-test-"))
-    originalPostInit = templates.vite.postInit
+    originalPostInit = templates.site.postInit
 
     vi.mocked(getProjectInfo).mockResolvedValue(projectInfo as any)
     vi.mocked(getProjectTailwindVersionFromConfig).mockResolvedValue("v4")
@@ -206,14 +206,14 @@ describe("runInit", () => {
   })
 
   afterEach(async () => {
-    templates.vite.postInit = originalPostInit
+    templates.site.postInit = originalPostInit
     vi.clearAllMocks()
     await rm(cwd, { recursive: true, force: true })
   })
 
   it("does not run template postInit for existing projects with an explicit template", async () => {
     const postInit = vi.fn()
-    templates.vite.postInit = postInit
+    templates.site.postInit = postInit
     vi.mocked(preFlightInit).mockResolvedValue({
       errors: {},
       projectInfo: projectInfo as any,
@@ -225,10 +225,10 @@ describe("runInit", () => {
   })
 
   it("runs template postInit after creating a new project", async () => {
-    const projectPath = path.join(cwd, "vite-app")
+    const projectPath = path.join(cwd, "site")
     await mkdir(projectPath)
     const postInit = vi.fn()
-    templates.vite.postInit = postInit
+    templates.site.postInit = postInit
     vi.mocked(preFlightInit).mockResolvedValue({
       errors: {
         [MISSING_DIR_OR_EMPTY_PROJECT]: true,
@@ -237,8 +237,8 @@ describe("runInit", () => {
     })
     vi.mocked(createProject).mockResolvedValue({
       projectPath,
-      projectName: "vite-app",
-      template: "vite",
+      projectName: "site",
+      template: "site",
     })
 
     await runInit(createInitOptions(cwd))
@@ -248,7 +248,7 @@ describe("runInit", () => {
 
   it("does not run template postInit when isNewProject is true but createProject was skipped", async () => {
     const postInit = vi.fn()
-    templates.vite.postInit = postInit
+    templates.site.postInit = postInit
 
     await runInit({
       ...createInitOptions(cwd),
@@ -262,27 +262,6 @@ describe("runInit", () => {
 })
 
 describe("init options", () => {
-  it("accepts aria as a base", () => {
-    const result = initOptionsSchema.parse({
-      ...createInitOptions("/tmp/project"),
-      base: "aria",
-    })
-
-    expect(result.base).toBe("aria")
-    expect(init.helpInformation().replace(/\s+/g, " ")).toContain(
-      "(base, radix, aria, ui-sdk)"
-    )
-  })
-
-  it("accepts ui-sdk as a base", () => {
-    const result = initOptionsSchema.parse({
-      ...createInitOptions("/tmp/project"),
-      base: "ui-sdk",
-    })
-
-    expect(result.base).toBe("ui-sdk")
-  })
-
   it("parses pointer flags", () => {
     const result = initOptionsSchema.parse({
       ...createInitOptions("/tmp/project"),

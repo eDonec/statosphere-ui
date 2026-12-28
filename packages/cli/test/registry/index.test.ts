@@ -7,7 +7,7 @@ import * as registry from "../../src/registry/index.ts"
 it("bundles the API without ts-morph or typescript", async () => {
   const result = await build({
     stdin: {
-      contents: `export { ${Object.keys(registry).join(", ")} } from "./index"`,
+      contents: `export { ${Object.keys(registry).join(", ")} } from "../../src/registry/index.ts"`,
       resolveDir: __dirname,
       loader: "ts",
     },

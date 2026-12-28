@@ -12,57 +12,47 @@ import {
 const SITE_URL = REGISTRY_URL.replace(/\/r\/?$/, "")
 
 describe("resolveApplyInitUrl", () => {
-  it("should keep aria as the current base", () => {
-    const initUrl = resolveApplyInitUrl("b0", "aria")
-    const parsed = new URL(initUrl)
-
-    expect(parsed.searchParams.get("base")).toBe("aria")
-  })
-
   it("should include the inferred template for preset codes", () => {
-    const initUrl = resolveApplyInitUrl("a0", "base", {
-      template: "next",
+    const initUrl = resolveApplyInitUrl("a0", {
+      template: "site",
       rtl: true,
     })
     const parsed = new URL(initUrl)
 
     expect(parsed.origin + parsed.pathname).toBe(`${SITE_URL}/init`)
-    expect(parsed.searchParams.get("template")).toBe("next")
+    expect(parsed.searchParams.get("template")).toBe("site")
     expect(parsed.searchParams.get("preset")).toBe("a0")
-    expect(parsed.searchParams.get("base")).toBe("base")
     expect(parsed.searchParams.get("rtl")).toBe("true")
   })
 
   it("should include the inferred template for named presets", () => {
-    const initUrl = resolveApplyInitUrl("lyra", "base", {
-      template: "next",
+    const initUrl = resolveApplyInitUrl("lyra", {
+      template: "site",
       rtl: true,
     })
     const parsed = new URL(initUrl)
 
     expect(parsed.origin + parsed.pathname).toBe(`${SITE_URL}/init`)
-    expect(parsed.searchParams.get("template")).toBe("next")
-    expect(parsed.searchParams.get("base")).toBe("base")
+    expect(parsed.searchParams.get("template")).toBe("site")
     expect(parsed.searchParams.get("rtl")).toBe("true")
   })
 
-  it("should keep the current base for raw preset URLs without injecting a template", () => {
-    const presetUrl = `${SITE_URL}/init?base=radix&style=nova&baseColor=neutral&theme=neutral&iconLibrary=lucide&font=inter&rtl=false&menuAccent=subtle&menuColor=default&radius=default`
-    const initUrl = resolveApplyInitUrl(presetUrl, "base", {
-      template: "next",
+  it("should keep raw preset URLs without injecting a template", () => {
+    const presetUrl = `${SITE_URL}/init?style=nova&baseColor=neutral&theme=neutral&iconLibrary=lucide&font=inter&rtl=false&menuAccent=subtle&menuColor=default&radius=default`
+    const initUrl = resolveApplyInitUrl(presetUrl, {
+      template: "site",
       rtl: true,
     })
     const parsed = new URL(initUrl)
 
     expect(parsed.searchParams.get("template")).toBeNull()
     expect(parsed.searchParams.get("track")).toBe("1")
-    expect(parsed.searchParams.get("base")).toBe("base")
     expect(parsed.searchParams.get("rtl")).toBe("true")
   })
 
   it("should include only for preset codes", () => {
-    const initUrl = resolveApplyInitUrl("a0", "base", {
-      template: "next",
+    const initUrl = resolveApplyInitUrl("a0", {
+      template: "site",
       rtl: true,
       only: "theme,font",
     })
@@ -72,8 +62,8 @@ describe("resolveApplyInitUrl", () => {
   })
 
   it("should include only for named presets", () => {
-    const initUrl = resolveApplyInitUrl("lyra", "base", {
-      template: "next",
+    const initUrl = resolveApplyInitUrl("lyra", {
+      template: "site",
       rtl: true,
       only: "font",
     })
@@ -83,9 +73,9 @@ describe("resolveApplyInitUrl", () => {
   })
 
   it("should include only for raw preset URLs", () => {
-    const presetUrl = `${SITE_URL}/init?base=radix&style=nova&baseColor=neutral&theme=neutral&iconLibrary=lucide&font=inter&rtl=false&menuAccent=subtle&menuColor=default&radius=default`
-    const initUrl = resolveApplyInitUrl(presetUrl, "base", {
-      template: "next",
+    const presetUrl = `${SITE_URL}/init?style=nova&baseColor=neutral&theme=neutral&iconLibrary=lucide&font=inter&rtl=false&menuAccent=subtle&menuColor=default&radius=default`
+    const initUrl = resolveApplyInitUrl(presetUrl, {
+      template: "site",
       rtl: true,
       only: "theme",
     })
@@ -95,9 +85,9 @@ describe("resolveApplyInitUrl", () => {
   })
 
   it("should preserve only from raw preset URLs", () => {
-    const presetUrl = `${SITE_URL}/init?base=radix&style=nova&baseColor=neutral&theme=neutral&iconLibrary=lucide&font=inter&rtl=false&menuAccent=subtle&menuColor=default&radius=default&only=font`
-    const initUrl = resolveApplyInitUrl(presetUrl, "base", {
-      template: "next",
+    const presetUrl = `${SITE_URL}/init?style=nova&baseColor=neutral&theme=neutral&iconLibrary=lucide&font=inter&rtl=false&menuAccent=subtle&menuColor=default&radius=default&only=font`
+    const initUrl = resolveApplyInitUrl(presetUrl, {
+      template: "site",
       rtl: true,
     })
     const parsed = new URL(initUrl)
@@ -147,14 +137,14 @@ describe("parseApplyOnlyParts", () => {
 
 describe("getPresetUrlOnly", () => {
   it("reads only from stato-ui init URLs", () => {
-    const presetUrl = `${SITE_URL}/init?base=radix&style=nova&only=font`
+    const presetUrl = `${SITE_URL}/init?style=nova&only=font`
 
     expect(getPresetUrlOnly(presetUrl)).toBe("font")
   })
 
   it("reads only from non-stato-ui init URLs", () => {
     const presetUrl =
-      "http://localhost:4000/init?base=radix&style=nova&only=font"
+      "http://localhost:4000/init?style=nova&only=font"
 
     expect(getPresetUrlOnly(presetUrl)).toBe("font")
     expect(resolveApplyOnly(getPresetUrlOnly(presetUrl))).toEqual(["font"])

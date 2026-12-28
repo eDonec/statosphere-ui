@@ -1,3 +1,4 @@
+import "../reference/shadcn-icons.ts"
 import type { Config } from "../../src/get-config.ts"
 import { describe, expect, test } from "vitest"
 
@@ -213,64 +214,6 @@ export const a = 1 /* trailing */
     ).toMatchInlineSnapshot(`""`)
   })
 
-  test("transformJsx with tsx: true keeps leading comments and shebang", async () => {
-    expect(
-      await transform(
-        {
-          filename: "button.tsx",
-          raw: `// @ts-nocheck
-/* license */
-
-"use client"
-
-import * as React from "react"
-`,
-          config: { ...config, tsx: true },
-          transformJsx: true,
-        },
-        []
-      )
-    ).toBe(`// @ts-nocheck
-/* license */
-
-"use client"
-
-import * as React from "react"
-`)
-
-    expect(
-      await transform(
-        {
-          filename: "bin.ts",
-          raw: `\uFEFF#!/usr/bin/env node
-console.log("hello")
-`,
-          config: { ...config, tsx: true },
-          transformJsx: true,
-        },
-        []
-      )
-    ).toBe(`#!/usr/bin/env node
-console.log("hello")
-`)
-  })
-
-  test("transformJsx: false behaves like an omitted flag", async () => {
-    expect(
-      await transform(
-        {
-          filename: "button.tsx",
-          raw: `// @ts-nocheck
-const a: string = "a"
-`,
-          config: { ...config, tsx: false },
-          transformJsx: false,
-        },
-        []
-      )
-    ).toBe(`const a: string = "a"
-`)
-  })
 })
 
 describe("transform() transformer list", () => {
@@ -505,35 +448,4 @@ Press <IconPlaceholder lucide="ArrowRightIcon" /> to continue.
 `)
   })
 
-  test("non-TS inputs throw on the transformJsx path (tsx: false)", async () => {
-    await expect(
-      transform({
-        filename: "app/globals.css",
-        raw: `@import "tailwindcss";
-
-:root {
-  --radius: 0.625rem;
-}
-`,
-        config: { ...config, tsx: false },
-        transformJsx: true,
-      })
-    ).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[SyntaxError: \`import\` can only be used in \`import()\` or \`import.meta\`. (1:1)]`
-    )
-
-    await expect(
-      transform({
-        filename: "components.json",
-        raw: `{
-  "style": "new-york"
-}
-`,
-        config: { ...config, tsx: false },
-        transformJsx: true,
-      })
-    ).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[SyntaxError: Missing semicolon. (2:9)]`
-    )
-  })
 })

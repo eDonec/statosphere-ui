@@ -1,3 +1,4 @@
+import { relativePath as toRelativePath } from "../relative-path.ts";
 import { existsSync, promises as fs } from "node:fs";
 import path from "node:path";
 import { isContentSame } from "../compare.ts";
@@ -168,7 +169,7 @@ async function processFiles(
     }
 
     const existingFile = existsSync(filePath);
-    const relativePath = path.relative(config.resolvedPaths.cwd, filePath);
+    const relativePath = toRelativePath(config.resolvedPaths.cwd, filePath);
 
     const isUniversalItemFile = file.type === "registry:file" || file.type === "registry:item";
     const content =
@@ -243,7 +244,7 @@ async function processCss(
 
   const cssFilepath = config.resolvedPaths.tailwindCss;
   const existingFile = existsSync(cssFilepath);
-  const relativePath = path.relative(config.resolvedPaths.cwd, cssFilepath);
+  const relativePath = toRelativePath(config.resolvedPaths.cwd, cssFilepath);
 
   const existingContent = existingFile ? await fs.readFile(cssFilepath, "utf8") : "";
   let output = existingContent;
@@ -283,7 +284,7 @@ function processEnvVars(tree: z.infer<typeof registryResolvedItemsTreeSchema>, c
 
   const envFilePath = path.join(config.resolvedPaths.cwd, ".env.local");
   const existingFile = existsSync(envFilePath);
-  const relativePath = path.relative(config.resolvedPaths.cwd, envFilePath);
+  const relativePath = toRelativePath(config.resolvedPaths.cwd, envFilePath);
 
   result.envVars = {
     path: relativePath,

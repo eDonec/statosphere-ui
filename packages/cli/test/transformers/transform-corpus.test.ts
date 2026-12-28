@@ -1,18 +1,17 @@
 import { readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
+import "../reference/shadcn-icons.ts"
 import type { Config } from "../../src/get-config.ts"
-import { beforeEach, describe, expect, test } from "vitest"
+import { describe, expect, test } from "vitest"
 
 import { transform, type Transformer, type TransformOpts } from "../../src/transformers/index.ts"
 import stone from "../fixtures/colors/stone.json" with { type: "json" }
-import { transformAsChild } from "../../src/transformers/transform-aschild.ts"
 import { transformCleanup } from "../../src/transformers/transform-cleanup.ts"
 import { transformCssVars } from "../../src/transformers/transform-css-vars.ts"
 import { transformFont } from "../../src/transformers/transform-font.ts"
 import { transformIcons } from "../../src/transformers/transform-icons.ts"
 import { transformImport } from "../../src/transformers/transform-import.ts"
 import { transformMenu } from "../../src/transformers/transform-menu.ts"
-import { transformNext } from "../../src/transformers/transform-next.ts"
 import { transformRsc } from "../../src/transformers/transform-rsc.ts"
 import { transformRtl } from "../../src/transformers/transform-rtl.ts"
 import { transformTwPrefixes } from "../../src/transformers/transform-tw-prefix.ts"
@@ -190,7 +189,7 @@ const CASES = {
 
 type CaseName = keyof typeof CASES
 
-function installChain(fixture: string): Transformer[] {
+function installChain(): Transformer[] {
   return [
     transformImport,
     transformRsc,
@@ -198,9 +197,7 @@ function installChain(fixture: string): Transformer[] {
     transformTwPrefixes,
     transformIcons,
     transformMenu,
-    transformAsChild,
     transformRtl,
-    ...(fixture.endsWith("middleware.ts") ? [transformNext] : []),
     transformFont,
     transformCleanup,
   ]
@@ -217,9 +214,7 @@ const SINGLE: [string, Transformer, CaseName[]][] = [
     ["radix", "base", "prefix-v4", "prefix-v3", "jsx"],
   ],
   ["transformMenu", transformMenu, ["radix", "base", "prefix-v4", "prefix-v3"]],
-  ["transformAsChild", transformAsChild, ["base"]],
   ["transformRtl", transformRtl, ["base"]],
-  ["transformNext", transformNext, ["radix"]],
   ["transformFont", transformFont, ["radix", "base"]],
   ["transformCleanup", transformCleanup, ["radix"]],
 ]
@@ -227,8 +222,7 @@ const SINGLE: [string, Transformer, CaseName[]][] = [
 async function run(
   fixture: (typeof FIXTURES)[number],
   caseName: CaseName,
-  transformers?: Transformer[],
-  transformJsx?: boolean
+  transformers?: Transformer[]
 ) {
   const { config, options } = CASES[caseName] as Case
   return transform(
@@ -236,17 +230,9 @@ async function run(
       filename: fixture.filename,
       raw: fixture.raw,
       config,
-      transformJsx,
       ...options,
     },
     transformers
-  )
-}
-
-async function resetRscDirectiveState() {
-  await transform(
-    { filename: "reset.tsx", raw: `"use foo"\n`, config: {} as Config },
-    [transformRsc]
   )
 }
 
@@ -303,10 +289,6 @@ function lineDiff(before: string, after: string) {
   return out.join("\n")
 }
 
-beforeEach(async () => {
-  await resetRscDirectiveState()
-})
-
 describe("no transformers", () => {
   for (const fixture of FIXTURES) {
     test(fixture.name, async () => {
@@ -331,29 +313,17 @@ for (const [name, transformer, caseNames] of SINGLE) {
   }
 }
 
-describe("transformJsx (jsx)", () => {
-  for (const fixture of FIXTURES) {
-    test(fixture.name, async () => {
-      expect(
-        lineDiff(fixture.raw, await run(fixture, "jsx", [], true))
-      ).toMatchSnapshot()
-    })
-  }
-})
-
 for (const caseName of Object.keys(CASES) as CaseName[]) {
   describe(`install chain (${caseName})`, () => {
     for (const fixture of FIXTURES) {
       test(fixture.name, async () => {
-        const { config } = CASES[caseName] as Case
         expect(
           lineDiff(
             fixture.raw,
             await run(
               fixture,
               caseName,
-              installChain(fixture.name),
-              !config.tsx
+              installChain()
             )
           )
         ).toMatchSnapshot()

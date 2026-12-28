@@ -1,3 +1,4 @@
+import { relativePath } from "../relative-path.ts";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import objectToString from "stringify-object";
@@ -62,7 +63,7 @@ export async function updateTailwindConfig(
     return;
   }
 
-  const tailwindFileRelativePath = path.relative(
+  const tailwindFileRelativePath = relativePath(
     options.workspaceRoot ?? config.resolvedPaths.cwd,
     config.resolvedPaths.tailwindConfig,
   );

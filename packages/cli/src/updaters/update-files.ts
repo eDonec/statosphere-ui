@@ -1,3 +1,4 @@
+import { relativePath } from "../relative-path.ts";
 import { existsSync, promises as fs, statSync } from "node:fs";
 import path, { basename } from "node:path";
 import prompts from "prompts";
@@ -170,14 +171,14 @@ export async function updateFiles(
           ignoreImports: options.isWorkspace,
         })
       ) {
-        filesSkipped.push(path.relative(config.resolvedPaths.cwd, filePath));
+        filesSkipped.push(relativePath(config.resolvedPaths.cwd, filePath));
         continue;
       }
     }
 
     if (existingFile && !options.overwrite && !isEnvFile(filePath)) {
       if (!options.interactive) {
-        filesSkipped.push(path.relative(config.resolvedPaths.cwd, filePath));
+        filesSkipped.push(relativePath(config.resolvedPaths.cwd, filePath));
         continue;
       }
 
@@ -193,7 +194,7 @@ export async function updateFiles(
       });
 
       if (!overwrite) {
-        filesSkipped.push(path.relative(config.resolvedPaths.cwd, filePath));
+        filesSkipped.push(relativePath(config.resolvedPaths.cwd, filePath));
         if (options.rootSpinner) {
           options.rootSpinner.start();
         }
@@ -213,29 +214,29 @@ export async function updateFiles(
       const existingFileContent = await fs.readFile(filePath, "utf-8");
       const mergedContent = mergeEnvContent(existingFileContent, content);
       envVarsAdded = getNewEnvKeys(existingFileContent, content);
-      envFile = path.relative(config.resolvedPaths.cwd, filePath);
+      envFile = relativePath(config.resolvedPaths.cwd, filePath);
 
       if (!envVarsAdded.length) {
-        filesSkipped.push(path.relative(config.resolvedPaths.cwd, filePath));
+        filesSkipped.push(relativePath(config.resolvedPaths.cwd, filePath));
         continue;
       }
 
       await fs.writeFile(filePath, mergedContent, "utf-8");
-      filesUpdated.push(path.relative(config.resolvedPaths.cwd, filePath));
+      filesUpdated.push(relativePath(config.resolvedPaths.cwd, filePath));
       continue;
     }
 
     await fs.writeFile(filePath, content, "utf-8");
 
     if (!existingFile) {
-      filesCreated.push(path.relative(config.resolvedPaths.cwd, filePath));
+      filesCreated.push(relativePath(config.resolvedPaths.cwd, filePath));
 
       if (isEnvFile(filePath)) {
         envVarsAdded = Object.keys(parseEnvContent(content));
-        envFile = path.relative(config.resolvedPaths.cwd, filePath);
+        envFile = relativePath(config.resolvedPaths.cwd, filePath);
       }
     } else {
-      filesUpdated.push(path.relative(config.resolvedPaths.cwd, filePath));
+      filesUpdated.push(relativePath(config.resolvedPaths.cwd, filePath));
     }
   }
 
@@ -377,7 +378,7 @@ export function getPlannedFilePaths(
         return null;
       }
 
-      return path.relative(config.resolvedPaths.cwd, filePath);
+      return relativePath(config.resolvedPaths.cwd, filePath);
     })
     .filter((filePath): filePath is string => !!filePath);
 }
@@ -477,13 +478,13 @@ export function resolveModuleByProbablePath(
 
   for (const e of tryExts) {
     const absCand = absBase + e;
-    const relCand = path.posix.normalize(path.relative(cwd, absCand));
+    const relCand = path.posix.normalize(relativePath(cwd, absCand));
     if (fileSet.has(relCand) || existsSync(absCand)) {
       candidates.add(relCand);
     }
 
     const absIdx = path.join(absBase, `index${e}`);
-    const relIdx = path.posix.normalize(path.relative(cwd, absIdx));
+    const relIdx = path.posix.normalize(relativePath(cwd, absIdx));
     if (fileSet.has(relIdx) || existsSync(absIdx)) {
       candidates.add(relIdx);
     }

@@ -8,7 +8,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import {
   createConfig,
   explorer,
-  getBase,
   getConfig,
   getRawConfig,
   getWorkspaceConfig,
@@ -316,8 +315,8 @@ describe("getProjectConfig", () => {
 
     expect(await getProjectConfig(cwd)).toEqual({
       $schema: "https://ui.statosphere.dev/schema.json",
-      style: "new-york",
-      rsc: true,
+      style: "nova",
+      rsc: false,
       tsx: true,
       tailwind: {
         config: "tailwind.config.ts",
@@ -326,7 +325,7 @@ describe("getProjectConfig", () => {
         cssVariables: true,
         prefix: "",
       },
-      iconLibrary: "lucide",
+      iconLibrary: "radix",
       aliases: {
         components: "#components",
         ui: "#components/ui",
@@ -355,7 +354,7 @@ describe("getProjectConfig", () => {
 
     expect(await getProjectConfig(cwd)).toEqual({
       $schema: "https://ui.statosphere.dev/schema.json",
-      style: "new-york",
+      style: "nova",
       rsc: false,
       tsx: true,
       tailwind: {
@@ -394,7 +393,7 @@ describe("getProjectConfig", () => {
 
     expect(await getProjectConfig(cwd)).toEqual({
       $schema: "https://ui.statosphere.dev/schema.json",
-      style: "new-york",
+      style: "nova",
       rsc: false,
       tsx: true,
       tailwind: {
@@ -433,7 +432,7 @@ describe("getProjectConfig", () => {
 
     expect(await getProjectConfig(cwd)).toEqual({
       $schema: "https://ui.statosphere.dev/schema.json",
-      style: "new-york",
+      style: "nova",
       rsc: false,
       tsx: true,
       tailwind: {
@@ -571,7 +570,7 @@ describe("getConfig", () => {
         components: "@/components",
         utils: "@/lib/utils",
       },
-      iconLibrary: "radix",
+      iconLibrary: "lucide",
       resolvedPaths: {
         cwd: getFixturesDir("config-jsx"),
         tailwindConfig: path.resolve(
@@ -610,7 +609,7 @@ describe("getConfig", () => {
         hooks: "#hooks",
         utils: "#utils",
       },
-      iconLibrary: "radix",
+      iconLibrary: "lucide",
       resolvedPaths: {
         cwd: getFixturesDir("config-imports"),
         tailwindConfig: path.resolve(
@@ -655,7 +654,7 @@ describe("getConfig", () => {
         lib: "#lib",
         utils: "#lib/utils",
       },
-      iconLibrary: "radix",
+      iconLibrary: "lucide",
       resolvedPaths: {
         cwd: getFixturesDir("config-imports-extensions"),
         tailwindConfig: "",
@@ -710,7 +709,7 @@ describe("getConfig", () => {
         hooks: "#hooks",
         utils: "@workspace/ui/lib/utils",
       },
-      iconLibrary: "radix",
+      iconLibrary: "lucide",
       resolvedPaths: {
         cwd: getFixturesDir("frameworks/vite-monorepo-imports/apps/web"),
         tailwindConfig: "",
@@ -831,42 +830,6 @@ describe("getWorkspaceConfig", () => {
     } finally {
       await fs.remove(tempDir)
     }
-  })
-})
-
-describe("getBase", () => {
-  it("returns radix for radix styles", () => {
-    expect(getBase("radix-nova")).toBe("radix")
-    expect(getBase("radix-vega")).toBe("radix")
-  })
-
-  it("returns base for base styles", () => {
-    expect(getBase("base-nova")).toBe("base")
-    expect(getBase("base-vega")).toBe("base")
-  })
-
-  it("returns aria for aria styles", () => {
-    expect(getBase("aria-nova")).toBe("aria")
-    expect(getBase("aria-vega")).toBe("aria")
-  })
-
-  it("returns ui-sdk for ui-sdk styles", () => {
-    expect(getBase("ui-sdk-nova")).toBe("ui-sdk")
-    expect(getBase("ui-sdk-vega")).toBe("ui-sdk")
-  })
-
-  it("returns base for undefined", () => {
-    expect(getBase(undefined)).toBe("base")
-  })
-
-  it("returns radix for legacy unprefixed styles", () => {
-    expect(getBase("new-york")).toBe("radix")
-    expect(getBase("new-york-v4")).toBe("radix")
-    expect(getBase("default")).toBe("radix")
-  })
-
-  it("returns radix for an empty string style", () => {
-    expect(getBase("")).toBe("radix")
   })
 })
 

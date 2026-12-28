@@ -1,5 +1,5 @@
+import { relativePath } from "../relative-path.ts";
 import { promises as fs } from "node:fs";
-import path from "node:path";
 import { twMerge } from "cn";
 import postcss from "postcss";
 import type AtRule from "postcss/lib/at-rule";
@@ -41,7 +41,7 @@ export async function updateCss(
   };
 
   const cssFilepath = config.resolvedPaths.tailwindCss;
-  const cssFilepathRelative = path.relative(config.resolvedPaths.cwd, cssFilepath);
+  const cssFilepathRelative = relativePath(config.resolvedPaths.cwd, cssFilepath);
   const cssSpinner = spinner(`Updating ${highlighter.info(cssFilepathRelative)}`, {
     silent: options.silent,
   }).start();

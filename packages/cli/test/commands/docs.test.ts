@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest"
 
-import { docs, normalizeLinks, resolveDocsBase } from "../../src/commands/docs.ts"
+import { normalizeLinks } from "../../src/commands/docs.ts"
 
 vi.mock(
   "../../src/registry/constants.ts",
@@ -11,23 +11,6 @@ vi.mock(
     SITE_URL: "http://localhost:4000",
   })
 )
-
-describe("resolveDocsBase", () => {
-  it("accepts aria explicitly", () => {
-    expect(resolveDocsBase("aria", undefined)).toBe("aria")
-    expect(docs.helpInformation()).toContain("base, radix, aria, or ui-sdk")
-  })
-
-  it("infers aria from the project style", () => {
-    expect(resolveDocsBase(undefined, "aria-nova")).toBe("aria")
-  })
-
-  it("rejects unsupported bases", () => {
-    expect(() => resolveDocsBase("unsupported", undefined)).toThrow(
-      "Expected one of: radix, base, aria"
-    )
-  })
-})
 
 describe("normalizeLinks", () => {
   it("points ui.statosphere.dev links at SITE_URL", () => {

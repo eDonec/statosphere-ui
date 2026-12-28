@@ -3,7 +3,7 @@ import path from "node:path"
 import fs from "../../src/fs.ts"
 
 export function getFixturesDir(...segments: string[]) {
-  return path.resolve(__dirname, "../../../registry/test/fixtures", ...segments)
+  return path.resolve(__dirname, "../fixtures", ...segments)
 }
 
 export async function withTempDir<T>(

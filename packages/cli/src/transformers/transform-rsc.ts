@@ -1,36 +1,24 @@
-import { getText, parseTransformInput } from "../codemod/parse.ts"
-import {
-  getStatementsWithComments,
-  removeStatement,
-} from "../codemod/statements.ts"
-import { type Transformer } from "./index.ts"
+import { getText, parseTransformInput } from "../codemod/parse.ts";
+import { getStatementsWithComments, removeStatement } from "../codemod/statements.ts";
+import type { Transformer } from "./index.ts";
 
-const directiveRegex = /^["']use client["']$/g
+const directive = /^["']use client["'];?$/;
 
-export const transformRsc: Transformer = (code, { config, filename }) => {
+export const transformRsc: Transformer = (code, { config }) => {
   if (config.rsc) {
-    return code
+    return code;
   }
 
-  const file = parseTransformInput(code)
+  const file = parseTransformInput(code);
   if (!file) {
-    if (!/\.([cm]?[jt]sx?|json)$/.test(filename)) {
-      directiveRegex.lastIndex = 0
-    }
-    return code
+    return code;
   }
 
-  const statements = getStatementsWithComments(code, file.program)
-  const index = statements.findIndex(
-    ({ node }) =>
-      node?.type === "ExpressionStatement" || node?.type === "Directive"
-  )
-  if (
-    index !== -1 &&
-    directiveRegex.test(getText(code, statements[index].node!))
-  ) {
-    return removeStatement(code, statements, index)
+  const statements = getStatementsWithComments(code, file.program);
+  const index = statements.findIndex(({ node }) => node?.type === "ExpressionStatement" || node?.type === "Directive");
+  if (index !== -1 && directive.test(getText(code, statements[index].node!))) {
+    return removeStatement(code, statements, index);
   }
 
-  return code
-}
+  return code;
+};

@@ -39,7 +39,6 @@ vi.mock("../../src/preset/resolve.ts", () => ({
 }))
 
 vi.mock("../../src/get-config.ts", () => ({
-  getBase: vi.fn(() => "radix"),
   getConfig: vi.fn(),
 }))
 
@@ -275,7 +274,7 @@ describe("preset commands", () => {
     expect(logger.log).toHaveBeenCalledWith(
       expect.stringContaining("https://ui.statosphere.dev/create?preset=b123")
     )
-    expect(resolveProjectPreset).toHaveBeenCalledWith({}, {})
+    expect(resolveProjectPreset).toHaveBeenCalledWith({})
   })
 
   it("prints fallback markers when resolving a project preset", async () => {
@@ -300,7 +299,7 @@ describe("preset commands", () => {
 
     expect(logger.log).toHaveBeenCalledWith(expect.stringContaining("neutral*"))
     expect(logger.log).toHaveBeenCalledWith(
-      "  * Uses preset defaults for values not available as options on shadcn/create."
+      "  * Uses preset defaults for values not available as options on the create page."
     )
   })
 
@@ -373,7 +372,6 @@ describe("preset commands", () => {
     await resolveCommand.parseAsync(["--cwd", "apps/web"], { from: "user" })
 
     expect(getConfig).toHaveBeenCalledWith(path.resolve("apps/web"))
-    expect(getProjectInfo).toHaveBeenCalledWith(path.resolve("apps/web"))
   })
 
   it("prints no-config output when no components.json exists", async () => {

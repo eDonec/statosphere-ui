@@ -174,3 +174,5 @@ export const DEPRECATED_COMPONENTS: DeprecatedComponent[] = [
     message: "The toaster component is deprecated. Use the sonner component instead.",
   },
 ];
+
+export const COMPONENTS_HIDDEN_FROM_SELECTION = ["sonner"];

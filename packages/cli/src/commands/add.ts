@@ -10,7 +10,7 @@ import { logger } from "../logger.ts";
 import { preFlightAdd } from "../preflights/preflight-add.ts";
 import { promptForPreset, resolveRegistryBaseConfig } from "../preset/presets.ts";
 import { getRegistry, getRegistryItems } from "../registry/api.ts";
-import { DEPRECATED_COMPONENTS, FALLBACK_STYLE } from "../registry/constants.ts";
+import { COMPONENTS_HIDDEN_FROM_SELECTION, DEPRECATED_COMPONENTS, FALLBACK_STYLE } from "../registry/constants.ts";
 import { clearRegistryContext } from "../registry/context.ts";
 import { isUniversalRegistryItem } from "../registry/utils.ts";
 import type { registryItemTypeSchema } from "../schema/schema.ts";
@@ -268,7 +268,7 @@ export const add = new Command()
 async function promptForRegistryComponents(options: z.infer<typeof addOptionsSchema>, config: Config) {
   const { items } = await getRegistry("@statosphere", { config });
   const registryIndex = items
-    .filter((entry) => entry.type === "registry:ui" && !isDeprecatedComponent(entry.name))
+    .filter((entry) => entry.type === "registry:ui" && isComponentSelectable(entry.name))
     .sort((a, b) => a.name.localeCompare(b.name));
 
   if (options.all) {
@@ -326,4 +326,8 @@ function warnForDeprecatedComponents(components: string[]) {
 
 function isDeprecatedComponent(name: string) {
   return DEPRECATED_COMPONENTS.some((component) => component.name === name);
+}
+
+function isComponentSelectable(name: string) {
+  return !isDeprecatedComponent(name) && !COMPONENTS_HIDDEN_FROM_SELECTION.includes(name);
 }

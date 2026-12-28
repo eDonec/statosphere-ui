@@ -110,7 +110,7 @@ describe("runEject", () => {
     packageJson: Record<string, unknown> = {
       name: "test-app",
       dependencies: {
-        shadcn: "^4.8.3",
+        "@statosphere/ui-cli": "^4.8.3",
       },
     }
   ) {
@@ -143,28 +143,28 @@ describe("runEject", () => {
       path.join(tempDir, "app", "globals.css"),
       "utf8"
     )
-    const shadcnCss = await readFile(
-      path.join(process.cwd(), "src/tailwind.css"),
+    const tailwindCss = await readFile(
+      path.join(process.cwd(), "../ui/src/styles/tailwind.css"),
       "utf8"
     )
 
     expect(output).not.toMatch(TAILWIND_IMPORT)
     expect(output).toContain('@import "tailwindcss";')
     expect(output).toContain('@import "tw-animate-css";')
-    expect(output).toContain("/* ejected from shadcn@4.8.3 */")
-    expect(output).toContain(shadcnCss.trim())
+    expect(output).toContain("/* ejected from @statosphere/ui-cli@4.8.3 */")
+    expect(output).toContain(tailwindCss.trim())
     expect(output).toContain("@layer base")
     expect(output).toContain("@apply bg-background text-foreground;")
-    expect(execa).toHaveBeenCalledWith("pnpm", ["remove", "shadcn"], {
+    expect(execa).toHaveBeenCalledWith("pnpm", ["remove", "@statosphere/ui-cli"], {
       cwd: tempDir,
     })
   })
 
-  it("removes shadcn from devDependencies", async () => {
+  it("removes the CLI from devDependencies", async () => {
     await setupProject(baseCss, {
       name: "test-app",
       devDependencies: {
-        shadcn: "^4.8.3",
+        "@statosphere/ui-cli": "^4.8.3",
       },
     })
 
@@ -179,13 +179,13 @@ describe("runEject", () => {
       "utf8"
     )
 
-    expect(output).toContain("/* ejected from shadcn@4.8.3 */")
-    expect(execa).toHaveBeenCalledWith("pnpm", ["remove", "shadcn"], {
+    expect(output).toContain("/* ejected from @statosphere/ui-cli@4.8.3 */")
+    expect(execa).toHaveBeenCalledWith("pnpm", ["remove", "@statosphere/ui-cli"], {
       cwd: tempDir,
     })
   })
 
-  it("skips dependency removal when shadcn is not in package.json", async () => {
+  it("skips dependency removal when the CLI is not in package.json", async () => {
     await setupProject(baseCss, {
       name: "test-app",
       dependencies: {},
@@ -200,7 +200,7 @@ describe("runEject", () => {
     expect(execa).not.toHaveBeenCalled()
   })
 
-  it("removes shadcn from package.json for deno", async () => {
+  it("removes the CLI from package.json for deno", async () => {
     vi.mocked(getPackageManager).mockResolvedValue("deno")
     await setupProject(baseCss)
 
@@ -214,7 +214,7 @@ describe("runEject", () => {
       await readFile(path.join(tempDir, "package.json"), "utf8")
     )
 
-    expect(packageJson.dependencies?.shadcn).toBeUndefined()
+    expect(packageJson.dependencies?.["@statosphere/ui-cli"]).toBeUndefined()
     expect(execa).not.toHaveBeenCalled()
   })
 

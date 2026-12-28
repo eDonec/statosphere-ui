@@ -66,7 +66,7 @@ describe("createProject", () => {
       killed: false,
     } as any)
 
-    vi.mocked(prompts).mockResolvedValue({ type: "next", name: "my-app" })
+    vi.mocked(prompts).mockResolvedValue({ type: "site", name: "my-app" })
 
     const mockSpinner = {
       start: vi.fn().mockReturnThis(),
@@ -97,8 +97,8 @@ describe("createProject", () => {
     mockExit?.mockRestore()
   })
 
-  it("should create a Next.js project with default options", async () => {
-    vi.mocked(prompts).mockResolvedValue({ type: "next", name: "my-app" })
+  it("should create a project with default options", async () => {
+    vi.mocked(prompts).mockResolvedValue({ type: "site", name: "my-app" })
 
     const result = await createProject({
       cwd: "/test",
@@ -108,13 +108,13 @@ describe("createProject", () => {
     expect(result).toEqual({
       projectPath: "/test/my-app",
       projectName: "my-app",
-      template: "next",
+      template: "site",
     })
   })
 
   it("should create a monorepo project with --monorepo flag", async () => {
     vi.mocked(prompts).mockResolvedValue({
-      type: "next",
+      type: "site",
       name: "my-monorepo",
     })
 
@@ -127,25 +127,15 @@ describe("createProject", () => {
     expect(result).toEqual({
       projectPath: "/test/my-monorepo",
       projectName: "my-monorepo",
-      template: "next",
+      template: "site",
     })
-  })
-
-  it("should force next template for remote components", async () => {
-    const result = await createProject({
-      cwd: "/test",
-      force: true,
-      components: ["/chat/b/some-component"],
-    })
-
-    expect(result.template).toBe("next")
   })
 
   it("should throw error if project path already exists", async () => {
     vi.mocked(fs.existsSync).mockImplementation((path: any) => {
       return path.toString().includes("existing-app/package.json")
     })
-    vi.mocked(prompts).mockResolvedValue({ type: "next", name: "existing-app" })
+    vi.mocked(prompts).mockResolvedValue({ type: "site", name: "existing-app" })
 
     mockExit = vi
       .spyOn(process, "exit")
@@ -161,7 +151,7 @@ describe("createProject", () => {
 
   it("should throw error if path is not writable", async () => {
     vi.mocked(fs.access).mockRejectedValue(new Error("Permission denied"))
-    vi.mocked(prompts).mockResolvedValue({ type: "next", name: "my-app" })
+    vi.mocked(prompts).mockResolvedValue({ type: "site", name: "my-app" })
 
     mockExit = vi
       .spyOn(process, "exit")

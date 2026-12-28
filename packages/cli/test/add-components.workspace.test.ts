@@ -6,7 +6,7 @@ import { findPackageRoot, getWorkspaceConfig } from "../src/get-config.ts"
 import { logger } from "../src/logger.ts"
 import { resolveRegistryTree } from "../src/registry/resolver.ts"
 import { updateFiles } from "../src/updaters/update-files.ts"
-import { updateFonts } from "../src/updaters/update-fonts.ts"
+import { massageTreeForFonts } from "../src/updaters/update-fonts.ts"
 import { updateTailwindConfig } from "../src/updaters/update-tailwind-config.ts"
 import fs from "../src/fs.ts"
 import { afterEach, describe, expect, it, vi } from "vitest"
@@ -54,7 +54,6 @@ vi.mock("../src/updaters/update-env-vars.ts", () => ({
 }))
 
 vi.mock("../src/updaters/update-fonts.ts", () => ({
-  updateFonts: vi.fn().mockResolvedValue(undefined),
   massageTreeForFonts: vi.fn().mockImplementation((tree) => tree),
 }))
 
@@ -863,7 +862,7 @@ export function ExampleCard() {
     }
   })
 
-  it("should call updateFonts with app config, not workspace config", async () => {
+  it("should resolve fonts with app config, not workspace config", async () => {
     const appConfig = createMockConfig()
     const uiConfig = createMockConfig({
       resolvedPaths: {
@@ -913,58 +912,16 @@ export function ExampleCard() {
 
     await addComponents(["button"], appConfig, { silent: true })
 
-    expect(updateFonts).toHaveBeenCalledWith(
-      expect.any(Array),
-      appConfig,
-      expect.any(Object)
+    expect(massageTreeForFonts).toHaveBeenCalledWith(
+      expect.any(Object),
+      appConfig
     )
 
-    expect(updateFonts).not.toHaveBeenCalledWith(
+    expect(massageTreeForFonts).not.toHaveBeenCalledWith(
       expect.anything(),
-      uiConfig,
-      expect.anything()
+      uiConfig
     )
   })
-
-  it.each([
-    { silent: false, reported: true },
-    { silent: true, reported: false },
-  ])(
-    "reports a layout updateFonts skipped, unless silent ($silent)",
-    async ({ silent, reported }) => {
-      const warning =
-        "Skipped app/layout.tsx: adding font-inter would leave it with a syntax error. Add the fonts to it manually."
-      vi.mocked(updateFonts).mockResolvedValueOnce(warning)
-      vi.mocked(getWorkspaceConfig).mockResolvedValue({
-        ui: createMockConfig({
-          resolvedPaths: {
-            cwd: "/packages/ui",
-            tailwindConfig: "/packages/ui/tailwind.config.ts",
-            tailwindCss: "/packages/ui/src/globals.css",
-            utils: "/packages/ui/src/lib/utils",
-            components: "/packages/ui/src/components",
-            lib: "/packages/ui/src/lib",
-            hooks: "/packages/ui/src/hooks",
-            ui: "/packages/ui/src/components/ui",
-          },
-        }),
-      })
-      vi.mocked(resolveRegistryTree).mockResolvedValue({
-        files: [],
-        dependencies: [],
-        devDependencies: [],
-      })
-      vi.mocked(findPackageRoot).mockResolvedValue("/packages/ui")
-
-      await addComponents(["font-inter"], createMockConfig(), { silent })
-
-      if (reported) {
-        expect(logger.warn).toHaveBeenCalledWith(warning)
-      } else {
-        expect(logger.warn).not.toHaveBeenCalled()
-      }
-    }
-  )
 
   it.each([
     { skipped: false, silent: false },

@@ -1060,32 +1060,7 @@ describe("resolveFilePath with framework", () => {
     ).toBe("")
   })
 
-  it("should resolve for next-app", () => {
-    expect(
-      resolveFilePath(
-        {
-          path: "hello-world/app/login/page.tsx",
-          type: "registry:page",
-          target: "app/login/page.tsx",
-        },
-        {
-          resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/components",
-            ui: "/foo/bar/components/ui",
-            lib: "/foo/bar/lib",
-            hooks: "/foo/bar/hooks",
-          },
-        } as Config,
-        {
-          isSrcDir: false,
-          framework: "next-app",
-        }
-      )
-    ).toBe("/foo/bar/app/login/page.tsx")
-  })
-
-  it("should resolve for next-pages", () => {
+  it("should resolve for statosphere", () => {
     expect(
       resolveFilePath(
         {
@@ -1104,7 +1079,7 @@ describe("resolveFilePath with framework", () => {
         } as Config,
         {
           isSrcDir: true,
-          framework: "next-pages",
+          framework: "statosphere",
         }
       )
     ).toBe("/foo/bar/src/pages/login.tsx")
@@ -1127,60 +1102,37 @@ describe("resolveFilePath with framework", () => {
         } as Config,
         {
           isSrcDir: false,
-          framework: "next-pages",
+          framework: "statosphere",
         }
       )
-    ).toBe("/foo/bar/pages/blog/[slug].tsx")
+    ).toBe("/foo/bar/src/pages/blog/[slug].tsx")
   })
 
-  it("should resolve for react-router", () => {
+  it.each([
+    ["app/page.tsx", "/foo/bar/src/pages/index.tsx"],
+    ["app/about/page.tsx", "/foo/bar/src/pages/about.tsx"],
+    ["app/layout.tsx", "/foo/bar/src/pages/_layout.tsx"],
+    ["app/docs/layout.tsx", "/foo/bar/src/pages/docs/_layout.tsx"],
+    ["app/(marketing)/pricing/page.tsx", "/foo/bar/src/pages/pricing.tsx"],
+    ["app/docs/[...slug]/page.tsx", "/foo/bar/src/pages/docs/[...slug].tsx"],
+    ["src/pages/contact.tsx", "/foo/bar/src/pages/contact.tsx"],
+    ["components/chart.tsx", "/foo/bar/src/components/chart.tsx"],
+  ])("should resolve the page target %s for statosphere", (target, expected) => {
     expect(
       resolveFilePath(
-        {
-          path: "hello-world/app/login/page.tsx",
-          type: "registry:page",
-          target: "app/login/page.tsx",
-        },
+        { path: `hello-world/${target}`, type: "registry:page", target },
         {
           resolvedPaths: {
             cwd: "/foo/bar",
-            components: "/foo/bar/app/components",
-            ui: "/foo/bar/app/components/ui",
-            lib: "/foo/bar/app/lib",
-            hooks: "/foo/bar/app/hooks",
+            components: "/foo/bar/src/components",
+            ui: "/foo/bar/src/components/ui",
+            lib: "/foo/bar/src/lib",
+            hooks: "/foo/bar/src/hooks",
           },
         } as Config,
-        {
-          isSrcDir: false,
-          framework: "react-router",
-        }
+        { isSrcDir: true, framework: "statosphere" }
       )
-    ).toBe("/foo/bar/app/routes/login.tsx")
-  })
-
-  it("should resolve for laravel", () => {
-    expect(
-      resolveFilePath(
-        {
-          path: "hello-world/app/login/page.tsx",
-          type: "registry:page",
-          target: "app/login/page.tsx",
-        },
-        {
-          resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/resources/js/components",
-            ui: "/foo/bar/resources/js/components/ui",
-            lib: "/foo/bar/resources/js/lib",
-            hooks: "/foo/bar/resources/js/hooks",
-          },
-        } as Config,
-        {
-          isSrcDir: false,
-          framework: "laravel",
-        }
-      )
-    ).toBe("/foo/bar/resources/js/pages/login.tsx")
+    ).toBe(expected)
   })
 })
 
@@ -2432,7 +2384,7 @@ export function RegularComponent() {
     })
   })
 
-  it("should write .jsx and .js files when tsx is disabled", async () => {
+  it("should write .tsx and .ts files when tsx is disabled", async () => {
     const config = (await getConfig(getFixturesDir("vite-with-tailwind")))!
     const cwd = config.resolvedPaths.cwd
 
@@ -2460,7 +2412,7 @@ export function RegularComponent() {
         { overwrite: true, silent: true }
       )
     ).toEqual({
-      filesCreated: ["src/components/ui/toggle.jsx", "src/lib/format.js"],
+      filesCreated: ["src/components/ui/toggle.tsx", "src/lib/format.ts"],
       filesUpdated: [],
       filesSkipped: [],
     })
@@ -2468,7 +2420,7 @@ export function RegularComponent() {
       (fs.writeFile as any).mock.calls.map((call: any) =>
         path.relative(cwd, call[0])
       )
-    ).toEqual(["src/components/ui/toggle.jsx", "src/lib/format.js"])
+    ).toEqual(["src/components/ui/toggle.tsx", "src/lib/format.ts"])
   })
 
   it("should throw when the target path is an existing directory", async () => {
@@ -2713,172 +2665,6 @@ OTHER_KEY=value`,
       await removeTempProject(tempDir)
     }
   })
-
-  it("should skip an existing lib/utils.ts in laravel projects", async () => {
-    const existingUtils = `export function cn(...inputs: string[]) {
-  return inputs.join(" ")
-}
-`
-    const tempDir = await createTempProject({
-      "composer.json": "{}\n",
-      "package.json": JSON.stringify({ name: "laravel-app" }),
-      "tsconfig.json": JSON.stringify({
-        compilerOptions: {
-          baseUrl: ".",
-          paths: { "@/*": ["./resources/js/*"] },
-        },
-      }),
-      "components.json": JSON.stringify({
-        style: "new-york",
-        tsx: true,
-        rsc: false,
-        tailwind: {
-          config: "",
-          css: "resources/css/app.css",
-          baseColor: "neutral",
-        },
-        aliases: {
-          components: "@/components",
-          utils: "@/lib/utils",
-          ui: "@/components/ui",
-          lib: "@/lib",
-          hooks: "@/hooks",
-        },
-      }),
-      "resources/css/app.css": '@import "tailwindcss";\n',
-      "resources/js/lib/utils.ts": existingUtils,
-    })
-
-    try {
-      const config = (await getConfig(tempDir))!
-
-      expect(
-        await withRealWrites(() =>
-          updateFiles(
-            [
-              {
-                path: "registry/new-york/lib/utils.ts",
-                type: "registry:lib",
-                content: `export function cn() {}
-`,
-              },
-            ],
-            config,
-            { overwrite: true, silent: true }
-          )
-        )
-      ).toEqual({
-        filesCreated: [],
-        filesUpdated: [],
-        filesSkipped: ["resources/js/lib/utils.ts"],
-      })
-      expect(
-        await readActualFile(path.join(tempDir, "resources/js/lib/utils.ts"))
-      ).toBe(existingUtils)
-    } finally {
-      await removeTempProject(tempDir)
-    }
-  })
-
-  it.each([
-    {
-      nextVersion: "^16.0.0",
-      fileName: "proxy.ts",
-      content: `import { NextResponse } from "next/server"
-
-export function proxy() {
-  return NextResponse.next()
-}
-
-export const config = {
-  matcher: ["/dashboard/:path*"],
-}
-`,
-    },
-    {
-      nextVersion: "15.2.0",
-      fileName: "middleware.ts",
-      content: `import { NextResponse } from "next/server"
-
-export function middleware() {
-  return NextResponse.next()
-}
-
-export const config = {
-  matcher: ["/dashboard/:path*"],
-}
-`,
-    },
-  ])(
-    "should write root middleware as $fileName for next $nextVersion",
-    async ({ nextVersion, fileName, content }) => {
-      const tempDir = await createTempProject({
-        "package.json": JSON.stringify({
-          name: "next-middleware",
-          dependencies: { next: nextVersion },
-        }),
-        "next.config.mjs": "export default {}\n",
-        "tsconfig.json": JSON.stringify({
-          compilerOptions: { baseUrl: ".", paths: { "@/*": ["./*"] } },
-        }),
-        "components.json": JSON.stringify({
-          style: "new-york",
-          tsx: true,
-          rsc: true,
-          tailwind: {
-            config: "",
-            css: "app/globals.css",
-            baseColor: "neutral",
-          },
-          aliases: {
-            components: "@/components",
-            utils: "@/lib/utils",
-            ui: "@/components/ui",
-            lib: "@/lib",
-            hooks: "@/hooks",
-          },
-        }),
-        "app/globals.css": '@import "tailwindcss";\n',
-      })
-
-      try {
-        const config = (await getConfig(tempDir))!
-
-        expect(
-          await withRealWrites(() =>
-            updateFiles(
-              [
-                {
-                  path: "registry/new-york/lib/middleware.ts",
-                  type: "registry:lib",
-                  target: "~/middleware.ts",
-                  content: `import { NextResponse } from "next/server"
-
-export function middleware() {
-  return NextResponse.next()
-}
-
-export const config = {
-  matcher: ["/dashboard/:path*"],
-}
-`,
-                },
-              ],
-              config,
-              { overwrite: true, silent: true }
-            )
-          )
-        ).toEqual({
-          filesCreated: [fileName],
-          filesUpdated: [],
-          filesSkipped: [],
-        })
-        expect(await readActualFile(path.join(tempDir, fileName))).toBe(content)
-      } finally {
-        await removeTempProject(tempDir)
-      }
-    }
-  )
 
   it("should rewrite written files on disk and skip .d.ts files", async () => {
     const tempDir = await createTempProject({

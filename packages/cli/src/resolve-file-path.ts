@@ -5,6 +5,8 @@ import type { registryItemFileSchema } from "./schema/schema.ts";
 import type { z } from "./schema/z.ts";
 import { isTargetAliasKey } from "./target-aliases.ts";
 
+const PAGES_DIR = "src/pages/";
+
 export function resolveFilePath(
   file: z.infer<typeof registryItemFileSchema>,
   config: Config,
@@ -54,6 +56,9 @@ export function resolveFilePath(
       target = resolvePageTarget(target, options.framework);
       if (!target) {
         return "";
+      }
+      if (target.startsWith(PAGES_DIR)) {
+        return path.join(config.resolvedPaths.cwd, target);
       }
     }
 
@@ -166,9 +171,10 @@ export function resolvePageTarget(target: string, framework?: ProjectInfo["frame
 
   if (framework === "statosphere") {
     return target
-      .replace(/^app\//, "src/pages/")
-      .replace(/(^|\/)page(\.[jt]sx?)$/, (_, slash, extension) => (slash ? `${extension}` : `index${extension}`))
-      .replace(/^src\/pages(\.[jt]sx?)$/, "src/pages/index$1")
+      .replace(/^app\//, PAGES_DIR)
+      .replaceAll(/\([^/)]+\)\//g, "")
+      .replace(/^src\/pages\/page(\.[jt]sx?)$/, "src/pages/index$1")
+      .replace(/\/page(\.[jt]sx?)$/, "$1")
       .replace(/\/layout(\.[jt]sx?)$/, "/_layout$1");
   }
 

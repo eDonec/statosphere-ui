@@ -1,5 +1,5 @@
 import type { Config } from "../../src/get-config.ts"
-import ts from "typescript"
+import { parse } from "@babel/parser"
 import { describe, expect, it } from "vitest"
 
 import { transform } from "../../src/transformers/index.ts"
@@ -395,24 +395,25 @@ export function Foo() {
       } as Config,
     })
 
-    const sourceFile = ts.createSourceFile(
-      "test.tsx",
-      result,
-      ts.ScriptTarget.Latest,
-      true,
-      ts.ScriptKind.TSX
-    )
+    const sourceFile = parse(result, {
+      sourceType: "module",
+      plugins: ["typescript", "jsx"],
+      errorRecovery: true,
+    })
     const stringLiterals: string[] = []
 
-    function visit(node: ts.Node) {
-      if (ts.isStringLiteral(node)) {
-        stringLiterals.push(node.text)
+    function visit(node: unknown) {
+      if (!node || typeof node !== "object") {
+        return
       }
-      ts.forEachChild(node, visit)
+      if ("type" in node && node.type === "StringLiteral" && "value" in node) {
+        stringLiterals.push(String(node.value))
+      }
+      Object.values(node).forEach(visit)
     }
-    visit(sourceFile)
+    visit(sourceFile.program)
 
-    expect((sourceFile as any).parseDiagnostics).toHaveLength(0)
+    expect(sourceFile.errors).toHaveLength(0)
     expect(stringLiterals).toContain('ms-1 after:content-["\\""]')
   })
 

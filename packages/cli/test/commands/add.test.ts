@@ -3,7 +3,6 @@ import { runInit } from "../../src/commands/init.ts"
 import { getFixturesDir, withTempDir } from "../test-helpers/index.ts"
 import { createProject } from "../../src/utils/create-project.ts"
 import { dryRunComponents } from "../../src/utils/dry-run.ts"
-import { updateAppIndex } from "../../src/utils/update-app-index.ts"
 import { addComponents } from "../../src/add-components.ts"
 import {
   REGISTRY_URL,
@@ -38,10 +37,6 @@ vi.mock("../../src/commands/init.ts", () => ({
 
 vi.mock("../../src/utils/create-project.ts", () => ({
   createProject: vi.fn(),
-}))
-
-vi.mock("../../src/utils/update-app-index.ts", () => ({
-  updateAppIndex: vi.fn(),
 }))
 
 vi.mock("../../src/utils/dry-run.ts", () => ({
@@ -93,9 +88,8 @@ function uiItem(name: string) {
   }
 }
 
-const CHAT_ITEM_URL = "https://v0.dev/chat/b/xyz"
 
-const STYLES = ["new-york", "new-york-v4", "base-nova", "radix-nova"]
+const STYLES = ["new-york", "nova"]
 
 function registerItem(name: string, body: Record<string, unknown>) {
   return STYLES.map((style) =>
@@ -122,7 +116,7 @@ const server = setupServer(
         homepage: "https://ui.statosphere.dev",
         items: [
           uiItem("button"),
-          ...(style.endsWith("-nova") ? [uiItem("code-block")] : []),
+          ...(style === "nova" ? [uiItem("code-block")] : []),
           uiItem("sonner"),
           uiItem("toast"),
           uiItem("toaster"),
@@ -157,13 +151,6 @@ const server = setupServer(
       extends: "none",
     })
   ),
-  http.get(`${CHAT_ITEM_URL}/json`, () =>
-    HttpResponse.json({
-      name: "chat-item",
-      type: "registry:ui",
-      files: [],
-    })
-  )
 )
 
 beforeAll(() => server.listen())
@@ -215,7 +202,7 @@ function mockPrompts(answers: Record<string, unknown>) {
 function baseConfig(cwd: string) {
   return {
     $schema: "https://ui.statosphere.dev/schema.json",
-    style: "new-york",
+    style: "nova",
     rsc: false,
     tsx: true,
     tailwind: {
@@ -328,13 +315,12 @@ describe("add command", () => {
         })
         mockPrompts({
           proceed: true,
-          base: "base",
           selectedPreset: "nova",
           components: ["code-block"],
         })
         vi.mocked(runInit).mockResolvedValue({
           ...baseConfig(cwd),
-          style: "base-nova",
+          style: "nova",
         })
 
         await runAdd([], cwd)
@@ -351,7 +337,7 @@ describe("add command", () => {
         )
         expect(addComponents).toHaveBeenCalledWith(
           ["code-block"],
-          expect.objectContaining({ style: "base-nova" }),
+          expect.objectContaining({ style: "nova" }),
           expect.any(Object)
         )
       })
@@ -367,15 +353,15 @@ describe("add command", () => {
               version: "1.0.0",
             })
           }
-          mockPrompts({ proceed: true, base: "base", selectedPreset: "nova" })
+          mockPrompts({ proceed: true, selectedPreset: "nova" })
           vi.mocked(createProject).mockResolvedValue({
             projectPath: cwd,
             projectName: "app",
-            template: "next",
+            template: "site",
           })
           vi.mocked(runInit).mockResolvedValue({
             ...baseConfig(cwd),
-            style: "base-nova",
+            style: "nova",
           })
 
           await runAdd(["--all"], cwd)
@@ -383,7 +369,7 @@ describe("add command", () => {
           expect(runInit).toHaveBeenCalledTimes(1)
           expect(addComponents).toHaveBeenCalledWith(
             ["button", "code-block", "toast"],
-            expect.objectContaining({ style: "base-nova" }),
+            expect.objectContaining({ style: "nova" }),
             expect.any(Object)
           )
         })
@@ -394,17 +380,17 @@ describe("add command", () => {
       {
         fixture: "config-full",
         style: "new-york",
-        expected: ["button", "sonner"],
+        expected: ["button", "toast"],
       },
       {
         fixture: "vite-with-tailwind",
         style: "new-york",
-        expected: ["button", "sonner"],
+        expected: ["button", "code-block", "toast"],
       },
       {
         fixture: "vite-with-tailwind",
-        style: "radix-nova",
-        expected: ["button", "code-block", "sonner"],
+        style: "nova",
+        expected: ["button", "code-block", "toast"],
       },
     ])(
       "adds only available UI components for $style in $fixture",
@@ -434,7 +420,7 @@ describe("add command", () => {
             name: "components",
             choices: [
               expect.objectContaining({ value: "button" }),
-              expect.objectContaining({ value: "sonner" }),
+              expect.objectContaining({ value: "toast" }),
             ],
           })
         )
@@ -467,7 +453,6 @@ describe("add command", () => {
 
         mockPrompts({
           proceed: true,
-          base: "radix",
           selectedPreset: "nova",
         })
         vi.mocked(runInit).mockResolvedValue(baseConfig(cwd))
@@ -500,7 +485,7 @@ describe("add command", () => {
       })
     })
 
-    it("allows toast after selecting Base UI", async () => {
+    it("allows toast after initializing", async () => {
       await withTempDir(async (cwd) => {
         await fs.writeJson(path.join(cwd, "package.json"), {
           name: "no-config-project",
@@ -509,12 +494,11 @@ describe("add command", () => {
 
         mockPrompts({
           proceed: true,
-          base: "base",
           selectedPreset: "nova",
         })
         vi.mocked(runInit).mockResolvedValue({
           ...baseConfig(cwd),
-          style: "base-nova",
+          style: "nova",
         })
 
         await runAdd(["toast"], cwd)
@@ -527,65 +511,19 @@ describe("add command", () => {
       })
     })
 
-    it("warns about toast after selecting a non-Base UI library", async () => {
-      await withTempDir(async (cwd) => {
-        await fs.writeJson(path.join(cwd, "package.json"), {
-          name: "no-config-project",
-          version: "1.0.0",
-        })
-        const { logger } = await import("../../src/logger.ts")
-
-        mockPrompts({
-          proceed: true,
-          base: "radix",
-        })
-
-        await expect(runAdd(["toast"], cwd)).rejects.toThrow("process.exit:1")
-
-        expect(logger.warn).toHaveBeenCalledWith(
-          expect.stringContaining(
-            "only available for Base UI and UI SDK projects"
-          )
-        )
-        expect(runInit).not.toHaveBeenCalled()
-      })
-    })
   })
 
   describe("empty/missing project (create-project flow)", () => {
-    it("does not scaffold before warning about toast for a non-Base UI library", async () => {
-      await withTempDir(async (emptyDir) => {
-        const { logger } = await import("../../src/logger.ts")
-
-        mockPrompts({
-          base: "radix",
-        })
-
-        await expect(runAdd(["toast"], emptyDir)).rejects.toThrow(
-          "process.exit:1"
-        )
-
-        expect(logger.warn).toHaveBeenCalledWith(
-          expect.stringContaining(
-            "only available for Base UI and UI SDK projects"
-          )
-        )
-        expect(createProject).not.toHaveBeenCalled()
-        expect(runInit).not.toHaveBeenCalled()
-      })
-    })
-
     it("runs init with isNewProject/skipPreflight after scaffolding a project", async () => {
       await withTempDir(async (emptyDir) => {
         await withTempDir(async (projectPath) => {
           mockPrompts({
-            base: "radix",
             selectedPreset: "nova",
           })
           vi.mocked(createProject).mockResolvedValue({
             projectPath,
             projectName: "app",
-            template: "next",
+            template: "site",
           } as any)
           vi.mocked(runInit).mockResolvedValue(baseConfig(projectPath))
 
@@ -609,7 +547,7 @@ describe("add command", () => {
         vi.mocked(createProject).mockResolvedValue({
           projectPath: null,
           projectName: null,
-          template: "next",
+          template: "site",
         } as any)
 
         await expect(runAdd(["button"], emptyDir)).rejects.toThrow(
@@ -620,72 +558,6 @@ describe("add command", () => {
       })
     })
 
-    it("updates the app index for a single v0 chat component", async () => {
-      await withTempDir(async (emptyDir) => {
-        await withTempDir(async (projectPath) => {
-          mockPrompts({
-            base: "radix",
-            selectedPreset: "nova",
-          })
-          vi.mocked(createProject).mockResolvedValue({
-            projectPath,
-            projectName: "app",
-            template: "next",
-          } as any)
-          vi.mocked(runInit).mockResolvedValue(baseConfig(projectPath))
-
-          await runAdd([CHAT_ITEM_URL], emptyDir)
-
-          expect(updateAppIndex).toHaveBeenCalledTimes(1)
-          expect(updateAppIndex).toHaveBeenCalledWith(
-            CHAT_ITEM_URL,
-            expect.any(Object)
-          )
-        })
-      })
-    })
-
-    it("does not update the app index for multiple components", async () => {
-      await withTempDir(async (emptyDir) => {
-        await withTempDir(async (projectPath) => {
-          mockPrompts({
-            base: "radix",
-            selectedPreset: "nova",
-          })
-          vi.mocked(createProject).mockResolvedValue({
-            projectPath,
-            projectName: "app",
-            template: "next",
-          } as any)
-          vi.mocked(runInit).mockResolvedValue(baseConfig(projectPath))
-
-          await runAdd(["button", "card"], emptyDir)
-
-          expect(updateAppIndex).not.toHaveBeenCalled()
-        })
-      })
-    })
-
-    it("does not update the app index for a non-matching single component", async () => {
-      await withTempDir(async (emptyDir) => {
-        await withTempDir(async (projectPath) => {
-          mockPrompts({
-            base: "radix",
-            selectedPreset: "nova",
-          })
-          vi.mocked(createProject).mockResolvedValue({
-            projectPath,
-            projectName: "app",
-            template: "next",
-          } as any)
-          vi.mocked(runInit).mockResolvedValue(baseConfig(projectPath))
-
-          await runAdd(["button"], emptyDir)
-
-          expect(updateAppIndex).not.toHaveBeenCalled()
-        })
-      })
-    })
   })
 
   describe("registry:style / registry:theme overwrite confirm", () => {
@@ -769,97 +641,50 @@ describe("add command", () => {
       })
     })
 
-    it("exits 1 and warns when adding toast to a legacy style", async () => {
+    it("allows adding toast to a project", async () => {
       await withFixtureCopy("vite-with-tailwind", async (cwd) => {
-        const { logger } = await import("../../src/logger.ts")
-
-        await expect(runAdd(["toast"], cwd)).rejects.toThrow("process.exit:1")
-
-        expect(logger.warn).toHaveBeenCalledWith(
-          expect.stringContaining(
-            "only available for Base UI and UI SDK projects"
-          )
-        )
-        expect(addComponents).not.toHaveBeenCalled()
-      })
-    })
-
-    it.each(["radix-nova", "aria-nova"])(
-      "exits 1 and warns when adding toast to %s",
-      async (style) => {
-        await withFixtureCopy("vite-with-tailwind", async (cwd) => {
-          const { logger } = await import("../../src/logger.ts")
-          await setConfigStyle(cwd, style)
-
-          await expect(runAdd(["toast"], cwd)).rejects.toThrow("process.exit:1")
-
-          expect(logger.warn).toHaveBeenCalledWith(
-            expect.stringContaining(
-              "only available for Base UI and UI SDK projects"
-            )
-          )
-          expect(addComponents).not.toHaveBeenCalled()
-        })
-      }
-    )
-
-    it("allows adding toast to a Base UI style", async () => {
-      await withFixtureCopy("vite-with-tailwind", async (cwd) => {
-        await setConfigStyle(cwd, "base-nova")
+        await setConfigStyle(cwd, "nova")
 
         await runAdd(["toast"], cwd)
 
         expect(addComponents).toHaveBeenCalledWith(
           ["toast"],
-          expect.objectContaining({ style: "base-nova" }),
+          expect.objectContaining({ style: "nova" }),
           expect.any(Object)
         )
       })
     })
 
-    it("allows explicitly adding sonner to a Base UI style", async () => {
+    it("allows explicitly adding sonner to a project", async () => {
       await withFixtureCopy("vite-with-tailwind", async (cwd) => {
-        await setConfigStyle(cwd, "base-nova")
+        await setConfigStyle(cwd, "nova")
 
         await runAdd(["sonner"], cwd)
 
         expect(addComponents).toHaveBeenCalledWith(
           ["sonner"],
-          expect.objectContaining({ style: "base-nova" }),
+          expect.objectContaining({ style: "nova" }),
           expect.any(Object)
         )
       })
     })
 
-    it("filters toast from --all for legacy styles", async () => {
+    it("includes toast in --all", async () => {
       await withFixtureCopy("vite-with-tailwind", async (cwd) => {
-        await runAdd(["--all"], cwd)
-
-        expect(addComponents).toHaveBeenCalledWith(
-          ["button", "sonner"],
-          expect.any(Object),
-          expect.any(Object)
-        )
-      })
-    })
-
-    it("includes toast in --all for Base UI styles", async () => {
-      await withFixtureCopy("vite-with-tailwind", async (cwd) => {
-        await setConfigStyle(cwd, "base-nova")
+        await setConfigStyle(cwd, "nova")
 
         await runAdd(["--all"], cwd)
 
         expect(addComponents).toHaveBeenCalledWith(
           ["button", "code-block", "toast"],
-          expect.objectContaining({ style: "base-nova" }),
+          expect.objectContaining({ style: "nova" }),
           expect.any(Object)
         )
       })
     })
 
     it.each([
-      { style: "new-york-v4", includesToast: false },
-      { style: "base-nova", includesToast: true },
+      { style: "nova", includesToast: true },
     ])(
       "filters the interactive picker for $style",
       async ({ style, includesToast }) => {

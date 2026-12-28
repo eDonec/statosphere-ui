@@ -170,9 +170,8 @@ function resolveCliTailwindCss(cwd: string) {
   for (const candidate of [
     path.join(cliRoot, "tailwind.css"),
     path.join(cliRoot, "dist", "tailwind.css"),
-    path.join(cliRoot, "src", "tailwind.css"),
-    path.join(process.cwd(), "src/tailwind.css"),
-    path.join(process.cwd(), "dist/tailwind.css"),
+    path.join(import.meta.dirname, "tailwind.css"),
+    path.join(import.meta.dirname, "../../../ui/src/styles/tailwind.css"),
   ]) {
     if (fsExtra.existsSync(candidate)) {
       return candidate;

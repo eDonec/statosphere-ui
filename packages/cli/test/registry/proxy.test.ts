@@ -191,7 +191,7 @@ describe("fetchWithProxy", () => {
     const second = headersForCall(fetchMock, 1)
     expect(second.get("x-api-key")).toBeNull()
     expect(second.get("accept")).toBe("application/json")
-    expect(second.get("user-agent")).toBe("shadcn")
+    expect(second.get("user-agent")).toBe("stato-ui")
   })
 
   it("throws when the redirect chain exceeds the limit", async () => {

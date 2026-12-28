@@ -44,7 +44,6 @@ describe("defaultScaffold", () => {
   beforeEach(() => {
     vi.clearAllMocks()
     delete process.env.STATO_UI_TEMPLATE_DIR
-    delete process.env.SHADCN_GITHUB_URL
     mockExit = vi
       .spyOn(process, "exit")
       .mockImplementation(() => undefined as never)
@@ -59,58 +58,18 @@ describe("defaultScaffold", () => {
 
   function createTestTemplate() {
     return createTemplate({
-      name: "next",
-      title: "Next.js",
-      defaultProjectName: "next-app",
-      templateDir: "next-app",
+      name: "site",
+      title: "StatoSphere",
+      defaultProjectName: "site",
+      templateDir: "site",
       create: vi.fn(),
     })
   }
 
-  it("should clone the repo with sparse checkout", async () => {
-    const template = createTestTemplate()
-
-    await template.scaffold({
-      projectPath: "/test/my-app",
-      packageManager: "pnpm",
-      cwd: "/test",
-    })
-
-    expect(vi.mocked(execa)).toHaveBeenCalledWith("git", [
-      "clone",
-      "--depth",
-      "1",
-      "--filter=blob:none",
-      "--sparse",
-      "https://github.com/eDonec/statosphere-ui.git",
-      expect.stringContaining("shadcn-template-"),
-    ])
-
-    expect(vi.mocked(execa)).toHaveBeenCalledWith("git", [
-      "-C",
-      expect.stringContaining("shadcn-template-"),
-      "sparse-checkout",
-      "set",
-      "templates/next-app",
-    ])
-  })
-
-  it("should move template directory to project path", async () => {
-    const template = createTestTemplate()
-
-    await template.scaffold({
-      projectPath: "/test/my-app",
-      packageManager: "pnpm",
-      cwd: "/test",
-    })
-
-    expect(vi.mocked(fs.move)).toHaveBeenCalledWith(
-      expect.stringContaining(path.join("templates", "next-app")),
-      "/test/my-app"
+  it("should copy the template of the package to the project path", async () => {
+    vi.mocked(fs.existsSync).mockImplementation((p: any) =>
+      p.toString().endsWith(path.join("templates", "site"))
     )
-  })
-
-  it("should clean up the temp directory after extraction", async () => {
     const template = createTestTemplate()
 
     await template.scaffold({
@@ -119,9 +78,14 @@ describe("defaultScaffold", () => {
       cwd: "/test",
     })
 
-    expect(vi.mocked(fs.remove)).toHaveBeenCalledWith(
-      expect.stringContaining("shadcn-template-")
+    expect(vi.mocked(fs.copy)).toHaveBeenCalledWith(
+      path.resolve(process.cwd(), "templates", "site"),
+      "/test/my-app",
+      expect.objectContaining({ filter: expect.any(Function) })
     )
+    expect(vi.mocked(execa).mock.calls).toEqual([
+      ["pnpm", ["install", "--no-frozen-lockfile"], { cwd: "/test/my-app" }],
+    ])
   })
 
   it("should use local templates when STATO_UI_TEMPLATE_DIR is set", async () => {
@@ -143,14 +107,14 @@ describe("defaultScaffold", () => {
     ).toBe(false)
 
     expect(vi.mocked(fs.copy)).toHaveBeenCalledWith(
-      path.resolve("/local/templates", "next-app"),
+      path.resolve("/local/templates", "site"),
       "/test/my-app",
       expect.objectContaining({ filter: expect.any(Function) })
     )
   })
 
-  it("should exit on git clone failure", async () => {
-    vi.mocked(execa).mockRejectedValueOnce(new Error("git clone failed"))
+  it("should exit on install failure", async () => {
+    vi.mocked(execa).mockRejectedValueOnce(new Error("install failed"))
 
     const template = createTestTemplate()
 

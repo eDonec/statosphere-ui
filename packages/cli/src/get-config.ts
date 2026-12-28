@@ -105,12 +105,12 @@ async function resolveAliasPath(
     aliasKey !== "utils" &&
     (resolved.source === "package_imports" || resolved.source === "workspace_package_exports")
   ) {
-    if (!resolved.matchedAlias.includes("*") && /\/index\.[^/]+$/.test(resolved.path)) {
+    if (!resolved.matchedAlias.includes("*") && /[\\/]index\.[^\\/]+$/.test(resolved.path)) {
       return path.dirname(resolved.path);
     }
 
-    if (resolved.matchedAlias.includes("*") && /\.[^/]+$/.test(resolved.path)) {
-      return resolved.path.replace(/\.[^/]+$/, "");
+    if (resolved.matchedAlias.includes("*") && /\.[^\\/]+$/.test(resolved.path)) {
+      return resolved.path.replace(/\.[^\\/]+$/, "");
     }
   }
 
@@ -211,7 +211,7 @@ export async function getWorkspaceConfig(config: Config) {
 
 export async function findPackageRoot(cwd: string, resolvedPath: string) {
   const commonRoot = findCommonRoot(cwd, resolvedPath);
-  const relativePath = path.relative(commonRoot, resolvedPath);
+  const relativePath = path.relative(commonRoot, resolvedPath).replaceAll("\\", "/");
 
   const packageRoots = await fg.glob("**/package.json", {
     cwd: commonRoot,

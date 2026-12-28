@@ -1036,7 +1036,7 @@ export type TypedProps = Props & VariantProps<typeof cva> & { value: ClassValue 
         "dependencies": [
           "tailwindcss",
           "tw-animate-css",
-          "shadcn",
+          "@statosphere/ui-cli",
           "late-package",
         ],
         "files": [
@@ -1058,7 +1058,7 @@ export type TypedProps = Props & VariantProps<typeof cva> & { value: ClassValue 
         "dependencies": [
           "tailwindcss",
           "tw-animate-css",
-          "shadcn",
+          "@statosphere/ui-cli",
           "late-package",
         ],
         "files": [

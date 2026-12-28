@@ -1,6 +1,6 @@
 import type { Config } from "../../src/get-config.ts"
 import { transformRsc } from "../../src/transformers/transform-rsc.ts"
-import { afterEach, beforeEach, describe, expect, it } from "vitest"
+import { describe, expect, it } from "vitest"
 
 import { transform } from "../../src/transformers/index.ts"
 
@@ -124,23 +124,14 @@ describe("transformRsc", () => {
       [transformRsc]
     )
 
-  const rscFullText = (raw: string) =>
-    transform(
-      {
-        filename: "component.tsx",
-        raw,
-        config: { tsx: true, rsc: false } as Config,
-        transformJsx: true,
-      },
-      [transformRsc]
-    )
+  const rscFullText = async (raw: string) =>
+    transformRsc(raw, {
+      filename: "component.tsx",
+      raw,
+      config: { tsx: true, rsc: false } as Config,
+    })
 
-  const resetDirectiveRegex = () => rsc(`"use foo"\n`)
-
-  beforeEach(resetDirectiveRegex)
-  afterEach(resetDirectiveRegex)
-
-  it("resets the regex on a CSS file, which ts-morph tested and failed", async () => {
+  it("removes the directive before and after a CSS file", async () => {
     const raw = `"use client"
 
 import * as React from "react"
@@ -159,25 +150,26 @@ import * as React from "react"
 `)
   })
 
-  it("consecutive removals alternate because the regex is global", async () => {
+  it("consecutive removals do not depend on each other", async () => {
     const raw = `"use client"
 
 import * as React from "react"
 `
-    await resetDirectiveRegex()
     expect(await rsc(raw)).toBe(`import * as React from "react"
 `)
-    expect(await rsc(raw)).toBe(raw)
+    expect(await rsc(raw)).toBe(`import * as React from "react"
+`)
     expect(await rsc(raw)).toBe(`import * as React from "react"
 `)
   })
 
-  it('keeps "use client"; with a semicolon', async () => {
+  it('removes "use client"; with a semicolon', async () => {
     const raw = `"use client";
 
 import * as React from "react";
 `
-    expect(await rsc(raw)).toBe(raw)
+    expect(await rsc(raw)).toBe(`import * as React from "react";
+`)
   })
 
   it("removes 'use client' with single quotes", async () => {
@@ -199,8 +191,6 @@ import * as React from "react"
 `
     expect(await rsc(raw)).toBe(`import * as React from "react"
 `)
-
-    await resetDirectiveRegex()
     expect(await rscFullText(raw)).toBe(`// Copyright (c) shadcn
 import * as React from "react"
 `)

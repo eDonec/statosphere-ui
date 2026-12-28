@@ -26,240 +26,269 @@ vi.mock("../src/registry/api.ts", () => ({
   getBuiltinRegistryIndex: vi.fn(),
 }))
 
+const PROJECTS = [
+  {
+    name: "next-app",
+    type: {
+      framework: FRAMEWORKS.manual,
+      isSrcDir: false,
+      isTsx: true,
+      tailwindConfigFile: "tailwind.config.ts",
+      tailwindCssFile: "app/globals.css",
+      tailwindVersion: "v3",
+      frameworkVersion: null,
+      aliasPrefix: "@",
+    },
+  },
+  {
+    name: "next-app-src",
+    type: {
+      framework: FRAMEWORKS.manual,
+      isSrcDir: true,
+      isTsx: true,
+      tailwindConfigFile: "tailwind.config.ts",
+      tailwindCssFile: "src/app/styles.css",
+      tailwindVersion: "v3",
+      frameworkVersion: null,
+      aliasPrefix: "#",
+    },
+  },
+  {
+    name: "next-app-imports",
+    type: {
+      framework: FRAMEWORKS.manual,
+      isSrcDir: true,
+      isTsx: true,
+      tailwindConfigFile: "tailwind.config.ts",
+      tailwindCssFile: "src/app/styles.css",
+      tailwindVersion: "v3",
+      frameworkVersion: null,
+      aliasPrefix: "#",
+    },
+  },
+  {
+    name: "vite-app-imports",
+    type: {
+      framework: FRAMEWORKS.manual,
+      isSrcDir: true,
+      isTsx: true,
+      tailwindConfigFile: null,
+      tailwindCssFile: "src/index.css",
+      tailwindVersion: "v4",
+      frameworkVersion: null,
+      aliasPrefix: "#custom",
+    },
+  },
+  {
+    name: "vite-root-imports",
+    type: {
+      framework: FRAMEWORKS.manual,
+      isSrcDir: true,
+      isTsx: true,
+      tailwindConfigFile: null,
+      tailwindCssFile: "src/index.css",
+      tailwindVersion: "v4",
+      frameworkVersion: null,
+      aliasPrefix: "#",
+    },
+  },
+  {
+    name: "vite-partial-imports",
+    type: {
+      framework: FRAMEWORKS.manual,
+      isSrcDir: true,
+      isTsx: true,
+      tailwindConfigFile: null,
+      tailwindCssFile: "src/index.css",
+      tailwindVersion: "v4",
+      frameworkVersion: null,
+      aliasPrefix: "#",
+    },
+  },
+  {
+    name: "next-pages",
+    type: {
+      framework: FRAMEWORKS.manual,
+      isSrcDir: false,
+      isTsx: true,
+      tailwindConfigFile: "tailwind.config.ts",
+      tailwindCssFile: "styles/globals.css",
+      tailwindVersion: "v4",
+      frameworkVersion: null,
+      aliasPrefix: "~",
+    },
+  },
+  {
+    name: "next-pages-src",
+    type: {
+      framework: FRAMEWORKS.manual,
+      isSrcDir: true,
+      isTsx: true,
+      tailwindConfigFile: "tailwind.config.ts",
+      tailwindCssFile: "src/styles/globals.css",
+      tailwindVersion: "v4",
+      frameworkVersion: null,
+      aliasPrefix: "@",
+    },
+  },
+  {
+    name: "t3-app",
+    type: {
+      framework: FRAMEWORKS.manual,
+      isSrcDir: true,
+      isTsx: true,
+      tailwindConfigFile: "tailwind.config.ts",
+      tailwindCssFile: "src/styles/globals.css",
+      tailwindVersion: "v3",
+      frameworkVersion: null,
+      aliasPrefix: "~",
+    },
+  },
+  {
+    name: "t3-pages",
+    type: {
+      framework: FRAMEWORKS.manual,
+      isSrcDir: true,
+      isTsx: true,
+      tailwindConfigFile: "tailwind.config.ts",
+      tailwindCssFile: "src/styles/globals.css",
+      tailwindVersion: "v3",
+      frameworkVersion: null,
+      aliasPrefix: "~",
+    },
+  },
+  {
+    name: "remix",
+    type: {
+      framework: FRAMEWORKS.manual,
+      isSrcDir: false,
+      isTsx: true,
+      tailwindConfigFile: "tailwind.config.ts",
+      tailwindCssFile: "app/tailwind.css",
+      tailwindVersion: "v3",
+      frameworkVersion: null,
+      aliasPrefix: "~",
+    },
+  },
+  {
+    name: "remix-indie-stack",
+    type: {
+      framework: FRAMEWORKS.manual,
+      isSrcDir: false,
+      isTsx: true,
+      tailwindConfigFile: "tailwind.config.ts",
+      tailwindCssFile: "app/tailwind.css",
+      tailwindVersion: "v3",
+      frameworkVersion: null,
+      aliasPrefix: "~",
+    },
+  },
+  {
+    name: "vite",
+    type: {
+      framework: FRAMEWORKS.manual,
+      isSrcDir: true,
+      isTsx: true,
+      tailwindConfigFile: "tailwind.config.js",
+      tailwindCssFile: "src/index.css",
+      tailwindVersion: "v3",
+      frameworkVersion: null,
+      aliasPrefix: null,
+    },
+  },
+]
+
 describe("get project info", async () => {
-  it.each([
-    {
-      name: "next-app",
-      type: {
-        framework: FRAMEWORKS["next-app"],
-        isSrcDir: false,
-        isRSC: true,
-        isTsx: true,
-        tailwindConfigFile: "tailwind.config.ts",
-        tailwindCssFile: "app/globals.css",
-        tailwindVersion: "v3",
-        frameworkVersion: null,
-        aliasPrefix: "@",
-      },
-    },
-    {
-      name: "next-app-src",
-      type: {
-        framework: FRAMEWORKS["next-app"],
-        isSrcDir: true,
-        isRSC: true,
-        isTsx: true,
-        tailwindConfigFile: "tailwind.config.ts",
-        tailwindCssFile: "src/app/styles.css",
-        tailwindVersion: "v3",
-        frameworkVersion: null,
-        aliasPrefix: "#",
-      },
-    },
-    {
-      name: "next-app-imports",
-      type: {
-        framework: FRAMEWORKS["next-app"],
-        isSrcDir: true,
-        isRSC: true,
-        isTsx: true,
-        tailwindConfigFile: "tailwind.config.ts",
-        tailwindCssFile: "src/app/styles.css",
-        tailwindVersion: "v3",
-        frameworkVersion: null,
-        aliasPrefix: "#",
-      },
-    },
-    {
-      name: "vite-app-imports",
-      type: {
-        framework: FRAMEWORKS["vite"],
-        isSrcDir: true,
-        isRSC: false,
-        isTsx: true,
-        tailwindConfigFile: null,
-        tailwindCssFile: "src/index.css",
-        tailwindVersion: "v4",
-        frameworkVersion: null,
-        aliasPrefix: "#custom",
-      },
-    },
-    {
-      name: "vite-root-imports",
-      type: {
-        framework: FRAMEWORKS["vite"],
-        isSrcDir: true,
-        isRSC: false,
-        isTsx: true,
-        tailwindConfigFile: null,
-        tailwindCssFile: "src/index.css",
-        tailwindVersion: "v4",
-        frameworkVersion: null,
-        aliasPrefix: "#",
-      },
-    },
-    {
-      name: "vite-partial-imports",
-      type: {
-        framework: FRAMEWORKS["vite"],
-        isSrcDir: true,
-        isRSC: false,
-        isTsx: true,
-        tailwindConfigFile: null,
-        tailwindCssFile: "src/index.css",
-        tailwindVersion: "v4",
-        frameworkVersion: null,
-        aliasPrefix: "#",
-      },
-    },
-    {
-      name: "next-pages",
-      type: {
-        framework: FRAMEWORKS["next-pages"],
-        isSrcDir: false,
-        isRSC: false,
-        isTsx: true,
-        tailwindConfigFile: "tailwind.config.ts",
-        tailwindCssFile: "styles/globals.css",
-        tailwindVersion: "v4",
-        frameworkVersion: null,
-        aliasPrefix: "~",
-      },
-    },
-    {
-      name: "next-pages-src",
-      type: {
-        framework: FRAMEWORKS["next-pages"],
-        isSrcDir: true,
-        isRSC: false,
-        isTsx: true,
-        tailwindConfigFile: "tailwind.config.ts",
-        tailwindCssFile: "src/styles/globals.css",
-        tailwindVersion: "v4",
-        frameworkVersion: null,
-        aliasPrefix: "@",
-      },
-    },
-    {
-      name: "t3-app",
-      type: {
-        framework: FRAMEWORKS["next-app"],
-        isSrcDir: true,
-        isRSC: true,
-        isTsx: true,
-        tailwindConfigFile: "tailwind.config.ts",
-        tailwindCssFile: "src/styles/globals.css",
-        tailwindVersion: "v3",
-        frameworkVersion: "14.2.35",
-        aliasPrefix: "~",
-      },
-    },
-    {
-      name: "t3-pages",
-      type: {
-        framework: FRAMEWORKS["next-pages"],
-        isSrcDir: true,
-        isRSC: false,
-        isTsx: true,
-        tailwindConfigFile: "tailwind.config.ts",
-        tailwindCssFile: "src/styles/globals.css",
-        tailwindVersion: "v3",
-        frameworkVersion: "14.2.35",
-        aliasPrefix: "~",
-      },
-    },
-    {
-      name: "remix",
-      type: {
-        framework: FRAMEWORKS["remix"],
-        isSrcDir: false,
-        isRSC: false,
-        isTsx: true,
-        tailwindConfigFile: "tailwind.config.ts",
-        tailwindCssFile: "app/tailwind.css",
-        tailwindVersion: "v3",
-        frameworkVersion: null,
-        aliasPrefix: "~",
-      },
-    },
-    {
-      name: "remix-indie-stack",
-      type: {
-        framework: FRAMEWORKS["remix"],
-        isSrcDir: false,
-        isRSC: false,
-        isTsx: true,
-        tailwindConfigFile: "tailwind.config.ts",
-        tailwindCssFile: "app/tailwind.css",
-        tailwindVersion: "v3",
-        frameworkVersion: null,
-        aliasPrefix: "~",
-      },
-    },
-    {
-      name: "vite",
-      type: {
-        framework: FRAMEWORKS["vite"],
-        isSrcDir: true,
-        isRSC: false,
-        isTsx: true,
-        tailwindConfigFile: "tailwind.config.js",
-        tailwindCssFile: "src/index.css",
-        tailwindVersion: "v3",
-        frameworkVersion: null,
-        aliasPrefix: null,
-      },
-    },
-  ])(`getProjectType($name) -> $type`, async ({ name, type }) => {
+  it.each(PROJECTS)(`getProjectType($name) -> $type`, async ({ name, type }) => {
     expect(
       await getProjectInfo(getFixturesDir("frameworks", name))
     ).toStrictEqual(type)
   })
+
+  it.each(PROJECTS)(
+    "getProjectType($name) with a stato.config.ts",
+    async ({ name, type }) => {
+      const cwd = await fsExtra.mkdtemp(path.join(tmpdir(), "stato-ui-info-"))
+
+      try {
+        await fsExtra.copy(getFixturesDir("frameworks", name), cwd)
+        await fsExtra.writeFile(path.join(cwd, "stato.config.ts"), "export default {}\n")
+
+        expect(await getProjectInfo(cwd)).toStrictEqual({
+          ...type,
+          framework: FRAMEWORKS.statosphere,
+        })
+      } finally {
+        await fsExtra.remove(cwd)
+      }
+    }
+  )
+
+  it("reads StatoSphere and its version from package.json", async () => {
+    const cwd = await fsExtra.mkdtemp(path.join(tmpdir(), "stato-ui-info-"))
+
+    try {
+      await fsExtra.copy(getFixturesDir("frameworks", "vite"), cwd)
+      const file = path.join(cwd, "package.json")
+      const { dependencies, ...packageJson } = await fsExtra.readJson(file)
+      await fsExtra.writeJson(file, {
+        ...packageJson,
+        dependencies: { ...dependencies, statosphere: "^0.4.0" },
+      })
+
+      expect(await getProjectInfo(cwd)).toMatchObject({
+        framework: FRAMEWORKS.statosphere,
+        frameworkVersion: "0.4.0",
+      })
+    } finally {
+      await fsExtra.remove(cwd)
+    }
+  })
 })
 
 describe("getFrameworkVersion", () => {
-  describe("Next.js version detection", () => {
+  describe("StatoSphere version detection", () => {
     it.each([
       {
         name: "exact semver",
         input: "16.0.0",
-        framework: "next-app",
+        framework: "statosphere",
         expected: "16.0.0",
       },
       {
         name: "caret prefix",
         input: "^16.1.2",
-        framework: "next-app",
+        framework: "statosphere",
         expected: "16.1.2",
       },
       {
         name: "tilde prefix",
         input: "~15.0.3",
-        framework: "next-app",
+        framework: "statosphere",
         expected: "15.0.3",
       },
       {
         name: "version range",
         input: ">=15.0.0 <16.0.0",
-        framework: "next-app",
+        framework: "statosphere",
         expected: "15.0.0",
       },
       {
         name: "latest tag",
         input: "latest",
-        framework: "next-app",
+        framework: "statosphere",
         expected: "latest",
       },
       {
         name: "canary tag",
         input: "canary",
-        framework: "next-app",
+        framework: "statosphere",
         expected: "canary",
       },
       {
         name: "rc tag",
         input: "rc",
-        framework: "next-app",
+        framework: "statosphere",
         expected: "rc",
       },
     ])(
@@ -267,7 +296,7 @@ describe("getFrameworkVersion", () => {
       async ({ input, framework, expected }) => {
         const packageJson = {
           dependencies: {
-            next: input,
+            statosphere: input,
           },
         }
         const version = await getFrameworkVersion(
@@ -281,31 +310,31 @@ describe("getFrameworkVersion", () => {
     it("should handle version in devDependencies", async () => {
       const packageJson = {
         devDependencies: {
-          next: "16.0.0",
+          statosphere: "16.0.0",
         },
       }
       const version = await getFrameworkVersion(
-        FRAMEWORKS["next-pages"],
+        FRAMEWORKS.statosphere,
         packageJson
       )
       expect(version).toBe("16.0.0")
     })
 
-    it("should return null when next is not in dependencies", async () => {
+    it("should return null when statosphere is not in dependencies", async () => {
       const packageJson = {
         dependencies: {
           react: "^18.0.0",
         },
       }
       const version = await getFrameworkVersion(
-        FRAMEWORKS["next-app"],
+        FRAMEWORKS.statosphere,
         packageJson
       )
       expect(version).toBe(null)
     })
 
     it("should return null when packageJson is null", async () => {
-      const version = await getFrameworkVersion(FRAMEWORKS["next-app"], null)
+      const version = await getFrameworkVersion(FRAMEWORKS.statosphere, null)
       expect(version).toBe(null)
     })
   })
@@ -314,19 +343,19 @@ describe("getFrameworkVersion", () => {
     it.each([
       {
         name: "Vite",
-        framework: "vite",
+        framework: "manual",
         package: "vite",
         version: "^5.0.0",
       },
       {
         name: "Remix",
-        framework: "remix",
+        framework: "manual",
         package: "@remix-run/react",
         version: "^2.0.0",
       },
       {
         name: "Astro",
-        framework: "astro",
+        framework: "manual",
         package: "astro",
         version: "^4.0.0",
       },
@@ -352,7 +381,7 @@ describe("getProjectComponents", () => {
   let tmpDir: string
 
   beforeEach(async () => {
-    tmpDir = await fs.mkdtemp(path.join(process.env.TMPDIR || "/tmp", "test-"))
+    tmpDir = await fs.mkdtemp(path.join(tmpdir(), "test-"))
   })
 
   afterEach(async () => {

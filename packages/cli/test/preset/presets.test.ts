@@ -1,17 +1,11 @@
 import { REGISTRY_URL } from "../../src/registry/constants.ts"
-import prompts from "prompts"
-import { beforeEach, describe, expect, it, vi } from "vitest"
+import { describe, expect, it } from "vitest"
 
 import {
   DEFAULT_PRESETS,
-  promptForBase,
   resolveCreateUrl,
   resolveInitUrl,
 } from "../../src/preset/presets.ts"
-
-vi.mock("prompts", () => ({
-  default: vi.fn(),
-}))
 
 const SITE_URL = REGISTRY_URL.replace(/\/r\/?$/, "")
 
@@ -19,7 +13,6 @@ const mockPreset = {
   name: "default",
   title: "Default",
   description: "The default preset.",
-  base: "radix" as const,
   style: "new-york-v4",
   baseColor: "neutral",
   theme: "default",
@@ -31,28 +24,6 @@ const mockPreset = {
   menuColor: "default" as const,
   radius: "0.5",
 }
-
-describe("promptForBase", () => {
-  beforeEach(() => {
-    vi.mocked(prompts).mockReset()
-  })
-
-  it("should offer and return the aria base", async () => {
-    vi.mocked(prompts).mockResolvedValue({ base: "aria" })
-
-    await expect(promptForBase()).resolves.toBe("aria")
-    expect(prompts).toHaveBeenCalledWith(
-      expect.objectContaining({
-        choices: [
-          { title: "Base UI (Recommended)", value: "base" },
-          { title: "React Aria", value: "aria" },
-          { title: "UI SDK", value: "ui-sdk" },
-          { title: "Radix UI", value: "radix" },
-        ],
-      })
-    )
-  })
-})
 
 describe("createPresetUrl", () => {
   it("should not include rtl by default", () => {
@@ -66,12 +37,12 @@ describe("createPresetUrl", () => {
     const url = resolveCreateUrl({
       rtl: true,
       pointer: true,
-      template: "next",
+      template: "site",
     })
     const parsed = new URL(url)
     expect(parsed.searchParams.get("rtl")).toBe("true")
     expect(parsed.searchParams.get("pointer")).toBe("true")
-    expect(parsed.searchParams.get("template")).toBe("next")
+    expect(parsed.searchParams.get("template")).toBe("site")
   })
 })
 
@@ -80,7 +51,6 @@ describe("buildInitUrl", () => {
     const url = resolveInitUrl(mockPreset)
     const parsed = new URL(url)
     expect(parsed.origin + parsed.pathname).toBe(`${SITE_URL}/init`)
-    expect(parsed.searchParams.get("base")).toBe("radix")
     expect(parsed.searchParams.get("style")).toBe("new-york-v4")
     expect(parsed.searchParams.get("baseColor")).toBe("neutral")
     expect(parsed.searchParams.get("theme")).toBe("default")
@@ -99,9 +69,9 @@ describe("buildInitUrl", () => {
   })
 
   it("should include template when provided", () => {
-    const url = resolveInitUrl(mockPreset, { template: "next" })
+    const url = resolveInitUrl(mockPreset, { template: "site" })
     const parsed = new URL(url)
-    expect(parsed.searchParams.get("template")).toBe("next")
+    expect(parsed.searchParams.get("template")).toBe("site")
   })
 
   it("should not include template when not provided", () => {
@@ -123,7 +93,7 @@ describe("buildInitUrl", () => {
   })
 
   it("should include chartColor from default presets", () => {
-    const url = resolveInitUrl({ ...DEFAULT_PRESETS.sera, base: "base" })
+    const url = resolveInitUrl(DEFAULT_PRESETS.sera)
     const parsed = new URL(url)
     expect(parsed.searchParams.get("chartColor")).toBe("taupe")
   })

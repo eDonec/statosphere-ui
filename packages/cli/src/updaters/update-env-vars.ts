@@ -1,3 +1,4 @@
+import { relativePath } from "../relative-path.ts";
 import { existsSync, promises as fs } from "node:fs";
 import path from "node:path";
 import { findExistingEnvFile, getNewEnvKeys, mergeEnvContent } from "../env-helpers.ts";
@@ -59,7 +60,7 @@ export async function updateEnvVars(
 
     if (envVarsAdded.length > 0) {
       await fs.writeFile(envFilePath, mergedContent, "utf-8");
-      envFileUpdated = path.relative(projectRoot, envFilePath);
+      envFileUpdated = relativePath(projectRoot, envFilePath);
 
       envSpinner?.succeed(`Added the following variables to ${highlighter.info(envFileName)}:`);
 
@@ -73,7 +74,7 @@ export async function updateEnvVars(
     }
   } else {
     await fs.writeFile(envFilePath, newEnvContent + "\n", "utf-8");
-    envFileCreated = path.relative(projectRoot, envFilePath);
+    envFileCreated = relativePath(projectRoot, envFilePath);
     envVarsAdded = Object.keys(envVars);
 
     envSpinner?.succeed(`Added the following variables to ${highlighter.info(envFileName)}:`);

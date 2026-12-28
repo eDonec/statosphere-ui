@@ -1,5 +1,5 @@
+import { relativePath } from "../relative-path.ts";
 import { promises as fs } from "node:fs";
-import path from "node:path";
 import postcss from "postcss";
 import AtRule from "postcss/lib/at-rule";
 import type Root from "postcss/lib/root";
@@ -34,7 +34,7 @@ export async function updateCssVars(
     ...options,
   };
   const cssFilepath = config.resolvedPaths.tailwindCss;
-  const cssFilepathRelative = path.relative(config.resolvedPaths.cwd, cssFilepath);
+  const cssFilepathRelative = relativePath(config.resolvedPaths.cwd, cssFilepath);
   const cssVarsSpinner = spinner(`Updating CSS variables in ${highlighter.info(cssFilepathRelative)}`, {
     silent: options.silent,
   }).start();

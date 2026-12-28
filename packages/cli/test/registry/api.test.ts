@@ -81,7 +81,7 @@ const server = setupServer(
     })
   }),
 
-  http.get(`${REGISTRY_URL}/styles/new-york-v4/button.json`, () => {
+  http.get(`${REGISTRY_URL}/styles/nova/button.json`, () => {
     return HttpResponse.json({
       name: "button",
       type: "registry:ui",
@@ -425,7 +425,7 @@ describe("getRegistryItem", () => {
 
   it("should include error code in RegistryNotFoundError", async () => {
     server.use(
-      http.get(`${REGISTRY_URL}/styles/new-york-v4/non-existent.json`, () => {
+      http.get(`${REGISTRY_URL}/styles/nova/non-existent.json`, () => {
         return HttpResponse.json({ error: "Not found" }, { status: 404 })
       })
     )
@@ -445,7 +445,7 @@ describe("getRegistryItem", () => {
 
   it("should include error code in RegistryUnauthorizedError", async () => {
     server.use(
-      http.get(`${REGISTRY_URL}/styles/new-york-v4/protected.json`, () => {
+      http.get(`${REGISTRY_URL}/styles/nova/protected.json`, () => {
         return HttpResponse.json({ error: "Unauthorized" }, { status: 401 })
       })
     )
@@ -467,7 +467,7 @@ describe("getRegistryItem", () => {
 
   it("should include error code in RegistryForbiddenError", async () => {
     server.use(
-      http.get(`${REGISTRY_URL}/styles/new-york-v4/forbidden.json`, () => {
+      http.get(`${REGISTRY_URL}/styles/nova/forbidden.json`, () => {
         return HttpResponse.json({ error: "Forbidden" }, { status: 403 })
       })
     )
@@ -489,7 +489,7 @@ describe("getRegistryItem", () => {
 
   it("should include error code in RegistryFetchError for 500 errors", async () => {
     server.use(
-      http.get(`${REGISTRY_URL}/styles/new-york-v4/server-error.json`, () => {
+      http.get(`${REGISTRY_URL}/styles/nova/server-error.json`, () => {
         return HttpResponse.json(
           { error: "Internal Server Error" },
           { status: 500 }
@@ -560,7 +560,7 @@ describe("getRegistryItem", () => {
 
   it("should serialize error to JSON correctly", async () => {
     server.use(
-      http.get(`${REGISTRY_URL}/styles/new-york-v4/test-json.json`, () => {
+      http.get(`${REGISTRY_URL}/styles/nova/test-json.json`, () => {
         return HttpResponse.json({ error: "Not found" }, { status: 404 })
       })
     )
@@ -584,7 +584,7 @@ describe("getRegistryItem", () => {
 
   it("should include timestamp in errors", async () => {
     server.use(
-      http.get(`${REGISTRY_URL}/styles/new-york-v4/timestamp-test.json`, () => {
+      http.get(`${REGISTRY_URL}/styles/nova/timestamp-test.json`, () => {
         return HttpResponse.json({ error: "Not found" }, { status: 404 })
       })
     )
@@ -636,7 +636,7 @@ describe("getRegistryItem", () => {
       details: "Invalid parameters",
     }
     server.use(
-      http.get(`${REGISTRY_URL}/styles/new-york-v4/bad-request.json`, () => {
+      http.get(`${REGISTRY_URL}/styles/nova/bad-request.json`, () => {
         return HttpResponse.json(errorResponse, { status: 400 })
       })
     )

@@ -1,8 +1,12 @@
 import { FieldError } from "@statosphere/ui/field";
+import { Input } from "@statosphere/ui/input";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupTextarea } from "@statosphere/ui/input-group";
 import { Label } from "@statosphere/ui/label";
+import { NativeSelect, NativeSelectOption } from "@statosphere/ui/native-select";
 import { Separator } from "@statosphere/ui/separator";
 import { Progress } from "@statosphere/ui/progress";
+import { Textarea } from "@statosphere/ui/textarea";
+import { record } from "../record";
 
 export const Separators = () => (
   <div class="flex h-10 flex-col">
@@ -66,5 +70,24 @@ export function ChangingBar() {
       </button>
       <Progress value={value} aria-label="Download" />
     </div>
+  );
+}
+
+export function Uncontrolled() {
+  let busy = $state(false);
+  return (
+    <form>
+      <Input aria-label="Input" disabled={busy} onInput={(event) => record("input", event.currentTarget.value)} />
+      <Textarea aria-label="Textarea" disabled={busy} onInput={(event) => record("input", event.currentTarget.value)} />
+      <NativeSelect aria-label="Select" disabled={busy} onChange={(event) => record("input", event.currentTarget.value)}>
+        <NativeSelectOption value="a">A</NativeSelectOption>
+        <NativeSelectOption value="b" selected>
+          B
+        </NativeSelectOption>
+      </NativeSelect>
+      <button type="button" onClick={() => (busy = !busy)}>
+        Busy
+      </button>
+    </form>
   );
 }

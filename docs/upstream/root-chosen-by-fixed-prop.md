@@ -39,3 +39,5 @@ It compiles. `render` never follows state, so each use has one root, known in th
 ## Blocks
 
 `onClick` and attributes that follow state on every part with `render`: `Badge`, `Item`, `BreadcrumbLink`, `ButtonGroupText`, and all triggers and closes of the overlays. `null` for a root has the same cause: `FieldError` returns nothing when it is given nothing, and may not once its `errors` follow state.
+
+`render` itself is held back on the parts that pages do give state or handlers: `AvatarImage` (`src`, `onLoadingStatusChange`), `AvatarFallback` (`delay`), `Progress`, `ProgressIndicator`, `ProgressValue`, `Input` and `Button`. Adding it would make those pages illegal. The cases of Base UI for it stay open in the test ledger.

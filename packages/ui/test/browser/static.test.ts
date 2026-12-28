@@ -85,3 +85,37 @@ test.describe("Progress", () => {
     await expect(bar).toHaveAttribute("aria-valuetext", "77%");
   });
 });
+
+test.describe("text controls", () => {
+  test("keep what is typed when the page gives no value", async ({ page, visit, calls }) => {
+    await visit("static/Uncontrolled");
+    await expect(page.getByLabel("Select")).toHaveValue("b");
+    await page.getByLabel("Input").fill("one");
+    await page.getByLabel("Textarea").fill("two");
+    await page.getByLabel("Select").selectOption("a");
+    await page.getByRole("button", { name: "Busy" }).click();
+    await expect(page.getByLabel("Input")).toBeDisabled();
+    await expect(page.getByLabel("Input")).toHaveValue("one");
+    await expect(page.getByLabel("Textarea")).toHaveValue("two");
+    await expect(page.getByLabel("Select")).toHaveValue("a");
+    expect(await calls("input")).toEqual([["one"], ["two"], ["a"]]);
+  });
+
+  test("keep what was typed before the script started", async ({ page }) => {
+    let start = () => {};
+    const held = new Promise<void>((done) => (start = done));
+    await page.route("**/_stato/*.js", async (route) => {
+      await held;
+      await route.continue();
+    });
+    await page.goto("/static/Uncontrolled/", { waitUntil: "commit" });
+    await page.getByLabel("Input").fill("early");
+    await page.getByLabel("Textarea").fill("early");
+    await expect(page.locator("form")).not.toHaveAttribute("data-enhanced");
+    start();
+    await expect(page.locator("form")).toHaveAttribute("data-enhanced");
+    await expect(page.getByLabel("Input")).toHaveValue("early");
+    await expect(page.getByLabel("Textarea")).toHaveValue("early");
+    await expect(page.getByLabel("Select")).toHaveValue("b");
+  });
+});

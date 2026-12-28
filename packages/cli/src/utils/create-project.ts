@@ -22,7 +22,7 @@ export async function createProject(
   if (!options.force) {
     const { type, name } = await prompts([
       {
-        type: options.template ? null : "select",
+        type: options.template || Object.keys(templates).length === 1 ? null : "select",
         name: "type",
         message: `The path ${highlighter.info(
           options.cwd,

@@ -29,6 +29,7 @@ import { preFlightInit } from "../preflights/preflight-init.ts";
 import { decodePreset, isPresetCode } from "../preset/preset.ts";
 import { DEFAULT_PRESETS, promptForPreset, resolveInitUrl, resolveRegistryBaseConfig } from "../preset/presets.ts";
 import { getRegistryBaseColors } from "../registry/api.ts";
+import { SITE_URL as PUBLIC_URL } from "../preset/site.ts";
 import { BUILTIN_REGISTRIES, FALLBACK_STYLE, SITE_URL } from "../registry/constants.ts";
 import { clearRegistryContext } from "../registry/context.ts";
 import { isUrl } from "../registry/utils.ts";
@@ -657,7 +658,7 @@ async function promptForConfig(defaultConfig: Config | null = null) {
   const aliasDefaults = getInitAliasDefaults(options.components, existingAliases);
 
   return rawConfigSchema.parse({
-    $schema: `${SITE_URL}/schema.json`,
+    $schema: `${PUBLIC_URL}/schema.json`,
     style: options.style,
     tailwind: {
       config: options.tailwindConfig,

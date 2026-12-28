@@ -22,6 +22,7 @@ const KINDS: { from: string; to: string; type: FileType }[] = [
 ];
 const PACKAGE = "@statosphere/ui";
 const ICON_PLACEHOLDER = "@/registry/icons/icon-placeholder";
+const PROVIDED_BY_CLI = new Set(["icons", "icons/icon", "lib/icon-library"]);
 const SOURCE = /\.tsx?$/;
 
 const listFiles = (folder: string): string[] =>
@@ -47,6 +48,9 @@ export function readComponents(folder: string) {
   for (const { source, path, type } of sources) {
     if (files.has(path)) {
       throw new Error(`${source}: two sources would be written to ${path}.`);
+    }
+    if (PROVIDED_BY_CLI.has(source.replace(SOURCE, ""))) {
+      continue;
     }
     files.set(path, readSource(join(folder, "src", source), { source, path, type, paths }));
   }
@@ -121,7 +125,7 @@ function readSource(
     const wanted = isRelative
       ? posix.join(posix.dirname(source), specifier)
       : getExportedPath(specifier.slice(PACKAGE.length + 1));
-    if (wanted === "icons/icon" || wanted === "icons") {
+    if (PROVIDED_BY_CLI.has(wanted)) {
       edits.push({ start: literal.start! + 1, end: literal.end! - 1, text: ICON_PLACEHOLDER });
       continue;
     }

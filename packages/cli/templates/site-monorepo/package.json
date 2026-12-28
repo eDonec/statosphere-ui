@@ -4,10 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "pnpm --filter web dev",
-    "check": "pnpm --filter web check",
-    "build": "pnpm --filter web build",
-    "preview": "pnpm --filter web preview"
+    "dev": "cd apps/web && node --run dev",
+    "check": "cd apps/web && node --run check",
+    "build": "cd apps/web && node --run build",
+    "preview": "cd apps/web && node --run preview"
   },
   "packageManager": "pnpm@11.25.0",
   "engines": {

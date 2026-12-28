@@ -12,13 +12,17 @@ export default (body: HTMLElement) => {
     } catch {
       return;
     }
-    const still = document.createElement("style");
-    still.textContent = "*,*::before,*::after{transition:none!important}";
-    document.head.append(still);
+    const still = new CSSStyleSheet();
+    still.replaceSync("*,*::before,*::after{transition:none!important}");
+    document.adoptedStyleSheets.push(still);
     root.classList.toggle("dark", theme === "dark");
     root.classList.toggle("light", theme === "light");
     getComputedStyle(body).color;
-    requestAnimationFrame(() => requestAnimationFrame(() => still.remove()));
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        document.adoptedStyleSheets = document.adoptedStyleSheets.filter((sheet) => sheet !== still);
+      }),
+    );
   };
 
   body.addEventListener("keydown", toggle);

@@ -78,6 +78,8 @@ A handler passed as `onClick` to `<Button>`, whose use of it the compiler cannot
 
 A value from state in a prop, `disabled={!ready}`, is refused in the same way. The only difference between the two sites is the import that goes through the plugin. `check` and `build` should also agree, whatever the answer is.
 
+It builds again as soon as any page also imports `../examples/count` itself, even in an export that nothing reads.
+
 ## Blocks
 
-Every live example of the documentation: `docs:examples` in `apps/www/docs-engine/plugin.ts` is such a module. `shimmer-once` fails on it today, and so do all examples of the carousel, whose buttons take `disabled` and `onClick` from its state.
+Every live example of the documentation: `docs:examples` in `apps/www/docs-engine/plugin.ts` is such a module. `shimmer-once` fails on it today, and so do all examples of the carousel, whose buttons take `disabled` and `onClick` from its state. Four examples of the code block and its page wait on the branch `code-block-page`.

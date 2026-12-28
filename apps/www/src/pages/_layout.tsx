@@ -6,6 +6,7 @@ import { Header } from "../shell/header";
 import "../styles.css";
 import "../shell/fonts.css";
 
+const alone = /^\/(view|preview)\//;
 const styledByPage = /^\/(|404\/|(colors|examples|blocks|charts|create|typeset)\/.*)$/;
 
 export default function Root({ children, url }: LayoutProps) {
@@ -38,7 +39,7 @@ export default function Root({ children, url }: LayoutProps) {
         <link rel="alternate" type="application/rss+xml" title={`${site.name} Changelog`} href={`${site.url}/rss.xml`} />
       </head>
       <body class="group/body overscroll-none antialiased">
-        {url.pathname.startsWith("/view/") ? (
+        {alone.test(url.pathname) ? (
           children
         ) : (
           <div data-slot="layout" class="group/layout relative z-10 flex min-h-svh flex-col bg-background has-data-[slot=designer]:h-svh has-data-[slot=designer]:overflow-hidden">

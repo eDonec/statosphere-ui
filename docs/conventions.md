@@ -188,3 +188,11 @@ npm run pictures -- dropdown-menu-demo --click Open --press ArrowDown --style lu
 Builds the example of ours and the same file of the reference with React, opens both, and writes `.tmp/pictures/<name>-<style>.png`: ours, shadcn's and the difference in red. The number of pixels that differ is 0 for most, or some hundreds where text stands on a fraction of a pixel. When the accessibility trees differ, both are printed. Look at every example this way, in each style, in light and dark.
 
 `node scripts/port-example.ts dialog-demo` writes a first draft of an example from the reference: imports, attribute names, `useState`, translations. Read it before you keep it.
+
+## Blocks
+
+`apps/www/src/blocks/<name>/` holds one block: `page.tsx`, `components/` and `block.json` with its title, description, categories and the page it becomes. The page `/view/vega/<name>/`, the code view on `/blocks` and the registry build of `packages/cli` read these files. Blocks keep shadcn's code style.
+
+- A new block gets a line in `apps/www/src/blocks/index.ts` and its two pictures: `node apps/www/scripts/block-pictures.ts http://localhost:<port> <name>`, with the built site served there.
+- `preview`, `preview-02` and `preview-03` have no `block.json`: they are the cards of the create page, at `/preview/<name>/`. The class `style-*` on the outer element is the style. `data-design="style"`, `"font"`, `"heading"` and `"body"` mark the names that follow a chosen design.
+- The cards `assign-issue` and `bar-visualizer` are left out: shadcn's previews for Base UI do not show them.

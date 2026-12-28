@@ -1,0 +1,207 @@
+---
+title: "RTL"
+description: "Right-to-left support for the components."
+---
+
+The components have first-class support for right-to-left (RTL) layouts. Text alignment, positioning, and directional styles automatically adapt for languages like Arabic, Hebrew, and Persian.
+
+<ComponentPreview name="card-rtl" direction="rtl" previewClassName="h-auto" caption="A card component in RTL mode." className="mb-8" hideCode />
+
+When you install components, the CLI automatically transforms physical positioning classes to logical equivalents, so your components work seamlessly in both LTR and RTL contexts.
+
+## Get Started
+
+<Steps>
+
+### Create Project
+
+Create a new project using the `--rtl` flag.
+
+```bash
+npx @statosphere/ui-cli@latest init --rtl
+```
+
+This will create a `components.json` file with the `rtl: true` flag.
+
+```json title="components.json" showLineNumbers {4}
+{
+  "$schema": "https://ui.statosphere.dev/schema.json",
+  "style": "nova",
+  "rtl": true
+}
+```
+
+### Add DirectionProvider
+
+Add the `dir="rtl"` and `lang="ar"` attributes to the `html` tag in your root layout. Update `lang="ar"` to your target language. Then wrap your pages with the `DirectionProvider` component, for the components that have to know the direction in their code, such as a menu that opens to the side.
+
+```tsx title="src/pages/_layout.tsx" showLineNumbers {9,14}
+import type { LayoutProps } from "statosphere"
+
+import "../styles.css"
+import { DirectionProvider } from "@/components/ui/direction"
+
+export default function Root({ children }: LayoutProps) {
+  return (
+    <html lang="ar" dir="rtl" class="style-nova">
+      <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+      </head>
+      <body>
+        <DirectionProvider direction="rtl">{children}</DirectionProvider>
+      </body>
+    </html>
+  )
+}
+```
+
+The provider is a value of the build. It adds nothing to the page.
+
+### Add Font
+
+Install a font that has the letters of your language, for example from [Fontsource](https://fontsource.org/fonts/noto-sans-arabic):
+
+```bash
+npm install @fontsource-variable/noto-sans-arabic
+```
+
+Import the font in your CSS:
+
+```css title="src/styles.css" showLineNumbers {4,7}
+@import "tailwindcss" source("./");
+@import "@statosphere/ui/styles/ui.css";
+@import "@statosphere/ui/styles/style-nova.css";
+@import "@fontsource-variable/noto-sans-arabic";
+
+@theme inline {
+  --font-sans: "Noto Sans Arabic Variable", sans-serif;
+}
+```
+
+For other languages, eg. Hebrew, you can use `@fontsource-variable/noto-sans-hebrew`.
+
+### Add Components
+
+You are now ready to add components to your project. The CLI will take care of handling RTL support for you.
+
+```bash
+npx @statosphere/ui-cli@latest add item
+```
+
+</Steps>
+
+## A site in two directions
+
+A site is rendered once for each page, so each page can have a direction of its own. Take it from the address in the root layout:
+
+```tsx title="src/pages/_layout.tsx" showLineNumbers {7-8,11,17}
+import type { LayoutProps } from "statosphere"
+
+import "../styles.css"
+import { DirectionProvider } from "@/components/ui/direction"
+
+export default function Root({ children, url }: LayoutProps) {
+  const language = url.pathname.startsWith("/ar/") ? "ar" : "en"
+  const direction = language === "ar" ? "rtl" : "ltr"
+
+  return (
+    <html lang={language} dir={direction} class="style-nova">
+      <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+      </head>
+      <body>
+        <DirectionProvider direction={direction}>{children}</DirectionProvider>
+      </body>
+    </html>
+  )
+}
+```
+
+## How it works
+
+When you add components with `rtl: true` set in your `components.json`, the CLI automatically transforms classes and props to be RTL compatible:
+
+- Physical positioning classes like `left-*` and `right-*` are converted to logical equivalents like `start-*` and `end-*`.
+- Directional props are updated to use logical values.
+- Text alignment and spacing classes are adjusted accordingly.
+- Supported icons are automatically flipped using `rtl:rotate-180`.
+
+<Callout className="mt-6">
+  This happens to files that the CLI adds to your project. The components in the
+  npm package `@statosphere/ui` are the originals, so for an RTL site add them
+  with the CLI.
+</Callout>
+
+## Font Recommendations
+
+For the best RTL experience, we recommend using fonts that have proper support for your target language. [Noto](https://fonts.google.com/noto) is a great font family for this and it pairs well with Inter and Geist.
+
+## Animations
+
+The CLI also handles animation classes, automatically transforming physical directional animations to their logical equivalents. For example, `slide-in-from-right` becomes `slide-in-from-end`.
+
+This ensures animations like dropdowns, popovers, and tooltips animate in the correct direction based on the document's text direction.
+
+**A note on tw-animate-css:**
+
+There is a [known issue](https://github.com/Wombosvideo/tw-animate-css/issues/67) with the `tw-animate-css` library where the logical slide utilities are not working as expected. For now, make sure you pass in the `dir` prop to the content of an overlay.
+
+```tsx showLineNumbers /dir="rtl"/
+<Popover>
+  <PopoverTrigger>Open</PopoverTrigger>
+  <PopoverContent dir="rtl">
+    <div>Content</div>
+  </PopoverContent>
+</Popover>
+```
+
+```tsx showLineNumbers /dir="rtl"/
+<Tooltip>
+  <TooltipTrigger>Open</TooltipTrigger>
+  <TooltipContent dir="rtl">
+    <div>Content</div>
+  </TooltipContent>
+</Tooltip>
+```
+
+## Migrating existing components
+
+If you have existing components installed before enabling RTL, you can migrate them using the CLI as follows:
+
+<Steps>
+
+<Step>Run the migrate command</Step>
+
+```bash
+npx @statosphere/ui-cli@latest migrate rtl [path]
+```
+
+`[path]` accepts a path or glob pattern to migrate. If you don't provide a path, it will migrate all the files in the `ui` directory.
+
+### Manual Migration (Optional)
+
+The following components are not automatically migrated by the CLI. Follow the RTL support section for each component to manually migrate them.
+
+- [Calendar](/docs/components/calendar#rtl-support)
+- [Pagination](/docs/components/pagination#rtl-support)
+- [Sidebar](/docs/components/sidebar#rtl-support)
+
+### Migrate Icons
+
+Some icons like `ArrowRightIcon` or `ChevronLeftIcon` might need the `rtl:rotate-180` class to be flipped correctly.
+
+```tsx showLineNumbers /rtl:rotate-180/
+<ArrowRightIcon class="rtl:rotate-180" />
+```
+
+### Add direction component
+
+Add the direction component to your project, and the `DirectionProvider` to your root layout as in [Get Started](#get-started).
+
+```bash
+npx @statosphere/ui-cli@latest add direction
+```
+
+</Steps>

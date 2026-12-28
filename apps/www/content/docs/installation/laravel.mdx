@@ -21,7 +21,11 @@ A Laravel app serves whatever stands in its `public` folder before it asks a rou
 Start a new Laravel project with `laravel new my-app`, or go to the one you have. Then create the site in a folder beside `resources`:
 
 ```bash
-npx @statosphere/ui-cli@latest init --name site
+npx create-stato-site@latest site --style tailwind
+```
+
+```bash
+npx @statosphere/ui-cli@latest init --cwd site
 ```
 
 ### Build it into `public`

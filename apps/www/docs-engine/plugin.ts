@@ -114,7 +114,7 @@ export function docs({ site, docs: folder, examples: places, source, strict = tr
     const found = [...exampleFiles()].sort(([a], [b]) => (a < b ? -1 : 1));
     const imports = found.map(([, path], index) => `import e${index} from ${JSON.stringify(slash(relative(engine, path)).replace(/\.tsx$/, ""))};`);
     const entries = found.map(([name], index) => `  ${JSON.stringify(name)}: e${index},`);
-    const next = `${imports.join("\n")}\n\nexport const examples: Readonly<Record<string, () => JSX.Element>> = {\n${entries.join("\n")}\n};\n`;
+    const next = `${imports.join("\n")}\n\nexport const examples: Readonly<Record<string, () => JSX.Element | Promise<JSX.Element>>> = {\n${entries.join("\n")}\n};\n`;
     if (!existsSync(file) || readFileSync(file, "utf8") !== next) writeFileSync(file, next);
   };
   writeExamples();

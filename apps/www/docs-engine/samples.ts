@@ -19,8 +19,10 @@ const place = (file: string, code: string): string =>
   code.replace(/(from |import )"(@\/[^"]+)"/g, (_, before: string, path: string) => `${before}"${local(file, path)}"`);
 
 rmSync(target, { recursive: true, force: true });
-mkdirSync(join(target, "src"), { recursive: true });
+mkdirSync(join(target, "src/pages"), { recursive: true });
+writeFileSync(join(target, "src/pages/index.tsx"), "export default () => <p />;\n");
 writeFileSync(join(target, "package.json"), JSON.stringify({ name: "samples", private: true, type: "module" }));
+writeFileSync(join(target, "stato.config.ts"), 'export default { site: "https://example.com" };\n');
 writeFileSync(join(target, "tsconfig.json"), JSON.stringify({ extends: relative(target, join(site, "../../tsconfig.json")).replaceAll("\\", "/"), include: ["src"] }));
 
 let count = 0;
@@ -33,8 +35,10 @@ for (const page of globSync("content/docs/**/*.mdx", { cwd: site }).map((path) =
   const written = new Set<string>();
   for (const [, , , language = "", meta = "", code = ""] of readFileSync(join(site, page), "utf8").replaceAll("\r\n", "\n").matchAll(fence)) {
     if (/\bfragment\b/.test(meta) || (language !== "css" && !/^(import|export) /m.test(code))) continue;
-    const title = /title="([^"]+)"/.exec(meta)?.[1] ?? `src/sample-${count + 1}.${language}`;
-    if (!title.startsWith("src/")) continue;
+    const given = /title="([^"]+)"/.exec(meta)?.[1];
+    if (given === undefined && code.replace(/^import [\s\S]*?from "[^"]+";?$/gm, "").trim() === "") continue;
+    const title = given === undefined ? `src/sample-${count + 1}.${language}` : /(?:^|\/)(src\/.+)$/.exec(given)?.[1];
+    if (!title) continue;
     if (written.has(title)) {
       version += 1;
       const next = join(target, "src", `${name}-${version}`);

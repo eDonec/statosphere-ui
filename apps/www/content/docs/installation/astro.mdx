@@ -20,7 +20,11 @@ Astro and StatoSphere both write static files. Build one into the output of the 
 In the root of the Astro project:
 
 ```bash
-npx @statosphere/ui-cli@latest init --name app
+npx create-stato-site@latest app --style tailwind
+```
+
+```bash
+npx @statosphere/ui-cli@latest init --cwd app
 ```
 
 ### Build it into the output of Astro

@@ -1,0 +1,70 @@
+---
+title: Forms
+description: Build forms with StatoSphere and the components.
+---
+
+A form in HTML already sends its values, checks its fields and tells the visitor what is wrong. Start there, and add script for what is left.
+
+## Pick Your Approach
+
+<div className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-6">
+  <LinkedCard href="/docs/forms/native-validation">
+    <p className="font-medium">Native validation</p>
+    <p className="text-sm text-muted-foreground">
+      The browser checks the fields. Your own messages, and no script.
+    </p>
+  </LinkedCard>
+  <LinkedCard href="/docs/forms/state">
+    <p className="font-medium">Forms with state</p>
+    <p className="text-sm text-muted-foreground">
+      Values in `$state`: rules of your own, live messages, lists of fields.
+    </p>
+  </LinkedCard>
+  <LinkedCard href="/docs/forms/schema-validation">
+    <p className="font-medium">Schema validation</p>
+    <p className="text-sm text-muted-foreground">
+      One schema for all fields, with Valibot, Zod or another library.
+    </p>
+  </LinkedCard>
+</div>
+
+## Which one
+
+| Your form | Use |
+| --- | --- |
+| Asks for an email, a name, a number in a range | [Native validation](/docs/forms/native-validation) |
+| Has a rule between two fields, a counter, or fields that come and go | [Forms with state](/docs/forms/state) |
+| Shares its rules with an API, or has many of them | [Schema validation](/docs/forms/schema-validation) |
+
+All three use the same parts for the look: [`Field`](/docs/components/field) with its label, description and error, and the controls inside it.
+
+## Where the form goes
+
+A StatoSphere site has no server of its own. The form sends its values to an address you have: an API, a function of your host or a form service. Allow it in the policy of the site when it is on another domain:
+
+```ts title="stato.config.ts" showLineNumbers
+import { defineConfig } from "statosphere"
+
+export default defineConfig({
+  site: "https://example.com",
+  csp: {
+    "form-action": "'self' https://api.example.com",
+    "connect-src": "'self' https://api.example.com",
+  },
+})
+```
+
+`form-action` is for a form that the browser sends, `connect-src` for one that your code sends with `fetch`. Whatever you check in the page, check it again there.
+
+## Coming from a form library
+
+React Hook Form, TanStack Form and Formisch are for React, and they do not run here. This is where their parts went:
+
+| In React | Here |
+| --- | --- |
+| `useForm({ defaultValues })` | `$state` variables, or the default values in the HTML |
+| `register`, `Controller`, `form.Field` | `name`, `value` and `onInput` on the field |
+| `resolver: zodResolver(schema)` | [`schema["~standard"].validate(values)`](/docs/forms/schema-validation#validate-on-submit) |
+| `useFieldArray` | [A list in `$state`](/docs/forms/state#array-fields) |
+| `form.reset()` | `event.currentTarget.reset()`, or assign the first values |
+| `formState.isSubmitting` | [A `$state` boolean](/docs/forms/state#sending-the-form) |

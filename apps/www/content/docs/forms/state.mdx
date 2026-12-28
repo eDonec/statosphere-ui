@@ -1,0 +1,417 @@
+---
+title: Forms with state
+description: Build forms with $state, with rules of your own, live messages and lists of fields.
+---
+
+This guide builds a form whose values are in `$state`. You'll write rules as plain functions, show errors as the visitor types, and add and remove fields.
+
+## Demo
+
+We'll build the following form. It counts the characters of the description, and checks both fields when the form is sent.
+
+<ComponentPreview name="form-state-demo" className="sm:[&_[data-slot=preview]]:h-[700px]" />
+
+<Callout icon="info">
+  **Note:** For the purpose of this demo, browser validation is off, with
+  `novalidate`, to show how your own rules work. Many of them need no code at
+  all: see [Native validation](/docs/forms/native-validation).
+</Callout>
+
+## Approach
+
+- One `$state` for each value, bound with `value` and `onInput`.
+- Errors are a `$derived` of the values. There is nothing to keep in step.
+- A second state says whether to show them: after the first try to send, not while the visitor is still typing the first word.
+- `<Field />` components for the look, with `data-invalid` on the field and `aria-invalid` on the control.
+
+## Anatomy
+
+```tsx showLineNumbers
+<Field data-invalid={error !== ""}>
+  <FieldLabel for="title">Bug Title</FieldLabel>
+  <Input
+    id="title"
+    name="title"
+    value={title}
+    onInput={(event) => (title = event.currentTarget.value)}
+    aria-invalid={error !== ""}
+    aria-describedby="title-error"
+  />
+  <FieldDescription>Provide a concise title for your bug report.</FieldDescription>
+  <FieldError id="title-error">{error}</FieldError>
+</Field>
+```
+
+## Form
+
+### Write the rules
+
+A rule takes a value and returns a message, or an empty text when all is well. Keep rules out of the component: a function is easy to test and to share.
+
+```ts title="src/lib/bug-report.ts" showLineNumbers
+export function checkTitle(title: string): string {
+  if (title.length < 5) return "Bug title must be at least 5 characters."
+  if (title.length > 32) return "Bug title must be at most 32 characters."
+  return ""
+}
+
+export function checkDescription(description: string): string {
+  if (description.length < 20) {
+    return "Description must be at least 20 characters."
+  }
+  if (description.length > 100) {
+    return "Description must be at most 100 characters."
+  }
+  return ""
+}
+```
+
+### Build the form
+
+```tsx title="src/components/bug-report-form.tsx" showLineNumbers {13-17,19-25}
+import { Button } from "@/components/ui/button"
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+import { Textarea } from "@/components/ui/textarea"
+import { checkDescription, checkTitle } from "@/lib/bug-report"
+
+export function BugReportForm() {
+  let title = $state("")
+  let description = $state("")
+  let tried = $state(false)
+  const titleError = $derived(tried ? checkTitle(title) : "")
+  const descriptionError = $derived(tried ? checkDescription(description) : "")
+
+  function send(event: SubmitEvent) {
+    event.preventDefault()
+    tried = true
+    if (checkTitle(title) || checkDescription(description)) return
+    console.log({ title, description })
+  }
+
+  return (
+    <form novalidate onSubmit={send}>
+      <FieldGroup>
+        <Field data-invalid={titleError !== ""}>
+          <FieldLabel for="title">Bug Title</FieldLabel>
+          <Input
+            id="title"
+            name="title"
+            value={title}
+            onInput={(event) => (title = event.currentTarget.value)}
+            aria-invalid={titleError !== ""}
+            aria-describedby="title-error"
+            autocomplete="off"
+          />
+          <FieldError id="title-error">{titleError}</FieldError>
+        </Field>
+        <Field data-invalid={descriptionError !== ""}>
+          <FieldLabel for="description">Description</FieldLabel>
+          <Textarea
+            id="description"
+            name="description"
+            rows={6}
+            value={description}
+            onInput={(event) => (description = event.currentTarget.value)}
+            aria-invalid={descriptionError !== ""}
+            aria-describedby="description-count description-error"
+          />
+          <FieldDescription id="description-count">
+            {description.length} of 100 characters
+          </FieldDescription>
+          <FieldError id="description-error">{descriptionError}</FieldError>
+        </Field>
+        <Button type="submit">Submit</Button>
+      </FieldGroup>
+    </form>
+  )
+}
+```
+
+### Done
+
+`npx statosphere explain BugReportForm` shows what of this reaches the browser: the two rules, the handlers, and the lines that write an error into its element.
+
+## Validation
+
+### Validation Modes
+
+When to show an error is up to one expression.
+
+| Show it | Write |
+| --- | --- |
+| After the first try to send | `$derived(tried ? checkTitle(title) : "")` |
+| Once the visitor has left the field | A state `left`, set by `onBlur={() => (left = true)}` |
+| As they type | `$derived(checkTitle(title))` |
+| As they type, but not in an empty field | `$derived(title ? checkTitle(title) : "")` |
+
+### Rules between fields
+
+A `$derived` reads any number of values:
+
+```tsx showLineNumbers fragment
+const repeatError = $derived(
+  tried && repeat !== password ? "The passwords do not match." : ""
+)
+```
+
+### Ask the server
+
+Some answers only the server has, such as whether a name is taken. Ask when the field is left, and keep the answer in a state:
+
+```tsx title="src/components/username-field.tsx" showLineNumbers
+import { Field, FieldError, FieldLabel } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+
+export function UsernameField() {
+  let name = $state("")
+  let taken = $state(false)
+
+  async function ask() {
+    if (name === "") return
+    const asked = name
+    const answer = await fetch(
+      `https://api.example.com/users/${encodeURIComponent(asked)}`
+    )
+    if (asked === name) taken = answer.ok
+  }
+
+  return (
+    <Field data-invalid={taken}>
+      <FieldLabel for="username">Username</FieldLabel>
+      <Input
+        id="username"
+        name="username"
+        value={name}
+        onInput={(event) => {
+          name = event.currentTarget.value
+          taken = false
+        }}
+        onBlur={ask}
+        aria-invalid={taken}
+      />
+      <FieldError>{taken ? "This name is taken." : ""}</FieldError>
+    </Field>
+  )
+}
+```
+
+## Displaying Errors
+
+- Add `data-invalid` to `<Field />` for the color of the label.
+- Add `aria-invalid` to the control for its border, and for screen readers.
+- Give `<FieldError />` an `id` and name it in `aria-describedby`. It has the role `alert`, so a message that appears is read out.
+
+`FieldError` also takes a list in `errors={[{ message }]}`, and shows a list when there is more than one.
+
+## Working with Different Field Types
+
+### Input
+
+```tsx showLineNumbers
+<Input
+  value={title}
+  onInput={(event) => (title = event.currentTarget.value)}
+/>
+```
+
+For a number read `event.currentTarget.valueAsNumber`, which is `NaN` for an empty field.
+
+### Textarea
+
+```tsx showLineNumbers
+<Textarea
+  value={about}
+  onInput={(event) => (about = event.currentTarget.value)}
+/>
+```
+
+### Select
+
+```tsx showLineNumbers
+<Select value={language} onValueChange={(value) => (language = value)}>
+  <SelectTrigger id="language" aria-invalid={error !== ""}>
+    <SelectValue placeholder="Select" />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectItem value="en">English</SelectItem>
+    <SelectItem value="de">German</SelectItem>
+  </SelectContent>
+</Select>
+```
+
+### Checkbox
+
+A group of checkboxes is one array. Replace it, never change it in place:
+
+```tsx showLineNumbers
+<Checkbox
+  checked={tasks.includes("push")}
+  onCheckedChange={(checked) =>
+    (tasks = checked
+      ? [...tasks, "push"]
+      : tasks.filter((task) => task !== "push"))
+  }
+/>
+```
+
+### Radio Group
+
+```tsx showLineNumbers
+<RadioGroup value={plan} onValueChange={(value) => (plan = value)}>
+  <RadioGroupItem value="starter" id="plan-starter" />
+  <RadioGroupItem value="pro" id="plan-pro" />
+</RadioGroup>
+```
+
+### Switch
+
+```tsx showLineNumbers
+<Switch checked={twoFactor} onCheckedChange={(checked) => (twoFactor = checked)} />
+```
+
+## Resetting the Form
+
+Assign the first values. The fields follow.
+
+```tsx showLineNumbers fragment
+function reset() {
+  title = ""
+  description = ""
+  tried = false
+}
+```
+
+## Array Fields
+
+A list of fields is an array in `$state`, with an `id` for each row, so that a row keeps its text and its focus when another one goes.
+
+```tsx title="src/components/emails-form.tsx" showLineNumbers {11-12,15-24}
+import { Button } from "@/components/ui/button"
+import {
+  FieldDescription,
+  FieldError,
+  FieldLegend,
+  FieldSet,
+} from "@/components/ui/field"
+
+export function EmailsForm() {
+  let emails = $state([{ id: 1, address: "" }])
+  let next = $state(2)
+  const full = $derived(emails.length >= 5)
+
+  function add() {
+    emails = [...emails, { id: next, address: "" }]
+    next += 1
+  }
+
+  function change(id: number, address: string) {
+    emails = emails.map((email) =>
+      email.id === id ? { ...email, address } : email
+    )
+  }
+
+  return (
+    <FieldSet>
+      <FieldLegend variant="label">Email Addresses</FieldLegend>
+      <FieldDescription>
+        Add up to 5 email addresses where we can contact you.
+      </FieldDescription>
+      <div class="flex flex-col gap-4">
+        {emails.map((email) => (
+          <div key={email.id} class="flex gap-2">
+            <input
+              class="cn-input w-full"
+              type="email"
+              aria-label="Email address"
+              value={email.address}
+              onInput={(event) => change(email.id, event.currentTarget.value)}
+            />
+            <button
+              type="button"
+              hidden={emails.length === 1}
+              onClick={() =>
+                (emails = emails.filter((other) => other.id !== email.id))
+              }
+            >
+              Remove
+            </button>
+          </div>
+        ))}
+      </div>
+      <Button variant="outline" size="sm" disabled={full} onClick={add}>
+        Add Email Address
+      </Button>
+      <FieldError>{full ? "That is the most you can add." : ""}</FieldError>
+    </FieldSet>
+  )
+}
+```
+
+### Adding Items
+
+`emails = [...emails, item]`. The browser adds one row and leaves the others alone.
+
+### Removing Items
+
+`emails = emails.filter(…)`. Hide the button in the last row if one address is required.
+
+### Array Validation
+
+A `$derived` over the list says whether it is complete:
+
+```tsx showLineNumbers fragment
+const missing = $derived(emails.filter((email) => email.address === "").length)
+```
+
+## Sending the form
+
+```tsx title="src/components/contact-form.tsx" showLineNumbers {9-24}
+import { Button } from "@/components/ui/button"
+import { Field, FieldError, FieldLabel } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+
+export function ContactForm() {
+  let state = $state<"ready" | "sending" | "sent" | "failed">("ready")
+
+  async function send(event: SubmitEvent) {
+    event.preventDefault()
+    const form = event.currentTarget as HTMLFormElement
+    state = "sending"
+    try {
+      const answer = await fetch("https://api.example.com/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      })
+      state = answer.ok ? "sent" : "failed"
+      if (answer.ok) form.reset()
+    } catch {
+      state = "failed"
+    }
+  }
+
+  return (
+    <form onSubmit={send}>
+      <Field data-disabled={state === "sending"}>
+        <FieldLabel for="email">Email</FieldLabel>
+        <Input id="email" name="email" type="email" required />
+        <FieldError>
+          {state === "failed" ? "That did not arrive. Try again." : ""}
+        </FieldError>
+      </Field>
+      <Button type="submit" disabled={state === "sending"}>
+        {state === "sending" ? "Sending" : state === "sent" ? "Sent" : "Send"}
+      </Button>
+    </form>
+  )
+}
+```
+
+The values come from the form here, with `FormData`, so the fields need no state at all. Use the state for what the page has to know.

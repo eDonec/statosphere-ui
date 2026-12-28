@@ -83,3 +83,7 @@ It builds again as soon as any page also imports `../examples/count` itself, eve
 ## Blocks
 
 Every live example of the documentation: `docs:examples` in `apps/www/docs-engine/plugin.ts` is such a module. `shimmer-once` fails on it today, and so do all examples of the carousel, whose buttons take `disabled` and `onClick` from its state. Four examples of the code block and its page wait on the branch `code-block-page`.
+
+## Until it is released
+
+`apps/www/docs-engine/plugin.ts` writes the index of the examples to `docs-engine/examples.generated.ts`, a real file that git ignores, when the config is read and before each build. When StatoSphere follows components through modules of a plugin, the index goes back to the plugin module `docs:examples`.

@@ -1,0 +1,107 @@
+---
+title: Tabs
+description: A set of layered sections of content—known as tab panels—that are displayed one at a time.
+---
+
+<ComponentPreview name="tabs-demo" previewClassName="h-96" />
+
+## Installation
+
+<Install name="tabs" />
+
+## Usage
+
+```tsx showLineNumbers
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+```
+
+```tsx showLineNumbers
+<Tabs defaultValue="account" class="w-[400px]">
+  <TabsList>
+    <TabsTrigger value="account">Account</TabsTrigger>
+    <TabsTrigger value="password">Password</TabsTrigger>
+  </TabsList>
+  <TabsContent value="account">Make changes to your account here.</TabsContent>
+  <TabsContent value="password">Change your password here.</TabsContent>
+</Tabs>
+```
+
+## Composition
+
+Use the following composition to build `Tabs`:
+
+```text
+Tabs
+├── TabsList
+│   ├── TabsTrigger
+│   └── TabsTrigger
+├── TabsContent
+└── TabsContent
+```
+
+## Line
+
+Use the `variant="line"` prop on `TabsList` for a line style.
+
+<ComponentPreview name="tabs-line" />
+
+## Vertical
+
+Use `orientation="vertical"` for vertical tabs.
+
+<ComponentPreview name="tabs-vertical" />
+
+## Disabled
+
+<ComponentPreview name="tabs-disabled" />
+
+## Icons
+
+<ComponentPreview name="tabs-icons" />
+
+## RTL
+
+To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
+
+<ComponentPreview name="tabs-rtl" direction="rtl" />
+
+## API Reference
+
+### Tabs
+
+Holds which tab is chosen. Without a `defaultValue` it is the first one that is not disabled, and `null` chooses none.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `defaultValue` | `string \| number \| null` | - |
+| `onValueChange` | `(value: string \| number, event: MouseEvent) => void` | - |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+
+### TabsList
+
+The arrow keys, Home and End move between its tabs.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"default" \| "line"` | `"default"` |
+| `activateOnFocus` | `boolean` | `false` |
+| `loopFocus` | `boolean` | `true` |
+
+### TabsTrigger
+
+A `<button>` with the role `tab`.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `string \| number` | - |
+| `disabled` | `boolean` | `false` |
+
+### TabsContent
+
+Every panel is in the page, so its text can be found and read without waiting.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `string \| number` | - |
+
+`event.preventDefault()` in `onValueChange` refuses the change.

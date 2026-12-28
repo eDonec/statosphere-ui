@@ -74,4 +74,4 @@ login-01/
 
 The expected files of the corpus tests come from running shadcn's own code on the same input.
 
-`test/cli/fixtures/components` holds a few items that the end to end tests need. One is used only while `packages/ui` or the website has none of that name.
+`test/cli/fixtures/components` holds a few items that the end to end tests need. One is used only while `packages/ui` or the website has none of that name, except `alert-dialog`, whose fixture always wins because a test asserts the exact item.

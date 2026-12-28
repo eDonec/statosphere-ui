@@ -27,6 +27,10 @@ export default async function setup() {
   const output = path.join(WORK_DIR, "r")
   await fs.copy(path.join(ROOT_DIR, "packages/ui/src"), path.join(components, "src"))
   await addMissing(path.join(FIXTURES_DIR, "ui"), path.join(components, "src/ui"))
+  await fs.copy(
+    path.join(FIXTURES_DIR, "ui/alert-dialog.tsx"),
+    path.join(components, "src/ui/alert-dialog.tsx")
+  )
   await fs.ensureDir(blocks)
   const authored = path.join(ROOT_DIR, "apps/www/src/blocks")
   if (await fs.pathExists(authored)) {

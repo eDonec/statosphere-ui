@@ -168,7 +168,7 @@ const registryOne = await createRegistryServer(
           content:
             "export function Quux() {\n  return <div>Quux Component from Registry 2</div>\n}",
           type: "registry:page",
-          target: "app/quux/page.tsx",
+          target: "src/pages/quux.tsx",
         },
       ],
     },
@@ -618,7 +618,7 @@ describe("registries", () => {
     await npxStatoUi(fixturePath, ["add", "@one/quux"])
 
     expect(
-      await fs.pathExists(path.join(fixturePath, "app/quux/page.tsx"))
+      await fs.pathExists(path.join(fixturePath, "src/pages/quux.tsx"))
     ).toBe(true)
     expect(
       await fs.pathExists(path.join(fixturePath, "components/ui/two.tsx"))
@@ -1195,7 +1195,7 @@ describe("registries:init", () => {
     const componentsJson = await fs.readJson(
       path.join(fixturePath, "components.json")
     )
-    expect(componentsJson.style).toBe("new-york")
+    expect(componentsJson.style).toBe("nova")
     expect(componentsJson.tailwind.baseColor).toBe("neutral")
     expect(componentsJson.registries).toMatchInlineSnapshot(`
       {
@@ -1267,7 +1267,7 @@ describe("registries:init", () => {
     const componentsJson = await fs.readJson(
       path.join(fixturePath, "components.json")
     )
-    expect(componentsJson.style).toBe("new-york")
+    expect(componentsJson.style).toBe("nova")
     expect(componentsJson.tailwind.baseColor).toBe("neutral")
     expect(componentsJson.registries).toMatchInlineSnapshot(`
       {

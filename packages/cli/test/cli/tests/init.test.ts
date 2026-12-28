@@ -119,7 +119,7 @@ describe("shadcn init - vite-app", () => {
       "utf-8"
     )
     expect(alertDialogContent).toContain(
-      'import { Button } from "#custom/components/ui/button"'
+      'import { Button, type ButtonProps } from "#custom/components/ui/button"'
     )
     expect(alertDialogContent).toContain(
       'import { cn } from "#custom/lib/utils"'
@@ -226,7 +226,7 @@ describe("shadcn init - custom style", async () => {
     const componentsJson = await fs.readJson(
       path.join(fixturePath, "components.json")
     )
-    expect(componentsJson.style).toBe("new-york")
+    expect(componentsJson.style).toBe("nova")
     expect(componentsJson.tailwind.baseColor).toBe("neutral")
 
     expect(await fs.pathExists(path.join(fixturePath, "lib/utils.ts"))).toBe(
@@ -287,7 +287,7 @@ describe("shadcn init - custom style", async () => {
     const componentsJson = await fs.readJson(
       path.join(fixturePath, "components.json")
     )
-    expect(componentsJson.style).toBe("new-york")
+    expect(componentsJson.style).toBe("nova")
     expect(componentsJson.tailwind.baseColor).toBe("neutral")
 
     expect(await fs.pathExists(path.join(fixturePath, "lib/utils.ts"))).toBe(
@@ -352,7 +352,7 @@ describe("shadcn init - custom style", async () => {
     const componentsJson = await fs.readJson(
       path.join(fixturePath, "components.json")
     )
-    expect(componentsJson.style).toBe("new-york")
+    expect(componentsJson.style).toBe("nova")
     expect(componentsJson.tailwind.baseColor).toBe("neutral")
 
     expect(await fs.pathExists(path.join(fixturePath, "lib/utils.ts"))).toBe(

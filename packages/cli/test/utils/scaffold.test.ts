@@ -66,8 +66,12 @@ describe("defaultScaffold", () => {
   }
 
   it("should copy the template of the package to the project path", async () => {
-    vi.mocked(fs.existsSync).mockImplementation((p: any) =>
-      p.toString().endsWith(path.join("templates", "site"))
+    const templatePath = path.resolve(
+      import.meta.dirname,
+      "../../templates/site"
+    )
+    vi.mocked(fs.existsSync).mockImplementation(
+      (p: any) => path.resolve(p.toString()) === templatePath
     )
     const template = createTestTemplate()
 
@@ -78,7 +82,7 @@ describe("defaultScaffold", () => {
     })
 
     expect(vi.mocked(fs.copy)).toHaveBeenCalledWith(
-      path.resolve(process.cwd(), "templates", "site"),
+      templatePath,
       "/test/my-app",
       expect.objectContaining({ filter: expect.any(Function) })
     )

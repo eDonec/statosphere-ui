@@ -15,6 +15,8 @@ import {
   vi,
 } from "vitest"
 
+vi.mock("../../package.json", () => ({ default: { version: "4.6.0" } }))
+
 vi.mock("../../src/highlighter.ts", () => ({
   highlighter: {
     error: (value: string) => value,

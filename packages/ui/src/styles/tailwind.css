@@ -667,3 +667,10 @@
     -webkit-text-fill-color: currentColor;
   }
 }
+
+@custom-variant data-pressed {
+  &:where([data-pressed]:not([data-pressed="false"])),
+  &:where([aria-pressed="true"]) {
+    @slot;
+  }
+}

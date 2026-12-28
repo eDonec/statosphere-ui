@@ -16,7 +16,7 @@ export default defineConfig({
   use: { baseURL: address, contextOptions: { reducedMotion: "reduce" } },
   webServer: { command: `node test/serve.ts ${port}`, url: `${address}/button/Plain/`, reuseExistingServer: false },
   projects: [
-    { name: "chromium", use: devices["Desktop Chrome"] },
+    { name: "chromium", use: { ...devices["Desktop Chrome"], launchOptions: { ignoreDefaultArgs: ["--hide-scrollbars"] } } },
     { name: "firefox", use: devices["Desktop Firefox"] },
     { name: "webkit", use: devices["Desktop Safari"] },
   ].filter(({ name }) => engines.includes(name)),

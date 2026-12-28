@@ -151,6 +151,18 @@ The popup stands alone in a `<div class="anchoring">`. Firefox places an anchore
 
 Nothing to do. `ui.css` keeps a closing `<dialog>` or popover on the screen while `data-closed:animate-out` runs, through `transition-behavior: allow-discrete`. Never wait for `animationend`.
 
+`data-starting-style:` and `data-ending-style:` work too, on the children of a `<dialog>`, on a popover and on the child of a `data-slot="*-viewport"` in either: they follow `@starting-style` and the closed state, and the attribute where a script sets one.
+
+What each engine can do, in `ui.css`:
+
+| Engine | Popover | `<dialog>` |
+| --- | --- | --- |
+| Chromium | `display` and `overlay` change at the end | the same |
+| Firefox | stays laid out with `visibility: hidden`, which changes at the end | the same |
+| WebKit | as in Firefox | closes at once: WebKit does not focus what is still hidden when a dialog opens |
+
+A dialog-like component (alert dialog, sheet, drawer) is built from the parts of `src/lib/modal.tsx`.
+
 ## Forms
 
 A form control is the native control, or has one inside it with the `name`, so that a form sends it, resets it and checks it without script. What is drawn follows it with `:checked`, `:user-invalid` and `:disabled`.
@@ -168,6 +180,8 @@ ENGINES=chromium,firefox,webkit npm run test:browser  # before you call it done
 - Find elements by role and name. Press keys with `page.keyboard`. Never `waitForTimeout` to make a test pass, only to show that something does not happen.
 - WebKit moves focus with `Alt+Tab` and does not focus a button that is clicked.
 - Then fill in the ledger: `npm run parity:tests -- <name>`, as in `parity/tests/README.md`.
+
+`restyle(page, css)` slows an animation down from a test, and `finish(page)` ends it.
 
 ## Bench
 

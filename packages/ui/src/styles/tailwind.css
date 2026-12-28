@@ -43,6 +43,24 @@
   }
 }
 
+@custom-variant data-starting-style {
+  &:where([data-starting-style]) {
+    @slot;
+  }
+  @starting-style {
+    &:where(:popover-open, dialog:is([open], :popover-open) > *, dialog:is([open], :popover-open) > [data-slot$="-viewport"] > *) {
+      @slot;
+    }
+  }
+}
+
+@custom-variant data-ending-style {
+  &:where([data-ending-style]),
+  &:where([popover]:not(:popover-open), dialog:not([open], :popover-open) > *, dialog:not([open], :popover-open) > [data-slot$="-viewport"] > *) {
+    @slot;
+  }
+}
+
 @custom-variant data-checked {
   &:where([data-state="checked"]),
   &:where([data-checked]:not([data-checked="false"])),
@@ -118,6 +136,13 @@
 @custom-variant data-vertical {
   &:where([data-orientation="vertical"]) {
     @slot;
+  }
+}
+
+@utility transition-all {
+  @supports not (overlay: auto) {
+    transition-property: all, visibility;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function)), linear(0.01, 1);
   }
 }
 

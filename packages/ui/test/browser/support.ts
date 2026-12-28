@@ -26,5 +26,17 @@ export const test = base.extend<Fixtures>({
 export const settled = (page: Page): Promise<void> =>
   page.evaluate(async () => {
     await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
-    await Promise.allSettled(document.getAnimations().filter((animation) => animation.timeline === document.timeline).map((animation) => animation.finished));
+    await Promise.allSettled(document.getAnimations().filter(({ timeline }) => timeline === document.timeline).map((animation) => animation.finished));
+  });
+
+export const restyle = (page: Page, css: string): Promise<void> =>
+  page.evaluate((text) => {
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(text);
+    document.adoptedStyleSheets.push(sheet);
+  }, css);
+
+export const finish = (page: Page): Promise<void> =>
+  page.evaluate(() => {
+    for (const animation of document.getAnimations()) if (animation.timeline === document.timeline) animation.finish();
   });

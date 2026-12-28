@@ -92,9 +92,6 @@
     white-space: normal;
     cursor: auto;
     pointer-events: auto;
-    transition:
-      display var(--tw-duration, 200ms) allow-discrete,
-      overlay var(--tw-duration, 200ms) allow-discrete;
   }
 
   dialog {
@@ -102,6 +99,11 @@
     width: auto;
     height: auto;
     overflow: auto;
+  }
+
+  dialog > * {
+    --tw-translate-x: 0;
+    --tw-translate-y: 0;
   }
 
   dialog[popover] {
@@ -117,6 +119,60 @@
   dialog:not([open], :popover-open) * {
     pointer-events: none;
     animation-fill-mode: forwards;
+  }
+
+  @supports (overlay: auto) {
+    :where(dialog, [popover]) {
+      transition:
+        display var(--tw-duration, 200ms) allow-discrete,
+        overlay var(--tw-duration, 200ms) allow-discrete;
+    }
+
+    [popover]:not(:popover-open) {
+      display: none !important;
+    }
+  }
+
+  @supports not (overlay: auto) {
+    :where([popover]) {
+      display: block;
+      position: fixed;
+      z-index: 50;
+
+      &,
+      * {
+        transition-property: none;
+      }
+    }
+
+    [popover]:not(:popover-open) {
+      visibility: hidden;
+      transition: visibility var(--tw-duration, 200ms);
+    }
+  }
+
+  @supports (-moz-appearance: none) {
+    :where(dialog) {
+      display: block;
+      position: fixed;
+      z-index: 50;
+
+      &,
+      * {
+        transition-property: none;
+      }
+    }
+
+    dialog:not([open], :popover-open) {
+      visibility: hidden;
+      transition: visibility var(--tw-duration, 200ms);
+    }
+  }
+
+  @supports not ((overlay: auto) or (-moz-appearance: none)) {
+    dialog:not([open], :popover-open) {
+      display: none !important;
+    }
   }
 
   :root:has(dialog:modal, [data-modal=""]:popover-open:not([data-hovered])) {

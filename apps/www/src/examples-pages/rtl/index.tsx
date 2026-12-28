@@ -1,0 +1,63 @@
+import { DirectionProvider } from "@statosphere/ui/direction";
+import { FieldSeparator } from "@statosphere/ui/field";
+import { NativeSelect, NativeSelectOption } from "@statosphere/ui/native-select";
+import { type Language, languages, Translation } from "../../lib/language";
+import { AppearanceSettings } from "./appearance-settings";
+import { ButtonGroupDemo } from "./button-group-demo";
+import { ButtonGroupNested } from "./button-group-nested";
+import { EmptyAvatarGroup } from "./empty-avatar-group";
+import { FieldCheckbox } from "./field-checkbox";
+import { FieldHear } from "./field-hear";
+import { FieldSlider } from "./field-slider";
+import { ItemDemo } from "./item-demo";
+import { SpinnerBadge } from "./spinner-badge";
+import { SpinnerEmpty } from "./spinner-empty";
+
+const column = "flex flex-col gap-6 *:[div]:w-full *:[div]:max-w-full";
+const shown = languages.filter(({ dir }) => dir === "rtl");
+
+const Board = ({ language }: { language: Language }) => (
+  <div class="grid gap-8 p-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 xl:gap-6 2xl:gap-8">
+    <div class={column}>
+      <EmptyAvatarGroup />
+      <SpinnerBadge />
+      <FieldSlider />
+    </div>
+    <div class={column}>
+      <ItemDemo />
+      <FieldSeparator class="my-4">{language === "he" ? "הגדרות מראה" : "إعدادات المظهر"}</FieldSeparator>
+      <AppearanceSettings />
+    </div>
+    <div class={`order-first lg:hidden xl:order-last xl:flex ${column}`}>
+      <ButtonGroupDemo />
+      <FieldCheckbox />
+      <div class="flex justify-between gap-4">
+        <ButtonGroupNested />
+      </div>
+      <FieldHear />
+      <SpinnerEmpty />
+    </div>
+  </div>
+);
+
+export function RtlComponents() {
+  let language = $state<Language>("ar");
+  return (
+    <div class="style-nova relative" data-slot="rtl-components">
+      <NativeSelect size="sm" aria-label="Language" class="absolute -top-12 right-52 hidden lg:block" autocomplete="off" onChange={(event) => (language = event.currentTarget.value as Language)}>
+        {shown.map(({ value, label }) => (
+          <NativeSelectOption value={value}>{label}</NativeSelectOption>
+        ))}
+      </NativeSelect>
+      {shown.map(({ value, dir }) => (
+        <div dir={dir} lang={value} data-lang={value} hidden={language !== value}>
+          <Translation.Provider value={{ language: value, dir }}>
+            <DirectionProvider direction={dir}>
+              <Board language={value} />
+            </DirectionProvider>
+          </Translation.Provider>
+        </div>
+      ))}
+    </div>
+  );
+}

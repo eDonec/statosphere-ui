@@ -6,6 +6,7 @@ import { DividendIncome } from "./cards/dividend-income";
 import { EmptyDistributeTrack } from "./cards/empty-distribute-track";
 import { NewMilestone } from "./cards/new-milestone";
 import { NotificationSettings } from "./cards/notification-settings";
+import { Payments } from "./cards/payments";
 import { PowerUsage } from "./cards/power-usage";
 import { QrConnect } from "./cards/qr-connect";
 import { SavingsTargets } from "./cards/savings-targets";
@@ -89,6 +90,7 @@ export const Cards = () => (
       </div>
       <div class="hidden flex-col gap-(--gap) md:flex">
         <QrConnect />
+        <Payments />
       </div>
       <div class="hidden flex-col gap-(--gap) min-[1900px]:flex">
         <EmptyDistributeTrack />

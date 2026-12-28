@@ -41,10 +41,11 @@ Port all of shadcn/ui, its component library and its website, to StatoSphere. Th
 | Phase | Work | Exit |
 | --- | --- | --- |
 | 0 Foundation | Monorepo, site skeleton, styles pipeline, icons, ledger, size bench, browser tests, conventions. Proved on Button, Dialog, Dropdown Menu, Select, Tabs, Combobox | The six pass parity, behaviour and size |
-| 1 Components | The others, in families: forms, overlays, menus, navigation, layout, data and dates, charts engine | Ledger: `ui`, `hooks`, `lib` done |
-| 2 Website | Shell and docs engine first. Then docs text, examples, blocks, charts, colours, themes, create, typeset, home, example apps, registry endpoints, search, feeds, `llms.txt` | Ledger: site done |
+| 1 Components | The others, in families: forms, overlays, menus, navigation, layout, data and dates | Ledger: `ui`, `hooks`, `lib` done |
+| 2 Website | Shell and docs engine first. Then docs text, examples, blocks, colours, themes, create, typeset, home, example apps, registry endpoints, search, feeds, `llms.txt` | Ledger: site done |
 | 3 CLI and registry | Commands, schema, MCP, templates, skills | A new site made from the published package |
-| 4 Proof | Side by side pictures with the reference, accessibility, keyboard, sizes, links, docs walk-through by an agent that has seen nothing | All of "Done means" |
+| 4 Charts | `docs/exclusions/later.md` | No `data-later` left |
+| 5 Proof | Side by side pictures with the reference, accessibility, keyboard, sizes, links, docs walk-through by an agent that has seen nothing | All of "Done means" |
 
 ## Working in parallel
 

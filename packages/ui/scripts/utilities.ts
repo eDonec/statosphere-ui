@@ -1,6 +1,12 @@
 export const split = (utility: string): readonly [variants: string, look: string] => {
-  const [, variants = "", look = utility] = /^((?:(?:[^\s:[\]]|\[[^\]]*\])*:)*)(.+)$/.exec(utility) ?? [];
-  return [variants, look];
+  let depth = 0;
+  let at = 0;
+  for (const [index, letter] of [...utility].entries()) {
+    if ("[(".includes(letter)) depth += 1;
+    else if ("])".includes(letter)) depth -= 1;
+    else if (letter === ":" && depth === 0) at = index + 1;
+  }
+  return [utility.slice(0, at), utility.slice(at)];
 };
 
 const logical: readonly (readonly [string, string])[] = [

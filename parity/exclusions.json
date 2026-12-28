@@ -11,6 +11,7 @@
     { "match": "{example,preview}/{ai-sdk,attachment,bubble,chat,checkpoint,confirmation,context-demo,chain-of-thought,inline-citation,marker,message,model-selector,plan-,prompt-input,questionnaire,queue,reasoning,sources,stack-trace,subagent,suggestion,task,tanstack-ai,terminal,test-results,tool-,trace,file-tree-demo,markdown,code-block-chat}*#*", "category": "chat", "reason": "An example of a chat component or AI element" },
     { "match": "docs/{ai-elements,helpers,react/}*#*", "category": "chat", "reason": "Docs of chat and AI" },
     { "match": "docs/components/{attachment,bubble,marker,message,message-scroller,questionnaire,trace}#*", "category": "chat", "reason": "Docs of a chat component" },
+    { "match": "docs/components/code-block#{heading:Trace,heading:Message,heading:Markdown,preview:code-block-trace,preview:code-block-chat,preview:code-block-markdown}", "category": "chat", "reason": "Code inside a chat component or a streamed answer" },
     { "match": "style/*#class:cn-{message,bubble,attachment,marker,trace,questionnaire}*", "category": "chat", "reason": "The look of a chat component" },
     { "match": "docs/directory#*", "category": "directory", "reason": "The directory page" },
     { "match": "style/*#class:cn-*-{aria,ui-sdk}", "category": "other-base", "reason": "Selectors of another base" },

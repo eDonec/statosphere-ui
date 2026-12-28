@@ -41,7 +41,7 @@ const cliText = walk("packages/cli")
   .map(text)
   .join("\n");
 const site = walk("apps/www/dist");
-const native = new Set(["disabled", "value", "id", "name", "placeholder", "required", "form", "type", "tabIndex", "role", "dir", "autoComplete", "min", "max", "step", "src", "alt"]);
+const native = new Set(["disabled", "value", "id", "name", "placeholder", "required", "form", "type", "tabIndex", "role", "dir", "autoComplete", "min", "max", "step", "src", "alt", "style", "onClick"]);
 const renamed: Record<string, string> = { readOnly: "readonly", className: "class" };
 
 const surface = (from: Module, name: string): string => {
@@ -104,7 +104,7 @@ function shown({ id, kind, needs }: Item, need: string): boolean {
     if (fact === "slot") return reaches(ours, part!, new RegExp(`["']${what}["']`));
     if (fact === "class") return reaches(ours, part!, new RegExp(`\\b${what}(?![\\w-])`));
     const own = surface(ours, part!);
-    return new RegExp(`\\b${renamed[what!] ?? what}\\b`).test(own) || (native.has(what!) && /Props</.test(own));
+    return new RegExp(`\\b${renamed[what!] ?? what}\\b`).test(own) || (native.has(what!) && /Props\b/.test(own));
   }
   if (kind === "example") return /export default|export \{ \w+ as default/.test(text(`apps/www/src/examples/${name}.tsx`));
   if (kind === "preview") return exists(`apps/www/src/previews/${name}.tsx`);

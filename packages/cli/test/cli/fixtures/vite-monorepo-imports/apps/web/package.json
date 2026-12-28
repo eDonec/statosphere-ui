@@ -7,6 +7,11 @@
   },
   "dependencies": {
     "@workspace/ui": "workspace:*",
-    "tailwindcss": "^4.2.1"
+    "tailwindcss": "^4.2.1",
+    "statosphere": "^0.4.0"
+  },
+  "scripts": {
+    "dev": "stato dev",
+    "build": "stato build"
   }
 }

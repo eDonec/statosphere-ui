@@ -5,6 +5,7 @@ import { highlighter } from "./highlighter.ts";
 import { logger } from "./logger.ts";
 
 const FRAMEWORK_CONFIG_FILES = [
+  "stato.config.*",
   "next.config.*",
   "vite.config.*",
   "astro.config.*",
@@ -41,6 +42,15 @@ export async function isMonorepoRoot(cwd: string) {
   return false;
 }
 
+async function dependsOnStatosphere(folder: string) {
+  try {
+    const { dependencies, devDependencies } = await fs.readJson(path.resolve(folder, "package.json"));
+    return Boolean(dependencies?.statosphere ?? devDependencies?.statosphere);
+  } catch {
+    return false;
+  }
+}
+
 export async function getMonorepoTargets(cwd: string) {
   const patterns = await getWorkspacePatterns(cwd);
 
@@ -74,7 +84,7 @@ export async function getMonorepoTargets(cwd: string) {
       return matches.length > 0;
     });
 
-    if (hasComponentsJson || hasFrameworkConfig) {
+    if (hasComponentsJson || hasFrameworkConfig || (await dependsOnStatosphere(fullPath))) {
       targets.push({
         name: dir,
         hasConfig: hasComponentsJson,

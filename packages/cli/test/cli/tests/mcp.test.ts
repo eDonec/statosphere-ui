@@ -8,9 +8,9 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import {
   createFixtureTestDirectory,
   getRegistryUrl,
-  SHADCN_CLI_PATH,
-} from "../utils/helpers"
-import { configureRegistries, createRegistryServer } from "../utils/registry"
+  CLI_PATH,
+} from "../utils/helpers.ts"
+import { configureRegistries, createRegistryServer } from "../utils/registry.ts"
 
 type NegotiationMode = NonNullable<ClientOptions["versionNegotiation"]>["mode"]
 
@@ -61,7 +61,7 @@ describe("shadcn mcp", () => {
     await client.connect(
       new StdioClientTransport({
         command: "node",
-        args: [SHADCN_CLI_PATH, "mcp"],
+        args: [CLI_PATH, "mcp"],
         cwd: fixturePath,
         env: { ...getDefaultEnvironment(), REGISTRY_URL: getRegistryUrl() },
       })

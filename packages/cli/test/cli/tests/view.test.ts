@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
-import { createFixtureTestDirectory, npxShadcn } from "../utils/helpers"
-import { configureRegistries, createRegistryServer } from "../utils/registry"
+import { createFixtureTestDirectory, npxStatoUi } from "../utils/helpers.ts"
+import { configureRegistries, createRegistryServer } from "../utils/registry.ts"
 
 const registryShadcn = await createRegistryServer(
   [
@@ -36,7 +36,7 @@ const registryShadcn = await createRegistryServer(
     {
       name: "alert-dialog",
       type: "registry:ui",
-      registryDependencies: ["button"],
+      registryDependencies: ["button", "props", "utils"],
       files: [
         {
           path: "components/ui/alert-dialog.tsx",
@@ -173,9 +173,9 @@ describe("shadcn view", () => {
   it("should view a single component from shadcn registry", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
     await configureRegistries(fixturePath, {
-      "@shadcn": "http://localhost:9080/r/{name}",
+      "@statosphere": "http://localhost:9080/r/{name}",
     })
-    const output = await npxShadcn(fixturePath, ["view", "button"])
+    const output = await npxStatoUi(fixturePath, ["view", "button"])
 
     const parsed = JSON.parse(output.stdout)
 
@@ -184,7 +184,7 @@ describe("shadcn view", () => {
       type: "registry:ui",
       files: expect.arrayContaining([
         expect.objectContaining({
-          path: "registry/new-york-v4/ui/button.tsx",
+          path: "registry/nova/ui/button.tsx",
           type: "registry:ui",
         }),
       ]),
@@ -193,7 +193,7 @@ describe("shadcn view", () => {
 
   it("should view multiple components from shadcn registry", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
-    const output = await npxShadcn(fixturePath, ["view", "button", "card"])
+    const output = await npxStatoUi(fixturePath, ["view", "button", "card"])
 
     const parsed = JSON.parse(output.stdout)
     expect(parsed).toHaveLength(2)
@@ -202,16 +202,16 @@ describe("shadcn view", () => {
 
   it("should view component with registry dependencies", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
-    const output = await npxShadcn(fixturePath, ["view", "alert-dialog"])
+    const output = await npxStatoUi(fixturePath, ["view", "alert-dialog"])
 
     expect(JSON.parse(output.stdout)).toMatchObject([
       {
         name: "alert-dialog",
         type: "registry:ui",
-        registryDependencies: ["button"],
+        registryDependencies: ["button", "props", "utils"],
         files: expect.arrayContaining([
           expect.objectContaining({
-            path: "registry/new-york-v4/ui/alert-dialog.tsx",
+            path: "registry/nova/ui/alert-dialog.tsx",
             type: "registry:ui",
           }),
         ]),
@@ -221,7 +221,7 @@ describe("shadcn view", () => {
 
   it("should view component from URL without needing config", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
-    const output = await npxShadcn(fixturePath, [
+    const output = await npxStatoUi(fixturePath, [
       "view",
       "http://localhost:9081/r/foo.json",
     ])
@@ -271,7 +271,7 @@ describe("shadcn view", () => {
 
   it("should view multiple URLs without needing config", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
-    const output = await npxShadcn(fixturePath, [
+    const output = await npxStatoUi(fixturePath, [
       "view",
       "http://localhost:9081/r/foo.json",
       "http://localhost:9082/registry/item.json",
@@ -288,7 +288,7 @@ describe("shadcn view", () => {
       "@one": "http://localhost:9081/r/{name}",
     })
 
-    const output = await npxShadcn(fixturePath, ["view", "@one/foo"])
+    const output = await npxStatoUi(fixturePath, ["view", "@one/foo"])
 
     expect(JSON.parse(output.stdout)).toMatchObject([
       {
@@ -318,7 +318,7 @@ describe("shadcn view", () => {
       "@two": "http://localhost:9082/registry/{name}",
     })
 
-    const output = await npxShadcn(fixturePath, [
+    const output = await npxStatoUi(fixturePath, [
       "view",
       "@one/foo",
       "@two/item",
@@ -336,7 +336,7 @@ describe("shadcn view", () => {
       "@one": "http://localhost:9081/r/{name}",
     })
 
-    const output = await npxShadcn(fixturePath, ["view", "@one/bar"])
+    const output = await npxStatoUi(fixturePath, ["view", "@one/bar"])
 
     expect(JSON.parse(output.stdout)).toMatchObject([
       {
@@ -360,7 +360,7 @@ describe("shadcn view", () => {
       "@two": "http://localhost:9082/registry/{name}",
     })
 
-    const output = await npxShadcn(fixturePath, ["view", "@one/complex"])
+    const output = await npxStatoUi(fixturePath, ["view", "@one/complex"])
 
     expect(JSON.parse(output.stdout)).toMatchObject([
       {
@@ -388,7 +388,7 @@ describe("shadcn view", () => {
       },
     })
 
-    const output = await npxShadcn(fixturePath, ["view", "@two/secure-item"])
+    const output = await npxStatoUi(fixturePath, ["view", "@two/secure-item"])
 
     expect(JSON.parse(output.stdout)).toMatchObject([
       {
@@ -411,7 +411,7 @@ describe("shadcn view", () => {
       "@two": "http://localhost:9082/registry/bearer/{name}",
     })
 
-    const output = await npxShadcn(fixturePath, ["view", "@two/secure-item"])
+    const output = await npxStatoUi(fixturePath, ["view", "@two/secure-item"])
     expect(output.stdout).toContain("Unauthorized")
   })
 
@@ -429,7 +429,7 @@ describe("shadcn view", () => {
 
     process.env.BEARER_TOKEN = "EXAMPLE_BEARER_TOKEN"
 
-    const output = await npxShadcn(fixturePath, [
+    const output = await npxStatoUi(fixturePath, [
       "view",
       "@two/secure-item",
       "@one/foo",
@@ -457,7 +457,7 @@ describe("shadcn view", () => {
       "@one": "http://localhost:9081/r/{name}",
     })
 
-    const output = await npxShadcn(fixturePath, [
+    const output = await npxStatoUi(fixturePath, [
       "view",
       "http://localhost:9082/registry/item.json",
       "@one/foo",
@@ -471,24 +471,24 @@ describe("shadcn view", () => {
 
   it("should handle non-existent component gracefully", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
-    const output = await npxShadcn(fixturePath, ["view", "non-existent"])
+    const output = await npxStatoUi(fixturePath, ["view", "non-existent"])
 
     expect(output.stdout).toContain("not found")
   })
 
   it("should handle non-existent registry gracefully", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
-    const output = await npxShadcn(fixturePath, ["view", "@unknown/component"])
+    const output = await npxStatoUi(fixturePath, ["view", "@unknown/component"])
 
     expect(output.stdout).toContain('Unknown registry "@unknown"')
   })
 
   it("should work with @shadcn namespace", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
-    const output = await npxShadcn(fixturePath, [
+    const output = await npxStatoUi(fixturePath, [
       "view",
-      "@shadcn/button",
-      "@shadcn/card",
+      "@statosphere/button",
+      "@statosphere/card",
     ])
 
     const parsed = JSON.parse(output.stdout)
@@ -498,7 +498,7 @@ describe("shadcn view", () => {
 
   it("should handle 404 for non-existent URL", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
-    const output = await npxShadcn(fixturePath, [
+    const output = await npxStatoUi(fixturePath, [
       "view",
       "http://localhost:9081/r/does-not-exist.json",
     ])
@@ -512,44 +512,40 @@ describe("shadcn view", () => {
       "@one": "http://localhost:9081/r/{name}",
     })
 
-    const output = await npxShadcn(fixturePath, [
+    const output = await npxStatoUi(fixturePath, [
       "view",
       "non-existent",
       "@one/does-not-exist",
     ])
 
-    // Should fail on first error - non-existent component
     expect(output.stdout.toLowerCase()).toContain("not found")
   })
 
   it("should handle invalid URL format", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
-    const output = await npxShadcn(fixturePath, ["view", "not-a-valid-url"])
+    const output = await npxStatoUi(fixturePath, ["view", "not-a-valid-url"])
 
-    // With defaults in place, it will try to fetch as a component and fail
     expect(output.stdout.toLowerCase()).toContain("not found")
   })
 
   it("should handle network timeouts gracefully", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
-    const output = await npxShadcn(fixturePath, [
+    const output = await npxStatoUi(fixturePath, [
       "view",
-      "http://localhost:9999/timeout.json", // Non-existent server
+      "http://localhost:9999/timeout.json",
     ])
 
-    // Check for connection error in the output
     expect(output.stdout.toLowerCase()).toContain("failed, reason:")
   })
 
   it("should handle mixed success and failure", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
-    const output = await npxShadcn(fixturePath, [
+    const output = await npxStatoUi(fixturePath, [
       "view",
       "button",
       "non-existent-component",
     ])
 
-    // Should fail fast on first error
     expect(output.stdout).not.toContain('"name": "button"')
     expect(output.stdout).toContain("not found")
   })
@@ -565,23 +561,21 @@ describe("shadcn view", () => {
       },
     })
 
-    const output = await npxShadcn(fixturePath, ["view", "@auth/secure-item"])
+    const output = await npxStatoUi(fixturePath, ["view", "@auth/secure-item"])
 
     expect(output.stdout).toContain("MISSING_ENV_VAR")
   })
 
   it("should handle validation errors", async () => {
-    // Create a server that returns invalid schema
     const badServer = await createRegistryServer(
       [
         {
           name: "invalid-schema",
-          type: "invalid-type", // Invalid type
+          type: "invalid-type",
           files: [
             {
               path: "components/bad.tsx",
               content: "export function Bad() { return null }",
-              // Missing required 'type' field
             },
           ],
         } as any,
@@ -595,12 +589,11 @@ describe("shadcn view", () => {
     await badServer.start()
 
     const fixturePath = await createFixtureTestDirectory("next-app")
-    const output = await npxShadcn(fixturePath, [
+    const output = await npxStatoUi(fixturePath, [
       "view",
       "http://localhost:9083/bad/invalid-schema.json",
     ])
 
-    // Should handle validation error
     expect(output.stdout.toLowerCase()).toContain("failed to parse")
 
     await badServer.stop()
@@ -609,7 +602,6 @@ describe("shadcn view", () => {
   it("should handle dependencies that require authentication", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
 
-    // Configure both registries - @two requires auth, @one doesn't
     await configureRegistries(fixturePath, {
       "@one": "http://localhost:9081/r/{name}",
       "@two": {
@@ -620,10 +612,8 @@ describe("shadcn view", () => {
       },
     })
 
-    // complex depends on @two/item which requires auth
-    const output = await npxShadcn(fixturePath, ["view", "@one/complex"])
+    const output = await npxStatoUi(fixturePath, ["view", "@one/complex"])
 
-    // Should just show the component metadata, not fail on auth
     expect(JSON.parse(output.stdout)).toMatchObject([
       {
         name: "complex",
@@ -642,15 +632,12 @@ describe("shadcn view", () => {
   it("should fail when viewing component with unauthenticated dependencies", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
 
-    // Configure registries - @two requires auth but no token provided
     await configureRegistries(fixturePath, {
       "@one": "http://localhost:9081/r/{name}",
       "@two": "http://localhost:9082/registry/bearer/{name}",
     })
 
-    // Try to view complex which depends on @two/item (requires auth)
-    // Note: This should succeed for view command as it just shows metadata
-    const output = await npxShadcn(fixturePath, ["view", "@one/complex"])
+    const output = await npxStatoUi(fixturePath, ["view", "@one/complex"])
 
     expect(JSON.parse(output.stdout)).toMatchObject([
       {
@@ -664,7 +651,6 @@ describe("shadcn view", () => {
   it("should view authenticated dependencies when directly requested", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
 
-    // Configure with proper auth
     await configureRegistries(fixturePath, {
       "@two": {
         url: "http://localhost:9082/registry/bearer/{name}",
@@ -674,8 +660,7 @@ describe("shadcn view", () => {
       },
     })
 
-    // Directly view the authenticated item
-    const output = await npxShadcn(fixturePath, ["view", "@two/item"])
+    const output = await npxStatoUi(fixturePath, ["view", "@two/item"])
 
     expect(JSON.parse(output.stdout)).toMatchObject([
       {
@@ -699,7 +684,7 @@ describe("shadcn view", () => {
       "@one": "http://localhost:9081/r/{name}",
     })
 
-    const output = await npxShadcn(fixturePath, ["view", "@one/foo"])
+    const output = await npxStatoUi(fixturePath, ["view", "@one/foo"])
     const parsed = JSON.parse(output.stdout)
 
     expect(parsed[0]).toMatchObject({
@@ -737,45 +722,44 @@ describe("shadcn view", () => {
 
   it("should handle namespace with special characters", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
-    const output = await npxShadcn(fixturePath, ["view", "@test-123/component"])
+    const output = await npxStatoUi(fixturePath, ["view", "@test-123/component"])
 
     expect(output.stdout).toContain('Unknown registry "@test-123"')
   })
 
   it("should handle empty component name in namespace", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
-    const output = await npxShadcn(fixturePath, ["view", "@shadcn/"])
+    const output = await npxStatoUi(fixturePath, ["view", "@statosphere/"])
 
     expect(output.stdout).toContain("not found")
   })
 
   it("should handle namespace without @ prefix", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
-    const output = await npxShadcn(fixturePath, ["view", "one/foo"])
+    const output = await npxStatoUi(fixturePath, ["view", "one/foo"])
 
-    // Without @ prefix, it's treated as a regular component name
     expect(output.stdout).toContain("not found")
   })
 
   it("should handle double namespace", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
-    const output = await npxShadcn(fixturePath, ["view", "@@test/component"])
+    const output = await npxStatoUi(fixturePath, ["view", "@@test/component"])
 
     expect(output.stdout).toContain("not found")
   })
 
   it("should two error for unknown registry", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
-    const output = await npxShadcn(fixturePath, ["view", "@test/component"])
+    const output = await npxStatoUi(fixturePath, ["view", "@test/component"])
 
     expect(output.stdout).toContain('Unknown registry "@test"')
   })
 
   it("should two error for unknown registry not in first position", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
-    const output = await npxShadcn(fixturePath, [
+    const output = await npxStatoUi(fixturePath, [
       "view",
-      "@shadcn/component",
+      "@statosphere/component",
       "@does-not-exist/component",
     ])
 
@@ -784,7 +768,7 @@ describe("shadcn view", () => {
 
   it("should handle namespace with multiple slashes", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
-    const output = await npxShadcn(fixturePath, [
+    const output = await npxStatoUi(fixturePath, [
       "view",
       "@test/path/to/component",
     ])
@@ -799,7 +783,7 @@ describe("shadcn view", () => {
       "@one": "http://localhost:9081/r/{name}",
     })
 
-    const output = await npxShadcn(fixturePath, ["view", "@one/foo"])
+    const output = await npxStatoUi(fixturePath, ["view", "@one/foo"])
 
     expect(output.stdout).toContain("Foo component from registry one")
   })
@@ -807,12 +791,11 @@ describe("shadcn view", () => {
   it("should error when viewing from non-existent registry with configured registries", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
 
-    // Configure @one registry, but try to view from @two
     await configureRegistries(fixturePath, {
       "@one": "http://localhost:9081/r/{name}",
     })
 
-    const output = await npxShadcn(fixturePath, ["view", "@two/item"])
+    const output = await npxStatoUi(fixturePath, ["view", "@two/item"])
 
     expect(output.stdout).toContain('Unknown registry "@two"')
   })
@@ -820,13 +803,11 @@ describe("shadcn view", () => {
   it("should error when viewing non-existent item from configured registry", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
 
-    // Configure @one registry
     await configureRegistries(fixturePath, {
       "@one": "http://localhost:9081/r/{name}",
     })
 
-    // Try to view an item that doesn't exist in @one registry
-    const output = await npxShadcn(fixturePath, ["view", "@one/does-not-exist"])
+    const output = await npxStatoUi(fixturePath, ["view", "@one/does-not-exist"])
 
     expect(output.stdout).toContain("not found")
   })

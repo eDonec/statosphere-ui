@@ -11,7 +11,8 @@ export async function writeFiles(
   files: Record<string, string | Buffer>
 ) {
   for (const [file, contents] of Object.entries(files)) {
-    await fs.outputFile(path.join(dir, file), contents)
+    await fs.ensureDir(path.dirname(path.join(dir, file)))
+    await fs.writeFile(path.join(dir, file), contents)
   }
 }
 

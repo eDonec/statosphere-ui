@@ -6,7 +6,6 @@ import { getConfig } from "../../src/get-config.ts"
 import { getProjectInfo } from "../../src/get-project-info.ts"
 import { resolveRegistryTree } from "../../src/registry/resolver.ts"
 import { transform } from "../../src/transformers/index.ts"
-import { transformAsChild } from "../../src/transformers/transform-aschild.ts"
 import { transformCleanup } from "../../src/transformers/transform-cleanup.ts"
 import { transformCssVars as transformCssVarsTransformer } from "../../src/transformers/transform-css-vars.ts"
 import { transformIcons } from "../../src/transformers/transform-icons.ts"
@@ -66,7 +65,6 @@ vi.mock("../../src/transformers/transform-menu.ts", () => ({
   transformMenu: vi.fn(),
 }))
 vi.mock("../../src/transformers/transform-aschild.ts", () => ({
-  transformAsChild: vi.fn(),
 }))
 vi.mock("../../src/transformers/transform-rtl.ts", () => ({
   transformRtl: vi.fn(),
@@ -425,8 +423,7 @@ describe("dryRunComponents", () => {
       vi.mocked(getProjectInfo).mockResolvedValue({
         framework: { name: "vite" } as any,
         isSrcDir: true,
-        isRSC: false,
-        isTsx: true,
+                isTsx: true,
         tailwindConfigFile: null,
         tailwindCssFile: "src/index.css",
         tailwindVersion: "v4",
@@ -591,8 +588,7 @@ export function Button() {
     vi.mocked(getProjectInfo).mockResolvedValue({
       framework: { name: "vite" } as any,
       isSrcDir: true,
-      isRSC: false,
-      isTsx: true,
+            isTsx: true,
       tailwindConfigFile: null,
       tailwindCssFile: "../../packages/ui/src/styles/globals.css",
       tailwindVersion: "v4",
@@ -610,11 +606,10 @@ export function Button() {
       transformTwPrefixes,
       transformIcons,
       transformMenu,
-      transformAsChild,
       transformRtl,
       transformCleanup,
     ]) {
-      vi.mocked(transformer).mockImplementationOnce(async (code) => code)
+      vi.mocked(transformer).mockImplementationOnce(async (code: string) => code)
     }
 
     const config = await getConfig(cwd)

@@ -1,32 +1,32 @@
-import os from "os"
-import path from "path"
-import fs from "fs-extra"
+import os from "node:os"
+import path from "node:path"
+import fs from "../../../src/fs.ts"
 import { describe, expect, it } from "vitest"
 
 import {
   createFixtureTestDirectory,
   getRegistryUrl,
-  npxShadcn,
-} from "../utils/helpers"
+  npxStatoUi,
+} from "../utils/helpers.ts"
 
 async function createInitializedProject() {
   const fixturePath = await createFixtureTestDirectory("next-app")
-  await npxShadcn(fixturePath, ["init", "--defaults"])
-  await npxShadcn(fixturePath, ["add", "button"])
+  await npxStatoUi(fixturePath, ["init", "--defaults"])
+  await npxStatoUi(fixturePath, ["add", "button"])
   return fixturePath
 }
 
 async function createInitializedRtlProject() {
   const fixturePath = await createFixtureTestDirectory("next-app")
-  await npxShadcn(fixturePath, ["init", "--defaults", "--rtl"])
-  await npxShadcn(fixturePath, ["add", "button"])
+  await npxStatoUi(fixturePath, ["init", "--defaults", "--rtl"])
+  await npxStatoUi(fixturePath, ["add", "button"])
   return fixturePath
 }
 
 async function createInitializedViteRtlProject() {
   const fixturePath = await createFixtureTestDirectory("vite-app")
-  await npxShadcn(fixturePath, ["init", "--defaults", "--rtl"])
-  await npxShadcn(
+  await npxStatoUi(fixturePath, ["init", "--defaults", "--rtl"])
+  await npxStatoUi(
     fixturePath,
     ["add", "breadcrumb", "pagination", "sidebar", "-y"],
     {
@@ -43,19 +43,17 @@ async function createInitializedMonorepoProject() {
   )
   const projectName = `test-apply-monorepo-${process.pid}`
   await fs.ensureDir(rootDir)
-  const result = await npxShadcn(
+  const result = await npxStatoUi(
     rootDir,
     [
       "init",
       "--name",
       projectName,
       "-t",
-      "vite",
+      "site",
       "--monorepo",
       "--preset",
       "nova",
-      "--base",
-      "radix",
     ],
     {
       timeout: 300000,
@@ -72,8 +70,8 @@ async function createInitializedMonorepoProject() {
 
 async function createInitializedRadixProject() {
   const fixturePath = await createFixtureTestDirectory("next-app")
-  await npxShadcn(fixturePath, ["init", "--preset", "a0", "--base", "radix"])
-  await npxShadcn(fixturePath, ["add", "button"])
+  await npxStatoUi(fixturePath, ["init", "--preset", "a0"])
+  await npxStatoUi(fixturePath, ["add", "button"])
   return fixturePath
 }
 
@@ -104,7 +102,7 @@ describe("shadcn apply", () => {
 
   it("should apply a preset with --preset <code>", async () => {
     const fixturePath = await createInitializedProject()
-    const result = await npxShadcn(fixturePath, [
+    const result = await npxStatoUi(fixturePath, [
       "apply",
       "--preset",
       "a0",
@@ -120,7 +118,7 @@ describe("shadcn apply", () => {
 
   it("should apply a preset with positional <code>", async () => {
     const fixturePath = await createInitializedProject()
-    const result = await npxShadcn(fixturePath, ["apply", "a0", "-y"])
+    const result = await npxStatoUi(fixturePath, ["apply", "a0", "-y"])
 
     expect(result.exitCode).toBe(0)
     expect(result.stdout).toContain("Preset applied successfully")
@@ -128,7 +126,7 @@ describe("shadcn apply", () => {
 
   it("should allow the same positional and flag preset values", async () => {
     const fixturePath = await createInitializedProject()
-    const result = await npxShadcn(fixturePath, [
+    const result = await npxStatoUi(fixturePath, [
       "apply",
       "a0",
       "--preset",
@@ -141,7 +139,7 @@ describe("shadcn apply", () => {
 
   it("should reject different positional and flag preset values", async () => {
     const fixturePath = await createInitializedProject()
-    const result = await npxShadcn(fixturePath, [
+    const result = await npxStatoUi(fixturePath, [
       "apply",
       "a0",
       "--preset",
@@ -155,31 +153,24 @@ describe("shadcn apply", () => {
 
   it("should offer the preset builder when no preset is provided", async () => {
     const fixturePath = await createInitializedProject()
-    const componentsJson = await fs.readJson(
-      path.join(fixturePath, "components.json")
-    )
     const createUrl = new URL(
       `${getRegistryUrl().replace(/\/r\/?$/, "")}/create`
     )
     createUrl.searchParams.set("command", "init")
-    createUrl.searchParams.set("template", "next")
-    createUrl.searchParams.set(
-      "base",
-      componentsJson.style.startsWith("base-") ? "base" : "radix"
-    )
-    const result = await npxShadcn(fixturePath, ["apply"], {
+    createUrl.searchParams.set("template", "site")
+    const result = await npxStatoUi(fixturePath, ["apply"], {
       input: "n\n",
     })
 
     expect(result.exitCode).toBe(0)
     expect(result.stdout).toContain("Build your custom preset on")
     expect(result.stdout).toContain(createUrl.toString())
-    expect(result.stdout).toContain("shadcn apply --preset <preset>")
+    expect(result.stdout).toContain("stato-ui apply --preset <preset>")
   })
 
   it("should print the preset builder url without prompting when no preset is provided with -y", async () => {
     const fixturePath = await createInitializedProject()
-    const result = await npxShadcn(fixturePath, ["apply", "-y"])
+    const result = await npxStatoUi(fixturePath, ["apply", "-y"])
 
     expect(result.exitCode).toBe(0)
     expect(result.stdout).toContain("Build your custom preset on")
@@ -188,7 +179,7 @@ describe("shadcn apply", () => {
 
   it("should warn before applying and list detected components", async () => {
     const fixturePath = await createInitializedProject()
-    const result = await npxShadcn(fixturePath, ["apply", "--preset", "a0"], {
+    const result = await npxStatoUi(fixturePath, ["apply", "--preset", "a0"], {
       input: "y\n",
     })
 
@@ -207,7 +198,7 @@ describe("shadcn apply", () => {
 
   it("should skip confirmation with -y", async () => {
     const fixturePath = await createInitializedProject()
-    const result = await npxShadcn(fixturePath, [
+    const result = await npxStatoUi(fixturePath, [
       "apply",
       "--preset",
       "a0",
@@ -220,20 +211,20 @@ describe("shadcn apply", () => {
 
   it("should suggest init when components.json is missing", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
-    const result = await npxShadcn(fixturePath, ["apply", "--preset", "a0"])
+    const result = await npxStatoUi(fixturePath, ["apply", "--preset", "a0"])
 
     expect(result.exitCode).toBe(1)
     expect(result.stdout).toContain("components.json")
-    expect(result.stdout).toContain("shadcn init --preset a0")
+    expect(result.stdout).toContain("stato-ui init --preset a0")
   })
 
   it("should not show undefined in init guidance when components.json is missing and no preset is provided", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
-    const result = await npxShadcn(fixturePath, ["apply"])
+    const result = await npxStatoUi(fixturePath, ["apply"])
 
     expect(result.exitCode).toBe(1)
     expect(result.stdout).toContain("components.json")
-    expect(result.stdout).toContain("shadcn init")
+    expect(result.stdout).toContain("stato-ui init")
     expect(result.stdout).not.toContain("undefined")
   })
 
@@ -241,7 +232,7 @@ describe("shadcn apply", () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
     await fs.writeFile(path.join(fixturePath, "components.json"), "{", "utf8")
 
-    const result = await npxShadcn(fixturePath, ["apply", "--preset", "a0"])
+    const result = await npxStatoUi(fixturePath, ["apply", "--preset", "a0"])
 
     expect(result.exitCode).toBe(1)
     expect(result.stdout).toContain("An invalid components.json file was found")
@@ -252,7 +243,7 @@ describe("shadcn apply", () => {
     const componentsJsonPath = path.join(fixturePath, "components.json")
     const original = await fs.readFile(componentsJsonPath, "utf8")
 
-    const result = await npxShadcn(fixturePath, [
+    const result = await npxStatoUi(fixturePath, [
       "apply",
       "--preset",
       `${getRegistryUrl()}/does-not-exist.json`,
@@ -273,7 +264,7 @@ describe("shadcn apply", () => {
 
     await fs.ensureDir(`${componentsJsonPath}.bak`)
 
-    const result = await npxShadcn(fixturePath, [
+    const result = await npxStatoUi(fixturePath, [
       "apply",
       "--preset",
       "lyra",
@@ -308,22 +299,23 @@ describe("shadcn apply", () => {
     await fs.writeJson(path.join(rootDir, "apps/web/package.json"), {
       name: "web",
       version: "0.0.0",
+      dependencies: { statosphere: "*" },
     })
     await fs.writeFile(
-      path.join(rootDir, "apps/web/next.config.ts"),
+      path.join(rootDir, "apps/web/stato.config.ts"),
       "",
       "utf8"
     )
 
-    const result = await npxShadcn(rootDir, ["apply", "--preset", "a0"])
+    const result = await npxStatoUi(rootDir, ["apply", "--preset", "a0"])
 
     expect(result.exitCode).toBe(1)
     expect(result.stdout).toContain("monorepo root")
     expect(result.stdout).toContain(
-      "shadcn apply --preset <preset> -c apps/web"
+      "stato-ui apply --preset <preset> -c apps/web"
     )
     expect(result.stdout).not.toContain(
-      "shadcn apply --preset <preset> -c packages/ui"
+      "stato-ui apply --preset <preset> -c packages/ui"
     )
 
     await fs.remove(rootDir)
@@ -331,7 +323,7 @@ describe("shadcn apply", () => {
 
   it("should update the project config and reinstall detected components", async () => {
     const fixturePath = await createInitializedProject()
-    const result = await npxShadcn(fixturePath, [
+    const result = await npxStatoUi(fixturePath, [
       "apply",
       "--preset",
       "lyra",
@@ -343,7 +335,7 @@ describe("shadcn apply", () => {
     const componentsJson = await fs.readJson(
       path.join(fixturePath, "components.json")
     )
-    expect(componentsJson.style).toBe("base-lyra")
+    expect(componentsJson.style).toBe("lyra")
     expect(componentsJson.iconLibrary).toBe("phosphor")
     expect(
       await fs.pathExists(path.join(fixturePath, "components/ui/button.tsx"))
@@ -352,7 +344,7 @@ describe("shadcn apply", () => {
 
   it("should preserve rtl when applying a named preset", async () => {
     const fixturePath = await createInitializedRtlProject()
-    const result = await npxShadcn(fixturePath, [
+    const result = await npxStatoUi(fixturePath, [
       "apply",
       "--preset",
       "lyra",
@@ -369,9 +361,9 @@ describe("shadcn apply", () => {
 
   it("should preserve the current base for raw preset urls", async () => {
     const fixturePath = await createInitializedRadixProject()
-    const presetUrl = `${getRegistryUrl().replace(/\/r\/?$/, "")}/init?base=base&style=lyra&baseColor=neutral&theme=neutral&iconLibrary=phosphor&font=manrope&rtl=false&menuAccent=subtle&menuColor=default&radius=default`
+    const presetUrl = `${getRegistryUrl().replace(/\/r\/?$/, "")}/init?style=lyra&baseColor=neutral&theme=neutral&iconLibrary=phosphor&font=manrope&rtl=false&menuAccent=subtle&menuColor=default&radius=default`
 
-    const result = await npxShadcn(fixturePath, [
+    const result = await npxStatoUi(fixturePath, [
       "apply",
       "--preset",
       presetUrl,
@@ -383,14 +375,14 @@ describe("shadcn apply", () => {
     const componentsJson = await fs.readJson(
       path.join(fixturePath, "components.json")
     )
-    expect(componentsJson.style).toBe("radix-lyra")
+    expect(componentsJson.style).toBe("lyra")
   })
 
   it("should preserve rtl for raw preset urls", async () => {
     const fixturePath = await createInitializedRtlProject()
-    const presetUrl = `${getRegistryUrl().replace(/\/r\/?$/, "")}/init?base=base&style=lyra&baseColor=neutral&theme=neutral&iconLibrary=phosphor&font=manrope&rtl=false&menuAccent=subtle&menuColor=default&radius=default`
+    const presetUrl = `${getRegistryUrl().replace(/\/r\/?$/, "")}/init?style=lyra&baseColor=neutral&theme=neutral&iconLibrary=phosphor&font=manrope&rtl=false&menuAccent=subtle&menuColor=default&radius=default`
 
-    const result = await npxShadcn(fixturePath, [
+    const result = await npxStatoUi(fixturePath, [
       "apply",
       "--preset",
       presetUrl,
@@ -403,7 +395,7 @@ describe("shadcn apply", () => {
       path.join(fixturePath, "components.json")
     )
     expect(componentsJson.rtl).toBe(true)
-    expect(componentsJson.style).toBe("base-lyra")
+    expect(componentsJson.style).toBe("lyra")
   })
 
   it("should preserve non-preset config when applying a preset", async () => {
@@ -414,7 +406,7 @@ describe("shadcn apply", () => {
     componentsJson.tailwind.prefix = "tw-"
     await fs.writeJson(componentsJsonPath, componentsJson, { spaces: 2 })
 
-    const result = await npxShadcn(fixturePath, [
+    const result = await npxStatoUi(fixturePath, [
       "apply",
       "--preset",
       "lyra",
@@ -425,7 +417,7 @@ describe("shadcn apply", () => {
 
     const updatedConfig = await fs.readJson(componentsJsonPath)
     expect(updatedConfig.tailwind.prefix).toBe("tw-")
-    expect(updatedConfig.style).toBe("base-lyra")
+    expect(updatedConfig.style).toBe("lyra")
     expect(updatedConfig.iconLibrary).toBe("phosphor")
   })
 
@@ -447,7 +439,7 @@ describe("shadcn apply", () => {
     const initialPagination = await fs.readFile(paginationPath, "utf8")
     const initialSidebar = await fs.readFile(sidebarPath, "utf8")
 
-    expect(initialConfig.style).toBe("base-nova")
+    expect(initialConfig.style).toBe("nova")
     expect(initialConfig.iconLibrary).toBe("lucide")
     expect(initialConfig.rtl).toBe(true)
     expect(initialBreadcrumb).toContain("rtl:rotate-180")
@@ -460,7 +452,7 @@ describe("shadcn apply", () => {
     expect(initialSidebar).toContain("pe-")
     expect(initialSidebar).toContain("rtl:")
 
-    const result = await npxShadcn(
+    const result = await npxStatoUi(
       fixturePath,
       ["apply", "--preset", "lyra", "-y"],
       {
@@ -475,7 +467,7 @@ describe("shadcn apply", () => {
     const updatedPagination = await fs.readFile(paginationPath, "utf8")
     const updatedSidebar = await fs.readFile(sidebarPath, "utf8")
 
-    expect(updatedConfig.style).toBe("base-lyra")
+    expect(updatedConfig.style).toBe("lyra")
     expect(updatedConfig.iconLibrary).toBe("phosphor")
     expect(updatedConfig.rtl).toBe(true)
     expect(updatedBreadcrumb).toContain("rtl:rotate-180")
@@ -496,7 +488,7 @@ describe("shadcn apply", () => {
     "should keep the app config updated when linked workspace sync fails",
     async () => {
       const { projectPath, rootDir } = await createInitializedMonorepoProject()
-      const presetUrl = `${getRegistryUrl().replace(/\/r\/?$/, "")}/init?base=base&style=lyra&baseColor=neutral&theme=neutral&iconLibrary=phosphor&font=manrope&rtl=true&menuAccent=bold&menuColor=inverted&radius=default`
+      const presetUrl = `${getRegistryUrl().replace(/\/r\/?$/, "")}/init?style=lyra&baseColor=neutral&theme=neutral&iconLibrary=phosphor&font=manrope&rtl=true&menuAccent=bold&menuColor=inverted&radius=default`
       const appConfigPath = path.join(projectPath, "apps/web/components.json")
       const uiConfigPath = path.join(projectPath, "packages/ui/components.json")
       const buttonPath = path.join(
@@ -508,7 +500,7 @@ describe("shadcn apply", () => {
       await fs.ensureDir(`${uiConfigPath}.bak`)
 
       try {
-        const result = await npxShadcn(
+        const result = await npxStatoUi(
           projectPath,
           ["apply", "--preset", presetUrl, "-y", "-c", "apps/web"],
           {
@@ -523,13 +515,13 @@ describe("shadcn apply", () => {
 
         const appConfig = await fs.readJson(appConfigPath)
         const uiConfig = await fs.readJson(uiConfigPath)
-        expect(appConfig.style).toBe("radix-lyra")
+        expect(appConfig.style).toBe("lyra")
         expect(appConfig.iconLibrary).toBe("phosphor")
         expect(appConfig.menuColor).toBe("inverted")
         expect(appConfig.menuAccent).toBe("bold")
         expect(appConfig.rtl).toBe(false)
 
-        expect(uiConfig.style).toBe("radix-nova")
+        expect(uiConfig.style).toBe("nova")
         expect(uiConfig.tailwind.baseColor).toBe("neutral")
         expect(uiConfig.tailwind.cssVariables).toBe(true)
         expect(uiConfig.iconLibrary).toBe("phosphor")
@@ -548,10 +540,10 @@ describe("shadcn apply", () => {
     "should sync linked workspace configs when applying from apps/web",
     async () => {
       const { projectPath, rootDir } = await createInitializedMonorepoProject()
-      const presetUrl = `${getRegistryUrl().replace(/\/r\/?$/, "")}/init?base=base&style=lyra&baseColor=neutral&theme=neutral&iconLibrary=phosphor&font=manrope&rtl=true&menuAccent=bold&menuColor=inverted&radius=default`
+      const presetUrl = `${getRegistryUrl().replace(/\/r\/?$/, "")}/init?style=lyra&baseColor=neutral&theme=neutral&iconLibrary=phosphor&font=manrope&rtl=true&menuAccent=bold&menuColor=inverted&radius=default`
 
       try {
-        const result = await npxShadcn(
+        const result = await npxStatoUi(
           projectPath,
           ["apply", "--preset", presetUrl, "-y", "-c", "apps/web"],
           {
@@ -571,7 +563,7 @@ describe("shadcn apply", () => {
         expect(getMonorepoPresetConfig(appConfig)).toEqual(
           getMonorepoPresetConfig(uiConfig)
         )
-        expect(appConfig.style).toBe("radix-lyra")
+        expect(appConfig.style).toBe("lyra")
         expect(appConfig.iconLibrary).toBe("phosphor")
         expect(appConfig.menuColor).toBe("inverted")
         expect(appConfig.menuAccent).toBe("bold")
@@ -591,10 +583,10 @@ describe("shadcn apply", () => {
     "should require an app workspace when applying from a monorepo",
     async () => {
       const { projectPath, rootDir } = await createInitializedMonorepoProject()
-      const presetUrl = `${getRegistryUrl().replace(/\/r\/?$/, "")}/init?base=base&style=lyra&baseColor=neutral&theme=neutral&iconLibrary=phosphor&font=manrope&rtl=true&menuAccent=bold&menuColor=inverted&radius=default`
+      const presetUrl = `${getRegistryUrl().replace(/\/r\/?$/, "")}/init?style=lyra&baseColor=neutral&theme=neutral&iconLibrary=phosphor&font=manrope&rtl=true&menuAccent=bold&menuColor=inverted&radius=default`
 
       try {
-        const result = await npxShadcn(
+        const result = await npxStatoUi(
           projectPath,
           ["apply", "--preset", presetUrl, "-y", "-c", "packages/ui"],
           {

@@ -1,10 +1,10 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
-import { createFixtureTestDirectory, npxShadcn } from "../utils/helpers"
-import { configureRegistries, createRegistryServer } from "../utils/registry"
+import { createFixtureTestDirectory, npxStatoUi } from "../utils/helpers.ts"
+import { configureRegistries, createRegistryServer } from "../utils/registry.ts"
 
 async function runSearch(fixturePath: string, args: string[]) {
-  return npxShadcn(fixturePath, [...args, "--json"])
+  return npxStatoUi(fixturePath, [...args, "--json"])
 }
 
 const registryShadcn = await createRegistryServer(
@@ -112,7 +112,6 @@ const registryOne = await createRegistryServer(
   }
 )
 
-// Create a registry with many items for pagination testing
 const registryLarge = await createRegistryServer(
   Array.from({ length: 20 }, (_, i) => ({
     name: `component-${i + 1}`,
@@ -188,9 +187,9 @@ describe("shadcn search", () => {
   it("should search items from shadcn registry", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
     await configureRegistries(fixturePath, {
-      "@shadcn": "http://localhost:9180/r/{name}",
+      "@statosphere": "http://localhost:9180/r/{name}",
     })
-    const output = await runSearch(fixturePath, ["search", "@shadcn"])
+    const output = await runSearch(fixturePath, ["search", "@statosphere"])
 
     const parsed = JSON.parse(output.stdout)
     expect(parsed).toHaveProperty("items")
@@ -200,22 +199,22 @@ describe("shadcn search", () => {
           name: "button",
           type: "registry:ui",
           description: "A button component",
-          registry: "@shadcn",
-          addCommandArgument: "@shadcn/button",
+          registry: "@statosphere",
+          addCommandArgument: "@statosphere/button",
         },
         {
           name: "card",
           type: "registry:ui",
           description: "A card component",
-          registry: "@shadcn",
-          addCommandArgument: "@shadcn/card",
+          registry: "@statosphere",
+          addCommandArgument: "@statosphere/card",
         },
         {
           name: "alert-dialog",
           type: "registry:ui",
           description: undefined,
-          registry: "@shadcn",
-          addCommandArgument: "@shadcn/alert-dialog",
+          registry: "@statosphere",
+          addCommandArgument: "@statosphere/alert-dialog",
         },
       ])
     )
@@ -224,14 +223,14 @@ describe("shadcn search", () => {
   it("should list items from multiple registries", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
     await configureRegistries(fixturePath, {
-      "@shadcn": "http://localhost:9180/r/{name}",
+      "@statosphere": "http://localhost:9180/r/{name}",
       "@one": "http://localhost:9181/r/{name}",
       "@two": "http://localhost:9182/registry/{name}",
     })
 
     const output = await runSearch(fixturePath, [
       "search",
-      "@shadcn",
+      "@statosphere",
       "@one",
       "@two",
     ])
@@ -240,9 +239,8 @@ describe("shadcn search", () => {
     expect(parsed).toHaveProperty("items")
     expect(parsed.items).toEqual(expect.any(Array))
 
-    // Check that items from all three registries are present
     const registries = parsed.items.map((item: any) => item.registry)
-    expect(registries).toContain("@shadcn")
+    expect(registries).toContain("@statosphere")
     expect(registries).toContain("@one")
     expect(registries).toContain("@two")
   })
@@ -278,7 +276,7 @@ describe("shadcn search", () => {
 
   it("should handle non-existent registry gracefully", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
-    const output = await npxShadcn(fixturePath, ["search", "@unknown"])
+    const output = await npxStatoUi(fixturePath, ["search", "@unknown"])
 
     expect(output.stdout).toContain('Unknown registry "@unknown"')
   })
@@ -322,7 +320,7 @@ describe("shadcn search", () => {
       "@two": "http://localhost:9182/registry/bearer/{name}",
     })
 
-    const output = await npxShadcn(fixturePath, ["search", "@two"])
+    const output = await npxStatoUi(fixturePath, ["search", "@two"])
     expect(output.stdout).toContain("Unauthorized")
   })
 
@@ -373,7 +371,7 @@ describe("shadcn search", () => {
       },
     })
 
-    const output = await npxShadcn(fixturePath, ["search", "@auth"])
+    const output = await npxStatoUi(fixturePath, ["search", "@auth"])
 
     expect(output.stdout).toContain("MISSING_ENV_VAR")
   })
@@ -381,9 +379,9 @@ describe("shadcn search", () => {
   it("should work with @shadcn namespace", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
     await configureRegistries(fixturePath, {
-      "@shadcn": "http://localhost:9180/r/{name}",
+      "@statosphere": "http://localhost:9180/r/{name}",
     })
-    const output = await runSearch(fixturePath, ["search", "@shadcn"])
+    const output = await runSearch(fixturePath, ["search", "@statosphere"])
 
     const parsed = JSON.parse(output.stdout)
     expect(parsed).toHaveProperty("items")
@@ -391,11 +389,11 @@ describe("shadcn search", () => {
       expect.arrayContaining([
         expect.objectContaining({
           name: "button",
-          registry: "@shadcn",
+          registry: "@statosphere",
         }),
         expect.objectContaining({
           name: "card",
-          registry: "@shadcn",
+          registry: "@statosphere",
         }),
       ])
     )
@@ -403,16 +401,15 @@ describe("shadcn search", () => {
 
   it("should handle namespace with special characters", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
-    const output = await npxShadcn(fixturePath, ["search", "@test-123"])
+    const output = await npxStatoUi(fixturePath, ["search", "@test-123"])
 
     expect(output.stdout).toContain('Unknown registry "@test-123"')
   })
 
   it("should handle namespace without @ prefix", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
-    const output = await npxShadcn(fixturePath, ["search", "one"])
+    const output = await npxStatoUi(fixturePath, ["search", "one"])
 
-    // Without @ prefix, it should show an error
     expect(output.stdout).toContain('Invalid registry namespace: "one".')
   })
 
@@ -429,7 +426,6 @@ describe("shadcn search", () => {
     expect(parsed).toHaveProperty("items")
     expect(parsed.items.length).toBeGreaterThan(0)
 
-    // Verify items are from @one registry
     expect(parsed.items).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
@@ -442,28 +438,25 @@ describe("shadcn search", () => {
   it("should error when listing from non-existent registry with configured registries", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
 
-    // Configure @one registry, but try to list from @two
     await configureRegistries(fixturePath, {
       "@one": "http://localhost:9181/r/{name}",
     })
 
-    const output = await npxShadcn(fixturePath, ["search", "@two"])
+    const output = await npxStatoUi(fixturePath, ["search", "@two"])
 
     expect(output.stdout).toContain('Unknown registry "@two"')
   })
 
   it("should handle validation errors", async () => {
-    // Create a server that returns invalid schema
     const badServer = await createRegistryServer(
       [
         {
           name: "invalid-schema",
-          type: "invalid-type", // Invalid type
+          type: "invalid-type",
           files: [
             {
               path: "components/bad.tsx",
               content: "export function Bad() { return null }",
-              // Missing required 'type' field
             },
           ],
         } as any,
@@ -481,9 +474,8 @@ describe("shadcn search", () => {
       "@bad": "http://localhost:9183/bad/{name}",
     })
 
-    const output = await npxShadcn(fixturePath, ["search", "@bad"])
+    const output = await npxStatoUi(fixturePath, ["search", "@bad"])
 
-    // Should handle validation error
     expect(output.stdout.toLowerCase()).toContain("failed to parse")
 
     await badServer.stop()
@@ -492,12 +484,11 @@ describe("shadcn search", () => {
   it("should handle network timeouts gracefully", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
     await configureRegistries(fixturePath, {
-      "@timeout": "http://localhost:9999/timeout/{name}", // Non-existent server
+      "@timeout": "http://localhost:9999/timeout/{name}",
     })
 
-    const output = await npxShadcn(fixturePath, ["search", "@timeout"])
+    const output = await npxStatoUi(fixturePath, ["search", "@timeout"])
 
-    // Check for connection error in the output
     expect(output.stdout.toLowerCase()).toContain("failed, reason:")
   })
 
@@ -507,20 +498,18 @@ describe("shadcn search", () => {
       "@one": "http://localhost:9181/r/{name}",
     })
 
-    const output = await npxShadcn(fixturePath, [
+    const output = await npxStatoUi(fixturePath, [
       "search",
       "@one",
       "@non-existent",
     ])
 
-    // Should fail fast on first error
     expect(output.stdout).toContain('Unknown registry "@non-existent"')
   })
 
   it("should handle partial components.json without other required fields", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
 
-    // Create a partial components.json with only registries
     await configureRegistries(fixturePath, {
       "@one": "http://localhost:9181/r/{name}",
       "@two": "http://localhost:9182/registry/{name}",
@@ -532,7 +521,6 @@ describe("shadcn search", () => {
     expect(parsed).toHaveProperty("items")
     expect(parsed.items).toEqual(expect.any(Array))
 
-    // Check that items from both registries are present
     const registries = parsed.items.map((item: any) => item.registry)
     expect(registries).toContain("@one")
     expect(registries).toContain("@two")
@@ -541,7 +529,6 @@ describe("shadcn search", () => {
   it("should handle dependencies that require authentication", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
 
-    // Configure both registries - @two requires auth, @one doesn't
     await configureRegistries(fixturePath, {
       "@one": "http://localhost:9181/r/{name}",
       "@two": {
@@ -552,14 +539,12 @@ describe("shadcn search", () => {
       },
     })
 
-    // List from both registries
     const output = await runSearch(fixturePath, ["search", "@one", "@two"])
 
     const parsed = JSON.parse(output.stdout)
     expect(parsed).toHaveProperty("items")
     expect(parsed.items).toEqual(expect.any(Array))
 
-    // Check that items from both registries are present
     expect(parsed.items).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
@@ -577,13 +562,12 @@ describe("shadcn search", () => {
   it("should handle search with pagination", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
     await configureRegistries(fixturePath, {
-      "@shadcn": "http://localhost:9180/r/{name}",
+      "@statosphere": "http://localhost:9180/r/{name}",
     })
 
-    // Search for "button" with pagination
     const output = await runSearch(fixturePath, [
       "search",
-      "@shadcn",
+      "@statosphere",
       "--query",
       "button",
       "--limit",
@@ -606,12 +590,12 @@ describe("shadcn search", () => {
   it("should handle empty search results with pagination", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
     await configureRegistries(fixturePath, {
-      "@shadcn": "http://localhost:9180/r/{name}",
+      "@statosphere": "http://localhost:9180/r/{name}",
     })
 
     const output = await runSearch(fixturePath, [
       "search",
-      "@shadcn",
+      "@statosphere",
       "--query",
       "nonexistent",
       "--limit",
@@ -633,24 +617,22 @@ describe("shadcn search", () => {
   it("should handle typos in search (fuzzy matching)", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
     await configureRegistries(fixturePath, {
-      "@shadcn": "http://localhost:9180/r/{name}",
+      "@statosphere": "http://localhost:9180/r/{name}",
     })
 
-    // Test various typos that should still match "button"
     const typos = [
-      "buton", // missing 't'
-      "buttn", // missing 'o'
-      "buttno", // 'no' instead of 'on'
-      "btton", // missing 'u'
-      "dialg", // typo in 'dialog'
-      "alrt", // typo in 'alert'
+      "buton",
+      "buttn",
+      "buttno",
+      "btton",
+      "dialg",
+      "alrt",
     ]
 
-    // Test button typos
     for (const typo of typos.slice(0, 4)) {
       const output = await runSearch(fixturePath, [
         "search",
-        "@shadcn",
+        "@statosphere",
         "--query",
         typo,
       ])
@@ -661,10 +643,9 @@ describe("shadcn search", () => {
       ).toBe(true)
     }
 
-    // Test dialog typo
     const dialogOutput = await runSearch(fixturePath, [
       "search",
-      "@shadcn",
+      "@statosphere",
       "--query",
       "dialg",
     ])
@@ -674,10 +655,9 @@ describe("shadcn search", () => {
       "Typo 'dialg' should match 'alert-dialog'"
     ).toBe(true)
 
-    // Test alert typo
     const alertOutput = await runSearch(fixturePath, [
       "search",
-      "@shadcn",
+      "@statosphere",
       "--query",
       "alrt",
     ])
@@ -691,10 +671,9 @@ describe("shadcn search", () => {
   it("should handle partial word matching", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
     await configureRegistries(fixturePath, {
-      "@shadcn": "http://localhost:9180/r/{name}",
+      "@statosphere": "http://localhost:9180/r/{name}",
     })
 
-    // Test partial matches
     const partialQueries = [
       { query: "btn", expected: "button" },
       { query: "crd", expected: "card" },
@@ -705,7 +684,7 @@ describe("shadcn search", () => {
     for (const { query, expected } of partialQueries) {
       const output = await runSearch(fixturePath, [
         "search",
-        "@shadcn",
+        "@statosphere",
         "--query",
         query,
       ])
@@ -720,25 +699,24 @@ describe("shadcn search", () => {
   it("should handle case-insensitive search", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
     await configureRegistries(fixturePath, {
-      "@shadcn": "http://localhost:9180/r/{name}",
+      "@statosphere": "http://localhost:9180/r/{name}",
     })
 
-    // Search with different cases
     const output1 = await runSearch(fixturePath, [
       "search",
-      "@shadcn",
+      "@statosphere",
       "--query",
       "BUTTON",
     ])
     const output2 = await runSearch(fixturePath, [
       "search",
-      "@shadcn",
+      "@statosphere",
       "--query",
       "button",
     ])
     const output3 = await runSearch(fixturePath, [
       "search",
-      "@shadcn",
+      "@statosphere",
       "--query",
       "BuTtOn",
     ])
@@ -747,7 +725,6 @@ describe("shadcn search", () => {
     const parsed2 = JSON.parse(output2.stdout)
     const parsed3 = JSON.parse(output3.stdout)
 
-    // All should find the button component
     expect(parsed1.items).toHaveLength(1)
     expect(parsed2.items).toHaveLength(1)
     expect(parsed3.items).toHaveLength(1)
@@ -757,13 +734,12 @@ describe("shadcn search", () => {
   it("should handle special characters in search", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
     await configureRegistries(fixturePath, {
-      "@shadcn": "http://localhost:9180/r/{name}",
+      "@statosphere": "http://localhost:9180/r/{name}",
     })
 
-    // Test searching for components with hyphens
     const output1 = await runSearch(fixturePath, [
       "search",
-      "@shadcn",
+      "@statosphere",
       "--query",
       "alert-dialog",
     ])
@@ -772,10 +748,9 @@ describe("shadcn search", () => {
       parsed1.items.some((item: any) => item.name === "alert-dialog")
     ).toBe(true)
 
-    // Test searching with just the hyphen part
     const output2 = await runSearch(fixturePath, [
       "search",
-      "@shadcn",
+      "@statosphere",
       "--query",
       "-dialog",
     ])
@@ -784,10 +759,9 @@ describe("shadcn search", () => {
       parsed2.items.some((item: any) => item.name === "alert-dialog")
     ).toBe(true)
 
-    // Test with spaces (should still work)
     const output3 = await runSearch(fixturePath, [
       "search",
-      "@shadcn",
+      "@statosphere",
       "--query",
       "alert dialog",
     ])
@@ -803,7 +777,6 @@ describe("shadcn search", () => {
       "@one": "http://localhost:9181/r/{name}",
     })
 
-    // Search for "bar" which should match "bar" exactly
     const output = await runSearch(fixturePath, [
       "search",
       "@one",
@@ -812,7 +785,6 @@ describe("shadcn search", () => {
     ])
     const parsed = JSON.parse(output.stdout)
 
-    // If we have results, "bar" should be first (exact match)
     if (parsed.items.length > 0) {
       expect(parsed.items[0].name).toBe("bar")
     }
@@ -821,13 +793,12 @@ describe("shadcn search", () => {
   it("should work with 'search' command alias", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
     await configureRegistries(fixturePath, {
-      "@shadcn": "http://localhost:9180/r/{name}",
+      "@statosphere": "http://localhost:9180/r/{name}",
     })
 
-    // Use 'search' instead of 'list'
     const output = await runSearch(fixturePath, [
       "search",
-      "@shadcn",
+      "@statosphere",
       "--query",
       "button",
     ])
@@ -837,7 +808,7 @@ describe("shadcn search", () => {
       expect.arrayContaining([
         expect.objectContaining({
           name: "button",
-          registry: "@shadcn",
+          registry: "@statosphere",
         }),
       ])
     )
@@ -846,23 +817,21 @@ describe("shadcn search", () => {
   it("should handle limit edge cases", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
     await configureRegistries(fixturePath, {
-      "@shadcn": "http://localhost:9180/r/{name}",
+      "@statosphere": "http://localhost:9180/r/{name}",
     })
 
-    // Test with limit 0 - should return all items
     const output1 = await runSearch(fixturePath, [
       "search",
-      "@shadcn",
+      "@statosphere",
       "--limit",
       "0",
     ])
     const parsed1 = JSON.parse(output1.stdout)
     expect(parsed1.items.length).toBeGreaterThan(0)
 
-    // Test with very large limit
     const output2 = await runSearch(fixturePath, [
       "search",
-      "@shadcn",
+      "@statosphere",
       "--limit",
       "9999",
     ])
@@ -874,17 +843,16 @@ describe("shadcn search", () => {
   it("should handle pagination across registries with search", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
     await configureRegistries(fixturePath, {
-      "@shadcn": "http://localhost:9180/r/{name}",
+      "@statosphere": "http://localhost:9180/r/{name}",
       "@one": "http://localhost:9181/r/{name}",
     })
 
-    // Search across multiple registries with pagination
     const output = await runSearch(fixturePath, [
       "search",
-      "@shadcn",
+      "@statosphere",
       "@one",
       "--query",
-      "o", // Should match "button", "foo", etc.
+      "o",
       "--limit",
       "2",
       "--offset",
@@ -903,7 +871,6 @@ describe("shadcn search", () => {
       "@large": "http://localhost:9184/large/{name}",
     })
 
-    // First page
     const output1 = await runSearch(fixturePath, [
       "search",
       "@large",
@@ -923,7 +890,6 @@ describe("shadcn search", () => {
       hasMore: true,
     })
 
-    // Middle page
     const output2 = await runSearch(fixturePath, [
       "search",
       "@large",
@@ -938,7 +904,6 @@ describe("shadcn search", () => {
     expect(parsed2.items[4].name).toBe("component-15")
     expect(parsed2.pagination.hasMore).toBe(true)
 
-    // Last page (partial)
     const output3 = await runSearch(fixturePath, [
       "search",
       "@large",
@@ -948,7 +913,7 @@ describe("shadcn search", () => {
       "18",
     ])
     const parsed3 = JSON.parse(output3.stdout)
-    expect(parsed3.items).toHaveLength(2) // Only 2 items left
+    expect(parsed3.items).toHaveLength(2)
     expect(parsed3.items[0].name).toBe("component-19")
     expect(parsed3.items[1].name).toBe("component-20")
     expect(parsed3.pagination.hasMore).toBe(false)
@@ -964,7 +929,6 @@ describe("shadcn search", () => {
     const output = await runSearch(fixturePath, ["search", "@one"])
     const parsed = JSON.parse(output.stdout)
 
-    // Check that we only get name, type, description, registry, and addCommand fields
     expect(parsed.items).toContainEqual({
       name: "foo",
       type: "registry:component",
@@ -973,7 +937,6 @@ describe("shadcn search", () => {
       addCommandArgument: "@one/foo",
     })
 
-    // Verify that other fields are not included
     const fooItem = parsed.items.find((item: any) => item.name === "foo")
     expect(fooItem).toBeDefined()
     expect(fooItem.dependencies).toBeUndefined()
@@ -993,13 +956,11 @@ describe("shadcn search", () => {
     const output = await runSearch(fixturePath, ["search", "@one", "@two"])
     const parsed = JSON.parse(output.stdout)
 
-    // Check @one registry items have correct addCommand
     const fooItem = parsed.items.find(
       (item: any) => item.name === "foo" && item.registry === "@one"
     )
     expect(fooItem.addCommandArgument).toBe("@one/foo")
 
-    // Check @two registry items have correct addCommand
     const itemItem = parsed.items.find(
       (item: any) => item.name === "item" && item.registry === "@two"
     )
@@ -1009,14 +970,13 @@ describe("shadcn search", () => {
   it("filters results by type (shorthand and full namespace)", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
     await configureRegistries(fixturePath, {
-      "@shadcn": "http://localhost:9180/r/{name}",
+      "@statosphere": "http://localhost:9180/r/{name}",
       "@one": "http://localhost:9181/r/{name}",
     })
 
-    // @shadcn items are registry:ui, @one items are registry:component.
     const uiOutput = await runSearch(fixturePath, [
       "search",
-      "@shadcn",
+      "@statosphere",
       "@one",
       "--type",
       "ui",
@@ -1027,10 +987,9 @@ describe("shadcn search", () => {
       true
     )
 
-    // Full namespaced form is accepted too.
     const componentOutput = await runSearch(fixturePath, [
       "search",
-      "@shadcn",
+      "@statosphere",
       "@one",
       "--type",
       "registry:component",
@@ -1045,12 +1004,12 @@ describe("shadcn search", () => {
   it("errors on an unknown --type", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
     await configureRegistries(fixturePath, {
-      "@shadcn": "http://localhost:9180/r/{name}",
+      "@statosphere": "http://localhost:9180/r/{name}",
     })
 
-    const output = await npxShadcn(fixturePath, [
+    const output = await npxStatoUi(fixturePath, [
       "search",
-      "@shadcn",
+      "@statosphere",
       "--type",
       "bogus",
     ])
@@ -1062,7 +1021,7 @@ describe("shadcn search", () => {
   it("searches all configured registries when no registry is provided", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
     await configureRegistries(fixturePath, {
-      "@shadcn": "http://localhost:9180/r/{name}",
+      "@statosphere": "http://localhost:9180/r/{name}",
       "@one": "http://localhost:9181/r/{name}",
       "@two": "http://localhost:9182/registry/{name}",
     })
@@ -1071,19 +1030,13 @@ describe("shadcn search", () => {
     const parsed = JSON.parse(output.stdout)
 
     const registries = parsed.items.map((item: any) => item.registry)
-    // Configured registries are searched...
     expect(registries).toContain("@one")
     expect(registries).toContain("@two")
-    // ...but the builtin @shadcn is excluded from "search all".
-    expect(registries).not.toContain("@shadcn")
+    expect(registries).not.toContain("@statosphere")
   })
 
   it("exits non-zero when every registry fails under search-all", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
-    // Both registries point at an auth-protected endpoint with no credentials,
-    // so every registry deterministically fails to load (401). Using a running
-    // server avoids depending on a port being free, which races with other
-    // test files under vitest's concurrent file execution.
     await configureRegistries(fixturePath, {
       "@locked1": "http://localhost:9182/registry/bearer/{name}",
       "@locked2": "http://localhost:9182/registry/bearer/{name}",
@@ -1100,18 +1053,16 @@ describe("shadcn search", () => {
   it("skips registries that fail to load when searching all and reports them", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
     await configureRegistries(fixturePath, {
-      "@one": "http://localhost:9181/r/{name}", // works
-      "@locked": "http://localhost:9182/registry/bearer/{name}", // 401, no creds
+      "@one": "http://localhost:9181/r/{name}",
+      "@locked": "http://localhost:9182/registry/bearer/{name}",
     })
 
     const output = await runSearch(fixturePath, ["search"])
     const parsed = JSON.parse(output.stdout)
 
-    // The working registry still returns items.
     expect(parsed.items.some((item: any) => item.registry === "@one")).toBe(
       true
     )
-    // The failing registry is reported in errors instead of aborting.
     expect(parsed.errors).toEqual(
       expect.arrayContaining([expect.objectContaining({ registry: "@locked" })])
     )

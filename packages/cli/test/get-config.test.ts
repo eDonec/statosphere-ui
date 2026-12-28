@@ -325,7 +325,7 @@ describe("getProjectConfig", () => {
         cssVariables: true,
         prefix: "",
       },
-      iconLibrary: "radix",
+      iconLibrary: "lucide",
       aliases: {
         components: "#components",
         ui: "#components/ui",
@@ -570,7 +570,7 @@ describe("getConfig", () => {
         components: "@/components",
         utils: "@/lib/utils",
       },
-      iconLibrary: "lucide",
+      iconLibrary: "radix",
       resolvedPaths: {
         cwd: getFixturesDir("config-jsx"),
         tailwindConfig: path.resolve(
@@ -797,7 +797,7 @@ describe("getWorkspaceConfig", () => {
 
       await expect(getWorkspaceConfig(config)).rejects.toThrowError(
         new RegExp(
-          "Could not resolve the following aliases.*packages/ui.*components, ui, lib, hooks, utils",
+          "Could not resolve the following aliases.*packages[/\\\\]ui.*components, ui, lib, hooks, utils",
           "s"
         )
       )
@@ -823,7 +823,7 @@ describe("getWorkspaceConfig", () => {
 
       await expect(getWorkspaceConfig(config)).rejects.toThrowError(
         new RegExp(
-          "Could not load the workspace config.*packages/ui.*components.json.*path aliases or package imports",
+          "Could not load the workspace config.*packages[/\\\\]ui.*components.json.*path aliases or package imports",
           "s"
         )
       )

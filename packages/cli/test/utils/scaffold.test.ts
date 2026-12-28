@@ -62,7 +62,6 @@ describe("defaultScaffold", () => {
       title: "StatoSphere",
       defaultProjectName: "site",
       templateDir: "site",
-      create: vi.fn(),
     })
   }
 

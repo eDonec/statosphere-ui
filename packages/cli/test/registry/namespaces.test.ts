@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
-import { Config } from "../../src/get-config.ts"
+import type { Config } from "../../src/get-config.ts"
 import { BUILTIN_REGISTRIES } from "../../src/registry/constants.ts"
 import { RegistryNotConfiguredError } from "../../src/registry/errors.ts"
 import { resolveRegistryNamespaces } from "../../src/registry/namespaces.ts"

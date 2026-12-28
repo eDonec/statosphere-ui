@@ -310,7 +310,7 @@ describe("resolveFilePath", () => {
         } as Config,
         {
           isSrcDir: true,
-          framework: "next-pages",
+          framework: "manual",
         }
       )
     ).toBe("/foo/bar/src/primitives/page.tsx")
@@ -1054,7 +1054,7 @@ describe("resolveFilePath with framework", () => {
         } as Config,
         {
           isSrcDir: false,
-          framework: "vite",
+          framework: "manual",
         }
       )
     ).toBe("")

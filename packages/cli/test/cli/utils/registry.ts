@@ -1,6 +1,6 @@
-import { createServer } from "http"
-import path from "path"
-import fs from "fs-extra"
+import { createServer } from "node:http"
+import path from "node:path"
+import fs from "../../../src/fs.ts"
 
 export async function createRegistryServer(
   items: Array<{ name: string; type: string } & Record<string, unknown>>,
@@ -15,15 +15,12 @@ export async function createRegistryServer(
   const server = createServer((request, response) => {
     const urlRaw = request.url?.split("?")[0]
 
-    // Handle registries.json endpoint (don't strip .json for this one).
     if (urlRaw?.endsWith("/registries.json")) {
       response.writeHead(200, { "Content-Type": "application/json" })
-      // Return empty registry array for tests - we want to test manual configuration.
       response.end(JSON.stringify([]))
       return
     }
 
-    // For other endpoints, strip .json extension
     const urlWithoutQuery = urlRaw?.replace(/\.json$/, "")
 
     if (urlWithoutQuery?.includes("icons/index")) {
@@ -103,7 +100,6 @@ export async function createRegistryServer(
       return
     }
 
-    // Match /styles/{style}/index for the registry style index (e.g., /styles/new-york-v4/index).
     if (urlWithoutQuery?.match(/\/styles\/[^/]+\/index$/)) {
       response.writeHead(200, { "Content-Type": "application/json" })
       response.end(
@@ -118,7 +114,6 @@ export async function createRegistryServer(
       return
     }
 
-    // Match /r/index for the registry index (but NOT paths like /styles/foo/index).
     if (urlWithoutQuery?.match(/\/r\/index$/)) {
       response.writeHead(200, { "Content-Type": "application/json" })
       response.end(
@@ -152,11 +147,8 @@ export async function createRegistryServer(
       return
     }
 
-    // Check if this is a registry.json request
     if (urlWithoutQuery?.endsWith("/registry")) {
-      // Check if this requires bearer authentication
       if (request.url?.includes("/bearer/")) {
-        // Validate bearer token
         const token = request.headers.authorization?.split(" ")[1]
         if (token !== "EXAMPLE_BEARER_TOKEN") {
           response.writeHead(401, { "Content-Type": "application/json" })
@@ -191,7 +183,6 @@ export async function createRegistryServer(
     }
 
     if (request.url?.includes("/bearer/")) {
-      // Validate bearer token
       const token = request.headers.authorization?.split(" ")[1]
       if (token !== "EXAMPLE_BEARER_TOKEN") {
         response.writeHead(401, { "Content-Type": "application/json" })
@@ -201,7 +192,6 @@ export async function createRegistryServer(
     }
 
     if (request.url?.includes("/api-key/")) {
-      // Validate api key
       const apiKey = request.headers["x-api-key"]
       if (apiKey !== "EXAMPLE_API_KEY") {
         response.writeHead(401, { "Content-Type": "application/json" })
@@ -211,7 +201,6 @@ export async function createRegistryServer(
     }
 
     if (request.url?.includes("/client-secret/")) {
-      // Validate client secret
       const clientSecret = request.headers["x-client-secret"]
       const clientId = request.headers["x-client-id"]
       if (
@@ -259,15 +248,15 @@ export async function configureRegistries(
   fixturePath: string,
   payload: Record<string, any>
 ) {
-  if (!fs.pathExistsSync(path.join(fixturePath, "components.json"))) {
-    await fs.writeJSON(path.join(fixturePath, "components.json"), {
+  if (!fs.existsSync(path.join(fixturePath, "components.json"))) {
+    await fs.writeJson(path.join(fixturePath, "components.json"), {
       registries: payload,
     })
   }
 
-  const componentsJson = await fs.readJSON(
+  const componentsJson = await fs.readJson(
     path.join(fixturePath, "components.json")
   )
   componentsJson.registries = payload
-  await fs.writeJSON(path.join(fixturePath, "components.json"), componentsJson)
+  await fs.writeJson(path.join(fixturePath, "components.json"), componentsJson)
 }

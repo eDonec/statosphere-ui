@@ -219,7 +219,7 @@ describe("preset commands", () => {
       expect(logger.log).toHaveBeenCalledWith(
         `  Opening ${getPresetUrl("a0")} in your browser.`
       )
-      return {} as Awaited<ReturnType<typeof open>>
+      return undefined as Awaited<ReturnType<typeof open>>
     })
 
     await openCommand.parseAsync(["a0"], { from: "user" })

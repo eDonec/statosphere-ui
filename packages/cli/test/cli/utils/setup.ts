@@ -1,73 +1,63 @@
-import path from "path"
-import fs from "fs-extra"
-import { rimraf } from "rimraf"
+import path from "node:path"
+import { buildRegistry } from "../../../scripts/registry/build.ts"
+import fs from "../../../src/fs.ts"
+import { serveNpm, serveRegistry } from "./servers.ts"
 
-export const TEMP_DIR = path.join(__dirname, "../../temp")
+const CLI_DIR = path.resolve(import.meta.dirname, "../../..")
+const ROOT_DIR = path.resolve(CLI_DIR, "../..")
+const FIXTURES_DIR = path.join(CLI_DIR, "test/cli/fixtures/components")
 
-const SHADCN_CLI_PATH = path.join(__dirname, "../../../shadcn/dist/index.js")
-const SHADCN_REGISTRY_PATH = path.join(
-  __dirname,
-  "../../../registry/dist/registry/index.js"
-)
+export const WORK_DIR = path.join(ROOT_DIR, ".tmp/cli-tests")
+export const TEMP_DIR = path.join(WORK_DIR, "projects")
 
-async function waitForCondition(
-  label: string,
-  check: () => Promise<boolean>,
-  timeoutMs = 60000
-) {
-  const deadline = Date.now() + timeoutMs
-  while (Date.now() < deadline) {
-    if (await check()) return
-    await new Promise((resolve) => setTimeout(resolve, 500))
+async function addMissing(from: string, to: string) {
+  for (const entry of await fs.readdir(from)) {
+    if (!(await fs.pathExists(path.join(to, entry)))) {
+      await fs.copy(path.join(from, entry), path.join(to, entry))
+    }
   }
-  throw new Error(`Timed out waiting for: ${label} (${timeoutMs}ms)`)
 }
 
 export default async function setup() {
+  await fs.remove(WORK_DIR)
   await fs.ensureDir(TEMP_DIR)
 
-  // The CLI may still be building when the dev server is ready, so wait for
-  // it and for the @shadcn/registry build it imports.
-  await waitForCondition("shadcn CLI binary", () =>
-    fs.pathExists(SHADCN_CLI_PATH)
-  )
-  await waitForCondition("@shadcn/registry build", () =>
-    fs.pathExists(SHADCN_REGISTRY_PATH)
-  )
-
-  // The CLI's first request goes to the dynamic /init route. On a cold Next.js
-  // dev server, this route needs to be compiled on first access (~1.8s). That
-  // compilation time, on top of everything else init does, pushes the first
-  // test over the 30s CLI timeout. Warming up the route here ensures it is
-  // already compiled before any test starts.
-  const registryUrl = process.env.REGISTRY_URL || "http://localhost:4000/r"
-  const shadcnUrl = registryUrl.replace(/\/r\/?$/, "")
-  const initWarmupUrl = `${shadcnUrl}/init?base=base&style=nova&baseColor=neutral&theme=neutral&iconLibrary=lucide&font=geist&rtl=false&menuAccent=subtle&menuColor=default&radius=default&template=next`
-
-  await waitForCondition("init route warm-up", async () => {
-    try {
-      const res = await fetch(initWarmupUrl)
-      return res.ok
-    } catch {
-      return false
-    }
-  })
-
-  // The CLI fetches registry paths that may not exist (e.g. font files),
-  // causing Next.js to compile the /_not-found/page route on first 404.
-  // That compilation takes ~4-5s and contributes to the first test timing
-  // out. Trigger one 404 here so the not-found page is pre-compiled.
-  try {
-    await fetch(`${shadcnUrl}/r/styles/new-york-v4/font-geist.json`)
-  } catch {
-    // Best effort — don't block setup if this fails.
+  const components = path.join(WORK_DIR, "components")
+  const blocks = path.join(WORK_DIR, "blocks")
+  const output = path.join(WORK_DIR, "r")
+  await fs.copy(path.join(ROOT_DIR, "packages/ui/src"), path.join(components, "src"))
+  await addMissing(path.join(FIXTURES_DIR, "ui"), path.join(components, "src/ui"))
+  await fs.ensureDir(blocks)
+  const authored = path.join(ROOT_DIR, "apps/www/src/blocks")
+  if (await fs.pathExists(authored)) {
+    await fs.copy(authored, blocks)
   }
+  await addMissing(path.join(FIXTURES_DIR, "blocks"), blocks)
+  await buildRegistry({ components, blocks, output })
+
+  await fs.copy(path.join(FIXTURES_DIR, "../registry"), path.join(WORK_DIR, "fixtures/registry"))
+  const index = path.join(output, "registries.json")
+  await fs.writeJson(index, [
+    ...(await fs.readJson(index)),
+    ...["magicui", "aceternity"].map((name) => ({
+      name: `@${name}`,
+      homepage: `https://${name}.example.com`,
+      url: `https://${name}.example.com/r/{name}.json`,
+      description: `The ${name} registry.`,
+    })),
+  ])
+
+  const registry = await serveRegistry(output)
+  const npm = await serveNpm(
+    [path.join(ROOT_DIR, "packages/ui"), CLI_DIR],
+    path.join(WORK_DIR, "packages")
+  )
+  process.env.REGISTRY_URL = `${registry.url}/r`
+  process.env.npm_config_registry = npm.url
 
   return async () => {
-    try {
-      await rimraf(TEMP_DIR)
-    } catch (error) {
-      console.error("Failed to clean up temp directory:", error)
-    }
+    await registry.close()
+    await npm.close()
+    await fs.remove(WORK_DIR)
   }
 }

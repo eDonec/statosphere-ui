@@ -1,4 +1,4 @@
-import { Config } from "../../src/get-config.ts"
+import type { Config } from "../../src/get-config.ts"
 import { transformCssVars } from "../../src/updaters/update-css-vars.ts"
 import { describe, expect, it } from "vitest"
 

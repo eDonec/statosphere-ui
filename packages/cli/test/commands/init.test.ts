@@ -14,7 +14,7 @@ import {
 } from "../../src/get-project-info.ts"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
-import { applyInitUrlOptions, init, initOptionsSchema, runInit } from "../../src/commands/init.ts"
+import { applyInitUrlOptions, initOptionsSchema, runInit } from "../../src/commands/init.ts"
 
 vi.mock("../../src/preflights/preflight-init.ts", () => ({
   preFlightInit: vi.fn(),

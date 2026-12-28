@@ -4,8 +4,8 @@ import * as path from "node:path"
 import { afterEach, beforeEach, describe, expect, it, test, vi } from "vitest"
 import { z } from "../../src/schema/z.ts"
 
-import { Config } from "../../src/get-config.ts"
-import { ProjectInfo } from "../../src/get-project-info.ts"
+import type { Config } from "../../src/get-config.ts"
+import type { ProjectInfo } from "../../src/get-project-info.ts"
 import { registryItemFileSchema } from "../../src/schema/schema.ts"
 import {
   canDeduplicateFiles,
@@ -733,11 +733,10 @@ describe("recursivelyResolveFileImports", () => {
 
     const projectInfo: ProjectInfo = {
       framework: {
-        name: "next-app",
-        label: "Next.js",
+        name: "manual",
+        label: "Manual",
       } as ProjectInfo["framework"],
       isSrcDir: false,
-      isRSC: true,
       isTsx: true,
       tailwindConfigFile: null,
       tailwindCssFile: "app/globals.css",

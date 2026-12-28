@@ -69,7 +69,7 @@ export function readBlocks(folder: string, components: Map<string, SourceFile>):
   if (!statSync(folder, { throwIfNoEntry: false })?.isDirectory()) {
     return [];
   }
-  const paths = new Map([...components.keys()].map((path) => [path, path]));
+  const paths = new Map([...[...components.keys()].map((path) => [path, path] as const), ["lib/cn.ts", publicPath("lib/cn.ts")]]);
   return readdirSync(folder, { withFileTypes: true })
     .filter((entry) => entry.isDirectory() && statSync(join(folder, entry.name, "block.json"), { throwIfNoEntry: false }))
     .map(({ name }) => {

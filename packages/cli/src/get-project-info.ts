@@ -8,7 +8,8 @@ import fg from "./glob.ts";
 import { getPackageImportAliases, getPackageImportPrefix } from "./package-imports.ts";
 import type { PackageJson } from "./package-json.ts";
 import { getBuiltinRegistryIndex } from "./registry/api.ts";
-import { FALLBACK_STYLE, SITE_URL } from "./registry/constants.ts";
+import { SITE_URL as PUBLIC_URL } from "./preset/site.ts";
+import { FALLBACK_STYLE } from "./registry/constants.ts";
 import type { rawConfigSchema } from "./schema/schema.ts";
 import { z } from "./schema/z.ts";
 import { loadConfig, parseJsonc } from "./tsconfig.ts";
@@ -325,7 +326,7 @@ export async function getProjectConfig(
   }
 
   const config: z.infer<typeof rawConfigSchema> = {
-    $schema: `${SITE_URL}/schema.json`,
+    $schema: `${PUBLIC_URL}/schema.json`,
     rsc: false,
     tsx: projectInfo.isTsx,
     style: FALLBACK_STYLE,

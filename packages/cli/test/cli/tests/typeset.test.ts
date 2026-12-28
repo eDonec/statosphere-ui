@@ -2,17 +2,15 @@ import { readFileSync } from "node:fs"
 import path from "node:path"
 import { describe, expect, it } from "vitest"
 
-// Typeset's append-stability contract: appending content must never restyle
-// content already on screen. Enforced statically — banned forward-looking
-// selectors and one-direction margins are what make the guarantee hold. The
-// contract covers the core file and every companion stylesheet.
 const read = (file: string) =>
   readFileSync(
-    path.resolve(__dirname, `../../../../apps/v4/app/(app)/(typeset)/${file}`),
+    path.resolve(
+      import.meta.dirname,
+      `../../../../ui/src/styles/${file}`
+    ),
     "utf-8"
   )
 
-// Comments may mention banned selectors while explaining why they are banned.
 const strip = (raw: string) => raw.replace(/\/\*[\s\S]*?\*\//g, "")
 
 const css = strip(read("typeset.css"))
@@ -21,7 +19,6 @@ const FILES: Record<string, string> = {
   "typeset.css": css,
 }
 
-// Selectors whose match set changes when a sibling or child is appended.
 const FORWARD_LOOKING = [
   ":last-child",
   ":last-of-type",
@@ -55,8 +52,6 @@ describe.each(Object.entries(FILES))(
     })
 
     it("guards every element rule with the not-typeset escape", () => {
-      // Element rules nest inside one guarded umbrella via &:where(); any
-      // flat .typeset descendant rule outside it carries the guard itself.
       expect(contents).toMatch(
         /\.typeset\s+\*:not\(\s*:where\(\s*\.not-typeset,\s*\[data-not-typeset\],\s*\.not-typeset \*,\s*\[data-not-typeset\] \*[^{]*\)\s*\)\s*\{/
       )
@@ -65,7 +60,6 @@ describe.each(Object.entries(FILES))(
       const selectors = [...contents.matchAll(/\.typeset[^{}]*?\{/g)]
         .map((match) => match[0])
         .filter((selector) => !/\.typeset \{$/.test(selector))
-        // Opt-in utility classes (.typeset-scroll, etc.) don't need the guard.
         .filter((selector) => !selector.includes(".typeset-"))
       expect(selectors.length).toBeGreaterThan(1)
       for (const selector of selectors) {

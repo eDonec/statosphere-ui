@@ -1,19 +1,17 @@
-import path from "path"
-import fs from "fs-extra"
+import path from "node:path"
+import fs from "../../../src/fs.ts"
 import { describe, expect, it } from "vitest"
 
 import {
   createFixtureTestDirectory,
   cssHasProperties,
   getRegistryUrl,
-  npxShadcn,
-} from "../utils/helpers"
-import { configureRegistries, createRegistryServer } from "../utils/registry"
+  npxStatoUi,
+} from "../utils/helpers.ts"
+import { configureRegistries, createRegistryServer } from "../utils/registry.ts"
 
-// Note: The tests here intentionally do not use a mocked registry.
-// We test this against the real registry.
 
-function expectCommandSuccess(result: Awaited<ReturnType<typeof npxShadcn>>) {
+function expectCommandSuccess(result: Awaited<ReturnType<typeof npxStatoUi>>) {
   expect(
     result.exitCode,
     [
@@ -29,8 +27,8 @@ function expectCommandSuccess(result: Awaited<ReturnType<typeof npxShadcn>>) {
 describe("shadcn add", () => {
   it("should add item to project", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
-    await npxShadcn(fixturePath, ["init", "--defaults"])
-    await npxShadcn(fixturePath, ["add", "button"])
+    await npxStatoUi(fixturePath, ["init", "--defaults"])
+    await npxStatoUi(fixturePath, ["add", "button"])
     expect(
       await fs.pathExists(path.join(fixturePath, "components/ui/button.tsx"))
     ).toBe(true)
@@ -38,8 +36,8 @@ describe("shadcn add", () => {
 
   it("should add multiple items to project", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
-    await npxShadcn(fixturePath, ["init", "--defaults"])
-    await npxShadcn(fixturePath, ["add", "button", "card"])
+    await npxStatoUi(fixturePath, ["init", "--defaults"])
+    await npxStatoUi(fixturePath, ["add", "button", "card"])
     expect(
       await fs.pathExists(path.join(fixturePath, "components/ui/button.tsx"))
     ).toBe(true)
@@ -49,10 +47,6 @@ describe("shadcn add", () => {
   })
 
   it("should install cn for a pre-existing project that never had it", async () => {
-    // next-app-init models a project initialized before the `cn` package
-    // existed: it has a components.json, clsx/tailwind-merge, but no cn
-    // dependency and no cn import anywhere. Adding a component today must
-    // still install cn, since the component now imports it directly.
     const fixturePath = await createFixtureTestDirectory("next-app-init")
 
     const packageJsonBefore = await fs.readJson(
@@ -60,13 +54,13 @@ describe("shadcn add", () => {
     )
     expect(packageJsonBefore.dependencies).not.toHaveProperty("cn")
 
-    const result = await npxShadcn(fixturePath, ["add", "button", "--yes"])
+    const result = await npxStatoUi(fixturePath, ["add", "button", "--yes"])
     expectCommandSuccess(result)
 
     const buttonPath = path.join(fixturePath, "components/ui/button.tsx")
     expect(await fs.pathExists(buttonPath)).toBe(true)
     expect(await fs.readFile(buttonPath, "utf-8")).toContain(
-      'import { cn } from "cn"'
+      'import { cn } from "@/lib/utils"'
     )
 
     const packageJsonAfter = await fs.readJson(
@@ -77,13 +71,13 @@ describe("shadcn add", () => {
 
   it("should add item from url", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
-    await npxShadcn(fixturePath, ["init", "--defaults"])
+    await npxStatoUi(fixturePath, ["init", "--defaults"])
     const registryUrl = getRegistryUrl()
-    const url = `${registryUrl}/styles/new-york-v4/login-01.json`
-    await npxShadcn(fixturePath, ["add", url])
+    const url = `${registryUrl}/styles/nova/login-01.json`
+    await npxStatoUi(fixturePath, ["add", url])
 
     expect(
-      await fs.pathExists(path.join(fixturePath, "app/login/page.tsx"))
+      await fs.pathExists(path.join(fixturePath, "src/pages/login.tsx"))
     ).toBe(true)
     expect(
       await fs.pathExists(path.join(fixturePath, "components/ui/button.tsx"))
@@ -101,8 +95,8 @@ describe("shadcn add", () => {
 
   it("should add component from local file", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
-    await npxShadcn(fixturePath, ["init", "--defaults"])
-    await npxShadcn(fixturePath, [
+    await npxStatoUi(fixturePath, ["init", "--defaults"])
+    await npxStatoUi(fixturePath, [
       "add",
       "../../fixtures/registry/example-component.json",
     ])
@@ -116,17 +110,17 @@ describe("shadcn add", () => {
 
   it("should add registry:page to the correct path", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
-    await npxShadcn(fixturePath, ["init", "--defaults"])
-    await npxShadcn(fixturePath, ["add", "login-03"])
+    await npxStatoUi(fixturePath, ["init", "--defaults"])
+    await npxStatoUi(fixturePath, ["add", "login-03"])
     expect(
-      await fs.pathExists(path.join(fixturePath, "app/login/page.tsx"))
+      await fs.pathExists(path.join(fixturePath, "src/pages/login.tsx"))
     ).toBe(true)
   })
 
   it("should add item with registryDependencies", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
-    await npxShadcn(fixturePath, ["init", "--defaults"])
-    await npxShadcn(fixturePath, ["add", "alert-dialog"])
+    await npxStatoUi(fixturePath, ["init", "--defaults"])
+    await npxStatoUi(fixturePath, ["add", "alert-dialog"])
     expect(
       await fs.pathExists(
         path.join(fixturePath, "components/ui/alert-dialog.tsx")
@@ -139,8 +133,8 @@ describe("shadcn add", () => {
 
   it("should add item with npm dependencies", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
-    await npxShadcn(fixturePath, ["init", "--defaults"])
-    await npxShadcn(fixturePath, [
+    await npxStatoUi(fixturePath, ["init", "--defaults"])
+    await npxStatoUi(fixturePath, [
       "add",
       "../../fixtures/registry/example-style.json",
       "--yes",
@@ -148,13 +142,13 @@ describe("shadcn add", () => {
     const packageJson = await fs.readJson(
       path.join(fixturePath, "package.json")
     )
-    expect(packageJson.dependencies["@tabler/icons-react"]).toBeDefined()
+    expect(packageJson.dependencies["@statosphere/ui"]).toBeDefined()
   })
 
   it("should install cssVars", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
-    await npxShadcn(fixturePath, ["init", "--defaults"])
-    await npxShadcn(fixturePath, [
+    await npxStatoUi(fixturePath, ["init", "--defaults"])
+    await npxStatoUi(fixturePath, [
       "add",
       "../../fixtures/registry/example-style.json",
       "--yes",
@@ -194,8 +188,8 @@ describe("shadcn add", () => {
 
   it("should add item with target", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
-    await npxShadcn(fixturePath, ["init", "--defaults"])
-    await npxShadcn(fixturePath, [
+    await npxStatoUi(fixturePath, ["init", "--defaults"])
+    await npxStatoUi(fixturePath, [
       "add",
       "../../fixtures/registry/example-item.json",
     ])
@@ -210,10 +204,10 @@ describe("shadcn add", () => {
   it("should preview add changes without writing files", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
 
-    const result = await npxShadcn(fixturePath, ["add", "button", "--dry-run"])
+    const result = await npxStatoUi(fixturePath, ["add", "button", "--dry-run"])
 
     expectCommandSuccess(result)
-    expect(result.stdout).toContain("shadcn add button (dry run)")
+    expect(result.stdout).toContain("stato-ui add button (dry run)")
     expect(result.stdout).toContain("components/ui/button.tsx")
     expect(result.stdout).toContain("Run without --dry-run to apply.")
     expect(
@@ -224,9 +218,9 @@ describe("shadcn add", () => {
   it("should show no changes for identical files with diff", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
 
-    await npxShadcn(fixturePath, ["add", "button", "--yes"])
+    await npxStatoUi(fixturePath, ["add", "button", "--yes"])
 
-    const result = await npxShadcn(fixturePath, [
+    const result = await npxStatoUi(fixturePath, [
       "add",
       "button",
       "--diff",
@@ -235,15 +229,15 @@ describe("shadcn add", () => {
     ])
 
     expectCommandSuccess(result)
-    expect(result.stdout).toContain("shadcn add button (dry run)")
+    expect(result.stdout).toContain("stato-ui add button (dry run)")
     expect(result.stdout).toContain("components/ui/button.tsx (skip)")
     expect(result.stdout).toContain("No changes.")
   })
 
   it("should add item with target to src", async () => {
     const fixturePath = await createFixtureTestDirectory("vite-app")
-    await npxShadcn(fixturePath, ["init", "--defaults"])
-    await npxShadcn(fixturePath, [
+    await npxStatoUi(fixturePath, ["init", "--defaults"])
+    await npxStatoUi(fixturePath, [
       "add",
       "../../fixtures/registry/example-item.json",
     ])
@@ -257,7 +251,7 @@ describe("shadcn add", () => {
 
   it("should add item with target to root", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
-    const result = await npxShadcn(fixturePath, [
+    const result = await npxStatoUi(fixturePath, [
       "add",
       "../../fixtures/registry/example-item-to-root.json",
     ])
@@ -272,8 +266,8 @@ describe("shadcn add", () => {
 
   it("should add item with target to root when src", async () => {
     const fixturePath = await createFixtureTestDirectory("vite-app")
-    await npxShadcn(fixturePath, ["init", "--defaults"])
-    await npxShadcn(fixturePath, [
+    await npxStatoUi(fixturePath, ["init", "--defaults"])
+    await npxStatoUi(fixturePath, [
       "add",
       "../../fixtures/registry/example-item-to-root.json",
     ])
@@ -287,7 +281,7 @@ describe("shadcn add", () => {
 
   it("should add item with registry target aliases", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
-    const result = await npxShadcn(fixturePath, [
+    const result = await npxStatoUi(fixturePath, [
       "add",
       "../../fixtures/registry/example-target-aliases.json",
     ])
@@ -311,7 +305,7 @@ describe("shadcn add", () => {
 
   it("should add registryDependencies with registry target aliases", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
-    const result = await npxShadcn(fixturePath, [
+    const result = await npxStatoUi(fixturePath, [
       "add",
       "../../fixtures/registry/example-target-alias-parent.json",
     ])
@@ -337,7 +331,7 @@ describe("shadcn add", () => {
 
   it("should prefer registry target aliases over the file type", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
-    const result = await npxShadcn(fixturePath, [
+    const result = await npxStatoUi(fixturePath, [
       "add",
       "../../fixtures/registry/example-target-alias-type-mismatch.json",
     ])
@@ -355,8 +349,8 @@ describe("shadcn add", () => {
 
   it("should add item with envVars", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
-    await npxShadcn(fixturePath, ["init", "--defaults"])
-    await npxShadcn(fixturePath, [
+    await npxStatoUi(fixturePath, ["init", "--defaults"])
+    await npxStatoUi(fixturePath, [
       "add",
       "../../fixtures/registry/example-env-vars.json",
     ])
@@ -377,7 +371,7 @@ describe("shadcn add", () => {
       "vite-monorepo-imports"
     )
 
-    const result = await npxShadcn(
+    const result = await npxStatoUi(
       fixturePath,
       ["add", "login-03", "-c", "apps/web", "--yes"],
       { timeout: 300000 }
@@ -405,7 +399,9 @@ describe("shadcn add", () => {
       path.join(fixturePath, "apps/web/src/components/login-form.tsx"),
       "utf-8"
     )
-    expect(loginFormContent).toContain('import { cn } from "cn"')
+    expect(loginFormContent).toContain(
+      'import { cn } from "@workspace/ui/lib/utils"'
+    )
     expect(loginFormContent).toContain(
       'import { Button } from "@workspace/ui/components/button"'
     )
@@ -414,7 +410,9 @@ describe("shadcn add", () => {
       path.join(fixturePath, "packages/ui/src/components/button.tsx"),
       "utf-8"
     )
-    expect(buttonContent).toContain('import { cn } from "cn"')
+    expect(buttonContent).toContain(
+      'import { cn } from "@workspace/ui/lib/utils"'
+    )
   }, 300000)
 
   it("should add monorepo item with registry target aliases and package imports", async () => {
@@ -422,7 +420,7 @@ describe("shadcn add", () => {
       "vite-monorepo-imports"
     )
 
-    const result = await npxShadcn(
+    const result = await npxStatoUi(
       fixturePath,
       [
         "add",
@@ -467,7 +465,7 @@ describe("shadcn add", () => {
       "vite-monorepo-imports"
     )
 
-    const result = await npxShadcn(
+    const result = await npxStatoUi(
       fixturePath,
       [
         "add",
@@ -505,14 +503,14 @@ describe("shadcn add", () => {
       "vite-monorepo-imports"
     )
 
-    const result = await npxShadcn(
+    const result = await npxStatoUi(
       fixturePath,
       ["add", "login-03", "-c", "apps/web", "--dry-run", "--yes"],
       { timeout: 300000 }
     )
 
     expect(result.exitCode).toBe(0)
-    expect(result.stdout).toContain("shadcn add login-03 (dry run)")
+    expect(result.stdout).toContain("stato-ui add login-03 (dry run)")
     expect(result.stdout).toContain(
       "../../packages/ui/src/components/button.tsx"
     )
@@ -534,35 +532,35 @@ describe("shadcn add", () => {
       "vite-monorepo-imports"
     )
 
-    const setupResult = await npxShadcn(
+    const setupResult = await npxStatoUi(
       fixturePath,
       ["add", "login-03", "-c", "apps/web", "--yes"],
       { timeout: 300000 }
     )
     expectCommandSuccess(setupResult)
 
-    const result = await npxShadcn(
+    const result = await npxStatoUi(
       fixturePath,
       ["add", "login-03", "-c", "apps/web", "--diff", "login-form", "--yes"],
       { timeout: 300000 }
     )
 
     expectCommandSuccess(result)
-    expect(result.stdout).toContain("shadcn add login-03 (dry run)")
+    expect(result.stdout).toContain("stato-ui add login-03 (dry run)")
     expect(result.stdout).toContain("src/components/login-form.tsx (skip)")
     expect(result.stdout).toContain("No changes.")
   }, 300000)
 
   it("should add NOT update existing envVars", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
-    await npxShadcn(fixturePath, ["init", "--defaults"])
+    await npxStatoUi(fixturePath, ["init", "--defaults"])
 
     await fs.writeFile(
       path.join(fixturePath, ".env.local"),
       "APP_URL=https://foo.com"
     )
 
-    await npxShadcn(fixturePath, [
+    await npxStatoUi(fixturePath, [
       "add",
       "../../fixtures/registry/example-env-vars.json",
     ])
@@ -580,14 +578,14 @@ describe("shadcn add", () => {
 
   it("should use existing .env if it exists", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
-    await npxShadcn(fixturePath, ["init", "--defaults"])
+    await npxStatoUi(fixturePath, ["init", "--defaults"])
 
     await fs.writeFile(
       path.join(fixturePath, ".env"),
       "APP_URL=https://foo.com"
     )
 
-    await npxShadcn(fixturePath, [
+    await npxStatoUi(fixturePath, [
       "add",
       "../../fixtures/registry/example-env-vars.json",
     ])
@@ -607,7 +605,7 @@ describe("shadcn add", () => {
 
   it("should add registry:item with no framework", async () => {
     const fixturePath = await createFixtureTestDirectory("no-framework")
-    await npxShadcn(fixturePath, [
+    await npxStatoUi(fixturePath, [
       "add",
       "../../fixtures/registry/example-item.json",
     ])
@@ -622,8 +620,8 @@ describe("shadcn add", () => {
 
   it("should add component to custom file path", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
-    await npxShadcn(fixturePath, ["init", "--defaults"])
-    await npxShadcn(fixturePath, ["add", "card", "--path=custom/my-card.tsx"])
+    await npxStatoUi(fixturePath, ["init", "--defaults"])
+    await npxStatoUi(fixturePath, ["add", "card", "--path=custom/my-card.tsx"])
 
     expect(
       await fs.pathExists(path.join(fixturePath, "custom/my-card.tsx"))
@@ -635,8 +633,8 @@ describe("shadcn add", () => {
 
   it("should add component to custom directory", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
-    await npxShadcn(fixturePath, ["init", "--defaults"])
-    await npxShadcn(fixturePath, ["add", "card", "--path=custom/components"])
+    await npxStatoUi(fixturePath, ["init", "--defaults"])
+    await npxStatoUi(fixturePath, ["add", "card", "--path=custom/components"])
 
     expect(
       await fs.pathExists(path.join(fixturePath, "custom/components/card.tsx"))
@@ -648,8 +646,8 @@ describe("shadcn add", () => {
 
   it("should add multiple files to custom directory", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
-    await npxShadcn(fixturePath, ["init", "--defaults"])
-    await npxShadcn(fixturePath, ["add", "input", "card", "--path=custom/ui"])
+    await npxStatoUi(fixturePath, ["init", "--defaults"])
+    await npxStatoUi(fixturePath, ["add", "input", "card", "--path=custom/ui"])
 
     expect(
       await fs.pathExists(path.join(fixturePath, "custom/ui/input.tsx"))
@@ -668,7 +666,7 @@ describe("shadcn add", () => {
   it("should add component to a single-package #imports project", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-imports")
 
-    const result = await npxShadcn(fixturePath, ["add", "button", "--yes"])
+    const result = await npxStatoUi(fixturePath, ["add", "button", "--yes"])
 
     expectCommandSuccess(result)
 
@@ -676,7 +674,7 @@ describe("shadcn add", () => {
     expect(await fs.pathExists(buttonPath)).toBe(true)
 
     const buttonContent = await fs.readFile(buttonPath, "utf-8")
-    expect(buttonContent).toContain('import { cn } from "cn"')
+    expect(buttonContent).toContain('import { cn } from "#utils"')
     expect(buttonContent).not.toContain("@/lib/utils")
     expect(buttonContent).not.toContain("@/registry/")
   })
@@ -684,7 +682,7 @@ describe("shadcn add", () => {
   it("should add multi-file block to a single-package #imports project", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-imports")
 
-    const result = await npxShadcn(fixturePath, ["add", "login-03", "--yes"])
+    const result = await npxStatoUi(fixturePath, ["add", "login-03", "--yes"])
 
     expectCommandSuccess(result)
 
@@ -697,7 +695,7 @@ describe("shadcn add", () => {
     expect(await fs.pathExists(buttonPath)).toBe(true)
 
     const loginFormContent = await fs.readFile(loginFormPath, "utf-8")
-    expect(loginFormContent).toContain('import { cn } from "cn"')
+    expect(loginFormContent).toContain('import { cn } from "#utils"')
     expect(loginFormContent).toContain(
       'import { Button } from "#components/ui/button"'
     )
@@ -707,7 +705,7 @@ describe("shadcn add", () => {
   it("should preview --dry-run for a single-package #imports project", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-imports")
 
-    const result = await npxShadcn(fixturePath, [
+    const result = await npxStatoUi(fixturePath, [
       "add",
       "button",
       "--dry-run",
@@ -715,7 +713,7 @@ describe("shadcn add", () => {
     ])
 
     expectCommandSuccess(result)
-    expect(result.stdout).toContain("shadcn add button (dry run)")
+    expect(result.stdout).toContain("stato-ui add button (dry run)")
     expect(result.stdout).toContain("src/components/ui/button.tsx")
     expect(result.stdout).toContain("Run without --dry-run to apply.")
     expect(
@@ -728,10 +726,10 @@ describe("shadcn add", () => {
   it("should show --diff no-op for identical content in a #imports project", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-imports")
 
-    const setup = await npxShadcn(fixturePath, ["add", "button", "--yes"])
+    const setup = await npxStatoUi(fixturePath, ["add", "button", "--yes"])
     expectCommandSuccess(setup)
 
-    const result = await npxShadcn(fixturePath, [
+    const result = await npxStatoUi(fixturePath, [
       "add",
       "button",
       "--diff",
@@ -740,7 +738,7 @@ describe("shadcn add", () => {
     ])
 
     expectCommandSuccess(result)
-    expect(result.stdout).toContain("shadcn add button (dry run)")
+    expect(result.stdout).toContain("stato-ui add button (dry run)")
     expect(result.stdout).toContain("src/components/ui/button.tsx (skip)")
     expect(result.stdout).toContain("No changes.")
   })
@@ -756,7 +754,7 @@ describe("shadcn add", () => {
             {
               path: "components/fancy-card.tsx",
               type: "registry:component",
-              content: `import { Button } from "@/registry/new-york-v4/ui/button"
+              content: `import { Button } from "@/registry/nova/ui/button"
 import { cn } from "@/lib/utils"
 
 export function FancyCard() {
@@ -779,7 +777,7 @@ export function FancyCard() {
         "@one": "http://localhost:4454/r/{name}",
       })
 
-      const result = await npxShadcn(fixturePath, [
+      const result = await npxStatoUi(fixturePath, [
         "add",
         "@one/fancy-card",
         "--yes",
@@ -807,7 +805,7 @@ export function FancyCard() {
 
   it("should add at-property", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
-    await npxShadcn(fixturePath, [
+    await npxStatoUi(fixturePath, [
       "add",
       "../../fixtures/registry/example-at-property.json",
       "--yes",
@@ -836,8 +834,8 @@ export function FancyCard() {
 describe("shadcn registry add", () => {
   it("should add registry from index to components.json", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
-    await npxShadcn(fixturePath, ["init", "--defaults"])
-    await npxShadcn(fixturePath, ["registry", "add", "@magicui"])
+    await npxStatoUi(fixturePath, ["init", "--defaults"])
+    await npxStatoUi(fixturePath, ["registry", "add", "@magicui"])
 
     const componentsJson = await fs.readJson(
       path.join(fixturePath, "components.json")
@@ -849,8 +847,8 @@ describe("shadcn registry add", () => {
 
   it("should add custom registry with URL", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
-    await npxShadcn(fixturePath, ["init", "--defaults"])
-    await npxShadcn(fixturePath, [
+    await npxStatoUi(fixturePath, ["init", "--defaults"])
+    await npxStatoUi(fixturePath, [
       "registry",
       "add",
       "@mycompany=https://example.com/r/{name}.json",
@@ -866,8 +864,8 @@ describe("shadcn registry add", () => {
 
   it("should add multiple registries", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
-    await npxShadcn(fixturePath, ["init", "--defaults"])
-    await npxShadcn(fixturePath, ["registry", "add", "@magicui", "@aceternity"])
+    await npxStatoUi(fixturePath, ["init", "--defaults"])
+    await npxStatoUi(fixturePath, ["registry", "add", "@magicui", "@aceternity"])
 
     const componentsJson = await fs.readJson(
       path.join(fixturePath, "components.json")
@@ -878,11 +876,10 @@ describe("shadcn registry add", () => {
 
   it("should skip already configured registries", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
-    await npxShadcn(fixturePath, ["init", "--defaults"])
-    await npxShadcn(fixturePath, ["registry", "add", "@magicui"])
+    await npxStatoUi(fixturePath, ["init", "--defaults"])
+    await npxStatoUi(fixturePath, ["registry", "add", "@magicui"])
 
-    // Add again - should not error.
-    await npxShadcn(fixturePath, ["registry", "add", "@magicui"])
+    await npxStatoUi(fixturePath, ["registry", "add", "@magicui"])
 
     const componentsJson = await fs.readJson(
       path.join(fixturePath, "components.json")
@@ -892,9 +889,9 @@ describe("shadcn registry add", () => {
 
   it("should error for registry not in index without URL", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
-    await npxShadcn(fixturePath, ["init", "--defaults"])
+    await npxStatoUi(fixturePath, ["init", "--defaults"])
 
-    const result = await npxShadcn(fixturePath, [
+    const result = await npxStatoUi(fixturePath, [
       "registry",
       "add",
       "@nonexistent-registry-12345",
@@ -905,9 +902,9 @@ describe("shadcn registry add", () => {
 
   it("should error for invalid URL missing {name}", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
-    await npxShadcn(fixturePath, ["init", "--defaults"])
+    await npxStatoUi(fixturePath, ["init", "--defaults"])
 
-    const result = await npxShadcn(fixturePath, [
+    const result = await npxStatoUi(fixturePath, [
       "registry",
       "add",
       "@foo=https://example.com/bad.json",
@@ -919,8 +916,7 @@ describe("shadcn registry add", () => {
   it("should require components.json for adding registries", async () => {
     const fixturePath = await createFixtureTestDirectory("no-framework")
 
-    // No init, so no components.json.
-    const result = await npxShadcn(fixturePath, ["registry", "add", "@magicui"])
+    const result = await npxStatoUi(fixturePath, ["registry", "add", "@magicui"])
     expect(result.exitCode).toBe(1)
     expect(result.stdout).toContain("components.json")
   })

@@ -1,14 +1,13 @@
-/* eslint-disable turbo/no-undeclared-env-vars */
-import path from "path"
-import fs from "fs-extra"
-import { afterAll, beforeAll, describe, expect, it } from "vitest"
+import path from "node:path"
+import fs from "../../../src/fs.ts"
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest"
 
 import {
   createFixtureTestDirectory,
   cssHasProperties,
-  npxShadcn,
-} from "../utils/helpers"
-import { configureRegistries, createRegistryServer } from "../utils/registry"
+  npxStatoUi,
+} from "../utils/helpers.ts"
+import { configureRegistries, createRegistryServer } from "../utils/registry.ts"
 
 const registryShadcn = await createRegistryServer(
   [
@@ -18,7 +17,7 @@ const registryShadcn = await createRegistryServer(
       dependencies: ["cn"],
       files: [
         {
-          path: "registry/new-york-v4/lib/utils.ts",
+          path: "registry/nova/lib/utils.ts",
           content: 'export { cn } from "cn"\n',
           type: "registry:lib",
         },
@@ -57,7 +56,7 @@ const registryShadcn = await createRegistryServer(
     {
       name: "example-button",
       type: "registry:component",
-      registryDependencies: ["@shadcn/button"],
+      registryDependencies: ["@statosphere/button"],
       files: [
         {
           path: "components/example-button.tsx",
@@ -272,7 +271,6 @@ const registryTwo = await createRegistryServer(
 let originalRegistryUrl: string | undefined
 
 beforeAll(async () => {
-  // This sets the shadcn registry to our mock registry.
   originalRegistryUrl = process.env.REGISTRY_URL
   process.env.REGISTRY_URL = "http://localhost:4040/r"
   await registryShadcn.start()
@@ -281,7 +279,6 @@ beforeAll(async () => {
 })
 
 afterAll(async () => {
-  // Restore the original REGISTRY_URL to avoid leaking into other test files.
   if (originalRegistryUrl === undefined) {
     delete process.env.REGISTRY_URL
   } else {
@@ -295,7 +292,7 @@ afterAll(async () => {
 describe("registries", () => {
   it("should add from registry using url", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
-    await npxShadcn(fixturePath, ["add", "http://localhost:4444/r/foo"])
+    await npxStatoUi(fixturePath, ["add", "http://localhost:4444/r/foo"])
 
     expect(
       await fs.pathExists(path.join(fixturePath, "components/foo.tsx"))
@@ -304,7 +301,7 @@ describe("registries", () => {
 
   it("should add multiple items from registry using urls", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
-    await npxShadcn(fixturePath, [
+    await npxStatoUi(fixturePath, [
       "add",
       "http://localhost:4444/r/foo",
       "http://localhost:4444/r/bar",
@@ -320,7 +317,7 @@ describe("registries", () => {
 
   it("should add multiple items from multiple registries using urls", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
-    await npxShadcn(fixturePath, [
+    await npxStatoUi(fixturePath, [
       "add",
       "http://localhost:4444/r/foo",
       "http://localhost:5555/registry/one",
@@ -336,7 +333,7 @@ describe("registries", () => {
 
   it("should add item using name and from registry url", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
-    await npxShadcn(fixturePath, [
+    await npxStatoUi(fixturePath, [
       "add",
       "alert-dialog",
       "http://localhost:4444/r/foo",
@@ -358,7 +355,7 @@ describe("registries", () => {
   it("should add item from name, local path and registry url", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
 
-    await npxShadcn(fixturePath, [
+    await npxStatoUi(fixturePath, [
       "add",
       "alert-dialog",
       "../../fixtures/registry/example-item.json",
@@ -383,18 +380,16 @@ describe("registries", () => {
 
   it("should show only built-in registries when not configured", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
-    const output = await npxShadcn(fixturePath, ["info"])
-    // Should show registries since @shadcn is built-in
+    const output = await npxStatoUi(fixturePath, ["info"])
     expect(output.stdout).toContain("registries:")
-    expect(output.stdout).toContain("@shadcn")
-    // Should not show user-defined registries
+    expect(output.stdout).toContain("@statosphere")
     expect(output.stdout).not.toContain("@one")
     expect(output.stdout).not.toContain("@two")
   })
 
   it("should show an error when adding from a non-existent registry", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
-    const output = await npxShadcn(fixturePath, [
+    const output = await npxStatoUi(fixturePath, [
       "add",
       "@non-existent/component",
     ])
@@ -413,10 +408,9 @@ describe("registries", () => {
       "@one": "http://localhost:4444/r/{name}",
     })
 
-    const output = await npxShadcn(fixturePath, ["info"])
-    // Should contain both built-in and user registries
+    const output = await npxStatoUi(fixturePath, ["info"])
     expect(output.stdout).toContain("registries:")
-    expect(output.stdout).toContain("@shadcn")
+    expect(output.stdout).toContain("@statosphere")
     expect(output.stdout).toContain("@one")
     expect(output.stdout).toContain("http://localhost:4444/r/{name}")
   })
@@ -434,10 +428,9 @@ describe("registries", () => {
       },
     })
 
-    const output = await npxShadcn(fixturePath, ["info"])
-    // Should contain built-in and both user registries
+    const output = await npxStatoUi(fixturePath, ["info"])
     expect(output.stdout).toContain("registries:")
-    expect(output.stdout).toContain("@shadcn")
+    expect(output.stdout).toContain("@statosphere")
     expect(output.stdout).toContain("@one")
     expect(output.stdout).toContain("@two")
     expect(output.stdout).toContain("http://localhost:4444/r/{name}")
@@ -451,7 +444,7 @@ describe("registries", () => {
       "@one": "http://localhost:4444/r/{name}",
     })
 
-    const output = await npxShadcn(fixturePath, ["add", "@acme/component"])
+    const output = await npxStatoUi(fixturePath, ["add", "@acme/component"])
     expect(output.stdout).toContain('Unknown registry "@acme"')
     expect(output.stdout).toContain(
       '"registries": {\n' + '    "@acme": "[URL_TO_REGISTRY]"\n' + "  }\n"
@@ -464,7 +457,7 @@ describe("registries", () => {
       "@one": "http://localhost:4444/r/{name}",
     })
 
-    const output = await npxShadcn(fixturePath, ["add", "@one/foo"])
+    const output = await npxStatoUi(fixturePath, ["add", "@one/foo"])
 
     if (!(await fs.pathExists(path.join(fixturePath, "components/foo.tsx")))) {
       console.log("Test failed. Command output:", output.stdout)
@@ -482,7 +475,7 @@ describe("registries", () => {
       "@one": "http://localhost:4444/r/{name}",
     })
 
-    await npxShadcn(fixturePath, ["add", "@one/foo", "@one/bar"])
+    await npxStatoUi(fixturePath, ["add", "@one/foo", "@one/bar"])
 
     expect(
       await fs.pathExists(path.join(fixturePath, "components/foo.tsx"))
@@ -498,7 +491,7 @@ describe("registries", () => {
       "@one": "http://localhost:4444/r/{name}",
     })
 
-    await npxShadcn(fixturePath, ["add", "@one/baz"])
+    await npxStatoUi(fixturePath, ["add", "@one/baz"])
 
     expect(
       await fs.pathExists(path.join(fixturePath, "components/baz.tsx"))
@@ -514,7 +507,7 @@ describe("registries", () => {
       "@one": "http://localhost:4444/r/{name}",
     })
 
-    await npxShadcn(fixturePath, ["add", "@one/qux"])
+    await npxStatoUi(fixturePath, ["add", "@one/qux"])
 
     expect(
       await fs.pathExists(path.join(fixturePath, "components/qux.tsx"))
@@ -529,7 +522,7 @@ describe("registries", () => {
 
   it("should show an error when adding url with namespaced dependency", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
-    const output = await npxShadcn(fixturePath, [
+    const output = await npxStatoUi(fixturePath, [
       "add",
       "http://localhost:4444/r/baz",
     ])
@@ -539,7 +532,7 @@ describe("registries", () => {
 
   it("should show an error when adding url with unconfigured registry", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
-    const output = await npxShadcn(fixturePath, [
+    const output = await npxStatoUi(fixturePath, [
       "add",
       "http://localhost:5555/registry/two",
     ])
@@ -554,7 +547,7 @@ describe("registries", () => {
       "@two": "http://localhost:5555/registry/{name}",
     })
 
-    const output = await npxShadcn(fixturePath, ["add", "@two/two"])
+    const output = await npxStatoUi(fixturePath, ["add", "@two/two"])
     expect(output.stdout).toContain('Unknown registry "@one"')
   })
 
@@ -565,7 +558,7 @@ describe("registries", () => {
       "@two": "http://localhost:5555/registry/{name}",
     })
 
-    const output = await npxShadcn(fixturePath, [
+    const output = await npxStatoUi(fixturePath, [
       "add",
       "@two/one",
       "@foobar/foo",
@@ -579,7 +572,7 @@ describe("registries", () => {
     await configureRegistries(fixturePath, {
       "@two": "http://localhost:5555/registry/bearer/{name}",
     })
-    const output = await npxShadcn(fixturePath, ["add", "@two/one"])
+    const output = await npxStatoUi(fixturePath, ["add", "@two/one"])
     expect(output.stdout).toContain("Unauthorized")
   })
 
@@ -594,7 +587,7 @@ describe("registries", () => {
       },
     })
 
-    await npxShadcn(fixturePath, ["add", "@two/one"])
+    await npxStatoUi(fixturePath, ["add", "@two/one"])
 
     expect(await fs.pathExists(path.join(fixturePath, "example/one.txt"))).toBe(
       true
@@ -607,7 +600,7 @@ describe("registries", () => {
       "@one": "http://localhost:4444/r/{name}",
       "@two": "http://localhost:5555/registry/bearer/{name}",
     })
-    const output = await npxShadcn(fixturePath, ["add", "@one/quux"])
+    const output = await npxStatoUi(fixturePath, ["add", "@one/quux"])
     expect(output.stdout).toContain("Unauthorized")
   })
 
@@ -622,7 +615,7 @@ describe("registries", () => {
         },
       },
     })
-    await npxShadcn(fixturePath, ["add", "@one/quux"])
+    await npxStatoUi(fixturePath, ["add", "@one/quux"])
 
     expect(
       await fs.pathExists(path.join(fixturePath, "app/quux/page.tsx"))
@@ -652,7 +645,7 @@ describe("registries", () => {
     await configureRegistries(fixturePath, {
       "@two": "http://localhost:5555/registry/api-key/{name}",
     })
-    const output = await npxShadcn(fixturePath, ["add", "@two/one"])
+    const output = await npxStatoUi(fixturePath, ["add", "@two/one"])
     expect(output.stdout).toContain("Unauthorized")
   })
 
@@ -666,7 +659,7 @@ describe("registries", () => {
         },
       },
     })
-    await npxShadcn(fixturePath, ["add", "@two/one"])
+    await npxStatoUi(fixturePath, ["add", "@two/one"])
     expect(await fs.pathExists(path.join(fixturePath, "example/one.txt"))).toBe(
       true
     )
@@ -679,7 +672,7 @@ describe("registries", () => {
         url: "http://localhost:5555/registry/client-secret/{name}",
       },
     })
-    const output = await npxShadcn(fixturePath, ["add", "@two/one"])
+    const output = await npxStatoUi(fixturePath, ["add", "@two/one"])
     expect(output.stdout).toContain("Unauthorized")
   })
 
@@ -694,7 +687,7 @@ describe("registries", () => {
         },
       },
     })
-    await npxShadcn(fixturePath, ["add", "@two/one"])
+    await npxStatoUi(fixturePath, ["add", "@two/one"])
     expect(await fs.pathExists(path.join(fixturePath, "example/one.txt"))).toBe(
       true
     )
@@ -707,7 +700,7 @@ describe("registries", () => {
     })
 
     process.env.NEXT_PUBLIC_REGISTRY_URL = "http://localhost:4444/r"
-    await npxShadcn(fixturePath, ["add", "@one/foo"])
+    await npxStatoUi(fixturePath, ["add", "@one/foo"])
     expect(
       await fs.pathExists(path.join(fixturePath, "components/foo.tsx"))
     ).toBe(true)
@@ -735,7 +728,7 @@ describe("registries", () => {
     process.env.NEXT_PUBLIC_REGISTRY_URL = "http://localhost:4444/r"
     process.env.REGISTRY_TOKEN = "EXAMPLE_REGISTRY_TOKEN"
     process.env.REGISTRY_API_KEY = "EXAMPLE_API_KEY"
-    await npxShadcn(fixturePath, ["add", "@one/foo", "@three/baz", "@two/two"])
+    await npxStatoUi(fixturePath, ["add", "@one/foo", "@three/baz", "@two/two"])
 
     expect(
       await fs.pathExists(path.join(fixturePath, "components/foo.tsx"))
@@ -774,10 +767,8 @@ describe("registries", () => {
         },
       })
 
-      // Test that components can be added without pre-resolution
-      await npxShadcn(fixturePath, ["add", "@one/foo", "@two/two"])
+      await npxStatoUi(fixturePath, ["add", "@one/foo", "@two/two"])
 
-      // Verify all files were created including dependencies
       expect(
         await fs.pathExists(path.join(fixturePath, "components/foo.tsx"))
       ).toBe(true)
@@ -808,8 +799,7 @@ describe("registries", () => {
         "@one": "http://localhost:4444/r/{name}",
       })
 
-      // Mix of namespaced and non-namespaced components
-      await npxShadcn(fixturePath, ["add", "@one/foo", "button"])
+      await npxStatoUi(fixturePath, ["add", "@one/foo", "button"])
 
       expect(
         await fs.pathExists(path.join(fixturePath, "components/foo.tsx"))
@@ -822,7 +812,6 @@ describe("registries", () => {
     it("should handle circular dependencies gracefully", async () => {
       const fixturePath = await createFixtureTestDirectory("next-app-init")
 
-      // Create a mock server with circular dependencies
       const circularServer = await createRegistryServer(
         [
           {
@@ -864,10 +853,8 @@ describe("registries", () => {
         "@circular": "http://localhost:9999/circular/{name}",
       })
 
-      // Should handle circular dependency without infinite loop
-      await npxShadcn(fixturePath, ["add", "@circular/comp-a"])
+      await npxStatoUi(fixturePath, ["add", "@circular/comp-a"])
 
-      // Both components should be added once
       expect(
         await fs.pathExists(path.join(fixturePath, "components/comp-a.tsx"))
       ).toBe(true)
@@ -881,7 +868,6 @@ describe("registries", () => {
     it("should preserve header context across dependency resolution", async () => {
       const fixturePath = await createFixtureTestDirectory("next-app-init")
 
-      // Create a server that validates headers for all requests
       const authServer = await createRegistryServer(
         [
           {
@@ -939,10 +925,8 @@ describe("registries", () => {
         },
       })
 
-      // Add parent which should trigger requests for dependencies
-      await npxShadcn(fixturePath, ["add", "@auth/parent"])
+      await npxStatoUi(fixturePath, ["add", "@auth/parent"])
 
-      // All components should be added
       expect(
         await fs.pathExists(path.join(fixturePath, "components/parent.tsx"))
       ).toBe(true)
@@ -961,25 +945,19 @@ describe("registries", () => {
     it("should error when trying to override @shadcn in config", async () => {
       const fixturePath = await createFixtureTestDirectory("next-app-init")
 
-      // Read the existing components.json
       const configPath = path.join(fixturePath, "components.json")
       const config = await fs.readJson(configPath)
 
-      // Add @shadcn as a registry
       config.registries = {
-        "@shadcn": "https://my-custom-registry.com/{name}",
+        "@statosphere": "https://my-custom-registry.com/{name}",
       }
 
-      // Write the updated config
       await fs.writeJson(configPath, config, { spaces: 2 })
 
-      // Try to run a command that loads the config
-      const output = await npxShadcn(fixturePath, ["info"])
+      const output = await npxStatoUi(fixturePath, ["info"])
 
-      // Check either stdout or stderr for the error message
       const combinedOutput = output.stdout + output.stderr
 
-      // The error should be about built-in registry or invalid configuration
       expect(combinedOutput.toLowerCase()).toMatch(
         /built-in registry|invalid configuration/
       )
@@ -988,8 +966,7 @@ describe("registries", () => {
     it("should work with @shadcn namespace without configuration", async () => {
       const fixturePath = await createFixtureTestDirectory("next-app-init")
 
-      // Don't configure any registries - @shadcn should be built-in
-      const output = await npxShadcn(fixturePath, ["add", "@shadcn/button"])
+      const output = await npxStatoUi(fixturePath, ["add", "@statosphere/button"])
 
       if (
         !(await fs.pathExists(
@@ -1000,7 +977,6 @@ describe("registries", () => {
         console.log("Command stderr:", output.stderr)
       }
 
-      // Should add button component just like regular "button" command
       expect(
         await fs.pathExists(path.join(fixturePath, "components/ui/button.tsx"))
       ).toBe(true)
@@ -1015,10 +991,8 @@ describe("registries", () => {
         "@shadcntest": "http://localhost:4444/r/{name}",
       })
 
-      // Try to run a command that loads the config
-      const output = await npxShadcn(fixturePath, ["info"])
+      const output = await npxStatoUi(fixturePath, ["info"])
 
-      // Should not error - check that registries are shown
       expect(output.stdout).toContain("@shadcn-ui")
       expect(output.stdout).toContain("@myshadcn")
       expect(output.stdout).toContain("@shadcntest")
@@ -1028,7 +1002,7 @@ describe("registries", () => {
 
   it("should add registry:item with no framework", async () => {
     const fixturePath = await createFixtureTestDirectory("no-framework")
-    await npxShadcn(fixturePath, ["add", "no-framework-item"])
+    await npxStatoUi(fixturePath, ["add", "no-framework-item"])
 
     expect(await fs.pathExists(path.join(fixturePath, "path/to/foo.txt"))).toBe(
       true
@@ -1045,7 +1019,7 @@ describe("registries", () => {
       "@one": "http://localhost:4444/r/{name}",
     })
 
-    const output = await npxShadcn(fixturePath, [
+    await npxStatoUi(fixturePath, [
       "add",
       "@one/foo-theme",
       "--yes",
@@ -1091,7 +1065,7 @@ describe("registries", () => {
 
     process.env.BEARER_TOKEN = "1234567890"
 
-    await npxShadcn(fixturePath, [
+    await npxStatoUi(fixturePath, [
       "add",
       "@one/foo-theme",
       "@two/theme",
@@ -1120,7 +1094,7 @@ describe("registries", () => {
       )
     ).toBe(true)
 
-    await npxShadcn(fixturePath, [
+    await npxStatoUi(fixturePath, [
       "add",
       "@two/theme",
       "@one/foo-theme",
@@ -1152,7 +1126,7 @@ describe("registries", () => {
 
   it("should add named item from shadcn registry", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
-    await npxShadcn(fixturePath, ["add", "button"])
+    await npxStatoUi(fixturePath, ["add", "button"])
     expect(
       await fs.pathExists(path.join(fixturePath, "components/ui/button.tsx"))
     ).toBe(true)
@@ -1160,10 +1134,10 @@ describe("registries", () => {
 
   it("should add namespaced items from the shadcn registry", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app-init")
-    await npxShadcn(fixturePath, [
+    await npxStatoUi(fixturePath, [
       "add",
-      "@shadcn/example-button",
-      "@shadcn/no-framework-item",
+      "@statosphere/example-button",
+      "@statosphere/no-framework-item",
     ])
     expect(
       await fs.pathExists(
@@ -1183,7 +1157,7 @@ describe("registries", () => {
 
   it("should add namespaced items from shadcn registry with no-framework", async () => {
     const fixturePath = await createFixtureTestDirectory("no-framework")
-    await npxShadcn(fixturePath, ["add", "@shadcn/no-framework-item"])
+    await npxStatoUi(fixturePath, ["add", "@statosphere/no-framework-item"])
     expect(await fs.pathExists(path.join(fixturePath, "path/to/foo.txt"))).toBe(
       true
     )
@@ -1200,7 +1174,7 @@ describe("registries:init", () => {
 
   it("should error when init with unconfigured registries", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
-    const output = await npxShadcn(fixturePath, ["init", "@two/style"])
+    const output = await npxStatoUi(fixturePath, ["init", "@two/style"])
     expect(output.stdout).toContain('Unknown registry "@two"')
   })
 
@@ -1211,7 +1185,7 @@ describe("registries:init", () => {
       "@one": "http://localhost:4444/r/{name}",
     })
 
-    await npxShadcn(fixturePath, [
+    await npxStatoUi(fixturePath, [
       "init",
       "--force",
       "--no-reinstall",
@@ -1229,7 +1203,6 @@ describe("registries:init", () => {
       }
     `)
 
-    // Install utils from shadcn.
     expect(await fs.pathExists(path.join(fixturePath, "lib/utils.ts"))).toBe(
       true
     )
@@ -1284,7 +1257,7 @@ describe("registries:init", () => {
 
     process.env.BEARER_TOKEN = "EXAMPLE_BEARER_TOKEN"
 
-    await npxShadcn(fixturePath, [
+    await npxStatoUi(fixturePath, [
       "init",
       "--force",
       "--no-reinstall",
@@ -1307,7 +1280,6 @@ describe("registries:init", () => {
       }
     `)
 
-    // Install utils from shadcn.
     expect(await fs.pathExists(path.join(fixturePath, "lib/utils.ts"))).toBe(
       true
     )

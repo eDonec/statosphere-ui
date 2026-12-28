@@ -174,7 +174,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const { values } = parseArgs({
     options: {
       components: { type: "string", default: join(root, "packages/ui") },
-      blocks: { type: "string", default: join(root, "packages/ui/src/blocks") },
+      blocks: { type: "string", default: join(root, "apps/www/src/blocks") },
       output: { type: "string", short: "o", default: join(root, "apps/www/public/r") },
       style: { type: "string", multiple: true },
     },

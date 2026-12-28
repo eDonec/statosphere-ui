@@ -1,18 +1,37 @@
-import { randomUUID } from "crypto"
-import path from "path"
-import { fileURLToPath } from "url"
-import { execa } from "execa"
-import fs from "fs-extra"
+import { spawn } from "node:child_process"
+import { randomUUID } from "node:crypto"
+import path from "node:path"
+import fs from "../../../src/fs.ts"
 
-import { TEMP_DIR } from "./setup"
+import { TEMP_DIR } from "./setup.ts"
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url))
-const FIXTURES_DIR = path.join(__dirname, "../../fixtures")
-export const SHADCN_CLI_PATH = path.join(
-  __dirname,
-  "../../../shadcn/dist/index.js"
-)
-const TEMPLATES_DIR = path.join(__dirname, "../../../../templates")
+const FIXTURES_DIR = path.join(import.meta.dirname, "../fixtures")
+export const CLI_PATH = path.join(import.meta.dirname, "../../../dist/cli.js")
+const TEMPLATES_DIR = path.join(import.meta.dirname, "../../../templates")
+
+function execute(
+  args: string[],
+  { cwd, env, input, timeout }: { cwd: string; env: NodeJS.ProcessEnv; input?: string; timeout: number }
+) {
+  return new Promise<{ stdout: string; stderr: string; exitCode?: number; timedOut: boolean }>((resolve) => {
+    const child = spawn(process.execPath, args, { cwd, env })
+    let stdout = ""
+    let stderr = ""
+    let timedOut = false
+    const timer = setTimeout(() => {
+      timedOut = true
+      child.kill("SIGKILL")
+    }, timeout)
+    child.stdout.on("data", (data) => (stdout += data))
+    child.stderr.on("data", (data) => (stderr += data))
+    child.stdin.on("error", () => {})
+    child.stdin.end(input)
+    child.on("close", (code) => {
+      clearTimeout(timer)
+      resolve({ stdout: stdout.trimEnd(), stderr: stderr.trimEnd(), exitCode: code ?? undefined, timedOut })
+    })
+  })
+}
 
 export function getRegistryUrl() {
   return process.env.REGISTRY_URL || "http://localhost:4000/r"
@@ -42,7 +61,7 @@ export async function runCommand(
   const timeout = options?.timeout ?? 60000
 
   try {
-    const childProcess = execa("node", [SHADCN_CLI_PATH, ...args], {
+    const result = await execute([CLI_PATH, ...args], {
       cwd,
       env: {
         ...process.env,
@@ -51,14 +70,9 @@ export async function runCommand(
         ...options?.env,
       },
       input: options?.input,
-      reject: false,
       timeout,
     })
 
-    const result = await childProcess
-
-    // A command killed by the timeout has no exit code. Report it as a
-    // failure, with the reason, instead of letting it pass as exit 0.
     if (result.timedOut) {
       return {
         stdout: result.stdout || "",
@@ -72,7 +86,6 @@ export async function runCommand(
     return {
       stdout: result.stdout || "",
       stderr: result.stderr || "",
-      // No exit code means the process was killed, e.g. by a signal.
       exitCode: result.exitCode ?? 1,
     }
   } catch (error: any) {
@@ -84,7 +97,7 @@ export async function runCommand(
   }
 }
 
-export async function npxShadcn(
+export async function npxStatoUi(
   cwd: string,
   args: string[],
   {
@@ -100,7 +113,7 @@ export async function npxShadcn(
   const result = await runCommand(cwd, args, {
     env: {
       REGISTRY_URL: getRegistryUrl(),
-      SHADCN_TEMPLATE_DIR: TEMPLATES_DIR,
+      STATO_UI_TEMPLATE_DIR: TEMPLATES_DIR,
     },
     input,
     timeout,

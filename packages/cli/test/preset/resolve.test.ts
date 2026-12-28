@@ -1,7 +1,6 @@
 import { promises as fs } from "node:fs"
 import os from "node:os"
 import path from "node:path"
-import { FRAMEWORKS } from "../../src/frameworks.ts"
 import { createConfig } from "../../src/get-config.ts"
 import {
   encodePreset,

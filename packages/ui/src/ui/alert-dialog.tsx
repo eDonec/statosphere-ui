@@ -1,0 +1,94 @@
+import { cn } from "../lib/cn";
+import { Modal, ModalClose, ModalDescription, ModalPortal, ModalRoot, type ModalRootProps, ModalTitle, ModalTrigger, naming } from "../lib/modal";
+import type { Props } from "../lib/props";
+import type { PartProps } from "../lib/slot";
+import { Button, type ButtonProps } from "./button";
+
+export type AlertDialogProps = Omit<ModalRootProps, "modal" | "disablePointerDismissal">;
+
+export function AlertDialog(props: AlertDialogProps) {
+  return <ModalRoot disablePointerDismissal {...props} />;
+}
+
+export function AlertDialogTrigger(props: PartProps) {
+  return <ModalTrigger data-slot="alert-dialog-trigger" {...props} />;
+}
+
+export function AlertDialogPortal(props: Props<"dialog">) {
+  return <ModalPortal data-slot="alert-dialog-portal" role="alertdialog" {...props} />;
+}
+
+export function AlertDialogOverlay({ class: look, ...props }: Props<"div">) {
+  const { nested } = $use(Modal);
+  return (
+    <div
+      role="presentation"
+      data-slot="alert-dialog-overlay"
+      class={cn("cn-alert-dialog-overlay fixed inset-0 isolate z-40", look, nested && "opacity-0")}
+      {...props}
+    />
+  );
+}
+
+export function AlertDialogContent({
+  class: look,
+  size = "default",
+  role = "alertdialog",
+  "aria-label": label,
+  "aria-labelledby": labelledby,
+  "aria-describedby": describedby,
+  ...props
+}: Props<"div"> & { size?: "default" | "sm" }) {
+  const { id } = $use(Modal);
+  return (
+    <AlertDialogPortal {...naming({ role, "aria-label": label, "aria-labelledby": labelledby, "aria-describedby": describedby }, id)}>
+      <AlertDialogOverlay />
+      <div
+        data-slot="alert-dialog-content"
+        data-size={size}
+        class={cn(
+          "cn-alert-dialog-content group/alert-dialog-content fixed top-1/2 left-1/2 z-50 grid w-full -translate-x-1/2 -translate-y-1/2 outline-none",
+          look,
+        )}
+        {...props}
+      />
+    </AlertDialogPortal>
+  );
+}
+
+export function AlertDialogHeader({ class: look, ...props }: Props<"div">) {
+  return <div data-slot="alert-dialog-header" class={cn("cn-alert-dialog-header", look)} {...props} />;
+}
+
+export function AlertDialogFooter({ class: look, ...props }: Props<"div">) {
+  return (
+    <div
+      data-slot="alert-dialog-footer"
+      class={cn(
+        "cn-alert-dialog-footer flex flex-col-reverse gap-2 group-data-[size=sm]/alert-dialog-content:grid group-data-[size=sm]/alert-dialog-content:grid-cols-2 sm:flex-row sm:justify-end",
+        look,
+      )}
+      {...props}
+    />
+  );
+}
+
+export function AlertDialogMedia({ class: look, ...props }: Props<"div">) {
+  return <div data-slot="alert-dialog-media" class={cn("cn-alert-dialog-media", look)} {...props} />;
+}
+
+export function AlertDialogTitle({ class: look, ...props }: Props<"h2">) {
+  return <ModalTitle data-slot="alert-dialog-title" class={cn("cn-alert-dialog-title cn-font-heading", look)} {...props} />;
+}
+
+export function AlertDialogDescription({ class: look, ...props }: Props<"p">) {
+  return <ModalDescription data-slot="alert-dialog-description" class={cn("cn-alert-dialog-description", look)} {...props} />;
+}
+
+export function AlertDialogAction({ class: look, ...props }: ButtonProps) {
+  return <Button data-slot="alert-dialog-action" class={cn("cn-alert-dialog-action", look)} {...props} />;
+}
+
+export function AlertDialogCancel({ class: look, variant = "outline", size = "default", ...props }: PartProps & Pick<ButtonProps, "variant" | "size">) {
+  return <ModalClose data-slot="alert-dialog-cancel" class={cn("cn-alert-dialog-cancel", look)} render={<Button variant={variant} size={size} />} {...props} />;
+}

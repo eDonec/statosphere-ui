@@ -176,6 +176,13 @@ npm run test:bench   # fails when ours is not strictly smaller
 
 A component joins the bench with a page `bench/site/src/pages/<name>.tsx` that uses every part of it, in a `<main>`. The script and the CSS of that page stand against shadcn's file, bundled for production with everything it imports except React. Script alone and script with CSS must be smaller, minified, with gzip and with Brotli, for each component and for all together. A chunk that holds the class merger fails: see Classes. shadcn's side keeps its `cn-*` names, which makes it smaller than what its users ship.
 
-## Still to come
+## Pictures beside the reference
 
-The pictures beside the reference.
+```sh
+npm run pictures -- dialog-demo --click "Open Dialog"
+npm run pictures -- dropdown-menu-demo --click Open --press ArrowDown --style luma --dark
+```
+
+Builds the example of ours and the same file of the reference with React, opens both, and writes `.tmp/pictures/<name>-<style>.png`: ours, shadcn's and the difference in red. The number of pixels that differ is 0 for most, or some hundreds where text stands on a fraction of a pixel. When the accessibility trees differ, both are printed. Look at every example this way, in each style, in light and dark.
+
+`node scripts/port-example.ts dialog-demo` writes a first draft of an example from the reference: imports, attribute names, `useState`, translations. Read it before you keep it.

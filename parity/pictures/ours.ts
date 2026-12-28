@@ -1,0 +1,52 @@
+import { execSync } from "node:child_process";
+import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
+
+const root = resolve(import.meta.dirname, "../..");
+const pages = `${import.meta.dirname}/site/src/pages`;
+export const dist = `${import.meta.dirname}/site/dist`;
+
+export function buildOurs(names: readonly string[], look: string): void {
+  mkdirSync(pages, { recursive: true });
+  for (const file of readdirSync(pages)) rmSync(`${pages}/${file}`);
+  writeFileSync(
+    `${import.meta.dirname}/site/src/styles.css`,
+    `@import "tailwindcss" source("../../../../apps/www/src");
+@import "@statosphere/ui/styles/ui.css";
+@import "@statosphere/ui/styles/style-${look}.css";
+@source "../../../../packages/ui/src";
+`,
+  );
+  writeFileSync(
+    `${pages}/_layout.tsx`,
+    `import { Head, type LayoutProps } from "statosphere";
+import "../styles.css";
+export default ({ children }: LayoutProps) => (
+  <html lang="en" class="style-${look}">
+    <head>
+      <meta charset="utf-8" />
+      <Head>
+        <title>Ours</title>
+      </Head>
+    </head>
+    <body>
+      <main>{children}</main>
+    </body>
+  </html>
+);
+`,
+  );
+  for (const name of names)
+    writeFileSync(
+      `${pages}/${name}.tsx`,
+      `import Example from "../../../../../apps/www/src/examples/${name}";
+import { Translation } from "../../../../../apps/www/src/lib/language";
+export default () => (
+  <Translation.Provider value={{ language: "ar", dir: "rtl" }}>
+    <Example />
+  </Translation.Provider>
+);
+`,
+    );
+  execSync("npx stato build --config parity/pictures/site/stato.config.ts", { cwd: root, stdio: ["ignore", "ignore", "inherit"] });
+}

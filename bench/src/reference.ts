@@ -3,16 +3,16 @@ import { resolve } from "node:path";
 import { build, type Plugin } from "esbuild";
 import { stylesheet } from "./css.ts";
 
-const root = resolve(import.meta.dirname, "../..");
-const app = `${root}/.reference/ui/apps/v4`;
+export const root = resolve(import.meta.dirname, "../..");
+export const app = `${root}/.reference/ui/apps/v4`;
 const folder = `${app}/registry/bases/base/ui`;
-const slashes = (path: string): string => path.replaceAll("\\", "/");
+export const slashes = (path: string): string => path.replaceAll("\\", "/");
 
-const shadcn: Plugin = {
+export const shadcn: Plugin = {
   name: "shadcn",
   setup(build) {
     build.onResolve({ filter: /^@\// }, ({ path }) => {
-      const at = path === "@/components/ui/tooltip" ? "@/registry/bases/base/ui/tooltip" : path;
+      const at = path.replace(/^@\/(components\/ui|styles\/base-\w+\/ui(-rtl)?)\//, "@/registry/bases/base/ui/");
       return build.resolve(`./${at.slice(2)}`, { resolveDir: app, kind: "import-statement" });
     });
     build.onResolve({ filter: /^[@\w]/ }, ({ path, kind, pluginData }) =>
@@ -63,7 +63,7 @@ export async function reference(names: readonly string[]): Promise<Built> {
   return { script: outputFiles[0]!.text, style: await referenceStyle(sources) };
 }
 
-export const referenceStyle = async (sources: readonly string[]): Promise<string> =>
+export const referenceStyle = async (sources: readonly string[], look = "nova"): Promise<string> =>
   stylesheet(
     `@import "tailwindcss" source(none);
 @import "tw-animate-css";
@@ -71,7 +71,7 @@ export const referenceStyle = async (sources: readonly string[]): Promise<string
 @import "../../packages/ui/src/styles/theme.css";
 @custom-variant dark (&:is(.dark *));
 @import "./reference-theme.css";
-@import "../../packages/ui/src/styles/style-nova.css";
+@import "../../packages/ui/src/styles/style-${look}.css";
 ${sources.map((path) => `@source "../../${slashes(path)}";`).join("\n")}`,
     slashes(`${import.meta.dirname}/reference.css`),
   );

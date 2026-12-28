@@ -8,3 +8,4 @@ dist/
 .DS_Store
 test-results/
 packages/ui/test/site/src/cases/index.ts
+parity/pictures/site/src/

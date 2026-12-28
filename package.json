@@ -24,7 +24,9 @@
     "parity:tests": "node parity/tests/src/cli.ts",
     "parity:tests:self": "node --test \"parity/tests/src/*.test.ts\"",
     "bench": "npm run bench -w bench",
-    "test:bench": "npm test -w bench"
+    "test:bench": "npm test -w bench",
+    "pictures": "node parity/pictures/run.ts",
+    "reference": "node scripts/reference.ts"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",

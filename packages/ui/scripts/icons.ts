@@ -144,7 +144,7 @@ for (const [library, family] of Object.entries(families) as [Library, Family][])
     const tag = family.shared.replace(`stroke-width="2"`, "stroke-width={2}");
     lines.push(
       `export const ${name} = ({ class: look, ...props }: Props) => (`,
-      `  <svg xmlns="http://www.w3.org/2000/svg" ${tag}${look} aria-hidden="true" {...props}>${body}</svg>`,
+      `  <svg xmlns="http://www.w3.org/2000/svg" ${tag}${look} aria-hidden={props["aria-label"] || props["aria-labelledby"] || props.role ? undefined : "true"} {...props}>${body}</svg>`,
       ");",
       "",
     );

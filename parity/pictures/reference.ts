@@ -1,0 +1,40 @@
+import { build, type Plugin } from "esbuild";
+import { app, referenceStyle, shadcn, slashes } from "../../bench/src/reference.ts";
+
+const next: Plugin = {
+  name: "next",
+  setup(build) {
+    build.onResolve({ filter: /^next\/(image|link)$/ }, ({ path }) => ({ path, namespace: "next" }));
+    build.onLoad({ filter: /.*/, namespace: "next" }, ({ path }) => ({
+      contents: `import { jsx } from "react/jsx-runtime"; export default ({ fill, priority, unoptimized, prefetch, ...props }) => jsx("${path === "next/link" ? "a" : "img"}", props);`,
+      resolveDir: `${import.meta.dirname}/../../bench`,
+      loader: "js",
+    }));
+  },
+};
+
+export async function referencePage(name: string, look: string, body: string): Promise<string> {
+  const { outputFiles, metafile } = await build({
+    stdin: {
+      contents: `import { createRoot } from "react-dom/client"; import { createElement } from "react"; import * as all from ${JSON.stringify(slashes(`${app}/examples/base/${name}.tsx`))};
+createRoot(document.getElementById("root")).render(createElement(all.default ?? Object.values(all).find((value) => typeof value === "function")));`,
+      resolveDir: `${import.meta.dirname}/../../bench/src`,
+      loader: "ts",
+    },
+    bundle: true,
+    write: false,
+    format: "iife",
+    logLevel: "error",
+    jsx: "automatic",
+    target: "es2022",
+    define: { "process.env.NODE_ENV": '"production"' },
+    metafile: true,
+    absWorkingDir: `${import.meta.dirname}/../..`,
+    plugins: [next, shadcn],
+  });
+  const style = await referenceStyle(
+    Object.keys(metafile.inputs).filter((path) => path.includes("apps/v4/")),
+    look,
+  );
+  return body.replace("<!--head-->", `<style>${style}</style>`).replace("<!--main-->", `<div id="root" style="display:contents"></div><script>${outputFiles[0]!.text.replaceAll("</script", "<\\/script")}</script>`);
+}

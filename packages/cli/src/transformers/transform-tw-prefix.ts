@@ -5,6 +5,7 @@ import { getPropertyName, isPropertyAssignment } from "../codemod/object-literal
 import { getDescendants, getText, isCallExpression, parseTransformInput } from "../codemod/parse.ts";
 import { types as t } from "../codemod/types.ts";
 import { getProjectTailwindVersionFromConfig, type TailwindVersion } from "../get-project-info.ts";
+import { getReferencedClassStrings, isClassAttribute, isVariantsCall } from "./class-names.ts";
 import type { Transformer } from "./index.ts";
 import { splitClassName } from "./transform-css-vars.ts";
 
@@ -41,7 +42,7 @@ export function getClassNameStrings(code: string, file: t.File) {
   const strings: t.StringLiteral[] = [];
 
   for (const call of getDescendants(file, isCallExpression)) {
-    if (getText(code, call.callee) !== "cva") {
+    if (!isVariantsCall(getText(code, call.callee))) {
       continue;
     }
 
@@ -66,7 +67,7 @@ export function getClassNameStrings(code: string, file: t.File) {
     const name = getText(code, attribute.name);
     const { value } = attribute;
 
-    if (name === "className") {
+    if (isClassAttribute(name)) {
       if (value?.type === "StringLiteral") {
         strings.push(value);
       }
@@ -92,7 +93,7 @@ export function getClassNameStrings(code: string, file: t.File) {
     }
   }
 
-  return strings;
+  return [...strings, ...getReferencedClassStrings(code, file).filter((literal) => !strings.includes(literal))];
 }
 
 export function getArgumentStrings(arg: t.CallExpression["arguments"][number], { binary }: { binary: boolean }) {

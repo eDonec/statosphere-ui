@@ -2,11 +2,12 @@ import { getJsxAttributes, removeJsxAttributes } from "../codemod/jsx-attributes
 import { getDescendants, getText, isCallExpression, parseTransformInput } from "../codemod/parse.ts";
 import { type Literal, StringLiterals } from "../codemod/string-literals.ts";
 import type { types as t } from "../codemod/types.ts";
+import { isClassAttribute, isVariantsCall } from "./class-names.ts";
 import type { Transformer } from "./index.ts";
 import { transformSourceText } from "./source-text.ts";
 
 const PRESERVED_CN_MARKERS = new Set(["cn-font-heading"]);
-const CN_MARKER_REGEX = /\bcn-[a-z-]+\b/;
+const CN_MARKER_REGEX = /\bcn-(?!check-)[a-z-]+\b/;
 
 function isRemovableCnMarker(token: string) {
   return CN_MARKER_REGEX.test(token) && !PRESERVED_CN_MARKERS.has(token);
@@ -56,7 +57,7 @@ function cleanup(code: string) {
 
   getJsxAttributes(file).forEach(({ attribute }, index) => {
     const attrName = getText(code, attribute.name);
-    if (attrName !== "className" && attrName !== "classNames") {
+    if (!isClassAttribute(attrName) && attrName !== "classNames") {
       return;
     }
 
@@ -92,7 +93,7 @@ function cleanupCalls(code: string) {
   const calls = getDescendants(file, isCallExpression);
 
   for (const call of calls) {
-    if (getText(code, call.callee) !== "cva") {
+    if (!isVariantsCall(getText(code, call.callee))) {
       continue;
     }
 

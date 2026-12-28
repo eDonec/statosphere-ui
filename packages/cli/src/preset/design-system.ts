@@ -302,7 +302,6 @@ export function buildRegistryBase(config: DesignSystemConfig) {
   const registryTheme = buildRegistryTheme(config)
   const dependencies = [
     CSS_PACKAGE,
-    "class-variance-authority",
     "cn",
     "tw-animate-css",
     ...iconLibraryItem.packages,
@@ -426,25 +425,4 @@ export function buildPartialRegistryBase(
     ...(registryDependencies.length > 0 && { registryDependencies }),
     ...(Object.keys(cssVars).length > 0 && { cssVars }),
   } satisfies RegistryItem
-}
-
-const flag = (value: string | null) => value === "true";
-
-export function parseDesignSystemParams(params: URLSearchParams) {
-  const text = (name: string) => params.get(name) ?? undefined;
-  return designSystemConfigSchema.safeParse({
-    style: text("style"),
-    iconLibrary: text("iconLibrary"),
-    baseColor: text("baseColor"),
-    theme: text("theme"),
-    chartColor: text("chartColor"),
-    font: text("font"),
-    fontHeading: text("fontHeading"),
-    menuAccent: text("menuAccent"),
-    menuColor: text("menuColor"),
-    radius: text("radius"),
-    template: text("template"),
-    rtl: flag(params.get("rtl")),
-    pointer: flag(params.get("pointer")),
-  });
 }

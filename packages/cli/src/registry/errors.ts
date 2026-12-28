@@ -70,8 +70,10 @@ export class RegistryError extends Error {
 }
 
 export class RegistryNotFoundError extends RegistryError {
+  readonly url: string;
+
   constructor(
-    public readonly url: string,
+    url: string,
     cause?: unknown,
   ) {
     const message = `The item at ${url} was not found. It may not exist at the registry.`;
@@ -83,13 +85,16 @@ export class RegistryNotFoundError extends RegistryError {
       context: { url },
       suggestion: "Check if the item name is correct and the registry URL is accessible.",
     });
+    this.url = url;
     this.name = "RegistryNotFoundError";
   }
 }
 
 export class RegistryGoneError extends RegistryError {
+  readonly url: string;
+
   constructor(
-    public readonly url: string,
+    url: string,
     cause?: unknown,
   ) {
     const message = `The item at ${url} is no longer available. It may have been removed or expired.`;
@@ -102,13 +107,16 @@ export class RegistryGoneError extends RegistryError {
       suggestion:
         "This resource was previously available but has been permanently removed. Check if a newer version exists or contact the registry maintainer.",
     });
+    this.url = url;
     this.name = "RegistryGoneError";
   }
 }
 
 export class RegistryUnauthorizedError extends RegistryError {
+  readonly url: string;
+
   constructor(
-    public readonly url: string,
+    url: string,
     cause?: unknown,
   ) {
     const message = `You are not authorized to access the item at ${url}. If this is a remote registry, you may need to authenticate.`;
@@ -120,13 +128,16 @@ export class RegistryUnauthorizedError extends RegistryError {
       context: { url },
       suggestion: "Check your authentication credentials and environment variables.",
     });
+    this.url = url;
     this.name = "RegistryUnauthorizedError";
   }
 }
 
 export class RegistryForbiddenError extends RegistryError {
+  readonly url: string;
+
   constructor(
-    public readonly url: string,
+    url: string,
     cause?: unknown,
   ) {
     const message = `You are not authorized to access the item at ${url}. If this is a remote registry, you may need to authenticate.`;
@@ -138,15 +149,19 @@ export class RegistryForbiddenError extends RegistryError {
       context: { url },
       suggestion: "Check your authentication credentials and environment variables.",
     });
+    this.url = url;
     this.name = "RegistryForbiddenError";
   }
 }
 
 export class RegistryFetchError extends RegistryError {
+  readonly url: string;
+  readonly responseBody?: string;
+
   constructor(
-    public readonly url: string,
+    url: string,
     statusCode?: number,
-    public readonly responseBody?: string,
+    responseBody?: string,
     cause?: unknown,
   ) {
     const baseMessage = statusCode
@@ -171,12 +186,16 @@ export class RegistryFetchError extends RegistryError {
       context: { url, responseBody },
       suggestion,
     });
+    this.url = url;
+    this.responseBody = responseBody;
     this.name = "RegistryFetchError";
   }
 }
 
 export class RegistryNotConfiguredError extends RegistryError {
-  constructor(public readonly registryName: string | null) {
+  readonly registryName: string | null;
+
+  constructor(registryName: string | null) {
     const message = registryName
       ? `Unknown registry "${registryName}". Make sure it is defined under "registries" in your components.json or package.json file:
 {
@@ -191,13 +210,16 @@ export class RegistryNotConfiguredError extends RegistryError {
       context: { registryName },
       suggestion: 'Add the registry configuration under "registries" in your components.json or package.json file.',
     });
+    this.registryName = registryName;
     this.name = "RegistryNotConfiguredError";
   }
 }
 
 export class RegistryLocalFileError extends RegistryError {
+  readonly filePath: string;
+
   constructor(
-    public readonly filePath: string,
+    filePath: string,
     cause?: unknown,
     options: {
       message?: string;
@@ -211,13 +233,16 @@ export class RegistryLocalFileError extends RegistryError {
       context: { filePath, ...options.context },
       suggestion: options.suggestion ?? "Check if the file exists and you have read permissions.",
     });
+    this.filePath = filePath;
     this.name = "RegistryLocalFileError";
   }
 }
 
 export class RegistrySourceFileError extends RegistryError {
+  readonly filePath: string;
+
   constructor(
-    public readonly filePath: string,
+    filePath: string,
     cause?: unknown,
     options: {
       message?: string;
@@ -231,6 +256,7 @@ export class RegistrySourceFileError extends RegistryError {
       context: { filePath, ...options.context },
       suggestion: options.suggestion ?? "Check if the source file exists and is accessible.",
     });
+    this.filePath = filePath;
     this.name = "RegistrySourceFileError";
   }
 }
@@ -238,8 +264,10 @@ export class RegistrySourceFileError extends RegistryError {
 export class RegistryParseError extends RegistryError {
   public readonly parseError: unknown;
 
+  readonly item: string;
+
   constructor(
-    public readonly item: string,
+    item: string,
     parseError: unknown,
     options: {
       subject?: string;
@@ -264,6 +292,7 @@ export class RegistryParseError extends RegistryError {
         options.suggestion ??
         `The registry item may be corrupted or have an invalid format. Please make sure it returns a valid JSON object. See ${SITE_URL}/schema/registry-item.json.`,
     });
+    this.item = item;
 
     this.parseError = parseError;
     this.name = "RegistryParseError";
@@ -294,21 +323,27 @@ export class RegistryValidationError extends RegistryError {
 }
 
 export class RegistryItemNotFoundError extends RegistryError {
-  constructor(public readonly itemName: string) {
+  readonly itemName: string;
+
+  constructor(itemName: string) {
     super(`Registry item "${itemName}" was not found.`, {
       code: RegistryErrorCode.NOT_FOUND,
       statusCode: 404,
       context: { itemName },
       suggestion: "Check that the item name exists in the resolved registry catalog.",
     });
+    this.itemName = itemName;
     this.name = "RegistryItemNotFoundError";
   }
 }
 
 export class RegistryMissingEnvironmentVariablesError extends RegistryError {
+  readonly registryName: string;
+  readonly missingVars: string[];
+
   constructor(
-    public readonly registryName: string,
-    public readonly missingVars: string[],
+    registryName: string,
+    missingVars: string[],
   ) {
     const message =
       `Registry "${registryName}" requires the following environment variables:\n\n` +
@@ -319,12 +354,16 @@ export class RegistryMissingEnvironmentVariablesError extends RegistryError {
       context: { registryName, missingVars },
       suggestion: "Set the required environment variables to your .env or .env.local file.",
     });
+    this.registryName = registryName;
+    this.missingVars = missingVars;
     this.name = "RegistryMissingEnvironmentVariablesError";
   }
 }
 
 export class RegistryInvalidNamespaceError extends RegistryError {
-  constructor(public readonly name: string) {
+  readonly name: string;
+
+  constructor(name: string) {
     const message = `Invalid registry namespace: "${name}". Registry names must start with @ (e.g., @statosphere, @v0).`;
 
     super(message, {
@@ -332,12 +371,15 @@ export class RegistryInvalidNamespaceError extends RegistryError {
       context: { name },
       suggestion: "Use a valid registry name starting with @ or provide a direct URL to the registry.",
     });
+    this.name = name;
     this.name = "RegistryInvalidNamespaceError";
   }
 }
 
 export class ConfigMissingError extends RegistryError {
-  constructor(public readonly cwd: string) {
+  readonly cwd: string;
+
+  constructor(cwd: string) {
     const message = `No components.json found in ${cwd} or parent directories.`;
 
     super(message, {
@@ -346,15 +388,19 @@ export class ConfigMissingError extends RegistryError {
       suggestion:
         "Run 'npx @statosphere/ui-cli@latest init' to create a components.json file, or check that you're in the correct directory.",
     });
+    this.cwd = cwd;
     this.name = "ConfigMissingError";
   }
 }
 
 export class ConfigParseError extends RegistryError {
+  readonly cwd: string;
+  readonly configFile: "components.json" | "package.json" | "config";
+
   constructor(
-    public readonly cwd: string,
+    cwd: string,
     parseError: unknown,
-    public readonly configFile: "components.json" | "package.json" | "config" = "components.json",
+    configFile: "components.json" | "package.json" | "config" = "components.json",
   ) {
     const configName =
       configFile === "package.json"
@@ -381,6 +427,8 @@ export class ConfigParseError extends RegistryError {
             ? "Pass a valid full project config, or omit resolvedPaths and provide only registry configuration."
             : "Check your components.json file for syntax errors or invalid configuration. Run 'npx @statosphere/ui-cli@latest init' to regenerate a valid configuration.",
     });
+    this.cwd = cwd;
+    this.configFile = configFile;
     this.name = "ConfigParseError";
   }
 }
@@ -422,9 +470,12 @@ export class RegistriesIndexParseError extends RegistryError {
 }
 
 export class InvalidConfigIconLibraryError extends RegistryError {
+  readonly iconLibrary: string;
+  readonly validOptions: string[];
+
   constructor(
-    public readonly iconLibrary: string,
-    public readonly validOptions: string[],
+    iconLibrary: string,
+    validOptions: string[],
   ) {
     const message = `Invalid icon library "${iconLibrary}". Valid options are: ${validOptions.join(", ")}`;
 
@@ -433,6 +484,8 @@ export class InvalidConfigIconLibraryError extends RegistryError {
       context: { iconLibrary, validOptions },
       suggestion: `Update the "iconLibrary" field in your components.json to one of: ${validOptions.join(", ")}`,
     });
+    this.iconLibrary = iconLibrary;
+    this.validOptions = validOptions;
     this.name = "InvalidConfigIconLibraryError";
   }
 }

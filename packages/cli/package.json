@@ -21,11 +21,63 @@
     "access": "public"
   },
   "type": "module",
+  "sideEffects": [
+    "dist/cli.js",
+    "**/*.css"
+  ],
   "bin": {
     "stato-ui": "dist/cli.js"
   },
+  "files": [
+    "dist",
+    "templates",
+    "LICENSE",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/types/entries/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./registry": {
+      "types": "./dist/types/entries/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./schema": {
+      "types": "./dist/types/entries/schema.d.ts",
+      "default": "./dist/schema.js"
+    },
+    "./preset": {
+      "types": "./dist/types/entries/preset.d.ts",
+      "default": "./dist/preset.js"
+    },
+    "./icons": {
+      "types": "./dist/types/entries/icons.d.ts",
+      "default": "./dist/icons.js"
+    },
+    "./utils": {
+      "types": "./dist/types/entries/utils.d.ts",
+      "default": "./dist/utils.js"
+    },
+    "./mcp": {
+      "types": "./dist/types/entries/mcp.d.ts",
+      "default": "./dist/mcp.js"
+    },
+    "./tailwind.css": "./dist/tailwind.css",
+    "./schema/*.json": "./dist/schema/*.json",
+    "./package.json": "./package.json"
+  },
   "engines": {
     "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "registry": "node scripts/registry/build.ts",
+    "check": "tsc --noEmit",
+    "lint": "biome check",
+    "test": "vitest run",
+    "test:cli": "npm run build && vitest run --config vitest.cli.config.ts",
+    "prepack": "npm run build"
   },
   "devDependencies": {
     "@babel/core": "^7.29.21",
@@ -55,11 +107,5 @@
     "typescript": "^7.1.2",
     "undici": "^7.30.5",
     "vitest": "^3.2.7"
-  },
-  "exports": {
-    ".": {
-      "types": "./dist/types/cli/src/index.d.ts",
-      "default": "./dist/index.js"
-    }
   }
 }

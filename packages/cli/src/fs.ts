@@ -22,9 +22,7 @@ const writeJson = (file: string, value: unknown, options: { spaces?: number } = 
 
 const ensureDir = (folder: string) => promises.mkdir(folder, { recursive: true });
 
-export default {
-  ...sync,
-  ...promises,
+const extras = {
   ensureDir,
   readJson,
   readJSON: readJson,
@@ -45,3 +43,11 @@ export default {
     await promises.writeFile(file, content);
   },
 };
+
+type Files = Omit<typeof sync, keyof typeof promises | keyof typeof extras> &
+  Omit<typeof promises, keyof typeof extras> &
+  typeof extras;
+
+const files: Files = { ...sync, ...promises, ...extras };
+
+export default files;

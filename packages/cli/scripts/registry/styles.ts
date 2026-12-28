@@ -1,0 +1,31 @@
+import postcss, { type AtRule } from "postcss";
+import type { StyleMap } from "../../src/styles/create-style-map.ts";
+
+const STYLE_SCOPE = /^&:where\(\.style-[\w-]+ \*\)$/;
+
+export function readStyleMap(css: string): StyleMap {
+  const styles: StyleMap = {};
+  postcss.parse(css).walkAtRules("utility", (utility) => {
+    const classes: string[] = [];
+    utility.walkAtRules("apply", (apply) => {
+      const variants = getSelectors(apply, utility)
+        .map((selector) => `[${selector.replace(/\s+/g, "_")}]:`)
+        .join("");
+      classes.push(...apply.params.split(/\s+/).map((name) => `${variants}${name}`));
+    });
+    if (classes.length > 0) {
+      styles[utility.params] = classes.join(" ");
+    }
+  });
+  return styles;
+}
+
+function getSelectors(apply: AtRule, utility: AtRule) {
+  const selectors: string[] = [];
+  for (let node: postcss.Container | postcss.Document | undefined = apply.parent; node && node !== utility; node = node.parent) {
+    if (node.type === "rule" && !STYLE_SCOPE.test((node as postcss.Rule).selector)) {
+      selectors.unshift((node as postcss.Rule).selector);
+    }
+  }
+  return selectors;
+}

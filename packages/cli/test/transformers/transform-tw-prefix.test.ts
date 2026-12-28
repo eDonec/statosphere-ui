@@ -619,7 +619,7 @@ function Card({ className, isActive, size, ...props }: React.ComponentProps<"div
             <div className={(a && "flex") || "hidden"} />
             <div className={a ? cn("tw-flex", b && "tw-gap-2") : "hidden"} />
             <div className />
-            <div class="flex" />
+            <div class="tw-flex" />
           </>
         )
       }

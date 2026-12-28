@@ -13,10 +13,13 @@ export class StringLiterals {
   private readonly jsxAttributeValues: Set<Literal>;
   private readonly edits = new Map<Literal, TextEdit>();
 
+  private readonly code: string;
+
   constructor(
-    private readonly code: string,
+    code: string,
     file: t.File,
   ) {
+    this.code = code;
     this.strings = getDescendants(
       file,
       (node): node is StringLiteral => t.isStringLiteral(node) || t.isDirectiveLiteral(node),

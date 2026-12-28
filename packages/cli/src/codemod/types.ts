@@ -21,7 +21,10 @@ export const isArrayExpression = is("ArrayExpression");
 export const isArrayPattern = is("ArrayPattern");
 export const isDirectiveLiteral = is("DirectiveLiteral");
 export const isFunctionDeclaration = is("FunctionDeclaration");
+export const isIdentifier = is("Identifier");
+export const isImportSpecifier = is("ImportSpecifier");
 export const isJSXAttribute = is("JSXAttribute");
+export const isJSXElement = is("JSXElement");
 export const isJSXOpeningElement = is("JSXOpeningElement");
 export const isObjectExpression = is("ObjectExpression");
 export const isObjectPattern = is("ObjectPattern");
@@ -29,6 +32,17 @@ export const isObjectProperty = is("ObjectProperty");
 export const isStringLiteral = is("StringLiteral");
 export const isTemplateLiteral = is("TemplateLiteral");
 export const isTSInterfaceDeclaration = is("TSInterfaceDeclaration");
+export const isVariableDeclaration = is("VariableDeclaration");
+
+export const isFunction = (
+  node: unknown,
+): node is Extract<
+  Node,
+  { type: "FunctionDeclaration" | "FunctionExpression" | "ArrowFunctionExpression" | "ObjectMethod" | "ClassMethod" }
+> =>
+  /^(?:FunctionDeclaration|FunctionExpression|ArrowFunctionExpression|ObjectMethod|ClassMethod)$/.test(
+    (node as Node | null | undefined)?.type ?? "",
+  );
 
 export function traverseFast(node: Node | null | undefined, enter: (node: Node) => void) {
   if (!node) {

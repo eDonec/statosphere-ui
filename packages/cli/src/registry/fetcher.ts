@@ -2,9 +2,11 @@ import { createHash } from "node:crypto";
 import { promises as fs } from "node:fs";
 import { homedir } from "node:os";
 import path from "node:path";
+import { resolveInitUrl } from "../preset/init-url.ts";
 import { registryItemSchema } from "../schema/schema.ts";
 import { z } from "../schema/z.ts";
 import { resolveRegistryUrl } from "./builder.ts";
+import { SITE_URL } from "./constants.ts";
 import { getRegistryHeadersFromContext } from "./context.ts";
 import {
   RegistryFetchError,
@@ -40,6 +42,14 @@ export async function fetchRegistry(paths: string[], options: { useCache?: boole
       }
 
       const fetchPromise = (async () => {
+        if (url.startsWith(`${SITE_URL}/init?`)) {
+          const { status, body } = resolveInitUrl(new URL(url));
+          if (status !== 200) {
+            throw new RegistryFetchError(url, status, String(body.error));
+          }
+          return body;
+        }
+
         const requestHeaders = new Headers({
           Accept: "application/vnd.shadcn.v1+json, application/json;q=0.9",
           "User-Agent": "stato-ui",

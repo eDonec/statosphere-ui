@@ -3,6 +3,7 @@ import { getJsxAttributes, removeJsxAttributes } from "../codemod/jsx-attributes
 import { getDescendants, getText, isCallExpression, parseTransformInput } from "../codemod/parse.ts";
 import { type Literal, StringLiterals } from "../codemod/string-literals.ts";
 import type { types as t } from "../codemod/types.ts";
+import { isClassAttribute, isVariantsCall } from "./class-names.ts";
 import type { Transformer } from "./index.ts";
 
 const FONT_MARKERS = [
@@ -102,7 +103,7 @@ export const transformFont: Transformer = async (code, { config, supportedFontMa
 
   getJsxAttributes(file).forEach(({ attribute }, index) => {
     const attrName = getText(code, attribute.name);
-    if (attrName !== "className" && attrName !== "classNames") {
+    if (!isClassAttribute(attrName) && attrName !== "classNames") {
       return;
     }
 
@@ -136,7 +137,7 @@ function transformFontCalls(code: string, supportedMarkers: Set<string>) {
 
   const literals = new StringLiterals(code, file);
   for (const call of getDescendants(file, isCallExpression)) {
-    if (getText(code, call.callee) === "cva") {
+    if (isVariantsCall(getText(code, call.callee))) {
       for (const arg of call.arguments) {
         if (arg.type === "StringLiteral") {
           processStringLiteral(literals, arg, supportedMarkers);

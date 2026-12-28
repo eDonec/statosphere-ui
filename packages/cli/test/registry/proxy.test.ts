@@ -1,7 +1,8 @@
 import { Agent, EnvHttpProxyAgent } from "undici"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
-import { createProxyDispatcher, fetchWithProxy } from "../../src/registry/proxy.ts"
+import { fetchWithProxy } from "../../src/registry/proxy.ts"
+import { createProxyDispatcher } from "../../src/registry/proxy-dispatcher.ts"
 
 afterEach(() => {
   vi.unstubAllGlobals()

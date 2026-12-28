@@ -9,7 +9,7 @@ import {
 import { fetch } from "undici"
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest"
 
-import { createProxyDispatcher } from "../../src/registry/proxy.ts"
+import { createProxyDispatcher } from "../../src/registry/proxy-dispatcher.ts"
 
 const PROXY_ENV_VARS = [
   "HTTP_PROXY",

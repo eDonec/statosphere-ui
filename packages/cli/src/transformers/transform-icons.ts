@@ -8,18 +8,51 @@ import {
 import { getReplacementText } from "../codemod/indentation.ts";
 import { getJsxAttributes, removeJsxAttributes } from "../codemod/jsx-attributes.ts";
 import { getNamedImportNames, removeNamedImport } from "../codemod/named-imports.ts";
-import { getDescendants, getText, parseMaskingLines, parseTransformInput } from "../codemod/parse.ts";
+import { getDescendants, getText, isCallExpression, parseMaskingLines, parseTransformInput } from "../codemod/parse.ts";
 import { getImportDeclarationInsertion, getStatementsWithComments, removeStatement } from "../codemod/statements.ts";
 import { types as t } from "../codemod/types.ts";
 import { type IconLibrary, type IconLibraryName, iconLibraries } from "../icons/libraries.ts";
 import type { Transformer } from "./index.ts";
 
-export const transformIcons: Transformer = (code, { config }) => {
+export const transformIcons: Transformer = (source, { config }) => {
   const iconLibrary = config.iconLibrary;
 
   if (!iconLibrary || !(iconLibrary in iconLibraries)) {
+    return source;
+  }
+
+  return transformPlaceholders(setIconLibrary(source, iconLibrary), iconLibrary as IconLibraryName);
+};
+
+const LIBRARY_LOOKUP = "$use(IconLibrary)";
+
+function setIconLibrary(code: string, iconLibrary: string) {
+  const file = code.includes(LIBRARY_LOOKUP) ? parseTransformInput(code) : undefined;
+  if (!file) {
     return code;
   }
+
+  const edits = getDescendants(file, isCallExpression)
+    .filter((call) => getText(code, call) === LIBRARY_LOOKUP)
+    .map((call): TextEdit => ({ start: call.start!, end: call.end!, text: JSON.stringify(iconLibrary) }));
+  const edited = applyEdits(code, edits);
+
+  const program = parseTransformInput(edited)!.program;
+  const statements = getStatementsWithComments(edited, program);
+  const index = statements.findIndex(
+    ({ node }) => node?.type === "ImportDeclaration" && getNamedImportNames(edited, node).includes("IconLibrary"),
+  );
+  if (index === -1) {
+    return edited;
+  }
+  const declaration = statements[index].node as t.ImportDeclaration;
+  const names = getNamedImportNames(edited, declaration);
+  return names.length > 1
+    ? removeNamedImport(edited, declaration, names.indexOf("IconLibrary"))
+    : removeStatement(edited, statements, index);
+}
+
+function transformPlaceholders(code: string, targetLibrary: IconLibraryName) {
 
   const parsed = parseTransformInput(code);
   const input = parsed
@@ -32,7 +65,6 @@ export const transformIcons: Transformer = (code, { config }) => {
   }
   const { code: source, file } = input;
 
-  const targetLibrary = iconLibrary as IconLibraryName;
   const libraryConfig = iconLibraries[targetLibrary];
   const transformedIcons: string[] = [];
   const jsxEdits: TextEdit[] = [];
@@ -70,7 +102,7 @@ export const transformIcons: Transformer = (code, { config }) => {
 
   const jsxCode = applyEdits(code, jsxEdits);
   return applyEditsInTurn(jsxCode, transformImports(jsxCode, transformedIcons, libraryConfig));
-};
+}
 
 function transformPlaceholder(
   code: string,

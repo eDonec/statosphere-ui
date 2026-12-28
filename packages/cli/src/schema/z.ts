@@ -24,13 +24,13 @@ export class ZodError extends Error {
   }
 }
 
-interface Refinement {
+export interface Refinement {
   message?: string;
   path?: Path;
 }
 
-type Result<T> = { success: true; data: T; error?: undefined } | { success: false; data?: undefined; error: ZodError };
-type Run<T> = (value: unknown, path: Path, issues: Issue[]) => T;
+export type Result<T> = { success: true; data: T; error?: undefined } | { success: false; data?: undefined; error: ZodError };
+export type Run<T> = (value: unknown, path: Path, issues: Issue[]) => T;
 
 export class ZodType<T> {
   declare readonly _output: T;
@@ -104,7 +104,7 @@ export class ZodType<T> {
     return union([this, other]) as ZodType<T | U>;
   }
 
-  private with(run: Run<T>): this {
+  with(run: Run<T>): this {
     return Object.assign(Object.create(Object.getPrototypeOf(this)), this, { run });
   }
 }
@@ -288,7 +288,7 @@ type Flat<T> = { [K in keyof T]: T[K] } & {};
 export type ObjectOutput<S extends Shape> = Flat<
   { [K in Exclude<keyof S, OptionalKeys<S>>]: S[K]["_output"] } & { [K in OptionalKeys<S>]?: S[K]["_output"] }
 >;
-type Extra = "strip" | "strict" | "keep";
+export type Extra = "strip" | "strict" | "keep";
 
 export class ZodObject<S extends Shape> extends ZodType<ObjectOutput<S>> {
   readonly shape: S;

@@ -1,6 +1,7 @@
 import { twMerge } from "cn";
 import { getJsxAttributes, setJsxAttributeInitializer } from "../codemod/jsx-attributes.ts";
 import { getText, parseTransformInput } from "../codemod/parse.ts";
+import { isClassAttribute } from "./class-names.ts";
 import type { Transformer } from "./index.ts";
 
 const TRANSLUCENT_CLASSES =
@@ -19,7 +20,7 @@ export const transformMenu: Transformer = (code, { config }) => {
   for (let index = 0; index < attributes.length; index++) {
     const { attribute } = attributes[index];
     const attrName = getText(code, attribute.name);
-    if (attrName !== "className") {
+    if (!isClassAttribute(attrName)) {
       continue;
     }
 

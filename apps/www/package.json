@@ -13,6 +13,11 @@
     "statosphere": "^0.4.0"
   },
   "devDependencies": {
+    "@fontsource-variable/geist": "^6.0.1",
+    "@fontsource-variable/geist-mono": "^6.0.1",
+    "@fontsource-variable/noto-sans-arabic": "^6.0.0",
+    "@fontsource-variable/noto-sans-hebrew": "^6.0.1",
+    "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/mdast": "^4.0.4",
     "@types/node": "^24",
@@ -24,6 +29,7 @@
     "remark-gfm": "^4.0.1",
     "remark-mdx": "^3.1.1",
     "remark-parse": "^11.0.0",
+    "satori": "^0.67.1",
     "shiki": "^4.8.2",
     "tailwindcss": "^4.3.5",
     "unified": "^11.0.5",

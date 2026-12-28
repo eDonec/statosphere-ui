@@ -50,6 +50,12 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+@keyframes appear {
+  from {
+    visibility: hidden;
+  }
+}
+
 @utility cn-rtl-flip {
   &:where([dir="rtl"], [dir="rtl"] *) {
     rotate: 180deg;

@@ -6,13 +6,14 @@ import { submitUnchecked } from "../lib/unchecked";
 const base =
   "cn-switch cn-switch-thumb peer group/switch relative inline-flex appearance-none items-center transition-all outline-none before:pointer-events-none before:block before:ring-0 before:transition-transform after:absolute after:-inset-x-3 after:-inset-y-2 data-disabled:cursor-not-allowed data-disabled:opacity-50";
 
-export type SwitchProps = Omit<Props<"input">, "checked" | "type" | "size" | "children" | "readonly" | "onClick"> & {
+export type SwitchProps = Omit<Props<"input">, "checked" | "type" | "size" | "children" | "readonly" | "onClick" | "onKeyDown"> & {
   size?: "sm" | "default";
   checked?: boolean | null;
   defaultChecked?: boolean;
   readOnly?: boolean;
   uncheckedValue?: string | null;
   onClick?: (event: MouseEvent) => void;
+  onKeyDown?: (event: KeyboardEvent) => void;
   onCheckedChange?: (checked: boolean, details: ChangeDetails) => void;
 };
 
@@ -24,6 +25,7 @@ export function Switch({
   readOnly = false,
   uncheckedValue = null,
   onClick,
+  onKeyDown,
   onCheckedChange,
   ...props
 }: SwitchProps) {
@@ -48,6 +50,12 @@ export function Switch({
       aria-readonly={readOnly || undefined}
       class={cn(base, look)}
       checked={on}
+      onKeyDown={(event) => {
+        onKeyDown?.(event);
+        if (event.key !== "Enter" || event.defaultPrevented) return;
+        event.preventDefault();
+        box.click();
+      }}
       onClick={(event) => {
         onClick?.(event);
         if (event.defaultPrevented) return;

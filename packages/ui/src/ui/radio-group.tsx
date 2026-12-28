@@ -12,7 +12,7 @@ interface Shared {
 
 const Group = $context<Shared | null>(null);
 
-export type RadioGroupProps = Omit<Props<"div">, "onClick"> & {
+export type RadioGroupProps = Omit<Props<"div">, "onClick" | "onKeyDown"> & {
   name?: string;
   form?: string;
   value?: string | null;
@@ -21,6 +21,7 @@ export type RadioGroupProps = Omit<Props<"div">, "onClick"> & {
   readOnly?: boolean;
   required?: boolean;
   onClick?: (event: MouseEvent) => void;
+  onKeyDown?: (event: KeyboardEvent) => void;
   onValueChange?: (value: string, details: ChangeDetails) => void;
 };
 
@@ -34,6 +35,7 @@ export function RadioGroup({
   readOnly = false,
   required = false,
   onClick,
+  onKeyDown,
   onValueChange,
   children,
   ...props
@@ -69,6 +71,17 @@ export function RadioGroup({
       aria-readonly={readOnly || undefined}
       aria-required={required || undefined}
       class={cn("cn-radio-group w-full", look)}
+      onKeyDown={(event) => {
+        onKeyDown?.(event);
+        const items = [...group.querySelectorAll<HTMLInputElement>("input[type=radio]:enabled")].filter((item) => item.name === shared);
+        const at = items.indexOf(event.target as HTMLInputElement);
+        const back = group.matches(":dir(rtl)") ? "ArrowRight" : "ArrowLeft";
+        if (event.defaultPrevented || at < 0 || !event.key.startsWith("Arrow")) return;
+        event.preventDefault();
+        const next = items.at((at + (event.key === "ArrowUp" || event.key === back ? -1 : 1)) % items.length)!;
+        next.focus();
+        next.click();
+      }}
       onClick={(event) => {
         onClick?.(event);
         const item = event.target as HTMLInputElement;
@@ -91,6 +104,7 @@ export type RadioGroupItemProps = Omit<Props<"input">, "type" | "value" | "check
 
 export function RadioGroupItem({ class: look, value, disabled = false, readOnly = false, ...props }: RadioGroupItemProps) {
   const group = $use(Group);
+  const off = group?.disabled ?? false;
   return (
     <input
       type="radio"
@@ -102,7 +116,7 @@ export function RadioGroupItem({ class: look, value, disabled = false, readOnly 
       {...props}
       value={value}
       checked={group?.value === value}
-      disabled={disabled || group?.disabled}
+      disabled={disabled || off}
       data-disabled={disabled || undefined}
       aria-readonly={readOnly || undefined}
       class={cn(

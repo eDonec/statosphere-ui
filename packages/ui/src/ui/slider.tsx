@@ -1,6 +1,7 @@
 import { changing, type ChangeDetails } from "../lib/change";
 import { cn } from "../lib/cn";
 import type { Props } from "../lib/props";
+import { quietly } from "../lib/quietly";
 import { type Collision, clamp, move, type NumberFormat, percent, placeAt, type Scale, spaced, spoken, stepBy, toStep } from "../lib/slider";
 
 type Value = number | readonly number[];
@@ -78,6 +79,7 @@ function Parts() {
             aria-labelledby={labelledBy}
             aria-describedby={describedBy}
             aria-orientation={orientation}
+            aria-valuenow={value}
             aria-valuetext={spoken(values, index, format, locale ?? "en-US")}
             class={cn("pointer-events-none absolute inset-0 m-0 size-full opacity-0 noscript:pointer-events-auto noscript:static noscript:accent-primary noscript:opacity-100", place.input)}
           />
@@ -141,7 +143,9 @@ export function Slider({
   const vertical = orientation === "vertical";
   let pressed = $state(-1);
   let grip = $state(0);
+  let finger = $state(-1);
   let moves = $state(0);
+  let applied = $state<number[]>([]);
   let began = $state<number[]>([]);
   let reason = $state("");
 
@@ -158,6 +162,7 @@ export function Slider({
       input.max = String(max);
       input.step = String(step);
       input.value = String(at);
+      input.ariaValueNow = String(at);
       input.disabled = disabled;
       input.parentElement!.style.setProperty("--at", `${percent(at, scale)}%`);
       const text = spoken(values, index, format, locale ?? undefined);
@@ -169,7 +174,7 @@ export function Slider({
   const shaped = (next: number[]) => (typeof (value ?? own) === "number" ? next[0]! : next);
 
   function change(next: number[], index: number, why: string, event: Event): boolean {
-    if (next.every((other, at) => other === values[at])) return false;
+    if (String(next) === String(value ?? own)) return false;
     const details = Object.assign(changing(event, why), { activeThumbIndex: index });
     onValueChange?.(shaped(next), details);
     if (details.isCanceled) return false;
@@ -184,9 +189,7 @@ export function Slider({
   }
 
   function focus(index: number, visible: boolean) {
-    const all = inputs();
-    all[index]?.focus({ preventScroll: true, focusVisible: visible } as FocusOptions);
-    for (const [at, input] of all.entries()) input.parentElement!.style.zIndex = at === index ? "1" : "";
+    inputs()[index]?.focus({ preventScroll: true, focusVisible: visible } as FocusOptions);
   }
 
   const middle = (input: HTMLInputElement) => {
@@ -206,6 +209,7 @@ export function Slider({
     if (!spaced(next.values, scale.gap)) return;
     if (change(next.values, next.index, why, event)) {
       reason = why;
+      applied = next.values;
       if (next.index !== pressed) focus((pressed = next.index), false);
     }
   }
@@ -226,6 +230,7 @@ export function Slider({
     grip = hit < 0 ? 0 : at - middle(all[hit]!);
     began = values;
     pressed = index;
+    finger = event.pointerId;
     moves = 0;
     reason = "";
     event.preventDefault();
@@ -235,7 +240,7 @@ export function Slider({
   }
 
   function slide(event: PointerEvent) {
-    if (pressed < 0) return;
+    if (pressed < 0 || disabled || event.pointerId !== finger) return;
     if (event.buttons === 0) return release(event);
     moves += 1;
     if (moves > 2) root.toggleAttribute("data-dragging", true);
@@ -243,10 +248,10 @@ export function Slider({
   }
 
   function release(event: PointerEvent) {
-    if (pressed < 0) return;
+    if (pressed < 0 || event.pointerId !== finger) return;
     pressed = -1;
     root.removeAttribute("data-dragging");
-    if (reason) onValueCommitted?.(shaped(values), changing(event, reason));
+    if (reason && !disabled) onValueCommitted?.(shaped(applied), changing(event, reason));
   }
 
   function key(event: KeyboardEvent) {
@@ -270,13 +275,24 @@ export function Slider({
     if (to === undefined) return;
     event.preventDefault();
     if (!input.matches(":focus-visible")) {
-      input.blur();
-      focus(index, true);
+      quietly(() => {
+        input.blur();
+        focus(index, true);
+      });
     }
     set(to, index, "keyboard", event);
   }
 
   $effect(() => paint());
+  $effect(() => {
+    const { form } = root.querySelector("input")!;
+    const reset = () => setTimeout(() => {
+      own = defaultValue ?? min;
+      paint();
+    });
+    form?.addEventListener("reset", reset);
+    return () => form?.removeEventListener("reset", reset);
+  });
 
   return (
     <div
@@ -298,6 +314,9 @@ export function Slider({
         onPointerUp={release}
         onPointerCancel={release}
         onKeyDown={key}
+        onFocusIn={(event) => {
+          for (const input of inputs()) input.parentElement!.style.zIndex = input === event.target ? "1" : "";
+        }}
         onInput={(event) => {
           const input = event.target as HTMLInputElement;
           set(input.valueAsNumber, inputs().indexOf(input), "input-change", event);

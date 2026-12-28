@@ -16,9 +16,10 @@ const monthDropdown = (page: Page) => page.getByRole("combobox", { name: "Choose
 const yearDropdown = (page: Page) => page.getByRole("combobox", { name: "Choose the Year" });
 const root = (page: Page) => page.getByTestId("test");
 const selected = async (page: Page, dates: string[], on = true) => {
+  const report = page.context().browser()?.browserType().name() === "webkit" ? "docs/upstream/text-node-replaced.md" : undefined;
   for (const date of dates) {
-    if (on) await expect(gridcell(page, date)).toHaveAttribute("aria-selected", "true");
-    else await expect(gridcell(page, date)).not.toHaveAttribute("aria-selected");
+    if (on) await expect(gridcell(page, date), report).toHaveAttribute("aria-selected", "true");
+    else await expect(gridcell(page, date), report).not.toHaveAttribute("aria-selected");
   }
 };
 const tabs = async (page: Page, count: number) => {

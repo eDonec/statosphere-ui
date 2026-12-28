@@ -74,3 +74,14 @@ test.describe("FieldError", () => {
     await expect(alert).toHaveCount(0);
   });
 });
+
+test.describe("Progress", () => {
+  test("says the new value when it changes", async ({ page, visit }) => {
+    await visit("static/ChangingBar");
+    const bar = page.getByRole("progressbar", { name: "Download" });
+    await expect(bar).toHaveAttribute("aria-valuenow", "50");
+    await page.getByRole("button", { name: "Go on" }).click();
+    await expect(bar).toHaveAttribute("aria-valuenow", "77");
+    await expect(bar).toHaveAttribute("aria-valuetext", "77%");
+  });
+});

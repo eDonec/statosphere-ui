@@ -133,3 +133,23 @@ export function AddedDelay() {
     </div>
   );
 }
+
+export function Leaving() {
+  let source = $state<string | null>("/images/avatar.png");
+  return (
+    <div>
+      <button type="button" onClick={() => (source = null)}>
+        Hide image
+      </button>
+      <Avatar>
+        <AvatarImage
+          data-testid="image"
+          alt="Jane Doe"
+          class="data-[status=error]:animate-out data-[status=error]:fade-out"
+          src={source}
+          onAnimationEnd={() => record("animated")}
+        />
+      </Avatar>
+    </div>
+  );
+}

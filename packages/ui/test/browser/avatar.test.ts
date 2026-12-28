@@ -176,6 +176,16 @@ test.describe("AvatarImage", () => {
     await expect(page.getByTestId("image")).toBeVisible();
   });
 
+  test("animates out when its source is taken away, and is then gone", async ({ page, visit, calls }) => {
+    await images(page, "loads");
+    await visit("avatar/Leaving");
+    await expect(page.getByTestId("image")).toBeVisible();
+    expect(await calls("animated")).toEqual([]);
+    await page.getByRole("button", { name: "Hide image" }).click();
+    await expect.poll(async () => (await calls("animated")).length).toBe(1);
+    await expect(page.getByTestId("image")).toBeHidden();
+  });
+
   test("goes when its source is taken away", async ({ page, visit }) => {
     await images(page, "loads");
     await visit("avatar/Changing");

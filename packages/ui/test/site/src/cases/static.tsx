@@ -56,3 +56,15 @@ export function Errors() {
     </div>
   );
 }
+
+export function ChangingBar() {
+  let value = $state(50);
+  return (
+    <div>
+      <button type="button" onClick={() => (value = 77)}>
+        Go on
+      </button>
+      <Progress value={value} aria-label="Download" />
+    </div>
+  );
+}

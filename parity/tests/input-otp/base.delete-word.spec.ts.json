@@ -1,8 +1,14 @@
 {
   "source": "apps/playground/src/tests/base.delete-word.spec.ts",
   "cases": {
-    "Backspace > should backspace previous word (even if there is not a selected character)": "open",
-    "Backspace > should backspace selected char": "open",
-    "Delete > should forward-delete character when pressing delete": "open"
+    "Backspace > should backspace previous word (even if there is not a selected character)": {
+      "ported": "packages/ui/test/browser/input-otp.test.ts > InputOTP > Backspace > should backspace previous word (even if there is not a selected character)"
+    },
+    "Backspace > should backspace selected char": {
+      "ported": "packages/ui/test/browser/input-otp.test.ts > InputOTP > Backspace > should backspace selected char"
+    },
+    "Delete > should forward-delete character when pressing delete": {
+      "ported": "packages/ui/test/browser/input-otp.test.ts > InputOTP > Delete > should forward-delete character when pressing delete"
+    }
   }
 }

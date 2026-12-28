@@ -1,22 +1,50 @@
 {
   "source": "packages/react/src/slider/track/SliderTrack.test.tsx",
   "cases": {
-    "<Slider.Track /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Slider.Track /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Slider.Track /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<Slider.Track /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Slider.Track /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Slider.Track /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Slider.Track /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "excluded": "Tests the props of a part. shadcn's Slider renders the part itself and passes nothing to it."
+    },
+    "<Slider.Track /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "excluded": "Tests the props of a part. shadcn's Slider renders the part itself and passes nothing to it."
+    },
+    "<Slider.Track /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "excluded": "Tests the props of a part. shadcn's Slider renders the part itself and passes nothing to it."
+    },
+    "<Slider.Track /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "excluded": "Tests the props of a part. shadcn's Slider renders the part itself and passes nothing to it."
+    },
+    "<Slider.Track /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "excluded": "Tests the props of a part. shadcn's Slider renders the part itself and passes nothing to it."
+    },
+    "<Slider.Track /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "excluded": "Tests the props of a part. shadcn's Slider renders the part itself and passes nothing to it."
+    },
     "<Slider.Track /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Slider.Track /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Slider.Track /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Slider.Track /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Slider.Track /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Slider.Track /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Slider.Track /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Slider.Track /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<Slider.Track /> > Base UI component API > prop: className > should apply the className when passed as a string": "open"
+    "<Slider.Track /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "excluded": "Tests the props of a part. shadcn's Slider renders the part itself and passes nothing to it."
+    },
+    "<Slider.Track /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "excluded": "Tests the props of a part. shadcn's Slider renders the part itself and passes nothing to it."
+    },
+    "<Slider.Track /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "excluded": "Tests the props of a part. shadcn's Slider renders the part itself and passes nothing to it."
+    },
+    "<Slider.Track /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests the props of a part. shadcn's Slider renders the part itself and passes nothing to it."
+    },
+    "<Slider.Track /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests the props of a part. shadcn's Slider renders the part itself and passes nothing to it."
+    },
+    "<Slider.Track /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "excluded": "Tests the props of a part. shadcn's Slider renders the part itself and passes nothing to it."
+    },
+    "<Slider.Track /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "Tests the props of a part. shadcn's Slider renders the part itself and passes nothing to it."
+    },
+    "<Slider.Track /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "excluded": "Tests the props of a part. shadcn's Slider renders the part itself and passes nothing to it."
+    }
   }
 }

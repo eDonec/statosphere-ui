@@ -1,32 +1,80 @@
 {
   "source": "packages/react/src/checkbox/indicator/CheckboxIndicator.test.tsx",
   "cases": {
-    "<Checkbox.Indicator /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Checkbox.Indicator /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Checkbox.Indicator /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<Checkbox.Indicator /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Checkbox.Indicator /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Checkbox.Indicator /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Checkbox.Indicator /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options, and the mark here is drawn by the styles of the native input."
+    },
+    "<Checkbox.Indicator /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options, and the mark here is drawn by the styles of the native input."
+    },
+    "<Checkbox.Indicator /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options, and the mark here is drawn by the styles of the native input."
+    },
+    "<Checkbox.Indicator /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options, and the mark here is drawn by the styles of the native input."
+    },
+    "<Checkbox.Indicator /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options, and the mark here is drawn by the styles of the native input."
+    },
+    "<Checkbox.Indicator /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options, and the mark here is drawn by the styles of the native input."
+    },
     "<Checkbox.Indicator /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Checkbox.Indicator /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Checkbox.Indicator /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Checkbox.Indicator /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Checkbox.Indicator /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Checkbox.Indicator /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Checkbox.Indicator /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Checkbox.Indicator /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<Checkbox.Indicator /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Checkbox.Indicator /> > should not render indicator by default": "open",
-    "<Checkbox.Indicator /> > should render indicator when checked": "open",
-    "<Checkbox.Indicator /> > should spread extra props": "open",
-    "<Checkbox.Indicator /> > prop: keepMounted > should keep indicator mounted when unchecked": "open",
-    "<Checkbox.Indicator /> > prop: keepMounted > should keep indicator mounted when checked": "open",
-    "<Checkbox.Indicator /> > prop: keepMounted > should keep indicator mounted when indeterminate": "open",
-    "<Checkbox.Indicator /> > should remove the indicator when there is no exit animation defined": "open",
-    "<Checkbox.Indicator /> > should remove the indicator when the animation finishes": "open",
-    "<Checkbox.Indicator /> > animations > triggers enter animation via data-starting-style when mounting": "open",
-    "<Checkbox.Indicator /> > animations > applies data-ending-style before unmount": "open"
+    "<Checkbox.Indicator /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options, and the mark here is drawn by the styles of the native input."
+    },
+    "<Checkbox.Indicator /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options, and the mark here is drawn by the styles of the native input."
+    },
+    "<Checkbox.Indicator /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options, and the mark here is drawn by the styles of the native input."
+    },
+    "<Checkbox.Indicator /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options, and the mark here is drawn by the styles of the native input."
+    },
+    "<Checkbox.Indicator /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options, and the mark here is drawn by the styles of the native input."
+    },
+    "<Checkbox.Indicator /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options, and the mark here is drawn by the styles of the native input."
+    },
+    "<Checkbox.Indicator /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options, and the mark here is drawn by the styles of the native input."
+    },
+    "<Checkbox.Indicator /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options, and the mark here is drawn by the styles of the native input."
+    },
+    "<Checkbox.Indicator /> > should not render indicator by default": {
+      "covered": "packages/ui/test/browser/checkbox.test.ts > Checkbox > the mark is drawn when it is checked and not before"
+    },
+    "<Checkbox.Indicator /> > should render indicator when checked": {
+      "covered": "packages/ui/test/browser/checkbox.test.ts > Checkbox > the mark is drawn when it is checked and not before"
+    },
+    "<Checkbox.Indicator /> > should spread extra props": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options, and the mark here is drawn by the styles of the native input."
+    },
+    "<Checkbox.Indicator /> > prop: keepMounted > should keep indicator mounted when unchecked": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options, and the mark here is drawn by the styles of the native input."
+    },
+    "<Checkbox.Indicator /> > prop: keepMounted > should keep indicator mounted when checked": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options, and the mark here is drawn by the styles of the native input."
+    },
+    "<Checkbox.Indicator /> > prop: keepMounted > should keep indicator mounted when indeterminate": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options, and the mark here is drawn by the styles of the native input."
+    },
+    "<Checkbox.Indicator /> > should remove the indicator when there is no exit animation defined": {
+      "covered": "packages/ui/test/browser/checkbox.test.ts > Checkbox > the mark is drawn when it is checked and not before"
+    },
+    "<Checkbox.Indicator /> > should remove the indicator when the animation finishes": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options, and the mark here is drawn by the styles of the native input."
+    },
+    "<Checkbox.Indicator /> > animations > triggers enter animation via data-starting-style when mounting": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options, and the mark here is drawn by the styles of the native input."
+    },
+    "<Checkbox.Indicator /> > animations > applies data-ending-style before unmount": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options, and the mark here is drawn by the styles of the native input."
+    }
   }
 }

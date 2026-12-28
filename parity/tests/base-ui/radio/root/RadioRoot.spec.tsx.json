@@ -1,6 +1,8 @@
 {
   "source": "packages/react/src/radio/root/RadioRoot.spec.tsx",
   "cases": {
-    "types": "open"
+    "types": {
+      "excluded": "Asserts the type parameter and values that are no text. shadcn's RadioGroupItem takes RadioPrimitive.Root.Props without the parameter, and the value of a native radio is text."
+    }
   }
 }

@@ -1,6 +1,8 @@
 {
   "source": "apps/playground/src/tests/base.props.spec.ts",
   "cases": {
-    "Props tests > should receive props accordingly": "open"
+    "Props tests > should receive props accordingly": {
+      "ported": "packages/ui/test/browser/input-otp.test.ts > InputOTP > Props tests > should receive props accordingly"
+    }
   }
 }

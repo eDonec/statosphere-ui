@@ -1,6 +1,8 @@
 {
   "source": "packages/react/src/slider/root/SliderRoot.spec.tsx",
   "cases": {
-    "types": "open"
+    "types": {
+      "excluded": "Asserts the type parameter of the root. shadcn's Slider takes SliderPrimitive.Root.Props without it, so its handlers get a number or a list."
+    }
   }
 }

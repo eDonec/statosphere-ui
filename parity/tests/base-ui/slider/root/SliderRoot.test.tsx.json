@@ -1,213 +1,628 @@
 {
   "source": "packages/react/src/slider/root/SliderRoot.test.tsx",
   "cases": {
-    "<Slider.Root /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Slider.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Slider.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<Slider.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Slider.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Slider.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Slider.Root /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > Base UI component API > forwards attributes, `style` and `class`"
+    },
+    "<Slider.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Slider.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Slider.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > Base UI component API > forwards attributes, `style` and `class`"
+    },
+    "<Slider.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Slider.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
     "<Slider.Root /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Slider.Root /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Slider.Root /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Slider.Root /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Slider.Root /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Slider.Root /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Slider.Root /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Slider.Root /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<Slider.Root /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Slider.Root /> > server-side rendering > does not link Slider.Label before hydration": "open",
-    "<Slider.Root /> > should not break when initial value is out of range": "open",
-    "<Slider.Root /> > ARIA attributes > it has the correct aria attributes": "open",
-    "<Slider.Root /> > ARIA attributes > should update aria-valuenow": "open",
-    "<Slider.Root /> > ARIA attributes > should set default aria-valuetext on range slider thumbs": "open",
-    "<Slider.Root /> > rtl > should handle RTL": "open",
-    "<Slider.Root /> > prop: disabled > should render data-disabled on all subcomponents": "open",
-    "<Slider.Root /> > prop: disabled > should not respond to drag events after becoming disabled": "open",
-    "<Slider.Root /> > prop: disabled > should not respond to drag events if disabled": "open",
-    "<Slider.Root /> > prop: disabled > does not drag a thumb disabled via the `disabled` prop": "open",
-    "<Slider.Root /> > prop: disabled > does not drag a disabled thumb with touch events": "open",
-    "<Slider.Root /> > prop: disabled > does not change a single disabled thumb when pressing the track": "open",
-    "<Slider.Root /> > prop: disabled > does not select a disabled thumb when pressing the track": "open",
-    "<Slider.Root /> > prop: orientation > sets the `aria-orientation` attribute": "open",
-    "<Slider.Root /> > prop: orientation > sets the data-orientation attribute": "open",
-    "<Slider.Root /> > prop: orientation > does not set the orientation via appearance for WebKit browsers": "open",
-    "<Slider.Root /> > prop: orientation > should report the right position": "open",
-    "<Slider.Root /> > prop: step > supports non-integer values": "open",
-    "<Slider.Root /> > prop: step > should round value to step precision": "open",
-    "<Slider.Root /> > prop: step > should not fail to round value to step precision when step is very small": "open",
-    "<Slider.Root /> > prop: step > should not fail to round value to step precision when step is very small and negative": "open",
-    "<Slider.Root /> > prop: max > sets the max attribute on the input": "open",
-    "<Slider.Root /> > prop: max > should not go more than the max": "open",
-    "<Slider.Root /> > prop: max > should reach right edge value": "open",
-    "<Slider.Root /> > prop: min > sets the min attribute on the input": "open",
-    "<Slider.Root /> > prop: min > should use min as the step origin": "open",
-    "<Slider.Root /> > prop: min > should not go less than the min": "open",
-    "<Slider.Root /> > prop: minStepsBetweenValues > should enforce a minimum difference between range slider values": "open",
-    "<Slider.Root /> > prop: onValueCommitted > single value": "open",
-    "<Slider.Root /> > prop: onValueCommitted > array value": "open",
-    "<Slider.Root /> > prop: onValueCommitted > does not commit a canceled change": "open",
-    "<Slider.Root /> > prop: onValueCommitted > does not commit when keyboard interaction leaves the value unchanged": "open",
-    "<Slider.Root /> > prop: onValueCommitted > does not commit when keyboard interaction leaves a range value unchanged": "open",
-    "<Slider.Root /> > prop: onValueCommitted > does not commit when thumb press leaves the value unchanged": "open",
-    "<Slider.Root /> > prop: onValueCommitted > does not commit a canceled track press": "open",
-    "<Slider.Root /> > prop: onValueCommitted > does not commit a canceled drag": "open",
-    "<Slider.Root /> > prop: onValueCommitted > commits the last applied value when a later move is canceled": "open",
-    "<Slider.Root /> > prop: onValueCommitted > commits the last applied range value when a later move is canceled": "open",
-    "<Slider.Root /> > events > should call handlers": "open",
-    "<Slider.Root /> > events > should support touch events": "open",
-    "<Slider.Root /> > events > should only listen to changes from the same touchpoint": "open",
-    "<Slider.Root /> > events > does not call onValueCommitted on outside taps after a touch interaction": "open",
-    "<Slider.Root /> > events > removes the document touchend listener after a touch interaction": "open",
-    "<Slider.Root /> > events > should hedge against a dropped mouseup event": "open",
-    "<Slider.Root /> > events > should focus the slider when touching": "open",
-    "<Slider.Root /> > events > should focus the slider when dragging": "open",
-    "<Slider.Root /> > events > should not override the event.target on touch events": "open",
-    "<Slider.Root /> > events > should not override the event.target on mouse events": "open",
-    "<Slider.Root /> > dragging state > should not apply data-dragging for click modality": "open",
-    "<Slider.Root /> > dragging state > should apply data-dragging for dragging modality": "open",
-    "<Slider.Root /> > prop: onValueChange > is called when clicking on the control": "open",
-    "<Slider.Root /> > prop: onValueChange > is not called when clicking on the thumb": "open",
-    "<Slider.Root /> > prop: onValueChange > should not react to right clicks": "open",
-    "<Slider.Root /> > prop: onValueChange > provides the change reason for input events": "open",
-    "<Slider.Root /> > prop: onValueChange > provides the change reason for keyboard interactions": "open",
-    "<Slider.Root /> > prop: onValueChange > shows :focus-visible after keyboard interaction following a pointer press": "open",
-    "<Slider.Root /> > prop: onValueChange > provides the change reason for track presses": "open",
-    "<Slider.Root /> > prop: onValueChange > drags the intended thumb when 3 thumbs are present": "open",
-    "<Slider.Root /> > prop: onValueChange > should fire only when the value changes": "open",
-    "<Slider.Root /> > prop: onValueChange > is called even if the readonly range did not change": "open",
-    "<Slider.Root /> > prop: onValueChange > is called even if the range did not change": "open",
-    "<Slider.Root /> > prop: onValueChange > should pass \"name\" and \"value\" as part of the event.target for onValueChange": "open",
-    "<Slider.Root /> > prop: onValueChange > should not rely on the global event when cloning change events": "open",
-    "<Slider.Root /> > prop: onValueChange > should handle keyboard changes inside a shadow root": "open",
-    "<Slider.Root /> > prop: onValueChange > onValueCommitted is called with the same value as the latest onValueChange when pointerUp occurs at a different location than onValueChange": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: ArrowLeft decrements the value": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: ArrowLeft decrements the value by largeStep when Shift is pressed": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: ArrowLeft stops at min when decrementing while Shift is pressed": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: ArrowDown decrements the value": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: ArrowDown decrements the value by largeStep when Shift is pressed": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: ArrowDown stops at min when decrementing while Shift is pressed": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: ArrowRight increments the value": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: ArrowRight rounds fractional values to the configured step": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: ArrowRight increments the value by largeStep when Shift is pressed": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: ArrowRight stops at max when incrementing while Shift is pressed": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: ArrowUp increments the value": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: ArrowUp rounds fractional values to the configured step": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: ArrowUp increments the value by largeStep when Shift is pressed": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: ArrowUp stops at max when incrementing while Shift is pressed": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: End > sets value to max in a single value slider": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: End > sets value to the maximum possible value in a range slider": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: Home > sets value to min in a single value slider": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: Home > sets value to the minimum possible value in a range slider": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: PageUp > increments the value by largeStep": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: PageUp > preserves largeStep increments when step uses a different grid": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: PageUp > does not exceed max": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: PageDown > decrements the value by largeStep": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: PageDown > does not go below min": "open",
-    "<Slider.Root /> > keyboard interactions > keypresses should correct invalid values": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: ArrowLeft decrements the value": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: ArrowLeft decrements the value by largeStep when Shift is pressed": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: ArrowLeft stops at min when decrementing while Shift is pressed": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: ArrowDown decrements the value": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: ArrowDown decrements the value by largeStep when Shift is pressed": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: ArrowDown stops at min when decrementing while Shift is pressed": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: ArrowRight increments the value": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: ArrowRight rounds fractional values to the configured step": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: ArrowRight increments the value by largeStep when Shift is pressed": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: ArrowRight stops at max when incrementing while Shift is pressed": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: ArrowUp increments the value": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: ArrowUp rounds fractional values to the configured step": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: ArrowUp increments the value by largeStep when Shift is pressed": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: ArrowUp stops at max when incrementing while Shift is pressed": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: End > sets value to max in a single value slider": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: End > sets value to the maximum possible value in a range slider": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: Home > sets value to min in a single value slider": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: Home > sets value to the minimum possible value in a range slider": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: PageUp > increments the value by largeStep": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: PageUp > preserves largeStep increments when step uses a different grid": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: PageUp > does not exceed max": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: PageDown > decrements the value by largeStep": "open",
-    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: PageDown > does not go below min": "open",
-    "<Slider.Root /> > keyboard interactions > keypresses should correct invalid values (2)": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: ArrowRight decrements the value": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: ArrowRight decrements the value by largeStep when Shift is pressed": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: ArrowRight stops at min when decrementing while Shift is pressed": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: ArrowDown decrements the value": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: ArrowDown decrements the value by largeStep when Shift is pressed": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: ArrowDown stops at min when decrementing while Shift is pressed": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: ArrowLeft increments the value": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: ArrowLeft rounds fractional values to the configured step": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: ArrowLeft increments the value by largeStep when Shift is pressed": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: ArrowLeft stops at max when incrementing while Shift is pressed": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: ArrowUp increments the value": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: ArrowUp rounds fractional values to the configured step": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: ArrowUp increments the value by largeStep when Shift is pressed": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: ArrowUp stops at max when incrementing while Shift is pressed": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: End > sets value to max in a single value slider": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: End > sets value to the maximum possible value in a range slider": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: Home > sets value to min in a single value slider": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: Home > sets value to the minimum possible value in a range slider": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: PageUp > increments the value by largeStep": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: PageUp > preserves largeStep increments when step uses a different grid": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: PageUp > does not exceed max": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: PageDown > decrements the value by largeStep": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: PageDown > does not go below min": "open",
-    "<Slider.Root /> > keyboard interactions > keypresses should correct invalid values (3)": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: ArrowRight decrements the value": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: ArrowRight decrements the value by largeStep when Shift is pressed": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: ArrowRight stops at min when decrementing while Shift is pressed": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: ArrowDown decrements the value": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: ArrowDown decrements the value by largeStep when Shift is pressed": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: ArrowDown stops at min when decrementing while Shift is pressed": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: ArrowLeft increments the value": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: ArrowLeft rounds fractional values to the configured step": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: ArrowLeft increments the value by largeStep when Shift is pressed": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: ArrowLeft stops at max when incrementing while Shift is pressed": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: ArrowUp increments the value": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: ArrowUp rounds fractional values to the configured step": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: ArrowUp increments the value by largeStep when Shift is pressed": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: ArrowUp stops at max when incrementing while Shift is pressed": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: End > sets value to max in a single value slider": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: End > sets value to the maximum possible value in a range slider": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: Home > sets value to min in a single value slider": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: Home > sets value to the minimum possible value in a range slider": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: PageUp > increments the value by largeStep": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: PageUp > preserves largeStep increments when step uses a different grid": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: PageUp > does not exceed max": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: PageDown > decrements the value by largeStep": "open",
-    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: PageDown > does not go below min": "open",
-    "<Slider.Root /> > keyboard interactions > keypresses should correct invalid values (4)": "open",
-    "<Slider.Root /> > prop: format > formats the value": "open",
-    "<Slider.Root /> > prop: format > formats range values": "open",
-    "<Slider.Root /> > prop: locale > sets the locale when formatting a single value": "open",
-    "<Slider.Root /> > prop: locale > sets the locale when formatting a range value": "open",
-    "<Slider.Root /> > Form > clears external errors on change": "open",
-    "<Slider.Root /> > Form > form submission > should include the slider value": "open",
-    "<Slider.Root /> > Form > form submission > should include range slider value": "open",
-    "<Slider.Root /> > Form > form submission > submits to an external form when `form` is provided": "open",
-    "<Slider.Root /> > Field > should receive disabled prop from Field.Root": "open",
-    "<Slider.Root /> > Field > should receive name prop from Field.Root": "open",
-    "<Slider.Root /> > Field > [data-touched]": "open",
-    "<Slider.Root /> > Field > [data-dirty]": "open",
-    "<Slider.Root /> > Field > [data-focused]": "open",
-    "<Slider.Root /> > Field > prop: validate > validationMode=onSubmit": "open",
-    "<Slider.Root /> > Field > prop: validate > moves focus to the range input on invalid submit": "open",
-    "<Slider.Root /> > Field > prop: validate > validationMode=onBlur": "open",
-    "<Slider.Root /> > Field > prop: validate > validationMode=onChange": "open",
-    "<Slider.Root /> > Field > prop: validate > validates once when changed by the user": "open",
-    "<Slider.Root /> > Field > prop: validate > validates once with an array value for range sliders when changed by the user": "open",
-    "<Slider.Root /> > Field > prop: validate > revalidates when the controlled value changes externally": "open",
-    "<Slider.Root /> > Field > prop: validate > receives an array value for range sliders": "open",
-    "<Slider.Root /> > Field > prop: validate > does not call validate on change when validationMode is omitted": "open",
-    "<Slider.Root /> > Field > Field.Label": "open",
-    "<Slider.Root /> > Field > Slider.Label": "open",
-    "<Slider.Root /> > Field > Slider.Label focuses slider on click": "open",
-    "<Slider.Root /> > Field > Slider.Label does not focus a thumb on click for range sliders": "open",
-    "<Slider.Root /> > Field > does not set aria-labelledby when getAriaLabel is provided": "open",
-    "<Slider.Root /> > Field > does not set fallback aria-labelledby when no label is rendered": "open",
-    "<Slider.Root /> > Field > updates Slider.Label linkage when root id changes": "open",
-    "<Slider.Root /> > Field > Field.Description": "open"
+    "<Slider.Root /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Slider.Root /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Slider.Root /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Slider.Root /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Slider.Root /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Slider.Root /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Slider.Root /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Slider.Root /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > Base UI component API > forwards attributes, `style` and `class`"
+    },
+    "<Slider.Root /> > server-side rendering > does not link Slider.Label before hydration": {
+      "excluded": "Belongs to Slider.Label or to Base UI's Field and Form. shadcn/ui uses none of them with its slider."
+    },
+    "<Slider.Root /> > should not break when initial value is out of range": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > should not break when initial value is out of range"
+    },
+    "<Slider.Root /> > ARIA attributes > it has the correct aria attributes": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > ARIA attributes > it has the correct aria attributes"
+    },
+    "<Slider.Root /> > ARIA attributes > should update aria-valuenow": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > ARIA attributes > should update aria-valuenow"
+    },
+    "<Slider.Root /> > ARIA attributes > should set default aria-valuetext on range slider thumbs": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > ARIA attributes > should set default aria-valuetext on range slider thumbs"
+    },
+    "<Slider.Root /> > rtl > should handle RTL": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > rtl > should handle RTL"
+    },
+    "<Slider.Root /> > prop: disabled > should render data-disabled on all subcomponents": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: disabled > should render data-disabled on all subcomponents"
+    },
+    "<Slider.Root /> > prop: disabled > should not respond to drag events after becoming disabled": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: disabled > should not respond to drag events after becoming disabled"
+    },
+    "<Slider.Root /> > prop: disabled > should not respond to drag events if disabled": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: disabled > should not respond to drag events if disabled"
+    },
+    "<Slider.Root /> > prop: disabled > does not drag a thumb disabled via the `disabled` prop": {
+      "excluded": "Tests one disabled thumb. shadcn's Slider renders the thumbs itself and has no option for one of them."
+    },
+    "<Slider.Root /> > prop: disabled > does not drag a disabled thumb with touch events": {
+      "excluded": "Tests one disabled thumb. shadcn's Slider renders the thumbs itself and has no option for one of them."
+    },
+    "<Slider.Root /> > prop: disabled > does not change a single disabled thumb when pressing the track": {
+      "excluded": "Tests one disabled thumb. shadcn's Slider renders the thumbs itself and has no option for one of them."
+    },
+    "<Slider.Root /> > prop: disabled > does not select a disabled thumb when pressing the track": {
+      "excluded": "Tests one disabled thumb. shadcn's Slider renders the thumbs itself and has no option for one of them."
+    },
+    "<Slider.Root /> > prop: orientation > sets the `aria-orientation` attribute": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: orientation > sets the `aria-orientation` attribute"
+    },
+    "<Slider.Root /> > prop: orientation > sets the data-orientation attribute": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: orientation > sets the data-orientation attribute"
+    },
+    "<Slider.Root /> > prop: orientation > does not set the orientation via appearance for WebKit browsers": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: orientation > does not set the orientation via appearance for WebKit browsers"
+    },
+    "<Slider.Root /> > prop: orientation > should report the right position": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: orientation > should report the right position"
+    },
+    "<Slider.Root /> > prop: step > supports non-integer values": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: step > supports non-integer values"
+    },
+    "<Slider.Root /> > prop: step > should round value to step precision": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: step > should round value to step precision"
+    },
+    "<Slider.Root /> > prop: step > should not fail to round value to step precision when step is very small": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: step > should not fail to round value to step precision when step is very small"
+    },
+    "<Slider.Root /> > prop: step > should not fail to round value to step precision when step is very small and negative": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: step > should not fail to round value to step precision when step is very small and negative"
+    },
+    "<Slider.Root /> > prop: max > sets the max attribute on the input": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: max > sets the max attribute on the input"
+    },
+    "<Slider.Root /> > prop: max > should not go more than the max": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: max > should not go more than the max"
+    },
+    "<Slider.Root /> > prop: max > should reach right edge value": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: max > should reach right edge value"
+    },
+    "<Slider.Root /> > prop: min > sets the min attribute on the input": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: min > sets the min attribute on the input"
+    },
+    "<Slider.Root /> > prop: min > should use min as the step origin": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: min > should use min as the step origin"
+    },
+    "<Slider.Root /> > prop: min > should not go less than the min": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: min > should not go less than the min"
+    },
+    "<Slider.Root /> > prop: minStepsBetweenValues > should enforce a minimum difference between range slider values": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: minStepsBetweenValues > should enforce a minimum difference between range slider values"
+    },
+    "<Slider.Root /> > prop: onValueCommitted > single value": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: onValueCommitted > single value"
+    },
+    "<Slider.Root /> > prop: onValueCommitted > array value": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: onValueCommitted > array value"
+    },
+    "<Slider.Root /> > prop: onValueCommitted > does not commit a canceled change": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: onValueCommitted > does not commit a canceled change"
+    },
+    "<Slider.Root /> > prop: onValueCommitted > does not commit when keyboard interaction leaves the value unchanged": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: onValueCommitted > does not commit when keyboard interaction leaves the value unchanged"
+    },
+    "<Slider.Root /> > prop: onValueCommitted > does not commit when keyboard interaction leaves a range value unchanged": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: onValueCommitted > does not commit when keyboard interaction leaves a range value unchanged"
+    },
+    "<Slider.Root /> > prop: onValueCommitted > does not commit when thumb press leaves the value unchanged": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: onValueCommitted > does not commit when thumb press leaves the value unchanged"
+    },
+    "<Slider.Root /> > prop: onValueCommitted > does not commit a canceled track press": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: onValueCommitted > does not commit a canceled track press"
+    },
+    "<Slider.Root /> > prop: onValueCommitted > does not commit a canceled drag": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: onValueCommitted > does not commit a canceled drag"
+    },
+    "<Slider.Root /> > prop: onValueCommitted > commits the last applied value when a later move is canceled": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: onValueCommitted > commits the last applied value when a later move is canceled"
+    },
+    "<Slider.Root /> > prop: onValueCommitted > commits the last applied range value when a later move is canceled": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: onValueCommitted > commits the last applied range value when a later move is canceled"
+    },
+    "<Slider.Root /> > events > should call handlers": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > events > should call handlers"
+    },
+    "<Slider.Root /> > events > should support touch events": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > events > should support touch events"
+    },
+    "<Slider.Root /> > events > should only listen to changes from the same touchpoint": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > events > should only listen to changes from the same touchpoint"
+    },
+    "<Slider.Root /> > events > does not call onValueCommitted on outside taps after a touch interaction": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > events > does not call onValueCommitted on outside taps after a touch interaction"
+    },
+    "<Slider.Root /> > events > removes the document touchend listener after a touch interaction": {
+      "covered": "packages/ui/test/browser/slider.test.ts > Slider > events > does not call onValueCommitted on outside taps after a touch interaction",
+      "difference": "The slider captures the pointer and never listens on the document, so nothing is left to remove."
+    },
+    "<Slider.Root /> > events > should hedge against a dropped mouseup event": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > events > should hedge against a dropped mouseup event"
+    },
+    "<Slider.Root /> > events > should focus the slider when touching": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > events > should focus the slider when touching"
+    },
+    "<Slider.Root /> > events > should focus the slider when dragging": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > events > should focus the slider when dragging"
+    },
+    "<Slider.Root /> > events > should not override the event.target on touch events": {
+      "covered": "packages/ui/test/browser/slider.test.ts > Slider > events > should not override the event.target on mouse and touch events"
+    },
+    "<Slider.Root /> > events > should not override the event.target on mouse events": {
+      "covered": "packages/ui/test/browser/slider.test.ts > Slider > events > should not override the event.target on mouse and touch events"
+    },
+    "<Slider.Root /> > dragging state > should not apply data-dragging for click modality": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > dragging state > should not apply data-dragging for click modality"
+    },
+    "<Slider.Root /> > dragging state > should apply data-dragging for dragging modality": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > dragging state > should apply data-dragging for dragging modality"
+    },
+    "<Slider.Root /> > prop: onValueChange > is called when clicking on the control": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: onValueChange > is called when clicking on the control"
+    },
+    "<Slider.Root /> > prop: onValueChange > is not called when clicking on the thumb": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: onValueChange > is not called when clicking on the thumb"
+    },
+    "<Slider.Root /> > prop: onValueChange > should not react to right clicks": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: onValueChange > should not react to right clicks"
+    },
+    "<Slider.Root /> > prop: onValueChange > provides the change reason for input events": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: onValueChange > provides the change reason for input events",
+      "difference": "The third argument of onValueChange is the thumb, and the type of the event says what Base UI calls the reason."
+    },
+    "<Slider.Root /> > prop: onValueChange > provides the change reason for keyboard interactions": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: onValueChange > provides the change reason for keyboard interactions",
+      "difference": "The third argument of onValueChange is the thumb, and the type of the event says what Base UI calls the reason."
+    },
+    "<Slider.Root /> > prop: onValueChange > shows :focus-visible after keyboard interaction following a pointer press": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: onValueChange > shows :focus-visible after keyboard interaction following a pointer press"
+    },
+    "<Slider.Root /> > prop: onValueChange > provides the change reason for track presses": {
+      "covered": "packages/ui/test/browser/slider.test.ts > Slider > prop: onValueChange > is called when clicking on the control",
+      "difference": "The third argument of onValueChange is the thumb, and the type of the event says what Base UI calls the reason."
+    },
+    "<Slider.Root /> > prop: onValueChange > drags the intended thumb when 3 thumbs are present": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: onValueChange > drags the intended thumb when 3 thumbs are present"
+    },
+    "<Slider.Root /> > prop: onValueChange > should fire only when the value changes": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: onValueChange > should fire only when the value changes"
+    },
+    "<Slider.Root /> > prop: onValueChange > is called even if the readonly range did not change": {
+      "covered": "packages/ui/test/browser/slider.test.ts > Slider > prop: onValueChange > is called even if the range did not change"
+    },
+    "<Slider.Root /> > prop: onValueChange > is called even if the range did not change": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: onValueChange > is called even if the range did not change"
+    },
+    "<Slider.Root /> > prop: onValueChange > should pass \"name\" and \"value\" as part of the event.target for onValueChange": {
+      "covered": "packages/ui/test/browser/slider.test.ts > Slider > prop: onValueChange > the event's target has the \"name\" and \"value\"",
+      "difference": "The event's target is the input itself, not a copy with both properties."
+    },
+    "<Slider.Root /> > prop: onValueChange > should not rely on the global event when cloning change events": {
+      "excluded": "Tests the copy that Base UI makes of React's event. The handler here gets the event of the browser."
+    },
+    "<Slider.Root /> > prop: onValueChange > should handle keyboard changes inside a shadow root": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: onValueChange > should handle keyboard changes inside a shadow root"
+    },
+    "<Slider.Root /> > prop: onValueChange > onValueCommitted is called with the same value as the latest onValueChange when pointerUp occurs at a different location than onValueChange": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: onValueChange > onValueCommitted is called with the same value as the latest onValueChange when pointerUp occurs at a different location than onValueChange"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: ArrowLeft decrements the value": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: horizontal > key: ArrowLeft decrements the value"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: ArrowLeft decrements the value by largeStep when Shift is pressed": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: horizontal > key: ArrowLeft decrements the value by largeStep when Shift is pressed"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: ArrowLeft stops at min when decrementing while Shift is pressed": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: horizontal > key: ArrowLeft stops at min when decrementing while Shift is pressed"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: ArrowDown decrements the value": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: horizontal > key: ArrowDown decrements the value"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: ArrowDown decrements the value by largeStep when Shift is pressed": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: horizontal > key: ArrowDown decrements the value by largeStep when Shift is pressed"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: ArrowDown stops at min when decrementing while Shift is pressed": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: horizontal > key: ArrowDown stops at min when decrementing while Shift is pressed"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: ArrowRight increments the value": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: horizontal > key: ArrowRight increments the value"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: ArrowRight rounds fractional values to the configured step": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: horizontal > key: ArrowRight rounds fractional values to the configured step"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: ArrowRight increments the value by largeStep when Shift is pressed": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: horizontal > key: ArrowRight increments the value by largeStep when Shift is pressed"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: ArrowRight stops at max when incrementing while Shift is pressed": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: horizontal > key: ArrowRight stops at max when incrementing while Shift is pressed"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: ArrowUp increments the value": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: horizontal > key: ArrowUp increments the value"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: ArrowUp rounds fractional values to the configured step": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: horizontal > key: ArrowUp rounds fractional values to the configured step"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: ArrowUp increments the value by largeStep when Shift is pressed": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: horizontal > key: ArrowUp increments the value by largeStep when Shift is pressed"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: ArrowUp stops at max when incrementing while Shift is pressed": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: horizontal > key: ArrowUp stops at max when incrementing while Shift is pressed"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: End > sets value to max in a single value slider": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: horizontal > key: End > sets value to max in a single value slider"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: End > sets value to the maximum possible value in a range slider": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: horizontal > key: End > sets value to the maximum possible value in a range slider"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: Home > sets value to min in a single value slider": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: horizontal > key: Home > sets value to min in a single value slider"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: Home > sets value to the minimum possible value in a range slider": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: horizontal > key: Home > sets value to the minimum possible value in a range slider"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: PageUp > increments the value by largeStep": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: horizontal > key: PageUp > increments the value by largeStep"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: PageUp > preserves largeStep increments when step uses a different grid": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: horizontal > key: PageUp > preserves largeStep increments when step uses a different grid"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: PageUp > does not exceed max": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: horizontal > key: PageUp > does not exceed max"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: PageDown > decrements the value by largeStep": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: horizontal > key: PageDown > decrements the value by largeStep"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: horizontal > key: PageDown > does not go below min": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: horizontal > key: PageDown > does not go below min"
+    },
+    "<Slider.Root /> > keyboard interactions > keypresses should correct invalid values": {
+      "covered": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > keypresses should correct invalid values"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: ArrowLeft decrements the value": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: vertical > key: ArrowLeft decrements the value"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: ArrowLeft decrements the value by largeStep when Shift is pressed": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: vertical > key: ArrowLeft decrements the value by largeStep when Shift is pressed"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: ArrowLeft stops at min when decrementing while Shift is pressed": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: vertical > key: ArrowLeft stops at min when decrementing while Shift is pressed"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: ArrowDown decrements the value": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: vertical > key: ArrowDown decrements the value"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: ArrowDown decrements the value by largeStep when Shift is pressed": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: vertical > key: ArrowDown decrements the value by largeStep when Shift is pressed"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: ArrowDown stops at min when decrementing while Shift is pressed": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: vertical > key: ArrowDown stops at min when decrementing while Shift is pressed"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: ArrowRight increments the value": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: vertical > key: ArrowRight increments the value"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: ArrowRight rounds fractional values to the configured step": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: vertical > key: ArrowRight rounds fractional values to the configured step"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: ArrowRight increments the value by largeStep when Shift is pressed": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: vertical > key: ArrowRight increments the value by largeStep when Shift is pressed"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: ArrowRight stops at max when incrementing while Shift is pressed": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: vertical > key: ArrowRight stops at max when incrementing while Shift is pressed"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: ArrowUp increments the value": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: vertical > key: ArrowUp increments the value"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: ArrowUp rounds fractional values to the configured step": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: vertical > key: ArrowUp rounds fractional values to the configured step"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: ArrowUp increments the value by largeStep when Shift is pressed": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: vertical > key: ArrowUp increments the value by largeStep when Shift is pressed"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: ArrowUp stops at max when incrementing while Shift is pressed": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: vertical > key: ArrowUp stops at max when incrementing while Shift is pressed"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: End > sets value to max in a single value slider": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: vertical > key: End > sets value to max in a single value slider"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: End > sets value to the maximum possible value in a range slider": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: vertical > key: End > sets value to the maximum possible value in a range slider"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: Home > sets value to min in a single value slider": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: vertical > key: Home > sets value to min in a single value slider"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: Home > sets value to the minimum possible value in a range slider": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: vertical > key: Home > sets value to the minimum possible value in a range slider"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: PageUp > increments the value by largeStep": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: vertical > key: PageUp > increments the value by largeStep"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: PageUp > preserves largeStep increments when step uses a different grid": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: vertical > key: PageUp > preserves largeStep increments when step uses a different grid"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: PageUp > does not exceed max": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: vertical > key: PageUp > does not exceed max"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: PageDown > decrements the value by largeStep": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: vertical > key: PageDown > decrements the value by largeStep"
+    },
+    "<Slider.Root /> > keyboard interactions > ltr > orientation: vertical > key: PageDown > does not go below min": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > ltr > orientation: vertical > key: PageDown > does not go below min"
+    },
+    "<Slider.Root /> > keyboard interactions > keypresses should correct invalid values (2)": {
+      "covered": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > keypresses should correct invalid values"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: ArrowRight decrements the value": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: horizontal > key: ArrowRight decrements the value"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: ArrowRight decrements the value by largeStep when Shift is pressed": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: horizontal > key: ArrowRight decrements the value by largeStep when Shift is pressed"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: ArrowRight stops at min when decrementing while Shift is pressed": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: horizontal > key: ArrowRight stops at min when decrementing while Shift is pressed"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: ArrowDown decrements the value": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: horizontal > key: ArrowDown decrements the value"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: ArrowDown decrements the value by largeStep when Shift is pressed": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: horizontal > key: ArrowDown decrements the value by largeStep when Shift is pressed"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: ArrowDown stops at min when decrementing while Shift is pressed": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: horizontal > key: ArrowDown stops at min when decrementing while Shift is pressed"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: ArrowLeft increments the value": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: horizontal > key: ArrowLeft increments the value"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: ArrowLeft rounds fractional values to the configured step": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: horizontal > key: ArrowLeft rounds fractional values to the configured step"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: ArrowLeft increments the value by largeStep when Shift is pressed": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: horizontal > key: ArrowLeft increments the value by largeStep when Shift is pressed"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: ArrowLeft stops at max when incrementing while Shift is pressed": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: horizontal > key: ArrowLeft stops at max when incrementing while Shift is pressed"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: ArrowUp increments the value": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: horizontal > key: ArrowUp increments the value"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: ArrowUp rounds fractional values to the configured step": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: horizontal > key: ArrowUp rounds fractional values to the configured step"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: ArrowUp increments the value by largeStep when Shift is pressed": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: horizontal > key: ArrowUp increments the value by largeStep when Shift is pressed"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: ArrowUp stops at max when incrementing while Shift is pressed": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: horizontal > key: ArrowUp stops at max when incrementing while Shift is pressed"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: End > sets value to max in a single value slider": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: horizontal > key: End > sets value to max in a single value slider"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: End > sets value to the maximum possible value in a range slider": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: horizontal > key: End > sets value to the maximum possible value in a range slider"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: Home > sets value to min in a single value slider": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: horizontal > key: Home > sets value to min in a single value slider"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: Home > sets value to the minimum possible value in a range slider": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: horizontal > key: Home > sets value to the minimum possible value in a range slider"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: PageUp > increments the value by largeStep": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: horizontal > key: PageUp > increments the value by largeStep"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: PageUp > preserves largeStep increments when step uses a different grid": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: horizontal > key: PageUp > preserves largeStep increments when step uses a different grid"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: PageUp > does not exceed max": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: horizontal > key: PageUp > does not exceed max"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: PageDown > decrements the value by largeStep": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: horizontal > key: PageDown > decrements the value by largeStep"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: horizontal > key: PageDown > does not go below min": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: horizontal > key: PageDown > does not go below min"
+    },
+    "<Slider.Root /> > keyboard interactions > keypresses should correct invalid values (3)": {
+      "covered": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > keypresses should correct invalid values"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: ArrowRight decrements the value": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: vertical > key: ArrowRight decrements the value"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: ArrowRight decrements the value by largeStep when Shift is pressed": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: vertical > key: ArrowRight decrements the value by largeStep when Shift is pressed"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: ArrowRight stops at min when decrementing while Shift is pressed": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: vertical > key: ArrowRight stops at min when decrementing while Shift is pressed"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: ArrowDown decrements the value": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: vertical > key: ArrowDown decrements the value"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: ArrowDown decrements the value by largeStep when Shift is pressed": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: vertical > key: ArrowDown decrements the value by largeStep when Shift is pressed"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: ArrowDown stops at min when decrementing while Shift is pressed": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: vertical > key: ArrowDown stops at min when decrementing while Shift is pressed"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: ArrowLeft increments the value": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: vertical > key: ArrowLeft increments the value"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: ArrowLeft rounds fractional values to the configured step": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: vertical > key: ArrowLeft rounds fractional values to the configured step"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: ArrowLeft increments the value by largeStep when Shift is pressed": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: vertical > key: ArrowLeft increments the value by largeStep when Shift is pressed"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: ArrowLeft stops at max when incrementing while Shift is pressed": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: vertical > key: ArrowLeft stops at max when incrementing while Shift is pressed"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: ArrowUp increments the value": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: vertical > key: ArrowUp increments the value"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: ArrowUp rounds fractional values to the configured step": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: vertical > key: ArrowUp rounds fractional values to the configured step"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: ArrowUp increments the value by largeStep when Shift is pressed": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: vertical > key: ArrowUp increments the value by largeStep when Shift is pressed"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: ArrowUp stops at max when incrementing while Shift is pressed": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: vertical > key: ArrowUp stops at max when incrementing while Shift is pressed"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: End > sets value to max in a single value slider": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: vertical > key: End > sets value to max in a single value slider"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: End > sets value to the maximum possible value in a range slider": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: vertical > key: End > sets value to the maximum possible value in a range slider"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: Home > sets value to min in a single value slider": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: vertical > key: Home > sets value to min in a single value slider"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: Home > sets value to the minimum possible value in a range slider": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: vertical > key: Home > sets value to the minimum possible value in a range slider"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: PageUp > increments the value by largeStep": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: vertical > key: PageUp > increments the value by largeStep"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: PageUp > preserves largeStep increments when step uses a different grid": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: vertical > key: PageUp > preserves largeStep increments when step uses a different grid"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: PageUp > does not exceed max": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: vertical > key: PageUp > does not exceed max"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: PageDown > decrements the value by largeStep": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: vertical > key: PageDown > decrements the value by largeStep"
+    },
+    "<Slider.Root /> > keyboard interactions > rtl > orientation: vertical > key: PageDown > does not go below min": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > rtl > orientation: vertical > key: PageDown > does not go below min"
+    },
+    "<Slider.Root /> > keyboard interactions > keypresses should correct invalid values (4)": {
+      "covered": "packages/ui/test/browser/slider.test.ts > Slider > keyboard interactions > keypresses should correct invalid values"
+    },
+    "<Slider.Root /> > prop: format > formats the value": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: format > formats the value"
+    },
+    "<Slider.Root /> > prop: format > formats range values": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: format > formats range values"
+    },
+    "<Slider.Root /> > prop: locale > sets the locale when formatting a single value": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: locale > sets the locale when formatting a single value"
+    },
+    "<Slider.Root /> > prop: locale > sets the locale when formatting a range value": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: locale > sets the locale when formatting a range value"
+    },
+    "<Slider.Root /> > Form > clears external errors on change": {
+      "excluded": "Belongs to Slider.Label or to Base UI's Field and Form. shadcn/ui uses none of them with its slider."
+    },
+    "<Slider.Root /> > Form > form submission > should include the slider value": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > Form > form submission > should include the slider value"
+    },
+    "<Slider.Root /> > Form > form submission > should include range slider value": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > Form > form submission > should include range slider value"
+    },
+    "<Slider.Root /> > Form > form submission > submits to an external form when `form` is provided": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > Form > form submission > submits to an external form when `form` is provided"
+    },
+    "<Slider.Root /> > Field > should receive disabled prop from Field.Root": {
+      "excluded": "Belongs to Slider.Label or to Base UI's Field and Form. shadcn/ui uses none of them with its slider."
+    },
+    "<Slider.Root /> > Field > should receive name prop from Field.Root": {
+      "excluded": "Belongs to Slider.Label or to Base UI's Field and Form. shadcn/ui uses none of them with its slider."
+    },
+    "<Slider.Root /> > Field > [data-touched]": {
+      "excluded": "Belongs to Slider.Label or to Base UI's Field and Form. shadcn/ui uses none of them with its slider."
+    },
+    "<Slider.Root /> > Field > [data-dirty]": {
+      "excluded": "Belongs to Slider.Label or to Base UI's Field and Form. shadcn/ui uses none of them with its slider."
+    },
+    "<Slider.Root /> > Field > [data-focused]": {
+      "excluded": "Belongs to Slider.Label or to Base UI's Field and Form. shadcn/ui uses none of them with its slider."
+    },
+    "<Slider.Root /> > Field > prop: validate > validationMode=onSubmit": {
+      "excluded": "Belongs to Slider.Label or to Base UI's Field and Form. shadcn/ui uses none of them with its slider."
+    },
+    "<Slider.Root /> > Field > prop: validate > moves focus to the range input on invalid submit": {
+      "excluded": "Belongs to Slider.Label or to Base UI's Field and Form. shadcn/ui uses none of them with its slider."
+    },
+    "<Slider.Root /> > Field > prop: validate > validationMode=onBlur": {
+      "excluded": "Belongs to Slider.Label or to Base UI's Field and Form. shadcn/ui uses none of them with its slider."
+    },
+    "<Slider.Root /> > Field > prop: validate > validationMode=onChange": {
+      "excluded": "Belongs to Slider.Label or to Base UI's Field and Form. shadcn/ui uses none of them with its slider."
+    },
+    "<Slider.Root /> > Field > prop: validate > validates once when changed by the user": {
+      "excluded": "Belongs to Slider.Label or to Base UI's Field and Form. shadcn/ui uses none of them with its slider."
+    },
+    "<Slider.Root /> > Field > prop: validate > validates once with an array value for range sliders when changed by the user": {
+      "excluded": "Belongs to Slider.Label or to Base UI's Field and Form. shadcn/ui uses none of them with its slider."
+    },
+    "<Slider.Root /> > Field > prop: validate > revalidates when the controlled value changes externally": {
+      "excluded": "Belongs to Slider.Label or to Base UI's Field and Form. shadcn/ui uses none of them with its slider."
+    },
+    "<Slider.Root /> > Field > prop: validate > receives an array value for range sliders": {
+      "excluded": "Belongs to Slider.Label or to Base UI's Field and Form. shadcn/ui uses none of them with its slider."
+    },
+    "<Slider.Root /> > Field > prop: validate > does not call validate on change when validationMode is omitted": {
+      "excluded": "Belongs to Slider.Label or to Base UI's Field and Form. shadcn/ui uses none of them with its slider."
+    },
+    "<Slider.Root /> > Field > Field.Label": {
+      "excluded": "Belongs to Slider.Label or to Base UI's Field and Form. shadcn/ui uses none of them with its slider."
+    },
+    "<Slider.Root /> > Field > Slider.Label": {
+      "excluded": "Belongs to Slider.Label or to Base UI's Field and Form. shadcn/ui uses none of them with its slider."
+    },
+    "<Slider.Root /> > Field > Slider.Label focuses slider on click": {
+      "excluded": "Belongs to Slider.Label or to Base UI's Field and Form. shadcn/ui uses none of them with its slider."
+    },
+    "<Slider.Root /> > Field > Slider.Label does not focus a thumb on click for range sliders": {
+      "excluded": "Belongs to Slider.Label or to Base UI's Field and Form. shadcn/ui uses none of them with its slider."
+    },
+    "<Slider.Root /> > Field > does not set aria-labelledby when getAriaLabel is provided": {
+      "excluded": "Belongs to Slider.Label or to Base UI's Field and Form. shadcn/ui uses none of them with its slider."
+    },
+    "<Slider.Root /> > Field > does not set fallback aria-labelledby when no label is rendered": {
+      "excluded": "Belongs to Slider.Label or to Base UI's Field and Form. shadcn/ui uses none of them with its slider."
+    },
+    "<Slider.Root /> > Field > updates Slider.Label linkage when root id changes": {
+      "excluded": "Belongs to Slider.Label or to Base UI's Field and Form. shadcn/ui uses none of them with its slider."
+    },
+    "<Slider.Root /> > Field > Field.Description": {
+      "excluded": "Belongs to Slider.Label or to Base UI's Field and Form. shadcn/ui uses none of them with its slider."
+    }
   }
 }

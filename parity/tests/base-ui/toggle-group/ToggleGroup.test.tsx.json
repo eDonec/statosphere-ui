@@ -1,48 +1,131 @@
 {
   "source": "packages/react/src/toggle-group/ToggleGroup.test.tsx",
   "cases": {
-    "<ToggleGroup /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<ToggleGroup /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<ToggleGroup /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<ToggleGroup /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<ToggleGroup /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<ToggleGroup /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<ToggleGroup /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > Base UI component API > forwards attributes, `style` and `class`"
+    },
+    "<ToggleGroup /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<ToggleGroup /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<ToggleGroup /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > Base UI component API > forwards attributes, `style` and `class`"
+    },
+    "<ToggleGroup /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<ToggleGroup /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
     "<ToggleGroup /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<ToggleGroup /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<ToggleGroup /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<ToggleGroup /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<ToggleGroup /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<ToggleGroup /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<ToggleGroup /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<ToggleGroup /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<ToggleGroup /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<ToggleGroup /> > renders a `group`": "open",
-    "<ToggleGroup /> > uncontrolled > pressed state": "open",
-    "<ToggleGroup /> > uncontrolled > prop: defaultValue": "open",
-    "<ToggleGroup /> > uncontrolled > when Toggles omit value": "open",
-    "<ToggleGroup /> > uncontrolled > should warn if Toggle value is not set and ToggleGroup value is defined": "open",
-    "<ToggleGroup /> > controlled > pressed state": "open",
-    "<ToggleGroup /> > controlled > prop: value": "open",
-    "<ToggleGroup /> > prop: disabled > can disable the whole group": "open",
-    "<ToggleGroup /> > prop: disabled > can disable individual items": "open",
-    "<ToggleGroup /> > prop: orientation > vertical": "open",
-    "<ToggleGroup /> > prop: orientation > does not render aria-orientation on role=\"group\"": "open",
-    "<ToggleGroup /> > prop: multiple > multiple items can be pressed when true": "open",
-    "<ToggleGroup /> > prop: multiple > only one item can be pressed when false": "open",
-    "<ToggleGroup /> > prop: multiple > when Toggles omit value": "open",
-    "<ToggleGroup /> > keyboard interactions > ltr > orientation: horizontal": "open",
-    "<ToggleGroup /> > keyboard interactions > ltr > orientation: vertical": "open",
-    "<ToggleGroup /> > keyboard interactions > rtl > orientation: horizontal": "open",
-    "<ToggleGroup /> > keyboard interactions > rtl > orientation: vertical": "open",
-    "<ToggleGroup /> > keyboard interactions > Home key moves focus to the first item": "open",
-    "<ToggleGroup /> > keyboard interactions > End key moves focus to the last item": "open",
-    "<ToggleGroup /> > keyboard interactions > key: Enter toggles the pressed state": "open",
-    "<ToggleGroup /> > keyboard interactions > key: Space toggles the pressed state": "open",
-    "<ToggleGroup /> > prop: onValueChange > fires when an Item is clicked": "open",
-    "<ToggleGroup /> > prop: onValueChange > does not change the value when the event is canceled": "open",
-    "<ToggleGroup /> > prop: onValueChange > fires when the Enter is pressed": "open",
-    "<ToggleGroup /> > prop: onValueChange > fires when the Space is pressed": "open"
+    "<ToggleGroup /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<ToggleGroup /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<ToggleGroup /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<ToggleGroup /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<ToggleGroup /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<ToggleGroup /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<ToggleGroup /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<ToggleGroup /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > Base UI component API > forwards attributes, `style` and `class`"
+    },
+    "<ToggleGroup /> > renders a `group`": {
+      "ported": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > renders a `group`"
+    },
+    "<ToggleGroup /> > uncontrolled > pressed state": {
+      "ported": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > uncontrolled > pressed state"
+    },
+    "<ToggleGroup /> > uncontrolled > prop: defaultValue": {
+      "ported": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > uncontrolled > prop: defaultValue"
+    },
+    "<ToggleGroup /> > uncontrolled > when Toggles omit value": {
+      "ported": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > uncontrolled > when Toggles omit value"
+    },
+    "<ToggleGroup /> > uncontrolled > should warn if Toggle value is not set and ToggleGroup value is defined": {
+      "ported": "packages/ui/test/toggle-group.test.ts > ToggleGroup > should warn if Toggle value is not set and ToggleGroup value is defined",
+      "difference": "The warning comes in the build, once for each item without a value."
+    },
+    "<ToggleGroup /> > controlled > pressed state": {
+      "ported": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > controlled > pressed state"
+    },
+    "<ToggleGroup /> > controlled > prop: value": {
+      "covered": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > controlled > pressed state"
+    },
+    "<ToggleGroup /> > prop: disabled > can disable the whole group": {
+      "ported": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > prop: disabled > can disable the whole group",
+      "difference": "The control is a native input or button, so its native `disabled` says what aria-disabled says, and data-disabled styles match it."
+    },
+    "<ToggleGroup /> > prop: disabled > can disable individual items": {
+      "ported": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > prop: disabled > can disable individual items",
+      "difference": "The control is a native input or button, so its native `disabled` says what aria-disabled says, and data-disabled styles match it."
+    },
+    "<ToggleGroup /> > prop: orientation > vertical": {
+      "ported": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > prop: orientation > vertical"
+    },
+    "<ToggleGroup /> > prop: orientation > does not render aria-orientation on role=\"group\"": {
+      "ported": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > prop: orientation > does not render aria-orientation on role=\"group\""
+    },
+    "<ToggleGroup /> > prop: multiple > multiple items can be pressed when true": {
+      "ported": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > prop: multiple > multiple items can be pressed when true"
+    },
+    "<ToggleGroup /> > prop: multiple > only one item can be pressed when false": {
+      "ported": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > prop: multiple > only one item can be pressed when false"
+    },
+    "<ToggleGroup /> > prop: multiple > when Toggles omit value": {
+      "ported": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > prop: multiple > when Toggles omit value"
+    },
+    "<ToggleGroup /> > keyboard interactions > ltr > orientation: horizontal": {
+      "ported": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > keyboard interactions > ltr > orientation: horizontal"
+    },
+    "<ToggleGroup /> > keyboard interactions > ltr > orientation: vertical": {
+      "ported": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > keyboard interactions > ltr > orientation: vertical"
+    },
+    "<ToggleGroup /> > keyboard interactions > rtl > orientation: horizontal": {
+      "ported": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > keyboard interactions > rtl > orientation: horizontal"
+    },
+    "<ToggleGroup /> > keyboard interactions > rtl > orientation: vertical": {
+      "ported": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > keyboard interactions > rtl > orientation: vertical"
+    },
+    "<ToggleGroup /> > keyboard interactions > Home key moves focus to the first item": {
+      "ported": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > keyboard interactions > Home key moves focus to the first item"
+    },
+    "<ToggleGroup /> > keyboard interactions > End key moves focus to the last item": {
+      "ported": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > keyboard interactions > End key moves focus to the last item"
+    },
+    "<ToggleGroup /> > keyboard interactions > key: Enter toggles the pressed state": {
+      "ported": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > keyboard interactions > key: Enter toggles the pressed state"
+    },
+    "<ToggleGroup /> > keyboard interactions > key: Space toggles the pressed state": {
+      "ported": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > keyboard interactions > key: Space toggles the pressed state"
+    },
+    "<ToggleGroup /> > prop: onValueChange > fires when an Item is clicked": {
+      "ported": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > prop: onValueChange > fires when an Item is clicked"
+    },
+    "<ToggleGroup /> > prop: onValueChange > does not change the value when the event is canceled": {
+      "ported": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > prop: onValueChange > does not change the value when the event is canceled"
+    },
+    "<ToggleGroup /> > prop: onValueChange > fires when the Enter is pressed": {
+      "ported": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > prop: onValueChange > fires when the Enter is pressed"
+    },
+    "<ToggleGroup /> > prop: onValueChange > fires when the Space is pressed": {
+      "ported": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > prop: onValueChange > fires when the Space is pressed"
+    }
   }
 }

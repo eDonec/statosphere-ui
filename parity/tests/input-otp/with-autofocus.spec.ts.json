@@ -1,6 +1,8 @@
 {
   "source": "apps/playground/src/tests/with-autofocus.spec.ts",
   "cases": {
-    "With autofocus tests > should autofocus": "open"
+    "With autofocus tests > should autofocus": {
+      "ported": "packages/ui/test/browser/input-otp.test.ts > InputOTP > With autofocus tests > should autofocus"
+    }
   }
 }

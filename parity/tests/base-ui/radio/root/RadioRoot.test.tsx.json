@@ -1,28 +1,72 @@
 {
   "source": "packages/react/src/radio/root/RadioRoot.test.tsx",
   "cases": {
-    "<Radio.Root /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Radio.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Radio.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<Radio.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Radio.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Radio.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Radio.Root /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > Base UI component API > forwards attributes, `style` and `class`"
+    },
+    "<Radio.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "excluded": "Tests another element in place of the drawn one, beside a hidden input. The drawn element here is the native input, which holds the value, the label and the validity."
+    },
+    "<Radio.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "excluded": "Tests another element in place of the drawn one, beside a hidden input. The drawn element here is the native input, which holds the value, the label and the validity."
+    },
+    "<Radio.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > Base UI component API > forwards attributes, `style` and `class`"
+    },
+    "<Radio.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "excluded": "Tests another element in place of the drawn one, beside a hidden input. The drawn element here is the native input, which holds the value, the label and the validity."
+    },
+    "<Radio.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "excluded": "Tests another element in place of the drawn one, beside a hidden input. The drawn element here is the native input, which holds the value, the label and the validity."
+    },
     "<Radio.Root /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Radio.Root /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Radio.Root /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Radio.Root /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Radio.Root /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Radio.Root /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Radio.Root /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Radio.Root /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<Radio.Root /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Radio.Root /> > does not forward `value` prop": "open",
-    "<Radio.Root /> > allows `null` value": "open",
-    "<Radio.Root /> > associates `id` with the native button when `nativeButton=true`": "open",
-    "<Radio.Root /> > sets `aria-labelledby` from a sibling label associated with the hidden input": "open",
-    "<Radio.Root /> > updates fallback `aria-labelledby` when the hidden input id changes": "open",
-    "<Radio.Root /> > prop: disabled > uses aria-disabled instead of HTML disabled": "open"
+    "<Radio.Root /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "excluded": "Tests another element in place of the drawn one, beside a hidden input. The drawn element here is the native input, which holds the value, the label and the validity."
+    },
+    "<Radio.Root /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "excluded": "Tests another element in place of the drawn one, beside a hidden input. The drawn element here is the native input, which holds the value, the label and the validity."
+    },
+    "<Radio.Root /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "excluded": "Tests another element in place of the drawn one, beside a hidden input. The drawn element here is the native input, which holds the value, the label and the validity."
+    },
+    "<Radio.Root /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests another element in place of the drawn one, beside a hidden input. The drawn element here is the native input, which holds the value, the label and the validity."
+    },
+    "<Radio.Root /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests another element in place of the drawn one, beside a hidden input. The drawn element here is the native input, which holds the value, the label and the validity."
+    },
+    "<Radio.Root /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "excluded": "Tests another element in place of the drawn one, beside a hidden input. The drawn element here is the native input, which holds the value, the label and the validity."
+    },
+    "<Radio.Root /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "Tests another element in place of the drawn one, beside a hidden input. The drawn element here is the native input, which holds the value, the label and the validity."
+    },
+    "<Radio.Root /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > Base UI component API > forwards attributes, `style` and `class`"
+    },
+    "<Radio.Root /> > does not forward `value` prop": {
+      "ported": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > does not forward `value` prop"
+    },
+    "<Radio.Root /> > allows `null` value": {
+      "covered": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > takes an empty value",
+      "difference": "A native radio has text as its value, and a form sends text. The empty text stands for none."
+    },
+    "<Radio.Root /> > associates `id` with the native button when `nativeButton=true`": {
+      "excluded": "Tests the option that turns the drawn element into a native button beside a hidden input. Here the drawn element is the native input."
+    },
+    "<Radio.Root /> > sets `aria-labelledby` from a sibling label associated with the hidden input": {
+      "covered": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > an item is named by a sibling label, also when its id changes",
+      "difference": "A native input is named by its label without aria-labelledby. The test asserts the name itself."
+    },
+    "<Radio.Root /> > updates fallback `aria-labelledby` when the hidden input id changes": {
+      "covered": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > an item is named by a sibling label, also when its id changes",
+      "difference": "A native input is named by its label without aria-labelledby. The test asserts the name itself."
+    },
+    "<Radio.Root /> > prop: disabled > uses aria-disabled instead of HTML disabled": {
+      "covered": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > a disabled item is disabled alone",
+      "difference": "The control is a native input or button, so its native `disabled` says what aria-disabled says, and data-disabled styles match it."
+    }
   }
 }

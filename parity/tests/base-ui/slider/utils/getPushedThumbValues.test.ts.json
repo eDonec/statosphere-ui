@@ -1,11 +1,23 @@
 {
   "source": "packages/react/src/slider/utils/getPushedThumbValues.test.ts",
   "cases": {
-    "getPushedThumbValues > pushes the next thumb forward when moving past it": "open",
-    "getPushedThumbValues > ensures minimum distance between thumbs while pushing forward": "open",
-    "getPushedThumbValues > pushes previous thumbs backward when moving before them": "open",
-    "getPushedThumbValues > pushes multiple thumbs in sequence": "open",
-    "getPushedThumbValues > allows fractional minimum distances": "open",
-    "getPushedThumbValues > restores pushed thumbs towards their initial value when space allows": "open"
+    "getPushedThumbValues > pushes the next thumb forward when moving past it": {
+      "ported": "packages/ui/test/slider.test.ts > getPushedThumbValues > pushes the next thumb forward when moving past it"
+    },
+    "getPushedThumbValues > ensures minimum distance between thumbs while pushing forward": {
+      "ported": "packages/ui/test/slider.test.ts > getPushedThumbValues > ensures minimum distance between thumbs while pushing forward"
+    },
+    "getPushedThumbValues > pushes previous thumbs backward when moving before them": {
+      "ported": "packages/ui/test/slider.test.ts > getPushedThumbValues > pushes previous thumbs backward when moving before them"
+    },
+    "getPushedThumbValues > pushes multiple thumbs in sequence": {
+      "ported": "packages/ui/test/slider.test.ts > getPushedThumbValues > pushes multiple thumbs in sequence"
+    },
+    "getPushedThumbValues > allows fractional minimum distances": {
+      "ported": "packages/ui/test/slider.test.ts > getPushedThumbValues > allows fractional minimum distances"
+    },
+    "getPushedThumbValues > restores pushed thumbs towards their initial value when space allows": {
+      "ported": "packages/ui/test/slider.test.ts > getPushedThumbValues > restores pushed thumbs towards their initial value when space allows"
+    }
   }
 }

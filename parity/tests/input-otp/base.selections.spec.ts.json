@@ -1,10 +1,20 @@
 {
   "source": "apps/playground/src/tests/base.selections.spec.ts",
   "cases": {
-    "Base tests - Selections > should replace selected char if another is pressed": "open",
-    "Base tests - Selections > should replace last char if another one is pressed": "open",
-    "Base tests - Selections > should move slot selection with arrow keys when input is full": "open",
-    "Base tests - Selections > should select previous slot when pressing arrow left in insert mode": "open",
-    "Base tests - Shift Selections > should replace multi-selected chars if another is pressed": "open"
+    "Base tests - Selections > should replace selected char if another is pressed": {
+      "ported": "packages/ui/test/browser/input-otp.test.ts > InputOTP > Base tests - Selections > should replace selected char if another is pressed"
+    },
+    "Base tests - Selections > should replace last char if another one is pressed": {
+      "ported": "packages/ui/test/browser/input-otp.test.ts > InputOTP > Base tests - Selections > should replace last char if another one is pressed"
+    },
+    "Base tests - Selections > should move slot selection with arrow keys when input is full": {
+      "ported": "packages/ui/test/browser/input-otp.test.ts > InputOTP > Base tests - Selections > should move slot selection with arrow keys when input is full"
+    },
+    "Base tests - Selections > should select previous slot when pressing arrow left in insert mode": {
+      "ported": "packages/ui/test/browser/input-otp.test.ts > InputOTP > Base tests - Selections > should select previous slot when pressing arrow left in insert mode"
+    },
+    "Base tests - Shift Selections > should replace multi-selected chars if another is pressed": {
+      "ported": "packages/ui/test/browser/input-otp.test.ts > InputOTP > Base tests - Shift Selections > should replace multi-selected chars if another is pressed"
+    }
   }
 }

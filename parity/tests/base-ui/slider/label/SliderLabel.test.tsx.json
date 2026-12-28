@@ -1,22 +1,50 @@
 {
   "source": "packages/react/src/slider/label/SliderLabel.test.tsx",
   "cases": {
-    "<Slider.Label /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Slider.Label /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Slider.Label /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<Slider.Label /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Slider.Label /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Slider.Label /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Slider.Label /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "excluded": "Tests Slider.Label, which shadcn's Slider does not render."
+    },
+    "<Slider.Label /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "excluded": "Tests Slider.Label, which shadcn's Slider does not render."
+    },
+    "<Slider.Label /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "excluded": "Tests Slider.Label, which shadcn's Slider does not render."
+    },
+    "<Slider.Label /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "excluded": "Tests Slider.Label, which shadcn's Slider does not render."
+    },
+    "<Slider.Label /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "excluded": "Tests Slider.Label, which shadcn's Slider does not render."
+    },
+    "<Slider.Label /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "excluded": "Tests Slider.Label, which shadcn's Slider does not render."
+    },
     "<Slider.Label /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Slider.Label /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Slider.Label /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Slider.Label /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Slider.Label /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Slider.Label /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Slider.Label /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Slider.Label /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<Slider.Label /> > Base UI component API > prop: className > should apply the className when passed as a string": "open"
+    "<Slider.Label /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "excluded": "Tests Slider.Label, which shadcn's Slider does not render."
+    },
+    "<Slider.Label /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "excluded": "Tests Slider.Label, which shadcn's Slider does not render."
+    },
+    "<Slider.Label /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "excluded": "Tests Slider.Label, which shadcn's Slider does not render."
+    },
+    "<Slider.Label /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests Slider.Label, which shadcn's Slider does not render."
+    },
+    "<Slider.Label /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests Slider.Label, which shadcn's Slider does not render."
+    },
+    "<Slider.Label /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "excluded": "Tests Slider.Label, which shadcn's Slider does not render."
+    },
+    "<Slider.Label /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "Tests Slider.Label, which shadcn's Slider does not render."
+    },
+    "<Slider.Label /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "excluded": "Tests Slider.Label, which shadcn's Slider does not render."
+    }
   }
 }

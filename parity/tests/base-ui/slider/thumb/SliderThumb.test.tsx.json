@@ -1,59 +1,166 @@
 {
   "source": "packages/react/src/slider/thumb/SliderThumb.test.tsx",
   "cases": {
-    "<Slider.Thumb /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Slider.Thumb /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Slider.Thumb /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<Slider.Thumb /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Slider.Thumb /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Slider.Thumb /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Slider.Thumb /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "excluded": "Tests a prop of one thumb. shadcn's Slider renders the thumbs itself and passes nothing to them."
+    },
+    "<Slider.Thumb /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "excluded": "Tests a prop of one thumb. shadcn's Slider renders the thumbs itself and passes nothing to them."
+    },
+    "<Slider.Thumb /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "excluded": "Tests a prop of one thumb. shadcn's Slider renders the thumbs itself and passes nothing to them."
+    },
+    "<Slider.Thumb /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "excluded": "Tests a prop of one thumb. shadcn's Slider renders the thumbs itself and passes nothing to them."
+    },
+    "<Slider.Thumb /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "excluded": "Tests a prop of one thumb. shadcn's Slider renders the thumbs itself and passes nothing to them."
+    },
+    "<Slider.Thumb /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "excluded": "Tests a prop of one thumb. shadcn's Slider renders the thumbs itself and passes nothing to them."
+    },
     "<Slider.Thumb /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Slider.Thumb /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Slider.Thumb /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Slider.Thumb /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Slider.Thumb /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Slider.Thumb /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Slider.Thumb /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Slider.Thumb /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<Slider.Thumb /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Slider.Thumb /> > ARIA attributes > forwards aria-label to the input": "open",
-    "<Slider.Thumb /> > ARIA attributes > forwards aria-labelledby to the input": "open",
-    "<Slider.Thumb /> > ARIA attributes > forwards aria-describedby to the input": "open",
-    "<Slider.Thumb /> > ARIA attributes > forwards aria-valuetext to the input": "open",
-    "<Slider.Thumb /> > ARIA attributes > prefers getAriaValueText over a direct aria-valuetext prop": "open",
-    "<Slider.Thumb /> > prop: onKeyDown > forwards key events that the slider does not handle": "open",
-    "<Slider.Thumb /> > prop: onKeyDown > forwards handled ArrowRight key events": "open",
-    "<Slider.Thumb /> > prop: onKeyDown > forwards handled PageUp key events": "open",
-    "<Slider.Thumb /> > prop: onKeyDown > allows preventing the internal key handling": "open",
-    "<Slider.Thumb /> > events > focus and blur > single thumb": "open",
-    "<Slider.Thumb /> > events > focus and blur > multiple thumbs": "open",
-    "<Slider.Thumb /> > events > focus and blur > does not emit extra blur and focus events when restoring focus-visible": "open",
-    "<Slider.Thumb /> > events > change > handles change events": "open",
-    "<Slider.Thumb /> > events > change > does not change the value beyond min and max": "open",
-    "<Slider.Thumb /> > events > change > handles non-integer values": "open",
-    "<Slider.Thumb /> > prop: tabIndex > does not apply tabIndex to the thumb element by default": "open",
-    "<Slider.Thumb /> > prop: tabIndex > can be removed from the tab sequence": "open",
-    "<Slider.Thumb /> > prop: children > renders the nested input as a sibling to children": "open",
-    "<Slider.Thumb /> > prop: children > renders the nested input when using the short form render prop": "open",
-    "<Slider.Thumb /> > prop: children > renders the nested input when using the long form render prop": "open",
-    "<Slider.Thumb /> > prop: inputRef > can focus the input element": "open",
-    "<Slider.Thumb /> > stacking order > relies on DOM order before any thumb is used": "open",
-    "<Slider.Thumb /> > stacking order > keeps the most recently active thumb on top after focus moves away": "open",
-    "<Slider.Thumb /> > prop: thumbAlignment > recomputes inset positions when the slider becomes visible": "open",
-    "<Slider.Thumb /> > prop: thumbAlignment > recomputes range inset positions when the slider becomes visible": "open",
-    "<Slider.Thumb /> > positioning styles > positions the thumb when dragged > single thumb": "open",
-    "<Slider.Thumb /> > positioning styles > positions the thumb when dragged > multiple thumbs": "open",
-    "<Slider.Thumb /> > positioning styles > positions the thumb when dragged > prop: thumbCollisionBehavior > prevents thumbs from passing each other when set to \"none\"": "open",
-    "<Slider.Thumb /> > positioning styles > positions the thumb when dragged > prop: thumbCollisionBehavior > pushes adjacent thumbs forward when set to \"push\"": "open",
-    "<Slider.Thumb /> > positioning styles > positions the thumb when dragged > prop: thumbCollisionBehavior > allows thumbs to swap when set to \"swap\"": "open",
-    "<Slider.Thumb /> > positioning styles > positions the thumb when dragged > prop: thumbCollisionBehavior > maintains minimum steps between values when swapping": "open",
-    "<Slider.Thumb /> > positioning styles > positions the thumb when the controlled value changes externally > single thumb": "open",
-    "<Slider.Thumb /> > positioning styles > positions the thumb when the controlled value changes externally > multiple thumbs": "open",
-    "<Slider.Thumb /> > positioning styles > thumb should not go out of bounds when the controlled value goes out of bounds": "open",
-    "<Slider.Thumb /> > server-side rendering > single thumb": "open",
-    "<Slider.Thumb /> > server-side rendering > renders the inline pre-hydration script for edge-aligned thumbs": "open",
-    "<Slider.Thumb /> > server-side rendering > multiple thumbs": "open"
+    "<Slider.Thumb /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "excluded": "Tests a prop of one thumb. shadcn's Slider renders the thumbs itself and passes nothing to them."
+    },
+    "<Slider.Thumb /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "excluded": "Tests a prop of one thumb. shadcn's Slider renders the thumbs itself and passes nothing to them."
+    },
+    "<Slider.Thumb /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "excluded": "Tests a prop of one thumb. shadcn's Slider renders the thumbs itself and passes nothing to them."
+    },
+    "<Slider.Thumb /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests a prop of one thumb. shadcn's Slider renders the thumbs itself and passes nothing to them."
+    },
+    "<Slider.Thumb /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests a prop of one thumb. shadcn's Slider renders the thumbs itself and passes nothing to them."
+    },
+    "<Slider.Thumb /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "excluded": "Tests a prop of one thumb. shadcn's Slider renders the thumbs itself and passes nothing to them."
+    },
+    "<Slider.Thumb /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "Tests a prop of one thumb. shadcn's Slider renders the thumbs itself and passes nothing to them."
+    },
+    "<Slider.Thumb /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "excluded": "Tests a prop of one thumb. shadcn's Slider renders the thumbs itself and passes nothing to them."
+    },
+    "<Slider.Thumb /> > ARIA attributes > forwards aria-label to the input": {
+      "covered": "packages/ui/test/browser/slider.test.ts > Slider > ARIA attributes > gives its label and description to the input"
+    },
+    "<Slider.Thumb /> > ARIA attributes > forwards aria-labelledby to the input": {
+      "covered": "packages/ui/test/browser/slider.test.ts > Slider > ARIA attributes > it has the correct aria attributes"
+    },
+    "<Slider.Thumb /> > ARIA attributes > forwards aria-describedby to the input": {
+      "covered": "packages/ui/test/browser/slider.test.ts > Slider > ARIA attributes > gives its label and description to the input"
+    },
+    "<Slider.Thumb /> > ARIA attributes > forwards aria-valuetext to the input": {
+      "excluded": "Tests a prop of one thumb. shadcn's Slider renders the thumbs itself and passes nothing to them."
+    },
+    "<Slider.Thumb /> > ARIA attributes > prefers getAriaValueText over a direct aria-valuetext prop": {
+      "excluded": "Tests a prop of one thumb. shadcn's Slider renders the thumbs itself and passes nothing to them."
+    },
+    "<Slider.Thumb /> > prop: onKeyDown > forwards key events that the slider does not handle": {
+      "excluded": "Tests a prop of one thumb. shadcn's Slider renders the thumbs itself and passes nothing to them."
+    },
+    "<Slider.Thumb /> > prop: onKeyDown > forwards handled ArrowRight key events": {
+      "excluded": "Tests a prop of one thumb. shadcn's Slider renders the thumbs itself and passes nothing to them."
+    },
+    "<Slider.Thumb /> > prop: onKeyDown > forwards handled PageUp key events": {
+      "excluded": "Tests a prop of one thumb. shadcn's Slider renders the thumbs itself and passes nothing to them."
+    },
+    "<Slider.Thumb /> > prop: onKeyDown > allows preventing the internal key handling": {
+      "excluded": "Tests a prop of one thumb. shadcn's Slider renders the thumbs itself and passes nothing to them."
+    },
+    "<Slider.Thumb /> > events > focus and blur > single thumb": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > events > focus and blur > single thumb"
+    },
+    "<Slider.Thumb /> > events > focus and blur > multiple thumbs": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > events > focus and blur > multiple thumbs"
+    },
+    "<Slider.Thumb /> > events > focus and blur > does not emit extra blur and focus events when restoring focus-visible": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > events > focus and blur > does not emit extra blur and focus events when restoring focus-visible"
+    },
+    "<Slider.Thumb /> > events > change > handles change events": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > events > change > handles change events"
+    },
+    "<Slider.Thumb /> > events > change > does not change the value beyond min and max": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > events > change > does not change the value beyond min and max"
+    },
+    "<Slider.Thumb /> > events > change > handles non-integer values": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > events > change > handles non-integer values"
+    },
+    "<Slider.Thumb /> > prop: tabIndex > does not apply tabIndex to the thumb element by default": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > prop: tabIndex > does not apply tabIndex to the thumb element by default"
+    },
+    "<Slider.Thumb /> > prop: tabIndex > can be removed from the tab sequence": {
+      "excluded": "Tests a prop of one thumb. shadcn's Slider renders the thumbs itself and passes nothing to them."
+    },
+    "<Slider.Thumb /> > prop: children > renders the nested input as a sibling to children": {
+      "excluded": "Tests a prop of one thumb. shadcn's Slider renders the thumbs itself and passes nothing to them."
+    },
+    "<Slider.Thumb /> > prop: children > renders the nested input when using the short form render prop": {
+      "excluded": "Tests a prop of one thumb. shadcn's Slider renders the thumbs itself and passes nothing to them."
+    },
+    "<Slider.Thumb /> > prop: children > renders the nested input when using the long form render prop": {
+      "excluded": "Tests a prop of one thumb. shadcn's Slider renders the thumbs itself and passes nothing to them."
+    },
+    "<Slider.Thumb /> > prop: inputRef > can focus the input element": {
+      "excluded": "Tests a prop of one thumb. shadcn's Slider renders the thumbs itself and passes nothing to them."
+    },
+    "<Slider.Thumb /> > stacking order > relies on DOM order before any thumb is used": {
+      "covered": "packages/ui/test/browser/slider.test.ts > Slider > stacking order > the thumb used last stays on top",
+      "difference": "The z-index of the active thumb is 1, which stands over the others as 2 does."
+    },
+    "<Slider.Thumb /> > stacking order > keeps the most recently active thumb on top after focus moves away": {
+      "covered": "packages/ui/test/browser/slider.test.ts > Slider > stacking order > the thumb used last stays on top",
+      "difference": "The z-index of the active thumb is 1, which stands over the others as 2 does."
+    },
+    "<Slider.Thumb /> > prop: thumbAlignment > recomputes inset positions when the slider becomes visible": {
+      "covered": "packages/ui/test/browser/slider.test.ts > Slider > prop: thumbAlignment > keeps the thumbs inside the control, also after it was hidden",
+      "difference": "The slider places its thumbs with CSS from the value. Nothing is measured, so nothing has to be computed again."
+    },
+    "<Slider.Thumb /> > prop: thumbAlignment > recomputes range inset positions when the slider becomes visible": {
+      "covered": "packages/ui/test/browser/slider.test.ts > Slider > prop: thumbAlignment > keeps the thumbs inside the control, also after it was hidden",
+      "difference": "The slider places its thumbs with CSS from the value. Nothing is measured, so nothing has to be computed again."
+    },
+    "<Slider.Thumb /> > positioning styles > positions the thumb when dragged > single thumb": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > positioning styles > positions the thumb when dragged > single thumb"
+    },
+    "<Slider.Thumb /> > positioning styles > positions the thumb when dragged > multiple thumbs": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > positioning styles > positions the thumb when dragged > multiple thumbs"
+    },
+    "<Slider.Thumb /> > positioning styles > positions the thumb when dragged > prop: thumbCollisionBehavior > prevents thumbs from passing each other when set to \"none\"": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > positioning styles > positions the thumb when dragged > prop: thumbCollisionBehavior > prevents thumbs from passing each other when set to \"none\""
+    },
+    "<Slider.Thumb /> > positioning styles > positions the thumb when dragged > prop: thumbCollisionBehavior > pushes adjacent thumbs forward when set to \"push\"": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > positioning styles > positions the thumb when dragged > prop: thumbCollisionBehavior > pushes adjacent thumbs forward when set to \"push\""
+    },
+    "<Slider.Thumb /> > positioning styles > positions the thumb when dragged > prop: thumbCollisionBehavior > allows thumbs to swap when set to \"swap\"": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > positioning styles > positions the thumb when dragged > prop: thumbCollisionBehavior > allows thumbs to swap when set to \"swap\""
+    },
+    "<Slider.Thumb /> > positioning styles > positions the thumb when dragged > prop: thumbCollisionBehavior > maintains minimum steps between values when swapping": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > positioning styles > positions the thumb when dragged > prop: thumbCollisionBehavior > maintains minimum steps between values when swapping"
+    },
+    "<Slider.Thumb /> > positioning styles > positions the thumb when the controlled value changes externally > single thumb": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > positioning styles > positions the thumb when the controlled value changes externally > single thumb"
+    },
+    "<Slider.Thumb /> > positioning styles > positions the thumb when the controlled value changes externally > multiple thumbs": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > positioning styles > positions the thumb when the controlled value changes externally > multiple thumbs"
+    },
+    "<Slider.Thumb /> > positioning styles > thumb should not go out of bounds when the controlled value goes out of bounds": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > positioning styles > thumb should not go out of bounds when the controlled value goes out of bounds"
+    },
+    "<Slider.Thumb /> > server-side rendering > single thumb": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider before its script > server-side rendering > single thumb"
+    },
+    "<Slider.Thumb /> > server-side rendering > renders the inline pre-hydration script for edge-aligned thumbs": {
+      "covered": "packages/ui/test/browser/slider.test.ts > Slider before its script > server-side rendering > single thumb",
+      "difference": "The slider places its thumbs with CSS from the value. They stand right in the HTML, so no inline script is needed. The test asserts the place and that there is no script."
+    },
+    "<Slider.Thumb /> > server-side rendering > multiple thumbs": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider before its script > server-side rendering > multiple thumbs"
+    }
   }
 }

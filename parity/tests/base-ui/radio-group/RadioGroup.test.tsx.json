@@ -1,78 +1,222 @@
 {
   "source": "packages/react/src/radio-group/RadioGroup.test.tsx",
   "cases": {
-    "<RadioGroup /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<RadioGroup /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<RadioGroup /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<RadioGroup /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<RadioGroup /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<RadioGroup /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<RadioGroup /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > Base UI component API > forwards attributes, `style` and `class`"
+    },
+    "<RadioGroup /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<RadioGroup /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<RadioGroup /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > Base UI component API > forwards attributes, `style` and `class`"
+    },
+    "<RadioGroup /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<RadioGroup /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
     "<RadioGroup /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<RadioGroup /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<RadioGroup /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<RadioGroup /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<RadioGroup /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<RadioGroup /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<RadioGroup /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<RadioGroup /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<RadioGroup /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<RadioGroup /> > extra props > can override the built-in attributes": "open",
-    "<RadioGroup /> > prop: id > is forwarded to the root element": "open",
-    "<RadioGroup /> > prop: onValueChange > should call onValueChange when an item is clicked": "open",
-    "<RadioGroup /> > prop: onValueChange > should report keyboard modifier event properties when calling onCheckedChange": "open",
-    "<RadioGroup /> > prop: onValueChange > should select an item with Space on keyup": "open",
-    "<RadioGroup /> > prop: onValueChange > does not change state when canceled via a root click": "open",
-    "<RadioGroup /> > prop: onValueChange > does not change state when canceled via a hidden input click": "open",
-    "<RadioGroup /> > prop: onValueChange > does not change state when canceled via arrow key navigation": "open",
-    "<RadioGroup /> > prop: disabled > should have the `aria-disabled` attribute": "open",
-    "<RadioGroup /> > prop: disabled > should not have the aria attribute when `disabled` is not set": "open",
-    "<RadioGroup /> > prop: disabled > should not change its state when clicked": "open",
-    "<RadioGroup /> > prop: readOnly > should have the `aria-readonly` attribute": "open",
-    "<RadioGroup /> > prop: readOnly > should not have the aria attribute when `readOnly` is not set": "open",
-    "<RadioGroup /> > prop: readOnly > should not change its state when clicked": "open",
-    "<RadioGroup /> > should update its state if the underlying input is toggled": "open",
-    "<RadioGroup /> > should place the style hooks on the root and subcomponents": "open",
-    "<RadioGroup /> > should set the name attribute on each radio input": "open",
-    "<RadioGroup /> > points inputRef to the checked radio input when present": "open",
-    "<RadioGroup /> > allows reading inputRef.current in an effect": "open",
-    "<RadioGroup /> > supports inputRef as a function": "open",
-    "<RadioGroup /> > skips disabled radios when assigning inputRef": "open",
-    "<RadioGroup /> > points inputRef to the first radio input when nativeButton wraps a button": "open",
-    "<RadioGroup /> > keeps inputRef pointing to the first radio when the value is cleared": "open",
-    "<RadioGroup /> > should return null when no radio is selected (matching native behavior)": "open",
-    "<RadioGroup /> > should return null in form data when no radio is selected": "open",
-    "<RadioGroup /> > should include selected radio value in form data": "open",
-    "<RadioGroup /> > should automatically select radio upon navigation": "open",
-    "<RadioGroup /> > should manage arrow key navigation > ltr > ltr": "open",
-    "<RadioGroup /> > should manage arrow key navigation > ltr > modifier keys > when Shift is pressed arrow keys move focus normally": "open",
-    "<RadioGroup /> > should manage arrow key navigation > rtl > rtl": "open",
-    "<RadioGroup /> > should manage arrow key navigation > rtl > modifier keys > when Shift is pressed arrow keys move focus normally": "open",
-    "<RadioGroup /> > style hooks > should apply data-checked and data-unchecked to radio root and indicator": "open",
-    "<RadioGroup /> > does not forward `value` prop": "open",
-    "<RadioGroup /> > sets tabIndex=0 to the correct element initially": "open",
-    "<RadioGroup /> > with native <label> > associates implicitly": "open",
-    "<RadioGroup /> > with native <label> > associates explicitly": "open",
-    "<RadioGroup /> > Field > passes the `name` prop to the radio input": "open",
-    "<RadioGroup /> > Field > Field.Root > should receive disabled prop from Field.Root": "open",
-    "<RadioGroup /> > Field > Field.Root > should receive name prop from Field.Root": "open",
-    "<RadioGroup /> > Field > Field.Root > revalidates when the controlled value changes externally": "open",
-    "<RadioGroup /> > Field > Field.Label > associates implicitly": "open",
-    "<RadioGroup /> > Field > Field.Label > associates explicitly": "open",
-    "<RadioGroup /> > Field > Field.Description > links the group and individual radios": "open",
-    "<RadioGroup /> > Field > prop: validationMode > onSubmit": "open",
-    "<RadioGroup /> > Fieldset > labels the radio group from the fieldset legend": "open",
-    "<RadioGroup /> > Form > submits to an external form when `form` is provided": "open",
-    "<RadioGroup /> > Form > triggers native HTML validation on submit": "open",
-    "<RadioGroup /> > Form > submits null to onFormSubmit when no radio is selected": "open",
-    "<RadioGroup /> > Form > excludes a disabled selected radio from onFormSubmit to match native form data": "open",
-    "<RadioGroup /> > Form > includes a selected radio again when it is re-enabled before form submission": "open",
-    "<RadioGroup /> > Form > excludes an initially disabled selected radio from onFormSubmit to match native form data": "open",
-    "<RadioGroup /> > Form > clears required validation when a value is selected": "open",
-    "<RadioGroup /> > Form > validates when inputRef is a function": "open",
-    "<RadioGroup /> > Form > focuses the first enabled radio when all radios start disabled": "open",
-    "<RadioGroup /> > Form > clears external errors on change": "open",
-    "<RadioGroup /> > Form > appends the id attribute of the error to aria-describedby of individual radios": "open"
+    "<RadioGroup /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<RadioGroup /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<RadioGroup /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<RadioGroup /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<RadioGroup /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<RadioGroup /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<RadioGroup /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<RadioGroup /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > Base UI component API > forwards attributes, `style` and `class`"
+    },
+    "<RadioGroup /> > extra props > can override the built-in attributes": {
+      "ported": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > extra props > can override the built-in attributes"
+    },
+    "<RadioGroup /> > prop: id > is forwarded to the root element": {
+      "ported": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > prop: id > is forwarded to the root element"
+    },
+    "<RadioGroup /> > prop: onValueChange > should call onValueChange when an item is clicked": {
+      "ported": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > prop: onValueChange > should call onValueChange when an item is clicked"
+    },
+    "<RadioGroup /> > prop: onValueChange > should report keyboard modifier event properties when calling onCheckedChange": {
+      "ported": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > prop: onValueChange > should report keyboard modifier event properties when calling onCheckedChange"
+    },
+    "<RadioGroup /> > prop: onValueChange > should select an item with Space on keyup": {
+      "ported": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > prop: onValueChange > should select an item with Space on keyup"
+    },
+    "<RadioGroup /> > prop: onValueChange > does not change state when canceled via a root click": {
+      "ported": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > prop: onValueChange > does not change state when canceled via a root click"
+    },
+    "<RadioGroup /> > prop: onValueChange > does not change state when canceled via a hidden input click": {
+      "covered": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > prop: onValueChange > does not change state when canceled via a root click",
+      "difference": "The item is the input, so both ways to click are one."
+    },
+    "<RadioGroup /> > prop: onValueChange > does not change state when canceled via arrow key navigation": {
+      "ported": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > prop: onValueChange > does not change state when canceled via arrow key navigation"
+    },
+    "<RadioGroup /> > prop: disabled > should have the `aria-disabled` attribute": {
+      "covered": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > prop: disabled > disables the group and its items"
+    },
+    "<RadioGroup /> > prop: disabled > should not have the aria attribute when `disabled` is not set": {
+      "ported": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > prop: disabled > should not have the aria attribute when `disabled` is not set"
+    },
+    "<RadioGroup /> > prop: disabled > should not change its state when clicked": {
+      "ported": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > prop: disabled > should not change its state when clicked"
+    },
+    "<RadioGroup /> > prop: readOnly > should have the `aria-readonly` attribute": {
+      "ported": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > prop: readOnly > should have the `aria-readonly` attribute"
+    },
+    "<RadioGroup /> > prop: readOnly > should not have the aria attribute when `readOnly` is not set": {
+      "ported": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > prop: readOnly > should not have the aria attribute when `readOnly` is not set"
+    },
+    "<RadioGroup /> > prop: readOnly > should not change its state when clicked": {
+      "ported": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > prop: readOnly > should not change its state when clicked"
+    },
+    "<RadioGroup /> > should update its state if the underlying input is toggled": {
+      "ported": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > should update its state if the underlying input is toggled"
+    },
+    "<RadioGroup /> > should place the style hooks on the root and subcomponents": {
+      "covered": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > should place the states on the root and the items",
+      "difference": "The states are the native ones and ARIA, which the data-* variants of the styles match."
+    },
+    "<RadioGroup /> > should set the name attribute on each radio input": {
+      "ported": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > should set the name attribute on each radio input"
+    },
+    "<RadioGroup /> > points inputRef to the checked radio input when present": {
+      "excluded": "Tests a React ref to the hidden input. The component here is the input itself, found by its id or its name."
+    },
+    "<RadioGroup /> > allows reading inputRef.current in an effect": {
+      "excluded": "Tests a React ref to the hidden input. The component here is the input itself, found by its id or its name."
+    },
+    "<RadioGroup /> > supports inputRef as a function": {
+      "excluded": "Tests a React ref to the hidden input. The component here is the input itself, found by its id or its name."
+    },
+    "<RadioGroup /> > skips disabled radios when assigning inputRef": {
+      "excluded": "Tests a React ref to the hidden input. The component here is the input itself, found by its id or its name."
+    },
+    "<RadioGroup /> > points inputRef to the first radio input when nativeButton wraps a button": {
+      "excluded": "Tests a React ref to the hidden input. The component here is the input itself, found by its id or its name."
+    },
+    "<RadioGroup /> > keeps inputRef pointing to the first radio when the value is cleared": {
+      "excluded": "Tests a React ref to the hidden input. The component here is the input itself, found by its id or its name."
+    },
+    "<RadioGroup /> > should return null when no radio is selected (matching native behavior)": {
+      "covered": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > should return null in form data when no radio is selected"
+    },
+    "<RadioGroup /> > should return null in form data when no radio is selected": {
+      "covered": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > should return null in form data when no radio is selected"
+    },
+    "<RadioGroup /> > should include selected radio value in form data": {
+      "ported": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > should include selected radio value in form data"
+    },
+    "<RadioGroup /> > should automatically select radio upon navigation": {
+      "ported": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > should automatically select radio upon navigation"
+    },
+    "<RadioGroup /> > should manage arrow key navigation > ltr > ltr": {
+      "ported": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > should manage arrow key navigation > ltr > ltr"
+    },
+    "<RadioGroup /> > should manage arrow key navigation > ltr > modifier keys > when Shift is pressed arrow keys move focus normally": {
+      "ported": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > should manage arrow key navigation > ltr > modifier keys > when Shift is pressed arrow keys move focus normally"
+    },
+    "<RadioGroup /> > should manage arrow key navigation > rtl > rtl": {
+      "ported": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > should manage arrow key navigation > rtl > rtl"
+    },
+    "<RadioGroup /> > should manage arrow key navigation > rtl > modifier keys > when Shift is pressed arrow keys move focus normally": {
+      "ported": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > should manage arrow key navigation > rtl > modifier keys > when Shift is pressed arrow keys move focus normally"
+    },
+    "<RadioGroup /> > style hooks > should apply data-checked and data-unchecked to radio root and indicator": {
+      "covered": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > style hooks > shows which item is checked",
+      "difference": "The native :checked, which data-checked and data-unchecked variants match."
+    },
+    "<RadioGroup /> > does not forward `value` prop": {
+      "ported": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > does not forward `value` prop"
+    },
+    "<RadioGroup /> > sets tabIndex=0 to the correct element initially": {
+      "covered": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > Tab goes to the selected item first",
+      "difference": "Native radios of one name are one stop of Tab, so no tabindex is needed. The test asserts where Tab goes."
+    },
+    "<RadioGroup /> > with native <label> > associates implicitly": {
+      "ported": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > with native <label> > associates implicitly"
+    },
+    "<RadioGroup /> > with native <label> > associates explicitly": {
+      "ported": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > with native <label> > associates explicitly"
+    },
+    "<RadioGroup /> > Field > passes the `name` prop to the radio input": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<RadioGroup /> > Field > Field.Root > should receive disabled prop from Field.Root": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<RadioGroup /> > Field > Field.Root > should receive name prop from Field.Root": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<RadioGroup /> > Field > Field.Root > revalidates when the controlled value changes externally": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<RadioGroup /> > Field > Field.Label > associates implicitly": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<RadioGroup /> > Field > Field.Label > associates explicitly": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<RadioGroup /> > Field > Field.Description > links the group and individual radios": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<RadioGroup /> > Field > prop: validationMode > onSubmit": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<RadioGroup /> > Fieldset > labels the radio group from the fieldset legend": {
+      "excluded": "Belongs to Base UI's Fieldset. shadcn's FieldSet is a native fieldset, which its legend names."
+    },
+    "<RadioGroup /> > Form > submits to an external form when `form` is provided": {
+      "ported": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > Form > submits to an external form when `form` is provided"
+    },
+    "<RadioGroup /> > Form > triggers native HTML validation on submit": {
+      "covered": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > Form > triggers native HTML validation on submit and clears it when a value is selected"
+    },
+    "<RadioGroup /> > Form > submits null to onFormSubmit when no radio is selected": {
+      "covered": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > should return null in form data when no radio is selected"
+    },
+    "<RadioGroup /> > Form > excludes a disabled selected radio from onFormSubmit to match native form data": {
+      "covered": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > Form > excludes a selected radio while it is disabled and includes it again"
+    },
+    "<RadioGroup /> > Form > includes a selected radio again when it is re-enabled before form submission": {
+      "covered": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > Form > excludes a selected radio while it is disabled and includes it again"
+    },
+    "<RadioGroup /> > Form > excludes an initially disabled selected radio from onFormSubmit to match native form data": {
+      "ported": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > Form > excludes an initially disabled selected radio to match native form data"
+    },
+    "<RadioGroup /> > Form > clears required validation when a value is selected": {
+      "covered": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > Form > triggers native HTML validation on submit and clears it when a value is selected"
+    },
+    "<RadioGroup /> > Form > validates when inputRef is a function": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<RadioGroup /> > Form > focuses the first enabled radio when all radios start disabled": {
+      "ported": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > Form > focuses the first enabled radio when all radios start disabled"
+    },
+    "<RadioGroup /> > Form > clears external errors on change": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<RadioGroup /> > Form > appends the id attribute of the error to aria-describedby of individual radios": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    }
   }
 }

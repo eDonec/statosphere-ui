@@ -1,80 +1,235 @@
 {
   "source": "packages/react/src/switch/root/SwitchRoot.test.tsx",
   "cases": {
-    "<Switch.Root /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Switch.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Switch.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<Switch.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Switch.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Switch.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Switch.Root /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/browser/switch.test.ts > Switch > Base UI component API > forwards attributes, `style` and `class`"
+    },
+    "<Switch.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "excluded": "Tests another element in place of the drawn one, beside a hidden input. The drawn element here is the native input, which holds the value, the label and the validity."
+    },
+    "<Switch.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "excluded": "Tests another element in place of the drawn one, beside a hidden input. The drawn element here is the native input, which holds the value, the label and the validity."
+    },
+    "<Switch.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/browser/switch.test.ts > Switch > Base UI component API > forwards attributes, `style` and `class`"
+    },
+    "<Switch.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "excluded": "Tests another element in place of the drawn one, beside a hidden input. The drawn element here is the native input, which holds the value, the label and the validity."
+    },
+    "<Switch.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "excluded": "Tests another element in place of the drawn one, beside a hidden input. The drawn element here is the native input, which holds the value, the label and the validity."
+    },
     "<Switch.Root /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Switch.Root /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Switch.Root /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Switch.Root /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Switch.Root /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Switch.Root /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Switch.Root /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Switch.Root /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<Switch.Root /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Switch.Root /> > interactions > should change its state when clicked": "open",
-    "<Switch.Root /> > interactions > should update its state when changed from outside": "open",
-    "<Switch.Root /> > interactions > should update its state if the underlying input is toggled": "open",
-    "<Switch.Root /> > interactions > can be activated with Enter key": "open",
-    "<Switch.Root /> > interactions > can be activated with Space key": "open",
-    "<Switch.Root /> > extra props > should override the built-in attributes": "open",
-    "<Switch.Root /> > extra props > sets `aria-labelledby` from a sibling label associated with the hidden input": "open",
-    "<Switch.Root /> > extra props > updates fallback `aria-labelledby` when the hidden input id changes": "open",
-    "<Switch.Root /> > prop: onCheckedChange > should call onCheckedChange when clicked": "open",
-    "<Switch.Root /> > prop: onCheckedChange > should report keyboard modifier event properties when calling onCheckedChange": "open",
-    "<Switch.Root /> > prop: onCheckedChange > does not change state when canceled via a root click": "open",
-    "<Switch.Root /> > prop: onCheckedChange > does not change state when canceled via a hidden input click": "open",
-    "<Switch.Root /> > prop: onClick > should call onClick when clicked": "open",
-    "<Switch.Root /> > prop: disabled > uses aria-disabled instead of HTML disabled": "open",
-    "<Switch.Root /> > prop: disabled > should not have the `disabled` attribute when `disabled` is not set": "open",
-    "<Switch.Root /> > prop: disabled > should not change its state when clicked": "open",
-    "<Switch.Root /> > prop: readOnly > should have the `aria-readonly` attribute": "open",
-    "<Switch.Root /> > prop: readOnly > should not have the aria attribute when `readOnly` is not set": "open",
-    "<Switch.Root /> > prop: readOnly > should not change its state when clicked": "open",
-    "<Switch.Root /> > prop: readOnly > should not change its state when its label is clicked": "open",
-    "<Switch.Root /> > prop: required > should have the `aria-required` attribute": "open",
-    "<Switch.Root /> > prop: required > should not have the aria attribute when `required` is not set": "open",
-    "<Switch.Root /> > prop: inputRef > should be able to access the native input": "open",
-    "<Switch.Root /> > should place the style hooks on the root and the thumb": "open",
-    "<Switch.Root /> > should set the name attribute only on the input": "open",
-    "<Switch.Root /> > should not set the value attribute by default": "open",
-    "<Switch.Root /> > should set the value attribute only on the input": "open",
-    "<Switch.Root /> > with native <label> > should toggle the switch when a wrapping <label> is clicked": "open",
-    "<Switch.Root /> > with native <label> > should toggle the switch when a explicitly linked <label> is clicked": "open",
-    "<Switch.Root /> > with native <label> > should associate `id` with the native button when `nativeButton=true`": "open",
-    "<Switch.Root /> > Form > should include the switch value in form submission, matching native checkbox behavior": "open",
-    "<Switch.Root /> > Form > submits to an external form when `form` is provided": "open",
-    "<Switch.Root /> > Form > submits uncheckedValue to an external form when off": "open",
-    "<Switch.Root /> > Form > does not submit uncheckedValue when disabled": "open",
-    "<Switch.Root /> > Form > matches native checkbox form submission behavior": "open",
-    "<Switch.Root /> > Form > should submit uncheckedValue when switch is off and uncheckedValue is specified": "open",
-    "<Switch.Root /> > Form > should submit custom uncheckedValue when switch is off": "open",
-    "<Switch.Root /> > Form > submits custom value and uncheckedValue across an off/on/off cycle": "open",
-    "<Switch.Root /> > Form > triggers native HTML validation on submit": "open",
-    "<Switch.Root /> > Form > clears external errors on change": "open",
-    "<Switch.Root /> > Field > should receive disabled prop from Field.Root": "open",
-    "<Switch.Root /> > Field > should receive name prop from Field.Root": "open",
-    "<Switch.Root /> > Field > [data-touched]": "open",
-    "<Switch.Root /> > Field > [data-dirty]": "open",
-    "<Switch.Root /> > Field > [data-filled] > adds [data-filled] attribute when checked after being initially unchecked": "open",
-    "<Switch.Root /> > Field > [data-filled] > removes [data-filled] attribute when unchecked after being initially checked": "open",
-    "<Switch.Root /> > Field > [data-focused]": "open",
-    "<Switch.Root /> > Field > prop: validationMode=onSubmit": "open",
-    "<Switch.Root /> > Field > prop: validationMode=onChange": "open",
-    "<Switch.Root /> > Field > validates once when changed by the user": "open",
-    "<Switch.Root /> > Field > revalidates when a controlled value changes externally": "open",
-    "<Switch.Root /> > Field > prop: validationMode=onBlur": "open",
-    "<Switch.Root /> > Field > Field.Label > implicit > sets `for` on the label": "open",
-    "<Switch.Root /> > Field > Field.Label > explicit association > when the label is sibling to the switch": "open",
-    "<Switch.Root /> > Field > Field.Label > explicit association > when rendering a non-native button": "open",
-    "<Switch.Root /> > Field > Field.Label > explicit association > when rendering a non-native label": "open",
-    "<Switch.Root /> > Field > Field.Description": "open",
-    "<Switch.Root /> > can render a native button": "open"
+    "<Switch.Root /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "excluded": "Tests another element in place of the drawn one, beside a hidden input. The drawn element here is the native input, which holds the value, the label and the validity."
+    },
+    "<Switch.Root /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "excluded": "Tests another element in place of the drawn one, beside a hidden input. The drawn element here is the native input, which holds the value, the label and the validity."
+    },
+    "<Switch.Root /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "excluded": "Tests another element in place of the drawn one, beside a hidden input. The drawn element here is the native input, which holds the value, the label and the validity."
+    },
+    "<Switch.Root /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests another element in place of the drawn one, beside a hidden input. The drawn element here is the native input, which holds the value, the label and the validity."
+    },
+    "<Switch.Root /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests another element in place of the drawn one, beside a hidden input. The drawn element here is the native input, which holds the value, the label and the validity."
+    },
+    "<Switch.Root /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "excluded": "Tests another element in place of the drawn one, beside a hidden input. The drawn element here is the native input, which holds the value, the label and the validity."
+    },
+    "<Switch.Root /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "Tests another element in place of the drawn one, beside a hidden input. The drawn element here is the native input, which holds the value, the label and the validity."
+    },
+    "<Switch.Root /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/browser/switch.test.ts > Switch > Base UI component API > forwards attributes, `style` and `class`"
+    },
+    "<Switch.Root /> > interactions > should change its state when clicked": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Switch > interactions > should change its state when clicked"
+    },
+    "<Switch.Root /> > interactions > should update its state when changed from outside": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Switch > interactions > should update its state when changed from outside"
+    },
+    "<Switch.Root /> > interactions > should update its state if the underlying input is toggled": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Switch > should update its state if the underlying input is toggled"
+    },
+    "<Switch.Root /> > interactions > can be activated with Enter key": {
+      "ported": "packages/ui/test/browser/switch.test.ts > Switch > interactions > can be activated with Enter key"
+    },
+    "<Switch.Root /> > interactions > can be activated with Space key": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Switch > interactions > can be activated with Space key"
+    },
+    "<Switch.Root /> > extra props > should override the built-in attributes": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Switch > extra props > should override the built-in attributes"
+    },
+    "<Switch.Root /> > extra props > sets `aria-labelledby` from a sibling label associated with the hidden input": {
+      "covered": "packages/ui/test/browser/check-suite.ts > Switch > is named by a sibling label, also when its id changes",
+      "difference": "A native input is named by its label without aria-labelledby. The test asserts the name itself."
+    },
+    "<Switch.Root /> > extra props > updates fallback `aria-labelledby` when the hidden input id changes": {
+      "covered": "packages/ui/test/browser/check-suite.ts > Switch > is named by a sibling label, also when its id changes",
+      "difference": "A native input is named by its label without aria-labelledby. The test asserts the name itself."
+    },
+    "<Switch.Root /> > prop: onCheckedChange > should call onCheckedChange when clicked": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Switch > prop: onCheckedChange > should call onCheckedChange when clicked"
+    },
+    "<Switch.Root /> > prop: onCheckedChange > should report keyboard modifier event properties when calling onCheckedChange": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Switch > should report keyboard modifier event properties when calling onCheckedChange"
+    },
+    "<Switch.Root /> > prop: onCheckedChange > does not change state when canceled via a root click": {
+      "covered": "packages/ui/test/browser/check-suite.ts > Switch > does not change state when onCheckedChange cancels the event",
+      "difference": "The root is the input, so both ways to click are one."
+    },
+    "<Switch.Root /> > prop: onCheckedChange > does not change state when canceled via a hidden input click": {
+      "covered": "packages/ui/test/browser/check-suite.ts > Switch > does not change state when onCheckedChange cancels the event",
+      "difference": "The root is the input, so both ways to click are one."
+    },
+    "<Switch.Root /> > prop: onClick > should call onClick when clicked": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Switch > prop: onClick > should call onClick when clicked"
+    },
+    "<Switch.Root /> > prop: disabled > uses aria-disabled instead of HTML disabled": {
+      "covered": "packages/ui/test/browser/check-suite.ts > Switch > prop: disabled > is disabled and does not change when clicked",
+      "difference": "The control is a native input or button, so its native `disabled` says what aria-disabled says, and data-disabled styles match it."
+    },
+    "<Switch.Root /> > prop: disabled > should not have the `disabled` attribute when `disabled` is not set": {
+      "covered": "packages/ui/test/browser/check-suite.ts > Switch > prop: disabled > is disabled and does not change when clicked"
+    },
+    "<Switch.Root /> > prop: disabled > should not change its state when clicked": {
+      "covered": "packages/ui/test/browser/check-suite.ts > Switch > prop: disabled > is disabled and does not change when clicked"
+    },
+    "<Switch.Root /> > prop: readOnly > should have the `aria-readonly` attribute": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Switch > prop: readOnly > should have the `aria-readonly` attribute"
+    },
+    "<Switch.Root /> > prop: readOnly > should not have the aria attribute when `readOnly` is not set": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Switch > prop: readOnly > should not have the aria attribute when `readOnly` is not set"
+    },
+    "<Switch.Root /> > prop: readOnly > should not change its state when clicked": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Switch > prop: readOnly > should not change its state when clicked"
+    },
+    "<Switch.Root /> > prop: readOnly > should not change its state when its label is clicked": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Switch > prop: readOnly > should not change its state when its label is clicked"
+    },
+    "<Switch.Root /> > prop: required > should have the `aria-required` attribute": {
+      "covered": "packages/ui/test/browser/check-suite.ts > Switch > prop: required > is required only when it is set",
+      "difference": "The native `required` of the input says what aria-required says."
+    },
+    "<Switch.Root /> > prop: required > should not have the aria attribute when `required` is not set": {
+      "covered": "packages/ui/test/browser/check-suite.ts > Switch > prop: required > is required only when it is set",
+      "difference": "The native `required` of the input says what aria-required says."
+    },
+    "<Switch.Root /> > prop: inputRef > should be able to access the native input": {
+      "excluded": "Tests a React ref to the hidden input. The component here is the input itself, found by its id or its name."
+    },
+    "<Switch.Root /> > should place the style hooks on the root and the thumb": {
+      "covered": "packages/ui/test/browser/check-suite.ts > Switch > should place the states on the control and take them away",
+      "difference": "The states are the native ones and ARIA, which the data-* variants of the styles match. The mark is a pseudo-element of the control and follows it."
+    },
+    "<Switch.Root /> > should set the name attribute only on the input": {
+      "covered": "packages/ui/test/browser/check-suite.ts > Switch > should set the name attribute on the input",
+      "difference": "The control is the input, so there is no second element that could carry the name."
+    },
+    "<Switch.Root /> > should not set the value attribute by default": {
+      "covered": "packages/ui/test/browser/check-suite.ts > Switch > should set the value attribute only when it is given",
+      "difference": "The control is the input, so there is no second element that could carry the value."
+    },
+    "<Switch.Root /> > should set the value attribute only on the input": {
+      "covered": "packages/ui/test/browser/check-suite.ts > Switch > should set the value attribute only when it is given",
+      "difference": "The control is the input, so there is no second element that could carry the value."
+    },
+    "<Switch.Root /> > with native <label> > should toggle the switch when a wrapping <label> is clicked": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Switch > with native <label> > should toggle the switch when a wrapping <label> is clicked"
+    },
+    "<Switch.Root /> > with native <label> > should toggle the switch when a explicitly linked <label> is clicked": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Switch > with native <label> > should toggle the switch when a explicitly linked <label> is clicked"
+    },
+    "<Switch.Root /> > with native <label> > should associate `id` with the native button when `nativeButton=true`": {
+      "excluded": "Tests the option that turns the drawn element into a native button beside a hidden input. Here the drawn element is the native input."
+    },
+    "<Switch.Root /> > Form > should include the switch value in form submission, matching native checkbox behavior": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Switch > Form > should include the switch value in form submission, matching native checkbox behavior"
+    },
+    "<Switch.Root /> > Form > submits to an external form when `form` is provided": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Switch > Form > submits to an external form when `form` is provided"
+    },
+    "<Switch.Root /> > Form > submits uncheckedValue to an external form when off": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Switch > Form > submits uncheckedValue to an external form when unchecked"
+    },
+    "<Switch.Root /> > Form > does not submit uncheckedValue when disabled": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Switch > Form > does not submit uncheckedValue when disabled"
+    },
+    "<Switch.Root /> > Form > matches native checkbox form submission behavior": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Switch > Form > matches native checkbox form submission behavior"
+    },
+    "<Switch.Root /> > Form > should submit uncheckedValue when switch is off and uncheckedValue is specified": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Switch > Form > should submit uncheckedValue when it is unchecked and uncheckedValue is specified"
+    },
+    "<Switch.Root /> > Form > should submit custom uncheckedValue when switch is off": {
+      "covered": "packages/ui/test/browser/check-suite.ts > Switch > Form > submits custom value and uncheckedValue across an off/on/off cycle"
+    },
+    "<Switch.Root /> > Form > submits custom value and uncheckedValue across an off/on/off cycle": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Switch > Form > submits custom value and uncheckedValue across an off/on/off cycle"
+    },
+    "<Switch.Root /> > Form > triggers native HTML validation on submit": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Switch > Form > triggers native HTML validation on submit"
+    },
+    "<Switch.Root /> > Form > clears external errors on change": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Switch.Root /> > Field > should receive disabled prop from Field.Root": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Switch.Root /> > Field > should receive name prop from Field.Root": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Switch.Root /> > Field > [data-touched]": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Switch.Root /> > Field > [data-dirty]": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Switch.Root /> > Field > [data-filled] > adds [data-filled] attribute when checked after being initially unchecked": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Switch.Root /> > Field > [data-filled] > removes [data-filled] attribute when unchecked after being initially checked": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Switch.Root /> > Field > [data-focused]": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Switch.Root /> > Field > prop: validationMode=onSubmit": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Switch.Root /> > Field > prop: validationMode=onChange": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Switch.Root /> > Field > validates once when changed by the user": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Switch.Root /> > Field > revalidates when a controlled value changes externally": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Switch.Root /> > Field > prop: validationMode=onBlur": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Switch.Root /> > Field > Field.Label > implicit > sets `for` on the label": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Switch.Root /> > Field > Field.Label > explicit association > when the label is sibling to the switch": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Switch.Root /> > Field > Field.Label > explicit association > when rendering a non-native button": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Switch.Root /> > Field > Field.Label > explicit association > when rendering a non-native label": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Switch.Root /> > Field > Field.Description": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Switch.Root /> > can render a native button": {
+      "excluded": "Tests the option that turns the drawn element into a native button beside a hidden input. Here the drawn element is the native input."
+    }
   }
 }

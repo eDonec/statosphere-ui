@@ -1,6 +1,8 @@
 {
   "source": "apps/playground/src/tests/base.slot.spec.ts",
   "cases": {
-    "Base tests - Slots > should expose the slot value": "open"
+    "Base tests - Slots > should expose the slot value": {
+      "ported": "packages/ui/test/browser/input-otp.test.ts > InputOTP > Base tests - Slots > should expose the slot value"
+    }
   }
 }

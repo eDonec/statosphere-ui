@@ -7,10 +7,18 @@
     "e2e > <Field /> > validationMode=onChange > <Select />": {
       "excluded": "shadcn has no component made of Base UI's Field, and none of its components passes an option on to it."
     },
-    "e2e > <Radio /> > loops focus by default": "open",
-    "e2e > <Slider /> > overlapping thumbs": "open",
-    "e2e > <Slider /> > overlapping thumbs at max": "open",
-    "e2e > <Slider /> > inset thumbs": "open",
+    "e2e > <Radio /> > loops focus by default": {
+      "ported": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > should manage arrow key navigation > ltr > ltr"
+    },
+    "e2e > <Slider /> > overlapping thumbs": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > overlapping thumbs > a press moves the upper thumb"
+    },
+    "e2e > <Slider /> > overlapping thumbs at max": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > overlapping thumbs > at the maximum a press moves the lower thumb"
+    },
+    "e2e > <Slider /> > inset thumbs": {
+      "ported": "packages/ui/test/browser/slider.test.ts > Slider > inset thumbs > the edges reach the ends and a drag from the middle of the thumb is exact"
+    },
     "e2e > <Menu /> > <Menu.LinkItem /> > navigates on click": "open",
     "e2e > <Menu /> > <Menu.LinkItem /> > navigates on Enter key press": "open",
     "e2e > <Menu /> > <Menu.LinkItem /> > navigates when rendering React Router Link component": "open",

@@ -1,93 +1,274 @@
 {
   "source": "packages/react/src/checkbox/root/CheckboxRoot.test.tsx",
   "cases": {
-    "<Checkbox.Root /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Checkbox.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Checkbox.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<Checkbox.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Checkbox.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Checkbox.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Checkbox.Root /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/browser/checkbox.test.ts > Checkbox > Base UI component API > forwards attributes, `style` and `class`"
+    },
+    "<Checkbox.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "excluded": "Tests another element in place of the drawn one, beside a hidden input. The drawn element here is the native input, which holds the value, the label and the validity."
+    },
+    "<Checkbox.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "excluded": "Tests another element in place of the drawn one, beside a hidden input. The drawn element here is the native input, which holds the value, the label and the validity."
+    },
+    "<Checkbox.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/browser/checkbox.test.ts > Checkbox > Base UI component API > forwards attributes, `style` and `class`"
+    },
+    "<Checkbox.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "excluded": "Tests another element in place of the drawn one, beside a hidden input. The drawn element here is the native input, which holds the value, the label and the validity."
+    },
+    "<Checkbox.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "excluded": "Tests another element in place of the drawn one, beside a hidden input. The drawn element here is the native input, which holds the value, the label and the validity."
+    },
     "<Checkbox.Root /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Checkbox.Root /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Checkbox.Root /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Checkbox.Root /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Checkbox.Root /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Checkbox.Root /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Checkbox.Root /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Checkbox.Root /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<Checkbox.Root /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Checkbox.Root /> > ARIA attributes > sets the correct aria attributes": "open",
-    "<Checkbox.Root /> > extra props > can override the built-in attributes": "open",
-    "<Checkbox.Root /> > interactions > should change its state when clicked": "open",
-    "<Checkbox.Root /> > interactions > should update its state when changed from outside": "open",
-    "<Checkbox.Root /> > interactions > should call onCheckedChange when clicked": "open",
-    "<Checkbox.Root /> > interactions > does not update its state when onCheckedChange cancels the event": "open",
-    "<Checkbox.Root /> > interactions > should report keyboard modifier event properties when calling onCheckedChange": "open",
-    "<Checkbox.Root /> > interactions > should update its state if the underlying input is toggled": "open",
-    "<Checkbox.Root /> > interactions > can be activated with Space key": "open",
-    "<Checkbox.Root /> > interactions > does not activate with Enter key": "open",
-    "<Checkbox.Root /> > prop: disabled > uses aria-disabled instead of HTML disabled": "open",
-    "<Checkbox.Root /> > prop: disabled > should not change its state when clicked": "open",
-    "<Checkbox.Root /> > prop: readOnly > should have the `aria-readonly` attribute": "open",
-    "<Checkbox.Root /> > prop: readOnly > should not have the aria attribute when `readOnly` is not set": "open",
-    "<Checkbox.Root /> > prop: readOnly > should not change its state when clicked": "open",
-    "<Checkbox.Root /> > prop: readOnly > should not change its state when its label is clicked": "open",
-    "<Checkbox.Root /> > prop: indeterminate > should set the `aria-checked` attribute as \"mixed\"": "open",
-    "<Checkbox.Root /> > prop: indeterminate > should not change its state when clicked": "open",
-    "<Checkbox.Root /> > prop: indeterminate > should not have the aria attribute when `indeterminate` is not set": "open",
-    "<Checkbox.Root /> > prop: indeterminate > should not be overridden by `checked` prop": "open",
-    "<Checkbox.Root /> > prop: indeterminate > sets the native input state when indeterminate": "open",
-    "<Checkbox.Root /> > prop: indeterminate > sets indeterminate style hooks on the root and indicator": "open",
-    "<Checkbox.Root /> > prop: indeterminate > sets grouped parent aria when manually indeterminate": "open",
-    "<Checkbox.Root /> > prop: indeterminate > sets grouped parent native input state when manually indeterminate": "open",
-    "<Checkbox.Root /> > should update its state if the underlying input is toggled": "open",
-    "<Checkbox.Root /> > should place the style hooks on the root and the indicator": "open",
-    "<Checkbox.Root /> > should set the name attribute only on the input": "open",
-    "<Checkbox.Root /> > with native <label> > should toggle the checkbox when a wrapping <label> is clicked": "open",
-    "<Checkbox.Root /> > with native <label> > should toggle the checkbox when a explicitly linked <label> is clicked": "open",
-    "<Checkbox.Root /> > with native <label> > should associate `id` with the native button when `nativeButton=true`": "open",
-    "<Checkbox.Root /> > Form > triggers native HTML validation on submit": "open",
-    "<Checkbox.Root /> > Form > clears external errors on change": "open",
-    "<Checkbox.Root /> > Form > should include the checkbox value in form submission, matching native checkbox behavior": "open",
-    "<Checkbox.Root /> > Form > submits the form when Enter is pressed while focused": "open",
-    "<Checkbox.Root /> > Form > does not submit the form with Enter when the consumer prevents default": "open",
-    "<Checkbox.Root /> > Form > does not submit the form with Enter when an ancestor prevents default": "open",
-    "<Checkbox.Root /> > Form > submits the form with Enter when readOnly": "open",
-    "<Checkbox.Root /> > Form > submits the form once with Enter when rendered as a native button": "open",
-    "<Checkbox.Root /> > Form > does not submit the form with Enter when there is no submit button": "open",
-    "<Checkbox.Root /> > Form > does not submit the form with Enter when the default button is disabled": "open",
-    "<Checkbox.Root /> > Form > submits to an external form when `form` is provided": "open",
-    "<Checkbox.Root /> > Form > submits to an external form with Enter when `form` is provided": "open",
-    "<Checkbox.Root /> > Form > submits uncheckedValue to an external form when unchecked": "open",
-    "<Checkbox.Root /> > Form > should include the custom checkbox value in form submission, matching native checkbox behavior": "open",
-    "<Checkbox.Root /> > Form > matches native checkbox form submission behavior": "open",
-    "<Checkbox.Root /> > Form > should submit uncheckedValue when checkbox is unchecked and uncheckedValue is specified": "open",
-    "<Checkbox.Root /> > Form > does not submit uncheckedValue when disabled": "open",
-    "<Checkbox.Root /> > Form > should submit custom uncheckedValue when checkbox is unchecked": "open",
-    "<Checkbox.Root /> > Field > should receive disabled prop from Field.Root": "open",
-    "<Checkbox.Root /> > Field > should receive name prop from Field.Root": "open",
-    "<Checkbox.Root /> > Field > [data-touched]": "open",
-    "<Checkbox.Root /> > Field > [data-dirty]": "open",
-    "<Checkbox.Root /> > Field > [data-filled] > adds [data-filled] attribute when checked after being initially unchecked": "open",
-    "<Checkbox.Root /> > Field > [data-filled] > removes [data-filled] attribute when unchecked after being initially checked": "open",
-    "<Checkbox.Root /> > Field > [data-filled] > adds [data-filled] attribute when any checkbox is filled when inside a group": "open",
-    "<Checkbox.Root /> > Field > [data-focused]": "open",
-    "<Checkbox.Root /> > Field > does not set [data-focused] when disabled": "open",
-    "<Checkbox.Root /> > Field > [data-invalid]": "open",
-    "<Checkbox.Root /> > Field > [data-valid]": "open",
-    "<Checkbox.Root /> > Field > prop: validationMode=onSubmit": "open",
-    "<Checkbox.Root /> > Field > props: validationMode=onChange": "open",
-    "<Checkbox.Root /> > Field > validates once when changed by the user": "open",
-    "<Checkbox.Root /> > Field > revalidates when a controlled value changes externally": "open",
-    "<Checkbox.Root /> > Field > prop: validationMode=onBlur": "open",
-    "<Checkbox.Root /> > Field > Field.Label > explicit association > when label and checkbox are siblings": "open",
-    "<Checkbox.Root /> > Field > Field.Label > implicit association > sets `for` on the label": "open",
-    "<Checkbox.Root /> > Field > Field.Description": "open",
-    "<Checkbox.Root /> > should change state when clicking the checkbox if it has a wrapping label": "open",
-    "<Checkbox.Root /> > sets `aria-labelledby` from a sibling label associated with the hidden input": "open",
-    "<Checkbox.Root /> > updates fallback `aria-labelledby` when the hidden input id changes": "open",
-    "<Checkbox.Root /> > can render a native button": "open"
+    "<Checkbox.Root /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "excluded": "Tests another element in place of the drawn one, beside a hidden input. The drawn element here is the native input, which holds the value, the label and the validity."
+    },
+    "<Checkbox.Root /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "excluded": "Tests another element in place of the drawn one, beside a hidden input. The drawn element here is the native input, which holds the value, the label and the validity."
+    },
+    "<Checkbox.Root /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "excluded": "Tests another element in place of the drawn one, beside a hidden input. The drawn element here is the native input, which holds the value, the label and the validity."
+    },
+    "<Checkbox.Root /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests another element in place of the drawn one, beside a hidden input. The drawn element here is the native input, which holds the value, the label and the validity."
+    },
+    "<Checkbox.Root /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests another element in place of the drawn one, beside a hidden input. The drawn element here is the native input, which holds the value, the label and the validity."
+    },
+    "<Checkbox.Root /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "excluded": "Tests another element in place of the drawn one, beside a hidden input. The drawn element here is the native input, which holds the value, the label and the validity."
+    },
+    "<Checkbox.Root /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "Tests another element in place of the drawn one, beside a hidden input. The drawn element here is the native input, which holds the value, the label and the validity."
+    },
+    "<Checkbox.Root /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/browser/checkbox.test.ts > Checkbox > Base UI component API > forwards attributes, `style` and `class`"
+    },
+    "<Checkbox.Root /> > ARIA attributes > sets the correct aria attributes": {
+      "covered": "packages/ui/test/browser/check-suite.ts > Checkbox > interactions > should change its state when clicked",
+      "difference": "Role, name and state come from the native input. The test asserts them through the accessibility tree."
+    },
+    "<Checkbox.Root /> > extra props > can override the built-in attributes": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Checkbox > extra props > can override the built-in attributes"
+    },
+    "<Checkbox.Root /> > interactions > should change its state when clicked": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Checkbox > interactions > should change its state when clicked"
+    },
+    "<Checkbox.Root /> > interactions > should update its state when changed from outside": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Checkbox > interactions > should update its state when changed from outside"
+    },
+    "<Checkbox.Root /> > interactions > should call onCheckedChange when clicked": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Checkbox > prop: onCheckedChange > should call onCheckedChange when clicked"
+    },
+    "<Checkbox.Root /> > interactions > does not update its state when onCheckedChange cancels the event": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Checkbox > does not change state when onCheckedChange cancels the event"
+    },
+    "<Checkbox.Root /> > interactions > should report keyboard modifier event properties when calling onCheckedChange": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Checkbox > should report keyboard modifier event properties when calling onCheckedChange"
+    },
+    "<Checkbox.Root /> > interactions > should update its state if the underlying input is toggled": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Checkbox > should update its state if the underlying input is toggled"
+    },
+    "<Checkbox.Root /> > interactions > can be activated with Space key": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Checkbox > interactions > can be activated with Space key"
+    },
+    "<Checkbox.Root /> > interactions > does not activate with Enter key": {
+      "ported": "packages/ui/test/browser/checkbox.test.ts > Checkbox > interactions > does not activate with Enter key"
+    },
+    "<Checkbox.Root /> > prop: disabled > uses aria-disabled instead of HTML disabled": {
+      "covered": "packages/ui/test/browser/check-suite.ts > Checkbox > prop: disabled > is disabled and does not change when clicked",
+      "difference": "The control is a native input or button, so its native `disabled` says what aria-disabled says, and data-disabled styles match it."
+    },
+    "<Checkbox.Root /> > prop: disabled > should not change its state when clicked": {
+      "covered": "packages/ui/test/browser/check-suite.ts > Checkbox > prop: disabled > is disabled and does not change when clicked"
+    },
+    "<Checkbox.Root /> > prop: readOnly > should have the `aria-readonly` attribute": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Checkbox > prop: readOnly > should have the `aria-readonly` attribute"
+    },
+    "<Checkbox.Root /> > prop: readOnly > should not have the aria attribute when `readOnly` is not set": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Checkbox > prop: readOnly > should not have the aria attribute when `readOnly` is not set"
+    },
+    "<Checkbox.Root /> > prop: readOnly > should not change its state when clicked": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Checkbox > prop: readOnly > should not change its state when clicked"
+    },
+    "<Checkbox.Root /> > prop: readOnly > should not change its state when its label is clicked": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Checkbox > prop: readOnly > should not change its state when its label is clicked"
+    },
+    "<Checkbox.Root /> > prop: indeterminate > should set the `aria-checked` attribute as \"mixed\"": {
+      "covered": "packages/ui/test/browser/checkbox.test.ts > Checkbox > prop: indeterminate > is mixed for assistive technology, for the platform and for styles",
+      "difference": "The native `indeterminate` of the input makes it mixed for assistive technology without aria-checked."
+    },
+    "<Checkbox.Root /> > prop: indeterminate > should not change its state when clicked": {
+      "ported": "packages/ui/test/browser/checkbox.test.ts > Checkbox > prop: indeterminate > should not change its state when clicked"
+    },
+    "<Checkbox.Root /> > prop: indeterminate > should not have the aria attribute when `indeterminate` is not set": {
+      "covered": "packages/ui/test/browser/checkbox.test.ts > Checkbox > prop: indeterminate > is mixed for assistive technology, for the platform and for styles",
+      "difference": "The native `indeterminate` of the input makes it mixed for assistive technology without aria-checked."
+    },
+    "<Checkbox.Root /> > prop: indeterminate > should not be overridden by `checked` prop": {
+      "ported": "packages/ui/test/browser/checkbox.test.ts > Checkbox > prop: indeterminate > should not be overridden by `checked` prop"
+    },
+    "<Checkbox.Root /> > prop: indeterminate > sets the native input state when indeterminate": {
+      "covered": "packages/ui/test/browser/checkbox.test.ts > Checkbox > prop: indeterminate > is mixed for assistive technology, for the platform and for styles",
+      "difference": "The native `indeterminate` of the input makes it mixed for assistive technology without aria-checked."
+    },
+    "<Checkbox.Root /> > prop: indeterminate > sets indeterminate style hooks on the root and indicator": {
+      "covered": "packages/ui/test/browser/checkbox.test.ts > Checkbox > prop: indeterminate > is mixed for assistive technology, for the platform and for styles",
+      "difference": "The native `indeterminate` of the input makes it mixed for assistive technology without aria-checked."
+    },
+    "<Checkbox.Root /> > prop: indeterminate > sets grouped parent aria when manually indeterminate": {
+      "excluded": "Tests the parent of Base UI's CheckboxGroup, which shadcn/ui does not have."
+    },
+    "<Checkbox.Root /> > prop: indeterminate > sets grouped parent native input state when manually indeterminate": {
+      "excluded": "Tests the parent of Base UI's CheckboxGroup, which shadcn/ui does not have."
+    },
+    "<Checkbox.Root /> > should update its state if the underlying input is toggled": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Checkbox > should update its state if the underlying input is toggled"
+    },
+    "<Checkbox.Root /> > should place the style hooks on the root and the indicator": {
+      "covered": "packages/ui/test/browser/check-suite.ts > Checkbox > should place the states on the control and take them away",
+      "difference": "The states are the native ones and ARIA, which the data-* variants of the styles match. The mark is a pseudo-element of the control and follows it."
+    },
+    "<Checkbox.Root /> > should set the name attribute only on the input": {
+      "covered": "packages/ui/test/browser/check-suite.ts > Checkbox > should set the name attribute on the input",
+      "difference": "The control is the input, so there is no second element that could carry the name."
+    },
+    "<Checkbox.Root /> > with native <label> > should toggle the checkbox when a wrapping <label> is clicked": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Checkbox > with native <label> > should toggle the checkbox when a wrapping <label> is clicked"
+    },
+    "<Checkbox.Root /> > with native <label> > should toggle the checkbox when a explicitly linked <label> is clicked": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Checkbox > with native <label> > should toggle the checkbox when a explicitly linked <label> is clicked"
+    },
+    "<Checkbox.Root /> > with native <label> > should associate `id` with the native button when `nativeButton=true`": {
+      "excluded": "Tests the option that turns the drawn element into a native button beside a hidden input. Here the drawn element is the native input."
+    },
+    "<Checkbox.Root /> > Form > triggers native HTML validation on submit": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Checkbox > Form > triggers native HTML validation on submit"
+    },
+    "<Checkbox.Root /> > Form > clears external errors on change": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Checkbox.Root /> > Form > should include the checkbox value in form submission, matching native checkbox behavior": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Checkbox > Form > should include the checkbox value in form submission, matching native checkbox behavior"
+    },
+    "<Checkbox.Root /> > Form > submits the form when Enter is pressed while focused": {
+      "ported": "packages/ui/test/browser/checkbox.test.ts > Checkbox > Form > submits the form when Enter is pressed while focused"
+    },
+    "<Checkbox.Root /> > Form > does not submit the form with Enter when the consumer prevents default": {
+      "ported": "packages/ui/test/browser/checkbox.test.ts > Checkbox > Form > does not submit the form with Enter when the consumer prevents default"
+    },
+    "<Checkbox.Root /> > Form > does not submit the form with Enter when an ancestor prevents default": {
+      "ported": "packages/ui/test/browser/checkbox.test.ts > Checkbox > Form > does not submit the form with Enter when an ancestor prevents default"
+    },
+    "<Checkbox.Root /> > Form > submits the form with Enter when readOnly": {
+      "ported": "packages/ui/test/browser/checkbox.test.ts > Checkbox > Form > submits the form with Enter when readOnly"
+    },
+    "<Checkbox.Root /> > Form > submits the form once with Enter when rendered as a native button": {
+      "excluded": "Tests the option that turns the drawn element into a native button beside a hidden input. Here the drawn element is the native input."
+    },
+    "<Checkbox.Root /> > Form > does not submit the form with Enter when there is no submit button": {
+      "ported": "packages/ui/test/browser/checkbox.test.ts > Checkbox > Form > does not submit the form with Enter when there is no submit button"
+    },
+    "<Checkbox.Root /> > Form > does not submit the form with Enter when the default button is disabled": {
+      "covered": "packages/ui/test/browser/checkbox.test.ts > Checkbox > Form > Enter does what it does on a native checkbox when the default button is disabled",
+      "difference": "The control is a native checkbox, so the browser decides, as for every other field of the form. The test compares it with a plain checkbox."
+    },
+    "<Checkbox.Root /> > Form > submits to an external form when `form` is provided": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Checkbox > Form > submits to an external form when `form` is provided"
+    },
+    "<Checkbox.Root /> > Form > submits to an external form with Enter when `form` is provided": {
+      "ported": "packages/ui/test/browser/checkbox.test.ts > Checkbox > Form > submits to an external form with Enter when `form` is provided"
+    },
+    "<Checkbox.Root /> > Form > submits uncheckedValue to an external form when unchecked": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Checkbox > Form > submits uncheckedValue to an external form when unchecked"
+    },
+    "<Checkbox.Root /> > Form > should include the custom checkbox value in form submission, matching native checkbox behavior": {
+      "covered": "packages/ui/test/browser/check-suite.ts > Checkbox > Form > submits custom value and uncheckedValue across an off/on/off cycle"
+    },
+    "<Checkbox.Root /> > Form > matches native checkbox form submission behavior": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Checkbox > Form > matches native checkbox form submission behavior"
+    },
+    "<Checkbox.Root /> > Form > should submit uncheckedValue when checkbox is unchecked and uncheckedValue is specified": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Checkbox > Form > should submit uncheckedValue when it is unchecked and uncheckedValue is specified"
+    },
+    "<Checkbox.Root /> > Form > does not submit uncheckedValue when disabled": {
+      "ported": "packages/ui/test/browser/check-suite.ts > Checkbox > Form > does not submit uncheckedValue when disabled"
+    },
+    "<Checkbox.Root /> > Form > should submit custom uncheckedValue when checkbox is unchecked": {
+      "covered": "packages/ui/test/browser/check-suite.ts > Checkbox > Form > submits custom value and uncheckedValue across an off/on/off cycle"
+    },
+    "<Checkbox.Root /> > Field > should receive disabled prop from Field.Root": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Checkbox.Root /> > Field > should receive name prop from Field.Root": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Checkbox.Root /> > Field > [data-touched]": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Checkbox.Root /> > Field > [data-dirty]": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Checkbox.Root /> > Field > [data-filled] > adds [data-filled] attribute when checked after being initially unchecked": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Checkbox.Root /> > Field > [data-filled] > removes [data-filled] attribute when unchecked after being initially checked": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Checkbox.Root /> > Field > [data-filled] > adds [data-filled] attribute when any checkbox is filled when inside a group": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Checkbox.Root /> > Field > [data-focused]": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Checkbox.Root /> > Field > does not set [data-focused] when disabled": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Checkbox.Root /> > Field > [data-invalid]": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Checkbox.Root /> > Field > [data-valid]": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Checkbox.Root /> > Field > prop: validationMode=onSubmit": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Checkbox.Root /> > Field > props: validationMode=onChange": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Checkbox.Root /> > Field > validates once when changed by the user": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Checkbox.Root /> > Field > revalidates when a controlled value changes externally": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Checkbox.Root /> > Field > prop: validationMode=onBlur": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Checkbox.Root /> > Field > Field.Label > explicit association > when label and checkbox are siblings": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Checkbox.Root /> > Field > Field.Label > implicit association > sets `for` on the label": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Checkbox.Root /> > Field > Field.Description": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Checkbox.Root /> > should change state when clicking the checkbox if it has a wrapping label": {
+      "covered": "packages/ui/test/browser/check-suite.ts > Checkbox > with native <label> > should toggle the checkbox when a wrapping <label> is clicked"
+    },
+    "<Checkbox.Root /> > sets `aria-labelledby` from a sibling label associated with the hidden input": {
+      "covered": "packages/ui/test/browser/check-suite.ts > Checkbox > is named by a sibling label, also when its id changes",
+      "difference": "A native input is named by its label without aria-labelledby. The test asserts the name itself."
+    },
+    "<Checkbox.Root /> > updates fallback `aria-labelledby` when the hidden input id changes": {
+      "covered": "packages/ui/test/browser/check-suite.ts > Checkbox > is named by a sibling label, also when its id changes",
+      "difference": "A native input is named by its label without aria-labelledby. The test asserts the name itself."
+    },
+    "<Checkbox.Root /> > can render a native button": {
+      "excluded": "Tests the option that turns the drawn element into a native button beside a hidden input. Here the drawn element is the native input."
+    }
   }
 }

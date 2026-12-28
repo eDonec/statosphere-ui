@@ -1,8 +1,14 @@
 {
   "source": "apps/playground/src/tests/base.typing.spec.ts",
   "cases": {
-    "Base tests - Typing > should start as empty value": "open",
-    "Base tests - Typing > should change the input value": "open",
-    "Base tests - Typing > should prevent typing greater than max length": "open"
+    "Base tests - Typing > should start as empty value": {
+      "ported": "packages/ui/test/browser/input-otp.test.ts > InputOTP > Base tests - Typing > should start as empty value"
+    },
+    "Base tests - Typing > should change the input value": {
+      "ported": "packages/ui/test/browser/input-otp.test.ts > InputOTP > Base tests - Typing > should change the input value"
+    },
+    "Base tests - Typing > should prevent typing greater than max length": {
+      "ported": "packages/ui/test/browser/input-otp.test.ts > InputOTP > Base tests - Typing > should prevent typing greater than max length"
+    }
   }
 }

@@ -1,6 +1,8 @@
 {
   "source": "packages/react/src/toggle-group/ToggleGroup.spec.tsx",
   "cases": {
-    "types": "open"
+    "types": {
+      "excluded": "Asserts the type parameter of the root. shadcn's ToggleGroup takes ToggleGroupPrimitive.Props without it."
+    }
   }
 }

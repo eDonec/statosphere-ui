@@ -1,7 +1,11 @@
 {
   "source": "apps/playground/src/tests/pwm-space.spec.ts",
   "cases": {
-    "Password manager badge space > pushes the badge when the gutter fits": "open",
-    "Password manager badge space > does not push inside a constrained scroll container": "open"
+    "Password manager badge space > pushes the badge when the gutter fits": {
+      "ported": "packages/ui/test/browser/input-otp.test.ts > InputOTP > Password manager badge space > pushes the badge when the gutter fits"
+    },
+    "Password manager badge space > does not push inside a constrained scroll container": {
+      "ported": "packages/ui/test/browser/input-otp.test.ts > InputOTP > Password manager badge space > does not push inside a constrained scroll container"
+    }
   }
 }

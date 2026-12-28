@@ -1,9 +1,17 @@
 {
   "source": "packages/react/src/slider/utils/getSliderValue.test.ts",
   "cases": {
-    "getSliderValue > clamps a single value to the min/max range": "open",
-    "getSliderValue > range neighbours > does not let a thumb cross a neighbour whose value is 0": "open",
-    "getSliderValue > range neighbours > bounds a thumb between its real neighbours": "open",
-    "getSliderValue > range neighbours > leaves the outer edges unbounded by missing neighbours": "open"
+    "getSliderValue > clamps a single value to the min/max range": {
+      "ported": "packages/ui/test/slider.test.ts > getSliderValue > clamps a single value to the min/max range"
+    },
+    "getSliderValue > range neighbours > does not let a thumb cross a neighbour whose value is 0": {
+      "ported": "packages/ui/test/slider.test.ts > getSliderValue > range neighbours > does not let a thumb cross a neighbour whose value is 0"
+    },
+    "getSliderValue > range neighbours > bounds a thumb between its real neighbours": {
+      "ported": "packages/ui/test/slider.test.ts > getSliderValue > range neighbours > bounds a thumb between its real neighbours"
+    },
+    "getSliderValue > range neighbours > leaves the outer edges unbounded by missing neighbours": {
+      "ported": "packages/ui/test/slider.test.ts > getSliderValue > range neighbours > leaves the outer edges unbounded by missing neighbours"
+    }
   }
 }

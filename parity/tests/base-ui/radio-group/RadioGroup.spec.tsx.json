@@ -1,6 +1,8 @@
 {
   "source": "packages/react/src/radio-group/RadioGroup.spec.tsx",
   "cases": {
-    "types": "open"
+    "types": {
+      "excluded": "Asserts the type parameter of the root. shadcn's RadioGroup takes RadioGroupPrimitive.Props without it."
+    }
   }
 }

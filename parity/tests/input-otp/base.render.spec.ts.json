@@ -1,7 +1,12 @@
 {
   "source": "apps/playground/src/tests/base.render.spec.ts",
   "cases": {
-    "Base tests - Render > should expose focus flags": "open",
-    "Base tests - Render > should expose hover flags": "open"
+    "Base tests - Render > should expose focus flags": {
+      "covered": "packages/ui/test/browser/input-otp.test.ts > InputOTP > Base tests - Render > shows focus in the active slot and takes it away on blur",
+      "difference": "shadcn's slots show the focus as the active slot. No render function gets a flag."
+    },
+    "Base tests - Render > should expose hover flags": {
+      "excluded": "Tests isHovering of the render function. shadcn's InputOTPSlot does not read it and passes it nowhere."
+    }
   }
 }

@@ -1,6 +1,8 @@
 {
   "source": "apps/playground/src/tests/with-on-complete.spec.ts",
   "cases": {
-    "With on complete tests > should change the input value": "open"
+    "With on complete tests > should change the input value": {
+      "ported": "packages/ui/test/browser/input-otp.test.ts > InputOTP > With on complete tests > should change the input value"
+    }
   }
 }

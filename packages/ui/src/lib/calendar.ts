@@ -81,7 +81,7 @@ export function matches(date: CalendarDate, matcher: Matcher | readonly Matcher[
   const rule = matcher as Matcher | undefined;
   if (typeof rule === "function") return rule(date);
   if (typeof rule === "string") return at(rule, now) === date;
-  if (typeof rule !== "object") return rule === true;
+  if (!rule || typeof rule !== "object") return rule === true;
   if ("dayOfWeek" in rule) return [rule.dayOfWeek].flat().includes(weekdayOf(date));
   if ("before" in rule || "after" in rule) {
     const { before = "", after = "" } = rule as { before?: string; after?: string };
@@ -94,7 +94,8 @@ export function matches(date: CalendarDate, matcher: Matcher | readonly Matcher[
 }
 
 export function rangeMatches({ from, to }: { from: CalendarDate; to: CalendarDate }, matcher: Matcher | readonly Matcher[], now = ""): boolean {
-  for (let date = from; date <= to; date = addDays(date, 1)) if (matches(date, matcher, now)) return true;
+  const rules = [matcher].flat().filter((rule) => typeof rule !== "object" || !("from" in rule) || rule.to) as Matcher[];
+  for (let date = from; date <= to; date = addDays(date, 1)) if (matches(date, rules, now)) return true;
   return false;
 }
 
@@ -252,16 +253,6 @@ export function yearOptions({ startMonth, endMonth }: Bounds, system: System): O
   }));
 }
 
-export interface Cell {
-  date: CalendarDate;
-  month: CalendarDate;
-  text: string;
-  label: string;
-  look: string;
-  modifiers: Modifiers;
-  focusable: boolean;
-}
-
 export interface GridOptions extends System, Bounds {
   fixedWeeks?: boolean;
   showOutsideDays?: boolean;
@@ -306,3 +297,152 @@ export function focusTarget(cells: readonly { modifiers: Modifiers; focusable: b
   });
   return best;
 }
+
+export interface Day {
+  date: CalendarDate;
+  month: CalendarDate;
+  stamp: string;
+  text: string;
+  label: string;
+  look: string;
+  css: string;
+  tab: boolean;
+  focused: boolean;
+  disabled: boolean;
+  hidden: boolean;
+  outside: boolean;
+  today: boolean;
+  selected: boolean;
+  single: string;
+  start?: string;
+  end?: string;
+  middle?: string;
+}
+
+export interface Head {
+  month: CalendarDate;
+  label: string;
+  monthText: string;
+  yearText: string;
+  rows: number;
+  numbers: string[];
+  numberLabels: string[];
+}
+
+export interface Weekday {
+  label: string;
+  text: string;
+}
+
+export const rows = [0, 1, 2, 3, 4, 5];
+export const columns = [0, 1, 2, 3, 4, 5, 6];
+export const away = (month: CalendarDate, { endMonth }: Bounds) => Boolean(endMonth && month > endMonth);
+
+export const monthsFrom = (first: CalendarDate, count: number, reverse: boolean, calendar?: string) => {
+  const months = Array.from({ length: count }, (_, index) => addMonths(first, index, calendar));
+  return reverse ? months.reverse() : months;
+};
+
+export const headsOf = (months: CalendarDate[], bounds: Bounds, system: System, fixedWeeks: boolean, labels: Labels, captionFormat: DateFormat | null, monthFormat: DateFormat): Head[] =>
+  months.map((month) => {
+    const dates = monthDates(month, { ...system, fixedWeeks });
+    const numbers = rows.slice(0, dates.length / 7).map((row) => weekNumber(dates[row * 7] as string, system));
+    return {
+      month,
+      label: caption(month, system, captionFormat),
+      monthText: formatDate(month, monthFormat, system),
+      yearText: formatDate(month, { year: "numeric" }, system),
+      rows: away(month, bounds) ? 0 : numbers.length,
+      numbers: numbers.map((number) => formatNumber(number, system.numerals, 2)),
+      numberLabels: numbers.map((number) => fill(labels.labelWeekNumber ?? "Week {}", number)),
+    };
+  });
+
+export interface Mark {
+  name: string;
+  rule: Exclude<DateRule, { dayOfWeek: number | number[] }> | { dayOfWeek: number };
+}
+
+export const marksOf = (modifiers: Record<string, DateRule | DateRule[]>): Mark[] =>
+  Object.entries(modifiers).flatMap(([name, rules]) =>
+    [rules].flat().flatMap((rule): Mark[] => (typeof rule === "object" && "dayOfWeek" in rule ? [rule.dayOfWeek].flat().map((dayOfWeek) => ({ name, rule: { dayOfWeek } })) : [{ name, rule }])),
+  );
+
+export const gather = (marks: Mark[]) => {
+  const all: Record<string, DateRule[]> = {};
+  for (const { name, rule } of marks) (all[name] ??= []).push(rule);
+  return all;
+};
+
+export interface Grid extends Bounds {
+  system: System;
+  fixedWeeks: boolean;
+  showOutsideDays?: boolean;
+  disabled?: DateRule | DateRule[];
+  hidden?: DateRule | DateRule[];
+  marks: Mark[];
+}
+
+export const modifiersOf = (date: CalendarDate, month: CalendarDate, grid: Grid, selected: Selected, now: string, focused = "") =>
+  selectionModifiers(date, dayModifiers(date, month, { ...grid, ...grid.system, modifiers: gather(grid.marks) }, now, focused), selected, now);
+
+const joined = (names: string[], values: Record<string, string>, by: string) => names.map((name) => values[name]).filter(Boolean).join(by);
+
+export const daysOf = (
+  months: CalendarDate[],
+  grid: Grid,
+  selected: Selected,
+  now: string,
+  focused: string,
+  last: string,
+  looks: Record<string, string>,
+  styles: Record<string, string>,
+  labels: Labels,
+  formatDay: DateFormat | null,
+): Day[] => {
+  const { system } = grid;
+  const found = months.flatMap((month) => {
+    const dates = monthDates(month, { ...system, fixedWeeks: grid.fixedWeeks });
+    return rows.flatMap((row) => columns.map((column) => dates[row * 7 + column] ?? addDays(dates[0] as string, row * 7 + column))).map((date, index) => {
+      const modifiers = modifiersOf(date, month, grid, selected, now, focused);
+      return { date, month, modifiers, focusable: index < dates.length && !modifiers.disabled && !modifiers.hidden && !modifiers.outside };
+    });
+  });
+  const target = focusTarget(found, last);
+  return found.map(({ date, month, modifiers }, index) => {
+    const names = Object.keys(modifiers).filter((name) => modifiers[name]);
+    const ranged = "range_start" in modifiers;
+    const { range_start: start = false, range_end: end = false, range_middle: middle = false } = modifiers;
+    return {
+      date,
+      month,
+      stamp: formatDate(date, {}, system),
+      text: formatDay ? formatDate(date, formatDay, system) : formatNumber(dayOf(date, system.calendar), system.numerals),
+      label: dayLabel(date, modifiers, system, labels),
+      look: joined(["day", ...names], looks, " "),
+      css: joined(names, styles, "; "),
+      tab: index === target,
+      focused: modifiers.focused === true,
+      disabled: modifiers.disabled === true,
+      hidden: modifiers.hidden === true,
+      outside: modifiers.outside === true,
+      today: modifiers.today === true,
+      selected: modifiers.selected === true,
+      single: `${modifiers.selected && !start && !end && !middle}`,
+      start: ranged ? `${start}` : undefined,
+      end: ranged ? `${end}` : undefined,
+      middle: ranged ? `${middle}` : undefined,
+    };
+  });
+};
+
+export const weekdaysOf = (system: System, formatters: Formatters): Weekday[] =>
+  columns.map((column) => {
+    const date = addDays(startOfWeek("2024-01-07", system), column);
+    return { label: formatDate(date, { weekday: "long" }, system), text: weekdayName(date, system, formatters.formatWeekdayName) };
+  });
+
+export const boundsOf = (startMonth: string, endMonth: string, years: boolean, now: string, calendar?: string): Bounds => ({
+  startMonth: startMonth ? startOfMonth(startMonth, calendar) : years ? startOfYear(addMonths(now, -1200, calendar), calendar) : undefined,
+  endMonth: endMonth ? endOfMonth(endMonth, calendar) : years ? addDays(addMonths(startOfYear(now, calendar), 12, calendar), -1) : undefined,
+});

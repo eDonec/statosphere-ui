@@ -2,47 +2,37 @@ import type { Children } from "statosphere";
 import { Icon } from "../icons/icon";
 import {
   type Bounds,
-  caption,
+  boundsOf,
   choose,
   clampMonth,
-  dayLabel,
-  dayModifiers,
-  fill,
-  firstMonth,
-  focusTarget,
-  type Formatters,
-  type Labels,
+  columns,
   type DateRule,
+  type Day,
+  daysOf,
+  firstMonth,
+  type Formatters,
+  type Head,
+  headsOf,
+  type Labels,
   type Mode,
   type Modifiers,
-  monthDates,
+  modifiersOf,
   monthOptions,
+  monthsFrom,
   type MoveBy,
+  marksOf,
   nextFocus,
   type Option,
+  rows,
   type Selected,
-  selectionModifiers,
-  startOfWeek,
   type System,
   turnMonth,
-  weekdayName,
-  weekNumber,
+  type Weekday,
+  weekdaysOf,
   yearOptions,
 } from "../lib/calendar";
 import { cn } from "../lib/cn";
-import {
-  addDays,
-  addMonths,
-  type CalendarDate,
-  type DateFormat,
-  dayOf,
-  endOfMonth,
-  formatDate,
-  formatNumber,
-  startOfMonth,
-  startOfYear,
-  today as visitorsToday,
-} from "../lib/dates";
+import { addMonths, type CalendarDate, type DateFormat, type DateRange, formatDate, startOfMonth, today as visitorsToday } from "../lib/dates";
 import type { Props } from "../lib/props";
 import { type ButtonProps, buttonVariants } from "./button";
 
@@ -57,54 +47,31 @@ export type ClassNames = Record<Part, string>;
 
 export const getDefaultClassNames = (): ClassNames => Object.fromEntries(parts.map((part) => [part, `rdp-${part}`])) as ClassNames;
 
-interface Day {
-  date: CalendarDate;
-  month: CalendarDate;
-  stamp: string;
-  text: string;
-  label: string;
-  look: string;
-  css: string;
-  tab: boolean;
-  focused: boolean;
-  disabled: boolean;
-  hidden: boolean;
-  outside: boolean;
-  today: boolean;
-  selected: boolean;
-  single: string;
-  start?: string;
-  end?: string;
-  middle?: string;
-}
-
-interface Head {
-  month: CalendarDate;
-  label: string;
-  monthText: string;
-  yearText: string;
-  rows: number;
-  numbers: string[];
-  numberLabels: string[];
-}
-
-interface Weekday {
-  label: string;
-  text: string;
-}
-
 type DayEvent<E> = (date: CalendarDate, modifiers: Modifiers, event: E) => void;
 
-export type CalendarProps = Omit<Props<"div">, "onSelect" | "hidden"> &
+type Choice<M, Value, Required extends boolean> = {
+  mode: M;
+  required?: Required;
+  onSelect?: (selected: Required extends true ? NonNullable<Value> : Value, date: CalendarDate, modifiers: Modifiers, event: MouseEvent) => void;
+} & (Required extends true ? { required: true; selected: Value | null | undefined } : { selected?: Value | null });
+
+type Several = { min?: number; max?: number };
+type Ranged = Several & { excludeDisabled?: boolean };
+
+export type CalendarSelection =
+  | (Choice<"single", CalendarDate | null, false> & { min?: undefined; max?: undefined; excludeDisabled?: undefined })
+  | (Choice<"single", CalendarDate | null, true> & { min?: undefined; max?: undefined; excludeDisabled?: undefined })
+  | (Choice<"multiple", CalendarDate[] | null, false> & Several & { excludeDisabled?: undefined })
+  | (Choice<"multiple", CalendarDate[] | null, true> & Several & { excludeDisabled?: undefined })
+  | (Choice<"range", DateRange | null, false> & Ranged)
+  | (Choice<"range", DateRange | null, true> & Ranged)
+  | { mode?: undefined; required?: undefined; selected?: undefined; onSelect?: undefined; min?: undefined; max?: undefined; excludeDisabled?: undefined };
+
+export type CalendarProps = CalendarSelection & CalendarOptions;
+
+export type CalendarOptions = Omit<Props<"div">, "onSelect" | "hidden"> &
   System &
   {
-    mode?: Mode;
-    selected?: Selected;
-    onSelect?: (selected: Selected, date: CalendarDate, modifiers: Modifiers, event: MouseEvent) => void;
-    required?: boolean;
-    min?: number;
-    max?: number;
-    excludeDisabled?: boolean;
     disabled?: DateRule | DateRule[];
     hidden?: DateRule | DateRule[];
     modifiers?: Record<string, DateRule | DateRule[]>;
@@ -116,6 +83,10 @@ export type CalendarProps = Omit<Props<"div">, "onSelect" | "hidden"> &
     defaultMonth?: CalendarDate;
     startMonth?: CalendarDate;
     endMonth?: CalendarDate;
+    fromMonth?: CalendarDate;
+    toMonth?: CalendarDate;
+    fromYear?: number;
+    toYear?: number;
     numberOfMonths?: number;
     reverseMonths?: boolean;
     pagedNavigation?: boolean;
@@ -144,118 +115,7 @@ export type CalendarProps = Omit<Props<"div">, "onSelect" | "hidden"> &
     onDayMouseLeave?: DayEvent<MouseEvent>;
   };
 
-const rows = [0, 1, 2, 3, 4, 5];
-const columns = [0, 1, 2, 3, 4, 5, 6];
 const flag = (on: boolean) => (on ? "true" : undefined);
-const away = (month: CalendarDate, { endMonth }: Bounds) => Boolean(endMonth && month > endMonth);
-
-const monthsFrom = (first: CalendarDate, count: number, reverse: boolean, calendar?: string) => {
-  const months = Array.from({ length: count }, (_, index) => addMonths(first, index, calendar));
-  return reverse ? months.reverse() : months;
-};
-
-const headsOf = (months: CalendarDate[], bounds: Bounds, system: System, fixedWeeks: boolean, labels: Labels, captionFormat: DateFormat | null, monthFormat: DateFormat): Head[] =>
-  months.map((month) => {
-    const dates = monthDates(month, { ...system, fixedWeeks });
-    const numbers = rows.slice(0, dates.length / 7).map((row) => weekNumber(dates[row * 7] as string, system));
-    return {
-      month,
-      label: caption(month, system, captionFormat),
-      monthText: formatDate(month, monthFormat, system),
-      yearText: formatDate(month, { year: "numeric" }, system),
-      rows: away(month, bounds) ? 0 : numbers.length,
-      numbers: numbers.map((number) => formatNumber(number, system.numerals, 2)),
-      numberLabels: numbers.map((number) => fill(labels.labelWeekNumber ?? "Week {}", number)),
-    };
-  });
-
-interface Mark {
-  name: string;
-  rule: Exclude<DateRule, { dayOfWeek: number | number[] }> | { dayOfWeek: number };
-}
-
-const marksOf = (modifiers: Record<string, DateRule | DateRule[]>): Mark[] =>
-  Object.entries(modifiers).flatMap(([name, rules]) =>
-    [rules].flat().flatMap((rule): Mark[] => (typeof rule === "object" && "dayOfWeek" in rule ? [rule.dayOfWeek].flat().map((dayOfWeek) => ({ name, rule: { dayOfWeek } })) : [{ name, rule }])),
-  );
-
-const gather = (marks: Mark[]) => {
-  const all: Record<string, DateRule[]> = {};
-  for (const { name, rule } of marks) (all[name] ??= []).push(rule);
-  return all;
-};
-
-interface Grid extends Bounds {
-  system: System;
-  fixedWeeks: boolean;
-  showOutsideDays?: boolean;
-  disabled?: DateRule | DateRule[];
-  hidden?: DateRule | DateRule[];
-  marks: Mark[];
-}
-
-const modifiersOf = (date: CalendarDate, month: CalendarDate, grid: Grid, selected: Selected, now: string, focused = "") =>
-  selectionModifiers(date, dayModifiers(date, month, { ...grid, ...grid.system, modifiers: gather(grid.marks) }, now, focused), selected, now);
-
-const daysOf = (
-  months: CalendarDate[],
-  grid: Grid,
-  selected: Selected,
-  now: string,
-  focused: string,
-  last: string,
-  looks: Record<string, string>,
-  styles: Record<string, string>,
-  labels: Labels,
-  formatDay: DateFormat | null,
-): Day[] => {
-  const { system } = grid;
-  const found = months.flatMap((month) => {
-    const dates = monthDates(month, { ...system, fixedWeeks: grid.fixedWeeks });
-    return rows.flatMap((row) => columns.map((column) => dates[row * 7 + column] ?? addDays(dates[0] as string, row * 7 + column))).map((date, index) => {
-      const modifiers = modifiersOf(date, month, grid, selected, now, focused);
-      return { date, month, modifiers, focusable: index < dates.length && !modifiers.disabled && !modifiers.hidden && !modifiers.outside };
-    });
-  });
-  const target = focusTarget(found, last);
-  return found.map(({ date, month, modifiers }, index) => {
-    const names = Object.keys(modifiers).filter((name) => modifiers[name]);
-    const ranged = "range_start" in modifiers;
-    const { range_start: start = false, range_end: end = false, range_middle: middle = false } = modifiers;
-    return {
-      date,
-      month,
-      stamp: formatDate(date, {}, system),
-      text: formatDay ? formatDate(date, formatDay, system) : formatNumber(dayOf(date, system.calendar), system.numerals),
-      label: dayLabel(date, modifiers, system, labels),
-      look: [looks.day, ...names.map((name) => looks[name])].filter(Boolean).join(" "),
-      css: names.map((name) => styles[name]).filter(Boolean).join(";"),
-      tab: index === target,
-      focused: modifiers.focused === true,
-      disabled: modifiers.disabled === true,
-      hidden: modifiers.hidden === true,
-      outside: modifiers.outside === true,
-      today: modifiers.today === true,
-      selected: modifiers.selected === true,
-      single: `${modifiers.selected && !start && !end && !middle}`,
-      start: ranged ? `${start}` : undefined,
-      end: ranged ? `${end}` : undefined,
-      middle: ranged ? `${middle}` : undefined,
-    };
-  });
-};
-
-const weekdaysOf = (system: System, formatters: Formatters): Weekday[] =>
-  columns.map((column) => {
-    const date = addDays(startOfWeek("2024-01-07", system), column);
-    return { label: formatDate(date, { weekday: "long" }, system), text: weekdayName(date, system, formatters.formatWeekdayName) };
-  });
-
-const boundsOf = (startMonth: string, endMonth: string, years: boolean, now: string, calendar?: string): Bounds => ({
-  startMonth: startMonth ? startOfMonth(startMonth, calendar) : years ? startOfYear(addMonths(now, -1200, calendar), calendar) : undefined,
-  endMonth: endMonth ? endOfMonth(endMonth, calendar) : years ? addDays(addMonths(startOfYear(now, calendar), 12, calendar), -1) : undefined,
-});
-
 const moves: Record<string, [MoveBy, 1 | -1]> = {
   ArrowLeft: ["day", -1],
   ArrowRight: ["day", 1],
@@ -448,7 +308,7 @@ function CalendarNav({ previous, next, classes, labels, onTurn }: { previous: st
 }
 
 const dayButton =
-  "cn-calendar-day-button relative isolate z-10 flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 border-0 leading-none font-normal group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-[3px] group-data-[focused=true]/day:ring-ring/50 data-[range-end=true]:rounded-(--cell-radius) data-[range-end=true]:rounded-r-(--cell-radius) data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-muted data-[range-middle=true]:text-foreground data-[range-start=true]:rounded-(--cell-radius) data-[range-start=true]:rounded-l-(--cell-radius) data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground dark:hover:text-foreground [&>span]:text-xs [&>span]:opacity-70";
+  "cn-calendar-day-button relative isolate z-10 flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 border-0 leading-none font-normal group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-[3px] group-data-[focused=true]/day:ring-ring/50 data-[range-end=true]:rounded-(--cell-radius) data-[range-end=true]:rounded-e-(--cell-radius) data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-muted data-[range-middle=true]:text-foreground data-[range-start=true]:rounded-(--cell-radius) data-[range-start=true]:rounded-s-(--cell-radius) data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground dark:hover:text-foreground [&>span]:text-xs [&>span]:opacity-70";
 
 const classesOf = (captionLayout: string, showWeekNumber: boolean, variant: ButtonProps["variant"], own: Partial<ClassNames>): ClassNames => {
   const names = getDefaultClassNames();
@@ -479,16 +339,16 @@ const classesOf = (captionLayout: string, showWeekNumber: boolean, variant: Butt
     week_number_header: cn("w-(--cell-size) select-none", names.week_number_header),
     week_number: cn("text-[0.8rem] text-muted-foreground select-none", names.week_number),
     day: cn(
-      "group/day relative aspect-square h-full w-full rounded-(--cell-radius) p-0 text-center select-none [&:last-child[data-selected=true]_button]:rounded-r-(--cell-radius)",
+      "group/day relative aspect-square h-full w-full rounded-(--cell-radius) p-0 text-center select-none [&:last-child[data-selected=true]_button]:rounded-e-(--cell-radius)",
       showWeekNumber
-        ? "[&:nth-child(2)[data-selected=true]_button]:rounded-l-(--cell-radius)"
-        : "[&:first-child[data-selected=true]_button]:rounded-l-(--cell-radius)",
+        ? "[&:nth-child(2)[data-selected=true]_button]:rounded-s-(--cell-radius)"
+        : "[&:first-child[data-selected=true]_button]:rounded-s-(--cell-radius)",
       names.day,
     ),
     day_button: cn(buttonVariants({ variant: "ghost", size: "icon" }), dayButton, names.day),
-    range_start: cn("relative isolate z-0 rounded-l-(--cell-radius) bg-muted after:absolute after:inset-y-0 after:right-0 after:w-4 after:bg-muted", names.range_start),
+    range_start: cn("relative isolate z-0 rounded-s-(--cell-radius) bg-muted after:absolute after:inset-y-0 after:end-0 after:w-4 after:bg-muted", names.range_start),
     range_middle: cn("rounded-none", names.range_middle),
-    range_end: cn("relative isolate z-0 rounded-r-(--cell-radius) bg-muted after:absolute after:inset-y-0 after:left-0 after:w-4 after:bg-muted", names.range_end),
+    range_end: cn("relative isolate z-0 rounded-e-(--cell-radius) bg-muted after:absolute after:inset-y-0 after:start-0 after:w-4 after:bg-muted", names.range_end),
     today: cn("rounded-(--cell-radius) bg-muted text-foreground data-[selected=true]:rounded-none", names.today),
     outside: cn("text-muted-foreground aria-selected:text-muted-foreground", names.outside),
     disabled: cn("text-muted-foreground opacity-50", names.disabled),
@@ -516,8 +376,12 @@ export function Calendar({
   timeZone = "",
   month: given = "",
   defaultMonth = "",
-  startMonth = "",
-  endMonth = "",
+  startMonth: givenStart = "",
+  endMonth: givenEnd = "",
+  fromMonth = "",
+  toMonth = "",
+  fromYear,
+  toYear,
   numberOfMonths = 1,
   reverseMonths = false,
   pagedNavigation = false,
@@ -555,7 +419,7 @@ export function Calendar({
   class: look = "",
   ...props
 }: CalendarProps) {
-  let own = $state(selected);
+  let own = $state<Selected>(selected);
   let first = $state("");
   let now = $state(fixedToday);
   let focused = $state("");
@@ -575,6 +439,11 @@ export function Calendar({
   const system: System = { locale, calendar, numerals, weekStartsOn, firstWeekContainsDate, ISOWeek, broadcastCalendar };
   const weekdays = weekdaysOf(system, formatters);
 
+  const legacyStart = fromMonth || (fromYear ? `${fromYear}-01-01` : "");
+  const legacyEnd = toMonth || (toYear ? `${toYear}-12-31` : "");
+
+  const startMonth = $derived(givenStart || legacyStart);
+  const endMonth = $derived(givenEnd || legacyEnd);
   const chosen = $derived(controlled ? selected : own);
   const clock = $derived(now || visitorsToday(timeZone));
   const bounds = $derived(boundsOf(startMonth, endMonth, years, clock, calendar));
@@ -612,7 +481,7 @@ export function Calendar({
       const after = choose(day.date, before, { mode: choice, required, min, max, excludeDisabled, disabled }, now);
       if (choice !== "multiple" || after !== before) {
         own = after;
-        onSelect?.(after, day.date, all, event);
+        onSelect?.(after as never, day.date, all, event);
       }
     }
     onDayClick?.(day.date, all, event);

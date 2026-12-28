@@ -1,4 +1,3 @@
-import { changing, type ChangeDetails } from "../lib/change";
 import { cn } from "../lib/cn";
 import type { Props } from "../lib/props";
 import { quietly } from "../lib/quietly";
@@ -89,8 +88,6 @@ function Parts() {
   );
 }
 
-export type SliderChangeDetails = ChangeDetails & { activeThumbIndex: number };
-
 export type SliderProps = Omit<Props<"div">, "children" | "aria-label" | "aria-labelledby" | "aria-describedby"> & {
   "aria-label"?: string;
   "aria-labelledby"?: string;
@@ -110,8 +107,8 @@ export type SliderProps = Omit<Props<"div">, "children" | "aria-label" | "aria-l
   locale?: string | null;
   thumbAlignment?: "center" | "edge" | "edge-client-only";
   thumbCollisionBehavior?: Collision;
-  onValueChange?: (value: number | number[], details: SliderChangeDetails) => void;
-  onValueCommitted?: (value: number | number[], details: ChangeDetails) => void;
+  onValueChange?: (value: number | number[], event: Event, activeThumbIndex: number) => void;
+  onValueCommitted?: (value: number | number[], event: Event) => void;
 };
 
 export function Slider({
@@ -147,7 +144,7 @@ export function Slider({
   let moves = $state(0);
   let applied = $state<number[]>([]);
   let began = $state<number[]>([]);
-  let reason = $state("");
+  let moved = $state(false);
 
   const inputs = () => [...root.querySelectorAll("input")];
 
@@ -173,18 +170,17 @@ export function Slider({
 
   const shaped = (next: number[]) => (typeof (value ?? own) === "number" ? next[0]! : next);
 
-  function change(next: number[], index: number, why: string, event: Event): boolean {
+  function change(next: number[], index: number, event: Event): boolean {
     if (String(next) === String(value ?? own)) return false;
-    const details = Object.assign(changing(event, why), { activeThumbIndex: index });
-    onValueChange?.(shaped(next), details);
-    if (details.isCanceled) return false;
+    onValueChange?.(shaped(next), event, index);
+    if (event.defaultPrevented) return false;
     own = shaped(next);
     return true;
   }
 
-  function set(to: number, index: number, why: string, event: Event) {
+  function set(to: number, index: number, event: Event) {
     const next = placeAt(values, index, to, scale);
-    if (spaced(next, scale.gap) && change(next, index, why, event)) onValueCommitted?.(shaped(next), changing(event, why));
+    if (spaced(next, scale.gap) && change(next, index, event)) onValueCommitted?.(shaped(next), event);
     paint();
   }
 
@@ -197,7 +193,7 @@ export function Slider({
     return vertical ? box.top + box.height / 2 : box.left + box.width / 2;
   };
 
-  function drag(event: PointerEvent, why: string) {
+  function drag(event: PointerEvent) {
     const box = control.getBoundingClientRect();
     const thumb = inputs()[pressed]!.parentElement!.getBoundingClientRect();
     const inset = thumbAlignment === "center" ? 0 : (vertical ? thumb.height : thumb.width) / 2;
@@ -207,8 +203,8 @@ export function Slider({
     const to = clamp(toStep(min + (max - min) * share, step, min), min, max);
     const next = move(thumbCollisionBehavior, values, began, pressed, to, scale);
     if (!spaced(next.values, scale.gap)) return;
-    if (change(next.values, next.index, why, event)) {
-      reason = why;
+    if (change(next.values, next.index, event)) {
+      moved = true;
       applied = next.values;
       if (next.index !== pressed) focus((pressed = next.index), false);
     }
@@ -232,11 +228,11 @@ export function Slider({
     pressed = index;
     finger = event.pointerId;
     moves = 0;
-    reason = "";
-    event.preventDefault();
+    moved = false;
     control.setPointerCapture(event.pointerId);
     focus(index, false);
-    if (hit < 0) drag(event, "track-press");
+    if (hit < 0) drag(event);
+    event.preventDefault();
   }
 
   function slide(event: PointerEvent) {
@@ -244,14 +240,14 @@ export function Slider({
     if (event.buttons === 0) return release(event);
     moves += 1;
     if (moves > 2) root.toggleAttribute("data-dragging", true);
-    drag(event, "drag");
+    drag(event);
   }
 
   function release(event: PointerEvent) {
     if (pressed < 0 || event.pointerId !== finger) return;
     pressed = -1;
     root.removeAttribute("data-dragging");
-    if (reason && !disabled) onValueCommitted?.(shaped(applied), changing(event, reason));
+    if (moved && !disabled) onValueCommitted?.(shaped(applied), event);
   }
 
   function key(event: KeyboardEvent) {
@@ -273,14 +269,14 @@ export function Slider({
     };
     const to = keys[event.key];
     if (to === undefined) return;
-    event.preventDefault();
     if (!input.matches(":focus-visible")) {
       quietly(() => {
         input.blur();
         focus(index, true);
       });
     }
-    set(to, index, "keyboard", event);
+    set(to, index, event);
+    event.preventDefault();
   }
 
   $effect(() => paint());
@@ -319,7 +315,9 @@ export function Slider({
         }}
         onInput={(event) => {
           const input = event.target as HTMLInputElement;
-          set(input.valueAsNumber, inputs().indexOf(input), "input-change", event);
+          const asked = new Event("input", { cancelable: true });
+          input.dispatchEvent(asked);
+          set(input.valueAsNumber, inputs().indexOf(input), asked);
         }}
       >
         <Drawing.Provider

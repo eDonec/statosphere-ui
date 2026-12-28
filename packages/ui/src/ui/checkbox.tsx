@@ -1,4 +1,3 @@
-import { changing, type ChangeDetails } from "../lib/change";
 import { cn } from "../lib/cn";
 import { IconLibrary } from "../lib/icon-library";
 import type { Props } from "../lib/props";
@@ -22,7 +21,7 @@ export type CheckboxProps = Omit<Props<"input">, "checked" | "type" | "children"
   readOnly?: boolean;
   uncheckedValue?: string | null;
   onClick?: (event: MouseEvent) => void;
-  onCheckedChange?: (checked: boolean, details: ChangeDetails) => void;
+  onCheckedChange?: (checked: boolean, event: MouseEvent) => void;
 };
 
 export function Checkbox({
@@ -65,10 +64,9 @@ export function Checkbox({
         onClick?.(event);
         if (event.defaultPrevented) return;
         const next = box.checked;
-        const details = changing(event);
-        if (!readOnly) onCheckedChange?.(next, details);
-        if (readOnly || details.isCanceled || (checked !== null && checked !== next)) event.preventDefault();
-        else on = next;
+        if (!readOnly) onCheckedChange?.(next, event);
+        if (readOnly || (checked !== null && checked !== next)) event.preventDefault();
+        else if (!event.defaultPrevented) on = next;
         box.indeterminate = indeterminate;
       }}
     />

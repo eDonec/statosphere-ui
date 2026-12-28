@@ -1,4 +1,3 @@
-import { changing, type ChangeDetails } from "../lib/change";
 import { cn } from "../lib/cn";
 import type { Props } from "../lib/props";
 import { rove } from "../lib/roving";
@@ -22,7 +21,7 @@ export type ToggleGroupProps = Omit<Props<"div">, "onClick" | "onKeyDown" | "sty
     defaultValue?: readonly string[];
     onClick?: (event: MouseEvent) => void;
     onKeyDown?: (event: KeyboardEvent) => void;
-    onValueChange?: (value: string[], details: ChangeDetails) => void;
+    onValueChange?: (value: string[], event: MouseEvent) => void;
   };
 
 export function ToggleGroup({
@@ -83,9 +82,8 @@ export function ToggleGroup({
         if (!item || event.defaultPrevented) return;
         const on = pressed.includes(item.value);
         const next = multiple ? (on ? pressed.filter((other) => other !== item.value) : [...pressed, item.value]) : on ? [] : [item.value];
-        const details = changing(event);
-        onValueChange?.(next, details);
-        if (!details.isCanceled) own = next;
+        onValueChange?.(next, event);
+        if (!event.defaultPrevented) own = next;
       }}
       onFocusIn={(event) => {
         if ((event.target as Element).matches("[data-slot=toggle-group-item]")) stop(event.target as HTMLElement);
@@ -104,7 +102,7 @@ export type ToggleGroupItemProps = Omit<Props<"button">, "onClick" | "value"> &
   Look & {
     value?: string;
     onClick?: (event: MouseEvent) => void;
-    onPressedChange?: (pressed: boolean, details: ChangeDetails) => void;
+    onPressedChange?: (pressed: boolean, event: MouseEvent) => void;
   };
 
 export function ToggleGroupItem({
@@ -140,9 +138,7 @@ export function ToggleGroupItem({
       )}
       onClick={(event) => {
         onClick?.(event);
-        const details = changing(event);
-        if (!event.defaultPrevented) onPressedChange?.(event.currentTarget.ariaPressed !== "true", details);
-        if (details.isCanceled) event.preventDefault();
+        if (!event.defaultPrevented) onPressedChange?.(event.currentTarget.ariaPressed !== "true", event);
       }}
     />
   );

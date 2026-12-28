@@ -20,7 +20,7 @@ export function Changes() {
   );
 }
 export function Cancels() {
-  return <Toggle onPressedChange={(_, details) => details.cancel()}>Bold</Toggle>;
+  return <Toggle onPressedChange={(_, event) => event.preventDefault()}>Bold</Toggle>;
 }
 export function Disabled() {
   return (

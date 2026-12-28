@@ -116,9 +116,9 @@ export function Changes() {
 export function Cancels() {
   return (
     <ToggleGroup
-      onValueChange={(value, details) => {
+      onValueChange={(value, event) => {
         record("change", value);
-        details.cancel();
+        event.preventDefault();
       }}
     >
       <Items />
@@ -128,7 +128,7 @@ export function Cancels() {
 export function CancelsItem() {
   return (
     <ToggleGroup onValueChange={(value) => record("change", value)}>
-      <ToggleGroupItem value="one" onPressedChange={(_, details) => details.cancel()}>
+      <ToggleGroupItem value="one" onPressedChange={(_, event) => event.preventDefault()}>
         one
       </ToggleGroupItem>
       <ToggleGroupItem value="two">two</ToggleGroupItem>

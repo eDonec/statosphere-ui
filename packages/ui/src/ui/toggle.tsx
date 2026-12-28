@@ -1,4 +1,3 @@
-import { changing, type ChangeDetails } from "../lib/change";
 import { cn } from "../lib/cn";
 import type { Props } from "../lib/props";
 import { variants, type VariantProps } from "../lib/variants";
@@ -25,7 +24,7 @@ export type ToggleProps = Omit<Props<"button">, "onClick"> &
     pressed?: boolean | null;
     defaultPressed?: boolean;
     onClick?: (event: MouseEvent) => void;
-    onPressedChange?: (pressed: boolean, details: ChangeDetails) => void;
+    onPressedChange?: (pressed: boolean, event: MouseEvent) => void;
   };
 
 export function Toggle({
@@ -50,10 +49,9 @@ export function Toggle({
       class={`${fixed} ${looks.variant[variant]} ${looks.size[size]}`}
       onClick={(event) => {
         onClick?.(event);
-        const details = changing(event);
         const next = !on;
-        if (!event.defaultPrevented) onPressedChange?.(next, details);
-        if (!event.defaultPrevented && !details.isCanceled) own = next;
+        if (!event.defaultPrevented) onPressedChange?.(next, event);
+        if (!event.defaultPrevented) own = next;
       }}
     />
   );

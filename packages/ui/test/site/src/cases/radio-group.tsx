@@ -81,7 +81,7 @@ export const Hooks = () => (
 
 export function Changes() {
   return (
-    <RadioGroup onValueChange={(value, { event }) => record("change", value, (event as MouseEvent).shiftKey)}>
+    <RadioGroup onValueChange={(value, event) => record("change", value, event.shiftKey)}>
       <Items values={["a", "b"]} />
     </RadioGroup>
   );
@@ -89,7 +89,7 @@ export function Changes() {
 
 export function Cancels() {
   return (
-    <RadioGroup data-testid="group" onValueChange={(_, details) => details.cancel()}>
+    <RadioGroup data-testid="group" onValueChange={(_, event) => event.preventDefault()}>
       <Items values={["a", "b"]} />
     </RadioGroup>
   );

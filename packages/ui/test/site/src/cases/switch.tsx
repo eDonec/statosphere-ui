@@ -46,16 +46,16 @@ export function Unlocked() {
 }
 
 export function Changes() {
-  return <Switch aria-label="Box" onClick={() => record("click")} onCheckedChange={(checked, { event }) => record("change", checked, (event as MouseEvent).shiftKey)} />;
+  return <Switch aria-label="Box" onClick={() => record("click")} onCheckedChange={(checked, event) => record("change", checked, event.shiftKey)} />;
 }
 
 export function Cancels() {
   return (
     <Switch
       aria-label="Box"
-      onCheckedChange={(checked, details) => {
+      onCheckedChange={(checked, event) => {
         record("change", checked);
-        details.cancel();
+        event.preventDefault();
       }}
     />
   );

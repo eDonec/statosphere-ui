@@ -44,12 +44,12 @@ function Watched({
       orientation={orientation}
       thumbAlignment={align}
       thumbCollisionBehavior={collision}
-      onValueChange={(value, details) => {
-        record("change", value, details.reason, details.activeThumbIndex);
+      onValueChange={(value, event, index) => {
+        record("change", value, event.type, index);
         count += 1;
-        if (cancelAfter >= 0 && count > cancelAfter) details.cancel();
+        if (cancelAfter >= 0 && count > cancelAfter) event.preventDefault();
       }}
-      onValueCommitted={(value, details) => record("commit", value, details.reason)}
+      onValueCommitted={(value, event) => record("commit", value, event.type)}
     />
   );
 }
@@ -65,8 +65,8 @@ function Held({ value, min = 0, max = 100 }: { value: Value; min?: number; max?:
       min={min}
       max={max}
       thumbAlignment="center"
-      onValueChange={(next, details) => record("change", next, details.reason, details.activeThumbIndex, (details.event.target as HTMLInputElement).name)}
-      onValueCommitted={(next, details) => record("commit", next, details.reason)}
+      onValueChange={(next, event, index) => record("change", next, event.type, index, (event.target as HTMLInputElement).name)}
+      onValueCommitted={(next, event) => record("commit", next, event.type)}
     />
   );
 }

@@ -1,4 +1,3 @@
-import { changing, type ChangeDetails } from "../lib/change";
 import { cn } from "../lib/cn";
 import type { Props } from "../lib/props";
 import { submitUnchecked } from "../lib/unchecked";
@@ -14,7 +13,7 @@ export type SwitchProps = Omit<Props<"input">, "checked" | "type" | "size" | "ch
   uncheckedValue?: string | null;
   onClick?: (event: MouseEvent) => void;
   onKeyDown?: (event: KeyboardEvent) => void;
-  onCheckedChange?: (checked: boolean, details: ChangeDetails) => void;
+  onCheckedChange?: (checked: boolean, event: MouseEvent) => void;
 };
 
 export function Switch({
@@ -60,10 +59,9 @@ export function Switch({
         onClick?.(event);
         if (event.defaultPrevented) return;
         const next = box.checked;
-        const details = changing(event);
-        if (!readOnly) onCheckedChange?.(next, details);
-        if (readOnly || details.isCanceled || (checked !== null && checked !== next)) event.preventDefault();
-        else on = next;
+        if (!readOnly) onCheckedChange?.(next, event);
+        if (readOnly || (checked !== null && checked !== next)) event.preventDefault();
+        else if (!event.defaultPrevented) on = next;
       }}
     />
   );

@@ -284,11 +284,11 @@ test.describe("Slider", () => {
     const pointer = await mouse(page);
     await pointer.down(40);
     await pointer.up();
-    expect(await calls("commit")).toEqual([[40, "track-press"]]);
+    expect(await calls("commit")).toEqual([[40, "pointerup"]]);
     await input(page, "23");
     expect(await calls("commit")).toEqual([
-      [40, "track-press"],
-      [23, "input-change"],
+      [40, "pointerup"],
+      [23, "input"],
     ]);
   });
 
@@ -299,9 +299,9 @@ test.describe("Slider", () => {
     await pointer.to(30);
     expect(await calls("commit")).toEqual([]);
     await pointer.up();
-    expect(await calls("commit")).toEqual([[[10, 30], "drag"]]);
+    expect(await calls("commit")).toEqual([[[10, 30], "pointerup"]]);
     await input(page, "23");
-    expect((await calls("commit"))[1]).toEqual([[23, 30], "input-change"]);
+    expect((await calls("commit"))[1]).toEqual([[23, 30], "input"]);
   });
 
   test("prop: onValueCommitted > does not commit a canceled change", async ({ page, visit, calls }) => {
@@ -345,7 +345,7 @@ test.describe("Slider", () => {
     const pointer = await mouse(page);
     await pointer.down(40);
     await pointer.up();
-    expect(await calls("commit")).toEqual([[40, "track-press"]]);
+    expect(await calls("commit")).toEqual([[40, "pointerup"]]);
     expect(await values(page)).toEqual([40]);
     await pointer.down(70);
     await pointer.up();
@@ -360,12 +360,12 @@ test.describe("Slider", () => {
     const pointer = await mouse(page);
     await pointer.down(40);
     await pointer.up();
-    expect(await calls("commit")).toEqual([[40, "track-press"]]);
+    expect(await calls("commit")).toEqual([[40, "pointerup"]]);
     await pointer.down(40);
     await pointer.to(50);
     await pointer.up();
     expect(await calls("change")).toHaveLength(2);
-    expect((await calls("change"))[1]!.slice(0, 2)).toEqual([50, "drag"]);
+    expect((await calls("change"))[1]!.slice(0, 2)).toEqual([50, "pointermove"]);
     expect(await calls("commit")).toHaveLength(1);
     expect(await values(page)).toEqual([40]);
   });
@@ -382,7 +382,7 @@ test.describe("Slider", () => {
       await pointer.to(60);
       await pointer.up();
       expect(await calls("change")).toHaveLength(2);
-      expect(await calls("commit")).toEqual([[committed, "drag"]]);
+      expect(await calls("commit")).toEqual([[committed, "pointerup"]]);
       expect(await values(page)).toEqual(all);
     });
 
@@ -391,12 +391,12 @@ test.describe("Slider", () => {
     const pointer = await mouse(page);
     await pointer.down(40);
     await pointer.up();
-    expect((await calls("change")).map((call) => call.slice(0, 3))).toEqual([[40, "track-press", 0]]);
-    expect(await calls("commit")).toEqual([[40, "track-press"]]);
+    expect((await calls("change")).map((call) => call.slice(0, 3))).toEqual([[40, "pointerdown", 0]]);
+    expect(await calls("commit")).toEqual([[40, "pointerup"]]);
     await thumbs(page).focus();
     await input(page, "23");
     expect(await calls("change")).toHaveLength(2);
-    expect((await calls("commit"))[1]).toEqual([23, "input-change"]);
+    expect((await calls("commit"))[1]).toEqual([23, "input"]);
     expect(await values(page)).toEqual([0]);
   });
 
@@ -433,7 +433,7 @@ test.describe("Slider", () => {
     expect(await calls("commit")).toEqual([]);
     await finger.end(2);
     expect(await calls("change")).toHaveLength(1);
-    expect(await calls("commit")).toEqual([[1, "drag"]]);
+    expect(await calls("commit")).toEqual([[1, "pointerup"]]);
   });
 
   test("events > does not call onValueCommitted on outside taps after a touch interaction", async ({ page, visit, calls }) => {
@@ -522,7 +522,7 @@ test.describe("Slider", () => {
   test("prop: onValueChange > is called when clicking on the control", async ({ page, visit, calls }) => {
     await visit("slider/Single");
     await (await mouse(page)).down(31);
-    expect(await calls("change")).toEqual([[31, "track-press", 0]]);
+    expect(await calls("change")).toEqual([[31, "pointerdown", 0]]);
   });
 
   test("prop: onValueChange > is not called when clicking on the thumb", async ({ page, visit, calls }) => {
@@ -540,14 +540,14 @@ test.describe("Slider", () => {
   test("prop: onValueChange > provides the change reason for input events", async ({ page, visit, calls }) => {
     await visit("slider/Twenty");
     await input(page, "35");
-    expect(await calls("change")).toEqual([[35, "input-change", 0]]);
+    expect(await calls("change")).toEqual([[35, "input", 0]]);
   });
 
   test("prop: onValueChange > provides the change reason for keyboard interactions", async ({ page, visit, calls }) => {
     await visit("slider/Forty");
     await thumbs(page).focus();
     await page.keyboard.press("ArrowRight");
-    expect(await calls("change")).toEqual([[41, "keyboard", 0]]);
+    expect(await calls("change")).toEqual([[41, "keydown", 0]]);
   });
 
   test("prop: onValueChange > shows :focus-visible after keyboard interaction following a pointer press", async ({ page, visit }) => {
@@ -565,7 +565,7 @@ test.describe("Slider", () => {
     const pointer = await mouse(page);
     await pointer.down(60);
     await pointer.to(80);
-    expect((await calls("change")).at(-1)).toEqual([[10, 40, 80], "drag", 2]);
+    expect((await calls("change")).at(-1)).toEqual([[10, 40, 80], "pointermove", 2]);
   });
 
   test("prop: onValueChange > should fire only when the value changes", async ({ page, visit, calls }) => {
@@ -587,7 +587,7 @@ test.describe("Slider", () => {
     await visit("slider/HeldThree");
     await thumbs(page).focus();
     await input(page, "4");
-    expect(await calls("change")).toEqual([[4, "input-change", 0, "held"]]);
+    expect(await calls("change")).toEqual([[4, "input", 0, "held"]]);
   });
 
   test("prop: onValueChange > onValueCommitted is called with the same value as the latest onValueChange when pointerUp occurs at a different location than onValueChange", async ({ page, visit, calls }) => {
@@ -597,7 +597,7 @@ test.describe("Slider", () => {
     await finger.move(15);
     await finger.end(20);
     expect((await calls("change")).map(([value]) => value)).toEqual([10, 15]);
-    expect(await calls("commit")).toEqual([[15, "drag"]]);
+    expect(await calls("commit")).toEqual([[15, "pointerup"]]);
   });
 
   for (const direction of ["ltr", "rtl"] as const)
@@ -610,7 +610,7 @@ test.describe("Slider", () => {
         const slider = page.getByRole("slider", { name: label, exact: true });
         await expect(slider).toBeFocused();
         await page.keyboard.press(key);
-        expect(await calls("change")).toEqual([[value, "keyboard", 0]]);
+        expect(await calls("change")).toEqual([[value, "keydown", 0]]);
         await expect(slider).toHaveAttribute("aria-valuenow", String(value));
       };
       const one = (title: string, label: string, key: string, value: number) =>

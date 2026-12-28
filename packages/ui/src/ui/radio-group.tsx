@@ -1,4 +1,3 @@
-import { changing, type ChangeDetails } from "../lib/change";
 import { cn } from "../lib/cn";
 import type { Props } from "../lib/props";
 
@@ -22,7 +21,7 @@ export type RadioGroupProps = Omit<Props<"div">, "onClick" | "onKeyDown"> & {
   required?: boolean;
   onClick?: (event: MouseEvent) => void;
   onKeyDown?: (event: KeyboardEvent) => void;
-  onValueChange?: (value: string, details: ChangeDetails) => void;
+  onValueChange?: (value: string, event: MouseEvent) => void;
 };
 
 export function RadioGroup({
@@ -86,11 +85,10 @@ export function RadioGroup({
         onClick?.(event);
         const item = event.target as HTMLInputElement;
         if (event.defaultPrevented || item.name !== shared || item.type !== "radio" || item.value === last) return;
-        const details = changing(event);
         const locked = readOnly || item.ariaReadOnly === "true";
-        if (!locked) onValueChange?.(item.value, details);
-        if (locked || details.isCanceled || (value !== null && value !== item.value)) event.preventDefault();
-        else last = item.value;
+        if (!locked) onValueChange?.(item.value, event);
+        if (locked || (value !== null && value !== item.value)) event.preventDefault();
+        else if (!event.defaultPrevented) last = item.value;
       }}
     >
       <Group.Provider value={{ name: shared, form: form ?? (name === undefined && !required ? "" : undefined), value: value ?? defaultValue, disabled, required }}>

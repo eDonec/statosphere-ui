@@ -1,9 +1,17 @@
 {
   "source": "examples/FromToMonth.test.tsx",
   "cases": {
-    "the previous button should be disabled": "open",
-    "the next button should be enabled": "open",
-    "when navigating to the last month > the previous button should not be disabled": "open",
-    "when navigating to the last month > the next button should be disabled": "open"
+    "the previous button should be disabled": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > FromToMonth > the previous button should be disabled"
+    },
+    "the next button should be enabled": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > FromToMonth > the next button should be enabled"
+    },
+    "when navigating to the last month > the previous button should not be disabled": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > FromToMonth > when navigating to the last month > the previous button should not be disabled"
+    },
+    "when navigating to the last month > the next button should be disabled": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > FromToMonth > when navigating to the last month > the next button should be disabled"
+    }
   }
 }

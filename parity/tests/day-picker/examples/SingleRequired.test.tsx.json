@@ -1,7 +1,11 @@
 {
   "source": "examples/SingleRequired.test.tsx",
   "cases": {
-    "when a day is clicked > should appear as selected": "open",
-    "when a day is clicked > when the day is clicked again > should appear as selected": "open"
+    "when a day is clicked > should appear as selected": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > SingleRequired > when a day is clicked > should appear as selected"
+    },
+    "when a day is clicked > when the day is clicked again > should appear as selected": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > SingleRequired > when a day is clicked > when the day is clicked again > should appear as selected"
+    }
   }
 }

@@ -1,9 +1,17 @@
 {
   "source": "examples/ContainerAttributes.test.tsx",
   "cases": {
-    "should have the \"id\" attribute": "open",
-    "should have the \"title\" attribute": "open",
-    "should have the \"lang\" attribute": "open",
-    "should have the data set attribute": "open"
+    "should have the \"id\" attribute": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > ContainerAttributes > should have the \"id\" attribute"
+    },
+    "should have the \"title\" attribute": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > ContainerAttributes > should have the \"title\" attribute"
+    },
+    "should have the \"lang\" attribute": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > ContainerAttributes > should have the \"lang\" attribute"
+    },
+    "should have the data set attribute": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > ContainerAttributes > should have the data set attribute"
+    }
   }
 }

@@ -1,7 +1,11 @@
 {
   "source": "examples/StartEndMonths.test.tsx",
   "cases": {
-    "the first month should be January 2024": "open",
-    "when navigating to the last month > the last month should be December 2025": "open"
+    "the first month should be January 2024": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > StartEndMonths > the first month should be January 2024"
+    },
+    "when navigating to the last month > the last month should be December 2025": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > StartEndMonths > when navigating to the last month > the last month should be December 2025"
+    }
   }
 }

@@ -1,6 +1,8 @@
 {
   "source": "src/formatters/formatYearDropdown.test.ts",
   "cases": {
-    "should return the formatted weekday name": "open"
+    "should return the formatted weekday name": {
+      "ported": "packages/ui/test/calendar/formatters.test.ts > formatYearDropdown > should return the formatted weekday name"
+    }
   }
 }

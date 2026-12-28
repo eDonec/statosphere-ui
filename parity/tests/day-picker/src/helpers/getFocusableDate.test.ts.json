@@ -1,19 +1,47 @@
 {
   "source": "src/helpers/getFocusableDate.test.ts",
   "cases": {
-    "should move after by day": "open",
-    "should move before by day": "open",
-    "should move after by month": "open",
-    "should move before by month": "open",
-    "should move after by week": "open",
-    "should move before by week": "open",
-    "should move after by year": "open",
-    "should move before by year": "open",
-    "should move after by endOfWeek": "open",
-    "should move after by startOfWeek": "open",
-    "should move after by endOfWeek when ISOWeek is true": "open",
-    "should move after by startOfWeek when ISOWeek is true": "open",
-    "should not move before startMonth": "open",
-    "should not move after endMonth": "open"
+    "should move after by day": {
+      "ported": "packages/ui/test/calendar/getFocusableDate.test.ts > should move after by day"
+    },
+    "should move before by day": {
+      "ported": "packages/ui/test/calendar/getFocusableDate.test.ts > should move before by day"
+    },
+    "should move after by month": {
+      "ported": "packages/ui/test/calendar/getFocusableDate.test.ts > should move after by month"
+    },
+    "should move before by month": {
+      "ported": "packages/ui/test/calendar/getFocusableDate.test.ts > should move before by month"
+    },
+    "should move after by week": {
+      "ported": "packages/ui/test/calendar/getFocusableDate.test.ts > should move after by week"
+    },
+    "should move before by week": {
+      "ported": "packages/ui/test/calendar/getFocusableDate.test.ts > should move before by week"
+    },
+    "should move after by year": {
+      "ported": "packages/ui/test/calendar/getFocusableDate.test.ts > should move after by year"
+    },
+    "should move before by year": {
+      "ported": "packages/ui/test/calendar/getFocusableDate.test.ts > should move before by year"
+    },
+    "should move after by endOfWeek": {
+      "ported": "packages/ui/test/calendar/getFocusableDate.test.ts > should move after by endOfWeek"
+    },
+    "should move after by startOfWeek": {
+      "ported": "packages/ui/test/calendar/getFocusableDate.test.ts > should move after by startOfWeek"
+    },
+    "should move after by endOfWeek when ISOWeek is true": {
+      "ported": "packages/ui/test/calendar/getFocusableDate.test.ts > should move after by endOfWeek when ISOWeek is true"
+    },
+    "should move after by startOfWeek when ISOWeek is true": {
+      "ported": "packages/ui/test/calendar/getFocusableDate.test.ts > should move after by startOfWeek when ISOWeek is true"
+    },
+    "should not move before startMonth": {
+      "ported": "packages/ui/test/calendar/getFocusableDate.test.ts > should not move before startMonth"
+    },
+    "should not move after endMonth": {
+      "ported": "packages/ui/test/calendar/getFocusableDate.test.ts > should not move after endMonth"
+    }
   }
 }

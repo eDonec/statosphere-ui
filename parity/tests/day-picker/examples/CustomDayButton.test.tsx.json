@@ -1,7 +1,11 @@
 {
   "source": "examples/CustomDayButton.test.tsx",
   "cases": {
-    "update the footer when a day is double clicked": "open",
-    "update the footer when a day is single clicked": "open"
+    "update the footer when a day is double clicked": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "update the footer when a day is single clicked": {
+      "open": "docs/upstream/function-props.md"
+    }
   }
 }

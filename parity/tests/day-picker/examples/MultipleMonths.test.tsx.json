@@ -1,10 +1,20 @@
 {
   "source": "examples/MultipleMonths.test.tsx",
   "cases": {
-    "should render 2 grids": "open",
-    "the first grid should be November": "open",
-    "the second grid should be December": "open",
-    "when the previous month button is clicked > the first month should be October": "open",
-    "when the previous month button is clicked > the first month should be November": "open"
+    "should render 2 grids": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > MultipleMonths > should render 2 grids"
+    },
+    "the first grid should be November": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > MultipleMonths > the first grid should be November"
+    },
+    "the second grid should be December": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > MultipleMonths > the second grid should be December"
+    },
+    "when the previous month button is clicked > the first month should be October": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > MultipleMonths > when the previous month button is clicked > the first month should be October"
+    },
+    "when the previous month button is clicked > the first month should be November": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > MultipleMonths > when the previous month button is clicked > the first month should be November"
+    }
   }
 }

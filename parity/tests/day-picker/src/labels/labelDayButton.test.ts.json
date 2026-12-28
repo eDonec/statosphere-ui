@@ -1,8 +1,14 @@
 {
   "source": "src/labels/labelDayButton.test.ts",
   "cases": {
-    "when the day is selected > return the label": "open",
-    "when the day is today > return the label": "open",
-    "should return the localized label": "open"
+    "when the day is selected > return the label": {
+      "ported": "packages/ui/test/calendar/labels.test.ts > labelDayButton > when the day is selected > return the label"
+    },
+    "when the day is today > return the label": {
+      "ported": "packages/ui/test/calendar/labels.test.ts > labelDayButton > when the day is today > return the label"
+    },
+    "should return the localized label": {
+      "ported": "packages/ui/test/calendar/labels.test.ts > labelDayButton > should return the localized label"
+    }
   }
 }

@@ -47,8 +47,4 @@ It compiles when `text` reads `value` and `own` itself, and when `chosen` reads 
 
 ## Blocks
 
-Every component with a controlled and an uncontrolled form that hands a computed value to a part. In `calendar`: the controlled `month`, and `startMonth` or `endMonth` that follow state.
-
-# Captures stop at the third level
-
-Severity: medium. `modifiers={{ booked: [{ dayOfWeek: [0, 6] }] }}` is an object of arrays of objects of arrays, four levels, and `SS1131` refuses it. JSON has no such limit. The calendar flattens it in the build, which costs it `modifiers` that follow state.
+Every component with a controlled and an uncontrolled form that hands a computed value to a part, when the choice is made with `||` or `??` on the live prop.

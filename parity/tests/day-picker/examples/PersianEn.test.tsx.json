@@ -1,7 +1,11 @@
 {
   "source": "examples/PersianEn.test.tsx",
   "cases": {
-    "should render Farvardin 1404": "open",
-    "should render 6 rows": "open"
+    "should render Farvardin 1404": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > PersianEn > should render Farvardin 1404"
+    },
+    "should render 6 rows": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > PersianEn > should render 6 rows"
+    }
   }
 }

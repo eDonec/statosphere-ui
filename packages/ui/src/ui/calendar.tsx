@@ -366,6 +366,7 @@ const classesOf = (captionLayout: string, showWeekNumber: boolean, variant: Butt
   };
 };
 
+const without = (names: string, others: string) => names.split(" ").filter((name) => !others.split(" ").includes(name)).join(" ");
 const flags = ["day", "disabled", "hidden", "outside", "focused", "today", "range_end", "range_middle", "range_start", "selected"] as const;
 
 export function Calendar({
@@ -440,7 +441,7 @@ export function Calendar({
   const labels = { ...defaultLabels, ...ownLabels };
   const turnNames = Object.fromEntries(parts.slice(-8).map((part) => [part, classes[part]])) as TurnNames;
   const dayStyles: Record<string, string> = { ...styles, ...modifiersStyles };
-  const looks: Record<string, string> = { ...Object.fromEntries(flags.map((name) => [name, classes[name]])), ...modifiersClassNames };
+  const looks: Record<string, string> = { ...Object.fromEntries(flags.map((name) => [name, name === "day" ? classes.day : without(classes[name], classes.day)])), ...modifiersClassNames };
   const formatters = formattersOf(ownFormatters);
   const yearFormat = formatters.formatYearDropdown ?? null;
   const numberText = formatters.formatWeekNumber ?? "{}";
@@ -452,7 +453,7 @@ export function Calendar({
   const years = captionLayout === "dropdown" || captionLayout === "dropdown-years";
   const interactive = mode !== undefined || onDayClick !== undefined;
   const monthFormat = formatters.formatMonthDropdown ?? { month: "short" };
-  const floating = !(given || defaultMonth || fixedToday);
+  const floating = $derived(!(given || defaultMonth || fixedToday));
   const system: System = { locale, calendar, numerals, weekStartsOn, firstWeekContainsDate, ISOWeek, broadcastCalendar };
   const weekdays = weekdaysOf(system, formatters);
 

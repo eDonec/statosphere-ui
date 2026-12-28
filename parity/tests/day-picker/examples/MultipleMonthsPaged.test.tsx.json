@@ -1,10 +1,20 @@
 {
   "source": "examples/MultipleMonthsPaged.test.tsx",
   "cases": {
-    "when rendering November 2021 > should render 2 grids": "open",
-    "when rendering November 2021 > the first grid should be November": "open",
-    "when rendering November 2021 > the second grid should be December": "open",
-    "when rendering November 2021 > when the previous month button is clicked > the first month should be September": "open",
-    "when rendering November 2021 > when the previous month button is clicked > the last month should be October": "open"
+    "when rendering November 2021 > should render 2 grids": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > MultipleMonthsPaged > when rendering November 2021 > should render 2 grids"
+    },
+    "when rendering November 2021 > the first grid should be November": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > MultipleMonthsPaged > when rendering November 2021 > the first grid should be November"
+    },
+    "when rendering November 2021 > the second grid should be December": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > MultipleMonthsPaged > when rendering November 2021 > the second grid should be December"
+    },
+    "when rendering November 2021 > when the previous month button is clicked > the first month should be September": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > MultipleMonthsPaged > when rendering November 2021 > when the previous month button is clicked > the first month should be September"
+    },
+    "when rendering November 2021 > when the previous month button is clicked > the last month should be October": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > MultipleMonthsPaged > when rendering November 2021 > when the previous month button is clicked > the last month should be October"
+    }
   }
 }

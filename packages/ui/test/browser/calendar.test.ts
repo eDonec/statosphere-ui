@@ -1,4 +1,6 @@
+import { readFileSync } from "node:fs";
 import type { Locator, Page } from "@playwright/test";
+import { HtmlValidate } from "html-validate";
 import { addDays, addMonths, formatDate } from "../../src/lib/dates";
 import { expect, test } from "./support";
 
@@ -80,6 +82,13 @@ suite("DayPicker", "2024-02-04", () => {
     expect(await calls("enter")).toContainEqual(["2024-02-04", true]);
     expect(await calls("leave")).toContainEqual(["2024-02-04", true]);
   });
+  for (const [name, path] of [["when interactive", "Single"], ["when not interactive", "Plain"]] as const) {
+    test(`${name} > render a valid HTML`, async ({ page, visit }) => {
+      await visit(`calendar/${path}`);
+      const report = await new HtmlValidate({ extends: ["html-validate:recommended"], rules: { "no-redundant-role": "off", "attribute-empty-style": "off" } }).validateString((await page.locator("main").innerHTML()).replaceAll(' style=""', ""));
+      expect(report.results.flatMap(({ messages }) => messages.map(({ ruleId, message }) => `${ruleId}: ${message}`))).toEqual([]);
+    });
+  }
   test.describe("when navLayout is set", () => {
     test.describe("when navLayout is set to 'around'", () => {
       opened("Around");
@@ -595,7 +604,7 @@ suite("Persian", "2024-12-22", () => {
 suite("PersianEn", "2025-03-22", () => {
   opened("PersianEn");
   test("should render Farvardin 1404", ({ page }) => expect(grid(page, "Farvardin 1404")).toBeVisible());
-  test("should render 6 rows", ({ page }) => expect(page.locator("tr:not([hidden])")).toHaveCount(6));
+  test("should render 6 rows", ({ page }) => expect(page.locator("tbody tr:not([hidden])")).toHaveCount(6));
 });
 
 suite("Range", "2024-01-01", () => {
@@ -617,6 +626,19 @@ suite("Range", "2024-01-01", () => {
   test("when a day in the range is clicked > when the day is clicked again > when a day in the range is clicked again > no day should be selected", async ({ page }) => {
     await clicks(dateButton(page, days[2]), 3);
     await expect(page.locator("td[aria-selected]")).toHaveCount(0);
+  });
+});
+
+suite("Range in the tree", "2024-01-01", () => {
+  opened("Range");
+  const tree = (page: Page) => expect(page.locator("#test"));
+  test("should match the snapshot", async ({ page }) => {
+    await tree(page).toMatchAriaSnapshot({ name: "range.aria.yml" });
+  });
+  test("should match the snapshot once no day is selected", async ({ page }) => {
+    await clicks(dateButton(page, "2020-06-18"), 3);
+    await page.locator("#test").evaluate(() => (document.activeElement as HTMLElement).blur());
+    await tree(page).toMatchAriaSnapshot({ name: "range-none.aria.yml" });
   });
 });
 
@@ -720,6 +742,20 @@ suite("StartEndMonths", "2021-11-25", () => {
 suite("StylingCss", "2021-11-25", () => {
   opened("StylingCss");
   test("the caption should use the custom class name", ({ page }) => expect(page.locator(".caption_aqua").first()).toHaveText("November 2021"));
+});
+
+suite("StylingCssModules", "2021-11-25", () => {
+  opened("StylingCssModules");
+  test("should match the snapshot", async ({ page }) => {
+    const outline = await page.locator('[data-slot="calendar"]').evaluate((root) => {
+      const line = (element: Element, depth: number): string[] => [
+        `${"  ".repeat(depth)}${element.localName} ${(element.getAttribute("class") ?? "").split(" ").filter((name) => name.startsWith("module_")).join(" ")}`.trimEnd(),
+        ...(element.localName === "svg" ? [] : [...element.children].flatMap((child) => line(child, depth + 1))),
+      ];
+      return line(root, 0).join("\n");
+    });
+    expect(outline).toBe(readFileSync(new URL("calendar.test.ts-snapshots/css-modules.txt", import.meta.url), "utf8").trimEnd());
+  });
 });
 
 suite("StylingInline", "2021-11-25", () => {

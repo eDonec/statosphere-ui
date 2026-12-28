@@ -1,10 +1,20 @@
 {
   "source": "src/helpers/getMonths.test.ts",
   "cases": {
-    "should return the correct months without ISO weeks and reverse months": "open",
-    "should handle ISO weeks": "open",
-    "should handle reverse months": "open",
-    "should handle fixed weeks": "open",
-    "should handle months with no dates": "open"
+    "should return the correct months without ISO weeks and reverse months": {
+      "covered": "packages/ui/test/calendar/grid.test.ts > months of a calendar > have as many weeks as they touch"
+    },
+    "should handle ISO weeks": {
+      "covered": "packages/ui/test/calendar/grid.test.ts > months of a calendar > have as many ISO weeks as they touch"
+    },
+    "should handle reverse months": {
+      "covered": "packages/ui/test/calendar/grid.test.ts > months of a calendar > stand in the other order when reversed"
+    },
+    "should handle fixed weeks": {
+      "covered": "packages/ui/test/calendar/grid.test.ts > months of a calendar > have six weeks when the weeks are fixed"
+    },
+    "should handle months with no dates": {
+      "excluded": "A month of this grid makes its own days. There is no list of days from elsewhere that could be empty."
+    }
   }
 }

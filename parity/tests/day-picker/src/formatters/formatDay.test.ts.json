@@ -1,6 +1,8 @@
 {
   "source": "src/formatters/formatDay.test.ts",
   "cases": {
-    "should return the formatted day": "open"
+    "should return the formatted day": {
+      "ported": "packages/ui/test/calendar/formatters.test.ts > formatDay > should return the formatted day"
+    }
   }
 }

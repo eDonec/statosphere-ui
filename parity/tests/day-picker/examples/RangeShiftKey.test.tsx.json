@@ -1,9 +1,17 @@
 {
   "source": "examples/RangeShiftKey.test.tsx",
   "cases": {
-    "when displaying November 2021 > when clicking on the 11th > the 11th day should have aria-selected true": "open",
-    "when displaying November 2021 > when clicking on the 11th > when clicking on the 13th > the 11th day should still have aria-selected true": "open",
-    "when displaying November 2021 > when clicking on the 11th > when clicking on the 13th > the 13th day not should not have aria-selected": "open",
-    "when displaying November 2021 > when clicking on the 11th > when pressing the Shift key > the 13th day should have aria-selected true": "open"
+    "when displaying November 2021 > when clicking on the 11th > the 11th day should have aria-selected true": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "when displaying November 2021 > when clicking on the 11th > when clicking on the 13th > the 11th day should still have aria-selected true": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "when displaying November 2021 > when clicking on the 11th > when clicking on the 13th > the 13th day not should not have aria-selected": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "when displaying November 2021 > when clicking on the 11th > when pressing the Shift key > the 13th day should have aria-selected true": {
+      "open": "docs/upstream/function-props.md"
+    }
   }
 }

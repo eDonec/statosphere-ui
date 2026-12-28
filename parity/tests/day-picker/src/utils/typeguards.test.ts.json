@@ -1,17 +1,41 @@
 {
   "source": "src/utils/typeguards.test.ts",
   "cases": {
-    "isDateInterval return true for valid DateInterval": "open",
-    "isDateInterval return false for invalid DateInterval": "open",
-    "isDateRange return true for valid DateRange": "open",
-    "isDateRange return false for invalid DateRange": "open",
-    "isDateAfterType return true for valid DateAfter": "open",
-    "isDateAfterType return false for invalid DateAfter": "open",
-    "isDateBeforeType return true for valid DateBefore": "open",
-    "isDateBeforeType return false for invalid DateBefore": "open",
-    "isDayOfWeekType return true for valid DayOfWeek": "open",
-    "isDayOfWeekType return false for invalid DayOfWeek": "open",
-    "isDatesArray return true for valid array of dates": "open",
-    "isDatesArray return false for invalid array of dates": "open"
+    "isDateInterval return true for valid DateInterval": {
+      "covered": "packages/ui/test/calendar/matchers.test.ts > the shape of a matcher > a DateInterval is known by its fields"
+    },
+    "isDateInterval return false for invalid DateInterval": {
+      "covered": "packages/ui/test/calendar/matchers.test.ts > the shape of a matcher > an empty object, null and undefined match nothing"
+    },
+    "isDateRange return true for valid DateRange": {
+      "covered": "packages/ui/test/calendar/matchers.test.ts > the shape of a matcher > a DateRange is known by its fields"
+    },
+    "isDateRange return false for invalid DateRange": {
+      "covered": "packages/ui/test/calendar/matchers.test.ts > the shape of a matcher > an empty object, null and undefined match nothing"
+    },
+    "isDateAfterType return true for valid DateAfter": {
+      "covered": "packages/ui/test/calendar/matchers.test.ts > the shape of a matcher > a DateAfter is known by its fields"
+    },
+    "isDateAfterType return false for invalid DateAfter": {
+      "covered": "packages/ui/test/calendar/matchers.test.ts > the shape of a matcher > an empty object, null and undefined match nothing"
+    },
+    "isDateBeforeType return true for valid DateBefore": {
+      "covered": "packages/ui/test/calendar/matchers.test.ts > the shape of a matcher > a DateBefore is known by its fields"
+    },
+    "isDateBeforeType return false for invalid DateBefore": {
+      "covered": "packages/ui/test/calendar/matchers.test.ts > the shape of a matcher > an empty object, null and undefined match nothing"
+    },
+    "isDayOfWeekType return true for valid DayOfWeek": {
+      "covered": "packages/ui/test/calendar/matchers.test.ts > the shape of a matcher > a DayOfWeek is known by its fields"
+    },
+    "isDayOfWeekType return false for invalid DayOfWeek": {
+      "covered": "packages/ui/test/calendar/matchers.test.ts > the shape of a matcher > an empty object, null and undefined match nothing"
+    },
+    "isDatesArray return true for valid array of dates": {
+      "covered": "packages/ui/test/calendar/matchers.test.ts > the shape of a matcher > a array of dates is known by its fields"
+    },
+    "isDatesArray return false for invalid array of dates": {
+      "covered": "packages/ui/test/calendar/matchers.test.ts > the shape of a matcher > an array of other objects is not an array of dates"
+    }
   }
 }

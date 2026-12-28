@@ -1,7 +1,11 @@
 {
   "source": "examples/TestCase2047.test.tsx",
   "cases": {
-    "disabled date renders with selected modifier": "open",
-    "when the calendar is focused > the disabled day should not have focused modifier": "open"
+    "disabled date renders with selected modifier": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > TestCase2047 > disabled date renders with selected modifier"
+    },
+    "when the calendar is focused > the disabled day should not have focused modifier": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > TestCase2047 > when the calendar is focused > the disabled day should not have focused modifier"
+    }
   }
 }

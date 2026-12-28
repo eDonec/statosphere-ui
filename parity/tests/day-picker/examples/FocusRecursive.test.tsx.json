@@ -1,6 +1,8 @@
 {
   "source": "examples/FocusRecursive.test.tsx",
   "cases": {
-    "the first selected day should have focus": "open"
+    "the first selected day should have focus": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > FocusRecursive > the first selected day should have focus"
+    }
   }
 }

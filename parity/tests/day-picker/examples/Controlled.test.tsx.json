@@ -1,7 +1,11 @@
 {
   "source": "examples/Controlled.test.tsx",
   "cases": {
-    "when the \"Today\" button is clicked > the button should be disabled": "open",
-    "when the \"Today\" button is clicked > should display the current month": "open"
+    "when the \"Today\" button is clicked > the button should be disabled": {
+      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+    },
+    "when the \"Today\" button is clicked > should display the current month": {
+      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+    }
   }
 }

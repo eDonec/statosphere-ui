@@ -1,6 +1,8 @@
 {
   "source": "examples/StylingCss.test.tsx",
   "cases": {
-    "the caption should use the custom class name": "open"
+    "the caption should use the custom class name": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > StylingCss > the caption should use the custom class name"
+    }
   }
 }

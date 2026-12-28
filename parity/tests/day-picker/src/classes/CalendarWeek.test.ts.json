@@ -1,7 +1,11 @@
 {
   "source": "src/classes/CalendarWeek.test.ts",
   "cases": {
-    "should have a weekNumber": "open",
-    "should have an array of days": "open"
+    "should have a weekNumber": {
+      "excluded": "Asserts that a constructor keeps the arguments it was given. The grid is plain data here, without classes."
+    },
+    "should have an array of days": {
+      "excluded": "Asserts that a constructor keeps the arguments it was given. The grid is plain data here, without classes."
+    }
   }
 }

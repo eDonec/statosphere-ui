@@ -1,6 +1,8 @@
 {
   "source": "src/useDayPicker.test.tsx",
   "cases": {
-    "useDayPicker > should return the context value when used within a DayPicker provider": "open"
+    "useDayPicker > should return the context value when used within a DayPicker provider": {
+      "excluded": "Asserts that a React hook returns the value of its React context."
+    }
   }
 }

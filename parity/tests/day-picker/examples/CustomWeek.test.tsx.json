@@ -1,7 +1,11 @@
 {
   "source": "examples/CustomWeek.test.tsx",
   "cases": {
-    "when a day is clicked > the whole week should appear selected": "open",
-    "when a day is clicked > when clicking the day again > the whole week should not be selected": "open"
+    "when a day is clicked > the whole week should appear selected": {
+      "open": "docs/upstream/capture-depth.md"
+    },
+    "when a day is clicked > when clicking the day again > the whole week should not be selected": {
+      "open": "docs/upstream/capture-depth.md"
+    }
   }
 }

@@ -1,6 +1,8 @@
 {
   "source": "examples/Persian.test.tsx",
   "cases": {
-    "should render دی 1403": "open"
+    "should render دی 1403": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Persian > should render دی 1403"
+    }
   }
 }

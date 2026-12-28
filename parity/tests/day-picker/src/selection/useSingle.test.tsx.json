@@ -1,7 +1,14 @@
 {
   "source": "src/selection/useSingle.test.tsx",
   "cases": {
-    "useSingle > uses the selected value from props when onSelect is provided": "open",
-    "useSingle > uses the internally selected value when onSelect is not provided": "open"
+    "useSingle > uses the selected value from props when onSelect is provided": {
+      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+    },
+    "useSingle > uses the internally selected value when onSelect is not provided": {
+      "covered": [
+        "packages/ui/test/calendar/selection.test.ts > single > takes the day, and gives it back unless required",
+        "packages/ui/test/browser/calendar.test.ts > Single > when a day is clicked > should appear as selected"
+      ]
+    }
   }
 }

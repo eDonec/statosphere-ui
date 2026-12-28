@@ -1,6 +1,8 @@
 {
   "source": "examples/Numerals.test.tsx",
   "cases": {
-    "should use Devanagari numerals": "open"
+    "should use Devanagari numerals": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Numerals > should use Devanagari numerals"
+    }
   }
 }

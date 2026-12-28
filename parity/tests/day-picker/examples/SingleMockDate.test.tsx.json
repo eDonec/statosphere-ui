@@ -1,7 +1,11 @@
 {
   "source": "examples/SingleMockDate.test.tsx",
   "cases": {
-    "when a day is clicked > should appear as selected": "open",
-    "when a day is clicked > when the day is clicked again > should not appear as selected": "open"
+    "when a day is clicked > should appear as selected": {
+      "covered": "packages/ui/test/browser/calendar.test.ts > Single > when a day is clicked > should appear as selected"
+    },
+    "when a day is clicked > when the day is clicked again > should not appear as selected": {
+      "covered": "packages/ui/test/browser/calendar.test.ts > Single > when a day is clicked > when the day is clicked again > should not appear as selected"
+    }
   }
 }

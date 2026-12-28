@@ -1,8 +1,14 @@
 {
   "source": "src/helpers/broadcastCalendar.test.ts",
   "cases": {
-    "broadcastCalendar > getBroadcastWeeksInMonth should return correct number of weeks": "open",
-    "broadcastCalendar > startOfBroadcastWeek should return correct start date": "open",
-    "broadcastCalendar > endOfBroadcastWeek should return correct end date": "open"
+    "broadcastCalendar > getBroadcastWeeksInMonth should return correct number of weeks": {
+      "ported": "packages/ui/test/calendar/broadcastCalendar.test.ts > broadcastCalendar > getBroadcastWeeksInMonth should return correct number of weeks"
+    },
+    "broadcastCalendar > startOfBroadcastWeek should return correct start date": {
+      "ported": "packages/ui/test/calendar/broadcastCalendar.test.ts > broadcastCalendar > startOfBroadcastWeek should return correct start date"
+    },
+    "broadcastCalendar > endOfBroadcastWeek should return correct end date": {
+      "ported": "packages/ui/test/calendar/broadcastCalendar.test.ts > broadcastCalendar > endOfBroadcastWeek should return correct end date"
+    }
   }
 }

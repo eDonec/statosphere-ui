@@ -1,11 +1,23 @@
 {
   "source": "examples/Input.test.tsx",
   "cases": {
-    "renders a textbox": "open",
-    "updates the calendar when a date is typed in": "open",
-    "updates the input when a day is picked from the calendar": "open",
-    "clears the selected days when an invalid date is entered": "open",
-    "updates the month when a date is typed in": "open",
-    "reset the selected date when the field is emptied": "open"
+    "renders a textbox": {
+      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+    },
+    "updates the calendar when a date is typed in": {
+      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+    },
+    "updates the input when a day is picked from the calendar": {
+      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+    },
+    "clears the selected days when an invalid date is entered": {
+      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+    },
+    "updates the month when a date is typed in": {
+      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+    },
+    "reset the selected date when the field is emptied": {
+      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+    }
   }
 }

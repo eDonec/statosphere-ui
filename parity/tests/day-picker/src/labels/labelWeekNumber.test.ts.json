@@ -1,6 +1,8 @@
 {
   "source": "src/labels/labelWeekNumber.test.ts",
   "cases": {
-    "should return the label": "open"
+    "should return the label": {
+      "ported": "packages/ui/test/calendar/labels.test.ts > labelWeekNumber > should return the label"
+    }
   }
 }

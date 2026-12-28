@@ -1,7 +1,11 @@
 {
   "source": "examples/DropdownMultipleMonths.test.tsx",
   "cases": {
-    "when choosing a month from the first dropdown > should display the month in the first dropdown": "open",
-    "when choosing a month from the third dropdown > should display the month selected the third dropdown": "open"
+    "when choosing a month from the first dropdown > should display the month in the first dropdown": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > DropdownMultipleMonths > when choosing a month from the first dropdown > should display the month in the first dropdown"
+    },
+    "when choosing a month from the third dropdown > should display the month selected the third dropdown": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > DropdownMultipleMonths > when choosing a month from the third dropdown > should display the month selected the third dropdown"
+    }
   }
 }

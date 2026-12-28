@@ -1,62 +1,176 @@
 {
   "source": "examples/Keyboard.test.tsx",
   "cases": {
-    "when text direction is ltr > when clicking the previous month button > should display the previous month": "open",
-    "when text direction is ltr > when clicking the next month button > should display the next month": "open",
-    "when text direction is ltr > when the first day is focused > the day button should be focused": "open",
-    "when text direction is ltr > when the first day is focused > when the Arrow Left is pressed > should display the previous month": "open",
-    "when text direction is ltr > when the first day is focused > when the Arrow Left is pressed > should focus the previous day": "open",
-    "when text direction is ltr > when the first day is focused > when the Arrow Right is pressed > should focus the next day": "open",
-    "when text direction is ltr > when the first day is focused > when the Arrow Up is pressed > should display the previous month": "open",
-    "when text direction is ltr > when the first day is focused > when the Arrow Up is pressed > should focus the day in the previous week": "open",
-    "when text direction is ltr > when the first day is focused > when the Arrow Down is pressed > should display the same month": "open",
-    "when text direction is ltr > when the first day is focused > when the Arrow Down is pressed > should focus the day in the next week": "open",
-    "when text direction is ltr > when the first day is focused > when Page Up is pressed > should display the previous month": "open",
-    "when text direction is ltr > when the first day is focused > when Page Up is pressed > should focus the day in the previous month": "open",
-    "when text direction is ltr > when the first day is focused > when Page Down is pressed > should display the next month": "open",
-    "when text direction is ltr > when the first day is focused > when Page Down is pressed > should focus the day in the next month": "open",
-    "when text direction is ltr > when the first day is focused > when Shift + Page Up is pressed > should display the previous year": "open",
-    "when text direction is ltr > when the first day is focused > when Shift + Page Up is pressed > should focus the day in the previous year": "open",
-    "when text direction is ltr > when the first day is focused > when Shift + Page Down is pressed > should display the next year": "open",
-    "when text direction is ltr > when the first day is focused > when Shift + Page Down is pressed > should focus the day in the next yeaer": "open",
-    "when text direction is ltr > when the first day is focused > when Home is pressed > should focus the start of the week": "open",
-    "when text direction is ltr > when the first day is focused > when End is pressed > should focus the end of the week": "open",
-    "when text direction is ltr > when the last day is focused > when the Arrow Right is pressed > should display the next month": "open",
-    "when text direction is ltr > when the last day is focused > when the Arrow Right is pressed > should focus the next day": "open",
-    "when text direction is ltr > when the last day is focused > when the Arrow Left is pressed > should display the same month": "open",
-    "when text direction is ltr > when the last day is focused > when the Arrow Left is pressed > should focus the previous day": "open",
-    "when text direction is ltr > when the last day is focused > when the Arrow Up is pressed > should display the same month": "open",
-    "when text direction is ltr > when the last day is focused > when the Arrow Up is pressed > should focus the day in the previous week": "open",
-    "when text direction is ltr > when the last day is focused > when the Arrow Down is pressed > should display the next month": "open",
-    "when text direction is ltr > when the last day is focused > when the Arrow Down is pressed > should focus the day in the next week": "open",
-    "when text direction is rtl > when clicking the previous month button > should display the previous month": "open",
-    "when text direction is rtl > when clicking the next month button > should display the next month": "open",
-    "when text direction is rtl > when the first day is focused > the day button should be focused": "open",
-    "when text direction is rtl > when the first day is focused > when the Arrow Left is pressed > should focus the next day": "open",
-    "when text direction is rtl > when the first day is focused > when the Arrow Right is pressed > should display the previous month": "open",
-    "when text direction is rtl > when the first day is focused > when the Arrow Right is pressed > should focus the previous day": "open",
-    "when text direction is rtl > when the first day is focused > when the Arrow Up is pressed > should display the previous month": "open",
-    "when text direction is rtl > when the first day is focused > when the Arrow Up is pressed > should focus the day in the previous week": "open",
-    "when text direction is rtl > when the first day is focused > when the Arrow Down is pressed > should display the same month": "open",
-    "when text direction is rtl > when the first day is focused > when the Arrow Down is pressed > should focus the day in the next week": "open",
-    "when text direction is rtl > when the first day is focused > when Page Up is pressed > should display the previous month": "open",
-    "when text direction is rtl > when the first day is focused > when Page Up is pressed > should focus the day in the previous month": "open",
-    "when text direction is rtl > when the first day is focused > when Page Down is pressed > should display the next month": "open",
-    "when text direction is rtl > when the first day is focused > when Page Down is pressed > should focus the day in the next month": "open",
-    "when text direction is rtl > when the first day is focused > when Shift + Page Up is pressed > should display the previous year": "open",
-    "when text direction is rtl > when the first day is focused > when Shift + Page Up is pressed > should focus the day in the previous year": "open",
-    "when text direction is rtl > when the first day is focused > when Shift + Page Down is pressed > should display the next year": "open",
-    "when text direction is rtl > when the first day is focused > when Shift + Page Down is pressed > should focus the day in the next yeaer": "open",
-    "when text direction is rtl > when the first day is focused > when Home is pressed > should focus the start of the week": "open",
-    "when text direction is rtl > when the first day is focused > when End is pressed > should focus the end of the week": "open",
-    "when text direction is rtl > when the last day is focused > when the Arrow Right is pressed > should focus the previous day": "open",
-    "when text direction is rtl > when the last day is focused > when the Arrow Left is pressed > should display the next month": "open",
-    "when text direction is rtl > when the last day is focused > when the Arrow Left is pressed > should focus the next day": "open",
-    "when text direction is rtl > when the last day is focused > when the Arrow Up is pressed > should display the same month": "open",
-    "when text direction is rtl > when the last day is focused > when the Arrow Up is pressed > should focus the day in the previous week": "open",
-    "when text direction is rtl > when the last day is focused > when the Arrow Down is pressed > should display the next month": "open",
-    "when text direction is rtl > when the last day is focused > when the Arrow Down is pressed > should focus the day in the next week": "open",
-    "when week is set to start on a Monday > when Home is pressed > should focus the start of the week being Monday": "open",
-    "when week is set to start on a Monday > when End is pressed > should focus the end of the week being Sunday": "open"
+    "when text direction is ltr > when clicking the previous month button > should display the previous month": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is ltr > when clicking the previous month button > should display the previous month"
+    },
+    "when text direction is ltr > when clicking the next month button > should display the next month": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is ltr > when clicking the next month button > should display the next month"
+    },
+    "when text direction is ltr > when the first day is focused > the day button should be focused": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is ltr > when the first day is focused > the day button should be focused"
+    },
+    "when text direction is ltr > when the first day is focused > when the Arrow Left is pressed > should display the previous month": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is ltr > when the first day is focused > when the Arrow Left is pressed > should display the previous month"
+    },
+    "when text direction is ltr > when the first day is focused > when the Arrow Left is pressed > should focus the previous day": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is ltr > when the first day is focused > when the Arrow Left is pressed > should focus the previous day"
+    },
+    "when text direction is ltr > when the first day is focused > when the Arrow Right is pressed > should focus the next day": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is ltr > when the first day is focused > when the Arrow Right is pressed > should focus the next day"
+    },
+    "when text direction is ltr > when the first day is focused > when the Arrow Up is pressed > should display the previous month": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is ltr > when the first day is focused > when the Arrow Up is pressed > should display the previous month"
+    },
+    "when text direction is ltr > when the first day is focused > when the Arrow Up is pressed > should focus the day in the previous week": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is ltr > when the first day is focused > when the Arrow Up is pressed > should focus the day in the previous week"
+    },
+    "when text direction is ltr > when the first day is focused > when the Arrow Down is pressed > should display the same month": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is ltr > when the first day is focused > when the Arrow Down is pressed > should display the same month"
+    },
+    "when text direction is ltr > when the first day is focused > when the Arrow Down is pressed > should focus the day in the next week": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is ltr > when the first day is focused > when the Arrow Down is pressed > should focus the day in the next week"
+    },
+    "when text direction is ltr > when the first day is focused > when Page Up is pressed > should display the previous month": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is ltr > when the first day is focused > when Page Up is pressed > should display the previous month"
+    },
+    "when text direction is ltr > when the first day is focused > when Page Up is pressed > should focus the day in the previous month": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is ltr > when the first day is focused > when Page Up is pressed > should focus the day in the previous month"
+    },
+    "when text direction is ltr > when the first day is focused > when Page Down is pressed > should display the next month": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is ltr > when the first day is focused > when Page Down is pressed > should display the next month"
+    },
+    "when text direction is ltr > when the first day is focused > when Page Down is pressed > should focus the day in the next month": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is ltr > when the first day is focused > when Page Down is pressed > should focus the day in the next month"
+    },
+    "when text direction is ltr > when the first day is focused > when Shift + Page Up is pressed > should display the previous year": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is ltr > when the first day is focused > when Shift + Page Up is pressed > should display the previous year"
+    },
+    "when text direction is ltr > when the first day is focused > when Shift + Page Up is pressed > should focus the day in the previous year": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is ltr > when the first day is focused > when Shift + Page Up is pressed > should focus the day in the previous year"
+    },
+    "when text direction is ltr > when the first day is focused > when Shift + Page Down is pressed > should display the next year": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is ltr > when the first day is focused > when Shift + Page Down is pressed > should display the next year"
+    },
+    "when text direction is ltr > when the first day is focused > when Shift + Page Down is pressed > should focus the day in the next yeaer": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is ltr > when the first day is focused > when Shift + Page Down is pressed > should focus the day in the next yeaer"
+    },
+    "when text direction is ltr > when the first day is focused > when Home is pressed > should focus the start of the week": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is ltr > when the first day is focused > when Home is pressed > should focus the start of the week"
+    },
+    "when text direction is ltr > when the first day is focused > when End is pressed > should focus the end of the week": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is ltr > when the first day is focused > when End is pressed > should focus the end of the week"
+    },
+    "when text direction is ltr > when the last day is focused > when the Arrow Right is pressed > should display the next month": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is ltr > when the last day is focused > when the Arrow Right is pressed > should display the next month"
+    },
+    "when text direction is ltr > when the last day is focused > when the Arrow Right is pressed > should focus the next day": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is ltr > when the last day is focused > when the Arrow Right is pressed > should focus the next day"
+    },
+    "when text direction is ltr > when the last day is focused > when the Arrow Left is pressed > should display the same month": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is ltr > when the last day is focused > when the Arrow Left is pressed > should display the same month"
+    },
+    "when text direction is ltr > when the last day is focused > when the Arrow Left is pressed > should focus the previous day": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is ltr > when the last day is focused > when the Arrow Left is pressed > should focus the previous day"
+    },
+    "when text direction is ltr > when the last day is focused > when the Arrow Up is pressed > should display the same month": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is ltr > when the last day is focused > when the Arrow Up is pressed > should display the same month"
+    },
+    "when text direction is ltr > when the last day is focused > when the Arrow Up is pressed > should focus the day in the previous week": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is ltr > when the last day is focused > when the Arrow Up is pressed > should focus the day in the previous week"
+    },
+    "when text direction is ltr > when the last day is focused > when the Arrow Down is pressed > should display the next month": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is ltr > when the last day is focused > when the Arrow Down is pressed > should display the next month"
+    },
+    "when text direction is ltr > when the last day is focused > when the Arrow Down is pressed > should focus the day in the next week": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is ltr > when the last day is focused > when the Arrow Down is pressed > should focus the day in the next week"
+    },
+    "when text direction is rtl > when clicking the previous month button > should display the previous month": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is rtl > when clicking the previous month button > should display the previous month"
+    },
+    "when text direction is rtl > when clicking the next month button > should display the next month": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is rtl > when clicking the next month button > should display the next month"
+    },
+    "when text direction is rtl > when the first day is focused > the day button should be focused": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is rtl > when the first day is focused > the day button should be focused"
+    },
+    "when text direction is rtl > when the first day is focused > when the Arrow Left is pressed > should focus the next day": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is rtl > when the first day is focused > when the Arrow Left is pressed > should focus the next day"
+    },
+    "when text direction is rtl > when the first day is focused > when the Arrow Right is pressed > should display the previous month": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is rtl > when the first day is focused > when the Arrow Right is pressed > should display the previous month"
+    },
+    "when text direction is rtl > when the first day is focused > when the Arrow Right is pressed > should focus the previous day": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is rtl > when the first day is focused > when the Arrow Right is pressed > should focus the previous day"
+    },
+    "when text direction is rtl > when the first day is focused > when the Arrow Up is pressed > should display the previous month": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is rtl > when the first day is focused > when the Arrow Up is pressed > should display the previous month"
+    },
+    "when text direction is rtl > when the first day is focused > when the Arrow Up is pressed > should focus the day in the previous week": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is rtl > when the first day is focused > when the Arrow Up is pressed > should focus the day in the previous week"
+    },
+    "when text direction is rtl > when the first day is focused > when the Arrow Down is pressed > should display the same month": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is rtl > when the first day is focused > when the Arrow Down is pressed > should display the same month"
+    },
+    "when text direction is rtl > when the first day is focused > when the Arrow Down is pressed > should focus the day in the next week": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is rtl > when the first day is focused > when the Arrow Down is pressed > should focus the day in the next week"
+    },
+    "when text direction is rtl > when the first day is focused > when Page Up is pressed > should display the previous month": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is rtl > when the first day is focused > when Page Up is pressed > should display the previous month"
+    },
+    "when text direction is rtl > when the first day is focused > when Page Up is pressed > should focus the day in the previous month": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is rtl > when the first day is focused > when Page Up is pressed > should focus the day in the previous month"
+    },
+    "when text direction is rtl > when the first day is focused > when Page Down is pressed > should display the next month": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is rtl > when the first day is focused > when Page Down is pressed > should display the next month"
+    },
+    "when text direction is rtl > when the first day is focused > when Page Down is pressed > should focus the day in the next month": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is rtl > when the first day is focused > when Page Down is pressed > should focus the day in the next month"
+    },
+    "when text direction is rtl > when the first day is focused > when Shift + Page Up is pressed > should display the previous year": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is rtl > when the first day is focused > when Shift + Page Up is pressed > should display the previous year"
+    },
+    "when text direction is rtl > when the first day is focused > when Shift + Page Up is pressed > should focus the day in the previous year": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is rtl > when the first day is focused > when Shift + Page Up is pressed > should focus the day in the previous year"
+    },
+    "when text direction is rtl > when the first day is focused > when Shift + Page Down is pressed > should display the next year": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is rtl > when the first day is focused > when Shift + Page Down is pressed > should display the next year"
+    },
+    "when text direction is rtl > when the first day is focused > when Shift + Page Down is pressed > should focus the day in the next yeaer": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is rtl > when the first day is focused > when Shift + Page Down is pressed > should focus the day in the next yeaer"
+    },
+    "when text direction is rtl > when the first day is focused > when Home is pressed > should focus the start of the week": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is rtl > when the first day is focused > when Home is pressed > should focus the start of the week"
+    },
+    "when text direction is rtl > when the first day is focused > when End is pressed > should focus the end of the week": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is rtl > when the first day is focused > when End is pressed > should focus the end of the week"
+    },
+    "when text direction is rtl > when the last day is focused > when the Arrow Right is pressed > should focus the previous day": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is rtl > when the last day is focused > when the Arrow Right is pressed > should focus the previous day"
+    },
+    "when text direction is rtl > when the last day is focused > when the Arrow Left is pressed > should display the next month": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is rtl > when the last day is focused > when the Arrow Left is pressed > should display the next month"
+    },
+    "when text direction is rtl > when the last day is focused > when the Arrow Left is pressed > should focus the next day": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is rtl > when the last day is focused > when the Arrow Left is pressed > should focus the next day"
+    },
+    "when text direction is rtl > when the last day is focused > when the Arrow Up is pressed > should display the same month": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is rtl > when the last day is focused > when the Arrow Up is pressed > should display the same month"
+    },
+    "when text direction is rtl > when the last day is focused > when the Arrow Up is pressed > should focus the day in the previous week": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is rtl > when the last day is focused > when the Arrow Up is pressed > should focus the day in the previous week"
+    },
+    "when text direction is rtl > when the last day is focused > when the Arrow Down is pressed > should display the next month": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is rtl > when the last day is focused > when the Arrow Down is pressed > should display the next month"
+    },
+    "when text direction is rtl > when the last day is focused > when the Arrow Down is pressed > should focus the day in the next week": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when text direction is rtl > when the last day is focused > when the Arrow Down is pressed > should focus the day in the next week"
+    },
+    "when week is set to start on a Monday > when Home is pressed > should focus the start of the week being Monday": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when week is set to start on a Monday > when Home is pressed > should focus the start of the week being Monday"
+    },
+    "when week is set to start on a Monday > when End is pressed > should focus the end of the week being Sunday": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Keyboard > when week is set to start on a Monday > when End is pressed > should focus the end of the week being Sunday"
+    }
   }
 }

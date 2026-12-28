@@ -1,6 +1,8 @@
 {
   "source": "examples/WeeknumberCustom.test.tsx",
   "cases": {
-    "should display the 1st week (even if December)": "open"
+    "should display the 1st week (even if December)": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > WeeknumberCustom > should display the 1st week (even if December)"
+    }
   }
 }

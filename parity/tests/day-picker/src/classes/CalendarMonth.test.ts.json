@@ -1,7 +1,11 @@
 {
   "source": "src/classes/CalendarMonth.test.ts",
   "cases": {
-    "should have a date property": "open",
-    "should have a weeks property": "open"
+    "should have a date property": {
+      "excluded": "Asserts that a constructor keeps the arguments it was given. The grid is plain data here, without classes."
+    },
+    "should have a weeks property": {
+      "excluded": "Asserts that a constructor keeps the arguments it was given. The grid is plain data here, without classes."
+    }
   }
 }

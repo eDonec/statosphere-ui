@@ -1,7 +1,8 @@
-import { Calendar } from "@statosphere/ui/calendar";
+import { Calendar, getDefaultClassNames } from "@statosphere/ui/calendar";
 import { record } from "../record";
 
 const range = { from: "2020-06-15", to: "2020-06-19" };
+const modules = Object.fromEntries(Object.keys(getDefaultClassNames()).map((part) => [part, `module_${part}`]));
 const june = { month: "2022-06-01", today: "2022-06-10" };
 
 export const Plain = () => <Calendar data-testid="test" />;
@@ -67,6 +68,7 @@ export const Animated = () => <Calendar animate />;
 export const AnimatedTwo = () => <Calendar animate numberOfMonths={2} />;
 export const StartEndMonths = () => <Calendar defaultMonth="2024-01-01" startMonth="2024-01-01" endMonth="2025-12-01" />;
 export const StylingCss = () => <Calendar data-testid="test" classNames={{ month_caption: "caption_aqua" }} />;
+export const StylingCssModules = () => <Calendar mode="single" classNames={modules} />;
 export const StylingInline = () => <Calendar styles={{ month_caption: "color: red" }} />;
 export const TestCase2047 = () => <Calendar defaultMonth="2024-06-01" mode="single" required selected="2024-06-10" disabled="2024-06-10" />;
 export const TestCase2389 = () => <Calendar mode="range" startMonth="2024-07-01" endMonth="2025-07-31" />;

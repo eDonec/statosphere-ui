@@ -1,9 +1,17 @@
 {
   "source": "examples/ModifiersDisabled.test.tsx",
   "cases": {
-    "the day 2024-07-05T23:00:00.000Z should be disabled": "open",
-    "the day 2024-07-12T23:00:00.000Z should be disabled": "open",
-    "the day 2024-07-19T23:00:00.000Z should be disabled": "open",
-    "the day 2024-07-26T23:00:00.000Z should be disabled": "open"
+    "the day 2024-07-05T23:00:00.000Z should be disabled": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > ModifiersDisabled > the day 2024-07-06 should be disabled"
+    },
+    "the day 2024-07-12T23:00:00.000Z should be disabled": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > ModifiersDisabled > the day 2024-07-13 should be disabled"
+    },
+    "the day 2024-07-19T23:00:00.000Z should be disabled": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > ModifiersDisabled > the day 2024-07-20 should be disabled"
+    },
+    "the day 2024-07-26T23:00:00.000Z should be disabled": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > ModifiersDisabled > the day 2024-07-27 should be disabled"
+    }
   }
 }

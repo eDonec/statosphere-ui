@@ -1,9 +1,17 @@
 {
   "source": "src/helpers/useControlledValue.test.ts",
   "cases": {
-    "when the value is controlled > should return the controlled value": "open",
-    "when the value is controlled > when setting a new value > should return the controlled value instead": "open",
-    "when the value is not controlled > should return the value": "open",
-    "when the value is not controlled > when setting a new value > should return the new value": "open"
+    "when the value is controlled > should return the controlled value": {
+      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+    },
+    "when the value is controlled > when setting a new value > should return the controlled value instead": {
+      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+    },
+    "when the value is not controlled > should return the value": {
+      "covered": "packages/ui/test/browser/calendar.test.ts > Single > when a day is clicked > should appear as selected"
+    },
+    "when the value is not controlled > when setting a new value > should return the new value": {
+      "covered": "packages/ui/test/browser/calendar.test.ts > Single > when a day is clicked > should appear as selected"
+    }
   }
 }

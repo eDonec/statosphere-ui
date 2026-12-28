@@ -1,7 +1,14 @@
 {
   "source": "src/selection/useMulti.test.tsx",
   "cases": {
-    "useMulti > uses the selected value from props when onSelect is provided": "open",
-    "useMulti > uses the internally selected value when onSelect is not provided": "open"
+    "useMulti > uses the selected value from props when onSelect is provided": {
+      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+    },
+    "useMulti > uses the internally selected value when onSelect is not provided": {
+      "covered": [
+        "packages/ui/test/calendar/selection.test.ts > multiple > adds a day and takes it away",
+        "packages/ui/test/browser/calendar.test.ts > Multiple > when a day is clicked > when a second day is clicked > the second day should appear as selected"
+      ]
+    }
   }
 }

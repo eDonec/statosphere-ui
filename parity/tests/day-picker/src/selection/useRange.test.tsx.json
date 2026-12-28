@@ -1,12 +1,40 @@
 {
   "source": "src/selection/useRange.test.tsx",
   "cases": {
-    "useRange > initialize with initiallySelected date range": "open",
-    "useRange > update the selected range on select": "open",
-    "useRange > reset range if new range exceeds max days": "open",
-    "useRange > reset range if new range is less than min days": "open",
-    "useRange > exclude disabled dates when selecting range": "open",
-    "useRange > uses the selected value from props when onSelect is provided": "open",
-    "useRange > uses the internally selected value when onSelect is not provided": "open"
+    "useRange > initialize with initiallySelected date range": {
+      "covered": [
+        "packages/ui/test/browser/calendar.test.ts > Range > 2020-06-16 should be selected",
+        "packages/ui/test/browser/calendar.test.ts > Range > 2020-06-17 should be selected",
+        "packages/ui/test/browser/calendar.test.ts > Range > 2020-06-18 should be selected",
+        "packages/ui/test/browser/calendar.test.ts > Range > 2020-06-19 should be selected"
+      ]
+    },
+    "useRange > update the selected range on select": {
+      "covered": [
+        "packages/ui/test/calendar/selection.test.ts > range > update the selected range on select",
+        "packages/ui/test/browser/calendar.test.ts > RangeMinMax > when a day is clicked > when the day after min is clicked > a range should be selected"
+      ]
+    },
+    "useRange > reset range if new range exceeds max days": {
+      "covered": [
+        "packages/ui/test/calendar/selection.test.ts > range > reset range if new range exceeds max days",
+        "packages/ui/test/calendar/selection.test.ts > range > a first day over nothing is a whole range when max is given"
+      ]
+    },
+    "useRange > reset range if new range is less than min days": {
+      "covered": "packages/ui/test/calendar/selection.test.ts > range > reset range if new range is less than min days"
+    },
+    "useRange > exclude disabled dates when selecting range": {
+      "covered": "packages/ui/test/calendar/selection.test.ts > range > exclude disabled dates when selecting range"
+    },
+    "useRange > uses the selected value from props when onSelect is provided": {
+      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+    },
+    "useRange > uses the internally selected value when onSelect is not provided": {
+      "covered": [
+        "packages/ui/test/calendar/selection.test.ts > range > update the selected range on select",
+        "packages/ui/test/browser/calendar.test.ts > RangeMinMax > when a day is clicked > when the day after min is clicked > a range should be selected"
+      ]
+    }
   }
 }

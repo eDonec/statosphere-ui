@@ -1,7 +1,11 @@
 {
   "source": "src/classes/CalendarDay.test.ts",
   "cases": {
-    "should set `displayMonth` to undefined when date and `displayMonth` are in the same month": "open",
-    "should set `displayMonth` to the given `displayMonth` when date and `displayMonth` are not in the same month": "open"
+    "should set `displayMonth` to undefined when date and `displayMonth` are in the same month": {
+      "covered": "packages/ui/test/calendar/grid.test.ts > days of a calendar > are outside when they are of another month than the one shown"
+    },
+    "should set `displayMonth` to the given `displayMonth` when date and `displayMonth` are not in the same month": {
+      "covered": "packages/ui/test/calendar/grid.test.ts > days of a calendar > are outside when they are of another month than the one shown"
+    }
   }
 }

@@ -1,17 +1,41 @@
 {
   "source": "src/utils/dateMatchModifiers.test.ts",
   "cases": {
-    "when the matcher is a boolean > should return the boolean": "open",
-    "when matching the same day > should return true": "open",
-    "when matching an array of dates including the day > should return true": "open",
-    "when matching date range > should return true": "open",
-    "when matching the day of week > should return true": "open",
-    "when matching date interval (closed) > should return true for the included day": "open",
-    "when matching date interval (open) > should return false": "open",
-    "when matching date interval (open) > should return true for the days before": "open",
-    "when matching date interval (open) > should return true for the days after": "open",
-    "when matching the date after > should return true": "open",
-    "when matching the date before > should return true": "open",
-    "when the matcher is a function > should return the result of the function": "open"
+    "when the matcher is a boolean > should return the boolean": {
+      "ported": "packages/ui/test/calendar/dateMatchModifiers.test.ts > when the matcher is a boolean > should return the boolean"
+    },
+    "when matching the same day > should return true": {
+      "ported": "packages/ui/test/calendar/dateMatchModifiers.test.ts > when matching the same day > should return true"
+    },
+    "when matching an array of dates including the day > should return true": {
+      "ported": "packages/ui/test/calendar/dateMatchModifiers.test.ts > when matching an array of dates including the day > should return true"
+    },
+    "when matching date range > should return true": {
+      "ported": "packages/ui/test/calendar/dateMatchModifiers.test.ts > when matching date range > should return true"
+    },
+    "when matching the day of week > should return true": {
+      "ported": "packages/ui/test/calendar/dateMatchModifiers.test.ts > when matching the day of week > should return true"
+    },
+    "when matching date interval (closed) > should return true for the included day": {
+      "ported": "packages/ui/test/calendar/dateMatchModifiers.test.ts > when matching date interval (closed) > should return true for the included day"
+    },
+    "when matching date interval (open) > should return false": {
+      "ported": "packages/ui/test/calendar/dateMatchModifiers.test.ts > when matching date interval (open) > should return false"
+    },
+    "when matching date interval (open) > should return true for the days before": {
+      "ported": "packages/ui/test/calendar/dateMatchModifiers.test.ts > when matching date interval (open) > should return true for the days before"
+    },
+    "when matching date interval (open) > should return true for the days after": {
+      "ported": "packages/ui/test/calendar/dateMatchModifiers.test.ts > when matching date interval (open) > should return true for the days after"
+    },
+    "when matching the date after > should return true": {
+      "ported": "packages/ui/test/calendar/dateMatchModifiers.test.ts > when matching the date after > should return true"
+    },
+    "when matching the date before > should return true": {
+      "ported": "packages/ui/test/calendar/dateMatchModifiers.test.ts > when matching the date before > should return true"
+    },
+    "when the matcher is a function > should return the result of the function": {
+      "ported": "packages/ui/test/calendar/dateMatchModifiers.test.ts > when the matcher is a function > should return the result of the function"
+    }
   }
 }

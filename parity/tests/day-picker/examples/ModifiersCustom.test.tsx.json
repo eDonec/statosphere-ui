@@ -1,9 +1,17 @@
 {
   "source": "examples/ModifiersCustom.test.tsx",
   "cases": {
-    "2024-06-07T23:00:00.000Z should have the booked style": "open",
-    "2024-06-08T23:00:00.000Z should have the booked style": "open",
-    "2021-06-09T23:00:00.000Z should have the booked style": "open",
-    "2024-05-31T23:00:00.000Z should have the booked style": "open"
+    "2024-06-07T23:00:00.000Z should have the booked style": {
+      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+    },
+    "2024-06-08T23:00:00.000Z should have the booked style": {
+      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+    },
+    "2021-06-09T23:00:00.000Z should have the booked style": {
+      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+    },
+    "2024-05-31T23:00:00.000Z should have the booked style": {
+      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+    }
   }
 }

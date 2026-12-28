@@ -41,6 +41,10 @@ It compiles. Whether a handler is given is known in the build and never changes,
 
 The message leads away from the cause: it does not say that `live` is taken for a value that follows state, nor why, and its fix, `String(live ? <button> … : <span> …)`, would print an object.
 
+The same cause has a second face. `const chosen = $derived(onSelect !== undefined ? selected : own)` is right, and a value derived from it cannot be handed to a child: `SS1900 State that reaches the prop days by a way the compiler does not follow`. With a fixed boolean in place of `onSelect !== undefined` it compiles.
+
 ## Blocks
 
-`onDayClick` on `Calendar`: days are buttons when a day can be picked, and plain text otherwise. Cases `ModifiersCustom`, `ModifiersToday`, `CustomSingle`, `CustomMultiple` and `CustomWeek` of day-picker.
+`onSelect` on `Calendar`, in every use: a calendar that is given it shows what the page selected, as in day-picker. That is `calendar-demo`, `calendar-range`, `calendar-presets` and every date picker.
+
+`onDayClick` on `Calendar`: days are buttons when a day can be picked, and plain text otherwise. Cases `ModifiersCustom` and `ModifiersToday` of day-picker.

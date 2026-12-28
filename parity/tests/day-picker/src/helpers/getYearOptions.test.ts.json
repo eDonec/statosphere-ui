@@ -1,7 +1,11 @@
 {
   "source": "src/helpers/getYearOptions.test.ts",
   "cases": {
-    "return undefined if navStart or navEnd are not set": "open",
-    "return correct dropdown options": "open"
+    "return undefined if navStart or navEnd are not set": {
+      "ported": "packages/ui/test/calendar/getYearOptions.test.ts > return undefined if navStart or navEnd are not set"
+    },
+    "return correct dropdown options": {
+      "ported": "packages/ui/test/calendar/getYearOptions.test.ts > return correct dropdown options"
+    }
   }
 }

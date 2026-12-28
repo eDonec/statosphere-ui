@@ -1,6 +1,8 @@
 {
   "source": "examples/TestCase2585.test.tsx",
   "cases": {
-    "should render 42*12 days": "open"
+    "should render 42*12 days": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > TestCase2585 > should render 42*12 days"
+    }
   }
 }

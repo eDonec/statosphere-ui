@@ -1,42 +1,116 @@
 {
   "source": "src/helpers/getNavMonth.test.ts",
   "cases": {
-    "when \"startMonth\" is not set > \"startMonth\" should be undefined": "open",
-    "when \"startMonth\" is set > \"startMonth\" should be the start of that month": "open",
-    "when \"startMonth\" is set > when \"fromYear\" is set > \"startMonth\" should be the start of that month": "open",
-    "when \"fromYear\" is set > \"startMonth\" should be the start of that year": "open",
-    "when \"endMonth\" is set > \"endMonth\" should be the end of that month": "open",
-    "when \"endMonth\" is set > when \"fromYear\" is set > \"endMonth\" should be the end of that month": "open",
-    "when \"toYear\" is set > \"endMonth\" should be the end of that year": "open",
-    "when \"captionLayout\" is \"dropdown\" > \"startMonth\" should be 100 years ago": "open",
-    "when \"captionLayout\" is \"dropdown\" > \"endMonth\" should be the end of this year": "open",
-    "when \"captionLayout\" is \"dropdown\" > when \"startMonth\" is set > \"startMonth\" should be the start of that month": "open",
-    "when \"captionLayout\" is \"dropdown\" > when \"startMonth\" is set > \"endMonth\" should be the end of this year": "open",
-    "when \"captionLayout\" is \"dropdown\" > when \"endMonth\" is set > \"startMonth\" should be 100 years ago": "open",
-    "when \"captionLayout\" is \"dropdown\" > when \"endMonth\" is set > \"endMonth\" should be the end of that month": "open",
-    "when \"captionLayout\" is \"dropdown\" > when \"fromYear\" is set > \"startMonth\" should be equal to the \"fromYear\"": "open",
-    "when \"captionLayout\" is \"dropdown\" > when \"fromYear\" is set > \"endMonth\" should be the end of this year": "open",
-    "when \"captionLayout\" is \"dropdown\" > when \"toYear\" is set > \"startMonth\" should be 100 years ago": "open",
-    "when \"captionLayout\" is \"dropdown\" > when \"toYear\" is set > \"endMonth\" should be equal the last day of the year": "open",
-    "when \"captionLayout\" is \"dropdown-years\" > \"startMonth\" should be 100 years ago": "open",
-    "when \"captionLayout\" is \"dropdown-years\" > \"endMonth\" should be the end of this year": "open",
-    "when \"captionLayout\" is \"dropdown-years\" > when \"startMonth\" is set > \"startMonth\" should be the start of that month": "open",
-    "when \"captionLayout\" is \"dropdown-years\" > when \"startMonth\" is set > \"endMonth\" should be the end of this year": "open",
-    "when \"captionLayout\" is \"dropdown-years\" > when \"endMonth\" is set > \"startMonth\" should be 100 years ago": "open",
-    "when \"captionLayout\" is \"dropdown-years\" > when \"endMonth\" is set > \"endMonth\" should be the end of that month": "open",
-    "when \"captionLayout\" is \"dropdown-years\" > when \"fromYear\" is set > \"startMonth\" should be equal to the \"fromYear\"": "open",
-    "when \"captionLayout\" is \"dropdown-years\" > when \"fromYear\" is set > \"endMonth\" should be the end of this year": "open",
-    "when \"captionLayout\" is \"dropdown-years\" > when \"toYear\" is set > \"startMonth\" should be 100 years ago": "open",
-    "when \"captionLayout\" is \"dropdown-years\" > when \"toYear\" is set > \"endMonth\" should be equal the last day of the year": "open",
-    "when \"captionLayout\" is \"dropdown-months\" > \"startMonth\" should be undefined": "open",
-    "when \"captionLayout\" is \"dropdown-months\" > \"endMonth\" should be undefined": "open",
-    "when \"captionLayout\" is \"dropdown-months\" > when \"startMonth\" is set > \"startMonth\" should be the start of that month": "open",
-    "when \"captionLayout\" is \"dropdown-months\" > when \"startMonth\" is set > \"endMonth\" should be undefined": "open",
-    "when \"captionLayout\" is \"dropdown-months\" > when \"endMonth\" is set > \"startMonth\" should be undefined": "open",
-    "when \"captionLayout\" is \"dropdown-months\" > when \"endMonth\" is set > \"endMonth\" should be the end of that month": "open",
-    "when \"captionLayout\" is \"dropdown-months\" > when \"fromYear\" is set > \"startMonth\" should be equal to the start of that year": "open",
-    "when \"captionLayout\" is \"dropdown-months\" > when \"fromYear\" is set > \"endMonth\" should be undefined": "open",
-    "when \"captionLayout\" is \"dropdown-months\" > when \"toYear\" is set > \"startMonth\" should be undefined": "open",
-    "when \"captionLayout\" is \"dropdown-months\" > when \"toYear\" is set > \"endMonth\" should be equal to the end of that year": "open"
+    "when \"startMonth\" is not set > \"startMonth\" should be undefined": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"startMonth\" is not set > \"startMonth\" should be undefined"
+    },
+    "when \"startMonth\" is set > \"startMonth\" should be the start of that month": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"startMonth\" is set > \"startMonth\" should be the start of that month"
+    },
+    "when \"startMonth\" is set > when \"fromYear\" is set > \"startMonth\" should be the start of that month": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"startMonth\" is set > when \"fromYear\" is set > \"startMonth\" should be the start of that month"
+    },
+    "when \"fromYear\" is set > \"startMonth\" should be the start of that year": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"fromYear\" is set > \"startMonth\" should be the start of that year"
+    },
+    "when \"endMonth\" is set > \"endMonth\" should be the end of that month": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"endMonth\" is set > \"endMonth\" should be the end of that month"
+    },
+    "when \"endMonth\" is set > when \"fromYear\" is set > \"endMonth\" should be the end of that month": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"endMonth\" is set > when \"fromYear\" is set > \"endMonth\" should be the end of that month"
+    },
+    "when \"toYear\" is set > \"endMonth\" should be the end of that year": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"toYear\" is set > \"endMonth\" should be the end of that year"
+    },
+    "when \"captionLayout\" is \"dropdown\" > \"startMonth\" should be 100 years ago": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"captionLayout\" is \"dropdown\" > \"startMonth\" should be 100 years ago"
+    },
+    "when \"captionLayout\" is \"dropdown\" > \"endMonth\" should be the end of this year": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"captionLayout\" is \"dropdown\" > \"endMonth\" should be the end of this year"
+    },
+    "when \"captionLayout\" is \"dropdown\" > when \"startMonth\" is set > \"startMonth\" should be the start of that month": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"captionLayout\" is \"dropdown\" > when \"startMonth\" is set > \"startMonth\" should be the start of that month"
+    },
+    "when \"captionLayout\" is \"dropdown\" > when \"startMonth\" is set > \"endMonth\" should be the end of this year": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"captionLayout\" is \"dropdown\" > when \"startMonth\" is set > \"endMonth\" should be the end of this year"
+    },
+    "when \"captionLayout\" is \"dropdown\" > when \"endMonth\" is set > \"startMonth\" should be 100 years ago": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"captionLayout\" is \"dropdown\" > when \"endMonth\" is set > \"startMonth\" should be 100 years ago"
+    },
+    "when \"captionLayout\" is \"dropdown\" > when \"endMonth\" is set > \"endMonth\" should be the end of that month": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"captionLayout\" is \"dropdown\" > when \"endMonth\" is set > \"endMonth\" should be the end of that month"
+    },
+    "when \"captionLayout\" is \"dropdown\" > when \"fromYear\" is set > \"startMonth\" should be equal to the \"fromYear\"": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"captionLayout\" is \"dropdown\" > when \"fromYear\" is set > \"startMonth\" should be equal to the \"fromYear\""
+    },
+    "when \"captionLayout\" is \"dropdown\" > when \"fromYear\" is set > \"endMonth\" should be the end of this year": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"captionLayout\" is \"dropdown\" > when \"fromYear\" is set > \"endMonth\" should be the end of this year"
+    },
+    "when \"captionLayout\" is \"dropdown\" > when \"toYear\" is set > \"startMonth\" should be 100 years ago": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"captionLayout\" is \"dropdown\" > when \"toYear\" is set > \"startMonth\" should be 100 years ago"
+    },
+    "when \"captionLayout\" is \"dropdown\" > when \"toYear\" is set > \"endMonth\" should be equal the last day of the year": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"captionLayout\" is \"dropdown\" > when \"toYear\" is set > \"endMonth\" should be equal the last day of the year"
+    },
+    "when \"captionLayout\" is \"dropdown-years\" > \"startMonth\" should be 100 years ago": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"captionLayout\" is \"dropdown-years\" > \"startMonth\" should be 100 years ago"
+    },
+    "when \"captionLayout\" is \"dropdown-years\" > \"endMonth\" should be the end of this year": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"captionLayout\" is \"dropdown-years\" > \"endMonth\" should be the end of this year"
+    },
+    "when \"captionLayout\" is \"dropdown-years\" > when \"startMonth\" is set > \"startMonth\" should be the start of that month": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"captionLayout\" is \"dropdown-years\" > when \"startMonth\" is set > \"startMonth\" should be the start of that month"
+    },
+    "when \"captionLayout\" is \"dropdown-years\" > when \"startMonth\" is set > \"endMonth\" should be the end of this year": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"captionLayout\" is \"dropdown-years\" > when \"startMonth\" is set > \"endMonth\" should be the end of this year"
+    },
+    "when \"captionLayout\" is \"dropdown-years\" > when \"endMonth\" is set > \"startMonth\" should be 100 years ago": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"captionLayout\" is \"dropdown-years\" > when \"endMonth\" is set > \"startMonth\" should be 100 years ago"
+    },
+    "when \"captionLayout\" is \"dropdown-years\" > when \"endMonth\" is set > \"endMonth\" should be the end of that month": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"captionLayout\" is \"dropdown-years\" > when \"endMonth\" is set > \"endMonth\" should be the end of that month"
+    },
+    "when \"captionLayout\" is \"dropdown-years\" > when \"fromYear\" is set > \"startMonth\" should be equal to the \"fromYear\"": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"captionLayout\" is \"dropdown-years\" > when \"fromYear\" is set > \"startMonth\" should be equal to the \"fromYear\""
+    },
+    "when \"captionLayout\" is \"dropdown-years\" > when \"fromYear\" is set > \"endMonth\" should be the end of this year": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"captionLayout\" is \"dropdown-years\" > when \"fromYear\" is set > \"endMonth\" should be the end of this year"
+    },
+    "when \"captionLayout\" is \"dropdown-years\" > when \"toYear\" is set > \"startMonth\" should be 100 years ago": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"captionLayout\" is \"dropdown-years\" > when \"toYear\" is set > \"startMonth\" should be 100 years ago"
+    },
+    "when \"captionLayout\" is \"dropdown-years\" > when \"toYear\" is set > \"endMonth\" should be equal the last day of the year": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"captionLayout\" is \"dropdown-years\" > when \"toYear\" is set > \"endMonth\" should be equal the last day of the year"
+    },
+    "when \"captionLayout\" is \"dropdown-months\" > \"startMonth\" should be undefined": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"captionLayout\" is \"dropdown-months\" > \"startMonth\" should be undefined"
+    },
+    "when \"captionLayout\" is \"dropdown-months\" > \"endMonth\" should be undefined": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"captionLayout\" is \"dropdown-months\" > \"endMonth\" should be undefined"
+    },
+    "when \"captionLayout\" is \"dropdown-months\" > when \"startMonth\" is set > \"startMonth\" should be the start of that month": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"captionLayout\" is \"dropdown-months\" > when \"startMonth\" is set > \"startMonth\" should be the start of that month"
+    },
+    "when \"captionLayout\" is \"dropdown-months\" > when \"startMonth\" is set > \"endMonth\" should be undefined": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"captionLayout\" is \"dropdown-months\" > when \"startMonth\" is set > \"endMonth\" should be undefined"
+    },
+    "when \"captionLayout\" is \"dropdown-months\" > when \"endMonth\" is set > \"startMonth\" should be undefined": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"captionLayout\" is \"dropdown-months\" > when \"endMonth\" is set > \"startMonth\" should be undefined"
+    },
+    "when \"captionLayout\" is \"dropdown-months\" > when \"endMonth\" is set > \"endMonth\" should be the end of that month": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"captionLayout\" is \"dropdown-months\" > when \"endMonth\" is set > \"endMonth\" should be the end of that month"
+    },
+    "when \"captionLayout\" is \"dropdown-months\" > when \"fromYear\" is set > \"startMonth\" should be equal to the start of that year": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"captionLayout\" is \"dropdown-months\" > when \"fromYear\" is set > \"startMonth\" should be equal to the start of that year"
+    },
+    "when \"captionLayout\" is \"dropdown-months\" > when \"fromYear\" is set > \"endMonth\" should be undefined": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"captionLayout\" is \"dropdown-months\" > when \"fromYear\" is set > \"endMonth\" should be undefined"
+    },
+    "when \"captionLayout\" is \"dropdown-months\" > when \"toYear\" is set > \"startMonth\" should be undefined": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"captionLayout\" is \"dropdown-months\" > when \"toYear\" is set > \"startMonth\" should be undefined"
+    },
+    "when \"captionLayout\" is \"dropdown-months\" > when \"toYear\" is set > \"endMonth\" should be equal to the end of that year": {
+      "ported": "packages/ui/test/calendar/getNavMonth.test.ts > when \"captionLayout\" is \"dropdown-months\" > when \"toYear\" is set > \"endMonth\" should be equal to the end of that year"
+    }
   }
 }

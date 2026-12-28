@@ -1,7 +1,11 @@
 {
   "source": "examples/ModifiersStyle.test.tsx",
   "cases": {
-    "The day 2021-06-22T23:00:00.000Z should have the proper inline style": "open",
-    "The day 2021-06-23T23:00:00.000Z should have the proper inline style": "open"
+    "The day 2021-06-22T23:00:00.000Z should have the proper inline style": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > ModifiersStyle > The day 2021-06-23 should have the proper inline style"
+    },
+    "The day 2021-06-23T23:00:00.000Z should have the proper inline style": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > ModifiersStyle > The day 2021-06-24 should have the proper inline style"
+    }
   }
 }

@@ -1,6 +1,8 @@
 {
   "source": "src/labels/labelMonthDropdown.test.ts",
   "cases": {
-    "should return the label": "open"
+    "should return the label": {
+      "ported": "packages/ui/test/calendar/labels.test.ts > labelMonthDropdown > should return the label"
+    }
   }
 }

@@ -1,15 +1,35 @@
 {
   "source": "src/helpers/getWeekdays.test.ts",
   "cases": {
-    "when rendered without a locale > should return 7 days": "open",
-    "when rendered without a locale > should return Sunday as first day": "open",
-    "when week start on 0 > the first date should be weekStartsOn": "open",
-    "when week start on 1 > the first date should be weekStartsOn": "open",
-    "when week start on 2 > the first date should be weekStartsOn": "open",
-    "when week start on 3 > the first date should be weekStartsOn": "open",
-    "when week start on 4 > the first date should be weekStartsOn": "open",
-    "when week start on 5 > the first date should be weekStartsOn": "open",
-    "when week start on 6 > the first date should be weekStartsOn": "open",
-    "when using ISO week > should return Monday as first day": "open"
+    "when rendered without a locale > should return 7 days": {
+      "ported": "packages/ui/test/calendar/getWeekdays.test.ts > when rendered without a locale > should return 7 days"
+    },
+    "when rendered without a locale > should return Sunday as first day": {
+      "ported": "packages/ui/test/calendar/getWeekdays.test.ts > when rendered without a locale > should return Sunday as first day"
+    },
+    "when week start on 0 > the first date should be weekStartsOn": {
+      "ported": "packages/ui/test/calendar/getWeekdays.test.ts > when week start on 0 > the first date should be weekStartsOn"
+    },
+    "when week start on 1 > the first date should be weekStartsOn": {
+      "ported": "packages/ui/test/calendar/getWeekdays.test.ts > when week start on 1 > the first date should be weekStartsOn"
+    },
+    "when week start on 2 > the first date should be weekStartsOn": {
+      "ported": "packages/ui/test/calendar/getWeekdays.test.ts > when week start on 2 > the first date should be weekStartsOn"
+    },
+    "when week start on 3 > the first date should be weekStartsOn": {
+      "ported": "packages/ui/test/calendar/getWeekdays.test.ts > when week start on 3 > the first date should be weekStartsOn"
+    },
+    "when week start on 4 > the first date should be weekStartsOn": {
+      "ported": "packages/ui/test/calendar/getWeekdays.test.ts > when week start on 4 > the first date should be weekStartsOn"
+    },
+    "when week start on 5 > the first date should be weekStartsOn": {
+      "ported": "packages/ui/test/calendar/getWeekdays.test.ts > when week start on 5 > the first date should be weekStartsOn"
+    },
+    "when week start on 6 > the first date should be weekStartsOn": {
+      "ported": "packages/ui/test/calendar/getWeekdays.test.ts > when week start on 6 > the first date should be weekStartsOn"
+    },
+    "when using ISO week > should return Monday as first day": {
+      "ported": "packages/ui/test/calendar/getWeekdays.test.ts > when using ISO week > should return Monday as first day"
+    }
   }
 }

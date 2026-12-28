@@ -1,6 +1,8 @@
 {
   "source": "src/types/props.test.tsx",
   "cases": {
-    "should type-check": "open"
+    "should type-check": {
+      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+    }
   }
 }

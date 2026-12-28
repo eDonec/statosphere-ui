@@ -1,6 +1,8 @@
 {
   "source": "examples/DefaultMonth.test.tsx",
   "cases": {
-    "should display September 1979": "open"
+    "should display September 1979": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > DefaultMonth > should display September 1979"
+    }
   }
 }

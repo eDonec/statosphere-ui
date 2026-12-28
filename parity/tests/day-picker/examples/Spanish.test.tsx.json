@@ -1,6 +1,8 @@
 {
   "source": "examples/Spanish.test.tsx",
   "cases": {
-    "should localize the caption in Spanish": "open"
+    "should localize the caption in Spanish": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Spanish > should localize the caption in Spanish"
+    }
   }
 }

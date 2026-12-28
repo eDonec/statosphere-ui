@@ -1,6 +1,8 @@
 {
   "source": "examples/TestCase2511.test.tsx",
   "cases": {
-    "first weekday is Monday": "open"
+    "first weekday is Monday": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > TestCase2511 > first weekday is Monday"
+    }
   }
 }

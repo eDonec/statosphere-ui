@@ -1,8 +1,14 @@
 {
   "source": "src/helpers/getDataAttributes.test.tsx",
   "cases": {
-    "return all data- attributes from the props": "open",
-    "return an empty object if there are no data- attributes": "open",
-    "handle props with undefined or null values": "open"
+    "return all data- attributes from the props": {
+      "covered": "packages/ui/test/browser/calendar.test.ts > ContainerAttributes > should have the data set attribute"
+    },
+    "return an empty object if there are no data- attributes": {
+      "covered": "packages/ui/test/browser/calendar.test.ts > ContainerAttributes > should have the data set attribute"
+    },
+    "handle props with undefined or null values": {
+      "covered": "packages/ui/test/browser/calendar.test.ts > ContainerAttributes > should have the data set attribute"
+    }
   }
 }

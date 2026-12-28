@@ -1,9 +1,17 @@
 {
   "source": "src/helpers/getNextFocus.test.tsx",
   "cases": {
-    "should return `undefined` if `attempt` exceeds 365": "open",
-    "should return the focus date if it is not disabled or hidden": "open",
-    "should return the next focus date if it is disabled": "open",
-    "should return the next focus date if it is hidden": "open"
+    "should return `undefined` if `attempt` exceeds 365": {
+      "ported": "packages/ui/test/calendar/getNextFocus.test.ts > should return `undefined` when every day is disabled"
+    },
+    "should return the focus date if it is not disabled or hidden": {
+      "ported": "packages/ui/test/calendar/getNextFocus.test.ts > should return the focus date if it is not disabled or hidden"
+    },
+    "should return the next focus date if it is disabled": {
+      "ported": "packages/ui/test/calendar/getNextFocus.test.ts > should return the next focus date if it is disabled"
+    },
+    "should return the next focus date if it is hidden": {
+      "ported": "packages/ui/test/calendar/getNextFocus.test.ts > should return the next focus date if it is hidden"
+    }
   }
 }

@@ -1,8 +1,14 @@
 {
   "source": "examples/Rtl.test.tsx",
   "cases": {
-    "should have the rtl dir attribute": "open",
-    "when clicking the next month button > should display the next month": "open",
-    "when clicking the previous month button > should display the previous month": "open"
+    "should have the rtl dir attribute": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Rtl > should have the rtl dir attribute"
+    },
+    "when clicking the next month button > should display the next month": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Rtl > when clicking the next month button > should display the next month"
+    },
+    "when clicking the previous month button > should display the previous month": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Rtl > when clicking the previous month button > should display the previous month"
+    }
   }
 }

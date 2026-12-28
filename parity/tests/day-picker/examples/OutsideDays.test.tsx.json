@@ -1,6 +1,8 @@
 {
   "source": "examples/OutsideDays.test.tsx",
   "cases": {
-    "when displaying a month with outside days > should display the outside day": "open"
+    "when displaying a month with outside days > should display the outside day": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > OutsideDays > when displaying a month with outside days > should display the outside day"
+    }
   }
 }

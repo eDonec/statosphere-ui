@@ -1,10 +1,20 @@
 {
   "source": "src/helpers/calculateFocusTarget.test.ts",
   "cases": {
-    "calculateFocusTarget > when determining the focus target based on priority > should prioritize the day with the 'focused' modifier": "open",
-    "calculateFocusTarget > when determining the focus target based on priority > should fall back to the last focused day if no day has the 'focused' modifier": "open",
-    "calculateFocusTarget > when determining the focus target based on priority > should prioritize the selected day if no day is focused or last focused": "open",
-    "calculateFocusTarget > when determining the focus target based on priority > should prioritize today if no day is focused, last focused, or selected": "open",
-    "calculateFocusTarget > when determining the focus target based on priority > should fall back to the first focusable day if no other priority is met": "open"
+    "calculateFocusTarget > when determining the focus target based on priority > should prioritize the day with the 'focused' modifier": {
+      "ported": "packages/ui/test/calendar/calculateFocusTarget.test.ts > calculateFocusTarget > when determining the focus target based on priority > should prioritize the day with the 'focused' modifier"
+    },
+    "calculateFocusTarget > when determining the focus target based on priority > should fall back to the last focused day if no day has the 'focused' modifier": {
+      "ported": "packages/ui/test/calendar/calculateFocusTarget.test.ts > calculateFocusTarget > when determining the focus target based on priority > should fall back to the last focused day if no day has the 'focused' modifier"
+    },
+    "calculateFocusTarget > when determining the focus target based on priority > should prioritize the selected day if no day is focused or last focused": {
+      "ported": "packages/ui/test/calendar/calculateFocusTarget.test.ts > calculateFocusTarget > when determining the focus target based on priority > should prioritize the selected day if no day is focused or last focused"
+    },
+    "calculateFocusTarget > when determining the focus target based on priority > should prioritize today if no day is focused, last focused, or selected": {
+      "ported": "packages/ui/test/calendar/calculateFocusTarget.test.ts > calculateFocusTarget > when determining the focus target based on priority > should prioritize today if no day is focused, last focused, or selected"
+    },
+    "calculateFocusTarget > when determining the focus target based on priority > should fall back to the first focusable day if no other priority is met": {
+      "ported": "packages/ui/test/calendar/calculateFocusTarget.test.ts > calculateFocusTarget > when determining the focus target based on priority > should fall back to the first focusable day if no other priority is met"
+    }
   }
 }

@@ -1,7 +1,11 @@
 {
   "source": "examples/RangeMinMax.test.tsx",
   "cases": {
-    "when a day is clicked > should be selected": "open",
-    "when a day is clicked > when the day after min is clicked > a range should be selected": "open"
+    "when a day is clicked > should be selected": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > RangeMinMax > when a day is clicked > should be selected"
+    },
+    "when a day is clicked > when the day after min is clicked > a range should be selected": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > RangeMinMax > when a day is clicked > when the day after min is clicked > a range should be selected"
+    }
   }
 }

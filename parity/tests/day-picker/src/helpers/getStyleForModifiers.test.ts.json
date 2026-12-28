@@ -1,9 +1,17 @@
 {
   "source": "src/helpers/getStyleForModifiers.test.ts",
   "cases": {
-    "applies modifier styles to the base style": "open",
-    "ignores modifiers that are not active": "open",
-    "combines multiple active modifier styles": "open",
-    "applies the most recent modifier style when there are conflicts": "open"
+    "applies modifier styles to the base style": {
+      "ported": "packages/ui/test/calendar/getStyleForModifiers.test.ts > applies modifier styles to the base style"
+    },
+    "ignores modifiers that are not active": {
+      "ported": "packages/ui/test/calendar/getStyleForModifiers.test.ts > ignores modifiers that are not active"
+    },
+    "combines multiple active modifier styles": {
+      "ported": "packages/ui/test/calendar/getStyleForModifiers.test.ts > combines multiple active modifier styles"
+    },
+    "applies the most recent modifier style when there are conflicts": {
+      "ported": "packages/ui/test/calendar/getStyleForModifiers.test.ts > applies the most recent modifier style when there are conflicts"
+    }
   }
 }

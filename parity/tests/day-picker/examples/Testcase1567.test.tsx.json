@@ -1,6 +1,8 @@
 {
   "source": "examples/Testcase1567.test.tsx",
   "cases": {
-    "the button should have focus": "open"
+    "the button should have focus": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Testcase1567 > the button should have focus"
+    }
   }
 }

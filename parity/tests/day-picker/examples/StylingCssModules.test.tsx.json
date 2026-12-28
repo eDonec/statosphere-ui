@@ -1,6 +1,8 @@
 {
   "source": "examples/StylingCssModules.test.tsx",
   "cases": {
-    "should match the snapshot": "open"
+    "should match the snapshot": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > StylingCssModules > should match the snapshot"
+    }
   }
 }

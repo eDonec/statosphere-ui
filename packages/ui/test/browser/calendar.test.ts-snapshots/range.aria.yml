@@ -1,0 +1,81 @@
+- navigation:
+  - button "Go to the Previous Month"
+  - button "Go to the Next Month"
+- status: "June 2020"
+- grid "June 2020":
+  - rowgroup:
+    - row "Sunday, May 31st, 2020 Monday, June 1st, 2020 Tuesday, June 2nd, 2020 Wednesday, June 3rd, 2020 Thursday, June 4th, 2020 Friday, June 5th, 2020 Saturday, June 6th, 2020":
+      - gridcell "Sunday, May 31st, 2020":
+        - button "Sunday, May 31st, 2020"
+      - gridcell "Monday, June 1st, 2020":
+        - button "Monday, June 1st, 2020"
+      - gridcell "Tuesday, June 2nd, 2020":
+        - button "Tuesday, June 2nd, 2020"
+      - gridcell "Wednesday, June 3rd, 2020":
+        - button "Wednesday, June 3rd, 2020"
+      - gridcell "Thursday, June 4th, 2020":
+        - button "Thursday, June 4th, 2020"
+      - gridcell "Friday, June 5th, 2020":
+        - button "Friday, June 5th, 2020"
+      - gridcell "Saturday, June 6th, 2020":
+        - button "Saturday, June 6th, 2020"
+    - row "Sunday, June 7th, 2020 Monday, June 8th, 2020 Tuesday, June 9th, 2020 Wednesday, June 10th, 2020 Thursday, June 11th, 2020 Friday, June 12th, 2020 Saturday, June 13th, 2020":
+      - gridcell "Sunday, June 7th, 2020":
+        - button "Sunday, June 7th, 2020"
+      - gridcell "Monday, June 8th, 2020":
+        - button "Monday, June 8th, 2020"
+      - gridcell "Tuesday, June 9th, 2020":
+        - button "Tuesday, June 9th, 2020"
+      - gridcell "Wednesday, June 10th, 2020":
+        - button "Wednesday, June 10th, 2020"
+      - gridcell "Thursday, June 11th, 2020":
+        - button "Thursday, June 11th, 2020"
+      - gridcell "Friday, June 12th, 2020":
+        - button "Friday, June 12th, 2020"
+      - gridcell "Saturday, June 13th, 2020":
+        - button "Saturday, June 13th, 2020"
+    - row "Sunday, June 14th, 2020 Monday, June 15th, 2020, selected Tuesday, June 16th, 2020, selected Wednesday, June 17th, 2020, selected Thursday, June 18th, 2020, selected Friday, June 19th, 2020, selected Saturday, June 20th, 2020":
+      - gridcell "Sunday, June 14th, 2020":
+        - button "Sunday, June 14th, 2020"
+      - gridcell "Monday, June 15th, 2020, selected" [selected]:
+        - button "Monday, June 15th, 2020, selected"
+      - gridcell "Tuesday, June 16th, 2020, selected" [selected]:
+        - button "Tuesday, June 16th, 2020, selected"
+      - gridcell "Wednesday, June 17th, 2020, selected" [selected]:
+        - button "Wednesday, June 17th, 2020, selected"
+      - gridcell "Thursday, June 18th, 2020, selected" [selected]:
+        - button "Thursday, June 18th, 2020, selected"
+      - gridcell "Friday, June 19th, 2020, selected" [selected]:
+        - button "Friday, June 19th, 2020, selected"
+      - gridcell "Saturday, June 20th, 2020":
+        - button "Saturday, June 20th, 2020"
+    - row "Sunday, June 21st, 2020 Monday, June 22nd, 2020 Tuesday, June 23rd, 2020 Wednesday, June 24th, 2020 Thursday, June 25th, 2020 Friday, June 26th, 2020 Saturday, June 27th, 2020":
+      - gridcell "Sunday, June 21st, 2020":
+        - button "Sunday, June 21st, 2020"
+      - gridcell "Monday, June 22nd, 2020":
+        - button "Monday, June 22nd, 2020"
+      - gridcell "Tuesday, June 23rd, 2020":
+        - button "Tuesday, June 23rd, 2020"
+      - gridcell "Wednesday, June 24th, 2020":
+        - button "Wednesday, June 24th, 2020"
+      - gridcell "Thursday, June 25th, 2020":
+        - button "Thursday, June 25th, 2020"
+      - gridcell "Friday, June 26th, 2020":
+        - button "Friday, June 26th, 2020"
+      - gridcell "Saturday, June 27th, 2020":
+        - button "Saturday, June 27th, 2020"
+    - row "Sunday, June 28th, 2020 Monday, June 29th, 2020 Tuesday, June 30th, 2020 Wednesday, July 1st, 2020 Thursday, July 2nd, 2020 Friday, July 3rd, 2020 Saturday, July 4th, 2020":
+      - gridcell "Sunday, June 28th, 2020":
+        - button "Sunday, June 28th, 2020"
+      - gridcell "Monday, June 29th, 2020":
+        - button "Monday, June 29th, 2020"
+      - gridcell "Tuesday, June 30th, 2020":
+        - button "Tuesday, June 30th, 2020"
+      - gridcell "Wednesday, July 1st, 2020":
+        - button "Wednesday, July 1st, 2020"
+      - gridcell "Thursday, July 2nd, 2020":
+        - button "Thursday, July 2nd, 2020"
+      - gridcell "Friday, July 3rd, 2020":
+        - button "Friday, July 3rd, 2020"
+      - gridcell "Saturday, July 4th, 2020":
+        - button "Saturday, July 4th, 2020"

@@ -1,8 +1,14 @@
 {
   "source": "examples/TestCase2389.test.tsx",
   "cases": {
-    "when moving to the next month > should display the next month": "open",
-    "when moving to the next month > when clicking a day button > should select the day": "open",
-    "when moving to the next month > when clicking a day button > should still display the next month": "open"
+    "when moving to the next month > should display the next month": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > TestCase2389 > when moving to the next month > should display the next month"
+    },
+    "when moving to the next month > when clicking a day button > should select the day": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > TestCase2389 > when moving to the next month > when clicking a day button > should select the day"
+    },
+    "when moving to the next month > when clicking a day button > should still display the next month": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > TestCase2389 > when moving to the next month > when clicking a day button > should still display the next month"
+    }
   }
 }

@@ -1,21 +1,53 @@
 {
   "source": "src/utils/addToRange.test.ts",
   "cases": {
-    "addToRange > add a date to an undefined range": "open",
-    "addToRange > add a date to an empty range": "open",
-    "addToRange > add a date to an incomplete range with same start date": "open",
-    "addToRange > add a date to an incomplete range with earlier date": "open",
-    "addToRange > add a date to an incomplete range with later date": "open",
-    "addToRange > add a date to a complete range with same start and end date": "open",
-    "addToRange > add a date to a complete range with same start date": "open",
-    "addToRange > add a date to a complete range with same end date": "open",
-    "addToRange > add a date when inside the range": "open",
-    "addToRange > add an earlier date to a complete range": "open",
-    "addToRange > add a later date to a complete range": "open",
-    "addToRange > add a date with min > 0": "open",
-    "addToRange > add a date with max > 0": "open",
-    "addToRange > add a date with required set to true": "open",
-    "addToRange > when exceeding max, set the start of the range": "open",
-    "addToRange > when below min, set the start of the range": "open"
+    "addToRange > add a date to an undefined range": {
+      "ported": "packages/ui/test/calendar/addToRange.test.ts > addToRange > add a date to an undefined range"
+    },
+    "addToRange > add a date to an empty range": {
+      "ported": "packages/ui/test/calendar/addToRange.test.ts > addToRange > add a date to an empty range"
+    },
+    "addToRange > add a date to an incomplete range with same start date": {
+      "ported": "packages/ui/test/calendar/addToRange.test.ts > addToRange > add a date to an incomplete range with same start date"
+    },
+    "addToRange > add a date to an incomplete range with earlier date": {
+      "ported": "packages/ui/test/calendar/addToRange.test.ts > addToRange > add a date to an incomplete range with earlier date"
+    },
+    "addToRange > add a date to an incomplete range with later date": {
+      "ported": "packages/ui/test/calendar/addToRange.test.ts > addToRange > add a date to an incomplete range with later date"
+    },
+    "addToRange > add a date to a complete range with same start and end date": {
+      "ported": "packages/ui/test/calendar/addToRange.test.ts > addToRange > add a date to a complete range with same start and end date"
+    },
+    "addToRange > add a date to a complete range with same start date": {
+      "ported": "packages/ui/test/calendar/addToRange.test.ts > addToRange > add a date to a complete range with same start date"
+    },
+    "addToRange > add a date to a complete range with same end date": {
+      "ported": "packages/ui/test/calendar/addToRange.test.ts > addToRange > add a date to a complete range with same end date"
+    },
+    "addToRange > add a date when inside the range": {
+      "ported": "packages/ui/test/calendar/addToRange.test.ts > addToRange > add a date when inside the range"
+    },
+    "addToRange > add an earlier date to a complete range": {
+      "ported": "packages/ui/test/calendar/addToRange.test.ts > addToRange > add an earlier date to a complete range"
+    },
+    "addToRange > add a later date to a complete range": {
+      "ported": "packages/ui/test/calendar/addToRange.test.ts > addToRange > add a later date to a complete range"
+    },
+    "addToRange > add a date with min > 0": {
+      "ported": "packages/ui/test/calendar/addToRange.test.ts > addToRange > add a date with min > 0"
+    },
+    "addToRange > add a date with max > 0": {
+      "ported": "packages/ui/test/calendar/addToRange.test.ts > addToRange > add a date with max > 0"
+    },
+    "addToRange > add a date with required set to true": {
+      "ported": "packages/ui/test/calendar/addToRange.test.ts > addToRange > add a date with required set to true"
+    },
+    "addToRange > when exceeding max, set the start of the range": {
+      "ported": "packages/ui/test/calendar/addToRange.test.ts > addToRange > when exceeding max, set the start of the range"
+    },
+    "addToRange > when below min, set the start of the range": {
+      "ported": "packages/ui/test/calendar/addToRange.test.ts > addToRange > when below min, set the start of the range"
+    }
   }
 }

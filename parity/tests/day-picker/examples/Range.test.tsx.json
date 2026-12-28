@@ -1,21 +1,96 @@
 {
   "source": "examples/Range.test.tsx",
   "cases": {
-    "should match the snapshot": "open",
-    "2020-06-14T23:00:00.000Z should be selected": "open",
-    "%s should be selected": "open",
-    "%s should be selected (2)": "open",
-    "%s should be selected (3)": "open",
-    "%s should be selected (4)": "open",
-    "when a day in the range is clicked > 2020-06-14T23:00:00.000Z should be selected": "open",
-    "when a day in the range is clicked > %s should be selected": "open",
-    "when a day in the range is clicked > %s should be selected (2)": "open",
-    "when a day in the range is clicked > %s should not be selected": "open",
-    "when a day in the range is clicked > %s should not be selected (2)": "open",
-    "when a day in the range is clicked > when the reset button is clicked > no day should be selected": "open",
-    "when a day in the range is clicked > when the day is clicked again > only one day should be selected": "open",
-    "when a day in the range is clicked > when the day is clicked again > only a day in the range should be selected": "open",
-    "when a day in the range is clicked > when the day is clicked again > when a day in the range is clicked again > no day should be selected": "open",
-    "when a day in the range is clicked > when the day is clicked again > when a day in the range is clicked again > should match the snapshot": "open"
+    "should match the snapshot": {
+      "covered": "packages/ui/test/browser/calendar.test.ts > Range in the tree > should match the snapshot"
+    },
+    "2020-06-14T23:00:00.000Z should be selected": {
+      "covered": [
+        "packages/ui/test/browser/calendar.test.ts > Range > 2020-06-16 should be selected",
+        "packages/ui/test/browser/calendar.test.ts > Range > 2020-06-17 should be selected",
+        "packages/ui/test/browser/calendar.test.ts > Range > 2020-06-18 should be selected",
+        "packages/ui/test/browser/calendar.test.ts > Range > 2020-06-19 should be selected"
+      ]
+    },
+    "%s should be selected": {
+      "covered": [
+        "packages/ui/test/browser/calendar.test.ts > Range > 2020-06-16 should be selected",
+        "packages/ui/test/browser/calendar.test.ts > Range > 2020-06-17 should be selected",
+        "packages/ui/test/browser/calendar.test.ts > Range > 2020-06-18 should be selected",
+        "packages/ui/test/browser/calendar.test.ts > Range > 2020-06-19 should be selected"
+      ]
+    },
+    "%s should be selected (2)": {
+      "covered": [
+        "packages/ui/test/browser/calendar.test.ts > Range > 2020-06-16 should be selected",
+        "packages/ui/test/browser/calendar.test.ts > Range > 2020-06-17 should be selected",
+        "packages/ui/test/browser/calendar.test.ts > Range > 2020-06-18 should be selected",
+        "packages/ui/test/browser/calendar.test.ts > Range > 2020-06-19 should be selected"
+      ]
+    },
+    "%s should be selected (3)": {
+      "covered": [
+        "packages/ui/test/browser/calendar.test.ts > Range > 2020-06-16 should be selected",
+        "packages/ui/test/browser/calendar.test.ts > Range > 2020-06-17 should be selected",
+        "packages/ui/test/browser/calendar.test.ts > Range > 2020-06-18 should be selected",
+        "packages/ui/test/browser/calendar.test.ts > Range > 2020-06-19 should be selected"
+      ]
+    },
+    "%s should be selected (4)": {
+      "covered": [
+        "packages/ui/test/browser/calendar.test.ts > Range > 2020-06-16 should be selected",
+        "packages/ui/test/browser/calendar.test.ts > Range > 2020-06-17 should be selected",
+        "packages/ui/test/browser/calendar.test.ts > Range > 2020-06-18 should be selected",
+        "packages/ui/test/browser/calendar.test.ts > Range > 2020-06-19 should be selected"
+      ]
+    },
+    "when a day in the range is clicked > 2020-06-14T23:00:00.000Z should be selected": {
+      "covered": [
+        "packages/ui/test/browser/calendar.test.ts > Range > when a day in the range is clicked > 2020-06-16 should be selected",
+        "packages/ui/test/browser/calendar.test.ts > Range > when a day in the range is clicked > 2020-06-17 should be selected",
+        "packages/ui/test/browser/calendar.test.ts > Range > when a day in the range is clicked > 2020-06-18 should be selected"
+      ]
+    },
+    "when a day in the range is clicked > %s should be selected": {
+      "covered": [
+        "packages/ui/test/browser/calendar.test.ts > Range > when a day in the range is clicked > 2020-06-16 should be selected",
+        "packages/ui/test/browser/calendar.test.ts > Range > when a day in the range is clicked > 2020-06-17 should be selected",
+        "packages/ui/test/browser/calendar.test.ts > Range > when a day in the range is clicked > 2020-06-18 should be selected"
+      ]
+    },
+    "when a day in the range is clicked > %s should be selected (2)": {
+      "covered": [
+        "packages/ui/test/browser/calendar.test.ts > Range > when a day in the range is clicked > 2020-06-16 should be selected",
+        "packages/ui/test/browser/calendar.test.ts > Range > when a day in the range is clicked > 2020-06-17 should be selected",
+        "packages/ui/test/browser/calendar.test.ts > Range > when a day in the range is clicked > 2020-06-18 should be selected"
+      ]
+    },
+    "when a day in the range is clicked > %s should not be selected": {
+      "covered": [
+        "packages/ui/test/browser/calendar.test.ts > Range > when a day in the range is clicked > 2020-06-19 should not be selected",
+        "packages/ui/test/browser/calendar.test.ts > Range > when a day in the range is clicked > 2020-06-20 should not be selected"
+      ]
+    },
+    "when a day in the range is clicked > %s should not be selected (2)": {
+      "covered": [
+        "packages/ui/test/browser/calendar.test.ts > Range > when a day in the range is clicked > 2020-06-19 should not be selected",
+        "packages/ui/test/browser/calendar.test.ts > Range > when a day in the range is clicked > 2020-06-20 should not be selected"
+      ]
+    },
+    "when a day in the range is clicked > when the reset button is clicked > no day should be selected": {
+      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+    },
+    "when a day in the range is clicked > when the day is clicked again > only one day should be selected": {
+      "covered": "packages/ui/test/browser/calendar.test.ts > Range > when a day in the range is clicked > when the day is clicked again > only that day should be selected"
+    },
+    "when a day in the range is clicked > when the day is clicked again > only a day in the range should be selected": {
+      "covered": "packages/ui/test/browser/calendar.test.ts > Range > when a day in the range is clicked > when the day is clicked again > only that day should be selected"
+    },
+    "when a day in the range is clicked > when the day is clicked again > when a day in the range is clicked again > no day should be selected": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Range > when a day in the range is clicked > when the day is clicked again > when a day in the range is clicked again > no day should be selected"
+    },
+    "when a day in the range is clicked > when the day is clicked again > when a day in the range is clicked again > should match the snapshot": {
+      "covered": "packages/ui/test/browser/calendar.test.ts > Range in the tree > should match the snapshot once no day is selected"
+    }
   }
 }

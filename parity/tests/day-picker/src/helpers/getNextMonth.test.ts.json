@@ -1,12 +1,26 @@
 {
   "source": "src/helpers/getNextMonth.test.ts",
   "cases": {
-    "when number of months is 1 > when the navigation is disabled > the next month is undefined": "open",
-    "when number of months is 1 > when in the navigable range > the next month is not undefined": "open",
-    "when number of months is 1 > when not in the navigable range > the next month is undefined": "open",
-    "when displaying 3 months > when the navigation is paged > the next month is 3 months ahead": "open",
-    "when displaying 3 months > when the navigation is paged > when the to-date is ahead less than 3 months > the next month is undefined": "open",
-    "when displaying 3 months > when the navigation is not paged > the next month is 1 months ahead": "open",
-    "when displaying 3 months > when the navigation is not paged > when the to-date is ahead less than 3 months > the next month is undefined": "open"
+    "when number of months is 1 > when the navigation is disabled > the next month is undefined": {
+      "ported": "packages/ui/test/calendar/getNextMonth.test.ts > when number of months is 1 > when the navigation is disabled > the next month is undefined"
+    },
+    "when number of months is 1 > when in the navigable range > the next month is not undefined": {
+      "ported": "packages/ui/test/calendar/getNextMonth.test.ts > when number of months is 1 > when in the navigable range > the next month is not undefined"
+    },
+    "when number of months is 1 > when not in the navigable range > the next month is undefined": {
+      "ported": "packages/ui/test/calendar/getNextMonth.test.ts > when number of months is 1 > when not in the navigable range > the next month is undefined"
+    },
+    "when displaying 3 months > when the navigation is paged > the next month is 3 months ahead": {
+      "ported": "packages/ui/test/calendar/getNextMonth.test.ts > when displaying 3 months > when the navigation is paged > the next month is 3 months ahead"
+    },
+    "when displaying 3 months > when the navigation is paged > when the to-date is ahead less than 3 months > the next month is undefined": {
+      "ported": "packages/ui/test/calendar/getNextMonth.test.ts > when displaying 3 months > when the navigation is paged > when the to-date is ahead less than 3 months > the next month is undefined"
+    },
+    "when displaying 3 months > when the navigation is not paged > the next month is 1 months ahead": {
+      "ported": "packages/ui/test/calendar/getNextMonth.test.ts > when displaying 3 months > when the navigation is not paged > the next month is 1 months ahead"
+    },
+    "when displaying 3 months > when the navigation is not paged > when the to-date is ahead less than 3 months > the next month is undefined": {
+      "ported": "packages/ui/test/calendar/getNextMonth.test.ts > when displaying 3 months > when the navigation is not paged > when the to-date is ahead less than 3 months > the next month is undefined"
+    }
   }
 }

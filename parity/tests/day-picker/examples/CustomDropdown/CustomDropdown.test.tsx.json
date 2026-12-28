@@ -1,8 +1,14 @@
 {
   "source": "examples/CustomDropdown/CustomDropdown.test.tsx",
   "cases": {
-    "should display the month dropdown": "open",
-    "should display the year dropdown": "open",
-    "change month": "open"
+    "should display the month dropdown": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "should display the year dropdown": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "change month": {
+      "open": "docs/upstream/function-props.md"
+    }
   }
 }

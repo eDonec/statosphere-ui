@@ -29,6 +29,7 @@
     "@hugeicons/core-free-icons": "^1.2.1",
     "@phosphor-icons/core": "^2.1.1",
     "@tabler/icons": "^3.31.0",
+    "html-validate": "^11.30.0",
     "lucide": "0.474.0",
     "remixicon": "^4.7.0",
     "shiki": "^4.8.2"

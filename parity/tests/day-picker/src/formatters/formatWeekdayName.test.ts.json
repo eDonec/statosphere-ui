@@ -1,7 +1,11 @@
 {
   "source": "src/formatters/formatWeekdayName.test.ts",
   "cases": {
-    "should return the formatted weekday name": "open",
-    "when a locale is passed in > should format using the locale": "open"
+    "should return the formatted weekday name": {
+      "ported": "packages/ui/test/calendar/formatters.test.ts > formatWeekdayName > should return the formatted weekday name"
+    },
+    "when a locale is passed in > should format using the locale": {
+      "ported": "packages/ui/test/calendar/formatters.test.ts > formatWeekdayName > when a locale is passed in > should format using the locale"
+    }
   }
 }

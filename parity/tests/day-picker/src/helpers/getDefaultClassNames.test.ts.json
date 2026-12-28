@@ -1,6 +1,8 @@
 {
   "source": "src/helpers/getDefaultClassNames.test.ts",
   "cases": {
-    "should return the default classnames": "open"
+    "should return the default classnames": {
+      "ported": "packages/ui/test/calendar/getDefaultClassNames.test.ts > should return the default classnames"
+    }
   }
 }

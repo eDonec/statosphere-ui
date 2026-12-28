@@ -1,6 +1,8 @@
 {
   "source": "examples/StylingInline.test.tsx",
   "cases": {
-    "the caption should apply the custom style": "open"
+    "the caption should apply the custom style": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > StylingInline > the caption should apply the custom style"
+    }
   }
 }

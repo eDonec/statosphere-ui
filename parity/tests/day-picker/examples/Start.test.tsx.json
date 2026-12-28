@@ -1,8 +1,14 @@
 {
   "source": "examples/Start.test.tsx",
   "cases": {
-    "should display the next month button": "open",
-    "should display the previous month buttons": "open",
-    "when a day is clicked > should appear as selected": "open"
+    "should display the next month button": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Start > should display the next month button"
+    },
+    "should display the previous month buttons": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Start > should display the previous month buttons"
+    },
+    "when a day is clicked > should appear as selected": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Start > when a day is clicked > should appear as selected"
+    }
   }
 }

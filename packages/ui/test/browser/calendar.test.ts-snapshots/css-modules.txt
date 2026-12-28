@@ -1,0 +1,111 @@
+div module_root
+  div module_months
+    nav module_nav
+      button module_button_previous
+        svg module_chevron
+      button module_button_next
+        svg module_chevron
+    div module_month
+      div module_month_caption
+        span module_caption_label
+      table module_month_grid
+        thead
+          tr module_weekdays
+            th module_weekday
+            th module_weekday
+            th module_weekday
+            th module_weekday
+            th module_weekday
+            th module_weekday
+            th module_weekday
+        tbody module_weeks
+          tr module_week
+            td module_day module_outside
+              button module_day_button
+            td module_day
+              button module_day_button
+            td module_day
+              button module_day_button
+            td module_day
+              button module_day_button
+            td module_day
+              button module_day_button
+            td module_day
+              button module_day_button
+            td module_day
+              button module_day_button
+          tr module_week
+            td module_day
+              button module_day_button
+            td module_day
+              button module_day_button
+            td module_day
+              button module_day_button
+            td module_day
+              button module_day_button
+            td module_day
+              button module_day_button
+            td module_day
+              button module_day_button
+            td module_day
+              button module_day_button
+          tr module_week
+            td module_day
+              button module_day_button
+            td module_day
+              button module_day_button
+            td module_day
+              button module_day_button
+            td module_day
+              button module_day_button
+            td module_day
+              button module_day_button
+            td module_day
+              button module_day_button
+            td module_day
+              button module_day_button
+          tr module_week
+            td module_day
+              button module_day_button
+            td module_day
+              button module_day_button
+            td module_day
+              button module_day_button
+            td module_day
+              button module_day_button
+            td module_day module_today
+              button module_day_button
+            td module_day
+              button module_day_button
+            td module_day
+              button module_day_button
+          tr module_week
+            td module_day
+              button module_day_button
+            td module_day
+              button module_day_button
+            td module_day
+              button module_day_button
+            td module_day module_outside
+              button module_day_button
+            td module_day module_outside
+              button module_day_button
+            td module_day module_outside
+              button module_day_button
+            td module_day module_outside
+              button module_day_button
+          tr module_week
+            td module_day module_outside
+              button module_day_button
+            td module_day module_outside
+              button module_day_button
+            td module_day module_outside
+              button module_day_button
+            td module_day module_outside
+              button module_day_button
+            td module_day module_outside
+              button module_day_button
+            td module_day module_outside
+              button module_day_button
+            td module_day module_outside
+              button module_day_button

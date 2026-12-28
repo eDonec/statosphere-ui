@@ -1,18 +1,44 @@
 {
   "source": "src/utils/rangeContainsDayOfWeek.test.ts",
   "cases": {
-    "should return false > range from 2024-09-01T23:00:00.000Z to 2024-09-06T23:00:00.000Z should not contain 0": "open",
-    "should return false > range from 2024-09-01T23:00:00.000Z to 2024-09-05T23:00:00.000Z should not contain [0,6]": "open",
-    "should return false > range from 2024-08-31T23:00:00.000Z to 2024-09-05T23:00:00.000Z should not contain 6": "open",
-    "should return true > range from 2024-08-31T23:00:00.000Z to 2024-09-06T23:00:00.000Z should contain 0": "open",
-    "should return true > range from 2024-09-01T23:00:00.000Z to 2024-09-05T23:00:00.000Z should contain 1": "open",
-    "should return true > range from 2024-09-01T23:00:00.000Z to 2024-09-05T23:00:00.000Z should contain 2": "open",
-    "should return true > range from 2024-09-01T23:00:00.000Z to 2024-09-05T23:00:00.000Z should contain 3": "open",
-    "should return true > range from 2024-09-01T23:00:00.000Z to 2024-09-05T23:00:00.000Z should contain 4": "open",
-    "should return true > range from 2024-09-01T23:00:00.000Z to 2024-09-05T23:00:00.000Z should contain 5": "open",
-    "should return true > range from 2024-09-01T23:00:00.000Z to 2024-09-06T23:00:00.000Z should contain 6": "open",
-    "should return true > range from 2024-09-01T23:00:00.000Z to 2024-09-06T23:00:00.000Z should contain [0,6]": "open",
-    "should return true > range from 2024-09-01T23:00:00.000Z to 2024-09-07T23:00:00.000Z should contain 0": "open",
-    "should return true > range from 2024-09-01T23:00:00.000Z to 2024-09-07T23:00:00.000Z should contain 6": "open"
+    "should return false > range from 2024-09-01T23:00:00.000Z to 2024-09-06T23:00:00.000Z should not contain 0": {
+      "ported": "packages/ui/test/calendar/rangeContainsDayOfWeek.test.ts > should return false > range from 2024-09-02 to 2024-09-07 should not contain 0"
+    },
+    "should return false > range from 2024-09-01T23:00:00.000Z to 2024-09-05T23:00:00.000Z should not contain [0,6]": {
+      "ported": "packages/ui/test/calendar/rangeContainsDayOfWeek.test.ts > should return false > range from 2024-09-02 to 2024-09-06 should not contain [0,6]"
+    },
+    "should return false > range from 2024-08-31T23:00:00.000Z to 2024-09-05T23:00:00.000Z should not contain 6": {
+      "ported": "packages/ui/test/calendar/rangeContainsDayOfWeek.test.ts > should return false > range from 2024-09-01 to 2024-09-06 should not contain 6"
+    },
+    "should return true > range from 2024-08-31T23:00:00.000Z to 2024-09-06T23:00:00.000Z should contain 0": {
+      "ported": "packages/ui/test/calendar/rangeContainsDayOfWeek.test.ts > should return true > range from 2024-09-01 to 2024-09-07 should contain 0"
+    },
+    "should return true > range from 2024-09-01T23:00:00.000Z to 2024-09-05T23:00:00.000Z should contain 1": {
+      "ported": "packages/ui/test/calendar/rangeContainsDayOfWeek.test.ts > should return true > range from 2024-09-02 to 2024-09-06 should contain 1"
+    },
+    "should return true > range from 2024-09-01T23:00:00.000Z to 2024-09-05T23:00:00.000Z should contain 2": {
+      "ported": "packages/ui/test/calendar/rangeContainsDayOfWeek.test.ts > should return true > range from 2024-09-02 to 2024-09-06 should contain 2"
+    },
+    "should return true > range from 2024-09-01T23:00:00.000Z to 2024-09-05T23:00:00.000Z should contain 3": {
+      "ported": "packages/ui/test/calendar/rangeContainsDayOfWeek.test.ts > should return true > range from 2024-09-02 to 2024-09-06 should contain 3"
+    },
+    "should return true > range from 2024-09-01T23:00:00.000Z to 2024-09-05T23:00:00.000Z should contain 4": {
+      "ported": "packages/ui/test/calendar/rangeContainsDayOfWeek.test.ts > should return true > range from 2024-09-02 to 2024-09-06 should contain 4"
+    },
+    "should return true > range from 2024-09-01T23:00:00.000Z to 2024-09-05T23:00:00.000Z should contain 5": {
+      "ported": "packages/ui/test/calendar/rangeContainsDayOfWeek.test.ts > should return true > range from 2024-09-02 to 2024-09-06 should contain 5"
+    },
+    "should return true > range from 2024-09-01T23:00:00.000Z to 2024-09-06T23:00:00.000Z should contain 6": {
+      "ported": "packages/ui/test/calendar/rangeContainsDayOfWeek.test.ts > should return true > range from 2024-09-02 to 2024-09-07 should contain 6"
+    },
+    "should return true > range from 2024-09-01T23:00:00.000Z to 2024-09-06T23:00:00.000Z should contain [0,6]": {
+      "ported": "packages/ui/test/calendar/rangeContainsDayOfWeek.test.ts > should return true > range from 2024-09-02 to 2024-09-07 should contain [0,6]"
+    },
+    "should return true > range from 2024-09-01T23:00:00.000Z to 2024-09-07T23:00:00.000Z should contain 0": {
+      "ported": "packages/ui/test/calendar/rangeContainsDayOfWeek.test.ts > should return true > range from 2024-09-02 to 2024-09-08 should contain 0"
+    },
+    "should return true > range from 2024-09-01T23:00:00.000Z to 2024-09-07T23:00:00.000Z should contain 6": {
+      "ported": "packages/ui/test/calendar/rangeContainsDayOfWeek.test.ts > should return true > range from 2024-09-02 to 2024-09-08 should contain 6"
+    }
   }
 }

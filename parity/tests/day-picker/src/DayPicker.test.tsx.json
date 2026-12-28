@@ -1,24 +1,62 @@
 {
   "source": "src/DayPicker.test.tsx",
   "cases": {
-    "should render a date picker component": "open",
-    "render the navigation and month grids": "open",
-    "apply classnames and style according to props": "open",
-    "use custom components": "open",
-    "when the date picker is focused > focus the previous button": "open",
-    "when the date picker is focused > on RTL, focus the previous button": "open",
-    "when the grid is focused > should focus the today's date": "open",
-    "when the grid is focused > when the today’s date is disabled > should focus the first day of the month": "open",
-    "when a day is mouse entered > should call the event handler": "open",
-    "when the `month` is changed programmatically > should update the calendar to reflect the new month": "open",
-    "extends the default locale": "open",
-    "should render the custom components": "open",
-    "when interactive > render a valid HTML": "open",
-    "when not interactive > render a valid HTML": "open",
-    "when navLayout is set > when navLayout is set to 'around' > renders navigation layout as 'around'": "open",
-    "when navLayout is set > when navLayout is set to 'around' > render the \"previous\" button before the month caption": "open",
-    "when navLayout is set > when navLayout is set to 'around' > render the \"next\" button before the month caption": "open",
-    "when navLayout is set > when navLayout is set to 'aft er' > renders navigation layout as 'after'": "open",
-    "when navLayout is set > when navLayout is set to 'aft er' > render the navigation after the month caption": "open"
+    "should render a date picker component": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > DayPicker > should render a date picker component"
+    },
+    "render the navigation and month grids": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > DayPicker > render the navigation and month grids"
+    },
+    "apply classnames and style according to props": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > DayPicker > apply classnames and style according to props"
+    },
+    "use custom components": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "when the date picker is focused > focus the previous button": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > DayPicker > when the date picker is focused > focus the previous button"
+    },
+    "when the date picker is focused > on RTL, focus the previous button": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > DayPicker > when the date picker is focused > on RTL, focus the previous button"
+    },
+    "when the grid is focused > should focus the today's date": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > DayPicker > when the grid is focused > should focus the today's date"
+    },
+    "when the grid is focused > when the today’s date is disabled > should focus the first day of the month": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > DayPicker > when the grid is focused > when the today’s date is disabled > should focus the first day of the month"
+    },
+    "when a day is mouse entered > should call the event handler": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > DayPicker > when a day is mouse entered > should call the event handler"
+    },
+    "when the `month` is changed programmatically > should update the calendar to reflect the new month": {
+      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+    },
+    "extends the default locale": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "should render the custom components": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "when interactive > render a valid HTML": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > DayPicker > when interactive > render a valid HTML"
+    },
+    "when not interactive > render a valid HTML": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > DayPicker > when not interactive > render a valid HTML"
+    },
+    "when navLayout is set > when navLayout is set to 'around' > renders navigation layout as 'around'": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > DayPicker > when navLayout is set > when navLayout is set to 'around' > renders navigation layout as 'around'"
+    },
+    "when navLayout is set > when navLayout is set to 'around' > render the \"previous\" button before the month caption": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > DayPicker > when navLayout is set > when navLayout is set to 'around' > render the \"previous\" button before the month caption"
+    },
+    "when navLayout is set > when navLayout is set to 'around' > render the \"next\" button before the month caption": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > DayPicker > when navLayout is set > when navLayout is set to 'around' > render the \"next\" button before the month caption"
+    },
+    "when navLayout is set > when navLayout is set to 'aft er' > renders navigation layout as 'after'": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > DayPicker > when navLayout is set > when navLayout is set to 'aft er' > renders navigation layout as 'after'"
+    },
+    "when navLayout is set > when navLayout is set to 'aft er' > render the navigation after the month caption": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > DayPicker > when navLayout is set > when navLayout is set to 'aft er' > render the navigation after the month caption"
+    }
   }
 }

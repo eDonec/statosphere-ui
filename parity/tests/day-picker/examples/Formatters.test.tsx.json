@@ -1,6 +1,8 @@
 {
   "source": "examples/Formatters.test.tsx",
   "cases": {
-    "should display the autumn emoji": "open"
+    "should display the autumn emoji": {
+      "open": "docs/upstream/function-props.md"
+    }
   }
 }

@@ -1,8 +1,14 @@
 {
   "source": "src/formatters/formatWeekNumber.test.ts",
   "cases": {
-    "should return the formatted week number": "open",
-    "should return the formatted week number with leading zero": "open",
-    "should format with the provided numeral system": "open"
+    "should return the formatted week number": {
+      "ported": "packages/ui/test/calendar/formatters.test.ts > formatWeekNumber > should return the formatted week number"
+    },
+    "should return the formatted week number with leading zero": {
+      "ported": "packages/ui/test/calendar/formatters.test.ts > formatWeekNumber > should return the formatted week number with leading zero"
+    },
+    "should format with the provided numeral system": {
+      "ported": "packages/ui/test/calendar/formatters.test.ts > formatWeekNumber > should format with the provided numeral system"
+    }
   }
 }

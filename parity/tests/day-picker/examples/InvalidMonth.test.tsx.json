@@ -1,6 +1,8 @@
 {
   "source": "examples/InvalidMonth.test.tsx",
   "cases": {
-    "should display calendar in a valid month when month prop is invalid": "open"
+    "should display calendar in a valid month when month prop is invalid": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > InvalidMonth > should display calendar in a valid month when month prop is invalid"
+    }
   }
 }

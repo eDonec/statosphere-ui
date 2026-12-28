@@ -1,6 +1,8 @@
 {
   "source": "examples/Weeknumber.test.tsx",
   "cases": {
-    "when displaying November 2021 > should display the 45th week number": "open"
+    "when displaying November 2021 > should display the 45th week number": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > Weeknumber > when displaying November 2021 > should display the 45th week number"
+    }
   }
 }

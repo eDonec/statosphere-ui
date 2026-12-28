@@ -1,9 +1,17 @@
 {
   "source": "src/helpers/getPreviousMonth.test.ts",
   "cases": {
-    "should return undefined if navigation is disabled": "open",
-    "should return the previous month if startMonth is not provided": "open",
-    "should return undefined if the previous month is before the startMonth": "open",
-    "should return the correct previous month when pagedNavigation is true": "open"
+    "should return undefined if navigation is disabled": {
+      "ported": "packages/ui/test/calendar/getPreviousMonth.test.ts > should return undefined if navigation is disabled"
+    },
+    "should return the previous month if startMonth is not provided": {
+      "ported": "packages/ui/test/calendar/getPreviousMonth.test.ts > should return the previous month if startMonth is not provided"
+    },
+    "should return undefined if the previous month is before the startMonth": {
+      "ported": "packages/ui/test/calendar/getPreviousMonth.test.ts > should return undefined if the previous month is before the startMonth"
+    },
+    "should return the correct previous month when pagedNavigation is true": {
+      "ported": "packages/ui/test/calendar/getPreviousMonth.test.ts > should return the correct previous month when pagedNavigation is true"
+    }
   }
 }

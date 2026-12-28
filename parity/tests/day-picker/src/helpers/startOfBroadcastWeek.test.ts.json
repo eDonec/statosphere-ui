@@ -1,17 +1,41 @@
 {
   "source": "src/helpers/startOfBroadcastWeek.test.ts",
   "cases": {
-    "startOfBroadcastWeek > startOfBroadcastWeek(2022-12-31T23:00:00.000Z) should return 2022-12-25T23:00:00.000Z": "open",
-    "startOfBroadcastWeek > startOfBroadcastWeek(2023-01-31T23:00:00.000Z) should return 2023-01-29T23:00:00.000Z": "open",
-    "startOfBroadcastWeek > startOfBroadcastWeek(2023-02-28T23:00:00.000Z) should return 2023-02-26T23:00:00.000Z": "open",
-    "startOfBroadcastWeek > startOfBroadcastWeek(2023-03-31T23:00:00.000Z) should return 2023-03-26T23:00:00.000Z": "open",
-    "startOfBroadcastWeek > startOfBroadcastWeek(2023-04-30T23:00:00.000Z) should return 2023-04-30T23:00:00.000Z": "open",
-    "startOfBroadcastWeek > startOfBroadcastWeek(2023-05-31T23:00:00.000Z) should return 2023-05-28T23:00:00.000Z": "open",
-    "startOfBroadcastWeek > startOfBroadcastWeek(2023-06-30T23:00:00.000Z) should return 2023-06-25T23:00:00.000Z": "open",
-    "startOfBroadcastWeek > startOfBroadcastWeek(2023-07-31T23:00:00.000Z) should return 2023-07-30T23:00:00.000Z": "open",
-    "startOfBroadcastWeek > startOfBroadcastWeek(2023-08-31T23:00:00.000Z) should return 2023-08-27T23:00:00.000Z": "open",
-    "startOfBroadcastWeek > startOfBroadcastWeek(2023-09-30T23:00:00.000Z) should return 2023-09-24T23:00:00.000Z": "open",
-    "startOfBroadcastWeek > startOfBroadcastWeek(2023-10-31T23:00:00.000Z) should return 2023-10-29T23:00:00.000Z": "open",
-    "startOfBroadcastWeek > startOfBroadcastWeek(2023-11-30T23:00:00.000Z) should return 2023-11-26T23:00:00.000Z": "open"
+    "startOfBroadcastWeek > startOfBroadcastWeek(2022-12-31T23:00:00.000Z) should return 2022-12-25T23:00:00.000Z": {
+      "ported": "packages/ui/test/calendar/startOfBroadcastWeek.test.ts > startOfBroadcastWeek > startOfBroadcastWeek(2023-01-01) should return 2022-12-26"
+    },
+    "startOfBroadcastWeek > startOfBroadcastWeek(2023-01-31T23:00:00.000Z) should return 2023-01-29T23:00:00.000Z": {
+      "ported": "packages/ui/test/calendar/startOfBroadcastWeek.test.ts > startOfBroadcastWeek > startOfBroadcastWeek(2023-02-01) should return 2023-01-30"
+    },
+    "startOfBroadcastWeek > startOfBroadcastWeek(2023-02-28T23:00:00.000Z) should return 2023-02-26T23:00:00.000Z": {
+      "ported": "packages/ui/test/calendar/startOfBroadcastWeek.test.ts > startOfBroadcastWeek > startOfBroadcastWeek(2023-03-01) should return 2023-02-27"
+    },
+    "startOfBroadcastWeek > startOfBroadcastWeek(2023-03-31T23:00:00.000Z) should return 2023-03-26T23:00:00.000Z": {
+      "ported": "packages/ui/test/calendar/startOfBroadcastWeek.test.ts > startOfBroadcastWeek > startOfBroadcastWeek(2023-04-01) should return 2023-03-27"
+    },
+    "startOfBroadcastWeek > startOfBroadcastWeek(2023-04-30T23:00:00.000Z) should return 2023-04-30T23:00:00.000Z": {
+      "ported": "packages/ui/test/calendar/startOfBroadcastWeek.test.ts > startOfBroadcastWeek > startOfBroadcastWeek(2023-05-01) should return 2023-05-01"
+    },
+    "startOfBroadcastWeek > startOfBroadcastWeek(2023-05-31T23:00:00.000Z) should return 2023-05-28T23:00:00.000Z": {
+      "ported": "packages/ui/test/calendar/startOfBroadcastWeek.test.ts > startOfBroadcastWeek > startOfBroadcastWeek(2023-06-01) should return 2023-05-29"
+    },
+    "startOfBroadcastWeek > startOfBroadcastWeek(2023-06-30T23:00:00.000Z) should return 2023-06-25T23:00:00.000Z": {
+      "ported": "packages/ui/test/calendar/startOfBroadcastWeek.test.ts > startOfBroadcastWeek > startOfBroadcastWeek(2023-07-01) should return 2023-06-26"
+    },
+    "startOfBroadcastWeek > startOfBroadcastWeek(2023-07-31T23:00:00.000Z) should return 2023-07-30T23:00:00.000Z": {
+      "ported": "packages/ui/test/calendar/startOfBroadcastWeek.test.ts > startOfBroadcastWeek > startOfBroadcastWeek(2023-08-01) should return 2023-07-31"
+    },
+    "startOfBroadcastWeek > startOfBroadcastWeek(2023-08-31T23:00:00.000Z) should return 2023-08-27T23:00:00.000Z": {
+      "ported": "packages/ui/test/calendar/startOfBroadcastWeek.test.ts > startOfBroadcastWeek > startOfBroadcastWeek(2023-09-01) should return 2023-08-28"
+    },
+    "startOfBroadcastWeek > startOfBroadcastWeek(2023-09-30T23:00:00.000Z) should return 2023-09-24T23:00:00.000Z": {
+      "ported": "packages/ui/test/calendar/startOfBroadcastWeek.test.ts > startOfBroadcastWeek > startOfBroadcastWeek(2023-10-01) should return 2023-09-25"
+    },
+    "startOfBroadcastWeek > startOfBroadcastWeek(2023-10-31T23:00:00.000Z) should return 2023-10-29T23:00:00.000Z": {
+      "ported": "packages/ui/test/calendar/startOfBroadcastWeek.test.ts > startOfBroadcastWeek > startOfBroadcastWeek(2023-11-01) should return 2023-10-30"
+    },
+    "startOfBroadcastWeek > startOfBroadcastWeek(2023-11-30T23:00:00.000Z) should return 2023-11-26T23:00:00.000Z": {
+      "ported": "packages/ui/test/calendar/startOfBroadcastWeek.test.ts > startOfBroadcastWeek > startOfBroadcastWeek(2023-12-01) should return 2023-11-27"
+    }
   }
 }

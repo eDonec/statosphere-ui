@@ -1,10 +1,20 @@
 {
   "source": "apps/v4/registry/calendar.test.ts",
   "cases": {
-    "calendar registry items > ${relative(appDir, file)} uses the react-day-picker v10 month_grid class key": "open",
-    "calendar registry items > ${relative(appDir, file)} uses the react-day-picker v10 month_grid class key (2)": "open",
-    "calendar registry items > ${relative(appDir, file)} uses the react-day-picker v10 month_grid class key (3)": "open",
-    "calendar registry items > ${relative(appDir, file)} publishes the react-day-picker v10 month_grid class key": "open",
-    "calendar registry items > ${relative(appDir, file)} publishes the react-day-picker v10 month_grid class key (2)": "open"
+    "calendar registry items > ${relative(appDir, file)} uses the react-day-picker v10 month_grid class key": {
+      "covered": "packages/ui/test/calendar/registry.test.ts > calendar registry items > use the react-day-picker v10 month_grid class key"
+    },
+    "calendar registry items > ${relative(appDir, file)} uses the react-day-picker v10 month_grid class key (2)": {
+      "covered": "packages/ui/test/calendar/registry.test.ts > calendar registry items > use the react-day-picker v10 month_grid class key"
+    },
+    "calendar registry items > ${relative(appDir, file)} uses the react-day-picker v10 month_grid class key (3)": {
+      "covered": "packages/ui/test/calendar/registry.test.ts > calendar registry items > use the react-day-picker v10 month_grid class key"
+    },
+    "calendar registry items > ${relative(appDir, file)} publishes the react-day-picker v10 month_grid class key": {
+      "excluded": "Reads the published JSON of the frozen styles default and new-york, which shadcn keeps for old projects. This port has never published them."
+    },
+    "calendar registry items > ${relative(appDir, file)} publishes the react-day-picker v10 month_grid class key (2)": {
+      "excluded": "Reads the published JSON of the frozen styles default and new-york, which shadcn keeps for old projects. This port has never published them."
+    }
   }
 }

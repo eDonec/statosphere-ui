@@ -1,6 +1,8 @@
 {
   "source": "examples/DisabledSelectedDate.test.tsx",
   "cases": {
-    "selected days should render with 'selected' modifier when disabled": "open"
+    "selected days should render with 'selected' modifier when disabled": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > DisabledSelectedDate > selected days should render with 'selected' modifier when disabled"
+    }
   }
 }

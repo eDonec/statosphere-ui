@@ -1,7 +1,11 @@
 {
   "source": "examples/ControlledSelection.test.tsx",
   "cases": {
-    "a range is selected after clicking two dates": "open",
-    "a range is reset after clicking a third date": "open"
+    "a range is selected after clicking two dates": {
+      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+    },
+    "a range is reset after clicking a third date": {
+      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+    }
   }
 }

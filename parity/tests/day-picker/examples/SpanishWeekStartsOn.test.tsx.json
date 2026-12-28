@@ -1,6 +1,8 @@
 {
   "source": "examples/SpanishWeekStartsOn.test.tsx",
   "cases": {
-    "should have \"domingo\" as first day of week": "open"
+    "should have \"domingo\" as first day of week": {
+      "ported": "packages/ui/test/browser/calendar.test.ts > SpanishWeekStartsOn > should have \"domingo\" as first day of week"
+    }
   }
 }

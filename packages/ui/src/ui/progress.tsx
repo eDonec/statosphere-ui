@@ -53,6 +53,9 @@ export function Progress({ class: look, children, value, min = 0, max = 100, for
         <ProgressTrack>
           <ProgressIndicator />
         </ProgressTrack>
+        <span role="presentation" class="sr-only">
+          x
+        </span>
       </Bar.Provider>
     </div>
   );

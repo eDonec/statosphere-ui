@@ -26,7 +26,11 @@ export function Avatar({ class: look, size = "default", ...props }: Props<"span"
   );
 }
 
-export function AvatarImage({ class: look, ...props }: Props<"img">) {
+export type AvatarImageProps = Props<"img"> & {
+  onLoadingStatusChange?: JSX.Handler<CustomEvent<ImageLoadingStatus>, HTMLImageElement>;
+};
+
+export function AvatarImage({ class: look, ...props }: AvatarImageProps) {
   return (
     <img
       data-slot="avatar-image"

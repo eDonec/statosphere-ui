@@ -25,7 +25,13 @@ export function PaginationLink({ class: look, isActive, size = "icon", ...props 
     rest: buttonVariants({ variant: "ghost", size, class: ["cn-pagination-link", look] }),
   };
   return (
-    <a data-slot="pagination-link" {...props} aria-current={isActive ? "page" : undefined} data-active={isActive} class={isActive ? own.active : own.rest} />
+    <a
+      data-slot="pagination-link"
+      {...props}
+      aria-current={isActive ? "page" : undefined}
+      data-active={isActive === undefined ? undefined : `${isActive}`}
+      class={isActive ? own.active : own.rest}
+    />
   );
 }
 

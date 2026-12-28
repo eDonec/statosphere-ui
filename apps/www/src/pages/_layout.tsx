@@ -1,18 +1,49 @@
 import { Head, type LayoutProps } from "statosphere";
+import { site, themeColors } from "../config";
+import { appearance } from "../shell/appearance";
+import { Footer } from "../shell/footer";
+import { Header } from "../shell/header";
 import "../styles.css";
+import "../shell/fonts.css";
+
+const styledByPage = /^\/(|404\/|(colors|examples|blocks|charts|create|typeset)\/.*)$/;
 
 export default function Root({ children, url }: LayoutProps) {
   return (
-    <html lang="en" class="style-nova" data-slot="site">
+    <html lang="en" data-slot="site">
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content={themeColors.light} />
+        <script>{appearance}</script>
         <Head>
-          <title>StatoSphere UI</title>
+          <title>{site.name}</title>
+          <meta name="description" content={site.description} />
           <link rel="canonical" href={url.href} />
+          <meta property="og:type" content="website" />
+          <meta property="og:locale" content="en_US" />
+          <meta property="og:site_name" content={site.name} />
+          <meta property="og:url" content={url.href} />
+          <meta property="og:title" content={site.name} />
+          <meta property="og:description" content={site.description} />
+          <meta property="og:image" content={`${site.url}/og/site.png`} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta name="twitter:card" content="summary_large_image" />
         </Head>
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="icon" href="/favicon.ico" sizes="32x32" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/site.webmanifest" />
+        <link rel="alternate" type="application/rss+xml" title={`${site.name} Changelog`} href={`${site.url}/rss.xml`} />
       </head>
-      <body>{children}</body>
+      <body class="group/body overscroll-none antialiased">
+        <div data-slot="layout" class="group/layout relative z-10 flex min-h-svh flex-col bg-background has-data-[slot=designer]:h-svh has-data-[slot=designer]:overflow-hidden">
+          <Header path={url.pathname} />
+          <main class={["flex min-h-0 flex-1 flex-col", !styledByPage.test(url.pathname) && "style-nova"]}>{children}</main>
+          <Footer />
+        </div>
+      </body>
     </html>
   );
 }

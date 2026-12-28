@@ -1,20 +1,50 @@
 {
   "source": "packages/embla-carousel/src/__tests__/slidesToScroll-rtl.test.ts",
   "cases": {
-    "➡️ SlidesToScroll - Horizontal RTL > \"auto\" is correct for slides WITHOUT MARGINS and: > LOOP:FALSE": "open",
-    "➡️ SlidesToScroll - Horizontal RTL > \"auto\" is correct for slides WITHOUT MARGINS and: > LOOP:FALSE and CONTAINSCROLL:FALSE": "open",
-    "➡️ SlidesToScroll - Horizontal RTL > \"auto\" is correct for slides WITHOUT MARGINS and: > LOOP:TRUE": "open",
-    "➡️ SlidesToScroll - Horizontal RTL > \"auto\" is correct for slides WITH MARGINS and: > LOOP:FALSE": "open",
-    "➡️ SlidesToScroll - Horizontal RTL > \"auto\" is correct for slides WITH MARGINS and: > LOOP:FALSE and CONTAINSCROLL:FALSE": "open",
-    "➡️ SlidesToScroll - Horizontal RTL > \"auto\" is correct for slides WITH MARGINS and: > LOOP:TRUE": "open",
-    "➡️ SlidesToScroll - Horizontal RTL > \"auto\" is correct for edge cases when slide width is greater than viewport and: > LOOP:FALSE": "open",
-    "➡️ SlidesToScroll - Horizontal RTL > \"auto\" is correct for edge cases when slide width is greater than viewport and: > LOOP:FALSE and CONTAINSCROLL:FALSE": "open",
-    "➡️ SlidesToScroll - Horizontal RTL > \"auto\" is correct for edge cases when slide width is greater than viewport and: > LOOP:TRUE": "open",
-    "➡️ SlidesToScroll - Horizontal RTL > \"Custom number 2\" is correct for slides WITHOUT MARGINS and: > LOOP:FALSE": "open",
-    "➡️ SlidesToScroll - Horizontal RTL > \"Custom number 2\" is correct for slides WITHOUT MARGINS and: > LOOP:FALSE and CONTAINSCROLL:FALSE": "open",
-    "➡️ SlidesToScroll - Horizontal RTL > \"Custom number 2\" is correct for slides WITHOUT MARGINS and: > LOOP:TRUE": "open",
-    "➡️ SlidesToScroll - Horizontal RTL > \"Custom number 2\" is correct for slides WITH MARGINS and: > LOOP:FALSE": "open",
-    "➡️ SlidesToScroll - Horizontal RTL > \"Custom number 2\" is correct for slides WITH MARGINS and: > LOOP:FALSE and CONTAINSCROLL:FALSE": "open",
-    "➡️ SlidesToScroll - Horizontal RTL > \"Custom number 2\" is correct for slides WITH MARGINS and: > LOOP:TRUE": "open"
+    "➡️ SlidesToScroll - Horizontal RTL > \"auto\" is correct for slides WITHOUT MARGINS and: > LOOP:FALSE": {
+      "ported": "packages/ui/test/carousel/slidesToScroll-rtl.test.ts > SlidesToScroll - Horizontal RTL > \"auto\" is correct for slides WITHOUT MARGINS and: > LOOP:FALSE"
+    },
+    "➡️ SlidesToScroll - Horizontal RTL > \"auto\" is correct for slides WITHOUT MARGINS and: > LOOP:FALSE and CONTAINSCROLL:FALSE": {
+      "ported": "packages/ui/test/carousel/slidesToScroll-rtl.test.ts > SlidesToScroll - Horizontal RTL > \"auto\" is correct for slides WITHOUT MARGINS and: > LOOP:FALSE and CONTAINSCROLL:FALSE"
+    },
+    "➡️ SlidesToScroll - Horizontal RTL > \"auto\" is correct for slides WITHOUT MARGINS and: > LOOP:TRUE": {
+      "ported": "packages/ui/test/carousel/slidesToScroll-rtl.test.ts > SlidesToScroll - Horizontal RTL > \"auto\" is correct for slides WITHOUT MARGINS and: > LOOP:TRUE"
+    },
+    "➡️ SlidesToScroll - Horizontal RTL > \"auto\" is correct for slides WITH MARGINS and: > LOOP:FALSE": {
+      "ported": "packages/ui/test/carousel/slidesToScroll-rtl.test.ts > SlidesToScroll - Horizontal RTL > \"auto\" is correct for slides WITH MARGINS and: > LOOP:FALSE"
+    },
+    "➡️ SlidesToScroll - Horizontal RTL > \"auto\" is correct for slides WITH MARGINS and: > LOOP:FALSE and CONTAINSCROLL:FALSE": {
+      "ported": "packages/ui/test/carousel/slidesToScroll-rtl.test.ts > SlidesToScroll - Horizontal RTL > \"auto\" is correct for slides WITH MARGINS and: > LOOP:FALSE and CONTAINSCROLL:FALSE"
+    },
+    "➡️ SlidesToScroll - Horizontal RTL > \"auto\" is correct for slides WITH MARGINS and: > LOOP:TRUE": {
+      "ported": "packages/ui/test/carousel/slidesToScroll-rtl.test.ts > SlidesToScroll - Horizontal RTL > \"auto\" is correct for slides WITH MARGINS and: > LOOP:TRUE"
+    },
+    "➡️ SlidesToScroll - Horizontal RTL > \"auto\" is correct for edge cases when slide width is greater than viewport and: > LOOP:FALSE": {
+      "ported": "packages/ui/test/carousel/slidesToScroll-rtl.test.ts > SlidesToScroll - Horizontal RTL > \"auto\" is correct for edge cases when slide width is greater than viewport and: > LOOP:FALSE"
+    },
+    "➡️ SlidesToScroll - Horizontal RTL > \"auto\" is correct for edge cases when slide width is greater than viewport and: > LOOP:FALSE and CONTAINSCROLL:FALSE": {
+      "ported": "packages/ui/test/carousel/slidesToScroll-rtl.test.ts > SlidesToScroll - Horizontal RTL > \"auto\" is correct for edge cases when slide width is greater than viewport and: > LOOP:FALSE and CONTAINSCROLL:FALSE"
+    },
+    "➡️ SlidesToScroll - Horizontal RTL > \"auto\" is correct for edge cases when slide width is greater than viewport and: > LOOP:TRUE": {
+      "ported": "packages/ui/test/carousel/slidesToScroll-rtl.test.ts > SlidesToScroll - Horizontal RTL > \"auto\" is correct for edge cases when slide width is greater than viewport and: > LOOP:TRUE"
+    },
+    "➡️ SlidesToScroll - Horizontal RTL > \"Custom number 2\" is correct for slides WITHOUT MARGINS and: > LOOP:FALSE": {
+      "ported": "packages/ui/test/carousel/slidesToScroll-rtl.test.ts > SlidesToScroll - Horizontal RTL > \"Custom number 2\" is correct for slides WITHOUT MARGINS and: > LOOP:FALSE"
+    },
+    "➡️ SlidesToScroll - Horizontal RTL > \"Custom number 2\" is correct for slides WITHOUT MARGINS and: > LOOP:FALSE and CONTAINSCROLL:FALSE": {
+      "ported": "packages/ui/test/carousel/slidesToScroll-rtl.test.ts > SlidesToScroll - Horizontal RTL > \"Custom number 2\" is correct for slides WITHOUT MARGINS and: > LOOP:FALSE and CONTAINSCROLL:FALSE"
+    },
+    "➡️ SlidesToScroll - Horizontal RTL > \"Custom number 2\" is correct for slides WITHOUT MARGINS and: > LOOP:TRUE": {
+      "ported": "packages/ui/test/carousel/slidesToScroll-rtl.test.ts > SlidesToScroll - Horizontal RTL > \"Custom number 2\" is correct for slides WITHOUT MARGINS and: > LOOP:TRUE"
+    },
+    "➡️ SlidesToScroll - Horizontal RTL > \"Custom number 2\" is correct for slides WITH MARGINS and: > LOOP:FALSE": {
+      "ported": "packages/ui/test/carousel/slidesToScroll-rtl.test.ts > SlidesToScroll - Horizontal RTL > \"Custom number 2\" is correct for slides WITH MARGINS and: > LOOP:FALSE"
+    },
+    "➡️ SlidesToScroll - Horizontal RTL > \"Custom number 2\" is correct for slides WITH MARGINS and: > LOOP:FALSE and CONTAINSCROLL:FALSE": {
+      "ported": "packages/ui/test/carousel/slidesToScroll-rtl.test.ts > SlidesToScroll - Horizontal RTL > \"Custom number 2\" is correct for slides WITH MARGINS and: > LOOP:FALSE and CONTAINSCROLL:FALSE"
+    },
+    "➡️ SlidesToScroll - Horizontal RTL > \"Custom number 2\" is correct for slides WITH MARGINS and: > LOOP:TRUE": {
+      "ported": "packages/ui/test/carousel/slidesToScroll-rtl.test.ts > SlidesToScroll - Horizontal RTL > \"Custom number 2\" is correct for slides WITH MARGINS and: > LOOP:TRUE"
+    }
   }
 }

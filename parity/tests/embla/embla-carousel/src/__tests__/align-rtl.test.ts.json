@@ -1,13 +1,29 @@
 {
   "source": "packages/embla-carousel/src/__tests__/align-rtl.test.ts",
   "cases": {
-    "➡️ Align - Horizontal RTL > Is correct for slides WITHOUT MARGINS and ALIGN is: > Start": "open",
-    "➡️ Align - Horizontal RTL > Is correct for slides WITHOUT MARGINS and ALIGN is: > Center": "open",
-    "➡️ Align - Horizontal RTL > Is correct for slides WITHOUT MARGINS and ALIGN is: > End": "open",
-    "➡️ Align - Horizontal RTL > Is correct for slides WITHOUT MARGINS and ALIGN is: > Custom": "open",
-    "➡️ Align - Horizontal RTL > Is correct for slides WITH MARGINS and ALIGN is: > Start": "open",
-    "➡️ Align - Horizontal RTL > Is correct for slides WITH MARGINS and ALIGN is: > Center": "open",
-    "➡️ Align - Horizontal RTL > Is correct for slides WITH MARGINS and ALIGN is: > End": "open",
-    "➡️ Align - Horizontal RTL > Is correct for slides WITH MARGINS and ALIGN is: > Custom": "open"
+    "➡️ Align - Horizontal RTL > Is correct for slides WITHOUT MARGINS and ALIGN is: > Start": {
+      "ported": "packages/ui/test/carousel/align-rtl.test.ts > Align - Horizontal RTL > Is correct for slides WITHOUT MARGINS and ALIGN is: > Start"
+    },
+    "➡️ Align - Horizontal RTL > Is correct for slides WITHOUT MARGINS and ALIGN is: > Center": {
+      "ported": "packages/ui/test/carousel/align-rtl.test.ts > Align - Horizontal RTL > Is correct for slides WITHOUT MARGINS and ALIGN is: > Center"
+    },
+    "➡️ Align - Horizontal RTL > Is correct for slides WITHOUT MARGINS and ALIGN is: > End": {
+      "ported": "packages/ui/test/carousel/align-rtl.test.ts > Align - Horizontal RTL > Is correct for slides WITHOUT MARGINS and ALIGN is: > End"
+    },
+    "➡️ Align - Horizontal RTL > Is correct for slides WITHOUT MARGINS and ALIGN is: > Custom": {
+      "ported": "packages/ui/test/carousel/align-rtl.test.ts > Align - Horizontal RTL > Is correct for slides WITHOUT MARGINS and ALIGN is: > Custom"
+    },
+    "➡️ Align - Horizontal RTL > Is correct for slides WITH MARGINS and ALIGN is: > Start": {
+      "ported": "packages/ui/test/carousel/align-rtl.test.ts > Align - Horizontal RTL > Is correct for slides WITH MARGINS and ALIGN is: > Start"
+    },
+    "➡️ Align - Horizontal RTL > Is correct for slides WITH MARGINS and ALIGN is: > Center": {
+      "ported": "packages/ui/test/carousel/align-rtl.test.ts > Align - Horizontal RTL > Is correct for slides WITH MARGINS and ALIGN is: > Center"
+    },
+    "➡️ Align - Horizontal RTL > Is correct for slides WITH MARGINS and ALIGN is: > End": {
+      "ported": "packages/ui/test/carousel/align-rtl.test.ts > Align - Horizontal RTL > Is correct for slides WITH MARGINS and ALIGN is: > End"
+    },
+    "➡️ Align - Horizontal RTL > Is correct for slides WITH MARGINS and ALIGN is: > Custom": {
+      "ported": "packages/ui/test/carousel/align-rtl.test.ts > Align - Horizontal RTL > Is correct for slides WITH MARGINS and ALIGN is: > Custom"
+    }
   }
 }

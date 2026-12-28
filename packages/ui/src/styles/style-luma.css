@@ -2422,6 +2422,16 @@
   }
 }
 
+@utility cn-sheet-backdrop {
+  @layer components {
+    &:where(.style-luma *) {
+      &::backdrop {
+        @apply bg-black/30 supports-backdrop-filter:backdrop-blur-sm;
+      }
+    }
+  }
+}
+
 @utility cn-sheet-content {
   @layer components {
     &:where(.style-luma *) {

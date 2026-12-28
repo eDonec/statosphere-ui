@@ -35,6 +35,7 @@ for (const file of readdirSync(from).filter((name) => /^style-\w+\.css$/.test(na
     const lines = rule.nodes.filter((node): node is AtRule => node.type === "atrule").map((node) => `@apply ${applied(name, node.params)};`);
     const block = rest ? [`&${rest} {`, ...lines.map((line) => `  ${line}`), "}"] : lines;
     parts.set(name, [...(parts.get(name) ?? []), ...block]);
+    if (name === "cn-sheet-overlay") parts.set("cn-sheet-backdrop", ["&::backdrop {", ...lines.map((line) => `  ${line}`), "}"]);
   });
   const utilities = [...parts].map(
     ([name, lines]) =>

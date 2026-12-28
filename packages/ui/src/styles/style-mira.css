@@ -2118,6 +2118,16 @@
   }
 }
 
+@utility cn-sheet-backdrop {
+  @layer components {
+    &:where(.style-mira *) {
+      &::backdrop {
+        @apply bg-black/80 supports-backdrop-filter:backdrop-blur-xs;
+      }
+    }
+  }
+}
+
 @utility cn-sheet-content {
   @layer components {
     &:where(.style-mira *) {

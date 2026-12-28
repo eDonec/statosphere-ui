@@ -2118,6 +2118,16 @@
   }
 }
 
+@utility cn-sheet-backdrop {
+  @layer components {
+    &:where(.style-nova *) {
+      &::backdrop {
+        @apply bg-black/10 supports-backdrop-filter:backdrop-blur-xs;
+      }
+    }
+  }
+}
+
 @utility cn-sheet-content {
   @layer components {
     &:where(.style-nova *) {

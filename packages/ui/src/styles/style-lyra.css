@@ -2054,6 +2054,16 @@
   }
 }
 
+@utility cn-sheet-backdrop {
+  @layer components {
+    &:where(.style-lyra *) {
+      &::backdrop {
+        @apply bg-black/10 text-xs/relaxed supports-backdrop-filter:backdrop-blur-xs;
+      }
+    }
+  }
+}
+
 @utility cn-sheet-content {
   @layer components {
     &:where(.style-lyra *) {

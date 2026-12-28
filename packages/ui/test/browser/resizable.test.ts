@@ -22,11 +22,13 @@ const between = async (page: Page, [first, second]: [string, string]) => {
   return a.y === b.y ? { x: (a.x + a.width + b.x) / 2, y: a.y + a.height / 2 } : { x: a.x + a.width / 2, y: (a.y + a.height + b.y) / 2 };
 };
 
+const within = (x: number) => Math.min(Math.max(x, 1), 999);
+
 const drag = async (page: Page, panels: [string, string], x: number, y = 0) => {
   const from = await between(page, panels);
   await page.mouse.move(from.x, from.y);
   await page.mouse.down();
-  await page.mouse.move(from.x + x, from.y + y, { steps: 1 });
+  await page.mouse.move(within(from.x + x), from.y + y, { steps: 1 });
   await page.mouse.up();
 };
 
@@ -164,7 +166,7 @@ test.describe("pointer interactions", () => {
     await page.mouse.down();
     await page.mouse.move(x + 500, y, { steps: 1 });
     await expectLayout(calls, 2, { left: 84, center: 5, right: 11 });
-    await page.mouse.move(x - 500, y);
+    await page.mouse.move(within(x - 500), y);
     await expectLayout(calls, 3, { left: 5, center: 61, right: 33 });
     await page.mouse.move(x, y);
     await page.mouse.up();
@@ -196,8 +198,8 @@ test.describe("pointer interactions", () => {
     expect(await cursor(page)).toBe("ew-resize");
     await page.mouse.down();
     await expect(separator).toHaveAttribute("data-separator", "active");
-    await page.mouse.move(x - 600, y);
-    await page.mouse.move(x - 610, y);
+    await page.mouse.move(5, y);
+    await page.mouse.move(2, y);
     expect(await cursor(page)).toBe("e-resize");
     await page.mouse.up();
     await page.mouse.move(500, 500);

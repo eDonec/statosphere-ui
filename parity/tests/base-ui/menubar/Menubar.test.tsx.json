@@ -1,120 +1,420 @@
 {
   "source": "packages/react/src/menubar/Menubar.test.tsx",
   "cases": {
-    "<Menubar /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Menubar /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Menubar /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<Menubar /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Menubar /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Menubar /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Menubar /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > has its role, its direction and its triggers"
+    },
+    "<Menubar /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "open": "docs/upstream/use-in-a-spread.md"
+    },
+    "<Menubar /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "open": "docs/upstream/use-in-a-spread.md"
+    },
+    "<Menubar /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > has its role, its direction and its triggers"
+    },
+    "<Menubar /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "open": "docs/upstream/use-in-a-spread.md"
+    },
+    "<Menubar /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "open": "docs/upstream/use-in-a-spread.md"
+    },
     "<Menubar /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Menubar /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Menubar /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Menubar /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Menubar /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Menubar /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Menubar /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Menubar /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<Menubar /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Menubar /> > when using contained triggers > click interactions > should open the menu after clicking on its trigger and close it when clicking again": "open",
-    "<Menubar /> > when using contained triggers > hover behavior > should not open submenus on hover when no submenu is already open": "open",
-    "<Menubar /> > when using contained triggers > hover behavior > should open submenus on hover when another submenu is already open": "open",
-    "<Menubar /> > when using contained triggers > hover behavior > should open nested submenus on hover when parent menu is open": "open",
-    "<Menubar /> > when using contained triggers > hover behavior > should open another menu on hover when a nested submenu is open": "open",
-    "<Menubar /> > when using contained triggers > focus behavior > focuses a menubar item without immediately opening the menu": "open",
-    "<Menubar /> > when using contained triggers > closeOnClick on nested items behavior > should respect closeOnClick on nested items when the menu was opened on click": "open",
-    "<Menubar /> > when using contained triggers > closeOnClick on nested items behavior > should respect closeOnClick on nested items when the menu was opened on hover": "open",
-    "<Menubar /> > when using contained triggers > keyboard interactions > should navigate between menubar items with arrow keys": "open",
-    "<Menubar /> > when using contained triggers > keyboard interactions > moves focus to the first and last triggers with Home and End": "open",
-    "<Menubar /> > when using contained triggers > keyboard interactions > should open the menu with Space key": "open",
-    "<Menubar /> > when using contained triggers > keyboard interactions > should navigate within the menu using arrow keys": "open",
-    "<Menubar /> > when using contained triggers > keyboard interactions > should open the submenu with right arrow key": "open",
-    "<Menubar /> > when using contained triggers > keyboard interactions > should close the menu with Escape key": "open",
-    "<Menubar /> > when using contained triggers > keyboard interactions > should close submenu with left arrow key and return focus to submenu trigger": "open",
-    "<Menubar /> > when using contained triggers > keyboard interactions > closes open submenus when navigating to the next menubar item with ArrowRight": "open",
-    "<Menubar /> > when using contained triggers > keyboard interactions > should navigate between menus using left/right arrow keys when menus are open": "open",
-    "<Menubar /> > when using contained triggers > mixed mouse and keyboard interactions > should allow keyboard navigation after opening a menu with mouse click": "open",
-    "<Menubar /> > when using contained triggers > mixed mouse and keyboard interactions > should allow clicking a menu trigger then navigating to another menu with keyboard": "open",
-    "<Menubar /> > when using contained triggers > touch interactions > closes the entire tree on a single outside press after opening a submenu": "open",
-    "<Menubar /> > when using contained triggers > scroll locking > applies scroll lock when a touch-opened submenu covers the viewport width": "open",
-    "<Menubar /> > when using contained triggers > scroll locking > does not apply scroll lock when a touch-opened submenu is narrower than the viewport": "open",
-    "<Menubar /> > when using contained triggers > scroll locking > updates scroll lock when handing off between top-level touch-opened menus": "open",
-    "<Menubar /> > when using contained triggers > prop: loopFocus > when loopFocus == true > should loop around to the first item after the last one": "open",
-    "<Menubar /> > when using contained triggers > prop: loopFocus > when loopFocus == true > should loop around to the last item after the first one": "open",
-    "<Menubar /> > when using contained triggers > prop: loopFocus > when loopFocus == false > should stay on the last item when navigating beyond it": "open",
-    "<Menubar /> > when using contained triggers > prop: loopFocus > when loopFocus == false > should stay on the first item when navigating before it": "open",
-    "<Menubar /> > when using contained triggers > prop: disabled > disables child menus when menubar is disabled": "open",
-    "<Menubar /> > when using contained triggers > correctly opens new menu on hover after clicking on its trigger and entering from hover (#2222)": "open",
-    "<Menubar /> > when using contained triggers > role > sets role=\"menubar\" on the root element": "open",
-    "<Menubar /> > when using contained triggers > role > sets aria-orientation on the root element": "open",
-    "<Menubar /> > when using contained triggers > role > sets role=\"menuitem\" on menu triggers": "open",
-    "<Menubar /> > when using detached triggers > click interactions > should open the menu after clicking on its trigger and close it when clicking again": "open",
-    "<Menubar /> > when using detached triggers > hover behavior > should not open submenus on hover when no submenu is already open": "open",
-    "<Menubar /> > when using detached triggers > hover behavior > should open submenus on hover when another submenu is already open": "open",
-    "<Menubar /> > when using detached triggers > hover behavior > should open nested submenus on hover when parent menu is open": "open",
-    "<Menubar /> > when using detached triggers > hover behavior > should open another menu on hover when a nested submenu is open": "open",
-    "<Menubar /> > when using detached triggers > focus behavior > focuses a menubar item without immediately opening the menu": "open",
-    "<Menubar /> > when using detached triggers > closeOnClick on nested items behavior > should respect closeOnClick on nested items when the menu was opened on click": "open",
-    "<Menubar /> > when using detached triggers > closeOnClick on nested items behavior > should respect closeOnClick on nested items when the menu was opened on hover": "open",
-    "<Menubar /> > when using detached triggers > keyboard interactions > should navigate between menubar items with arrow keys": "open",
-    "<Menubar /> > when using detached triggers > keyboard interactions > moves focus to the first and last triggers with Home and End": "open",
-    "<Menubar /> > when using detached triggers > keyboard interactions > should open the menu with Space key": "open",
-    "<Menubar /> > when using detached triggers > keyboard interactions > should navigate within the menu using arrow keys": "open",
-    "<Menubar /> > when using detached triggers > keyboard interactions > should open the submenu with right arrow key": "open",
-    "<Menubar /> > when using detached triggers > keyboard interactions > should close the menu with Escape key": "open",
-    "<Menubar /> > when using detached triggers > keyboard interactions > should close submenu with left arrow key and return focus to submenu trigger": "open",
-    "<Menubar /> > when using detached triggers > keyboard interactions > closes open submenus when navigating to the next menubar item with ArrowRight": "open",
-    "<Menubar /> > when using detached triggers > keyboard interactions > should navigate between menus using left/right arrow keys when menus are open": "open",
-    "<Menubar /> > when using detached triggers > mixed mouse and keyboard interactions > should allow keyboard navigation after opening a menu with mouse click": "open",
-    "<Menubar /> > when using detached triggers > mixed mouse and keyboard interactions > should allow clicking a menu trigger then navigating to another menu with keyboard": "open",
-    "<Menubar /> > when using detached triggers > touch interactions > closes the entire tree on a single outside press after opening a submenu": "open",
-    "<Menubar /> > when using detached triggers > scroll locking > applies scroll lock when a touch-opened submenu covers the viewport width": "open",
-    "<Menubar /> > when using detached triggers > scroll locking > does not apply scroll lock when a touch-opened submenu is narrower than the viewport": "open",
-    "<Menubar /> > when using detached triggers > scroll locking > updates scroll lock when handing off between top-level touch-opened menus": "open",
-    "<Menubar /> > when using detached triggers > prop: loopFocus > when loopFocus == true > should loop around to the first item after the last one": "open",
-    "<Menubar /> > when using detached triggers > prop: loopFocus > when loopFocus == true > should loop around to the last item after the first one": "open",
-    "<Menubar /> > when using detached triggers > prop: loopFocus > when loopFocus == false > should stay on the last item when navigating beyond it": "open",
-    "<Menubar /> > when using detached triggers > prop: loopFocus > when loopFocus == false > should stay on the first item when navigating before it": "open",
-    "<Menubar /> > when using detached triggers > prop: disabled > disables child menus when menubar is disabled": "open",
-    "<Menubar /> > when using detached triggers > correctly opens new menu on hover after clicking on its trigger and entering from hover (#2222)": "open",
-    "<Menubar /> > when using detached triggers > role > sets role=\"menubar\" on the root element": "open",
-    "<Menubar /> > when using detached triggers > role > sets aria-orientation on the root element": "open",
-    "<Menubar /> > when using detached triggers > role > sets role=\"menuitem\" on menu triggers": "open",
-    "<Menubar /> > when using multiple contained triggers > click interactions > should open the menu after clicking on its trigger and close it when clicking again": "open",
-    "<Menubar /> > when using multiple contained triggers > hover behavior > should not open submenus on hover when no submenu is already open": "open",
-    "<Menubar /> > when using multiple contained triggers > hover behavior > should open submenus on hover when another submenu is already open": "open",
-    "<Menubar /> > when using multiple contained triggers > hover behavior > should open nested submenus on hover when parent menu is open": "open",
-    "<Menubar /> > when using multiple contained triggers > hover behavior > should open another menu on hover when a nested submenu is open": "open",
-    "<Menubar /> > when using multiple contained triggers > focus behavior > focuses a menubar item without immediately opening the menu": "open",
-    "<Menubar /> > when using multiple contained triggers > closeOnClick on nested items behavior > should respect closeOnClick on nested items when the menu was opened on click": "open",
-    "<Menubar /> > when using multiple contained triggers > closeOnClick on nested items behavior > should respect closeOnClick on nested items when the menu was opened on hover": "open",
-    "<Menubar /> > when using multiple contained triggers > keyboard interactions > should navigate between menubar items with arrow keys": "open",
-    "<Menubar /> > when using multiple contained triggers > keyboard interactions > moves focus to the first and last triggers with Home and End": "open",
-    "<Menubar /> > when using multiple contained triggers > keyboard interactions > should open the menu with Space key": "open",
-    "<Menubar /> > when using multiple contained triggers > keyboard interactions > should navigate within the menu using arrow keys": "open",
-    "<Menubar /> > when using multiple contained triggers > keyboard interactions > should open the submenu with right arrow key": "open",
-    "<Menubar /> > when using multiple contained triggers > keyboard interactions > should close the menu with Escape key": "open",
-    "<Menubar /> > when using multiple contained triggers > keyboard interactions > should close submenu with left arrow key and return focus to submenu trigger": "open",
-    "<Menubar /> > when using multiple contained triggers > keyboard interactions > closes open submenus when navigating to the next menubar item with ArrowRight": "open",
-    "<Menubar /> > when using multiple contained triggers > keyboard interactions > should navigate between menus using left/right arrow keys when menus are open": "open",
-    "<Menubar /> > when using multiple contained triggers > mixed mouse and keyboard interactions > should allow keyboard navigation after opening a menu with mouse click": "open",
-    "<Menubar /> > when using multiple contained triggers > mixed mouse and keyboard interactions > should allow clicking a menu trigger then navigating to another menu with keyboard": "open",
-    "<Menubar /> > when using multiple contained triggers > touch interactions > closes the entire tree on a single outside press after opening a submenu": "open",
-    "<Menubar /> > when using multiple contained triggers > scroll locking > applies scroll lock when a touch-opened submenu covers the viewport width": "open",
-    "<Menubar /> > when using multiple contained triggers > scroll locking > does not apply scroll lock when a touch-opened submenu is narrower than the viewport": "open",
-    "<Menubar /> > when using multiple contained triggers > scroll locking > updates scroll lock when handing off between top-level touch-opened menus": "open",
-    "<Menubar /> > when using multiple contained triggers > prop: loopFocus > when loopFocus == true > should loop around to the first item after the last one": "open",
-    "<Menubar /> > when using multiple contained triggers > prop: loopFocus > when loopFocus == true > should loop around to the last item after the first one": "open",
-    "<Menubar /> > when using multiple contained triggers > prop: loopFocus > when loopFocus == false > should stay on the last item when navigating beyond it": "open",
-    "<Menubar /> > when using multiple contained triggers > prop: loopFocus > when loopFocus == false > should stay on the first item when navigating before it": "open",
-    "<Menubar /> > when using multiple contained triggers > prop: disabled > disables child menus when menubar is disabled": "open",
-    "<Menubar /> > when using multiple contained triggers > correctly opens new menu on hover after clicking on its trigger and entering from hover (#2222)": "open",
-    "<Menubar /> > when using multiple contained triggers > role > sets role=\"menubar\" on the root element": "open",
-    "<Menubar /> > when using multiple contained triggers > role > sets aria-orientation on the root element": "open",
-    "<Menubar /> > when using multiple contained triggers > role > sets role=\"menuitem\" on menu triggers": "open",
-    "<Menubar /> > disabled state > keeps the menubar reachable when the first trigger is disabled": "open",
-    "<Menubar /> > disabled state > disables menu items while the menubar is disabled": "open"
+    "<Menubar /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "open": "docs/upstream/use-in-a-spread.md"
+    },
+    "<Menubar /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "open": "docs/upstream/use-in-a-spread.md"
+    },
+    "<Menubar /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "open": "docs/upstream/use-in-a-spread.md"
+    },
+    "<Menubar /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Menubar /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Menubar /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "open": "docs/upstream/use-in-a-spread.md"
+    },
+    "<Menubar /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "open": "docs/upstream/use-in-a-spread.md"
+    },
+    "<Menubar /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > has its role, its direction and its triggers"
+    },
+    "<Menubar /> > when using contained triggers > click interactions > should open the menu after clicking on its trigger and close it when clicking again": {
+      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > a click opens a menu and the next closes it"
+    },
+    "<Menubar /> > when using contained triggers > hover behavior > should not open submenus on hover when no submenu is already open": {
+      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > hover > opens nothing while nothing is open"
+    },
+    "<Menubar /> > when using contained triggers > hover behavior > should open submenus on hover when another submenu is already open": {
+      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > hover > goes from one open menu to the next"
+    },
+    "<Menubar /> > when using contained triggers > hover behavior > should open nested submenus on hover when parent menu is open": {
+      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > hover > opens a submenu, and another menu closes both"
+    },
+    "<Menubar /> > when using contained triggers > hover behavior > should open another menu on hover when a nested submenu is open": {
+      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > hover > opens a submenu, and another menu closes both"
+    },
+    "<Menubar /> > when using contained triggers > focus behavior > focuses a menubar item without immediately opening the menu": {
+      "ported": [
+        "packages/ui/test/browser/menubar.test.ts > Menubar > focus > Tab goes to one trigger and opens nothing",
+        "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > Enter opens on the first item, and the arrows go on"
+      ]
+    },
+    "<Menubar /> > when using contained triggers > closeOnClick on nested items behavior > should respect closeOnClick on nested items when the menu was opened on click": {
+      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > a picked radio item stays open after a click"
+    },
+    "<Menubar /> > when using contained triggers > closeOnClick on nested items behavior > should respect closeOnClick on nested items when the menu was opened on hover": {
+      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > a picked radio item stays open after hovering"
+    },
+    "<Menubar /> > when using contained triggers > keyboard interactions > should navigate between menubar items with arrow keys": {
+      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > arrows, Home and End go through the triggers"
+    },
+    "<Menubar /> > when using contained triggers > keyboard interactions > moves focus to the first and last triggers with Home and End": {
+      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > arrows, Home and End go through the triggers"
+    },
+    "<Menubar /> > when using contained triggers > keyboard interactions > should open the menu with Space key": {
+      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > Space opens on the first item, and the arrows go on"
+    },
+    "<Menubar /> > when using contained triggers > keyboard interactions > should navigate within the menu using arrow keys": {
+      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > Enter opens on the first item, and the arrows go on"
+    },
+    "<Menubar /> > when using contained triggers > keyboard interactions > should open the submenu with right arrow key": {
+      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > goes into a submenu and out of it"
+    },
+    "<Menubar /> > when using contained triggers > keyboard interactions > should close the menu with Escape key": {
+      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > Escape closes"
+    },
+    "<Menubar /> > when using contained triggers > keyboard interactions > should close submenu with left arrow key and return focus to submenu trigger": {
+      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > goes into a submenu and out of it"
+    },
+    "<Menubar /> > when using contained triggers > keyboard interactions > closes open submenus when navigating to the next menubar item with ArrowRight": {
+      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > ArrowRight in a submenu goes to the next menu and closes both"
+    },
+    "<Menubar /> > when using contained triggers > keyboard interactions > should navigate between menus using left/right arrow keys when menus are open": {
+      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > arrows go from menu to menu, round the ends"
+    },
+    "<Menubar /> > when using contained triggers > mixed mouse and keyboard interactions > should allow keyboard navigation after opening a menu with mouse click": {
+      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > go on after a click"
+    },
+    "<Menubar /> > when using contained triggers > mixed mouse and keyboard interactions > should allow clicking a menu trigger then navigating to another menu with keyboard": {
+      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > go on after a click"
+    },
+    "<Menubar /> > when using contained triggers > touch interactions > closes the entire tree on a single outside press after opening a submenu": {
+      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > touch > one press outside closes the menu and its submenu"
+    },
+    "<Menubar /> > when using contained triggers > scroll locking > applies scroll lock when a touch-opened submenu covers the viewport width": {
+      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > touch > scrolling is locked only under a menu as wide as the screen"
+    },
+    "<Menubar /> > when using contained triggers > scroll locking > does not apply scroll lock when a touch-opened submenu is narrower than the viewport": {
+      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > touch > scrolling is locked only under a menu as wide as the screen"
+    },
+    "<Menubar /> > when using contained triggers > scroll locking > updates scroll lock when handing off between top-level touch-opened menus": {
+      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > touch > scrolling is locked only under a menu as wide as the screen"
+    },
+    "<Menubar /> > when using contained triggers > prop: loopFocus > when loopFocus == true > should loop around to the first item after the last one": {
+      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > loops round the triggers"
+    },
+    "<Menubar /> > when using contained triggers > prop: loopFocus > when loopFocus == true > should loop around to the last item after the first one": {
+      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > loops round the triggers"
+    },
+    "<Menubar /> > when using contained triggers > prop: loopFocus > when loopFocus == false > should stay on the last item when navigating beyond it": {
+      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > stops at the ends without loopFocus"
+    },
+    "<Menubar /> > when using contained triggers > prop: loopFocus > when loopFocus == false > should stay on the first item when navigating before it": {
+      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > stops at the ends without loopFocus"
+    },
+    "<Menubar /> > when using contained triggers > prop: disabled > disables child menus when menubar is disabled": {
+      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > disabled > the whole bar"
+    },
+    "<Menubar /> > when using contained triggers > correctly opens new menu on hover after clicking on its trigger and entering from hover (#2222)": {
+      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > hover > a menu that hovering opened closes on a click, and opens again"
+    },
+    "<Menubar /> > when using contained triggers > role > sets role=\"menubar\" on the root element": {
+      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > has its role, its direction and its triggers"
+    },
+    "<Menubar /> > when using contained triggers > role > sets aria-orientation on the root element": {
+      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > has its role, its direction and its triggers"
+    },
+    "<Menubar /> > when using contained triggers > role > sets role=\"menuitem\" on menu triggers": {
+      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > has its role, its direction and its triggers"
+    },
+    "<Menubar /> > when using detached triggers > click interactions > should open the menu after clicking on its trigger and close it when clicking again": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > a click opens a menu and the next closes it",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using detached triggers > hover behavior > should not open submenus on hover when no submenu is already open": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > hover > opens nothing while nothing is open",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using detached triggers > hover behavior > should open submenus on hover when another submenu is already open": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > hover > goes from one open menu to the next",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using detached triggers > hover behavior > should open nested submenus on hover when parent menu is open": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > hover > opens a submenu, and another menu closes both",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using detached triggers > hover behavior > should open another menu on hover when a nested submenu is open": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > hover > opens a submenu, and another menu closes both",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using detached triggers > focus behavior > focuses a menubar item without immediately opening the menu": {
+      "covered": [
+        "packages/ui/test/browser/menubar.test.ts > Menubar > focus > Tab goes to one trigger and opens nothing",
+        "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > Enter opens on the first item, and the arrows go on"
+      ],
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using detached triggers > closeOnClick on nested items behavior > should respect closeOnClick on nested items when the menu was opened on click": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > a picked radio item stays open after a click",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using detached triggers > closeOnClick on nested items behavior > should respect closeOnClick on nested items when the menu was opened on hover": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > a picked radio item stays open after hovering",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using detached triggers > keyboard interactions > should navigate between menubar items with arrow keys": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > arrows, Home and End go through the triggers",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using detached triggers > keyboard interactions > moves focus to the first and last triggers with Home and End": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > arrows, Home and End go through the triggers",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using detached triggers > keyboard interactions > should open the menu with Space key": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > Space opens on the first item, and the arrows go on",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using detached triggers > keyboard interactions > should navigate within the menu using arrow keys": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > Enter opens on the first item, and the arrows go on",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using detached triggers > keyboard interactions > should open the submenu with right arrow key": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > goes into a submenu and out of it",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using detached triggers > keyboard interactions > should close the menu with Escape key": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > Escape closes",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using detached triggers > keyboard interactions > should close submenu with left arrow key and return focus to submenu trigger": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > goes into a submenu and out of it",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using detached triggers > keyboard interactions > closes open submenus when navigating to the next menubar item with ArrowRight": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > ArrowRight in a submenu goes to the next menu and closes both",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using detached triggers > keyboard interactions > should navigate between menus using left/right arrow keys when menus are open": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > arrows go from menu to menu, round the ends",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using detached triggers > mixed mouse and keyboard interactions > should allow keyboard navigation after opening a menu with mouse click": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > go on after a click",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using detached triggers > mixed mouse and keyboard interactions > should allow clicking a menu trigger then navigating to another menu with keyboard": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > go on after a click",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using detached triggers > touch interactions > closes the entire tree on a single outside press after opening a submenu": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > touch > one press outside closes the menu and its submenu",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using detached triggers > scroll locking > applies scroll lock when a touch-opened submenu covers the viewport width": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > touch > scrolling is locked only under a menu as wide as the screen",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using detached triggers > scroll locking > does not apply scroll lock when a touch-opened submenu is narrower than the viewport": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > touch > scrolling is locked only under a menu as wide as the screen",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using detached triggers > scroll locking > updates scroll lock when handing off between top-level touch-opened menus": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > touch > scrolling is locked only under a menu as wide as the screen",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using detached triggers > prop: loopFocus > when loopFocus == true > should loop around to the first item after the last one": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > loops round the triggers",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using detached triggers > prop: loopFocus > when loopFocus == true > should loop around to the last item after the first one": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > loops round the triggers",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using detached triggers > prop: loopFocus > when loopFocus == false > should stay on the last item when navigating beyond it": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > stops at the ends without loopFocus",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using detached triggers > prop: loopFocus > when loopFocus == false > should stay on the first item when navigating before it": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > stops at the ends without loopFocus",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using detached triggers > prop: disabled > disables child menus when menubar is disabled": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > disabled > the whole bar",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using detached triggers > correctly opens new menu on hover after clicking on its trigger and entering from hover (#2222)": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > hover > a menu that hovering opened closes on a click, and opens again",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using detached triggers > role > sets role=\"menubar\" on the root element": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > has its role, its direction and its triggers",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using detached triggers > role > sets aria-orientation on the root element": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > has its role, its direction and its triggers",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using detached triggers > role > sets role=\"menuitem\" on menu triggers": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > has its role, its direction and its triggers",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using multiple contained triggers > click interactions > should open the menu after clicking on its trigger and close it when clicking again": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > a click opens a menu and the next closes it",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using multiple contained triggers > hover behavior > should not open submenus on hover when no submenu is already open": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > hover > opens nothing while nothing is open",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using multiple contained triggers > hover behavior > should open submenus on hover when another submenu is already open": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > hover > goes from one open menu to the next",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using multiple contained triggers > hover behavior > should open nested submenus on hover when parent menu is open": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > hover > opens a submenu, and another menu closes both",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using multiple contained triggers > hover behavior > should open another menu on hover when a nested submenu is open": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > hover > opens a submenu, and another menu closes both",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using multiple contained triggers > focus behavior > focuses a menubar item without immediately opening the menu": {
+      "covered": [
+        "packages/ui/test/browser/menubar.test.ts > Menubar > focus > Tab goes to one trigger and opens nothing",
+        "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > Enter opens on the first item, and the arrows go on"
+      ],
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using multiple contained triggers > closeOnClick on nested items behavior > should respect closeOnClick on nested items when the menu was opened on click": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > a picked radio item stays open after a click",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using multiple contained triggers > closeOnClick on nested items behavior > should respect closeOnClick on nested items when the menu was opened on hover": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > a picked radio item stays open after hovering",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using multiple contained triggers > keyboard interactions > should navigate between menubar items with arrow keys": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > arrows, Home and End go through the triggers",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using multiple contained triggers > keyboard interactions > moves focus to the first and last triggers with Home and End": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > arrows, Home and End go through the triggers",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using multiple contained triggers > keyboard interactions > should open the menu with Space key": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > Space opens on the first item, and the arrows go on",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using multiple contained triggers > keyboard interactions > should navigate within the menu using arrow keys": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > Enter opens on the first item, and the arrows go on",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using multiple contained triggers > keyboard interactions > should open the submenu with right arrow key": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > goes into a submenu and out of it",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using multiple contained triggers > keyboard interactions > should close the menu with Escape key": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > Escape closes",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using multiple contained triggers > keyboard interactions > should close submenu with left arrow key and return focus to submenu trigger": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > goes into a submenu and out of it",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using multiple contained triggers > keyboard interactions > closes open submenus when navigating to the next menubar item with ArrowRight": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > ArrowRight in a submenu goes to the next menu and closes both",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using multiple contained triggers > keyboard interactions > should navigate between menus using left/right arrow keys when menus are open": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > arrows go from menu to menu, round the ends",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using multiple contained triggers > mixed mouse and keyboard interactions > should allow keyboard navigation after opening a menu with mouse click": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > go on after a click",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using multiple contained triggers > mixed mouse and keyboard interactions > should allow clicking a menu trigger then navigating to another menu with keyboard": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > go on after a click",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using multiple contained triggers > touch interactions > closes the entire tree on a single outside press after opening a submenu": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > touch > one press outside closes the menu and its submenu",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using multiple contained triggers > scroll locking > applies scroll lock when a touch-opened submenu covers the viewport width": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > touch > scrolling is locked only under a menu as wide as the screen",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using multiple contained triggers > scroll locking > does not apply scroll lock when a touch-opened submenu is narrower than the viewport": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > touch > scrolling is locked only under a menu as wide as the screen",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using multiple contained triggers > scroll locking > updates scroll lock when handing off between top-level touch-opened menus": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > touch > scrolling is locked only under a menu as wide as the screen",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using multiple contained triggers > prop: loopFocus > when loopFocus == true > should loop around to the first item after the last one": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > loops round the triggers",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using multiple contained triggers > prop: loopFocus > when loopFocus == true > should loop around to the last item after the first one": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > loops round the triggers",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using multiple contained triggers > prop: loopFocus > when loopFocus == false > should stay on the last item when navigating beyond it": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > stops at the ends without loopFocus",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using multiple contained triggers > prop: loopFocus > when loopFocus == false > should stay on the first item when navigating before it": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > stops at the ends without loopFocus",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using multiple contained triggers > prop: disabled > disables child menus when menubar is disabled": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > disabled > the whole bar",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using multiple contained triggers > correctly opens new menu on hover after clicking on its trigger and entering from hover (#2222)": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > hover > a menu that hovering opened closes on a click, and opens again",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using multiple contained triggers > role > sets role=\"menubar\" on the root element": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > has its role, its direction and its triggers",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using multiple contained triggers > role > sets aria-orientation on the root element": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > has its role, its direction and its triggers",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > when using multiple contained triggers > role > sets role=\"menuitem\" on menu triggers": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > has its role, its direction and its triggers",
+      "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
+    },
+    "<Menubar /> > disabled state > keeps the menubar reachable when the first trigger is disabled": {
+      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > disabled > its first trigger does not take the only tab stop"
+    },
+    "<Menubar /> > disabled state > disables menu items while the menubar is disabled": {
+      "ported": [
+        "packages/ui/test/browser/menubar.test.ts > Menubar > disabled > the whole bar",
+        "packages/ui/test/browser/menubar.test.ts > Menubar > disabled > an item of it runs nothing"
+      ]
+    }
   }
 }

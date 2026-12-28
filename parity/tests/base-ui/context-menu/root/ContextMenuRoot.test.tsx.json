@@ -1,11 +1,23 @@
 {
   "source": "packages/react/src/context-menu/root/ContextMenuRoot.test.tsx",
   "cases": {
-    "<ContextMenu.Root /> > interactions > closes nested submenus when releasing the context menu pointer over an item": "open",
-    "<ContextMenu.Root /> > interactions > ignores mouseup directly under the cursor when the context menu spawns there": "open",
-    "<ContextMenu.Root /> > interactions > ignores mouseup directly under the cursor when alignOffset is negative": "open",
-    "<ContextMenu.Root /> > interactions > allows mouseup after leaving the initial cursor point": "open",
-    "<ContextMenu.Root /> > interactions > does not open when disabled": "open",
-    "<ContextMenu.Root /> > prop: collisionAvoidance > flips to the opposite side when side: flip is set and there is no space": "open"
+    "<ContextMenu.Root /> > interactions > closes nested submenus when releasing the context menu pointer over an item": {
+      "ported": "packages/ui/test/browser/context-menu.test.ts > Context Menu > the pointer that opened it > let go over an item of a submenu closes both on a Mac"
+    },
+    "<ContextMenu.Root /> > interactions > ignores mouseup directly under the cursor when the context menu spawns there": {
+      "ported": "packages/ui/test/browser/context-menu.test.ts > Context Menu > the pointer that opened it > let go right where it opened runs nothing (AtCursor)"
+    },
+    "<ContextMenu.Root /> > interactions > ignores mouseup directly under the cursor when alignOffset is negative": {
+      "ported": "packages/ui/test/browser/context-menu.test.ts > Context Menu > the pointer that opened it > let go right where it opened runs nothing (Negative)"
+    },
+    "<ContextMenu.Root /> > interactions > allows mouseup after leaving the initial cursor point": {
+      "ported": "packages/ui/test/browser/context-menu.test.ts > Context Menu > the pointer that opened it > let go over an item runs it on a Mac"
+    },
+    "<ContextMenu.Root /> > interactions > does not open when disabled": {
+      "ported": "packages/ui/test/browser/context-menu.test.ts > Context Menu > disabled: stays closed and leaves the browser its own menu"
+    },
+    "<ContextMenu.Root /> > prop: collisionAvoidance > flips to the opposite side when side: flip is set and there is no space": {
+      "covered": "packages/ui/test/browser/context-menu.test.ts > Context Menu > goes to the other side where there is no room"
+    }
   }
 }

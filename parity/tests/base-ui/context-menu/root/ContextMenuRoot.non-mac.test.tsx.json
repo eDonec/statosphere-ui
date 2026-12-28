@@ -1,6 +1,8 @@
 {
   "source": "packages/react/src/context-menu/root/ContextMenuRoot.non-mac.test.tsx",
   "cases": {
-    "<ContextMenu.Root /> (non-Mac) > interactions > ignores context menu mouseup on non-Mac platforms": "open"
+    "<ContextMenu.Root /> (non-Mac) > interactions > ignores context menu mouseup on non-Mac platforms": {
+      "ported": "packages/ui/test/browser/context-menu.test.ts > Context Menu > the pointer that opened it > let go over an item runs nothing elsewhere"
+    }
   }
 }

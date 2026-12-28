@@ -130,6 +130,16 @@ test.describe("Context Menu", () => {
     await expect(item(page, "More")).toBeFocused();
   });
 
+  test("the start is on the right from right to left", async ({ page, visit }) => {
+    await visit("context-menu/RtlBelow");
+    const from = (await area(page).boundingBox())!;
+    await turn(area(page), from.x + 200, from.y + 20);
+    await settled(page);
+    const box = (await menus(page).boundingBox())!;
+    expect(box.x + box.width).toBeCloseTo(from.x + 196, 0);
+    expect(box.y).toBeCloseTo(from.y + 20, 0);
+  });
+
   test("moves with the keys, runs an item and gives the focus back", async ({ page, visit, calls }) => {
     await visit("context-menu/Basic");
     await page.getByRole("button", { name: "Before" }).focus();
@@ -301,6 +311,7 @@ test.describe("Context Menu", () => {
   for (const [name, tag] of [
     ["Plain", "DIV"],
     ["Rendered", "SECTION"],
+    ["Slotted", "BUTTON"],
   ] as const)
     test(`the trigger keeps what it is given (${name})`, async ({ page, visit }) => {
       await visit(`context-menu/${name}`);
@@ -309,8 +320,16 @@ test.describe("Context Menu", () => {
       await expect(area(page)).toHaveClass(/(^| )p-4( |$)/);
       await expect(area(page)).toHaveClass(/(^| )cn-context-menu-trigger( |$)/);
       await expect(area(page)).toHaveCSS("color", "rgb(0, 128, 0)");
+      if (name === "Rendered") await expect(area(page)).toHaveAttribute("data-own", "yes");
+      if (name === "Slotted") await expect(area(page)).toHaveClass(/(^| )mt-3( |$)/);
       await turn(area(page), 40, 20);
       await expect(menus(page)).toHaveCount(1);
+    });
+
+  for (const name of ["StyledByRender", "StyledBySlot"])
+    test(`what stands in for the trigger keeps its own style (${name})`, async ({ page, visit }) => {
+      await visit(`context-menu/${name}`);
+      await expect(area(page)).toHaveCSS("text-indent", "3px");
     });
 
   test.describe("long press", () => {

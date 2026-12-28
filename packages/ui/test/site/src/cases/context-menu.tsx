@@ -1,3 +1,4 @@
+import { Button } from "@statosphere/ui/button";
 import {
   ContextMenu,
   ContextMenuCheckboxItem,
@@ -88,6 +89,13 @@ export const Rtl = () => (
     </Menu>
   </div>
 );
+export const RtlBelow = () => (
+  <div dir="rtl">
+    <Menu content={{ side: "bottom" }}>
+      <Items />
+    </Menu>
+  </div>
+);
 export const Corner = () => (
   <ContextMenu>
     <ContextMenuTrigger class="fixed inset-0">Surface</ContextMenuTrigger>
@@ -143,12 +151,32 @@ export const Nested = () => (
 );
 export const Rendered = () => (
   <ContextMenu>
-    <ContextMenuTrigger class="p-4" data-custom="yes" style={{ color: "green" }} render={(props) => <section {...props} />}>
+    <ContextMenuTrigger class="p-4" data-custom="yes" style={{ color: "green" }} render={(props) => <section data-own="yes" {...props} />}>
       Surface
     </ContextMenuTrigger>
     <ContextMenuContent>
       <ContextMenuItem>One</ContextMenuItem>
     </ContextMenuContent>
+  </ContextMenu>
+);
+export const Slotted = () => (
+  <ContextMenu>
+    <ContextMenuTrigger class="p-4" data-custom="yes" style={{ color: "green" }} render={<Button variant="outline" class="mt-3" />}>
+      Surface
+    </ContextMenuTrigger>
+    <ContextMenuContent>
+      <ContextMenuItem>One</ContextMenuItem>
+    </ContextMenuContent>
+  </ContextMenu>
+);
+export const StyledByRender = () => (
+  <ContextMenu>
+    <ContextMenuTrigger render={(props) => <section {...props} style={{ "text-indent": "3px" }} />}>Surface</ContextMenuTrigger>
+  </ContextMenu>
+);
+export const StyledBySlot = () => (
+  <ContextMenu>
+    <ContextMenuTrigger render={<Button style={{ "text-indent": "3px" }} />}>Surface</ContextMenuTrigger>
   </ContextMenu>
 );
 export const Plain = () => (

@@ -1,33 +1,83 @@
 {
   "source": "packages/react/src/context-menu/trigger/ContextMenuTrigger.test.tsx",
   "cases": {
-    "<ContextMenu.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<ContextMenu.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<ContextMenu.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<ContextMenu.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<ContextMenu.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<ContextMenu.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<ContextMenu.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/browser/context-menu.test.ts > Context Menu > the trigger keeps what it is given (Plain)"
+    },
+    "<ContextMenu.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "ported": "packages/ui/test/browser/context-menu.test.ts > Context Menu > the trigger keeps what it is given (Rendered)"
+    },
+    "<ContextMenu.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "ported": "packages/ui/test/browser/context-menu.test.ts > Context Menu > the trigger keeps what it is given (Slotted)"
+    },
+    "<ContextMenu.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/browser/context-menu.test.ts > Context Menu > the trigger keeps what it is given (Plain)"
+    },
+    "<ContextMenu.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "ported": "packages/ui/test/browser/context-menu.test.ts > Context Menu > what stands in for the trigger keeps its own style (StyledByRender)"
+    },
+    "<ContextMenu.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "ported": "packages/ui/test/browser/context-menu.test.ts > Context Menu > what stands in for the trigger keeps its own style (StyledBySlot)"
+    },
     "<ContextMenu.Trigger /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<ContextMenu.Trigger /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<ContextMenu.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<ContextMenu.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<ContextMenu.Trigger /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<ContextMenu.Trigger /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<ContextMenu.Trigger /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<ContextMenu.Trigger /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<ContextMenu.Trigger /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<ContextMenu.Trigger /> > should open menu on right click (context menu event)": "open",
-    "<ContextMenu.Trigger /> > adds open state attributes": "open",
-    "<ContextMenu.Trigger /> > should call onOpenChange when menu is opened via right click": "open",
-    "<ContextMenu.Trigger /> > does not cancel opening menu on mouseup after mousedown outside before 500ms": "open",
-    "<ContextMenu.Trigger /> > cancels opening menu on mouseup after mousedown outside after 500ms": "open",
-    "<ContextMenu.Trigger /> > prop: disabled > does not open on right-click when disabled": "open",
-    "<ContextMenu.Trigger /> > prop: disabled > does not block the native context menu when disabled": "open",
-    "<ContextMenu.Trigger /> > long press > should open menu on long press on touchscreen devices": "open",
-    "<ContextMenu.Trigger /> > long press > should cancel long press when touch moves beyond threshold": "open",
-    "<ContextMenu.Trigger /> > long press > does not open on long press when disabled": "open",
-    "<ContextMenu.Trigger /> > should handle nested context menus correctly": "open"
+    "<ContextMenu.Trigger /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "ported": "packages/ui/test/browser/context-menu.test.ts > Context Menu > the trigger keeps what it is given (Rendered)"
+    },
+    "<ContextMenu.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "ported": "packages/ui/test/browser/context-menu.test.ts > Context Menu > the trigger keeps what it is given (Slotted)"
+    },
+    "<ContextMenu.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "ported": "packages/ui/test/browser/context-menu.test.ts > Context Menu > the trigger keeps what it is given (Slotted)"
+    },
+    "<ContextMenu.Trigger /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<ContextMenu.Trigger /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<ContextMenu.Trigger /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "ported": "packages/ui/test/browser/context-menu.test.ts > Context Menu > the trigger keeps what it is given (Slotted)"
+    },
+    "<ContextMenu.Trigger /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "ported": "packages/ui/test/browser/context-menu.test.ts > Context Menu > the trigger keeps what it is given (Slotted)"
+    },
+    "<ContextMenu.Trigger /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/browser/context-menu.test.ts > Context Menu > the trigger keeps what it is given (Plain)"
+    },
+    "<ContextMenu.Trigger /> > should open menu on right click (context menu event)": {
+      "ported": "packages/ui/test/browser/context-menu.test.ts > Context Menu > opens on a right click, at the pointer, and says so"
+    },
+    "<ContextMenu.Trigger /> > adds open state attributes": {
+      "ported": "packages/ui/test/browser/context-menu.test.ts > Context Menu > opens on a right click, at the pointer, and says so"
+    },
+    "<ContextMenu.Trigger /> > should call onOpenChange when menu is opened via right click": {
+      "ported": "packages/ui/test/browser/context-menu.test.ts > Context Menu > opens on a right click, at the pointer, and says so"
+    },
+    "<ContextMenu.Trigger /> > does not cancel opening menu on mouseup after mousedown outside before 500ms": {
+      "ported": "packages/ui/test/browser/context-menu.test.ts > Context Menu > the pointer that opened it > let go outside before 500 ms leaves it open"
+    },
+    "<ContextMenu.Trigger /> > cancels opening menu on mouseup after mousedown outside after 500ms": {
+      "ported": "packages/ui/test/browser/context-menu.test.ts > Context Menu > the pointer that opened it > let go outside after 500 ms closes it"
+    },
+    "<ContextMenu.Trigger /> > prop: disabled > does not open on right-click when disabled": {
+      "ported": "packages/ui/test/browser/context-menu.test.ts > Context Menu > disabled: stays closed and leaves the browser its own menu"
+    },
+    "<ContextMenu.Trigger /> > prop: disabled > does not block the native context menu when disabled": {
+      "ported": "packages/ui/test/browser/context-menu.test.ts > Context Menu > disabled: stays closed and leaves the browser its own menu"
+    },
+    "<ContextMenu.Trigger /> > long press > should open menu on long press on touchscreen devices": {
+      "ported": "packages/ui/test/browser/context-menu.test.ts > Context Menu > long press > opens after 500 ms"
+    },
+    "<ContextMenu.Trigger /> > long press > should cancel long press when touch moves beyond threshold": {
+      "ported": "packages/ui/test/browser/context-menu.test.ts > Context Menu > long press > does not after a move of more than 10 px or an early end"
+    },
+    "<ContextMenu.Trigger /> > long press > does not open on long press when disabled": {
+      "ported": "packages/ui/test/browser/context-menu.test.ts > Context Menu > long press > does not when disabled"
+    },
+    "<ContextMenu.Trigger /> > should handle nested context menus correctly": {
+      "ported": "packages/ui/test/browser/context-menu.test.ts > Context Menu > the inner one of two opens alone"
+    }
   }
 }

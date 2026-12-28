@@ -1,15 +1,35 @@
 {
   "source": "lib/global/dom/calculateHitRegions.test.ts",
   "cases": {
-    "calculateHitRegions > empty panels": "open",
-    "calculateHitRegions > one panel": "open",
-    "calculateHitRegions > two panels": "open",
-    "calculateHitRegions > three panels": "open",
-    "calculateHitRegions > panels and explicit separators": "open",
-    "calculateHitRegions > panels and some explicit separators": "open",
-    "calculateHitRegions > mixed panels and non-panel children": "open",
-    "calculateHitRegions > CSS styles (e.g. padding and flex gap)": "open",
-    "calculateHitRegions > out of order children (e.g. dynamic rendering)": "open",
-    "calculateHitRegions > should sort elements and separators by offset": "open"
+    "calculateHitRegions > empty panels": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > calculateHitRegions > empty panels"
+    },
+    "calculateHitRegions > one panel": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > calculateHitRegions > one panel"
+    },
+    "calculateHitRegions > two panels": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > calculateHitRegions > two panels"
+    },
+    "calculateHitRegions > three panels": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > calculateHitRegions > three panels"
+    },
+    "calculateHitRegions > panels and explicit separators": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > calculateHitRegions > panels and explicit separators"
+    },
+    "calculateHitRegions > panels and some explicit separators": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > calculateHitRegions > panels and some explicit separators"
+    },
+    "calculateHitRegions > mixed panels and non-panel children": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > calculateHitRegions > mixed panels and non-panel children"
+    },
+    "calculateHitRegions > CSS styles (e.g. padding and flex gap)": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > calculateHitRegions > CSS styles (e.g. padding and flex gap)"
+    },
+    "calculateHitRegions > out of order children (e.g. dynamic rendering)": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > calculateHitRegions > out of order children (e.g. dynamic rendering)"
+    },
+    "calculateHitRegions > should sort elements and separators by offset": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > calculateHitRegions > should sort elements and separators by offset"
+    }
   }
 }

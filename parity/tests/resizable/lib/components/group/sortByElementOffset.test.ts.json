@@ -1,10 +1,20 @@
 {
   "source": "lib/components/group/sortByElementOffset.test.ts",
   "cases": {
-    "sortByElementOffset > orientation: horizontal > should handle empty elements array": "open",
-    "sortByElementOffset > orientation: horizontal > should sort horizontal elements": "open",
-    "sortByElementOffset > orientation: horizontal > should prioritize smaller elements if offsets are the same": "open",
-    "sortByElementOffset > orientation: vertical > should sort vertical elements": "open",
-    "sortByElementOffset > orientation: vertical > should prioritize smaller elements if offsets are the same": "open"
+    "sortByElementOffset > orientation: horizontal > should handle empty elements array": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > sortByElementOffset > orientation: horizontal > should handle empty elements array"
+    },
+    "sortByElementOffset > orientation: horizontal > should sort horizontal elements": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > sortByElementOffset > orientation: horizontal > should sort horizontal elements"
+    },
+    "sortByElementOffset > orientation: horizontal > should prioritize smaller elements if offsets are the same": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > sortByElementOffset > orientation: horizontal > should prioritize smaller elements if offsets are the same"
+    },
+    "sortByElementOffset > orientation: vertical > should sort vertical elements": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > sortByElementOffset > orientation: vertical > should sort vertical elements"
+    },
+    "sortByElementOffset > orientation: vertical > should prioritize smaller elements if offsets are the same": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > sortByElementOffset > orientation: vertical > should prioritize smaller elements if offsets are the same"
+    }
   }
 }

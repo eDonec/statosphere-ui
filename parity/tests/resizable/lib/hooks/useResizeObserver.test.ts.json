@@ -1,12 +1,26 @@
 {
   "source": "lib/hooks/useResizeObserver.test.ts",
   "cases": {
-    "useResizeObserver > should use default width/height if disabled": "open",
-    "useResizeObserver > should update on mount with the measured dimensions": "open",
-    "useResizeObserver > should update when dimensions change": "open",
-    "useResizeObserver > should ignore resize events from other elements": "open",
-    "useResizeObserver > skip ResizeObserver > if an explicit pixel height is specified": "open",
-    "useResizeObserver > skip ResizeObserver > if an explicit pixel width is specified": "open",
-    "useResizeObserver > skip ResizeObserver > if an explicit pixel width and height are specified": "open"
+    "useResizeObserver > should use default width/height if disabled": {
+      "excluded": "A React hook that no component of the library uses."
+    },
+    "useResizeObserver > should update on mount with the measured dimensions": {
+      "excluded": "A React hook that no component of the library uses."
+    },
+    "useResizeObserver > should update when dimensions change": {
+      "excluded": "A React hook that no component of the library uses."
+    },
+    "useResizeObserver > should ignore resize events from other elements": {
+      "excluded": "A React hook that no component of the library uses."
+    },
+    "useResizeObserver > skip ResizeObserver > if an explicit pixel height is specified": {
+      "excluded": "A React hook that no component of the library uses."
+    },
+    "useResizeObserver > skip ResizeObserver > if an explicit pixel width is specified": {
+      "excluded": "A React hook that no component of the library uses."
+    },
+    "useResizeObserver > skip ResizeObserver > if an explicit pixel width and height are specified": {
+      "excluded": "A React hook that no component of the library uses."
+    }
   }
 }

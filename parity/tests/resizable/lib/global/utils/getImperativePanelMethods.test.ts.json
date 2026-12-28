@@ -1,23 +1,60 @@
 {
   "source": "lib/global/utils/getImperativePanelMethods.test.ts",
   "cases": {
-    "getImperativePanelMethods > method 'collapse': throws if group or panel not mounted": "open",
-    "getImperativePanelMethods > method 'expand': throws if group or panel not mounted": "open",
-    "getImperativePanelMethods > method 'getSize': throws if group or panel not mounted": "open",
-    "getImperativePanelMethods > method 'isCollapsed': throws if group or panel not mounted": "open",
-    "getImperativePanelMethods > method 'resize': throws if group or panel not mounted": "open",
-    "getImperativePanelMethods > mounted > collapse > does nothing if panel is not collapsible": "open",
-    "getImperativePanelMethods > mounted > collapse > does nothing if panel is already collapsed": "open",
-    "getImperativePanelMethods > mounted > collapse > resizes panel to collapsed size": "open",
-    "getImperativePanelMethods > mounted > expand > does nothing if panel is not collapsible": "open",
-    "getImperativePanelMethods > mounted > expand > does nothing if panel is not collapsed": "open",
-    "getImperativePanelMethods > mounted > expand > expands panel to the minimum size": "open",
-    "getImperativePanelMethods > mounted > getSize > returns the current panel size": "open",
-    "getImperativePanelMethods > mounted > isCollapsed > returns true if collapsible and collapsed": "open",
-    "getImperativePanelMethods > mounted > isCollapsed > returns false if collapsible and expanded": "open",
-    "getImperativePanelMethods > mounted > isCollapsed > returns false if not collapsible": "open",
-    "getImperativePanelMethods > mounted > resize > ignores a no-op size update": "open",
-    "getImperativePanelMethods > mounted > resize > ignores an invalid size update": "open",
-    "getImperativePanelMethods > mounted > resize > validates and updates the panel size": "open"
+    "getImperativePanelMethods > method 'collapse': throws if group or panel not mounted": {
+      "ported": "packages/ui/test/resizable/api.test.ts > getImperativePanelMethods > method 'collapse': throws if group or panel not mounted"
+    },
+    "getImperativePanelMethods > method 'expand': throws if group or panel not mounted": {
+      "ported": "packages/ui/test/resizable/api.test.ts > getImperativePanelMethods > method 'expand': throws if group or panel not mounted"
+    },
+    "getImperativePanelMethods > method 'getSize': throws if group or panel not mounted": {
+      "ported": "packages/ui/test/resizable/api.test.ts > getImperativePanelMethods > method 'getSize': throws if group or panel not mounted"
+    },
+    "getImperativePanelMethods > method 'isCollapsed': throws if group or panel not mounted": {
+      "ported": "packages/ui/test/resizable/api.test.ts > getImperativePanelMethods > method 'isCollapsed': throws if group or panel not mounted"
+    },
+    "getImperativePanelMethods > method 'resize': throws if group or panel not mounted": {
+      "ported": "packages/ui/test/resizable/api.test.ts > getImperativePanelMethods > method 'resize': throws if group or panel not mounted"
+    },
+    "getImperativePanelMethods > mounted > collapse > does nothing if panel is not collapsible": {
+      "ported": "packages/ui/test/resizable/api.test.ts > getImperativePanelMethods > mounted > collapse > does nothing if panel is not collapsible"
+    },
+    "getImperativePanelMethods > mounted > collapse > does nothing if panel is already collapsed": {
+      "ported": "packages/ui/test/resizable/api.test.ts > getImperativePanelMethods > mounted > collapse > does nothing if panel is already collapsed"
+    },
+    "getImperativePanelMethods > mounted > collapse > resizes panel to collapsed size": {
+      "ported": "packages/ui/test/resizable/api.test.ts > getImperativePanelMethods > mounted > collapse > resizes panel to collapsed size"
+    },
+    "getImperativePanelMethods > mounted > expand > does nothing if panel is not collapsible": {
+      "ported": "packages/ui/test/resizable/api.test.ts > getImperativePanelMethods > mounted > expand > does nothing if panel is not collapsible"
+    },
+    "getImperativePanelMethods > mounted > expand > does nothing if panel is not collapsed": {
+      "ported": "packages/ui/test/resizable/api.test.ts > getImperativePanelMethods > mounted > expand > does nothing if panel is not collapsed"
+    },
+    "getImperativePanelMethods > mounted > expand > expands panel to the minimum size": {
+      "ported": "packages/ui/test/resizable/api.test.ts > getImperativePanelMethods > mounted > expand > expands panel to the minimum size"
+    },
+    "getImperativePanelMethods > mounted > getSize > returns the current panel size": {
+      "ported": "packages/ui/test/resizable/api.test.ts > getImperativePanelMethods > mounted > getSize > returns the current panel size"
+    },
+    "getImperativePanelMethods > mounted > isCollapsed > returns true if collapsible and collapsed": {
+      "ported": "packages/ui/test/resizable/api.test.ts > getImperativePanelMethods > mounted > isCollapsed > returns true if collapsible and collapsed"
+    },
+    "getImperativePanelMethods > mounted > isCollapsed > returns false if collapsible and expanded": {
+      "ported": "packages/ui/test/resizable/api.test.ts > getImperativePanelMethods > mounted > isCollapsed > returns false if collapsible and expanded"
+    },
+    "getImperativePanelMethods > mounted > isCollapsed > returns false if not collapsible": {
+      "ported": "packages/ui/test/resizable/api.test.ts > getImperativePanelMethods > mounted > isCollapsed > returns false if not collapsible"
+    },
+    "getImperativePanelMethods > mounted > resize > ignores a no-op size update": {
+      "ported": "packages/ui/test/resizable/api.test.ts > getImperativePanelMethods > mounted > resize > ignores a no-op size update",
+      "difference": "The original asks for 10 pixels while the panel has 10 %, and ignores it because the two numbers are equal. Here a number is always pixels, so the test asks for the pixels, and the percentage, that the panel has."
+    },
+    "getImperativePanelMethods > mounted > resize > ignores an invalid size update": {
+      "ported": "packages/ui/test/resizable/api.test.ts > getImperativePanelMethods > mounted > resize > ignores an invalid size update"
+    },
+    "getImperativePanelMethods > mounted > resize > validates and updates the panel size": {
+      "ported": "packages/ui/test/resizable/api.test.ts > getImperativePanelMethods > mounted > resize > validates and updates the panel size"
+    }
   }
 }

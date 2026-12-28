@@ -1,15 +1,38 @@
 {
   "source": "lib/components/group/Group.test.tsx",
   "cases": {
-    "Group > onLayoutChange > should not be called before layout has been initialized": "open",
-    "Group > onLayoutChange > should be called with default layout": "open",
-    "Group > onLayoutChange > should be called when panels change": "open",
-    "Group > onLayoutChange > should be called once per layout change": "open",
-    "Group > invariants > too many separators": "open",
-    "Group > invariants > duplicate panel ids": "open",
-    "Group > invariants > duplicate separator ids": "open",
-    "Group > HTML attributes > should expose explicit id and testid": "open",
-    "Group > HTML attributes > should pass through ...rest attributes": "open",
-    "Group > HTML attributes > problematic styles should be suppressed": "open"
+    "Group > onLayoutChange > should not be called before layout has been initialized": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > Group > onLayoutChange is called once with the first layout and once for each change"
+    },
+    "Group > onLayoutChange > should be called with default layout": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > Group > onLayoutChange is called with the default layout, and not when something else changes"
+    },
+    "Group > onLayoutChange > should be called when panels change": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > Group > onLayoutChange is called when panels change, and a set of panels gets its layout back"
+    },
+    "Group > onLayoutChange > should be called once per layout change": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > Group > onLayoutChange is called once with the first layout and once for each change"
+    },
+    "Group > invariants > too many separators": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > Group > too many separators"
+    },
+    "Group > invariants > duplicate panel ids": {
+      "ported": [
+        "packages/ui/test/browser/resizable.test.ts > Group > duplicate panel ids",
+        "packages/ui/test/browser/resizable.test.ts > Group > a panel and a separator may share an id"
+      ]
+    },
+    "Group > invariants > duplicate separator ids": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > Group > duplicate separator ids"
+    },
+    "Group > HTML attributes > should expose explicit id and testid": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > HTML attributes > a group exposes its id, the rest of its attributes and its own layout"
+    },
+    "Group > HTML attributes > should pass through ...rest attributes": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > HTML attributes > a group exposes its id, the rest of its attributes and its own layout"
+    },
+    "Group > HTML attributes > problematic styles should be suppressed": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > HTML attributes > a group exposes its id, the rest of its attributes and its own layout"
+    }
   }
 }

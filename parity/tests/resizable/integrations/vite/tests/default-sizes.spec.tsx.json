@@ -1,9 +1,17 @@
 {
   "source": "integrations/vite/tests/default-sizes.spec.tsx",
   "cases": {
-    "default panel sizes > percentages": "open",
-    "default panel sizes > pixels": "open",
-    "default panel sizes > rems": "open",
-    "default panel sizes > vw": "open"
+    "default panel sizes > percentages": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > default panel sizes > percentages"
+    },
+    "default panel sizes > pixels": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > default panel sizes > pixels"
+    },
+    "default panel sizes > rems": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > default panel sizes > rems"
+    },
+    "default panel sizes > vw": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > default panel sizes > vw"
+    }
   }
 }

@@ -1,7 +1,11 @@
 {
   "source": "integrations/vite/tests/resize-events.spec.tsx",
   "cases": {
-    "resize events > resizing the window should revalidate group layout constraints": "open",
-    "resize events > resizing the window should notify Panel resize handlers": "open"
+    "resize events > resizing the window should revalidate group layout constraints": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > resize events > resizing the window should revalidate group layout constraints"
+    },
+    "resize events > resizing the window should notify Panel resize handlers": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > resize events > resizing the window should notify Panel resize handlers"
+    }
   }
 }

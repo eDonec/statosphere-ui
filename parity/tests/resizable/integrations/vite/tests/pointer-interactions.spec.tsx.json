@@ -1,10 +1,20 @@
 {
   "source": "integrations/vite/tests/pointer-interactions.spec.tsx",
   "cases": {
-    "pointer interactions > drag separator to resize group": "open",
-    "pointer interactions > drag panel boundary to resize group": "open",
-    "pointer interactions > should not resize when disabled": "open",
-    "pointer interactions > dragging a handle should resize multiple panels": "open",
-    "pointer interactions > initial position should be the anchor while a drag is in progress": "open"
+    "pointer interactions > drag separator to resize group": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > pointer interactions > drag separator to resize group"
+    },
+    "pointer interactions > drag panel boundary to resize group": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > pointer interactions > drag panel boundary to resize group"
+    },
+    "pointer interactions > should not resize when disabled": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > pointer interactions > should not resize when disabled"
+    },
+    "pointer interactions > dragging a handle should resize multiple panels": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > pointer interactions > dragging a handle should resize multiple panels"
+    },
+    "pointer interactions > initial position should be the anchor while a drag is in progress": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > pointer interactions > initial position should be the anchor while a drag is in progress"
+    }
   }
 }

@@ -1,7 +1,11 @@
 {
   "source": "lib/hooks/useId.test.ts",
   "cases": {
-    "useId > should prefer explicit id": "open",
-    "useId > should fallback ot React useId": "open"
+    "useId > should prefer explicit id": {
+      "covered": "packages/ui/test/browser/resizable.test.ts > HTML attributes > a group exposes its id, the rest of its attributes and its own layout"
+    },
+    "useId > should fallback ot React useId": {
+      "covered": "packages/ui/test/browser/resizable.test.ts > HTML attributes > a panel exposes its id, the rest of its attributes and no style that breaks its size"
+    }
   }
 }

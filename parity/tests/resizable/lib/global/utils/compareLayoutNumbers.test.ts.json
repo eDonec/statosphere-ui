@@ -1,12 +1,26 @@
 {
   "source": "lib/global/utils/compareLayoutNumbers.test.ts",
   "cases": {
-    "compareLayoutNumbers > compare: 0, 0 -> 0": "open",
-    "compareLayoutNumbers > compare: 0, 1 -> -1": "open",
-    "compareLayoutNumbers > compare: 0, 25 -> -1": "open",
-    "compareLayoutNumbers > compare: 50, 100 -> -1": "open",
-    "compareLayoutNumbers > compare: 0, -1 -> 1": "open",
-    "compareLayoutNumbers > compare: 50, 25 -> 1": "open",
-    "compareLayoutNumbers > compare: -50, -100 -> 1": "open"
+    "compareLayoutNumbers > compare: 0, 0 -> 0": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > compareLayoutNumbers > compare: 0, 0 -> 0"
+    },
+    "compareLayoutNumbers > compare: 0, 1 -> -1": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > compareLayoutNumbers > compare: 0, 1 -> -1"
+    },
+    "compareLayoutNumbers > compare: 0, 25 -> -1": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > compareLayoutNumbers > compare: 0, 25 -> -1"
+    },
+    "compareLayoutNumbers > compare: 50, 100 -> -1": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > compareLayoutNumbers > compare: 50, 100 -> -1"
+    },
+    "compareLayoutNumbers > compare: 0, -1 -> 1": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > compareLayoutNumbers > compare: 0, -1 -> 1"
+    },
+    "compareLayoutNumbers > compare: 50, 25 -> 1": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > compareLayoutNumbers > compare: 50, 25 -> 1"
+    },
+    "compareLayoutNumbers > compare: -50, -100 -> 1": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > compareLayoutNumbers > compare: -50, -100 -> 1"
+    }
   }
 }

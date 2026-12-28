@@ -1,10 +1,20 @@
 {
   "source": "lib/utils/parseNumericStyleValue.test.ts",
   "cases": {
-    "parseNumericStyleValue > should handle undefined styles": "open",
-    "parseNumericStyleValue > should return numeric styles": "open",
-    "parseNumericStyleValue > should parse string pixels styles": "open",
-    "parseNumericStyleValue > should ignore string percentage styles": "open",
-    "parseNumericStyleValue > should ignore string relative styles": "open"
+    "parseNumericStyleValue > should handle undefined styles": {
+      "excluded": "Used only by useResizeObserver, a React hook that no component of the library uses."
+    },
+    "parseNumericStyleValue > should return numeric styles": {
+      "excluded": "Used only by useResizeObserver, a React hook that no component of the library uses."
+    },
+    "parseNumericStyleValue > should parse string pixels styles": {
+      "excluded": "Used only by useResizeObserver, a React hook that no component of the library uses."
+    },
+    "parseNumericStyleValue > should ignore string percentage styles": {
+      "excluded": "Used only by useResizeObserver, a React hook that no component of the library uses."
+    },
+    "parseNumericStyleValue > should ignore string relative styles": {
+      "excluded": "Used only by useResizeObserver, a React hook that no component of the library uses."
+    }
   }
 }

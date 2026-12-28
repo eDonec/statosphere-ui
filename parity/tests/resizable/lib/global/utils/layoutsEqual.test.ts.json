@@ -1,12 +1,26 @@
 {
   "source": "lib/global/utils/layoutsEqual.test.ts",
   "cases": {
-    "layoutsEqual > layoutsEqual: '{}', '{}' -> true": "open",
-    "layoutsEqual > layoutsEqual: '{ a: 25, b: 75 }', '{ a: 25, b: 75 }' -> true": "open",
-    "layoutsEqual > layoutsEqual: '{ a: 75, b: 25 }', '{ a: 75, b: 25 }' -> true": "open",
-    "layoutsEqual > layoutsEqual: '{}', '{ a: 25, b: 75 }' -> false": "open",
-    "layoutsEqual > layoutsEqual: '{ a: 25, b: 75 }', '{}' -> false": "open",
-    "layoutsEqual > layoutsEqual: '{ a: 25, b: 75 }', '{ a: 75, b: 25 }' -> false": "open",
-    "layoutsEqual > layoutsEqual: '{ a: 75, b: 25 }', '{ a: 25, b: 75 }' -> false": "open"
+    "layoutsEqual > layoutsEqual: '{}', '{}' -> true": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > layoutsEqual > layoutsEqual: {}, {} -> true"
+    },
+    "layoutsEqual > layoutsEqual: '{ a: 25, b: 75 }', '{ a: 25, b: 75 }' -> true": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > layoutsEqual > layoutsEqual: {\"a\":25,\"b\":75}, {\"a\":25,\"b\":75} -> true"
+    },
+    "layoutsEqual > layoutsEqual: '{ a: 75, b: 25 }', '{ a: 75, b: 25 }' -> true": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > layoutsEqual > layoutsEqual: {\"a\":75,\"b\":25}, {\"a\":75,\"b\":25} -> true"
+    },
+    "layoutsEqual > layoutsEqual: '{}', '{ a: 25, b: 75 }' -> false": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > layoutsEqual > layoutsEqual: {}, {\"a\":25,\"b\":75} -> false"
+    },
+    "layoutsEqual > layoutsEqual: '{ a: 25, b: 75 }', '{}' -> false": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > layoutsEqual > layoutsEqual: {\"a\":25,\"b\":75}, {} -> false"
+    },
+    "layoutsEqual > layoutsEqual: '{ a: 25, b: 75 }', '{ a: 75, b: 25 }' -> false": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > layoutsEqual > layoutsEqual: {\"a\":25,\"b\":75}, {\"a\":75,\"b\":25} -> false"
+    },
+    "layoutsEqual > layoutsEqual: '{ a: 75, b: 25 }', '{ a: 25, b: 75 }' -> false": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > layoutsEqual > layoutsEqual: {\"a\":75,\"b\":25}, {\"a\":25,\"b\":75} -> false"
+    }
   }
 }

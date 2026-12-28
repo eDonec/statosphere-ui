@@ -1,13 +1,29 @@
 {
   "source": "lib/global/styles/sizeStyleToPixels.test.ts",
   "cases": {
-    "sizeStyleToPixels > implicit units > % units": "open",
-    "sizeStyleToPixels > implicit units > px units": "open",
-    "sizeStyleToPixels > explicit units > % units": "open",
-    "sizeStyleToPixels > explicit units > px units": "open",
-    "sizeStyleToPixels > explicit units > rem units": "open",
-    "sizeStyleToPixels > explicit units > em units": "open",
-    "sizeStyleToPixels > explicit units > vh units": "open",
-    "sizeStyleToPixels > explicit units > vw units": "open"
+    "sizeStyleToPixels > implicit units > % units": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > sizeStyleToPixels > implicit units > % units"
+    },
+    "sizeStyleToPixels > implicit units > px units": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > sizeStyleToPixels > implicit units > px units"
+    },
+    "sizeStyleToPixels > explicit units > % units": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > sizeStyleToPixels > explicit units > % units"
+    },
+    "sizeStyleToPixels > explicit units > px units": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > sizeStyleToPixels > explicit units > px units"
+    },
+    "sizeStyleToPixels > explicit units > rem units": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > sizeStyleToPixels > explicit units > rem units"
+    },
+    "sizeStyleToPixels > explicit units > em units": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > sizeStyleToPixels > explicit units > em units"
+    },
+    "sizeStyleToPixels > explicit units > vh units": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > sizeStyleToPixels > explicit units > vh units"
+    },
+    "sizeStyleToPixels > explicit units > vw units": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > sizeStyleToPixels > explicit units > vw units"
+    }
   }
 }

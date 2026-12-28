@@ -1,12 +1,26 @@
 {
   "source": "lib/global/utils/layoutNumbersEqual.test.ts",
   "cases": {
-    "layoutNumbersEqual > compare: 0, 0 -> true": "open",
-    "layoutNumbersEqual > compare: -1, -1 -> true": "open",
-    "layoutNumbersEqual > compare: 1, 1 -> true": "open",
-    "layoutNumbersEqual > compare: 0, 1 -> false": "open",
-    "layoutNumbersEqual > compare: 0, -1 -> false": "open",
-    "layoutNumbersEqual > compare: 1, -1 -> false": "open",
-    "layoutNumbersEqual > compare: -1, 1 -> false": "open"
+    "layoutNumbersEqual > compare: 0, 0 -> true": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > layoutNumbersEqual > compare: 0, 0 -> true"
+    },
+    "layoutNumbersEqual > compare: -1, -1 -> true": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > layoutNumbersEqual > compare: -1, -1 -> true"
+    },
+    "layoutNumbersEqual > compare: 1, 1 -> true": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > layoutNumbersEqual > compare: 1, 1 -> true"
+    },
+    "layoutNumbersEqual > compare: 0, 1 -> false": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > layoutNumbersEqual > compare: 0, 1 -> false"
+    },
+    "layoutNumbersEqual > compare: 0, -1 -> false": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > layoutNumbersEqual > compare: 0, -1 -> false"
+    },
+    "layoutNumbersEqual > compare: 1, -1 -> false": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > layoutNumbersEqual > compare: 1, -1 -> false"
+    },
+    "layoutNumbersEqual > compare: -1, 1 -> false": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > layoutNumbersEqual > compare: -1, 1 -> false"
+    }
   }
 }

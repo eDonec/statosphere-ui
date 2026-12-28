@@ -1,19 +1,47 @@
 {
   "source": "lib/global/utils/formatLayoutNumber.test.ts",
   "cases": {
-    "formatLayoutNumber > format: 0 -> 0": "open",
-    "formatLayoutNumber > format: 0 -> 0 (2)": "open",
-    "formatLayoutNumber > format: 0 -> 0 (3)": "open",
-    "formatLayoutNumber > format: 0 -> 0 (4)": "open",
-    "formatLayoutNumber > format: 0 -> 0 (5)": "open",
-    "formatLayoutNumber > format: 0 -> 0 (6)": "open",
-    "formatLayoutNumber > format: 0 -> 0 (7)": "open",
-    "formatLayoutNumber > format: -0 -> -0": "open",
-    "formatLayoutNumber > format: -0 -> -0 (2)": "open",
-    "formatLayoutNumber > format: -0 -> -0 (3)": "open",
-    "formatLayoutNumber > format: -0 -> -0 (4)": "open",
-    "formatLayoutNumber > format: -0 -> -0 (5)": "open",
-    "formatLayoutNumber > format: -0 -> -0 (6)": "open",
-    "formatLayoutNumber > format: -0 -> -0 (7)": "open"
+    "formatLayoutNumber > format: 0 -> 0": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > formatLayoutNumber > format: 0 -> 0"
+    },
+    "formatLayoutNumber > format: 0 -> 0 (2)": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > formatLayoutNumber > format: 0.1 -> 0.1"
+    },
+    "formatLayoutNumber > format: 0 -> 0 (3)": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > formatLayoutNumber > format: 0.12 -> 0.12"
+    },
+    "formatLayoutNumber > format: 0 -> 0 (4)": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > formatLayoutNumber > format: 0.123 -> 0.123"
+    },
+    "formatLayoutNumber > format: 0 -> 0 (5)": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > formatLayoutNumber > format: 0.123 -> 0.123"
+    },
+    "formatLayoutNumber > format: 0 -> 0 (6)": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > formatLayoutNumber > format: 0.5551 -> 0.555"
+    },
+    "formatLayoutNumber > format: 0 -> 0 (7)": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > formatLayoutNumber > format: 0.5559 -> 0.556"
+    },
+    "formatLayoutNumber > format: -0 -> -0": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > formatLayoutNumber > format: -0.1 -> -0.1"
+    },
+    "formatLayoutNumber > format: -0 -> -0 (2)": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > formatLayoutNumber > format: -0.12 -> -0.12"
+    },
+    "formatLayoutNumber > format: -0 -> -0 (3)": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > formatLayoutNumber > format: -0.123 -> -0.123"
+    },
+    "formatLayoutNumber > format: -0 -> -0 (4)": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > formatLayoutNumber > format: -0.123 -> -0.123"
+    },
+    "formatLayoutNumber > format: -0 -> -0 (5)": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > formatLayoutNumber > format: -0.1234 -> -0.123"
+    },
+    "formatLayoutNumber > format: -0 -> -0 (6)": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > formatLayoutNumber > format: -0.5551 -> -0.555"
+    },
+    "formatLayoutNumber > format: -0 -> -0 (7)": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > formatLayoutNumber > format: -0.5559 -> -0.556"
+    }
   }
 }

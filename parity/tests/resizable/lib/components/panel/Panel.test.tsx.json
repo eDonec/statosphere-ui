@@ -1,11 +1,24 @@
 {
   "source": "lib/components/panel/Panel.test.tsx",
   "cases": {
-    "Panel > should throw if rendered outside of a Group": "open",
-    "Panel > HTML attributes > should expose id as testid": "open",
-    "Panel > HTML attributes > should pass through ...rest attributes": "open",
-    "Panel > HTML attributes > problematic styles should be suppressed": "open",
-    "Panel > HTML attributes > ARIA attributes > should pass through explicit id prop": "open",
-    "Panel > HTML attributes > ARIA attributes > should assign an id prop to support the ARIA separator": "open"
+    "Panel > should throw if rendered outside of a Group": {
+      "ported": "packages/ui/test/resizable/panel.test.ts > Panel > should throw if rendered outside of a Group"
+    },
+    "Panel > HTML attributes > should expose id as testid": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > HTML attributes > a panel exposes its id, the rest of its attributes and no style that breaks its size"
+    },
+    "Panel > HTML attributes > should pass through ...rest attributes": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > HTML attributes > a panel exposes its id, the rest of its attributes and no style that breaks its size"
+    },
+    "Panel > HTML attributes > problematic styles should be suppressed": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > HTML attributes > a panel exposes its id, the rest of its attributes and no style that breaks its size",
+      "difference": "An author's style never reaches the panel itself, so there is nothing to unset. The test asserts the computed values."
+    },
+    "Panel > HTML attributes > ARIA attributes > should pass through explicit id prop": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > HTML attributes > a panel exposes its id, the rest of its attributes and no style that breaks its size"
+    },
+    "Panel > HTML attributes > ARIA attributes > should assign an id prop to support the ARIA separator": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > HTML attributes > a panel exposes its id, the rest of its attributes and no style that breaks its size"
+    }
   }
 }

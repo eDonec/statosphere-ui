@@ -1,23 +1,59 @@
 {
   "source": "lib/global/cursor/getCursorStyle.test.ts",
   "cases": {
-    "getCursorStyle > state: inactive > should return null": "open",
-    "getCursorStyle > state: hover > horizontal": "open",
-    "getCursorStyle > state: hover > vertical": "open",
-    "getCursorStyle > state: hover > horizontal and vertical": "open",
-    "getCursorStyle > state: hover > cursor flags should be ignored": "open",
-    "getCursorStyle > state: hover > disabled groups": "open",
-    "getCursorStyle > state: active > horizontal": "open",
-    "getCursorStyle > state: active > vertical": "open",
-    "getCursorStyle > state: active > horizontal and vertical": "open",
-    "getCursorStyle > state: active > cursor flags: 1 -> e-resize": "open",
-    "getCursorStyle > state: active > cursor flags: NaN -> se-resize": "open",
-    "getCursorStyle > state: active > cursor flags: NaN -> ne-resize": "open",
-    "getCursorStyle > state: active > cursor flags: 2 -> w-resize": "open",
-    "getCursorStyle > state: active > cursor flags: NaN -> sw-resize": "open",
-    "getCursorStyle > state: active > cursor flags: NaN -> nw-resize": "open",
-    "getCursorStyle > state: active > cursor flags: 4 -> s-resize": "open",
-    "getCursorStyle > state: active > cursor flags: 8 -> n-resize": "open",
-    "getCursorStyle > state: active > disabled groups": "open"
+    "getCursorStyle > state: inactive > should return null": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > getCursorStyle > state: inactive"
+    },
+    "getCursorStyle > state: hover > horizontal": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > getCursorStyle > state: hover > horizontal"
+    },
+    "getCursorStyle > state: hover > vertical": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > getCursorStyle > state: hover > vertical"
+    },
+    "getCursorStyle > state: hover > horizontal and vertical": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > getCursorStyle > state: hover > horizontal and vertical"
+    },
+    "getCursorStyle > state: hover > cursor flags should be ignored": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > getCursorStyle > cursor flags should be ignored on hover"
+    },
+    "getCursorStyle > state: hover > disabled groups": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > pointer interactions > a group can keep the cursor as it is"
+    },
+    "getCursorStyle > state: active > horizontal": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > getCursorStyle > state: active > horizontal"
+    },
+    "getCursorStyle > state: active > vertical": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > getCursorStyle > state: active > vertical"
+    },
+    "getCursorStyle > state: active > horizontal and vertical": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > getCursorStyle > state: active > horizontal and vertical"
+    },
+    "getCursorStyle > state: active > cursor flags: 1 -> e-resize": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > getCursorStyle > cursor flags: 1 -> e-resize"
+    },
+    "getCursorStyle > state: active > cursor flags: NaN -> se-resize": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > getCursorStyle > cursor flags: 5 -> se-resize"
+    },
+    "getCursorStyle > state: active > cursor flags: NaN -> ne-resize": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > getCursorStyle > cursor flags: 9 -> ne-resize"
+    },
+    "getCursorStyle > state: active > cursor flags: 2 -> w-resize": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > getCursorStyle > cursor flags: 2 -> w-resize"
+    },
+    "getCursorStyle > state: active > cursor flags: NaN -> sw-resize": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > getCursorStyle > cursor flags: 6 -> sw-resize"
+    },
+    "getCursorStyle > state: active > cursor flags: NaN -> nw-resize": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > getCursorStyle > cursor flags: 10 -> nw-resize"
+    },
+    "getCursorStyle > state: active > cursor flags: 4 -> s-resize": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > getCursorStyle > cursor flags: 4 -> s-resize"
+    },
+    "getCursorStyle > state: active > cursor flags: 8 -> n-resize": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > getCursorStyle > cursor flags: 8 -> n-resize"
+    },
+    "getCursorStyle > state: active > disabled groups": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > pointer interactions > a group can keep the cursor as it is"
+    }
   }
 }

@@ -1,12 +1,26 @@
 {
   "source": "integrations/vite/tests/keyboard-interactions.spec.tsx",
   "cases": {
-    "keyboard interactions: window splitter api > horizontal: arrow keys": "open",
-    "keyboard interactions: window splitter api > vertical: arrow keys": "open",
-    "keyboard interactions: window splitter api > enter key and collapsible panel": "open",
-    "keyboard interactions: window splitter api > enter key and non-collapsible panel": "open",
-    "keyboard interactions: window splitter api > home and end keys": "open",
-    "keyboard interactions: window splitter api > f6 key cycles through separators": "open",
-    "keyboard interactions: window splitter api > should respect when parent Group has been disabled": "open"
+    "keyboard interactions: window splitter api > horizontal: arrow keys": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > keyboard interactions: window splitter api > horizontal: arrow keys"
+    },
+    "keyboard interactions: window splitter api > vertical: arrow keys": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > keyboard interactions: window splitter api > vertical: arrow keys"
+    },
+    "keyboard interactions: window splitter api > enter key and collapsible panel": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > keyboard interactions: window splitter api > enter key and collapsible panel"
+    },
+    "keyboard interactions: window splitter api > enter key and non-collapsible panel": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > keyboard interactions: window splitter api > enter key and non-collapsible panel"
+    },
+    "keyboard interactions: window splitter api > home and end keys": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > keyboard interactions: window splitter api > home and end keys"
+    },
+    "keyboard interactions: window splitter api > f6 key cycles through separators": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > keyboard interactions: window splitter api > f6 key cycles through separators"
+    },
+    "keyboard interactions: window splitter api > should respect when parent Group has been disabled": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > keyboard interactions: window splitter api > should respect when parent Group has been disabled"
+    }
   }
 }

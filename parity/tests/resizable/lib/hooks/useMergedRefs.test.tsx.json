@@ -1,7 +1,11 @@
 {
   "source": "lib/hooks/useMergedRefs.test.tsx",
   "cases": {
-    "useMergedRefs > should support ref objects and callback refs": "open",
-    "useMergedRefs > should gracefully ignore undefined refs": "open"
+    "useMergedRefs > should support ref objects and callback refs": {
+      "excluded": "Merges two React refs to one element. There are no refs to a component here: the imperative methods take the id."
+    },
+    "useMergedRefs > should gracefully ignore undefined refs": {
+      "excluded": "Merges two React refs to one element. There are no refs to a component here: the imperative methods take the id."
+    }
   }
 }

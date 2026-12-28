@@ -1,7 +1,11 @@
 {
   "source": "lib/hooks/useStableCallback.test.tsx",
   "cases": {
-    "useStableCallback > should not execute the callback": "open",
-    "useStableCallback > should call the callback when the event is triggered": "open"
+    "useStableCallback > should not execute the callback": {
+      "excluded": "Keeps the identity of a callback over React renders. A component body runs once here."
+    },
+    "useStableCallback > should call the callback when the event is triggered": {
+      "excluded": "Keeps the identity of a callback over React renders. A component body runs once here."
+    }
   }
 }

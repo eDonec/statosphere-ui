@@ -1,8 +1,14 @@
 {
   "source": "lib/global/utils/calculateSeparatorAriaValues.test.ts",
   "cases": {
-    "calculateSeparatorAriaValues > should calculate the correct min/max/now values for collapsible panels": "open",
-    "calculateSeparatorAriaValues > should consider other panel constraints when computing min/max values": "open",
-    "calculateSeparatorAriaValues > should assign aria-controls if an explicit id was passed as a prop": "open"
+    "calculateSeparatorAriaValues > should calculate the correct min/max/now values for collapsible panels": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > calculateSeparatorAriaValues > should calculate the correct min/max/now values for collapsible panels"
+    },
+    "calculateSeparatorAriaValues > should consider other panel constraints when computing min/max values": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > calculateSeparatorAriaValues > should consider other panel constraints when computing min/max values"
+    },
+    "calculateSeparatorAriaValues > should assign aria-controls if an explicit id was passed as a prop": {
+      "covered": "packages/ui/test/browser/resizable.test.ts > HTML attributes > a separator exposes its id, the rest of its attributes and its primary panel"
+    }
   }
 }

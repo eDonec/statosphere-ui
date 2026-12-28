@@ -1,8 +1,14 @@
 {
   "source": "lib/global/utils/getDistanceBetweenPointAndRect.test.ts",
   "cases": {
-    "getDistanceBetweenPointAndRect > should report the distance between the nearest border and an external point": "open",
-    "getDistanceBetweenPointAndRect > should report the distance between the nearest border and an external point alt": "open",
-    "getDistanceBetweenPointAndRect > should report the distance between the nearest border and an internal point": "open"
+    "getDistanceBetweenPointAndRect > should report the distance between the nearest border and an external point": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > getDistanceBetweenPointAndRect > should report the distance between the nearest border and an external point"
+    },
+    "getDistanceBetweenPointAndRect > should report the distance between the nearest border and an external point alt": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > getDistanceBetweenPointAndRect > should report the distance between the nearest border and an external point alt"
+    },
+    "getDistanceBetweenPointAndRect > should report the distance between the nearest border and an internal point": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > getDistanceBetweenPointAndRect > should report the distance between the nearest border and an internal point"
+    }
   }
 }

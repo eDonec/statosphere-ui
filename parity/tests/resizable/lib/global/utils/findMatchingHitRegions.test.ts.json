@@ -1,9 +1,17 @@
 {
   "source": "lib/global/utils/findMatchingHitRegions.test.ts",
   "cases": {
-    "findMatchingHitRegions > empty groups": "open",
-    "findMatchingHitRegions > group": "open",
-    "findMatchingHitRegions > nested groups": "open",
-    "findMatchingHitRegions > should skip disabled groups": "open"
+    "findMatchingHitRegions > empty groups": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > findMatchingHitRegions > empty groups"
+    },
+    "findMatchingHitRegions > group": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > findMatchingHitRegions > group"
+    },
+    "findMatchingHitRegions > nested groups": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > findMatchingHitRegions > nested groups"
+    },
+    "findMatchingHitRegions > should skip disabled groups": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > findMatchingHitRegions > should skip disabled groups"
+    }
   }
 }

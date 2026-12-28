@@ -1,6 +1,8 @@
 {
   "source": "lib/utils/isArrayEqual.test.ts",
   "cases": {
-    "isArrayEqual > should work": "open"
+    "isArrayEqual > should work": {
+      "excluded": "A helper of the original's own code, not exported. The one place that compares sizes here does so for one group, whose lists have one length; the cases of adjustLayoutByDelta assert its result."
+    }
   }
 }

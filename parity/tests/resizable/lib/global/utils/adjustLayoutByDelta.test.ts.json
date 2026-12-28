@@ -1,112 +1,326 @@
 {
   "source": "lib/global/utils/adjustLayoutByDelta.test.ts",
   "cases": {
-    "adjustLayoutByDelta > [1++,2]": "open",
-    "adjustLayoutByDelta > [1++,2] (2)": "open",
-    "adjustLayoutByDelta > [1++,2] (3)": "open",
-    "adjustLayoutByDelta > [1++,2] (4)": "open",
-    "adjustLayoutByDelta > [1++,2] (5)": "open",
-    "adjustLayoutByDelta > [1++,2] (6)": "open",
-    "adjustLayoutByDelta > [1++,2] (7)": "open",
-    "adjustLayoutByDelta > [1++,2] (8)": "open",
-    "adjustLayoutByDelta > [1++,2] (9)": "open",
-    "adjustLayoutByDelta > [1++,2] (10)": "open",
-    "adjustLayoutByDelta > [1++,2] (11)": "open",
-    "adjustLayoutByDelta > [1++,2] (12)": "open",
-    "adjustLayoutByDelta > [1++,2] (13)": "open",
-    "adjustLayoutByDelta > [1++,2] (14)": "open",
-    "adjustLayoutByDelta > [1--,2]": "open",
-    "adjustLayoutByDelta > [1--,2] (2)": "open",
-    "adjustLayoutByDelta > [1--,2] (3)": "open",
-    "adjustLayoutByDelta > [1--,2] (4)": "open",
-    "adjustLayoutByDelta > [1--,2] (5)": "open",
-    "adjustLayoutByDelta > [1--,2] (6)": "open",
-    "adjustLayoutByDelta > [1--,2] (7)": "open",
-    "adjustLayoutByDelta > [1--,2] (8)": "open",
-    "adjustLayoutByDelta > [1++,2] (15)": "open",
-    "adjustLayoutByDelta > [1++,2,3]": "open",
-    "adjustLayoutByDelta > [1++,2,3] (2)": "open",
-    "adjustLayoutByDelta > [1++,2,3] (3)": "open",
-    "adjustLayoutByDelta > [1++,2,3] (4)": "open",
-    "adjustLayoutByDelta > [1++,2,3] (5)": "open",
-    "adjustLayoutByDelta > [1++,2,3] (6)": "open",
-    "adjustLayoutByDelta > [1++,2,3] (7)": "open",
-    "adjustLayoutByDelta > [1++,2,3] (8)": "open",
-    "adjustLayoutByDelta > [1++,2,3] (9)": "open",
-    "adjustLayoutByDelta > [1--,2,3]": "open",
-    "adjustLayoutByDelta > [1--,2,3] (2)": "open",
-    "adjustLayoutByDelta > [1--,2,3] (3)": "open",
-    "adjustLayoutByDelta > [1--,2,3] (4)": "open",
-    "adjustLayoutByDelta > [1--,2,3] (5)": "open",
-    "adjustLayoutByDelta > [1--,2,3] (6)": "open",
-    "adjustLayoutByDelta > [1--,2,3] (7)": "open",
-    "adjustLayoutByDelta > [1--,2,3] (8)": "open",
-    "adjustLayoutByDelta > [1--,2,3] (9)": "open",
-    "adjustLayoutByDelta > [1,2++,3]": "open",
-    "adjustLayoutByDelta > [1,2++,3] (2)": "open",
-    "adjustLayoutByDelta > [1,2++,3] (3)": "open",
-    "adjustLayoutByDelta > [1,2++,3] (4)": "open",
-    "adjustLayoutByDelta > [1,2++,3] (5)": "open",
-    "adjustLayoutByDelta > [1,2++,3] (6)": "open",
-    "adjustLayoutByDelta > [1,2++,3] (7)": "open",
-    "adjustLayoutByDelta > [1,2++,3] (8)": "open",
-    "adjustLayoutByDelta > [1,2--,3]": "open",
-    "adjustLayoutByDelta > [1,2--,3] (2)": "open",
-    "adjustLayoutByDelta > [1,2--,3] (3)": "open",
-    "adjustLayoutByDelta > [1,2--,3] (4)": "open",
-    "adjustLayoutByDelta > [1,2--,3] (5)": "open",
-    "adjustLayoutByDelta > [1,2--,3] (6)": "open",
-    "adjustLayoutByDelta > [1,2--,3] (7)": "open",
-    "adjustLayoutByDelta > [1++,2,3,4]": "open",
-    "adjustLayoutByDelta > [1++,2,3,4] (2)": "open",
-    "adjustLayoutByDelta > [1++,2,3,4] (3)": "open",
-    "adjustLayoutByDelta > [1++,2,3,4] (4)": "open",
-    "adjustLayoutByDelta > [1++,2,3,4] (5)": "open",
-    "adjustLayoutByDelta > [1++,2,3,4] (6)": "open",
-    "adjustLayoutByDelta > [1++,2,3,4] (7)": "open",
-    "adjustLayoutByDelta > [1++,2,3,4] (8)": "open",
-    "adjustLayoutByDelta > [1++,2,3,4] (9)": "open",
-    "adjustLayoutByDelta > [1--,2,3,4]": "open",
-    "adjustLayoutByDelta > [1--,2,3,4] (2)": "open",
-    "adjustLayoutByDelta > [1--,2,3,4] (3)": "open",
-    "adjustLayoutByDelta > [1--,2,3,4] (4)": "open",
-    "adjustLayoutByDelta > [1--,2,3,4] (5)": "open",
-    "adjustLayoutByDelta > [1--,2,3,4] (6)": "open",
-    "adjustLayoutByDelta > [1--,2,3,4] (7)": "open",
-    "adjustLayoutByDelta > [1--,2,3,4] (8)": "open",
-    "adjustLayoutByDelta > [1--,2,3,4] (9)": "open",
-    "adjustLayoutByDelta > [1,2++,3,4]": "open",
-    "adjustLayoutByDelta > [1,2++,3,4] (2)": "open",
-    "adjustLayoutByDelta > [1,2++,3,4] (3)": "open",
-    "adjustLayoutByDelta > [1,2++,3,4] (4)": "open",
-    "adjustLayoutByDelta > [1,2++,3,4] (5)": "open",
-    "adjustLayoutByDelta > [1,2++,3,4] (6)": "open",
-    "adjustLayoutByDelta > [1,2++,3,4] (7)": "open",
-    "adjustLayoutByDelta > [1,2++,3,4] (8)": "open",
-    "adjustLayoutByDelta > [1,2--,3,4]": "open",
-    "adjustLayoutByDelta > [1,2--,3,4] (2)": "open",
-    "adjustLayoutByDelta > [1,2--,3,4] (3)": "open",
-    "adjustLayoutByDelta > [1,2--,3,4] (4)": "open",
-    "adjustLayoutByDelta > [1,2--,3,4] (5)": "open",
-    "adjustLayoutByDelta > [1,2--,3,4] (6)": "open",
-    "adjustLayoutByDelta > [1,2--,3,4] (7)": "open",
-    "adjustLayoutByDelta > [1,2--,3,4] (8)": "open",
-    "adjustLayoutByDelta > [1,2,3++,4]": "open",
-    "adjustLayoutByDelta > [1,2,3++,4] (2)": "open",
-    "adjustLayoutByDelta > [1,2,3++,4] (3)": "open",
-    "adjustLayoutByDelta > [1,2,3++,4] (4)": "open",
-    "adjustLayoutByDelta > [1,2,3++,4] (5)": "open",
-    "adjustLayoutByDelta > [1,2,3++,4] (6)": "open",
-    "adjustLayoutByDelta > [1,2,3--,4]": "open",
-    "adjustLayoutByDelta > [1,2,3--,4] (2)": "open",
-    "adjustLayoutByDelta > [1,2,3--,4] (3)": "open",
-    "adjustLayoutByDelta > [1,2,3--,4] (4)": "open",
-    "adjustLayoutByDelta > [1,2,3--,4] (5)": "open",
-    "adjustLayoutByDelta > [1,2,3--,4] (6)": "open",
-    "adjustLayoutByDelta > [1,2,3--,4] (7)": "open",
-    "adjustLayoutByDelta > [1,2,3--,4] (8)": "open",
-    "adjustLayoutByDelta > invalid layouts > should ignore changes that violate max or min size constraints": "open",
-    "adjustLayoutByDelta > should fallback to the previous layout if an intermediate layout is invalid": "open",
-    "adjustLayoutByDelta > should (re)collapse an already-collapsed panel that's been expanded and (re)collapsed as part of a single drag": "open"
+    "adjustLayoutByDelta > [1++,2]": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1++,2]"
+    },
+    "adjustLayoutByDelta > [1++,2] (2)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1++,2] (2)"
+    },
+    "adjustLayoutByDelta > [1++,2] (3)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1++,2] (3)"
+    },
+    "adjustLayoutByDelta > [1++,2] (4)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1++,2] (4)"
+    },
+    "adjustLayoutByDelta > [1++,2] (5)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1++,2] (5)"
+    },
+    "adjustLayoutByDelta > [1++,2] (6)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1++,2] (6)"
+    },
+    "adjustLayoutByDelta > [1++,2] (7)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1++,2] (7)"
+    },
+    "adjustLayoutByDelta > [1++,2] (8)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1++,2] (8)"
+    },
+    "adjustLayoutByDelta > [1++,2] (9)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1++,2] (9)"
+    },
+    "adjustLayoutByDelta > [1++,2] (10)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1++,2] (10)"
+    },
+    "adjustLayoutByDelta > [1++,2] (11)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1++,2] (11)"
+    },
+    "adjustLayoutByDelta > [1++,2] (12)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1++,2] (12)"
+    },
+    "adjustLayoutByDelta > [1++,2] (13)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1++,2] (13)"
+    },
+    "adjustLayoutByDelta > [1++,2] (14)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1++,2] (14)"
+    },
+    "adjustLayoutByDelta > [1--,2]": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1--,2]"
+    },
+    "adjustLayoutByDelta > [1--,2] (2)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1--,2] (2)"
+    },
+    "adjustLayoutByDelta > [1--,2] (3)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1--,2] (3)"
+    },
+    "adjustLayoutByDelta > [1--,2] (4)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1--,2] (4)"
+    },
+    "adjustLayoutByDelta > [1--,2] (5)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1--,2] (5)"
+    },
+    "adjustLayoutByDelta > [1--,2] (6)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1--,2] (6)"
+    },
+    "adjustLayoutByDelta > [1--,2] (7)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1--,2] (7)"
+    },
+    "adjustLayoutByDelta > [1--,2] (8)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1--,2] (8)"
+    },
+    "adjustLayoutByDelta > [1++,2] (15)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1++,2] (15)"
+    },
+    "adjustLayoutByDelta > [1++,2,3]": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1++,2,3]"
+    },
+    "adjustLayoutByDelta > [1++,2,3] (2)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1++,2,3] (2)"
+    },
+    "adjustLayoutByDelta > [1++,2,3] (3)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1++,2,3] (3)"
+    },
+    "adjustLayoutByDelta > [1++,2,3] (4)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1++,2,3] (4)"
+    },
+    "adjustLayoutByDelta > [1++,2,3] (5)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1++,2,3] (5)"
+    },
+    "adjustLayoutByDelta > [1++,2,3] (6)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1++,2,3] (6)"
+    },
+    "adjustLayoutByDelta > [1++,2,3] (7)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1++,2,3] (7)"
+    },
+    "adjustLayoutByDelta > [1++,2,3] (8)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1++,2,3] (8)"
+    },
+    "adjustLayoutByDelta > [1++,2,3] (9)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1++,2,3] (9)"
+    },
+    "adjustLayoutByDelta > [1--,2,3]": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1--,2,3]"
+    },
+    "adjustLayoutByDelta > [1--,2,3] (2)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1--,2,3] (2)"
+    },
+    "adjustLayoutByDelta > [1--,2,3] (3)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1--,2,3] (3)"
+    },
+    "adjustLayoutByDelta > [1--,2,3] (4)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1--,2,3] (4)"
+    },
+    "adjustLayoutByDelta > [1--,2,3] (5)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1--,2,3] (5)"
+    },
+    "adjustLayoutByDelta > [1--,2,3] (6)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1--,2,3] (6)"
+    },
+    "adjustLayoutByDelta > [1--,2,3] (7)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1--,2,3] (7)"
+    },
+    "adjustLayoutByDelta > [1--,2,3] (8)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1--,2,3] (8)"
+    },
+    "adjustLayoutByDelta > [1--,2,3] (9)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1--,2,3] (9)"
+    },
+    "adjustLayoutByDelta > [1,2++,3]": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2++,3]"
+    },
+    "adjustLayoutByDelta > [1,2++,3] (2)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2++,3] (2)"
+    },
+    "adjustLayoutByDelta > [1,2++,3] (3)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2++,3] (3)"
+    },
+    "adjustLayoutByDelta > [1,2++,3] (4)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2++,3] (4)"
+    },
+    "adjustLayoutByDelta > [1,2++,3] (5)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2++,3] (5)"
+    },
+    "adjustLayoutByDelta > [1,2++,3] (6)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2++,3] (6)"
+    },
+    "adjustLayoutByDelta > [1,2++,3] (7)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2++,3] (7)"
+    },
+    "adjustLayoutByDelta > [1,2++,3] (8)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2++,3] (8)"
+    },
+    "adjustLayoutByDelta > [1,2--,3]": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2--,3]"
+    },
+    "adjustLayoutByDelta > [1,2--,3] (2)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2--,3] (2)"
+    },
+    "adjustLayoutByDelta > [1,2--,3] (3)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2--,3] (3)"
+    },
+    "adjustLayoutByDelta > [1,2--,3] (4)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2--,3] (4)"
+    },
+    "adjustLayoutByDelta > [1,2--,3] (5)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2--,3] (5)"
+    },
+    "adjustLayoutByDelta > [1,2--,3] (6)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2--,3] (6)"
+    },
+    "adjustLayoutByDelta > [1,2--,3] (7)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2--,3] (7)"
+    },
+    "adjustLayoutByDelta > [1++,2,3,4]": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1++,2,3,4]"
+    },
+    "adjustLayoutByDelta > [1++,2,3,4] (2)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1++,2,3,4] (2)"
+    },
+    "adjustLayoutByDelta > [1++,2,3,4] (3)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1++,2,3,4] (3)"
+    },
+    "adjustLayoutByDelta > [1++,2,3,4] (4)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1++,2,3,4] (4)"
+    },
+    "adjustLayoutByDelta > [1++,2,3,4] (5)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1++,2,3,4] (5)"
+    },
+    "adjustLayoutByDelta > [1++,2,3,4] (6)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1++,2,3,4] (6)"
+    },
+    "adjustLayoutByDelta > [1++,2,3,4] (7)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1++,2,3,4] (7)"
+    },
+    "adjustLayoutByDelta > [1++,2,3,4] (8)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1++,2,3,4] (8)"
+    },
+    "adjustLayoutByDelta > [1++,2,3,4] (9)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1++,2,3,4] (9)"
+    },
+    "adjustLayoutByDelta > [1--,2,3,4]": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1--,2,3,4]"
+    },
+    "adjustLayoutByDelta > [1--,2,3,4] (2)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1--,2,3,4] (2)"
+    },
+    "adjustLayoutByDelta > [1--,2,3,4] (3)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1--,2,3,4] (3)"
+    },
+    "adjustLayoutByDelta > [1--,2,3,4] (4)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1--,2,3,4] (4)"
+    },
+    "adjustLayoutByDelta > [1--,2,3,4] (5)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1--,2,3,4] (5)"
+    },
+    "adjustLayoutByDelta > [1--,2,3,4] (6)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1--,2,3,4] (6)"
+    },
+    "adjustLayoutByDelta > [1--,2,3,4] (7)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1--,2,3,4] (7)"
+    },
+    "adjustLayoutByDelta > [1--,2,3,4] (8)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1--,2,3,4] (8)"
+    },
+    "adjustLayoutByDelta > [1--,2,3,4] (9)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1--,2,3,4] (9)"
+    },
+    "adjustLayoutByDelta > [1,2++,3,4]": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2++,3,4]"
+    },
+    "adjustLayoutByDelta > [1,2++,3,4] (2)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2++,3,4] (2)"
+    },
+    "adjustLayoutByDelta > [1,2++,3,4] (3)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2++,3,4] (3)"
+    },
+    "adjustLayoutByDelta > [1,2++,3,4] (4)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2++,3,4] (4)"
+    },
+    "adjustLayoutByDelta > [1,2++,3,4] (5)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2++,3,4] (5)"
+    },
+    "adjustLayoutByDelta > [1,2++,3,4] (6)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2++,3,4] (6)"
+    },
+    "adjustLayoutByDelta > [1,2++,3,4] (7)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2++,3,4] (7)"
+    },
+    "adjustLayoutByDelta > [1,2++,3,4] (8)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2++,3,4] (8)"
+    },
+    "adjustLayoutByDelta > [1,2--,3,4]": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2--,3,4]"
+    },
+    "adjustLayoutByDelta > [1,2--,3,4] (2)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2--,3,4] (2)"
+    },
+    "adjustLayoutByDelta > [1,2--,3,4] (3)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2--,3,4] (3)"
+    },
+    "adjustLayoutByDelta > [1,2--,3,4] (4)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2--,3,4] (4)"
+    },
+    "adjustLayoutByDelta > [1,2--,3,4] (5)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2--,3,4] (5)"
+    },
+    "adjustLayoutByDelta > [1,2--,3,4] (6)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2--,3,4] (6)"
+    },
+    "adjustLayoutByDelta > [1,2--,3,4] (7)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2--,3,4] (7)"
+    },
+    "adjustLayoutByDelta > [1,2--,3,4] (8)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2--,3,4] (8)"
+    },
+    "adjustLayoutByDelta > [1,2,3++,4]": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2,3++,4]"
+    },
+    "adjustLayoutByDelta > [1,2,3++,4] (2)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2,3++,4] (2)"
+    },
+    "adjustLayoutByDelta > [1,2,3++,4] (3)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2,3++,4] (3)"
+    },
+    "adjustLayoutByDelta > [1,2,3++,4] (4)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2,3++,4] (4)"
+    },
+    "adjustLayoutByDelta > [1,2,3++,4] (5)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2,3++,4] (5)"
+    },
+    "adjustLayoutByDelta > [1,2,3++,4] (6)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2,3++,4] (6)"
+    },
+    "adjustLayoutByDelta > [1,2,3--,4]": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2,3--,4]"
+    },
+    "adjustLayoutByDelta > [1,2,3--,4] (2)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2,3--,4] (2)"
+    },
+    "adjustLayoutByDelta > [1,2,3--,4] (3)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2,3--,4] (3)"
+    },
+    "adjustLayoutByDelta > [1,2,3--,4] (4)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2,3--,4] (4)"
+    },
+    "adjustLayoutByDelta > [1,2,3--,4] (5)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2,3--,4] (5)"
+    },
+    "adjustLayoutByDelta > [1,2,3--,4] (6)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2,3--,4] (6)"
+    },
+    "adjustLayoutByDelta > [1,2,3--,4] (7)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2,3--,4] (7)"
+    },
+    "adjustLayoutByDelta > [1,2,3--,4] (8)": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > [1,2,3--,4] (8)"
+    },
+    "adjustLayoutByDelta > invalid layouts > should ignore changes that violate max or min size constraints": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > invalid layouts > should ignore changes that violate max or min size constraints"
+    },
+    "adjustLayoutByDelta > should fallback to the previous layout if an intermediate layout is invalid": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > should fallback to the previous layout if an intermediate layout is invalid"
+    },
+    "adjustLayoutByDelta > should (re)collapse an already-collapsed panel that's been expanded and (re)collapsed as part of a single drag": {
+      "ported": "packages/ui/test/resizable/adjustLayoutByDelta.test.ts > adjustLayoutByDelta > should (re)collapse an already-collapsed panel that's been expanded and (re)collapsed as part of a single drag"
+    }
   }
 }

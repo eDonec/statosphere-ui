@@ -1,8 +1,14 @@
 {
   "source": "lib/global/utils/calculateDefaultLayout.test.ts",
   "cases": {
-    "calculateDefaultLayout > inferred": "open",
-    "calculateDefaultLayout > explicit": "open",
-    "calculateDefaultLayout > mix of explicit and inferred": "open"
+    "calculateDefaultLayout > inferred": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > calculateDefaultLayout > inferred"
+    },
+    "calculateDefaultLayout > explicit": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > calculateDefaultLayout > explicit"
+    },
+    "calculateDefaultLayout > mix of explicit and inferred": {
+      "ported": "packages/ui/test/resizable/numbers.test.ts > calculateDefaultLayout > mix of explicit and inferred"
+    }
   }
 }

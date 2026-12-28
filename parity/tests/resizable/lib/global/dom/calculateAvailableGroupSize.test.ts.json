@@ -1,9 +1,17 @@
 {
   "source": "lib/global/dom/calculateAvailableGroupSize.test.ts",
   "cases": {
-    "calculateAvailableGroupSize > panel widths": "open",
-    "calculateAvailableGroupSize > panel widths, excluding separators": "open",
-    "calculateAvailableGroupSize > panel widths, excluding other DOM elements": "open",
-    "calculateAvailableGroupSize > panel widths, excluding flex padding, gap, or margins": "open"
+    "calculateAvailableGroupSize > panel widths": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > calculateAvailableGroupSize > panel widths"
+    },
+    "calculateAvailableGroupSize > panel widths, excluding separators": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > calculateAvailableGroupSize > panel widths, excluding separators"
+    },
+    "calculateAvailableGroupSize > panel widths, excluding other DOM elements": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > calculateAvailableGroupSize > panel widths, excluding other DOM elements"
+    },
+    "calculateAvailableGroupSize > panel widths, excluding flex padding, gap, or margins": {
+      "ported": "packages/ui/test/resizable/regions.test.ts > calculateAvailableGroupSize > panel widths, excluding flex padding, gap, or margins"
+    }
   }
 }

@@ -1,8 +1,14 @@
 {
   "source": "lib/components/separator/Separator.test.tsx",
   "cases": {
-    "Separator > HTML attributes > should expose id and data-testid": "open",
-    "Separator > HTML attributes > should pass through ...rest attributes": "open",
-    "Separator > HTML attributes > ARIA attributes > should identify its primary panel if and only if it has an explicit id": "open"
+    "Separator > HTML attributes > should expose id and data-testid": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > HTML attributes > a separator exposes its id, the rest of its attributes and its primary panel"
+    },
+    "Separator > HTML attributes > should pass through ...rest attributes": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > HTML attributes > a separator exposes its id, the rest of its attributes and its primary panel"
+    },
+    "Separator > HTML attributes > ARIA attributes > should identify its primary panel if and only if it has an explicit id": {
+      "ported": "packages/ui/test/browser/resizable.test.ts > HTML attributes > a separator exposes its id, the rest of its attributes and its primary panel"
+    }
   }
 }

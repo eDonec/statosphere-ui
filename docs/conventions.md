@@ -94,6 +94,79 @@ export default function ButtonRtl() {
 
 `className` is `class`, `htmlFor` is `for`, `onChange` of a text field is `onInput`. Everything else keeps shadcn's name.
 
+## State that parts share
+
+Models: `dialog.tsx` (no script), `lib/menu.tsx` with `dropdown-menu.tsx` (a behaviour and small live items).
+
+1. **The state lives in the native element where there is one.** A `<dialog>` or a `popover` knows whether it is open, a checkbox whether it is ticked, a `<details>` whether it is unfolded. Nobody keeps a copy.
+2. The root (`Dialog`, `DropdownMenu`) renders no element. It is a `$context` of the build that holds an `$id()` and the fixed options. The ids of its parts come from that one id: `${id}-title`, `${id}-trigger`.
+3. Parts point at each other in HTML: `commandfor` and `command`, `popovertarget`, `aria-labelledby`, `aria-controls`.
+4. `$context.live` only where siblings share a value that no element holds: tabs, select, combobox, command, a radio group of a menu. The provider is the element of the group. An item writes what it asks for and the click goes on to the group, which reports it and decides. See `MenuRadioGroup`.
+5. What one element does with keys, focus and the pointer is a behaviour on that element, in `src/behaviours/`. It listens on the root of the popup, finds items in the DOM by role (`[role^=menuitem]`), and keeps no list of them. Options that a trigger owns are `data-*` on the trigger.
+
+`$use(Context)` must be the whole right side of a `const` at the top of the component. Give a context without a fallback when a part outside its root is a mistake: the build then stops.
+
+### Controlled and not
+
+- `defaultChecked`, `defaultValue`: the component's own `$state`. `checked`, `value`: the page's. In one component: `checked = null`, then `const on = $derived(checked ?? own)`.
+- A change handler is `(value, event)`. `event.preventDefault()` refuses the change: it is Base UI's `details.cancel()`. There is no `details.reason`: the event tells it (`event.type`, `event.target`).
+- `event.preventDefault()` in the `onClick` of an item is Base UI's `preventBaseUIHandler()`: the menu stays open.
+- `open`, `onOpenChange` on a root without an element, and a group `value` that follows the page, wait for the next version of StatoSphere, where a live provider needs no element and its fields may be props. Write everything else now. Do not put a `<div>` around a root to get there.
+- A part with `render` gets no handlers yet in a site that uses both on one component: `docs/upstream/root-chosen-by-fixed-prop.md`.
+
+### Looks that follow state
+
+No script writes an attribute for looks alone. `tailwind.css` lets shadcn's variants match what the platform and ARIA already say:
+
+| Variant | Also matches |
+| --- | --- |
+| `data-open:`, `data-closed:` | `:popover-open`, `details[open]`, `dialog[open]` and the children of a `<dialog>` |
+| `data-checked:`, `data-unchecked:` | `aria-checked`, `:checked` |
+| `data-selected:`, `data-active:` | `aria-selected` |
+| `data-disabled:` | `aria-disabled`, `:disabled` |
+| `data-highlighted:` | a menu item with focus |
+| `data-popup-open:` | `aria-expanded="true"` |
+
+An indicator that shows only when ticked is in the page from the start: `<span class="hidden in-aria-checked:contents">`.
+
+## Layers
+
+| Kind | Element | Opens and closes |
+| --- | --- | --- |
+| Modal: dialog, alert dialog, sheet, drawer | `<dialog>` | `command="show-modal"`, `command="close"` |
+| Anchored: menu, popover, select, tooltip, hover card | `popover="auto"` (`manual` for a tooltip) | `popovertarget`, or a behaviour |
+
+- Both are in the top layer: no portal, no `z-index` between them. A `*Portal` renders its children. A popup inside a popup stays inside it in the DOM, so that the platform knows they belong together.
+- A `<dialog>` fills the window and holds the content, then the overlay. The overlay is a `<button tabindex="-1" aria-hidden="true">` with `command="close"`: a press outside closes, in every browser, without script. Attributes that name the dialog (`aria-label`, `role`) go from the content to the `<dialog>`.
+- `ui.css` locks scrolling while a modal `<dialog>` or a `[data-modal]` popup is open, and keeps the page behind a modal popup out of reach.
+- The platform gives Escape, the way back of the focus and the order of closing. Check them in the test, do not write them again.
+
+## Positioning
+
+CSS anchor positioning, no script. `placed(side, align)` gives the classes and `offsets(anchor, sideOffset, alignOffset)` the style, both from `lib/placement.ts`. The trigger has `style={{ "anchor-name": "--" + id }}`. shadcn's variables keep their names: `--anchor-width`, `--available-height`, `--transform-origin`. When the popup had to flip, `reflect()` of `behaviours/popup.ts` corrects `data-side`; it also sets `aria-expanded` on the triggers.
+
+## Exit animation
+
+Nothing to do. `ui.css` keeps a closing `<dialog>` or popover on the screen while `data-closed:animate-out` runs, through `transition-behavior: allow-discrete`. Never wait for `animationend`.
+
+## Forms
+
+A form control is the native control, or has one inside it with the `name`, so that a form sends it, resets it and checks it without script. What is drawn follows it with `:checked`, `:user-invalid` and `:disabled`.
+
+## Tests
+
+```sh
+npm run test:browser                                  # all, Chromium
+npm run test:browser -- dropdown                      # one component
+ENGINES=chromium,firefox,webkit npm run test:browser  # before you call it done
+```
+
+- A page for each case: an exported component in `packages/ui/test/site/src/cases/<name>.tsx`, served as `/<name>/<Export>/`. The list of files is generated.
+- `packages/ui/test/browser/<name>.test.ts` uses `test` and `expect` from `./support.ts`. `visit("dialog/Basic")` opens a case, waits until its scripts have started, and fails the test on any error of the page. `record("change", value)` from `src/record.ts` in a case and `await calls("change")` in the test stand for a spy. `settled(page)` waits for animations before you measure.
+- Find elements by role and name. Press keys with `page.keyboard`. Never `waitForTimeout` to make a test pass, only to show that something does not happen.
+- WebKit moves focus with `Alt+Tab` and does not focus a button that is clicked.
+- Then fill in the ledger: `npm run parity:tests -- <name>`, as in `parity/tests/README.md`.
+
 ## Still to come
 
-State shared by parts, controlled values, positioning, layers, exit animation, forms, tests and the bench. Components that need these wait for that chapter: dialogs, menus, popovers, tooltips, selects, tabs, accordions and everything built on them.
+The bench and the pictures beside the reference.

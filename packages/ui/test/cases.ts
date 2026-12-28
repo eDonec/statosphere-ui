@@ -10,6 +10,6 @@ writeFileSync(
   `${folder}/index.ts`,
   `${names.map((name, index) => `import * as c${index} from "./${name}";`).join("\n")}
 
-export const cases = { ${names.map((name, index) => `"${name}": c${index}`).join(", ")} } as Record<string, Record<string, () => JSX.Element>>;
+export const cases = { ${names.map((name, index) => `"${name}": c${index}`).join(", ")} } as unknown as Record<string, Record<string, () => JSX.Element>>;
 `,
 );

@@ -14,6 +14,7 @@ const { positionals: names, values } = parseArgs({
     style: { type: "string", default: "nova" },
     dark: { type: "boolean", default: false },
     click: { type: "string", multiple: true, default: [] },
+    right: { type: "string", multiple: true, default: [] },
     hover: { type: "string", multiple: true, default: [] },
     press: { type: "string", multiple: true, default: [] },
     width: { type: "string", default: "800" },
@@ -23,10 +24,10 @@ const { positionals: names, values } = parseArgs({
 });
 
 if (names.length === 0) {
-  console.log(`npm run pictures -- <example>... [--style nova] [--dark] [--click "Open"] [--hover "Item"] [--press ArrowDown] [--width 800] [--height 600] [--skip]
+  console.log(`npm run pictures -- <example>... [--style nova] [--dark] [--click "Open"] [--right "Area"] [--hover "Item"] [--press ArrowDown] [--width 800] [--height 600] [--skip]
 
 Builds examples of apps/www/src/examples and the same ones of the reference, and puts their pictures side by side in .tmp/pictures.
---click, --hover and --press run in both pages first, in this order. --skip leaves out the build of ours.`);
+--click, --right (the right button), --hover and --press run in both pages first, in this order. --skip leaves out the build of ours.`);
   process.exit(1);
 }
 
@@ -60,6 +61,7 @@ async function prepare(browser: Browser, path: string): Promise<{ page: Page; pi
   if (values.dark) await page.evaluate(() => document.documentElement.classList.add("dark"));
   const at = (name: string) => page.locator("button,a,input,[role]").filter({ visible: true }).and(page.getByText(name).or(page.getByLabel(name)).or(page.getByRole("button", { name }))).first();
   for (const name of values.click) await at(name).click();
+  for (const name of values.right) await page.getByText(name).filter({ visible: true }).first().click({ button: "right" });
   for (const name of values.hover) await at(name).hover();
   for (const key of values.press) await page.keyboard.press(key);
   await page.waitForTimeout(500);

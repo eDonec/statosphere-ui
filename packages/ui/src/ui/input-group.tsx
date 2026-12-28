@@ -1,5 +1,6 @@
 import { cn } from "../lib/cn";
 import type { Props } from "../lib/props";
+import { Slot } from "../lib/slot";
 import { variants, type VariantProps } from "../lib/variants";
 import focusControl from "../behaviours/focus-control.client";
 import { Button, type ButtonProps } from "./button";
@@ -30,9 +31,21 @@ const looks = {
 
 const inputGroupAddonVariants = variants(base, { variants: looks, defaults: { align: "inline-start" } });
 
-export function InputGroupAddon({ class: look, align = "inline-start", ...props }: Props<"div"> & VariantProps<typeof inputGroupAddonVariants>) {
+export function InputGroupAddon({ class: look, align = "inline-start", children, ...props }: Props<"div"> & VariantProps<typeof inputGroupAddonVariants>) {
+  const slot = $use(Slot);
   return (
-    <div role="group" data-slot="input-group-addon" data-align={align} class={inputGroupAddonVariants({ align, class: look })} use={focusControl} {...props} />
+    <div
+      role="group"
+      data-slot="input-group-addon"
+      data-align={align}
+
+      use={focusControl}
+      {...slot?.attributes}
+      {...props}
+      class={inputGroupAddonVariants({ align, class: [slot?.attributes.class, look] })}
+    >
+      <Slot.Provider value={null}>{children ?? slot?.children}</Slot.Provider>
+    </div>
   );
 }
 

@@ -28,13 +28,29 @@ const looks = {
 
 const fieldVariants = variants("cn-field group/field flex w-full", { variants: looks, defaults: { orientation: "vertical" } });
 
-export function Field({ class: look, orientation = "vertical", ...props }: Props<"div"> & VariantProps<typeof fieldVariants>) {
+export function Field({
+  class: look,
+  orientation = "vertical",
+  "data-invalid": invalid,
+  "data-disabled": disabled,
+  ...props
+}: Props<"div"> & VariantProps<typeof fieldVariants>) {
   const own = {
     vertical: fieldVariants({ orientation: "vertical", class: look }),
     horizontal: fieldVariants({ orientation: "horizontal", class: look }),
     responsive: fieldVariants({ orientation: "responsive", class: look }),
   };
-  return <div role="group" data-slot="field" {...props} data-orientation={orientation} class={own[orientation]} />;
+  return (
+    <div
+      role="group"
+      data-slot="field"
+      {...props}
+      data-orientation={orientation}
+      data-invalid={invalid && invalid !== "false" ? "true" : undefined}
+      data-disabled={disabled && disabled !== "false" ? "true" : undefined}
+      class={own[orientation]}
+    />
+  );
 }
 
 export function FieldContent({ class: look, ...props }: Props<"div">) {

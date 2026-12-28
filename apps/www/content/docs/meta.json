@@ -1,1 +1,1 @@
-{ "root": true, "pages": ["(root)", "changelog"] }
+{ "root": true, "pages": ["(root)", "components", "changelog"] }

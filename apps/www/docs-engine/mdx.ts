@@ -132,7 +132,7 @@ export async function parse(raw: string, context: Context): Promise<Document> {
           ...(title ? { title } : {}),
           numbers: info.includes("showLineNumbers"),
           prompt,
-          collapsible: /\bcollapsible\b/.test(meta) || (prompt && value.split("\n").length > collapsedPromptLines),
+          collapsible: prompt && value.split("\n").length > collapsedPromptLines,
           html: await highlight({ code: value, language, lines, words: marked }),
         },
         children: [],

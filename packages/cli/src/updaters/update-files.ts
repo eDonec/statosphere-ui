@@ -21,6 +21,7 @@ import { transformFont } from "../transformers/transform-font.ts";
 import { transformIcons } from "../transformers/transform-icons.ts";
 import { transformImport } from "../transformers/transform-import.ts";
 import { transformMenu } from "../transformers/transform-menu.ts";
+import { transformRsc } from "../transformers/transform-rsc.ts";
 import { transformRtl } from "../transformers/transform-rtl.ts";
 import { transformTwPrefixes } from "../transformers/transform-tw-prefix.ts";
 import { type ConfigLoaderSuccessResult, loadConfig } from "../tsconfig.ts";
@@ -142,6 +143,7 @@ export async function updateFiles(
             },
             [
               transformImport,
+              transformRsc,
               transformCssVars,
               transformTwPrefixes,
               transformIcons,

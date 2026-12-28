@@ -175,7 +175,7 @@ export const string = () => new ZodString(primitive("string"));
 export const number = () => new ZodNumber(primitive("number"));
 export const boolean = () => new ZodType<boolean>(primitive("boolean"));
 export const coerce = {
-  boolean: () => new ZodType<boolean>(Boolean, true),
+  boolean: () => new ZodType<boolean>(Boolean),
   number: () => new ZodNumber((value, path, issues) => primitive<number>("number")(Number(value), path, issues)),
 };
 export const any = () => new ZodType<any>((value) => value);

@@ -6,6 +6,7 @@ import { transformCleanup } from "./transform-cleanup.ts";
 import { transformCssVars } from "./transform-css-vars.ts";
 import { transformIcons } from "./transform-icons.ts";
 import { transformImport } from "./transform-import.ts";
+import { transformRsc } from "./transform-rsc.ts";
 import { transformRtl } from "./transform-rtl.ts";
 import { transformTwPrefixes } from "./transform-tw-prefix.ts";
 
@@ -24,6 +25,7 @@ export async function transform(
   opts: TransformOpts,
   transformers: Transformer[] = [
     transformImport,
+    transformRsc,
     transformCssVars,
     transformTwPrefixes,
     transformRtl,

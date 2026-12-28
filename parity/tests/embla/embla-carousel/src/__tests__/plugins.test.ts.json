@@ -1,9 +1,17 @@
 {
   "source": "packages/embla-carousel/src/__tests__/plugins.test.ts",
   "cases": {
-    "➡️ Plugins > Are initialized when the carousel is initialized with the constructor": "open",
-    "➡️ Plugins > Are destroyed and initalized again when the carousel reInit() method is called": "open",
-    "➡️ Plugins > Are destroyed when the carousel is destroyed": "open",
-    "➡️ Plugins > API:s are exposed when the plugins() method is called": "open"
+    "➡️ Plugins > Are initialized when the carousel is initialized with the constructor": {
+      "ported": "packages/ui/test/carousel/plugins.test.ts > Plugins > Are initialized when the carousel is initialized with the constructor"
+    },
+    "➡️ Plugins > Are destroyed and initalized again when the carousel reInit() method is called": {
+      "ported": "packages/ui/test/carousel/plugins.test.ts > Plugins > Are destroyed and initalized again when the carousel reInit() method is called"
+    },
+    "➡️ Plugins > Are destroyed when the carousel is destroyed": {
+      "ported": "packages/ui/test/carousel/plugins.test.ts > Plugins > Are destroyed when the carousel is destroyed"
+    },
+    "➡️ Plugins > API:s are exposed when the plugins() method is called": {
+      "ported": "packages/ui/test/carousel/plugins.test.ts > Plugins > API:s are exposed when the plugins() method is called"
+    }
   }
 }

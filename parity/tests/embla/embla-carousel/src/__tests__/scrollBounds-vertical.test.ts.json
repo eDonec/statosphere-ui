@@ -1,9 +1,17 @@
 {
   "source": "packages/embla-carousel/src/__tests__/scrollBounds-vertical.test.ts",
   "cases": {
-    "➡️ ScrollBounds - Vertical > When the carousel is outside its bounds and its location is past the START bounds: > It does NOT settle": "open",
-    "➡️ ScrollBounds - Vertical > When the carousel is outside its bounds and its location is past the START bounds: > Target is set to equal the START bound": "open",
-    "➡️ ScrollBounds - Vertical > When the carousel is outside its bounds and its location is past the END bounds: > It does NOT settle": "open",
-    "➡️ ScrollBounds - Vertical > When the carousel is outside its bounds and its location is past the END bounds: > Target is set to equal the END bound": "open"
+    "➡️ ScrollBounds - Vertical > When the carousel is outside its bounds and its location is past the START bounds: > It does NOT settle": {
+      "ported": "packages/ui/test/carousel/scrollBounds-vertical.test.ts > ScrollBounds - Vertical > When the carousel is outside its bounds and its location is past the START bounds: > It does NOT settle"
+    },
+    "➡️ ScrollBounds - Vertical > When the carousel is outside its bounds and its location is past the START bounds: > Target is set to equal the START bound": {
+      "ported": "packages/ui/test/carousel/scrollBounds-vertical.test.ts > ScrollBounds - Vertical > When the carousel is outside its bounds and its location is past the START bounds: > Target is set to equal the START bound"
+    },
+    "➡️ ScrollBounds - Vertical > When the carousel is outside its bounds and its location is past the END bounds: > It does NOT settle": {
+      "ported": "packages/ui/test/carousel/scrollBounds-vertical.test.ts > ScrollBounds - Vertical > When the carousel is outside its bounds and its location is past the END bounds: > It does NOT settle"
+    },
+    "➡️ ScrollBounds - Vertical > When the carousel is outside its bounds and its location is past the END bounds: > Target is set to equal the END bound": {
+      "ported": "packages/ui/test/carousel/scrollBounds-vertical.test.ts > ScrollBounds - Vertical > When the carousel is outside its bounds and its location is past the END bounds: > Target is set to equal the END bound"
+    }
   }
 }

@@ -16,6 +16,7 @@
     "check": "npm run check -w www",
     "icons": "node packages/ui/scripts/icons.ts",
     "styles": "node packages/ui/scripts/styles.ts",
+    "themes": "node packages/ui/scripts/themes.ts",
     "ledger": "node parity/ledger.ts",
     "parity": "node parity/check.ts",
     "parity:tests": "node parity/tests/src/cli.ts",

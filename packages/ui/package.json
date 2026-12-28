@@ -15,6 +15,7 @@
     "./icons/*": "./src/icons/*.tsx",
     "./behaviours/*": "./src/behaviours/*.client.ts",
     "./slot": "./src/lib/slot.tsx",
+    "./themes/*": "./src/themes/*.ts",
     "./charts/*": "./src/charts/*.tsx",
     "./*": "./src/ui/*.tsx"
   },

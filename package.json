@@ -18,7 +18,7 @@
     "styles": "node packages/ui/scripts/styles.ts",
     "ledger": "node parity/ledger.ts",
     "parity": "node parity/check.ts",
-    "build:cases": "stato build --config packages/ui/test/site/stato.config.ts",
+    "build:cases": "node packages/ui/test/cases.ts && stato build --config packages/ui/test/site/stato.config.ts",
     "test:browser": "npm run build:cases && playwright test -c packages/ui/playwright.config.ts",
     "themes": "node packages/ui/scripts/themes.ts",
     "parity:tests": "node parity/tests/src/cli.ts",

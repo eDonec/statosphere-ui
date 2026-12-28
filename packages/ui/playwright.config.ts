@@ -1,17 +1,20 @@
+import { createHash } from "node:crypto";
 import { defineConfig, devices } from "@playwright/test";
 
+const port = process.env.PORT ?? `${20_000 + (createHash("sha256").update(import.meta.dirname).digest().readUInt16BE() % 20_000)}`;
+const address = `http://localhost:${port}`;
 const engines = (process.env.ENGINES ?? "chromium").split(",");
 
 export default defineConfig({
   testDir: "test/browser",
   outputDir: "../../test-results/browser",
   fullyParallel: true,
-  workers: process.env.CI ? "100%" : "75%",
+  workers: process.env.CI ? "100%" : "50%",
   timeout: 10_000,
   expect: { timeout: 2_000 },
-  reporter: [["list", { printSteps: false }], ["json", { outputFile: "../../test-results/browser.json" }]],
-  use: { baseURL: "http://localhost:4321", contextOptions: { reducedMotion: "reduce" } },
-  webServer: { command: "node test/serve.ts", url: "http://localhost:4321/button/Plain/", reuseExistingServer: false },
+  reporter: [[process.env.CI ? "dot" : "list"], ["../../parity/tests/reporters/playwright.ts"]],
+  use: { baseURL: address, contextOptions: { reducedMotion: "reduce" } },
+  webServer: { command: `node test/serve.ts ${port}`, url: `${address}/button/Plain/`, reuseExistingServer: false },
   projects: [
     { name: "chromium", use: devices["Desktop Chrome"] },
     { name: "firefox", use: devices["Desktop Firefox"] },

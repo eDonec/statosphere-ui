@@ -11,6 +11,7 @@
   "exports": {
     "./styles/*": "./src/styles/*",
     "./lib/highlight-code": "./src/lib/highlight-code.tsx",
+    "./lib/menu": "./src/lib/menu.tsx",
     "./lib/*": "./src/lib/*.ts",
     "./hooks/*": "./src/hooks/*.ts",
     "./icons": "./src/icons/icon.tsx",

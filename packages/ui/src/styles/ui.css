@@ -113,13 +113,17 @@
     animation-fill-mode: forwards;
   }
 
-  :root:has(dialog:modal, [data-modal]:popover-open) {
+  :root:has(dialog:modal, [data-modal=""]:popover-open:not([data-hovered])) {
     overflow: hidden;
     scrollbar-gutter: stable;
   }
 
-  :root:has([data-modal]:popover-open) body {
+  :root:has([data-modal]:popover-open:not([data-hovered])) body {
     pointer-events: none;
+
+    [popovertarget][aria-expanded="true"] {
+      pointer-events: auto;
+    }
   }
 }
 

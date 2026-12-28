@@ -7,3 +7,4 @@ dist/
 .tmp/
 .DS_Store
 test-results/
+packages/ui/test/site/src/cases/index.ts

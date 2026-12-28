@@ -6,6 +6,7 @@ import { defineConfig } from "statosphere";
 
 export default defineConfig({
   site: "https://ui.statosphere.dev",
+  budgets: { component: 4096 },
   esbuildPlugins: [
     {
       name: "tailwind",

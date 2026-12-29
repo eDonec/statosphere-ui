@@ -224,13 +224,13 @@
     background: none;
   }
 
-  :root:has([data-modal]:popover-open:not([data-hovered])) body {
+  body:has([data-modal]:popover-open:not([data-hovered])) {
     pointer-events: none;
+  }
 
-    [popovertarget][aria-expanded="true"],
-    [role="menubar"]:has([aria-expanded="true"]) [popovertarget] {
-      pointer-events: auto;
-    }
+  [popovertarget][aria-expanded="true"],
+  [role="menubar"]:has([aria-expanded="true"]) [popovertarget] {
+    pointer-events: auto;
   }
 }
 

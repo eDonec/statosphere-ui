@@ -1,6 +1,8 @@
 {
   "source": "packages/react/src/toast/createToastManager.spec.tsx",
   "cases": {
-    "types": "open"
+    "types": {
+      "open": "docs/upstream/client-rows-composition.md"
+    }
   }
 }

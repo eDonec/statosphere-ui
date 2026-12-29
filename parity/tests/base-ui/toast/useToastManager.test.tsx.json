@@ -1,46 +1,128 @@
 {
   "source": "packages/react/src/toast/useToastManager.test.tsx",
   "cases": {
-    "useToast > add > adds a toast to the viewport that auto-dismisses after 5s by default": "open",
-    "useToast > add > keeps multiple providers isolated when one provider updates": "open",
-    "useToast > add > replaces a closing toast when adding again with the same id": "open",
-    "useToast > add > does not call onRemove when replacing an ending toast": "open",
-    "useToast > add > calls onRemove once after replacing an ending toast and later removing the replacement": "open",
-    "useToast > add > ignores transitionStatus when upserting an existing toast": "open",
-    "useToast > add > increments updateKey when adding again with the same id": "open",
-    "useToast > add > option: timeout > dismisses the toast after the specified timeout": "open",
-    "useToast > add > option: title > renders the title": "open",
-    "useToast > add > option: description > renders the description": "open",
-    "useToast > add > option: type > renders the type": "open",
-    "useToast > add > option: onClose > calls onClose when the toast is closed": "open",
-    "useToast > add > option: onClose > calls onClose when the toast auto-dismisses": "open",
-    "useToast > add > option: onRemove > calls onRemove when the toast is removed": "open",
-    "useToast > add > option: priority > applies correct ARIA attributes for high priority toasts": "open",
-    "useToast > promise > displays success state as description after promise resolves": "open",
-    "useToast > promise > displays error state as description after promise rejects": "open",
-    "useToast > promise > passes data when success is a function": "open",
-    "useToast > promise > passes data when error is a function": "open",
-    "useToast > promise > supports custom options": "open",
-    "useToast > promise > does not reopen a dismissed promise toast when it resolves": "open",
-    "useToast > promise > timeout handling > auto-dismisses success toast after default timeout when promise resolves": "open",
-    "useToast > promise > timeout handling > auto-dismisses error toast after default timeout when promise rejects": "open",
-    "useToast > promise > timeout handling > uses custom timeout from success options when promise resolves": "open",
-    "useToast > promise > timeout handling > uses custom timeout from error options when promise rejects": "open",
-    "useToast > promise > timeout handling > uses provider timeout when no custom timeout is specified": "open",
-    "useToast > promise > timeout handling > does not inherit a loading timeout when success does not specify one": "open",
-    "useToast > promise > timeout handling > does not auto-dismiss when timeout is set to 0": "open",
-    "useToast > promise > timeout handling > pauses timers when hovering over toast": "open",
-    "useToast > update > updates the toast": "open",
-    "useToast > update > increments updateKey when updating a toast": "open",
-    "useToast > update > auto-dismisses when timeout changes from 0 to a positive value": "open",
-    "useToast > update > schedules a timer when updating a loading toast to a non-loading type": "open",
-    "useToast > close > closes a toast": "open",
-    "useToast > close > closes all toasts": "open",
-    "useToast > prop: limit > marks toasts as limited when the limit is exceeded": "open",
-    "useToast > prop: limit > unmarks toasts as limited when the limit is not exceeded": "open",
-    "useToast > prop: limit > preserves limited state when upserting a limited toast": "open",
-    "useToast > prop: limit > recomputes limited toasts when the limit prop changes": "open",
-    "useToast > in dialog > toasts in dialogs are accessible and not aria-hidden": "open",
-    "useToast > in dialog > high priority toasts in dialogs have correct accessibility structure": "open"
+    "useToast > add > adds a toast to the viewport that auto-dismisses after 5s by default": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > add > keeps multiple providers isolated when one provider updates": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > add > replaces a closing toast when adding again with the same id": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > add > does not call onRemove when replacing an ending toast": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > add > calls onRemove once after replacing an ending toast and later removing the replacement": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > add > ignores transitionStatus when upserting an existing toast": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > add > increments updateKey when adding again with the same id": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > add > option: timeout > dismisses the toast after the specified timeout": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > add > option: title > renders the title": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > add > option: description > renders the description": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > add > option: type > renders the type": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > add > option: onClose > calls onClose when the toast is closed": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > add > option: onClose > calls onClose when the toast auto-dismisses": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > add > option: onRemove > calls onRemove when the toast is removed": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > add > option: priority > applies correct ARIA attributes for high priority toasts": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > promise > displays success state as description after promise resolves": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > promise > displays error state as description after promise rejects": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > promise > passes data when success is a function": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > promise > passes data when error is a function": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > promise > supports custom options": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > promise > does not reopen a dismissed promise toast when it resolves": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > promise > timeout handling > auto-dismisses success toast after default timeout when promise resolves": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > promise > timeout handling > auto-dismisses error toast after default timeout when promise rejects": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > promise > timeout handling > uses custom timeout from success options when promise resolves": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > promise > timeout handling > uses custom timeout from error options when promise rejects": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > promise > timeout handling > uses provider timeout when no custom timeout is specified": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > promise > timeout handling > does not inherit a loading timeout when success does not specify one": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > promise > timeout handling > does not auto-dismiss when timeout is set to 0": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > promise > timeout handling > pauses timers when hovering over toast": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > update > updates the toast": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > update > increments updateKey when updating a toast": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > update > auto-dismisses when timeout changes from 0 to a positive value": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > update > schedules a timer when updating a loading toast to a non-loading type": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > close > closes a toast": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > close > closes all toasts": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > prop: limit > marks toasts as limited when the limit is exceeded": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > prop: limit > unmarks toasts as limited when the limit is not exceeded": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > prop: limit > preserves limited state when upserting a limited toast": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > prop: limit > recomputes limited toasts when the limit prop changes": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > in dialog > toasts in dialogs are accessible and not aria-hidden": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "useToast > in dialog > high priority toasts in dialogs have correct accessibility structure": {
+      "open": "docs/upstream/client-rows-composition.md"
+    }
   }
 }

@@ -12,13 +12,13 @@
     },
     "<Tooltip.Root /> > multiple triggers within Root > should close when the active trigger unmounts": "open",
     "<Tooltip.Root /> > multiple triggers within Root > should remain open when the active trigger unmount close is canceled": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Tooltip.Root /> > multiple triggers within Root > should reuse the popup and positioner DOM nodes when switching triggers": {
       "excluded": "Tests when React mounts and unmounts the popup. The element is always in the page here, hidden while closed."
     },
     "<Tooltip.Root /> > multiple triggers within Root > should allow controlling the tooltip state programmatically": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Tooltip.Root /> > multiple triggers within Root > allows setting an initially open tooltip": {
       "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > defaultOpen is open at the start"

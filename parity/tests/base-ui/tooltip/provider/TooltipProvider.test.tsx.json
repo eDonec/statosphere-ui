@@ -14,7 +14,7 @@
       "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > waits 600 ms without a provider, and for the delays of the provider and the trigger"
     },
     "<Tooltip.Provider /> > prop: closeDelay > uses the latest closeDelay after the prop updates": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     }
   }
 }

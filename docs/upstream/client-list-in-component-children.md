@@ -1,6 +1,6 @@
 # A list in state cannot stand inside the children of a component
 
-Severity: blocks the array fields of the forms pages, and every list in a `Card`, a `FieldSet`, a `Dialog` or another container. `statosphere` 0.4.0.
+Severity: blocks the array fields of the forms pages, and every list in a `Card`, a `FieldSet`, a `Dialog` or another container. `statosphere` 0.4.0 and 0.5.0.
 
 `client-rows-composition.md` is about components inside a row. This one is about a component around the list. There is a fix in the message, but it does not fit: the list and the button that adds to it share one `$state`.
 

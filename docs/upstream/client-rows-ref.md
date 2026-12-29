@@ -1,6 +1,6 @@
 # A component in a row of a list held in state cannot have a `$ref`
 
-Severity: blocks streaming Markdown. `statosphere` 0.4.0.
+Severity: blocks streaming Markdown. `statosphere` 0.4.0 and 0.5.0.
 
 ## Smallest code
 

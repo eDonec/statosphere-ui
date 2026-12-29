@@ -2,7 +2,7 @@
   "source": "packages/react/src/preview-card/root/PreviewCardRoot.spec.tsx",
   "cases": {
     "types": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     }
   }
 }

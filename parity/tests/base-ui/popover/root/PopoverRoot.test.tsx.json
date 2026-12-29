@@ -2,7 +2,7 @@
   "source": "packages/react/src/popover/root/PopoverRoot.test.tsx",
   "cases": {
     "<Popover.Root /> > Popup conformance > controlled mode > opens the popup with the `open` prop": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Popover.Root /> > Popup conformance > uncontrolled mode > opens the popup when clicking on the trigger": {
       "ported": "packages/ui/test/browser/popover.test.ts > Popover > opens from its trigger, named and described, and closes with it"
@@ -42,19 +42,19 @@
       ]
     },
     "<Popover.Root /> > when using contained triggers > controlled open > should call onChange when the open state changes": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Popover.Root /> > when using contained triggers > controlled open > unmounts on a normal close after preventUnmountOnClose and external reopen": {
       "excluded": "Tests when React mounts and unmounts the popup. The element is always in the page here, hidden while closed."
     },
     "<Popover.Root /> > when using contained triggers > controlled open > does not close after hovering out of a popup opened externally": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Popover.Root /> > when using contained triggers > controlled open > closes after hovering out of a popup opened by its trigger": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Popover.Root /> > when using contained triggers > controlled open > cleans up the safe polygon handler after a hover-opened popup becomes click-sticky": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Popover.Root /> > when using contained triggers > nested menu interactions > keeps the popover open when a nested menu opens via Enter using a shared container": {
       "ported": "packages/ui/test/browser/popover.test.ts > Popover > stays open while a menu in it is used, by key and by pointer"
@@ -66,10 +66,10 @@
       "ported": "packages/ui/test/browser/popover.test.ts > Popover > defaultOpen is open at the start and closes as usual"
     },
     "<Popover.Root /> > when using contained triggers > prop: defaultOpen > should not open when the component is rendered and open is controlled": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Popover.Root /> > when using contained triggers > prop: defaultOpen > should not close when the component is rendered and open is controlled": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Popover.Root /> > when using contained triggers > prop: defaultOpen > should remain uncontrolled": {
       "ported": "packages/ui/test/browser/popover.test.ts > Popover > defaultOpen is open at the start and closes as usual"
@@ -87,10 +87,10 @@
       "ported": "packages/ui/test/browser/popover.test.ts > Popover openOnHover > comes back while it is fading out"
     },
     "<Popover.Root /> > when using contained triggers > BaseUIChangeEventDetails > onOpenChange cancel() prevents opening while uncontrolled": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Popover.Root /> > when using contained triggers > BaseUIChangeEventDetails > onOpenChange cancel() prevents closing from a close press without changing the trigger": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Popover.Root /> > when using contained triggers > BaseUIChangeEventDetails > unmounts on a later normal close after a preventUnmountOnClose cycle and reopen": {
       "excluded": "Tests when React mounts and unmounts the popup. The element is always in the page here, hidden while closed."
@@ -182,22 +182,22 @@
       "ported": "packages/ui/test/browser/popover.test.ts > Popover > opened by touch, a modal one locks the page only when it is as wide"
     },
     "<Popover.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Popover.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on close when the exit animation finishes": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Popover.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Popover.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on open when the enter animation finishes": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Popover.Root /> > when using contained triggers > prop: onOpenChangeComplete > does not get called on mount when not open": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Popover.Root /> > when using contained triggers > nested popup interactions > returns focus through nested programmatic popovers in close order": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Popover.Root /> > when using contained triggers > nested popup interactions > keeps the parent popover open when press starts in nested popover and ends outside": {
       "ported": "packages/ui/test/browser/popover.test.ts > Popover > a press that starts in the inner one and ends outside closes neither"

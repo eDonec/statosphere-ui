@@ -2,7 +2,7 @@
   "source": "packages/react/src/preview-card/root/PreviewCardRoot.test.tsx",
   "cases": {
     "<PreviewCard.Root /> > Popup conformance > controlled mode > opens the popup with the `open` prop": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<PreviewCard.Root /> > Popup conformance > animations > removes the popup when there is no exit animation defined": {
       "ported": "packages/ui/test/browser/tooltip.test.ts > hover-card is gone at the end of its exit animation, or at once without one"
@@ -11,37 +11,37 @@
       "ported": "packages/ui/test/browser/tooltip.test.ts > hover-card is gone at the end of its exit animation, or at once without one"
     },
     "<PreviewCard.Root /> > when using contained triggers > uncontrolled open > should open when the trigger is hovered": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<PreviewCard.Root /> > when using contained triggers > uncontrolled open > should close when the trigger is unhovered": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<PreviewCard.Root /> > when using contained triggers > uncontrolled open > should open when the trigger is focused": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<PreviewCard.Root /> > when using contained triggers > uncontrolled open > should close when the trigger is blurred": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<PreviewCard.Root /> > when using contained triggers > prop: onOpenChange > should call onOpenChange when the open state changes": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<PreviewCard.Root /> > when using contained triggers > prop: onOpenChange > does not close after hovering out of a popup opened externally": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<PreviewCard.Root /> > when using contained triggers > prop: onOpenChange > closes after hovering out of a popup opened by its trigger": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<PreviewCard.Root /> > when using contained triggers > prop: onOpenChange > should not call onChange when the open state does not change": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<PreviewCard.Root /> > when using contained triggers > prop: defaultOpen > should open when the component is rendered": {
       "ported": "packages/ui/test/browser/hover-card.test.ts > Hover Card > Escape and a press outside close it"
     },
     "<PreviewCard.Root /> > when using contained triggers > prop: defaultOpen > should not open when the component is rendered and open is controlled": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<PreviewCard.Root /> > when using contained triggers > prop: defaultOpen > should not close when the component is rendered and open is controlled": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<PreviewCard.Root /> > when using contained triggers > prop: defaultOpen > should remain uncontrolled": {
       "ported": "packages/ui/test/browser/hover-card.test.ts > Hover Card > Escape and a press outside close it"
@@ -56,7 +56,7 @@
       "ported": "packages/ui/test/browser/hover-card.test.ts > Hover Card > waits 600 ms to open and 300 ms to close"
     },
     "<PreviewCard.Root /> > when using contained triggers > BaseUIChangeEventDetails > onOpenChange cancel() prevents opening while uncontrolled": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<PreviewCard.Root /> > when using contained triggers > dismissal > reopens on hover after Escape closes it": {
       "ported": "packages/ui/test/browser/hover-card.test.ts > Hover Card > Escape and a press outside close it"
@@ -65,25 +65,25 @@
       "excluded": "actionsRef is a React ref on a popup that is mounted and unmounted. The popup is always in the page here and `hidePopover()` and `close()` of the element do the rest."
     },
     "<PreviewCard.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<PreviewCard.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on close when the exit animation finishes": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<PreviewCard.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on close when there is no exit animation defined (2)": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<PreviewCard.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on close when the exit animation finishes (2)": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<PreviewCard.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<PreviewCard.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on open when the enter animation finishes": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<PreviewCard.Root /> > when using contained triggers > prop: onOpenChangeComplete > does not get called on mount when not open": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<PreviewCard.Root /> > when using detached triggers > uncontrolled open > should open when the trigger is hovered": {
       "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."

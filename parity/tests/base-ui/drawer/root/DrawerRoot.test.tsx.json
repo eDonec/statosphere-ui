@@ -18,22 +18,22 @@
       "ported": "packages/ui/test/browser/drawer.test.ts > Drawer snap points > starts at defaultSnapPoint"
     },
     "<Drawer.Root /> > provides event details when snap point changes": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Drawer.Root /> > does not reset snap point when a close is canceled": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Drawer.Root /> > clears swipe-dismiss styles when swipe close is canceled": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Drawer.Root /> > does not dismiss a controlled drawer via swipe when open is always true": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Drawer.Root /> > does not restore snap point when a controlled swipe close is accepted by the parent": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Drawer.Root /> > restores snap point and swipe offsets when swipe close is canceled": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Drawer.Root /> > damps active snap point overshoot after the swipe direction is established": {
       "ported": "packages/ui/test/browser/drawer.test.ts > Drawer snap points > a pull beyond the full height is damped"

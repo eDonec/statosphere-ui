@@ -1,12 +1,26 @@
 {
   "source": "packages/react/src/toast/store.test.ts",
   "cases": {
-    "ToastStore > keeps toast metadata synchronized after mutations": "open",
-    "ToastStore > limit > recomputes limited flags when the limit changes": "open",
-    "ToastStore > timer pausing > re-pauses timers after the last toast is closed and a new one is added": "open",
-    "ToastStore > timer pausing > re-pauses timers after all toasts are closed and a new one is added": "open",
-    "ToastStore > timer pausing > re-pauses timers after the last active toast closes while ending toasts remain": "open",
-    "ToastStore > timer pausing > re-pauses timers after the last timed toast closes while untimed toasts remain": "open",
-    "ToastStore > timer pausing > re-pauses timers after the last timed toast becomes untimed": "open"
+    "ToastStore > keeps toast metadata synchronized after mutations": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "ToastStore > limit > recomputes limited flags when the limit changes": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "ToastStore > timer pausing > re-pauses timers after the last toast is closed and a new one is added": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "ToastStore > timer pausing > re-pauses timers after all toasts are closed and a new one is added": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "ToastStore > timer pausing > re-pauses timers after the last active toast closes while ending toasts remain": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "ToastStore > timer pausing > re-pauses timers after the last timed toast closes while untimed toasts remain": {
+      "open": "docs/upstream/client-rows-composition.md"
+    },
+    "ToastStore > timer pausing > re-pauses timers after the last timed toast becomes untimed": {
+      "open": "docs/upstream/client-rows-composition.md"
+    }
   }
 }

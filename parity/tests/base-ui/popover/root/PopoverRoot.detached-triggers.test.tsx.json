@@ -8,19 +8,19 @@
       "open": "docs/upstream/function-child.md"
     },
     "<Popover.Root /> > multiple triggers within Root > synchronizes ARIA attributes in controlled mode": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Popover.Root /> > multiple triggers within Root > synchronizes ARIA attributes for a controlled open single trigger without triggerId": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Popover.Root /> > multiple triggers within Root > should reuse the popup and positioner DOM nodes when switching triggers": {
       "excluded": "Tests when React mounts and unmounts the popup. The element is always in the page here, hidden while closed."
     },
     "<Popover.Root /> > multiple triggers within Root > should allow controlling the popover state programmatically": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Popover.Root /> > multiple triggers within Root > returns focus to the active trigger when opening programmatically from body focus": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Popover.Root /> > multiple triggers within Root > returns focus to the previous element when the trigger unmounts while open": "open",
     "<Popover.Root /> > multiple triggers within Root > allows setting an initially open popover": {

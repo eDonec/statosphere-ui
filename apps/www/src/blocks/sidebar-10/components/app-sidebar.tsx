@@ -6,7 +6,6 @@ import { TeamSwitcher } from "./team-switcher"
 import {
   Sidebar,
   type SidebarProps,
-  type SidebarProps,
   SidebarContent,
   SidebarHeader,
   SidebarRail,

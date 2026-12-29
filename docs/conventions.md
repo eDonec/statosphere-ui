@@ -237,6 +237,19 @@ A component joins the bench with a page `bench/site/src/pages/<name>.tsx` that u
 
 The build warns above 2048 B of script for one component. One is over it on purpose: Slider, about 2.4 KB. All of it is behaviour of the original that no native input has: several thumbs that push, swap or stop each other, a press on the track, a grip that does not jump, thumbs kept inside the track, vertical and mirrored axes, large steps, and a visible focus ring after a key. shadcn's is about ten times that. The budget stays where it is, so the next component over it is seen.
 
+The docs site sets the budget at 4096 B, and the `Toaster` of Sonner is over it, with 4.7 KB. The one of Toast would be, with 5.0 KB, but its script is shared and not counted. Both were over it from the commit that ported them. Later fixes to toasts over dialogs added about 0.2 KB. The largest parts, with gzip:
+
+| Sonner | B | Toast | B |
+| --- | --- | --- | --- |
+| Elements of the list, with a class and a style for each part | 1132 | Elements of the list, icons and small parts | 1234 |
+| Settings, and the options of one toast | 948 | Place, size, states, and alerts for screen readers | 740 |
+| Swipe | 526 | Swipe | 880 |
+| Contents, pictures and own buttons | 450 | Adding, changing, closing, and the focus after it | 422 |
+| Place, size and states | 388 | Hover, focus, keys, leaving the window, a touch outside | 386 |
+| Hover, focus, clicks and keys | 288 | Drawing and timers | 282 |
+
+Loading the swipe with the first toast would still leave both just over, and a first toast that says the connection is gone could then not be swiped away. On the bench page of each, shadcn's script is 1.6 times ours for Sonner and 5.4 times for Toast.
+
 ## Pictures beside the reference
 
 ```sh

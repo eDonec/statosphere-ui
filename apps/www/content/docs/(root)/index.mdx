@@ -54,6 +54,20 @@ npx statosphere explain Dialog
 
 We measure the script of each component against its shadcn/ui counterpart, with React left out of the comparison, and a component that is not smaller does not pass. The measurement is in [`bench`](https://github.com/eDonec/statosphere-ui/tree/master/bench), so you can run it yourself.
 
+### Browsers
+
+The components use what current browsers bring, so they need Chrome or Edge 135, Firefox 147, or Safari 26.2. In older ones the triggers of Dialog, Alert Dialog, Sheet and Drawer do nothing, or popups open in the wrong place.
+
+An optional script, 0.7 kB with gzip, makes those dialogs work in older browsers too, and takes the minimum to Chrome 129 and Safari 26.0. It does not move popups, so Firefox stays at 147. Put it on one element of your layout:
+
+```tsx
+import olderBrowsers from "@statosphere/ui/behaviours/older-browsers";
+
+<main use={olderBrowsers}>{children}</main>
+```
+
+What a visitor gets in each version, with it and without it, is in [`docs/browser-support.md`](https://github.com/eDonec/statosphere-ui/blob/master/docs/browser-support.md).
+
 ## Open Code
 
 StatoSphere UI hands you the actual component code. You have full control to customize and extend the components to your needs. This means:

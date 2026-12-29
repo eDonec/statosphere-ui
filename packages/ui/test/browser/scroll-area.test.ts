@@ -389,9 +389,19 @@ test.describe("API", () => {
 test.describe("without script", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("the area scrolls with the bars of the browser", async ({ page }) => {
+  test("the area scrolls with the bars of the browser", async ({ page, browserName }) => {
     await page.goto("/scroll-area/Both/");
-    await expect(viewport(page)).toHaveCSS("scrollbar-width", "auto");
+    const hidden = await viewport(page).evaluate((element) => {
+      const hides = (rules: CSSRuleList): boolean =>
+        [...rules].some((rule) => {
+          if (rule instanceof CSSStyleRule && element.matches(rule.selectorText) && rule.style.getPropertyValue("scrollbar-width") === "none") return true;
+          if (rule instanceof CSSMediaRule && !matchMedia(rule.conditionText).matches) return false;
+          return "cssRules" in rule && hides(rule.cssRules as CSSRuleList);
+        });
+      return [...document.styleSheets].some((sheet) => hides(sheet.cssRules));
+    });
+    expect(hidden).toBe(false);
+    if (browserName !== "firefox") await expect(viewport(page)).toHaveCSS("scrollbar-width", "auto");
     await expect(viewport(page)).toHaveCSS("overflow", "auto");
     await expect(bar(page, "vertical")).toBeHidden();
   });

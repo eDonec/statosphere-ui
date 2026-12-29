@@ -12,7 +12,7 @@ const panel = (page: Page, number: number) => page.getByText(`Panel contents ${n
 const item = (page: Page, number: number) => page.locator("details", { has: page.locator("summary", { hasText: `Trigger ${number}` }) }).last();
 
 const expectOpen = async (page: Page, number: number, open: boolean) => {
-  await expect(item(page, number)).toHaveJSProperty("open", open);
+  await (open ? expect(item(page, number)) : expect(item(page, number)).not).toHaveAttribute("open");
   await expect(panel(page, number)).toBeVisible({ visible: open });
 };
 

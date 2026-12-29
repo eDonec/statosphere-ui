@@ -20,13 +20,16 @@
       "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
     },
     "useTriggerRegistration > claims the only registered trigger when a closed popup opens": {
-      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+      "covered": "packages/ui/test/browser/opening.test.ts > an Alert Dialog held open marks its only trigger"
     },
     "useTriggerRegistration > closes when the active trigger unregisters while open": {
-      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+      "covered": [
+        "packages/ui/test/browser/edges.test.ts > Tooltip closes when its trigger leaves the page",
+        "packages/ui/test/browser/edges.test.ts > Hover Card closes when its trigger leaves the page"
+      ]
     },
     "useTriggerRegistration > keeps the popup open when the active trigger is replaced with the same id": {
-      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+      "ported": "packages/ui/test/browser/shared.test.ts > a Popover stays open when its trigger is replaced by one with the same id"
     },
     "useTriggerRegistration > preserves active trigger ownership without closing by default": {
       "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."

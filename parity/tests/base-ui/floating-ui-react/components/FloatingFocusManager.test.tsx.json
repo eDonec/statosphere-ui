@@ -56,16 +56,20 @@
       "covered": "packages/ui/test/browser/popover.test.ts > Popover > Tab leaves it for what follows the trigger and closes it, Shift+Tab goes to the trigger"
     },
     "FloatingFocusManager > JSDOM-only coverage > prop: modal > closeOnFocusOut: false keeps a non-modal element open when focus leaves": {
-      "excluded": "Tests `closeOnFocusOut` of the internal hook `FloatingFocusManager`, which no component of shadcn/ui lets the page set and Base UI sets in none of them."
+      "ported": [
+        "packages/ui/test/browser/shared.test.ts > focus that leaves > Tab out of a Dialog with disablePointerDismissal leaves it open",
+        "packages/ui/test/browser/shared.test.ts > focus that leaves > Tab out of a Drawer with disablePointerDismissal leaves it open",
+        "packages/ui/test/browser/shared.test.ts > focus that leaves > Tab out of a Dialog that is not modal closes it"
+      ]
     },
     "FloatingFocusManager > JSDOM-only coverage > prop: modal > clicking a nested click trigger does not suppress the next focus-out close": {
       "covered": "packages/ui/test/browser/popover.test.ts > Popover > stays open while a menu in it is used, by key and by pointer"
     },
     "FloatingFocusManager > JSDOM-only coverage > prop: modal > false - comboboxes do not hide all other nodes": {
-      "covered": "packages/ui/test/browser/combobox.test.ts > Combobox > opening > Tab closes and goes on"
+      "ported": "packages/ui/test/browser/shared.test.ts > a popup that is not modal hides nothing around it"
     },
     "FloatingFocusManager > JSDOM-only coverage > prop: modal > fallback to floating element when it has no tabbable content": {
-      "covered": "packages/ui/test/browser/popover.test.ts > Popover > focuses the popup when nothing in it takes it, and autofocus before the first"
+      "covered": "packages/ui/test/browser/dialog.test.ts > Dialog > the focus on opening > trap-focus holds with nothing to focus but an area that does not scroll"
     },
     "FloatingFocusManager > JSDOM-only coverage > prop: modal > mixed modality and nesting": {
       "covered": "packages/ui/test/browser/popover.test.ts > Popover > stays open while a menu in it is used, by key and by pointer"
@@ -77,22 +81,27 @@
       "excluded": "Tests the `aria-hidden` and `inert` that Base UI puts on what is outside a popup. The browser makes the rest of the page inert for a modal `dialog`, and nothing is marked."
     },
     "FloatingFocusManager > JSDOM-only coverage > prop: modal > false - does not apply inert to outside nodes": {
-      "excluded": "Tests the `aria-hidden` and `inert` that Base UI puts on what is outside a popup. The browser makes the rest of the page inert for a modal `dialog`, and nothing is marked."
+      "ported": "packages/ui/test/browser/shared.test.ts > a popup that is not modal hides nothing around it"
     },
     "FloatingFocusManager > JSDOM-only coverage > prop: modal > false - keeps marker on top-level outside ancestor when reference has siblings": {
       "excluded": "Tests the `aria-hidden` and `inert` that Base UI puts on what is outside a popup. The browser makes the rest of the page inert for a modal `dialog`, and nothing is marked."
     },
     "FloatingFocusManager > JSDOM-only coverage > prop: disabled > true -> false": {
-      "excluded": "Tests `disabled` of the internal hook `FloatingFocusManager`, which no component of shadcn/ui lets the page set and Base UI sets in none of them."
+      "ported": "packages/ui/test/browser/shared.test.ts > a Popover that opens on hover > a click on the trigger keeps it open and moves the focus into it",
+      "difference": "Base UI turns its focus manager on when a Popover that hover opened is clicked. The test looks at the focus."
     },
     "FloatingFocusManager > JSDOM-only coverage > prop: disabled > when false": {
-      "excluded": "Tests `disabled` of the internal hook `FloatingFocusManager`, which no component of shadcn/ui lets the page set and Base UI sets in none of them."
+      "covered": "packages/ui/test/browser/popover.test.ts > Popover > focuses the first field that takes it, and gives the focus back"
     },
     "FloatingFocusManager > JSDOM-only coverage > prop: disabled > supports keepMounted behavior": {
-      "excluded": "Tests `disabled` of the internal hook `FloatingFocusManager`, which no component of shadcn/ui lets the page set and Base UI sets in none of them."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > Tab leaves it for what follows the trigger and closes it, Shift+Tab goes to the trigger",
+        "packages/ui/test/browser/popover.test.ts > Popover > focuses the first field that takes it, and gives the focus back"
+      ],
+      "difference": "A popup here is always in the page. Closed, the browser does not show it and gives it no focus."
     },
     "FloatingFocusManager > JSDOM-only coverage > prop: disabled > clears outside pointer state between keep-mounted open sessions": {
-      "excluded": "Tests `disabled` of the internal hook `FloatingFocusManager`, which no component of shadcn/ui lets the page set and Base UI sets in none of them."
+      "ported": "packages/ui/test/browser/shared.test.ts > focus that leaves > Tab closes a Popover also after a press outside closed it before"
     },
     "FloatingFocusManager > JSDOM-only coverage > non-modal + FloatingPortal > focuses inside element, tabbing out focuses last document element": {
       "covered": "packages/ui/test/browser/popover.test.ts > Popover > Tab leaves it for what follows the trigger and closes it, Shift+Tab goes to the trigger"
@@ -101,18 +110,17 @@
       "excluded": "Tests the `aria-hidden` and `inert` that Base UI puts on what is outside a popup. The browser makes the rest of the page inert for a modal `dialog`, and nothing is marked."
     },
     "FloatingFocusManager > JSDOM-only coverage > non-modal + FloatingPortal > shift+tab": {
-      "covered": "packages/ui/test/browser/popover.test.ts > Popover > Tab leaves it for what follows the trigger and closes it, Shift+Tab goes to the trigger"
+      "ported": "packages/ui/test/browser/shared.test.ts > focus that leaves > Shift+Tab goes from a Popover to its trigger and keeps it, the next one closes it"
     },
     "FloatingFocusManager > JSDOM-only coverage > Navigation > does not focus reference when hovering it": {
       "covered": "packages/ui/test/browser/popover.test.ts > Popover openOnHover > opens after its delay without taking the focus, and closes when left"
     },
     "FloatingFocusManager > JSDOM-only coverage > Navigation > returns focus to reference when floating element was opened by hover but is closed by esc key": {
-      "covered": "packages/ui/test/browser/popover.test.ts > Popover openOnHover > a click before the delay opens it for good, and the focus goes back",
-      "difference": "A popup that hover opened leaves the focus where it was, as the Popover of Base UI does."
+      "ported": "packages/ui/test/browser/shared.test.ts > a Popover that opens on hover > Escape closes it and the focus stays where it was",
+      "difference": "The original has the focus nowhere and gives it to the trigger. The Popover of Base UI turns the focus manager off when hover opened it, so the focus stays; so it does here."
     },
     "FloatingFocusManager > JSDOM-only coverage > Navigation > returns focus to reference when floating element was opened by hover but is closed by an explicit close button": {
-      "covered": "packages/ui/test/browser/popover.test.ts > Popover openOnHover > a click before the delay opens it for good, and the focus goes back",
-      "difference": "A popup that hover opened leaves the focus where it was, as the Popover of Base UI does."
+      "ported": "packages/ui/test/browser/shared.test.ts > a Popover that opens on hover > closed from within it gives the focus to its trigger"
     },
     "FloatingFocusManager > JSDOM-only coverage > Navigation > does not re-open after closing via escape key": {
       "covered": "packages/ui/test/browser/tooltip.test.ts > Tooltip > the pointer may go into it, and Escape closes it"
@@ -125,7 +133,7 @@
       "difference": "The focus goes to the popup, as Base UI has it for its Popover (`restoreFocus=\"popup\"`)."
     },
     "FloatingFocusManager > prop: restoreFocus > false: does not restore focus to nearest tabbable element if currently focused element is removed": {
-      "excluded": "Tests `restoreFocus={false}` of the internal hook `FloatingFocusManager`, which no component of shadcn/ui lets the page set and Base UI sets in none of them."
+      "excluded": "Tests a popup without `restoreFocus`. Of the components of Base UI only Combobox leaves it out, and there the focus is in the input and not in the popup."
     },
     "FloatingFocusManager > prop: restoreFocus > restores focus to the nearest tabbable element when the focused element becomes hidden": {
       "covered": "packages/ui/test/browser/edges.test.ts > the focus of a Popover > goes to the popup when the element that has it is removed on pointerdown, and a press outside still closes",
@@ -135,10 +143,10 @@
       "covered": "packages/ui/test/browser/dialog.test.ts > Dialog > the focus on opening > trap-focus goes round, with the page in reach of the pointer"
     },
     "FloatingFocusManager > JSDOM-only coverage > untrapped combobox creates non-modal focus management": {
-      "covered": "packages/ui/test/browser/combobox.test.ts > Combobox > opening > Tab closes and goes on"
+      "excluded": "Tests a list with a button in it that Tab reaches from the input. The rows of a Combobox take no focus, and Tab from its input leaves it, which has tests of its own."
     },
     "FloatingFocusManager > JSDOM-only coverage > returns focus to last connected element": {
-      "covered": "packages/ui/test/browser/edges.test.ts > the focus of a Popover > goes back to the element before when the trigger is gone"
+      "covered": "packages/ui/test/browser/dialog.test.ts > Dialog > the focus on closing > goes to the trigger of the menu that held the trigger"
     },
     "FloatingFocusManager > JSDOM-only coverage > focus is placed on element with floating props when floating element is a wrapper": {
       "covered": "packages/ui/test/browser/popover.test.ts > Popover > focuses the popup when nothing in it takes it, and autofocus before the first"
@@ -156,19 +164,19 @@
       "excluded": "Tests the `aria-hidden` and `inert` that Base UI puts on what is outside a popup. The browser makes the rest of the page inert for a modal `dialog`, and nothing is marked."
     },
     "FloatingFocusManager > JSDOM-only coverage > floating element with no focusable elements and no listbox role gets tabIndex=0 when initialFocus is -1": {
-      "covered": "packages/ui/test/browser/popover.test.ts > Popover > focuses the popup when nothing in it takes it, and autofocus before the first"
+      "excluded": "Tests the `tabindex` that Base UI manages on a popup without `tabindex`. Every popup of its components has `tabindex=\"-1\"` of its own, for which the hook does nothing."
     },
     "FloatingFocusManager > JSDOM-only coverage > floating element with managed tabIndex is downgraded once content becomes tabbable": {
-      "covered": "packages/ui/test/browser/popover.test.ts > Popover > focuses the popup when nothing in it takes it, and autofocus before the first"
+      "excluded": "Tests the `tabindex` that Base UI manages on a popup without `tabindex`. Every popup of its components has `tabindex=\"-1\"` of its own, for which the hook does nothing."
     },
     "FloatingFocusManager > JSDOM-only coverage > floating element with listbox role ignores tabIndex setting": {
       "covered": "packages/ui/test/browser/select.test.ts > Select > opening > Tab closes and leaves no option in the order"
     },
     "FloatingFocusManager > JSDOM-only coverage > handles manual tabindex on dialog floating element": {
-      "covered": "packages/ui/test/browser/popover.test.ts > Popover > focuses the popup when nothing in it takes it, and autofocus before the first"
+      "excluded": "Tests the `tabindex` that Base UI manages on a popup without `tabindex`. Every popup of its components has `tabindex=\"-1\"` of its own, for which the hook does nothing."
     },
     "FloatingFocusManager > JSDOM-only coverage > standard tabbing back and forth of a non-modal floating element": {
-      "covered": "packages/ui/test/browser/popover.test.ts > Popover > Tab leaves it for what follows the trigger and closes it, Shift+Tab goes to the trigger"
+      "ported": "packages/ui/test/browser/shared.test.ts > focus that leaves > Tab from the trigger of an open Popover goes back into it"
     }
   }
 }

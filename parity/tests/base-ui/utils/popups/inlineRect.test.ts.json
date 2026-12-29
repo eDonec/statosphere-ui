@@ -23,7 +23,7 @@
       "covered": "packages/ui/test/browser/hover-card.test.ts > Hover Card > stands at the line of a wrapped link that is hovered, and at the last one on focus"
     },
     "inlineRect > reuses the captured line index if client coordinates become stale": {
-      "covered": "packages/ui/test/browser/hover-card.test.ts > Hover Card > stands at the line of a wrapped link that is hovered, and at the last one on focus"
+      "covered": "packages/ui/test/browser/edges.test.ts > a Hover Card at a link of several lines > after a delay it stands at the line where the pointer is by then, also when the page is scrolled"
     },
     "inlineRect > uses the edge-aligned rect for right placements": {
       "covered": "packages/ui/test/browser/hover-card.test.ts > Hover Card > stands at the line of a wrapped link that is hovered, and at the last one on focus"
@@ -38,19 +38,19 @@
       "covered": "packages/ui/test/browser/hover-card.test.ts > Hover Card > stands at the line of a wrapped link that is hovered, and at the last one on focus"
     },
     "inlineRect > does not run when the reference has no client rects": {
-      "covered": "packages/ui/test/browser/hover-card.test.ts > Hover Card > stands at the line of a wrapped link that is hovered, and at the last one on focus"
+      "excluded": "Tests how the numbers go through a step of Floating UI. Where the card stands at a link of several lines is tested in the browser."
     },
     "inlineRect > does not reset when the inline rect matches the current reference rect": {
-      "covered": "packages/ui/test/browser/hover-card.test.ts > Hover Card > stands at the line of a wrapped link that is hovered, and at the last one on focus"
+      "excluded": "Tests how the numbers go through a step of Floating UI. Where the card stands at a link of several lines is tested in the browser."
     },
     "inlineRect > ignores stored coords from a different element": {
-      "covered": "packages/ui/test/browser/hover-card.test.ts > Hover Card > stands at the line of a wrapped link that is hovered, and at the last one on focus"
+      "covered": "packages/ui/test/browser/edges.test.ts > a Hover Card at a link of several lines > moved by the page to another link it stands at the last line there"
     },
     "inlineRect > accepts stored coords from a virtual reference context element": {
-      "covered": "packages/ui/test/browser/hover-card.test.ts > Hover Card > stands at the line of a wrapped link that is hovered, and at the last one on focus"
+      "excluded": "Tests a trigger that is no element but an object with a box. A trigger of shadcn/ui is an element."
     },
     "inlineRect > converts client-space inline rects through the positioning platform": {
-      "covered": "packages/ui/test/browser/hover-card.test.ts > Hover Card > stands at the line of a wrapped link that is hovered, and at the last one on focus"
+      "excluded": "Tests how the numbers go through a step of Floating UI. Where the card stands at a link of several lines is tested in the browser."
     }
   }
 }

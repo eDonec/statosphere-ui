@@ -2,16 +2,16 @@
   "source": "packages/react/src/internals/composite/root/CompositeRoot.test.tsx",
   "cases": {
     "Composite > list > does not add aria-orientation when orientation is set": {
-      "covered": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > prop: orientation > vertical"
+      "covered": "packages/ui/test/browser/tabs.test.ts > Tabs > tabs and panels point at each other"
     },
     "Composite > list > controlled mode": {
-      "covered": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > prop: orientation > vertical"
+      "excluded": "Tests `highlightedIndex` set from outside. No component of shadcn/ui lets the page set it."
     },
     "Composite > list > uncontrolled mode": {
-      "covered": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > prop: orientation > vertical"
+      "covered": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > keyboard interactions > ltr > orientation: horizontal"
     },
     "Composite > list > keeps native input behavior when the native target differs from the synthetic target": {
-      "covered": "packages/ui/test/browser/combobox.test.ts > Combobox > typing > Home and End move the caret"
+      "excluded": "Tests text fields in a group that the arrow keys go through. Only `Toolbar.Input` of Base UI is one, which shadcn/ui does not have."
     },
     "Composite > list > updates the order of items": {
       "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > arrows, Home and End go through the triggers"
@@ -29,10 +29,17 @@
       "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > stops at the ends without loopFocus"
     },
     "Composite > list > rtl > horizontal orientation": {
-      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > are mirrored from right to left"
+      "covered": [
+        "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > keyboard interactions > rtl > orientation: horizontal",
+        "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > are mirrored from right to left"
+      ]
     },
     "Composite > list > rtl > both horizontal and vertical orientation": {
-      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > are mirrored from right to left"
+      "covered": [
+        "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > keyboard interactions > rtl > orientation: horizontal",
+        "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > keyboard interactions > rtl > orientation: vertical"
+      ],
+      "difference": "The original goes by both axes at once. Here a group goes by one, and each is tested."
     },
     "Composite > grid > uniform 1x1 items": {
       "excluded": "Tests a list with columns, which no component of shadcn/ui makes."

@@ -119,3 +119,14 @@ test.describe("text controls", () => {
     await expect(page.getByLabel("Select")).toHaveValue("b");
   });
 });
+
+test.describe("InputGroup", () => {
+  test("follows state, runs a handler and still focuses its control", async ({ page, visit }) => {
+    await visit("static/LiveGroup");
+    const group = page.locator("[data-slot=input-group]");
+    await expect(group).toHaveAttribute("data-presses", "0");
+    await page.getByText("https://").click();
+    await expect(group).toHaveAttribute("data-presses", "1");
+    await expect(page.getByLabel("Address")).toBeFocused();
+  });
+});

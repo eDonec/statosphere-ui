@@ -20,7 +20,7 @@ export function Avatar({ class: look, size = "default", render, children, ...pro
     look,
   );
   return render ? (
-    <Part render={render} attributes={{ "data-slot": "avatar", "data-size": size, ...(props as Attributes), class: own }}>
+    <Part render={render} attributes={{ "data-slot": "avatar", "data-size": size, use: imageStatus, ...props, class: own } as Attributes}>
       {children}
     </Part>
   ) : (

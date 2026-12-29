@@ -91,3 +91,17 @@ export function Uncontrolled() {
     </form>
   );
 }
+
+export function LiveGroup() {
+  let presses = $state(0);
+  return (
+    <div>
+      <InputGroup data-presses={presses} onClick={() => (presses += 1)}>
+        <InputGroupInput aria-label="Address" />
+        <InputGroupAddon>
+          <span>https://</span>
+        </InputGroupAddon>
+      </InputGroup>
+    </div>
+  );
+}

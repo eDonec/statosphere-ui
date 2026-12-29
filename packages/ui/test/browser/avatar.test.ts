@@ -233,3 +233,22 @@ test.describe("AvatarImage", () => {
     await expect(page.getByRole("img")).toHaveAttribute("src", "/images/avatar.png");
   });
 });
+
+test.describe("Avatar", () => {
+  test("follows its image on the element of render", async ({ page, visit }) => {
+    await images(page, "loads");
+    await visit("avatar/Rendered");
+    const root = page.getByRole("link");
+    await expect(root).toHaveAttribute("data-slot", "avatar");
+    await expect(root).toHaveAttribute("href", "#jane");
+    await expect(root.getByTestId("image")).toHaveAttribute("data-status", "loaded");
+    await expect(root.getByTestId("fallback")).toBeHidden();
+  });
+
+  test("shows the fallback on the element of render when the image fails", async ({ page, visit }) => {
+    await images(page, "fails");
+    await visit("avatar/Rendered");
+    await expect(page.getByTestId("image")).toHaveAttribute("data-status", "error");
+    await expect(page.getByText("JD")).toBeVisible();
+  });
+});

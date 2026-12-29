@@ -153,3 +153,10 @@ export function Leaving() {
     </div>
   );
 }
+
+export const Rendered = () => (
+  <Avatar id="jane" render={(props) => <a {...props} href="#jane" />}>
+    <AvatarImage data-testid="image" alt="Jane Doe" src="/images/avatar.png" />
+    <AvatarFallback data-testid="fallback">JD</AvatarFallback>
+  </Avatar>
+);

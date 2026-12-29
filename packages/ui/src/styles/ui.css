@@ -475,8 +475,13 @@
 }
 
 @utility anchoring {
-  position: fixed;
+  display: contents;
   direction: ltr;
+
+  @supports (-moz-appearance: none) {
+    display: block;
+    position: fixed;
+  }
 
   &:where(:root:dir(rtl) *) {
     direction: rtl;

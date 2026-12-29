@@ -1,6 +1,7 @@
 import type { NavigationMenuChange } from "../lib/navigation-menu";
 import type { Timer } from "./menu";
-import { inside, isRtl, type Point, reflect } from "./popup";
+import { inside, isRtl, type Point } from "./place";
+import { reflect } from "./popup";
 
 export interface NavigationMenuOptions {
   delay: number;

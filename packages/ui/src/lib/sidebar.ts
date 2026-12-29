@@ -1,4 +1,4 @@
-import { lock } from "../behaviours/while-open";
+import { lock } from "../behaviours/lock";
 import { MOBILE } from "../hooks/use-mobile";
 
 export const beforePaint = `{let s=document.currentScript.parentNode.dataset,k=s.remember,v=k&&("; "+document.cookie).split("; "+k+"=")[1];if(v)s.state=v.startsWith("true")?"expanded":"collapsed";s.collapsible=s.state=="expanded"||matchMedia("${MOBILE}").matches?"":s.collapse}`;

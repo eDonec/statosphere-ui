@@ -1,7 +1,8 @@
 import { tabbables } from "../lib/tabbable";
 import { meet } from "./meet";
-import { clickedOutside, opener, reflect, resized, seen, triggersOf } from "./popup";
-import { whileOpen } from "./while-open";
+import { resized } from "./place";
+import { clickedOutside, opener, reflect } from "./popup";
+import { seen, triggersOf, whileOpen } from "./while-open";
 
 export default (popup: HTMLElement, { open }: { open?: boolean }) => {
   const stop = new AbortController();

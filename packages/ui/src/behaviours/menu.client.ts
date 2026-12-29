@@ -1,7 +1,7 @@
 import { follow } from "./follow";
 import { meet } from "./meet";
 import { type MenuOptions, startMenu } from "./menu";
-import { triggersOf } from "./popup";
+import { triggersOf } from "./while-open";
 
 export type { MenuOptions };
 

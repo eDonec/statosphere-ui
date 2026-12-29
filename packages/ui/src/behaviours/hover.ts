@@ -1,6 +1,6 @@
 import { meet } from "./meet";
 import { partsOf } from "./parts";
-import { flip, inside, isRtl, type Point, resized } from "./popup";
+import { flip, inside, isRtl, type Point, resized } from "./place";
 import { whileOpen } from "./while-open";
 
 export interface HoverOptions {

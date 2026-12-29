@@ -1,8 +1,9 @@
 import { choice, isOff as off, labelled, nameOf, optionAt } from "./choice";
 import { partsOf } from "./parts";
-import { clickedOutside, isRtl, reflect, resized, seen } from "./popup";
+import { isRtl, resized } from "./place";
+import { clickedOutside, reflect } from "./popup";
 import { isLetter, typeahead } from "./typeahead";
-import { whileOpen } from "./while-open";
+import { seen, whileOpen } from "./while-open";
 
 export interface ComboboxOptions {
   plain?: boolean;

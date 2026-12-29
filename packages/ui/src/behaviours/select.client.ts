@@ -1,9 +1,10 @@
 import { choice, isOff as off, labelled, nameOf, optionAt } from "./choice";
 import { partsOf } from "./parts";
-import { clickedOutside, isRtl, leave, reflect, resized, seen } from "./popup";
+import { isRtl, resized } from "./place";
+import { clickedOutside, reflect } from "./popup";
 import { shield } from "./shield";
 import { isLetter, typeahead } from "./typeahead";
-import { whileOpen } from "./while-open";
+import { leave, seen, whileOpen } from "./while-open";
 
 export interface SelectOptions {
   plain?: boolean;
@@ -66,9 +67,10 @@ export default (list: HTMLElement, { plain, begin, last, of: id }: SelectOptions
   };
 
   const arrange = (): void => {
-    const top = list.scrollTop > 1;
-    const bottom = list.scrollTop < list.scrollHeight - list.clientHeight - 1;
-    for (const arrow of arrows) arrow.hidden = popup.dataset.modal === "touch" || !("over" in popup.dataset) || !(arrow.dataset.scroll === "-1" ? top : bottom);
+    const on = "over" in popup.dataset && popup.dataset.modal !== "touch";
+    const top = on && list.scrollTop > 1;
+    const bottom = on && list.scrollTop < list.scrollHeight - list.clientHeight - 1;
+    for (const arrow of arrows) arrow.hidden = !(arrow.dataset.scroll === "-1" ? top : bottom);
   };
   const zoomOf = (): number => {
     let zoom = 1;
@@ -95,27 +97,25 @@ export default (list: HTMLElement, { plain, begin, last, of: id }: SelectOptions
     const box = boxOf(popup);
     const [clientWidth, clientHeight] = screenOf(zoom);
     const room = clientHeight - 20;
-    const natural = Math.min(room, list.offsetHeight + popup.offsetHeight - popup.clientHeight);
+    const edges = popup.offsetHeight - popup.clientHeight;
+    const natural = Math.min(room, list.offsetHeight + edges);
+    const content = list.scrollHeight;
     const rtl = isRtl(popup);
     const left = text && value ? box.left + (rtl ? value.right - text.right : value.left - text.left) : rtl ? from.right - box.width : from.left;
     const shift = text && value ? text.top + text.height / 2 - box.top - (value.top + value.height / 2 - from.top) : 0;
     const ideal = room - from.top + shift + 10 + parseFloat(getComputedStyle(popup).borderBottomWidth);
     let height = Math.min(room, ideal);
     const past = ideal - height;
+    const furthest = Math.max(0, content - Math.round(height - edges));
+    const low = past >= furthest - 1;
+    if (low) height = natural - (past - furthest);
+    if (from.top < 20 || from.bottom > room - 20 || Math.ceil(height) + 1 < Math.min(content, 100)) return;
     popup.dataset.over = "";
     popup.style.left = `${clamp(left, 5, clientWidth - 5 - box.width)}px`;
     popup.style.height = `${height}px`;
-    const furthest = list.scrollHeight - list.clientHeight;
-    const low = past >= furthest - 1;
-    if (low) height = natural - (past - furthest);
-    if (from.top < 20 || from.bottom > room - 20 || Math.ceil(height) + 1 < Math.min(list.scrollHeight, 100)) {
-      settle();
-      return;
-    }
-    popup.style.height = `${height}px`;
     if (low) popup.style.top = `${natural >= room - 20 ? 0 : Math.max(0, room - ideal)}px`;
     else popup.style.bottom = "0px";
-    list.scrollTop = low ? list.scrollHeight : past;
+    if (furthest > 0 || height < natural) list.scrollTop = low ? list.scrollHeight : past;
   };
   const grow = (): void => {
     const { top, bottom } = popup.style;

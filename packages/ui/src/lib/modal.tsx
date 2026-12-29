@@ -31,13 +31,12 @@ export function ModalRoot({ id: given, modal = true, disablePointerDismissal = f
   const own = $id();
   const id = given ?? own;
   const nested = $use(Inside);
-  let first = $state((open === undefined && defaultOpen) || undefined);
   const root = {
     id,
     modal: modal === true,
     dismissable: !disablePointerDismissal,
     nested,
-    options: { open: first },
+    options: { open: (open === undefined && defaultOpen) || undefined },
   };
   return (
     <Modal.Provider value={root}>

@@ -378,3 +378,19 @@ test("Popover follows a second trigger that the page brings later", async ({ pag
     await expect(trigger).toBeFocused();
   }
 });
+
+test("the shield measures its layers once for an opening", async ({ page, visit }) => {
+  await page.addInitScript(() => {
+    const read = Element.prototype.getBoundingClientRect;
+    Object.assign(window, { read: 0 });
+    Element.prototype.getBoundingClientRect = function (this: Element) {
+      if (this.hasAttribute("data-shield")) (window as unknown as { read: number }).read++;
+      return read.call(this);
+    };
+  });
+  await visit("popover/Modal");
+  await page.locator("[data-slot=popover-trigger]").first().click();
+  await expect(page.locator("[data-shield]").first()).toBeAttached();
+  await settled(page);
+  expect(await page.evaluate(() => (window as unknown as { read: number }).read)).toBe(await page.locator("[data-shield]").count());
+});

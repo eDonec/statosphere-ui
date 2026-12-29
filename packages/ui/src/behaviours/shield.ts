@@ -15,22 +15,24 @@ export function shield(popup: HTMLElement, signal: AbortSignal): (event: Pick<To
   let last: DOMRect | undefined;
   let moves: IntersectionObserver | undefined;
   const blocks = (): boolean => "modal" in popup.dataset && !("hovered" in popup.dataset);
-  const check = (): void => {
+  const moved = (): boolean => {
     const now = watched?.getBoundingClientRect();
-    if (now && last && (now.x !== last.x || now.y !== last.y || now.width !== last.width || now.height !== last.height)) cover();
+    return !!now && !!last && (now.x !== last.x || now.y !== last.y || now.width !== last.width || now.height !== last.height);
+  };
+  const check = (): void => {
+    if (moved()) cover();
   };
   const sizes = new ResizeObserver(check);
-  const watch = (element?: Element): void => {
+  const watch = (element?: Element, box?: DOMRect, width = 0, height = 0): void => {
     moves?.disconnect();
     if (element !== watched) {
       sizes.disconnect();
       if (element) sizes.observe(element);
       watched = element;
     }
-    last = element?.getBoundingClientRect();
+    last = box;
     if (!element || !last) return;
-    const { clientWidth, clientHeight } = document.documentElement;
-    const rootMargin = [-last.top, last.right - clientWidth, last.bottom - clientHeight, -last.left].map((at) => `${at}px`).join(" ");
+    const rootMargin = [-last.top, last.right - width, last.bottom - height, -last.left].map((at) => `${at}px`).join(" ");
     moves = new IntersectionObserver(check, { root: document, rootMargin, threshold: Array.from({ length: 101 }, (_, at) => at / 100) });
     moves.observe(element);
   };
@@ -45,9 +47,11 @@ export function shield(popup: HTMLElement, signal: AbortSignal): (event: Pick<To
     if (!layers.length) return;
     const trigger = opener(popup);
     const open = trigger?.hasAttribute("popovertarget") ? (trigger.closest("[role=menubar]") ?? trigger) : undefined;
-    const area = open && reach(open);
     for (const { style } of layers) style.cssText = `all:unset;position:fixed;inset:0;z-index:2147483647;pointer-events:${blocks() ? "auto" : "none"}`;
     const boxes = layers.map((layer) => layer.getBoundingClientRect());
+    const area = open && reach(open);
+    const box = open?.getBoundingClientRect();
+    const { clientWidth, clientHeight } = document.documentElement;
     layers.forEach(({ style }, index) => {
       const { x, y } = boxes[index]!;
       const { x: left, y: top, width, height } = area ?? { x, y, width: 0, height: 0 };
@@ -55,7 +59,7 @@ export function shield(popup: HTMLElement, signal: AbortSignal): (event: Pick<To
       const under = `calc(100% - ${below})`;
       style.inset = [`0 0 calc(100% - ${above})`, `${below} 0 0`, `${above} calc(100% - ${before}) ${under} 0`, `${above} 0 ${under} ${after}`][index % 4]!;
     });
-    watch(open);
+    watch(open, box, clientWidth, clientHeight);
   };
   const turn = ({ target, newState }: Pick<ToggleEvent, "target" | "newState">): void => {
     if (target !== popup) return;
@@ -71,6 +75,7 @@ export function shield(popup: HTMLElement, signal: AbortSignal): (event: Pick<To
           layers.push(layer);
         }
       }
+    else if (watched && !moved()) return;
     cover();
   };
   popup.addEventListener("beforetoggle", turn, { signal });

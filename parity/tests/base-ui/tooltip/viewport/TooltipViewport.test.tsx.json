@@ -1,33 +1,83 @@
 {
   "source": "packages/react/src/tooltip/viewport/TooltipViewport.test.tsx",
   "cases": {
-    "<Tooltip.Viewport /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Tooltip.Viewport /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Tooltip.Viewport /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<Tooltip.Viewport /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Tooltip.Viewport /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Tooltip.Viewport /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Tooltip.Viewport /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "excluded": "shadcn's TooltipContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<Tooltip.Viewport /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "excluded": "shadcn's TooltipContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<Tooltip.Viewport /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "excluded": "shadcn's TooltipContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<Tooltip.Viewport /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "excluded": "shadcn's TooltipContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<Tooltip.Viewport /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "excluded": "shadcn's TooltipContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<Tooltip.Viewport /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "excluded": "shadcn's TooltipContent has no viewport, and none of its parts passes an option on to one."
+    },
     "<Tooltip.Viewport /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Tooltip.Viewport /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Tooltip.Viewport /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Tooltip.Viewport /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Tooltip.Viewport /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Tooltip.Viewport /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Tooltip.Viewport /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Tooltip.Viewport /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<Tooltip.Viewport /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Tooltip.Viewport /> > should render children in the `current` container by default": "open",
-    "<Tooltip.Viewport /> > should remount the `current` container when the active trigger changes": "open",
-    "<Tooltip.Viewport /> > morphing containers with multiple triggers and payloads > should create morphing containers during transitions": "open",
-    "<Tooltip.Viewport /> > morphing containers with multiple triggers and payloads > should handle rapid trigger changes": "open",
-    "<Tooltip.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"right down\" direction": "open",
-    "<Tooltip.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"left up\" direction": "open",
-    "<Tooltip.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"right\" direction (horizontal only)": "open",
-    "<Tooltip.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"down\" direction (vertical only)": "open",
-    "<Tooltip.Viewport /> > morphing containers with multiple triggers and payloads > should handle tolerance for small differences": "open",
-    "<Tooltip.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"left down\" direction": "open",
-    "<Tooltip.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"right up\" direction": "open"
+    "<Tooltip.Viewport /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "excluded": "shadcn's TooltipContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<Tooltip.Viewport /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "excluded": "shadcn's TooltipContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<Tooltip.Viewport /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "excluded": "shadcn's TooltipContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<Tooltip.Viewport /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "shadcn's TooltipContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<Tooltip.Viewport /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "shadcn's TooltipContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<Tooltip.Viewport /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "excluded": "shadcn's TooltipContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<Tooltip.Viewport /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "shadcn's TooltipContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<Tooltip.Viewport /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "excluded": "shadcn's TooltipContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<Tooltip.Viewport /> > should render children in the `current` container by default": {
+      "excluded": "shadcn's TooltipContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<Tooltip.Viewport /> > should remount the `current` container when the active trigger changes": {
+      "excluded": "shadcn's TooltipContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<Tooltip.Viewport /> > morphing containers with multiple triggers and payloads > should create morphing containers during transitions": {
+      "excluded": "shadcn's TooltipContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<Tooltip.Viewport /> > morphing containers with multiple triggers and payloads > should handle rapid trigger changes": {
+      "excluded": "shadcn's TooltipContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<Tooltip.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"right down\" direction": {
+      "excluded": "shadcn's TooltipContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<Tooltip.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"left up\" direction": {
+      "excluded": "shadcn's TooltipContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<Tooltip.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"right\" direction (horizontal only)": {
+      "excluded": "shadcn's TooltipContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<Tooltip.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"down\" direction (vertical only)": {
+      "excluded": "shadcn's TooltipContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<Tooltip.Viewport /> > morphing containers with multiple triggers and payloads > should handle tolerance for small differences": {
+      "excluded": "shadcn's TooltipContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<Tooltip.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"left down\" direction": {
+      "excluded": "shadcn's TooltipContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<Tooltip.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"right up\" direction": {
+      "excluded": "shadcn's TooltipContent has no viewport, and none of its parts passes an option on to one."
+    }
   }
 }

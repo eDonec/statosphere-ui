@@ -1,13 +1,32 @@
 {
   "source": "test/tests/base.spec.ts",
   "cases": {
-    "Base tests > should open drawer": "open",
-    "Base tests > should close on background interaction": "open",
-    "Base tests > should close when `Drawer.Close` is clicked": "open",
-    "Base tests > should close when controlled": "open",
-    "Base tests > should be open by defafult when `defaultOpen` is true": "open",
-    "Base tests > should close when dragged down": "open",
-    "Base tests > should not close when dragged up": "open",
-    "should close when dragged down and cancelled": "open"
+    "Base tests > should open drawer": {
+      "ported": "packages/ui/test/browser/drawer.test.ts > Drawer > opens from its trigger, named and described, with the focus on the popup"
+    },
+    "Base tests > should close on background interaction": {
+      "ported": "packages/ui/test/browser/drawer.test.ts > Drawer > closes on a press outside, on DrawerClose and on Escape"
+    },
+    "Base tests > should close when `Drawer.Close` is clicked": {
+      "ported": "packages/ui/test/browser/drawer.test.ts > Drawer > closes on a press outside, on DrawerClose and on Escape"
+    },
+    "Base tests > should close when controlled": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "Base tests > should be open by defafult when `defaultOpen` is true": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "Base tests > should close when dragged down": {
+      "ported": "packages/ui/test/browser/drawer.test.ts > Drawer > with down it stays at that side, closes there and not the other way",
+      "difference": "A mouse drags the handle, as in the drawer of Base UI that shadcn uses; vaul drags the whole content."
+    },
+    "Base tests > should not close when dragged up": {
+      "ported": "packages/ui/test/browser/drawer.test.ts > Drawer > with down it stays at that side, closes there and not the other way",
+      "difference": "A mouse drags the handle, as in the drawer of Base UI that shadcn uses; vaul drags the whole content."
+    },
+    "should close when dragged down and cancelled": {
+      "ported": "packages/ui/test/browser/drawer.test.ts > Drawer > follows the pointer, fades the overlay and returns after less than half its size",
+      "difference": "A mouse drags the handle, as in the drawer of Base UI that shadcn uses; vaul drags the whole content."
+    }
   }
 }

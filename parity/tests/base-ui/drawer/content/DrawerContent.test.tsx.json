@@ -1,23 +1,51 @@
 {
   "source": "packages/react/src/drawer/content/DrawerContent.test.tsx",
   "cases": {
-    "<Drawer.Content /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Drawer.Content /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Drawer.Content /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<Drawer.Content /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Drawer.Content /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Drawer.Content /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Drawer.Content /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "excluded": "Tests the props of a part. shadcn's DrawerContent renders the content itself and passes nothing to it."
+    },
+    "<Drawer.Content /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "excluded": "Tests the props of a part. shadcn's DrawerContent renders the content itself and passes nothing to it."
+    },
+    "<Drawer.Content /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "excluded": "Tests the props of a part. shadcn's DrawerContent renders the content itself and passes nothing to it."
+    },
+    "<Drawer.Content /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "excluded": "Tests the props of a part. shadcn's DrawerContent renders the content itself and passes nothing to it."
+    },
+    "<Drawer.Content /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "excluded": "Tests the props of a part. shadcn's DrawerContent renders the content itself and passes nothing to it."
+    },
+    "<Drawer.Content /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "excluded": "Tests the props of a part. shadcn's DrawerContent renders the content itself and passes nothing to it."
+    },
     "<Drawer.Content /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Drawer.Content /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Drawer.Content /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Drawer.Content /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Drawer.Content /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Drawer.Content /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Drawer.Content /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Drawer.Content /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<Drawer.Content /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
+    "<Drawer.Content /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "excluded": "Tests the props of a part. shadcn's DrawerContent renders the content itself and passes nothing to it."
+    },
+    "<Drawer.Content /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "excluded": "Tests the props of a part. shadcn's DrawerContent renders the content itself and passes nothing to it."
+    },
+    "<Drawer.Content /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "excluded": "Tests the props of a part. shadcn's DrawerContent renders the content itself and passes nothing to it."
+    },
+    "<Drawer.Content /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests the props of a part. shadcn's DrawerContent renders the content itself and passes nothing to it."
+    },
+    "<Drawer.Content /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests the props of a part. shadcn's DrawerContent renders the content itself and passes nothing to it."
+    },
+    "<Drawer.Content /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "excluded": "Tests the props of a part. shadcn's DrawerContent renders the content itself and passes nothing to it."
+    },
+    "<Drawer.Content /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "Tests the props of a part. shadcn's DrawerContent renders the content itself and passes nothing to it."
+    },
+    "<Drawer.Content /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "excluded": "Tests the props of a part. shadcn's DrawerContent renders the content itself and passes nothing to it."
+    },
     "<Drawer.Content /> > does not add public swipe-ignore attributes": "open"
   }
 }

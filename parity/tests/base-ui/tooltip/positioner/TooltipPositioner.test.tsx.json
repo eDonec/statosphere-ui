@@ -1,34 +1,70 @@
 {
   "source": "packages/react/src/tooltip/positioner/TooltipPositioner.test.tsx",
   "cases": {
-    "<Tooltip.Positioner /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Tooltip.Positioner /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Tooltip.Positioner /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<Tooltip.Positioner /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Tooltip.Positioner /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Tooltip.Positioner /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Tooltip.Positioner /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "excluded": "Tests the props of a part. shadcn's TooltipContent renders the positioner itself and passes nothing to it."
+    },
+    "<Tooltip.Positioner /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "excluded": "Tests the props of a part. shadcn's TooltipContent renders the positioner itself and passes nothing to it."
+    },
+    "<Tooltip.Positioner /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "excluded": "Tests the props of a part. shadcn's TooltipContent renders the positioner itself and passes nothing to it."
+    },
+    "<Tooltip.Positioner /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "excluded": "Tests the props of a part. shadcn's TooltipContent renders the positioner itself and passes nothing to it."
+    },
+    "<Tooltip.Positioner /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "excluded": "Tests the props of a part. shadcn's TooltipContent renders the positioner itself and passes nothing to it."
+    },
+    "<Tooltip.Positioner /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "excluded": "Tests the props of a part. shadcn's TooltipContent renders the positioner itself and passes nothing to it."
+    },
     "<Tooltip.Positioner /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Tooltip.Positioner /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Tooltip.Positioner /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Tooltip.Positioner /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Tooltip.Positioner /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Tooltip.Positioner /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Tooltip.Positioner /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Tooltip.Positioner /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<Tooltip.Positioner /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Tooltip.Positioner /> > prop: sideOffset > offsets the side when a number is specified": "open",
+    "<Tooltip.Positioner /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "excluded": "Tests the props of a part. shadcn's TooltipContent renders the positioner itself and passes nothing to it."
+    },
+    "<Tooltip.Positioner /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "excluded": "Tests the props of a part. shadcn's TooltipContent renders the positioner itself and passes nothing to it."
+    },
+    "<Tooltip.Positioner /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "excluded": "Tests the props of a part. shadcn's TooltipContent renders the positioner itself and passes nothing to it."
+    },
+    "<Tooltip.Positioner /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests the props of a part. shadcn's TooltipContent renders the positioner itself and passes nothing to it."
+    },
+    "<Tooltip.Positioner /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests the props of a part. shadcn's TooltipContent renders the positioner itself and passes nothing to it."
+    },
+    "<Tooltip.Positioner /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "excluded": "Tests the props of a part. shadcn's TooltipContent renders the positioner itself and passes nothing to it."
+    },
+    "<Tooltip.Positioner /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "Tests the props of a part. shadcn's TooltipContent renders the positioner itself and passes nothing to it."
+    },
+    "<Tooltip.Positioner /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "excluded": "Tests the props of a part. shadcn's TooltipContent renders the positioner itself and passes nothing to it."
+    },
+    "<Tooltip.Positioner /> > prop: sideOffset > offsets the side when a number is specified": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > stands at its side, with the arrow at the middle of the trigger"
+    },
     "<Tooltip.Positioner /> > prop: sideOffset > offsets the side when a function is specified": "open",
     "<Tooltip.Positioner /> > prop: sideOffset > can read the latest side inside sideOffset": "open",
     "<Tooltip.Positioner /> > prop: sideOffset > can read the latest align inside sideOffset": "open",
     "<Tooltip.Positioner /> > prop: sideOffset > reads logical side inside sideOffset": "open",
-    "<Tooltip.Positioner /> > prop: alignOffset > offsets the align when a number is specified": "open",
+    "<Tooltip.Positioner /> > prop: alignOffset > offsets the align when a number is specified": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > stands at its side, with the arrow at the middle of the trigger"
+    },
     "<Tooltip.Positioner /> > prop: alignOffset > offsets the align when a function is specified": "open",
     "<Tooltip.Positioner /> > prop: alignOffset > can read the latest side inside alignOffset": "open",
     "<Tooltip.Positioner /> > prop: alignOffset > can read the latest align inside alignOffset": "open",
     "<Tooltip.Positioner /> > prop: alignOffset > reads logical side inside alignOffset": "open",
-    "<Tooltip.Positioner /> > uses transform positioning without Viewport": "open",
-    "<Tooltip.Positioner /> > uses top/left positioning with Viewport": "open"
+    "<Tooltip.Positioner /> > uses transform positioning without Viewport": {
+      "excluded": "Tests the props of a part. shadcn's TooltipContent renders the positioner itself and passes nothing to it."
+    },
+    "<Tooltip.Positioner /> > uses top/left positioning with Viewport": {
+      "excluded": "Tests the props of a part. shadcn's TooltipContent renders the positioner itself and passes nothing to it."
+    }
   }
 }

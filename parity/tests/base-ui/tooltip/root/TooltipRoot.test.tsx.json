@@ -1,143 +1,417 @@
 {
   "source": "packages/react/src/tooltip/root/TooltipRoot.test.tsx",
   "cases": {
-    "<Tooltip.Root /> > Popup conformance > controlled mode > opens the popup with the `open` prop": "open",
-    "<Tooltip.Root /> > Popup conformance > animations > removes the popup when there is no exit animation defined": "open",
-    "<Tooltip.Root /> > Popup conformance > animations > removes the popup when the animation finishes": "open",
-    "<Tooltip.Root /> > when using contained triggers > uncontrolled open > should open when the trigger is hovered": "open",
-    "<Tooltip.Root /> > when using contained triggers > uncontrolled open > should close when the trigger is unhovered": "open",
-    "<Tooltip.Root /> > when using contained triggers > uncontrolled open > should open when the trigger is focused": "open",
-    "<Tooltip.Root /> > when using contained triggers > uncontrolled open > should close when the trigger is blurred": "open",
-    "<Tooltip.Root /> > when using contained triggers > controlled open > should call onOpenChange when the open state changes": "open",
-    "<Tooltip.Root /> > when using contained triggers > controlled open > should not call onChange when the open state does not change": "open",
-    "<Tooltip.Root /> > when using contained triggers > prop: defaultOpen > should open when the component is rendered": "open",
-    "<Tooltip.Root /> > when using contained triggers > prop: defaultOpen > should not open when the component is rendered and open is controlled": "open",
-    "<Tooltip.Root /> > when using contained triggers > prop: defaultOpen > should not close when the component is rendered and open is controlled": "open",
-    "<Tooltip.Root /> > when using contained triggers > prop: defaultOpen > should remain uncontrolled": "open",
-    "<Tooltip.Root /> > when using contained triggers > prop: delay > should open after rest delay": "open",
-    "<Tooltip.Root /> > when using contained triggers > prop: closeDelay > should close after delay": "open",
-    "<Tooltip.Root /> > when using contained triggers > preventUnmountOnClose() > does not prevent unmounting on later closes": "open",
-    "<Tooltip.Root /> > when using contained triggers > prop: actionsRef > unmounts the tooltip when the `unmount` method is called": "open",
-    "<Tooltip.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": "open",
-    "<Tooltip.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on close when the exit animation finishes": "open",
-    "<Tooltip.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": "open",
-    "<Tooltip.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on open when the enter animation finishes": "open",
-    "<Tooltip.Root /> > when using contained triggers > prop: onOpenChangeComplete > does not get called on mount when not open": "open",
-    "<Tooltip.Root /> > when using contained triggers > animations > toggles instant animations for adjacent tooltips only while opening": "open",
-    "<Tooltip.Root /> > when using contained triggers > animations > inline opacity: 0 is removed before user CSS transitions run": "open",
-    "<Tooltip.Root /> > when using contained triggers > prop: disabled > should not open when disabled": "open",
-    "<Tooltip.Root /> > when using contained triggers > prop: disabled > should not open on focus when the trigger is disabled": "open",
-    "<Tooltip.Root /> > when using contained triggers > prop: disabled > should close if open when becoming disabled": "open",
-    "<Tooltip.Root /> > when using contained triggers > prop: disabled > does not throw error when combined with defaultOpen": "open",
-    "<Tooltip.Root /> > when using contained triggers > prop: disableHoverablePopup > applies pointer-events: none to the positioner when `disableHoverablePopup = true`": "open",
-    "<Tooltip.Root /> > when using contained triggers > prop: disableHoverablePopup > does not apply pointer-events: none to the positioner when `disableHoverablePopup = false`": "open",
-    "<Tooltip.Root /> > when using contained triggers > BaseUIChangeEventDetails > onOpenChange cancel() prevents opening while uncontrolled": "open",
-    "<Tooltip.Root /> > when using contained triggers > BaseUIChangeEventDetails > allowPropagation() prevents stopPropagation on Escape while still closing": "open",
-    "<Tooltip.Root /> > when using contained triggers > dismissal > should not open when the trigger was clicked before delay duration": "open",
-    "<Tooltip.Root /> > when using contained triggers > dismissal > should not open when the trigger receives pointerdown before delay duration": "open",
-    "<Tooltip.Root /> > when using contained triggers > dismissal > should open when the trigger was clicked before delay duration and closeOnClick is false": "open",
-    "<Tooltip.Root /> > when using contained triggers > dismissal > should close when the trigger is clicked after delay duration": "open",
-    "<Tooltip.Root /> > when using contained triggers > dismissal > should not close when the trigger is clicked after delay duration and closeOnClick is false": "open",
-    "<Tooltip.Root /> > when using contained triggers > dismissal > reopens on hover after the trigger is clicked closed": "open",
-    "<Tooltip.Root /> > when using detached triggers > uncontrolled open > should open when the trigger is hovered": "open",
-    "<Tooltip.Root /> > when using detached triggers > uncontrolled open > should close when the trigger is unhovered": "open",
-    "<Tooltip.Root /> > when using detached triggers > uncontrolled open > should open when the trigger is focused": "open",
-    "<Tooltip.Root /> > when using detached triggers > uncontrolled open > should close when the trigger is blurred": "open",
-    "<Tooltip.Root /> > when using detached triggers > controlled open > should call onOpenChange when the open state changes": "open",
-    "<Tooltip.Root /> > when using detached triggers > controlled open > should not call onChange when the open state does not change": "open",
-    "<Tooltip.Root /> > when using detached triggers > prop: defaultOpen > should open when the component is rendered": "open",
-    "<Tooltip.Root /> > when using detached triggers > prop: defaultOpen > should not open when the component is rendered and open is controlled": "open",
-    "<Tooltip.Root /> > when using detached triggers > prop: defaultOpen > should not close when the component is rendered and open is controlled": "open",
-    "<Tooltip.Root /> > when using detached triggers > prop: defaultOpen > should remain uncontrolled": "open",
-    "<Tooltip.Root /> > when using detached triggers > prop: delay > should open after rest delay": "open",
-    "<Tooltip.Root /> > when using detached triggers > prop: closeDelay > should close after delay": "open",
-    "<Tooltip.Root /> > when using detached triggers > preventUnmountOnClose() > does not prevent unmounting on later closes": "open",
-    "<Tooltip.Root /> > when using detached triggers > prop: actionsRef > unmounts the tooltip when the `unmount` method is called": "open",
-    "<Tooltip.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": "open",
-    "<Tooltip.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on close when the exit animation finishes": "open",
-    "<Tooltip.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": "open",
-    "<Tooltip.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on open when the enter animation finishes": "open",
-    "<Tooltip.Root /> > when using detached triggers > prop: onOpenChangeComplete > does not get called on mount when not open": "open",
-    "<Tooltip.Root /> > when using detached triggers > animations > toggles instant animations for adjacent tooltips only while opening": "open",
-    "<Tooltip.Root /> > when using detached triggers > animations > inline opacity: 0 is removed before user CSS transitions run": "open",
-    "<Tooltip.Root /> > when using detached triggers > prop: disabled > should not open when disabled": "open",
-    "<Tooltip.Root /> > when using detached triggers > prop: disabled > should not open on focus when the trigger is disabled": "open",
-    "<Tooltip.Root /> > when using detached triggers > prop: disabled > should close if open when becoming disabled": "open",
-    "<Tooltip.Root /> > when using detached triggers > prop: disabled > does not throw error when combined with defaultOpen": "open",
-    "<Tooltip.Root /> > when using detached triggers > prop: disableHoverablePopup > applies pointer-events: none to the positioner when `disableHoverablePopup = true`": "open",
-    "<Tooltip.Root /> > when using detached triggers > prop: disableHoverablePopup > does not apply pointer-events: none to the positioner when `disableHoverablePopup = false`": "open",
-    "<Tooltip.Root /> > when using detached triggers > BaseUIChangeEventDetails > onOpenChange cancel() prevents opening while uncontrolled": "open",
-    "<Tooltip.Root /> > when using detached triggers > BaseUIChangeEventDetails > allowPropagation() prevents stopPropagation on Escape while still closing": "open",
-    "<Tooltip.Root /> > when using detached triggers > dismissal > should not open when the trigger was clicked before delay duration": "open",
-    "<Tooltip.Root /> > when using detached triggers > dismissal > should not open when the trigger receives pointerdown before delay duration": "open",
-    "<Tooltip.Root /> > when using detached triggers > dismissal > should open when the trigger was clicked before delay duration and closeOnClick is false": "open",
-    "<Tooltip.Root /> > when using detached triggers > dismissal > should close when the trigger is clicked after delay duration": "open",
-    "<Tooltip.Root /> > when using detached triggers > dismissal > should not close when the trigger is clicked after delay duration and closeOnClick is false": "open",
-    "<Tooltip.Root /> > when using detached triggers > dismissal > reopens on hover after the trigger is clicked closed": "open",
-    "<Tooltip.Root /> > when using multiple detached triggers > uncontrolled open > should open when the trigger is hovered": "open",
-    "<Tooltip.Root /> > when using multiple detached triggers > uncontrolled open > should close when the trigger is unhovered": "open",
-    "<Tooltip.Root /> > when using multiple detached triggers > uncontrolled open > should open when the trigger is focused": "open",
-    "<Tooltip.Root /> > when using multiple detached triggers > uncontrolled open > should close when the trigger is blurred": "open",
-    "<Tooltip.Root /> > when using multiple detached triggers > controlled open > should call onOpenChange when the open state changes": "open",
-    "<Tooltip.Root /> > when using multiple detached triggers > controlled open > should not call onChange when the open state does not change": "open",
-    "<Tooltip.Root /> > when using multiple detached triggers > prop: defaultOpen > should open when the component is rendered": "open",
-    "<Tooltip.Root /> > when using multiple detached triggers > prop: defaultOpen > should not open when the component is rendered and open is controlled": "open",
-    "<Tooltip.Root /> > when using multiple detached triggers > prop: defaultOpen > should not close when the component is rendered and open is controlled": "open",
-    "<Tooltip.Root /> > when using multiple detached triggers > prop: defaultOpen > should remain uncontrolled": "open",
-    "<Tooltip.Root /> > when using multiple detached triggers > prop: delay > should open after rest delay": "open",
-    "<Tooltip.Root /> > when using multiple detached triggers > prop: closeDelay > should close after delay": "open",
-    "<Tooltip.Root /> > when using multiple detached triggers > preventUnmountOnClose() > does not prevent unmounting on later closes": "open",
-    "<Tooltip.Root /> > when using multiple detached triggers > prop: actionsRef > unmounts the tooltip when the `unmount` method is called": "open",
-    "<Tooltip.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": "open",
-    "<Tooltip.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > is called on close when the exit animation finishes": "open",
-    "<Tooltip.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": "open",
-    "<Tooltip.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > is called on open when the enter animation finishes": "open",
-    "<Tooltip.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > does not get called on mount when not open": "open",
-    "<Tooltip.Root /> > when using multiple detached triggers > animations > toggles instant animations for adjacent tooltips only while opening": "open",
-    "<Tooltip.Root /> > when using multiple detached triggers > animations > inline opacity: 0 is removed before user CSS transitions run": "open",
-    "<Tooltip.Root /> > when using multiple detached triggers > prop: disabled > should not open when disabled": "open",
-    "<Tooltip.Root /> > when using multiple detached triggers > prop: disabled > should not open on focus when the trigger is disabled": "open",
-    "<Tooltip.Root /> > when using multiple detached triggers > prop: disabled > should close if open when becoming disabled": "open",
-    "<Tooltip.Root /> > when using multiple detached triggers > prop: disabled > does not throw error when combined with defaultOpen": "open",
-    "<Tooltip.Root /> > when using multiple detached triggers > prop: disableHoverablePopup > applies pointer-events: none to the positioner when `disableHoverablePopup = true`": "open",
-    "<Tooltip.Root /> > when using multiple detached triggers > prop: disableHoverablePopup > does not apply pointer-events: none to the positioner when `disableHoverablePopup = false`": "open",
-    "<Tooltip.Root /> > when using multiple detached triggers > BaseUIChangeEventDetails > onOpenChange cancel() prevents opening while uncontrolled": "open",
-    "<Tooltip.Root /> > when using multiple detached triggers > BaseUIChangeEventDetails > allowPropagation() prevents stopPropagation on Escape while still closing": "open",
-    "<Tooltip.Root /> > when using multiple detached triggers > dismissal > should not open when the trigger was clicked before delay duration": "open",
-    "<Tooltip.Root /> > when using multiple detached triggers > dismissal > should not open when the trigger receives pointerdown before delay duration": "open",
-    "<Tooltip.Root /> > when using multiple detached triggers > dismissal > should open when the trigger was clicked before delay duration and closeOnClick is false": "open",
-    "<Tooltip.Root /> > when using multiple detached triggers > dismissal > should close when the trigger is clicked after delay duration": "open",
-    "<Tooltip.Root /> > when using multiple detached triggers > dismissal > should not close when the trigger is clicked after delay duration and closeOnClick is false": "open",
-    "<Tooltip.Root /> > when using multiple detached triggers > dismissal > reopens on hover after the trigger is clicked closed": "open",
-    "<Tooltip.Root /> > preventUnmountOnClose() > unmounts on a normal close after a prevented close and initially open remount": "open",
-    "<Tooltip.Root /> > tracks the cursor on the first delayed hover when trackCursorAxis is x": "open",
-    "<Tooltip.Root /> > stops tracking the cursor after trackCursorAxis is disabled while closed": "open",
-    "<Tooltip.Root /> > updates the tracked cursor position after closing and reopening": "open",
+    "<Tooltip.Root /> > Popup conformance > controlled mode > opens the popup with the `open` prop": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<Tooltip.Root /> > Popup conformance > animations > removes the popup when there is no exit animation defined": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > tooltip is gone at the end of its exit animation, or at once without one"
+    },
+    "<Tooltip.Root /> > Popup conformance > animations > removes the popup when the animation finishes": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > tooltip is gone at the end of its exit animation, or at once without one"
+    },
+    "<Tooltip.Root /> > when using contained triggers > uncontrolled open > should open when the trigger is hovered": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<Tooltip.Root /> > when using contained triggers > uncontrolled open > should close when the trigger is unhovered": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<Tooltip.Root /> > when using contained triggers > uncontrolled open > should open when the trigger is focused": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<Tooltip.Root /> > when using contained triggers > uncontrolled open > should close when the trigger is blurred": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<Tooltip.Root /> > when using contained triggers > controlled open > should call onOpenChange when the open state changes": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<Tooltip.Root /> > when using contained triggers > controlled open > should not call onChange when the open state does not change": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<Tooltip.Root /> > when using contained triggers > prop: defaultOpen > should open when the component is rendered": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > defaultOpen is open at the start"
+    },
+    "<Tooltip.Root /> > when using contained triggers > prop: defaultOpen > should not open when the component is rendered and open is controlled": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<Tooltip.Root /> > when using contained triggers > prop: defaultOpen > should not close when the component is rendered and open is controlled": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<Tooltip.Root /> > when using contained triggers > prop: defaultOpen > should remain uncontrolled": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > defaultOpen is open at the start"
+    },
+    "<Tooltip.Root /> > when using contained triggers > prop: delay > should open after rest delay": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > waits 600 ms without a provider, and for the delays of the provider and the trigger"
+    },
+    "<Tooltip.Root /> > when using contained triggers > prop: closeDelay > should close after delay": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > waits 600 ms without a provider, and for the delays of the provider and the trigger"
+    },
+    "<Tooltip.Root /> > when using contained triggers > preventUnmountOnClose() > does not prevent unmounting on later closes": {
+      "excluded": "Tests when React mounts and unmounts the popup. The element is always in the page here, hidden while closed."
+    },
+    "<Tooltip.Root /> > when using contained triggers > prop: actionsRef > unmounts the tooltip when the `unmount` method is called": {
+      "excluded": "actionsRef is a React ref on a popup that is mounted and unmounted. The popup is always in the page here and `hidePopover()` and `close()` of the element do the rest."
+    },
+    "<Tooltip.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<Tooltip.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on close when the exit animation finishes": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<Tooltip.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<Tooltip.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on open when the enter animation finishes": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<Tooltip.Root /> > when using contained triggers > prop: onOpenChangeComplete > does not get called on mount when not open": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<Tooltip.Root /> > when using contained triggers > animations > toggles instant animations for adjacent tooltips only while opening": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > within a provider the next opens at once and says so, in another it waits"
+    },
+    "<Tooltip.Root /> > when using contained triggers > animations > inline opacity: 0 is removed before user CSS transitions run": {
+      "excluded": "Tests when React mounts and unmounts the popup. The element is always in the page here, hidden while closed."
+    },
+    "<Tooltip.Root /> > when using contained triggers > prop: disabled > should not open when disabled": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > does not open while disabled, not at the start and not on focus"
+    },
+    "<Tooltip.Root /> > when using contained triggers > prop: disabled > should not open on focus when the trigger is disabled": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > does not open while disabled, not at the start and not on focus"
+    },
+    "<Tooltip.Root /> > when using contained triggers > prop: disabled > should close if open when becoming disabled": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<Tooltip.Root /> > when using contained triggers > prop: disabled > does not throw error when combined with defaultOpen": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > does not open while disabled, not at the start and not on focus"
+    },
+    "<Tooltip.Root /> > when using contained triggers > prop: disableHoverablePopup > applies pointer-events: none to the positioner when `disableHoverablePopup = true`": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > disableHoverablePopup lets the pointer through"
+    },
+    "<Tooltip.Root /> > when using contained triggers > prop: disableHoverablePopup > does not apply pointer-events: none to the positioner when `disableHoverablePopup = false`": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > disableHoverablePopup lets the pointer through"
+    },
+    "<Tooltip.Root /> > when using contained triggers > BaseUIChangeEventDetails > onOpenChange cancel() prevents opening while uncontrolled": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<Tooltip.Root /> > when using contained triggers > BaseUIChangeEventDetails > allowPropagation() prevents stopPropagation on Escape while still closing": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<Tooltip.Root /> > when using contained triggers > dismissal > should not open when the trigger was clicked before delay duration": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > a press closes it or keeps it from opening, until the pointer comes back"
+    },
+    "<Tooltip.Root /> > when using contained triggers > dismissal > should not open when the trigger receives pointerdown before delay duration": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > a press closes it or keeps it from opening, until the pointer comes back"
+    },
+    "<Tooltip.Root /> > when using contained triggers > dismissal > should open when the trigger was clicked before delay duration and closeOnClick is false": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > closeOnClick={false} ignores the press"
+    },
+    "<Tooltip.Root /> > when using contained triggers > dismissal > should close when the trigger is clicked after delay duration": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > a press closes it or keeps it from opening, until the pointer comes back"
+    },
+    "<Tooltip.Root /> > when using contained triggers > dismissal > should not close when the trigger is clicked after delay duration and closeOnClick is false": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > closeOnClick={false} ignores the press"
+    },
+    "<Tooltip.Root /> > when using contained triggers > dismissal > reopens on hover after the trigger is clicked closed": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > a press closes it or keeps it from opening, until the pointer comes back"
+    },
+    "<Tooltip.Root /> > when using detached triggers > uncontrolled open > should open when the trigger is hovered": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using detached triggers > uncontrolled open > should close when the trigger is unhovered": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using detached triggers > uncontrolled open > should open when the trigger is focused": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using detached triggers > uncontrolled open > should close when the trigger is blurred": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using detached triggers > controlled open > should call onOpenChange when the open state changes": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using detached triggers > controlled open > should not call onChange when the open state does not change": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using detached triggers > prop: defaultOpen > should open when the component is rendered": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using detached triggers > prop: defaultOpen > should not open when the component is rendered and open is controlled": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using detached triggers > prop: defaultOpen > should not close when the component is rendered and open is controlled": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using detached triggers > prop: defaultOpen > should remain uncontrolled": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using detached triggers > prop: delay > should open after rest delay": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using detached triggers > prop: closeDelay > should close after delay": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using detached triggers > preventUnmountOnClose() > does not prevent unmounting on later closes": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using detached triggers > prop: actionsRef > unmounts the tooltip when the `unmount` method is called": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on close when the exit animation finishes": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on open when the enter animation finishes": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using detached triggers > prop: onOpenChangeComplete > does not get called on mount when not open": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using detached triggers > animations > toggles instant animations for adjacent tooltips only while opening": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using detached triggers > animations > inline opacity: 0 is removed before user CSS transitions run": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using detached triggers > prop: disabled > should not open when disabled": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using detached triggers > prop: disabled > should not open on focus when the trigger is disabled": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using detached triggers > prop: disabled > should close if open when becoming disabled": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using detached triggers > prop: disabled > does not throw error when combined with defaultOpen": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using detached triggers > prop: disableHoverablePopup > applies pointer-events: none to the positioner when `disableHoverablePopup = true`": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using detached triggers > prop: disableHoverablePopup > does not apply pointer-events: none to the positioner when `disableHoverablePopup = false`": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using detached triggers > BaseUIChangeEventDetails > onOpenChange cancel() prevents opening while uncontrolled": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using detached triggers > BaseUIChangeEventDetails > allowPropagation() prevents stopPropagation on Escape while still closing": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using detached triggers > dismissal > should not open when the trigger was clicked before delay duration": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using detached triggers > dismissal > should not open when the trigger receives pointerdown before delay duration": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using detached triggers > dismissal > should open when the trigger was clicked before delay duration and closeOnClick is false": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using detached triggers > dismissal > should close when the trigger is clicked after delay duration": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using detached triggers > dismissal > should not close when the trigger is clicked after delay duration and closeOnClick is false": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using detached triggers > dismissal > reopens on hover after the trigger is clicked closed": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using multiple detached triggers > uncontrolled open > should open when the trigger is hovered": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using multiple detached triggers > uncontrolled open > should close when the trigger is unhovered": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using multiple detached triggers > uncontrolled open > should open when the trigger is focused": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using multiple detached triggers > uncontrolled open > should close when the trigger is blurred": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using multiple detached triggers > controlled open > should call onOpenChange when the open state changes": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using multiple detached triggers > controlled open > should not call onChange when the open state does not change": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using multiple detached triggers > prop: defaultOpen > should open when the component is rendered": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using multiple detached triggers > prop: defaultOpen > should not open when the component is rendered and open is controlled": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using multiple detached triggers > prop: defaultOpen > should not close when the component is rendered and open is controlled": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using multiple detached triggers > prop: defaultOpen > should remain uncontrolled": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using multiple detached triggers > prop: delay > should open after rest delay": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using multiple detached triggers > prop: closeDelay > should close after delay": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using multiple detached triggers > preventUnmountOnClose() > does not prevent unmounting on later closes": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using multiple detached triggers > prop: actionsRef > unmounts the tooltip when the `unmount` method is called": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > is called on close when the exit animation finishes": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > is called on open when the enter animation finishes": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > does not get called on mount when not open": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using multiple detached triggers > animations > toggles instant animations for adjacent tooltips only while opening": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using multiple detached triggers > animations > inline opacity: 0 is removed before user CSS transitions run": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using multiple detached triggers > prop: disabled > should not open when disabled": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using multiple detached triggers > prop: disabled > should not open on focus when the trigger is disabled": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using multiple detached triggers > prop: disabled > should close if open when becoming disabled": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using multiple detached triggers > prop: disabled > does not throw error when combined with defaultOpen": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using multiple detached triggers > prop: disableHoverablePopup > applies pointer-events: none to the positioner when `disableHoverablePopup = true`": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using multiple detached triggers > prop: disableHoverablePopup > does not apply pointer-events: none to the positioner when `disableHoverablePopup = false`": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using multiple detached triggers > BaseUIChangeEventDetails > onOpenChange cancel() prevents opening while uncontrolled": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using multiple detached triggers > BaseUIChangeEventDetails > allowPropagation() prevents stopPropagation on Escape while still closing": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using multiple detached triggers > dismissal > should not open when the trigger was clicked before delay duration": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using multiple detached triggers > dismissal > should not open when the trigger receives pointerdown before delay duration": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using multiple detached triggers > dismissal > should open when the trigger was clicked before delay duration and closeOnClick is false": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using multiple detached triggers > dismissal > should close when the trigger is clicked after delay duration": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using multiple detached triggers > dismissal > should not close when the trigger is clicked after delay duration and closeOnClick is false": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > when using multiple detached triggers > dismissal > reopens on hover after the trigger is clicked closed": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > preventUnmountOnClose() > unmounts on a normal close after a prevented close and initially open remount": {
+      "excluded": "Tests when React mounts and unmounts the popup. The element is always in the page here, hidden while closed."
+    },
+    "<Tooltip.Root /> > tracks the cursor on the first delayed hover when trackCursorAxis is x": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > trackCursorAxis follows the pointer, also the second time"
+    },
+    "<Tooltip.Root /> > stops tracking the cursor after trackCursorAxis is disabled while closed": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<Tooltip.Root /> > updates the tracked cursor position after closing and reopening": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > trackCursorAxis follows the pointer, also the second time"
+    },
     "<Tooltip.Root /> > keeps the tooltip open when moving across spaced triggers without a closeDelay": "open",
-    "nested tooltips > should not open the outer tooltip when hovering over a nested tooltip trigger": "open",
-    "nested tooltips > should not open the outer tooltip when moving between sibling nested triggers": "open",
-    "nested tooltips > should not open ancestor tooltips when hovering over a third-level nested trigger": "open",
-    "nested tooltips > should open the outer tooltip when moving from a nested trigger to the parent area with zero delay": "open",
-    "nested tooltips > should not open a disabled outer tooltip when moving from a nested trigger to the parent area with zero delay": "open",
-    "nested tooltips > should reopen the delayed outer tooltip when moving from a nested trigger to the parent area": "open",
-    "nested tooltips > should support nested triggers inside a detached parent trigger": "open",
-    "nested tooltips > should not reopen the outer tooltip when rapidly moving back to a nested trigger": "open",
-    "nested tooltips > should not reopen the outer tooltip when hovering the nested tooltip popup": "open",
-    "nested tooltips > should cancel the pending parent reopen when the pointer leaves the parent trigger": "open",
-    "nested tooltips > should not open the outer tooltip when the pointer moves onto a nested trigger before the delay expires": "open",
-    "nested tooltips > should restart the parent delay when moving from a nested trigger to the parent area": "open",
-    "nested tooltips > should close the outer tooltip when the pointer moves from outer area onto a nested trigger": "open",
-    "nested tooltips > should keep a focus-opened outer tooltip open when hovering over a nested trigger": "open",
-    "nested tooltips > should keep a controlled-open outer tooltip open when hovering over a nested trigger": "open",
-    "nested tooltips > should not open the outer tooltip when focusing a nested tooltip trigger": "open",
-    "nested tooltips > should close a focus-opened inner tooltip when the inner trigger loses focus": "open",
-    "nested tooltips > should allow the parent tooltip to open when a nested trigger is disabled": "open",
-    "nested tooltips > should not open the outer tooltip when hovering over a nested trigger inside a shadow root": "open",
-    "nested tooltips > should open the outer tooltip when hovering over the non-nested area": "open",
-    "nested tooltips > should not reopen the outer tooltip via the local reopen path for touch pointers": "open",
-    "nested tooltips > should allow mouse hover after leaving a touch interaction": "open",
-    "nested tooltips > should not open the outer tooltip when moving from the outer popup to a nested trigger": "open",
-    "nested tooltips > should suppress the safePolygon-driven open while a nested trigger is hovered": "open",
-    "nested tooltips > should support nested triggers with a Provider delay={0}": "open"
+    "nested tooltips > should not open the outer tooltip when hovering over a nested tooltip trigger": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > nested triggers open their own only"
+    },
+    "nested tooltips > should not open the outer tooltip when moving between sibling nested triggers": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip in a tooltip's trigger > the innermost trigger under the pointer opens, at the third level and between siblings"
+    },
+    "nested tooltips > should not open ancestor tooltips when hovering over a third-level nested trigger": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip in a tooltip's trigger > the innermost trigger under the pointer opens, at the third level and between siblings"
+    },
+    "nested tooltips > should open the outer tooltip when moving from a nested trigger to the parent area with zero delay": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > nested triggers open their own only"
+    },
+    "nested tooltips > should not open a disabled outer tooltip when moving from a nested trigger to the parent area with zero delay": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > nested triggers open their own only"
+    },
+    "nested tooltips > should reopen the delayed outer tooltip when moving from a nested trigger to the parent area": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip in a tooltip's trigger > the way out of a nested trigger starts the delay of the outer one again"
+    },
+    "nested tooltips > should support nested triggers inside a detached parent trigger": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "nested tooltips > should not reopen the outer tooltip when rapidly moving back to a nested trigger": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip in a tooltip's trigger > a pointer that comes back or leaves in time keeps the outer one closed"
+    },
+    "nested tooltips > should not reopen the outer tooltip when hovering the nested tooltip popup": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip in a tooltip's trigger > neither the popup of a nested one nor the way from the outer popup opens the outer one"
+    },
+    "nested tooltips > should cancel the pending parent reopen when the pointer leaves the parent trigger": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip in a tooltip's trigger > a pointer that comes back or leaves in time keeps the outer one closed"
+    },
+    "nested tooltips > should not open the outer tooltip when the pointer moves onto a nested trigger before the delay expires": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip in a tooltip's trigger > a pointer that comes back or leaves in time keeps the outer one closed"
+    },
+    "nested tooltips > should restart the parent delay when moving from a nested trigger to the parent area": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip in a tooltip's trigger > the way out of a nested trigger starts the delay of the outer one again"
+    },
+    "nested tooltips > should close the outer tooltip when the pointer moves from outer area onto a nested trigger": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > nested triggers open their own only"
+    },
+    "nested tooltips > should keep a focus-opened outer tooltip open when hovering over a nested trigger": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip in a tooltip's trigger > one opened by focus stays while a nested one is hovered, and the focus opens only its own"
+    },
+    "nested tooltips > should keep a controlled-open outer tooltip open when hovering over a nested trigger": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "nested tooltips > should not open the outer tooltip when focusing a nested tooltip trigger": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip in a tooltip's trigger > one opened by focus stays while a nested one is hovered, and the focus opens only its own"
+    },
+    "nested tooltips > should close a focus-opened inner tooltip when the inner trigger loses focus": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip in a tooltip's trigger > one opened by focus stays while a nested one is hovered, and the focus opens only its own"
+    },
+    "nested tooltips > should allow the parent tooltip to open when a nested trigger is disabled": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > nested triggers open their own only"
+    },
+    "nested tooltips > should not open the outer tooltip when hovering over a nested trigger inside a shadow root": {
+      "excluded": "Renders into a shadow root, which StatoSphere does not do."
+    },
+    "nested tooltips > should open the outer tooltip when hovering over the non-nested area": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > nested triggers open their own only"
+    },
+    "nested tooltips > should not reopen the outer tooltip via the local reopen path for touch pointers": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip in a tooltip's trigger > a touch opens none, and a mouse after it does"
+    },
+    "nested tooltips > should allow mouse hover after leaving a touch interaction": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip in a tooltip's trigger > a touch opens none, and a mouse after it does"
+    },
+    "nested tooltips > should not open the outer tooltip when moving from the outer popup to a nested trigger": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip in a tooltip's trigger > neither the popup of a nested one nor the way from the outer popup opens the outer one"
+    },
+    "nested tooltips > should suppress the safePolygon-driven open while a nested trigger is hovered": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > opens on hover and closes when the pointer leaves"
+    },
+    "nested tooltips > should support nested triggers with a Provider delay={0}": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > nested triggers open their own only"
+    }
   }
 }

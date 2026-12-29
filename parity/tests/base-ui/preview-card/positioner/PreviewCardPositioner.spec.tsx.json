@@ -1,6 +1,8 @@
 {
   "source": "packages/react/src/preview-card/positioner/PreviewCardPositioner.spec.tsx",
   "cases": {
-    "types": "open"
+    "types": {
+      "excluded": "Asserts the types of the positioner, which shadcn's HoverCardContent renders itself."
+    }
   }
 }

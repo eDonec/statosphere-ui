@@ -1,7 +1,11 @@
 {
   "source": "test/tests/with-scaled-background.spec.ts",
   "cases": {
-    "With scaled background > should scale background": "open",
-    "With scaled background > should scale background when dragging": "open"
+    "With scaled background > should scale background": {
+      "ported": "packages/ui/test/browser/drawer.test.ts > Drawer > scales the page behind it with shouldScaleBackground"
+    },
+    "With scaled background > should scale background when dragging": {
+      "ported": "packages/ui/test/browser/drawer.test.ts > Drawer > scales the page behind it with shouldScaleBackground"
+    }
   }
 }

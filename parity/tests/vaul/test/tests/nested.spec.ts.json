@@ -1,6 +1,8 @@
 {
   "source": "test/tests/nested.spec.ts",
   "cases": {
-    "Nested tests > should open and close nested drawer": "open"
+    "Nested tests > should open and close nested drawer": {
+      "ported": "packages/ui/test/browser/drawer.test.ts > Drawer nested > a swipe of the front one moves the one behind, and closes only the front one"
+    }
   }
 }

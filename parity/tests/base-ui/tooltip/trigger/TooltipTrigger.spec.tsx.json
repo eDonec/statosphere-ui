@@ -1,6 +1,8 @@
 {
   "source": "packages/react/src/tooltip/trigger/TooltipTrigger.spec.tsx",
   "cases": {
-    "types": "open"
+    "types": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    }
   }
 }

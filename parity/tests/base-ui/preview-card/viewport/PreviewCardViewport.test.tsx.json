@@ -1,33 +1,83 @@
 {
   "source": "packages/react/src/preview-card/viewport/PreviewCardViewport.test.tsx",
   "cases": {
-    "<PreviewCard.Viewport /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<PreviewCard.Viewport /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<PreviewCard.Viewport /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<PreviewCard.Viewport /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<PreviewCard.Viewport /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<PreviewCard.Viewport /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<PreviewCard.Viewport /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "excluded": "shadcn's HoverCardContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<PreviewCard.Viewport /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "excluded": "shadcn's HoverCardContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<PreviewCard.Viewport /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "excluded": "shadcn's HoverCardContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<PreviewCard.Viewport /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "excluded": "shadcn's HoverCardContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<PreviewCard.Viewport /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "excluded": "shadcn's HoverCardContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<PreviewCard.Viewport /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "excluded": "shadcn's HoverCardContent has no viewport, and none of its parts passes an option on to one."
+    },
     "<PreviewCard.Viewport /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<PreviewCard.Viewport /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<PreviewCard.Viewport /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<PreviewCard.Viewport /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<PreviewCard.Viewport /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<PreviewCard.Viewport /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<PreviewCard.Viewport /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<PreviewCard.Viewport /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<PreviewCard.Viewport /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<PreviewCard.Viewport /> > should render children in the `current` container by default": "open",
-    "<PreviewCard.Viewport /> > should remount the `current` container when the active trigger changes": "open",
-    "<PreviewCard.Viewport /> > morphing containers with multiple triggers and payloads > should create morphing containers during transitions": "open",
-    "<PreviewCard.Viewport /> > morphing containers with multiple triggers and payloads > should handle rapid trigger changes": "open",
-    "<PreviewCard.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"right down\" direction": "open",
-    "<PreviewCard.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"left up\" direction": "open",
-    "<PreviewCard.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"right\" direction (horizontal only)": "open",
-    "<PreviewCard.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"down\" direction (vertical only)": "open",
-    "<PreviewCard.Viewport /> > morphing containers with multiple triggers and payloads > should handle tolerance for small differences": "open",
-    "<PreviewCard.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"left down\" direction": "open",
-    "<PreviewCard.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"right up\" direction": "open"
+    "<PreviewCard.Viewport /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "excluded": "shadcn's HoverCardContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<PreviewCard.Viewport /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "excluded": "shadcn's HoverCardContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<PreviewCard.Viewport /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "excluded": "shadcn's HoverCardContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<PreviewCard.Viewport /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "shadcn's HoverCardContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<PreviewCard.Viewport /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "shadcn's HoverCardContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<PreviewCard.Viewport /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "excluded": "shadcn's HoverCardContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<PreviewCard.Viewport /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "shadcn's HoverCardContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<PreviewCard.Viewport /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "excluded": "shadcn's HoverCardContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<PreviewCard.Viewport /> > should render children in the `current` container by default": {
+      "excluded": "shadcn's HoverCardContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<PreviewCard.Viewport /> > should remount the `current` container when the active trigger changes": {
+      "excluded": "shadcn's HoverCardContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<PreviewCard.Viewport /> > morphing containers with multiple triggers and payloads > should create morphing containers during transitions": {
+      "excluded": "shadcn's HoverCardContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<PreviewCard.Viewport /> > morphing containers with multiple triggers and payloads > should handle rapid trigger changes": {
+      "excluded": "shadcn's HoverCardContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<PreviewCard.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"right down\" direction": {
+      "excluded": "shadcn's HoverCardContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<PreviewCard.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"left up\" direction": {
+      "excluded": "shadcn's HoverCardContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<PreviewCard.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"right\" direction (horizontal only)": {
+      "excluded": "shadcn's HoverCardContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<PreviewCard.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"down\" direction (vertical only)": {
+      "excluded": "shadcn's HoverCardContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<PreviewCard.Viewport /> > morphing containers with multiple triggers and payloads > should handle tolerance for small differences": {
+      "excluded": "shadcn's HoverCardContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<PreviewCard.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"left down\" direction": {
+      "excluded": "shadcn's HoverCardContent has no viewport, and none of its parts passes an option on to one."
+    },
+    "<PreviewCard.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"right up\" direction": {
+      "excluded": "shadcn's HoverCardContent has no viewport, and none of its parts passes an option on to one."
+    }
   }
 }

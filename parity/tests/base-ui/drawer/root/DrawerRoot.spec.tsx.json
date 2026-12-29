@@ -1,6 +1,8 @@
 {
   "source": "packages/react/src/drawer/root/DrawerRoot.spec.tsx",
   "cases": {
-    "types": "open"
+    "types": {
+      "open": "docs/upstream/context-value-from-state.md"
+    }
   }
 }

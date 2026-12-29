@@ -1,26 +1,66 @@
 {
   "source": "packages/react/src/tooltip/root/TooltipRoot.detached-triggers.test.tsx",
   "cases": {
-    "<Tooltip.Root /> > multiple triggers within Root > should open the tooltip with any trigger on hover": "open",
-    "<Tooltip.Root /> > multiple triggers within Root > should open the tooltip with any trigger on focus": "open",
-    "<Tooltip.Root /> > multiple triggers within Root > should set the payload and render content based on its value": "open",
+    "<Tooltip.Root /> > multiple triggers within Root > should open the tooltip with any trigger on hover": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > a shared one moves to the trigger that is hovered or focused"
+    },
+    "<Tooltip.Root /> > multiple triggers within Root > should open the tooltip with any trigger on focus": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > a shared one moves to the trigger that is hovered or focused"
+    },
+    "<Tooltip.Root /> > multiple triggers within Root > should set the payload and render content based on its value": {
+      "open": "docs/upstream/function-child.md"
+    },
     "<Tooltip.Root /> > multiple triggers within Root > should close when the active trigger unmounts": "open",
-    "<Tooltip.Root /> > multiple triggers within Root > should remain open when the active trigger unmount close is canceled": "open",
-    "<Tooltip.Root /> > multiple triggers within Root > should reuse the popup and positioner DOM nodes when switching triggers": "open",
-    "<Tooltip.Root /> > multiple triggers within Root > should allow controlling the tooltip state programmatically": "open",
-    "<Tooltip.Root /> > multiple triggers within Root > allows setting an initially open tooltip": "open",
-    "<Tooltip.Root /> > multiple detached triggers > should open the tooltip with any trigger on hover": "open",
-    "<Tooltip.Root /> > multiple detached triggers > should open the tooltip with any trigger on focus": "open",
-    "<Tooltip.Root /> > multiple detached triggers > should close when focusing a disabled trigger while another trigger is open": "open",
-    "<Tooltip.Root /> > multiple detached triggers > should set the payload and render content based on its value": "open",
-    "<Tooltip.Root /> > multiple detached triggers > should close when the active detached trigger unmounts": "open",
-    "<Tooltip.Root /> > multiple detached triggers > should close when hovering a disabled trigger while another trigger is open": "open",
-    "<Tooltip.Root /> > multiple detached triggers > should switch to a rendered disabled button trigger when trigger hover is enabled": "open",
-    "<Tooltip.Root /> > multiple detached triggers > should reuse the popup and positioner DOM nodes when switching triggers": "open",
-    "<Tooltip.Root /> > multiple detached triggers > should allow controlling the tooltip state programmatically": "open",
-    "<Tooltip.Root /> > multiple detached triggers > allows setting an initially open tooltip": "open",
-    "<Tooltip.Root /> > multiple detached triggers > should not have inline scale style after switching triggers": "open",
-    "<Tooltip.Root /> > imperative actions on the handle > opens and closes the tooltip": "open",
-    "<Tooltip.Root /> > imperative actions on the handle > sets the payload associated with the trigger": "open"
+    "<Tooltip.Root /> > multiple triggers within Root > should remain open when the active trigger unmount close is canceled": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<Tooltip.Root /> > multiple triggers within Root > should reuse the popup and positioner DOM nodes when switching triggers": {
+      "excluded": "Tests when React mounts and unmounts the popup. The element is always in the page here, hidden while closed."
+    },
+    "<Tooltip.Root /> > multiple triggers within Root > should allow controlling the tooltip state programmatically": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<Tooltip.Root /> > multiple triggers within Root > allows setting an initially open tooltip": {
+      "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > defaultOpen is open at the start"
+    },
+    "<Tooltip.Root /> > multiple detached triggers > should open the tooltip with any trigger on hover": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > multiple detached triggers > should open the tooltip with any trigger on focus": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > multiple detached triggers > should close when focusing a disabled trigger while another trigger is open": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > multiple detached triggers > should set the payload and render content based on its value": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > multiple detached triggers > should close when the active detached trigger unmounts": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > multiple detached triggers > should close when hovering a disabled trigger while another trigger is open": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > multiple detached triggers > should switch to a rendered disabled button trigger when trigger hover is enabled": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > multiple detached triggers > should reuse the popup and positioner DOM nodes when switching triggers": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > multiple detached triggers > should allow controlling the tooltip state programmatically": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > multiple detached triggers > allows setting an initially open tooltip": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > multiple detached triggers > should not have inline scale style after switching triggers": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > imperative actions on the handle > opens and closes the tooltip": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Tooltip.Root /> > imperative actions on the handle > sets the payload associated with the trigger": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    }
   }
 }

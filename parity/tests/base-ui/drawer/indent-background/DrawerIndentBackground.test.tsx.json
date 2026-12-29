@@ -1,6 +1,8 @@
 {
   "source": "packages/react/src/drawer/indent-background/DrawerIndentBackground.test.tsx",
   "cases": {
-    "<Drawer.IndentBackground /> > sets data-active when any drawer is open": "open"
+    "<Drawer.IndentBackground /> > sets data-active when any drawer is open": {
+      "excluded": "shadcn's Drawer has no indent background, and none of its parts passes an option on to one."
+    }
   }
 }

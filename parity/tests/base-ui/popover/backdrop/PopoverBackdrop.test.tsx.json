@@ -1,24 +1,56 @@
 {
   "source": "packages/react/src/popover/backdrop/PopoverBackdrop.test.tsx",
   "cases": {
-    "<Popover.Backdrop /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Popover.Backdrop /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Popover.Backdrop /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<Popover.Backdrop /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Popover.Backdrop /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Popover.Backdrop /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Popover.Backdrop /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "excluded": "shadcn's Popover has no backdrop, and none of its parts passes an option on to one."
+    },
+    "<Popover.Backdrop /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "excluded": "shadcn's Popover has no backdrop, and none of its parts passes an option on to one."
+    },
+    "<Popover.Backdrop /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "excluded": "shadcn's Popover has no backdrop, and none of its parts passes an option on to one."
+    },
+    "<Popover.Backdrop /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "excluded": "shadcn's Popover has no backdrop, and none of its parts passes an option on to one."
+    },
+    "<Popover.Backdrop /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "excluded": "shadcn's Popover has no backdrop, and none of its parts passes an option on to one."
+    },
+    "<Popover.Backdrop /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "excluded": "shadcn's Popover has no backdrop, and none of its parts passes an option on to one."
+    },
     "<Popover.Backdrop /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Popover.Backdrop /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Popover.Backdrop /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Popover.Backdrop /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Popover.Backdrop /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Popover.Backdrop /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Popover.Backdrop /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Popover.Backdrop /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<Popover.Backdrop /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Popover.Backdrop /> > sets `pointer-events: none` style on backdrop if opened by hover": "open",
-    "<Popover.Backdrop /> > does not set `pointer-events: none` style on backdrop if opened by click": "open"
+    "<Popover.Backdrop /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "excluded": "shadcn's Popover has no backdrop, and none of its parts passes an option on to one."
+    },
+    "<Popover.Backdrop /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "excluded": "shadcn's Popover has no backdrop, and none of its parts passes an option on to one."
+    },
+    "<Popover.Backdrop /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "excluded": "shadcn's Popover has no backdrop, and none of its parts passes an option on to one."
+    },
+    "<Popover.Backdrop /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "shadcn's Popover has no backdrop, and none of its parts passes an option on to one."
+    },
+    "<Popover.Backdrop /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "shadcn's Popover has no backdrop, and none of its parts passes an option on to one."
+    },
+    "<Popover.Backdrop /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "excluded": "shadcn's Popover has no backdrop, and none of its parts passes an option on to one."
+    },
+    "<Popover.Backdrop /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "shadcn's Popover has no backdrop, and none of its parts passes an option on to one."
+    },
+    "<Popover.Backdrop /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "excluded": "shadcn's Popover has no backdrop, and none of its parts passes an option on to one."
+    },
+    "<Popover.Backdrop /> > sets `pointer-events: none` style on backdrop if opened by hover": {
+      "excluded": "shadcn's Popover has no backdrop, and none of its parts passes an option on to one."
+    },
+    "<Popover.Backdrop /> > does not set `pointer-events: none` style on backdrop if opened by click": {
+      "excluded": "shadcn's Popover has no backdrop, and none of its parts passes an option on to one."
+    }
   }
 }

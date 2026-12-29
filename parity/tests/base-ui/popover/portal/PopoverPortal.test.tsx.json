@@ -1,22 +1,50 @@
 {
   "source": "packages/react/src/popover/portal/PopoverPortal.test.tsx",
   "cases": {
-    "<Popover.Portal /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Popover.Portal /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Popover.Portal /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<Popover.Portal /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Popover.Portal /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Popover.Portal /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Popover.Portal /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "excluded": "Tests the props of a part. shadcn's PopoverContent renders the portal itself and passes nothing to it."
+    },
+    "<Popover.Portal /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "excluded": "Tests the props of a part. shadcn's PopoverContent renders the portal itself and passes nothing to it."
+    },
+    "<Popover.Portal /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "excluded": "Tests the props of a part. shadcn's PopoverContent renders the portal itself and passes nothing to it."
+    },
+    "<Popover.Portal /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "excluded": "Tests the props of a part. shadcn's PopoverContent renders the portal itself and passes nothing to it."
+    },
+    "<Popover.Portal /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "excluded": "Tests the props of a part. shadcn's PopoverContent renders the portal itself and passes nothing to it."
+    },
+    "<Popover.Portal /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "excluded": "Tests the props of a part. shadcn's PopoverContent renders the portal itself and passes nothing to it."
+    },
     "<Popover.Portal /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Popover.Portal /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Popover.Portal /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Popover.Portal /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Popover.Portal /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Popover.Portal /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Popover.Portal /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Popover.Portal /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<Popover.Portal /> > Base UI component API > prop: className > should apply the className when passed as a string": "open"
+    "<Popover.Portal /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "excluded": "Tests the props of a part. shadcn's PopoverContent renders the portal itself and passes nothing to it."
+    },
+    "<Popover.Portal /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "excluded": "Tests the props of a part. shadcn's PopoverContent renders the portal itself and passes nothing to it."
+    },
+    "<Popover.Portal /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "excluded": "Tests the props of a part. shadcn's PopoverContent renders the portal itself and passes nothing to it."
+    },
+    "<Popover.Portal /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests the props of a part. shadcn's PopoverContent renders the portal itself and passes nothing to it."
+    },
+    "<Popover.Portal /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests the props of a part. shadcn's PopoverContent renders the portal itself and passes nothing to it."
+    },
+    "<Popover.Portal /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "excluded": "Tests the props of a part. shadcn's PopoverContent renders the portal itself and passes nothing to it."
+    },
+    "<Popover.Portal /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "Tests the props of a part. shadcn's PopoverContent renders the portal itself and passes nothing to it."
+    },
+    "<Popover.Portal /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "excluded": "Tests the props of a part. shadcn's PopoverContent renders the portal itself and passes nothing to it."
+    }
   }
 }

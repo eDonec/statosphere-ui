@@ -1,22 +1,50 @@
 {
   "source": "packages/react/src/preview-card/arrow/PreviewCardArrow.test.tsx",
   "cases": {
-    "<PreviewCard.Arrow /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<PreviewCard.Arrow /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<PreviewCard.Arrow /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<PreviewCard.Arrow /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<PreviewCard.Arrow /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<PreviewCard.Arrow /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<PreviewCard.Arrow /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "excluded": "shadcn's HoverCardContent has no arrow, and none of its parts passes an option on to one."
+    },
+    "<PreviewCard.Arrow /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "excluded": "shadcn's HoverCardContent has no arrow, and none of its parts passes an option on to one."
+    },
+    "<PreviewCard.Arrow /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "excluded": "shadcn's HoverCardContent has no arrow, and none of its parts passes an option on to one."
+    },
+    "<PreviewCard.Arrow /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "excluded": "shadcn's HoverCardContent has no arrow, and none of its parts passes an option on to one."
+    },
+    "<PreviewCard.Arrow /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "excluded": "shadcn's HoverCardContent has no arrow, and none of its parts passes an option on to one."
+    },
+    "<PreviewCard.Arrow /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "excluded": "shadcn's HoverCardContent has no arrow, and none of its parts passes an option on to one."
+    },
     "<PreviewCard.Arrow /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<PreviewCard.Arrow /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<PreviewCard.Arrow /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<PreviewCard.Arrow /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<PreviewCard.Arrow /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<PreviewCard.Arrow /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<PreviewCard.Arrow /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<PreviewCard.Arrow /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<PreviewCard.Arrow /> > Base UI component API > prop: className > should apply the className when passed as a string": "open"
+    "<PreviewCard.Arrow /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "excluded": "shadcn's HoverCardContent has no arrow, and none of its parts passes an option on to one."
+    },
+    "<PreviewCard.Arrow /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "excluded": "shadcn's HoverCardContent has no arrow, and none of its parts passes an option on to one."
+    },
+    "<PreviewCard.Arrow /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "excluded": "shadcn's HoverCardContent has no arrow, and none of its parts passes an option on to one."
+    },
+    "<PreviewCard.Arrow /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "shadcn's HoverCardContent has no arrow, and none of its parts passes an option on to one."
+    },
+    "<PreviewCard.Arrow /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "shadcn's HoverCardContent has no arrow, and none of its parts passes an option on to one."
+    },
+    "<PreviewCard.Arrow /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "excluded": "shadcn's HoverCardContent has no arrow, and none of its parts passes an option on to one."
+    },
+    "<PreviewCard.Arrow /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "shadcn's HoverCardContent has no arrow, and none of its parts passes an option on to one."
+    },
+    "<PreviewCard.Arrow /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "excluded": "shadcn's HoverCardContent has no arrow, and none of its parts passes an option on to one."
+    }
   }
 }

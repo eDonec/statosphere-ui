@@ -1,45 +1,95 @@
 {
   "source": "packages/react/src/preview-card/positioner/PreviewCardPositioner.test.tsx",
   "cases": {
-    "<PreviewCard.Positioner /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<PreviewCard.Positioner /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<PreviewCard.Positioner /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<PreviewCard.Positioner /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<PreviewCard.Positioner /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<PreviewCard.Positioner /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<PreviewCard.Positioner /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "excluded": "Tests the props of a part. shadcn's HoverCardContent renders the positioner itself and passes nothing to it."
+    },
+    "<PreviewCard.Positioner /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "excluded": "Tests the props of a part. shadcn's HoverCardContent renders the positioner itself and passes nothing to it."
+    },
+    "<PreviewCard.Positioner /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "excluded": "Tests the props of a part. shadcn's HoverCardContent renders the positioner itself and passes nothing to it."
+    },
+    "<PreviewCard.Positioner /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "excluded": "Tests the props of a part. shadcn's HoverCardContent renders the positioner itself and passes nothing to it."
+    },
+    "<PreviewCard.Positioner /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "excluded": "Tests the props of a part. shadcn's HoverCardContent renders the positioner itself and passes nothing to it."
+    },
+    "<PreviewCard.Positioner /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "excluded": "Tests the props of a part. shadcn's HoverCardContent renders the positioner itself and passes nothing to it."
+    },
     "<PreviewCard.Positioner /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<PreviewCard.Positioner /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<PreviewCard.Positioner /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<PreviewCard.Positioner /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<PreviewCard.Positioner /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<PreviewCard.Positioner /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<PreviewCard.Positioner /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<PreviewCard.Positioner /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<PreviewCard.Positioner /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<PreviewCard.Positioner /> > prop: sideOffset > offsets the side when a number is specified": "open",
+    "<PreviewCard.Positioner /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "excluded": "Tests the props of a part. shadcn's HoverCardContent renders the positioner itself and passes nothing to it."
+    },
+    "<PreviewCard.Positioner /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "excluded": "Tests the props of a part. shadcn's HoverCardContent renders the positioner itself and passes nothing to it."
+    },
+    "<PreviewCard.Positioner /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "excluded": "Tests the props of a part. shadcn's HoverCardContent renders the positioner itself and passes nothing to it."
+    },
+    "<PreviewCard.Positioner /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests the props of a part. shadcn's HoverCardContent renders the positioner itself and passes nothing to it."
+    },
+    "<PreviewCard.Positioner /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests the props of a part. shadcn's HoverCardContent renders the positioner itself and passes nothing to it."
+    },
+    "<PreviewCard.Positioner /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "excluded": "Tests the props of a part. shadcn's HoverCardContent renders the positioner itself and passes nothing to it."
+    },
+    "<PreviewCard.Positioner /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "Tests the props of a part. shadcn's HoverCardContent renders the positioner itself and passes nothing to it."
+    },
+    "<PreviewCard.Positioner /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "excluded": "Tests the props of a part. shadcn's HoverCardContent renders the positioner itself and passes nothing to it."
+    },
+    "<PreviewCard.Positioner /> > prop: sideOffset > offsets the side when a number is specified": {
+      "ported": "packages/ui/test/browser/hover-card.test.ts > Hover Card > stands at its side with the offsets"
+    },
     "<PreviewCard.Positioner /> > prop: sideOffset > offsets the side when a function is specified": "open",
     "<PreviewCard.Positioner /> > prop: sideOffset > can read the latest side inside sideOffset": "open",
     "<PreviewCard.Positioner /> > prop: sideOffset > can read the latest align inside sideOffset": "open",
     "<PreviewCard.Positioner /> > prop: sideOffset > reads logical side inside sideOffset": "open",
-    "<PreviewCard.Positioner /> > prop: alignOffset > offsets the align when a number is specified": "open",
+    "<PreviewCard.Positioner /> > prop: alignOffset > offsets the align when a number is specified": {
+      "ported": "packages/ui/test/browser/hover-card.test.ts > Hover Card > stands at its side with the offsets"
+    },
     "<PreviewCard.Positioner /> > prop: alignOffset > offsets the align when a function is specified": "open",
     "<PreviewCard.Positioner /> > prop: alignOffset > can read the latest side inside alignOffset": "open",
     "<PreviewCard.Positioner /> > prop: alignOffset > can read the latest align inside alignOffset": "open",
     "<PreviewCard.Positioner /> > prop: alignOffset > reads logical side inside alignOffset": "open",
-    "<PreviewCard.Positioner /> > uses transform positioning without Viewport": "open",
-    "<PreviewCard.Positioner /> > uses top/left positioning with Viewport": "open",
-    "<PreviewCard.Positioner /> > multiline inline trigger > positions the popup relative to the hovered line of a multiline trigger": "open",
+    "<PreviewCard.Positioner /> > uses transform positioning without Viewport": {
+      "excluded": "Tests the props of a part. shadcn's HoverCardContent renders the positioner itself and passes nothing to it."
+    },
+    "<PreviewCard.Positioner /> > uses top/left positioning with Viewport": {
+      "excluded": "Tests the props of a part. shadcn's HoverCardContent renders the positioner itself and passes nothing to it."
+    },
+    "<PreviewCard.Positioner /> > multiline inline trigger > positions the popup relative to the hovered line of a multiline trigger": {
+      "ported": "packages/ui/test/browser/hover-card.test.ts > Hover Card > stands at the line of a wrapped link that is hovered, and at the last one on focus"
+    },
     "<PreviewCard.Positioner /> > multiline inline trigger > uses the latest hovered line when opening after a delay": "open",
     "<PreviewCard.Positioner /> > multiline inline trigger > keeps the popup aligned after page scroll": "open",
     "<PreviewCard.Positioner /> > multiline inline trigger > stays anchored to the opened line while already open": "open",
     "<PreviewCard.Positioner /> > multiline inline trigger > re-anchors to a newly entered line while reopening during close transition": "open",
-    "<PreviewCard.Positioner /> > multiline inline trigger > positions the popup relative to the side-aligned rect when open is controlled": "open",
-    "<PreviewCard.Positioner /> > multiline inline trigger > clears hovered-line coords after close before controlled reopen of the same trigger": "open",
-    "<PreviewCard.Positioner /> > multiline inline trigger > ignores stale hovered coords when a controlled trigger switch reuses the popup": "open",
-    "<PreviewCard.Positioner /> > multiline inline trigger > uses the hovered line with a custom anchor in a clipped keepMounted portal": "open",
-    "<PreviewCard.Positioner /> > multiline inline trigger > positions the popup relative to the side-aligned rect when opened via focus": "open",
-    "<PreviewCard.Positioner /> > multiline inline trigger > clears hovered-line coords when opened via focus": "open"
+    "<PreviewCard.Positioner /> > multiline inline trigger > positions the popup relative to the side-aligned rect when open is controlled": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<PreviewCard.Positioner /> > multiline inline trigger > clears hovered-line coords after close before controlled reopen of the same trigger": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<PreviewCard.Positioner /> > multiline inline trigger > ignores stale hovered coords when a controlled trigger switch reuses the popup": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<PreviewCard.Positioner /> > multiline inline trigger > uses the hovered line with a custom anchor in a clipped keepMounted portal": {
+      "excluded": "Tests the props of a part. shadcn's HoverCardContent renders the positioner itself and passes nothing to it."
+    },
+    "<PreviewCard.Positioner /> > multiline inline trigger > positions the popup relative to the side-aligned rect when opened via focus": {
+      "ported": "packages/ui/test/browser/hover-card.test.ts > Hover Card > stands at the line of a wrapped link that is hovered, and at the last one on focus"
+    },
+    "<PreviewCard.Positioner /> > multiline inline trigger > clears hovered-line coords when opened via focus": {
+      "ported": "packages/ui/test/browser/hover-card.test.ts > Hover Card > stands at the line of a wrapped link that is hovered, and at the last one on focus"
+    }
   }
 }

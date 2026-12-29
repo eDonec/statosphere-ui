@@ -1,48 +1,138 @@
 {
   "source": "packages/react/src/alert-dialog/root/AlertDialogRoot.test.tsx",
   "cases": {
-    "<AlertDialog.Root /> > Popup conformance > controlled mode > opens the popup with the `open` prop": "open",
-    "<AlertDialog.Root /> > Popup conformance > uncontrolled mode > opens the popup when clicking on the trigger": "open",
-    "<AlertDialog.Root /> > Popup conformance > ARIA attributes > has the alertdialog role on the popup": "open",
-    "<AlertDialog.Root /> > Popup conformance > ARIA attributes > has the `aria-controls` attribute on the trigger": "open",
-    "<AlertDialog.Root /> > Popup conformance > ARIA attributes > has the `aria-expanded` attribute on the trigger when open": "open",
-    "<AlertDialog.Root /> > Popup conformance > ARIA attributes > has the `aria-haspopup` attribute on the trigger": "open",
-    "<AlertDialog.Root /> > Popup conformance > ARIA attributes > allows a custom `id` prop": "open",
-    "<AlertDialog.Root /> > Popup conformance > animations > removes the popup when there is no exit animation defined": "open",
-    "<AlertDialog.Root /> > Popup conformance > animations > removes the popup when the animation finishes": "open",
-    "<AlertDialog.Root /> > ARIA attributes": "open",
-    "<AlertDialog.Root /> > synchronizes trigger ARIA attributes in controlled mode": "open",
-    "<AlertDialog.Root /> > synchronizes trigger ARIA attributes when initially open with a handle": "open",
-    "<AlertDialog.Root /> > synchronizes detached trigger ARIA attributes when initially open with a handle": "open",
-    "<AlertDialog.Root /> > renders a viewport": "open",
-    "<AlertDialog.Root /> > prop: onOpenChange > calls onOpenChange with the new open state": "open",
-    "<AlertDialog.Root /> > prop: onOpenChange > calls onOpenChange with the reason for change when clicked on trigger and close button": "open",
-    "<AlertDialog.Root /> > prop: onOpenChange > calls onOpenChange with the reason for change when pressed Esc while the dialog is open": "open",
-    "<AlertDialog.Root /> > prop: onOpenChange > does not close when the backdrop is clicked": "open",
-    "<AlertDialog.Root /> > prop: onOpenChange > keeps the trigger data-popup-open attribute and handle.isOpen when a controlled close is vetoed": "open",
-    "<AlertDialog.Root /> > prop: actionsRef > unmounts the alert dialog when the `unmount` method is called": "open",
-    "<AlertDialog.Root /> > prop: actionsRef > clears manual unmount state after the `unmount` method is called": "open",
-    "<AlertDialog.Root /> > prop: actionsRef > closes the alert dialog when the `close` method is called": "open",
-    "<AlertDialog.Root /> > multiple triggers within Root > opens the alert dialog with any trigger": "open",
-    "<AlertDialog.Root /> > multiple triggers within Root > sets the payload and renders content based on its value": "open",
-    "<AlertDialog.Root /> > multiple triggers within Root > reuses the popup DOM node when switching triggers": "open",
-    "<AlertDialog.Root /> > multiple triggers within Root > synchronizes ARIA attributes on the active trigger": "open",
-    "<AlertDialog.Root /> > multiple detached triggers > opens the alert dialog with any trigger": "open",
-    "<AlertDialog.Root /> > multiple detached triggers > keeps detached triggers clickable when reparented (remove wrappers)": "open",
-    "<AlertDialog.Root /> > multiple detached triggers > keeps detached triggers clickable when reparented (add wrappers)": "open",
-    "<AlertDialog.Root /> > multiple detached triggers > keeps detached triggers clickable during Fast Refresh-like handle recreation": "open",
-    "<AlertDialog.Root /> > multiple detached triggers > keeps detached triggers clickable when reparented during Fast Refresh-like handle recreation": "open",
-    "<AlertDialog.Root /> > multiple detached triggers > sets the payload and renders content based on its value": "open",
-    "<AlertDialog.Root /> > multiple detached triggers > reuses the popup DOM node when switching triggers": "open",
-    "<AlertDialog.Root /> > imperative actions on the handle > enforces alert dialog state when constructed with a plain store": "open",
-    "<AlertDialog.Root /> > imperative actions on the handle > keeps the alert dialog open when the backdrop is clicked": "open",
-    "<AlertDialog.Root /> > imperative actions on the handle > opens and closes the dialog": "open",
-    "<AlertDialog.Root /> > imperative actions on the handle > sets the payload associated with the trigger": "open",
-    "<AlertDialog.Root /> > imperative actions on the handle > sets the payload programmatically": "open",
-    "<AlertDialog.Root /> > modality > makes other interactive elements on the page inert when a modal dialog is open": "open",
-    "<AlertDialog.Root /> > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": "open",
-    "<AlertDialog.Root /> > prop: onOpenChangeComplete > is called on close when the exit animation finishes": "open",
-    "<AlertDialog.Root /> > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": "open",
-    "<AlertDialog.Root /> > prop: onOpenChangeComplete > is called on open when the enter animation finishes": "open"
+    "<AlertDialog.Root /> > Popup conformance > controlled mode > opens the popup with the `open` prop": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<AlertDialog.Root /> > Popup conformance > uncontrolled mode > opens the popup when clicking on the trigger": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<AlertDialog.Root /> > Popup conformance > ARIA attributes > has the alertdialog role on the popup": {
+      "ported": "packages/ui/test/browser/alert-dialog.test.ts > Alert Dialog > opens from its trigger as an alertdialog named by its title and description"
+    },
+    "<AlertDialog.Root /> > Popup conformance > ARIA attributes > has the `aria-controls` attribute on the trigger": {
+      "ported": "packages/ui/test/browser/alert-dialog.test.ts > Alert Dialog > the trigger says that it opens a dialog and which one",
+      "difference": "The trigger names the dialog with commandfor, which the browser maps to the same relation."
+    },
+    "<AlertDialog.Root /> > Popup conformance > ARIA attributes > has the `aria-expanded` attribute on the trigger when open": {
+      "covered": "packages/ui/test/browser/alert-dialog.test.ts > Alert Dialog > makes the rest of the page inert",
+      "difference": "While the dialog is open its trigger is inert and no reader reaches it, so there is no state to announce. The same holds for the active one of several."
+    },
+    "<AlertDialog.Root /> > Popup conformance > ARIA attributes > has the `aria-haspopup` attribute on the trigger": {
+      "ported": "packages/ui/test/browser/alert-dialog.test.ts > Alert Dialog > the trigger says that it opens a dialog and which one"
+    },
+    "<AlertDialog.Root /> > Popup conformance > ARIA attributes > allows a custom `id` prop": {
+      "ported": "packages/ui/test/browser/alert-dialog.test.ts > forwards props, class and style to every part"
+    },
+    "<AlertDialog.Root /> > Popup conformance > animations > removes the popup when there is no exit animation defined": {
+      "ported": "packages/ui/test/browser/alert-dialog.test.ts > Alert Dialog > closes with Escape and returns focus to the trigger"
+    },
+    "<AlertDialog.Root /> > Popup conformance > animations > removes the popup when the animation finishes": {
+      "ported": "packages/ui/test/browser/alert-dialog.test.ts > Alert Dialog animation > stays in the page until its exit animation ends, except in WebKit",
+      "difference": "WebKit cannot animate a dialog that has left the top layer and hides it at once."
+    },
+    "<AlertDialog.Root /> > ARIA attributes": {
+      "ported": "packages/ui/test/browser/alert-dialog.test.ts > Alert Dialog > opens from its trigger as an alertdialog named by its title and description"
+    },
+    "<AlertDialog.Root /> > synchronizes trigger ARIA attributes in controlled mode": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<AlertDialog.Root /> > synchronizes trigger ARIA attributes when initially open with a handle": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<AlertDialog.Root /> > synchronizes detached trigger ARIA attributes when initially open with a handle": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<AlertDialog.Root /> > renders a viewport": {
+      "excluded": "shadcn's AlertDialog has no viewport, and none of its parts passes an option on to one."
+    },
+    "<AlertDialog.Root /> > prop: onOpenChange > calls onOpenChange with the new open state": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<AlertDialog.Root /> > prop: onOpenChange > calls onOpenChange with the reason for change when clicked on trigger and close button": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<AlertDialog.Root /> > prop: onOpenChange > calls onOpenChange with the reason for change when pressed Esc while the dialog is open": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<AlertDialog.Root /> > prop: onOpenChange > does not close when the backdrop is clicked": {
+      "ported": "packages/ui/test/browser/alert-dialog.test.ts > Alert Dialog > does not close when the backdrop is clicked"
+    },
+    "<AlertDialog.Root /> > prop: onOpenChange > keeps the trigger data-popup-open attribute and handle.isOpen when a controlled close is vetoed": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<AlertDialog.Root /> > prop: actionsRef > unmounts the alert dialog when the `unmount` method is called": {
+      "excluded": "actionsRef is a React ref on a popup that is mounted and unmounted. The popup is always in the page here and `hidePopover()` and `close()` of the element do the rest."
+    },
+    "<AlertDialog.Root /> > prop: actionsRef > clears manual unmount state after the `unmount` method is called": {
+      "excluded": "actionsRef is a React ref on a popup that is mounted and unmounted. The popup is always in the page here and `hidePopover()` and `close()` of the element do the rest."
+    },
+    "<AlertDialog.Root /> > prop: actionsRef > closes the alert dialog when the `close` method is called": {
+      "excluded": "actionsRef is a React ref on a popup that is mounted and unmounted. The popup is always in the page here and `hidePopover()` and `close()` of the element do the rest."
+    },
+    "<AlertDialog.Root /> > multiple triggers within Root > opens the alert dialog with any trigger": {
+      "ported": "packages/ui/test/browser/alert-dialog.test.ts > Alert Dialog > opens with any of its triggers and returns focus to the one used"
+    },
+    "<AlertDialog.Root /> > multiple triggers within Root > sets the payload and renders content based on its value": {
+      "open": "docs/upstream/function-child.md"
+    },
+    "<AlertDialog.Root /> > multiple triggers within Root > reuses the popup DOM node when switching triggers": {
+      "excluded": "Tests when React mounts and unmounts the popup. The element is always in the page here, hidden while closed."
+    },
+    "<AlertDialog.Root /> > multiple triggers within Root > synchronizes ARIA attributes on the active trigger": {
+      "covered": "packages/ui/test/browser/alert-dialog.test.ts > Alert Dialog > makes the rest of the page inert",
+      "difference": "While the dialog is open its trigger is inert and no reader reaches it, so there is no state to announce. The same holds for the active one of several."
+    },
+    "<AlertDialog.Root /> > multiple detached triggers > opens the alert dialog with any trigger": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<AlertDialog.Root /> > multiple detached triggers > keeps detached triggers clickable when reparented (remove wrappers)": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<AlertDialog.Root /> > multiple detached triggers > keeps detached triggers clickable when reparented (add wrappers)": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<AlertDialog.Root /> > multiple detached triggers > keeps detached triggers clickable during Fast Refresh-like handle recreation": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<AlertDialog.Root /> > multiple detached triggers > keeps detached triggers clickable when reparented during Fast Refresh-like handle recreation": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<AlertDialog.Root /> > multiple detached triggers > sets the payload and renders content based on its value": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<AlertDialog.Root /> > multiple detached triggers > reuses the popup DOM node when switching triggers": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<AlertDialog.Root /> > imperative actions on the handle > enforces alert dialog state when constructed with a plain store": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<AlertDialog.Root /> > imperative actions on the handle > keeps the alert dialog open when the backdrop is clicked": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<AlertDialog.Root /> > imperative actions on the handle > opens and closes the dialog": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<AlertDialog.Root /> > imperative actions on the handle > sets the payload associated with the trigger": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<AlertDialog.Root /> > imperative actions on the handle > sets the payload programmatically": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<AlertDialog.Root /> > modality > makes other interactive elements on the page inert when a modal dialog is open": {
+      "ported": "packages/ui/test/browser/alert-dialog.test.ts > Alert Dialog > makes the rest of the page inert"
+    },
+    "<AlertDialog.Root /> > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<AlertDialog.Root /> > prop: onOpenChangeComplete > is called on close when the exit animation finishes": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<AlertDialog.Root /> > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<AlertDialog.Root /> > prop: onOpenChangeComplete > is called on open when the enter animation finishes": {
+      "open": "docs/upstream/context-value-from-state.md"
+    }
   }
 }

@@ -1,8 +1,14 @@
 {
   "source": "test/tests/non-dismissible.spec.ts",
   "cases": {
-    "Non-dismissible > should not close on background interaction": "open",
-    "Non-dismissible > should not close when dragged down": "open",
-    "Non-dismissible > should close when the dismiss button is clicked": "open"
+    "Non-dismissible > should not close on background interaction": {
+      "ported": "packages/ui/test/browser/drawer.test.ts > Drawer > a press outside does not close it with disablePointerDismissal, a swipe does"
+    },
+    "Non-dismissible > should not close when dragged down": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "Non-dismissible > should close when the dismiss button is clicked": {
+      "ported": "packages/ui/test/browser/drawer.test.ts > Drawer > closes on a press outside, on DrawerClose and on Escape"
+    }
   }
 }

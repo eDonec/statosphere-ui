@@ -1,27 +1,65 @@
 {
   "source": "packages/react/src/popover/close/PopoverClose.test.tsx",
   "cases": {
-    "<Popover.Close /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Popover.Close /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Popover.Close /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<Popover.Close /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Popover.Close /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Popover.Close /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Popover.Close /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "excluded": "shadcn's Popover has no close button, and none of its parts passes an option on to one."
+    },
+    "<Popover.Close /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "excluded": "shadcn's Popover has no close button, and none of its parts passes an option on to one."
+    },
+    "<Popover.Close /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "excluded": "shadcn's Popover has no close button, and none of its parts passes an option on to one."
+    },
+    "<Popover.Close /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "excluded": "shadcn's Popover has no close button, and none of its parts passes an option on to one."
+    },
+    "<Popover.Close /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "excluded": "shadcn's Popover has no close button, and none of its parts passes an option on to one."
+    },
+    "<Popover.Close /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "excluded": "shadcn's Popover has no close button, and none of its parts passes an option on to one."
+    },
     "<Popover.Close /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Popover.Close /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Popover.Close /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Popover.Close /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Popover.Close /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Popover.Close /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Popover.Close /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Popover.Close /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<Popover.Close /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Popover.Close /> > renders when popover is closed": "open",
-    "<Popover.Close /> > should close popover when clicked": "open",
-    "<Popover.Close /> > keeps the trigger when closing with a tooltip trigger close button": "open",
-    "<Popover.Close /> > enables modal focus management when `modal=true` and close is rendered": "open",
-    "<Popover.Close /> > enables modal focus management when `modal=\"trap-focus\"` and close is rendered": "open"
+    "<Popover.Close /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "excluded": "shadcn's Popover has no close button, and none of its parts passes an option on to one."
+    },
+    "<Popover.Close /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "excluded": "shadcn's Popover has no close button, and none of its parts passes an option on to one."
+    },
+    "<Popover.Close /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "excluded": "shadcn's Popover has no close button, and none of its parts passes an option on to one."
+    },
+    "<Popover.Close /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "shadcn's Popover has no close button, and none of its parts passes an option on to one."
+    },
+    "<Popover.Close /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "shadcn's Popover has no close button, and none of its parts passes an option on to one."
+    },
+    "<Popover.Close /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "excluded": "shadcn's Popover has no close button, and none of its parts passes an option on to one."
+    },
+    "<Popover.Close /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "shadcn's Popover has no close button, and none of its parts passes an option on to one."
+    },
+    "<Popover.Close /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "excluded": "shadcn's Popover has no close button, and none of its parts passes an option on to one."
+    },
+    "<Popover.Close /> > renders when popover is closed": {
+      "excluded": "shadcn's Popover has no close button, and none of its parts passes an option on to one."
+    },
+    "<Popover.Close /> > should close popover when clicked": {
+      "excluded": "shadcn's Popover has no close button, and none of its parts passes an option on to one."
+    },
+    "<Popover.Close /> > keeps the trigger when closing with a tooltip trigger close button": {
+      "excluded": "shadcn's Popover has no close button, and none of its parts passes an option on to one."
+    },
+    "<Popover.Close /> > enables modal focus management when `modal=true` and close is rendered": {
+      "excluded": "shadcn's Popover has no close button, and none of its parts passes an option on to one."
+    },
+    "<Popover.Close /> > enables modal focus management when `modal=\"trap-focus\"` and close is rendered": {
+      "excluded": "shadcn's Popover has no close button, and none of its parts passes an option on to one."
+    }
   }
 }

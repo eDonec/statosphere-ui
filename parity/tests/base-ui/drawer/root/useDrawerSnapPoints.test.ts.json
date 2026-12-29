@@ -1,8 +1,14 @@
 {
   "source": "packages/react/src/drawer/root/useDrawerSnapPoints.test.ts",
   "cases": {
-    "getSnapPointSwipeMovement > returns the raw movement when the drag does not overshoot the open edge": "open",
-    "getSnapPointSwipeMovement > returns the raw movement at the open edge (nextOffset === 0)": "open",
-    "getSnapPointSwipeMovement > damps the movement with a square root once the drag overshoots the open edge": "open"
+    "getSnapPointSwipeMovement > returns the raw movement when the drag does not overshoot the open edge": {
+      "ported": "packages/ui/test/browser/drawer.test.ts > Drawer snap points > opens at the first, moves with the drag to the nearest and closes below"
+    },
+    "getSnapPointSwipeMovement > returns the raw movement at the open edge (nextOffset === 0)": {
+      "ported": "packages/ui/test/browser/drawer.test.ts > Drawer snap points > opens at the first, moves with the drag to the nearest and closes below"
+    },
+    "getSnapPointSwipeMovement > damps the movement with a square root once the drag overshoots the open edge": {
+      "ported": "packages/ui/test/browser/drawer.test.ts > Drawer snap points > a pull beyond the full height is damped"
+    }
   }
 }

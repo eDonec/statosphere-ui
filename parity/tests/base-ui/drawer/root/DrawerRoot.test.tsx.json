@@ -1,21 +1,52 @@
 {
   "source": "packages/react/src/drawer/root/DrawerRoot.test.tsx",
   "cases": {
-    "<Drawer.Root /> > uses a size-based swipe threshold": "open",
-    "<Drawer.Root /> > supports detached triggers with handles": "open",
-    "<Drawer.Root /> > synchronizes trigger aria-controls with the popup id": "open",
-    "<Drawer.Root /> > resets the active snap point when closing": "open",
-    "<Drawer.Root /> > resets to the default snap point when provided": "open",
-    "<Drawer.Root /> > provides event details when snap point changes": "open",
-    "<Drawer.Root /> > does not reset snap point when a close is canceled": "open",
-    "<Drawer.Root /> > clears swipe-dismiss styles when swipe close is canceled": "open",
-    "<Drawer.Root /> > does not dismiss a controlled drawer via swipe when open is always true": "open",
-    "<Drawer.Root /> > does not restore snap point when a controlled swipe close is accepted by the parent": "open",
-    "<Drawer.Root /> > restores snap point and swipe offsets when swipe close is canceled": "open",
-    "<Drawer.Root /> > damps active snap point overshoot after the swipe direction is established": "open",
-    "<Drawer.Root /> > allows dragging past a snap point when snapToSequentialPoints is enabled": "open",
-    "<Drawer.Root /> > advances to the next snap point on fast flicks when snapToSequentialPoints is enabled": "open",
-    "<Drawer.Root /> > keeps the drawer open on low-velocity swipes near a snap point": "open",
+    "<Drawer.Root /> > uses a size-based swipe threshold": {
+      "ported": "packages/ui/test/browser/drawer.test.ts > Drawer > follows the pointer, fades the overlay and returns after less than half its size"
+    },
+    "<Drawer.Root /> > supports detached triggers with handles": {
+      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+    },
+    "<Drawer.Root /> > synchronizes trigger aria-controls with the popup id": {
+      "covered": "packages/ui/test/browser/drawer.test.ts > Drawer > opens from its trigger, named and described, with the focus on the popup",
+      "difference": "The trigger names the dialog with commandfor, which the browser maps to the same relation."
+    },
+    "<Drawer.Root /> > resets the active snap point when closing": {
+      "ported": "packages/ui/test/browser/drawer.test.ts > Drawer snap points > opens at the first, moves with the drag to the nearest and closes below"
+    },
+    "<Drawer.Root /> > resets to the default snap point when provided": {
+      "ported": "packages/ui/test/browser/drawer.test.ts > Drawer snap points > starts at defaultSnapPoint"
+    },
+    "<Drawer.Root /> > provides event details when snap point changes": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<Drawer.Root /> > does not reset snap point when a close is canceled": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<Drawer.Root /> > clears swipe-dismiss styles when swipe close is canceled": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<Drawer.Root /> > does not dismiss a controlled drawer via swipe when open is always true": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<Drawer.Root /> > does not restore snap point when a controlled swipe close is accepted by the parent": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<Drawer.Root /> > restores snap point and swipe offsets when swipe close is canceled": {
+      "open": "docs/upstream/context-value-from-state.md"
+    },
+    "<Drawer.Root /> > damps active snap point overshoot after the swipe direction is established": {
+      "ported": "packages/ui/test/browser/drawer.test.ts > Drawer snap points > a pull beyond the full height is damped"
+    },
+    "<Drawer.Root /> > allows dragging past a snap point when snapToSequentialPoints is enabled": {
+      "ported": "packages/ui/test/browser/drawer.test.ts > Drawer snap points > snapToSequentialPoints goes one point at a time"
+    },
+    "<Drawer.Root /> > advances to the next snap point on fast flicks when snapToSequentialPoints is enabled": {
+      "ported": "packages/ui/test/browser/drawer.test.ts > Drawer snap points > snapToSequentialPoints goes one point at a time"
+    },
+    "<Drawer.Root /> > keeps the drawer open on low-velocity swipes near a snap point": {
+      "ported": "packages/ui/test/browser/drawer.test.ts > Drawer snap points > opens at the first, moves with the drag to the nearest and closes below"
+    },
     "<Drawer.Root /> > keeps the drawer open when the release velocity reverses during an upward swipe": "open",
     "<Drawer.Root /> > closes when CloseWatcher emits a close event": "open"
   }

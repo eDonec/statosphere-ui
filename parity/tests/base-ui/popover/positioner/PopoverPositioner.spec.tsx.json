@@ -1,6 +1,8 @@
 {
   "source": "packages/react/src/popover/positioner/PopoverPositioner.spec.tsx",
   "cases": {
-    "types": "open"
+    "types": {
+      "excluded": "Asserts the types of the positioner, which shadcn's PopoverContent renders itself."
+    }
   }
 }

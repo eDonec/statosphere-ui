@@ -1,6 +1,8 @@
 {
   "source": "test/tests/without-scaled-background.spec.ts",
   "cases": {
-    "Without scaled background > should not scale background": "open"
+    "Without scaled background > should not scale background": {
+      "ported": "packages/ui/test/browser/drawer.test.ts > Drawer > scales the page behind it with shouldScaleBackground"
+    }
   }
 }

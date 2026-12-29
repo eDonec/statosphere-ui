@@ -16,9 +16,11 @@ What shadcn's CLI has and `@statosphere/ui-cli` does not, with the reason. The c
 ## One base
 
 - `--base`, its prompt, and the `base` field of presets, `ui-sdk` included: the port has one base library. A `base` in the URL of a preset is ignored, and `base-nova` and `radix-nova` are both `nova`.
+- The skill `migrate-radix-to-base`: it moves a project from one base to another. `rules/base-vs-radix.md` and `rules/ui-sdk.md` of the main skill go too, and `skills/statosphere-ui/rules/statosphere.md` holds what is true here.
 
 ## AI
 
+- `rules/chat.md` of the skill and its evals on chat: chat is out of the port.
 - The chat app that `v0` items add: chat is out of the port, see [chat.md](chat.md).
 
 ## Hosting

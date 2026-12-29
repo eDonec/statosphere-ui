@@ -53,7 +53,7 @@ export function CodeBlockHeader({ class: look, ...props }: Props<"div">) {
     <div
       data-slot="code-block-header"
       class={cn(
-        "cn-code-block-header flex min-w-0 shrink-0 items-center [&>*]:has-[>[data-slot=code-block-title]]:min-w-0",
+        "cn-code-block-header flex min-w-0 shrink-0 items-center *:has-[>[data-slot=code-block-title]]:min-w-0",
         look,
       )}
       {...props}

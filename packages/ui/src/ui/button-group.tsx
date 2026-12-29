@@ -5,7 +5,7 @@ import { variants, type VariantProps } from "../lib/variants";
 import { Separator, type SeparatorProps } from "./separator";
 
 const base =
-  "cn-button-group flex w-fit items-stretch [&>*]:focus-visible:relative [&>*]:focus-visible:z-10 [&>[data-slot=select-trigger]:not([class*='w-'])]:w-fit [&>input]:flex-1";
+  "cn-button-group flex w-fit items-stretch *:focus-visible:relative *:focus-visible:z-10 [&>[data-slot=select-trigger]:not([class*='w-'])]:w-fit [&>input]:flex-1";
 
 const looks = {
   orientation: {

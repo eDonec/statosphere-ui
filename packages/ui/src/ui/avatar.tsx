@@ -83,7 +83,7 @@ export function AvatarGroup({ class: look, ...props }: Props<"div">) {
   return (
     <div
       data-slot="avatar-group"
-      class={cn("cn-avatar-group group/avatar-group flex -space-x-2 [&>[data-slot=avatar]]:ring-2 [&>[data-slot=avatar]]:ring-background", look)}
+      class={cn("cn-avatar-group group/avatar-group flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background", look)}
       {...props}
     />
   );

@@ -375,6 +375,19 @@ Use the `isActive` prop to mark a menu item as active.
 </SidebarMenuButton>
 ```
 
+### Tooltip
+
+With `collapsible="icon"` the text of a button is cut off when the sidebar is closed. Give it a `tooltip`, which shows only then. It takes a text, or the props of [TooltipContent](/docs/components/tooltip/).
+
+```tsx
+<SidebarMenuButton tooltip="Settings">
+  <SettingsIcon />
+  <span>Settings</span>
+</SidebarMenuButton>
+```
+
+Put a `TooltipProvider` around the `SidebarProvider` to open them without a delay.
+
 ## SidebarMenuAction
 
 The `SidebarMenuAction` component is used to render a menu action within a `SidebarMenuItem`.

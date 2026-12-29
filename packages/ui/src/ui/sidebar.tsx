@@ -4,7 +4,6 @@ import { cn } from "../lib/cn";
 import type { Props } from "../lib/props";
 import { beforePaint, dismiss, isShortcut, paint, present, recall, remember, toggleOf } from "../lib/sidebar";
 import { type Attributes, Part, type Render, Slot } from "../lib/slot";
-import { type VariantProps, variants } from "../lib/variants";
 import { Button, type ButtonProps } from "./button";
 import { Input } from "./input";
 import { Separator, type SeparatorProps } from "./separator";
@@ -297,10 +296,13 @@ const looks = {
   },
 } as const;
 
-const sidebarMenuButtonVariants = variants(base, { variants: looks, defaults: { variant: "default", size: "default" } });
-
-export type SidebarMenuButtonProps = Props<"button"> &
-  VariantProps<typeof sidebarMenuButtonVariants> & { render?: Render; isActive?: boolean; tooltip?: string | TooltipContentProps };
+export type SidebarMenuButtonProps = Props<"button"> & {
+  render?: Render;
+  variant?: keyof typeof looks.variant;
+  size?: keyof typeof looks.size;
+  isActive?: boolean;
+  tooltip?: string | TooltipContentProps;
+};
 
 export function SidebarMenuButton({ tooltip, ...props }: SidebarMenuButtonProps) {
   if (!tooltip) return <MenuButton {...props} />;

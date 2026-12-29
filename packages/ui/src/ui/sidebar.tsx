@@ -11,7 +11,7 @@ import { Skeleton } from "./skeleton";
 import { Tooltip, TooltipContent, type TooltipContentProps, TooltipTrigger } from "./tooltip";
 
 export const SidebarContext = $context.live<{ open: boolean; openMobile: boolean; isMobile: boolean }>();
-const SidebarRoot = $context<{ open: boolean; memory?: string }>();
+const SidebarRoot = $context<{ open: boolean; memory: string | null }>();
 
 export type SidebarProviderProps = Props<"div"> & {
   defaultOpen?: boolean;
@@ -79,6 +79,8 @@ export function SidebarProvider({
     addEventListener("keydown", press);
     return () => removeEventListener("keydown", press);
   });
+  let first = $state(given ?? defaultOpen);
+  let kept = $state(memory && given === null ? memory : null);
   return (
     <div
       ref={wrapper}
@@ -94,7 +96,7 @@ export function SidebarProvider({
         toggle(event);
       }}
     >
-      <SidebarRoot.Provider value={{ open: given ?? defaultOpen, ...(memory && given === null ? { memory } : {}) }}>
+      <SidebarRoot.Provider value={{ open: first, memory: kept }}>
         <SidebarContext.Provider value={{ open, openMobile, isMobile }}>{children}</SidebarContext.Provider>
       </SidebarRoot.Provider>
     </div>
@@ -122,7 +124,7 @@ export function Sidebar({ side = "left", variant = "sidebar", collapsible = "off
       data-state={open ? "expanded" : "collapsed"}
       data-collapsible={open ? "" : collapsible}
       data-collapse={collapsible}
-      data-remember={memory}
+      data-remember={memory ?? undefined}
       data-variant={variant}
       data-side={side}
       data-slot="sidebar"

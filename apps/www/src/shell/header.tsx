@@ -51,6 +51,12 @@ export const Header = ({ path }: { path: string }) => (
             </svg>
             <span class="sr-only">Toggle theme</span>
           </Button>
+          {path === "/create/" ? (
+            <div class="hidden items-center gap-2 md:flex">
+              <Divider />
+              <Button data-action="code">Get Code</Button>
+            </div>
+          ) : null}
           <div class="flex items-center gap-2 group-has-data-[slot=designer]/layout:hidden">
             <Divider />
             <a href="/create/" data-slot="button" class={buttonVariants({ size: "sm", class: "h-[31px] rounded-lg" })}>

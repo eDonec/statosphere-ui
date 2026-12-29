@@ -214,6 +214,8 @@ export function UsernameField() {
 
 ### Input
 
+<ComponentPreview name="form-state-input" className="sm:[&_[data-slot=preview]]:h-[400px]" />
+
 ```tsx showLineNumbers
 <Input
   value={title}
@@ -224,6 +226,8 @@ export function UsernameField() {
 For a number read `event.currentTarget.valueAsNumber`, which is `NaN` for an empty field.
 
 ### Textarea
+
+<ComponentPreview name="form-state-textarea" className="sm:[&_[data-slot=preview]]:h-[450px]" />
 
 ```tsx showLineNumbers
 <Textarea
@@ -248,6 +252,8 @@ For a number read `event.currentTarget.valueAsNumber`, which is `NaN` for an emp
 
 ### Checkbox
 
+<ComponentPreview name="form-state-checkbox" className="sm:[&_[data-slot=preview]]:h-[600px]" />
+
 A group of checkboxes is one array. Replace it, never change it in place:
 
 ```tsx showLineNumbers
@@ -263,6 +269,8 @@ A group of checkboxes is one array. Replace it, never change it in place:
 
 ### Radio Group
 
+<ComponentPreview name="form-state-radiogroup" className="sm:[&_[data-slot=preview]]:h-[650px]" />
+
 ```tsx showLineNumbers
 <RadioGroup value={plan} onValueChange={(value) => (plan = value)}>
   <RadioGroupItem value="starter" id="plan-starter" />
@@ -272,9 +280,17 @@ A group of checkboxes is one array. Replace it, never change it in place:
 
 ### Switch
 
+<ComponentPreview name="form-state-switch" className="sm:[&_[data-slot=preview]]:h-[400px]" />
+
 ```tsx showLineNumbers
 <Switch checked={twoFactor} onCheckedChange={(checked) => (twoFactor = checked)} />
 ```
+
+### Password
+
+Each requirement is a pattern, and each row of the list asks for its own. The bar is a `$derived` count of those that are met.
+
+<ComponentPreview name="form-state-password" className="sm:[&_[data-slot=preview]]:h-[650px]" />
 
 ## Resetting the Form
 
@@ -415,3 +431,9 @@ export function ContactForm() {
 ```
 
 The values come from the form here, with `FormData`, so the fields need no state at all. Use the state for what the page has to know.
+
+### Errors from the server
+
+A server may refuse what the browser let through. Keep its answer in a state, one text for each field, and show it where your own errors stand. The fields keep what the visitor wrote, and `form.reset()` empties them when all is well.
+
+<ComponentPreview name="form-server-demo" className="sm:[&_[data-slot=preview]]:h-[700px]" />

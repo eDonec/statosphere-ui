@@ -277,8 +277,8 @@ test("two filters of the tasks count together, and one is cleared alone", async 
   for (const text of await rows.allInnerTexts()) expect(text).toMatch(/Todo[\s\S]*High/);
   await page.getByRole("option", { name: "Clear filters" }).click();
   await page.keyboard.press("Escape");
-  await expect(status).toContainText("Todo");
-  await expect(priority).toHaveText("Priority");
+  await expect(status).toHaveText(/Todo/, { useInnerText: true });
+  await expect(priority).toHaveText("Priority", { useInnerText: true });
 });
 
 for (const path of ["/", "/colors/", "/examples/authentication/", "/examples/dashboard/", "/examples/tasks/", "/examples/playground/", "/examples/rtl/", "/404.html"]) {

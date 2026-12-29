@@ -1,10 +1,11 @@
+import type { Children } from "statosphere";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@statosphere/ui/dropdown-menu";
-import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogTitle, AlertDialogTrigger } from "@statosphere/ui/alert-dialog";
-import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from "@statosphere/ui/dialog";
-import { Drawer, DrawerClose, DrawerContent, DrawerTitle, DrawerTrigger } from "@statosphere/ui/drawer";
+import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogTitle, AlertDialogTrigger, type AlertDialogProps } from "@statosphere/ui/alert-dialog";
+import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger, type DialogProps } from "@statosphere/ui/dialog";
+import { Drawer, DrawerClose, DrawerContent, DrawerTitle, DrawerTrigger, type DrawerProps } from "@statosphere/ui/drawer";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@statosphere/ui/hover-card";
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "@statosphere/ui/popover";
-import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@statosphere/ui/sheet";
+import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger, type SheetProps } from "@statosphere/ui/sheet";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@statosphere/ui/tooltip";
 import { record } from "../record";
 
@@ -1224,3 +1225,131 @@ export const TipNested = () => (
     </TooltipContent>
   </Tooltip>
 );
+
+function AlertSample({ children, ...props }: AlertDialogProps & { children?: Children }) {
+  return (
+    <AlertDialog {...props}>
+      <AlertDialogTrigger>Open</AlertDialogTrigger>
+      <AlertDialogContent data-testid="content">
+        <AlertDialogTitle>Title</AlertDialogTitle>
+        {children}
+      </AlertDialogContent>
+    </AlertDialog>
+  );
+}
+
+export function AlertWrapped() {
+  let open = $state(false);
+  return (
+    <div>
+      <AlertSample
+        open={open}
+        onOpenChange={(next, event) => {
+          tell(next, event);
+          open = next;
+        }}
+      >
+        <p>Text</p>
+      </AlertSample>
+      <button type="button" onClick={() => (open = !open)}>
+        Outside
+      </button>
+    </div>
+  );
+}
+
+function PlainSample({ children, ...props }: DialogProps & { children?: Children }) {
+  return (
+    <Dialog {...props}>
+      <DialogTrigger>Open</DialogTrigger>
+      <DialogContent data-testid="content">
+        <DialogTitle>Title</DialogTitle>
+        {children}
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+export function PlainWrapped() {
+  let open = $state(false);
+  return (
+    <div>
+      <PlainSample
+        open={open}
+        onOpenChange={(next, event) => {
+          tell(next, event);
+          open = next;
+        }}
+      >
+        <p>Text</p>
+      </PlainSample>
+      <button type="button" onClick={() => (open = !open)}>
+        Outside
+      </button>
+    </div>
+  );
+}
+
+function SideSample({ children, ...props }: SheetProps & { children?: Children }) {
+  return (
+    <Sheet {...props}>
+      <SheetTrigger>Open</SheetTrigger>
+      <SheetContent data-testid="content">
+        <SheetTitle>Title</SheetTitle>
+        {children}
+      </SheetContent>
+    </Sheet>
+  );
+}
+
+export function SideWrapped() {
+  let open = $state(false);
+  return (
+    <div>
+      <SideSample
+        open={open}
+        onOpenChange={(next, event) => {
+          tell(next, event);
+          open = next;
+        }}
+      >
+        <p>Text</p>
+      </SideSample>
+      <button type="button" onClick={() => (open = !open)}>
+        Outside
+      </button>
+    </div>
+  );
+}
+
+function DrawnSample({ children, ...props }: DrawerProps & { children?: Children }) {
+  return (
+    <Drawer {...props}>
+      <DrawerTrigger>Open</DrawerTrigger>
+      <DrawerContent data-testid="content">
+        <DrawerTitle>Title</DrawerTitle>
+        {children}
+      </DrawerContent>
+    </Drawer>
+  );
+}
+
+export function DrawnWrapped() {
+  let open = $state(false);
+  return (
+    <div>
+      <DrawnSample
+        open={open}
+        onOpenChange={(next, event) => {
+          tell(next, event);
+          open = next;
+        }}
+      >
+        <p>Text</p>
+      </DrawnSample>
+      <button type="button" onClick={() => (open = !open)}>
+        Outside
+      </button>
+    </div>
+  );
+}

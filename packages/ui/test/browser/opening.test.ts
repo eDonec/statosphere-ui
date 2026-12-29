@@ -449,3 +449,32 @@ test("a Tooltip held open stays while a trigger inside it is hovered", async ({ 
   await settled(page);
   await expect(outer).toBeVisible();
 });
+
+test("the end is reported when the browser draws no frame that would tell it", async ({ page, visit, calls }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(Animation.prototype, "finished", {
+      get: () => {
+        document.documentElement.dataset.asked = "";
+        return new Promise(() => {});
+      },
+    });
+  });
+  await visit("opening/SideChanges");
+  await page.addStyleTag({ content: "@keyframes short { from { opacity: 0.2 } } [data-testid=content] { animation: short 0.2s !important }" });
+  await press(page);
+  await expect.poll(() => calls("done")).toEqual([[true]]);
+  await expect(page.locator("html")).toHaveAttribute("data-asked");
+});
+
+for (const [kind, name] of [["Alert", "Alert Dialog"], ["Plain", "Dialog"], ["Side", "Sheet"], ["Drawn", "Drawer"]] as const)
+  test(`${name} follows \`open\` through a component of the page that hands its props on`, async ({ page, visit, calls }) => {
+    await visit(`opening/${kind}Wrapped`);
+    await expect(popup(page)).toBeHidden();
+    await trigger(page).click();
+    await expect(popup(page)).toBeVisible();
+    await escape(page);
+    await expect(popup(page)).toBeHidden();
+    await page.getByRole("button", { name: "Outside" }).click();
+    await expect(popup(page)).toBeVisible();
+    expect((await calls("open")).map(([call]) => (call as { open: boolean }).open)).toEqual([true, false]);
+  });

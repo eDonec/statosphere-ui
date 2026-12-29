@@ -279,7 +279,8 @@ test.describe("RadioGroup", () => {
     expect(await calls("submit")).toEqual([]);
     await expect(radio(page, "a")).toBeFocused();
     for (const name of ["a", "b", "c"]) await expect(radio(page, name)).toHaveJSProperty("validity.valueMissing", true);
-    await radio(page, "b").click();
+    await radio(page, "a").press("ArrowDown");
+    await expect(radio(page, "b")).toBeChecked();
     for (const name of ["a", "b", "c"]) await expect(radio(page, name)).toHaveJSProperty("validity.valid", true);
     await submit(page);
     expect(await calls("submit")).toEqual([[["b"], "submit"]]);

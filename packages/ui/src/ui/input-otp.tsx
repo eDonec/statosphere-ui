@@ -48,6 +48,7 @@ export function InputOTP({
   const box = $ref<HTMLDivElement>();
   const input = $ref<HTMLInputElement>();
   const allowed = typeof pattern === "string" ? pattern : pattern.source;
+  let first = $state(value ?? defaultValue);
   let text = $state(value ?? defaultValue);
   let last = $state(value ?? defaultValue);
   let focused = $state(false);
@@ -129,7 +130,7 @@ export function InputOTP({
       translate="no"
       class={cn("cn-input-otp pointer-events-none relative flex cursor-text items-center select-none has-disabled:cursor-default has-disabled:opacity-50", containerClassName)}
     >
-      <Code.Provider value={{ value: value ?? defaultValue }}>{children}</Code.Provider>
+      <Code.Provider value={{ value: first }}>{children}</Code.Provider>
       <div class="[container-type:size] pointer-events-none absolute inset-0">
         <input
           autocomplete="one-time-code"

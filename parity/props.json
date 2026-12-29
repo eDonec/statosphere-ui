@@ -1,11 +1,11 @@
 {
   "waits": {
     "calendar/CalendarDayButton": "docs/upstream/function-props.md",
-    "calendar/Calendar.components": "docs/upstream/function-props.md",
-    "carousel/Carousel.setApi": "docs/upstream/function-props.md. It is `onApi` until then, because client code can call a function prop only if its name starts with `on`"
+    "calendar/Calendar.components": "docs/upstream/function-props.md"
   },
   "never": {
     "button/Button.asChild": "An old name, in the page's text on moving from the Vaul or Radix version",
+    "carousel/Carousel.setApi": "It is `onApi`. The page keeps the API in its state there, and StatoSphere lets only a function named for an event change state",
     "drawer/Drawer.direction": "An old name, in the page's text on moving from the Vaul or Radix version",
     "drawer/Drawer.dismissible": "An old name, in the page's text on moving from the Vaul or Radix version",
     "drawer/Drawer.handleOnly": "An old name, in the page's text on moving from the Vaul or Radix version",

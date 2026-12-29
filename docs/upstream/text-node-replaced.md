@@ -1,5 +1,6 @@
 # A text binding replaces its text node, and Safari then loses the click
 
+Closed by 0.9.0: the 39 tests that waited for it pass in WebKit on ccd2434a5.
 Severity: high. `statosphere` 0.4.0, still so in 0.8.0 (`0ee408f92`). Wrong at run time, in WebKit only: every day of `Calendar` needs two clicks, on `master` since the Calendar landed.
 
 ## Smallest code

@@ -4,7 +4,7 @@ import navigation, { type NavigationMenuOptions } from "../behaviours/navigation
 import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
 import type { NavigationMenuValue } from "../lib/navigation-menu";
-import { type Align, offsets, type Placement, placed } from "../lib/placement";
+import { type Align, offsets, type FixedPlacement, placed } from "../lib/placement";
 import type { Props } from "../lib/props";
 import { styled } from "../lib/style";
 import { variants } from "../lib/variants";
@@ -144,7 +144,7 @@ export function NavigationMenuContent({ class: look, render, children, ...props 
   );
 }
 
-export type NavigationMenuPositionerProps = { render?: Render } & Props<"div"> & Placement & { anchor?: string };
+export type NavigationMenuPositionerProps = { render?: Render } & Props<"div"> & FixedPlacement & { anchor?: string };
 
 export function NavigationMenuPositioner({
   class: look,

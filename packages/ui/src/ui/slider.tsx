@@ -132,6 +132,9 @@ export function Slider({
   thumbCollisionBehavior = "push",
   onValueChange,
   onValueCommitted,
+  "aria-label": label,
+  "aria-labelledby": labelledBy,
+  "aria-describedby": describedBy,
   render,
   ...props
 }: SliderProps) {
@@ -271,6 +274,9 @@ export function Slider({
       of={render ?? <div />}
       role="group"
       data-slot="slider"
+      aria-label={label}
+      aria-labelledby={labelledBy}
+      aria-describedby={describedBy}
       {...props}
       class={cn("data-horizontal:w-full data-vertical:h-full", look)}
       ref={root}
@@ -305,9 +311,9 @@ export function Slider({
             disabled: off,
             name,
             form,
-            label: props["aria-label"],
-            labelledBy: props["aria-labelledby"],
-            describedBy: props["aria-describedby"],
+            label,
+            labelledBy,
+            describedBy,
             format,
             locale: locale ?? undefined,
           }}

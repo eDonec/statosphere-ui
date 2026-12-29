@@ -5,6 +5,7 @@ import behaviour, { type ModalOptions } from "../behaviours/modal.client";
 import trapFocus from "../behaviours/trap-focus.client";
 import { type ClassValue, cn } from "./cn";
 import { FirstTrigger, Opening, type OpenProps } from "./opening";
+import { FocusBy, type FocusWish } from "./focus-by";
 import type { Props } from "./props";
 import type { ButtonPartProps, Render } from "./slot";
 
@@ -102,8 +103,8 @@ export function ModalClose({ nativeButton = true, disabled, render, children, ..
 }
 
 export interface ModalFocus {
-  initialFocus?: string | false;
-  finalFocus?: string | false;
+  initialFocus?: FocusWish;
+  finalFocus?: FocusWish;
 }
 
 export function ModalPortal({ initialFocus, finalFocus, children, ...props }: Props<"dialog"> & ModalFocus) {
@@ -117,9 +118,10 @@ export function ModalPortal({ initialFocus, finalFocus, children, ...props }: Pr
       {...(modal ? {} : { popover: dismissable ? "auto" : "manual" })}
       {...(initialFocus === false ? { autofocus: true } : {})}
       {...props}
-      use={behaviour.with({ ...options, first: initialFocus, last: finalFocus })}
+      use={behaviour.with({ ...options, first: typeof initialFocus === "function" ? undefined : initialFocus, last: typeof finalFocus === "function" ? undefined : finalFocus })}
     >
       {children}
+      {(typeof initialFocus === "function" || typeof finalFocus === "function") && <FocusBy id={id} first={typeof initialFocus === "function" ? initialFocus : undefined} last={typeof finalFocus === "function" ? finalFocus : undefined} />}
     </dialog>
   );
 }

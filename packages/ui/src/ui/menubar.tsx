@@ -78,13 +78,13 @@ export function MenubarTrigger({ class: look, ...props }: Of<typeof DropdownMenu
   return <DropdownMenuTrigger data-slot="menubar-trigger" class={cn("cn-menubar-trigger flex items-center outline-hidden select-none", look)} {...props} />;
 }
 
-export function MenubarContent({ class: look, align = "start", alignOffset = -4, sideOffset = 8, ...props }: MenuPopupProps) {
+export function MenubarContent({ class: look, align = "start", ...props }: MenuPopupProps) {
   return (
     <DropdownMenuContent
       data-slot="menubar-content"
       align={align}
-      alignOffset={alignOffset}
-      sideOffset={sideOffset}
+      shift={-4}
+      gap={8}
       class={cn("cn-menubar-content cn-menubar-content-logical", look)}
       {...props}
     />

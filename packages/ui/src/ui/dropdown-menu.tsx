@@ -42,9 +42,9 @@ export function DropdownMenuTrigger(props: MenuTriggerProps) {
 const content =
   "cn-dropdown-menu-content cn-dropdown-menu-content-logical isolate z-50 max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto outline-none data-closed:overflow-hidden";
 
-export function DropdownMenuContent({ class: look, sideOffset = 4, ...props }: MenuPopupProps) {
+export function DropdownMenuContent({ class: look, ...props }: MenuPopupProps) {
   const color = $use(MenuColor);
-  return <MenuPopup data-slot="dropdown-menu-content" sideOffset={sideOffset} class={colored(color, content, "cn-menu-target cn-menu-translucent", look)} {...props} />;
+  return <MenuPopup data-slot="dropdown-menu-content" gap={4} class={colored(color, content, "cn-menu-target cn-menu-translucent", look)} {...props} />;
 }
 
 export function DropdownMenuGroup(props: Props<"div"> & { render?: Render }) {
@@ -98,14 +98,14 @@ export function DropdownMenuSubTrigger({ class: look, inset, children, ...props 
   );
 }
 
-export function DropdownMenuSubContent({ class: look, side = "right", alignOffset = -3, ...props }: Omit<MenuPopupProps, "sub">) {
+export function DropdownMenuSubContent({ class: look, side = "right", ...props }: Omit<MenuPopupProps, "sub">) {
   const color = $use(MenuColor);
   return (
     <MenuPopup
       sub
       data-slot="dropdown-menu-sub-content"
       side={side}
-      alignOffset={alignOffset}
+      shift={-3}
       class={colored(color, content, "cn-dropdown-menu-sub-content cn-menu-target cn-menu-translucent w-auto", look)}
       {...props}
     />

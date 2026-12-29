@@ -50,31 +50,31 @@
       "ported": "packages/ui/test/browser/hover-card.test.ts > Hover Card > stands at its side with the offsets"
     },
     "<PreviewCard.Positioner /> > prop: sideOffset > offsets the side when a function is specified": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > HoverCard: sideOffset gets the sizes of the popup and its trigger"
     },
     "<PreviewCard.Positioner /> > prop: sideOffset > can read the latest side inside sideOffset": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > HoverCard: sideOffset reads the side that the popup took"
     },
     "<PreviewCard.Positioner /> > prop: sideOffset > can read the latest align inside sideOffset": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > HoverCard: sideOffset reads the alignment that the popup took"
     },
     "<PreviewCard.Positioner /> > prop: sideOffset > reads logical side inside sideOffset": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > HoverCard: sideOffset reads a side of the writing direction"
     },
     "<PreviewCard.Positioner /> > prop: alignOffset > offsets the align when a number is specified": {
       "ported": "packages/ui/test/browser/hover-card.test.ts > Hover Card > stands at its side with the offsets"
     },
     "<PreviewCard.Positioner /> > prop: alignOffset > offsets the align when a function is specified": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > HoverCard: alignOffset gets them too"
     },
     "<PreviewCard.Positioner /> > prop: alignOffset > can read the latest side inside alignOffset": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > HoverCard: alignOffset reads the side that the popup took"
     },
     "<PreviewCard.Positioner /> > prop: alignOffset > can read the latest align inside alignOffset": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > HoverCard: alignOffset reads the alignment that the popup took"
     },
     "<PreviewCard.Positioner /> > prop: alignOffset > reads logical side inside alignOffset": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > HoverCard: alignOffset reads a side of the writing direction"
     },
     "<PreviewCard.Positioner /> > uses transform positioning without Viewport": {
       "excluded": "Tests the props of a part. shadcn's HoverCardContent renders the positioner itself and passes nothing to it."

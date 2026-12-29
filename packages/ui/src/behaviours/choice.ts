@@ -64,7 +64,8 @@ export function choice({ store, list, signal, render, show, hide, isOpen, fixed,
   };
   const labelOf = (key: string): string => {
     const option = optionOf(key);
-    return (option?.dataset.label ?? option?.textContent ?? labels.get(key)) || key;
+    if (!option) return labels.get(key) || key;
+    return option.dataset.label === "" ? option.textContent : (option.dataset.label ?? key);
   };
   const report = (name: string, detail: unknown): boolean => store.dispatchEvent(new CustomEvent(name, { bubbles: name === "change", cancelable: true, detail }));
   const ask = (open: boolean): boolean => {

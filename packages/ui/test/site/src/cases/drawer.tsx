@@ -205,3 +205,22 @@ export const SnapsHeld = () => {
     </div>
   );
 };
+
+export const Redirect = () => (
+  <Drawer showSwipeHandle>
+    <DrawerTrigger>Open Drawer</DrawerTrigger>
+    <DrawerContent>
+      <DrawerTitle>Drawer</DrawerTitle>
+      <a href="/drawer/LongPage/">another route</a>
+    </DrawerContent>
+  </Drawer>
+);
+
+export const LongPage = () => (
+  <div>
+    <p class="pb-[120vh]">scroll down</p>
+    <p data-testid="far" class="py-32">
+      content only visible after scroll
+    </p>
+  </div>
+);

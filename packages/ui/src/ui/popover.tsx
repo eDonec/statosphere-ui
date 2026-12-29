@@ -9,6 +9,8 @@ import { type Children, Slot } from "statosphere";
 import { cn } from "../lib/cn";
 import { type Placement, offsets, placed } from "../lib/placement";
 import { FirstTrigger, Opening, type OpenProps } from "../lib/opening";
+import { FocusBy, type FocusWish } from "../lib/focus-by";
+import { OffsetBy } from "../lib/offset-by";
 import type { Props } from "../lib/props";
 import { styled } from "../lib/style";
 import type { ButtonPartProps, Render } from "../lib/slot";
@@ -97,9 +99,9 @@ export function PopoverTrigger({ handle, openOnHover = false, delay = 300, close
   );
 }
 
-export type PopoverContentProps = { render?: Render } & Omit<Props<"div">, "id"> & Placement & { initialFocus?: string | false; finalFocus?: string | false };
+export type PopoverContentProps = { render?: Render } & Omit<Props<"div">, "id"> & Placement & { initialFocus?: FocusWish; finalFocus?: FocusWish };
 
-export function PopoverContent({ side = "bottom", align = "center", sideOffset = 4, alignOffset = 0, initialFocus, finalFocus, class: look, style, children, render, ...props }: PopoverContentProps) {
+export function PopoverContent({ side = "bottom", align = "center", sideOffset, alignOffset, initialFocus, finalFocus, class: look, style, children, render, ...props }: PopoverContentProps) {
   const { id, modal, open } = $use(PopoverContext);
   return (
     <div class="anchoring">
@@ -116,7 +118,7 @@ export function PopoverContent({ side = "bottom", align = "center", sideOffset =
         data-align={align}
         data-modal={modal ? "" : undefined}
         data-unfocused={initialFocus === false ? "" : undefined}
-        style={styled(offsets(`--${id}`, sideOffset, alignOffset), style)}
+        style={styled(offsets(`--${id}`, sideOffset ?? 4, alignOffset ?? 0), style)}
         {...props}
         class={cn(placed(side, align), "any-side cn-popover-content cn-popover-content-logical z-50 w-72 origin-(--transform-origin) outline-hidden", look)}
         use={popover.with({ open: open || undefined })}
@@ -125,7 +127,9 @@ export function PopoverContent({ side = "bottom", align = "center", sideOffset =
       </Slot>
       {align !== "center" && <span hidden use={quarter.with({ of: id })} />}
       {modal && <span hidden use={shield.with({ of: id })} />}
-      {(initialFocus || finalFocus !== undefined) && <span hidden use={popoverFocus.with({ of: id, first: initialFocus, last: finalFocus })} />}
+      {(typeof initialFocus === "string" || typeof finalFocus === "string" || finalFocus === false) && <span hidden use={popoverFocus.with({ of: id, first: typeof initialFocus === "function" ? undefined : initialFocus, last: typeof finalFocus === "function" ? undefined : finalFocus })} />}
+      {(typeof initialFocus === "function" || typeof finalFocus === "function") && <FocusBy id={id} first={typeof initialFocus === "function" ? initialFocus : undefined} last={typeof finalFocus === "function" ? finalFocus : undefined} />}
+      {(typeof sideOffset === "function" || typeof alignOffset === "function") && <OffsetBy id={id} side={typeof sideOffset === "function" ? sideOffset : undefined} align={typeof alignOffset === "function" ? alignOffset : undefined} />}
     </div>
   );
 }

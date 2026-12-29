@@ -5,6 +5,8 @@ import menuHover from "../behaviours/menu-hover.client";
 import { cn } from "./cn";
 import { type Placement, offsets, placed } from "./placement";
 import { FirstTrigger, Opening, type OpenProps } from "./opening";
+import { FocusBy, type FocusWish } from "./focus-by";
+import { OffsetBy } from "./offset-by";
 import type { Props } from "./props";
 import { styled } from "./style";
 import type { ButtonPartProps, Render } from "./slot";
@@ -129,9 +131,9 @@ export function MenuArea({ render, style, children, ...props }: MenuAreaProps) {
   );
 }
 
-export type MenuPopupProps = Props<"div"> & Placement & { sub?: boolean; finalFocus?: string | false; render?: Render };
+export type MenuPopupProps = Props<"div"> & Placement & { sub?: boolean; gap?: number; shift?: number; finalFocus?: FocusWish; render?: Render };
 
-export function MenuPopup({ sub = false, finalFocus, side = "bottom", align = "start", sideOffset = 0, alignOffset = 0, class: look, style, render, children, ...props }: MenuPopupProps) {
+export function MenuPopup({ sub = false, finalFocus, side = "bottom", align = "start", gap = 0, shift = 0, sideOffset, alignOffset, class: look, style, render, children, ...props }: MenuPopupProps) {
   const { id, apart, modal, atCursor, lying, options, marks } = $use(MenuContext);
   const disabled = $use(MenuDisabled);
   const named = $use(MenuTriggerId);
@@ -147,7 +149,7 @@ export function MenuPopup({ sub = false, finalFocus, side = "bottom", align = "s
     ...marks,
     "aria-disabled": disabled || undefined,
     class: cn(placed(side, align), atCursor ? "at-cursor" : sub && "any-side", "outline-none", look),
-    style: styled(offsets(anchorOf(id), sideOffset, alignOffset), style),
+    style: styled(offsets(anchorOf(id), sideOffset ?? gap, alignOffset ?? shift), style),
   } as const;
   return (
     <div class="anchoring">
@@ -156,14 +158,16 @@ export function MenuPopup({ sub = false, finalFocus, side = "bottom", align = "s
           {children}
         </Slot>
       ) : atCursor ? (
-        <Slot of={render ?? <div />} {...attributes} data-modal="" {...props} use={contextMenu.with({ ...options, last: finalFocus })}>
+        <Slot of={render ?? <div />} {...attributes} data-modal="" {...props} use={contextMenu.with({ ...options, last: typeof finalFocus === "function" ? undefined : finalFocus })}>
           {children}
         </Slot>
       ) : (
-        <Slot of={render ?? <div />} {...attributes} data-modal={modal || undefined} {...props} use={menu.with({ ...options, last: finalFocus })}>
+        <Slot of={render ?? <div />} {...attributes} data-modal={modal || undefined} {...props} use={menu.with({ ...options, last: typeof finalFocus === "function" ? undefined : finalFocus })}>
           {children}
         </Slot>
       )}
+      {(typeof sideOffset === "function" || typeof alignOffset === "function") && <OffsetBy id={id} side={typeof sideOffset === "function" ? sideOffset : undefined} align={typeof alignOffset === "function" ? alignOffset : undefined} />}
+      {(typeof finalFocus === "function") && <FocusBy id={id} last={typeof finalFocus === "function" ? finalFocus : undefined} />}
     </div>
   );
 }

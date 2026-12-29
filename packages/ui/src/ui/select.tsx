@@ -3,10 +3,12 @@ import { type Children, Slot } from "statosphere";
 import select from "../behaviours/select.client";
 import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
-import { type Change, ChoiceStore, flat, type Groups, type Items, isText, jsonOf, keyOf, labelOf, textOf } from "../lib/listbox";
+import { type Change, ChoiceStore, flat, type Groups, type Items, isText, jsonOf, keyOf, labelOf, nameIn, namesOf, textOf } from "../lib/listbox";
 import { MenuGroup, MenuLabel } from "../lib/menu";
 import { colored, MenuColor } from "../lib/menu-color";
 import { type Placement, offsets, placed } from "../lib/placement";
+import { FocusBy, type FocusWish } from "../lib/focus-by";
+import { OffsetBy } from "../lib/offset-by";
 import type { Props } from "../lib/props";
 import { styled } from "../lib/style";
 import type { ButtonPartProps, Render } from "../lib/slot";
@@ -17,8 +19,6 @@ interface Root {
   picked: readonly unknown[];
   items: Items<unknown> | undefined;
   label(value: unknown): Children | undefined;
-  key(value: unknown): string;
-  same(item: unknown, value: unknown): boolean;
   multiple: boolean;
   modal: boolean;
   plain: boolean;
@@ -26,6 +26,7 @@ interface Root {
 }
 
 const SelectContext = $context<Root>();
+const SelectText = $context<{ key(value: unknown): string; name(value: unknown): string | undefined; same(item: unknown, value: unknown): boolean }>();
 const SelectField = $context<{ disabled: boolean; readOnly: boolean; required: boolean }>();
 
 export interface SelectProps<Value, Multiple extends boolean = boolean> {
@@ -69,7 +70,7 @@ export function Select<Value, Multiple extends boolean = false>({
   itemToStringLabel,
   itemToStringValue,
   isItemEqualToValue,
-  name,
+  name: field,
   form,
   autoComplete,
   required = false,
@@ -85,16 +86,20 @@ export function Select<Value, Multiple extends boolean = false>({
   const key = (one: unknown): string => (one !== null && itemToStringValue ? itemToStringValue(one as Value) : keyOf(one));
   const list = flat(items as Items<unknown> | Groups<unknown> | undefined);
   const label = (one: unknown): Children | undefined => (one !== null && itemToStringLabel ? itemToStringLabel(one as Value) : labelOf(one, list));
+  const names = namesOf(list);
+  const name = (one: unknown): string | undefined => (one !== null && itemToStringLabel ? itemToStringLabel(one as Value) : nameIn(one, names));
   const same = (item: unknown, one: unknown): boolean => (isItemEqualToValue && item !== null ? isItemEqualToValue(item as Value, one as Value) : key(item) === key(one));
-  const root: Root = { id, labels: { trigger: own ?? `${id}-trigger` }, picked, items: list, label, key, same, multiple, modal, plain: !highlightItemOnHover, begin };
+  const root: Root = { id, labels: { trigger: own ?? `${id}-trigger` }, picked, items: list, label, multiple, modal, plain: !highlightItemOnHover, begin };
   const stored = picked.length || multiple ? picked.map((one) => ({ key: key(one), label: textOf(label(one), key(one)), json: jsonOf(one) })) : [{ key: "", label: "", json: "null" }];
   return (
     <SelectContext.Provider value={root}>
-      <SelectField.Provider value={{ disabled, readOnly, required }}>{children}</SelectField.Provider>
+      <SelectText.Provider value={{ key, name, same }}>
+        <SelectField.Provider value={{ disabled, readOnly, required }}>{children}</SelectField.Provider>
+      </SelectText.Provider>
       <ChoiceStore
         id={`${id}-store`}
         first={stored}
-        name={name}
+        name={field}
         form={form}
         autocomplete={autoComplete as "off" | undefined}
         required={required}
@@ -122,7 +127,8 @@ export type SelectValueProps = { render?: Render } & Omit<Props<"span">, "childr
 
 export function SelectValue({ class: look, placeholder, children, render, ...props }: SelectValueProps) {
   const root = $use(SelectContext);
-  const { picked, items, multiple, label, key } = root;
+  const { picked, items, multiple, label } = root;
+  const { key } = $use(SelectText);
   const write = typeof children === "function" ? (children as (value: unknown) => Children) : undefined;
   const none = label(null) ?? placeholder;
   const known: readonly unknown[] = Array.isArray(items) ? items.map((item) => item.value) : Object.keys(items ?? {});
@@ -150,7 +156,8 @@ export function SelectValue({ class: look, placeholder, children, render, ...pro
 export type SelectTriggerProps = { render?: Render } & Props<"button"> & { size?: "sm" | "default"; nativeButton?: boolean };
 
 export function SelectTrigger({ class: look, size = "default", nativeButton = true, id: own, style, children, render, ...props }: SelectTriggerProps) {
-  const { id, labels, picked, key } = $use(SelectContext);
+  const { id, labels, picked } = $use(SelectContext);
+  const { key } = $use(SelectText);
   const { disabled, readOnly, required } = $use(SelectField);
   labels.trigger = String(own ?? labels.trigger);
   return (
@@ -192,9 +199,9 @@ export function SelectTrigger({ class: look, size = "default", nativeButton = tr
   );
 }
 
-export type SelectContentProps = { render?: Render } & Props<"div"> & Placement & { alignItemWithTrigger?: boolean; finalFocus?: string | false };
+export type SelectContentProps = { render?: Render } & Props<"div"> & Placement & { alignItemWithTrigger?: boolean; finalFocus?: FocusWish };
 
-export function SelectContent({ class: look, side = "bottom", sideOffset = 4, align = "center", alignOffset = 0, alignItemWithTrigger = true, finalFocus, style, children, render, ...props }: SelectContentProps) {
+export function SelectContent({ class: look, side = "bottom", sideOffset, align = "center", alignOffset, alignItemWithTrigger = true, finalFocus, style, children, render, ...props }: SelectContentProps) {
   const { id, labels, multiple, modal, plain, begin } = $use(SelectContext);
   const color = $use(MenuColor);
   return (
@@ -208,7 +215,7 @@ export function SelectContent({ class: look, side = "bottom", sideOffset = 4, al
         data-side={side}
         data-align={align}
         data-modal={modal || undefined}
-        style={styled(offsets(`--${id}`, sideOffset, alignOffset), style)}
+        style={styled(offsets(`--${id}`, sideOffset ?? 4, alignOffset ?? 0), style)}
         {...props}
         class={colored(
           color,
@@ -227,12 +234,14 @@ export function SelectContent({ class: look, side = "bottom", sideOffset = 4, al
           aria-labelledby={labels.trigger}
           aria-multiselectable={multiple || undefined}
           class="outline-none"
-          use={select.with({ of: id, plain: plain || undefined, begin: begin || undefined, last: finalFocus })}
+          use={select.with({ of: id, plain: plain || undefined, begin: begin || undefined, last: typeof finalFocus === "function" ? undefined : finalFocus })}
         >
           {children}
         </div>
         <SelectScrollDownButton />
       </Slot>
+      {(typeof sideOffset === "function" || typeof alignOffset === "function") && <OffsetBy id={id} side={typeof sideOffset === "function" ? sideOffset : undefined} align={typeof alignOffset === "function" ? alignOffset : undefined} />}
+      {(typeof finalFocus === "function") && <FocusBy id={id} last={typeof finalFocus === "function" ? finalFocus : undefined} />}
     </div>
   );
 }
@@ -246,9 +255,10 @@ export function SelectLabel({ class: look, ...props }: SelectLabelProps) {
 export type SelectItemProps = { render?: Render } & Omit<Props<"div">, "disabled"> & { value?: unknown; label?: string; disabled?: boolean };
 
 export function SelectItem({ class: look, value = null, label: name, disabled = false, children, render, ...props }: SelectItemProps) {
-  const { picked, key, same, label } = $use(SelectContext);
+  const { picked } = $use(SelectContext);
+  const { key, name: nameFor, same } = $use(SelectText);
   const own = key(value);
-  const shown = label(value) ?? own;
+  const shown = nameFor(value) ?? own;
   return (
     <Slot
       of={render ?? <div />}
@@ -257,7 +267,7 @@ export function SelectItem({ class: look, value = null, label: name, disabled = 
       data-slot="select-item"
       data-value={own}
       data-json={jsonOf(value)}
-      data-label={isText(shown) && shown !== children ? String(shown) : undefined}
+      data-label={shown === own ? undefined : shown}
       data-name={name as string | undefined}
       aria-selected={picked.some((one) => same(value, one))}
       {...props}

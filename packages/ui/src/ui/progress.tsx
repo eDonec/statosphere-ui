@@ -20,6 +20,7 @@ export type ProgressProps = { render?: Render } & Props<"div"> & {
   max?: number;
   format?: Intl.NumberFormatOptions;
   locale?: string;
+  getAriaValueText?: (text: string, value: number | null) => string;
 };
 
 const write = (value: number | null, locale: string, options: string, scale: number): string =>
@@ -28,7 +29,7 @@ const write = (value: number | null, locale: string, options: string, scale: num
 const statusOf = (value: number | null, max: number): Status =>
   value == null || !Number.isFinite(value) ? "indeterminate" : value === max ? "complete" : "progressing";
 
-export function Progress({ class: look, children, value, min = 0, max = 100, format, locale = "en-US", "aria-valuetext": said, render, ...props }: ProgressProps) {
+export function Progress({ class: look, children, value, min = 0, max = 100, format, locale = "en-US", "aria-valuetext": said, "aria-label": named, getAriaValueText, render, ...props }: ProgressProps) {
   const label = $id();
   const options = JSON.stringify(format ?? { style: "percent" });
   const scale = format ? 1 : 100;
@@ -37,13 +38,14 @@ export function Progress({ class: look, children, value, min = 0, max = 100, for
       of={render ?? <div />}
       data-slot="progress"
       role="progressbar"
-      aria-labelledby={children && !props["aria-label"] ? label : undefined}
+      aria-labelledby={children && !named ? label : undefined}
+      aria-label={named}
       aria-valuemin={min}
       aria-valuemax={max}
       {...props}
       class={cn("cn-progress-root flex flex-wrap gap-3", look)}
       aria-valuenow={value ?? undefined}
-      aria-valuetext={said ?? (value == null ? "indeterminate progress" : write(value, locale, options, scale))}
+      aria-valuetext={said ?? (getAriaValueText ? getAriaValueText(write(value, locale, options, scale), value) : value == null ? "indeterminate progress" : write(value, locale, options, scale))}
       data-indeterminate={statusOf(value, max) === "indeterminate" ? "" : undefined}
       data-progressing={statusOf(value, max) === "progressing" ? "" : undefined}
       data-complete={statusOf(value, max) === "complete" ? "" : undefined}

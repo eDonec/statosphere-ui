@@ -50,34 +50,34 @@
       "ported": "packages/ui/test/browser/popover.test.ts > Popover > stands at its side with the offsets"
     },
     "<Popover.Positioner /> > prop: sideOffset > offsets the side when a function is specified": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > Popover: sideOffset gets the sizes of the popup and its trigger"
     },
     "<Popover.Positioner /> > prop: sideOffset > can read the latest side inside sideOffset": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > Popover: sideOffset reads the side that the popup took"
     },
     "<Popover.Positioner /> > prop: sideOffset > can read the latest align inside sideOffset": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > Popover: sideOffset reads the alignment that the popup took"
     },
     "<Popover.Positioner /> > prop: sideOffset > reads logical side inside sideOffset": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > Popover: sideOffset reads a side of the writing direction"
     },
     "<Popover.Positioner /> > prop: sideOffset > reads logical side inside sideOffset in RTL mode": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > Popover: sideOffset reads a side of the writing direction in a page from right to left"
     },
     "<Popover.Positioner /> > prop: alignOffset > offsets the align when a number is specified": {
       "ported": "packages/ui/test/browser/popover.test.ts > Popover > stands at its side with the offsets"
     },
     "<Popover.Positioner /> > prop: alignOffset > offsets the align when a function is specified": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > Popover: alignOffset gets them too"
     },
     "<Popover.Positioner /> > prop: alignOffset > can read the latest side inside alignOffset": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > Popover: alignOffset reads the side that the popup took"
     },
     "<Popover.Positioner /> > prop: alignOffset > can read the latest align inside alignOffset": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > Popover: alignOffset reads the alignment that the popup took"
     },
     "<Popover.Positioner /> > prop: alignOffset > reads logical side inside alignOffset": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > Popover: alignOffset reads a side of the writing direction"
     },
     "<Popover.Positioner /> > remains anchored if keepMounted=false": {
       "excluded": "Tests the props of a part. shadcn's PopoverContent renders the positioner itself and passes nothing to it."

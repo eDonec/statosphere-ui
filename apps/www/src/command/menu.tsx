@@ -11,7 +11,7 @@ import search from "../behaviours/search.client";
 import type { Kind } from "./data";
 
 const row =
-  "h-9 rounded-md! border border-transparent px-3! aria-selected:border-input aria-selected:bg-input/50 **:data-note:ms-auto **:data-note:text-xs **:data-note:font-normal **:data-note:text-muted-foreground [&_.cn-command-item-indicator]:hidden";
+  "h-9 rounded-md! border border-transparent px-3! aria-selected:border-input [&_svg]:text-muted-foreground aria-selected:bg-input/50 **:data-note:ms-auto **:data-note:text-xs **:data-note:font-normal **:data-note:text-muted-foreground [&_.cn-command-item-indicator]:hidden";
 
 const marks: Record<Kind, Children> = {
   page: <IconArrowRight />,
@@ -58,7 +58,7 @@ export const CommandMenu = () => (
           <DialogTitle>Search documentation...</DialogTitle>
           <DialogDescription>Search for a command to run...</DialogDescription>
         </DialogHeader>
-        <Command shouldFilter={false} class="rounded-none! bg-transparent p-0 **:data-[slot=command-input-wrapper]:p-0 **:data-[slot=input-group]:h-9! **:data-[slot=input-group]:border-input **:data-[slot=input-group]:bg-input/50">
+        <Command shouldFilter={false} class="rounded-none! bg-transparent p-0 **:data-[slot=command-input-wrapper]:p-0 **:data-[slot=input-group]:min-h-9 **:data-[slot=input-group]:border-input **:data-[slot=input-group]:bg-input/50">
           <div class="relative">
             <CommandInput placeholder="Search documentation..." />
             <Spinner class="pointer-events-none absolute end-3 top-2.5 z-10 hidden size-4 text-muted-foreground group-aria-busy/search:block" />

@@ -82,7 +82,7 @@ export function ThemeCode() {
     >
       <Dialog>
         <DialogTrigger
-          render={<Button variant="secondary" size="icon-sm" class="rounded-lg border bg-transparent" />}
+          render={<Button variant="secondary" size="icon-sm" class="rounded-lg border-border bg-transparent" />}
         >
           <IconCopy />
           <span class="sr-only">Copy Code</span>

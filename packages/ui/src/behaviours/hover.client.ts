@@ -203,13 +203,16 @@ export default (element: HTMLElement, { for: id, card, group: name, timeout = 40
         clearTimeout(wait);
         wait = undefined;
         if (!isOpen() || !hovered) return;
-        if (event.timeStamp - hovered < 500) event.preventDefault();
+        const stays = event.timeStamp - hovered < 500;
+        if (stays) event.preventDefault();
         hovered = 0;
         delete popup.dataset.hovered;
+        if (stays) popup.dispatchEvent(new Event("stay"));
         trigger.toggleAttribute("data-pressed", isOpen());
       });
       continue;
     }
+    if (!card && trigger.dataset.keep === undefined) on(trigger, "click", () => hide());
     on(trigger, "focusin", (event) => {
       if (blocked || layer(event) !== trigger || !(event.target as Element).matches(":focus-visible")) return;
       show(trigger);

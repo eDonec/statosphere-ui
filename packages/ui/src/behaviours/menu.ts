@@ -1,4 +1,4 @@
-import { follow, inside, isRtl, leave, opener, type Point, reflect, seen, shield, triggersOf } from "./popup";
+import { clickedOutside, follow, inside, isRtl, leave, opener, type Point, reflect, seen, shield, triggersOf } from "./popup";
 
 export interface MenuOptions {
   still?: boolean;
@@ -79,7 +79,7 @@ export function startMenu(menu: HTMLElement, { still, plain, escapeAll, open, la
     (event) => {
       if (event.target !== menu) return;
       if ((event as ToggleEvent).newState === "closed") {
-        if (menu.contains(document.activeElement)) ((before as HTMLElement | null) ?? opener(menu))?.focus({ preventScroll: true });
+        if (menu.contains(document.activeElement) || (document.activeElement === document.body && !("hovered" in menu.dataset))) ((before as HTMLElement | null) ?? opener(menu))?.focus({ preventScroll: true });
         return;
       }
       const named = document.getElementById(menu.dataset.trigger ?? "");
@@ -88,6 +88,8 @@ export function startMenu(menu: HTMLElement, { still, plain, escapeAll, open, la
     },
     true,
   );
+
+  clickedOutside(menu, () => triggersOf(menu), signal, () => menu.hidePopover());
 
   menu.addEventListener(
     "follow",

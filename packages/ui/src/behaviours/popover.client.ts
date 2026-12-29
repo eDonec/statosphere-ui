@@ -1,5 +1,5 @@
 import { tabbables } from "../lib/tabbable";
-import { follow, leave, opener, reflect, seen, shield, triggersOf } from "./popup";
+import { clickedOutside, follow, leave, opener, reflect, seen, shield, triggersOf } from "./popup";
 
 export default (popup: HTMLElement, { open, first, last }: { open?: boolean; first?: string | false; last?: string | false }) => {
   const stop = new AbortController();
@@ -22,7 +22,16 @@ export default (popup: HTMLElement, { open, first, last }: { open?: boolean; fir
       if (within && (active === document.body || (active !== popup && popup.contains(active) && !seen(active!))) && popup.matches(":popover-open")) popup.focus({ preventScroll: true });
     }),
   );
+  const dismiss = (): void => {
+    if (popup.dispatchEvent(new Event("cancel", { cancelable: true }))) popup.hidePopover();
+  };
+  const enter = (): void => {
+    if (first === false || popup.contains(document.activeElement)) return;
+    const [one] = tabbables(popup);
+    ((first && document.getElementById(first)) || (popup.querySelector<HTMLElement>("[autofocus]") ?? (touched ? popup : (one ?? popup)))).focus({ preventScroll: true });
+  };
   shield(popup, signal);
+  clickedOutside(popup, () => triggers, signal, dismiss);
   popup.addEventListener("focusin", () => (within = true), { signal });
 
   popup.addEventListener(
@@ -45,9 +54,7 @@ export default (popup: HTMLElement, { open, first, last }: { open?: boolean; fir
         within = false;
         if (last !== undefined) leave(last, [...triggers].find((trigger) => trigger === document.activeElement));
       }
-      if (!shown || hovered || first === false || popup.contains(document.activeElement)) return;
-      const [one] = tabbables(popup);
-      ((first && document.getElementById(first)) || (popup.querySelector<HTMLElement>("[autofocus]") ?? (touched ? popup : (one ?? popup)))).focus({ preventScroll: true });
+      if (shown && !hovered) enter();
     },
     { signal },
   );
@@ -56,7 +63,7 @@ export default (popup: HTMLElement, { open, first, last }: { open?: boolean; fir
     (event) => {
       if (event.target !== popup) return;
       if (event.newState === "open") begin();
-      else if (last === undefined && popup.contains(document.activeElement)) ((source?.isConnected && source) || (before === document.body ? opener(popup) : (before as HTMLElement | null)))?.focus({ preventScroll: true });
+      else if (last === undefined && (popup.contains(document.activeElement) || (document.activeElement === document.body && !("hovered" in popup.dataset)))) ((source?.isConnected && source) || (before === document.body ? opener(popup) : (before as HTMLElement | null)))?.focus({ preventScroll: true });
     },
     { signal },
   );
@@ -71,14 +78,16 @@ export default (popup: HTMLElement, { open, first, last }: { open?: boolean; fir
     },
     { signal },
   );
-  popup.addEventListener(
-    "focusout",
-    ({ relatedTarget }) => {
-      if (relatedTarget) within = false;
-      if (relatedTarget instanceof Node && ![popup, ...triggers].some((area) => area.contains(relatedTarget)) && popup.dispatchEvent(new Event("cancel", { cancelable: true }))) popup.hidePopover();
-    },
-    { signal },
-  );
+  popup.addEventListener("stay", enter, { signal });
+  for (const part of [popup, ...triggers])
+    part.addEventListener(
+      "focusout",
+      ({ relatedTarget }) => {
+        if (part === popup && relatedTarget) within = false;
+        if (relatedTarget instanceof Node && popup.matches(":popover-open") && !("hovered" in popup.dataset) && ![popup, ...triggers].some((area) => area.contains(relatedTarget))) dismiss();
+      },
+      { signal },
+    );
   for (const trigger of triggers) {
     trigger.addEventListener(
       "click",

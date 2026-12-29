@@ -74,6 +74,18 @@ export default (dialog: HTMLDialogElement, { open, trap, first, last }: ModalOpt
     },
     { signal, capture: true },
   );
+  if (dialog.popover === "auto" && !trap) {
+    const triggers = document.querySelectorAll<HTMLElement>(`[commandfor="${dialog.id}"]`);
+    for (const part of [dialog, ...triggers])
+      part.addEventListener(
+        "focusout",
+        ({ relatedTarget }) => {
+          if (!(relatedTarget instanceof Node) || !dialog.matches(":popover-open") || [dialog, ...triggers].some((area) => area.contains(relatedTarget))) return;
+          if (dialog.dispatchEvent(new Event("cancel", { cancelable: true }))) dialog.hidePopover();
+        },
+        { signal },
+      );
+  }
   if (trap)
     dialog.addEventListener(
       "keydown",

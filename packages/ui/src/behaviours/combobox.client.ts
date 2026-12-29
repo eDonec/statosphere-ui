@@ -1,5 +1,5 @@
 import { choice, isOff as off, labelled, nameOf, optionAt } from "./choice";
-import { isRtl, reflect, seen, shield } from "./popup";
+import { clickedOutside, isRtl, reflect, seen, shield } from "./popup";
 import { isLetter, typeahead } from "./typeahead";
 
 export interface ComboboxOptions {
@@ -258,7 +258,11 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
     touched(event);
     pressed = 0;
   });
-  listen(input, "click", () => quiet || show());
+  listen(input, "click", () => {
+    if (quiet) return;
+    if (inside || popup.dataset.touch === undefined) show();
+    else setTimeout(() => signal.aborted || show(), 100);
+  });
   listen(input, "focusout", (event) => {
     const to = event.relatedTarget as Node | null;
     if (inline) {
@@ -337,9 +341,13 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
     const ended = pressed;
     setTimeout(() => pressed === ended && (pressed = 0));
   });
+  const parts = (): (Element | null | undefined)[] => [input, chips, ...triggers, ...clears];
   listen(document, "pointerdown", ({ target }) => {
-    if (!inline && isOpen() && ![popup, input, chips, ...triggers, ...clears].some((part) => part?.contains(target as Node))) hide();
+    if (inline || !isOpen() || [popup, ...parts()].some((part) => part?.contains(target as Node))) return;
+    hide();
+    if (inside && !isOpen()) document.addEventListener("pointerup", () => document.activeElement === document.body && button?.focus({ preventScroll: true }), { signal, once: true });
   }, true);
+  if (!inline) clickedOutside(popup, parts, signal, hide);
 
   for (const part of clears) {
     listen(part, "mousedown", (event) => event.preventDefault());

@@ -1,5 +1,5 @@
 import { choice, isOff as off, labelled, nameOf, optionAt } from "./choice";
-import { isRtl, leave, reflect, seen, shield } from "./popup";
+import { clickedOutside, isRtl, leave, reflect, seen, shield } from "./popup";
 import { isLetter, typeahead } from "./typeahead";
 
 export interface SelectOptions {
@@ -174,6 +174,7 @@ export default (list: HTMLElement, { plain, begin, last, of: id }: SelectOptions
     if (last !== undefined) leave(last, trigger);
     else if (document.activeElement === document.body || popup.contains(document.activeElement)) (before && before !== document.body ? (before as HTMLElement) : trigger).focus({ preventScroll: true });
   });
+  clickedOutside(popup, () => [trigger], signal, hide);
   listen(list, "scroll", grow);
   listen(window, "resize", () => "over" in popup.dataset && hide());
 

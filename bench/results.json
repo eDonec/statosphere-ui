@@ -6,9 +6,9 @@
   },
   "base": {
     "ours": {
-      "raw": 10388,
-      "gzip": 2868,
-      "brotli": 2498
+      "raw": 13383,
+      "gzip": 3428,
+      "brotli": 2989
     },
     "theirs": {
       "raw": 8946,
@@ -26,9 +26,9 @@
           "brotli": 689
         },
         "style": {
-          "raw": 7668,
-          "gzip": 1488,
-          "brotli": 1349
+          "raw": 7849,
+          "gzip": 1490,
+          "brotli": 1374
         },
         "html": {
           "raw": 4112,
@@ -51,6 +51,204 @@
       "merger": []
     },
     {
+      "name": "alert",
+      "ours": {
+        "script": {
+          "raw": 0,
+          "gzip": 0,
+          "brotli": 0
+        },
+        "style": {
+          "raw": 2748,
+          "gzip": 641,
+          "brotli": 591
+        },
+        "html": {
+          "raw": 499,
+          "gzip": 215,
+          "brotli": 156
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 28042,
+          "gzip": 11495,
+          "brotli": 10180
+        },
+        "style": {
+          "raw": 2748,
+          "gzip": 655,
+          "brotli": 611
+        }
+      },
+      "merger": []
+    },
+    {
+      "name": "alert-dialog",
+      "ours": {
+        "script": {
+          "raw": 0,
+          "gzip": 0,
+          "brotli": 0
+        },
+        "style": {
+          "raw": 20643,
+          "gzip": 2862,
+          "brotli": 2574
+        },
+        "html": {
+          "raw": 2037,
+          "gzip": 651,
+          "brotli": 527
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 97492,
+          "gzip": 34604,
+          "brotli": 31107
+        },
+        "style": {
+          "raw": 19457,
+          "gzip": 2849,
+          "brotli": 2559
+        }
+      },
+      "merger": []
+    },
+    {
+      "name": "aspect-ratio",
+      "ours": {
+        "script": {
+          "raw": 0,
+          "gzip": 0,
+          "brotli": 0
+        },
+        "style": {
+          "raw": 75,
+          "gzip": 34,
+          "brotli": 33
+        },
+        "html": {
+          "raw": 125,
+          "gzip": 113,
+          "brotli": 78
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 26316,
+          "gzip": 10862,
+          "brotli": 9609
+        },
+        "style": {
+          "raw": 75,
+          "gzip": 34,
+          "brotli": 38
+        }
+      },
+      "merger": []
+    },
+    {
+      "name": "avatar",
+      "ours": {
+        "script": {
+          "raw": 930,
+          "gzip": 526,
+          "brotli": 441
+        },
+        "style": {
+          "raw": 7114,
+          "gzip": 1299,
+          "brotli": 1198
+        },
+        "html": {
+          "raw": 1544,
+          "gzip": 589,
+          "brotli": 473
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 37922,
+          "gzip": 15110,
+          "brotli": 13427
+        },
+        "style": {
+          "raw": 6635,
+          "gzip": 1164,
+          "brotli": 1067
+        }
+      },
+      "merger": []
+    },
+    {
+      "name": "badge",
+      "ours": {
+        "script": {
+          "raw": 0,
+          "gzip": 0,
+          "brotli": 0
+        },
+        "style": {
+          "raw": 6840,
+          "gzip": 1115,
+          "brotli": 1008
+        },
+        "html": {
+          "raw": 429,
+          "gzip": 261,
+          "brotli": 197
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 32388,
+          "gzip": 13310,
+          "brotli": 11776
+        },
+        "style": {
+          "raw": 6676,
+          "gzip": 1136,
+          "brotli": 1023
+        }
+      },
+      "merger": []
+    },
+    {
+      "name": "breadcrumb",
+      "ours": {
+        "script": {
+          "raw": 0,
+          "gzip": 0,
+          "brotli": 0
+        },
+        "style": {
+          "raw": 1836,
+          "gzip": 510,
+          "brotli": 476
+        },
+        "html": {
+          "raw": 1607,
+          "gzip": 509,
+          "brotli": 414
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 33209,
+          "gzip": 13567,
+          "brotli": 12048
+        },
+        "style": {
+          "raw": 1780,
+          "gzip": 519,
+          "brotli": 478
+        }
+      },
+      "merger": []
+    },
+    {
       "name": "button",
       "ours": {
         "script": {
@@ -59,9 +257,9 @@
           "brotli": 0
         },
         "style": {
-          "raw": 10862,
-          "gzip": 1496,
-          "brotli": 1329
+          "raw": 11043,
+          "gzip": 1501,
+          "brotli": 1349
         },
         "html": {
           "raw": 356,
@@ -84,22 +282,121 @@
       "merger": []
     },
     {
+      "name": "button-group",
+      "ours": {
+        "script": {
+          "raw": 0,
+          "gzip": 0,
+          "brotli": 0
+        },
+        "style": {
+          "raw": 4255,
+          "gzip": 845,
+          "brotli": 780
+        },
+        "html": {
+          "raw": 1016,
+          "gzip": 391,
+          "brotli": 320
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 33456,
+          "gzip": 13601,
+          "brotli": 12055
+        },
+        "style": {
+          "raw": 3568,
+          "gzip": 838,
+          "brotli": 780
+        }
+      },
+      "merger": []
+    },
+    {
+      "name": "calendar",
+      "ours": {
+        "script": {
+          "raw": 22262,
+          "gzip": 9249,
+          "brotli": 8284
+        },
+        "style": {
+          "raw": 19856,
+          "gzip": 3028,
+          "brotli": 2739
+        },
+        "html": {
+          "raw": 259933,
+          "gzip": 10393,
+          "brotli": 4751
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 110497,
+          "gzip": 36755,
+          "brotli": 32674
+        },
+        "style": {
+          "raw": 18631,
+          "gzip": 2824,
+          "brotli": 2533
+        }
+      },
+      "merger": []
+    },
+    {
+      "name": "card",
+      "ours": {
+        "script": {
+          "raw": 0,
+          "gzip": 0,
+          "brotli": 0
+        },
+        "style": {
+          "raw": 5087,
+          "gzip": 1017,
+          "brotli": 912
+        },
+        "html": {
+          "raw": 754,
+          "gzip": 305,
+          "brotli": 253
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 27397,
+          "gzip": 11124,
+          "brotli": 9823
+        },
+        "style": {
+          "raw": 5087,
+          "gzip": 1048,
+          "brotli": 932
+        }
+      },
+      "merger": []
+    },
+    {
       "name": "carousel",
       "ours": {
         "script": {
-          "raw": 13492,
-          "gzip": 6535,
-          "brotli": 5976
+          "raw": 13641,
+          "gzip": 6660,
+          "brotli": 6102
         },
         "style": {
-          "raw": 13161,
-          "gzip": 2109,
-          "brotli": 1873
+          "raw": 13536,
+          "gzip": 2136,
+          "brotli": 1919
         },
         "html": {
-          "raw": 2246,
-          "gzip": 710,
-          "brotli": 567
+          "raw": 2245,
+          "gzip": 708,
+          "brotli": 570
         }
       },
       "theirs": {
@@ -126,8 +423,8 @@
         },
         "style": {
           "raw": 8467,
-          "gzip": 1498,
-          "brotli": 1328
+          "gzip": 1483,
+          "brotli": 1332
         },
         "html": {
           "raw": 874,
@@ -159,8 +456,8 @@
         },
         "style": {
           "raw": 203,
-          "gzip": 53,
-          "brotli": 50
+          "gzip": 51,
+          "brotli": 62
         },
         "html": {
           "raw": 397,
@@ -183,22 +480,88 @@
       "merger": []
     },
     {
+      "name": "combobox",
+      "ours": {
+        "script": {
+          "raw": 12220,
+          "gzip": 5760,
+          "brotli": 5127
+        },
+        "style": {
+          "raw": 47632,
+          "gzip": 5589,
+          "brotli": 4801
+        },
+        "html": {
+          "raw": 11353,
+          "gzip": 1782,
+          "brotli": 1456
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 188471,
+          "gzip": 67115,
+          "brotli": 59218
+        },
+        "style": {
+          "raw": 42385,
+          "gzip": 4738,
+          "brotli": 4142
+        }
+      },
+      "merger": []
+    },
+    {
+      "name": "command",
+      "ours": {
+        "script": {
+          "raw": 6496,
+          "gzip": 3579,
+          "brotli": 3142
+        },
+        "style": {
+          "raw": 40996,
+          "gzip": 4753,
+          "brotli": 4102
+        },
+        "html": {
+          "raw": 3803,
+          "gzip": 1089,
+          "brotli": 869
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 172875,
+          "gzip": 60419,
+          "brotli": 53264
+        },
+        "style": {
+          "raw": 38085,
+          "gzip": 4456,
+          "brotli": 3890
+        }
+      },
+      "merger": []
+    },
+    {
       "name": "context-menu",
       "ours": {
         "script": {
-          "raw": 7964,
-          "gzip": 4453,
-          "brotli": 3878
+          "raw": 8003,
+          "gzip": 4465,
+          "brotli": 3914
         },
         "style": {
-          "raw": 19169,
-          "gzip": 2748,
-          "brotli": 2448
+          "raw": 19329,
+          "gzip": 2753,
+          "brotli": 2470
         },
         "html": {
-          "raw": 5329,
-          "gzip": 1120,
-          "brotli": 901
+          "raw": 5387,
+          "gzip": 1128,
+          "brotli": 906
         }
       },
       "theirs": {
@@ -224,14 +587,14 @@
           "brotli": 0
         },
         "style": {
-          "raw": 19208,
-          "gzip": 2697,
-          "brotli": 2400
+          "raw": 19543,
+          "gzip": 2713,
+          "brotli": 2438
         },
         "html": {
-          "raw": 2217,
-          "gzip": 761,
-          "brotli": 614
+          "raw": 2238,
+          "gzip": 771,
+          "brotli": 624
         }
       },
       "theirs": {
@@ -249,22 +612,88 @@
       "merger": []
     },
     {
+      "name": "direction",
+      "ours": {
+        "script": {
+          "raw": 0,
+          "gzip": 0,
+          "brotli": 0
+        },
+        "style": {
+          "raw": 0,
+          "gzip": 0,
+          "brotli": 0
+        },
+        "html": {
+          "raw": 17,
+          "gzip": 33,
+          "brotli": 21
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 470,
+          "gzip": 305,
+          "brotli": 261
+        },
+        "style": {
+          "raw": 0,
+          "gzip": 0,
+          "brotli": 0
+        }
+      },
+      "merger": []
+    },
+    {
+      "name": "drawer",
+      "ours": {
+        "script": {
+          "raw": 6397,
+          "gzip": 2992,
+          "brotli": 2734
+        },
+        "style": {
+          "raw": 20351,
+          "gzip": 3449,
+          "brotli": 3122
+        },
+        "html": {
+          "raw": 6355,
+          "gzip": 1709,
+          "brotli": 1491
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 146929,
+          "gzip": 50516,
+          "brotli": 44730
+        },
+        "style": {
+          "raw": 18742,
+          "gzip": 3458,
+          "brotli": 3111
+        }
+      },
+      "merger": []
+    },
+    {
       "name": "dropdown-menu",
       "ours": {
         "script": {
-          "raw": 7713,
-          "gzip": 4295,
-          "brotli": 3787
+          "raw": 7752,
+          "gzip": 4308,
+          "brotli": 3817
         },
         "style": {
-          "raw": 22556,
-          "gzip": 2919,
-          "brotli": 2583
+          "raw": 22716,
+          "gzip": 2935,
+          "brotli": 2614
         },
         "html": {
-          "raw": 5679,
-          "gzip": 1186,
-          "brotli": 956
+          "raw": 5737,
+          "gzip": 1194,
+          "brotli": 961
         }
       },
       "theirs": {
@@ -282,6 +711,171 @@
       "merger": []
     },
     {
+      "name": "empty",
+      "ours": {
+        "script": {
+          "raw": 0,
+          "gzip": 0,
+          "brotli": 0
+        },
+        "style": {
+          "raw": 2304,
+          "gzip": 609,
+          "brotli": 567
+        },
+        "html": {
+          "raw": 840,
+          "gzip": 336,
+          "brotli": 260
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 28533,
+          "gzip": 11641,
+          "brotli": 10353
+        },
+        "style": {
+          "raw": 2304,
+          "gzip": 626,
+          "brotli": 577
+        }
+      },
+      "merger": []
+    },
+    {
+      "name": "field",
+      "ours": {
+        "script": {
+          "raw": 0,
+          "gzip": 0,
+          "brotli": 0
+        },
+        "style": {
+          "raw": 10407,
+          "gzip": 1840,
+          "brotli": 1690
+        },
+        "html": {
+          "raw": 2143,
+          "gzip": 759,
+          "brotli": 629
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 35611,
+          "gzip": 14172,
+          "brotli": 12625
+        },
+        "style": {
+          "raw": 10023,
+          "gzip": 1830,
+          "brotli": 1672
+        }
+      },
+      "merger": []
+    },
+    {
+      "name": "hover-card",
+      "ours": {
+        "script": {
+          "raw": 4235,
+          "gzip": 2152,
+          "brotli": 1918
+        },
+        "style": {
+          "raw": 10116,
+          "gzip": 1623,
+          "brotli": 1434
+        },
+        "html": {
+          "raw": 545,
+          "gzip": 316,
+          "brotli": 225
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 120097,
+          "gzip": 43827,
+          "brotli": 38847
+        },
+        "style": {
+          "raw": 6395,
+          "gzip": 1068,
+          "brotli": 953
+        }
+      },
+      "merger": []
+    },
+    {
+      "name": "input",
+      "ours": {
+        "script": {
+          "raw": 0,
+          "gzip": 0,
+          "brotli": 0
+        },
+        "style": {
+          "raw": 5456,
+          "gzip": 896,
+          "brotli": 827
+        },
+        "html": {
+          "raw": 279,
+          "gzip": 191,
+          "brotli": 144
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 51276,
+          "gzip": 20291,
+          "brotli": 18111
+        },
+        "style": {
+          "raw": 5456,
+          "gzip": 935,
+          "brotli": 854
+        }
+      },
+      "merger": []
+    },
+    {
+      "name": "input-group",
+      "ours": {
+        "script": {
+          "raw": 298,
+          "gzip": 224,
+          "brotli": 176
+        },
+        "style": {
+          "raw": 26358,
+          "gzip": 2630,
+          "brotli": 2344
+        },
+        "html": {
+          "raw": 1465,
+          "gzip": 539,
+          "brotli": 425
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 57896,
+          "gzip": 22253,
+          "brotli": 19901
+        },
+        "style": {
+          "raw": 26177,
+          "gzip": 2656,
+          "brotli": 2348
+        }
+      },
+      "merger": []
+    },
+    {
       "name": "input-otp",
       "ours": {
         "script": {
@@ -290,9 +884,9 @@
           "brotli": 1466
         },
         "style": {
-          "raw": 8523,
-          "gzip": 1632,
-          "brotli": 1472
+          "raw": 8687,
+          "gzip": 1640,
+          "brotli": 1496
         },
         "html": {
           "raw": 3234,
@@ -315,22 +909,121 @@
       "merger": []
     },
     {
+      "name": "item",
+      "ours": {
+        "script": {
+          "raw": 0,
+          "gzip": 0,
+          "brotli": 0
+        },
+        "style": {
+          "raw": 8692,
+          "gzip": 1603,
+          "brotli": 1453
+        },
+        "html": {
+          "raw": 1571,
+          "gzip": 568,
+          "brotli": 458
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 34716,
+          "gzip": 13890,
+          "brotli": 12295
+        },
+        "style": {
+          "raw": 8692,
+          "gzip": 1657,
+          "brotli": 1495
+        }
+      },
+      "merger": []
+    },
+    {
+      "name": "kbd",
+      "ours": {
+        "script": {
+          "raw": 0,
+          "gzip": 0,
+          "brotli": 0
+        },
+        "style": {
+          "raw": 1484,
+          "gzip": 354,
+          "brotli": 340
+        },
+        "html": {
+          "raw": 325,
+          "gzip": 145,
+          "brotli": 107
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 26476,
+          "gzip": 10884,
+          "brotli": 9632
+        },
+        "style": {
+          "raw": 1484,
+          "gzip": 366,
+          "brotli": 339
+        }
+      },
+      "merger": []
+    },
+    {
+      "name": "label",
+      "ours": {
+        "script": {
+          "raw": 0,
+          "gzip": 0,
+          "brotli": 0
+        },
+        "style": {
+          "raw": 942,
+          "gzip": 286,
+          "brotli": 260
+        },
+        "html": {
+          "raw": 188,
+          "gzip": 153,
+          "brotli": 108
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 26370,
+          "gzip": 10884,
+          "brotli": 9642
+        },
+        "style": {
+          "raw": 942,
+          "gzip": 305,
+          "brotli": 273
+        }
+      },
+      "merger": []
+    },
+    {
       "name": "menubar",
       "ours": {
         "script": {
-          "raw": 9872,
-          "gzip": 5500,
-          "brotli": 4850
+          "raw": 9911,
+          "gzip": 5515,
+          "brotli": 4879
         },
         "style": {
-          "raw": 34581,
-          "gzip": 3472,
-          "brotli": 2955
+          "raw": 34707,
+          "gzip": 3500,
+          "brotli": 2984
         },
         "html": {
-          "raw": 6038,
-          "gzip": 1303,
-          "brotli": 1059
+          "raw": 6096,
+          "gzip": 1310,
+          "brotli": 1068
         }
       },
       "theirs": {
@@ -348,6 +1041,171 @@
       "merger": []
     },
     {
+      "name": "native-select",
+      "ours": {
+        "script": {
+          "raw": 0,
+          "gzip": 0,
+          "brotli": 0
+        },
+        "style": {
+          "raw": 5772,
+          "gzip": 1027,
+          "brotli": 934
+        },
+        "html": {
+          "raw": 907,
+          "gzip": 435,
+          "brotli": 345
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 28014,
+          "gzip": 11610,
+          "brotli": 10318
+        },
+        "style": {
+          "raw": 5772,
+          "gzip": 1073,
+          "brotli": 991
+        }
+      },
+      "merger": []
+    },
+    {
+      "name": "navigation-menu",
+      "ours": {
+        "script": {
+          "raw": 7875,
+          "gzip": 3731,
+          "brotli": 3302
+        },
+        "style": {
+          "raw": 23078,
+          "gzip": 3123,
+          "brotli": 2825
+        },
+        "html": {
+          "raw": 2879,
+          "gzip": 1018,
+          "brotli": 842
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 139309,
+          "gzip": 50582,
+          "brotli": 44621
+        },
+        "style": {
+          "raw": 17262,
+          "gzip": 2440,
+          "brotli": 2193
+        }
+      },
+      "merger": []
+    },
+    {
+      "name": "pagination",
+      "ours": {
+        "script": {
+          "raw": 0,
+          "gzip": 0,
+          "brotli": 0
+        },
+        "style": {
+          "raw": 11969,
+          "gzip": 1721,
+          "brotli": 1558
+        },
+        "html": {
+          "raw": 2858,
+          "gzip": 715,
+          "brotli": 591
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 38468,
+          "gzip": 15576,
+          "brotli": 13837
+        },
+        "style": {
+          "raw": 11732,
+          "gzip": 1731,
+          "brotli": 1536
+        }
+      },
+      "merger": []
+    },
+    {
+      "name": "popover",
+      "ours": {
+        "script": {
+          "raw": 2092,
+          "gzip": 1181,
+          "brotli": 1036
+        },
+        "style": {
+          "raw": 10695,
+          "gzip": 1729,
+          "brotli": 1532
+        },
+        "html": {
+          "raw": 846,
+          "gzip": 409,
+          "brotli": 301
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 143821,
+          "gzip": 51562,
+          "brotli": 45471
+        },
+        "style": {
+          "raw": 6953,
+          "gzip": 1168,
+          "brotli": 1038
+        }
+      },
+      "merger": []
+    },
+    {
+      "name": "progress",
+      "ours": {
+        "script": {
+          "raw": 0,
+          "gzip": 0,
+          "brotli": 0
+        },
+        "style": {
+          "raw": 2293,
+          "gzip": 559,
+          "brotli": 519
+        },
+        "html": {
+          "raw": 732,
+          "gzip": 334,
+          "brotli": 263
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 35215,
+          "gzip": 14246,
+          "brotli": 12660
+        },
+        "style": {
+          "raw": 1971,
+          "gzip": 494,
+          "brotli": 464
+        }
+      },
+      "merger": []
+    },
+    {
       "name": "radio-group",
       "ours": {
         "script": {
@@ -357,8 +1215,8 @@
         },
         "style": {
           "raw": 7049,
-          "gzip": 1038,
-          "brotli": 923
+          "gzip": 1027,
+          "brotli": 940
         },
         "html": {
           "raw": 941,
@@ -390,8 +1248,8 @@
         },
         "style": {
           "raw": 4802,
-          "gzip": 933,
-          "brotli": 828
+          "gzip": 911,
+          "brotli": 829
         },
         "html": {
           "raw": 1707,
@@ -423,8 +1281,8 @@
         },
         "style": {
           "raw": 4759,
-          "gzip": 965,
-          "brotli": 869
+          "gzip": 953,
+          "brotli": 878
         },
         "html": {
           "raw": 1503,
@@ -447,21 +1305,186 @@
       "merger": []
     },
     {
+      "name": "select",
+      "ours": {
+        "script": {
+          "raw": 10248,
+          "gzip": 4895,
+          "brotli": 4354
+        },
+        "style": {
+          "raw": 21199,
+          "gzip": 3351,
+          "brotli": 3054
+        },
+        "html": {
+          "raw": 4640,
+          "gzip": 1212,
+          "brotli": 970
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 154924,
+          "gzip": 56662,
+          "brotli": 50473
+        },
+        "style": {
+          "raw": 17543,
+          "gzip": 2752,
+          "brotli": 2460
+        }
+      },
+      "merger": []
+    },
+    {
+      "name": "separator",
+      "ours": {
+        "script": {
+          "raw": 0,
+          "gzip": 0,
+          "brotli": 0
+        },
+        "style": {
+          "raw": 360,
+          "gzip": 110,
+          "brotli": 101
+        },
+        "html": {
+          "raw": 236,
+          "gzip": 151,
+          "brotli": 116
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 31039,
+          "gzip": 12773,
+          "brotli": 11301
+        },
+        "style": {
+          "raw": 360,
+          "gzip": 112,
+          "brotli": 114
+        }
+      },
+      "merger": []
+    },
+    {
+      "name": "sheet",
+      "ours": {
+        "script": {
+          "raw": 0,
+          "gzip": 0,
+          "brotli": 0
+        },
+        "style": {
+          "raw": 20511,
+          "gzip": 2741,
+          "brotli": 2459
+        },
+        "html": {
+          "raw": 2324,
+          "gzip": 806,
+          "brotli": 655
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 98328,
+          "gzip": 35225,
+          "brotli": 31510
+        },
+        "style": {
+          "raw": 17504,
+          "gzip": 2638,
+          "brotli": 2341
+        }
+      },
+      "merger": []
+    },
+    {
+      "name": "sidebar",
+      "ours": {
+        "script": {
+          "raw": 8015,
+          "gzip": 4062,
+          "brotli": 3596
+        },
+        "style": {
+          "raw": 54525,
+          "gzip": 7115,
+          "brotli": 6254
+        },
+        "html": {
+          "raw": 9323,
+          "gzip": 2579,
+          "brotli": 2222
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 188358,
+          "gzip": 65224,
+          "brotli": 57201
+        },
+        "style": {
+          "raw": 48152,
+          "gzip": 6243,
+          "brotli": 5507
+        }
+      },
+      "merger": []
+    },
+    {
+      "name": "skeleton",
+      "ours": {
+        "script": {
+          "raw": 0,
+          "gzip": 0,
+          "brotli": 0
+        },
+        "style": {
+          "raw": 264,
+          "gzip": 108,
+          "brotli": 105
+        },
+        "html": {
+          "raw": 88,
+          "gzip": 96,
+          "brotli": 73
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 26281,
+          "gzip": 10848,
+          "brotli": 9606
+        },
+        "style": {
+          "raw": 264,
+          "gzip": 124,
+          "brotli": 123
+        }
+      },
+      "merger": []
+    },
+    {
       "name": "slider",
       "ours": {
         "script": {
-          "raw": 5606,
-          "gzip": 2644,
-          "brotli": 2394
+          "raw": 4407,
+          "gzip": 2290,
+          "brotli": 2093
         },
         "style": {
-          "raw": 8427,
-          "gzip": 1577,
-          "brotli": 1414
+          "raw": 8442,
+          "gzip": 1552,
+          "brotli": 1406
         },
         "html": {
-          "raw": 3545,
-          "gzip": 756,
+          "raw": 3555,
+          "gzip": 753,
           "brotli": 621
         }
       },
@@ -480,6 +1503,39 @@
       "merger": []
     },
     {
+      "name": "spinner",
+      "ours": {
+        "script": {
+          "raw": 0,
+          "gzip": 0,
+          "brotli": 0
+        },
+        "style": {
+          "raw": 219,
+          "gzip": 91,
+          "brotli": 92
+        },
+        "html": {
+          "raw": 351,
+          "gzip": 256,
+          "brotli": 212
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 27283,
+          "gzip": 11408,
+          "brotli": 10071
+        },
+        "style": {
+          "raw": 219,
+          "gzip": 101,
+          "brotli": 96
+        }
+      },
+      "merger": []
+    },
+    {
       "name": "switch",
       "ours": {
         "script": {
@@ -488,9 +1544,9 @@
           "brotli": 438
         },
         "style": {
-          "raw": 12104,
-          "gzip": 1357,
-          "brotli": 1198
+          "raw": 12285,
+          "gzip": 1362,
+          "brotli": 1219
         },
         "html": {
           "raw": 911,
@@ -513,22 +1569,55 @@
       "merger": []
     },
     {
+      "name": "table",
+      "ours": {
+        "script": {
+          "raw": 0,
+          "gzip": 0,
+          "brotli": 0
+        },
+        "style": {
+          "raw": 2914,
+          "gzip": 598,
+          "brotli": 559
+        },
+        "html": {
+          "raw": 821,
+          "gzip": 247,
+          "brotli": 219
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 27306,
+          "gzip": 11046,
+          "brotli": 9743
+        },
+        "style": {
+          "raw": 2914,
+          "gzip": 636,
+          "brotli": 593
+        }
+      },
+      "merger": []
+    },
+    {
       "name": "tabs",
       "ours": {
         "script": {
-          "raw": 4015,
-          "gzip": 2506,
-          "brotli": 2175
+          "raw": 4167,
+          "gzip": 2587,
+          "brotli": 2261
         },
         "style": {
-          "raw": 11766,
-          "gzip": 1775,
-          "brotli": 1601
+          "raw": 11956,
+          "gzip": 1789,
+          "brotli": 1629
         },
         "html": {
-          "raw": 4383,
-          "gzip": 875,
-          "brotli": 705
+          "raw": 4379,
+          "gzip": 873,
+          "brotli": 706
         }
       },
       "theirs": {
@@ -546,6 +1635,39 @@
       "merger": []
     },
     {
+      "name": "textarea",
+      "ours": {
+        "script": {
+          "raw": 0,
+          "gzip": 0,
+          "brotli": 0
+        },
+        "style": {
+          "raw": 4790,
+          "gzip": 809,
+          "brotli": 739
+        },
+        "html": {
+          "raw": 212,
+          "gzip": 166,
+          "brotli": 122
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 26409,
+          "gzip": 10904,
+          "brotli": 9626
+        },
+        "style": {
+          "raw": 4790,
+          "gzip": 841,
+          "brotli": 774
+        }
+      },
+      "merger": []
+    },
+    {
       "name": "toggle",
       "ours": {
         "script": {
@@ -554,9 +1676,9 @@
           "brotli": 155
         },
         "style": {
-          "raw": 5581,
-          "gzip": 1044,
-          "brotli": 921
+          "raw": 5745,
+          "gzip": 1048,
+          "brotli": 955
         },
         "html": {
           "raw": 816,
@@ -587,9 +1709,9 @@
           "brotli": 889
         },
         "style": {
-          "raw": 8646,
-          "gzip": 1487,
-          "brotli": 1321
+          "raw": 8810,
+          "gzip": 1485,
+          "brotli": 1356
         },
         "html": {
           "raw": 2124,
@@ -610,65 +1732,74 @@
         }
       },
       "merger": []
+    },
+    {
+      "name": "tooltip",
+      "ours": {
+        "script": {
+          "raw": 4235,
+          "gzip": 2152,
+          "brotli": 1918
+        },
+        "style": {
+          "raw": 10741,
+          "gzip": 1775,
+          "brotli": 1600
+        },
+        "html": {
+          "raw": 1068,
+          "gzip": 483,
+          "brotli": 379
+        }
+      },
+      "theirs": {
+        "script": {
+          "raw": 124345,
+          "gzip": 45206,
+          "brotli": 40029
+        },
+        "style": {
+          "raw": 6647,
+          "gzip": 1096,
+          "brotli": 1003
+        }
+      },
+      "merger": []
     }
   ],
   "all": {
     "name": "all",
     "ours": {
       "script": {
-        "raw": 60713,
-        "gzip": 30723,
-        "brotli": 27224
+        "raw": 127984,
+        "gzip": 61759,
+        "brotli": 54909
       },
       "style": {
-        "raw": 126904,
-        "gzip": 14840,
-        "brotli": 12145
+        "raw": 308160,
+        "gzip": 33411,
+        "brotli": 25080
       },
       "html": {
-        "raw": 46412,
-        "gzip": 11651,
-        "brotli": 9250
+        "raw": 370725,
+        "gzip": 41631,
+        "brotli": 29955
       }
     },
     "theirs": {
       "script": {
-        "raw": 388034,
-        "gzip": 131185,
-        "brotli": 111480
+        "raw": 791048,
+        "gzip": 252817,
+        "brotli": 209581
       },
       "style": {
-        "raw": 103386,
-        "gzip": 11013,
-        "brotli": 9251
+        "raw": 262053,
+        "gzip": 27303,
+        "brotli": 21129
       }
     }
   },
-  "missing": [
-    "alert",
-    "aspect-ratio",
-    "avatar",
-    "badge",
-    "breadcrumb",
-    "button-group",
-    "card",
-    "direction",
-    "empty",
-    "field",
-    "input",
-    "input-group",
-    "item",
-    "kbd",
-    "label",
-    "native-select",
-    "pagination",
-    "progress",
-    "separator",
-    "skeleton",
-    "spinner",
-    "table",
-    "textarea"
-  ],
+  "missing": [],
   "ownOnly": [
     "code-block"
   ]

@@ -41,7 +41,8 @@ export function Button({ render, nativeButton, ...props }: Own & { nativeButton?
 }
 
 function ButtonAs({ render, native = true, class: look, variant = "default", size = "default", focusableWhenDisabled = false, disabled, children, ...props }: Own & { render: Render; native?: boolean | undefined }) {
-  const held = $use(Slot)?.attributes.disabled;
+  const slot = $use(Slot);
+  const held = slot?.attributes.disabled;
   const off = disabled || held ? { "aria-disabled": "true", "data-disabled": "" } : {};
   const own = native
     ? { type: "button", ...(focusableWhenDisabled ? { tabindex: 0, use: refusePress, ...off } : { disabled: disabled || held }) }

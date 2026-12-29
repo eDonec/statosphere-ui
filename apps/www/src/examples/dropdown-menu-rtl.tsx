@@ -118,7 +118,7 @@ export default function DropdownMenuRtl() {
           {t.open}
         </DropdownMenuTrigger>
         <DropdownMenuContent
-          align={dir === "rtl" ? "end" : "start"}
+          align="start"
           dir={dir}
           class="w-36"
         >

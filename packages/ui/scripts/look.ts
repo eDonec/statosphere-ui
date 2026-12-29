@@ -22,6 +22,11 @@ const fitted = (name: string, params: string): string => {
 };
 
 const narrowed = (params: string): string => params.replaceAll(/(?<=(?:^|\s)\S*has-\S*:)\*:data-(\[[^\]]*\]):/g, (_, state: string) => `[&>[data-${state.slice(1)}]:`);
+const starred = (params: string): string => params.replaceAll(/(?<=(?:^|\s|:))(\*\*?):/g, (_, star: string) => (star === "*" ? "[&>*]:" : "[&_*]:"));
+const joined = (params: string): string =>
+  params
+    .replaceAll(/\[&([>_])\*\]:data-(?:\[([^\]]+)\]|([\w-]+)):/g, (_, by: string, state?: string, name?: string) => `[&${by}*[data-${state ?? name}]]:`)
+    .replaceAll(/\[&([>_])\*\]:\[((?:[a-z]\w*|\[[^\]]+\])(?::[\w-]+(?:\([^()]*\))?)?)\]:/g, (_, by: string, what: string) => `[&${by}:is(${what})]:`);
 
 const logical = (params: string): string => params.split(/\s+/).flatMap(directed).join(" ");
 
@@ -33,7 +38,7 @@ export function utilities(css: string, style: string, whose: "ours" | "shadcn"):
     if (!name) throw new Error(`${style}: ${rule.selector}`);
     const lines = rule.nodes
       .filter((node): node is AtRule => node.type === "atrule")
-      .map(({ params }) => `@apply ${logical(whose === "ours" ? narrowed(fitted(name, params)) : params)};`);
+      .map(({ params }) => `@apply ${logical(whose === "ours" ? joined(starred(narrowed(fitted(name, params)))) : params)};`);
     const block = rest ? [`&${rest} {`, ...lines.map((line) => `  ${line}`), "}"] : lines;
     parts.set(name, [...(parts.get(name) ?? []), ...block]);
     if (whose === "ours" && name === "cn-sheet-overlay") parts.set("cn-sheet-backdrop", ["&::backdrop {", ...lines.map((line) => `  ${line}`), "}"]);

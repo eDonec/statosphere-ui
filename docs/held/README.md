@@ -13,6 +13,7 @@ Each is finished and moves to `apps/www/src/examples` when what it waits for is 
 | `calendar-presets`, `date-picker-basic`, `date-picker-demo`, `date-picker-range`, `date-picker-rtl` | `docs/upstream/handler-given-as-fixed-prop.md` (0.8.0). Built and compared with `controlled` and `interactive` of `ui/calendar.tsx` set to `true` |
 | `calendar-controlled/`: `cases.tsx` for `packages/ui/test/site/src/cases` and `browser.test.ts` for `packages/ui/test/browser`, both as `calendar-controlled` | The same |
 | `date-picker-dob`, `date-picker-input`, `date-picker-natural-language`, `date-picker-time` | The same, and `open` with `onOpenChange` of `Popover` (0.9.0) |
+| `date-picker.mdx`, for `apps/www/content/docs/components` | All its examples |
 | `data-table-demo`, `data-table-rtl` | `docs/upstream/projection-through-components.md` (0.8.0) |
 
 ## Blocks

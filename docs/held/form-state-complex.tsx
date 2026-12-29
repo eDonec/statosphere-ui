@@ -85,7 +85,7 @@ export default function FormStateComplex() {
             <FieldSeparator />
             <Field data-invalid={periodError !== ""}>
               <FieldLabel for="form-state-complex-period">Billing Period</FieldLabel>
-              <Select name="billingPeriod" value={period} onValueChange={(value) => (period = value)}>
+              <Select name="billingPeriod" value={period} onValueChange={(value) => (period = value ?? "")}>
                 <SelectTrigger id="form-state-complex-period" aria-invalid={periodError !== ""} aria-describedby="form-state-complex-period-error">
                   <SelectValue placeholder="Select" />
                 </SelectTrigger>

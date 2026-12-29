@@ -26,6 +26,7 @@ test("the width of a block follows the buttons, the pointer and the keyboard", a
   await expect.poll(async () => (await width()) / full).toBeCloseTo(0.3, 1);
   const narrow = await width();
   const handle = block.getByRole("separator", { name: "Width of the preview" });
+  await handle.evaluate((element) => element.scrollIntoView({ block: "center" }));
   const box = (await handle.boundingBox())!;
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await page.mouse.down();
@@ -36,10 +37,14 @@ test("the width of a block follows the buttons, the pointer and the keyboard", a
   await expect.poll(width).toBe(full);
 });
 
-test("the code of a block is shown and copied file by file", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+test("the code of a block is shown and copied file by file", async ({ page }) => {
+  const written: string[] = [];
+  await page.exposeFunction("keep", (text: string) => void written.push(text));
+  await page.addInitScript(() => {
+    navigator.clipboard.writeText = (window as unknown as { keep(text: string): Promise<void> }).keep;
+  });
   const { block } = await viewer(page, "login-03");
-  const copied = () => page.evaluate(() => navigator.clipboard.readText());
+  const copied = async () => written.at(-1);
   await block.getByRole("tab", { name: "Code" }).click();
   await block.getByRole("button", { name: "login-form.tsx" }).click();
   await expect(block.locator("figure:visible figcaption")).toContainText("src/components/login-form.tsx");

@@ -14,6 +14,7 @@ Each is finished and moves to `apps/www/src/examples` when what it waits for is 
 | `calendar-controlled/`: `cases.tsx` for `packages/ui/test/site/src/cases` and `browser.test.ts` for `packages/ui/test/browser`, both as `calendar-controlled` | The same |
 | `date-picker-dob`, `date-picker-input`, `date-picker-natural-language`, `date-picker-time` | The same, and `open` with `onOpenChange` of `Popover` (0.9.0) |
 | `date-picker.mdx`, for `apps/www/content/docs/components` | All its examples |
+| `data-table.mdx`, for `apps/www/content/docs/components` | The two below. Its `ComponentSource` has `src`: let `source` of `docs-engine/plugin.ts` call `published` for these too |
 | `data-table-demo`, `data-table-rtl` | `docs/upstream/projection-through-components.md` (0.8.0) |
 
 ## Blocks

@@ -73,3 +73,5 @@ Both lists compile. What a component may hold elsewhere under a condition on sta
 ## Blocks
 
 Every live transcript: the examples of Message, MessageScroller, Bubble, Attachment, Trace, `ai-sdk-helper-demo`, `chat-demo`, prompt input, tool approval. Also toasts and any list of ours whose rows change.
+
+`docs/held/form-state-array.tsx` is the example of array fields as it should be. It compiles with nine `SS1900` today. Move it to `apps/www/src/examples` when this is mended.

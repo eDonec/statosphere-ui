@@ -1,5 +1,6 @@
 import { tabbables } from "../lib/tabbable";
-import { clickedOutside, opener, reflect, resized, seen, shield, triggersOf } from "./popup";
+import { clickedOutside, opener, reflect, resized, seen, triggersOf } from "./popup";
+import { shield } from "./shield";
 
 export default (popup: HTMLElement, { open }: { open?: boolean }) => {
   const stop = new AbortController();

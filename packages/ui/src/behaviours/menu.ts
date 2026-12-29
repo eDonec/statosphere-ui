@@ -1,4 +1,5 @@
-import { clickedOutside, inside, isRtl, leave, opener, type Point, reflect, resized, seen, shield, triggersOf } from "./popup";
+import { clickedOutside, inside, isRtl, leave, opener, type Point, reflect, resized, seen, triggersOf } from "./popup";
+import { shield } from "./shield";
 
 export interface MenuOptions {
   open?: boolean;

@@ -25,8 +25,8 @@ const narrowed = (params: string): string => params.replaceAll(/(?<=(?:^|\s)\S*h
 const starred = (params: string): string => params.replaceAll(/(?<=(?:^|\s|:))(\*\*?):/g, (_, star: string) => (star === "*" ? "[&>*]:" : "[&_*]:"));
 const joined = (params: string): string =>
   params
-    .replaceAll(/\[&([>_])\*\]:data-(?:\[([^\]]+)\]|([\w-]+)):/g, (_, by: string, state?: string, name?: string) => `[&${by}[data-${state ?? name}]]:`)
-    .replaceAll(/\[&([>_])\*\]:\[((?:[a-z]\w*|\[[^\]]+\])(?::[\w-]+(?:\([^()]*\))?)?)\]:/g, (_, by: string, what: string) => `[&${by}${what}]:`);
+    .replaceAll(/\[&([>_])\*\]:data-(?:\[([^\]]+)\]|([\w-]+)):/g, (_, by: string, state?: string, name?: string) => `[&${by}*[data-${state ?? name}]]:`)
+    .replaceAll(/\[&([>_])\*\]:\[((?:[a-z]\w*|\[[^\]]+\])(?::[\w-]+(?:\([^()]*\))?)?)\]:/g, (_, by: string, what: string) => `[&${by}:is(${what})]:`);
 
 const logical = (params: string): string => params.split(/\s+/).flatMap(directed).join(" ");
 

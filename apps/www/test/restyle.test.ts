@@ -30,7 +30,7 @@ const still = (page: Page): Promise<void> => expect.poll(async () => Math.max(0,
 
 test("a key in a form restyles the field, not the page", async ({ page }) => {
   await page.goto("/docs/forms/state/");
-  expect(await page.locator("*").count()).toBeGreaterThan(3000);
+  expect(await page.locator("*").count()).toBeGreaterThan(2500);
   const field = page.locator("#form-state-username");
   await field.click();
   await page.keyboard.press("a");

@@ -105,6 +105,7 @@ export function docs({ site, docs: folder, examples: places, source, strict = tr
   const cache = join(root, "node_modules", ".cache", "docs-engine");
   const engine = join(root, "docs-engine");
   const content = join(root, folder);
+  const engineStamp = walk(engine, ".ts").then(async (names) => digest(site, ...(await Promise.all(names.map((name) => text(join(engine, name)))))));
 
   const exampleFiles = (): Map<string, string> => {
     const found = new Map<string, string>();
@@ -172,7 +173,7 @@ export function docs({ site, docs: folder, examples: places, source, strict = tr
       walk(content, ".mdx"),
       walk(content, "meta.json"),
       exampleFiles(),
-      walk(engine, ".ts").then(async (names) => digest(site, ...(await Promise.all(names.map((name) => text(join(engine, name))))))),
+      engineStamp,
     ]);
     const built = await Promise.all(files.map((file) => build(file, stamp, examples)));
     const pages = built.map(({ page }) => page);

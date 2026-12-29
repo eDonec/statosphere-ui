@@ -40,4 +40,4 @@ The tick is gone, without an event. The same goes for the text of an `<input val
 
 Nothing, but every controlled field of a form has it: Checkbox, Switch, RadioGroup, Input. The components of this library keep an early change where the value is their own (`defaultChecked`), because then the native control holds it.
 
-Still in 0.7.0: the tick made before the script runs is gone once it has started.
+Still in 0.8.1: the tick made before the script runs is gone once it has started.

@@ -50,4 +50,4 @@ It is the same with the button held for 90 ms, and in a calendar whose selection
 
 Every click on a day of `Calendar` in Safari: the focus moves at `mousedown`, and the days follow the focus. It concerns any list whose items are computed together and react to focus or a press.
 
-Still in 0.7.0: a click in WebKit counts 0.
+Still in 0.8.1: a click in WebKit counts 0.

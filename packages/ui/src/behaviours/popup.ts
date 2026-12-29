@@ -91,6 +91,15 @@ export function flip(popup: HTMLElement, open: boolean, first: Element | undefin
   if (after !== wanted) popup.dataset.side = opposite[side]!;
 }
 
+export function resized(element: Element, run: () => void, signal: AbortSignal): void {
+  const sizes = new ResizeObserver(() => {
+    run();
+    requestAnimationFrame(() => signal.aborted || run());
+  });
+  sizes.observe(element);
+  signal.addEventListener("abort", () => sizes.disconnect());
+}
+
 export async function ended(popup: HTMLElement, lasts: () => boolean): Promise<boolean> {
   while (lasts()) {
     const running = popup.getAnimations({ subtree: true }).filter(({ playState, effect }) => playState !== "finished" && effect?.getComputedTiming().endTime !== Infinity);

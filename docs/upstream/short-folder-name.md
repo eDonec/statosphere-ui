@@ -31,3 +31,5 @@ A guess, from outside: TypeScript names the file of a package by its real path, 
 ## Blocks
 
 Nothing. `packages/cli/test/cli/tests/site.test.ts` makes its sites in the real path of the temporary folder.
+
+Still in 0.8.1: with `TEMP` set to its short name, `site.test.ts` gives the same error 113 times for a site with every component. The monorepo of pnpm stops with `A render context must come from createContext`. A site with one small component of a copied package, started in a short folder, builds.

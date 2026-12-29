@@ -34,4 +34,4 @@ Expected: the row compiles, or `check` refuses the row and names it. Nothing in 
 
 What it blocks: the menu of each row in `/examples/tasks` (branch `tasks-row-menu`) and in `/examples/dashboard`. The tasks page is on master without its last column.
 
-Still in 0.7.0: `SS1105` for `first`. It names the use that passes the state now.
+Still in 0.8.1: `SS1105` for `first`. It names the use that passes the state now.

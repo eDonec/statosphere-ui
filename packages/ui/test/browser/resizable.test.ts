@@ -1,5 +1,5 @@
 import { type Page } from "@playwright/test";
-import { expect, test } from "./support.ts";
+import { arrive, expect, late, test } from "./support.ts";
 
 type Layout = Record<string, number>;
 type Calls = (name: string) => Promise<unknown[][]>;
@@ -58,18 +58,13 @@ test.describe("a stylesheet that comes after the script", () => {
     ["vw", "Viewport", 26, 74],
   ] as const) {
     test(name, async ({ page, visit, calls }) => {
-      let link = "";
-      await page.route(`**/resizable/${file}/`, async (route) => {
-        const response = await route.fetch();
-        const body = (await response.text()).replace(/<link rel="stylesheet" href="([^"]+)">/, (_, href: string) => ((link = href), ""));
-        await route.fulfill({ response, body });
-      });
+      await late(page);
       await visit(`resizable/${file}`);
       const group = page.locator("[data-group]");
       await expect(group).toHaveCSS("display", "block");
       await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
       expect(await calls("layout")).toEqual([]);
-      await page.evaluate((href) => document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href })), link);
+      await arrive(page);
       await expect(group).toHaveCSS("display", "flex");
       await expectLayout(calls, 1, { left, right });
       await expect(page.getByText("id: left")).toContainText(`${left}%`);

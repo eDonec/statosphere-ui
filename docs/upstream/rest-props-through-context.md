@@ -61,3 +61,5 @@ SS1900 in `Trigger` at `...props`: "A use of `props` other than `props.name` and
 - A Combobox with `disabled` from state, for the same place: `ComboboxTrigger` gives it to `ButtonPart`, whose `render` puts it into the context.
 
 The components are not changed.
+
+In 0.8.1: `SS1900` for `...props` in `Trigger`, and `SS1001` for its root, with the handler and with state.

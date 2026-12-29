@@ -48,11 +48,11 @@ export function Button({
     <Slot
       of={render ?? <button type="button" />}
       data-slot="button"
-      tabindex={focusableWhenDisabled ? 0 : undefined}
       aria-disabled={focusableWhenDisabled && disabled ? "true" : undefined}
       data-disabled={focusableWhenDisabled && disabled ? "" : undefined}
+      use={focusableWhenDisabled ? refusePress : undefined}
+      tabindex={focusableWhenDisabled ? 0 : undefined}
       {...props}
-      {...(focusableWhenDisabled ? { use: refusePress } : {})}
       disabled={!focusableWhenDisabled && disabled}
       class={`${own} ${looks.variant[variant]} ${looks.size[size]}`}
     >

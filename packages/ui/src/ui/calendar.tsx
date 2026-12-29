@@ -385,10 +385,10 @@ const classesOf = (captionLayout: string, showWeekNumber: boolean, variant: Butt
     week_number_header: cn("w-(--cell-size) select-none", names.week_number_header),
     week_number: cn("text-[0.8rem] text-muted-foreground select-none", names.week_number),
     day: cn(
-      "group/day relative aspect-square h-full w-full rounded-(--cell-radius) p-0 text-center select-none [&:last-child[data-selected=true]_button]:rounded-e-(--cell-radius)",
+      "group/day relative aspect-square h-full w-full rounded-(--cell-radius) p-0 text-center select-none [&:last-child[data-selected=true]_[data-day]]:rounded-e-(--cell-radius)",
       showWeekNumber
-        ? "[&:nth-child(2)[data-selected=true]_button]:rounded-s-(--cell-radius)"
-        : "[&:first-child[data-selected=true]_button]:rounded-s-(--cell-radius)",
+        ? "[&:nth-child(2)[data-selected=true]_[data-day]]:rounded-s-(--cell-radius)"
+        : "[&:first-child[data-selected=true]_[data-day]]:rounded-s-(--cell-radius)",
       names.day,
     ),
     day_button: cn(buttonVariants({ variant: "ghost", size: "icon" }), dayButton, names.day),

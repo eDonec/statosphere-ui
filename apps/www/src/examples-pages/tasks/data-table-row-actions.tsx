@@ -31,7 +31,7 @@ export const DataTableRowActions = ({ label }: { label: Task["label"] }) => (
         <DropdownMenuSub>
           <DropdownMenuSubTrigger>Labels</DropdownMenuSubTrigger>
           <DropdownMenuSubContent>
-            <DropdownMenuRadioGroup defaultValue={label}>
+            <DropdownMenuRadioGroup value={label}>
               {Object.entries(labels).map(([value, name]) => (
                 <DropdownMenuRadioItem value={value}>{name}</DropdownMenuRadioItem>
               ))}

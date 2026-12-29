@@ -114,3 +114,26 @@ test("parts that one press shows in several places find each its own trigger", a
     await expect(page.getByTestId("four")).toHaveCount(0);
   }
 });
+
+test("no rule restyles every element of a kind when a neighbour comes or goes", async ({ page, visit }) => {
+  await visit("many/Menus");
+  const { read, wide } = await page.evaluate(() => {
+    const wide: string[] = [];
+    let read = 0;
+    const walk = (rules: CSSRuleList): void => {
+      for (const rule of rules) {
+        if (rule instanceof CSSStyleRule) {
+          read++;
+          let bare = rule.selectorText.replace(/\\./g, "").replace(/"[^"]*"/g, "");
+          while (/\([^()]*\)/.test(bare)) bare = bare.replace(/\([^()]*\)/g, "");
+          if (/:(first|last|only|nth)[\w-]*[^\s>~+,]*\s+[a-z][\w-]*(?=$|[\s,:>~+])/.test(bare)) wide.push(rule.selectorText);
+        }
+        if ("cssRules" in rule) walk(rule.cssRules as CSSRuleList);
+      }
+    };
+    for (const sheet of document.styleSheets) walk(sheet.cssRules);
+    return { read, wide };
+  });
+  expect(read).toBeGreaterThan(1000);
+  expect(wide).toEqual([]);
+});

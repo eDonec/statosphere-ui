@@ -96,9 +96,7 @@
     "<ScrollArea.Root /> > overflow data attributes > applies numeric overflowEdgeThreshold to every edge": {
       "ported": "packages/ui/test/browser/scroll-area.test.ts > overflow data attributes > applies numeric overflowEdgeThreshold to every edge"
     },
-    "<ScrollArea.Root /> > overflow data attributes > recomputes overflow edges when overflowEdgeThreshold changes": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
-    },
+    "<ScrollArea.Root /> > overflow data attributes > recomputes overflow edges when overflowEdgeThreshold changes": "open",
     "<ScrollArea.Root /> > overflow data attributes > does not add state attributes when content does not overflow": {
       "ported": "packages/ui/test/browser/scroll-area.test.ts > overflow data attributes > does not add state attributes when content does not overflow"
     },

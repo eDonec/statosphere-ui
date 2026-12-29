@@ -348,13 +348,13 @@ export const Plain = () => (
 );
 export const Rendered = () => (
   <NavigationMenu defaultValue="one">
-    <NavigationMenuList {...given} render={<section data-own="yes" />}>
-      <NavigationMenuItem {...given} value="one" render={<section data-own="yes" />}>
-        <NavigationMenuTrigger {...given} render={<section data-own="yes" />}>
+    <NavigationMenuList {...given} render={(props) => <section data-own="yes" {...props} />}>
+      <NavigationMenuItem {...given} value="one" render={(props) => <section data-own="yes" {...props} />}>
+        <NavigationMenuTrigger {...given} render={(props) => <section data-own="yes" {...props} />}>
           Item 1
         </NavigationMenuTrigger>
-        <NavigationMenuContent {...given} render={<section data-own="yes" />}>
-          <NavigationMenuLink {...given} render={<section data-own="yes" />}>
+        <NavigationMenuContent {...given} render={(props) => <section data-own="yes" {...props} />}>
+          <NavigationMenuLink {...given} render={(props) => <section data-own="yes" {...props} />}>
             Link 1
           </NavigationMenuLink>
         </NavigationMenuContent>
@@ -380,11 +380,11 @@ export const Slotted = () => (
 );
 export const StyledByRender = () => (
   <NavigationMenu defaultValue="one">
-    <NavigationMenuList render={<section style={{ "text-indent": "3px" }} />}>
-      <NavigationMenuItem value="one" render={<section style={{ "text-indent": "3px" }} />}>
-        <NavigationMenuTrigger render={<section style={{ "text-indent": "3px" }} />}>Item 1</NavigationMenuTrigger>
-        <NavigationMenuContent render={<section style={{ "text-indent": "3px" }} />}>
-          <NavigationMenuLink render={<section style={{ "text-indent": "3px" }} />}>Link 1</NavigationMenuLink>
+    <NavigationMenuList render={(props) => <section {...props} style={{ "text-indent": "3px" }} />}>
+      <NavigationMenuItem value="one" render={(props) => <section {...props} style={{ "text-indent": "3px" }} />}>
+        <NavigationMenuTrigger render={(props) => <section {...props} style={{ "text-indent": "3px" }} />}>Item 1</NavigationMenuTrigger>
+        <NavigationMenuContent render={(props) => <section {...props} style={{ "text-indent": "3px" }} />}>
+          <NavigationMenuLink render={(props) => <section {...props} style={{ "text-indent": "3px" }} />}>Link 1</NavigationMenuLink>
         </NavigationMenuContent>
       </NavigationMenuItem>
     </NavigationMenuList>

@@ -120,9 +120,9 @@ export const Forwarded = () => (
 );
 
 export const RenderFunction = () => (
-  <ScrollArea data-testid="root" lang="fr" class="author" style={size} render={<section data-custom />}>
+  <ScrollArea data-testid="root" lang="fr" class="author" style={size} render={(props) => <section data-custom {...props} />}>
     <Content />
-    <ScrollBar orientation="horizontal" data-testid="bar" lang="fr" class="author" render={<section data-custom />} />
+    <ScrollBar orientation="horizontal" data-testid="bar" lang="fr" class="author" render={(props) => <section data-custom {...props} />} />
   </ScrollArea>
 );
 

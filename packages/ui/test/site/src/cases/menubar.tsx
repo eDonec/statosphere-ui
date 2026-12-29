@@ -107,11 +107,13 @@ const given = { class: "p-4", lang: "fr", "data-custom": "yes", style: { color: 
 export const Rendered = () => (
   <Bar
     {...given}
-    render={<div data-wrapper="yes">
-        <nav data-own="yes" />
-      </div>}
+    render={(props) => (
+      <div data-wrapper="yes">
+        <nav data-own="yes" {...props} />
+      </div>
+    )}
   />
 );
 export const Slotted = () => <Bar {...given} render={<Stand />} />;
-export const StyledByRender = () => <Bar render={<nav style={{ "text-indent": "3px" }} />} />;
+export const StyledByRender = () => <Bar render={(props) => <nav {...props} style={{ "text-indent": "3px" }} />} />;
 export const StyledBySlot = () => <Bar render={<Stand own />} />;

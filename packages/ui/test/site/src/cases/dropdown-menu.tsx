@@ -421,9 +421,11 @@ export const Dynamic = () => (
 export const NotAButton = () => (
   <DropdownMenu>
     <DropdownMenuTrigger
-      render={<div role="button" tabindex={0}>
+      render={(props) => (
+        <div {...props} role="button" tabindex={0}>
           Drawn
-        </div>}
+        </div>
+      )}
     />
     <DropdownMenuContent>
       <DropdownMenuItem>One</DropdownMenuItem>

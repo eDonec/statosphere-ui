@@ -268,7 +268,7 @@ export const EmptyKey = () => (
 );
 export const NullLabel = () => <Fruit list={[{ value: null, label: null as unknown as string }, ...plain]} placeholder="Choose" />;
 export const Rest = () => <Watch><Fruit list={plain} defaultValue="banana" content={below} /></Watch>;
-export const TouchWide = () => <Watch><Fruit list={plain} content={{ style: { width: "calc(100vw - 10px)", maxWidth: "none" } }} /></Watch>;
+export const TouchWide = () => <Watch><Fruit list={plain} content={{ style: { width: "calc(100vw - 10px)", "max-width": "none" } }} /></Watch>;
 export const AlignedNone = () => <Middle><Fruit list={plain} defaultValue="durian" /></Middle>;
 export const AlignedNoneRtl = () => <div dir="rtl"><Middle><Fruit list={plain} defaultValue="durian" /></Middle></div>;
 export const InModalPopover = () => (

@@ -21,7 +21,10 @@ async function turn(target: Locator, x: number, y: number): Promise<boolean> {
 }
 
 const release = (target: Locator, x: number, y: number): Promise<boolean> =>
-  target.evaluate((element, [clientX, clientY]) => element.dispatchEvent(new MouseEvent("mouseup", { bubbles: true, button: 2, clientX, clientY })), [x, y] as const);
+  target.evaluate((element, [clientX, clientY]) => element.dispatchEvent(new MouseEvent("mouseup", { bubbles: true, button: 2, clientX, clientY })), [
+    x,
+    y,
+  ] as const);
 
 const touch = (target: Locator, type: string, x: number, y: number): Promise<void> =>
   target.evaluate(
@@ -36,7 +39,11 @@ const count = (page: Page): Promise<void> =>
   page.evaluate(() => {
     const scope = globalThis as unknown as { changes: string[] };
     scope.changes = [];
-    document.addEventListener("beforetoggle", (event) => (event.target as Element).role === "menu" && scope.changes.push((event as ToggleEvent).newState), true);
+    document.addEventListener(
+      "beforetoggle",
+      (event) => (event.target as Element).role === "menu" && scope.changes.push((event as ToggleEvent).newState),
+      true,
+    );
   });
 const changes = (page: Page): Promise<string[]> => page.evaluate(() => (globalThis as unknown as { changes: string[] }).changes);
 
@@ -102,6 +109,24 @@ test.describe("Context Menu", () => {
     const box = (await menus(page).boundingBox())!;
     expect(box.x + box.width).toBeCloseTo(width - 20, 0);
     expect(box.y + box.height).toBeLessThanOrEqual(height - 20);
+  });
+
+  test("stays where it turned to until it is gone", async ({ page, visit }) => {
+    await visit("context-menu/Corner");
+    const { width, height } = page.viewportSize()!;
+    await turn(area(page), width - 20, height - 20);
+    await settled(page);
+    const places = await page.evaluate(async () => {
+      const menu = document.querySelector<HTMLElement>("[data-slot=context-menu-content]")!;
+      const seen = new Set([`${menu.offsetLeft} ${menu.offsetTop}`]);
+      menu.hidePopover();
+      while (menu.checkVisibility({ visibilityProperty: true })) {
+        seen.add(`${menu.offsetLeft} ${menu.offsetTop}`);
+        await new Promise(requestAnimationFrame);
+      }
+      return [...seen];
+    });
+    expect(places).toHaveLength(1);
   });
 
   test("moves along the pointer where it fits on neither side of it", async ({ page, visit }) => {

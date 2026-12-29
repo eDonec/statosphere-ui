@@ -723,6 +723,19 @@ test.describe("Navigation Menu", () => {
       expect(x + width).toBeCloseTo((await page.evaluate(() => document.documentElement.clientWidth)) - 5, 0);
     });
 
+    test("closes although something in its look never ends", async ({ page, visit }) => {
+      await visit("navigation-menu/Basic");
+      await page.evaluate(() => {
+        const sheet = document.styleSheets[0]!;
+        sheet.insertRule("@keyframes endless { to { outline-offset: 1px } }", sheet.cssRules.length);
+        sheet.insertRule(".cn-navigation-menu-popup { animation: endless 1s infinite !important; }", sheet.cssRules.length);
+      });
+      await trigger(page, "Item 1").click();
+      await isOpen(page, "Item 1");
+      await page.keyboard.press("Escape");
+      await expect(popup(page)).toBeHidden();
+    });
+
     test("goes from one size and place to the next", async ({ page, visit }) => {
       await visit("navigation-menu/TopLink");
       await trigger(page, "Item 1").click();
@@ -733,8 +746,11 @@ test.describe("Navigation Menu", () => {
         [...document.querySelectorAll<HTMLElement>("[data-slot=navigation-menu-trigger]")].at(-1)!.click();
         const seen: { x: number; width: number; height: number; direction: string | undefined }[] = [];
         const content = popup.querySelectorAll<HTMLElement>("[data-slot=navigation-menu-content]")[1]!;
-        for (let index = 0; index < 60 && (index < 3 || popup.getAnimations().length > 0); index += 1) {
-          await new Promise(requestAnimationFrame);
+        await new Promise(requestAnimationFrame);
+        const moves = [popup, popup.parentElement!].flatMap((element) => element.getAnimations()).filter((move) => !(move instanceof CSSTransition));
+        for (const move of moves) move.pause();
+        for (let step = 0; step <= 10; step += 1) {
+          for (const move of moves) move.currentTime = (Number(move.effect!.getComputedTiming().endTime) * step) / 10;
           seen.push({
             x: popup.getBoundingClientRect().x,
             width: popup.offsetWidth,
@@ -742,6 +758,7 @@ test.describe("Navigation Menu", () => {
             direction: content.dataset.activationDirection,
           });
         }
+        for (const move of moves) move.finish();
         return seen;
       });
       await settled(page);
@@ -856,7 +873,7 @@ test.describe("Navigation Menu", () => {
         const popup = document.querySelector<HTMLElement>(".cn-navigation-menu-popup")!;
         document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
         const start = performance.now();
-        while (popup.checkVisibility()) await new Promise(requestAnimationFrame);
+        while (popup.checkVisibility({ visibilityProperty: true })) await new Promise(requestAnimationFrame);
         return performance.now() - start;
       });
       expect(time).toBeLessThan(325);

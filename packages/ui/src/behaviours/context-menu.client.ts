@@ -22,7 +22,7 @@ export default (menu: HTMLElement, options: MenuOptions) => {
       if (!isOpen(menu)) back = document.activeElement;
       menu.dataset.modal = size ? "touch" : "";
       spot.style = `position:fixed;left:0;top:0;width:${size}px;height:${size}px;anchor-name:--${menu.id}`;
-      document.body.append(spot);
+      menu.closest("body > *")!.before(spot);
       const from = spot.getBoundingClientRect();
       spot.style.left = `${x - from.left}px`;
       spot.style.top = `${y - from.top}px`;

@@ -51,7 +51,9 @@ export default (root: HTMLElement, { delay, closeDelay, vertical, nested }: Navi
   };
   const isOpen = (): boolean => positioner.matches(":popover-open");
   const tabbable = (within: Element): HTMLElement[] =>
-    [...within.querySelectorAll<HTMLElement>(stops)].filter((element) => element.tabIndex >= 0 && !element.closest("[inert],:disabled") && element.checkVisibility());
+    [...within.querySelectorAll<HTMLElement>(stops)].filter(
+      (element) => element.tabIndex >= 0 && !element.closest("[inert],:disabled") && element.checkVisibility(),
+    );
 
   const morph = (from: DOMRect | undefined): void => {
     for (const move of moves) move.cancel();
@@ -70,7 +72,12 @@ export default (root: HTMLElement, { delay, closeDelay, vertical, nested }: Navi
 
   const leave = (element: HTMLElement, done: () => void): void => {
     element.dataset.endingStyle = "";
-    void Promise.allSettled(element.getAnimations().map((animation) => animation.finished)).then(() => {
+    const left = element
+      .getAnimations()
+      .map((animation) => ({ animation, time: Number(animation.effect!.getComputedTiming().endTime) - Number(animation.currentTime ?? 0) }));
+    const finite = left.filter(({ time }) => time < Infinity);
+    const longest = new Promise((settle) => setTimeout(settle, Math.max(0, ...finite.map(({ time }) => time)) + 100));
+    void Promise.race([Promise.allSettled(finite.map(({ animation }) => animation.finished)), longest]).then(() => {
       if (!("endingStyle" in element.dataset)) return;
       done();
       changes.takeRecords();

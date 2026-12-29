@@ -375,20 +375,26 @@ test.describe("Dropdown Menu", () => {
     });
 
     test("a quick click keeps it open, a patient click closes it", async ({ page, visit }) => {
+      await page.clock.install({ time: 0 });
       await visit("dropdown-menu/Hover");
+      await page.clock.pauseAt(60_000);
       await trigger(page).hover();
+      await page.clock.runFor(100);
       await expect(menus(page)).toHaveCount(1);
       expect(await locked(page)).toBe(false);
+      await page.clock.runFor(490);
       await page.mouse.down();
       await page.mouse.up();
       await expect(menus(page)).toHaveCount(1);
       expect(await locked(page)).toBe(true);
       await page.keyboard.press("Escape");
       await page.mouse.move(900, 600);
+      await page.clock.runFor(100);
       await expect(menus(page)).toHaveCount(0);
       await trigger(page).hover();
+      await page.clock.runFor(100);
       await expect(menus(page)).toHaveCount(1);
-      await page.waitForTimeout(550);
+      await page.clock.runFor(510);
       await page.mouse.down();
       await page.mouse.up();
       await expect(menus(page)).toHaveCount(0);

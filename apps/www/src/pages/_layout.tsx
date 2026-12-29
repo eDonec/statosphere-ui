@@ -1,3 +1,5 @@
+import sans from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2";
+import mono from "@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2";
 import { Toaster as Sonner } from "@statosphere/ui/sonner";
 import { Toaster } from "@statosphere/ui/toast";
 import { TooltipProvider } from "@statosphere/ui/tooltip";
@@ -13,6 +15,8 @@ import "../shell/fonts.css";
 const plain = { ...attributesOf(DEFAULT_DESIGN), class: `style-${DEFAULT_DESIGN.style}` };
 const typeset = { ...plain, "data-font": "geist", "data-mono": "geist-mono" };
 const framed = (path: string) => (path.startsWith("/preview/typeset/") ? typeset : path.startsWith("/preview/") ? plain : {});
+const inGeist = /^\/(?!preview\/(?!typeset\/))/;
+const inMono = /^\/(docs|colors)\//;
 const alone = /^\/(view|preview)\//;
 const styledByPage = /^\/(|404\/|(colors|examples|blocks|charts|create|typeset)\/.*)$/;
 
@@ -23,6 +27,8 @@ export default function Root({ children, url }: LayoutProps) {
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content={themeColors.light} />
+        {inGeist.test(url.pathname) ? <link rel="preload" href={sans} as="font" type="font/woff2" crossorigin="anonymous" /> : null}
+        {inMono.test(url.pathname) ? <link rel="preload" href={mono} as="font" type="font/woff2" crossorigin="anonymous" /> : null}
         <script>{appearance}</script>
         <Head>
           <title>{site.name}</title>

@@ -61,7 +61,7 @@ test("a swatch copies its colour in the chosen format, and both are kept", async
     await page.locator("#red").getByRole("combobox", { name: "Format" }).click();
     await page.getByRole("option", { name: new RegExp(`^${format} `) }).click();
     await page.getByRole("button", { name: "Copy red-500" }).click();
-    await expect(page.getByRole("status")).toHaveText(`Copied ${value} to clipboard.`);
+    await expect(page.locator("[data-sonner-toast]").filter({ hasText: `Copied ${value} to clipboard.` })).toBeVisible();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(value);
   }
   await page.reload();
@@ -176,7 +176,9 @@ test("the playground picks a model and a preset, and opens its dialogs", async (
   await expect(page.getByRole("combobox").filter({ hasText: "Explain code" })).toBeVisible();
   await page.getByRole("button", { name: "Actions" }).click();
   await page.getByRole("menuitem", { name: "Delete preset" }).click();
-  await page.getByRole("alertdialog", { name: "Are you absolutely sure?" }).getByRole("button", { name: "Cancel" }).click();
+  await page.getByRole("alertdialog", { name: "Are you absolutely sure?" }).getByRole("button", { name: "Delete" }).click();
+  await expect(page.locator("[data-sonner-toast][data-type=success]")).toHaveText("This preset has been deleted.");
+  await expect(page.getByRole("alertdialog")).toBeHidden();
   await page.getByRole("tab", { name: "Edit" }).click();
   await expect(page.getByLabel("Instructions")).toBeVisible();
 });
@@ -280,6 +282,41 @@ test("two filters of the tasks count together, and one is cleared alone", async 
   await expect(status).toHaveText(/Todo/, { useInnerText: true });
   await expect(priority).toHaveText("Priority", { useInnerText: true });
 });
+
+test("an amount of the dashboard says that it is saved", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/examples/dashboard/");
+  await page.locator("[id='1-target']").press("Enter");
+  const said = page.locator("[data-sonner-toast]");
+  await expect(said).toHaveText("Saving Cover page");
+  await expect(said).toHaveText("Done");
+  await expect(page).toHaveURL(/\/examples\/dashboard\/$/);
+});
+
+for (const path of ["/", "/docs/", "/colors/", "/examples/tasks/"]) {
+  test(`${path} preloads its font once and does not move when it arrives late`, async ({ page }) => {
+    const asked: string[] = [];
+    await page.route("**/*.woff2", async (route) => {
+      asked.push(new URL(route.request().url()).pathname);
+      await new Promise((done) => setTimeout(done, 600));
+      await route.continue();
+    });
+    await page.addInitScript(() => {
+      Object.assign(window, { moved: 0 });
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) (window as unknown as { moved: number }).moved += (entry as unknown as { value: number }).value;
+      }).observe({ type: "layout-shift", buffered: true });
+    });
+    await page.goto(path);
+    const preloaded = await page.locator("link[rel=preload][as=font]").evaluateAll((links) => links.map((link) => new URL((link as HTMLLinkElement).href).pathname));
+    expect(preloaded[0]).toContain("geist-latin-wght-normal");
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => document.fonts.check("16px 'Geist Variable'"))).toBe(true);
+    for (const font of preloaded) expect(asked.filter((each) => each === font)).toHaveLength(1);
+    expect(await page.evaluate(() => (window as unknown as { moved: number }).moved)).toBeLessThan(0.001);
+  });
+}
 
 for (const path of ["/", "/colors/", "/examples/authentication/", "/examples/dashboard/", "/examples/tasks/", "/examples/playground/", "/examples/rtl/", "/404.html"]) {
   for (const width of [360, 768, 1440]) {

@@ -14,6 +14,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSepara
 import { ChevronsUpDown, Copy, MoreHorizontal } from "@statosphere/ui/icons/lucide";
 import { Input } from "@statosphere/ui/input";
 import { Label } from "@statosphere/ui/label";
+import { toast } from "@statosphere/ui/lib/sonner";
 import { Popover, PopoverContent, PopoverTrigger } from "@statosphere/ui/popover";
 import { Switch } from "@statosphere/ui/switch";
 import { Textarea } from "@statosphere/ui/textarea";
@@ -187,6 +188,12 @@ const FilterDialog = () => (
   </Dialog>
 );
 
+const Delete = () => (
+  <div class="contents" onClick={() => toast.success("This preset has been deleted.")}>
+    <AlertDialogCancel variant="destructive">Delete</AlertDialogCancel>
+  </div>
+);
+
 const DeleteDialog = () => (
   <AlertDialog>
     <AlertDialogContent>
@@ -198,7 +205,7 @@ const DeleteDialog = () => (
       </AlertDialogHeader>
       <AlertDialogFooter>
         <AlertDialogCancel>Cancel</AlertDialogCancel>
-        <AlertDialogCancel variant="destructive">Delete</AlertDialogCancel>
+        <Delete />
       </AlertDialogFooter>
     </AlertDialogContent>
   </AlertDialog>

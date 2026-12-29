@@ -1038,3 +1038,13 @@ test("closed menus do not search the page for their triggers when they start", a
   await expect(last).toHaveAttribute("aria-expanded", "false");
   expect((await seen())[1]).toBeGreaterThan(0);
 });
+
+test("a menu has the name of its trigger also when the trigger has an id of its own", async ({ page, visit }) => {
+  await visit("dropdown-menu/OwnTriggerId");
+  await page.getByRole("button", { name: "File" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("menu").first()).toHaveAccessibleName("File");
+  await expect(page.getByRole("menuitem", { name: "More" })).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("menu").last()).toHaveAccessibleName("More");
+});

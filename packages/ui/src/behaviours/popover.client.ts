@@ -1,11 +1,12 @@
 import { tabbables } from "../lib/tabbable";
-import { clickedOutside, namedBy, opener, reflect, resized, seen, triggersOf } from "./popup";
+import { meet } from "./meet";
+import { clickedOutside, opener, reflect, resized, seen, triggersOf } from "./popup";
+import { whileOpen } from "./while-open";
 
 export default (popup: HTMLElement, { open }: { open?: boolean }) => {
   const stop = new AbortController();
   const { signal } = stop;
   const triggers = (): HTMLElement[] => [...triggersOf(popup)];
-  const triggerAt = (target: EventTarget | null): HTMLElement | undefined => (target as Element).closest?.<HTMLElement>(namedBy(popup)) ?? undefined;
   const isOpen = (): boolean => popup.matches(":popover-open");
   const mark = (): void => {
     reflect(popup, isOpen());
@@ -74,45 +75,36 @@ export default (popup: HTMLElement, { open }: { open?: boolean }) => {
     { signal },
   );
   popup.addEventListener("stay", enter, { signal });
-  document.addEventListener(
-    "focusout",
-    ({ target, relatedTarget }) => {
-      if (!isOpen()) return;
-      const parts = [popup, ...triggers()];
-      if (!(relatedTarget instanceof Node) || !parts.some((part) => part.contains(target as Node))) return;
-      if (popup.contains(target as Node)) within = false;
-      if (held || "hovered" in popup.dataset || parts.some((part) => part.contains(relatedTarget))) return;
-      left = true;
-      dismiss();
-      left = false;
-    },
-    { signal },
+  whileOpen(popup, signal, (signal) =>
+    document.addEventListener(
+      "focusout",
+      ({ target, relatedTarget }) => {
+        const parts = [popup, ...triggers()];
+        if (!(relatedTarget instanceof Node) || !parts.some((part) => part.contains(target as Node))) return;
+        if (popup.contains(target as Node)) within = false;
+        if (held || "hovered" in popup.dataset || parts.some((part) => part.contains(relatedTarget))) return;
+        left = true;
+        dismiss();
+        left = false;
+      },
+      { signal },
+    ),
   );
-  document.addEventListener(
-    "click",
-    ({ target }) => {
-      pressed = triggerAt(target);
+  meet(popup, signal, (trigger) => {
+    const listen = <Name extends keyof HTMLElementEventMap>(name: Name, run: (event: HTMLElementEventMap[Name]) => void): void => trigger.addEventListener(name, run, { signal, capture: true });
+    listen("click", () => {
+      pressed = trigger;
       setTimeout(() => (pressed = undefined));
-    },
-    { signal, capture: true },
-  );
-  document.addEventListener(
-    "mousedown",
-    ({ target }) => {
-      held = !!triggerAt(target);
+    });
+    listen("mousedown", () => {
+      held = true;
       setTimeout(() => (held = false));
-    },
-    { signal, capture: true },
-  );
-  document.addEventListener(
-    "pointerdown",
-    ({ target, pointerType }) => {
-      if (!triggerAt(target)) return;
+    });
+    listen("pointerdown", ({ pointerType }) => {
       touched = pointerType === "touch";
       if ("modal" in popup.dataset) popup.dataset.modal = touched ? "touch" : "";
-    },
-    { signal, capture: true },
-  );
+    });
+  });
   if (open) {
     popup.showPopover();
     resized(popup, mark, signal);

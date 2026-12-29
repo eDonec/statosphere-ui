@@ -1,9 +1,20 @@
 import { leave, triggersOf } from "./popup";
+import { lock, whileOpen } from "./while-open";
 
 export interface ModalOptions {
   open?: boolean;
   first?: string | false;
   last?: string | false;
+}
+
+const presses = ["pointerdown", "keydown"] as const;
+const modals = new Set<() => void>();
+let touched = false;
+
+function note(event: PointerEvent | KeyboardEvent): void {
+  const before = touched;
+  touched = "pointerType" in event && event.pointerType === "touch";
+  if (touched || before) for (const quieten of modals) quieten();
 }
 
 export default (dialog: HTMLDialogElement, { open, first, last }: ModalOptions) => {
@@ -16,16 +27,23 @@ export default (dialog: HTMLDialogElement, { open, first, last }: ModalOptions) 
   dialog.tabIndex = -1;
   if (start) start.autofocus = true;
 
-  for (const name of ["pointerdown", "keydown"] as const)
-    document.addEventListener(
-      name,
-      (event) => {
-        const quiet = first === false || ("pointerType" in event && event.pointerType === "touch" && !dialog.querySelector("[autofocus]:not([aria-hidden])"));
-        dialog.autofocus = quiet;
-        dialog.querySelector(":scope > [aria-hidden]")?.toggleAttribute("autofocus", quiet && !loose);
-      },
-      { signal, capture: true },
-    );
+  const quieten = (): void => {
+    const quiet = first === false || (touched && !dialog.querySelector("[autofocus]:not([aria-hidden])"));
+    dialog.autofocus = quiet;
+    dialog.querySelector(":scope > [aria-hidden]")?.toggleAttribute("autofocus", quiet && !loose);
+  };
+  if (!modals.size) for (const name of presses) document.addEventListener(name, note, true);
+  modals.add(quieten);
+  signal.addEventListener("abort", () => {
+    modals.delete(quieten);
+    if (!modals.size) for (const name of presses) document.removeEventListener(name, note, true);
+  });
+  quieten();
+  if (!loose)
+    whileOpen(dialog, signal, (signal) => {
+      lock(dialog, true);
+      signal.addEventListener("abort", () => lock(dialog, false));
+    });
   dialog.addEventListener(
     "mousedown",
     (event) => {

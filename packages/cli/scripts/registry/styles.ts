@@ -11,7 +11,8 @@ export function readStyleMap(css: string): StyleMap {
       const variants = getSelectors(apply, utility)
         .map((selector) => `[${selector.replace(/\s+/g, "_")}]:`)
         .join("");
-      classes.push(...apply.params.split(/\s+/).map((name) => `${variants}${name}`));
+      const names = apply.params.replaceAll("[&_*]:", "**:").replaceAll("[&>*]:", "*:").split(/\s+/);
+      classes.push(...names.map((name) => `${variants}${name}`));
     });
     if (classes.length > 0) {
       styles[utility.params] = classes.join(" ");

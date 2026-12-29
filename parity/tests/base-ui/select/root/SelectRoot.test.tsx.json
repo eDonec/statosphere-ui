@@ -46,7 +46,9 @@
     "<Select.Root /> > prop: itemToStringValue > uses itemToStringValue for form submission": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > values and labels > itemToStringLabel, itemToStringValue and isItemEqualToValue"
     },
-    "<Select.Root /> > prop: itemToStringValue > uses itemToStringValue for multiple selection form submission": "open",
+    "<Select.Root /> > prop: itemToStringValue > uses itemToStringValue for multiple selection form submission": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > several objects with itemToStringValue and isItemEqualToValue"
+    },
     "<Select.Root /> > prop: itemToStringValue > does not invoke itemToStringValue with the value array in multiple mode": "open",
     "<Select.Root /> > prop: itemToStringLabel > uses itemToStringLabel for trigger text when value is object": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > values and labels > itemToStringLabel, itemToStringValue and isItemEqualToValue"
@@ -60,8 +62,12 @@
     "<Select.Root /> > prop: onValueChange > is not called twice on select": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > choosing > a click selects, reports once and closes"
     },
-    "<Select.Root /> > prop: defaultOpen > should open the select by default": "open",
-    "<Select.Root /> > prop: defaultOpen > should select an item and close when clicked while opened by default": "open",
+    "<Select.Root /> > prop: defaultOpen > should open the select by default": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > defaultOpen opens, and a click selects and closes"
+    },
+    "<Select.Root /> > prop: defaultOpen > should select an item and close when clicked while opened by default": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > defaultOpen opens, and a click selects and closes"
+    },
     "<Select.Root /> > prop: onOpenChange > should call onOpenChange when the select is opened or closed": {
       "open": "docs/upstream/root-is-live-with-data.md"
     },
@@ -71,7 +77,9 @@
     "<Select.Root /> > should handle browser autofill": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > in a form > what the browser fills in is taken over"
     },
-    "<Select.Root /> > should pass autoComplete to the hidden input": "open",
+    "<Select.Root /> > should pass autoComplete to the hidden input": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > form and autoComplete reach the control"
+    },
     "<Select.Root /> > should handle browser autofill with object values": "open",
     "<Select.Root /> > should handle browser autofill with object values when autofill uses the label": "open",
     "<Select.Root /> > matches browser autofill against an item rendered label for primitive values regardless of case": "open",
@@ -128,7 +136,9 @@
     "<Select.Root /> > select inside popover > dismisses the popover with one outside press after reopening an aligned select": "open",
     "<Select.Root /> > select inside popover > dismisses the popover after reopening a selected aligned select": "open",
     "<Select.Root /> > select inside popover > keeps a modal popover open when choosing a non-modal aligned select item": "open",
-    "<Select.Root /> > select inside popover > does not bubble Escape from a non-modal select to the popover": "open",
+    "<Select.Root /> > select inside popover > does not bubble Escape from a non-modal select to the popover": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > in a popover, a choice and Escape leave it open, and one press outside closes it"
+    },
     "<Select.Root /> > select inside popover > returns focus to the opener when a select is opened programmatically inside a popover": "open",
     "<Select.Root /> > select inside popover > does not consume the next outside press after a native drag from a modal select trigger outside all popups": "open",
     "<Select.Root /> > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": {
@@ -174,8 +184,12 @@
     "<Select.Root /> > Form > submits stringified value to onFormSubmit when itemToStringValue is provided": {
       "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
     },
-    "<Select.Root /> > Form > submits to an external form when `form` is provided": "open",
-    "<Select.Root /> > Form > submits multiple values to an external form when `form` is provided": "open",
+    "<Select.Root /> > Form > submits to an external form when `form` is provided": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > form and autoComplete reach the control"
+    },
+    "<Select.Root /> > Form > submits multiple values to an external form when `form` is provided": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > form and autoComplete reach the control"
+    },
     "<Select.Root /> > Form > triggers native HTML validation on submit": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > in a form > required stops the form and points at the trigger"
     },
@@ -269,14 +283,24 @@
     "<Select.Root /> > dynamic items > resets aligned positioning when a stale controlled value, option replacement, and controlled open happen together": "open",
     "<Select.Root /> > dynamic items > falls back to null when both selected and initial default are removed (uncontrolled)": "open",
     "<Select.Root /> > dynamic items > falls back to null when both selected and initial default are removed (controlled)": "open",
-    "<Select.Root /> > typeahead > does not trigger selection when Space is pressed during text navigation": "open",
-    "<Select.Root /> > typeahead > skips disabled items and commits the next match via typeahead on a closed trigger": "open",
+    "<Select.Root /> > typeahead > does not trigger selection when Space is pressed during text navigation": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > Space while typing belongs to the text"
+    },
+    "<Select.Root /> > typeahead > skips disabled items and commits the next match via typeahead on a closed trigger": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > the closed trigger skips what is disabled, and starts over after a reset"
+    },
     "<Select.Root /> > typeahead > commits nothing when the only typeahead match is disabled (closed trigger)": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > typing > skips a disabled item"
     },
-    "<Select.Root /> > typeahead > does not let a disabled double-letter item block rapid cycling among enabled matches": "open",
-    "<Select.Root /> > typeahead > skips disabled items when highlighting via typeahead on an open popup": "open",
-    "<Select.Root /> > typeahead > starts from the first match after value reset (closed)": "open",
+    "<Select.Root /> > typeahead > does not let a disabled double-letter item block rapid cycling among enabled matches": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > the same letter goes round and skips what is disabled"
+    },
+    "<Select.Root /> > typeahead > skips disabled items when highlighting via typeahead on an open popup": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > the same letter goes round and skips what is disabled"
+    },
+    "<Select.Root /> > typeahead > starts from the first match after value reset (closed)": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > the closed trigger skips what is disabled, and starts over after a reset"
+    },
     "<Select.Root /> > typeahead > does not jump matches after a closed-state value reset": "open",
     "<Select.Root /> > prop: multiple > removes selections that no longer exist": "open",
     "<Select.Root /> > prop: multiple > should allow multiple selections when multiple is true": {
@@ -297,7 +321,9 @@
     "<Select.Root /> > prop: multiple > should serialize multiple values correctly for form submission": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > several values > starts with its values and sends each"
     },
-    "<Select.Root /> > prop: multiple > does not submit multiple values when disabled": "open",
+    "<Select.Root /> > prop: multiple > does not submit multiple values when disabled": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > a disabled multiple select is not sent"
+    },
     "<Select.Root /> > prop: multiple > should serialize empty array as empty string in multiple mode": "open",
     "<Select.Root /> > prop: multiple > does not mark the hidden input as required when selection exists": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > several values > is required until one is picked"
@@ -316,7 +342,9 @@
       "ported": "packages/ui/test/browser/select.test.ts > Select > values and labels > itemToStringLabel, itemToStringValue and isItemEqualToValue"
     },
     "<Select.Root /> > prop: isItemEqualToValue > matches object values when the popup is mounted on the initial render": "open",
-    "<Select.Root /> > prop: isItemEqualToValue > passes item as the first comparator argument in multiple mode": "open",
+    "<Select.Root /> > prop: isItemEqualToValue > passes item as the first comparator argument in multiple mode": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > several objects with itemToStringValue and isItemEqualToValue"
+    },
     "<Select.Root /> > prop: highlightItemOnHover > highlights an item on mouse move by default": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > the pointer > moving highlights, leaving takes it away"
     },

@@ -2,37 +2,77 @@
   "source": "packages/react/src/combobox/item/ComboboxItem.test.tsx",
   "cases": {
     "<Combobox.Item /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Combobox.Item /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Combobox.Item /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
+    "<Combobox.Item /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Combobox.Item /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
     "<Combobox.Item /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Combobox.Item /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Combobox.Item /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Combobox.Item /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Combobox.Item /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
     "<Combobox.Item /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Combobox.Item /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Combobox.Item /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Combobox.Item /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Combobox.Item /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Combobox.Item /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Combobox.Item /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Combobox.Item /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
+    "<Combobox.Item /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Combobox.Item /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Combobox.Item /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Combobox.Item /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Combobox.Item /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Combobox.Item /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Combobox.Item /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
+    },
     "<Combobox.Item /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Combobox.Item /> > selects item and closes in single mode": "open",
+    "<Combobox.Item /> > selects item and closes in single mode": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > choosing > a click selects, fills, reports once and closes"
+    },
     "<Combobox.Item /> > prop: onClick > calls onClick when clicked with a pointer": "open",
     "<Combobox.Item /> > prop: onClick > calls onClick when selected with Enter key (via root interaction)": "open",
     "<Combobox.Item /> > prop: onClick > does not select the item when onClick prevents Base UI handler": "open",
-    "<Combobox.Item /> > does not select disabled item": "open",
-    "<Combobox.Item /> > Enter selects highlighted item": "open",
+    "<Combobox.Item /> > does not select disabled item": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > choosing > a disabled item takes the highlight and nothing else"
+    },
+    "<Combobox.Item /> > Enter selects highlighted item": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > choosing > Enter selects the highlighted item and does not submit"
+    },
     "<Combobox.Item /> > keeps the input focused after selecting an item with touch": "open",
-    "<Combobox.Item /> > prevents default on mousedown so pointer selection does not steal input focus": "open",
-    "<Combobox.Item /> > multiple mode toggles selection and stays open": "open",
-    "<Combobox.Item /> > reflects selected value with aria-selected when reopening": "open",
+    "<Combobox.Item /> > prevents default on mousedown so pointer selection does not steal input focus": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > choosing > a click selects, fills, reports once and closes"
+    },
+    "<Combobox.Item /> > multiple mode toggles selection and stays open": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips > picking adds a chip, picking again takes it away"
+    },
+    "<Combobox.Item /> > reflects selected value with aria-selected when reopening": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > opening > defaultOpen opens without a highlight"
+    },
     "<Combobox.Item /> > link handling > clicking a link inside an item does not select or close (anchor with href)": "open",
     "<Combobox.Item /> > link handling > clicking a hash link inside an item does not select and closes popup (anchor with #hash)": "open",
     "<Combobox.Item /> > link handling > clicking an anchor without href behaves like normal item (selects and closes)": "open",
-    "<Combobox.Item /> > virtualized without explicit index > selects the highlighted filtered item with the keyboard after filtering": "open",
-    "<Combobox.Item /> > virtualized without explicit index > selects the clicked filtered item after filtering": "open",
-    "<Combobox.Item /> > item re-renders on keystroke > does not re-render still-mounted items when filtering keeps the same membership": "open"
+    "<Combobox.Item /> > virtualized without explicit index > selects the highlighted filtered item with the keyboard after filtering": {
+      "excluded": "shadcn's component does not expose this option (virtualized) and passes it nowhere."
+    },
+    "<Combobox.Item /> > virtualized without explicit index > selects the clicked filtered item after filtering": {
+      "excluded": "shadcn's component does not expose this option (virtualized) and passes it nowhere."
+    },
+    "<Combobox.Item /> > item re-renders on keystroke > does not re-render still-mounted items when filtering keeps the same membership": {
+      "excluded": "Tests re-render counts, which exist in React only."
+    }
   }
 }

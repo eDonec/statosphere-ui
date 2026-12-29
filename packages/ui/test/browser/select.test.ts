@@ -522,6 +522,159 @@ test.describe("Select", () => {
     });
   });
 
+  test.describe("more of the sources", () => {
+    test("defaultOpen opens, and a click selects and closes", async ({ page, visit, calls }) => {
+      await visit("select/Open");
+      await expect(list(page)).toBeVisible();
+      await option(page, "Banana").click();
+      await expect(list(page)).toBeHidden();
+      expect(await calls("change")).toEqual([["banana"]]);
+    });
+
+    test("form and autoComplete reach the control", async ({ page, visit, calls }) => {
+      await visit("select/External");
+      await expect(store(page).first()).toHaveAttribute("autocomplete", "country-name");
+      await page.getByRole("button", { name: "Send other" }).click();
+      expect(await calls("other")).toEqual([[[["fruit", "apple"], ["more", "cherry"], ["more", "apple"]]]]);
+      await page.getByRole("button", { name: "Send", exact: true }).click();
+      expect(await calls("submit")).toEqual([[[]]]);
+    });
+
+    test("a disabled multiple select is not sent", async ({ page, visit, calls }) => {
+      await visit("select/DisabledMultiple");
+      await expect(trigger(page)).toHaveText("Cherry, Apple");
+      expect(await sent(page, calls)).toEqual([]);
+    });
+
+    test("several objects with itemToStringValue and isItemEqualToValue", async ({ page, visit, calls }) => {
+      await visit("select/PeopleMultiple");
+      await expect(trigger(page, "People")).not.toHaveAttribute("data-placeholder");
+      await expect(trigger(page, "People")).toHaveText("?");
+      await open(page, "People");
+      await expect(option(page, "Grace")).toHaveAttribute("aria-selected", "true");
+      await expect(option(page, "Ada")).toHaveAttribute("aria-selected", "false");
+      await option(page, "Ada").click();
+      await page.keyboard.press("Escape");
+      expect(await sent(page, calls)).toEqual([["person", "person-2"], ["person", "person-1"]]);
+    });
+
+    for (const [name, text] of [["RecordUnknown", "z"], ["RecordNull", "None"], ["RecordMultiple", "Letter B, Letter A"], ["RawMultiple", "b, a"], ["WrittenMultiple", "2 letters"], ["FixedMultiple", "Always"]] as const) {
+      test(`${name} shows ${text}`, async ({ page, visit }) => {
+        await visit(`select/${name}`);
+        await expect(trigger(page, "Letter")).toHaveText(text);
+      });
+    }
+
+    test("labels of a record and of several values, and the placeholder, may be elements", async ({ page, visit }) => {
+      const letter = trigger(page, "Letter");
+      await visit("select/RecordRich");
+      await expect(letter.locator("b")).toHaveText("Bold");
+      await visit("select/RichMultiple");
+      await expect(letter.locator("b")).toHaveText("Bold");
+      await expect(letter.locator("i")).toHaveText("Slanted");
+      await expect(letter).toHaveText("Bold, Slanted");
+      await visit("select/RecordEmpty");
+      await expect(letter.locator("u")).toHaveText("Choose");
+      await expect(letter).toHaveAttribute("data-placeholder", "");
+    });
+
+    test("Space while typing belongs to the text", async ({ page, visit, calls }) => {
+      await visit("select/Towns");
+      await open(page);
+      await page.keyboard.type("new y");
+      await expect(option(page, "New York")).toBeFocused();
+      await expect(list(page)).toBeVisible();
+      expect(await calls("change")).toEqual([]);
+      await option(page, "Boston").click();
+      await expect(trigger(page)).toHaveText("Boston");
+    });
+
+    test("the same letter goes round and skips what is disabled", async ({ page, visit }) => {
+      await visit("select/Towns");
+      await open(page);
+      for (const name of ["Boston", "Baltimore", "Boston", "Baltimore"]) {
+        await page.keyboard.press("b");
+        await expect(option(page, name)).toBeFocused();
+      }
+    });
+
+    test("the closed trigger skips what is disabled, and starts over after a reset", async ({ page, visit, calls }) => {
+      await visit("select/Towns");
+      await trigger(page).focus();
+      await page.keyboard.press("b");
+      await page.keyboard.press("b");
+      expect(await calls("change")).toEqual([["bo"], ["ba"]]);
+      await page.getByRole("button", { name: "Reset" }).click();
+      await expect(trigger(page)).toHaveText("");
+      await trigger(page).focus();
+      await page.waitForTimeout(550);
+      await page.keyboard.press("b");
+      await expect(trigger(page)).toHaveText("Boston");
+    });
+
+    test("press, drag and release selects without highlighting on hover, and calls onClick", async ({ page, visit, calls }) => {
+      for (const [name, row] of [["NoHover", "Banana"], ["Handler", "Apple"]] as const) {
+        await visit(`select/${name}`);
+        const { x, y } = await middle(trigger(page));
+        await page.mouse.move(x, y);
+        await page.mouse.down();
+        const to = await middle(option(page, row));
+        await page.mouse.move(to.x, to.y, { steps: 8 });
+        await page.mouse.up();
+        await expect(trigger(page)).toHaveText(row);
+      }
+      expect(await calls("click")).toEqual([["apple"]]);
+    });
+
+    test("press, drag and release on an item that refuses does not select", async ({ page, visit, calls }) => {
+      await visit("select/Handler");
+      const { x, y } = await middle(trigger(page));
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      const to = await middle(option(page, "Banana"));
+      await page.mouse.move(to.x, to.y, { steps: 8 });
+      await page.mouse.up();
+      await expect(trigger(page)).toHaveText("Choose");
+      expect(await calls("change")).toEqual([]);
+    });
+
+    test("a small movement selects only after the opening delay", async ({ page, visit, calls }) => {
+      await visit("select/Aligned");
+      const { x, y } = await middle(trigger(page));
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x, y + 2);
+      await page.mouse.up();
+      await expect(list(page)).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(list(page)).toBeHidden();
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await expect(list(page)).toBeVisible();
+      await page.waitForTimeout(450);
+      await page.mouse.move(x, y + 2);
+      await page.mouse.up();
+      await expect(list(page)).toBeHidden();
+    });
+
+    test("in a popover, a choice and Escape leave it open, and one press outside closes it", async ({ page, visit }) => {
+      await visit("select/InPopover");
+      const popover = page.getByRole("dialog");
+      await page.getByRole("button", { name: "Open popover" }).click();
+      await trigger(page).click();
+      await expect(list(page)).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(list(page)).toBeHidden();
+      await expect(popover).toBeVisible();
+      await trigger(page).click();
+      await option(page, "Banana").click();
+      await expect(trigger(page)).toHaveText("Banana");
+      await expect(popover).toBeVisible();
+      await page.mouse.click(2, 600);
+      await expect(popover).toBeHidden();
+    });
+  });
+
   test("Escape in a dialog closes the list alone", async ({ page, visit }) => {
     await visit("select/InDialog");
     await page.getByRole("button", { name: "Open dialog" }).click();

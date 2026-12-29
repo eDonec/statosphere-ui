@@ -63,18 +63,30 @@
     "<Select.Item /> > should focus the selected item upon opening the popup": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > opening > a press opens, focuses the selected item and a second press outside closes"
     },
-    "<Select.Item /> > should allow pointer click after a typeahead sequence that ends with Space": "open",
+    "<Select.Item /> > should allow pointer click after a typeahead sequence that ends with Space": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > Space while typing belongs to the text"
+    },
     "<Select.Item /> > quick selection > should not select an item on quick mouseup when showing a placeholder (no null item)": "open",
     "<Select.Item /> > quick selection > should not select an unselected item within the selected delay when aligned with the trigger": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > the pointer > a quick release over an item does not select it"
     },
-    "<Select.Item /> > quick selection > should call onClick when selecting via drag-to-select (mousedown on trigger, mouseup on item)": "open",
+    "<Select.Item /> > quick selection > should call onClick when selecting via drag-to-select (mousedown on trigger, mouseup on item)": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > press, drag and release selects without highlighting on hover, and calls onClick"
+    },
     "<Select.Item /> > quick selection > should accumulate drag-to-select movement across items": "open",
-    "<Select.Item /> > quick selection > should select via drag-to-select when hover highlighting is disabled": "open",
-    "<Select.Item /> > quick selection > should not treat small pointer movement as drag-to-select": "open",
-    "<Select.Item /> > quick selection > should allow small pointer movement to select after the opening delay": "open",
+    "<Select.Item /> > quick selection > should select via drag-to-select when hover highlighting is disabled": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > press, drag and release selects without highlighting on hover, and calls onClick"
+    },
+    "<Select.Item /> > quick selection > should not treat small pointer movement as drag-to-select": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > a small movement selects only after the opening delay"
+    },
+    "<Select.Item /> > quick selection > should allow small pointer movement to select after the opening delay": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > a small movement selects only after the opening delay"
+    },
     "<Select.Item /> > quick selection > should ignore an opening click that did not start on the item": "open",
-    "<Select.Item /> > quick selection > should not select item when onClick calls preventBaseUIHandler during drag-to-select": "open",
+    "<Select.Item /> > quick selection > should not select item when onClick calls preventBaseUIHandler during drag-to-select": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > press, drag and release on an item that refuses does not select"
+    },
     "<Select.Item /> > style hooks > should apply data-highlighted attribute when item is highlighted": {
       "covered": "packages/ui/test/browser/select.test.ts > Select > the pointer > moving highlights, leaving takes it away",
       "difference": "The highlighted item has the focus of the page, and the styles use option:focus, so there is no attribute beside it."

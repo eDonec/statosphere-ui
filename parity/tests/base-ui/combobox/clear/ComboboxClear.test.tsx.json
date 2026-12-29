@@ -2,28 +2,60 @@
   "source": "packages/react/src/combobox/clear/ComboboxClear.test.tsx",
   "cases": {
     "<Combobox.Clear /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Combobox.Clear /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Combobox.Clear /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
+    "<Combobox.Clear /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Combobox.Clear /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
     "<Combobox.Clear /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Combobox.Clear /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Combobox.Clear /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Combobox.Clear /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Combobox.Clear /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
     "<Combobox.Clear /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Combobox.Clear /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Combobox.Clear /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Combobox.Clear /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Combobox.Clear /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Combobox.Clear /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Combobox.Clear /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Combobox.Clear /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
+    "<Combobox.Clear /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Combobox.Clear /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Combobox.Clear /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Combobox.Clear /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Combobox.Clear /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Combobox.Clear /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Combobox.Clear /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
+    },
     "<Combobox.Clear /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Combobox.Clear /> > renders in single mode when a value is selected": "open",
-    "<Combobox.Clear /> > click clears selected value and focuses input": "open",
+    "<Combobox.Clear /> > renders in single mode when a value is selected": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > clearing > the button shows with a value, clears it and focuses the input"
+    },
+    "<Combobox.Clear /> > click clears selected value and focuses input": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > clearing > the button shows with a value, clears it and focuses the input"
+    },
     "<Combobox.Clear /> > does not dismiss the popup on click (outsidePress is blocked)": "open",
-    "<Combobox.Clear /> > is disabled when root disabled and does nothing on click": "open",
-    "<Combobox.Clear /> > when root is readOnly it does nothing on click": "open",
-    "<Combobox.Clear /> > exposes visible state to Combobox.Clear render props when rendered inside the popup": "open",
+    "<Combobox.Clear /> > is disabled when root disabled and does nothing on click": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > disabled, read-only and required > disabled does nothing and is not sent"
+    },
+    "<Combobox.Clear /> > when root is readOnly it does nothing on click": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > disabled, read-only and required > read-only does not open, type or clear"
+    },
+    "<Combobox.Clear /> > exposes visible state to Combobox.Clear render props when rendered inside the popup": {
+      "excluded": "Tests the state that a render function gets as an argument."
+    },
     "<Combobox.Clear /> > animations > triggers enter animation via data-starting-style when becoming visible": "open",
     "<Combobox.Clear /> > animations > triggers exit animation via data-ending-style before unmount": "open"
   }

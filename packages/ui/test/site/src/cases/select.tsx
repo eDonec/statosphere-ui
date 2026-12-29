@@ -2,6 +2,7 @@ import type { Children } from "statosphere";
 import { Field, FieldLabel } from "@statosphere/ui/field";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@statosphere/ui/dialog";
 import { Select, SelectContent, type SelectContentProps, SelectGroup, SelectItem, SelectLabel, type SelectProps, SelectSeparator, SelectTrigger, SelectValue } from "@statosphere/ui/select";
+import { Popover, PopoverContent, PopoverTrigger } from "@statosphere/ui/popover";
 import { record } from "../record";
 
 const fruits = [
@@ -200,4 +201,58 @@ export const InDialog = () => (
       <Fruit />
     </DialogContent>
   </Dialog>
+);
+
+export const Open = () => <Watch><Fruit defaultOpen content={below} /></Watch>;
+export const External = () => (
+  <div>
+    <Watch><i id="inside">Inside</i></Watch>
+    <form id="other" onSubmit={(event) => { event.preventDefault(); record("other", [...new FormData(event.currentTarget)]); }}>
+      <button type="submit">Send other</button>
+    </form>
+    <Fruit defaultValue="apple" form="other" autoComplete="country-name" />
+    <Fruit multiple name="more" list={plain} defaultValue={["cherry", "apple"]} form="other" />
+  </div>
+);
+export const DisabledMultiple = () => <Watch><Fruit multiple disabled list={plain} defaultValue={["cherry", "apple"]} /></Watch>;
+export const PeopleMultiple = () => (
+  <Watch>
+    <Select
+      multiple
+      name="person"
+      defaultValue={[{ id: 2, name: "?" }]}
+      itemToStringLabel={(person) => person.name.toUpperCase()}
+      itemToStringValue={(person) => `person-${person.id}`}
+      isItemEqualToValue={(item, value) => item.id === value.id}
+    >
+      <SelectTrigger aria-label="People"><SelectValue placeholder="Nobody" /></SelectTrigger>
+      <SelectContent alignItemWithTrigger={false}>{people.map((person) => <SelectItem value={person}>{person.name}</SelectItem>)}</SelectContent>
+    </Select>
+  </Watch>
+);
+const Letters = ({ value, items, several = false, write, placeholder }: { value?: string | string[] | null; items?: SelectProps<string>["items"]; several?: boolean; write?: Children | ((value: string[]) => Children); placeholder?: Children }) => (
+  <Watch>
+    <Select items={items} multiple={several} defaultValue={value}>
+      <SelectTrigger aria-label="Letter"><SelectValue placeholder={placeholder} children={write} /></SelectTrigger>
+      <SelectContent alignItemWithTrigger={false}><SelectItem value="a">A</SelectItem><SelectItem value="b">B</SelectItem></SelectContent>
+    </Select>
+  </Watch>
+);
+const letters = { a: "Letter A", b: "Letter B" };
+export const RecordUnknown = () => <Letters items={letters} value="z" />;
+export const RecordRich = () => <Letters items={{ a: <b>Bold</b>, b: <i>Slanted</i> }} value="a" />;
+export const RecordNull = () => <Letters items={{ null: "None", ...letters }} placeholder="Choose" />;
+export const RecordEmpty = () => <Letters items={letters} placeholder={<u>Choose</u>} />;
+export const RecordMultiple = () => <Letters items={letters} several value={["b", "a"]} />;
+export const RichMultiple = () => <Letters items={rich} several value={["a", "b"]} />;
+export const RawMultiple = () => <Letters several value={["b", "a"]} />;
+export const WrittenMultiple = () => <Letters several value={["b", "a"]} write={(value) => `${value.length} letters`} />;
+export const FixedMultiple = () => <Letters items={letters} several value={["b", "a"]} write="Always" />;
+const towns = [{ label: "New Jersey", value: "nj" }, { label: "New York", value: "ny" }, { label: "Boston", value: "bo" }, { label: "Bbronx", value: "bb" }, { label: "Baltimore", value: "ba" }];
+export const Towns = () => <Watch><Fruit list={towns} off={["bb"]} content={below} /></Watch>;
+export const InPopover = () => (
+  <Popover>
+    <PopoverTrigger>Open popover</PopoverTrigger>
+    <PopoverContent><Fruit modal={false} /></PopoverContent>
+  </Popover>
 );

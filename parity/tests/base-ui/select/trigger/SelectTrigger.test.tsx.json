@@ -54,7 +54,9 @@
     "<Select.Trigger /> > placeholder state > should not have the data-placeholder attribute when provided a value": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > says what it is"
     },
-    "<Select.Trigger /> > placeholder state > should not have the data-placeholder attribute when multiple mode has a default value": "open",
+    "<Select.Trigger /> > placeholder state > should not have the data-placeholder attribute when multiple mode has a default value": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > several objects with itemToStringValue and isItemEqualToValue"
+    },
     "<Select.Trigger /> > style hooks > sets data-popup-side to the current popup side": "open",
     "<Select.Trigger /> > style hooks > sets data-popup-side to the resolved side when alignItemWithTrigger is active": "open",
     "<Select.Trigger /> > style hooks > should have the data-popup-open and data-pressed attributes when open": "open",

@@ -2,23 +2,47 @@
   "source": "packages/react/src/combobox/chip/ComboboxChip.test.tsx",
   "cases": {
     "<Combobox.Chip /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Combobox.Chip /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Combobox.Chip /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
+    "<Combobox.Chip /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Combobox.Chip /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
     "<Combobox.Chip /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Combobox.Chip /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Combobox.Chip /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Combobox.Chip /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Combobox.Chip /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
     "<Combobox.Chip /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Combobox.Chip /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Combobox.Chip /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Combobox.Chip /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Combobox.Chip /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Combobox.Chip /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Combobox.Chip /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Combobox.Chip /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
+    "<Combobox.Chip /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Combobox.Chip /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Combobox.Chip /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Combobox.Chip /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Combobox.Chip /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Combobox.Chip /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Combobox.Chip /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
+    },
     "<Combobox.Chip /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Combobox.Chip /> > prop: disabled > should render aria-disabled attribute when disabled": "open",
+    "<Combobox.Chip /> > prop: disabled > should render aria-disabled attribute when disabled": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips > disabled and read-only chips stay"
+    },
     "<Combobox.Chip /> > prop: disabled > should prevent keyboard navigation when disabled": "open",
     "<Combobox.Chip /> > prop: disabled > should prevent deletion when disabled": "open",
     "<Combobox.Chip /> > prop: disabled > should prevent mouse interactions when disabled": "open",
@@ -29,10 +53,16 @@
     "<Combobox.Chip /> > prop: readOnly > should focus when readOnly": "open",
     "<Combobox.Chip /> > interaction behavior > does not dismiss the popup when clicking a chip (outsidePress is blocked)": "open",
     "<Combobox.Chip /> > interaction behavior > closes the popup when a chip receives focus": "open",
-    "<Combobox.Chip /> > interaction behavior > should handle keyboard navigation when enabled": "open",
-    "<Combobox.Chip /> > interaction behavior > mirrors chip keyboard navigation in RTL mode": "open",
+    "<Combobox.Chip /> > interaction behavior > should handle keyboard navigation when enabled": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips > the arrows walk over the chips in MultipleTwo"
+    },
+    "<Combobox.Chip /> > interaction behavior > mirrors chip keyboard navigation in RTL mode": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips > the arrows walk over the chips in MultipleRtl"
+    },
     "<Combobox.Chip /> > interaction behavior > should navigate through only rendered chips": "open",
-    "<Combobox.Chip /> > interaction behavior > should handle deletion when enabled": "open",
+    "<Combobox.Chip /> > interaction behavior > should handle deletion when enabled": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips > keys on a chip"
+    },
     "<Combobox.Chip /> > interaction behavior > should focus input on mouse down when enabled": "open"
   }
 }

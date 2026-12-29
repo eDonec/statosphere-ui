@@ -89,7 +89,7 @@ for (const path of walk(`${app}/app`).filter((file) => /\/(page\.tsx|route\.tsx?
 for (const path of ["robots.txt", "sitemap.xml"]) add("route", path, `${app}/app/${path.replace(/\.\w+$/, ".ts")}`, { route: `/${path}` });
 
 for (const file of list(`${app}/registry/styles`).filter((name) => /^style-/.test(name))) {
-  const looks = new Set([...read(`${app}/registry/styles/${file}`).matchAll(/^\s*\.(cn-[\w-]+)[^{]*\{\s*(?:\/\*.*?\*\/\s*)?@apply/gm)].map((match) => match[1]!));
+  const looks = new Set([...read(`${app}/registry/styles/${file}`).replace(/\/\*.*?\*\//gs, "").matchAll(/^\s*\.(cn-[\w-]+)[^{]*\{\s*@apply/gm)].map((match) => match[1]!));
   add("style", file.slice(6, -4), `${app}/registry/styles/${file}`, Object.fromEntries([...looks].map((look) => [`class:${look}`, ""])));
 }
 const quoted = (path: string): string[] => [...read(path).matchAll(/^ {4}name: "([\w-]+)"/gm)].map((match) => match[1]!);

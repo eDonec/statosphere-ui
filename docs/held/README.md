@@ -9,6 +9,7 @@ Each is finished and moves to `apps/www/src/examples` when what it waits for is 
 | `progress-rtl` | `docs/upstream/context-value-from-state.md` and `docs/upstream/function-child.md` |
 | `sidebar-group-action` | `Sonner`, and `docs/upstream/root-chosen-by-fixed-prop.md` for its `onClick` |
 | `form-state-complex` | `docs/upstream/root-chosen-by-fixed-prop.md`: a `Select` whose `value` is state of the page; then a preview of it under "Complex Forms" in `content/docs/forms/state.mdx` |
+| `calendar-example`, for `apps/www/src/previews`: With Presets and the date pickers | `docs/upstream/derived-of-derived-to-child.md`, still refused by 0.6.0 |
 
 ## Blocks
 

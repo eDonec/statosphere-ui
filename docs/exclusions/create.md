@@ -25,7 +25,7 @@ The frame is one static page per item. A design is attributes on its `<html>`, a
 
 | What | For |
 | --- | --- |
-| In `calendar-example`: With Presets and the three date pickers | A live `selected` or `month` on `Calendar`: `docs/upstream/derived-of-derived-to-child.md` |
+| In `calendar-example`: With Presets and the three date pickers | A live `selected` or `month` on `Calendar`: `docs/upstream/derived-of-derived-to-child.md`. They are finished, in `docs/held/calendar-example.tsx` |
 | In `calendar-example`: Custom Days | Content of one's own in a day of `Calendar` |
 | `toast-example`, `sonner-example`, and the toasts of `combobox-example` | `Toast` |
 | `chart-example` | `docs/exclusions/later.md` |

@@ -197,7 +197,7 @@ function ToggleGroupWithIcons() {
         <ToggleGroupItem
           value="star"
           aria-label="Toggle star"
-          class="aria-pressed:bg-transparent aria-pressed:*:[svg]:fill-foreground aria-pressed:*:[svg]:stroke-foreground"
+          class="aria-pressed:bg-transparent aria-pressed:**:[svg]:fill-foreground aria-pressed:**:[svg]:stroke-foreground"
         >
           <Icon
             lucide="StarIcon"
@@ -211,7 +211,7 @@ function ToggleGroupWithIcons() {
         <ToggleGroupItem
           value="heart"
           aria-label="Toggle heart"
-          class="aria-pressed:bg-transparent aria-pressed:*:[svg]:fill-foreground aria-pressed:*:[svg]:stroke-foreground"
+          class="aria-pressed:bg-transparent aria-pressed:**:[svg]:fill-foreground aria-pressed:**:[svg]:stroke-foreground"
         >
           <Icon
             lucide="HeartIcon"
@@ -225,7 +225,7 @@ function ToggleGroupWithIcons() {
         <ToggleGroupItem
           value="bookmark"
           aria-label="Toggle bookmark"
-          class="aria-pressed:bg-transparent aria-pressed:*:[svg]:fill-foreground aria-pressed:*:[svg]:stroke-foreground"
+          class="aria-pressed:bg-transparent aria-pressed:**:[svg]:fill-foreground aria-pressed:**:[svg]:stroke-foreground"
         >
           <Icon
             lucide="BookmarkIcon"

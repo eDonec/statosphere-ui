@@ -61,7 +61,7 @@ test.describe("placing in a small window", () => {
     expect(box.y).toBeCloseTo(319, 0);
   });
 
-  for (const [top, wanted] of [[330, 5], [240, 145]] as const)
+  for (const [top, wanted] of [[330, 6], [240, 145]] as const)
     test(`beside a trigger at ${top} it moves along until all of it is in the window`, async ({ page, visit }) => {
       await visit("popover/OtherWay");
       const { side, box } = await stand(page, "Open start", 300, top, 200, 450);
@@ -180,6 +180,14 @@ test.describe("placing in a small window", () => {
 
 test.describe("placing on a phone", () => {
   test.use({ viewport: { width: 375, height: 700 } });
+
+  test("a popover that is too high for both sides stays level with its trigger", async ({ page, visit }) => {
+    await visit("popover/OtherWay");
+    const { side, box } = await stand(page, "Open start", 160, 400, 200, 500);
+    expect(side).toBe("top");
+    expect(box.x).toBeCloseTo(160, 0);
+    expect(box.y + box.height).toBeCloseTo(396, 0);
+  });
 
   test("a popover nearly as wide as the phone goes above where below has no room", async ({ page, visit }) => {
     await visit("popover/OtherWay");

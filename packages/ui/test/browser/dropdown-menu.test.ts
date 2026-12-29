@@ -836,6 +836,7 @@ for (const [title, at] of [
 
     test("a submenu opens while the pointer goes on moving", async ({ page, visit }) => {
       await visit(`${at}/Opened`);
+      await settled(page);
       const box = (await item(page, "Four").boundingBox())!;
       for (let at = 0; at < 8; at += 1) {
         await page.mouse.move(box.x + 5 + at * 4, box.y + 5);

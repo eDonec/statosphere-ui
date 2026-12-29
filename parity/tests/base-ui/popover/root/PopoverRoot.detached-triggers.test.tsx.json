@@ -5,7 +5,7 @@
       "ported": "packages/ui/test/browser/popover.test.ts > Popover > opens from any of its triggers"
     },
     "<Popover.Root /> > multiple triggers within Root > should set the payload and render content based on its value": {
-      "open": "docs/upstream/function-child-given-state.md"
+      "ported": "packages/ui/test/browser/payload.test.ts > PopoverInside: shows the payload of the trigger that opened it"
     },
     "<Popover.Root /> > multiple triggers within Root > synchronizes ARIA attributes in controlled mode": {
       "ported": "packages/ui/test/browser/opening.test.ts > Popover opened by the page > open from the start marks the trigger that `triggerId` names"
@@ -37,7 +37,7 @@
       "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > multiple detached triggers > should set the payload and render content based on its value": {
-      "open": "docs/upstream/function-child-given-state.md"
+      "ported": "packages/ui/test/browser/payload.test.ts > PopoverApart: shows the payload of the trigger that opened it"
     },
     "<Popover.Root /> > multiple detached triggers > keeps detached triggers clickable when reparented (remove wrappers)": {
       "excluded": "Tests that React mounts, moves or replaces the trigger of a handle again. A trigger here is HTML that names its popup, and nothing registers it."

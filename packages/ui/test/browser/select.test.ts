@@ -499,6 +499,7 @@ test.describe("Select", () => {
       await visit("select/NearTop");
       await trigger(page, "Row").click();
       const from = (await trigger(page, "Row").boundingBox())!;
+      await settled(page);
       expect((await page.locator("[data-slot=select-content]").boundingBox())!.y).toBeGreaterThanOrEqual(from.y + from.height);
       await expect(option(page, "Row 30")).toBeInViewport();
     });

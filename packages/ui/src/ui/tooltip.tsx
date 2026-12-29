@@ -35,7 +35,7 @@ export interface TooltipProps extends OpenProps {
   children?: Children;
 }
 
-export function Tooltip({ id, disabled = false, open, defaultOpen = false, onOpenChange, onOpenChangeComplete, disableHoverablePopup = false, trackCursorAxis = "none", children }: TooltipProps) {
+export function Tooltip({ id, disabled = false, open, defaultOpen = false, triggerId, onOpenChange, onOpenChangeComplete, disableHoverablePopup = false, trackCursorAxis = "none", children }: TooltipProps) {
   const own = $id();
   const group = $use(TooltipGroup);
   return (
@@ -53,7 +53,7 @@ export function Tooltip({ id, disabled = false, open, defaultOpen = false, onOpe
       }}
     >
       {children}
-      {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id ?? own} open={open === undefined ? undefined : open && !disabled} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
+      {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id ?? own} open={open === undefined ? undefined : open && !disabled} triggerId={triggerId} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
     </TooltipContext.Provider>
   );
 }

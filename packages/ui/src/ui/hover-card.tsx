@@ -13,12 +13,12 @@ export interface HoverCardProps extends OpenProps {
   children?: Children;
 }
 
-export function HoverCard({ id, open, defaultOpen = false, onOpenChange, onOpenChangeComplete, children }: HoverCardProps) {
+export function HoverCard({ id, open, defaultOpen = false, triggerId, onOpenChange, onOpenChangeComplete, children }: HoverCardProps) {
   const own = $id();
   return (
     <HoverCardContext.Provider value={{ id: id ?? own, open: open === undefined && defaultOpen }}>
       {children}
-      {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id ?? own} open={open} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
+      {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id ?? own} open={open} triggerId={triggerId} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
     </HoverCardContext.Provider>
   );
 }

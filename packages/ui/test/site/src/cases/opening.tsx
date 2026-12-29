@@ -1,3 +1,4 @@
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@statosphere/ui/dropdown-menu";
 import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogTitle, AlertDialogTrigger } from "@statosphere/ui/alert-dialog";
 import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from "@statosphere/ui/dialog";
 import { Drawer, DrawerClose, DrawerContent, DrawerTitle, DrawerTrigger } from "@statosphere/ui/drawer";
@@ -794,3 +795,109 @@ export function PopNested() {
     </div>
   );
 }
+
+export function ListControlled() {
+  let open = $state(false);
+  return (
+    <div>
+      <DropdownMenu open={open} onOpenChange={(next, event) => {
+        tell(next, event);
+        open = next;
+      }} onOpenChangeComplete={done}>
+        <DropdownMenuTrigger>Open</DropdownMenuTrigger>
+        <DropdownMenuContent data-testid="content">
+        <DropdownMenuItem>Title</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <button type="button" onClick={() => setTimeout(() => (open = !open), 300)}>
+        Outside
+      </button>
+    </div>
+  );
+}
+
+export function ListStays() {
+  return (
+    <div>
+      <DropdownMenu open onOpenChange={tell}>
+        <DropdownMenuTrigger>Open</DropdownMenuTrigger>
+        <DropdownMenuContent data-testid="content">
+        <DropdownMenuItem>Title</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+}
+
+export function ListShut() {
+  return (
+    <div>
+      <DropdownMenu open={false} defaultOpen onOpenChange={tell}>
+        <DropdownMenuTrigger>Open</DropdownMenuTrigger>
+        <DropdownMenuContent data-testid="content">
+        <DropdownMenuItem>Title</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+}
+
+export function ListChanges() {
+  return (
+    <div>
+      <DropdownMenu onOpenChange={tell} onOpenChangeComplete={done}>
+        <DropdownMenuTrigger>Open</DropdownMenuTrigger>
+        <DropdownMenuContent data-testid="content">
+        <DropdownMenuItem>Title</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+}
+
+export function ListBegins() {
+  return (
+    <div>
+      <DropdownMenu defaultOpen onOpenChange={tell} onOpenChangeComplete={done}>
+        <DropdownMenuTrigger>Open</DropdownMenuTrigger>
+        <DropdownMenuContent data-testid="content">
+        <DropdownMenuItem>Title</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+}
+
+export function ListRefusesOpen() {
+  return (
+    <div>
+      <DropdownMenu onOpenChange={refuse}>
+        <DropdownMenuTrigger>Open</DropdownMenuTrigger>
+        <DropdownMenuContent data-testid="content">
+        <DropdownMenuItem>Title</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+}
+
+export function ListRefusesClose() {
+  return (
+    <div>
+      <DropdownMenu defaultOpen onOpenChange={refuse}>
+        <DropdownMenuTrigger>Open</DropdownMenuTrigger>
+        <DropdownMenuContent data-testid="content">
+        <DropdownMenuItem>Title</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+}
+
+export const PlainSecond = () => (
+  <Dialog open triggerId="second">
+    <DialogTrigger id="first">First</DialogTrigger>
+    <DialogTrigger id="second">Second</DialogTrigger>
+    <DialogContent data-testid="content"><DialogTitle>Title</DialogTitle></DialogContent>
+  </Dialog>
+);

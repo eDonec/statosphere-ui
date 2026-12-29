@@ -25,7 +25,7 @@ export interface ModalRootProps extends OpenProps {
   children?: Children;
 }
 
-export function ModalRoot({ id: given, modal = true, disablePointerDismissal = false, open, defaultOpen, onOpenChange, onOpenChangeComplete, children }: ModalRootProps) {
+export function ModalRoot({ id: given, modal = true, disablePointerDismissal = false, open, defaultOpen, triggerId, onOpenChange, onOpenChangeComplete, children }: ModalRootProps) {
   const own = $id();
   const id = given ?? own;
   const nested = $use(Inside);
@@ -41,7 +41,7 @@ export function ModalRoot({ id: given, modal = true, disablePointerDismissal = f
       <Outside.Provider value={root}>
         <Inside.Provider value={true}>{children}</Inside.Provider>
       </Outside.Provider>
-      {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id} open={open} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
+      {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id} open={open} triggerId={triggerId} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
     </Modal.Provider>
   );
 }

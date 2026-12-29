@@ -3,6 +3,7 @@ import contextMenu from "../behaviours/context-menu.client";
 import menu, { type MenuOptions } from "../behaviours/menu.client";
 import { cn } from "./cn";
 import { type Placement, offsets, placed } from "./placement";
+import { Opening, type OpenProps } from "./opening";
 import type { Props } from "./props";
 import { type Attributes, ButtonPart, Part, type PartProps, type Render } from "./slot";
 
@@ -27,7 +28,7 @@ export const MenuColor = $context<"default" | "inverted" | "default-translucent"
 
 const anchorOf = (id: string): string => `--${id}`;
 
-export interface MenuRootProps {
+export interface MenuRootProps extends OpenProps {
   id?: string;
   defaultOpen?: boolean;
   disabled?: boolean;
@@ -41,7 +42,11 @@ export interface MenuRootProps {
 
 export function MenuRoot({
   id: given,
+  open,
   defaultOpen,
+  triggerId,
+  onOpenChange,
+  onOpenChangeComplete,
   disabled = false,
   modal = true,
   loopFocus = true,
@@ -57,11 +62,12 @@ export function MenuRoot({
   const off = $use(MenuDisabled);
   return (
     <MenuContext.Provider
-      value={{ id, modal: bar?.modal ?? modal, atCursor, lying: orientation === "horizontal", options: { open: defaultOpen || undefined, still: !loopFocus || undefined, plain: !highlightItemOnHover || undefined, escapeAll: closeParentOnEsc || undefined} }}
+      value={{ id, modal: bar?.modal ?? modal, atCursor, lying: orientation === "horizontal", options: { open: (open === undefined && defaultOpen) || undefined, still: !loopFocus || undefined, plain: !highlightItemOnHover || undefined, escapeAll: closeParentOnEsc || undefined} }}
     >
       <Outside.Provider value={id}>
         <MenuDisabled.Provider value={disabled || off}>{children}</MenuDisabled.Provider>
       </Outside.Provider>
+      {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id} open={open} triggerId={triggerId} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
     </MenuContext.Provider>
   );
 }

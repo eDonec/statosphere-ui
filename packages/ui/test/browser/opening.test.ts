@@ -21,6 +21,7 @@ const kinds = [
   { kind: "Side", name: "Sheet", open: press, close: escape, modal: true },
   { kind: "Drawn", name: "Drawer", open: press, close: escape, modal: true },
   { kind: "Pop", name: "Popover", open: press, close: escape, modal: false },
+  { kind: "List", name: "Dropdown Menu", open: press, close: escape, modal: false },
   { kind: "Tip", name: "Tooltip", open: hover, close: away, modal: false },
   { kind: "Card", name: "Hover Card", open: hover, close: away, modal: false },
 ];
@@ -257,4 +258,29 @@ test.describe("Popover opened by the page", () => {
     await expect(page.getByTestId("parent")).toBeHidden();
     await expect(button(page, "Parent")).toBeFocused();
   });
+});
+
+test("a Dropdown Menu opened by the page takes the focus and gives it back to what opened it", async ({ page, visit }) => {
+  await visit("opening/ListControlled");
+  await page.getByRole("button", { name: "Outside" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(popup(page)).toBeVisible();
+  await expect(popup(page)).toBeFocused();
+  await settled(page);
+  await page.keyboard.press("Escape");
+  await expect(popup(page)).toBeHidden();
+  await expect(page.getByRole("button", { name: "Outside" })).toBeFocused();
+});
+
+test("a Dialog that is open from the start marks the trigger that `triggerId` names", async ({ page, visit }) => {
+  await visit("opening/PlainSecond");
+  await expect(popup(page)).toBeVisible();
+  await expect(page.locator("#first")).toHaveAttribute("aria-expanded", "false");
+  await expect(page.locator("#second")).toHaveAttribute("aria-expanded", "true");
+});
+
+test("an Alert Dialog held open marks its only trigger", async ({ page, visit }) => {
+  await visit("opening/AlertStays");
+  await expect(popup(page)).toBeVisible();
+  await expect(trigger(page)).toHaveAttribute("aria-expanded", "true");
 });

@@ -31,6 +31,9 @@ shadcn's CLI installs 31 packages directly. Here each is replaced by a small mod
 - **Pages.** `app/login/page.tsx` in an item becomes `src/pages/login.tsx`, `layout` becomes `_layout`, and route groups go. So items written for Next.js land where a StatoSphere site looks for them.
 - **`class`.** The class transformers read `class` as well as `className`, `variants()` as well as `cva()`, and constants of the module that hold classes.
 - **`/init` is answered here.** A preset URL of our own site is resolved in the CLI instead of asked from a server, which gives the same item offline and sends nothing about the user.
+- **Library files.** Our components import small files of `lib`, where shadcn's import packages. In a monorepo a `lib` or `hooks` file that a component imports goes to the package of the components, and an app file that needs it imports it from there. `--path` moves the component and leaves its library files. shadcn puts the hook of its sidebar in the app, where the sidebar cannot find it.
+- **`utils.ts`** of a project that exports `cn` is kept, without a question. `--overwrite` replaces it.
+- **A library is not a site.** A package with `"statosphere": true` in its `package.json` is `manual`, so `apply` asks for the workspace of the site.
 - **One template.** Its prompt is skipped. The monorepo prompt stays.
 - **`"use client"`** is removed when `rsc` is false. shadcn's expression keeps state between files and skips every other one; this one does not.
 - **Dark mode** is a script in `<head>` and a behaviour on `<body>` (the `d` key), where shadcn has a React provider.

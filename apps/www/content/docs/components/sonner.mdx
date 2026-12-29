@@ -1,0 +1,135 @@
+---
+title: Sonner
+description: An opinionated toast component, after the one of Emil Kowalski.
+---
+
+<ComponentPreview name="sonner-demo" />
+
+## About
+
+Sonner is built and maintained by [emilkowalski](https://twitter.com/emilkowalski). This is a port of [his library](https://sonner.emilkowal.ski) and of its styles, with the same API, and does not load it.
+
+## Installation
+
+<Install name="sonner" />
+
+Add the `Toaster` to the root layout. A page that never shows a toast loads its script when the browser has nothing else to do.
+
+```tsx title="src/pages/_layout.tsx" {3,10} showLineNumbers
+import type { LayoutProps } from "statosphere"
+
+import { Toaster } from "@/components/ui/sonner"
+
+export default function Root({ children }: LayoutProps) {
+  return (
+    <html lang="en">
+      <body>
+        <main>{children}</main>
+        <Toaster load="idle" />
+      </body>
+    </html>
+  )
+}
+```
+
+## Usage
+
+```tsx
+import { toast } from "@/lib/sonner"
+```
+
+```tsx
+toast("Event has been created.")
+```
+
+## Types
+
+<ComponentPreview name="sonner-types" />
+
+## Description
+
+<ComponentPreview name="sonner-description" />
+
+## Position
+
+Use the `position` prop to change the position of the toast.
+
+<ComponentPreview name="sonner-position" />
+
+## Custom Content
+
+An element in a toast is a DOM node, such as a copy of a `<template>`. `toast.custom` gives the whole toast to yours.
+
+```tsx showLineNumbers
+import { Button } from "@/components/ui/button"
+import { toast } from "@/lib/sonner"
+
+export function CustomToast() {
+  const template = $ref<HTMLTemplateElement>()
+
+  function show() {
+    toast.custom((id) => {
+      const card = template.content.cloneNode(true) as DocumentFragment
+      const element = card.firstElementChild as HTMLElement
+      element.onclick = () => toast.dismiss(id)
+      return element
+    })
+  }
+
+  return (
+    <div>
+      <Button onClick={show}>Show Toast</Button>
+      <template ref={template}>
+        <button type="button">Your own toast. Click to close.</button>
+      </template>
+    </div>
+  )
+}
+```
+
+## API Reference
+
+The names and the defaults are those of the [Sonner API Reference](https://sonner.emilkowal.ski/getting-started). `className` is `class` here, and `descriptionClassName` is `descriptionClass`.
+
+### Toaster
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `position` | `"top-left" \| "top-center" \| "top-right" \| "bottom-left" \| "bottom-center" \| "bottom-right"` | `"bottom-right"` |
+| `theme` | `"light" \| "dark" \| "system" \| "auto"` | `"auto"`, which follows the `dark` class of the page |
+| `duration` | `number` | `4000` |
+| `visibleToasts` | `number` | `3` |
+| `expand` | `boolean` | `false` |
+| `richColors` | `boolean` | `false` |
+| `closeButton` | `boolean` | `false` |
+| `invert` | `boolean` | `false` |
+| `gap` | `number` | `14` |
+| `offset`, `mobileOffset` | `number \| string`, or one for each side | `24px`, `16px` |
+| `hotkey` | `string[]` | `["altKey", "KeyT"]` |
+| `swipeDirections` | `("top" \| "right" \| "bottom" \| "left")[]` | From the position |
+| `dir` | `"ltr" \| "rtl" \| "auto"` | `"auto"` |
+| `id` | `string` | - |
+| `icons` | An element for `success`, `info`, `warning`, `error`, `loading` and `close` | Those of your icon library |
+| `toastOptions` | The look, `duration` and `closeButton` that every toast starts with | - |
+
+### toast
+
+| Call | What it does |
+| --- | --- |
+| `toast(message, options)` | Shows a toast and returns its id. With the `id` of one that is there, it changes that one |
+| `toast.success`, `info`, `warning`, `error`, `loading` | The same, with an icon |
+| `toast.promise(promise, { loading, success, error })` | Shows one toast for the three states |
+| `toast.custom((id) => node, options)` | Shows your element, without the styles of a toast |
+| `toast.dismiss(id)` | Closes a toast, or all without an id |
+
+| Option | Type |
+| --- | --- |
+| `description` | `string`, or an element |
+| `duration` | `number` |
+| `position` | As that of `Toaster` |
+| `action`, `cancel` | `{ label, onClick }`, or an element |
+| `icon` | An element |
+| `closeButton`, `dismissible`, `richColors`, `invert`, `unstyled` | `boolean` |
+| `class`, `classNames`, `style` | The look of the toast and of its parts |
+| `toasterId` | The `id` of the `Toaster` that shows it |
+| `onDismiss`, `onAutoClose` | `(toast) => void` |

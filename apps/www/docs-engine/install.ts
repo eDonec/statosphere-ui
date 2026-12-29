@@ -5,6 +5,7 @@ const homes: readonly (readonly [RegExp, string])[] = [
   [/"\.\.\/icons\/icon"/g, '"@statosphere/ui/icons"'],
   [/"\.\.\/behaviours\/([\w-]+)\.client"/g, '"@statosphere/ui/behaviours/$1"'],
   [/"\.\.\/(lib|icons|hooks)\/([\w-]+)"/g, '"@statosphere/ui/$1/$2"'],
+  [/"\.\.\/styles\/([\w.-]+)"/g, '"@statosphere/ui/styles/$1"'],
   [/"\.\/([\w-]+)"/g, '"@/components/ui/$1"'],
 ];
 

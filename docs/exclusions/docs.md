@@ -13,7 +13,7 @@ Every page of shadcn's `content/docs` is here at its own address, except these. 
 | `forms/next`, `react-hook-form`, `tanstack-form`, `formisch` | React libraries. `forms/native-validation`, `forms/state` and `forms/schema-validation` cover what they are used for, and `forms` says where each part went |
 | `ai-elements/*`, `helpers/*`, `react/*`, `components/attachment`, `bubble`, `marker`, `message`, `message-scroller`, `questionnaire`, `trace` | `docs/exclusions/chat.md` |
 | `components/radix/*`, `components/aria/*` | One base. Their addresses lead to the page of the component |
-| `components/form`, `components/sonner` | Pages that only point elsewhere. They are redirects: to `forms` and to `components/toast` |
+| `components/form` | A page that only points elsewhere. It is a redirect to `forms` |
 
 ## Sections
 

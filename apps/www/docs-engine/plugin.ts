@@ -77,7 +77,7 @@ const aliases: Record<string, string> = {
   "/cli/": "/docs/cli/",
   "/official/": "/docs/official/",
 };
-const renamed: Record<string, string> = { form: "/docs/forms/", sonner: "/docs/components/toast/" };
+const renamed: Record<string, string> = { form: "/docs/forms/" };
 
 const moved: Record<string, readonly string[]> = {
   "/docs/installation/": ["vite", "react-router", "remix", "gatsby", "tanstack", "tanstack-router"].map((name) => `/docs/installation/${name}/`),

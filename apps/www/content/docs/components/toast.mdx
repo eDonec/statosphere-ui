@@ -11,7 +11,9 @@ description: A succinct message that is displayed temporarily.
 
 Add the `Toaster` to the root layout. A page that never shows a toast loads its script when the browser has nothing else to do.
 
-```tsx title="src/pages/_layout.tsx" {1,8} showLineNumbers
+```tsx title="src/pages/_layout.tsx" {3,10} showLineNumbers
+import type { LayoutProps } from "statosphere"
+
 import { Toaster } from "@/components/ui/toast"
 
 export default function Root({ children }: LayoutProps) {
@@ -25,6 +27,10 @@ export default function Root({ children }: LayoutProps) {
   )
 }
 ```
+
+## About
+
+The `Toast` component follows the [Toast of Base UI](https://base-ui.com/react/components/toast), on which shadcn/ui builds its own: the same options, the same stack and the same swipe, written for this port. For the look and the API of Sonner, see [Sonner](/docs/components/sonner).
 
 ## Usage
 
@@ -56,6 +62,15 @@ ToastViewport
 The viewport hands its toasts to `onToasts`. Keep them in state and draw one `Toast` for each.
 
 ```tsx showLineNumbers
+import {
+  Toast,
+  ToastClose,
+  ToastContent,
+  ToastTitle,
+  ToastViewport,
+} from "@/components/ui/toast"
+import type { ToastObject } from "@/lib/toast"
+
 export function Toasts() {
   let toasts = $state<ToastObject[]>([])
   return (
@@ -100,17 +115,6 @@ const id = toast.add({
 Use `toast.promise` to update one toast as an asynchronous task moves through loading, success, and error states.
 
 <ComponentPreview name="toast-promise" />
-
-## Sonner
-
-`sonner` is ported too, with the API of [Sonner](https://sonner.emilkowal.ski). Its `Toaster` is in `@/components/ui/sonner`, its `toast` in `@/lib/sonner`. An element in a toast is a DOM node, such as a copy of a `<template>`.
-
-```tsx
-toast("Event has been created", {
-  description: "Sunday, December 03, 2023 at 9:00 AM",
-  action: { label: "Undo", onClick: () => undo() },
-})
-```
 
 ## API Reference
 

@@ -1,4 +1,4 @@
-import { toast } from "sonner";
+import { toast } from "@statosphere/ui/lib/sonner";
 import {
   Example,
   ExampleWrapper,

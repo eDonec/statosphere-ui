@@ -1,0 +1,165 @@
+---
+title: Toast
+description: A succinct message that is displayed temporarily.
+---
+
+<ComponentPreview name="toast-demo" />
+
+## Installation
+
+<Install name="toast" />
+
+Add the `Toaster` to the root layout. A page that never shows a toast loads its script when the browser has nothing else to do.
+
+```tsx title="src/pages/_layout.tsx" {1,8} showLineNumbers
+import { Toaster } from "@/components/ui/toast"
+
+export default function Root({ children }: LayoutProps) {
+  return (
+    <html lang="en">
+      <body>
+        {children}
+        <Toaster load="idle" />
+      </body>
+    </html>
+  )
+}
+```
+
+## Usage
+
+```tsx
+import { toast } from "@/lib/toast"
+```
+
+```tsx
+toast.add({
+  title: "Event created",
+  description: "Sunday, December 3 at 9:00 AM",
+})
+```
+
+## Composition
+
+Use the following composition to build your own toasts:
+
+```text
+ToastViewport
+└── Toast
+    └── ToastContent
+        ├── ToastTitle
+        ├── ToastDescription
+        ├── ToastAction
+        └── ToastClose
+```
+
+The viewport hands its toasts to `onToasts`. Keep them in state and draw one `Toast` for each.
+
+```tsx showLineNumbers
+export function Toasts() {
+  let toasts = $state<ToastObject[]>([])
+  return (
+    <ToastViewport onToasts={(next) => (toasts = next)}>
+      {toasts.map((toast) => (
+        <Toast key={toast.id} toast={toast} swipeDirection="right">
+          <ToastContent>
+            <ToastTitle>{toast.title ?? ""}</ToastTitle>
+            <ToastClose />
+          </ToastContent>
+        </Toast>
+      ))}
+    </ToastViewport>
+  )
+}
+```
+
+## Types
+
+Set the `type` option to render a status icon. The built-in renderer recognizes `success`, `info`, `warning`, `error`, and `loading`.
+
+<ComponentPreview name="toast-types" />
+
+## Action
+
+Pass `actionProps` to render an action.
+
+```tsx
+const id = toast.add({
+  title: "Event created",
+  actionProps: {
+    children: "Undo",
+    onClick() {
+      toast.close(id)
+    },
+  },
+})
+```
+
+## Promise
+
+Use `toast.promise` to update one toast as an asynchronous task moves through loading, success, and error states.
+
+<ComponentPreview name="toast-promise" />
+
+## Sonner
+
+`sonner` is ported too, with the API of [Sonner](https://sonner.emilkowal.ski). Its `Toaster` is in `@/components/ui/sonner`, its `toast` in `@/lib/sonner`. An element in a toast is a DOM node, such as a copy of a `<template>`.
+
+```tsx
+toast("Event has been created", {
+  description: "Sunday, December 03, 2023 at 9:00 AM",
+  action: { label: "Undo", onClick: () => undo() },
+})
+```
+
+## API Reference
+
+### Toaster
+
+The viewport with its toasts. It stays above an open dialog and can be used there. The newest toast is in front, the stack opens under the pointer and with the focus, and F6 moves the focus to it.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `limit` | `number` | `3` |
+| `timeout` | `number` | `5000` |
+| `toastManager` | `ToastManager` | `toast` |
+
+### ToastProvider
+
+Gives `limit`, `timeout` and `toastManager` to the viewports in it. It renders no element.
+
+### ToastViewport
+
+Takes the props of `Toaster`, and:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `onToasts` | `(toasts: ToastObject[]) => void` | - |
+
+### Toast
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `toast` | `ToastObject` | - |
+| `swipeDirection` | `"up" \| "down" \| "left" \| "right"`, or several | down, and to the end of the line |
+
+### toast
+
+`createToastManager(name)` makes another one of the same kind. The name is what a `Toaster` in the page knows it by.
+
+| Method | What it does |
+| --- | --- |
+| `add(options)` | Shows a toast and returns its id. With the id of one that is there, it changes that one |
+| `update(id, options)` | Changes a toast |
+| `close(id)` | Closes a toast, or all without an id |
+| `promise(promise, { loading, success, error })` | Shows one toast for the three states, and returns the promise |
+
+| Option | Type | Default |
+| --- | --- | --- |
+| `title`, `description` | `string` | - |
+| `type` | `string` | - |
+| `timeout` | `number`, `0` for no end | That of the `Toaster` |
+| `priority` | `"low" \| "high"`, a high one is read at once | `"low"` |
+| `actionProps` | `{ children, onClick, disabled }` | - |
+| `data` | anything | - |
+| `onClose`, `onRemove` | `() => void` | - |

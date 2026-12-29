@@ -27,7 +27,7 @@ The frame is one static page per item. A design is attributes on its `<html>`, a
 | --- | --- |
 | In `calendar-example`: With Presets and the three date pickers | A live `selected` or `month` on `Calendar`: `docs/upstream/derived-of-derived-to-child.md`. They are finished, in `docs/held/calendar-example.tsx` |
 | In `calendar-example`: Custom Days | Content of one's own in a day of `Calendar` |
-| `toast-example`, `sonner-example`, and the toasts of `combobox-example` | `Toast` |
+| In `combobox-example`: the toast of Confirm in the dialog | An `onClick` on `DialogClose`: `docs/upstream/root-chosen-by-fixed-prop.md` |
 | `chart-example` | `docs/exclusions/later.md` |
 
 In the examples, dialogs open and close by themselves, with no state in the page: `open` on a root waits, as `docs/conventions.md` says. For the same reason the tabs of `dialog-example` have no select beside them on a narrow screen. The items of a dropdown in `sidebar-floating-example` are no links.

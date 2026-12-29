@@ -51,11 +51,13 @@ import SidebarIconExample from "../previews/sidebar-icon-example";
 import SidebarInsetExample from "../previews/sidebar-inset-example";
 import SkeletonExample from "../previews/skeleton-example";
 import SliderExample from "../previews/slider-example";
+import SonnerExample from "../previews/sonner-example";
 import SpinnerExample from "../previews/spinner-example";
 import SwitchExample from "../previews/switch-example";
 import TableExample from "../previews/table-example";
 import TabsExample from "../previews/tabs-example";
 import TextareaExample from "../previews/textarea-example";
+import ToastExample from "../previews/toast-example";
 import ToggleExample from "../previews/toggle-example";
 import ToggleGroupExample from "../previews/toggle-group-example";
 import TooltipExample from "../previews/tooltip-example";
@@ -120,11 +122,13 @@ export const items: Readonly<Record<string, Item>> = {
   "sidebar-inset-example": { title: "Sidebar Inset", kind: "example", Shown: SidebarInsetExample },
   "skeleton-example": { title: "Skeleton", kind: "example", Shown: SkeletonExample },
   "slider-example": { title: "Slider", kind: "example", Shown: SliderExample },
+  "sonner-example": { title: "Sonner", kind: "example", Shown: SonnerExample },
   "spinner-example": { title: "Spinner", kind: "example", Shown: SpinnerExample },
   "switch-example": { title: "Switch", kind: "example", Shown: SwitchExample },
   "table-example": { title: "Table", kind: "example", Shown: TableExample },
   "tabs-example": { title: "Tabs", kind: "example", Shown: TabsExample },
   "textarea-example": { title: "Textarea", kind: "example", Shown: TextareaExample },
+  "toast-example": { title: "Toast", kind: "example", Shown: ToastExample },
   "toggle-example": { title: "Toggle", kind: "example", Shown: ToggleExample },
   "toggle-group-example": { title: "Toggle Group", kind: "example", Shown: ToggleGroupExample },
   "tooltip-example": { title: "Tooltip", kind: "example", Shown: TooltipExample },

@@ -1,3 +1,5 @@
+import { Toaster as Sonner } from "@statosphere/ui/sonner";
+import { Toaster } from "@statosphere/ui/toast";
 import { TooltipProvider } from "@statosphere/ui/tooltip";
 import { Head, type LayoutProps } from "statosphere";
 import { site, themeColors } from "../config";
@@ -55,6 +57,10 @@ export default function Root({ children, url }: LayoutProps) {
             <Footer />
           </div>
         )}
+        <div data-slot="toasters" class={plain.class}>
+          <Sonner position={alone.test(url.pathname) ? "bottom-right" : "top-center"} load="idle" />
+          <Toaster load="idle" />
+        </div>
       </body>
     </html>
   );

@@ -1,3 +1,4 @@
+import { toast } from "@statosphere/ui/lib/sonner";
 import {
   Example,
   ExampleWrapper,
@@ -745,7 +746,9 @@ function ComboboxWithGroupsAndSeparator() {
 function ComboboxWithForm() {
   const handleSubmit = (event: SubmitEvent) => {
     event.preventDefault();
-  }
+    const framework = new FormData(event.target as HTMLFormElement).get("framework");
+    toast(`You selected ${framework} as your framework.`);
+  };
 
   return (
     <Example title="Form with Combobox">

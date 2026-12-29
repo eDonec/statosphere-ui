@@ -1,5 +1,6 @@
+import { lock } from "./lock";
 import { opener } from "./popup";
-import { lock, whileOpen } from "./while-open";
+import { whileOpen } from "./while-open";
 
 function reach(element: Element): { x: number; y: number; width: number; height: number } {
   const box = element.getBoundingClientRect();

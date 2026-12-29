@@ -1,5 +1,6 @@
 import { follow } from "./follow";
-import { reflect, triggersOf } from "./popup";
+import { reflect } from "./popup";
+import { triggersOf } from "./while-open";
 
 export function refer(popup: HTMLElement): void {
   const named = document.getElementById(popup.dataset.trigger ?? "");

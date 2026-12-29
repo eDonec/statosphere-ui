@@ -1,5 +1,5 @@
 import { type HoverOptions, startHover } from "./hover";
-import { isRtl, type Point } from "./popup";
+import { isRtl, type Point } from "./place";
 
 const shift = (from: number, to: number, start: number, end: number, at: number): number => (from - start) * (1 - at) + (to - end) * at;
 

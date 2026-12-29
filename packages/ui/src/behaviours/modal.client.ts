@@ -1,5 +1,5 @@
-import { leave, triggersOf } from "./popup";
-import { lock, whileOpen } from "./while-open";
+import { lock } from "./lock";
+import { leave, triggersOf, whileOpen } from "./while-open";
 
 export interface ModalOptions {
   open?: boolean;

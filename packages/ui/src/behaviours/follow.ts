@@ -1,4 +1,4 @@
-import { nameOf, triggersOf } from "./popup";
+import { nameOf, triggersOf } from "./while-open";
 
 export function follow(popup: HTMLElement, trigger: HTMLElement, names = true): void {
   const name = nameOf(popup);

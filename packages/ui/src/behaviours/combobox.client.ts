@@ -162,6 +162,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
     if (!inside) hide();
     else if (type("")) {
       typed = false;
+      point();
       sift();
     }
   };

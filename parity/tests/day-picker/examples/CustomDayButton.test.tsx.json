@@ -2,10 +2,10 @@
   "source": "examples/CustomDayButton.test.tsx",
   "cases": {
     "update the footer when a day is double clicked": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/calendar.test.ts > CustomDayButton > update the footer when a day is double clicked"
     },
     "update the footer when a day is single clicked": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/calendar.test.ts > CustomDayButton > update the footer when a day is single clicked"
     }
   }
 }

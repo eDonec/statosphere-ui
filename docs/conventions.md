@@ -55,7 +55,7 @@ return <button {...props} class={`${own} ${looks.variant[variant]} ${looks.size[
 
 ## Direction and drawn parts
 
-- `npm run styles` writes the `cn-*` classes in their logical form, as shadcn's own RTL build does: `pl-2` is `ps-2`, and `translate-x-*` gets its `rtl:` mirror. Write the utilities in a component the same way: `ps-2`, `start-1/2`, `-translate-x-1/2 rtl:translate-x-1/2`. Then one component serves both directions.
+- `npm run styles` writes the `cn-*` classes in their logical form, as shadcn's own RTL build does: `pl-2` is `ps-2`, and `translate-x-*` gets its `rtl:` mirror. Write the utilities in a component the same way: `ps-2`, `start-1/2`, `-translate-x-1/2 rtl:translate-x-1/2`. Then one component serves both directions. So a page from right to left has its toasts at the bottom left, where the source of shadcn has `sm:right-4`: their `transform-rtl`, run on their `toast.tsx`, makes `sm:end-4 sm:start-auto` of it, as ours has. `npm run pictures -- toast-demo --rtl` compares with the source and shows the other side.
 - A checkbox, a radio and a switch are one native `<input>`, and their mark is its `::before`. The styles script moves `cn-checkbox-indicator`, `cn-radio-group-indicator-icon` and `cn-switch-thumb` there. Where a page of shadcn styles `[data-slot=switch-thumb]`, write `before:`.
 - `data-checked:`, `data-unchecked:`, `data-indeterminate:`, `data-disabled:` and `aria-checked:` also match the native states, on the element and in `has-*`, `group-*` and `peer-*`. Never write such an attribute on an input yourself.
 - `peer-disabled:` on a label works beside a disabled checkbox, radio or switch, because each is a real input. In shadcn's Base UI version the peer is a `<span>`, so its label stays dark there. That difference is wanted.
@@ -235,6 +235,8 @@ npm run pictures -- dialog-demo --click "Open Dialog"
 npm run pictures -- dropdown-menu-demo --click Open --press ArrowDown --style luma --dark
 npm run pictures -- select-demo select-rtl --open --style all --both
 ```
+
+An open popover or hover card differs by 500 to 2700 pixels, and that is the smoothing of its text: the browser places ours, and Base UI moves its own with a transform to whole pixels. Measured on `popover-basic`, `popover-demo`, `popover-form`, `popover-rtl` and `hover-card-demo` in the eight styles, in light and in dark: every element and every line of text has the same size and stands within half a pixel, and only properties that place, move or hide the popup itself have other values. The exception is `popover-rtl` in lyra, where Base UI keeps 5 px to the edge of the window and turns to the other side.
 
 Builds the example of ours and the same file of the reference with React, opens both, and writes `.tmp/pictures/<name>-<style>.png`: ours, shadcn's and the difference in red. The number of pixels that differ is 0 for most, or some hundreds where text stands on a fraction of a pixel. When the accessibility trees differ, both are printed. Look at every example this way, in each style, in light and dark.
 

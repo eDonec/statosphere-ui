@@ -65,8 +65,8 @@ export default function Root({ children, url }: LayoutProps) {
         )}
         {url.pathname.startsWith("/view/") ? null : (
           <div data-slot="toasters">
-            <Sonner position={alone.test(url.pathname) ? "bottom-right" : "top-center"} load="idle" />
-            <div class={plain.class}>
+            <Sonner position="top-center" load="idle" />
+            <div class={!url.pathname.startsWith("/preview/") && plain.class}>
               <Toaster load="idle" />
             </div>
           </div>

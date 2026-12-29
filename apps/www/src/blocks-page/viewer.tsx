@@ -1,7 +1,6 @@
 import { Button, buttonVariants } from "@statosphere/ui/button";
 import { CheckIcon, FullscreenIcon, MonitorIcon, RotateCwIcon, SmartphoneIcon, TabletIcon, TerminalIcon } from "@statosphere/ui/icons/lucide";
-import { panelApi } from "@statosphere/ui/lib/resizable";
-import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@statosphere/ui/resizable";
+import { panelApi, ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@statosphere/ui/resizable";
 import { Separator } from "@statosphere/ui/separator";
 import { ToggleGroup, ToggleGroupItem } from "@statosphere/ui/toggle-group";
 import type { Children } from "statosphere";

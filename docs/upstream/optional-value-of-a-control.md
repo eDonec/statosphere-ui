@@ -39,4 +39,4 @@ Checked in Chrome: hold back the scripts, type "early", let them go. With `value
 
 `value` from state on `Input`, `Textarea`, `NativeSelect`, `InputGroupInput` and `InputGroupTextarea`. They keep `value` in the spread until then: a page that passes state is refused, and none loses what was typed.
 
-Still in 0.7.0: `SS1142` for the smallest code, where `value` is written on the element.
+Still in 0.7.0: `SS1142` for the smallest code, where `value` is written on the element. Left in the spread, `value` from state works on an `<input>` now, also when another use gives none: that one keeps what was typed before the script ran. `Input` and `InputGroupInput` need nothing more. On a `<textarea>` or a `<select>` the spread is refused with `SS1900`, and its fix leads back to `SS1142`.

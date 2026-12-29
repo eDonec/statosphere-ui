@@ -9,7 +9,7 @@ It turns `content/docs/**/*.mdx` into the pages under `/docs/`.
 | Module | Holds |
 | --- | --- |
 | `docs:content` | Every page: front matter, body, headings, plain text for the search, Markdown for the copy. And the groups of the sidebar, in the order of `meta.json` |
-| `docs-engine/examples.generated.ts` | Every example component, by file name. A real file, ignored by git, that the plugin writes when the config is read and before each build. It goes back to a module `docs:examples` when StatoSphere follows components through modules of a plugin: `docs/upstream/virtual-module-loses-props.md` |
+| `docs:examples` | Every example component, by file name |
 | `docs:palette.css` | One class for each colour of the four code themes |
 
 `src/pages/docs/[...path].tsx` makes one page for each entry. No file is generated on disk, so there is nothing to leave out of git, and `stato dev` rebuilds when a document, an example or a component file changes.

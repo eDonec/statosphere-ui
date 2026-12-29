@@ -211,6 +211,20 @@ test.describe("Sidebar controlled", () => {
     await expect(page.getByRole("button", { name: "Close" })).toBeVisible();
   });
 
+  test("event.preventDefault() in onOpenChange refuses the change, whoever asks", async ({ page, visit }) => {
+    await visit("sidebar/Refuses");
+    const inside = page.locator("[data-slot=sidebar-inset]");
+    await trigger(page).click();
+    await expect(inside.locator("p")).toHaveText("false click");
+    await page.keyboard.press("Control+b");
+    await expect(inside.locator("p")).toHaveText("false keydown");
+    await inside.getByRole("button", { name: "Collapse" }).click();
+    await expect(inside.locator("p")).toHaveText("false change");
+    await expect(root(page)).toHaveAttribute("data-state", "expanded");
+    await expect(inside.locator("output")).toHaveText("expanded hidden large");
+    expect(await cookie(page)).toBeUndefined();
+  });
+
   test("SidebarContext reads and changes the state from any component inside", async ({ page, visit, calls }) => {
     await visit("sidebar/Hook");
     const inside = page.locator("[data-slot=sidebar-inset]");

@@ -16,7 +16,7 @@ const SidebarRoot = $context<{ open: boolean; memory?: string }>();
 export type SidebarProviderProps = Props<"div"> & {
   defaultOpen?: boolean;
   open?: boolean | null;
-  onOpenChange?: (open: boolean) => void;
+  onOpenChange?: (open: boolean, event: Event) => void;
   remember?: string | false;
 };
 
@@ -36,9 +36,15 @@ export function SidebarProvider({
   let shown = $state(given ?? defaultOpen);
   let openMobile = $state(false);
   let isMobile = $state(false);
-  const toggle = () => {
+  const ask = (next: boolean, event: Event) => {
+    onOpenChange?.(next, event);
+    if (event.defaultPrevented) return;
+    if (memory) remember(memory, next);
+    if (given === null) open = shown = next;
+  };
+  const toggle = (event: Event) => {
     if (isMobile) openMobile = !openMobile;
-    else open = !open;
+    else ask(!shown, event);
   };
   $client(() => {
     open = shown = recall(wrapper, shown);
@@ -48,10 +54,8 @@ export function SidebarProvider({
       open = shown = given;
     } else if (open !== shown) {
       const next = open;
-      if (memory) remember(memory, next);
-      if (given === null) shown = next;
-      else open = shown;
-      onOpenChange?.(next);
+      open = shown;
+      ask(next, new Event("change", { cancelable: true }));
     }
   });
   $effect(() => paint(wrapper, shown, isMobile));
@@ -69,8 +73,8 @@ export function SidebarProvider({
   $effect(() => {
     const press = (event: KeyboardEvent) => {
       if (!isShortcut(event)) return;
+      toggle(event);
       event.preventDefault();
-      toggle();
     };
     addEventListener("keydown", press);
     return () => removeEventListener("keydown", press);
@@ -87,7 +91,7 @@ export function SidebarProvider({
         const button = toggleOf(event, wrapper);
         if (!button) return;
         if (isMobile) button.focus();
-        toggle();
+        toggle(event);
       }}
     >
       <SidebarRoot.Provider value={{ open: given ?? defaultOpen, ...(memory && given === null ? { memory } : {}) }}>

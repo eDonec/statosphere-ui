@@ -1,5 +1,5 @@
 import { build, type Plugin } from "esbuild";
-import { app, referenceStyle, shadcn, slashes } from "../../bench/src/reference.ts";
+import { app, referenceStyle, root, shadcn, slashes } from "../../bench/src/reference.ts";
 
 const next: Plugin = {
   name: "next",
@@ -30,6 +30,7 @@ createRoot(document.getElementById("root")).render(createElement(all.default ?? 
     define: { "process.env.NODE_ENV": '"production"' },
     metafile: true,
     absWorkingDir: `${import.meta.dirname}/../..`,
+    alias: { react: `${root}/node_modules/react`, "react-dom": `${root}/node_modules/react-dom` },
     plugins: [next, shadcn],
   });
   const style = await referenceStyle(

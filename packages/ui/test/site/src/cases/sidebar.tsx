@@ -149,6 +149,27 @@ function Controls() {
   );
 }
 
+export function Refuses() {
+  let last = $state("none");
+  return (
+    <SidebarProvider
+      onOpenChange={(open, event) => {
+        last = `${open} ${event.type}`;
+        event.preventDefault();
+      }}
+    >
+      <Sidebar>
+        <SidebarContent>Content</SidebarContent>
+      </Sidebar>
+      <SidebarInset>
+        <SidebarTrigger />
+        <p>{last}</p>
+        <Controls />
+      </SidebarInset>
+    </SidebarProvider>
+  );
+}
+
 export const Hook = () => (
   <SidebarProvider onOpenChange={(open) => record("change", open)}>
     <Sidebar>

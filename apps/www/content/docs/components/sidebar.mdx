@@ -1,0 +1,545 @@
+---
+title: Sidebar
+description: A composable, themeable and customizable sidebar component.
+---
+
+<ComponentPreview
+  name="sidebar-demo"
+  type="block"
+  caption="A sidebar that collapses to icons."
+/>
+
+Sidebars are one of the most complex components to build. They are central
+to any application and often contain a lot of moving parts.
+
+We now have a solid foundation to build on top of. Composable. Themeable.
+Customizable.
+
+[Browse the Blocks Library](/blocks/).
+
+## Installation
+
+<Install name="sidebar" />
+
+## Usage
+
+```tsx showLineNumbers title="src/pages/_layout.tsx"
+import type { LayoutProps } from "statosphere"
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
+import { AppSidebar } from "@/components/app-sidebar"
+
+export default function Layout({ children }: LayoutProps) {
+  return (
+    <html lang="en" class="style-nova">
+      <head>
+        <meta charset="utf-8" />
+      </head>
+      <body>
+        <SidebarProvider>
+          <AppSidebar />
+          <main>
+            <SidebarTrigger />
+            {children}
+          </main>
+        </SidebarProvider>
+      </body>
+    </html>
+  )
+}
+```
+
+```tsx showLineNumbers title="components/app-sidebar.tsx"
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarHeader,
+} from "@/components/ui/sidebar"
+
+export function AppSidebar() {
+  return (
+    <Sidebar>
+      <SidebarHeader />
+      <SidebarContent>
+        <SidebarGroup />
+        <SidebarGroup />
+      </SidebarContent>
+      <SidebarFooter />
+    </Sidebar>
+  )
+}
+```
+
+## Composition
+
+Use the following composition to build a `Sidebar` layout:
+
+```text
+SidebarProvider
+├── Sidebar
+│   ├── SidebarHeader
+│   ├── SidebarContent
+│   │   ├── SidebarGroup
+│   │   │   ├── SidebarGroupLabel
+│   │   │   ├── SidebarGroupAction
+│   │   │   ├── SidebarGroupContent
+│   │   │   └── SidebarMenu
+│   │   │       ├── SidebarMenuItem
+│   │   │       │   ├── SidebarMenuButton
+│   │   │       │   ├── SidebarMenuAction
+│   │   │       │   └── SidebarMenuBadge
+│   │   │       └── SidebarMenuItem
+│   │   │           ├── SidebarMenuButton
+│   │   │           └── SidebarMenuSub
+│   │   │               ├── SidebarMenuSubItem
+│   │   │               └── SidebarMenuSubItem
+│   │   └── SidebarGroup
+│   │       └── SidebarMenu
+│   │           ├── SidebarMenuItem
+│   │           └── SidebarMenuItem
+│   ├── SidebarFooter
+│   └── SidebarRail
+├── SidebarInset
+└── SidebarTrigger
+```
+
+## Structure
+
+- **SidebarProvider** — Handles collapsible state and provides sidebar context to child components.
+- **Sidebar** — The main collapsible sidebar panel.
+- **SidebarHeader** — Sticky at the top; use for branding, titles, or workspace switchers.
+- **SidebarFooter** — Sticky at the bottom; use for user menus, settings, or actions.
+- **SidebarContent** — Scrollable region between the header and footer.
+- **SidebarGroup** — Groups related navigation with optional label, action, and content areas.
+- **SidebarMenu** / **SidebarMenuItem** — Menu structure for links, badges, actions, and nested submenus.
+- **SidebarRail** — A strip on the edge that toggles the sidebar.
+- **SidebarInset** — Wraps main content when using the `inset` variant.
+- **SidebarTrigger** — Control that toggles the sidebar open or collapsed.
+
+<Image
+  src="/images/sidebar-structure.png"
+  width="716"
+  height="420"
+  alt="Sidebar Structure"
+  className="mt-6 w-full overflow-hidden rounded-2xl border dark:hidden"
+/>
+<Image
+  src="/images/sidebar-structure-dark.png"
+  width="716"
+  height="420"
+  alt="Sidebar Structure"
+  className="mt-6 hidden w-full overflow-hidden rounded-2xl border dark:block"
+/>
+
+## SidebarProvider
+
+The `SidebarProvider` component is used to provide the sidebar context to the `Sidebar` component. You should always wrap your application in a `SidebarProvider` component.
+
+### Props
+
+| Name           | Type                                    | Default           | Description                                                      |
+| -------------- | --------------------------------------- | ----------------- | ---------------------------------------------------------------- |
+| `defaultOpen`  | `boolean`                               | `true`            | Whether the sidebar is open for a visitor who has not chosen yet. |
+| `open`         | `boolean`                               | -                 | Open state of the sidebar (controlled).                          |
+| `onOpenChange` | `(open: boolean, event: Event) => void` | -                 | Called when a visitor opens or closes it. `event.preventDefault()` refuses. |
+| `remember`     | `string` or `false`                     | `"sidebar_state"` | The name under which the choice is kept.                         |
+
+### Between pages
+
+A visitor who closes the sidebar finds it closed on the next page and for a week after the last change. The choice is a cookie, and a few bytes of script inside `Sidebar` read it before the browser paints, so nothing jumps.
+
+Give a second sidebar of a site a name of its own, and use `remember={false}` for one that starts the same on every page. With `open` the page decides, and the cookie is written but not read.
+
+### Width
+
+The sidebar is `16rem` wide, and `18rem` on small screens. Set the `--sidebar-width` and `--sidebar-width-mobile` CSS variables in the `style` prop to change that.
+
+```tsx showLineNumbers
+<SidebarProvider
+  style={{
+    "--sidebar-width": "20rem",
+    "--sidebar-width-mobile": "20rem",
+  }}
+>
+  <Sidebar />
+</SidebarProvider>
+```
+
+### Keyboard Shortcut
+
+To trigger the sidebar, you use the `cmd+b` keyboard shortcut on Mac and `ctrl+b` on Windows.
+
+```ts showLineNumbers title="lib/sidebar.ts"
+export const isShortcut = (event: KeyboardEvent): boolean => event.key === "b" && (event.metaKey || event.ctrlKey)
+```
+
+## Sidebar
+
+The main `Sidebar` component used to render a collapsible sidebar.
+
+### Props
+
+| Property      | Type                              | Description                       |
+| ------------- | --------------------------------- | --------------------------------- |
+| `side`        | `left` or `right`                 | The side of the sidebar.          |
+| `variant`     | `sidebar`, `floating`, or `inset` | The variant of the sidebar.       |
+| `collapsible` | `offcanvas`, `icon`, or `none`    | Collapsible state of the sidebar. |
+
+| Prop        | Description                                                  |
+| ----------- | ------------------------------------------------------------ |
+| `offcanvas` | A collapsible sidebar that slides in from the left or right. |
+| `icon`      | A sidebar that collapses to icons.                           |
+| `none`      | A non-collapsible sidebar.                                   |
+
+<Callout>
+  **Note:** If you use the `inset` variant, remember to wrap your main content
+  in a `SidebarInset` component.
+</Callout>
+
+```tsx showLineNumbers
+<SidebarProvider>
+  <Sidebar variant="inset" />
+  <SidebarInset>
+    <main>{children}</main>
+  </SidebarInset>
+</SidebarProvider>
+```
+
+### Small screens
+
+Below `48rem` the sidebar is a dialog that slides in: the trigger, the rail and the shortcut open it, and Escape or a press beside it closes it. It is the same element with the same content. Write `max-md:` or `md:` for what should look different, such as a menu that opens to the side on a wide screen and below its button on a small one:
+
+```tsx
+<DropdownMenuContent side="right" align="start" class="max-md:side-bottom max-md:along-x-end" />
+```
+
+## SidebarContext
+
+What `useSidebar` is in React. Use it in a component that reads or changes the sidebar with script.
+
+```tsx showLineNumbers
+import { SidebarContext } from "@/components/ui/sidebar"
+
+export function CloseSidebar() {
+  const sidebar = $use(SidebarContext)
+
+  return (
+    <button type="button" disabled={!sidebar.open} onClick={() => (sidebar.open = false)}>
+      Close the sidebar
+    </button>
+  )
+}
+```
+
+| Field        | Type      | Description                                                                |
+| ------------ | --------- | -------------------------------------------------------------------------- |
+| `open`       | `boolean` | Whether the sidebar is open. Assign it to open or close the sidebar.       |
+| `openMobile` | `boolean` | Whether the sidebar is open on a small screen. Assign it to open or close. |
+| `isMobile`   | `boolean` | Whether the screen is small. Read only.                                    |
+
+For looks no script is needed: `group-data-[state=collapsed]:` works in the sidebar, and `peer-data-[state=collapsed]:` in what stands beside it. To toggle, see [SidebarTrigger](#sidebartrigger).
+
+## SidebarHeader
+
+Use the `SidebarHeader` component to add a sticky header to the sidebar.
+
+```tsx showLineNumbers title="components/app-sidebar.tsx"
+<Sidebar>
+  <SidebarHeader>
+    <SidebarMenu>
+      <SidebarMenuItem>
+        <DropdownMenu>
+          <DropdownMenuTrigger render={<SidebarMenuButton />}>
+            Select Workspace
+            <ChevronDownIcon class="ml-auto" />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent>
+            <DropdownMenuItem>
+              <span>Acme Inc</span>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </SidebarMenuItem>
+    </SidebarMenu>
+  </SidebarHeader>
+</Sidebar>
+```
+
+## SidebarFooter
+
+Use the `SidebarFooter` component to add a sticky footer to the sidebar.
+
+```tsx showLineNumbers
+<Sidebar>
+  <SidebarFooter>
+    <SidebarMenu>
+      <SidebarMenuItem>
+        <SidebarMenuButton>
+          <User2Icon /> Username
+        </SidebarMenuButton>
+      </SidebarMenuItem>
+    </SidebarMenu>
+  </SidebarFooter>
+</Sidebar>
+```
+
+## SidebarContent
+
+The `SidebarContent` component is used to wrap the content of the sidebar. This is where you add your `SidebarGroup` components. It is scrollable.
+
+```tsx showLineNumbers
+<Sidebar>
+  <SidebarContent>
+    <SidebarGroup />
+    <SidebarGroup />
+  </SidebarContent>
+</Sidebar>
+```
+
+## SidebarGroup
+
+Use the `SidebarGroup` component to create a section within the sidebar.
+
+A `SidebarGroup` has a `SidebarGroupLabel`, a `SidebarGroupContent` and an optional `SidebarGroupAction`.
+
+```tsx showLineNumbers
+<SidebarGroup>
+  <SidebarGroupLabel>Application</SidebarGroupLabel>
+  <SidebarGroupAction>
+    <PlusIcon /> <span class="sr-only">Add Project</span>
+  </SidebarGroupAction>
+  <SidebarGroupContent></SidebarGroupContent>
+</SidebarGroup>
+```
+
+To make a `SidebarGroup` collapsible, wrap it in a `Collapsible`.
+
+```tsx showLineNumbers
+<Collapsible defaultOpen class="group/collapsible">
+  <SidebarGroup>
+    <SidebarGroupLabel render={<CollapsibleTrigger />}>
+      Help
+      <ChevronDownIcon class="ml-auto transition-transform group-data-open/collapsible:rotate-180" />
+    </SidebarGroupLabel>
+    <CollapsibleContent>
+      <SidebarGroupContent />
+    </CollapsibleContent>
+  </SidebarGroup>
+</Collapsible>
+```
+
+## SidebarMenu
+
+The `SidebarMenu` component is used for building a menu within a `SidebarGroup`.
+
+<Image
+  src="/images/sidebar-menu.png"
+  width="716"
+  height="420"
+  alt="Sidebar Menu"
+  className="mt-6 w-full overflow-hidden rounded-2xl border dark:hidden"
+/>
+<Image
+  src="/images/sidebar-menu-dark.png"
+  width="716"
+  height="420"
+  alt="Sidebar Menu"
+  className="mt-6 hidden w-full overflow-hidden rounded-2xl border dark:block"
+/>
+
+```tsx showLineNumbers
+<SidebarMenu>
+  {projects.map((project) => (
+    <SidebarMenuItem>
+      <SidebarMenuButton render={(props) => <a href={project.url} {...props} />}>
+        <project.icon />
+        <span>{project.name}</span>
+      </SidebarMenuButton>
+    </SidebarMenuItem>
+  ))}
+</SidebarMenu>
+```
+
+## SidebarMenuButton
+
+The `SidebarMenuButton` component is used to render a menu button within a `SidebarMenuItem`.
+
+By default, the `SidebarMenuButton` renders a button but you can use the `render` prop to render a different component such as a `Link` or an `a` tag.
+
+Use the `isActive` prop to mark a menu item as active.
+
+```tsx showLineNumbers
+<SidebarMenuButton render={(props) => <a href="#" {...props} />} isActive>
+  Home
+</SidebarMenuButton>
+```
+
+## SidebarMenuAction
+
+The `SidebarMenuAction` component is used to render a menu action within a `SidebarMenuItem`.
+
+```tsx showLineNumbers
+<SidebarMenuItem>
+  <SidebarMenuButton render={(props) => <a href="#" {...props} />}>
+    <HomeIcon />
+    <span>Home</span>
+  </SidebarMenuButton>
+  <SidebarMenuAction>
+    <PlusIcon /> <span class="sr-only">Add Project</span>
+  </SidebarMenuAction>
+</SidebarMenuItem>
+```
+
+## SidebarMenuSub
+
+The `SidebarMenuSub` component is used to render a submenu within a `SidebarMenu`.
+
+```tsx showLineNumbers
+<SidebarMenuItem>
+  <SidebarMenuButton />
+  <SidebarMenuSub>
+    <SidebarMenuSubItem>
+      <SidebarMenuSubButton />
+    </SidebarMenuSubItem>
+  </SidebarMenuSub>
+</SidebarMenuItem>
+```
+
+## SidebarMenuBadge
+
+The `SidebarMenuBadge` component is used to render a badge within a `SidebarMenuItem`.
+
+```tsx showLineNumbers
+<SidebarMenuItem>
+  <SidebarMenuButton />
+  <SidebarMenuBadge>24</SidebarMenuBadge>
+</SidebarMenuItem>
+```
+
+## SidebarMenuSkeleton
+
+The `SidebarMenuSkeleton` component is used to render a skeleton for a `SidebarMenu`.
+
+```tsx showLineNumbers
+<SidebarMenu>
+  {Array.from({ length: 5 }, () => (
+    <SidebarMenuItem>
+      <SidebarMenuSkeleton />
+    </SidebarMenuItem>
+  ))}
+</SidebarMenu>
+```
+
+## SidebarTrigger
+
+Use the `SidebarTrigger` component to render a button that toggles the sidebar.
+
+```tsx showLineNumbers
+<SidebarProvider>
+  <Sidebar />
+  <SidebarTrigger />
+</SidebarProvider>
+```
+
+Any button inside the provider with `data-sidebar="trigger"` does the same, on wide and on small screens. It needs no script of its own.
+
+```tsx showLineNumbers
+export const CustomTrigger = () => (
+  <button type="button" data-sidebar="trigger">
+    Toggle Sidebar
+  </button>
+)
+```
+
+## SidebarRail
+
+The `SidebarRail` component is used to render a rail within a `Sidebar`. This rail can be used to toggle the sidebar.
+
+```tsx showLineNumbers
+<Sidebar>
+  <SidebarHeader />
+  <SidebarContent>
+    <SidebarGroup />
+  </SidebarContent>
+  <SidebarFooter />
+  <SidebarRail />
+</Sidebar>
+```
+
+## Controlled Sidebar
+
+Use the `open` and `onOpenChange` props to control the sidebar.
+
+```tsx showLineNumbers
+export function AppSidebar() {
+  let open = $state(false)
+
+  return (
+    <SidebarProvider open={open} onOpenChange={(next) => (open = next)}>
+      <Sidebar />
+    </SidebarProvider>
+  )
+}
+```
+
+## Theming
+
+We use the following CSS variables to theme the sidebar.
+
+```css
+:root {
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+```
+
+## Styling
+
+Here are some tips for styling the sidebar based on different states.
+
+```tsx
+<Sidebar collapsible="icon">
+  <SidebarContent>
+    <SidebarGroup class="group-data-[collapsible=icon]:hidden" />
+  </SidebarContent>
+</Sidebar>
+```
+
+```tsx
+<SidebarMenuItem>
+  <SidebarMenuButton />
+  <SidebarMenuAction class="peer-data-active/menu-button:opacity-100" />
+</SidebarMenuItem>
+```
+
+## RTL
+
+To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+
+<Button href="/view/sidebar-rtl/" size="sm" target="_blank" className="mt-6">View RTL Sidebar</Button>
+
+Give the sidebar the side it should stand on, and `dir` when it is not that of the page:
+
+```tsx
+<Sidebar dir="rtl" side="right">
+  {/* ... */}
+</Sidebar>
+```

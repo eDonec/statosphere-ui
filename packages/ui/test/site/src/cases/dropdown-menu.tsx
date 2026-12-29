@@ -100,8 +100,8 @@ export const NonModal = () => (
   </Menu>
 );
 export const EscapeAll = () => (
-  <Menu root={{ closeParentOnEsc: true }}>
-    <Full />
+  <Menu>
+    <Full root={{ closeParentOnEsc: true }} />
   </Menu>
 );
 export const NoLoop = () => (

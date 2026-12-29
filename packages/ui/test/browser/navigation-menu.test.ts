@@ -694,6 +694,8 @@ test.describe("Navigation Menu", () => {
       await link(page, "Nested link 3").focus();
       await page.keyboard.press(tab);
       await expect(trigger(page, "Item 2")).toBeFocused();
+      await expect(link(page, "Nested link 3")).toBeVisible();
+      await expect(trigger(page, "Nested 2")).toHaveAttribute("aria-expanded", "true");
     });
   });
 

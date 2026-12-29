@@ -17,6 +17,7 @@ export default (popup: HTMLElement, { open, first, last }: { open?: boolean; fir
   const replaced = new MutationObserver(() => triggers().some((trigger) => trigger.ariaExpanded === "true") || mark());
   let touched = false;
   let within = false;
+  let left = false;
   let pressed: HTMLElement | undefined;
   let source: HTMLElement | undefined;
   let before: Element | null = null;
@@ -71,7 +72,7 @@ export default (popup: HTMLElement, { open, first, last }: { open?: boolean; fir
     (event) => {
       if (event.target !== popup) return;
       if (event.newState === "open") begin();
-      else if (last === undefined && (popup.contains(document.activeElement) || (document.activeElement === document.body && !("hovered" in popup.dataset)))) ((source?.isConnected && source) || (before === document.body ? opener(popup) : (before as HTMLElement | null)))?.focus({ preventScroll: true });
+      else if (last === undefined && (popup.contains(document.activeElement) || (document.activeElement === document.body && !left && !("hovered" in popup.dataset)))) ((source?.isConnected && source) || (before === document.body ? opener(popup) : (before as HTMLElement | null)))?.focus({ preventScroll: true });
     },
     { signal },
   );
@@ -93,7 +94,10 @@ export default (popup: HTMLElement, { open, first, last }: { open?: boolean; fir
       const parts = [popup, ...triggers()];
       if (!isOpen() || !(relatedTarget instanceof Node) || !parts.some((part) => part.contains(target as Node))) return;
       if (popup.contains(target as Node)) within = false;
-      if (!("hovered" in popup.dataset) && !parts.some((part) => part.contains(relatedTarget))) dismiss();
+      if ("hovered" in popup.dataset || parts.some((part) => part.contains(relatedTarget))) return;
+      left = true;
+      dismiss();
+      left = false;
     },
     { signal },
   );

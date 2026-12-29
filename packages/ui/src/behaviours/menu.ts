@@ -25,6 +25,7 @@ export function startMenu(menu: HTMLElement, { open, last }: MenuOptions, opener
   let wait: Timer;
   let apex: Point = [0, 0];
   let own = false;
+  let over: HTMLElement | null = null;
   let before: Element | null = null;
 
   const popupOf = (node: EventTarget | null): HTMLElement => (node as Element).closest<HTMLElement>("[role=menu]")!;
@@ -115,8 +116,12 @@ export function startMenu(menu: HTMLElement, { open, last }: MenuOptions, opener
   listen(menu, "click", (event) => {
     const item = itemOf(event.target);
     const sub = subOf(item);
-    if (sub && event.defaultPrevented) return;
-    if (sub) show(sub, event.detail ? undefined : 0);
+    if (sub) {
+      const hovers = item!.dataset.hover !== "false";
+      if (event.defaultPrevented || (hovers && (event as PointerEvent).pointerType === "mouse")) return;
+      if (!hovers && isOpen(sub)) close(sub);
+      else show(sub, event.detail ? undefined : 0);
+    }
     else if (item && !event.defaultPrevented && !("keepOpen" in item.dataset)) menu.hidePopover();
   });
 
@@ -172,7 +177,8 @@ export function startMenu(menu: HTMLElement, { open, last }: MenuOptions, opener
   const enter = (item: HTMLElement): void => {
     const popup = popupOf(item);
     const sub = subOf(item);
-    item.focus({ preventScroll: true });
+    over = item;
+    if (!("plain" in popup.dataset)) item.focus({ preventScroll: true });
     clearTimeout(wait);
     if (sub && isOpen(sub)) return;
     wait = setTimeout(() => {
@@ -182,11 +188,11 @@ export function startMenu(menu: HTMLElement, { open, last }: MenuOptions, opener
   };
 
   listen(menu, "pointermove", (event) => {
-    if (event.pointerType === "touch" || "plain" in popupOf(event.target).dataset || off(menu)) return;
+    if (event.pointerType === "touch" || off(menu)) return;
     const item = itemOf(event.target);
     const from = apex;
     apex = [event.clientX, event.clientY];
-    if (!item || item === document.activeElement) return;
+    if (!item || (item === over && ("plain" in popupOf(item).dataset || item === document.activeElement))) return;
     const open = openSub(popupOf(item));
     if (open) {
       const box = open.getBoundingClientRect();
@@ -201,11 +207,15 @@ export function startMenu(menu: HTMLElement, { open, last }: MenuOptions, opener
     enter(item);
   });
   listen(menu, "pointerout", (event) => {
-    if (event.pointerType === "touch" || "plain" in popupOf(event.target).dataset) return;
+    if (event.pointerType === "touch") return;
     const item = itemOf(event.target);
     const to = event.relatedTarget as Element | null;
-    if (!item || item !== document.activeElement || (to && item.contains(to)) || isOpen(subOf(item))) return;
-    clearTimeout(wait);
+    if (!item || (to && item.contains(to)) || isOpen(subOf(item))) return;
+    if (item === over) {
+      over = null;
+      clearTimeout(wait);
+    }
+    if (item !== document.activeElement || "plain" in popupOf(item).dataset) return;
     if (isOpen(popupOf(item))) popupOf(item).focus({ preventScroll: true });
   });
 

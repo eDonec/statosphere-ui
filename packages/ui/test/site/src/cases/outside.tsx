@@ -2,8 +2,9 @@ import { Combobox, ComboboxContent, ComboboxInput, ComboboxItem, ComboboxList } 
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@statosphere/ui/dialog";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@statosphere/ui/dropdown-menu";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@statosphere/ui/hover-card";
+import { Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarSub, MenubarSubContent, MenubarSubTrigger, MenubarTrigger } from "@statosphere/ui/menubar";
 import { Popover, PopoverContent, PopoverTrigger } from "@statosphere/ui/popover";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@statosphere/ui/select";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@statosphere/ui/select";
 import { ToggleGroup, ToggleGroupItem } from "@statosphere/ui/toggle-group";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@statosphere/ui/tooltip";
 import { record } from "../record";
@@ -139,4 +140,48 @@ export const Hovered = () => (
       </PopoverContent>
     </Popover>
   </div>
+);
+
+const Wrapped = ({ side }: { side: "left" | "right" }) => (
+  <div style={{ position: "fixed", left: "400px", top: "200px", width: "200px", "text-align": side === "left" ? "right" : "left", "line-height": "40px" }}>
+    <HoverCard>
+      <HoverCardTrigger href="#card" delay={0} closeDelay={0}>
+        Short<br />A longer line<br />Mid
+      </HoverCardTrigger>
+      <HoverCardContent side={side} sideOffset={0} style={{ width: "80px", height: "20px", padding: "0", animation: "none", transition: "none" }}>Card</HoverCardContent>
+    </HoverCard>
+  </div>
+);
+export const WrappedLeft = () => <Wrapped side="left" />;
+export const WrappedRight = () => <Wrapped side="right" />;
+
+export const BarTells = () => (
+  <Menubar>
+    <MenubarMenu onOpenChange={(open) => record("file", open)}>
+      <MenubarTrigger>File</MenubarTrigger>
+      <MenubarContent>
+        <MenubarItem>One</MenubarItem>
+        <MenubarSub onOpenChange={(open) => record("share", open)}>
+          <MenubarSubTrigger>Share</MenubarSubTrigger>
+          <MenubarSubContent><MenubarItem>Email</MenubarItem></MenubarSubContent>
+        </MenubarSub>
+      </MenubarContent>
+    </MenubarMenu>
+    <MenubarMenu onOpenChange={(open) => record("edit", open)}>
+      <MenubarTrigger>Edit</MenubarTrigger>
+      <MenubarContent><MenubarItem>Undo</MenubarItem></MenubarContent>
+    </MenubarMenu>
+  </Menubar>
+);
+
+const kinds = [{ value: "group", items: [{ value: "a", label: "A" }, { value: null, label: "None of them" }] }];
+export const GroupedNone = () => (
+  <Select items={kinds}>
+    <SelectTrigger aria-label="Kind"><SelectValue placeholder="Placeholder" /></SelectTrigger>
+    <SelectContent>
+      <SelectGroup>
+        {kinds[0]!.items.map(({ value, label }) => <SelectItem value={value}>{label}</SelectItem>)}
+      </SelectGroup>
+    </SelectContent>
+  </Select>
 );

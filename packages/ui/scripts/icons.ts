@@ -154,6 +154,7 @@ for (const [library, family] of Object.entries(families) as [Library, Family][])
 writeFileSync(
   new URL("icon.tsx", out),
   `${(Object.keys(families) as Library[]).map((library) => `import * as ${library} from "./${library}";`).join("\n")}
+import { cn } from "../lib/cn";
 import { IconLibrary } from "../lib/icon-library";
 
 const libraries = { ${Object.keys(families).join(", ")} };
@@ -164,15 +165,17 @@ export function Icon({ lucide: a, tabler: b, hugeicons: c, phosphor: d, remixico
   const library = $use(IconLibrary);
   const names: Names = { lucide: a, tabler: b, hugeicons: c, phosphor: d, remixicon: e };
   const find = (from: keyof Names) => (libraries[from] as Record<string, (props: JSX.IntrinsicElements["svg"]) => JSX.Element>)[names[from] ?? ""];
-  if (library === "every")
+  if (library === "every") {
+    const paint = cn(props.class as Parameters<typeof cn>[0]).match(/\\S*(?:fill|stroke)-\\S+/g)?.join(" ") ?? "";
     return (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden={props["aria-label"] || props.role ? undefined : "true"} {...props}>
         {(Object.keys(libraries) as (keyof Names)[]).map((from) => {
           const One = find(from);
-          return One ? <One class={\`size-full! icons-\${from}\`} /> : null;
+          return One ? <One class={\`size-full! icons-\${from} \${paint}\`} /> : null;
         })}
       </svg>
     );
+  }
   const Tag = find(library);
   return Tag ? <Tag {...props} /> : null;
 }

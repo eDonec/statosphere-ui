@@ -15,7 +15,7 @@ export type AccordionProps = Props<"div"> & {
   onValueChange?: (value: AccordionValue[], event: Event) => void;
 };
 
-export function Accordion({ class: look, defaultValue = [], disabled = false, multiple = false, onValueChange, children, ...props }: AccordionProps) {
+export function Accordion({ class: look, defaultValue = [], disabled = false, multiple = false, onClick, onValueChange, children, ...props }: AccordionProps) {
   const id = $id();
   let open = $state(defaultValue);
   const change = (item: HTMLDetailsElement, opens: boolean, event: Event) => {
@@ -33,6 +33,7 @@ export function Accordion({ class: look, defaultValue = [], disabled = false, mu
       class={cn("cn-accordion flex w-full flex-col", look)}
       {...props}
       onClick={(event) => {
+        onClick?.(event);
         const item = (event.target as Element).closest("a,button,summary")?.parentElement;
         if (item instanceof HTMLDetailsElement && !event.defaultPrevented && item.dataset.value && item.closest("[data-accordion]") === event.currentTarget) change(item, !item.open, event);
       }}
@@ -51,7 +52,7 @@ export function Accordion({ class: look, defaultValue = [], disabled = false, mu
 
 export type AccordionItemProps = Props<"details"> & { disabled?: boolean; onOpenChange?: (open: boolean, event: Event) => void; value?: AccordionValue };
 
-export function AccordionItem({ class: look, children, disabled: own = false, onOpenChange, value: given, ...props }: AccordionItemProps) {
+export function AccordionItem({ class: look, children, disabled: own = false, onClick, onToggle, onOpenChange, value: given, ...props }: AccordionItemProps) {
   const id = $id();
   const root = $use(AccordionRoot);
   const value = given ?? id;
@@ -67,13 +68,16 @@ export function AccordionItem({ class: look, children, disabled: own = false, on
       class={cn("cn-accordion-item", unfold, look)}
       {...props}
       onClick={(event) => {
+        onClick?.(event);
         const { currentTarget: item } = event;
         if ((event.target as Element).closest("a,button,summary")?.parentElement === item && !event.defaultPrevented) {
           onOpenChange?.(!item.open, event);
           told = !event.defaultPrevented;
         }
       }}
-      onToggle={({ currentTarget: item }) => {
+      onToggle={(event) => {
+        onToggle?.(event);
+        const { currentTarget: item } = event;
         const asked = new Event("toggle", { cancelable: true });
         if (item.open && !told) onOpenChange?.(true, asked);
         told = false;

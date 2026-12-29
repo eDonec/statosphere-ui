@@ -100,7 +100,6 @@ export function CodeBlockCopyButton({
         aria-label="Copy"
         class={buttonVariants({ variant, size, class: ["cn-code-block-copy-button", look] })}
         use={copy}
-        load="visible"
         {...props}
       >
         <Icon

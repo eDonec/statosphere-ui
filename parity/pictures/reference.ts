@@ -21,9 +21,9 @@ export async function referencePage(name: string, look: string, body: string): P
   const toasts = /from "(?:[^"]*\/ui\/(toast)|(sonner))"/.exec(await readFile(file, "utf8"))?.slice(1).find(Boolean);
   const { outputFiles, metafile } = await build({
     stdin: {
-      contents: `import { createRoot } from "react-dom/client"; import { createElement, Fragment } from "react"; import * as all from ${JSON.stringify(slashes(file))};
+      contents: `import { createRoot } from "react-dom/client"; import { createElement, Fragment } from "react"; import * as all from ${JSON.stringify(slashes(file))}; import { DirectionProvider } from ${JSON.stringify(slashes(`${app}/registry/bases/base/ui/direction.tsx`))};
 ${toasts ? `import { Toaster } from "@/registry/bases/base/ui/${toasts}";` : "const Toaster = Fragment;"}
-createRoot(document.getElementById("root")).render([createElement(all.default ?? Object.values(all).find((value) => typeof value === "function"), { key: "example" }), createElement(Toaster, { key: "toasts" })]);`,
+createRoot(document.getElementById("root")).render(createElement(DirectionProvider, { direction: ${JSON.stringify(name.endsWith("-rtl") ? "rtl" : "ltr")} }, [createElement(all.default ?? Object.values(all).find((value) => typeof value === "function"), { key: "example" }), createElement(Toaster, { key: "toasts" })]));`,
       resolveDir: `${import.meta.dirname}/../../bench/src`,
       loader: "ts",
     },

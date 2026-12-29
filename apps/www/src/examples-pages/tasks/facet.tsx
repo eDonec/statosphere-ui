@@ -22,7 +22,7 @@ export const Facet = ({ title, options, chosen, counts, onToggle, onClear }: Fac
         <PlusCircle />
         {title}
         <span class="flex items-center gap-1" hidden={chosen.length === 0}>
-          <Separator orientation="vertical" class="mx-2 h-4 self-center!" />
+          <Separator orientation="vertical" class="mx-1 h-4 self-center!" />
           <Badge variant="secondary" class="rounded-sm px-1 font-normal lg:hidden">
             {chosen.length}
           </Badge>

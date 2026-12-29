@@ -21,15 +21,3 @@ Happened: each prop that reads the item is state, so the component is held to th
 In the library, `<Select defaultValue={item.type}>` and `<SelectTrigger id={…}>` in a row do not compile.
 
 What it blocks: the table of `/examples/dashboard`. Each row opens a drawer whose three `Select` start at the values of the row. The paging, the selection and the change of order are written and wait on the branch `dashboard-rows`.
-
-## A component whose root is a provider
-
-The same holds for a component that returns its provider. `<DropdownMenu>` in a row of a state list passes `stato check`; then the build stops at the first page that uses the component anywhere, a changelog page here:
-
-```
-`DropdownMenu` is a live component and returns `<MenuRoot>`, which gives something other than one HTML element.
-```
-
-Expected: the row compiles, or `check` refuses the row and names it. Nothing in the message leads to the list that caused it.
-
-What it blocks: the menu of each row in `/examples/tasks` (branch `tasks-row-menu`) and in `/examples/dashboard`. The tasks page is on master without its last column.

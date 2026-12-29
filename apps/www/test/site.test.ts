@@ -219,6 +219,9 @@ test("the tasks sort, filter, hide a column, select and turn the page", async ({
   await expect(page.getByText("No results.")).toBeVisible();
   await page.getByRole("button", { name: "Reset" }).click();
   await expect(rows).toHaveCount(25);
+  await rows.nth(2).getByRole("button", { name: "Open menu" }).click();
+  await expect(page.getByRole("menuitem", { name: "Make a copy" })).toBeVisible();
+  await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "View" }).click();
   await page.getByRole("menuitemcheckbox", { name: "priority" }).click();
   await expect(page.getByRole("columnheader", { name: "Priority" })).toBeHidden();

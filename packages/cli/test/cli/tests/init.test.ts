@@ -700,7 +700,7 @@ describe("shadcn init - deprecated --src-dir", () => {
 })
 
 describe("shadcn init - existing components.json", () => {
-  it.skip("should override existing components.json when using --force", async () => {
+  it("should override existing components.json when using --force", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
 
     await npxStatoUi(fixturePath, ["init", "--defaults"])
@@ -713,7 +713,7 @@ describe("shadcn init - existing components.json", () => {
     await npxStatoUi(fixturePath, ["init", "--force", "--defaults"])
 
     const newConfig = await fs.readJson(componentsJsonPath)
-    expect(newConfig.style).toBe("new-york")
+    expect(newConfig.style).toBe("nova")
     expect(newConfig.tailwind.baseColor).toBe("neutral")
     expect(await fs.pathExists(componentsJsonPath + ".bak")).toBe(false)
   })

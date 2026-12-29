@@ -195,7 +195,7 @@ test.describe("Command", () => {
     await expect(item(page, "Item B 2")).toHaveCount(1);
   });
 
-  test("rows that the browser adds and removes are found too", async ({ page, visit }) => {
+  test("rows that the browser adds and removes are found too", async ({ page, visit, calls }) => {
     await visit("command/Added");
     await input(page).fill("p");
     await expect(items(page)).toHaveCount(2);
@@ -210,6 +210,9 @@ test.describe("Command", () => {
     await expect(selected(page)).toHaveText("Plum");
     await input(page).fill("");
     await expect(items(page)).toHaveText(["Peach", "Plum"]);
+    await item(page, "Plum").click();
+    await input(page).press("Enter");
+    expect(await calls("select")).toEqual([["Plum"], ["Plum"]]);
   });
 
   test.describe("keyboard", () => {

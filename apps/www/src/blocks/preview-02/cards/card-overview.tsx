@@ -31,12 +31,9 @@ export function CardOverview() {
         </CardContent>
       </Card>
       <Card class="col-span-2">
-        <CardContent class="flex flex-col gap-2">
-          <div class="flex items-center justify-between">
-            <CardDescription>Yearly Activity</CardDescription>
-            <Badge variant="secondary">+US$0.25 Daily Cash</Badge>
-          </div>
-          <div data-later="chart" class="aspect-video h-20 w-full" />
+        <CardContent class="flex items-center justify-between">
+          <CardDescription>Yearly Activity</CardDescription>
+          <Badge variant="secondary">+US$0.25 Daily Cash</Badge>
         </CardContent>
       </Card>
     </div>

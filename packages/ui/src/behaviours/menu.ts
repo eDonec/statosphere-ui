@@ -216,7 +216,7 @@ export function startMenu(menu: HTMLElement, { open, last }: MenuOptions, opener
     show(menu);
     resized(menu, settle, signal);
   }
-  settle();
+  if (isOpen(menu)) settle();
 
   return () => stop.abort();
 }

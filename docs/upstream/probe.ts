@@ -49,22 +49,26 @@ const component = (use: string) => ([code = ""]: string[]) => ({
 });
 const press = (on: Page, name: string) => on.getByRole("button", { name, exact: true }).first().click();
 
+const early = async (on: Page, address: string) => {
+  let release = () => {};
+  const held = new Promise<void>((done) => (release = done));
+  await on.route("**/*.js", (route) => held.then(() => route.continue()));
+  await on.goto(address, { waitUntil: "commit" });
+  await on.locator("input").click();
+  release();
+  await on.waitForTimeout(1000);
+};
+
 const probes: Probe[] = [
   {
     report: "bound-control-loses-early-input",
-    files: component("<Page />"),
+    files: ([, code = ""]) => component("<Page />")([code]),
     opens: false,
     see: async (on, address) => {
-      let release = () => {};
-      const held = new Promise<void>((done) => (release = done));
-      await on.route("**/*.js", (route) => held.then(() => route.continue()));
-      await on.goto(address, { waitUntil: "commit" });
-      await on.locator("input").click();
-      release();
-      await on.waitForTimeout(1000);
-      return on.locator("input").isChecked();
+      await early(on, address);
+      return [await on.locator("input").isChecked(), await on.locator("output").innerText()];
     },
-    closed: true,
+    closed: [true, "on"],
   },
   { report: "children-string", files: page, see: (on) => on.locator("pre").evaluateAll((all) => all.map((one) => one.children.length)), closed: [2, 2] },
   { report: "context-value-from-state", files: component("<Demo />"), see: (on) => press(on, "Go").then(() => on.locator("span").innerText()), closed: "66" },
@@ -112,6 +116,24 @@ const probes: Probe[] = [
     closed: "2",
   },
   {
+    report: "late-script-starts-late",
+    name: "interact",
+    files: () => ({
+      "src/components/c.tsx": `export function Form() { let count = $state(1); return <p><button type="button" onClick={() => (count += 1)}>{count}</button></p>; }\n`,
+      "src/pages/index.tsx": `import { Form } from "../components/c";\nexport default () => <main><button type="button" command="show-modal" id="get" commandfor="code">Get</button><dialog id="code"><Form load={{ interact: "get" }} /></dialog></main>;\n`,
+    }),
+    opens: false,
+    see: async (on, address) => {
+      await on.addInitScript(() => Object.assign(window, { requestIdleCallback: undefined }));
+      await on.goto(address);
+      await press(on, "Get");
+      await on.waitForTimeout(500);
+      await on.locator("p button").click();
+      return on.locator("p button").innerText();
+    },
+    closed: "2",
+  },
+  {
     report: "live-prop-elsewhere-stops-a-row",
     files: ([row = "", index = "", other = ""]) => ({ "src/ui/row.tsx": row, "src/pages/index.tsx": index, "src/pages/other.tsx": other }),
     see: (on) => on.locator("input").fill("w").then(() => on.locator("tr:visible").allInnerTexts()),
@@ -130,18 +152,6 @@ const probes: Probe[] = [
       return [await on.locator("p").innerText(), await on.locator("select").getAttribute("data-value")];
     },
     closed: ["b", "b"],
-  },
-  {
-    report: "load-stops-at-the-outer-component",
-    files: page,
-    see: async (on) => {
-      const first = await on.evaluate(() => performance.getEntriesByType("resource").filter(({ name }) => name.endsWith(".js")).length);
-      await on.locator("output").scrollIntoViewIfNeeded();
-      await on.waitForTimeout(500);
-      await press(on, "2");
-      return [first, await on.locator("output").innerText()];
-    },
-    closed: [0, "2"],
   },
   {
     report: "render-plain-element",
@@ -200,6 +210,13 @@ const probes: Probe[] = [
     closed: [true, false, true],
   },
   { report: "row-prop-that-decides-the-build", files: component('<Rows items={[{ id: "a", start: "x" }]} />'), see: (on) => on.locator("input").inputValue(), closed: "X" },
+  {
+    report: "row-prop-that-decides-the-build",
+    name: "provider",
+    files: ([, code = ""]) => component("<Menus />")([code]),
+    see: (on) => press(on, "Next").then(() => on.locator("b").allInnerTexts()),
+    closed: ["two", "three"],
+  },
   {
     report: "state-undefined",
     files: component("<Picker />"),

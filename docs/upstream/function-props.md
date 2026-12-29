@@ -35,3 +35,5 @@ It compiles as an `onPick` handler does: the function is written in place or nam
 Options that are functions in the originals: `disabled`, `hidden`, `modifiers`, `formatters` and `labels` of the calendar, `filter` and `itemToStringLabel` of combobox and select, `filter` of the command menu, `sortFn`, `filterFn` and `cell` of a data table, `format` of a chart axis. Until then the calendar takes data for these: `{ before: "2025-01-01" }`, `{ dayOfWeek: [0, 6] }`, options of `Intl`.
 
 Still in 0.9.0 (`release/0.9.0`, 954cfc8e7): `SS1131` for `disabled`, with the type `((day: number) => boolean) | undefined`.
+
+Still in 0.8.3 for the `filter` of `Command`, called in a handler, whether it is optional, required or has a default: "Client code reads `filter`, whose type `Filter` cannot be written into the page as JSON." Where it is optional, the fix it names, a value in every case, does not help.

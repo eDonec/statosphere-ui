@@ -16,8 +16,7 @@ export function SleepReport() {
         <CardTitle>Sleep Report</CardTitle>
         <CardDescription>Last night · 7h 24m</CardDescription>
       </CardHeader>
-      <CardContent class="flex flex-col gap-3">
-        <div data-later="chart" class="aspect-video h-32 w-full" />
+      <CardContent>
         <div class="grid grid-cols-4 gap-2">
           {[
             { label: "Deep", value: "2h 10m" },

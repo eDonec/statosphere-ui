@@ -47,6 +47,15 @@ export function Opening({ id, open = null, triggerId = null, onOpenChange, onOpe
     popup.addEventListener("beforetoggle", ask, options);
     popup.addEventListener("cancel", ask, options);
     popup.addEventListener(
+      "command",
+      (event) => {
+        if (event.target !== popup || (event as Event & { command: string }).command !== "close") return;
+        event.preventDefault();
+        if (popup.dispatchEvent(new Event("cancel", { cancelable: true }))) (popup as HTMLDialogElement).close();
+      },
+      options,
+    );
+    popup.addEventListener(
       "toggle",
       (event) => {
         if (event.target !== popup) return;

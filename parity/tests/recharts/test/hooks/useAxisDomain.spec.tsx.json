@@ -1,7 +1,7 @@
 {
   "source": "test/hooks/useAxisDomain.spec.tsx",
   "standing": {
-    "later": "docs/exclusions/later.md"
+    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
   },
   "cases": [
     "axis domain hooks > in simple chart > should select XAxis categorical domain",

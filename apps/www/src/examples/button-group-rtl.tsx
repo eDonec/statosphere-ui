@@ -92,7 +92,7 @@ export default function ButtonGroupRtl() {
               <MoreHorizontalIcon />
             </DropdownMenuTrigger>
             <DropdownMenuContent
-              align={dir === "rtl" ? "start" : "end"}
+              align="end"
               data-lang={dir === "rtl" ? language : undefined}
               dir={dir}
               class="w-40"

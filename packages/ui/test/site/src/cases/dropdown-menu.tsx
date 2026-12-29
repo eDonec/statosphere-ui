@@ -547,3 +547,16 @@ export const RadiosFollow = () => {
     </div>
   );
 };
+
+export const ManyMenus = () => (
+  <div>
+    {Array.from({ length: 20 }, (_, row) => (
+      <DropdownMenu>
+        <DropdownMenuTrigger>Row {row + 1}</DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem>Edit</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    ))}
+  </div>
+);

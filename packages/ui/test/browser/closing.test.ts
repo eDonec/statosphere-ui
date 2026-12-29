@@ -57,6 +57,25 @@ test.describe("a popup that closes", () => {
         expect(hides).toBe(time);
         expect(exits).toBe(time);
       });
+
+    for (const [at, popup] of popups.filter(([, part]) => part.endsWith("-content]")))
+      test(`${at} moves when it opens`, async ({ page, visit }) => {
+        await visit(at);
+        const names = await page
+          .locator(popup)
+          .first()
+          .evaluate((element: HTMLElement) => {
+            if (element.matches("[data-slot=select-content]")) document.querySelector<HTMLElement>("[role=combobox]")!.click();
+            else element.showPopover();
+            return element.getAnimations().map((animation) => (animation as CSSAnimation).animationName);
+          });
+        expect(names).toContain("enter");
+      });
+
+    test("no browser of today is taken for the WebKit that hangs on moving popups", async ({ page, visit }) => {
+      await visit("popover/Basic");
+      expect(await page.evaluate(() => CSS.supports("position-try-fallbacks: flip-x") || CSS.supports("overlay: auto"))).toBe(true);
+    });
   });
 
   for (const [at, popup] of popups)

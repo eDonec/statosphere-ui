@@ -4,7 +4,11 @@
   "type": "module",
   "scripts": {
     "bench": "node src/run.ts",
-    "test": "node --test --test-reporter=spec src/bench.test.ts"
+    "test": "node --test --test-reporter=spec src/bench.test.ts",
+    "speed": "node speed/run.ts",
+    "speed:site": "node speed/site.ts",
+    "speed:pairs": "node speed/pairs.ts",
+    "speed:table": "node speed/table.ts"
   },
   "devDependencies": {
     "@base-ui/react": "1.6.0",

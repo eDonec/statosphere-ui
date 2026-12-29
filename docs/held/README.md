@@ -25,7 +25,7 @@ Each is finished and moves to `apps/www/src/examples` when what it waits for is 
 | --- | --- |
 | `sidebar-06` | `DropdownMenuItem` with `render` |
 | `sidebar-09` | `docs/upstream/root-chosen-by-fixed-prop.md` |
-| `dashboard-01` | `docs/upstream/projection-through-components.md`, `docs/upstream/root-chosen-by-fixed-prop.md`, and `docs/upstream/handler-on-a-root-of-many.md` for `Select`. Written in full, but never built: its `data-table.tsx`, `section-editor.tsx` and `sortable.client.ts` replace TanStack Table, dnd-kit and one drawer for each row. The two number fields of a row save with a toast of Sonner in shadcn's: add it, `toast` is in `@statosphere/ui/lib/sonner` |
+| `dashboard-01` | `docs/upstream/projection-through-components.md`, `docs/upstream/root-chosen-by-fixed-prop.md`, and `docs/upstream/handler-on-a-root-of-many.md` for `Select`. Written in full, but never built: its `data-table.tsx`, `section-editor.tsx` and `sortable.client.ts` replace TanStack Table, dnd-kit and one drawer for each row. |
 
 ## The open state of seven popups
 

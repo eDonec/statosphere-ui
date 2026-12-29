@@ -1,11 +1,13 @@
 import { Combobox, ComboboxContent, ComboboxInput, ComboboxItem, ComboboxList } from "@statosphere/ui/combobox";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@statosphere/ui/dialog";
+import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from "@statosphere/ui/drawer";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@statosphere/ui/dropdown-menu";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@statosphere/ui/hover-card";
 import { Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarSub, MenubarSubContent, MenubarSubTrigger, MenubarTrigger } from "@statosphere/ui/menubar";
 import { Popover, PopoverContent, PopoverTrigger } from "@statosphere/ui/popover";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@statosphere/ui/select";
 import { ToggleGroup, ToggleGroupItem } from "@statosphere/ui/toggle-group";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@statosphere/ui/tabs";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@statosphere/ui/tooltip";
 import { record } from "../record";
 
@@ -184,4 +186,94 @@ export const GroupedNone = () => (
       </SelectGroup>
     </SelectContent>
   </Select>
+);
+
+export const GroupedPlain = () => (
+  <Select items={[{ heading: "Letters", items: [{ value: "a", label: "A" }, { value: null, label: null }] }]}>
+    <SelectTrigger aria-label="Kind"><SelectValue placeholder="Placeholder" /></SelectTrigger>
+    <SelectContent><SelectItem value="a">A</SelectItem></SelectContent>
+  </Select>
+);
+export const GroupedWithout = () => (
+  <Select items={[{ heading: "Letters", items: [{ value: "a", label: "A" }] }]} defaultValue="a">
+    <SelectTrigger aria-label="Kind"><SelectValue placeholder="Placeholder" /></SelectTrigger>
+    <SelectContent><SelectItem value="a">A</SelectItem></SelectContent>
+  </Select>
+);
+
+export const RefusesSwipe = () => (
+  <Drawer showSwipeHandle onOpenChange={(open, event) => { record("open", open); if (!open) event.preventDefault(); }}>
+    <DrawerTrigger>Open</DrawerTrigger>
+    <DrawerContent><DrawerTitle>Title</DrawerTitle><div style="height: 200px" /></DrawerContent>
+  </Drawer>
+);
+
+export function ValueTurns() {
+  let value = $state<string | null>("Row 1");
+  return (
+    <div>
+      <Select value={value} onValueChange={(next) => (value = next as string | null)}>
+        <SelectTrigger aria-label="Row"><SelectValue /></SelectTrigger>
+        <SelectContent>
+          <SelectItem value="Row 1">Row 1</SelectItem>
+          <SelectItem value="Row 2">Row 2</SelectItem>
+          <SelectItem value="Row 3">Row 3</SelectItem>
+        </SelectContent>
+      </Select>
+      <button type="button" onClick={() => (value = "Row 3")}>Turn</button>
+    </div>
+  );
+}
+
+export const AllOff = () => (
+  <Tabs>
+    <TabsList>
+      <TabsTrigger value="one" disabled>One</TabsTrigger>
+      <TabsTrigger value="two" disabled>Two</TabsTrigger>
+    </TabsList>
+    <TabsContent value="one">First</TabsContent>
+  </Tabs>
+);
+
+export const LinkRefuses = () => (
+  <DropdownMenu>
+    <DropdownMenuTrigger>Open</DropdownMenuTrigger>
+    <DropdownMenuContent>
+      <DropdownMenuItem onKeyDown={(event) => event.preventDefault()} onClick={() => record("click")}>One</DropdownMenuItem>
+    </DropdownMenuContent>
+  </DropdownMenu>
+);
+
+export const Mixed = () => (
+  <Dialog modal={false}>
+    <DialogTrigger>Open outer</DialogTrigger>
+    <DialogContent showCloseButton={false} data-testid="outer">
+      <DialogTitle>Outer</DialogTitle>
+      <Dialog>
+        <DialogTrigger>Open inner</DialogTrigger>
+        <DialogContent showCloseButton={false} data-testid="inner">
+          <DialogTitle>Inner</DialogTitle>
+          <button type="button">Inside</button>
+        </DialogContent>
+      </Dialog>
+    </DialogContent>
+  </Dialog>
+);
+
+export const Disjoint = () => (
+  <div style="position: fixed; left: 300px; top: 300px; width: 300px; line-height: 40px">
+    <span style="display: inline-block; width: 230px">Before</span>
+    <HoverCard>
+      <HoverCardTrigger href="#card" delay={200} closeDelay={0}>The end of it</HoverCardTrigger>
+      <HoverCardContent side="top" sideOffset={0} style={{ width: "80px", height: "20px", padding: "0", animation: "none", transition: "none" }}>Card</HoverCardContent>
+    </HoverCard>
+  </div>
+);
+
+export const ToggleOff = () => (
+  <ToggleGroup aria-label="Group">
+    <ToggleGroupItem value="1">1</ToggleGroupItem>
+    <ToggleGroupItem value="2" disabled>2</ToggleGroupItem>
+    <ToggleGroupItem value="3">3</ToggleGroupItem>
+  </ToggleGroup>
 );

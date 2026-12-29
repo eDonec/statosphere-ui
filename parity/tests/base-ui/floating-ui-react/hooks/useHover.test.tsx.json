@@ -19,16 +19,24 @@
     "useHover > prop: delay > open with close 0": {
       "covered": "packages/ui/test/browser/tooltip.test.ts > Tooltip > waits 600 ms without a provider, and for the delays of the provider and the trigger"
     },
-    "useHover > prop: delay > restMs + nullish open delay should respect restMs": "open",
-    "useHover > restMs": "open",
+    "useHover > prop: delay > restMs + nullish open delay should respect restMs": {
+      "ported": "packages/ui/test/browser/outside.test.ts > the rest of a pointer on a trigger > a movement starts the wait again"
+    },
+    "useHover > restMs": {
+      "ported": "packages/ui/test/browser/outside.test.ts > the rest of a pointer on a trigger > a movement starts the wait again"
+    },
     "useHover > restMs is always 0 for touch input": {
       "excluded": "The source skips this case itself."
     },
-    "useHover > restMs does not reset timer for minor mouse movement": "open",
+    "useHover > restMs does not reset timer for minor mouse movement": {
+      "ported": "packages/ui/test/browser/outside.test.ts > the rest of a pointer on a trigger > a movement under 2 pixels does not"
+    },
     "useHover > mouseleave on the floating element closes it (mouse)": {
       "covered": "packages/ui/test/browser/hover-card.test.ts > Hover Card > opens on hover, stays while the pointer is on it and closes when it leaves"
     },
-    "useHover > does not show after delay if domReference changes": "open",
+    "useHover > does not show after delay if domReference changes": {
+      "ported": "packages/ui/test/browser/outside.test.ts > a trigger that the page takes away > before its delay is over opens no Tooltip"
+    },
     "useHover > reason string": {
       "excluded": "An event here has no `reason`."
     },

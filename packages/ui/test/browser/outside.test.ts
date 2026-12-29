@@ -450,3 +450,212 @@ test("a mouse button let go where the page is not told ends the swipe of a Drawe
     } else await expect(panel).toBeHidden();
   }
 });
+
+test("a grouped empty value without a label, or none at all, leaves the placeholder or the value", async ({ page, visit }) => {
+  await visit("outside/GroupedPlain");
+  await expect(page.getByRole("combobox")).toHaveText("Placeholder");
+  await visit("outside/GroupedWithout");
+  await expect(page.getByRole("combobox")).toHaveText("A");
+});
+
+test("a Drawer whose close the page refuses goes back after a swipe", async ({ page, visit, calls }) => {
+  await visit("outside/RefusesSwipe");
+  await button(page, "Open").click();
+  await settled(page);
+  const panel = page.locator("[data-slot=drawer-popup]");
+  const box = (await page.locator("[data-slot=drawer-swipe-handle]").boundingBox())!;
+  const before = (await panel.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2, box.y + 250, { steps: 5 });
+  await page.mouse.up();
+  await expect.poll(() => calls("open")).toEqual([[true], [false]]);
+  await expect(panel).not.toHaveAttribute("data-swiping");
+  await expect.poll(async () => (await panel.boundingBox())!.y).toBe(before.y);
+  await expect(page.getByRole("dialog")).toBeVisible();
+});
+
+test.describe("the highlight of a Select", () => {
+  const trigger = (page: Page) => page.getByRole("combobox");
+  const row = (page: Page, name: string) => page.getByRole("option", { name, exact: true });
+
+  test("is on the selected row again when it opens again", async ({ page, visit }) => {
+    await visit("outside/ValueTurns");
+    await trigger(page).click();
+    await expect(row(page, "Row 1")).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await expect(row(page, "Row 2")).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(popup(page)).toHaveCount(0);
+    await trigger(page).click();
+    await expect(row(page, "Row 1")).toBeFocused();
+    await expect(row(page, "Row 2")).not.toBeFocused();
+  });
+
+  test("leaves with the pointer and comes back on the selected row", async ({ page, visit }) => {
+    await visit("outside/ValueTurns");
+    await trigger(page).click();
+    await settled(page);
+    await row(page, "Row 2").hover();
+    await expect(row(page, "Row 2")).toBeFocused();
+    await page.mouse.move(1000, 650, { steps: 3 });
+    await expect(page.locator("[role=option]:focus")).toHaveCount(0);
+    await row(page, "Row 1").hover();
+    await expect(row(page, "Row 1")).toBeFocused();
+  });
+
+  test("stays where it is when the page changes the value", async ({ page, visit }) => {
+    await visit("outside/ValueTurns");
+    await trigger(page).click();
+    await page.keyboard.press("ArrowDown");
+    await expect(row(page, "Row 2")).toBeFocused();
+    await page.getByText("Turn").evaluate((element: HTMLElement) => element.dispatchEvent(new MouseEvent("click")));
+    await expect(row(page, "Row 3")).toHaveAttribute("aria-selected", "true");
+    await settled(page);
+    await expect(row(page, "Row 2")).toBeFocused();
+  });
+
+  test("leaves when the pointer goes over the clipped part of its row", async ({ page, visit }) => {
+    await visit("outside/LongSelect");
+    await trigger(page).click();
+    await settled(page);
+    const box = (await popup(page).boundingBox())!;
+    await page.mouse.move(box.x + 30, box.y + box.height - 12);
+    await expect(page.locator("[role=option]:focus")).toHaveCount(1);
+    await page.mouse.move(box.x + 30, box.y + box.height + 8);
+    await expect(page.locator("[role=option]:focus")).toHaveCount(0);
+  });
+});
+
+test("tabs that are all disabled keep one stop for Tab", async ({ page, visit }) => {
+  await visit("outside/AllOff");
+  await expect(page.getByRole("tab", { name: "One" })).toHaveAttribute("tabindex", "0");
+  await expect(page.getByRole("tab", { name: "Two" })).toHaveAttribute("tabindex", "-1");
+});
+
+test.describe("Space on a link in a menu", () => {
+  test("goes to its address", async ({ page, visit }) => {
+    await visit("outside/Links");
+    await button(page, "Open").focus();
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("Space");
+    await expect(page).toHaveURL(/#one$/);
+  });
+
+  test("belongs to the text while one is typed", async ({ page, visit }) => {
+    await visit("outside/Links");
+    await button(page, "Open").focus();
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("o");
+    await page.keyboard.press("Space");
+    await settled(page);
+    await expect(page).not.toHaveURL(/#/);
+    await expect(page.getByRole("menuitem", { name: "One" })).toBeVisible();
+  });
+});
+
+test("an item whose key the page prevents does not run", async ({ page, visit, calls }) => {
+  await visit("outside/LinkRefuses");
+  await button(page, "Open").focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("menuitem")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Space");
+  expect(await calls("click")).toEqual([]);
+  await page.getByRole("menuitem").click();
+  expect(await calls("click")).toHaveLength(1);
+});
+
+test("Enter from a shadow root in a trigger that is no button opens its menu", async ({ page, visit }) => {
+  await visit("dropdown-menu/NotAButton");
+  await page.getByRole("button", { name: "Drawn" }).evaluate((element) => {
+    const host = element.appendChild(document.createElement("span"));
+    const inner = host.attachShadow({ mode: "open" }).appendChild(document.createElement("span"));
+    inner.tabIndex = 0;
+    inner.focus();
+  });
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("menu")).toHaveCount(1);
+});
+
+for (const [name, last] of [["pointerup", "pointerup"], ["pointercancel", "pointercancel"]] as const)
+  test(`a press inside that is prevented and ends with ${name} holds back no later click outside`, async ({ page, visit }) => {
+    await visit("outside/Nested");
+    await button(page, "Open outer").click();
+    await settled(page);
+    await page.getByTestId("held").evaluate((element, end) => {
+      element.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true, pointerType: "mouse" }));
+      element.dispatchEvent(new PointerEvent(end, { bubbles: true, pointerType: "mouse" }));
+    }, last);
+    await expect(page.getByTestId("outer")).toBeVisible();
+    await page.evaluate(() => new Promise((done) => setTimeout(done, 50)));
+    await page.evaluate(() => document.body.click());
+    await expect(page.getByTestId("outer")).toBeHidden();
+  });
+
+test("after Escape a Popover that hover opened stays closed under the pointer", async ({ page, visit }) => {
+  await visit("outside/Hovered");
+  await button(page, "Open").hover();
+  await expect(page.getByTestId("content")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("content")).toBeHidden();
+  await page.waitForTimeout(300);
+  await expect(page.getByTestId("content")).toBeHidden();
+});
+
+test("a modal Dialog in one that is not leaves that one open", async ({ page, visit }) => {
+  await visit("outside/Mixed");
+  await button(page, "Open outer").click();
+  await expect(page.getByTestId("outer")).toBeVisible();
+  await button(page, "Open inner").click();
+  await expect(page.getByTestId("inner")).toBeVisible();
+  await settled(page);
+  await expect(page.getByTestId("outer")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("inner")).toBeHidden();
+  await expect(page.getByTestId("outer")).toBeVisible();
+});
+
+test("a Hover Card stands over the whole of a link in two parts when the pointer is on neither", async ({ page, visit }) => {
+  await visit("outside/Disjoint");
+  const link = page.locator("[data-slot=hover-card-trigger]");
+  const lines = await link.evaluate((element) => [...element.getClientRects()].map(({ left, right }) => [left, right]));
+  expect(lines).toHaveLength(2);
+  expect(lines[0]![0]).toBeGreaterThan(lines[1]![1]!);
+  await link.evaluate((element) => {
+    const { left, right, top, bottom } = element.getBoundingClientRect();
+    const at = { bubbles: true, pointerType: "mouse", clientX: (left + right) / 2, clientY: (top + bottom) / 2 };
+    element.dispatchEvent(new PointerEvent("pointerover", at));
+  });
+  const card = page.locator("[data-slot=hover-card-content]");
+  await expect(card).toBeVisible();
+  await settled(page);
+  const [box, whole] = [(await card.boundingBox())!, (await link.boundingBox())!];
+  expect(Math.abs(box.x + box.width / 2 - whole.x - whole.width / 2)).toBeLessThan(1.5);
+  expect(Math.abs(box.y + box.height - whole.y)).toBeLessThan(1.5);
+});
+
+test("arrows pass over a disabled item of a group", async ({ page, visit }) => {
+  await visit("outside/ToggleOff");
+  await button(page, "1").focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(button(page, "3")).toBeFocused();
+  await page.keyboard.press("ArrowLeft");
+  await expect(button(page, "1")).toBeFocused();
+});
+
+test("a press on the page behind an open Select closes it and does nothing else", async ({ page, visit }) => {
+  await visit("outside/ValueTurns");
+  await page.evaluate(() => {
+    const turn = [...document.querySelectorAll("button")].find((element) => element.textContent === "Turn")!;
+    turn.style.cssText = "position: fixed; left: 700px; top: 500px";
+  });
+  await page.getByRole("combobox").click();
+  await expect(popup(page)).toHaveCount(1);
+  await settled(page);
+  await page.mouse.click(710, 505);
+  await expect(popup(page)).toHaveCount(0);
+  await expect(page.getByRole("combobox")).toHaveText("Row 1");
+  await page.mouse.click(710, 505);
+  await expect(page.getByRole("combobox")).toHaveText("Row 3");
+});

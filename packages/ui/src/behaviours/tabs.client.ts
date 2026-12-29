@@ -5,7 +5,7 @@ export default (list: HTMLElement, { activate, still, vertical }: { activate?: b
   const tabs = (): HTMLElement[] => [...list.querySelectorAll<HTMLElement>("[role=tab]")];
   const settle = (): void => {
     const all = tabs();
-    const open = all.find((tab) => tab.ariaSelected === "true" && tab.ariaDisabled !== "true") ?? all.find((tab) => tab.ariaDisabled !== "true");
+    const open = all.find((tab) => tab.ariaSelected === "true" && tab.ariaDisabled !== "true") ?? all.find((tab) => tab.ariaDisabled !== "true") ?? all[0];
     if (!list.contains(document.activeElement)) for (const tab of all) tab.tabIndex = tab === open ? 0 : -1;
   };
   const changes = new MutationObserver(settle);

@@ -120,6 +120,8 @@ Models: `dialog.tsx` with `lib/modal.tsx` (a small behaviour beside the platform
 
 - `id` on `Select` and `Combobox` is the `id` of the control, as in Base UI. An `id` on the content names the popup: the behaviour gets the first id as `of` and points the triggers at the new one.
 - Several triggers of one popup each need an `id` of their own when they stand inside the root. The one that was used is the anchor and gives the popup its name: `follow(popup, trigger)` in `behaviours/popup.ts`. `reflect()` marks that one alone as expanded.
+- `preventDefault()` in a handler of the page stops the part, where Base UI has `preventBaseUIHandler()`. The handler of the page runs first: a behaviour binds a trigger on first contact (`meet` in `behaviours/popup.ts`), which also finds a trigger that comes to the page later. A menu and a Select open on `pointerdown`, so that is the event to prevent there.
+- The trigger of a menu that is no `<button>` opens on `click`. Firefox and WebKit close at `pointerup` a popover that opened at `pointerdown`, unless a button opened it.
 - `tabbables()` in `lib/tabbable.ts` is what Tab reaches in a popup: of a group of radios the checked one, and nothing inert or hidden.
 - A popup that hover opened closes when its trigger leaves the page. A popover gives the focus to itself when the element that has it goes away, and closes to what had the focus before when its trigger is gone.
 - `behaviours/modal.client.ts` does what `<dialog>` does not: `aria-expanded` on the trigger, `--nested-dialogs` and `data-nested-dialog-open` on the content, `initialFocus`, `finalFocus`, no keyboard on touch, `trap-focus`. Alert dialog, sheet and drawer have it through `ModalPortal`.

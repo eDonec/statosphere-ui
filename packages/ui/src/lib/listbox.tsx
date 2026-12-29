@@ -2,7 +2,7 @@ import type { Children } from "statosphere";
 import type { Props } from "./props";
 
 export type Items<Value> = Readonly<Record<string, Children>> | readonly { value: Value; label: Children }[];
-export type Groups<Value> = readonly { items: readonly { value: Value; label: Children }[] }[];
+export type Groups<Value> = readonly { [name: string]: unknown; items: readonly { value: Value; label: Children }[] }[];
 
 export const flat = <Value,>(items: Items<Value> | Groups<Value> | undefined): Items<Value> | undefined =>
   Array.isArray(items) && items[0] && "items" in items[0] ? (items as Groups<Value>).flatMap((group) => group.items) : (items as Items<Value> | undefined);

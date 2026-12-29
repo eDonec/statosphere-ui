@@ -95,7 +95,7 @@
       "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > goes into a submenu and out of it"
     },
     "<Menubar /> > when using contained triggers > keyboard interactions > closes open submenus when navigating to the next menubar item with ArrowRight": {
-      "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > ArrowRight in a submenu goes to the next menu and closes both"
+      "ported": "packages/ui/test/browser/outside.test.ts > ArrowRight from a submenu to the next menu of the bar tells each menu once"
     },
     "<Menubar /> > when using contained triggers > keyboard interactions > should navigate between menus using left/right arrow keys when menus are open": {
       "ported": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > arrows go from menu to menu, round the ends"
@@ -209,7 +209,7 @@
       "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
     },
     "<Menubar /> > when using detached triggers > keyboard interactions > closes open submenus when navigating to the next menubar item with ArrowRight": {
-      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > ArrowRight in a submenu goes to the next menu and closes both",
+      "ported": "packages/ui/test/browser/outside.test.ts > ArrowRight from a submenu to the next menu of the bar tells each menu once",
       "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
     },
     "<Menubar /> > when using detached triggers > keyboard interactions > should navigate between menus using left/right arrow keys when menus are open": {
@@ -340,7 +340,7 @@
       "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
     },
     "<Menubar /> > when using multiple contained triggers > keyboard interactions > closes open submenus when navigating to the next menubar item with ArrowRight": {
-      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > ArrowRight in a submenu goes to the next menu and closes both",
+      "ported": "packages/ui/test/browser/outside.test.ts > ArrowRight from a submenu to the next menu of the bar tells each menu once",
       "difference": "The original fills one menu from the payload of the trigger that opened it. Here each menu is in the page with its own trigger, which gives the user the same bar, and the same scenario runs on it."
     },
     "<Menubar /> > when using multiple contained triggers > keyboard interactions > should navigate between menus using left/right arrow keys when menus are open": {

@@ -147,8 +147,8 @@
       "ported": "packages/ui/test/browser/select.test.ts > Select > clicks that are no press > nothing is chosen in a list that must not open (ReadOnly)"
     },
     "<Select.Root /> > prop: modal > should render an internal backdrop when `true`": {
-      "covered": "packages/ui/test/browser/select.test.ts > Select > the pointer > modal locks scrolling and the page, not modal does not",
-      "difference": "The page behind is closed off by the popover of the browser, without an element of its own. The test asserts what the element is for."
+      "ported": "packages/ui/test/browser/outside.test.ts > a press on the page behind an open Select closes it and does nothing else",
+      "difference": "The page takes no press; there is no element for it."
     },
     "<Select.Root /> > prop: modal > should not render an internal backdrop when `false`": {
       "covered": "packages/ui/test/browser/select.test.ts > Select > the pointer > modal locks scrolling and the page, not modal does not",

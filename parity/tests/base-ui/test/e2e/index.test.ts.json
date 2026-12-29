@@ -19,8 +19,12 @@
     "e2e > <Slider /> > inset thumbs": {
       "ported": "packages/ui/test/browser/slider.test.ts > Slider > inset thumbs > the edges reach the ends and a drag from the middle of the thumb is exact"
     },
-    "e2e > <Menu /> > <Menu.LinkItem /> > navigates on click": "open",
-    "e2e > <Menu /> > <Menu.LinkItem /> > navigates on Enter key press": "open",
+    "e2e > <Menu /> > <Menu.LinkItem /> > navigates on click": {
+      "ported": "packages/ui/test/browser/outside.test.ts > a link in a menu goes to its address, by a press and by Enter"
+    },
+    "e2e > <Menu /> > <Menu.LinkItem /> > navigates on Enter key press": {
+      "ported": "packages/ui/test/browser/outside.test.ts > a link in a menu goes to its address, by a press and by Enter"
+    },
     "e2e > <Menu /> > <Menu.LinkItem /> > navigates when rendering React Router Link component": {
       "excluded": "Tests the link of React Router. A link here is an `<a>`."
     },

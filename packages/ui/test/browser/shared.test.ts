@@ -343,6 +343,7 @@ test.describe("a swipe of a Drawer", () => {
     await expect(panel).toHaveAttribute("data-swiping", "");
     await page.mouse.move(x, y);
     await page.mouse.up();
+    await expect(panel).not.toHaveAttribute("data-swiping");
   });
 
   const finger = (at: Locator, moves: readonly (readonly [number, number])[], end: number): Promise<void> =>
@@ -373,6 +374,31 @@ test.describe("a swipe of a Drawer", () => {
     await finger(panel, [[0, 1100], [along, 1100 + took - 100]], 1100 + took);
     await expect(page.getByRole("dialog", { name: "Drawer" })).toHaveCount(0);
     expect(Number(await panel.evaluate((element) => element.style.getPropertyValue("--drawer-swipe-strength")))).toBeCloseTo(0.1 + (80 / 280) * 0.9, 2);
+  });
+
+  test("closes at the speed of its last movement", async ({ page, visit }) => {
+    await visit("drawer/Basic");
+    await button(page, "Open Drawer").click();
+    await settled(page);
+    const panel = page.locator("[data-slot=drawer-popup]");
+    const height = await panel.evaluate((element: HTMLElement) => element.offsetHeight);
+    const along = Math.round(height / 2) + 10;
+    await finger(panel, [[0, 1100], [along, 2100], [along + 20, 2116]], 2124);
+    await expect(page.getByRole("dialog", { name: "Drawer" })).toHaveCount(0);
+    const time = Math.min(Math.max((height - along - 20) / 1.25, 80), 360);
+    expect(Number(await panel.evaluate((element) => element.style.getPropertyValue("--drawer-swipe-strength")))).toBeCloseTo(0.1 + ((time - 80) / 280) * 0.9, 2);
+  });
+
+  test("counts a very short one as 50 milliseconds", async ({ page, visit }) => {
+    await visit("drawer/Basic");
+    await button(page, "Open Drawer").click();
+    await settled(page);
+    const panel = page.locator("[data-slot=drawer-popup]");
+    await finger(panel, [[0, 1005], [24, 1010]], 1015);
+    await settled(page);
+    await expect(page.getByRole("dialog", { name: "Drawer" })).toBeVisible();
+    await finger(panel, [[0, 1005], [30, 1010]], 1015);
+    await expect(page.getByRole("dialog", { name: "Drawer" })).toHaveCount(0);
   });
 
   test("leaves the style of the page on it", async ({ page, visit }) => {

@@ -10,8 +10,12 @@
     "inlineRect > updates stored coords on mouse move while closed": {
       "covered": "packages/ui/test/browser/hover-card.test.ts > Hover Card > stands at the line of a wrapped link that is hovered, and at the last one on focus"
     },
-    "inlineRect > does not update stored coords on mouse move while open": "open",
-    "inlineRect > does not update stored coords on mouse enter while open": "open",
+    "inlineRect > does not update stored coords on mouse move while open": {
+      "ported": "packages/ui/test/browser/outside.test.ts > a Hover Card at the left of a wrapped link stands at the longest line without a pointer, and at the hovered line with one"
+    },
+    "inlineRect > does not update stored coords on mouse enter while open": {
+      "ported": "packages/ui/test/browser/outside.test.ts > a Hover Card at the left of a wrapped link stands at the longest line without a pointer, and at the hovered line with one"
+    },
     "inlineRect > updates stored coords from a native mouse event while open": {
       "covered": "packages/ui/test/browser/hover-card.test.ts > Hover Card > stands at the line of a wrapped link that is hovered, and at the last one on focus"
     },
@@ -21,9 +25,15 @@
     "inlineRect > reuses the captured line index if client coordinates become stale": {
       "covered": "packages/ui/test/browser/edges.test.ts > a Hover Card at a link of several lines > after a delay it stands at the line where the pointer is by then, also when the page is scrolled"
     },
-    "inlineRect > uses the edge-aligned rect for right placements": "open",
-    "inlineRect > uses the edge-aligned rect for left placements": "open",
-    "inlineRect > uses the fallback rect for disjoint two-line rects when coords miss": "open",
+    "inlineRect > uses the edge-aligned rect for right placements": {
+      "ported": "packages/ui/test/browser/outside.test.ts > a Hover Card at the right of a wrapped link stands at the longest line without a pointer, and at the hovered line with one"
+    },
+    "inlineRect > uses the edge-aligned rect for left placements": {
+      "ported": "packages/ui/test/browser/outside.test.ts > a Hover Card at the left of a wrapped link stands at the longest line without a pointer, and at the hovered line with one"
+    },
+    "inlineRect > uses the fallback rect for disjoint two-line rects when coords miss": {
+      "ported": "packages/ui/test/browser/outside.test.ts > a Hover Card stands over the whole of a link in two parts when the pointer is on neither"
+    },
     "inlineRect > does not create inline rects when the reference does not wrap": {
       "covered": "packages/ui/test/browser/hover-card.test.ts > Hover Card > stands at the line of a wrapped link that is hovered, and at the last one on focus"
     },

@@ -10,18 +10,30 @@
     "safePolygon > closes after intent timeout when no nested child is open": {
       "covered": "packages/ui/test/browser/hover-card.test.ts > Hover Card > a card in a card keeps the outer one open, and leaving both closes both"
     },
-    "safePolygon > keeps open while moving through the trough on top placement": "open",
+    "safePolygon > keeps open while moving through the trough on top placement": {
+      "ported": "packages/ui/test/browser/outside.test.ts > a pointer on its way to a Hover Card > may cross the gap to the top, and turning away closes it"
+    },
     "safePolygon > keeps open while moving through the trough on bottom placement": {
       "covered": "packages/ui/test/browser/hover-card.test.ts > Hover Card > a pointer on its way to the card may cross the gap, and one that turns away or stops closes it"
     },
-    "safePolygon > keeps open while moving through the trough on left placement": "open",
-    "safePolygon > keeps open while moving through the trough on right placement": "open",
-    "safePolygon > closes when moving away from corridor on top placement": "open",
+    "safePolygon > keeps open while moving through the trough on left placement": {
+      "ported": "packages/ui/test/browser/outside.test.ts > a pointer on its way to a Hover Card > may cross the gap to the left, and turning away closes it"
+    },
+    "safePolygon > keeps open while moving through the trough on right placement": {
+      "ported": "packages/ui/test/browser/outside.test.ts > a pointer on its way to a Hover Card > may cross the gap to the right, and turning away closes it"
+    },
+    "safePolygon > closes when moving away from corridor on top placement": {
+      "ported": "packages/ui/test/browser/outside.test.ts > a pointer on its way to a Hover Card > may cross the gap to the top, and turning away closes it"
+    },
     "safePolygon > closes when moving away from corridor on bottom placement": {
       "covered": "packages/ui/test/browser/hover-card.test.ts > Hover Card > a pointer on its way to the card may cross the gap, and one that turns away or stops closes it"
     },
-    "safePolygon > closes when moving away from corridor on left placement": "open",
-    "safePolygon > closes when moving away from corridor on right placement": "open",
+    "safePolygon > closes when moving away from corridor on left placement": {
+      "ported": "packages/ui/test/browser/outside.test.ts > a pointer on its way to a Hover Card > may cross the gap to the left, and turning away closes it"
+    },
+    "safePolygon > closes when moving away from corridor on right placement": {
+      "ported": "packages/ui/test/browser/outside.test.ts > a pointer on its way to a Hover Card > may cross the gap to the right, and turning away closes it"
+    },
     "safePolygon > resets traversal state for a new handler invocation": {
       "covered": "packages/ui/test/browser/hover-card.test.ts > Hover Card > a pointer on its way to the card may cross the gap, and one that turns away or stops closes it"
     }

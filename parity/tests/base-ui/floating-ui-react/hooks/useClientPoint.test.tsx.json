@@ -22,8 +22,14 @@
     "axis y": {
       "covered": "packages/ui/test/browser/tooltip.test.ts > Tooltip > trackCursorAxis follows the pointer, also the second time"
     },
-    "removes window listener when cursor lands on floating element": "open",
-    "reattaches window listener after cursor returns from floating element to reference": "open",
+    "removes window listener when cursor lands on floating element": {
+      "ported": "packages/ui/test/browser/outside.test.ts > a Tooltip that follows the pointer waits while the pointer is on it, and goes on after",
+      "difference": "Asserts where the tooltip stands, not which listeners there are."
+    },
+    "reattaches window listener after cursor returns from floating element to reference": {
+      "ported": "packages/ui/test/browser/outside.test.ts > a Tooltip that follows the pointer waits while the pointer is on it, and goes on after",
+      "difference": "Asserts where the tooltip stands, not which listeners there are."
+    },
     "restores the DOM reference when opened by a non-mouse event": {
       "covered": "packages/ui/test/browser/tooltip.test.ts > Tooltip > a shared one moves to the trigger that is hovered or focused"
     }

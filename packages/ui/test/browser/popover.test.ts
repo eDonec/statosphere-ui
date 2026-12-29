@@ -349,3 +349,18 @@ test("forwards props, class and style to every part", async ({ page, visit }) =>
   await page.getByTestId("trigger").click();
   await expect(page.getByTestId("content")).toBeVisible();
 });
+
+test("Popover follows a second trigger that the page brings later", async ({ page, visit }) => {
+  await visit("popover/Later");
+  await page.getByRole("button", { name: "More", exact: true }).click();
+  for (const name of ["One", "Two", "One"]) {
+    const trigger = page.getByRole("button", { name, exact: true });
+    await trigger.click();
+    await settled(page);
+    const [at, box] = [(await trigger.boundingBox())!, (await page.getByRole("dialog").boundingBox())!];
+    expect(Math.abs(at.x + at.width / 2 - box.x - box.width / 2)).toBeLessThan(2);
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    await page.keyboard.press("Escape");
+    await expect(trigger).toBeFocused();
+  }
+});

@@ -47,6 +47,7 @@ export default (root: HTMLElement) => {
     })
     from = to = rows.indexOf(dragged)
     dragged.dataset.dragging = "true"
+    handle.ariaPressed = "true"
     say(`Picked up draggable item ${dragged.dataset.row}.`)
   }
 
@@ -82,6 +83,7 @@ export default (root: HTMLElement) => {
         : `Dragging was cancelled. Draggable item ${row.dataset.row} was dropped.`
     )
     delete row.dataset.dragging
+    row.querySelector("[data-handle]")!.removeAttribute("aria-pressed")
     for (const one of rows) {
       one.style.transition = ""
       one.style.translate = ""
@@ -107,7 +109,7 @@ export default (root: HTMLElement) => {
 
   on("pointerdown", (event) => {
     const handle = handleOf(event)
-    if (!handle || event.button !== 0) return
+    if (!handle || event.button !== 0 || !event.isPrimary) return
     end(false)
     byKeys = false
     begin(handle)
@@ -117,22 +119,26 @@ export default (root: HTMLElement) => {
     frame = requestAnimationFrame(scroll)
   })
   on("pointermove", (event) => {
-    if (!dragged || byKeys) return
+    if (!dragged || byKeys || !event.isPrimary) return
     pointer = event.clientY
     drag()
   })
-  on("pointerup", () => !byKeys && end(true))
-  on("pointercancel", () => !byKeys && end(false))
+  on("pointerup", (event) => !byKeys && event.isPrimary && end(true))
+  on("pointercancel", (event) => !byKeys && event.isPrimary && end(false))
+  on("contextmenu", (event) => dragged && event.preventDefault())
   on("focusout", () => byKeys && end(false))
   on("keydown", (event) => {
     const handle = handleOf(event)
-    if (!handle) return
+    if (!handle || (dragged && !byKeys)) return
     const lifted = dragged && byKeys
     if (event.key === " " || event.key === "Enter") {
       event.preventDefault()
       if (lifted) return end(true)
       byKeys = true
       begin(handle)
+    } else if (lifted && event.key === "Tab") {
+      event.preventDefault()
+      end(true)
     } else if (lifted && event.key === "Escape") {
       event.preventDefault()
       end(false)
@@ -161,6 +167,11 @@ export default (root: HTMLElement) => {
     },
     { signal: stop.signal }
   )
+  for (const [target, name] of [
+    [window, "resize"],
+    [document, "visibilitychange"],
+  ] as const)
+    target.addEventListener(name, () => end(false), { signal: stop.signal })
 
   return () => {
     end(false)

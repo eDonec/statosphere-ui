@@ -275,6 +275,8 @@ test.describe("dashboard-01", () => {
   });
 
   test.describe("dragging a row", () => {
+    test.beforeEach(({ page }) => page.waitForLoadState("networkidle"));
+
     const names = (page: Page) => rowsOf(page).evaluateAll((rows) => rows.map((row) => (row as HTMLElement).dataset.row));
     const grip = (page: Page, at: number) => rowsOf(page).nth(at).locator("[data-handle]");
     const byKeys = async (page: Page, id: string, by: number) => {
@@ -287,12 +289,14 @@ test.describe("dashboard-01", () => {
     };
     const moveBy = async (page: Page, x: number, y: number) => {
       const box = (await grip(page, 0).boundingBox())!;
+      const row = rowsOf(page).first();
+      const was = (await row.boundingBox())!;
       const [left, top] = [Math.round(box.x) + 5, Math.round(box.y) + 5];
       await page.mouse.move(left, top);
       await page.mouse.down();
       await page.mouse.move(left + x, top + y, { steps: 5 });
-      const now = (await grip(page, 0).boundingBox())!;
-      return [Math.round(now.x - box.x), Math.round(now.y - box.y)];
+      const now = (await row.boundingBox())!;
+      return [Math.round(now.x - was.x), Math.round(now.y - was.y)];
     };
     const index = async (page: Page, id: string) => (await names(page)).indexOf(id);
 
@@ -307,23 +311,26 @@ test.describe("dashboard-01", () => {
 
       test("does not go past the last index, nor below the first", async ({ page }) => {
         const all = (await names(page)) as string[];
-        await byKeys(page, all.at(-1)!, all.length);
-        await expect.poll(() => index(page, all.at(-1)!)).toBe(all.length - 1);
-        await byKeys(page, all[0]!, -all.length);
-        await expect.poll(() => index(page, all[0]!)).toBe(0);
+        await byKeys(page, all[0]!, -1);
         expect(await names(page)).toEqual(all);
+        await byKeys(page, all[0]!, all.length);
+        await expect.poll(() => names(page)).toEqual([...all.slice(1), all[0]]);
+        await byKeys(page, all[0]!, 1);
+        expect(await index(page, all[0]!)).toBe(all.length - 1);
+        await byKeys(page, all[0]!, -all.length);
+        await expect.poll(() => names(page)).toEqual(all);
       });
 
       test("moves up once", async ({ page }) => {
-        const id = (await names(page))[3] as string;
+        const id = (await names(page))[5] as string;
         await byKeys(page, id, -1);
-        await expect.poll(() => index(page, id)).toBe(2);
+        await expect.poll(() => index(page, id)).toBe(4);
       });
 
       test("moves several times in both directions", async ({ page }) => {
-        const id = (await names(page))[0] as string;
-        let at = 0;
-        for (const by of [3, -1, 4, -2, 5, -20, 2]) {
+        const id = (await names(page))[5] as string;
+        let at = 5;
+        for (const by of [-4, 4, -1, 3, -20, 2]) {
           await byKeys(page, id, by);
           at = Math.max(0, Math.min(9, at + by));
           await expect.poll(() => index(page, id)).toBe(at);
@@ -332,13 +339,16 @@ test.describe("dashboard-01", () => {
     });
 
     test("follows the pointer up and down only, by its handle only", async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 2000 });
       const before = await names(page);
+      for (const [x, y] of [[100, 150], [200, 300], [-100, -150]] as const) {
+        expect(await moveBy(page, x, y)).toEqual([0, y]);
+        await page.keyboard.press("Escape");
+        await page.mouse.up();
+        await expect.poll(() => rowsOf(page).first().evaluate((row) => getComputedStyle(row).translate)).toMatch(/^(none|0px)$/);
+        expect(await names(page)).toEqual(before);
+      }
       const cell = (await rowsOf(page).first().locator("td").nth(2).boundingBox())!;
-      await grip(page, 0).scrollIntoViewIfNeeded();
-      expect(await moveBy(page, 100, 60)).toEqual([0, 60]);
-      await page.keyboard.press("Escape");
-      await page.mouse.up();
-      expect(await names(page)).toEqual(before);
       await page.mouse.move(cell.x + 200, cell.y + cell.height - 4);
       await page.mouse.down();
       await page.mouse.move(cell.x + 200, cell.y + 160, { steps: 5 });
@@ -347,17 +357,103 @@ test.describe("dashboard-01", () => {
       expect(await names(page)).toEqual(before);
     });
 
-    test("puts the row back on Escape, and when the focus leaves", async ({ page }) => {
+    test("puts the row back on Escape, when the focus leaves, and when the window changes or hides", async ({ page }) => {
       const before = await names(page);
-      for (const undo of ["Escape", "Tab"]) {
+      const undo = [
+        () => page.keyboard.press("Escape"),
+        () => page.evaluate(() => (document.activeElement as HTMLElement).blur()),
+        () => page.evaluate(() => window.dispatchEvent(new Event("resize"))),
+        () => page.evaluate(() => document.dispatchEvent(new Event("visibilitychange", { bubbles: true }))),
+      ];
+      for (const back of undo) {
         await grip(page, 0).focus();
         await page.keyboard.press("Enter");
         await page.keyboard.press("ArrowDown");
         await expect(page.locator("[data-dragging]")).toHaveCount(1);
-        await page.keyboard.press(undo);
+        await back();
         await expect(page.locator("[data-dragging]")).toHaveCount(0);
         expect(await names(page)).toEqual(before);
       }
+      for (const back of undo.slice(2)) {
+        await moveBy(page, 0, 100);
+        await expect(page.locator("[data-dragging]")).toHaveCount(1);
+        await back();
+        await expect(page.locator("[data-dragging]")).toHaveCount(0);
+        await page.mouse.up();
+        expect(await names(page)).toEqual(before);
+      }
+    });
+
+    test("drops the row on Tab, and keeps the focus on its handle", async ({ page }) => {
+      const id = (await names(page))[0] as string;
+      await grip(page, 0).focus();
+      await page.keyboard.press("Space");
+      await expect(grip(page, 0)).toHaveAttribute("aria-pressed", "true");
+      await page.keyboard.press("ArrowDown");
+      await page.keyboard.press("Tab");
+      await expect.poll(() => index(page, id)).toBe(1);
+      await expect(grip(page, 1)).toBeFocused();
+      await expect(grip(page, 1)).not.toHaveAttribute("aria-pressed");
+    });
+
+    test("keeps the row while the pointer is outside the window, and drops it there", async ({ page, browserName }) => {
+      await page.setViewportSize({ width: 1280, height: 2000 });
+      const id = (await names(page))[2] as string;
+      const box = (await grip(page, 2).boundingBox())!;
+      await page.evaluate(() => addEventListener("pointerdown", (event) => Object.assign(window, { pointerId: event.pointerId })));
+      await page.mouse.move(box.x + 5, box.y + 5);
+      await page.mouse.down();
+      const outside = async (type: "pointermove" | "pointerup", down: number) => {
+        if (browserName !== "firefox") return type === "pointerup" ? page.mouse.up() : page.mouse.move(-40, box.y + down, { steps: 5 });
+        await grip(page, 2).evaluate(
+          (handle, [type, y]) => {
+            const { pointerId } = window as unknown as { pointerId: number };
+            if (!handle.hasPointerCapture(pointerId)) throw new Error("The handle does not hold the pointer.");
+            handle.dispatchEvent(new PointerEvent(type as string, { bubbles: true, pointerId, isPrimary: true, clientX: -40, clientY: y as number }));
+          },
+          [type, box.y + down],
+        );
+      };
+      await page.mouse.move(box.x + 5, box.y + 30);
+      await outside("pointermove", 60);
+      await expect(page.locator("[data-dragging]")).toHaveCount(1);
+      await outside("pointermove", 115);
+      await outside("pointerup", 115);
+      await expect(page.locator("[data-dragging]")).toHaveCount(0);
+      await expect.poll(() => index(page, id)).toBe(4);
+    });
+
+    test("follows one finger, and no second one", async ({ page, browserName }) => {
+      await page.setViewportSize({ width: 1280, height: 2000 });
+      const id = (await names(page))[0] as string;
+      const box = (await grip(page, 0).boundingBox())!;
+      const top = (await rowsOf(page).first().boundingBox())!.y;
+      const [x, y] = [box.x + 10, box.y + 10];
+      if (browserName === "chromium") {
+        const client = await page.context().newCDPSession(page);
+        const send = (type: string, ...at: number[]) => client.send("Input.dispatchTouchEvent", { type: type as "touchStart", touchPoints: at.map((down, id) => ({ x: x + id * 300, y: y + down, id })) });
+        await send("touchStart", 0);
+        await send("touchMove", 60);
+        await send("touchStart", 60, 0);
+        await send("touchMove", 110, 400);
+        await expect.poll(async () => Math.round((await rowsOf(page).first().boundingBox())!.y - top)).toBe(110);
+        await send("touchEnd");
+      } else {
+        await grip(page, 0).evaluate((handle, [x, y]) => {
+          handle.setPointerCapture = () => {};
+          const send = (type: string, down: number, isPrimary = true) =>
+            handle.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerType: "touch", pointerId: isPrimary ? 7 : 8, isPrimary, clientX: x, clientY: y! + down }));
+          send("pointerdown", 0);
+          send("pointermove", 60);
+          send("pointerdown", 0, false);
+          send("pointermove", 110);
+          send("pointermove", 400, false);
+          send("pointerup", 400, false);
+        }, [x, y]);
+        expect(Math.round((await rowsOf(page).first().boundingBox())!.y - top)).toBe(110);
+        await grip(page, 0).dispatchEvent("pointerup", { pointerType: "touch", pointerId: 7, isPrimary: true });
+      }
+      await expect.poll(() => index(page, id)).toBe(2);
     });
 
     test("says to a screen reader what happens", async ({ page }) => {

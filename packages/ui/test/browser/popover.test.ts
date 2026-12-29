@@ -149,6 +149,7 @@ test.describe("Popover", () => {
     await visit("popover/Nested");
     await button(page, "Open outer").click();
     await button(page, "Open inner").click();
+    await settled(page);
     const box = (await popup(page, "inner").boundingBox())!;
     await page.mouse.move(box.x + 5, box.y + 5);
     await page.mouse.down();

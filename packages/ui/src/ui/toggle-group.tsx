@@ -1,6 +1,8 @@
+import { Slot } from "statosphere";
 import { cn } from "../lib/cn";
 import type { Props } from "../lib/props";
 import { rove } from "../lib/roving";
+import type { Render } from "../lib/slot";
 import type { VariantProps } from "../lib/variants";
 import { toggleVariants } from "./toggle";
 
@@ -17,6 +19,7 @@ const itemsOf = (group: HTMLElement) => [...group.querySelectorAll<HTMLButtonEle
 
 export type ToggleGroupProps = Omit<Props<"div">, "onClick" | "onKeyDown"> &
   Look & {
+    render?: Render;
     spacing?: number;
     orientation?: "horizontal" | "vertical";
     multiple?: boolean;
@@ -43,6 +46,7 @@ export function ToggleGroup({
   onClick,
   onKeyDown,
   onValueChange,
+  render,
   children,
   ...props
 }: ToggleGroupProps) {
@@ -67,7 +71,8 @@ export function ToggleGroup({
   $client(() => stop());
 
   return (
-    <div
+    <Slot
+      of={render ?? <div />}
       role="group"
       data-slot="toggle-group"
       data-variant={variant}
@@ -101,7 +106,7 @@ export function ToggleGroup({
       }}
     >
       <Group.Provider value={{ variant, size, spacing, disabled, value: first, valued }}>{children}</Group.Provider>
-    </div>
+    </Slot>
   );
 }
 

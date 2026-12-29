@@ -1,5 +1,7 @@
+import { Slot } from "statosphere";
 import { cn } from "../lib/cn";
 import type { Props } from "../lib/props";
+import type { Render } from "../lib/slot";
 
 interface Shared {
   name: string;
@@ -12,6 +14,7 @@ interface Shared {
 const Group = $context<Shared | null>(null);
 
 export type RadioGroupProps = Omit<Props<"div">, "onClick" | "onKeyDown"> & {
+  render?: Render;
   name?: string;
   form?: string;
   value?: string | null;
@@ -36,6 +39,7 @@ export function RadioGroup({
   onClick,
   onKeyDown,
   onValueChange,
+  render,
   children,
   ...props
 }: RadioGroupProps) {
@@ -62,7 +66,8 @@ export function RadioGroup({
   });
 
   return (
-    <div
+    <Slot
+      of={render ?? <div />}
       role="radiogroup"
       data-slot="radio-group"
       {...props}
@@ -95,7 +100,7 @@ export function RadioGroup({
       <Group.Provider value={{ name: shared, form: form ?? (name === undefined && !required ? "" : undefined), value: first, disabled, required }}>
         {children}
       </Group.Provider>
-    </div>
+    </Slot>
   );
 }
 

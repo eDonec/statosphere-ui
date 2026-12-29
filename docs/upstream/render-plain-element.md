@@ -53,3 +53,21 @@ The page of a site that uses it needs no more script than one that writes the el
 No example waits. Every part with `render` stops the build for a plain element and shows the function to write in its place: `render={(props) => <a href="/x" {...props} />}`. With this, that check, the context `Slot` and its `{...slot?.attributes}` in every part go away, and what is pasted from shadcn's documentation works as it is.
 
 Still in 0.8.1: the page holds `<a href="/" class="underline"></a>`, without the attributes and the text of the part.
+
+## The same with `<Slot>`
+
+`<Slot>` of StatoSphere (branch `feat/slot`) is the way that is asked for above. The use stays word for word:
+
+```tsx
+import { type Children, Slot } from "statosphere";
+
+function Item({ render, children, ...props }: { render?: JSX.Element; children?: Children } & Omit<JSX.IntrinsicElements["div"], "children">) {
+  return <Slot of={render ?? <div />} data-slot="item" class="flex gap-2" {...props}>{children}</Slot>;
+}
+
+export default () => (
+  <Item render={<a href="/x" class="underline" />} onClick={() => console.log("part")}>
+    Text
+  </Item>
+);
+```

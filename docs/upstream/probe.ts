@@ -187,9 +187,10 @@ const probes: Probe[] = [
     closed: ["two"],
     refused: /other\.tsx/,
   },
-  {
+  ...[0, 1].map((at): Probe => ({
     report: "render-plain-element",
-    files: ([code = ""]) => ({ "src/pages/index.tsx": code.replace('href="/x"', 'href="/"') }),
+    ...(at === 1 && { name: "Slot" }),
+    files: (all) => ({ "src/pages/index.tsx": all[at]!.replace('href="/x"', 'href="/"') }),
     see: async (on) => {
       const said: string[] = [];
       on.on("console", (message) => said.push(message.text()));
@@ -199,21 +200,24 @@ const probes: Probe[] = [
       return [...seen, ...said];
     },
     closed: ["item", "underline flex gap-2", "Text", "part"],
-  },
-  ...[1, 2].map((at): Probe => ({
+  })),
+  ...(["handler", "state", "Slot, handler", "Slot, state", "Slot, function", "Slot, two parts"] as const).map((name, at): Probe => ({
     report: "rest-props-through-context",
-    name: at === 1 ? "handler" : "state",
-    files: ([slot = "", ...uses]) => ({
-      "src/components/slot.tsx": slot,
-      "src/pages/index.tsx": `import { Button, Trigger } from "../components/slot";\n${uses[at - 1]}export default () => <main><Example /></main>;\n`,
+    name,
+    files: (all) => ({
+      "src/components/slot.tsx": all[at < 2 ? 0 : 3]!,
+      "src/pages/index.tsx": `import { Button, Menu, Tip, Trigger } from "../components/slot";\n${all[[1, 2, 1, 2, 4, 5][at]!]}export default () => <main><Example /></main>;\n`.replace(at < 2 ? ", Menu, Tip" : "\0", ""),
     }),
     see: async (on) => {
       const said: string[] = [];
       on.on("console", (message) => said.push(message.text()));
-      if (at === 2) return press(on, "Work").then(() => on.getByText("Open").isDisabled());
-      return press(on, "Open").then(() => said);
+      const open = on.getByText("Open");
+      if (name.endsWith("state")) return press(on, "Work").then(() => open.isDisabled());
+      await open.click();
+      if (at < 5) return said;
+      return [...said, await open.getAttribute("aria-haspopup"), await open.getAttribute("data-tip"), await open.evaluate((one) => one.style.getPropertyValue("anchor-name"))];
     },
-    closed: at === 1 ? ["open"] : true,
+    closed: name.endsWith("state") ? true : at < 5 ? ["open"] : ["open", "menu", "open", "--menu, --tip"],
   })),
   { report: "row-prop-that-decides-the-build", files: component('<Rows items={[{ id: "a", start: "x" }]} />'), see: (on) => on.locator("input").inputValue(), closed: "X" },
   {

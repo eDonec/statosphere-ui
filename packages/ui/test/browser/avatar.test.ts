@@ -131,7 +131,18 @@ test.describe("AvatarImage", () => {
     const { asked } = await images(page, "loads");
     await visit("avatar/Native");
     await expect(page.getByTestId("image")).toBeVisible();
-    expect(asked).toEqual(["/images/avatar.png"]);
+    const sharp = await page.evaluate(() => devicePixelRatio > 1);
+    expect(asked).toEqual([sharp ? "/images/avatar@2x.png" : "/images/avatar.png"]);
+  });
+
+  test("shows a cached drawing that has no size of its own", async ({ page, visit }) => {
+    await page.route("**/images/**", (route) =>
+      route.fulfill({ contentType: "image/svg+xml", body: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0 0"><rect width="9" height="9"/></svg>' }),
+    );
+    await visit("avatar/Plain");
+    await page.reload();
+    await expect(page.getByTestId("image")).toHaveAttribute("data-status", "loaded");
+    await expect(page.getByTestId("fallback")).toBeHidden();
   });
 
   test("shows with srcset alone", async ({ page, visit }) => {

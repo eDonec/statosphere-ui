@@ -1,4 +1,5 @@
-import { exists, type Module, parse, read, walk } from "./source.ts";
+import { posix } from "node:path";
+import { exists, type Module, type Node, nameOf, parse, read, walk } from "./source.ts";
 
 interface Item {
   id: string;
@@ -44,27 +45,89 @@ const cliText = walk("packages/cli")
   .join("\n");
 const site = walk("apps/www/dist");
 const native = new Set(["disabled", "value", "id", "name", "placeholder", "required", "form", "type", "tabIndex", "role", "dir", "autoComplete", "min", "max", "step", "src", "alt", "style", "onClick"]);
-const renamed: Record<string, string> = { readOnly: "readonly", className: "class" };
+const renamed: Record<string, string> = { readOnly: "readonly", className: "class", setApi: "onApi" };
 
-const surface = (from: Module, name: string): string => {
+const near = (from: Module, name: string): { at: Module; name: string } | undefined => {
+  const source = from.imports[name];
+  if (!source?.from.startsWith(".")) return undefined;
+  const path = posix.join(posix.dirname(from.path), source.from);
+  const at = module(`${path}.tsx`) ?? module(`${path}.ts`);
+  return at && { at, name: source.name };
+};
+
+interface Taken {
+  names: Set<string>;
+  element: boolean;
+  without: Set<string>;
+}
+const nothing: Taken = { names: new Set(), element: false, without: new Set() };
+const joined = (all: Taken[]): Taken => {
+  const elements = all.filter(({ element }) => element);
+  return {
+    names: new Set(all.flatMap(({ names }) => [...names])),
+    element: elements.length > 0,
+    without: new Set(elements.length > 0 ? [...elements[0]!.without].filter((name) => elements.every(({ without }) => without.has(name))) : []),
+  };
+};
+const literals = (node: Node): string[] => (node.type === "TSUnionType" ? (node.types as Node[]).flatMap(literals) : node.type === "TSLiteralType" ? [nameOf(node.literal as Node)] : []);
+
+const taken = (from: Module, node: Node | null | undefined): Taken => {
+  if (!node) return nothing;
+  if (node.type === "TSTypeAnnotation" || node.type === "TSParenthesizedType" || node.type === "TSTypeAliasDeclaration") return taken(from, node.typeAnnotation as Node);
+  if (node.type === "TSIntersectionType" || node.type === "TSUnionType") return joined((node.types as Node[]).map((type) => taken(from, type)));
+  if (node.type === "TSIndexedAccessType") return { ...nothing, element: true };
+  if (node.type === "TSTypeLiteral") return { ...nothing, names: new Set((node.members as Node[]).flatMap(({ key }) => (key ? [nameOf(key as Node)] : []))) };
+  if (node.type === "TSInterfaceDeclaration") {
+    const own = ((node.body as Node).body as Node[]).flatMap(({ key }) => (key ? [nameOf(key as Node)] : []));
+    return joined([{ ...nothing, names: new Set(own) }, ...((node.extends as Node[]) ?? []).map((parent) => named(from, nameOf(parent.expression as Node), parent.typeArguments as Node | null))]);
+  }
+  return node.type === "TSTypeReference" ? named(from, nameOf(node.typeName as Node), node.typeArguments as Node | null) : nothing;
+};
+
+const named = (from: Module, name: string, given: Node | null | undefined): Taken => {
+  const [first, second] = (given?.params as Node[] | undefined) ?? [];
+  if (name === "Props") return { ...nothing, element: true };
+  if (first?.type === "TSTypeQuery") return propsOf(from, nameOf(first.exprName as Node));
+  if (["Partial", "Required", "Readonly"].includes(name)) return taken(from, first);
+  if (name === "Omit" || name === "Pick") {
+    const all = taken(from, first);
+    const some = new Set(second ? literals(second) : []);
+    if (name === "Pick") return { ...nothing, names: some };
+    return { names: new Set([...all.names].filter((one) => !some.has(one))), element: all.element, without: new Set([...all.without, ...some]) };
+  }
+  if (from.types[name]) return taken(from, from.types[name]);
+  const other = near(from, name);
+  return other ? named(other.at, other.name, given) : nothing;
+};
+
+const propsOf = (from: Module, name: string): Taken => {
   const part = from.parts[name];
-  if (!part) return "";
-  const seen = new Set<string>();
-  const open = (source: string): string =>
-    source +
-    [...source.matchAll(/\b([A-Z]\w+)\b/g)]
-      .map((match) => match[1]!)
-      .filter((type) => from.types[type] && !seen.has(type) && seen.add(type))
-      .map((type) => open(from.types[type]!))
-      .join("");
-  return `${Object.keys(part.props).join(" ")} ${open(part.annotation || part.text)}`;
+  if (part) return part.alias ? propsOf(from, part.alias) : joined([{ ...nothing, names: new Set(Object.keys(part.props)) }, taken(from, part.annotation)]);
+  const other = near(from, name);
+  return other ? propsOf(other.at, other.name) : nothing;
+};
+
+const takes = (from: Module, name: string, prop: string): boolean => {
+  const { names, element, without } = propsOf(from, name);
+  return names.has(prop) || (element && native.has(prop) && !without.has(prop));
 };
 
 const reaches = (from: Module, name: string, wants: RegExp, seen = new Set<string>()): boolean => {
   const part = from.parts[name];
-  if (!part || seen.has(name)) return false;
-  seen.add(name);
-  return wants.test(part.text) || Object.keys(from.parts).some((other) => new RegExp(`\\b${other}\\b`).test(part.text) && reaches(from, other, wants, seen));
+  if (!part) {
+    const other = near(from, name);
+    return other !== undefined && reaches(other.at, other.name, wants, seen);
+  }
+  const key = `${from.path}#${name}`;
+  if (seen.has(key)) return false;
+  seen.add(key);
+  return wants.test(part.text) || [...Object.keys(from.parts), ...Object.keys(from.imports)].some((other) => new RegExp(`\\b${other}\\b`).test(part.text) && reaches(from, other, wants, seen));
+};
+
+const variantsOf = (from: Module, name: string): Record<string, string[]> | undefined => {
+  if (from.variants[name]) return from.variants[name];
+  const other = near(from, name);
+  return other && variantsOf(other.at, other.name);
 };
 
 const built = (route: string): boolean => {
@@ -97,16 +160,16 @@ function shown({ id, kind, needs }: Item, need: string): boolean {
   if (kind === "ui") {
     const ours = module(`packages/ui/src/ui/${name}.tsx`);
     if (!ours || fact === "file") return ours !== undefined;
-    if (fact === "export") return ours.exports.includes(rest);
+    if (fact === "export") return ours.exports.includes(rest) || (module(`packages/ui/src/lib/${name}.ts`)?.exports.includes(rest) ?? false);
     if (fact === "variant") {
       const [, title, group, value] = /^(\w+)\.(\w+)=(.+)$/.exec(rest)!;
-      return ours.variants[title!]?.[group!]?.includes(value!) ?? false;
+      const all = `export:${title}` in needs ? [variantsOf(ours, title!)] : Object.values(ours.variants);
+      return all.some((looks) => looks?.[group!]?.includes(value!));
     }
     const [, part, what] = /^(\w+)[.=](.+)$/.exec(rest)!;
     if (fact === "slot") return reaches(ours, part!, new RegExp(`["']${what}["']`));
     if (fact === "class") return reaches(ours, part!, new RegExp(`\\b${what}(?![\\w-])`));
-    const own = surface(ours, part!);
-    return new RegExp(`\\b${renamed[what!] ?? what}\\b`).test(own) || (native.has(what!) && /Props\b/.test(own));
+    return takes(ours, part!, what!) || takes(ours, part!, renamed[what!] ?? what!);
   }
   if (kind === "example") return /export default|export \{ \w+ as default/.test(text(`apps/www/src/examples/${name}.tsx`));
   if (kind === "preview") return exists(`apps/www/src/previews/${name}.tsx`);

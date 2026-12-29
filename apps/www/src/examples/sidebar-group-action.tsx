@@ -1,5 +1,5 @@
 import { FrameIcon, MapIcon, PieChartIcon, PlusIcon } from "@statosphere/ui/icons/lucide";
-import { toast, Toaster } from "sonner";
+import { toast } from "@statosphere/ui/lib/sonner";
 import {
   Sidebar,
   SidebarContent,
@@ -12,6 +12,7 @@ import {
   SidebarMenuItem,
   SidebarProvider,
 } from "@statosphere/ui/sidebar";
+import { Toaster } from "@statosphere/ui/sonner";
 
 export default function AppSidebar() {
   return (
@@ -19,7 +20,7 @@ export default function AppSidebar() {
       <Toaster
         position="bottom-left"
         toastOptions={{
-          className: "ml-[160px]",
+          class: "ml-[160px]",
         }}
       />
       <Sidebar>

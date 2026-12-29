@@ -25,4 +25,5 @@ What was built before is on the branch `charts`.
 | Savings Progress | The amount, a `Progress` and the share of the goal |
 | Stock Performance | The ticker field |
 | Yearly Activity | One row with its badge |
+| `/sera/`: Traffic Overview | Gone with its chart. Demographics has the whole row |
 | Home page: Analytics, Contribution History, Power Usage, Q2 Dividend Income | As in shadcn, whose home page never used the chart component |

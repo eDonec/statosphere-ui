@@ -19,6 +19,7 @@ export type NavigationMenuProps = Props<"nav"> & {
   defaultValue?: NavigationMenuValue | null;
   value?: NavigationMenuValue | null;
   onValueChange?: (value: NavigationMenuValue | null, event: Event) => void;
+  onOpenChangeComplete?: (open: boolean) => void;
   delay?: number;
   closeDelay?: number;
   orientation?: "horizontal" | "vertical";
@@ -30,6 +31,7 @@ export function NavigationMenu({
   defaultValue = null,
   value,
   onValueChange,
+  onOpenChangeComplete,
   delay = 50,
   closeDelay = 50,
   orientation = "horizontal",
@@ -48,6 +50,7 @@ export function NavigationMenu({
       onNavigationMenuChange={(event) => {
         onValueChange?.(event.detail.value, event);
       }}
+      onNavigationMenuComplete={(event) => onOpenChangeComplete?.(event.detail)}
       data-controlled={value !== undefined || undefined}
     >
       <Root.Provider
@@ -135,7 +138,7 @@ export function NavigationMenuContent({ class: look, render, children, ...props 
   );
 }
 
-export type NavigationMenuPositionerProps = Props<"div"> & Placement;
+export type NavigationMenuPositionerProps = Props<"div"> & Placement & { anchor?: string };
 
 export function NavigationMenuPositioner({
   class: look,
@@ -143,6 +146,7 @@ export function NavigationMenuPositioner({
   sideOffset = 8,
   align = "start",
   alignOffset = 0,
+  anchor,
   style,
   ...props
 }: NavigationMenuPositionerProps) {
@@ -161,7 +165,7 @@ export function NavigationMenuPositioner({
           "within-window",
           look,
         )}
-        style={styled(offsets(`--${root?.id}`, sideOffset, alignOffset), style)}
+        style={styled(offsets(anchor ?? `--${root?.id}-popup`, sideOffset, alignOffset), style)}
         {...props}
       >
         <div
@@ -194,15 +198,20 @@ export function NavigationMenuLink({ class: look, render, active = false, closeO
   );
 }
 
-export function NavigationMenuIndicator({ class: look, ...props }: Props<"span">) {
-  return (
-    <span
-      data-slot="navigation-menu-indicator"
-      aria-hidden="true"
-      class={cn("cn-navigation-menu-indicator top-full z-1 flex h-1.5 items-end justify-center overflow-hidden", look)}
-      {...props}
-    >
-      <span class="cn-navigation-menu-indicator-arrow relative top-[60%] h-2 w-2 rotate-45" />
+export function NavigationMenuIndicator({ class: look, render, ...props }: Props<"span"> & { render?: Render }) {
+  const attributes = {
+    "data-slot": "navigation-menu-indicator",
+    "aria-hidden": "true",
+    class: cn("cn-navigation-menu-indicator top-full z-1 flex h-1.5 items-end justify-center overflow-hidden", look),
+  } as const;
+  const arrow = <span class="cn-navigation-menu-indicator-arrow relative top-[60%] h-2 w-2 rotate-45" />;
+  return render ? (
+    <Part render={render} attributes={{ ...attributes, ...(props as Attributes) }}>
+      {arrow}
+    </Part>
+  ) : (
+    <span {...attributes} {...props}>
+      {arrow}
     </span>
   );
 }

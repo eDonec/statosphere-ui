@@ -73,3 +73,20 @@ test("the browser finds an entry of a skipped group and scrolls to it", async ({
   await page.goto(`/docs/components/dialog/#:~:text=${encodeURIComponent(name).replaceAll("-", "%2D")}`);
   await expect(nav(page).locator(`a[href="${href}"]`)).toBeInViewport();
 });
+
+test("the navigation starts at the current entry and does not move after that", async ({ browser }) => {
+  for (let visit = 0; visit < 5; visit++) {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    await page.addInitScript(() => {
+      const seen = new Set<number>();
+      Object.assign(window, { seen });
+      addEventListener("scroll", ({ target }) => target instanceof HTMLElement && target.matches("aside nav") && seen.add(target.scrollTop), true);
+    });
+    await page.goto("/docs/components/dialog/");
+    await page.waitForTimeout(400);
+    const tops = await page.evaluate(() => [...(window as unknown as { seen: Set<number> }).seen]);
+    expect(tops).toHaveLength(1);
+    expect(tops[0]! % 1).toBe(0);
+    await page.close();
+  }
+});

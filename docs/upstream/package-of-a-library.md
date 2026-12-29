@@ -1,6 +1,6 @@
 # A package that a library of the workspace needs is looked up from the site
 
-Severity: high. `statosphere` 0.4.0. No site in a pnpm monorepo can use a library that has a dependency of its own. With npm it works only because npm puts every package at the root.
+Severity: high. `statosphere` 0.4.0 and 0.5.0. No site in a pnpm monorepo can use a library that has a dependency of its own. With npm it works only because npm puts every package at the root.
 
 ## Smallest code
 
@@ -12,7 +12,7 @@ packages/kit/package.json        { "name": "kit", "type": "module", "statosphere
 packages/kit/src/index.tsx       import { clsx } from "clsx";
                                  export const Kit = () => <p class={clsx("a", "b")}>kit</p>;
 apps/web/package.json            { "type": "module",
-                                   "dependencies": { "kit": "workspace:*", "statosphere": "0.4.0" } }
+                                   "dependencies": { "kit": "workspace:*", "statosphere": "0.5.0" } }
 apps/web/src/pages/index.tsx     import { Kit } from "kit";
                                  export default function Page() { return <Kit />; }
 ```

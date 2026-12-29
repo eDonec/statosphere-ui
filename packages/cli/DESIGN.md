@@ -49,7 +49,7 @@ shadcn's CLI installs 31 packages directly. Here each is replaced by a small mod
 npm run registry -w @statosphere/ui-cli
 ```
 
-It writes `apps/www/public/r`, which is not committed: an index, every item in each of the 8 styles, colors, icons and the list of registries. `--components`, `--blocks`, `--output` and `--style` change where from, where to and what.
+The website serves it: the file routes under `apps/www/src/pages/r` give each file of `createRegistry()` (`scripts/registry/create.ts`), and `schema.json.ts` and `schema/[name].json.ts` give the JSON schemas. The command writes the same files to a folder, `.tmp/r` unless `--output` names one. It holds an index, every item in each of the 8 styles, colors, icons and the list of registries. `--components`, `--blocks`, `--output` and `--style` change where from, where to and what.
 
 - `lib/cn.ts` is published as `lib/utils.ts`, the name shadcn's items import.
 - A `lib` file that one item uses is a file of that item. One that several use is a `registry:lib` item. Behaviours (`*.client.ts`) are `lib` files.

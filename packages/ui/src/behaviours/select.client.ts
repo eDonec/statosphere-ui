@@ -26,13 +26,15 @@ export default (list: HTMLElement, { plain, begin, of: id }: SelectOptions) => {
   let opened = 0;
   let dragged = 0;
   let own = false;
+  let back = false;
+  let before: Element | null = null;
   let scrolling: Timer;
   shield(popup, signal);
 
   const isOpen = (): boolean => popup.matches(":popover-open");
   const fixed = (): boolean => trigger.matches(":disabled, [aria-readonly=true]");
   const empty = shown && "placeholder" in trigger.dataset ? [...shown.childNodes] : [];
-  const { options, keys, report, commit, draw } = choice({
+  const { options, keys, ask, commit, draw } = choice({
     store,
     list,
     signal,
@@ -124,8 +126,9 @@ export default (list: HTMLElement, { plain, begin, of: id }: SelectOptions) => {
     arrange();
   };
 
-  const show = (at?: number): void => {
-    if (isOpen() || fixed() || !report("beforetoggle", true)) return;
+  const show = (at?: number, told = false): void => {
+    if (isOpen() || fixed() || !(told || ask(true))) return;
+    if (!told || begin) before = document.activeElement;
     own = true;
     popup.showPopover();
     own = false;
@@ -140,7 +143,7 @@ export default (list: HTMLElement, { plain, begin, of: id }: SelectOptions) => {
     (target ?? list).focus({ preventScroll: "over" in popup.dataset });
   };
   const hide = (): void => {
-    if (!isOpen() || !report("beforetoggle", false)) return;
+    if (!isOpen() || !ask(false)) return;
     own = true;
     popup.hidePopover();
     own = false;
@@ -154,15 +157,20 @@ export default (list: HTMLElement, { plain, begin, of: id }: SelectOptions) => {
     if (event.newState === "open") {
       event.preventDefault();
       show();
-    } else report("beforetoggle", false);
+    } else back = !ask(false);
   });
   listen(popup, "toggle", (event) => {
     if (event.target !== popup) return;
     reflect(popup, isOpen());
     clearTimeout(scrolling);
     if (isOpen()) return;
+    if (back) {
+      back = false;
+      show(undefined, true);
+      return;
+    }
     settle();
-    if (document.activeElement === document.body || popup.contains(document.activeElement)) trigger.focus({ preventScroll: true });
+    if (document.activeElement === document.body || popup.contains(document.activeElement)) (before && before !== document.body ? (before as HTMLElement) : trigger).focus({ preventScroll: true });
   });
   listen(list, "scroll", grow);
   listen(window, "resize", () => "over" in popup.dataset && hide());
@@ -273,7 +281,8 @@ export default (list: HTMLElement, { plain, begin, of: id }: SelectOptions) => {
 
   listen(store, "focus", () => setTimeout(() => trigger.focus()));
   if (popup.id !== id) trigger.setAttribute("popovertarget", popup.id);
-  if (begin) show();
+  if (begin) show(undefined, true);
+  begin = false;
   reflect(popup, isOpen());
 
   return () => {

@@ -36,6 +36,7 @@ export interface SelectProps<Value, Multiple extends boolean = boolean> {
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: Change<boolean>;
+  onOpenChangeComplete?: (open: boolean) => void;
   multiple?: Multiple;
   modal?: boolean;
   highlightItemOnHover?: boolean;
@@ -60,6 +61,7 @@ export function Select<Value, Multiple extends boolean = false>({
   open,
   defaultOpen = false,
   onOpenChange,
+  onOpenChangeComplete,
   multiple: many,
   modal = true,
   highlightItemOnHover = true,
@@ -99,6 +101,7 @@ export function Select<Value, Multiple extends boolean = false>({
         open={open}
         onValueChange={onValueChange}
         onOpenChange={onOpenChange}
+        onOpenChangeComplete={onOpenChangeComplete}
       />
     </SelectContext.Provider>
   );

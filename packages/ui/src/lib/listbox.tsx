@@ -35,12 +35,14 @@ interface StoreProps extends Pick<Props<"select">, "name" | "form" | "autocomple
   open?: boolean | null;
   onValueChange?: Change<never>;
   onOpenChange?: Change<boolean>;
+  onOpenChangeComplete?: (open: boolean) => void;
   input?: string | null;
+  limit?: number;
   onInputValueChange?: Change<string>;
   onItemHighlighted?: Change<never>;
 }
 
-export function ChoiceStore({ first, value = null, open = null, onValueChange, onOpenChange, input = null, onInputValueChange, onItemHighlighted, ...props }: StoreProps) {
+export function ChoiceStore({ first, value = null, open = null, onValueChange, onOpenChange, onOpenChangeComplete, input = null, limit, onInputValueChange, onItemHighlighted, ...props }: StoreProps) {
   return (
     <select
       {...props}
@@ -50,18 +52,11 @@ export function ChoiceStore({ first, value = null, open = null, onValueChange, o
       data-value={value ?? undefined}
       data-open={open === null ? undefined : `${open}`}
       data-input={input ?? undefined}
-      onChange={(event) => {
-        onValueChange?.((event as unknown as CustomEvent<never>).detail, event);
-        if (value !== null) event.preventDefault();
-      }}
-      onBeforeToggle={(event) => {
-        onOpenChange?.((event as unknown as CustomEvent<boolean>).detail, event);
-        if (open !== null) event.preventDefault();
-      }}
-      onInput={(event) => {
-        onInputValueChange?.((event as unknown as CustomEvent<string>).detail, event);
-        if (input !== null) event.preventDefault();
-      }}
+      data-limit={limit}
+      onChange={(event) => onValueChange?.((event as unknown as CustomEvent<never>).detail, event)}
+      onBeforeToggle={(event) => onOpenChange?.((event as unknown as CustomEvent<boolean>).detail, event)}
+      onToggle={(event) => onOpenChangeComplete?.((event as unknown as CustomEvent<boolean>).detail)}
+      onInput={(event) => onInputValueChange?.((event as unknown as CustomEvent<string>).detail, event)}
       onSelect={(event) => onItemHighlighted?.((event as unknown as CustomEvent<never>).detail, event)}
     >
       {first.map((one) => (

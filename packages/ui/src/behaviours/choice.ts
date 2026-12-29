@@ -1,9 +1,12 @@
+import { ended } from "./popup";
+
 export interface Choice {
   options(): HTMLElement[];
   keys(): string[];
   valueOf(key: string): unknown;
   labelOf(key: string): string;
   report(name: string, detail: unknown): boolean;
+  ask(open: boolean): boolean;
   commit(next: readonly string[]): boolean;
   draw(shown: HTMLElement, empty: readonly Node[]): void;
 }
@@ -63,10 +66,21 @@ export function choice({ store, list, signal, render, show, hide, isOpen, fixed,
     return (option?.dataset.label ?? option?.textContent ?? labels.get(key)) || key;
   };
   const report = (name: string, detail: unknown): boolean => store.dispatchEvent(new CustomEvent(name, { bubbles: name === "change", cancelable: true, detail }));
+  const ask = (open: boolean): boolean => {
+    const held = (): boolean => store.dataset.open === `${open}`;
+    return held() || (report("beforetoggle", open) && (store.dataset.open === undefined || held()));
+  };
+  const take = (): void => {
+    if (store.dataset.value === undefined) return;
+    const wanted = JSON.parse(store.dataset.value) as unknown;
+    const all = (store.multiple ? wanted : [wanted]) as unknown[];
+    write(all.map((one) => options().find((option) => (option.dataset.json ?? JSON.stringify(option.dataset.value)) === JSON.stringify(one))?.dataset.value ?? (one === null ? "" : String(one))));
+  };
   const commit = (next: readonly string[]): boolean => {
     const values = next.map(valueOf);
     const agreed = report("change", store.multiple ? values : (values[0] ?? null));
-    if (agreed) write(next);
+    if (agreed && store.dataset.value === undefined) write(next);
+    else take();
     update();
     return agreed;
   };
@@ -91,15 +105,13 @@ export function choice({ store, list, signal, render, show, hide, isOpen, fixed,
   const follow = new MutationObserver(() => {
     const { value, open, input } = store.dataset;
     if (value !== undefined) {
-      const wanted = JSON.parse(value) as unknown;
-      const all = (store.multiple ? wanted : [wanted]) as unknown[];
-      write(all.map((one) => options().find((option) => (option.dataset.json ?? JSON.stringify(option.dataset.value)) === JSON.stringify(one))?.dataset.value ?? (one === null ? "" : String(one))));
+      take();
       update();
-    }
+    } else render();
     if (input !== undefined) type?.(input);
     if (open !== undefined && (open === "true") !== isOpen()) (open === "true" ? show : hide)();
   });
-  follow.observe(store, { attributeFilter: ["data-value", "data-open", "data-input"] });
+  follow.observe(store, { attributeFilter: ["data-value", "data-open", "data-input", "data-limit"] });
   const rows = new MutationObserver(() => {
     const gone = prune && kept.some((key) => key && had.has(key) && !optionOf(key));
     fill();
@@ -107,6 +119,16 @@ export function choice({ store, list, signal, render, show, hide, isOpen, fixed,
     else update();
   });
   rows.observe(list, { childList: true, subtree: true });
+  const popup = list.closest<HTMLElement>("[popover]");
+  popup?.addEventListener(
+    "toggle",
+    ({ target }) => {
+      const shown = isOpen();
+      if (target === popup)
+        void ended(popup, () => shown === isOpen()).then((done) => done && report("toggle", shown));
+    },
+    { signal },
+  );
   signal.addEventListener("abort", () => {
     follow.disconnect();
     rows.disconnect();
@@ -120,6 +142,7 @@ export function choice({ store, list, signal, render, show, hide, isOpen, fixed,
     valueOf,
     labelOf,
     report,
+    ask,
     commit,
     draw(shown, empty) {
       const templates = [...shown.parentElement!.querySelectorAll<HTMLTemplateElement>("template[data-for]")];

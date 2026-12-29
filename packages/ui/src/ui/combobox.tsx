@@ -51,6 +51,7 @@ export interface ComboboxProps<Value, Multiple extends boolean = boolean> {
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: Change<boolean>;
+  onOpenChangeComplete?: (open: boolean) => void;
   multiple?: Multiple;
   modal?: boolean;
   autoHighlight?: boolean | "always";
@@ -87,6 +88,7 @@ export function Combobox<Value, Multiple extends boolean = false>({
   open,
   defaultOpen = false,
   onOpenChange,
+  onOpenChangeComplete,
   multiple: many,
   modal = false,
   autoHighlight = false,
@@ -134,7 +136,6 @@ export function Combobox<Value, Multiple extends boolean = false>({
       still: !loopFocus || undefined,
       quiet: !openOnInputClick || undefined,
       whole: filter === null || undefined,
-      limit: limit < 0 || !items.length ? undefined : limit,
       inline: inline || undefined,
       of: id,
     },
@@ -157,6 +158,8 @@ export function Combobox<Value, Multiple extends boolean = false>({
         input={inputValue}
         onValueChange={onValueChange}
         onOpenChange={onOpenChange}
+        onOpenChangeComplete={onOpenChangeComplete}
+        limit={limit < 0 || !items.length ? undefined : limit}
         onInputValueChange={onInputValueChange}
         onItemHighlighted={onItemHighlighted}
       />

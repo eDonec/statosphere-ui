@@ -9,7 +9,6 @@ export interface ComboboxOptions {
   still?: boolean;
   quiet?: boolean;
   whole?: boolean;
-  limit?: number;
   inline?: boolean;
   of: string;
 }
@@ -20,7 +19,7 @@ const contains = (text: string, query: string, { compare }: Intl.Collator): bool
   return letters.some((_, at) => compare(letters.slice(at, at + length).join(""), query) === 0);
 };
 
-export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, limit = -1, inline, of: id }: ComboboxOptions) => {
+export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, inline, of: id }: ComboboxOptions) => {
   const stop = new AbortController();
   const { signal } = stop;
   const typing = typeahead();
@@ -46,7 +45,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, l
   const isOpen = (): boolean => inline || popup.matches(":popover-open");
   const fixed = (): boolean => input.matches(":disabled, :read-only");
   const empty = shown && !store.selectedOptions[0]?.value ? [...shown.childNodes] : [];
-  const { options, keys, valueOf, labelOf, report, commit, draw } = choice({
+  const { options, keys, valueOf, labelOf, report, ask, commit, draw } = choice({
     store,
     list,
     signal,
@@ -56,7 +55,8 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, l
     hide: () => hide(),
     render: () => render(),
     type: (text) => {
-      last = input.value = text;
+      last = text;
+      if (input.value !== text) input.value = text;
       if (isOpen()) sift();
     },
   });
@@ -79,7 +79,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, l
   const sift = (): void => {
     const text = input.value.trim();
     const query = whole || (!typed && (store.multiple || text === labelOf(keys()[0] ?? ""))) ? "" : text;
-    let left = limit;
+    let left = Number(store.dataset.limit ?? -1);
     for (const option of options()) option.hidden = left === 0 || !(contains(labelOf(option.dataset.value!), query, collator) && left--);
     for (const group of list.querySelectorAll<HTMLElement>("[role=group]")) group.hidden = !group.querySelector("[role=option]:not([hidden])");
     const none = !visible().length;
@@ -89,8 +89,8 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, l
   const type = (text: string): boolean => {
     if (text === last && text === input.value) return true;
     const agreed = report("input", text);
-    if (agreed) last = text;
-    input.value = last;
+    if (agreed) last = store.dataset.input ?? text;
+    if (input.value !== last) input.value = last;
     return agreed;
   };
   const render = (): void => {
@@ -98,7 +98,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, l
     const some = !!now.join("");
     for (const part of [...clears]) part.hidden = !some;
     for (const trigger of triggers) trigger.toggleAttribute("data-placeholder", !some);
-    if (!inside && !store.multiple && !typed) last = input.value = some ? labelOf(now[0]!) : "";
+    if (!inside && !store.multiple && !typed && store.dataset.input === undefined) type(some ? labelOf(now[0]!) : "");
     if (shown) draw(shown, empty);
     if (isOpen()) sift();
     if (!chips) return;
@@ -114,8 +114,8 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, l
     else chips.removeAttribute("role");
   };
 
-  const show = (at?: number): void => {
-    if (isOpen() || fixed() || !report("beforetoggle", true)) return;
+  const show = (at?: number, told = false): void => {
+    if (isOpen() || fixed() || !(told || ask(true))) return;
     sift();
     popup.showPopover();
     if (!isOpen()) return;
@@ -139,7 +139,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, l
       sift();
       return;
     }
-    if (!isOpen() || !report("beforetoggle", false)) return;
+    if (!isOpen() || !ask(false)) return;
     const back = popup.contains(document.activeElement);
     popup.hidePopover();
     input.ariaExpanded = "false";
@@ -403,7 +403,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, l
   sift();
   if (inline) input.ariaExpanded = "true";
   else reflect(popup, false);
-  if (begin) show();
+  if (begin) show(undefined, true);
   if (begin) point();
 
   return () => stop.abort();

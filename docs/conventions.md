@@ -61,6 +61,7 @@ return <button {...props} class={`${own} ${looks.variant[variant]} ${looks.size[
 - `peer-disabled:` on a label works beside a disabled checkbox, radio or switch, because each is a real input. In shadcn's Base UI version the peer is a `<span>`, so its label stays dark there. That difference is wanted.
 - The styles of shadcn's side, in the bench and in the pictures, come from its own files through `utilities(…, "shadcn")` in `packages/ui/scripts/look.ts`: logical sides, and nothing that fits only our markup.
 - Never let a selector end in a bare `*` inside `:is()` after a `:has()`, which is what `has-[…]:*:data-[slot=x]:` makes. With it in the sheet, every change of an attribute that any `:has()` names restyles the whole page: 0.9 s for each key on `/docs/forms/state/`. Write `has-[…]:[&>[data-slot=x]]:`; `look.ts` does so for shadcn's.
+- Never write `**:` or `*:` in a style. Tailwind makes `:is(& *)` of them, which the browser tries on every element of the page: 280 such rules took two thirds of the time of a restyle in Chromium. `look.ts` writes `[&_*]:` and `[&>*]:` for shadcn's, and `packages/ui/test/unit/styles.test.ts` checks it. The class string of a component keeps `*:`, and so does what the CLI writes into a user's file: Tailwind sorts `[&>*]:w-full` after `md:w-20` of a child, and `cn` would not let a user's `*:w-auto` replace it. What those few rules cost is lost in the noise of the measurement.
 
 ## `render`: another element in place of ours
 

@@ -24,6 +24,20 @@ Start a new Laravel project with `laravel new my-app`, or go to the one you have
 npx create-stato-site@latest site --style tailwind
 ```
 
+The CLI writes imports that begin with `@/`, so tell TypeScript what that is:
+
+```json {3-5} title="site/tsconfig.json" showLineNumbers
+{
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  }
+}
+```
+
+Leave the other options as they are, and set up the components:
+
 ```bash
 npx @statosphere/ui-cli@latest init --cwd site
 ```
@@ -84,7 +98,7 @@ The steps are the same. If a route of your app begins with `/site`, choose anoth
 
 ## Send a form to Laravel
 
-A form in a static page can post to a route of the app. The page has no CSRF token, because it is the same file for everyone, so either leave the route out of the CSRF check and protect it in another way, or send the request to an API route.
+A form in a static page can post to a route of the app. The page has no CSRF token, because it is the same file for everyone, so either leave the route out of the CSRF check and protect it in another way, or send the request to an API route. Write the whole address: `/site/` goes in front of an address that begins with `/`.
 
 ```tsx title="site/src/pages/contact.tsx" showLineNumbers
 import { Button } from "@/components/ui/button"
@@ -93,7 +107,7 @@ import { Input } from "@/components/ui/input"
 
 export default function Contact() {
   return (
-    <form method="post" action="/api/contact">
+    <form method="post" action="https://example.com/api/contact">
       <Field>
         <FieldLabel for="email">Email</FieldLabel>
         <Input id="email" name="email" type="email" required />

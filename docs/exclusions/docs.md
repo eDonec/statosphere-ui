@@ -24,3 +24,4 @@ Every page of shadcn's `content/docs` is here at its own address, except these. 
 | `registry/getting-started`: the template project, the rewrite for Next.js, the registry index | The template and the index are for React registries. The example for a server stays |
 | `rtl`: Open in v0, Supported Styles | v0 as above. Every style here has RTL support |
 | `utils/shimmer`: With Marker | Marker belongs to chat. The section shows the same with a Spinner |
+| `calendar`, `sidebar`: RTL Support; `resizable`: v4; `drawer`: Migrating from Vaul | How to update a copy from before a change that this port always had |

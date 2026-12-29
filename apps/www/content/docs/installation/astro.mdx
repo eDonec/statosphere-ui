@@ -23,6 +23,20 @@ In the root of the Astro project:
 npx create-stato-site@latest app --style tailwind
 ```
 
+The CLI writes imports that begin with `@/`, so tell TypeScript what that is:
+
+```json {3-5} title="app/tsconfig.json" showLineNumbers
+{
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  }
+}
+```
+
+Leave the other options as they are, and set up the components:
+
 ```bash
 npx @statosphere/ui-cli@latest init --cwd app
 ```
@@ -72,7 +86,7 @@ export default function Home() {
 
 ## Existing Project
 
-The steps are the same for a project you have. While you work, each has its own dev server: `npm run dev` for Astro, `npm run dev --prefix app` for the other. A link between the two works in the build.
+The steps are the same for a project you have. While you work, each has its own dev server: `npm run dev` for Astro, `npm run dev --prefix app` for the other. A link between the two works in the build. From a StatoSphere page write the whole address, `https://example.com/about/`: `/app/` goes in front of an address that begins with `/`.
 
 ## Share the theme
 

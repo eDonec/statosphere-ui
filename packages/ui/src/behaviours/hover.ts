@@ -106,7 +106,7 @@ export const startHover = (element: HTMLElement, { for: id, group: name, timeout
     gone.disconnect();
     if (isOpen()) {
       gone.observe(document.body, { childList: true, subtree: true });
-      if (source && source.dataset.popupOpen === undefined) attach(named() ?? source);
+      if (!id && source && source.dataset.popupOpen === undefined) attach(named() ?? source);
       return;
     }
     focused = false;

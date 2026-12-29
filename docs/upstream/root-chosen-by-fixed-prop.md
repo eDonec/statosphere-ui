@@ -47,3 +47,5 @@ The block `sidebar-09`: its page gives `isActive` from state to `SidebarMenuButt
 The block `dashboard-01`: the name in each row of its table is a `DrawerTrigger` with `render` and `onClick`, which tells the one drawer of the table what to show.
 
 Still in 0.8.1: `SS1001` for `Badge`: it "must return one HTML element".
+
+Still in 0.8.0, word for word: "`Badge` is a live component and must return one HTML element." The root of `NavigationMenu` waits for it too: nine cases of Base UI for its `render`. It is live in every use, because it handles its own event `navigationmenuchange`.

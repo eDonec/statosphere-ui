@@ -59,6 +59,16 @@ export default defineConfig({
 })
 ```
 
+### Keep the site out of the type check
+
+Next.js checks every TypeScript file under its root as React, and `next build` stops at those of the site. Exclude the folder:
+
+```json {2} title="tsconfig.json" showLineNumbers
+{
+  "exclude": ["node_modules", "site"]
+}
+```
+
 ### Add a rewrite
 
 Next.js serves a file in `public` for its exact path only. Two rewrites lead an address to its file:
@@ -106,10 +116,4 @@ export default function Home() {
 
 ## Existing Project
 
-The steps are the same. Exclude the folder of the site in the `tsconfig.json` of the app, so that Next.js does not check StatoSphere files as React:
-
-```json title="tsconfig.json"
-{
-  "exclude": ["node_modules", "site"]
-}
-```
+The steps are the same. If your `tsconfig.json` excludes something already, add `"site"` to it.

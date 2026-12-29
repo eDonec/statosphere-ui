@@ -10,7 +10,7 @@ function CopyButton({ file }: { file: string }) {
   let copied = $state(false);
 
   async function copy() {
-    const text = fetch(file).then((response) => response.blob());
+    const text = fetch(file).then(async (response) => new Blob([await response.text()], { type: "text/plain" }));
     await navigator.clipboard.write([new ClipboardItem({ "text/plain": text })]);
     copied = true;
     setTimeout(() => (copied = false), 2000);

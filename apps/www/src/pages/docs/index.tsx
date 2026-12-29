@@ -1,5 +1,6 @@
-import { Head, type PageProps } from "statosphere";
+import type { PageProps } from "statosphere";
 import { pages } from "docs:content";
+import { PageHead } from "../../../docs-engine/components/meta";
 import { Article } from "../../../docs-engine/components/page";
 
 export default function Introduction({ url }: PageProps) {
@@ -7,10 +8,7 @@ export default function Introduction({ url }: PageProps) {
   if (!page) throw new Error("There is no introduction");
   return (
     <>
-      <Head>
-        <title>{`${page.meta.title} - StatoSphere UI`}</title>
-        <meta name="description" content={page.meta.description} />
-      </Head>
+      <PageHead page={page} />
       <Article page={page} address={url.href} />
     </>
   );

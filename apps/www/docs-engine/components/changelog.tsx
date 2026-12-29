@@ -1,7 +1,7 @@
-import { Head } from "statosphere";
-import { changes } from "../changelog";
+import { changes, list } from "../changelog";
 import { Body } from "./body";
 import { IconRss } from "@statosphere/ui/icons/tabler";
+import { PageHead } from "./meta";
 import { Origin } from "./origin";
 import { Frame } from "./page";
 
@@ -25,10 +25,7 @@ const Aside = () => (
 
 export const Changelog = () => (
   <Frame aside={<Aside />}>
-    <Head>
-      <title>Changelog</title>
-      <meta name="description" content="Latest updates and announcements." />
-    </Head>
+    <PageHead page={list} />
     <div class="flex flex-col gap-2">
       <div class="flex items-center justify-between">
         <h1 class="scroll-m-24 text-4xl font-semibold tracking-tight sm:text-3xl">Changelog</h1>

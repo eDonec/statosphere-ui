@@ -11,6 +11,8 @@ const wanted = process.argv.slice(2);
 const local = (file: string, wanted: string): string => {
   if (wanted.startsWith("@/components/ui/")) return `@statosphere/ui/${wanted.slice("@/components/ui/".length)}`;
   if (wanted === "@/lib/utils") return "@statosphere/ui/lib/cn";
+  const shared = wanted.replace("@/lib/", "");
+  if (wanted.startsWith("@/lib/") && existsSync(join(site, "../../packages/ui/src/lib", `${shared}.ts`))) return `@statosphere/ui/lib/${shared}`;
   const path = posix.relative(posix.dirname(file), wanted.replace("@/", "src/"));
   return path.startsWith(".") ? path : `./${path}`;
 };

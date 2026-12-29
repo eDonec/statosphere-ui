@@ -91,12 +91,14 @@ export function docsRedirects(folder: string): Record<string, string> {
   const own = built.filter((name) => name.endsWith(".mdx") && name !== "index.mdx").map((name) => name.slice(0, -".mdx".length));
   const exists = (address: string) => existsSync(join(folder, `${address.slice("/docs/".length, -1)}.mdx`)) || existsSync(join(folder, address.slice("/docs/".length), "index.mdx")) || existsSync(join(folder, "(root)", `${address.slice("/docs/".length, -1)}.mdx`));
   const spellings = (name: string) => ["base/", "radix/", "aria/"].map((base) => `/docs/components/${base}${name}/`);
+  const slugs = readdirSync(folder, { recursive: true, encoding: "utf8" }).filter((name) => name.endsWith(".mdx")).map((name) => slugOf(slash(name)));
   return Object.fromEntries([
+    ...slugs.map((slug) => (slug ? [`/llm/${slug}/`, `/docs/${slug}.md`] : ["/llm/", "/docs.md"])),
     ...Object.entries(aliases),
     ...Object.entries(moved).flatMap(([to, from]) => from.map((old) => [old, to])),
     ...own.flatMap((name) => [...spellings(name), `/docs/primitives/${name}/`].map((from) => [from, `/docs/components/${name}/`])),
     ...Object.entries(renamed).flatMap(([name, to]) => [`/docs/components/${name}/`, ...spellings(name)].map((from) => [from, to])),
-  ].filter(([, to]) => exists(to as string)));
+  ].filter(([, to]) => (to as string).endsWith(".md") || exists(to as string)));
 }
 
 export function docs({ site, docs: folder, examples: places, source, strict = true, fresh = [] }: DocsOptions) {

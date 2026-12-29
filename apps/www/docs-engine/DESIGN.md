@@ -49,3 +49,10 @@ Code blocks take `title="…"`, `showLineNumbers`, `{1,4-6}`, `/word/`, `collaps
 ## Checking the samples
 
 `node docs-engine/samples.ts [part of an address]`, in `apps/www`, writes every `ts` and `tsx` block that has an `import` or an `export` to a site of its own and runs `stato check` on it. `@/components/ui/x` is read as `@statosphere/ui/x`. A block that is not a whole module says `fragment` after its language. shadcn's changelog is left out, because its code is React.
+
+## Markdown copies and pictures
+
+- `/docs/<page>.md` is what Copy Page copies and what `llms.txt` links to. shadcn's `/llm/<page>` is only the inner target of its `.md` addresses, so here it is a redirect to the `.md` file.
+- The list of the changelog is no MDX file. Its Markdown is the list of the entries.
+- Every page has a picture for links at `/og/docs/<page>.png`, drawn by `src/shell/picture.ts` from its title and description. Drawing takes about as long as the rest of the build, so a picture is kept in `node_modules/.cache/docs-engine/pictures` under a hash of what it shows.
+- `test/docs.test.ts` checks all of this in a browser, with Copy Page read back from the clipboard.

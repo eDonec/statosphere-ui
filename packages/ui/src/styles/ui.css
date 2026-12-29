@@ -108,7 +108,7 @@
 }
 
 @layer base {
-  :where([popovertarget], [data-popup], [aria-controls], [data-slot="combobox-chips"]) {
+  :where([popovertarget], [data-popup], [aria-controls], [data-slot="combobox-chips"], [data-slot="navigation-menu-trigger"]) {
     anchor-name: var(--a-over,) var(--a-now,) var(--a-open, --0);
   }
 

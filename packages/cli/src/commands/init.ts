@@ -28,8 +28,8 @@ import { logger } from "../logger.ts";
 import { preFlightInit } from "../preflights/preflight-init.ts";
 import { decodePreset, isPresetCode } from "../preset/preset.ts";
 import { DEFAULT_PRESETS, promptForPreset, resolveInitUrl, resolveRegistryBaseConfig } from "../preset/presets.ts";
-import { getRegistryBaseColors } from "../registry/api.ts";
 import { SITE_URL as PUBLIC_URL } from "../preset/site.ts";
+import { getRegistryBaseColors } from "../registry/api.ts";
 import { BUILTIN_REGISTRIES, FALLBACK_STYLE, SITE_URL } from "../registry/constants.ts";
 import { clearRegistryContext } from "../registry/context.ts";
 import { isUrl } from "../registry/utils.ts";
@@ -644,7 +644,7 @@ async function promptForConfig(defaultConfig: Config | null = null) {
       type: "text",
       name: "components",
       message: `Configure the import alias for ${highlighter.info("components")}:`,
-      initial: defaultConfig?.aliases["components"] ?? DEFAULT_COMPONENTS,
+      initial: defaultConfig?.aliases.components ?? DEFAULT_COMPONENTS,
     },
   ]);
 

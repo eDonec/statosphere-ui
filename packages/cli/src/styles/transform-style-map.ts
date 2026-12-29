@@ -67,10 +67,7 @@ class StyleMapTransform {
         }
       }
     }
-    for (const literal of getDescendants(
-      this.file,
-      isLiteral,
-    )) {
+    for (const literal of getDescendants(this.file, isLiteral)) {
       this.applyToLiteral(literal);
     }
     for (const template of getDescendants(this.file, t.isTemplateLiteral)) {

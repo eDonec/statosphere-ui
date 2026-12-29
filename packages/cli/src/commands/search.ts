@@ -105,7 +105,9 @@ export const search = new Command()
       const searchAllConfigured = registries.length === 0;
       if (searchAllConfigured && !hasComponentsJson) {
         logger.break();
-        logger.error(`Provide a registry or namespace to search, e.g. ${highlighter.info("stato-ui search @statosphere")}.`);
+        logger.error(
+          `Provide a registry or namespace to search, e.g. ${highlighter.info("stato-ui search @statosphere")}.`,
+        );
         logger.break();
         logger.error(
           `If you have a ${highlighter.info("components.json")} with registries configured, run ${highlighter.info(
@@ -138,7 +140,9 @@ export const search = new Command()
       if (searchAllConfigured && registriesToSearch.length === 0) {
         logger.break();
         logger.error(`No registries are configured in ${highlighter.info("components.json")}.`);
-        logger.error(`Provide a registry or namespace to search, e.g. ${highlighter.info("stato-ui search @statosphere")}.`);
+        logger.error(
+          `Provide a registry or namespace to search, e.g. ${highlighter.info("stato-ui search @statosphere")}.`,
+        );
         logger.break();
         process.exit(1);
       }

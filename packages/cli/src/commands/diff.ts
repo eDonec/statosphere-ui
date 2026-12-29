@@ -7,7 +7,7 @@ import { type Config, getConfig } from "../get-config.ts";
 import { formatMonorepoMessage, getMonorepoTargets, isMonorepoRoot } from "../get-monorepo-info.ts";
 import { highlighter } from "../highlighter.ts";
 import { logger } from "../logger.ts";
-import { getItemTargetPath, getRegistryBaseColor, getBuiltinRegistryIndex } from "../registry/api.ts";
+import { getBuiltinRegistryIndex, getItemTargetPath, getRegistryBaseColor } from "../registry/api.ts";
 import type { registryIndexSchema } from "../schema/schema.ts";
 import { z } from "../schema/z.ts";
 import { transform } from "../transformers/index.ts";

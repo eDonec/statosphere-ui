@@ -50,7 +50,7 @@ export async function addComponents(components: string[], config: Config, option
   };
 
   const workspaceConfig = await getWorkspaceConfig(config);
-  if (workspaceConfig && workspaceConfig.ui && workspaceConfig.ui.resolvedPaths.cwd !== config.resolvedPaths.cwd) {
+  if (workspaceConfig?.ui && workspaceConfig.ui.resolvedPaths.cwd !== config.resolvedPaths.cwd) {
     return await addWorkspaceComponents(components, config, workspaceConfig, {
       ...options,
       isRemote: components?.length === 1 && !!components[0].match(/\/chat\/b\//),

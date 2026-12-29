@@ -557,7 +557,7 @@ function addDiagnostic(context: RegistryValidationContext, diagnostic: RegistryV
   context.diagnostics.push(diagnostic);
 }
 
-function createValidationResult(context: RegistryValidationContext, items: RegistryItem[]) {
+function createValidationResult(context: RegistryValidationContext, _items: RegistryItem[]) {
   return {
     valid: context.diagnostics.length === 0,
     cwd: context.cwd,

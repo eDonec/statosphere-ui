@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import path from "node:path";
 import deepmerge from "../deepmerge.ts";
-import { type Config } from "../get-config.ts";
+import type { Config } from "../get-config.ts";
 import { getProjectTailwindVersionFromConfig } from "../get-project-info.ts";
 import {
   type RegistryFontItem,
@@ -14,7 +14,7 @@ import {
 import { z } from "../schema/z.ts";
 import { buildTailwindThemeColorsFromCssVars } from "../tailwind-theme-colors.ts";
 import { isGitHubItemAddress, resolveItemAddress } from "./address.ts";
-import { getRegistryBaseColor, getBuiltinRegistryIndex } from "./api.ts";
+import { getBuiltinRegistryIndex, getRegistryBaseColor } from "./api.ts";
 import { buildUrlAndHeadersForRegistryItem, resolveRegistryUrl } from "./builder.ts";
 import { FALLBACK_STYLE } from "./constants.ts";
 import { setRegistryHeaders } from "./context.ts";
@@ -391,7 +391,7 @@ async function resolveDependenciesRecursively(
       if (config) {
         try {
           const [item] = await fetchRegistryItems([dep], config, options);
-          if (item && item.registryDependencies) {
+          if (item?.registryDependencies) {
             const resolvedDeps = config?.registries
               ? resolveRegistryItemsFromRegistries(item.registryDependencies, config)
               : item.registryDependencies;
@@ -400,7 +400,7 @@ async function resolveDependenciesRecursively(
             items.push(...nested.items);
             registryNames.push(...nested.registryNames);
           }
-        } catch (error) {}
+        } catch (_error) {}
       }
     }
   }

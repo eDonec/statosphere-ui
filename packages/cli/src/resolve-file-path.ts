@@ -137,14 +137,14 @@ export function findCommonRoot(paths: string[], needle: string): string {
   for (let i = needleSegments.length; i > 0; i--) {
     const testPath = needleSegments.slice(0, i).join("/");
     const hasRelatedPaths = normalizedPaths.some(
-      (path) => path !== normalizedNeedle && path.startsWith(testPath + "/"),
+      (path) => path !== normalizedNeedle && path.startsWith(`${testPath}/`),
     );
     if (hasRelatedPaths) {
-      return "/" + testPath;
+      return `/${testPath}`;
     }
   }
 
-  return "/" + needleDir;
+  return `/${needleDir}`;
 }
 
 export function resolveNestedFilePath(filePath: string, targetDir: string): string {
@@ -155,7 +155,7 @@ export function resolveNestedFilePath(filePath: string, targetDir: string): stri
   const targetSegments = normalizedTargetDir.split("/");
 
   const lastTargetSegment = targetSegments[targetSegments.length - 1];
-  const commonDirIndex = fileSegments.findIndex((segment) => segment === lastTargetSegment);
+  const commonDirIndex = fileSegments.indexOf(lastTargetSegment);
 
   if (commonDirIndex === -1) {
     return fileSegments[fileSegments.length - 1];

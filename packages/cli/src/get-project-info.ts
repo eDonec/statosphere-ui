@@ -7,8 +7,8 @@ import { getPackageInfo } from "./get-package-info.ts";
 import fg from "./glob.ts";
 import { getPackageImportAliases, getPackageImportPrefix } from "./package-imports.ts";
 import type { PackageJson } from "./package-json.ts";
-import { getBuiltinRegistryIndex } from "./registry/api.ts";
 import { SITE_URL as PUBLIC_URL } from "./preset/site.ts";
+import { getBuiltinRegistryIndex } from "./registry/api.ts";
 import { FALLBACK_STYLE } from "./registry/constants.ts";
 import type { rawConfigSchema } from "./schema/schema.ts";
 import { z } from "./schema/z.ts";
@@ -62,7 +62,7 @@ export async function getProjectInfo(cwd: string, opts?: { configCssFile?: strin
   ]);
 
   const type: ProjectInfo = {
-    framework: FRAMEWORKS["manual"],
+    framework: FRAMEWORKS.manual,
     isSrcDir,
     isTsx,
     tailwindConfigFile,
@@ -296,11 +296,7 @@ export async function getProjectConfig(
     return existingConfig;
   }
 
-  if (
-    !projectInfo ||
-    !projectInfo.tailwindCssFile ||
-    (projectInfo.tailwindVersion === "v3" && !projectInfo.tailwindConfigFile)
-  ) {
+  if (!projectInfo?.tailwindCssFile || (projectInfo.tailwindVersion === "v3" && !projectInfo.tailwindConfigFile)) {
     return null;
   }
 

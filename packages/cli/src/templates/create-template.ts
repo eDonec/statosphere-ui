@@ -127,7 +127,7 @@ export async function adaptWorkspaceConfig(projectPath: string, packageManager: 
       packageJson.workspaces = workspacePatterns;
     }
 
-    await fs.writeFile(packageJsonPath, JSON.stringify(packageJson, null, 2) + "\n");
+    await fs.writeFile(packageJsonPath, `${JSON.stringify(packageJson, null, 2)}\n`);
   }
 
   if (hasPnpmWorkspaceConfig) {
@@ -171,7 +171,7 @@ export async function rewriteWorkspaceProtocol(dir: string) {
         }
       }
       if (changed) {
-        await fs.writeFile(fullPath, JSON.stringify(pkg, null, 2) + "\n");
+        await fs.writeFile(fullPath, `${JSON.stringify(pkg, null, 2)}\n`);
       }
     }
   }
@@ -216,7 +216,7 @@ function defaultScaffold({ title, templateDir }: { title: string; templateDir: s
         const packageJsonContent = await fs.readFile(packageJsonPath, "utf8");
         const packageJson = JSON.parse(packageJsonContent);
         packageJson.name = path.basename(projectPath);
-        await fs.writeFile(packageJsonPath, JSON.stringify(packageJson, null, 2) + "\n");
+        await fs.writeFile(packageJsonPath, `${JSON.stringify(packageJson, null, 2)}\n`);
       }
 
       createSpinner?.succeed(`Creating a new ${title} project.`);

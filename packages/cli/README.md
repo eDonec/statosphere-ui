@@ -13,33 +13,33 @@ Installed in a project, the command is `stato-ui`. It needs Node 22.18 or later.
 
 ## Commands
 
-| Command | Does |
-| --- | --- |
-| `init`, `create` | Sets up an existing StatoSphere site, or creates one (`--name`, `--monorepo`), with a preset |
-| `add` | Adds items from a registry, a URL, a GitHub repository or a local file. `--dry-run`, `--diff` and `--view` show what would change |
-| `apply` | Applies another preset to a project, or its theme or font alone (`--only`) |
-| `search`, `list` | Searches the items of registries |
-| `view` | Prints items as JSON |
-| `docs` | Gives the documentation and API links of components |
-| `info` | Describes the project |
-| `migrate` | Moves a project to another icon library or base color, or to classes for right-to-left text |
-| `eject` | Puts `@statosphere/ui-cli/tailwind.css` into your own CSS and removes the package |
-| `preset` | `decode`, `url` and `open` a preset code |
-| `registry` | `add` registries to a project, `validate` your own |
-| `build` | Builds the JSON files of a registry |
-| `mcp` | The MCP server for coding agents, and `mcp init` to set one up |
+| Command          | Does                                                                                                                              |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `init`, `create` | Sets up an existing StatoSphere site, or creates one (`--name`, `--monorepo`), with a preset                                      |
+| `add`            | Adds items from a registry, a URL, a GitHub repository or a local file. `--dry-run`, `--diff` and `--view` show what would change |
+| `apply`          | Applies another preset to a project, or its theme or font alone (`--only`)                                                        |
+| `search`, `list` | Searches the items of registries                                                                                                  |
+| `view`           | Prints items as JSON                                                                                                              |
+| `docs`           | Gives the documentation and API links of components                                                                               |
+| `info`           | Describes the project                                                                                                             |
+| `migrate`        | Moves a project to another icon library or base color, or to classes for right-to-left text                                       |
+| `eject`          | Puts `@statosphere/ui-cli/tailwind.css` into your own CSS and removes the package                                                 |
+| `preset`         | `decode`, `url` and `open` a preset code                                                                                          |
+| `registry`       | `add` registries to a project, `validate` your own                                                                                |
+| `build`          | Builds the JSON files of a registry                                                                                               |
+| `mcp`            | The MCP server for coding agents, and `mcp init` to set one up                                                                    |
 
 `stato-ui <command> --help` lists every flag.
 
 ## In code
 
-| Import | Gives |
-| --- | --- |
-| `@statosphere/ui-cli/preset` | Preset codes: `encodePreset`, `decodePreset`, and the styles, themes and fonts. Runs in a browser |
-| `@statosphere/ui-cli/schema` | The registry schemas. Runs in a browser |
-| `@statosphere/ui-cli/registry` | Reading and resolving registries |
-| `@statosphere/ui-cli/schema/*.json` | The JSON Schema files |
-| `@statosphere/ui-cli/tailwind.css` | The utilities and variants that the components use |
+| Import                              | Gives                                                                                             |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `@statosphere/ui-cli/preset`        | Preset codes: `encodePreset`, `decodePreset`, and the styles, themes and fonts. Runs in a browser |
+| `@statosphere/ui-cli/schema`        | The registry schemas. Runs in a browser                                                           |
+| `@statosphere/ui-cli/registry`      | Reading and resolving registries                                                                  |
+| `@statosphere/ui-cli/schema/*.json` | The JSON Schema files                                                                             |
+| `@statosphere/ui-cli/tailwind.css`  | The utilities and variants that the components use                                                |
 
 ## Credit
 

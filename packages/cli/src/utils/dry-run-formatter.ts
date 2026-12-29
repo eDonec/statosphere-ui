@@ -4,8 +4,8 @@ import type { DryRunFile, DryRunResult } from "./dry-run.ts";
 
 const MAX_OVERVIEW_FILES = 5;
 
-const BOX_TOP = dim("┌" + "─".repeat(46));
-const BOX_BOTTOM = dim("└" + "─".repeat(46));
+const BOX_TOP = dim(`┌${"─".repeat(46)}`);
+const BOX_BOTTOM = dim(`└${"─".repeat(46)}`);
 
 const ACTION_GLYPHS: Record<DryRunFile["action"], string> = {
   create: "+",
@@ -555,7 +555,7 @@ function collapseContLines(lines: string[]) {
 
     while (i + 1 < lines.length && line.trimEnd().endsWith(":")) {
       i++;
-      line = line.trimEnd() + " " + lines[i].trim();
+      line = `${line.trimEnd()} ${lines[i].trim()}`;
     }
 
     result.push(line);

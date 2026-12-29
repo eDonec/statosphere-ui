@@ -17,7 +17,19 @@ export {
   RADII,
   STYLES,
 } from "../preset/design-system.ts";
-export { bodyFonts, FONT_DEFINITIONS, type FontDefinition, type FontName, fonts, headingFonts } from "../preset/fonts.ts";
-export { parseDesignSystemConfig, parsePresetInput, resolveInitUrl, resolvePresetOverrides } from "../preset/init-url.ts";
+export {
+  bodyFonts,
+  FONT_DEFINITIONS,
+  type FontDefinition,
+  type FontName,
+  fonts,
+  headingFonts,
+} from "../preset/fonts.ts";
+export {
+  parseDesignSystemConfig,
+  parsePresetInput,
+  resolveInitUrl,
+  resolvePresetOverrides,
+} from "../preset/init-url.ts";
 export * from "../preset/preset.ts";
 export { BASE_COLORS, THEMES, type Theme } from "../preset/themes.ts";

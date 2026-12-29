@@ -44,7 +44,11 @@ export async function isMonorepoRoot(cwd: string) {
 
 async function dependsOnStatosphere(folder: string) {
   try {
-    const { dependencies, devDependencies, statosphere: isLibrary } = await fs.readJson(path.resolve(folder, "package.json"));
+    const {
+      dependencies,
+      devDependencies,
+      statosphere: isLibrary,
+    } = await fs.readJson(path.resolve(folder, "package.json"));
     return !isLibrary && Boolean(dependencies?.statosphere ?? devDependencies?.statosphere);
   } catch {
     return false;

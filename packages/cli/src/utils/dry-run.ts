@@ -1,4 +1,3 @@
-import { relativePath as toRelativePath } from "../relative-path.ts";
 import { existsSync, promises as fs } from "node:fs";
 import path from "node:path";
 import { isContentSame } from "../compare.ts";
@@ -9,6 +8,7 @@ import { getProjectInfo } from "../get-project-info.ts";
 import { getRegistryBaseColor } from "../registry/api.ts";
 import { configWithDefaults } from "../registry/config.ts";
 import { resolveRegistryTree } from "../registry/resolver.ts";
+import { relativePath as toRelativePath } from "../relative-path.ts";
 import type { registryResolvedItemsTreeSchema } from "../schema/schema.ts";
 import type { z } from "../schema/z.ts";
 import { getFilesUsedByUi, isOwnUtils } from "../shared-files.ts";
@@ -226,10 +226,7 @@ async function processFiles(
     let oldContent: string | undefined;
     if (existingFile) {
       oldContent = await fs.readFile(filePath, "utf-8");
-      if (
-        isContentSame(oldContent, finalContent) ||
-        (!options.overwrite && isOwnUtils(filePath, oldContent, config))
-      ) {
+      if (isContentSame(oldContent, finalContent) || (!options.overwrite && isOwnUtils(filePath, oldContent, config))) {
         action = "skip";
       } else {
         action = "overwrite";

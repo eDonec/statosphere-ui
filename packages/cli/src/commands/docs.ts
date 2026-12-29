@@ -1,12 +1,10 @@
 import { Command } from "commander";
 import { highlighter } from "../highlighter.ts";
 import { logger } from "../logger.ts";
-import { getBuiltinRegistryIndex } from "../registry/api.ts";
 import { SITE_URL as PUBLIC_URL } from "../preset/site.ts";
+import { getBuiltinRegistryIndex } from "../registry/api.ts";
 import { SITE_URL } from "../registry/constants.ts";
 import { handleError } from "../utils/handle-error.ts";
-
-
 
 export const docs = new Command()
   .name("docs")

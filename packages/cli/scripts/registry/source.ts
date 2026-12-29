@@ -69,16 +69,24 @@ export function readBlocks(folder: string, components: Map<string, SourceFile>):
   if (!statSync(folder, { throwIfNoEntry: false })?.isDirectory()) {
     return [];
   }
-  const paths = new Map([...[...components.keys()].map((path) => [path, path] as const), ["lib/cn.ts", publicPath("lib/cn.ts")]]);
+  const paths = new Map([
+    ...[...components.keys()].map((path) => [path, path] as const),
+    ["lib/cn.ts", publicPath("lib/cn.ts")],
+  ]);
   return readdirSync(folder, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && statSync(join(folder, entry.name, "block.json"), { throwIfNoEntry: false }))
+    .filter(
+      (entry) => entry.isDirectory() && statSync(join(folder, entry.name, "block.json"), { throwIfNoEntry: false }),
+    )
     .map(({ name }) => {
       const { page = name, ...details } = JSON.parse(readFileSync(join(folder, name, "block.json"), "utf8")) as Omit<
         BlockSource,
         "name" | "files"
       > & { page?: string };
       const sources = listFiles(join(folder, name));
-      const own = new Map([...paths, ...sources.map((file) => [`blocks/${name}/${file}`, `blocks/${name}/${file}`] as const)]);
+      const own = new Map([
+        ...paths,
+        ...sources.map((file) => [`blocks/${name}/${file}`, `blocks/${name}/${file}`] as const),
+      ]);
       return {
         name,
         ...details,
@@ -134,17 +142,27 @@ function readSource(
       edits.push({ start: literal.start! + 1, end: literal.end! - 1, text: `${PACKAGE}/${wanted}` });
       continue;
     }
-    const resolved = ["", ".ts", ".tsx", ".client.ts"].map((extension) => `${wanted}${extension}`).find((name) => paths.has(name));
+    const resolved = ["", ".ts", ".tsx", ".client.ts"]
+      .map((extension) => `${wanted}${extension}`)
+      .find((name) => paths.has(name));
     if (!resolved) {
       throw new Error(`${relative(process.cwd(), file)}: "${specifier}" is not a file the registry can give.`);
     }
     const target = paths.get(resolved)!;
     imports.add(target);
-    edits.push({ start: literal.start! + 1, end: literal.end! - 1, text: `@/registry/{style}/${target.replace(SOURCE, "")}` });
+    edits.push({
+      start: literal.start! + 1,
+      end: literal.end! - 1,
+      text: `@/registry/{style}/${target.replace(SOURCE, "")}`,
+    });
   }
 
   for (const { openingElement } of getDescendants(tree, t.isJSXElement)) {
-    if (openingElement.name.type === "JSXIdentifier" && openingElement.name.name === "Icon" && openingElement.selfClosing) {
+    if (
+      openingElement.name.type === "JSXIdentifier" &&
+      openingElement.name.name === "Icon" &&
+      openingElement.selfClosing
+    ) {
       edits.push({ start: openingElement.name.start!, end: openingElement.name.end!, text: "IconPlaceholder" });
     }
   }
@@ -189,4 +207,7 @@ function getPackageName(specifier: string) {
   return specifier.split("/", specifier.startsWith("@") ? 2 : 1).join("/");
 }
 
-export const getItemName = (path: string) => basename(path).replace(SOURCE, "").replace(/\.client$/, "");
+export const getItemName = (path: string) =>
+  basename(path)
+    .replace(SOURCE, "")
+    .replace(/\.client$/, "");

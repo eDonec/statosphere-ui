@@ -95,7 +95,7 @@ function parsePastSkippedCommas(code: string, pos: number | undefined, options: 
   let text = code;
   while (pos !== undefined && text[pos] === ",") {
     commas.push(pos);
-    text = text.slice(0, pos) + " " + text.slice(pos + 1);
+    text = `${text.slice(0, pos)} ${text.slice(pos + 1)}`;
     try {
       const file = parseAsWritten(text, options);
       return commas.every((comma) => isSkippedComma(code, file, comma)) ? file : undefined;

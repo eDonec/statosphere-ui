@@ -1,9 +1,9 @@
-import { relativePath } from "../relative-path.ts";
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import postcss from "postcss";
 import { getImportDeclarationSources } from "../codemod/import-declarations.ts";
 import type { ProjectInfo } from "../get-project-info.ts";
+import { relativePath } from "../relative-path.ts";
 import { isLocalAliasImport, resolveImportWithMetadata } from "../resolve-import.ts";
 import type { configSchema, registryItemSchema } from "../schema/schema.ts";
 import type { z } from "../schema/z.ts";

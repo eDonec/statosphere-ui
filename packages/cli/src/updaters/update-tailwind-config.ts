@@ -1,4 +1,3 @@
-import { relativePath } from "../relative-path.ts";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import objectToString from "stringify-object";
@@ -28,6 +27,7 @@ import type { Config } from "../get-config.ts";
 import type { TailwindVersion } from "../get-project-info.ts";
 import { highlighter } from "../highlighter.ts";
 import { logger } from "../logger.ts";
+import { relativePath } from "../relative-path.ts";
 import type { registryItemTailwindSchema } from "../schema/schema.ts";
 import type { z } from "../schema/z.ts";
 import { spinner } from "../spinner.ts";
@@ -289,7 +289,7 @@ function addTailwindConfigTheme(
   if (themeInitializer.type === "ObjectExpression") {
     const themeObject = parseObjectLiteral(getText(code, themeInitializer), options);
     const result = deepmerge(themeObject, theme, {
-      arrayMerge: (dst, src) => src,
+      arrayMerge: (_dst, src) => src,
     });
     const resultString = objectToString(result)
       .replace(/'\.\.\.(.*)'/g, "...$1")

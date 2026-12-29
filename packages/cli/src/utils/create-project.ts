@@ -60,7 +60,7 @@ export async function createProject(
 
   try {
     await fs.access(options.cwd, fs.constants.W_OK);
-  } catch (error) {
+  } catch (_error) {
     logger.break();
     logger.error(`The path ${highlighter.info(options.cwd)} is not writable.`);
     logger.error(

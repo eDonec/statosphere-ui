@@ -1,4 +1,3 @@
-import { relativePath } from "../relative-path.ts";
 import { promises as fs } from "node:fs";
 import postcss from "postcss";
 import AtRule from "postcss/lib/at-rule";
@@ -7,6 +6,7 @@ import type Rule from "postcss/lib/rule";
 import type { Config } from "../get-config.ts";
 import type { TailwindVersion } from "../get-project-info.ts";
 import { highlighter } from "../highlighter.ts";
+import { relativePath } from "../relative-path.ts";
 import type { registryItemCssVarsSchema, registryItemTailwindSchema } from "../schema/schema.ts";
 import { z } from "../schema/z.ts";
 import { spinner } from "../spinner.ts";
@@ -52,7 +52,7 @@ export async function updateCssVars(
 export async function transformCssVars(
   input: string,
   cssVars: z.infer<typeof registryItemCssVarsSchema>,
-  config: Config,
+  _config: Config,
   options: {
     cleanupDefaultNextStyles?: boolean;
     tailwindVersion?: TailwindVersion;

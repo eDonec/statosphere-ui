@@ -101,7 +101,7 @@ export async function ensureRegistriesInConfig(
           ...discoveredRegistries,
         },
       };
-      await fs.writeFile(configPath, JSON.stringify(updatedConfig, null, 2) + "\n", "utf-8");
+      await fs.writeFile(configPath, `${JSON.stringify(updatedConfig, null, 2)}\n`, "utf-8");
       configSpinner.succeed();
     }
   }

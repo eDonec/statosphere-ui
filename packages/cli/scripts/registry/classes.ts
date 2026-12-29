@@ -45,7 +45,9 @@ export function mergeClassTemplates(code: string, filename: string) {
     }
     const merge = template.quasis[0].value.raw === "" ? mergeOf(first) : undefined;
     const others = merge ? rest : template.expressions;
-    const unmerged = others.find((other) => mergeOf(other) || (other.type === "Identifier" && given.includes(other.name)));
+    const unmerged = others.find(
+      (other) => mergeOf(other) || (other.type === "Identifier" && given.includes(other.name)),
+    );
     if (unmerged) {
       throw new Error(
         `${filename}: the class ${getText(code, template)} joins "${getText(code, unmerged)}" without cn(), so the classes given to the component would not win. Start the template with a constant made by cn().`,

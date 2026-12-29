@@ -32,14 +32,18 @@ export function getComponentItems(files: Map<string, SourceFile>): SourceItem[] 
   const findHome = (path: string, seen: ReadonlySet<string>) => {
     const { type } = files.get(path)!;
     const name = getItemName(path);
-    const namesake = [`ui/${name}.tsx`, `lib/${name}.ts`].find((candidate) => candidate !== path && files.has(candidate));
+    const namesake = [`ui/${name}.tsx`, `lib/${name}.ts`].find(
+      (candidate) => candidate !== path && files.has(candidate),
+    );
     if (type === "registry:ui" || type === "registry:hook" || path === "lib/utils.ts") {
       return path;
     }
     if (namesake) {
       return homeOf(namesake, seen);
     }
-    const owners = new Set([...importers.get(path)!].filter((importer) => !seen.has(importer)).map((importer) => homeOf(importer, seen)));
+    const owners = new Set(
+      [...importers.get(path)!].filter((importer) => !seen.has(importer)).map((importer) => homeOf(importer, seen)),
+    );
     const [owner] = owners;
     return owners.size === 1 ? owner : path;
   };
@@ -86,7 +90,10 @@ export function getBlockItems(blocks: BlockSource[], components: SourceItem[]): 
         type: "registry:block",
         ...details,
         ...getDependencies(files, name, (path) => (own.has(path) ? name : homes.get(path)!)),
-        files: files.map(({ path, type, target }) => ({ path, type, ...(target && { target }) }) as NonNullable<RegistryItem["files"]>[number]),
+        files: files.map(
+          ({ path, type, target }) =>
+            ({ path, type, ...(target && { target }) }) as NonNullable<RegistryItem["files"]>[number],
+        ),
       },
     };
   });
@@ -94,7 +101,9 @@ export function getBlockItems(blocks: BlockSource[], components: SourceItem[]): 
 
 function getDependencies(files: SourceFile[], name: string, homeOf: (path: string) => string) {
   const dependencies = [...new Set(files.flatMap(({ packages }) => packages))].sort();
-  const registryDependencies = [...new Set(files.flatMap(({ imports }) => imports.map((path) => getItemName(homeOf(path)))))]
+  const registryDependencies = [
+    ...new Set(files.flatMap(({ imports }) => imports.map((path) => getItemName(homeOf(path))))),
+  ]
     .filter((dependency) => dependency !== name)
     .sort();
   return {

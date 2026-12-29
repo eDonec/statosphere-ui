@@ -81,9 +81,7 @@ async function buildRegistry(opts: z.infer<typeof buildOptionsSchema>) {
       );
 
       if (registryItem.dependencies) {
-        registryItem.dependencies = registryItem.dependencies.filter(
-          (dep, index, self) => index === self.findIndex((d) => d === dep),
-        );
+        registryItem.dependencies = registryItem.dependencies.filter((dep, index, self) => index === self.indexOf(dep));
       }
     }
 
@@ -94,7 +92,7 @@ async function buildRegistry(opts: z.infer<typeof buildOptionsSchema>) {
 
       buildSpinner.start(`Building ${registryItem.name}...`);
 
-      registryItem["$schema"] = "https://ui.statosphere.dev/schema/registry-item.json";
+      registryItem.$schema = "https://ui.statosphere.dev/schema/registry-item.json";
 
       for (const file of registryItem.files) {
         const absPath = path.resolve(resolvePaths.cwd, file.path);
@@ -103,7 +101,7 @@ async function buildRegistry(opts: z.infer<typeof buildOptionsSchema>) {
           if (!stat.isFile()) {
             continue;
           }
-          file["content"] = await fs.readFile(absPath, "utf-8");
+          file.content = await fs.readFile(absPath, "utf-8");
         } catch (err) {
           console.error("Error reading file in registry build:", absPath, err);
         }

@@ -226,7 +226,7 @@ async function runMcpInit(options: z.infer<typeof mcpInitOptionsSchema>) {
     arrayMerge: overwriteMerge,
   });
 
-  await fs.writeFile(configPath, JSON.stringify(mergedConfig, null, 2) + "\n", "utf-8");
+  await fs.writeFile(configPath, `${JSON.stringify(mergedConfig, null, 2)}\n`, "utf-8");
 
   return clientInfo.configPath;
 }

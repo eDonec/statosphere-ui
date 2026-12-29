@@ -92,7 +92,7 @@ export async function migrateRtl(config: Config, options: { yes?: boolean; path?
     const configPath = path.resolve(config.resolvedPaths.cwd, "components.json");
     const existingConfig = JSON.parse(await fs.readFile(configPath, "utf-8"));
     existingConfig.rtl = true;
-    await fs.writeFile(configPath, JSON.stringify(existingConfig, null, 2) + "\n");
+    await fs.writeFile(configPath, `${JSON.stringify(existingConfig, null, 2)}\n`);
     configSpinner.succeed("Updated components.json.");
   } catch {
     configSpinner.fail("Failed to update components.json.");

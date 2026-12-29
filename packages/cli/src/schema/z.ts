@@ -29,7 +29,8 @@ export interface Refinement {
   path?: Path;
 }
 
-export type Result<T> = { success: true; data: T; error?: undefined } | { success: false; data?: undefined; error: ZodError };
+export type Result<T> =
+  { success: true; data: T; error?: undefined } | { success: false; data?: undefined; error: ZodError };
 export type Run<T> = (value: unknown, path: Path, issues: Issue[]) => T;
 
 export class ZodType<T> {

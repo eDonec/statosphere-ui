@@ -72,10 +72,7 @@ export class RegistryError extends Error {
 export class RegistryNotFoundError extends RegistryError {
   readonly url: string;
 
-  constructor(
-    url: string,
-    cause?: unknown,
-  ) {
+  constructor(url: string, cause?: unknown) {
     const message = `The item at ${url} was not found. It may not exist at the registry.`;
 
     super(message, {
@@ -93,10 +90,7 @@ export class RegistryNotFoundError extends RegistryError {
 export class RegistryGoneError extends RegistryError {
   readonly url: string;
 
-  constructor(
-    url: string,
-    cause?: unknown,
-  ) {
+  constructor(url: string, cause?: unknown) {
     const message = `The item at ${url} is no longer available. It may have been removed or expired.`;
 
     super(message, {
@@ -115,10 +109,7 @@ export class RegistryGoneError extends RegistryError {
 export class RegistryUnauthorizedError extends RegistryError {
   readonly url: string;
 
-  constructor(
-    url: string,
-    cause?: unknown,
-  ) {
+  constructor(url: string, cause?: unknown) {
     const message = `You are not authorized to access the item at ${url}. If this is a remote registry, you may need to authenticate.`;
 
     super(message, {
@@ -136,10 +127,7 @@ export class RegistryUnauthorizedError extends RegistryError {
 export class RegistryForbiddenError extends RegistryError {
   readonly url: string;
 
-  constructor(
-    url: string,
-    cause?: unknown,
-  ) {
+  constructor(url: string, cause?: unknown) {
     const message = `You are not authorized to access the item at ${url}. If this is a remote registry, you may need to authenticate.`;
 
     super(message, {
@@ -158,12 +146,7 @@ export class RegistryFetchError extends RegistryError {
   readonly url: string;
   readonly responseBody?: string;
 
-  constructor(
-    url: string,
-    statusCode?: number,
-    responseBody?: string,
-    cause?: unknown,
-  ) {
+  constructor(url: string, statusCode?: number, responseBody?: string, cause?: unknown) {
     const baseMessage = statusCode
       ? `Failed to fetch from registry (${statusCode}): ${url}`
       : `Failed to fetch from registry: ${url}`;
@@ -341,10 +324,7 @@ export class RegistryMissingEnvironmentVariablesError extends RegistryError {
   readonly registryName: string;
   readonly missingVars: string[];
 
-  constructor(
-    registryName: string,
-    missingVars: string[],
-  ) {
+  constructor(registryName: string, missingVars: string[]) {
     const message =
       `Registry "${registryName}" requires the following environment variables:\n\n` +
       missingVars.map((v) => `  • ${v}`).join("\n");
@@ -473,10 +453,7 @@ export class InvalidConfigIconLibraryError extends RegistryError {
   readonly iconLibrary: string;
   readonly validOptions: string[];
 
-  constructor(
-    iconLibrary: string,
-    validOptions: string[],
-  ) {
+  constructor(iconLibrary: string, validOptions: string[]) {
     const message = `Invalid icon library "${iconLibrary}". Valid options are: ${validOptions.join(", ")}`;
 
     super(message, {

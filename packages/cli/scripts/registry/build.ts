@@ -4,8 +4,8 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { iconLibraries } from "../../src/icons/libraries.ts";
-import { STYLES } from "../../src/preset/design-system.ts";
 import { DEFAULT_PRESETS } from "../../src/preset/defaults.ts";
+import { STYLES } from "../../src/preset/design-system.ts";
 import { fonts } from "../../src/preset/fonts.ts";
 import { BASE_COLORS, THEMES } from "../../src/preset/themes.ts";
 import { type RegistryItem, registryItemSchema } from "../../src/schema/schema.ts";
@@ -46,7 +46,10 @@ export async function buildRegistry({ components: folder, blocks, output, styles
     }
   }
 
-  put("styles/index.json", STYLES.map(({ name, title }) => ({ name, label: title })));
+  put(
+    "styles/index.json",
+    STYLES.map(({ name, title }) => ({ name, label: title })),
+  );
   put(
     "index.json",
     componentItems.map(({ item }) => item).filter(({ type }) => type === "registry:ui"),
@@ -79,7 +82,9 @@ export async function buildRegistry({ components: folder, blocks, output, styles
   for (const color of BASE_COLORS) {
     put(`colors/${color.name}.json`, getColor(color));
   }
-  const { tailwindColors } = (await import(new URL("../../../ui/src/themes/tailwind-colors.ts", import.meta.url).href)) as {
+  const { tailwindColors } = (await import(
+    new URL("../../../ui/src/themes/tailwind-colors.ts", import.meta.url).href
+  )) as {
     tailwindColors: Record<string, readonly Shade[]>;
   };
   put("colors/index.json", {
@@ -114,7 +119,10 @@ function withContent(
     ...item,
     files: files.map(({ path, type, target }) => ({
       path: `registry/${style}/${path}`,
-      content: dropUnstyled(transformStyleMap(merged.get(path)!, styleMap)).replaceAll("@/registry/{style}/", `@/registry/${style}/`),
+      content: dropUnstyled(transformStyleMap(merged.get(path)!, styleMap)).replaceAll(
+        "@/registry/{style}/",
+        `@/registry/${style}/`,
+      ),
       type,
       ...(target && { target }),
     })) as RegistryItem["files"],

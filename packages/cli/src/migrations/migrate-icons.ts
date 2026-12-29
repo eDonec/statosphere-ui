@@ -1,16 +1,13 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import prompts from "prompts";
-import { migrateIconUsage, type SkippedIcon } from "../icons/usages.ts";
 import fsExtra from "../fs.ts";
 import type { Config } from "../get-config.ts";
 import fg from "../glob.ts";
 import { highlighter } from "../highlighter.ts";
 import { iconLibraries } from "../icons/libraries.ts";
-import {
-  getIconModuleSpecifier,
-  parseUsageTemplate,
-} from "../icons/templates.ts";
+import { getIconModuleSpecifier, parseUsageTemplate } from "../icons/templates.ts";
+import { migrateIconUsage, type SkippedIcon } from "../icons/usages.ts";
 import { logger } from "../logger.ts";
 import type { iconsSchema } from "../schema/schema.ts";
 import type { z } from "../schema/z.ts";

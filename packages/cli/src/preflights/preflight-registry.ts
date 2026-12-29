@@ -44,7 +44,7 @@ export async function preFlightRegistryBuild(options: z.infer<typeof buildOption
       config: config!,
       resolvePaths,
     };
-  } catch (error) {
+  } catch (_error) {
     logger.break();
     logger.error(
       `An invalid ${highlighter.info("components.json")} file was found at ${highlighter.info(

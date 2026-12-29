@@ -35,7 +35,7 @@ export function getGitHubAuthState(anchor: object, source: GitHubSource) {
   return state;
 }
 
-export function selectGitHubAuthMode(state: GitHubSourceAuthState, source: GitHubSource, originalError: unknown) {
+export function selectGitHubAuthMode(state: GitHubSourceAuthState, _source: GitHubSource, originalError: unknown) {
   if (!state.decision) {
     state.originalError = originalError;
     state.decision = decideAndNotify().catch((error) => {

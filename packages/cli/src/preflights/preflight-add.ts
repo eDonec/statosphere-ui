@@ -43,7 +43,7 @@ export async function preFlightAdd(options: z.infer<typeof addOptionsSchema>) {
       errors,
       config: config!,
     };
-  } catch (error) {
+  } catch (_error) {
     logger.break();
     logger.error(
       `An invalid ${highlighter.info("components.json")} file was found at ${highlighter.info(

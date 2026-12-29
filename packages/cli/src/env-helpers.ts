@@ -81,7 +81,7 @@ export function mergeEnvContent(existingContent: string, newContent: string) {
       result += "\n";
     }
     result += newKeys.join("\n");
-    return result + "\n";
+    return `${result}\n`;
   }
 
   return result;

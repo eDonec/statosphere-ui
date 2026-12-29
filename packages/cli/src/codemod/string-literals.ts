@@ -15,10 +15,7 @@ export class StringLiterals {
 
   private readonly code: string;
 
-  constructor(
-    code: string,
-    file: t.File,
-  ) {
+  constructor(code: string, file: t.File) {
     this.code = code;
     this.strings = getDescendants(
       file,

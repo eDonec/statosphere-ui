@@ -31,7 +31,7 @@ A click writes `1 1`. The code is valid, and shadcn's registry, its docs and `cr
   }
 ```
 
-Each assignment is put in parentheses and the line end is copied as it stands. A line that starts with `(` continues the one before, so the second is an argument list: `TypeError: (a = a + 1) is not a function`. The same happens in effects, `$client` and functions inside them.
+Each assignment is put in parentheses and the line end is copied as it stands. A line that starts with `(` continues the one before, so the second is an argument list: a `TypeError` that says the first is not a function. The same happens in effects, `$client` and functions inside them.
 
 An assignment that stands as a statement of its own needs a `;` after its closing parenthesis, or no parentheses.
 

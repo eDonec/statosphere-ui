@@ -4,18 +4,18 @@
 
 ## Shape
 
-| Folder | Holds |
-| --- | --- |
-| `src/commands`, `src/preflights` | One file per command, and the checks before it |
-| `src/registry` | Addresses, fetching, authentication, GitHub, resolving, building, searching |
-| `src/schema` | The registry and `components.json` schemas |
-| `src/preset` | Preset codes, styles, themes, fonts, and what `/init` answers |
-| `src/codemod`, `src/transformers`, `src/updaters` | Editing the files of a project |
-| `src/theme` | Dark mode, copied into the templates |
-| `src/mcp` | The MCP server |
-| `scripts/registry` | Builds the public registry from `packages/ui`. Not published |
-| `templates` | The site and the monorepo that `init` copies |
-| `schema` | The JSON Schema files |
+| Folder                                            | Holds                                                                       |
+| ------------------------------------------------- | --------------------------------------------------------------------------- |
+| `src/commands`, `src/preflights`                  | One file per command, and the checks before it                              |
+| `src/registry`                                    | Addresses, fetching, authentication, GitHub, resolving, building, searching |
+| `src/schema`                                      | The registry and `components.json` schemas                                  |
+| `src/preset`                                      | Preset codes, styles, themes, fonts, and what `/init` answers               |
+| `src/codemod`, `src/transformers`, `src/updaters` | Editing the files of a project                                              |
+| `src/theme`                                       | Dark mode, copied into the templates                                        |
+| `src/mcp`                                         | The MCP server                                                              |
+| `scripts/registry`                                | Builds the public registry from `packages/ui`. Not published                |
+| `templates`                                       | The site and the monorepo that `init` copies                                |
+| `schema`                                          | The JSON Schema files                                                       |
 
 The engine is shadcn's code, changed where StatoSphere differs, so that a fix there is easy to bring over and its tests run here as they are.
 

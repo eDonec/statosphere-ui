@@ -53,7 +53,6 @@ function setIconLibrary(code: string, iconLibrary: string) {
 }
 
 function transformPlaceholders(code: string, targetLibrary: IconLibraryName) {
-
   const parsed = parseTransformInput(code);
   const input = parsed
     ? { code, file: parsed }

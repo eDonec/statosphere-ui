@@ -9,7 +9,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const dist = join(root, "dist");
 const styles = join(root, "../ui/src/styles");
 const BROWSER_ENTRIES = ["preset", "schema"];
-const entries = ["index", "icons", "mcp", "preset", "schema", "utils"];
+const entries = ["index", "icons", "mcp", "preset", "registry", "schema", "utils"];
 
 rmSync(dist, { recursive: true, force: true });
 
@@ -30,7 +30,9 @@ const { metafile } = await build({
   mainFields: ["module", "main"],
   legalComments: "none",
   metafile: true,
-  banner: { js: 'import{createRequire as __createRequire}from"node:module";const require=__createRequire(import.meta.url);' },
+  banner: {
+    js: 'import{createRequire as __createRequire}from"node:module";const require=__createRequire(import.meta.url);',
+  },
 });
 
 for (const name of BROWSER_ENTRIES) {
@@ -51,13 +53,16 @@ for (const name of BROWSER_ENTRIES) {
 
 writeFileSync(
   join(dist, "tailwind.css"),
-  ["tailwind.css", "checks.css"].map((file) => readFileSync(join(styles, file), "utf8").trim()).join("\n\n") + "\n",
+  `${["tailwind.css", "checks.css"].map((file) => readFileSync(join(styles, file), "utf8").trim()).join("\n\n")}\n`,
 );
 cpSync(join(root, "schema"), join(dist, "schema"), { recursive: true });
 writeFileSync(join(dist, "THIRD-PARTY-LICENSES.txt"), collectLicenses(metafile));
 
 const types = join(dist, "types");
-execFileSync(process.execPath, [findBinary("typescript", "tsc"), "-p", "tsconfig.build.json"], { cwd: root, stdio: "inherit" });
+execFileSync(process.execPath, [findBinary("typescript", "tsc"), "-p", "tsconfig.build.json"], {
+  cwd: root,
+  stdio: "inherit",
+});
 const reached = new Set<string>();
 for (const name of entries) {
   reachTypes(join(types, "entries", `${name}.d.ts`));
@@ -97,7 +102,10 @@ function collectLicenses({ outputs }: Metafile) {
       if (!file && !license) {
         throw new Error(`${relative(root, folder)} has no license.`);
       }
-      const text = file && existsSync(join(folder, file)) ? readFileSync(join(folder, file), "utf8").trim() : `License: ${license}`;
+      const text =
+        file && existsSync(join(folder, file))
+          ? readFileSync(join(folder, file), "utf8").trim()
+          : `License: ${license}`;
       return `${name} ${version}\n\n${text}\n`;
     })
     .join(`\n${"-".repeat(72)}\n\n`);

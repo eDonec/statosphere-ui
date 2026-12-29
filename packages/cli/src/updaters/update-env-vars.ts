@@ -1,10 +1,10 @@
-import { relativePath } from "../relative-path.ts";
 import { existsSync, promises as fs } from "node:fs";
 import path from "node:path";
 import { findExistingEnvFile, getNewEnvKeys, mergeEnvContent } from "../env-helpers.ts";
 import type { Config } from "../get-config.ts";
 import { highlighter } from "../highlighter.ts";
 import { logger } from "../logger.ts";
+import { relativePath } from "../relative-path.ts";
 import type { registryItemEnvVarsSchema } from "../schema/schema.ts";
 import type { z } from "../schema/z.ts";
 import { spinner } from "../spinner.ts";
@@ -73,7 +73,7 @@ export async function updateEnvVars(
       envSpinner?.stop();
     }
   } else {
-    await fs.writeFile(envFilePath, newEnvContent + "\n", "utf-8");
+    await fs.writeFile(envFilePath, `${newEnvContent}\n`, "utf-8");
     envFileCreated = relativePath(projectRoot, envFilePath);
     envVarsAdded = Object.keys(envVars);
 

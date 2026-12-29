@@ -285,7 +285,7 @@ export function appendCommaToText(text: string) {
     return text;
   }
 
-  return text.slice(0, end) + "," + text.slice(end);
+  return `${text.slice(0, end)},${text.slice(end)}`;
 }
 
 function getLastTokenEnd(text: string) {

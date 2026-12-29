@@ -22,7 +22,11 @@ export function readStyleMap(css: string): StyleMap {
 
 function getSelectors(apply: AtRule, utility: AtRule) {
   const selectors: string[] = [];
-  for (let node: postcss.Container | postcss.Document | undefined = apply.parent; node && node !== utility; node = node.parent) {
+  for (
+    let node: postcss.Container | postcss.Document | undefined = apply.parent;
+    node && node !== utility;
+    node = node.parent
+  ) {
     if (node.type === "rule" && !STYLE_SCOPE.test((node as postcss.Rule).selector)) {
       selectors.unshift((node as postcss.Rule).selector);
     }

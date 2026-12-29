@@ -1081,9 +1081,9 @@ export const THEMES: RegistryItem[] = [
       },
     },
   },
-] as const satisfies RegistryItem[]
+] as const satisfies RegistryItem[];
 
-export type Theme = (typeof THEMES)[number]
+export type Theme = (typeof THEMES)[number];
 
 const BASE_COLOR_NAMES = ["neutral", "stone", "zinc", "mauve", "olive", "mist", "taupe"];
 

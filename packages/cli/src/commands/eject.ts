@@ -89,15 +89,15 @@ export async function runEject(options: z.infer<typeof ejectOptionsSchema>) {
 
   if (!options.silent) {
     logger.break();
-    logger.warn(
-      "This action is not reversible. Future CLI updates to tailwind.css will not apply automatically.",
-    );
+    logger.warn("This action is not reversible. Future CLI updates to tailwind.css will not apply automatically.");
     logger.break();
   }
 
   if (!options.yes) {
     logger.log("This will:");
-    logger.log(`  - Inline ${highlighter.info("@statosphere/ui-cli/tailwind.css")} into ${highlighter.info(cssFilepathRelative)}`);
+    logger.log(
+      `  - Inline ${highlighter.info("@statosphere/ui-cli/tailwind.css")} into ${highlighter.info(cssFilepathRelative)}`,
+    );
     logger.log(`  - Remove the ${highlighter.info("@statosphere/ui-cli")} dependency`);
     logger.break();
 
@@ -133,11 +133,15 @@ export async function runEject(options: z.infer<typeof ejectOptionsSchema>) {
     await removeCliDependency(options.cwd);
     removeSpinner?.succeed();
   } else if (!options.silent) {
-    logger.warn(`The ${highlighter.info("@statosphere/ui-cli")} package was not found in package.json. Skipped removal.`);
+    logger.warn(
+      `The ${highlighter.info("@statosphere/ui-cli")} package was not found in package.json. Skipped removal.`,
+    );
   }
 
   logger.break();
-  logger.log(`Ejected ${highlighter.info("@statosphere/ui-cli/tailwind.css")} into ${highlighter.info(cssFilepathRelative)}.`);
+  logger.log(
+    `Ejected ${highlighter.info("@statosphere/ui-cli/tailwind.css")} into ${highlighter.info(cssFilepathRelative)}.`,
+  );
   logger.break();
 }
 
@@ -146,7 +150,11 @@ function getCliVersion(packageInfo: ReturnType<typeof getPackageInfo>) {
     return "unknown";
   }
 
-  return (packageInfo.dependencies?.["@statosphere/ui-cli"] ?? packageInfo.devDependencies?.["@statosphere/ui-cli"] ?? "unknown")
+  return (
+    packageInfo.dependencies?.["@statosphere/ui-cli"] ??
+    packageInfo.devDependencies?.["@statosphere/ui-cli"] ??
+    "unknown"
+  )
     .replace(/^[\^~]/, "")
     .trim();
 }
@@ -156,7 +164,9 @@ function hasCliDependency(packageInfo: ReturnType<typeof getPackageInfo>) {
     return false;
   }
 
-  return Boolean(packageInfo.dependencies?.["@statosphere/ui-cli"] || packageInfo.devDependencies?.["@statosphere/ui-cli"]);
+  return Boolean(
+    packageInfo.dependencies?.["@statosphere/ui-cli"] || packageInfo.devDependencies?.["@statosphere/ui-cli"],
+  );
 }
 
 function resolveCliTailwindCss(cwd: string) {

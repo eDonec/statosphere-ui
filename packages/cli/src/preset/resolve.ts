@@ -349,52 +349,51 @@ function matchFontByImports(imports: string[], variable: RootFontVariable) {
   return matches.length === 1 ? matches[0] : null;
 }
 
-
 function parseFontFromFamily(value: string | undefined) {
   if (!value) {
-    return null
+    return null;
   }
 
   const primaryFamily = stripQuotes(value.split(",")[0]?.trim() ?? "")
     .replace(/\s+variable$/i, "")
-    .trim()
+    .trim();
 
   if (!primaryFamily) {
-    return null
+    return null;
   }
 
-  return toPresetFont(primaryFamily.replace(/\s+/g, "-"))
+  return toPresetFont(primaryFamily.replace(/\s+/g, "-"));
 }
 
 function parseFontFromDependency(value: string | undefined) {
   if (!value) {
-    return null
+    return null;
   }
 
-  const normalized = normalizeCssValue(value)
-  const prefix = "@fontsource-variable/"
+  const normalized = normalizeCssValue(value);
+  const prefix = "@fontsource-variable/";
   if (!normalized.startsWith(prefix)) {
-    return null
+    return null;
   }
 
-  return toPresetFont(normalized.slice(prefix.length))
+  return toPresetFont(normalized.slice(prefix.length));
 }
 
 function getFontVariable(font: PresetConfig["font"]) {
   if (MONO_FONTS.has(font)) {
-    return "--font-mono"
+    return "--font-mono";
   }
 
   if (SERIF_FONTS.has(font)) {
-    return "--font-serif"
+    return "--font-serif";
   }
 
-  return "--font-sans"
+  return "--font-sans";
 }
 
 function normalizeCssValue(value: string | undefined) {
   if (!value) {
-    return ""
+    return "";
   }
 
   return value
@@ -402,18 +401,15 @@ function normalizeCssValue(value: string | undefined) {
     .replace(/\s+/g, " ")
     .replace(/\s*,\s*/g, ", ")
     .replace(/"/g, "'")
-    .toLowerCase()
+    .toLowerCase();
 }
 
-function asPresetValue<T extends string>(
-  set: Set<string>,
-  value: string | undefined
-) {
-  return value && set.has(value) ? (value as T) : null
+function asPresetValue<T extends string>(set: Set<string>, value: string | undefined) {
+  return value && set.has(value) ? (value as T) : null;
 }
 
 function stripQuotes(value: string) {
-  return value.replace(/^['"]|['"]$/g, "")
+  return value.replace(/^['"]|['"]$/g, "");
 }
 
 function toPresetFont(value: string) {

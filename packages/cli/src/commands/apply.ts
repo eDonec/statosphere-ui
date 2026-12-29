@@ -319,7 +319,9 @@ export function validateApplyOnlyPreset(options: { preset?: string; only?: Apply
     return;
   }
 
-  throw new ApplyOnlyError(["Missing preset for --only.", "Use: stato-ui apply <preset> --only theme,font."].join("\n"));
+  throw new ApplyOnlyError(
+    ["Missing preset for --only.", "Use: stato-ui apply <preset> --only theme,font."].join("\n"),
+  );
 }
 
 function resolveApplyRegistryBaseConfig(options: {

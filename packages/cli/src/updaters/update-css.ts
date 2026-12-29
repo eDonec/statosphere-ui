@@ -1,4 +1,3 @@
-import { relativePath } from "../relative-path.ts";
 import { promises as fs } from "node:fs";
 import { twMerge } from "cn";
 import postcss from "postcss";
@@ -9,6 +8,7 @@ import type Rule from "postcss/lib/rule";
 import type { Config } from "../get-config.ts";
 import type { TailwindVersion } from "../get-project-info.ts";
 import { highlighter } from "../highlighter.ts";
+import { relativePath } from "../relative-path.ts";
 import type { registryItemCssSchema, registryItemCssVarsSchema, registryItemTailwindSchema } from "../schema/schema.ts";
 import type { z } from "../schema/z.ts";
 import { spinner } from "../spinner.ts";
@@ -78,7 +78,7 @@ export async function transformCss(input: string, css: z.infer<typeof registryIt
   if (root.nodes && root.nodes.length > 0) {
     const lastNode = root.nodes[root.nodes.length - 1];
     if (lastNode.type === "atrule" && !lastNode.nodes && !output.trimEnd().endsWith(";")) {
-      output = output.trimEnd() + ";";
+      output = `${output.trimEnd()};`;
     }
   }
 
@@ -396,7 +396,7 @@ function processAtRule(root: Root | AtRule, name: string, params: string, proper
       const parsed = postcss.parse(`.temp{${properties}}`);
       const tempRule = parsed.first as Rule;
 
-      if (tempRule && tempRule.nodes) {
+      if (tempRule?.nodes) {
         const rule = postcss.rule({
           selector: "temp",
           raws: { semicolon: true, between: " ", before: "\n  " },
@@ -486,7 +486,7 @@ function processRule(parent: Root | AtRule, selector: string, properties: any) {
       const parsed = postcss.parse(`.temp{${properties}}`);
       const tempRule = parsed.first as Rule;
 
-      if (tempRule && tempRule.nodes) {
+      if (tempRule?.nodes) {
         tempRule.nodes.forEach((node) => {
           if (node.type === "decl") {
             const clone = node.clone();

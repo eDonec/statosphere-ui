@@ -47,16 +47,16 @@ export async function resolveConfigPaths(cwd: string, config: z.infer<typeof raw
     throw new Error(`Failed to load ${config.tsx ? "tsconfig" : "jsconfig"}.json. ${tsConfig.message ?? ""}`.trim());
   }
 
-  const resolvedUtils = await resolveAliasPath("utils", config.aliases["utils"], cwd, tsConfig);
-  const resolvedComponents = await resolveAliasPath("components", config.aliases["components"], cwd, tsConfig);
-  const resolvedUi = config.aliases["ui"]
-    ? await resolveAliasPath("ui", config.aliases["ui"], cwd, tsConfig)
+  const resolvedUtils = await resolveAliasPath("utils", config.aliases.utils, cwd, tsConfig);
+  const resolvedComponents = await resolveAliasPath("components", config.aliases.components, cwd, tsConfig);
+  const resolvedUi = config.aliases.ui
+    ? await resolveAliasPath("ui", config.aliases.ui, cwd, tsConfig)
     : path.resolve(resolvedComponents ?? cwd, "ui");
-  const resolvedLib = config.aliases["lib"]
-    ? await resolveAliasPath("lib", config.aliases["lib"], cwd, tsConfig)
+  const resolvedLib = config.aliases.lib
+    ? await resolveAliasPath("lib", config.aliases.lib, cwd, tsConfig)
     : path.resolve(resolvedUtils ?? cwd, "..");
-  const resolvedHooks = config.aliases["hooks"]
-    ? await resolveAliasPath("hooks", config.aliases["hooks"], cwd, tsConfig)
+  const resolvedHooks = config.aliases.hooks
+    ? await resolveAliasPath("hooks", config.aliases.hooks, cwd, tsConfig)
     : path.resolve(resolvedComponents ?? cwd, "..", "hooks");
 
   assertResolvedAliases(cwd, {

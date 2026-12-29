@@ -182,8 +182,7 @@ function rewriteUsages(code: string, local: string, target: string, source: Pars
     for (const element of getDescendants(file, t.isJSXOpeningElement)) {
       if (element.selfClosing && getText(code, element.name) === source.componentName) {
         const icon = element.attributes.find(
-          (attribute) =>
-            attribute.type === "JSXAttribute" && getText(code, attribute.name) === source.iconAttribute,
+          (attribute) => attribute.type === "JSXAttribute" && getText(code, attribute.name) === source.iconAttribute,
         ) as t.JSXAttribute | undefined;
         if (icon?.value && getText(code, icon.value) === `{${local}}`) {
           replace(element, renderElement(code, element, target, source, usage));

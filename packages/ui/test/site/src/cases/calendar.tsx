@@ -127,3 +127,9 @@ export function CustomDayButton() {
     </div>
   );
 }
+export const DayLook = () => (
+  <div>
+    <Calendar mode="single" defaultMonth="2025-12-01" classNames={{ day_button: "text-primary" }} />
+    <Calendar mode="single" defaultMonth="2025-12-01" classNames={{ day_button: "text-primary" }} notes={{ Closed: "2025-12-25" }} />
+  </div>
+);

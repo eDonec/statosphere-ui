@@ -266,6 +266,18 @@ suite("CustomDays", "2025-12-10", () => {
   });
 });
 
+suite("DayLook", "2025-12-10", () => {
+  opened("DayLook");
+  test("a class for the button of a day joins its look", async ({ page }) => {
+    for (const at of [0, 1]) {
+      const day = page.locator('td[data-day="2025-12-08"] button').nth(at);
+      await expect(day).toHaveClass(/(^| )cn-calendar-day-button( |$)/);
+      await expect(day).toHaveClass(/(^| )text-primary( |$)/);
+      await expect(day).toHaveCSS("display", "flex");
+    }
+  });
+});
+
 suite("DefaultMonth", "2022-06-10", () => {
   opened("DefaultMonth");
   test("should display September 1979", async ({ page }) => {

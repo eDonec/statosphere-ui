@@ -81,3 +81,4 @@ export const TestCase1567 = () => (
 );
 export const Weeknumber = () => <Calendar showWeekNumber />;
 export const WeeknumberCustom = () => <Calendar showWeekNumber defaultMonth="2020-12-01" labels={{ labelWeekNumber: "W{}" }} formatters={{ formatWeekNumber: "W{}" }} />;
+export const Caption = () => <Calendar mode="single" captionLayout="dropdown" />;

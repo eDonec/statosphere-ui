@@ -335,7 +335,6 @@ export interface Day {
   month: CalendarDate;
   stamp: string;
   text: string;
-  note: string;
   label: string;
   look: string;
   css: string;
@@ -432,7 +431,6 @@ export const daysOf = (
   styles: Record<string, string>,
   labels: Required<Labels>,
   formatDay: DateFormat | null,
-  notes: Mark[] = [],
 ): Day[] => {
   const { system } = grid;
   const found = months.flatMap((month) => {
@@ -452,7 +450,6 @@ export const daysOf = (
       month,
       stamp: formatDate(date, {}, system),
       text: formatDay ? formatDate(date, formatDay, system) : formatNumber(dayOf(date, system.calendar), system.numerals),
-      note: (!modifiers.outside && notes.find(({ rule }) => matches(date, rule, now))?.name) || "",
       label: dayLabel(date, modifiers, system, labels),
       look: joined(["day", ...names], looks, " "),
       css: joined(["day", ...names], styles, "; "),

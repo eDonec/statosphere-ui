@@ -10,7 +10,6 @@ import {
   type DateRule,
   type Day,
   daysOf,
-  defaultLabels,
   firstMonth,
   type Formatters,
   formattersOf,
@@ -38,6 +37,7 @@ import {
   yearOptions,
 } from "../lib/calendar";
 import type { TurnNames } from "../lib/calendar-animation";
+import { labelsOf } from "../lib/calendar-labels";
 import { cn } from "../lib/cn";
 import { addMonths, type CalendarDate, type DateFormat, type DateRange, formatDate, startOfMonth, today as visitorsToday } from "../lib/dates";
 import type { Props } from "../lib/props";
@@ -83,7 +83,6 @@ export type CalendarOptions = Omit<Props<"div">, "onSelect" | "hidden"> &
     disabled?: DateRule | DateRule[];
     hidden?: DateRule | DateRule[];
     modifiers?: Record<string, DateRule | DateRule[]>;
-    notes?: Record<string, DateRule | DateRule[]>;
     modifiersClassNames?: Record<string, string>;
     modifiersStyles?: Record<string, string>;
     today?: CalendarDate;
@@ -194,7 +193,6 @@ interface MonthProps {
   still: boolean;
   weekNumbers: boolean;
   weekdayRow: boolean;
-  noted: boolean;
   weekNumberHeader: string;
   animate: boolean;
   onTurn: (month: string) => void;
@@ -208,7 +206,7 @@ interface MonthProps {
   onOut: (index: number, event: MouseEvent) => void;
 }
 
-function CalendarMonth({ index, last, days, heads, weekdays, years, bounds, system, previous, next, classes, styles, labels, monthFormat, interactive, many, captionLayout, navLayout, still, weekNumbers, weekdayRow, noted, weekNumberHeader, animate, onTurn, onMonth, onYear, onPick, onEnter, onLeave, onKey, onOver, onOut }: MonthProps) {
+function CalendarMonth({ index, last, days, heads, weekdays, years, bounds, system, previous, next, classes, styles, labels, monthFormat, interactive, many, captionLayout, navLayout, still, weekNumbers, weekdayRow, weekNumberHeader, animate, onTurn, onMonth, onYear, onPick, onEnter, onLeave, onKey, onOver, onOut }: MonthProps) {
   const names = captionLayout === "dropdown" || captionLayout === "dropdown-months";
   const numbers = captionLayout === "dropdown" || captionLayout === "dropdown-years";
   const month = $derived(heads[index]!.month);
@@ -298,7 +296,6 @@ function CalendarMonth({ index, last, days, heads, weekdays, years, bounds, syst
                       onMouseLeave={(event) => onOut(at, event)}
                     >
                       {days[at]!.text}
-                      {noted && <span hidden={!days[at]!.note}>{days[at]!.note}</span>}
                     </button>
                   ) : (
                     <span hidden={days[at]!.hidden}>{days[at]!.text}</span>
@@ -386,7 +383,6 @@ export function Calendar({
   disabled = [],
   hidden = [],
   modifiers = {},
-  notes = {},
   modifiersClassNames = {},
   modifiersStyles = {},
   today: fixedToday = "",
@@ -445,7 +441,7 @@ export function Calendar({
   let last = $state("");
   const root = $ref<HTMLDivElement>();
   const classes = classesOf(captionLayout, showWeekNumber, buttonVariant, classNames);
-  const labels = { ...defaultLabels, ...ownLabels };
+  const labels = { ...labelsOf(locale), ...ownLabels };
   const turnNames = Object.fromEntries(parts.slice(-8).map((part) => [part, classes[part]])) as TurnNames;
   const dayStyles: Record<string, string> = { ...styles, ...modifiersStyles };
   const looks: Record<string, string> = { ...Object.fromEntries(flags.map((name) => [name, name === "day" ? classes.day : without(classes[name], classes.day)])), ...modifiersClassNames };
@@ -453,8 +449,6 @@ export function Calendar({
   const yearFormat = formatters.formatYearDropdown ?? null;
   const numberText = formatters.formatWeekNumber ?? "{}";
   const marks = marksOf(modifiers);
-  const noteMarks = marksOf(notes);
-  const noted = noteMarks.length > 0;
   const dayFormat = formatters.formatDay ?? null;
   const choice = mode ?? null;
   const controlled = onSelect !== undefined;
@@ -476,9 +470,9 @@ export function Calendar({
   const paging = $derived({ ...bounds, numberOfMonths, pagedNavigation, disableNavigation, calendar });
   const shown = $derived(given ? firstMonth(resolve(given, clock), paging) : first || firstMonth(resolve(defaultMonth || "today", clock), paging));
   const months = $derived(monthsFrom(shown, numberOfMonths, reverseMonths, calendar));
-  const grid = $derived({ startMonth, endMonth, system, fixedWeeks, showOutsideDays, disabled, hidden, marks });
+  const grid = $derived({ ...bounds, system, fixedWeeks, showOutsideDays, disabled, hidden, marks });
   const heads = $derived(headsOf(months, bounds, system, fixedWeeks, labels, captionFormat, monthFormat, numberText));
-  const days = $derived(daysOf(months, grid, choice ? chosen : null, now, focused, last, looks, dayStyles, labels, dayFormat, noteMarks));
+  const days = $derived(daysOf(months, grid, choice ? chosen : null, now, focused, last, looks, dayStyles, labels, dayFormat));
   const yearList = $derived(years ? yearOptions(bounds, system, yearFormat) : []);
   const previous = $derived(turnMonth(shown, -1, paging));
   const next = $derived(turnMonth(shown, 1, paging));
@@ -602,7 +596,6 @@ export function Calendar({
             labels={labels}
             monthFormat={monthFormat}
             interactive={interactive}
-            noted={noted}
             many={mode === "multiple" || mode === "range"}
             captionLayout={captionLayout}
             navLayout={hideNavigation ? "" : (navLayout ?? "")}

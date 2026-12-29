@@ -2,13 +2,14 @@ import { readFileSync } from "node:fs";
 import type { Locator, Page } from "@playwright/test";
 import { HtmlValidate } from "html-validate";
 import { addDays, addMonths, formatDate } from "../../src/lib/dates";
+import { labelsOf } from "../../src/lib/calendar-labels";
 import { expect, test } from "./support";
 
 type Visit = (path: string) => Promise<void>;
 
 const day = (year: number, month: number, date = 1) => new Date(Date.UTC(year, month, date)).toISOString().slice(0, 10);
-const previousButton = (page: Page) => page.getByRole("button", { name: "Go to the Previous Month" });
-const nextButton = (page: Page) => page.getByRole("button", { name: "Go to the Next Month" });
+const previousButton = (page: Page, locale = "en-US") => page.getByRole("button", { name: labelsOf(locale).labelPrevious });
+const nextButton = (page: Page, locale = "en-US") => page.getByRole("button", { name: labelsOf(locale).labelNext });
 const grid = (page: Page, name?: string) => page.getByRole("grid", name ? { name, exact: true } : {});
 const dateButton = (page: Page, date: string) => page.getByRole("button", { name: new RegExp(formatDate(date, "full")) });
 const gridcell = (page: Page, date: string) => page.getByRole("gridcell").and(page.locator(`[data-day="${date}"]:not([data-outside])`));
@@ -26,6 +27,7 @@ const tabs = async (page: Page, count: number) => {
   for (let left = count; left > 0; left -= 1) await page.keyboard.press("Tab");
 };
 const clicks = async (button: Locator, count: number) => {
+  if (count > 20) test.slow();
   for (let left = count; left > 0; left -= 1) await button.click();
 };
 
@@ -61,7 +63,7 @@ suite("DayPicker", "2024-02-04", () => {
     test("on RTL, focus the previous button", async ({ page, visit }) => {
       await visit("calendar/Rtl");
       await page.keyboard.press("Tab");
-      await expect(previousButton(page)).toBeFocused();
+      await expect(previousButton(page, "ar-SA")).toBeFocused();
     });
   });
   test.describe("when the grid is focused", () => {
@@ -660,11 +662,11 @@ suite("Rtl", "2021-11-25", () => {
   opened("Rtl");
   test("should have the rtl dir attribute", ({ page }) => expect(page.locator('[data-slot="calendar"]')).toHaveAttribute("dir", "rtl"));
   test("when clicking the next month button > should display the next month", async ({ page }) => {
-    await nextButton(page).click();
+    await nextButton(page, "ar-SA").click();
     await expect(grid(page)).toHaveAccessibleName("ديسمبر 2021");
   });
   test("when clicking the previous month button > should display the previous month", async ({ page }) => {
-    await previousButton(page).click();
+    await previousButton(page, "ar-SA").click();
     await expect(grid(page)).toHaveAccessibleName("أكتوبر 2021");
   });
 });
@@ -854,5 +856,13 @@ test.describe("size", () => {
       await expect(grid(page)).toHaveAccessibleName(formatDate(month, { month: "long", year: "numeric" }));
       expect(await width()).toBe(before);
     }
+  });
+});
+
+suite("Dropdown at the end of the year", "2026-12-29", () => {
+  opened("Caption");
+  test("days after the last month to choose are hidden", async ({ page }) => {
+    await expect(gridcell(page, "2026-12-31")).toBeVisible();
+    await expect(page.locator('[data-day="2027-01-01"]').first()).toHaveAttribute("data-hidden", "true");
   });
 });

@@ -1,5 +1,6 @@
 import { choice, isOff as off, labelled, nameOf, optionAt } from "./choice";
-import { isRtl, reflect, shield } from "./popup";
+import { isRtl, reflect, resized } from "./popup";
+import { shield } from "./shield";
 import { isLetter, typeahead } from "./typeahead";
 
 export interface ComboboxOptions {
@@ -114,14 +115,17 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
     else chips.removeAttribute("role");
   };
 
+  const turn = (): void => {
+    reflect(popup, true);
+    input.dataset.popupSide = popup.dataset.side;
+  };
   const show = (at?: number, told = false): void => {
     if (isOpen() || fixed() || !(told || ask(true))) return;
     sift();
     popup.showPopover();
     if (!isOpen()) return;
     if (popup.dataset.modal && popup.offsetWidth >= innerWidth - 20) popup.dataset.modal = "";
-    reflect(popup, true);
-    input.dataset.popupSide = popup.dataset.side;
+    turn();
     input.ariaExpanded = "true";
     if (inside) (popup.dataset.touch === undefined ? input : popup).focus({ preventScroll: true });
     const start = picked();
@@ -328,7 +332,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
     const { target, clientX: x, clientY: y } = event;
     const near = triggers.some((trigger) => {
       const box = trigger.getBoundingClientRect();
-      return x >= box.left - 2 && x <= box.right + 2 && y >= box.top - 2 && y <= box.bottom + 2;
+      return trigger.contains(target as Node) || (x >= box.left - 2 && x <= box.right + 2 && y >= box.top - 2 && y <= box.bottom + 2);
     });
     const option = popup.contains(target as Node) ? optionAt(target) : null;
     if (option && option === active) option.click();
@@ -372,6 +376,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
     listen(chips, "keydown", (event) => {
       const chip = (event.target as Element).closest<HTMLElement>("[data-chip]");
       const { key } = event;
+      if (chip && input.readOnly && key === "Backspace") event.preventDefault();
       if (!chip || fixed() || (event.target !== chip && (key === "Enter" || key === " "))) return;
       const all = chipsNow();
       const at = all.indexOf(chip);
@@ -403,8 +408,17 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
   sift();
   if (inline) input.ariaExpanded = "true";
   else reflect(popup, false);
-  if (begin) show(undefined, true);
-  if (begin) point();
+  if (begin) {
+    show(undefined, true);
+    point();
+    const settle = (): void => {
+      if (!isOpen() || inline || typed) return;
+      turn();
+      (active ?? picked())?.scrollIntoView({ block: "nearest" });
+    };
+    resized(input, settle, signal);
+    resized(popup, settle, signal);
+  }
 
   return () => stop.abort();
 };

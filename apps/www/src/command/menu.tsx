@@ -48,7 +48,7 @@ export const CommandMenu = () => (
       <span class="hidden xl:inline-flex">Search documentation...</span>
       <span class="inline-flex xl:hidden">Search...</span>
     </DialogTrigger>
-    <DialogPortal>
+    <DialogPortal class="transition-none">
       <div
         use={search}
         data-slot="dialog-content"
@@ -87,7 +87,7 @@ export const CommandMenu = () => (
           </div>
         </div>
         <template data-group>
-          <CommandGroup heading=" " class="p-0! **:[[cmdk-group-heading]]:scroll-mt-16 **:[[cmdk-group-heading]]:p-3! **:[[cmdk-group-heading]]:pb-1!" />
+          <CommandGroup heading=" " class="p-0! [content-visibility:auto] **:[[cmdk-group-heading]]:scroll-mt-16 **:[[cmdk-group-heading]]:p-3! **:[[cmdk-group-heading]]:pb-1!" />
         </template>
         {Object.entries(marks).map(([kind, mark]) => (
           <template data-row={kind}>

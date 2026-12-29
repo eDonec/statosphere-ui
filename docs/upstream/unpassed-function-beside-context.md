@@ -45,3 +45,5 @@ With `{bar.value}` in place of the condition it compiles, and the text follows t
 ## Blocks
 
 `ProgressValue` of `packages/ui/src/ui/progress.tsx`, line 111. `src/examples/form-state-password.tsx` gives `Progress` a value from state, and that stops the build of the whole site, although the example does not use `ProgressValue`.
+
+In 0.8.1: it compiles, and the text stays 1 after a click.

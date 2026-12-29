@@ -21,27 +21,6 @@ export function leave(last: string | false, source: Element | null | undefined):
   else if (source && document.activeElement === source) (source as HTMLElement).blur();
 }
 
-export function shield(popup: HTMLElement, signal: AbortSignal): void {
-  let held = false;
-  document.addEventListener(
-    "pointerdown",
-    ({ target }) => {
-      held = "modal" in popup.dataset && !("hovered" in popup.dataset) && popup.matches(":popover-open") && !popup.contains(target as Node) && !(target as Element).closest("[popovertarget],input");
-    },
-    { signal, capture: true },
-  );
-  document.addEventListener(
-    "click",
-    (event) => {
-      if (!held || !event.detail) return;
-      held = false;
-      event.preventDefault();
-      event.stopImmediatePropagation();
-    },
-    { signal, capture: true },
-  );
-}
-
 const nameOf = (popup: HTMLElement): string => `--${popup.id}-now`;
 const follows = (popup: HTMLElement, trigger: HTMLElement): boolean => trigger.style.getPropertyValue("anchor-name").includes(nameOf(popup));
 
@@ -92,6 +71,15 @@ export function flip(popup: HTMLElement, open: boolean, first: Element | undefin
   }
   const wanted = side === "bottom" || side === "right" || side === (isRtl(popup) ? "inline-start" : "inline-end");
   if (after !== wanted) popup.dataset.side = opposite[side]!;
+}
+
+export function resized(element: Element, run: () => void, signal: AbortSignal): void {
+  const sizes = new ResizeObserver(() => {
+    run();
+    requestAnimationFrame(() => signal.aborted || run());
+  });
+  sizes.observe(element);
+  signal.addEventListener("abort", () => sizes.disconnect());
 }
 
 export async function ended(popup: HTMLElement, lasts: () => boolean): Promise<boolean> {

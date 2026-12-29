@@ -63,3 +63,32 @@ export const finish = (page: Page): Promise<void> =>
   page.evaluate(() => {
     for (const animation of document.getAnimations()) if (animation.timeline === document.timeline) animation.finish();
   });
+
+export const late = async (page: Page): Promise<void> => {
+  await page.route(
+    (url) => url.pathname.endsWith("/"),
+    async (route) => {
+      if (route.request().resourceType() !== "document") return route.continue();
+      const response = await route.fetch();
+      const body = (await response.text()).replace(/<link rel="stylesheet" href="([^"]+)">/g, '<meta name="late" content="$1">');
+      await route.fulfill({ response, body });
+    },
+  );
+};
+
+export const arrive = (page: Page): Promise<void> =>
+  page.evaluate(async () => {
+    const frame = () => new Promise(requestAnimationFrame);
+    await frame();
+    await frame();
+    await Promise.all(
+      [...document.querySelectorAll<HTMLMetaElement>("meta[name=late]")].map((meta) => {
+        const link = Object.assign(document.createElement("link"), { rel: "stylesheet", href: meta.content });
+        const loaded = new Promise((done) => (link.onload = link.onerror = done));
+        meta.replaceWith(link);
+        return loaded;
+      }),
+    );
+    await frame();
+    await frame();
+  });

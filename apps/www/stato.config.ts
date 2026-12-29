@@ -10,6 +10,7 @@ const site = "https://ui.statosphere.dev";
 export default defineConfig({
   site,
   links: "warn",
+  speculation: true,
   csp: { "img-src": "'self' data: https://github.com https://avatars.githubusercontent.com https://avatar.vercel.sh https://images.unsplash.com" },
   budgets: { component: 4096 },
   redirects: docsRedirects("content/docs"),
@@ -19,7 +20,7 @@ export default defineConfig({
       name: "tailwind",
       setup(build) {
         const base = build.initialOptions.absWorkingDir ?? process.cwd();
-        const processor = postcss([tailwind({ base, optimize: false })]);
+        const processor = postcss([tailwind({ base, optimize: { minify: false } })]);
         build.onLoad({ filter: /\.css$/ }, async ({ path }) => {
           const source = await readFile(path, "utf8");
           if (!/@import\s+["']tailwindcss|@reference|@apply/.test(source)) return undefined;

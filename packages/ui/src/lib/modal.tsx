@@ -1,6 +1,6 @@
 import type { Children } from "statosphere";
 import behaviour, { type ModalOptions } from "../behaviours/modal.client";
-import { cn } from "./cn";
+import { type ClassValue, cn } from "./cn";
 import { Opening, type OpenProps } from "./opening";
 import type { Props } from "./props";
 import { ButtonPart, type PartProps } from "./slot";
@@ -98,6 +98,8 @@ export function ModalOverlay({ class: look, ...props }: Props<"button">) {
     />
   );
 }
+
+export const lasting = (...looks: ClassValue[]): string => (cn(...looks).match(/\S*duration-\S+/g) ?? []).join(" ");
 
 export type Naming = Pick<Props<"dialog">, "role" | "aria-label" | "aria-labelledby" | "aria-describedby">;
 

@@ -87,7 +87,7 @@ suite("DayPicker", "2024-02-04", () => {
   for (const [name, path] of [["when interactive", "Single"], ["when not interactive", "Plain"]] as const) {
     test(`${name} > render a valid HTML`, async ({ page, visit }) => {
       await visit(`calendar/${path}`);
-      const report = await new HtmlValidate({ extends: ["html-validate:recommended"], rules: { "no-redundant-role": "off", "attribute-empty-style": "off" } }).validateString((await page.locator("main").innerHTML()).replaceAll(' style=""', ""));
+      const report = await new HtmlValidate({ extends: ["html-validate:recommended"], rules: { "no-redundant-role": "off", "attribute-empty-style": "off" } }).validateString(await page.locator("main").innerHTML());
       expect(report.results.flatMap(({ messages }) => messages.map(({ ruleId, message }) => `${ruleId}: ${message}`))).toEqual([]);
     });
   }

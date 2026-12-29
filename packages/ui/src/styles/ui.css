@@ -51,6 +51,30 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+@property --scroll-area-overflow-x-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --scroll-area-overflow-x-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --scroll-area-overflow-y-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --scroll-area-overflow-y-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 @keyframes appear {
   from {
     visibility: hidden;
@@ -125,8 +149,14 @@
   @supports (overlay: auto) {
     :where(dialog, [popover]) {
       transition:
-        display var(--tw-duration, 200ms) allow-discrete,
-        overlay var(--tw-duration, 200ms) allow-discrete;
+        display var(--tw-animation-duration, var(--tw-duration, 150ms)) allow-discrete,
+        overlay var(--tw-animation-duration, var(--tw-duration, 150ms)) allow-discrete;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      :where(dialog, [popover]) {
+        transition: none;
+      }
     }
 
     [popover]:not(:popover-open) {
@@ -149,7 +179,7 @@
     [popover]:not(:popover-open) {
       visibility: hidden;
       --again: flip-block;
-      transition: visibility var(--tw-duration, 200ms);
+      transition: visibility var(--tw-animation-duration, var(--tw-duration, 150ms));
 
       @media (prefers-reduced-motion: reduce) {
         transition: none;
@@ -171,7 +201,11 @@
 
     dialog:not([open], :popover-open) {
       visibility: hidden;
-      transition: visibility var(--tw-duration, 200ms);
+      transition: visibility var(--tw-animation-duration, var(--tw-duration, 150ms));
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
     }
   }
 
@@ -200,11 +234,12 @@
     background: none;
   }
 
-  :root:has([data-modal]:popover-open:not([data-hovered])) body {
-    pointer-events: none;
+  @media (scripting: none) {
+    body:has([data-modal]:popover-open) {
+      pointer-events: none;
+    }
 
-    [popovertarget][aria-expanded="true"],
-    [role="menubar"]:has([aria-expanded="true"]) [popovertarget] {
+    [popovertarget] {
       pointer-events: auto;
     }
   }

@@ -7,7 +7,6 @@ import { STYLES } from "../../src/preset/design-system.ts";
 import { fonts } from "../../src/preset/fonts.ts";
 import { BASE_COLORS, THEMES } from "../../src/preset/themes.ts";
 import { type RegistryItem, registryItemSchema } from "../../src/schema/schema.ts";
-import type { StyleMap } from "../../src/styles/create-style-map.ts";
 import { transformStyleMap } from "../../src/styles/transform-style-map.ts";
 import { mergeClassTemplates } from "./classes.ts";
 import { describe, getBlockItems, getComponentItems, type SourceItem, styleItems } from "./items.ts";
@@ -26,32 +25,41 @@ export function createRegistry({ components: folder, blocks, styles }: RegistryO
   const files = readComponents(folder);
   const componentItems = getComponentItems(files);
   const items = [...componentItems, ...(blocks ? getBlockItems(readBlocks(blocks, files), componentItems) : [])];
-  const merged = new Map(
-    items.flatMap((source) => source.files).map((file) => [file.path, mergeClassTemplates(file.code, file.path)]),
+  const sources = new Map(items.flatMap((source) => source.files).map((file) => [file.path, file]));
+  const mergedOf = once((path: string) => mergeClassTemplates(sources.get(path)!.code, path));
+  const styleMapOf = once((style: string) =>
+    readStyleMap(readFileSync(join(folder, "src/styles", `style-${style}.css`), "utf8")),
   );
-  const written = new Map<string, string>();
-  const put = (path: string, value: unknown) =>
-    written.set(path, typeof value === "string" ? value : `${JSON.stringify(value, null, 2)}\n`);
+  const written = new Map<string, () => string>();
+  const put = (path: string, value: () => unknown) => written.set(path, () => `${JSON.stringify(value(), null, 2)}\n`);
+  const fixed: RegistryItem[] = [...fonts, ...THEMES];
 
   for (const { name } of STYLES.filter((style) => !styles || styles.includes(style.name))) {
-    const styleMap = readStyleMap(readFileSync(join(folder, "src/styles", `style-${name}.css`), "utf8"));
-    const styled = items.map((source) => withContent(source, name, merged, styleMap));
-    const all = [...styleItems, ...styled, ...fonts, ...THEMES].map((item) => registryItemSchema.parse(item));
-    put(`styles/${name}/registry.json`, describe(all.map(withoutContent)));
-    for (const item of all) {
-      put(`styles/${name}/${item.name}.json`, { $schema: ITEM_SCHEMA, ...item });
+    put(`styles/${name}/registry.json`, () =>
+      describe(
+        [...styleItems, ...items.map((source) => withFiles(source, name)), ...fixed].map((item) =>
+          withoutContent(registryItemSchema.parse(item)),
+        ),
+      ),
+    );
+    const putItem = (item: string, value: () => RegistryItem) =>
+      put(`styles/${name}/${item}.json`, () => ({ $schema: ITEM_SCHEMA, ...registryItemSchema.parse(value()) }));
+    for (const item of styleItems) {
+      putItem(item.name, () => item);
+    }
+    for (const source of items) {
+      putItem(source.item.name, () =>
+        withFiles(source, name, (path) => transformStyleMap(mergedOf(path), styleMapOf(name))),
+      );
+    }
+    for (const item of fixed) {
+      putItem(item.name, () => item);
     }
   }
 
-  put(
-    "styles/index.json",
-    STYLES.map(({ name, title }) => ({ name, label: title })),
-  );
-  put(
-    "index.json",
-    componentItems.map(({ item }) => item).filter(({ type }) => type === "registry:ui"),
-  );
-  put("registries.json", [
+  put("styles/index.json", () => STYLES.map(({ name, title }) => ({ name, label: title })));
+  put("index.json", () => componentItems.map(({ item }) => item).filter(({ type }) => type === "registry:ui"));
+  put("registries.json", () => [
     {
       name: "@statosphere",
       homepage: "https://ui.statosphere.dev",
@@ -59,16 +67,15 @@ export function createRegistry({ components: folder, blocks, styles }: RegistryO
       description: "The components of shadcn/ui, ported to StatoSphere.",
     },
   ]);
-  put("config.json", {
+  put("config.json", () => ({
     presets: Object.values(DEFAULT_PRESETS).map((preset) => ({
       name: preset.style,
       ...preset,
       base: "statosphere",
       item: "Item",
     })),
-  });
-  put(
-    "icons/index.json",
+  }));
+  put("icons/index.json", () =>
     Object.fromEntries(
       Object.keys(iconLibraries).map((library) => [
         library,
@@ -77,34 +84,38 @@ export function createRegistry({ components: folder, blocks, styles }: RegistryO
     ),
   );
   for (const color of BASE_COLORS) {
-    put(`colors/${color.name}.json`, getColor(color));
+    put(`colors/${color.name}.json`, () => getColor(color));
   }
-  put("colors/index.json", {
+  put("colors/index.json", () => ({
     inherit: "inherit",
     current: "currentColor",
     transparent: "transparent",
     black: channels({ hex: "#000000", rgb: "rgb(0,0,0)", hsl: "hsl(0,0%,0%)", oklch: "oklch(0.00,0.00,0)" }),
     white: channels({ hex: "#ffffff", rgb: "rgb(255,255,255)", hsl: "hsl(0,0%,100%)", oklch: "oklch(1.00,0.00,0)" }),
     ...Object.fromEntries(Object.entries(tailwindColors).map(([name, shades]) => [name, shades.map(channels)])),
-  });
+  }));
 
   return { files: written, items: items.length };
 }
 
-function withContent(
-  { item, files }: SourceItem,
-  style: string,
-  merged: Map<string, string>,
-  styleMap: StyleMap,
-): RegistryItem {
+function once<T>(make: (key: string) => T) {
+  const made = new Map<string, T>();
+  return (key: string): T => {
+    if (!made.has(key)) {
+      made.set(key, make(key));
+    }
+    return made.get(key)!;
+  };
+}
+
+function withFiles({ item, files }: SourceItem, style: string, contentOf?: (path: string) => string): RegistryItem {
   return {
     ...item,
     files: files.map(({ path, type, target }) => ({
       path: `registry/${style}/${path}`,
-      content: dropUnstyled(transformStyleMap(merged.get(path)!, styleMap)).replaceAll(
-        "@/registry/{style}/",
-        `@/registry/${style}/`,
-      ),
+      ...(contentOf && {
+        content: dropUnstyled(contentOf(path)).replaceAll("@/registry/{style}/", `@/registry/${style}/`),
+      }),
       type,
       ...(target && { target }),
     })) as RegistryItem["files"],

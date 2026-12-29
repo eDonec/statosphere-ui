@@ -52,6 +52,7 @@ export function runSonner(section: HTMLElement, show: (places: SonnerPlace[]) =>
   let interacting = false;
   let inside = false;
   let before: HTMLElement | null = null;
+  let raise = (): boolean => false;
   let swipe: { item: Item; element: HTMLElement; start: number; x: number; y: number; axis?: "x" | "y"; far: [number, number] } | undefined;
 
   const on = <Name extends keyof HTMLElementEventMap>(to: EventTarget, type: Name, run: (event: HTMLElementEventMap[Name]) => void): void =>
@@ -188,6 +189,10 @@ export function runSonner(section: HTMLElement, show: (places: SonnerPlace[]) =>
   const draw = (next = items): void => {
     items = next;
     if (items.length <= 1) expanded = false;
+    if (items.length && raise()) {
+      requestAnimationFrame(() => stop.signal.aborted || draw());
+      return;
+    }
     const theme = look();
     const dir = line();
     show(
@@ -208,6 +213,7 @@ export function runSonner(section: HTMLElement, show: (places: SonnerPlace[]) =>
       item.height = element.getBoundingClientRect().height;
       element.style.height = height;
       item.mounted = true;
+      sizes.observe(element.querySelector("[data-content]")!);
     }
     paint();
     clock();
@@ -390,15 +396,17 @@ export function runSonner(section: HTMLElement, show: (places: SonnerPlace[]) =>
   own.observe(section, { attributeFilter: ["data-sonner"] });
   const above = new MutationObserver(follow);
   above.observe(root, { attributeFilter: ["class", "dir"] });
+  const sizes = new ResizeObserver(follow);
   dark.addEventListener("change", follow, { signal: stop.signal });
   read();
-  keepOnTop(section, () => items.length > 0, paint, stop.signal);
+  raise = keepOnTop(section, () => items.length > 0, paint, stop.signal);
   const leave = enter(room);
   return () => {
     leave();
     stop.abort();
     own.disconnect();
     above.disconnect();
+    sizes.disconnect();
     for (const { timer } of items) clearTimeout(timer);
   };
 }

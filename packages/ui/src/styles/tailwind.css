@@ -24,6 +24,13 @@
   }
 }
 
+@custom-variant first (&:nth-child(1 of :where(:not(template, script, [data-shield]))));
+@custom-variant last (&:nth-last-child(1 of :where(:not(template, script, [data-shield]))));
+@custom-variant only (&:nth-child(1 of :where(:not(template, script, [data-shield]))):where(:nth-last-child(1 of :where(:not(template, script, [data-shield])))));
+@custom-variant nth-last-2 (&:nth-last-child(2 of :where(:not(template, script, [data-shield]))));
+@custom-variant odd (&:nth-child(odd of :where(:not(template, script, [data-shield]))));
+@custom-variant even (&:nth-child(even of :where(:not(template, script, [data-shield]))));
+
 @custom-variant data-open {
   &:where([data-state="open"]),
   &:where([data-open]:not([data-open="false"])),

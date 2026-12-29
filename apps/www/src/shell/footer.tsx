@@ -7,8 +7,8 @@ const Out = ({ href, children }: { href: string; children: Children }) => (
   </a>
 );
 
-export const Footer = () => (
-  <footer class="group-has-[.docs-nav]/body:pb-20 group-has-[.section-soft]/body:bg-surface/40 group-has-[[data-slot=designer]]/body:hidden group-has-[[data-slot=docs]]/body:hidden group-has-[.docs-nav]/body:sm:pb-0 dark:bg-transparent dark:group-has-[.section-soft]/body:bg-surface/40 3xl:fixed:bg-transparent">
+export const Footer = ({ soft }: { soft: boolean }) => (
+  <footer class={["3xl:fixed:bg-transparent", soft ? "bg-surface/40" : "dark:bg-transparent"]}>
     <div class="container-wrapper px-4 xl:px-6">
       <div class="flex min-h-(--footer-height) items-center justify-between">
         <p class="w-full px-1 py-3 text-center text-xs leading-loose text-balance text-muted-foreground sm:text-sm">

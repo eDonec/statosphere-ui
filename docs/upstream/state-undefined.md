@@ -25,4 +25,4 @@ The same holds for an optional prop without a default, `{ selected }: { selected
 
 Nothing: `null` stands in. The API differs from shadcn's where it says `undefined`.
 
-Still in 0.7.0: `SS1131` for `undefined`.
+Still in 0.8.1: `SS1131` for `undefined`.

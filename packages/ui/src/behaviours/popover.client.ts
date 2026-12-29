@@ -1,4 +1,5 @@
-import { follow, opener, reflect, shield, tabbables, triggersOf } from "./popup";
+import { follow, opener, reflect, resized, tabbables, triggersOf } from "./popup";
+import { shield } from "./shield";
 
 export default (popup: HTMLElement, { open }: { open?: boolean }) => {
   const stop = new AbortController();
@@ -81,9 +82,12 @@ export default (popup: HTMLElement, { open }: { open?: boolean }) => {
       { signal },
     );
   }
-  if (open) popup.showPopover();
-  else if (popup.matches(":popover-open")) begin();
-  reflect(popup, popup.matches(":popover-open"));
+  const settle = (): void => reflect(popup, popup.matches(":popover-open"));
+  if (open) {
+    popup.showPopover();
+    resized(popup, settle, signal);
+  } else if (popup.matches(":popover-open")) begin();
+  settle();
 
   return () => stop.abort();
 };

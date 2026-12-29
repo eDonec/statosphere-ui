@@ -127,6 +127,12 @@ test("the code of the chosen theme opens and is copied", async ({ page, context 
   expect(copied).toContain("\n.dark {\n");
 });
 
+test("a star variant on a component wins over the one that the component writes", async ({ page }) => {
+  await page.goto("/examples/dashboard/");
+  const value = page.locator("[data-slot=select-trigger][aria-label=Reviewer] > [data-slot=select-value]").first();
+  await expect(value).toHaveCSS("display", "block");
+});
+
 test("the dashboard hides a column, turns a tab and opens a section", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/examples/dashboard/");
@@ -346,3 +352,62 @@ for (const path of ["/", "/colors/", "/examples/authentication/", "/examples/das
     });
   }
 }
+
+test("the code of an example comes whole when it is opened, and is copied whole", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/docs/components/badge/");
+  const code = page.locator("[data-slot=code]").first();
+  const lines = code.locator("[data-line]");
+  await expect(lines).toHaveCount(5);
+  await code.getByRole("button", { name: "View Code" }).click();
+  await expect(lines.last()).toHaveText("}");
+  await code.getByRole("button", { name: "Copy" }).click();
+  const copied = () => page.evaluate(() => navigator.clipboard.readText());
+  await expect.poll(copied).toMatch(/^import [\s\S]*export default function BadgeDemo[\s\S]*\n}\s*$/);
+});
+
+test("the sidebar of the documentation keeps its place from page to page", async ({ page }) => {
+  await page.goto("/docs/components/button/");
+  const place = () => page.locator("nav[aria-label=Documentation]").evaluate((nav) => nav.scrollTop);
+  const link = page.locator("nav[aria-label=Documentation]").getByRole("link", { name: "Popover", exact: true });
+  await link.scrollIntoViewIfNeeded();
+  const before = await place();
+  expect(before).toBeGreaterThan(0);
+  await link.click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Popover");
+  expect(Math.abs((await place()) - before)).toBeLessThan(2);
+});
+
+test("the search is gone in the frame after Escape, and opens again whole and at its top", async ({ page }) => {
+  await page.goto("/docs/");
+  const panel = page.locator("header [data-slot=dialog-content]");
+  const rows = panel.locator("[data-slot=command-item]");
+  await page.keyboard.press("Control+k");
+  await expect.poll(() => rows.count()).toBeGreaterThan(300);
+  const all = await rows.count();
+  await page.keyboard.type("button");
+  await expect.poll(() => rows.count()).toBeLessThan(100);
+  await page.evaluate(() => {
+    addEventListener("keydown", () => requestAnimationFrame(() => requestAnimationFrame(() => Object.assign(window, { gone: !document.querySelector("header [data-slot=dialog-content]")!.checkVisibility() }))), { once: true });
+  });
+  await page.keyboard.press("Escape");
+  await expect.poll(() => page.evaluate(() => (window as unknown as { gone?: boolean }).gone)).toBe(true);
+  await page.keyboard.press("Control+k");
+  await expect(rows).toHaveCount(all);
+  await expect(rows.first()).toHaveAttribute("aria-selected", "true");
+  const list = panel.locator("[data-slot=command-list]");
+  expect(await list.evaluate((element) => element.scrollTop)).toBe(0);
+  const height = await list.evaluate((element) => element.scrollHeight);
+  await panel.locator("[data-slot=command-group]").evaluateAll((groups) => groups.forEach((group) => ((group as HTMLElement).style.contentVisibility = "visible")));
+  expect(await list.evaluate((element) => element.scrollHeight)).toBe(height);
+});
+
+test("a change of theme leaves no colour on its way", async ({ page }) => {
+  await page.goto("/docs/components/button/");
+  const moving = await page.evaluate(() => {
+    document.querySelector<HTMLElement>("[data-switch=mode]")!.click();
+    return document.getAnimations().filter((change) => change instanceof CSSTransition && change.playState === "running").length;
+  });
+  expect(moving).toBe(0);
+  await expect(page.locator("html")).toHaveClass(/dark/);
+});

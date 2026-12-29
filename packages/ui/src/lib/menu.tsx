@@ -25,7 +25,6 @@ export const MenuDisabled = $context<boolean>(false);
 export const MenuBar = $context<{ modal: boolean } | null>(null);
 const GroupContext = $context<string | null>(null);
 const RadioContext = $context.live<{ picked: Choice | null; asked: Choice | null }>();
-export const MenuColor = $context<"default" | "inverted" | "default-translucent" | "inverted-translucent">("default");
 
 const anchorOf = (id: string): string => `--${id}`;
 
@@ -119,7 +118,6 @@ export type MenuPopupProps = Props<"div"> & Placement & { sub?: boolean; finalFo
 export function MenuPopup({ sub = false, finalFocus, side = "bottom", align = "start", sideOffset = 0, alignOffset = 0, class: look, style, ...props }: MenuPopupProps) {
   const { id, modal, atCursor, lying, options } = $use(MenuContext);
   const disabled = $use(MenuDisabled);
-  const color = $use(MenuColor);
   const attributes = {
     id,
     popover: atCursor ? "manual" : "auto",
@@ -130,7 +128,7 @@ export function MenuPopup({ sub = false, finalFocus, side = "bottom", align = "s
     "data-align": align,
     "data-lying": lying ? "" : undefined,
     "aria-disabled": disabled || undefined,
-    class: cn(placed(side, align), atCursor ? "at-cursor" : sub && "any-side", "outline-none", look, color.startsWith("inverted") && "dark", color.endsWith("translucent") && "cn-menu-translucent"),
+    class: cn(placed(side, align), atCursor ? "at-cursor" : sub && "any-side", "outline-none", look),
     style: styled(offsets(anchorOf(id), sideOffset, alignOffset), style),
   } as const;
   return (

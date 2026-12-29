@@ -1,7 +1,7 @@
 import { join } from "node:path";
 import { createRegistry } from "../../../packages/cli/scripts/registry/create.ts";
 
-let files: Map<string, string> | undefined;
+let files: ReturnType<typeof createRegistry>["files"] | undefined;
 
 const registry = () =>
   (files ??= createRegistry({
@@ -10,9 +10,9 @@ const registry = () =>
   }).files);
 
 export const registryFile = (path: string) => {
-  const content = registry().get(path);
-  if (content === undefined) throw new Error(`The registry has no ${path}.`);
-  return content;
+  const contentOf = registry().get(path);
+  if (!contentOf) throw new Error(`The registry has no ${path}.`);
+  return contentOf();
 };
 
 export const registryPaths = (pattern: RegExp) =>

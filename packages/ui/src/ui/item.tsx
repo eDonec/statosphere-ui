@@ -77,7 +77,7 @@ export function ItemMedia({ class: look, variant = "default", ...props }: Props<
 }
 
 export function ItemContent({ class: look, ...props }: Props<"div">) {
-  return <div data-slot="item-content" class={cn("cn-item-content flex flex-1 flex-col [&+[data-slot=item-content]]:flex-none", look)} {...props} />;
+  return <div data-slot="item-content" class={cn("cn-item-content flex flex-1 flex-col [:is(&,&+template)+[data-slot=item-content]]:flex-none", look)} {...props} />;
 }
 
 export function ItemTitle({ class: look, ...props }: Props<"div">) {

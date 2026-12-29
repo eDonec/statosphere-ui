@@ -1,3 +1,4 @@
+import { toast } from "@statosphere/ui/lib/sonner";
 import { pick } from "../lib/pick";
 
 type Format = "className" | "hex" | "rgb" | "hsl" | "oklch" | "var";
@@ -13,7 +14,6 @@ const values: Record<Format, (swatch: HTMLElement) => string> = {
 
 export default (palettes: HTMLElement) => {
   const listening = new AbortController();
-  const status = palettes.querySelector<HTMLElement>("[role=status]")!;
   let format: Format = "hsl";
   let copied: string | undefined;
 
@@ -53,7 +53,7 @@ export default (palettes: HTMLElement) => {
       const value = values[format](swatch);
       await navigator.clipboard.writeText(value);
       copied = swatch.dataset.color;
-      status.textContent = `Copied ${value} to clipboard.`;
+      toast.success(`Copied ${value} to clipboard.`);
       mark();
       keep();
     },

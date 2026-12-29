@@ -2,6 +2,7 @@ import refusePress from "../behaviours/refuse-press.client";
 import type { Props } from "../lib/props";
 import { cn } from "../lib/cn";
 import { Slot } from "../lib/slot";
+import { styled } from "../lib/style";
 import { variants, type VariantProps } from "../lib/variants";
 
 const base =
@@ -41,6 +42,7 @@ export function Button({
   "aria-disabled": ariaDisabled = null,
   "data-disabled": dataDisabled = null,
   children,
+  style,
   ...props
 }: ButtonProps & { focusableWhenDisabled?: boolean }) {
   const slot = $use(Slot);
@@ -55,6 +57,7 @@ export function Button({
       {...slot?.attributes}
       {...(focusableWhenDisabled ? { use: refusePress, tabindex: 0 } : {})}
       {...props}
+      style={slot?.attributes.style ? styled(slot.attributes.style, style) : style}
       disabled={!focusableWhenDisabled && (disabled || held)}
       aria-disabled={focusableWhenDisabled && disabled ? "true" : (ariaDisabled ?? heldAria)}
       data-disabled={focusableWhenDisabled && disabled ? "" : (dataDisabled ?? heldData)}

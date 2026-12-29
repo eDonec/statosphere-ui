@@ -12,6 +12,7 @@ import {
 } from "@statosphere/ui/dropdown-menu"
 import { Input } from "@statosphere/ui/input"
 import { Label } from "@statosphere/ui/label"
+import { toast } from "@statosphere/ui/lib/sonner"
 import {
   Select,
   SelectContent,
@@ -285,7 +286,19 @@ export function DataTable({ data }: { data: Section[] }) {
                       </Badge>
                     </TableCell>
                     <TableCell hidden={!columns.target}>
-                      <form onSubmit={(event) => event.preventDefault()}>
+                      <form
+                        onSubmit={(event) => {
+                          event.preventDefault()
+                          toast.promise(
+                            new Promise((resolve) => setTimeout(resolve, 1000)),
+                            {
+                              loading: `Saving ${item.header}`,
+                              success: "Done",
+                              error: "Error",
+                            }
+                          )
+                        }}
+                      >
                         <Label for={`${item.id}-target`} class="sr-only">
                           Target
                         </Label>
@@ -297,7 +310,19 @@ export function DataTable({ data }: { data: Section[] }) {
                       </form>
                     </TableCell>
                     <TableCell hidden={!columns.limit}>
-                      <form onSubmit={(event) => event.preventDefault()}>
+                      <form
+                        onSubmit={(event) => {
+                          event.preventDefault()
+                          toast.promise(
+                            new Promise((resolve) => setTimeout(resolve, 1000)),
+                            {
+                              loading: `Saving ${item.header}`,
+                              success: "Done",
+                              error: "Error",
+                            }
+                          )
+                        }}
+                      >
                         <Label for={`${item.id}-limit`} class="sr-only">
                           Limit
                         </Label>

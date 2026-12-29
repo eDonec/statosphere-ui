@@ -1,6 +1,15 @@
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 
 const classes = (page: Page) => page.locator("html").getAttribute("class");
+
+const choose = async (item: Locator) => {
+  await expect(item).toBeVisible();
+  await item.evaluate(async (element) => {
+    const popup = element.closest("[popover]") ?? element;
+    await Promise.allSettled(popup.getAnimations({ subtree: true }).map(({ finished }) => finished));
+  });
+  await item.click();
+};
 
 test("the mode is switched by the button and by the key, and is kept", async ({ page }) => {
   await page.goto("/");
@@ -59,9 +68,9 @@ test("a swatch copies its colour in the chosen format, and both are kept", async
   const values = { className: "red-500", hex: "#ef4444", rgb: "239 68 68", hsl: "0 84.2% 60.2%", oklch: "oklch(0.64 0.21 25)", var: "--color-red-500" };
   for (const [format, value] of Object.entries(values)) {
     await page.locator("#red").getByRole("combobox", { name: "Format" }).click();
-    await page.getByRole("option", { name: new RegExp(`^${format} `) }).click();
+    await choose(page.getByRole("option", { name: new RegExp(`^${format} `) }));
     await page.getByRole("button", { name: "Copy red-500" }).click();
-    await expect(page.getByRole("status")).toHaveText(`Copied ${value} to clipboard.`);
+    await expect(page.locator("[data-sonner-toast]").filter({ hasText: `Copied ${value} to clipboard.` })).toBeVisible();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(value);
   }
   await page.reload();
@@ -74,7 +83,7 @@ test("a swatch copies its colour in the chosen format, and both are kept", async
 test("the palette of the examples follows the visitor to the next example", async ({ page }) => {
   await page.goto("/examples/authentication/");
   await page.getByRole("combobox", { name: "Theme" }).click();
-  await page.getByRole("option", { name: "Blue" }).click();
+  await choose(page.getByRole("option", { name: "Blue" }));
   await expect(page.locator("html")).toHaveClass(/theme-blue/);
   await page.goto("/examples/rtl/");
   await expect(page.locator("html")).toHaveClass(/theme-blue/);
@@ -95,7 +104,7 @@ test("the RTL example shows one language at a time", async ({ page }) => {
   await page.goto("/examples/rtl/");
   await expect(page.locator("[data-lang=ar]").first()).toBeVisible();
   await page.getByRole("combobox", { name: "Language" }).click();
-  await page.getByRole("option", { name: /Hebrew/ }).click();
+  await choose(page.getByRole("option", { name: /Hebrew/ }));
   await expect(page.locator("[data-lang=he]").first()).toBeVisible();
   await expect(page.locator("[data-lang=ar]").first()).toBeHidden();
 });
@@ -105,7 +114,7 @@ test("the code of the chosen theme opens and is copied", async ({ page, context 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/examples/dashboard/");
   await page.getByRole("combobox", { name: "Theme" }).click();
-  await page.getByRole("option", { name: "Rose" }).click();
+  await choose(page.getByRole("option", { name: "Rose" }));
   await page.getByRole("button", { name: "Copy Code" }).click();
   const dialog = page.getByRole("dialog", { name: "rose" });
   await expect(dialog).toContainText("--primary: oklch(");
@@ -122,7 +131,7 @@ test("the dashboard hides a column, turns a tab and opens a section", async ({ p
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/examples/dashboard/");
   await page.getByRole("button", { name: "Customize Columns" }).click();
-  await page.getByRole("menuitemcheckbox", { name: "limit" }).click();
+  await choose(page.getByRole("menuitemcheckbox", { name: "limit" }));
   await expect(page.getByRole("columnheader", { name: "Limit" })).toBeHidden();
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Cover page" }).click();
@@ -172,11 +181,13 @@ test("the playground picks a model and a preset, and opens its dialogs", async (
   await page.keyboard.press("Enter");
   await expect(page.getByRole("combobox", { name: "Model" })).toHaveText("code-cushman-001");
   await page.getByRole("combobox").filter({ hasText: "Load a preset..." }).click();
-  await page.getByRole("option", { name: "Explain code" }).click();
+  await choose(page.getByRole("option", { name: "Explain code" }));
   await expect(page.getByRole("combobox").filter({ hasText: "Explain code" })).toBeVisible();
   await page.getByRole("button", { name: "Actions" }).click();
-  await page.getByRole("menuitem", { name: "Delete preset" }).click();
-  await page.getByRole("alertdialog", { name: "Are you absolutely sure?" }).getByRole("button", { name: "Cancel" }).click();
+  await choose(page.getByRole("menuitem", { name: "Delete preset" }));
+  await page.getByRole("alertdialog", { name: "Are you absolutely sure?" }).getByRole("button", { name: "Delete" }).click();
+  await expect(page.locator("[data-sonner-toast][data-type=success]")).toHaveText("This preset has been deleted.");
+  await expect(page.getByRole("alertdialog")).toBeHidden();
   await page.getByRole("tab", { name: "Edit" }).click();
   await expect(page.getByLabel("Instructions")).toBeVisible();
 });
@@ -186,7 +197,7 @@ test("the prompt takes a mention once and gives it back", async ({ page }) => {
   await page.goto("/examples/rtl/");
   const board = page.locator("[data-lang=ar]").first();
   await board.getByRole("button", { name: "أضف سياق" }).click();
-  await board.getByRole("option", { name: "maxleiter" }).click();
+  await choose(board.getByRole("option", { name: "maxleiter" }));
   const chip = board.getByRole("button", { name: "maxleiter" });
   await expect(chip).toBeVisible();
   await expect(board.getByRole("option", { name: "maxleiter", includeHidden: true }).first()).toHaveAttribute("aria-disabled", "true");
@@ -201,7 +212,7 @@ test("the tasks sort, filter, hide a column, select and turn the page", async ({
   const rows = page.locator("tbody tr:not([hidden])");
   await expect(rows).toHaveCount(25);
   await page.getByRole("button", { name: "Title" }).click();
-  await page.getByRole("menuitem", { name: "Desc" }).click();
+  await choose(page.getByRole("menuitem", { name: "Desc" }));
   await expect(rows.first()).toContainText("You can't");
   await page.getByRole("button", { name: "Go to next page" }).click();
   await expect(page.getByText("Page 2 of 4")).toBeVisible();
@@ -210,7 +221,7 @@ test("the tasks sort, filter, hide a column, select and turn the page", async ({
   await rows.first().getByRole("checkbox").uncheck();
   await expect(page.getByText("24 of 100 row(s) selected.")).toBeVisible();
   await page.getByRole("button", { name: "Status" }).first().click();
-  await page.getByRole("option", { name: "Done" }).click();
+  await choose(page.getByRole("option", { name: "Done" }));
   await expect(page.getByText("Page 1 of")).toBeVisible();
   for (const text of await rows.allInnerTexts()) expect(text).toContain("Done");
   await page.keyboard.press("Escape");
@@ -220,11 +231,11 @@ test("the tasks sort, filter, hide a column, select and turn the page", async ({
   await page.getByRole("button", { name: "Reset" }).click();
   await expect(rows).toHaveCount(25);
   await page.getByRole("button", { name: "View" }).click();
-  await page.getByRole("menuitemcheckbox", { name: "priority" }).click();
+  await choose(page.getByRole("menuitemcheckbox", { name: "priority" }));
   await expect(page.getByRole("columnheader", { name: "Priority" })).toBeHidden();
   await page.keyboard.press("Escape");
   await page.getByRole("combobox", { name: "Rows per page" }).click();
-  await page.getByRole("option", { name: "50" }).click();
+  await choose(page.getByRole("option", { name: "50" }));
   await expect(rows).toHaveCount(50);
 });
 
@@ -235,7 +246,7 @@ test("each task has a menu of its own, and its label is the one that is checked"
   for (const [at, label] of [[0, "Documentation"], [2, "Bug"]] as const) {
     await rows.nth(at).getByRole("button", { name: "Open menu" }).click();
     await expect(page.getByRole("menuitem", { name: "Make a copy" })).toBeVisible();
-    await page.getByRole("menuitem", { name: "Labels" }).click();
+    await choose(page.getByRole("menuitem", { name: "Labels" }));
     await expect(page.getByRole("menuitemradio", { checked: true })).toHaveText(label);
     await page.keyboard.press("Escape");
     await page.keyboard.press("Escape");
@@ -249,17 +260,17 @@ test("the header of a column sorts both ways and hides it, and the menu of the v
   const rows = page.locator("tbody tr:not([hidden])");
   const head = page.getByRole("columnheader", { name: "Priority" });
   await head.getByRole("button").click();
-  await page.getByRole("menuitem", { name: "Asc" }).click();
+  await choose(page.getByRole("menuitem", { name: "Asc" }));
   await expect(rows.first()).toContainText("High");
   await head.getByRole("button").click();
-  await page.getByRole("menuitem", { name: "Desc" }).click();
+  await choose(page.getByRole("menuitem", { name: "Desc" }));
   await expect(rows.first()).toContainText("Medium");
   await head.getByRole("button").click();
-  await page.getByRole("menuitem", { name: "Hide" }).click();
+  await choose(page.getByRole("menuitem", { name: "Hide" }));
   await expect(head).toBeHidden();
   await expect(rows.first().getByText("Medium")).toBeHidden();
   await page.getByRole("button", { name: "View" }).click();
-  await page.getByRole("menuitemcheckbox", { name: "priority" }).click();
+  await choose(page.getByRole("menuitemcheckbox", { name: "priority" }));
   await expect(head).toBeVisible();
 });
 
@@ -270,16 +281,56 @@ test("two filters of the tasks count together, and one is cleared alone", async 
   const status = page.getByRole("button", { name: /^Status/ }).first();
   const priority = page.getByRole("button", { name: /^Priority/ }).first();
   await status.click();
-  await page.getByRole("option", { name: "Todo" }).click();
+  await choose(page.getByRole("option", { name: "Todo" }));
   await page.keyboard.press("Escape");
   await priority.click();
-  await page.getByRole("option", { name: "High" }).click();
+  await choose(page.getByRole("option", { name: "High" }));
   for (const text of await rows.allInnerTexts()) expect(text).toMatch(/Todo[\s\S]*High/);
-  await page.getByRole("option", { name: "Clear filters" }).click();
+  await choose(page.getByRole("option", { name: "Clear filters" }));
   await page.keyboard.press("Escape");
   await expect(status).toHaveText(/Todo/, { useInnerText: true });
   await expect(priority).toHaveText("Priority", { useInnerText: true });
 });
+
+test("an amount of the dashboard says that it is saved", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/examples/dashboard/");
+  await page.locator("[id='1-target']").press("Enter");
+  const said = page.locator("[data-sonner-toast]");
+  await expect(said).toHaveText("Saving Cover page");
+  await expect(said).toHaveText("Done");
+  await expect(page).toHaveURL(/\/examples\/dashboard\/$/);
+});
+
+for (const path of ["/", "/docs/", "/colors/", "/examples/tasks/"]) {
+  test(`${path} preloads its font once, and no line moves up or down when it arrives late`, async ({ page }) => {
+    const asked: string[] = [];
+    await page.route("**/*.woff2", async (route) => {
+      asked.push(new URL(route.request().url()).pathname);
+      await new Promise((done) => setTimeout(done, 600));
+      await route.continue();
+    });
+    await page.addInitScript(() => {
+      const seen: number[][] = [];
+      Object.assign(window, { seen });
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries() as unknown as { sources: { previousRect: DOMRect; currentRect: DOMRect }[] }[])
+          for (const { previousRect: before, currentRect: after } of entry.sources) seen.push([after.y - before.y, after.height - before.height, after.x - before.x]);
+      }).observe({ type: "layout-shift", buffered: true });
+    });
+    await page.goto(path);
+    const preloaded = await page.locator("link[rel=preload][as=font]").evaluateAll((links) => links.map((link) => new URL((link as HTMLLinkElement).href).pathname));
+    expect(preloaded[0]).toContain("geist-latin-wght-normal");
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => [...document.fonts].some(({ family, status }) => family.includes("Geist Variable") && status === "loaded"))).toBe(true);
+    for (const font of preloaded) expect(asked.filter((each) => each === font)).toHaveLength(1);
+    for (const [down, taller, across] of await page.evaluate(() => (window as unknown as { seen: number[][] }).seen)) {
+      expect([down, taller]).toEqual([0, 0]);
+      expect(Math.abs(across!)).toBeLessThan(8);
+    }
+  });
+}
 
 for (const path of ["/", "/colors/", "/examples/authentication/", "/examples/dashboard/", "/examples/tasks/", "/examples/playground/", "/examples/rtl/", "/404.html"]) {
   for (const width of [360, 768, 1440]) {

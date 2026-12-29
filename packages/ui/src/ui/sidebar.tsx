@@ -9,6 +9,7 @@ import { Input } from "./input";
 import { Separator, type SeparatorProps } from "./separator";
 import { Skeleton } from "./skeleton";
 import { Tooltip, TooltipContent, type TooltipContentProps, TooltipTrigger } from "./tooltip";
+import { styled } from "../lib/style";
 
 export const SidebarContext = $context.live<{ open: boolean; openMobile: boolean; isMobile: boolean }>();
 const SidebarRoot = $context<{ open: boolean; memory: string | null }>();
@@ -85,7 +86,7 @@ export function SidebarProvider({
     <div
       ref={wrapper}
       data-slot="sidebar-wrapper"
-      style={{ "--sidebar-width": "16rem", "--sidebar-width-icon": "3rem", ...(style as object | undefined) }}
+      style={styled({ "--sidebar-width": "16rem", "--sidebar-width-icon": "3rem" }, style)}
       class={cn("group/sidebar-wrapper flex min-h-svh w-full has-data-[variant=inset]:bg-sidebar", look)}
       {...props}
       onClick={(event) => {
@@ -242,14 +243,14 @@ export function SidebarGroup({ class: look, ...props }: Props<"div">) {
   return <div data-slot="sidebar-group" data-sidebar="group" class={cn("cn-sidebar-group relative flex w-full min-w-0 flex-col", look)} {...props} />;
 }
 
-export function SidebarGroupLabel({ class: look, render, children, ...props }: Props<"div"> & { render?: Render }) {
+export function SidebarGroupLabel({ class: look, render, children, style, ...props }: Props<"div"> & { render?: Render }) {
   const slot = $use(Slot);
   const attributes = { "data-slot": "sidebar-group-label", "data-sidebar": "group-label" };
   const own = cn("cn-sidebar-group-label flex shrink-0 items-center outline-hidden [&>svg]:shrink-0", look);
   return render ? (
     <Part render={render} attributes={{ ...attributes, ...(props as Attributes), class: own }} children={children} />
   ) : (
-    <div {...attributes} {...(slot?.attributes as object | undefined)} {...props} class={cn(own, slot?.attributes.class)}>
+    <div {...attributes} {...(slot?.attributes as object | undefined)} {...props} style={slot?.attributes.style ? styled(slot.attributes.style, style) : style} class={cn(own, slot?.attributes.class)}>
       <Slot.Provider value={null}>{children ?? slot?.children}</Slot.Provider>
     </div>
   );
@@ -258,14 +259,14 @@ export function SidebarGroupLabel({ class: look, render, children, ...props }: P
 const action =
   "flex items-center justify-center outline-hidden transition-transform group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 md:after:hidden [&>svg]:shrink-0";
 
-export function SidebarGroupAction({ class: look, render, children, ...props }: Props<"button"> & { render?: Render }) {
+export function SidebarGroupAction({ class: look, render, children, style, ...props }: Props<"button"> & { render?: Render }) {
   const slot = $use(Slot);
   const attributes = { "data-slot": "sidebar-group-action", "data-sidebar": "group-action" };
   const own = cn("cn-sidebar-group-action aspect-square", action, look);
   return render ? (
     <Part render={render} attributes={{ ...attributes, ...(props as Attributes), class: own }} children={children} />
   ) : (
-    <button type="button" {...attributes} {...slot?.attributes} {...props} class={cn(own, slot?.attributes.class)}>
+    <button type="button" {...attributes} {...slot?.attributes} {...props} style={slot?.attributes.style ? styled(slot.attributes.style, style) : style} class={cn(own, slot?.attributes.class)}>
       <Slot.Provider value={null}>{children ?? slot?.children}</Slot.Provider>
     </button>
   );
@@ -328,6 +329,7 @@ function MenuButton({
   size = "default",
   class: look,
   children,
+  style,
   ...props
 }: Omit<SidebarMenuButtonProps, "tooltip">) {
   const slot = $use(Slot);
@@ -350,6 +352,7 @@ function MenuButton({
       {...attributes}
       {...slot?.attributes}
       {...props}
+      style={slot?.attributes.style ? styled(slot.attributes.style, style) : style}
       data-active={isActive || undefined}
       class={`${cn(own, slot?.attributes.class)} ${looks.variant[variant]} ${looks.size[size]}`}
     >
@@ -358,7 +361,7 @@ function MenuButton({
   );
 }
 
-export function SidebarMenuAction({ class: look, render, showOnHover = false, children, ...props }: Props<"button"> & { render?: Render; showOnHover?: boolean }) {
+export function SidebarMenuAction({ class: look, render, showOnHover = false, children, style, ...props }: Props<"button"> & { render?: Render; showOnHover?: boolean }) {
   const slot = $use(Slot);
   const attributes = { "data-slot": "sidebar-menu-action", "data-sidebar": "menu-action" };
   const own = cn(
@@ -371,7 +374,7 @@ export function SidebarMenuAction({ class: look, render, showOnHover = false, ch
   return render ? (
     <Part render={render} attributes={{ ...attributes, ...(props as Attributes), class: own }} children={children} />
   ) : (
-    <button type="button" {...attributes} {...slot?.attributes} {...props} class={cn(own, slot?.attributes.class)}>
+    <button type="button" {...attributes} {...slot?.attributes} {...props} style={slot?.attributes.style ? styled(slot.attributes.style, style) : style} class={cn(own, slot?.attributes.class)}>
       <Slot.Provider value={null}>{children ?? slot?.children}</Slot.Provider>
     </button>
   );
@@ -417,6 +420,7 @@ export function SidebarMenuSubButton({
   isActive = false,
   class: look,
   children,
+  style,
   ...props
 }: Props<"a"> & { render?: Render; size?: "sm" | "md"; isActive?: boolean }) {
   const slot = $use(Slot);
@@ -428,7 +432,7 @@ export function SidebarMenuSubButton({
   return render ? (
     <Part render={render} attributes={{ ...attributes, ...(props as Attributes), "data-active": isActive || undefined, class: own }} children={children} />
   ) : (
-    <a {...attributes} {...(slot?.attributes as object | undefined)} {...props} data-active={isActive || undefined} class={cn(own, slot?.attributes.class)}>
+    <a {...attributes} {...(slot?.attributes as object | undefined)} {...props} style={slot?.attributes.style ? styled(slot.attributes.style, style) : style} data-active={isActive || undefined} class={cn(own, slot?.attributes.class)}>
       <Slot.Provider value={null}>{children ?? slot?.children}</Slot.Provider>
     </a>
   );

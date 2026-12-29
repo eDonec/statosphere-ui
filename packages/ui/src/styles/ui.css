@@ -240,6 +240,42 @@
   margin-inline: 5px;
 }
 
+@position-try --beside {
+  position-area: self-x-end var(--beside);
+  justify-self: normal;
+  align-self: var(--beside-self, normal);
+  margin-block: var(--beside-gap, 5px);
+  margin-inline: var(--side-offset, 0px) 5px;
+}
+
+@position-try --below {
+  position-area: bottom var(--beside);
+  justify-self: var(--beside-self, normal);
+  align-self: normal;
+  margin-block: var(--side-offset, 0px) 5px;
+  margin-inline: var(--beside-gap, 5px);
+}
+
+@utility any-side {
+  &:where(.side-top, .side-bottom) {
+    position-try-fallbacks:
+      flip-block, flip-inline, flip-block flip-inline,
+      --beside, --beside flip-inline, --beside flip-block, --beside flip-block flip-inline,
+      --to-edge, flip-block --to-edge, --fit, flip-block --fit, var(--again, --fit);
+  }
+
+  &:where(.side-left, .side-right, .side-inline-start, .side-inline-end) {
+    position-try-fallbacks:
+      flip-inline, flip-block, flip-block flip-inline,
+      --below, --below flip-block, --below flip-inline, --below flip-block flip-inline,
+      --fit, flip-inline --fit, var(--again, --fit);
+  }
+
+  &:where(.along-x-end) {
+    --edge: self-start;
+  }
+}
+
 @utility within-window {
   &:where(.side-top, .side-bottom) {
     position-try-fallbacks:
@@ -313,30 +349,34 @@
   --area: top;
   --transform-origin: bottom var(--origin-x, center);
   margin-bottom: var(--side-offset, 0px);
+  margin-top: 5px;
 }
 
 @utility side-bottom {
   --area: bottom;
   --transform-origin: top var(--origin-x, center);
   margin-top: var(--side-offset, 0px);
+  margin-bottom: 5px;
 }
 
 @utility side-left {
   --area: left;
   --transform-origin: right var(--origin-y, center);
   margin-right: var(--side-offset, 0px);
+  margin-left: 5px;
 }
 
 @utility side-right {
   --area: right;
   --transform-origin: left var(--origin-y, center);
   margin-left: var(--side-offset, 0px);
+  margin-right: 5px;
 }
 
 @utility side-inline-start {
   --area: self-x-start;
   --transform-origin: right var(--origin-y, center);
-  margin-inline-end: var(--side-offset, 0px);
+  margin-inline: 5px var(--side-offset, 0px);
 
   &:where([dir="rtl"], [dir="rtl"] *) {
     --transform-origin: left var(--origin-y, center);
@@ -346,7 +386,7 @@
 @utility side-inline-end {
   --area: self-x-end;
   --transform-origin: left var(--origin-y, center);
-  margin-inline-start: var(--side-offset, 0px);
+  margin-inline: var(--side-offset, 0px) 5px;
 
   &:where([dir="rtl"], [dir="rtl"] *) {
     --transform-origin: right var(--origin-y, center);
@@ -354,9 +394,11 @@
 }
 
 @utility along-x-start {
+  --beside: span-self-y-end;
   --along: span-self-x-end;
   --origin-x: left;
-  margin-inline-start: var(--align-offset, 0px);
+  --beside-gap: var(--align-offset, 0px) 5px;
+  margin-inline: var(--beside-gap);
 
   &:where([dir="rtl"], [dir="rtl"] *) {
     --origin-x: right;
@@ -364,15 +406,19 @@
 }
 
 @utility along-x-center {
+  --beside: span-all;
+  --beside-self: anchor-center;
   --along: span-all;
   justify-self: anchor-center;
   translate: var(--align-offset, 0px) 0;
 }
 
 @utility along-x-end {
+  --beside: span-self-y-start;
   --along: span-self-x-start;
   --origin-x: right;
-  margin-inline-end: var(--align-offset, 0px);
+  --beside-gap: 5px var(--align-offset, 0px);
+  margin-inline: var(--beside-gap);
 
   &:where([dir="rtl"], [dir="rtl"] *) {
     --origin-x: left;
@@ -380,19 +426,25 @@
 }
 
 @utility along-y-start {
+  --beside: span-self-x-end;
   --along: span-self-y-end;
   --origin-y: top;
-  margin-block-start: var(--align-offset, 0px);
+  --beside-gap: var(--align-offset, 0px) 5px;
+  margin-block: var(--beside-gap);
 }
 
 @utility along-y-center {
+  --beside: span-all;
+  --beside-self: anchor-center;
   --along: span-all;
   align-self: anchor-center;
   translate: 0 var(--align-offset, 0px);
 }
 
 @utility along-y-end {
+  --beside: span-self-x-start;
   --along: span-self-y-start;
   --origin-y: bottom;
-  margin-block-end: var(--align-offset, 0px);
+  --beside-gap: 5px var(--align-offset, 0px);
+  margin-block: var(--beside-gap);
 }

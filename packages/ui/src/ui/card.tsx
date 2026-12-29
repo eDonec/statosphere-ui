@@ -1,6 +1,7 @@
 import { cn } from "../lib/cn";
 import type { Props } from "../lib/props";
 import { Slot } from "../lib/slot";
+import { styled } from "../lib/style";
 
 export function Card({ class: look, size = "default", ...props }: Props<"div"> & { size?: "default" | "sm" }) {
   return <div data-slot="card" class={cn("cn-card group/card flex flex-col", look)} {...props} data-size={size} />;
@@ -19,19 +20,19 @@ export function CardHeader({ class: look, ...props }: Props<"div">) {
   );
 }
 
-export function CardTitle({ class: look, children, ...props }: Props<"div">) {
+export function CardTitle({ class: look, children, style, ...props }: Props<"div">) {
   const slot = $use(Slot);
   return (
-    <div data-slot="card-title" {...slot?.attributes} {...props} class={cn("cn-card-title cn-font-heading", slot?.attributes.class, look)}>
+    <div data-slot="card-title" {...slot?.attributes} {...props} style={slot?.attributes.style ? styled(slot.attributes.style, style) : style} class={cn("cn-card-title cn-font-heading", slot?.attributes.class, look)}>
       <Slot.Provider value={null}>{children ?? slot?.children}</Slot.Provider>
     </div>
   );
 }
 
-export function CardDescription({ class: look, children, ...props }: Props<"div">) {
+export function CardDescription({ class: look, children, style, ...props }: Props<"div">) {
   const slot = $use(Slot);
   return (
-    <div data-slot="card-description" {...slot?.attributes} {...props} class={cn("cn-card-description", slot?.attributes.class, look)}>
+    <div data-slot="card-description" {...slot?.attributes} {...props} style={slot?.attributes.style ? styled(slot.attributes.style, style) : style} class={cn("cn-card-description", slot?.attributes.class, look)}>
       <Slot.Provider value={null}>{children ?? slot?.children}</Slot.Provider>
     </div>
   );

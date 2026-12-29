@@ -40,7 +40,7 @@ A way for a component to show an element that it was given with more attributes 
 3. **`style`** is merged property by property. The element's own value wins.
 4. **Any other attribute** that both have: the element's own wins.
 5. **Handlers** of both run, that of the element first. In Base UI it can stop the other with `event.preventBaseUIHandler()`; `event.defaultPrevented` would be enough for us.
-6. **`ref` and `use`** of both stay. `docs/upstream/use-in-a-spread.md` is the same need for a function in `render`.
+6. **`ref` and `use`** of both stay.
 7. **Children**: those of the element if it has any, else those of the part.
 8. **When the element is a component**, such as `render={<Button variant="outline" />}`, the same attributes and children reach it as props, under the same rules. Today it reads them from a context by hand, so a component of an author who does not know that context fails.
 9. **Nested**: `<DialogTrigger render={<SidebarMenuButton render={<a href="/x" />} />}>` puts the attributes of all three on the `<a>`.

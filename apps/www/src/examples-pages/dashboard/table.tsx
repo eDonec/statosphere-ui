@@ -24,6 +24,7 @@ import {
 } from "@statosphere/ui/icons/tabler";
 import { Input } from "@statosphere/ui/input";
 import { Label } from "@statosphere/ui/label";
+import { toast } from "@statosphere/ui/lib/sonner";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@statosphere/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@statosphere/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@statosphere/ui/tabs";
@@ -41,8 +42,16 @@ const size = 10;
 const sizes = ["10", "20", "30", "40", "50"].map((value) => ({ value, label: value }));
 const reviewers = ["Eddie Lake", "Jamik Tashpulatov"].map((value) => ({ value, label: value }));
 
-const Amount = ({ id, label, value }: { id: string; label: string; value: string }) => (
-  <>
+const save = (header: string) =>
+  toast.promise(new Promise((done) => setTimeout(done, 1000)), { loading: `Saving ${header}`, success: "Done", error: "Error" });
+
+const Amount = ({ id, header, label, value }: { id: string; header: string; label: string; value: string }) => (
+  <form
+    onSubmit={(event) => {
+      event.preventDefault();
+      save(header);
+    }}
+  >
     <Label for={id} class="sr-only">
       {label}
     </Label>
@@ -51,7 +60,7 @@ const Amount = ({ id, label, value }: { id: string; label: string; value: string
       value={value}
       class="h-8 w-16 border-transparent bg-transparent text-end shadow-none hover:bg-input/30 focus-visible:border focus-visible:bg-background dark:bg-transparent dark:hover:bg-input/30 dark:focus-visible:bg-input/30"
     />
-  </>
+  </form>
 );
 
 const RowMenu = () => (
@@ -100,10 +109,10 @@ const Row = ({ item }: { item: Section }) => (
       </Badge>
     </TableCell>
     <TableCell data-column="target">
-      <Amount id={`${item.id}-target`} label="Target" value={item.target} />
+      <Amount id={`${item.id}-target`} header={item.header} label="Target" value={item.target} />
     </TableCell>
     <TableCell data-column="limit">
-      <Amount id={`${item.id}-limit`} label="Limit" value={item.limit} />
+      <Amount id={`${item.id}-limit`} header={item.header} label="Limit" value={item.limit} />
     </TableCell>
     <TableCell data-column="reviewer">
       {item.reviewer === "Assign reviewer" ? (

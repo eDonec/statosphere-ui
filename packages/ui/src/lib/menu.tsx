@@ -6,6 +6,7 @@ import { type Placement, offsets, placed } from "./placement";
 import { Opening, type OpenProps } from "./opening";
 import type { Props } from "./props";
 import { type Attributes, ButtonPart, Part, type PartProps, type Render } from "./slot";
+import { styled } from "./style";
 
 interface Root {
   id: string;
@@ -74,7 +75,7 @@ export function MenuRoot({
 
 export type MenuTriggerProps = PartProps & { handle?: string; openOnHover?: boolean; delay?: number; closeDelay?: number };
 
-export function MenuTrigger({ handle, openOnHover = false, delay, closeDelay, disabled = false, ...props }: MenuTriggerProps) {
+export function MenuTrigger({ handle, openOnHover = false, delay, closeDelay, disabled = false, style, ...props }: MenuTriggerProps) {
   const around = $use(Outside);
   const id = handle ?? around;
   if (!id) throw new Error("A trigger that stands outside its menu needs `handle`, the `id` of the menu.");
@@ -89,7 +90,7 @@ export function MenuTrigger({ handle, openOnHover = false, delay, closeDelay, di
         "aria-haspopup": "menu",
         "aria-expanded": "false",
         popovertarget: id,
-        style: { "anchor-name": anchorOf(id) },
+        style: styled({ "anchor-name": anchorOf(id) }, style),
         ...(openOnHover ? { "data-hover": "", "data-delay": delay, "data-close-delay": closeDelay } : {}),
       }}
       {...props}
@@ -101,7 +102,7 @@ export type MenuAreaProps = Props<"div"> & { render?: Render };
 
 export function MenuArea({ render, style, children, ...props }: MenuAreaProps) {
   const { id } = $use(MenuContext);
-  const attributes = { id: `${id}-trigger`, style: { "-webkit-touch-callout": "none", ...(style as object | undefined) } };
+  const attributes = { id: `${id}-trigger`, style: styled({ "-webkit-touch-callout": "none" }, style) };
   return render ? (
     <Part render={render} attributes={{ ...attributes, ...(props as Attributes) }}>
       {children}
@@ -129,8 +130,8 @@ export function MenuPopup({ sub = false, finalFocus, side = "bottom", align = "s
     "data-align": align,
     "data-lying": lying ? "" : undefined,
     "aria-disabled": disabled || undefined,
-    class: cn(placed(side, align), atCursor && "at-cursor", "outline-none", look, color.startsWith("inverted") && "dark", color.endsWith("translucent") && "cn-menu-translucent"),
-    style: { ...offsets(anchorOf(id), sideOffset, alignOffset), ...(style as object | undefined) },
+    class: cn(placed(side, align), atCursor ? "at-cursor" : sub && "any-side", "outline-none", look, color.startsWith("inverted") && "dark", color.endsWith("translucent") && "cn-menu-translucent"),
+    style: styled(offsets(anchorOf(id), sideOffset, alignOffset), style),
   } as const;
   return (
     <div class="anchoring">
@@ -175,7 +176,7 @@ export function MenuSubTrigger({ disabled = false, label, openOnHover = true, de
       data-hover={openOnHover ? undefined : "false"}
       data-delay={delay}
       data-close-delay={closeDelay}
-      style={{ "anchor-name": anchorOf(id), ...(style as object | undefined) }}
+      style={styled({ "anchor-name": anchorOf(id) }, style)}
       {...props}
     />
   );

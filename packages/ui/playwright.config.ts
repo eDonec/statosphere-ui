@@ -12,7 +12,7 @@ export default defineConfig({
   workers: process.env.CI ? "100%" : "50%",
   timeout: 10_000,
   expect: { timeout: 2_000 },
-  reporter: [[process.env.CI ? "dot" : "list"], ["../../parity/tests/reporters/playwright.ts"]],
+  reporter: [[process.env.CI ? "dot" : "list"], ["../../parity/tests/reporters/playwright.ts"], ["./test/waiting.ts"]],
   use: { baseURL: address, contextOptions: { reducedMotion: "reduce" } },
   webServer: { command: `node test/serve.ts ${port}`, url: `${address}/button/Plain/`, reuseExistingServer: false },
   projects: [

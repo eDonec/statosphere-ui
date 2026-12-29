@@ -1,3 +1,4 @@
+import type { Children } from "statosphere";
 import { Slider, type SliderProps } from "@statosphere/ui/slider";
 import { Form } from "../form";
 import { record } from "../record";
@@ -227,7 +228,7 @@ export const ExternalForm = () => (
   </Form>
 );
 
-const Before = ({ label, children }: { label: string; children?: JSX.Children }) => (
+const Before = ({ label, children }: { label: string; children?: Children }) => (
   <section>
     <button type="button">{`before ${label}`}</button>
     {children}

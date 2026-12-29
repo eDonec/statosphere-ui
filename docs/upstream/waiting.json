@@ -1,0 +1,8 @@
+{
+  "children-string.md": {
+    "tests": [
+      "code-block.test.ts > CodeBlock > splits a text into numbered lines, without the last line break",
+      "code-block.test.ts > CodeBlock > a selection keeps empty lines and leaves the numbers out"
+    ]
+  }
+}

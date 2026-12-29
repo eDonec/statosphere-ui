@@ -19,7 +19,7 @@ The source of a component is `.reference/ui/apps/v4/registry/bases/base/ui/<name
 
 - No comments in code. No emoji. No `any`.
 - Script only for what HTML and CSS cannot do. A component that needs none ships none: check with `npx statosphere explain <Name>`.
-- The compiler refuses something it should accept, writes something wrong or lacks something: no way around it. Write `docs/upstream/<slug>.md` with the smallest code that shows it, what you expected, what happened and what it blocks.
+- The compiler refuses something it should accept, writes something wrong or lacks something: no way around it. Write `docs/upstream/<slug>.md` with the smallest code that shows it, what you expected, what happened and what it blocks. Put the tests that fail because of it in `docs/upstream/waiting.json`.
 
 ## A component without script
 
@@ -165,6 +165,14 @@ A dialog-like component (alert dialog, sheet, drawer) is built from the parts of
 
 What is nested stays nested in the page: a drawer in a drawer is inside its element, with no portal. So `group-data-*` and inherited variables reach the inner one too. For a direct child write `[[data-state]>&]:` in place of `group-data-[state]/name:`, and register a variable with `inherits: false`, as `src/styles/drawer.css` does.
 
+## A value picked from a list
+
+`Select` and `Combobox` keep their value in a hidden native `<select>`, `ChoiceStore` in `src/lib/listbox.tsx`. It sends, resets, requires and autofills by itself. The order of its options is the order in which several were picked. `src/behaviours/choice.ts` reads and writes it, and dispatches cancelable events on it: `change` with the value, `beforetoggle` with whether it opens, `input` with the text, `select` with the highlighted item. `preventDefault()` refuses. A prop that follows state is an attribute of the store: `data-value`, `data-open`, `data-input`.
+
+- The popup of `Select` is `popover="auto"` and its options take the focus. That of `Combobox` is `popover="manual"`: the focus stays in the input and `aria-activedescendant` names the option.
+- `ComboboxChips` is the anchor of its popup, so there is no `useComboboxAnchor`. For another anchor give `anchor` a CSS name, such as `--field`.
+- An attribute that is `true` is written without a value. Where CSS asks for `[data-x="true"]` write `x ? "true" : "false"`.
+
 ## Forms
 
 A form control is the native control, or has one inside it with the `name`, so that a form sends it, resets it and checks it without script. What is drawn follows it with `:checked`, `:user-invalid` and `:disabled`.
@@ -181,6 +189,7 @@ ENGINES=chromium,firefox,webkit npm run test:browser  # before you call it done
 - `packages/ui/test/browser/<name>.test.ts` uses `test` and `expect` from `./support.ts`. `visit("dialog/Basic")` opens a case, waits until its scripts have started, and fails the test on any error of the page. `record("change", value)` from `src/record.ts` in a case and `await calls("change")` in the test stand for a spy. `settled(page)` waits for animations before you measure.
 - Find elements by role and name. Press keys with `page.keyboard`. Never `waitForTimeout` to make a test pass, only to show that something does not happen.
 - WebKit moves focus with `Alt+Tab` and does not focus a button that is clicked.
+- A test that fails because of a report in `docs/upstream` goes on the list `docs/upstream/waiting.json`, and leaves it when it passes. Never `skip` or `fixme`. See rule 5 of `docs/tests.md`.
 - Then fill in the ledger: `npm run parity:tests -- <name>`, as in `parity/tests/README.md`.
 
 `restyle(page, css)` slows an animation down from a test, and `finish(page)` ends it.

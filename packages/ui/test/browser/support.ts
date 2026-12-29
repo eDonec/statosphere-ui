@@ -1,13 +1,23 @@
 import { type Page, test as base } from "@playwright/test";
+import { nameOf, reportOf } from "../waiting.ts";
 
 export { expect } from "@playwright/test";
 
 interface Fixtures {
+  waiting: void;
   visit: (path: string) => Promise<void>;
   calls: (name: string) => Promise<unknown[][]>;
 }
 
 export const test = base.extend<Fixtures>({
+  waiting: [
+    async ({}, use, info) => {
+      const report = reportOf(nameOf(info.titlePath), info.project.name);
+      if (report) info.fail(true, `docs/upstream/${report}`);
+      await use();
+    },
+    { auto: true },
+  ],
   visit: async ({ page }, use) => {
     const problems: string[] = [];
     page.on("pageerror", (error) => problems.push(String(error)));

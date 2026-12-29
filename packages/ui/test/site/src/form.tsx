@@ -1,6 +1,7 @@
+import type { Children } from "statosphere";
 import { record } from "./record";
 
-export function Form({ children, noSubmit = false, disabledFirst = false, id, external = false }: { children?: JSX.Children; noSubmit?: boolean; disabledFirst?: boolean; id?: string; external?: boolean }) {
+export function Form({ children, noSubmit = false, disabledFirst = false, id, external = false }: { children?: Children; noSubmit?: boolean; disabledFirst?: boolean; id?: string; external?: boolean }) {
   return (
     <div>
       <form

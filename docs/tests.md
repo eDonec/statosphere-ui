@@ -17,7 +17,7 @@ Repositories and commits are in `docs/reference.json`. The checkouts are not com
 2. Each case is an entry in `parity/tests/<source>/<file>.json` with the name of the original and one of: `ported`, with the file and name of our test; `covered`, by a named test of ours that asserts at least as much; `excluded`, with a reason.
 3. A case is excluded only when what it tests cannot exist here: a React mechanism such as `ref` forwarding, StrictMode, hydration or re-render counts, or an option that shadcn's component does not expose and passes nowhere. "Hard", "flaky" and "the framework cannot" are not reasons. The last goes to `docs/upstream/`, and the case stays open.
 4. The assertion keeps the strength of the original. Never loosen a test to pass: no weaker matcher, wider tolerance, longer timeout, removed step, `skip`, `todo` or changed expectation. When ours differs on purpose, the entry says why the difference is no loss for a user, and the test asserts the new behaviour just as exactly.
-5. A failing port stays red and is reported until the component is fixed.
+5. A failing port stays red and is reported until the component is fixed. One that waits for a report on StatoSphere is on the list `docs/upstream/waiting.json`, under the file name of that report. It still runs in full and counts as failed in the ledger. The run ends green only when exactly the tests of the list fail: one that passes has to leave the list. A failure of our own never goes on it.
 6. Behaviour runs in a real browser against built pages. Logic runs in `node:test`.
 7. A check fails when a case of a source has no entry, when a named test does not exist, and when a named test did not run and pass.
 

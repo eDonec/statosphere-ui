@@ -42,6 +42,7 @@ export function RadioGroup({
   const own = $id();
   const group = $ref<HTMLDivElement>();
   const shared = name ?? own;
+  let first = $state(value ?? defaultValue);
   let last = $state(value ?? defaultValue);
 
   $effect(() => {
@@ -91,7 +92,7 @@ export function RadioGroup({
         else if (!event.defaultPrevented) last = item.value;
       }}
     >
-      <Group.Provider value={{ name: shared, form: form ?? (name === undefined && !required ? "" : undefined), value: value ?? defaultValue, disabled, required }}>
+      <Group.Provider value={{ name: shared, form: form ?? (name === undefined && !required ? "" : undefined), value: first, disabled, required }}>
         {children}
       </Group.Provider>
     </div>

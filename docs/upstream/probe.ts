@@ -65,8 +65,6 @@ const slow = async (on: Page, address: string) => {
   await on.waitForTimeout(1000);
 };
 
-const [, anchors = ""] = /^```css\n([\s\S]*?)^```/m.exec(readFileSync(join(import.meta.dirname, "rest-props-through-context.md"), "utf8").replaceAll("\r\n", "\n")) ?? [];
-
 const probes: Probe[] = [
   {
     report: "behaviour-in-a-condition",
@@ -209,7 +207,7 @@ const probes: Probe[] = [
     files: (all) => ({
       "src/components/slot.tsx": at < 6 ? all[at < 2 ? 0 : 3]! : all[3]!.replace("anchor-name: --tip", "--a-tip: --tip").replace("anchor-name: --menu", "--a-menu: --menu"),
       "src/pages/index.tsx": `import { ${at < 2 ? "Button, Trigger" : "Button, Menu, Tip, Trigger"} } from "../components/slot";\n${at < 6 ? "" : 'import "../anchors.css";\n'}${all[[1, 2, 1, 2, 4, 5, 5][at]!]}export default () => <main><Example /></main>;\n`,
-      ...(at === 6 && { "src/anchors.css": anchors }),
+      ...(at === 6 && { "src/anchors.css": all[6]! }),
     }),
     see: async (on) => {
       const said: string[] = [];
@@ -248,7 +246,7 @@ const probes: Probe[] = [
   { report: "text-node-replaced", files: component("<Pick />"), engine: "webkit", see: (on) => on.locator("button").click().then(() => on.locator("output").innerText()), closed: "1" },
 ];
 
-const codeOf = (report: string) => [...readFileSync(join(reports, `${report}.md`), "utf8").replaceAll("\r\n", "\n").matchAll(/^```tsx?[^\n]*\n([\s\S]*?)^```/gm)].map(([, code = ""]) => code);
+const codeOf = (report: string) => [...readFileSync(join(reports, `${report}.md`), "utf8").replaceAll("\r\n", "\n").matchAll(/^```(?:tsx?|css)[^\n]*\n([\s\S]*?)^```/gm)].map(([, code = ""]) => code);
 const isOpen = (report: string) => existsSync(join(reports, `${report}.md`));
 const all = readdirSync(reports).filter((file) => file.endsWith(".md")).map((file) => file.slice(0, -3)).filter((report) => wanted.length === 0 || wanted.includes(report));
 

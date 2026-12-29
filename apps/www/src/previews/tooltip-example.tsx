@@ -152,13 +152,9 @@ function TooltipOnLink() {
     <Example title="On Link">
       <Tooltip>
         <TooltipTrigger
-          render={
-            <a
-              href="#"
-              class="w-fit text-sm text-primary underline-offset-4 hover:underline"
-              onClick={(e) => e.preventDefault()}
-            />
-          }
+          render={(props) => (
+            <a href="#" {...props} class="w-fit text-sm text-primary underline-offset-4 hover:underline" />
+          )}
         >
           Learn more
         </TooltipTrigger>

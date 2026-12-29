@@ -83,6 +83,7 @@ export type CalendarOptions = Omit<Props<"div">, "onSelect" | "hidden"> &
     hidden?: DateRule | DateRule[];
     modifiers?: Record<string, DateRule | DateRule[]>;
     notes?: Record<string, DateRule | DateRule[]>;
+    dayButton?: (props: CalendarDayButtonProps) => ReturnType<typeof CalendarDayButton>;
     modifiersClassNames?: Record<string, string>;
     modifiersStyles?: Record<string, string>;
     today?: CalendarDate;
@@ -188,6 +189,8 @@ interface MonthProps {
   monthFormat: DateFormat;
   interactive: boolean;
   noted: boolean;
+  plain: boolean;
+  dayButton?: CalendarOptions["dayButton"];
   many: boolean;
   captionLayout: string;
   navLayout: string;
@@ -207,36 +210,25 @@ interface MonthProps {
   onOut: (index: number, event: MouseEvent) => void;
 }
 
-type DayHandlers = Pick<MonthProps, "onPick" | "onEnter" | "onLeave" | "onKey" | "onOver" | "onOut">;
+export type CalendarDayButtonProps = Props<"button"> & { day: Day; modifiers: Record<string, boolean> };
 
-function NotedDay({ day, at, look, css, onPick, onEnter, onLeave, onKey, onOver, onOut }: DayHandlers & { day: Day; at: number; look: string; css: string | undefined }) {
+export function CalendarDayButton({ day, modifiers, children, ...props }: CalendarDayButtonProps) {
   return (
     <button
       type="button"
-      class={look} style={css}
-      hidden={day.hidden}
-      disabled={day.disabled}
-      tabindex={day.tab ? 0 : -1}
-      aria-label={day.label}
       data-day={day.stamp}
       data-selected-single={day.single}
       data-range-start={day.start}
       data-range-end={day.end}
       data-range-middle={day.middle}
-      onClick={(event) => onPick(at, event)}
-      onFocus={(event) => onEnter(at, event)}
-      onBlur={(event) => onLeave(at, event)}
-      onKeyDown={(event) => onKey(at, event)}
-      onMouseEnter={(event) => onOver(at, event)}
-      onMouseLeave={(event) => onOut(at, event)}
+      {...props}
     >
-      <b class="[font-weight:inherit]">{day.text}</b>
-      <span hidden={!day.note}>{day.note}</span>
+      {children}
     </button>
   );
 }
 
-function CalendarMonth({ index, last, days, heads, weekdays, years, bounds, system, previous, next, classes, styles, labels, monthFormat, interactive, noted, many, captionLayout, navLayout, still, weekNumbers, weekdayRow, weekNumberHeader, animate, onTurn, onMonth, onYear, onPick, onEnter, onLeave, onKey, onOver, onOut }: MonthProps) {
+function CalendarMonth({ index, last, days, heads, weekdays, years, bounds, system, previous, next, classes, styles, labels, monthFormat, interactive, noted, plain, dayButton: DayButton = CalendarDayButton, many, captionLayout, navLayout, still, weekNumbers, weekdayRow, weekNumberHeader, animate, onTurn, onMonth, onYear, onPick, onEnter, onLeave, onKey, onOver, onOut }: MonthProps) {
   const names = captionLayout === "dropdown" || captionLayout === "dropdown-months";
   const numbers = captionLayout === "dropdown" || captionLayout === "dropdown-years";
   const month = $derived(heads[index]!.month);
@@ -306,9 +298,7 @@ function CalendarMonth({ index, last, days, heads, weekdays, years, bounds, syst
                   data-today={flag(days[at]!.today)}
                 >
                   {interactive ? (
-                    noted ? (
-                      <NotedDay day={days[at]!} at={at} look={classes.day_button} css={styles.day_button} onPick={onPick} onEnter={onEnter} onLeave={onLeave} onKey={onKey} onOver={onOver} onOut={onOut} />
-                    ) : (
+                    plain ? (
                       <button
                         type="button"
                         class={classes.day_button} style={styles.day_button}
@@ -330,6 +320,25 @@ function CalendarMonth({ index, last, days, heads, weekdays, years, bounds, syst
                       >
                         {days[at]!.text}
                       </button>
+                    ) : (
+                      <DayButton
+                        day={days[at]!}
+                        modifiers={days[at]!.modifiers}
+                        class={classes.day_button} style={styles.day_button}
+                        hidden={days[at]!.hidden}
+                        disabled={days[at]!.disabled}
+                        tabindex={days[at]!.tab ? 0 : -1}
+                        aria-label={days[at]!.label}
+                        onClick={(event) => onPick(at, event)}
+                        onFocus={(event) => onEnter(at, event)}
+                        onBlur={(event) => onLeave(at, event)}
+                        onKeyDown={(event) => onKey(at, event)}
+                        onMouseEnter={(event) => onOver(at, event)}
+                        onMouseLeave={(event) => onOut(at, event)}
+                      >
+                        <b class="[font-weight:inherit]">{days[at]!.text}</b>
+                        {noted && <span hidden={!days[at]!.note}>{days[at]!.note}</span>}
+                      </DayButton>
                     )
                   ) : (
                     <span hidden={days[at]!.hidden}>{days[at]!.text}</span>
@@ -353,7 +362,7 @@ function CalendarNav({ previous, next, classes, styles, labels, animate, onTurn 
   );
 }
 
-const dayButton =
+const dayLook =
   "cn-calendar-day-button relative isolate z-10 flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 border-0 leading-none font-normal group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-[3px] group-data-[focused=true]/day:ring-ring/50 data-[range-end=true]:rounded-(--cell-radius) data-[range-end=true]:rounded-e-(--cell-radius) data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-muted data-[range-middle=true]:text-foreground data-[range-start=true]:rounded-(--cell-radius) data-[range-start=true]:rounded-s-(--cell-radius) data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground dark:hover:text-foreground [&>span]:text-xs [&>span]:opacity-70";
 
 const classesOf = (captionLayout: string, showWeekNumber: boolean, variant: ButtonProps["variant"], own: Partial<ClassNames>): ClassNames => {
@@ -391,7 +400,7 @@ const classesOf = (captionLayout: string, showWeekNumber: boolean, variant: Butt
         : "[&:first-child[data-selected=true]_[data-day]]:rounded-s-(--cell-radius)",
       names.day,
     ),
-    day_button: cn(buttonVariants({ variant: "ghost", size: "icon" }), dayButton, names.day),
+    day_button: cn(buttonVariants({ variant: "ghost", size: "icon" }), dayLook, names.day),
     range_start: cn("relative isolate z-0 rounded-s-(--cell-radius) bg-muted after:absolute after:inset-y-0 after:end-0 after:w-4 after:bg-muted", names.range_start),
     range_middle: cn("rounded-none", names.range_middle),
     range_end: cn("relative isolate z-0 rounded-e-(--cell-radius) bg-muted after:absolute after:inset-y-0 after:start-0 after:w-4 after:bg-muted", names.range_end),
@@ -418,6 +427,7 @@ export function Calendar({
   hidden = [],
   modifiers = {},
   notes = {},
+  dayButton,
   modifiersClassNames = {},
   modifiersStyles = {},
   today: fixedToday = "",
@@ -632,6 +642,8 @@ export function Calendar({
             monthFormat={monthFormat}
             interactive={interactive}
             noted={noted}
+            plain={!noted && !dayButton}
+            dayButton={dayButton}
             many={mode === "multiple" || mode === "range"}
             captionLayout={captionLayout}
             navLayout={hideNavigation ? "" : (navLayout ?? "")}

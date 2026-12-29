@@ -103,11 +103,13 @@ export function Tasks() {
                 </TableCell>
               </TableRow>
             ))}
-            <TableRow hidden={rows.length > 0}>
-              <TableCell colspan={6} class="h-24 text-center">
-                No results.
-              </TableCell>
-            </TableRow>
+            {rows.length === 0 && (
+              <TableRow>
+                <TableCell colspan={6} class="h-24 text-center">
+                  No results.
+                </TableCell>
+              </TableRow>
+            )}
           </TableBody>
         </Table>
       </div>

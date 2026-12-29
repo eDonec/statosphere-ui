@@ -2,10 +2,10 @@
   "source": "examples/ControlledSelection.test.tsx",
   "cases": {
     "a range is selected after clicking two dates": {
-      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+      "ported": "packages/ui/test/browser/calendar-controlled.test.ts > ControlledSelection > a range is selected after clicking two dates"
     },
     "a range is reset after clicking a third date": {
-      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+      "ported": "packages/ui/test/browser/calendar-controlled.test.ts > ControlledSelection > a range is reset after clicking a third date"
     }
   }
 }

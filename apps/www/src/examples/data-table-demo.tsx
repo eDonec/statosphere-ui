@@ -141,11 +141,13 @@ function Payments({ payments }: { payments: Payment[] }) {
                 </TableCell>
               </TableRow>
             ))}
-            <TableRow hidden={found.length > 0}>
-              <TableCell colspan={5} class="h-24 text-center">
-                No results.
-              </TableCell>
-            </TableRow>
+            {found.length === 0 && (
+              <TableRow>
+                <TableCell colspan={5} class="h-24 text-center">
+                  No results.
+                </TableCell>
+              </TableRow>
+            )}
           </TableBody>
         </Table>
       </div>

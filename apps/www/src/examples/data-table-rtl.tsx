@@ -218,11 +218,13 @@ function Payments({ payments, t, dir, language }: { payments: Payment[]; t: Text
                 </TableCell>
               </TableRow>
             ))}
-            <TableRow hidden={found.length > 0}>
-              <TableCell colspan={5} class="h-24 text-center">
-                {t.noResults}
-              </TableCell>
-            </TableRow>
+            {found.length === 0 && (
+              <TableRow>
+                <TableCell colspan={5} class="h-24 text-center">
+                  {t.noResults}
+                </TableCell>
+              </TableRow>
+            )}
           </TableBody>
         </Table>
       </div>

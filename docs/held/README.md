@@ -10,12 +10,9 @@ Each is finished and moves to `apps/www/src/examples` when what it waits for is 
 | `sidebar-group-action` | `docs/upstream/root-chosen-by-fixed-prop.md`: the `onClick` of its button |
 | `form-state-complex` | `docs/upstream/root-chosen-by-fixed-prop.md`: a `Select` whose `value` is state of the page; then a preview of it under "Complex Forms" in `content/docs/forms/state.mdx` |
 | `calendar-example`, for `apps/www/src/previews`: With Presets and the date pickers | `docs/upstream/handler-given-as-fixed-prop.md` (0.8.0) |
-| `calendar-presets`, `date-picker-basic`, `date-picker-demo`, `date-picker-range`, `date-picker-rtl` | `docs/upstream/handler-given-as-fixed-prop.md` (0.8.0). Built and compared with `controlled` and `interactive` of `ui/calendar.tsx` set to `true` |
-| `calendar-controlled/`: `cases.tsx` for `packages/ui/test/site/src/cases` and `browser.test.ts` for `packages/ui/test/browser`, both as `calendar-controlled` | The same |
-| `date-picker-dob`, `date-picker-input`, `date-picker-natural-language`, `date-picker-time` | The same, and `open` with `onOpenChange` of `Popover` (0.9.0) |
-| `date-picker.mdx`, for `apps/www/content/docs/components` | All its examples. The same check with `date-picker`, and a line in `meta.json` |
-| `data-table.mdx`, for `apps/www/content/docs/components` | The two below. Run `node docs-engine/samples.ts data-table` in `apps/www` first. It needs its line in `meta.json`, and a row in `parity/exclusions.json` for the headings about column definitions |
-| `data-table-demo`, `data-table-rtl` | `docs/upstream/projection-through-components.md` (0.8.0) |
+| `date-picker-dob`, `date-picker-input`, `date-picker-natural-language`, `date-picker-time` | `open` with `onOpenChange` of `Popover` (0.9.0) |
+| `date-picker.mdx`, for `apps/www/content/docs/components` | The four above. Run `node docs-engine/samples.ts date-picker` in `apps/www` first. It needs its line in `meta.json` |
+| `date-picker.test.ts`, for `apps/www/test` | The page above. In WebKit both tests wait for `docs/upstream/text-node-replaced.md` |
 
 ## Blocks
 

@@ -1,9 +1,18 @@
 {
   "source": "apps/v4/app/(app)/(create)/lib/search-params.test.ts",
   "cases": {
-    "DEFAULT_PRESET_CODE > decodes to the default config": "open",
-    "buildPresetUrlUpdate > encodes design system params into preset and clears individual keys": "open",
-    "buildPresetUrlUpdate > preserves template when syncing preset from ?template=start": "open",
-    "buildPresetUrlUpdate > applies non-design-system updates from resolvedUpdates": "open"
+    "DEFAULT_PRESET_CODE > decodes to the default config": {
+      "ported": "apps/www/src/create/test/design.test.ts > DEFAULT_CODE > decodes to the default of the CLI"
+    },
+    "buildPresetUrlUpdate > encodes design system params into preset and clears individual keys": {
+      "ported": "apps/www/src/create/test/design.test.ts > searchOf > writes the design as a preset and no part of it alone"
+    },
+    "buildPresetUrlUpdate > preserves template when syncing preset from ?template=start": {
+      "ported": "apps/www/src/create/test/design.test.ts > searchOf > keeps the template when an address with only a template gets its preset"
+    },
+    "buildPresetUrlUpdate > applies non-design-system updates from resolvedUpdates": {
+      "covered": "apps/www/src/create/test/design.test.ts > searchOf > writes the choices that are no part of a design",
+      "difference": "The address is written from the whole state, so there is no separate list of updates to merge."
+    }
   }
 }

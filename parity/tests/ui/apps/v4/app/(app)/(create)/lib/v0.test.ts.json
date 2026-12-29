@@ -1,9 +1,17 @@
 {
   "source": "apps/v4/app/(app)/(create)/lib/v0.test.ts",
   "cases": {
-    "buildV0Payload > rewrites cn-font-heading to font-heading when heading inherits the body font": "open",
-    "buildV0Payload > rewrites cn-font-heading to font-heading when a distinct heading font is selected": "open",
-    "buildV0Payload > rejects an item that is not in the base's allowed set": "open",
-    "buildV0Payload > does not reject a valid item as unknown": "open"
+    "buildV0Payload > rewrites cn-font-heading to font-heading when heading inherits the body font": {
+      "excluded": "Makes the payload of Open in v0, which opens React components: docs/exclusions/create.md"
+    },
+    "buildV0Payload > rewrites cn-font-heading to font-heading when a distinct heading font is selected": {
+      "excluded": "Makes the payload of Open in v0, which opens React components: docs/exclusions/create.md"
+    },
+    "buildV0Payload > rejects an item that is not in the base's allowed set": {
+      "excluded": "Makes the payload of Open in v0, which opens React components: docs/exclusions/create.md"
+    },
+    "buildV0Payload > does not reject a valid item as unknown": {
+      "excluded": "Makes the payload of Open in v0, which opens React components: docs/exclusions/create.md"
+    }
   }
 }

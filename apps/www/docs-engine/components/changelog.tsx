@@ -42,7 +42,7 @@ export const Changelog = () => (
         <article class="mb-12 border-b pb-12">
           <h2 class="font-heading text-xl font-semibold tracking-tight">{page.meta.title}</h2>
           <Origin page={page} />
-          <div class="typeset mt-6 *:first:mt-0">
+          <div class="typeset mt-6 [&>*]:first:mt-0">
             <Body content={page.body} />
           </div>
         </article>

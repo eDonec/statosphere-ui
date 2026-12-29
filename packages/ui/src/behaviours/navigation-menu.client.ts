@@ -292,7 +292,7 @@ export default (root: HTMLElement, { delay, closeDelay, vertical, nested }: Navi
     clearTimeout(resting);
     pending = false;
     if (trigger === active) {
-      if (pinned || performance.now() - since >= 500) ask(undefined, event, true);
+      if (pinned || event.timeStamp - since >= 500) ask(undefined, event, true);
       else pinned = true;
     } else if (ask(trigger, event)) {
       pinned = true;

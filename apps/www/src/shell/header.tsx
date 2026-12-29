@@ -33,10 +33,10 @@ const GitHubLink = async () => {
 
 const Divider = ({ class: look }: { class?: string }) => <Separator orientation="vertical" class={`data-vertical:h-4 data-vertical:self-center ${look ?? ""}`} />;
 
-export const Header = ({ path }: { path: string }) => (
+export const Header = ({ path, designer }: { path: string; designer: boolean }) => (
   <header use={shell} class="style-nova sticky top-0 z-50 w-full bg-background">
-    <div class="container-wrapper px-6 group-has-data-[slot=designer]/layout:max-w-none 3xl:fixed:px-0">
-      <div class="flex h-(--header-height) items-center group-has-data-[slot=designer]/layout:fixed:max-w-none 3xl:fixed:container">
+    <div class={["container-wrapper px-6 3xl:fixed:px-0", designer && "max-w-none"]}>
+      <div class={["flex h-(--header-height) items-center 3xl:fixed:container", designer && "fixed:max-w-none"]}>
         <MobileNav />
         <MainNav path={path} />
         <div class="ms-auto flex items-center gap-2 md:flex-1 md:justify-end">
@@ -62,13 +62,15 @@ export const Header = ({ path }: { path: string }) => (
               <Button data-action="code">Get Code</Button>
             </div>
           ) : null}
-          <div class="flex items-center gap-2 group-has-data-[slot=designer]/layout:hidden">
-            <Divider />
-            <a href="/create/" data-slot="button" class={buttonVariants({ size: "sm", class: "h-[31px] rounded-lg" })}>
-              <PlusSignIcon />
-              New
-            </a>
-          </div>
+          {designer ? null : (
+            <div class="flex items-center gap-2">
+              <Divider />
+              <a href="/create/" data-slot="button" class={buttonVariants({ size: "sm", class: "h-[31px] rounded-lg" })}>
+                <PlusSignIcon />
+                New
+              </a>
+            </div>
+          )}
         </div>
       </div>
     </div>

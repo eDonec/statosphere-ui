@@ -60,6 +60,7 @@ const origin = `http://localhost:${(server.address() as AddressInfo).port}`;
 
 async function prepare(browser: Browser, path: string, dark: boolean): Promise<{ page: Page; picture: Buffer; tree: string }> {
   const page = await browser.newPage({ bypassCSP: true, viewport, colorScheme: dark ? "dark" : "light" });
+  page.setDefaultTimeout(5000);
   page.on("pageerror", (error) => console.error(`${path}: ${error}`));
   await page.goto(`${origin}${path}`, { waitUntil: "networkidle" });
   await page.addStyleTag({ content: `main{${centred}}*{caret-color:transparent!important}` });
@@ -87,42 +88,48 @@ function plain(tree: string): string {
   return kept.map((line, index) => (line.endsWith(":") && depth(kept[index + 1] ?? "") <= depth(line) ? line.slice(0, -1) : line)).join("\n");
 }
 
+async function compare(browser: Browser, name: string, style: string, dark: boolean): Promise<void> {
+  const [ours, theirs] = [await prepare(browser, `/${style}/${name}/`, dark), await prepare(browser, `/reference/${style}/${name}`, dark)];
+  const sheet = await browser.newPage({ viewport: { width: viewport.width * 3 + 40, height: viewport.height + 40 } });
+  const image = (picture: Buffer): string => `data:image/png;base64,${picture.toString("base64")}`;
+  await sheet.setContent(
+    `<style>body{margin:0;display:flex;gap:20px;font:16px system-ui;background:#888}figure{margin:0}canvas,img{display:block}</style>
+<figure>ours<img id="a" src="${image(ours.picture)}"></figure><figure>shadcn<img id="b" src="${image(theirs.picture)}"></figure><figure>difference<canvas width="${viewport.width}" height="${viewport.height}"></canvas></figure>`,
+    { waitUntil: "load" },
+  );
+  const changed = await sheet.evaluate(() => {
+    const canvas = document.querySelector("canvas")!;
+    const context = canvas.getContext("2d", { willReadFrequently: true })!;
+    const [a, b] = ["a", "b"].map((id) => {
+      context.drawImage(document.getElementById(id) as HTMLImageElement, 0, 0);
+      return context.getImageData(0, 0, canvas.width, canvas.height);
+    }) as [ImageData, ImageData];
+    let count = 0;
+    for (let index = 0; index < a.data.length; index += 4) {
+      const far = Math.max(...[0, 1, 2].map((part) => Math.abs(a.data[index + part]! - b.data[index + part]!)));
+      if (far > 24) count += 1;
+      a.data.set(far > 24 ? [255, 0, 0, 255] : [255, 255, 255, 255], index);
+    }
+    context.putImageData(a, 0, 0);
+    return count;
+  });
+  const file = `${folder}/${name}-${style}${dark ? "-dark" : ""}.png`;
+  writeFileSync(file, await sheet.screenshot());
+  console.log(`${name} ${style}${dark ? " dark" : ""}: ${changed} pixels differ, ${file}`);
+  if (plain(ours.tree) !== plain(theirs.tree)) console.log(`accessibility tree of ours:\n${plain(ours.tree)}\nof shadcn's:\n${plain(theirs.tree)}`);
+  await Promise.all([sheet.close(), ours.page.close(), theirs.page.close()]);
+}
+
 const browser = await chromium.launch();
 try {
   for (const style of styles)
     for (const name of names) {
-    references.set(`/reference/${style}/${name}`, await referencePage(name, style, shellOf(style)));
-      for (const dark of themes) {
-    const [ours, theirs] = [await prepare(browser, `/${style}/${name}/`, dark), await prepare(browser, `/reference/${style}/${name}`, dark)];
-    const sheet = await browser.newPage({ viewport: { width: viewport.width * 3 + 40, height: viewport.height + 40 } });
-    const image = (picture: Buffer): string => `data:image/png;base64,${picture.toString("base64")}`;
-    await sheet.setContent(
-      `<style>body{margin:0;display:flex;gap:20px;font:16px system-ui;background:#888}figure{margin:0}canvas,img{display:block}</style>
-<figure>ours<img id="a" src="${image(ours.picture)}"></figure><figure>shadcn<img id="b" src="${image(theirs.picture)}"></figure><figure>difference<canvas width="${viewport.width}" height="${viewport.height}"></canvas></figure>`,
-      { waitUntil: "load" },
-    );
-    const changed = await sheet.evaluate(() => {
-      const canvas = document.querySelector("canvas")!;
-      const context = canvas.getContext("2d", { willReadFrequently: true })!;
-      const [a, b] = ["a", "b"].map((id) => {
-        context.drawImage(document.getElementById(id) as HTMLImageElement, 0, 0);
-        return context.getImageData(0, 0, canvas.width, canvas.height);
-      }) as [ImageData, ImageData];
-      let count = 0;
-      for (let index = 0; index < a.data.length; index += 4) {
-        const far = Math.max(...[0, 1, 2].map((part) => Math.abs(a.data[index + part]! - b.data[index + part]!)));
-        if (far > 24) count += 1;
-        a.data.set(far > 24 ? [255, 0, 0, 255] : [255, 255, 255, 255], index);
-      }
-      context.putImageData(a, 0, 0);
-      return count;
-    });
-    const file = `${folder}/${name}-${style}${dark ? "-dark" : ""}.png`;
-    writeFileSync(file, await sheet.screenshot());
-    console.log(`${name} ${style}${dark ? " dark" : ""}: ${changed} pixels differ, ${file}`);
-    if (plain(ours.tree) !== plain(theirs.tree)) console.log(`accessibility tree of ours:\n${plain(ours.tree)}\nof shadcn's:\n${plain(theirs.tree)}`);
-    await Promise.all([sheet.close(), ours.page.close(), theirs.page.close()]);
-      }
+      references.set(`/reference/${style}/${name}`, await referencePage(name, style, shellOf(style)));
+      for (const dark of themes)
+        await compare(browser, name, style, dark).catch((error: Error) => {
+          process.exitCode = 1;
+          console.error(`${name} ${style}${dark ? " dark" : ""}: ${error.message}`);
+        });
     }
 } finally {
   await browser.close();

@@ -1,5 +1,7 @@
 import { type MenuOptions, type Timer, startMenu } from "./menu";
-import { follow, meet, triggersOf } from "./popup";
+import { follow } from "./follow";
+import { meet } from "./meet";
+import { triggersOf } from "./popup";
 
 export type { MenuOptions };
 

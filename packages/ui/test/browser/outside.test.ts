@@ -335,7 +335,10 @@ test.describe("the trigger of a submenu", () => {
   test("that opens on hover leaves a mouse click to the hover and opens by touch", async ({ page, visit }) => {
     await visit("dropdown-menu/Basic");
     const four = await start(page, "Four");
-    const press = (pointerType: string) => four.evaluate((element, kind) => element.dispatchEvent(new PointerEvent("click", { bubbles: true, cancelable: true, detail: 1, pointerType: kind })), pointerType);
+    const press = (pointerType: string) => four.evaluate((element, kind) => {
+        element.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true, pointerType: kind }));
+        element.dispatchEvent(new PointerEvent("click", { bubbles: true, cancelable: true, detail: 1, pointerType: kind }));
+      }, pointerType);
     await press("mouse");
     await expect(page.getByRole("menu")).toHaveCount(1);
     await press("touch");

@@ -1,4 +1,5 @@
-import { ended } from "../behaviours/popup";
+import { ended } from "../behaviours/ended";
+import { refer } from "../behaviours/refer";
 
 export type OpenChange = (open: boolean, event: Event) => void;
 
@@ -73,7 +74,7 @@ export function Opening({ id, open = null, triggerId = null, onOpenChange, onOpe
     if (triggerId === null) delete popup.dataset.trigger;
     else if (popup.dataset.trigger !== triggerId) {
       popup.dataset.trigger = triggerId;
-      if (isOpen(popup)) popup.dispatchEvent(new Event("follow"));
+      if (isOpen(popup)) refer(popup);
     }
     if (open === null) delete popup.dataset.held;
     else {

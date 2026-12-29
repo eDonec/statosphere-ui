@@ -1,4 +1,5 @@
-import { clickedOutside, follow, inside, isRtl, leave, opener, type Point, reflect, resized, seen, shield, triggersOf } from "./popup";
+import { follow } from "./follow";
+import { clickedOutside, inside, isRtl, leave, opener, type Point, reflect, resized, seen, shield, triggersOf } from "./popup";
 
 export interface MenuOptions {
   open?: boolean;
@@ -90,17 +91,6 @@ export function startMenu(menu: HTMLElement, { open, last }: MenuOptions, opener
   );
 
   clickedOutside(menu, () => triggersOf(menu), signal, () => menu.hidePopover());
-
-  menu.addEventListener(
-    "follow",
-    () => {
-      const named = document.getElementById(menu.dataset.trigger ?? "");
-      if (!named) return;
-      follow(menu, named);
-      reflect(menu, true);
-    },
-    { signal },
-  );
 
   for (const name of ["click", "keydown", "keyup"] as const)
     listen(

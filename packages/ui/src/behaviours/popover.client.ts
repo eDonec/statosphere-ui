@@ -1,5 +1,6 @@
 import { tabbables } from "../lib/tabbable";
-import { clickedOutside, follow, leave, opener, reflect, resized, seen, shield, triggersOf } from "./popup";
+import { follow } from "./follow";
+import { clickedOutside, leave, opener, reflect, resized, seen, shield, triggersOf } from "./popup";
 
 export default (popup: HTMLElement, { open, first, last }: { open?: boolean; first?: string | false; last?: string | false }) => {
   const stop = new AbortController();
@@ -18,6 +19,7 @@ export default (popup: HTMLElement, { open, first, last }: { open?: boolean; fir
   let touched = false;
   let within = false;
   let left = false;
+  let held = false;
   let pressed: HTMLElement | undefined;
   let source: HTMLElement | undefined;
   let before: Element | null = null;
@@ -30,7 +32,7 @@ export default (popup: HTMLElement, { open, first, last }: { open?: boolean; fir
   const lost = new MutationObserver(() =>
     requestAnimationFrame(() => {
       const active = document.activeElement;
-      if (within && (active === document.body || (active !== popup && popup.contains(active) && !seen(active!))) && isOpen()) popup.focus({ preventScroll: true });
+      if (within && (active === document.body || (active !== popup && active?.closest("[popover]") === popup && !seen(active))) && isOpen()) popup.focus({ preventScroll: true });
     }),
   );
   const dismiss = (): void => {
@@ -76,17 +78,6 @@ export default (popup: HTMLElement, { open, first, last }: { open?: boolean; fir
     },
     { signal },
   );
-  popup.addEventListener(
-    "follow",
-    () => {
-      const named = document.getElementById(popup.dataset.trigger ?? "");
-      if (!named) return;
-      follow(popup, named, false);
-      reflect(popup, true);
-      for (const trigger of triggers()) trigger.toggleAttribute("data-popup-open", trigger === named);
-    },
-    { signal },
-  );
   popup.addEventListener("stay", enter, { signal });
   document.addEventListener(
     "focusout",
@@ -94,7 +85,7 @@ export default (popup: HTMLElement, { open, first, last }: { open?: boolean; fir
       const parts = [popup, ...triggers()];
       if (!isOpen() || !(relatedTarget instanceof Node) || !parts.some((part) => part.contains(target as Node))) return;
       if (popup.contains(target as Node)) within = false;
-      if ("hovered" in popup.dataset || parts.some((part) => part.contains(relatedTarget))) return;
+      if (held || "hovered" in popup.dataset || parts.some((part) => part.contains(relatedTarget))) return;
       left = true;
       dismiss();
       left = false;
@@ -106,6 +97,14 @@ export default (popup: HTMLElement, { open, first, last }: { open?: boolean; fir
     ({ target }) => {
       pressed = triggers().find((trigger) => trigger.contains(target as Node));
       setTimeout(() => (pressed = undefined));
+    },
+    { signal, capture: true },
+  );
+  document.addEventListener(
+    "mousedown",
+    ({ target }) => {
+      held = triggers().some((trigger) => trigger.contains(target as Node));
+      setTimeout(() => (held = false));
     },
     { signal, capture: true },
   );

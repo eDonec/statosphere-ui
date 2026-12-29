@@ -27,6 +27,6 @@ The frame is one static page per item. A design is attributes on its `<html>`, a
 | What | For |
 | --- | --- |
 | In `calendar-example`: Custom Days | Content of one's own in a day of `Calendar` |
-| In `combobox-example`: the toast of Confirm in the dialog | An `onClick` on `DialogClose`: `docs/upstream/root-chosen-by-fixed-prop.md` |
+| In `combobox-example`: the toast of Confirm in the dialog | An `onClick` on `DialogClose`: `docs/upstream/rest-props-through-context.md` |
 
 In the examples, dialogs open and close by themselves, with no state in the page: `open` on a root waits, as `docs/conventions.md` says. For the same reason the tabs of `dialog-example` have no select beside them on a narrow screen. The items of a dropdown in `sidebar-floating-example` are no links.

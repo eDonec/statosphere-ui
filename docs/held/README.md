@@ -1,8 +1,6 @@
-# Examples that wait
+# Work that waits
 
-Each is finished and moves to `apps/www/src/examples` when what it waits for is there.
-
-No example waits at this time.
+Each part is finished and moves to its place when what it waits for is there.
 
 ## Rows that the page changes
 

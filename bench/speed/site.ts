@@ -1,5 +1,9 @@
 import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readFile } from "node:fs/promises";
+import { createSecureServer } from "node:http2";
+import { extname } from "node:path";
+import { gzipSync } from "node:zlib";
 import { resolve } from "node:path";
 import { setTimeout as wait } from "node:timers/promises";
 import { chromium, type Page } from "@playwright/test";
@@ -20,18 +24,45 @@ const out = resolve(root, `bench/speed/results/${flag("as", name)}-site${latency
 const path = (page: string): string => (live ? `/docs/components/base/${page}` : `/docs/components/${page}/`);
 
 let origin = "https://ui.shadcn.com";
-let server: ReturnType<typeof spawn> | undefined;
-if (!live) {
+let server: { kill: () => void } | undefined;
+const certificate = resolve(root, flag("cert", ".tmp"));
+if (!live && existsSync(`${certificate}/k.pem`)) {
+  const folder = resolve(root, flag("folder", "apps/www/dist"));
+  const types: Record<string, string> = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".png": "image/png", ".ico": "image/x-icon" };
+  const packed = new Map<string, Buffer>();
+  const port = 47_800 + Math.floor(Math.random() * 90);
+  const secure = createSecureServer({ key: readFileSync(`${certificate}/k.pem`), cert: readFileSync(`${certificate}/c.pem`), allowHTTP1: true }, async (request, response) => {
+    const path = decodeURIComponent(new URL(request.url ?? "/", "https://localhost").pathname);
+    const file = path.endsWith("/") ? `${path}index.html` : path;
+    try {
+      if (path.includes("..")) throw new Error("outside");
+      const type = types[extname(file)] ?? "application/octet-stream";
+      const zip = /text|json|svg/.test(type);
+      const body = packed.get(file) ?? (zip ? gzipSync(await readFile(`${folder}${file}`)) : await readFile(`${folder}${file}`));
+      packed.set(file, body);
+      response.writeHead(200, { "content-type": type, ...(zip ? { "content-encoding": "gzip" } : {}), "cache-control": file.startsWith("/_stato/") ? "public, max-age=31536000, immutable" : "no-cache" }).end(body);
+    } catch {
+      response.writeHead(404).end();
+    }
+  }).listen(port);
+  server = { kill: () => secure.close() };
+  origin = `https://localhost:${port}`;
+} else if (!live) {
   const port = String(47_800 + Math.floor(Math.random() * 90));
-  server = spawn(process.execPath, [resolve(root, "packages/ui/test/serve.ts"), port, resolve(root, flag("folder", "apps/www/dist"))], { stdio: "ignore" });
+  const plain = spawn(process.execPath, [resolve(root, "packages/ui/test/serve.ts"), port, resolve(root, flag("folder", "apps/www/dist"))], { stdio: "ignore" });
+  server = { kill: () => plain.kill() };
   origin = `http://localhost:${port}`;
   await wait(1000);
 }
 
-const nav = async (page: Page): Promise<{ shown: number; document: boolean } | undefined> => {
+const nav = async (page: Page): Promise<{ shown: number; document: boolean; paint?: number; protocol?: string } | undefined> => {
   for (let tries = 0; tries < 200; tries += 1) {
     const found = await page.evaluate(() => (window as unknown as { speedNav?: { shown: number; input: number; document: unknown } }).speedNav).catch(() => undefined);
-    if (found) return { shown: found.shown - found.input, document: found.document === true };
+    if (found) {
+      await wait(400);
+      const loaded = await page.evaluate(() => ({ paint: performance.timeOrigin + (performance.getEntriesByName("first-contentful-paint")[0]?.startTime ?? Number.NaN), protocol: (performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)?.nextHopProtocol }));
+      return { shown: found.shown - found.input, document: found.document === true, paint: found.document === true ? loaded.paint - found.input : undefined, protocol: loaded.protocol };
+    }
     await wait(50);
   }
   return undefined;
@@ -42,7 +73,7 @@ const add = (key: string, value: number | undefined): void => {
   if (value !== undefined && Number.isFinite(value)) (results[key] ??= []).push(Math.round(value * 10) / 10);
 };
 const browser = await chromium.launch();
-const context = await browser.newContext({ viewport: { width: 1400, height: 1000 } });
+const context = await browser.newContext({ viewport: { width: 1400, height: 1000 }, ignoreHTTPSErrors: true });
 try {
   for (const rate of rates)
     for (let load = 0; load < loads; load += 1) {
@@ -66,7 +97,8 @@ try {
         await page.mouse.up();
         const forward = await nav(page);
         add(`link|${rate}`, forward?.shown);
-        if (load === 0) console.log(`link x${rate}: ${forward?.document ? "new document" : "same document"}`);
+        add(`link to first contentful paint|${rate}`, forward?.paint);
+        if (load === 0) console.log(`link x${rate}: ${forward?.document ? "new document" : "same document"} over ${forward?.protocol}`);
         await wait(1200);
         await page.evaluate(([target]) => {
           (window as unknown as { speedNavArm: (path: string, title: string) => void }).speedNavArm(target!, "Button");

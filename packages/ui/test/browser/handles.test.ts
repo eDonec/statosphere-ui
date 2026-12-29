@@ -39,6 +39,35 @@ test("Popover: triggers that stand elsewhere open it at themselves, one of them 
   await trigger(page, "Second").hover();
   await expect(popup(page)).toBeVisible();
   await under(page, "Second");
+  await page.mouse.move(0, 0);
+  await expect(popup(page)).toBeHidden();
+  await trigger(page, "First").click();
+  await expect(popup(page)).toBeVisible();
+  await under(page, "First");
+});
+
+test("Dropdown Menu: triggers that stand elsewhere open it at themselves and name it", async ({ page, visit }) => {
+  await visit("handles/MenuApart");
+  for (const one of ["First", "Second", "First"]) {
+    await trigger(page, one).click();
+    await expect(page.getByRole("menu", { name: one })).toBeVisible();
+    await expect(trigger(page, one)).toHaveAttribute("aria-expanded", "true");
+    await page.keyboard.press("Escape");
+    await expect(popup(page)).toBeHidden();
+    await expect(trigger(page, one)).toBeFocused();
+  }
+});
+
+test("Dropdown Menu: starts open at the trigger that the page names, and is free after that", async ({ page, visit }) => {
+  await visit("handles/MenuFirst");
+  await expect(page.getByRole("menu", { name: "Second" })).toBeVisible();
+  await expect(trigger(page, "Second")).toHaveAttribute("aria-expanded", "true");
+  await expect(trigger(page, "First")).toHaveAttribute("aria-expanded", "false");
+  await page.keyboard.press("Escape");
+  await expect(popup(page)).toBeHidden();
+  await trigger(page, "First").click();
+  await expect(page.getByRole("menu", { name: "First" })).toBeVisible();
+  await expect(trigger(page, "Second")).toHaveAttribute("aria-expanded", "false");
 });
 
 for (const name of ["HoverCard", "Tooltip"])

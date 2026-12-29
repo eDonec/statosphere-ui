@@ -2,6 +2,7 @@ import { AlertDialog, AlertDialogContent, AlertDialogTitle } from "@statosphere/
 import { Combobox, ComboboxContent, ComboboxInput, ComboboxItem, ComboboxList } from "@statosphere/ui/combobox";
 import { Dialog, DialogContent, DialogOverlay, DialogPortal, DialogTitle, DialogTrigger } from "@statosphere/ui/dialog";
 import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from "@statosphere/ui/drawer";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@statosphere/ui/dropdown-menu";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@statosphere/ui/hover-card";
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "@statosphere/ui/popover";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@statosphere/ui/tooltip";
@@ -53,7 +54,7 @@ export const HoverCardApart = () => (
       Second
     </HoverCardTrigger>
     <HoverCard handle="far">
-      <HoverCardContent data-testid="content">Title</HoverCardContent>
+      <HoverCardContent alignOffset={0} data-testid="content">Title</HoverCardContent>
     </HoverCard>
   </div>
 );
@@ -103,7 +104,7 @@ export const HoverCardStarts = () => (
       <HoverCardTrigger id="second" href="#" delay={0} closeDelay={0}>
         Second
       </HoverCardTrigger>
-      <HoverCardContent data-testid="content">Title</HoverCardContent>
+      <HoverCardContent alignOffset={0} data-testid="content">Title</HoverCardContent>
     </HoverCard>
   </div>
 );
@@ -166,3 +167,30 @@ const List = ({ locale }: { locale?: string }) => (
 
 export const Letters = () => <List />;
 export const SwedishLetters = () => <List locale="sv" />;
+
+export const MenuApart = () => (
+  <div class="flex gap-40 p-40">
+    <DropdownMenuTrigger handle="far">First</DropdownMenuTrigger>
+    <DropdownMenuTrigger handle="far" openOnHover delay={0}>
+      Second
+    </DropdownMenuTrigger>
+    <DropdownMenu handle="far">
+      <DropdownMenuContent data-testid="content" class="w-32">
+        <DropdownMenuItem>One</DropdownMenuItem>
+        <DropdownMenuItem>Two</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  </div>
+);
+
+export const MenuFirst = () => (
+  <div class="flex gap-40 p-40">
+    <DropdownMenu defaultOpen defaultTriggerId="second">
+      <DropdownMenuTrigger id="first">First</DropdownMenuTrigger>
+      <DropdownMenuTrigger id="second">Second</DropdownMenuTrigger>
+      <DropdownMenuContent data-testid="content" class="w-32">
+        <DropdownMenuItem>One</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  </div>
+);

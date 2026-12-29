@@ -152,11 +152,14 @@ To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
 
 ### DropdownMenu, DropdownMenuSub
 
-The root. It renders no element.
+The root. It renders no element. `handle` is a name that triggers elsewhere on the page open it by. With `defaultOpen`, `defaultTriggerId` is the `id` of the trigger that counts as the one that opened it.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `modal` | `boolean` | `true` |
+| `defaultOpen` | `boolean` | `false` |
+| `handle` | `string` | - |
+| `defaultTriggerId` | `string \| null` | - |
 | `loopFocus` | `boolean` | `true` |
 | `highlightItemOnHover` | `boolean` | `true` |
 | `closeParentOnEsc` | `boolean` | `false` |
@@ -164,11 +167,12 @@ The root. It renders no element.
 
 ### DropdownMenuTrigger
 
-A `<button>`, or the element in `render`.
+A `<button>`, or the element in `render`. One outside of its `DropdownMenu` takes the same `handle`.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `render` | `Render` | - |
+| `handle` | `string` | - |
 | `openOnHover` | `boolean` | `false` |
 | `delay` | `number` | - |
 | `closeDelay` | `number` | - |

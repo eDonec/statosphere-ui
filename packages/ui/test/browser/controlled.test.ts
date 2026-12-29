@@ -11,6 +11,7 @@ const slowly = (page: Page) =>
     const sheet = new CSSStyleSheet();
     sheet.replaceSync("@keyframes slow { from { opacity: 0.2 } } [data-slot$=-content] { animation: slow 700ms !important; transition: none !important }");
     document.adoptedStyleSheets.push(sheet);
+    for (const popup of document.querySelectorAll(".cn-menu-translucent")) popup.classList.remove("cn-menu-translucent");
   });
 
 test.describe("Select from the page", () => {

@@ -218,6 +218,19 @@ test.describe("Popover opened by the page", () => {
     await expect(button(page, browserName === "webkit" ? "Second" : "By the second")).toBeFocused();
   });
 
+  test("goes to the other trigger when the page names it while it is open", async ({ page, visit }) => {
+    await visit("opening/PopSeveral");
+    await button(page, "By the first").click();
+    await expect(popup(page)).toBeVisible();
+    await beside(page, "First");
+    await button(page, "By the second").evaluate((element: HTMLElement) => element.click());
+    await beside(page, "Second");
+    await expect(button(page, "First")).toHaveAttribute("aria-expanded", "false");
+    await expect(button(page, "First")).not.toHaveAttribute("data-popup-open");
+    await expect(button(page, "Second")).toHaveAttribute("aria-expanded", "true");
+    await expect(button(page, "Second")).toHaveAttribute("data-popup-open");
+  });
+
   test("gives the focus to the trigger it names when nothing had it, not to the one used before", async ({ page, visit }) => {
     await visit("opening/PopSeveral");
     await button(page, "First").click();

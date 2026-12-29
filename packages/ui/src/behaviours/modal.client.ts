@@ -28,6 +28,13 @@ export default (dialog: HTMLDialogElement, { open, trap, first, last }: ModalOpt
       { signal, capture: true },
     );
   dialog.addEventListener(
+    "mousedown",
+    (event) => {
+      if (event.target === dialog || (event.target as Element).matches("dialog > [aria-hidden]")) event.preventDefault();
+    },
+    { signal },
+  );
+  dialog.addEventListener(
     "command",
     (event) => {
       if (event.target === dialog && !dialog.matches(":is([open],:popover-open)")) source = (event as Event & { source: HTMLElement | null }).source;

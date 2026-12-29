@@ -239,7 +239,7 @@ export const ComboboxLimit = () => {
   let limit = $state(2);
   return (
     <div>
-      <Combobox limit={limit} defaultOpen>
+      <Combobox items={["apple", "banana", "cherry", "date"]} limit={limit} defaultOpen>
         <ComboboxInput aria-label="Fruit" />
         <ComboboxContent><ComboboxList>{["apple", "banana", "cherry", "date"].map((fruit) => <ComboboxItem value={fruit}>{fruit}</ComboboxItem>)}</ComboboxList></ComboboxContent>
       </Combobox>

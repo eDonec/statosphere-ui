@@ -67,7 +67,11 @@ export default (element: HTMLElement, { for: id, card, group: name, timeout = 40
     wait = leaving = undefined;
     if (isOpen() && popup.dispatchEvent(new Event("cancel", { cancelable: true }))) popup.hidePopover();
   };
+  const named = (): HTMLElement | undefined => [...triggers].find((trigger) => trigger.id && trigger.id === popup.dataset.trigger);
   const place = (trigger: HTMLElement, at?: Point): void => {
+    if (triggers.length > 1) for (const other of triggers) other.style.setProperty("anchor-name", other === trigger ? `--${popup.id}` : "none");
+    if (source !== trigger) source?.removeAttribute("data-popup-open");
+    source = trigger;
     trigger.toggleAttribute("data-popup-open", true);
     popup.style.translate = "";
     flip(popup, true, trigger);
@@ -82,12 +86,11 @@ export default (element: HTMLElement, { for: id, card, group: name, timeout = 40
     clearTimeout(wait);
     wait = undefined;
     if (trigger.dataset.off !== undefined || (isOpen() && source === trigger)) return;
-    if (triggers.length > 1) for (const other of triggers) other.style.setProperty("anchor-name", other === trigger ? `--${popup.id}` : "none");
-    source?.removeAttribute("data-popup-open");
-    source = trigger;
     popup.toggleAttribute("data-instant", warm());
     if (group?.close !== hide) group?.close?.();
     if (group) group.close = hide;
+    source?.removeAttribute("data-popup-open");
+    source = trigger;
     if (!isOpen()) popup.showPopover();
     if (isOpen()) return place(trigger, at);
     if (group?.close === hide) group.close = undefined;
@@ -99,7 +102,7 @@ export default (element: HTMLElement, { for: id, card, group: name, timeout = 40
   on(popup, "toggle", (event) => {
     if (event.target !== popup) return;
     if (isOpen()) {
-      if (source && source.dataset.popupOpen === undefined) place(source);
+      if (source && source.dataset.popupOpen === undefined) place(named() ?? source);
       return;
     }
     focused = false;
@@ -107,6 +110,14 @@ export default (element: HTMLElement, { for: id, card, group: name, timeout = 40
     flip(popup, false, source);
     source?.removeAttribute("data-popup-open");
   });
+  popup.addEventListener(
+    "follow",
+    () => {
+      const trigger = named();
+      if (trigger && trigger !== source) place(trigger);
+    },
+    { signal },
+  );
   on(popup, "beforetoggle", (event) => {
     if (event.target !== popup || (event as ToggleEvent).newState === "open" || group?.close !== hide) return;
     group.close = undefined;

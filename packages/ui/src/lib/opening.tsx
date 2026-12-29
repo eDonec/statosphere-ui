@@ -71,7 +71,10 @@ export function Opening({ id, open = null, triggerId = null, onOpenChange, onOpe
   $effect(() => {
     const popup = document.getElementById(id)!;
     if (triggerId === null) delete popup.dataset.trigger;
-    else popup.dataset.trigger = triggerId;
+    else if (popup.dataset.trigger !== triggerId) {
+      popup.dataset.trigger = triggerId;
+      if (isOpen(popup)) popup.dispatchEvent(new Event("follow"));
+    }
     if (open === null) delete popup.dataset.held;
     else {
       popup.dataset.held = `${open}`;

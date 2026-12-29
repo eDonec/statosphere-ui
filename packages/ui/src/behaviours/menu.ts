@@ -89,6 +89,17 @@ export function startMenu(menu: HTMLElement, { still, plain, escapeAll, open, la
     true,
   );
 
+  menu.addEventListener(
+    "follow",
+    () => {
+      const named = document.getElementById(menu.dataset.trigger ?? "");
+      if (!named) return;
+      follow(menu, named);
+      reflect(menu, true);
+    },
+    { signal },
+  );
+
   for (const name of ["click", "keydown", "keyup"] as const)
     listen(
       menu,

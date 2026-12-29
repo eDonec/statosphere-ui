@@ -2,7 +2,7 @@
   "source": "packages/react/src/toast/useToastManager.spec.tsx",
   "cases": {
     "types": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "excluded": "Asserts the TypeScript types of the manager. `stato check` checks those of the port where the tests and the examples use them."
     }
   }
 }

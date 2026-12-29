@@ -2,55 +2,55 @@
   "source": "packages/react/src/toast/action/ToastAction.test.tsx",
   "cases": {
     "<Toast.Action /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > parts > take attributes, a style and classes"
     },
     "<Toast.Action /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Toast.Action /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Toast.Action /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > parts > take attributes, a style and classes"
     },
     "<Toast.Action /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Toast.Action /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Toast.Action /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
     "<Toast.Action /> > Base UI component API > prop: render > renders a customized root element with a function": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Toast.Action /> > Base UI component API > prop: render > renders a customized root element with an element": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Toast.Action /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Toast.Action /> > Base UI component API > prop: render > should pass the ref to the custom component": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "excluded": "Tests the forwarding of a React ref."
     },
     "<Toast.Action /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "excluded": "Tests the forwarding of a React ref."
     },
     "<Toast.Action /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Toast.Action /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
     },
     "<Toast.Action /> > Base UI component API > prop: className > should apply the className when passed as a string": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > parts > take attributes, a style and classes"
     },
     "<Toast.Action /> > performs an action when clicked": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > parts > the action does its work and leaves the toast"
     },
     "<Toast.Action /> > does not render if it has no children": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > parts > one without text is not there"
     }
   }
 }

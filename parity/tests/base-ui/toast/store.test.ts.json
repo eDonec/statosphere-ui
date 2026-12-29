@@ -2,25 +2,29 @@
   "source": "packages/react/src/toast/store.test.ts",
   "cases": {
     "ToastStore > keeps toast metadata synchronized after mutations": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": [
+        "packages/ui/test/browser/toast.test.ts > Toast > manager > a second add with the same id changes the first",
+        "packages/ui/test/browser/toast.test.ts > Toast > stack > numbers the toasts from the newest and adds up their heights"
+      ],
+      "difference": "The store of Base UI is not public. What it knows is read from the toasts."
     },
     "ToastStore > limit > recomputes limited flags when the limit changes": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > limit > follows a limit that changes"
     },
     "ToastStore > timer pausing > re-pauses timers after the last toast is closed and a new one is added": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > time > a pause holds for toasts that come after the last timed one has gone"
     },
     "ToastStore > timer pausing > re-pauses timers after all toasts are closed and a new one is added": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > time > a pause holds for toasts that come after the last timed one has gone"
     },
     "ToastStore > timer pausing > re-pauses timers after the last active toast closes while ending toasts remain": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > time > a pause holds for toasts that come after the last timed one has gone"
     },
     "ToastStore > timer pausing > re-pauses timers after the last timed toast closes while untimed toasts remain": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > time > a pause holds for toasts that come after the last timed one has gone"
     },
     "ToastStore > timer pausing > re-pauses timers after the last timed toast becomes untimed": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > time > a pause holds for toasts that come after the last timed one has gone"
     }
   }
 }

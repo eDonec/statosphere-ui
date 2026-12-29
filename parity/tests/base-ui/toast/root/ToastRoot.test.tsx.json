@@ -2,121 +2,123 @@
   "source": "packages/react/src/toast/root/ToastRoot.test.tsx",
   "cases": {
     "<Toast.Root /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > parts > take attributes, a style and classes"
     },
     "<Toast.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Toast.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Toast.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > parts > take attributes, a style and classes"
     },
     "<Toast.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Toast.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Toast.Root /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
     "<Toast.Root /> > Base UI component API > prop: render > renders a customized root element with a function": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Toast.Root /> > Base UI component API > prop: render > renders a customized root element with an element": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Toast.Root /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Toast.Root /> > Base UI component API > prop: render > should pass the ref to the custom component": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "excluded": "Tests the forwarding of a React ref."
     },
     "<Toast.Root /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "excluded": "Tests the forwarding of a React ref."
     },
     "<Toast.Root /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Toast.Root /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
     },
     "<Toast.Root /> > Base UI component API > prop: className > should apply the className when passed as a string": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > parts > take attributes, a style and classes"
     },
     "<Toast.Root /> > recalculates height when content mutates": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > parts > the height follows the content"
     },
     "<Toast.Root /> > closes when pressing escape": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > parts > escape closes the toast that has the focus"
     },
     "<Toast.Root /> > swipe behavior > closes toast when swiping in the specified direction beyond threshold": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > swipe > up closes past forty pixels, and nothing else does"
     },
     "<Toast.Root /> > swipe behavior > does not close toast when swiping in the specified direction below threshold": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > swipe > up closes past forty pixels, and nothing else does"
     },
     "<Toast.Root /> > swipe behavior > does not close toast when swiping in a non-specified direction": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > swipe > up closes past forty pixels, and nothing else does"
     },
     "<Toast.Root /> > swipe behavior > supports multiple swipe directions > up + right": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > swipe > takes several directions: UpRight"
     },
     "<Toast.Root /> > swipe behavior > supports multiple swipe directions > right + left": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > swipe > takes several directions: LeftRight"
     },
     "<Toast.Root /> > swipe behavior > supports multiple swipe directions > up + down": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > swipe > takes several directions: UpDown"
     },
     "<Toast.Root /> > swipe behavior > cancels swipe when direction is reversed beyond threshold": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > swipe > turning back cancels it"
     },
     "<Toast.Root /> > swipe behavior > applies [data-swiping] attribute when swiping": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > swipe > says that it is swiped, and which way"
     },
     "<Toast.Root /> > swipe behavior > dismisses toast when swiped down with downward swipe direction": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > swipe > down closes past forty pixels, and nothing else does"
     },
     "<Toast.Root /> > swipe behavior > dismisses toast when swiped left with leftward swipe direction": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > swipe > left closes past forty pixels, and nothing else does"
     },
     "<Toast.Root /> > swipe behavior > dismisses toast when swiped right with rightward swipe direction": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > swipe > right closes past forty pixels, and nothing else does"
     },
     "<Toast.Root /> > swipe behavior > allows swiping in multiple directions when specified": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > swipe > takes several directions: LeftRight"
     },
     "<Toast.Root /> > swipe behavior > does not dismiss when swiped in non-specified direction": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > swipe > up closes past forty pixels, and nothing else does"
     },
     "<Toast.Root /> > swipe behavior > does not dismiss when swipe distance is below threshold": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > swipe > up closes past forty pixels, and nothing else does"
     },
     "<Toast.Root /> > swipe behavior > prevents native touchmove only during an active touch swipe": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > swipe > stops the page from scrolling only while it lasts"
     },
     "<Toast.Root /> > swipe behavior > does not start swiping from elements with the data-base-ui-swipe-ignore attribute": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > swipe > does not start on a control or where it is ignored, nor without a direction"
     },
     "<Toast.Root /> > swipe behavior > does not start swiping from elements with the legacy data-swipe-ignore attribute": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > swipe > does not start on a control or where it is ignored, nor without a direction"
     },
     "<Toast.Root /> > swipe behavior > ignores swipe gestures when toast is anchored": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "excluded": "shadcn's Toast has no positioner that anchors a toast, and none of its parts passes an option on to one."
     },
     "<Toast.Root /> > drag behavior regression > resets drag state after releasing a far swipe even when the release lands on the document": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > swipe > a far one the other way leaves nothing behind after pointerup on the page"
     },
     "<Toast.Root /> > drag behavior regression > resets drag state after a document pointercancel": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > swipe > a far one the other way leaves nothing behind after pointercancel on the page"
     },
     "<Toast.Root /> > object identity > works correctly when toast objects are recreated (not referentially equal)": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > stack > numbers the toasts from the newest and adds up their heights",
+      "difference": "An update makes a new object of the toast here, as in the case."
     },
     "<Toast.Root /> > object identity > correctly calculates indices for multiple toasts with recreated objects": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > stack > numbers the toasts from the newest and adds up their heights",
+      "difference": "An update makes a new object of the toast here, as in the case."
     }
   }
 }

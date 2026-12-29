@@ -2,55 +2,55 @@
   "source": "packages/react/src/toast/content/ToastContent.test.tsx",
   "cases": {
     "<Toast.Content /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > parts > take attributes, a style and classes"
     },
     "<Toast.Content /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Toast.Content /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Toast.Content /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > parts > take attributes, a style and classes"
     },
     "<Toast.Content /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Toast.Content /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Toast.Content /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
     "<Toast.Content /> > Base UI component API > prop: render > renders a customized root element with a function": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Toast.Content /> > Base UI component API > prop: render > renders a customized root element with an element": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Toast.Content /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Toast.Content /> > Base UI component API > prop: render > should pass the ref to the custom component": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "excluded": "Tests the forwarding of a React ref."
     },
     "<Toast.Content /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "excluded": "Tests the forwarding of a React ref."
     },
     "<Toast.Content /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Toast.Content /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
     },
     "<Toast.Content /> > Base UI component API > prop: className > should apply the className when passed as a string": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > parts > take attributes, a style and classes"
     },
     "<Toast.Content /> > marks content behind the frontmost toast with data-behind": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > stack > shows the front one, and all of them under the pointer"
     },
     "<Toast.Content /> > reflects the expanded state when the viewport is hovered": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > stack > shows the front one, and all of them under the pointer"
     }
   }
 }

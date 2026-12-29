@@ -1,6 +1,6 @@
 # A row of a list held in state cannot hold a list
 
-Severity: blocks. `statosphere` 0.4.0. Together with `client-rows-composition.md`.
+Severity: blocks. `statosphere` 0.4.0.
 
 ## Smallest code
 

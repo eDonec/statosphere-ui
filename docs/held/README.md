@@ -7,7 +7,7 @@ Each is finished and moves to `apps/www/src/examples` when what it waits for is 
 | `button-group-select` | `docs/upstream/root-chosen-by-fixed-prop.md`: a `Select` whose `value` is state of the page |
 | `progress-demo` | `docs/upstream/context-value-from-state.md` |
 | `progress-rtl` | `docs/upstream/context-value-from-state.md` and `docs/upstream/function-child.md` |
-| `sidebar-group-action` | `Sonner`, and `docs/upstream/root-chosen-by-fixed-prop.md` for its `onClick` |
+| `sidebar-group-action` | `docs/upstream/root-chosen-by-fixed-prop.md`: the `onClick` of its button |
 | `form-state-complex` | `docs/upstream/root-chosen-by-fixed-prop.md`: a `Select` whose `value` is state of the page; then a preview of it under "Complex Forms" in `content/docs/forms/state.mdx` |
 | `calendar-example`, for `apps/www/src/previews`: With Presets and the date pickers | `docs/upstream/derived-of-derived-to-child.md`, still refused by 0.6.0 |
 | `calendar-presets`, `date-picker-basic`, `date-picker-demo`, `date-picker-range`, `date-picker-rtl` | `docs/upstream/handler-given-as-fixed-prop.md` (0.8.0). Built and compared with `controlled` and `interactive` of `ui/calendar.tsx` set to `true` |
@@ -25,7 +25,7 @@ Each is finished and moves to `apps/www/src/examples` when what it waits for is 
 | --- | --- |
 | `sidebar-06` | `DropdownMenuItem` with `render` |
 | `sidebar-09` | `docs/upstream/root-chosen-by-fixed-prop.md` |
-| `dashboard-01` | `docs/upstream/projection-through-components.md`, `docs/upstream/root-chosen-by-fixed-prop.md`, and `docs/upstream/handler-on-a-root-of-many.md` for `Select`. Written in full, but never built: its `data-table.tsx`, `section-editor.tsx` and `sortable.client.ts` replace TanStack Table, dnd-kit and one drawer for each row. The two number fields of a row save with a toast in shadcn's: add it when there is one |
+| `dashboard-01` | `docs/upstream/projection-through-components.md`, `docs/upstream/root-chosen-by-fixed-prop.md`, and `docs/upstream/handler-on-a-root-of-many.md` for `Select`. Written in full, but never built: its `data-table.tsx`, `section-editor.tsx` and `sortable.client.ts` replace TanStack Table, dnd-kit and one drawer for each row. The two number fields of a row save with a toast of Sonner in shadcn's: add it, `toast` is in `@statosphere/ui/lib/sonner` |
 
 ## The open state of seven popups
 

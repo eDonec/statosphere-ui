@@ -2,106 +2,106 @@
   "source": "packages/react/src/toast/viewport/ToastViewport.test.tsx",
   "cases": {
     "<Toast.Viewport /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > parts > take attributes, a style and classes"
     },
     "<Toast.Viewport /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Toast.Viewport /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Toast.Viewport /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > parts > take attributes, a style and classes"
     },
     "<Toast.Viewport /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Toast.Viewport /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Toast.Viewport /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
     "<Toast.Viewport /> > Base UI component API > prop: render > renders a customized root element with a function": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Toast.Viewport /> > Base UI component API > prop: render > renders a customized root element with an element": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Toast.Viewport /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Toast.Viewport /> > Base UI component API > prop: render > should pass the ref to the custom component": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "excluded": "Tests the forwarding of a React ref."
     },
     "<Toast.Viewport /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "excluded": "Tests the forwarding of a React ref."
     },
     "<Toast.Viewport /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Toast.Viewport /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
     },
     "<Toast.Viewport /> > Base UI component API > prop: className > should apply the className when passed as a string": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > parts > take attributes, a style and classes"
     },
     "<Toast.Viewport /> > gets focused when F6 is pressed": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > focus > F6 goes to the viewport, tab to the first toast, shift and tab back"
     },
     "<Toast.Viewport /> > focuses first toast upon tab after viewport is focused": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > focus > F6 goes to the viewport, tab to the first toast, shift and tab back"
     },
     "<Toast.Viewport /> > returns focus to previous element when pressing shift+Tab on first toast": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > focus > F6 goes to the viewport, tab to the first toast, shift and tab back"
     },
     "<Toast.Viewport /> > returns focus to previous element when pressing shift+Tab on last toast": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > focus > tab after the last toast goes back to where the focus was"
     },
     "<Toast.Viewport /> > removes expanded on mouseleave when focus-visible not inside": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > stack > a click that leaves no focus ring does not hold it open, one that has the ring does"
     },
     "<Toast.Viewport /> > keeps expanded on mouseleave when focus-visible is inside": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > stack > a click that leaves no focus ring does not hold it open, one that has the ring does"
     },
     "<Toast.Viewport /> > keeps expanded during an active touch swipe even if mouseleave fires": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > swipe > by touch keeps the stack open until it ends"
     },
     "<Toast.Viewport /> > keeps expanded when a touch swipe is canceled without leaving the viewport": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > swipe > by touch that is cancelled leaves the stack open while nothing left it"
     },
     "<Toast.Viewport /> > collapses after a touch swipe is canceled if mouseleave already fired": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > swipe > by touch keeps the stack open until it ends"
     },
     "<Toast.Viewport /> > timers > pauses timers when hovering": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > time > waits under the pointer and goes on after it"
     },
     "<Toast.Viewport /> > timers > resumes timers when not hovering": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > time > waits under the pointer and goes on after it"
     },
     "<Toast.Viewport /> > timers > pauses timers when the viewport is focused": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > time > waits while the viewport has the focus"
     },
     "<Toast.Viewport /> > timers > resumes timers when the viewport is blurred": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > time > waits while the viewport has the focus"
     },
     "<Toast.Viewport /> > timers > resumes timers when the window regains focus": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > time > waits while the window is away, whatever the pointer and the focus do"
     },
     "<Toast.Viewport /> > timers > keeps timers paused on mouseleave while the window is blurred": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > time > waits while the viewport has the focus"
     },
     "<Toast.Viewport /> > timers > keeps timers paused on viewport blur while the window is blurred": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > time > waits while the viewport has the focus"
     },
     "<Toast.Viewport /> > timers > collapses a deferred mouseleave after a closing toast is removed while blurred": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > stack > holds open when the pointer leaves while one is closing, and closes after it"
     },
     "<Toast.Viewport /> > focus management > skips toasts animating out when tabbing into the viewport": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > focus > passes over a toast that is closing, and gives the focus back when none can take it"
     },
     "<Toast.Viewport /> > focus management > returns focus when no toast can receive focus": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > focus > passes over a toast that is closing, and gives the focus back when none can take it"
     }
   }
 }

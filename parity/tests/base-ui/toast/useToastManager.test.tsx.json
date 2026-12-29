@@ -2,127 +2,127 @@
   "source": "packages/react/src/toast/useToastManager.test.tsx",
   "cases": {
     "useToast > add > adds a toast to the viewport that auto-dismisses after 5s by default": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > time > goes after five seconds"
     },
     "useToast > add > keeps multiple providers isolated when one provider updates": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > manager > two managers do not see each other's toasts"
     },
     "useToast > add > replaces a closing toast when adding again with the same id": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > manager > a toast that is closing is replaced by a new one with its id"
     },
     "useToast > add > does not call onRemove when replacing an ending toast": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > manager > a toast that is closing is replaced by a new one with its id"
     },
     "useToast > add > calls onRemove once after replacing an ending toast and later removing the replacement": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > manager > a toast that is closing is replaced by a new one with its id"
     },
     "useToast > add > ignores transitionStatus when upserting an existing toast": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > manager > a second add with the same id changes the first"
     },
     "useToast > add > increments updateKey when adding again with the same id": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > manager > a second add with the same id changes the first"
     },
     "useToast > add > option: timeout > dismisses the toast after the specified timeout": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > time > takes the time of the toast, then that of the provider"
     },
     "useToast > add > option: title > renders the title": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > manager > adds a toast with its title, description and type, and returns its id"
     },
     "useToast > add > option: description > renders the description": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > manager > adds a toast with its title, description and type, and returns its id"
     },
     "useToast > add > option: type > renders the type": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > manager > adds a toast with its title, description and type, and returns its id"
     },
     "useToast > add > option: onClose > calls onClose when the toast is closed": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > manager > closes one toast, or all, and tells each once"
     },
     "useToast > add > option: onClose > calls onClose when the toast auto-dismisses": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > time > goes after five seconds"
     },
     "useToast > add > option: onRemove > calls onRemove when the toast is removed": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > manager > closes one toast, or all, and tells each once"
     },
     "useToast > add > option: priority > applies correct ARIA attributes for high priority toasts": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > parts > one of high priority is an alert until the focus is in the viewport"
     },
     "useToast > promise > displays success state as description after promise resolves": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > promise > loads, then tells of the success, for five seconds"
     },
     "useToast > promise > displays error state as description after promise rejects": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > promise > loads, then tells of the error, for five seconds"
     },
     "useToast > promise > passes data when success is a function": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > promise > gives the value and the reason to a function"
     },
     "useToast > promise > passes data when error is a function": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > promise > gives the value and the reason to a function"
     },
     "useToast > promise > supports custom options": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > promise > takes options, and the time of loading is not that of the success"
     },
     "useToast > promise > does not reopen a dismissed promise toast when it resolves": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > promise > does not open a closed one again"
     },
     "useToast > promise > timeout handling > auto-dismisses success toast after default timeout when promise resolves": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > promise > loads, then tells of the success, for five seconds"
     },
     "useToast > promise > timeout handling > auto-dismisses error toast after default timeout when promise rejects": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > promise > loads, then tells of the error, for five seconds"
     },
     "useToast > promise > timeout handling > uses custom timeout from success options when promise resolves": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > promise > takes options, and the time of loading is not that of the success"
     },
     "useToast > promise > timeout handling > uses custom timeout from error options when promise rejects": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > promise > takes options, and the time of loading is not that of the success"
     },
     "useToast > promise > timeout handling > uses provider timeout when no custom timeout is specified": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > time > takes the time of the toast, then that of the provider"
     },
     "useToast > promise > timeout handling > does not inherit a loading timeout when success does not specify one": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > promise > takes options, and the time of loading is not that of the success"
     },
     "useToast > promise > timeout handling > does not auto-dismiss when timeout is set to 0": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > time > an update from zero to a time closes it"
     },
     "useToast > promise > timeout handling > pauses timers when hovering over toast": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > time > waits under the pointer and goes on after it"
     },
     "useToast > update > updates the toast": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > manager > an update changes the toast and counts"
     },
     "useToast > update > increments updateKey when updating a toast": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > manager > an update changes the toast and counts"
     },
     "useToast > update > auto-dismisses when timeout changes from 0 to a positive value": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > time > an update from zero to a time closes it"
     },
     "useToast > update > schedules a timer when updating a loading toast to a non-loading type": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > time > a loading toast stays until its type changes"
     },
     "useToast > close > closes a toast": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > manager > closes one toast, or all, and tells each once"
     },
     "useToast > close > closes all toasts": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > manager > closes one toast, or all, and tells each once"
     },
     "useToast > prop: limit > marks toasts as limited when the limit is exceeded": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > limit > the oldest over the limit are limited, and come back when there is room"
     },
     "useToast > prop: limit > unmarks toasts as limited when the limit is not exceeded": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > limit > the oldest over the limit are limited, and come back when there is room"
     },
     "useToast > prop: limit > preserves limited state when upserting a limited toast": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > limit > the oldest over the limit are limited, and come back when there is room"
     },
     "useToast > prop: limit > recomputes limited toasts when the limit prop changes": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > limit > follows a limit that changes"
     },
     "useToast > in dialog > toasts in dialogs are accessible and not aria-hidden": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > with a dialog > stands above it and can be used, and stays when it closes"
     },
     "useToast > in dialog > high priority toasts in dialogs have correct accessibility structure": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > with a dialog > one of high priority is an alert there too"
     }
   }
 }

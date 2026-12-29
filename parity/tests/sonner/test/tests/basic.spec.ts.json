@@ -2,109 +2,111 @@
   "source": "test/tests/basic.spec.ts",
   "cases": {
     "Basic functionality > toast is rendered and disappears after the default timeout": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/sonner.test.ts > Sonner > is there, and goes after its time"
     },
     "Basic functionality > various toast types are rendered correctly": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/sonner.test.ts > Sonner > shows each type with its icon, and an action"
     },
     "Basic functionality > show correct toast content based on promise state": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/sonner.test.ts > Sonner > a promise loads and then has loaded"
     },
     "Basic functionality > handle toast promise rejections": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/sonner.test.ts > Sonner > a promise that is rejected says so only to who unwraps it"
     },
     "Basic functionality > promise toast with extended configuration": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/sonner.test.ts > Sonner > a promise takes options for its success"
     },
     "Basic functionality > promise toast with extended error configuration": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/sonner.test.ts > Sonner > a promise takes options for its error"
     },
     "Basic functionality > promise toast with Error object rejection": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/sonner.test.ts > Sonner > the error of a promise is given to the function"
     },
     "Basic functionality > render custom jsx in toast": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/sonner.test.ts > Sonner > shows an element of the page's own",
+      "difference": "A toast takes a DOM element: there is no JSX in the browser."
     },
     "Basic functionality > toast is removed after swiping down": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/sonner.test.ts > Sonner > goes when it is pulled down"
     },
     "Basic functionality > dismissible toast is not removed when dragged": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/sonner.test.ts > Sonner > one that cannot be dismissed stays when it is pulled, and at its buttons"
     },
     "Basic functionality > toast is removed after swiping up": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/sonner.test.ts > Sonner > goes when it is pulled up at the top"
     },
     "Basic functionality > toast is not removed when hovered": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/sonner.test.ts > Sonner > waits under the pointer"
     },
     "Basic functionality > toast is not removed if duration is set to infinity": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/sonner.test.ts > Sonner > stays when its time has no end"
     },
     "Basic functionality > toast is not removed when event prevented in action": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/sonner.test.ts > Sonner > stays when the action prevents it"
     },
     "Basic functionality > toast's auto close callback gets executed correctly": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/sonner.test.ts > Sonner > tells that it closed by itself"
     },
     "Basic functionality > toast's dismiss callback gets executed correctly": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/sonner.test.ts > Sonner > tells that it was dismissed"
     },
     "Basic functionality > toaster's theme should be light": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/sonner.test.ts > Sonner > takes the theme it is given, and follows it"
     },
     "Basic functionality > toaster's theme should be dark": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/sonner.test.ts > Sonner > takes the theme it is given, and follows it"
     },
     "Basic functionality > toaster's theme should be changed": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/sonner.test.ts > Sonner > takes the theme it is given, and follows it"
     },
     "Basic functionality > return focus to the previous focused element": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/sonner.test.ts > Sonner > gives the focus back to where it was"
     },
     "Basic functionality > toaster's dir prop is reflected correctly": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/sonner.test.ts > Sonner > takes its direction, before that of the page"
     },
     "Basic functionality > toaster respects the HTML's dir attribute": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/sonner.test.ts > Sonner > takes its direction, before that of the page"
     },
     "Basic functionality > toaster respects its own dir attribute over HTML's": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/sonner.test.ts > Sonner > takes its direction, before that of the page"
     },
     "Basic functionality > show correct toast content when updating": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/sonner.test.ts > Sonner > a second call with its id changes it"
     },
     "Basic functionality > should update toast content and duration after 3 seconds": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/sonner.test.ts > Sonner > a change of its time counts from the change"
     },
     "Basic functionality > cancel button is rendered with custom styles": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/sonner.test.ts > Sonner > the buttons take the style of the toaster"
     },
     "Basic functionality > action button is rendered with custom styles": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/sonner.test.ts > Sonner > the buttons take the style of the toaster"
     },
     "Basic functionality > string description is rendered": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/sonner.test.ts > Sonner > shows a description that is a text or an element"
     },
     "Basic functionality > ReactNode description is rendered": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/sonner.test.ts > Sonner > shows a description that is a text or an element",
+      "difference": "A toast takes a DOM element: there is no JSX in the browser."
     },
     "Basic functionality > aria labels are custom": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/sonner.test.ts > Sonner > takes other names for a screen reader"
     },
     "Basic functionality > toast with toasterId only appears in the correct Toaster": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/sonner.test.ts > Sonner > a toast stands in the toaster it names, or in the one without a name"
     },
     "Basic functionality > toast without toasterId only appears in the global Toaster": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/sonner.test.ts > Sonner > a toast stands in the toaster it names, or in the one without a name"
     },
     "Basic functionality > toast with testId renders data-testid attribute correctly": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/sonner.test.ts > Sonner > takes an id for tests, and keeps it while a promise goes on"
     },
     "Basic functionality > toast without testId does not have data-testid attribute": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/sonner.test.ts > Sonner > takes an id for tests, and keeps it while a promise goes on"
     },
     "Basic functionality > promise toast with testId maintains testId through state changes": {
-      "open": "docs/upstream/client-rows-composition.md"
+      "ported": "packages/ui/test/browser/sonner.test.ts > Sonner > takes an id for tests, and keeps it while a promise goes on"
     }
   }
 }

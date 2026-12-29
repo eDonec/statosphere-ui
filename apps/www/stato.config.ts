@@ -1,9 +1,7 @@
-import { readFile } from "node:fs/promises";
-import { dirname } from "node:path";
-import tailwind from "@tailwindcss/postcss";
-import postcss from "postcss";
+import { resolve } from "node:path";
 import { defineConfig } from "statosphere";
 import { docs, docsRedirects } from "./docs-engine/plugin";
+import { sheets } from "./sheets";
 
 const site = "https://ui.statosphere.dev";
 
@@ -16,18 +14,6 @@ export default defineConfig({
   redirects: { ...docsRedirects("content/docs"), "/themes/": "/create/" },
   esbuildPlugins: [
     docs({ site, docs: "content/docs", examples: ["src/examples"], source: (name) => `../../packages/ui/src/ui/${name}.tsx`, strict: false, fresh: ["components/code-block", "components/toast"] }),
-    {
-      name: "tailwind",
-      setup(build) {
-        const base = build.initialOptions.absWorkingDir ?? process.cwd();
-        const processor = postcss([tailwind({ base, optimize: { minify: false } })]);
-        build.onLoad({ filter: /\.css$/ }, async ({ path }) => {
-          const source = await readFile(path, "utf8");
-          if (!/@import\s+["']tailwindcss|@reference|@apply/.test(source)) return undefined;
-          const { css } = await processor.process(source, { from: path });
-          return { contents: css, loader: "css", resolveDir: dirname(path) };
-        });
-      },
-    },
+    sheets(resolve("src/styles.css")),
   ],
 });

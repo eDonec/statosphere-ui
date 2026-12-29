@@ -3,6 +3,7 @@ import { Cards } from "../home/cards";
 import { Meta } from "../shell/meta";
 import { Hero } from "../shell/page-header";
 import { texts } from "../shell/texts";
+import { Rhea } from "../styles/rhea";
 
 const { title, description } = texts.home;
 
@@ -21,6 +22,7 @@ export default function Home() {
   return (
     <div class="flex flex-1 flex-col">
       <Meta title={title} whole={`${site.name} - ${title}`} description={description} picture="home" />
+      <Rhea />
       <script type="application/ld+json">{JSON.stringify(data).replaceAll("<", "\\u003c")}</script>
       <Hero
         wide

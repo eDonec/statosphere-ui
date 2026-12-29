@@ -4,11 +4,13 @@ import { Marks, Palette } from "../../colors/palette";
 import { Meta } from "../../shell/meta";
 import { Hero } from "../../shell/page-header";
 import { texts } from "../../shell/texts";
+import { Nova } from "../../styles/nova";
 
 export default function Colors() {
   return (
     <>
       <Meta {...texts.colors} picture="colors" />
+      <Nova />
       <Hero {...texts.colors} first={{ href: "#colors", label: "Browse Colors" }} second={{ href: "/docs/theming/", label: "Documentation" }} />
       <div class="style-nova container-wrapper">
         <div class="container py-6">

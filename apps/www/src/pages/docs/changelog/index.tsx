@@ -1,3 +1,9 @@
 import { Changelog } from "../../../../docs-engine/components/changelog";
+import { Nova } from "../../../styles/nova";
 
-export default () => <Changelog />;
+export default () => (
+  <>
+    <Nova />
+    <Changelog />
+  </>
+);

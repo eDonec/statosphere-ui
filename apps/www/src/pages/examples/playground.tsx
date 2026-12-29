@@ -11,6 +11,7 @@ import { Model } from "../../examples-pages/playground/model";
 import { modes } from "../../examples-pages/playground/modes";
 import { Actions, Presets, Save, Share, ViewCode } from "../../examples-pages/playground/toolbar";
 import { Meta } from "../../shell/meta";
+import { Vega } from "../../styles/vega";
 
 const Submit = () => (
   <div class="flex items-center gap-2">
@@ -75,6 +76,7 @@ export default function Playground() {
   return (
     <>
       <Meta title="Playground" description="The OpenAI Playground built using the components." picture="examples" />
+      <Vega />
       <Picture name="playground" label="Playground" height={916} />
       <div class="style-vega hidden flex-1 flex-col md:flex">
         <div class="container flex flex-col items-start justify-between gap-2 py-4 sm:flex-row sm:items-center sm:gap-0 md:h-16">

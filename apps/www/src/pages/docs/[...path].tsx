@@ -2,6 +2,7 @@ import type { PageProps } from "statosphere";
 import { pages } from "docs:content";
 import { PageHead } from "../../../docs-engine/components/meta";
 import { Article } from "../../../docs-engine/components/page";
+import { Nova } from "../../styles/nova";
 
 export const paths = () => pages.filter(({ slug }) => slug !== "" && slug !== "changelog").map(({ slug }) => ({ params: { path: slug }, props: { slug } }));
 
@@ -11,6 +12,7 @@ export default function DocsPage({ props, url }: PageProps<typeof paths>) {
   return (
     <>
       <PageHead page={page} />
+      <Nova />
       <Article page={page} address={url.href} />
     </>
   );

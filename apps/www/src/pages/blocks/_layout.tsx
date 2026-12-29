@@ -2,8 +2,6 @@ import type { LayoutProps } from "statosphere";
 import { BlocksNav } from "../../blocks-page/nav";
 import { Hero } from "../../shell/page-header";
 import { texts } from "../../shell/texts";
-import "../../../docs-engine/palette.css";
-import "../../../docs-engine/docs.css";
 
 export default function BlocksLayout({ children, url }: LayoutProps) {
   return (

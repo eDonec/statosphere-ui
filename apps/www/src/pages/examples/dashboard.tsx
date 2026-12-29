@@ -5,11 +5,13 @@ import { DashboardSidebar } from "../../examples-pages/dashboard/sidebar";
 import { SectionsTable } from "../../examples-pages/dashboard/table";
 import { Picture } from "../../examples-pages/picture";
 import { Meta } from "../../shell/meta";
+import { Vega } from "../../styles/vega";
 
 export default function Dashboard() {
   return (
     <>
       <Meta title="Dashboard" description="A dashboard built using the components." picture="examples" />
+      <Vega />
       <Picture name="dashboard" label="Dashboard" height={843} />
       <div class="style-vega contents">
         <SidebarProvider

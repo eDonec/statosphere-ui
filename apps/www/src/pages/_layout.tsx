@@ -8,7 +8,7 @@ import { attributesOf, DEFAULT_DESIGN } from "../create/design";
 import { appearance } from "../shell/appearance";
 import { Footer } from "../shell/footer";
 import { Header } from "../shell/header";
-import "../styles.css";
+import "../styles/shared.css";
 import "../shell/fonts.css";
 
 const plain = { ...attributesOf(DEFAULT_DESIGN), class: `style-${DEFAULT_DESIGN.style}` };

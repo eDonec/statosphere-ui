@@ -72,7 +72,7 @@ export function SidebarProvider({
   });
   $effect(() => {
     const press = (event: KeyboardEvent) => {
-      if (!isShortcut(event)) return;
+      if (!isShortcut(event) || !wrapper.checkVisibility()) return;
       toggle(event);
       event.preventDefault();
     };

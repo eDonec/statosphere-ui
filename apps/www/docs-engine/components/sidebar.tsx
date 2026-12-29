@@ -14,7 +14,7 @@ const sections = [
 ];
 const leftOutGroups = new Set(["installation", "dark-mode", "changelog", "rtl"]);
 const leftOutPages = new Set(["/docs/", "/docs/changelog/", "/docs/rtl/", "/docs/new/"]);
-const restore = `{const box=document.currentScript.previousElementSibling,key="docs-sidebar-scroll",path=location.pathname;let kept;try{kept=JSON.parse(sessionStorage.getItem(key))}catch{}if(kept?.path===path)box.scrollTop=kept.top;else{const active=[...box.querySelectorAll("[aria-current=page]")].at(-1);const at=active?active.getBoundingClientRect().top-box.getBoundingClientRect().top:0;if(at>box.clientHeight-60)box.scrollTop=at-box.clientHeight/2}addEventListener("pagehide",()=>{try{sessionStorage.setItem(key,JSON.stringify({path,top:box.scrollTop}))}catch{}})}`;
+const restore = `{const box=document.currentScript.previousElementSibling,key="docs-sidebar-scroll",path=location.pathname;let kept;try{kept=JSON.parse(sessionStorage.getItem(key))}catch{}new ResizeObserver((_,sizes)=>{if(box.scrollHeight<=box.clientHeight)return;sizes.disconnect();if(kept?.path===path)box.scrollTop=kept.top;else{const active=[...box.querySelectorAll("[aria-current=page]")].at(-1);const at=active?active.getBoundingClientRect().top-box.getBoundingClientRect().top:0;if(at>box.clientHeight-60)box.scrollTop=at-box.clientHeight/2}}).observe(box);addEventListener("pagehide",()=>{try{sessionStorage.setItem(key,JSON.stringify({path,top:box.scrollTop}))}catch{}})}`;
 
 const Entry = ({ title, url, fresh, active, current }: Omit<NavPage, "fresh"> & { fresh?: boolean; active: boolean; current: boolean }) => (
   <li data-slot="sidebar-menu-item" class="relative">

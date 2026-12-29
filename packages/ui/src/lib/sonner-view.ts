@@ -208,6 +208,7 @@ export function runSonner(section: HTMLElement, show: (places: SonnerPlace[]) =>
       item.height = element.getBoundingClientRect().height;
       element.style.height = height;
       item.mounted = true;
+      sizes.observe(element.querySelector("[data-content]")!);
     }
     paint();
     clock();
@@ -390,6 +391,7 @@ export function runSonner(section: HTMLElement, show: (places: SonnerPlace[]) =>
   own.observe(section, { attributeFilter: ["data-sonner"] });
   const above = new MutationObserver(follow);
   above.observe(root, { attributeFilter: ["class", "dir"] });
+  const sizes = new ResizeObserver(follow);
   dark.addEventListener("change", follow, { signal: stop.signal });
   read();
   keepOnTop(section, () => items.length > 0, paint, stop.signal);
@@ -399,6 +401,7 @@ export function runSonner(section: HTMLElement, show: (places: SonnerPlace[]) =>
     stop.abort();
     own.disconnect();
     above.disconnect();
+    sizes.disconnect();
     for (const { timer } of items) clearTimeout(timer);
   };
 }

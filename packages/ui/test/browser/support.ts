@@ -22,6 +22,7 @@ export const test = base.extend<Fixtures>({
     const problems: string[] = [];
     page.on("pageerror", (error) => problems.push(String(error)));
     page.on("console", (message) => message.type() === "error" && problems.push(message.text()));
+    if (process.env.LATE) await late(page);
     await use(async (path) => {
       await page.goto(`/${path}/`);
       await page.waitForFunction(() =>
@@ -30,6 +31,7 @@ export const test = base.extend<Fixtures>({
           return element.hasAttribute("data-l") && !(top < innerHeight && bottom > 0 && left < innerWidth && right > 0 && element.checkVisibility());
         }),
       );
+      if (process.env.LATE) await arrive(page);
     });
     if (problems.length > 0) throw new Error(problems.join("\n"));
   },
@@ -62,4 +64,33 @@ export const restyle = (page: Page, css: string): Promise<void> =>
 export const finish = (page: Page): Promise<void> =>
   page.evaluate(() => {
     for (const animation of document.getAnimations()) if (animation.timeline === document.timeline) animation.finish();
+  });
+
+export const late = async (page: Page): Promise<void> => {
+  await page.route(
+    (url) => url.pathname.endsWith("/"),
+    async (route) => {
+      if (route.request().resourceType() !== "document") return route.continue();
+      const response = await route.fetch();
+      const body = (await response.text()).replace(/<link rel="stylesheet" href="([^"]+)">/g, '<meta name="late" content="$1">');
+      await route.fulfill({ response, body });
+    },
+  );
+};
+
+export const arrive = (page: Page): Promise<void> =>
+  page.evaluate(async () => {
+    const frame = () => new Promise(requestAnimationFrame);
+    await frame();
+    await frame();
+    await Promise.all(
+      [...document.querySelectorAll<HTMLMetaElement>("meta[name=late]")].map((meta) => {
+        const link = Object.assign(document.createElement("link"), { rel: "stylesheet", href: meta.content });
+        const loaded = new Promise((done) => (link.onload = link.onerror = done));
+        meta.replaceWith(link);
+        return loaded;
+      }),
+    );
+    await frame();
+    await frame();
   });

@@ -82,6 +82,7 @@ export type CalendarOptions = Omit<Props<"div">, "onSelect" | "hidden"> &
     disabled?: DateRule | DateRule[];
     hidden?: DateRule | DateRule[];
     modifiers?: Record<string, DateRule | DateRule[]>;
+    notes?: Record<string, DateRule | DateRule[]>;
     modifiersClassNames?: Record<string, string>;
     modifiersStyles?: Record<string, string>;
     today?: CalendarDate;
@@ -186,6 +187,7 @@ interface MonthProps {
   labels: Required<Labels>;
   monthFormat: DateFormat;
   interactive: boolean;
+  noted: boolean;
   many: boolean;
   captionLayout: string;
   navLayout: string;
@@ -205,7 +207,7 @@ interface MonthProps {
   onOut: (index: number, event: MouseEvent) => void;
 }
 
-function CalendarMonth({ index, last, days, heads, weekdays, years, bounds, system, previous, next, classes, styles, labels, monthFormat, interactive, many, captionLayout, navLayout, still, weekNumbers, weekdayRow, weekNumberHeader, animate, onTurn, onMonth, onYear, onPick, onEnter, onLeave, onKey, onOver, onOut }: MonthProps) {
+function CalendarMonth({ index, last, days, heads, weekdays, years, bounds, system, previous, next, classes, styles, labels, monthFormat, interactive, noted, many, captionLayout, navLayout, still, weekNumbers, weekdayRow, weekNumberHeader, animate, onTurn, onMonth, onYear, onPick, onEnter, onLeave, onKey, onOver, onOut }: MonthProps) {
   const names = captionLayout === "dropdown" || captionLayout === "dropdown-months";
   const numbers = captionLayout === "dropdown" || captionLayout === "dropdown-years";
   const month = $derived(heads[index]!.month);
@@ -294,7 +296,8 @@ function CalendarMonth({ index, last, days, heads, weekdays, years, bounds, syst
                       onMouseEnter={(event) => onOver(at, event)}
                       onMouseLeave={(event) => onOut(at, event)}
                     >
-                      {days[at]!.text}
+                      <b>{days[at]!.text}</b>
+                      {noted && <span hidden={!days[at]!.note}>{days[at]!.note}</span>}
                     </button>
                   ) : (
                     <span hidden={days[at]!.hidden}>{days[at]!.text}</span>
@@ -319,7 +322,7 @@ function CalendarNav({ previous, next, classes, styles, labels, animate, onTurn 
 }
 
 const dayButton =
-  "cn-calendar-day-button relative isolate z-10 flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 border-0 leading-none font-normal group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-[3px] group-data-[focused=true]/day:ring-ring/50 data-[range-end=true]:rounded-(--cell-radius) data-[range-end=true]:rounded-e-(--cell-radius) data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-muted data-[range-middle=true]:text-foreground data-[range-start=true]:rounded-(--cell-radius) data-[range-start=true]:rounded-s-(--cell-radius) data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground dark:hover:text-foreground";
+  "cn-calendar-day-button relative isolate z-10 flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 border-0 leading-none font-normal group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-[3px] group-data-[focused=true]/day:ring-ring/50 data-[range-end=true]:rounded-(--cell-radius) data-[range-end=true]:rounded-e-(--cell-radius) data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-muted data-[range-middle=true]:text-foreground data-[range-start=true]:rounded-(--cell-radius) data-[range-start=true]:rounded-s-(--cell-radius) data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground dark:hover:text-foreground [&>span]:text-xs [&>span]:opacity-70 [&>b]:[font-weight:inherit]";
 
 const classesOf = (captionLayout: string, showWeekNumber: boolean, variant: ButtonProps["variant"], own: Partial<ClassNames>): ClassNames => {
   const names = getDefaultClassNames();
@@ -382,6 +385,7 @@ export function Calendar({
   disabled = [],
   hidden = [],
   modifiers = {},
+  notes = {},
   modifiersClassNames = {},
   modifiersStyles = {},
   today: fixedToday = "",
@@ -453,6 +457,7 @@ export function Calendar({
   const captionFormat = formatters.formatCaption ?? null;
   const years = captionLayout === "dropdown" || captionLayout === "dropdown-years";
   const interactive = mode !== undefined || onDayClick !== undefined;
+  const noted = Object.keys(notes).length > 0;
   const monthFormat = formatters.formatMonthDropdown ?? { month: "short" };
   const floating = $derived(!fixedToday && isRelative(given || defaultMonth || "today"));
   const system: System = { locale, calendar, numerals, weekStartsOn, firstWeekContainsDate, ISOWeek, broadcastCalendar };
@@ -468,7 +473,7 @@ export function Calendar({
   const paging = $derived({ ...bounds, numberOfMonths, pagedNavigation, disableNavigation, calendar });
   const shown = $derived(given ? firstMonth(resolve(given, clock), paging) : first || firstMonth(resolve(defaultMonth || "today", clock), paging));
   const months = $derived(monthsFrom(shown, numberOfMonths, reverseMonths, calendar));
-  const grid = $derived({ ...bounds, system, fixedWeeks, showOutsideDays, disabled, hidden, modifiers });
+  const grid = $derived({ ...bounds, system, fixedWeeks, showOutsideDays, disabled, hidden, modifiers, notes });
   const heads = $derived(headsOf(months, bounds, system, fixedWeeks, labels, captionFormat, monthFormat, numberText));
   const days = $derived(daysOf(months, grid, choice ? chosen : null, now, focused, last, looks, dayStyles, labels, dayFormat));
   const yearList = $derived(years ? yearOptions(bounds, system, yearFormat) : []);
@@ -594,6 +599,7 @@ export function Calendar({
             labels={labels}
             monthFormat={monthFormat}
             interactive={interactive}
+            noted={noted}
             many={mode === "multiple" || mode === "range"}
             captionLayout={captionLayout}
             navLayout={hideNavigation ? "" : (navLayout ?? "")}

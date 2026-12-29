@@ -893,3 +893,29 @@ suite("MonthChanged", "2023-01-10", () => {
     await expect(grid(page, "January 2023")).toBeVisible();
   });
 });
+
+suite("Notes", "2025-12-10", () => {
+  opened("Notes");
+  const cell = (page: Page, date: string) => page.locator(`td[data-day="${date}"]`);
+  test("a day shows the first note that matches under its number", async ({ page }) => {
+    await expect(cell(page, "2025-12-25")).toHaveText("25Closed");
+    await expect(cell(page, "2025-12-06")).toHaveText("6$120");
+    await expect(cell(page, "2025-12-08")).toHaveText("8$100");
+  });
+  test("a day without a note and a day outside show the number only", async ({ page }) => {
+    await expect(cell(page, "2025-12-05").locator("span")).toBeHidden();
+    await expect(cell(page, "2025-11-30")).toHaveText("30");
+  });
+  test("only the note is small, and the number looks like that of a calendar without notes", async ({ page }) => {
+    const day = cell(page, "2025-12-08");
+    await expect(day.locator("span")).toHaveCSS("font-size", "12px");
+    await expect(day.locator("span")).toHaveCSS("opacity", "0.7");
+    await expect(day.locator("b")).toHaveCSS("font-weight", "400");
+    await expect(day.locator("b")).toHaveCSS("opacity", "1");
+  });
+  test("the notes follow the month", async ({ page }) => {
+    await nextButton(page).click();
+    await expect(cell(page, "2026-01-03")).toHaveText("3$120");
+    await expect(cell(page, "2026-01-25")).toHaveText("25$120");
+  });
+});

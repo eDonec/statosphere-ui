@@ -100,3 +100,6 @@ export function MonthChanged() {
     </div>
   );
 }
+export const Notes = () => (
+  <Calendar mode="single" defaultMonth="2025-12-01" notes={{ Closed: "2025-12-25", $120: { dayOfWeek: [0, 6] }, $100: { dayOfWeek: [1, 2, 3, 4] } }} />
+);

@@ -335,6 +335,7 @@ export interface Day {
   month: CalendarDate;
   stamp: string;
   text: string;
+  note: string;
   label: string;
   look: string;
   css: string;
@@ -397,6 +398,7 @@ export interface Grid extends Bounds {
   disabled?: DateRule | DateRule[];
   hidden?: DateRule | DateRule[];
   modifiers: Record<string, DateRule | DateRule[]>;
+  notes?: Record<string, DateRule | DateRule[]>;
 }
 
 export const modifiersOf = (date: CalendarDate, month: CalendarDate, grid: Grid, selected: Selected, now: string, focused = "") =>
@@ -416,7 +418,7 @@ export const daysOf = (
   labels: Required<Labels>,
   formatDay: DateFormat | null,
 ): Day[] => {
-  const { system } = grid;
+  const { system, notes = {} } = grid;
   const found = months.flatMap((month) => {
     const dates = monthDates(month, { ...system, fixedWeeks: grid.fixedWeeks });
     return rows.flatMap((row) => columns.map((column) => dates[row * 7 + column] ?? addDays(dates[0] as string, row * 7 + column))).map((date, index) => {
@@ -434,6 +436,7 @@ export const daysOf = (
       month,
       stamp: formatDate(date, {}, system),
       text: formatDay ? formatDate(date, formatDay, system) : formatNumber(dayOf(date, system.calendar), system.numerals),
+      note: (!modifiers.outside && Object.keys(notes).find((name) => matches(date, notes[name], now))) || "",
       label: dayLabel(date, modifiers, system, labels),
       look: joined(["day", ...names], looks, " "),
       css: joined(["day", ...names], styles, "; "),

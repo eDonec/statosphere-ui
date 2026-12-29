@@ -123,6 +123,20 @@ Or use fixed values:
 />
 ```
 
+## Notes Under Days
+
+`notes` writes a short text, such as a price, under the days that a [DateRule](#daterule) matches. The key is the text. A day shows the first note that matches, and days outside the month show none.
+
+```tsx showLineNumbers
+<Calendar
+  mode="range"
+  class="[--cell-size:--spacing(12)]"
+  notes={{ $120: { dayOfWeek: [0, 6] }, $100: { dayOfWeek: [1, 2, 3, 4, 5] } }}
+/>
+```
+
+The number of a day is in a `<b>` and the note in a `<span>`. Style the note through the button: `classNames={{ day_button: "[&>span]:text-primary" }}`. A screen reader hears the label of the day and not the note, so say what matters elsewhere too.
+
 ## Week Numbers
 
 Use `showWeekNumber` to show week numbers.
@@ -187,6 +201,7 @@ Pass the `locale` and the `dir`. The names of the months and days come from the 
 | `hideWeekdays` | `boolean` | `false` |
 | `weekStartsOn` | `number` | - |
 | `ISOWeek` | `boolean` | `false` |
+| `notes` | `Record<string, DateRule \| DateRule[]>` | - |
 | `today` | `CalendarDate` | - |
 | `timeZone` | `string` | - |
 | `onDayClick` | `(date: CalendarDate, modifiers: Modifiers, event: MouseEvent) => void` | - |
@@ -219,4 +234,4 @@ Pass the `locale` and the `dir`. The names of the months and days come from the 
 
 ### DateRule
 
-What `disabled`, `hidden` and `modifiers` match: `true`, a date, a range `{ from, to }`, `{ before }`, `{ after }`, both of them for what is between, or `{ dayOfWeek: [0, 6] }`. It is data and not a function, so that the calendar can be written at build time.
+What `disabled`, `hidden`, `modifiers` and `notes` match: `true`, a date, a range `{ from, to }`, `{ before }`, `{ after }`, both of them for what is between, or `{ dayOfWeek: [0, 6] }`. It is data and not a function, so that the calendar can be written at build time.

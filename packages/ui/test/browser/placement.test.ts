@@ -70,6 +70,20 @@ test.describe("placing in a small window", () => {
       expect(box.y).toBeCloseTo(wanted, 0);
     });
 
+  test("the window can get narrower while it is open", async ({ page, visit }) => {
+    for (const align of ["start", "end"]) {
+      await page.setViewportSize({ width: 1280, height: 420 });
+      await visit("popover/OtherWay");
+      await stand(page, `Open ${align}`, 578, 154, 320, 323);
+      await page.setViewportSize({ width: 360, height: 720 });
+      await settled(page);
+      await expect(page.locator("[popover]:popover-open")).toHaveCount(1);
+      await page.setViewportSize({ width: 1280, height: 420 });
+      await settled(page);
+      await expect(page.locator("[popover]:popover-open")).toHaveCount(1);
+    }
+  });
+
   for (const [align, left] of [["start", 300], ["end", 200]] as const)
     test(`\`dir\` on the content does not turn its ${align}`, async ({ page, visit }) => {
       await visit("popover/OtherWay");
@@ -121,6 +135,15 @@ test.describe("placing in a small window", () => {
 
 test.describe("placing on a phone", () => {
   test.use({ viewport: { width: 375, height: 700 } });
+
+  test("a popover nearly as wide as the phone goes above where below has no room", async ({ page, visit }) => {
+    await visit("popover/OtherWay");
+    const { side, box } = await stand(page, "Open start", 180, 600, 340, 455);
+    expect(side).toBe("top");
+    expect(box.y + box.height).toBeCloseTo(596, 0);
+    expect(box.x).toBeGreaterThanOrEqual(5);
+    expect(box.x + box.width).toBeLessThanOrEqual(370);
+  });
 
   test("a popover that fits from neither end of its trigger moves along to the edge of the window", async ({ page, visit }) => {
     await visit("popover/Places");

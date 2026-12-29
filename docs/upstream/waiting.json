@@ -1,9 +1,11 @@
 {
-  "children-string.md": {
+  "handler-elsewhere-stops-a-render.md": {
     "tests": [
-      "code-block.test.ts > CodeBlock > splits a text into numbered lines, without the last line break",
-      "code-block.test.ts > CodeBlock > a selection keeps empty lines and leaves the numbers out",
-      "combobox.test.ts > Combobox > rows that change > the text follows a new name of the value, also when the row comes later"
+      "shared.test.ts > the handler of the page runs first and preventDefault() stops the part > CollapsibleTrigger",
+      "shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DropdownMenuTrigger",
+      "shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DropdownMenuTrigger with ArrowDown",
+      "shared.test.ts > the handler of the page runs first and preventDefault() stops the part > MenubarTrigger with ArrowRight",
+      "shared.test.ts > the handler of the page runs first and preventDefault() stops the part > MenubarTrigger with ArrowDown"
     ]
   }
 }

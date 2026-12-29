@@ -1,17 +1,42 @@
 {
   "source": "packages/react/src/floating-ui-react/hooks/useClick.test.tsx",
   "cases": {
-    "useClick > opens and closes on repeated clicks": "open",
-    "useClick > keeps open on repeated clicks when toggle is false": "open",
-    "useClick > opens from the mousedown event path": "open",
-    "useClick > closes from the mousedown event path": "open",
-    "useClick > ignores the click event after mousedown when event is mousedown-only": "open",
-    "useClick > ignores mouse input when ignoreMouse is true": "open",
-    "useClick > delays touch opening when touchOpenDelay is set": "open",
-    "useClick > delays touch opening from the deferred mousedown event path": "open",
-    "useClick > does not delay touch closing": "open",
-    "useClick > uses the configured reason": "open",
-    "useClick > stickIfOpen true keeps a hover-opened popup open on first click": "open",
-    "useClick > stickIfOpen false closes a hover-opened popup on first click": "open"
+    "useClick > opens and closes on repeated clicks": {
+      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > mouse > the trigger opens and closes, with aria-expanded"
+    },
+    "useClick > keeps open on repeated clicks when toggle is false": {
+      "ported": "packages/ui/test/browser/outside.test.ts > a second press on the field of an open Combobox leaves it open",
+      "difference": "The trigger of a submenu has the same in `the trigger of a submenu > that opens on hover leaves a mouse click to the hover and opens by touch`."
+    },
+    "useClick > opens from the mousedown event path": {
+      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > mouse > press, drag to an item and release clicks it"
+    },
+    "useClick > closes from the mousedown event path": {
+      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > mouse > press, drag to an item and release clicks it"
+    },
+    "useClick > ignores the click event after mousedown when event is mousedown-only": {
+      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > mouse > press, drag to an item and release clicks it"
+    },
+    "useClick > ignores mouse input when ignoreMouse is true": {
+      "ported": "packages/ui/test/browser/outside.test.ts > the trigger of a submenu > that opens on hover leaves a mouse click to the hover and opens by touch"
+    },
+    "useClick > delays touch opening when touchOpenDelay is set": {
+      "ported": "packages/ui/test/browser/outside.test.ts > Combobox with its input in the page > a finger opens it a moment later, a mouse at once"
+    },
+    "useClick > delays touch opening from the deferred mousedown event path": {
+      "ported": "packages/ui/test/browser/outside.test.ts > Combobox with its input in the page > a finger opens it a moment later, a mouse at once"
+    },
+    "useClick > does not delay touch closing": {
+      "ported": "packages/ui/test/browser/outside.test.ts > Combobox with its input in the page > a finger opens it a moment later, a mouse at once"
+    },
+    "useClick > uses the configured reason": {
+      "excluded": "An event here has no `reason`."
+    },
+    "useClick > stickIfOpen true keeps a hover-opened popup open on first click": {
+      "covered": "packages/ui/test/browser/popover.test.ts > Popover openOnHover > a quick click keeps it open for good, a later one closes it"
+    },
+    "useClick > stickIfOpen false closes a hover-opened popup on first click": {
+      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > openOnHover > a quick click keeps it open, a patient click closes it"
+    }
   }
 }

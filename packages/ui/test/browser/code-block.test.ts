@@ -102,7 +102,7 @@ test.describe("CodeBlock", () => {
     await visit("code-block/Numbered");
     const copied = await page.locator("[data-slot=code-block-code]").evaluate((element) => {
       getSelection()?.selectAllChildren(element);
-      return String(getSelection());
+      return String(getSelection()).replaceAll("\r\n", "\n");
     });
     expect(copied.trimEnd()).toBe(code);
   });

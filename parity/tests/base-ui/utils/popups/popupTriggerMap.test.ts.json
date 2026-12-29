@@ -1,11 +1,23 @@
 {
   "source": "packages/react/src/utils/popups/popupTriggerMap.test.ts",
   "cases": {
-    "PopupTriggerMap > adds and retrieves elements by id": "open",
-    "PopupTriggerMap > replaces an existing element when the id is reused": "open",
-    "PopupTriggerMap > deletes elements by id": "open",
-    "PopupTriggerMap > does not duplicate when the same element is added twice with the same id": "open",
-    "PopupTriggerMap > throws in non-production when the same element is registered under multiple ids": "open",
-    "PopupTriggerMap > does not throw in production when the same element is registered under multiple ids": "open"
+    "PopupTriggerMap > adds and retrieves elements by id": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "PopupTriggerMap > replaces an existing element when the id is reused": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "PopupTriggerMap > deletes elements by id": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "PopupTriggerMap > does not duplicate when the same element is added twice with the same id": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "PopupTriggerMap > throws in non-production when the same element is registered under multiple ids": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "PopupTriggerMap > does not throw in production when the same element is registered under multiple ids": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    }
   }
 }

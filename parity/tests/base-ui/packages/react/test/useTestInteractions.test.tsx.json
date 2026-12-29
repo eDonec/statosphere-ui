@@ -1,12 +1,26 @@
 {
   "source": "packages/react/test/useTestInteractions.test.tsx",
   "cases": {
-    "useTestInteractions > correctly merges functions": "open",
-    "useTestInteractions > does not error with undefined user supplied functions": "open",
-    "useTestInteractions > does not break props that start with `on`": "open",
-    "useTestInteractions > does not break props that return values": "open",
-    "useTestInteractions > adds focusable props to floating elements": "open",
-    "useTestInteractions > strips active and selected from item props passed to item callbacks": "open",
-    "useTestInteractions > prop getters are memoized": "open"
+    "useTestInteractions > correctly merges functions": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useTestInteractions > does not error with undefined user supplied functions": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useTestInteractions > does not break props that start with `on`": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useTestInteractions > does not break props that return values": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useTestInteractions > adds focusable props to floating elements": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useTestInteractions > strips active and selected from item props passed to item callbacks": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useTestInteractions > prop getters are memoized": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    }
   }
 }

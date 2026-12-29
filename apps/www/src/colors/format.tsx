@@ -3,7 +3,7 @@ import { type Color, colorFormats } from "@statosphere/ui/themes/colors";
 
 export const FormatSelect = ({ color }: { color: Color }) => (
   <Select items={colorFormats.map((name) => ({ value: name, label: name }))} defaultValue="hsl">
-    <SelectTrigger size="sm" aria-label="Format" class="ms-auto border-secondary bg-secondary text-secondary-foreground shadow-none">
+    <SelectTrigger size="sm" aria-label="Format" class="ms-auto h-8 gap-2 rounded-md border-secondary bg-secondary px-3 text-secondary-foreground shadow-none [&_svg]:opacity-50">
       <span class="font-medium">Format: </span>
       <SelectValue class="font-mono text-muted-foreground" />
     </SelectTrigger>

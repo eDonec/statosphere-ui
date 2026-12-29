@@ -1,24 +1,65 @@
 {
   "source": "packages/react/src/utils/popups/popupStoreUtils.test.tsx",
   "cases": {
-    "PopupTriggerMap > stores and retrieves elements by id": "open",
-    "PopupTriggerMap > replaces a registered element when the id is reused": "open",
-    "PopupTriggerMap > deletes an element and no longer matches it": "open",
-    "useTriggerRegistration > registers and unregisters closed triggers through the context map without notifying the store": "open",
-    "useTriggerRegistration > re-registers closed triggers when the trigger id changes without notifying the store": "open",
-    "useTriggerRegistration > keeps triggerCount reactive while the popup is open": "open",
-    "useTriggerRegistration > claims the only registered trigger when a closed popup opens": "open",
-    "useTriggerRegistration > closes when the active trigger unregisters while open": "open",
-    "useTriggerRegistration > keeps the popup open when the active trigger is replaced with the same id": "open",
-    "useTriggerRegistration > preserves active trigger ownership without closing by default": "open",
-    "useTriggerRegistration > resets triggerCount when the popup closes": "open",
-    "popupId selector > syncs the floating id into the popup store for trigger ownership selectors": "open",
-    "popupId selector > omits popup id when the floating id is empty": "open",
-    "popupId selector > prefers an explicit popup element id over the generated floating id": "open",
-    "usePopupInteractionProps > clears stored interaction props when unmounting": "open",
-    "applyPopupOpenChange > runs the full sequence in order when the change is not canceled": "open",
-    "applyPopupOpenChange > notifies onOpenChange but short-circuits before dispatch when canceled": "open",
-    "applyPopupOpenChange > merges extraState into the update with `open` always reflecting nextOpen": "open",
-    "applyPopupOpenChange > maps the change reason to instantType": "open"
+    "PopupTriggerMap > stores and retrieves elements by id": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "PopupTriggerMap > replaces a registered element when the id is reused": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "PopupTriggerMap > deletes an element and no longer matches it": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useTriggerRegistration > registers and unregisters closed triggers through the context map without notifying the store": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useTriggerRegistration > re-registers closed triggers when the trigger id changes without notifying the store": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useTriggerRegistration > keeps triggerCount reactive while the popup is open": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useTriggerRegistration > claims the only registered trigger when a closed popup opens": {
+      "covered": "packages/ui/test/browser/opening.test.ts > an Alert Dialog held open marks its only trigger"
+    },
+    "useTriggerRegistration > closes when the active trigger unregisters while open": {
+      "covered": [
+        "packages/ui/test/browser/edges.test.ts > Tooltip closes when its trigger leaves the page",
+        "packages/ui/test/browser/edges.test.ts > Hover Card closes when its trigger leaves the page"
+      ]
+    },
+    "useTriggerRegistration > keeps the popup open when the active trigger is replaced with the same id": {
+      "ported": "packages/ui/test/browser/shared.test.ts > a Popover stays open when its trigger is replaced by one with the same id"
+    },
+    "useTriggerRegistration > preserves active trigger ownership without closing by default": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useTriggerRegistration > resets triggerCount when the popup closes": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "popupId selector > syncs the floating id into the popup store for trigger ownership selectors": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "popupId selector > omits popup id when the floating id is empty": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "popupId selector > prefers an explicit popup element id over the generated floating id": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "usePopupInteractionProps > clears stored interaction props when unmounting": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "applyPopupOpenChange > runs the full sequence in order when the change is not canceled": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "applyPopupOpenChange > notifies onOpenChange but short-circuits before dispatch when canceled": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "applyPopupOpenChange > merges extraState into the update with `open` always reflecting nextOpen": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "applyPopupOpenChange > maps the change reason to instantType": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    }
   }
 }

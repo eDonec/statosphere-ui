@@ -8,7 +8,7 @@ function reach(element: Element): { x: number; y: number; width: number; height:
   return { x: box.x - (width - box.width) / 2, y: box.y - (height - box.height) / 2, width, height };
 }
 
-export function shield(popup: HTMLElement, signal: AbortSignal): void {
+export function shield(popup: HTMLElement, signal: AbortSignal): (event: Pick<ToggleEvent, "target" | "newState">) => void {
   let held = false;
   const layers: HTMLElement[] = [];
   let watched: Element | undefined;
@@ -57,7 +57,7 @@ export function shield(popup: HTMLElement, signal: AbortSignal): void {
     });
     watch(open);
   };
-  const turn = ({ target, newState }: ToggleEvent): void => {
+  const turn = ({ target, newState }: Pick<ToggleEvent, "target" | "newState">): void => {
     if (target !== popup) return;
     if (newState === "closed") return uncover();
     if (!("modal" in popup.dataset)) return;
@@ -95,4 +95,5 @@ export function shield(popup: HTMLElement, signal: AbortSignal): void {
     },
     { signal, capture: true },
   );
+  return turn;
 }

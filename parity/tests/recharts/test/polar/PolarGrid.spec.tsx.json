@@ -1,7 +1,7 @@
 {
   "source": "test/polar/PolarGrid.spec.tsx",
   "standing": {
-    "later": "docs/exclusions/later.md"
+    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
   },
   "cases": [
     "<PolarGrid /> > when polarAngles and polarRadius are specified explicitly, outside of any charts > Renders angle lines and polygons by default",

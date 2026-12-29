@@ -6,7 +6,7 @@ import {
   type MenuCheckboxItemProps,
   MenuGroup,
   MenuItem,
-  type MenuItemProps,
+  type MenuActionProps,
   MenuLabel,
   MenuPopup,
   type MenuPopupProps,
@@ -54,7 +54,7 @@ export function DropdownMenuLabel({ class: look, inset, ...props }: Props<"div">
   return <MenuLabel data-slot="dropdown-menu-label" data-inset={inset} class={cn("cn-dropdown-menu-label", look)} {...props} />;
 }
 
-export function DropdownMenuItem({ class: look, inset, variant = "default", ...props }: MenuItemProps & Inset & { variant?: "default" | "destructive" }) {
+export function DropdownMenuItem({ class: look, inset, variant = "default", ...props }: MenuActionProps & Inset & { variant?: "default" | "destructive" }) {
   return (
     <MenuItem
       data-slot="dropdown-menu-item"

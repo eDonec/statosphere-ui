@@ -2,7 +2,7 @@
   "source": "packages/react/src/tooltip/root/TooltipRoot.test.tsx",
   "cases": {
     "<Tooltip.Root /> > Popup conformance > controlled mode > opens the popup with the `open` prop": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Tooltip open state > stays open while `open` is true"
     },
     "<Tooltip.Root /> > Popup conformance > animations > removes the popup when there is no exit animation defined": {
       "ported": "packages/ui/test/browser/tooltip.test.ts > tooltip is gone at the end of its exit animation, or at once without one"
@@ -11,31 +11,31 @@
       "ported": "packages/ui/test/browser/tooltip.test.ts > tooltip is gone at the end of its exit animation, or at once without one"
     },
     "<Tooltip.Root /> > when using contained triggers > uncontrolled open > should open when the trigger is hovered": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Tooltip open state > without `open` it reports each change once and its end"
     },
     "<Tooltip.Root /> > when using contained triggers > uncontrolled open > should close when the trigger is unhovered": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Tooltip open state > without `open` it reports each change once and its end"
     },
     "<Tooltip.Root /> > when using contained triggers > uncontrolled open > should open when the trigger is focused": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Tooltip opens on focus and closes on blur, and reports both"
     },
     "<Tooltip.Root /> > when using contained triggers > uncontrolled open > should close when the trigger is blurred": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Tooltip opens on focus and closes on blur, and reports both"
     },
     "<Tooltip.Root /> > when using contained triggers > controlled open > should call onOpenChange when the open state changes": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Tooltip open state > follows `open` and reports what the reader asks for"
     },
     "<Tooltip.Root /> > when using contained triggers > controlled open > should not call onChange when the open state does not change": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Tooltip open state > follows `open` and reports what the reader asks for"
     },
     "<Tooltip.Root /> > when using contained triggers > prop: defaultOpen > should open when the component is rendered": {
       "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > defaultOpen is open at the start"
     },
     "<Tooltip.Root /> > when using contained triggers > prop: defaultOpen > should not open when the component is rendered and open is controlled": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Tooltip open state > stays closed while `open` is false, with `defaultOpen` too"
     },
     "<Tooltip.Root /> > when using contained triggers > prop: defaultOpen > should not close when the component is rendered and open is controlled": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Tooltip open state > stays open while `open` is true"
     },
     "<Tooltip.Root /> > when using contained triggers > prop: defaultOpen > should remain uncontrolled": {
       "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > defaultOpen is open at the start"
@@ -53,19 +53,19 @@
       "excluded": "actionsRef is a React ref on a popup that is mounted and unmounted. The popup is always in the page here and `hidePopover()` and `close()` of the element do the rest."
     },
     "<Tooltip.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Tooltip open state > without `open` it reports each change once and its end"
     },
     "<Tooltip.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on close when the exit animation finishes": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Tooltip open state > the end is reported after the animation"
     },
     "<Tooltip.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Tooltip open state > without `open` it reports each change once and its end"
     },
     "<Tooltip.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on open when the enter animation finishes": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Tooltip open state > the end is reported after the animation"
     },
     "<Tooltip.Root /> > when using contained triggers > prop: onOpenChangeComplete > does not get called on mount when not open": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Tooltip open state > without `open` it reports each change once and its end"
     },
     "<Tooltip.Root /> > when using contained triggers > animations > toggles instant animations for adjacent tooltips only while opening": {
       "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > within a provider the next opens at once and says so, in another it waits"
@@ -80,7 +80,7 @@
       "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > does not open while disabled, not at the start and not on focus"
     },
     "<Tooltip.Root /> > when using contained triggers > prop: disabled > should close if open when becoming disabled": {
-      "open": "docs/upstream/root-without-element.md"
+      "open": "docs/upstream/rest-props-through-context.md"
     },
     "<Tooltip.Root /> > when using contained triggers > prop: disabled > does not throw error when combined with defaultOpen": {
       "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > does not open while disabled, not at the start and not on focus"
@@ -92,10 +92,10 @@
       "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > disableHoverablePopup lets the pointer through"
     },
     "<Tooltip.Root /> > when using contained triggers > BaseUIChangeEventDetails > onOpenChange cancel() prevents opening while uncontrolled": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Tooltip open state > preventDefault() keeps it closed"
     },
     "<Tooltip.Root /> > when using contained triggers > BaseUIChangeEventDetails > allowPropagation() prevents stopPropagation on Escape while still closing": {
-      "open": "docs/upstream/root-without-element.md"
+      "excluded": "Belongs to the details object of Base UI. A handler here gets the event of the browser, and Escape on a Tooltip always goes to the Tooltip alone."
     },
     "<Tooltip.Root /> > when using contained triggers > dismissal > should not open when the trigger was clicked before delay duration": {
       "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > a press closes it or keeps it from opening, until the pointer comes back"
@@ -332,12 +332,15 @@
       "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > trackCursorAxis follows the pointer, also the second time"
     },
     "<Tooltip.Root /> > stops tracking the cursor after trackCursorAxis is disabled while closed": {
-      "open": "docs/upstream/root-without-element.md"
+      "open": "docs/upstream/rest-props-through-context.md"
     },
     "<Tooltip.Root /> > updates the tracked cursor position after closing and reopening": {
       "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > trackCursorAxis follows the pointer, also the second time"
     },
-    "<Tooltip.Root /> > keeps the tooltip open when moving across spaced triggers without a closeDelay": "open",
+    "<Tooltip.Root /> > keeps the tooltip open when moving across spaced triggers without a closeDelay": {
+      "ported": "packages/ui/test/browser/edges.test.ts > a Tooltip stays open on the way over spaced triggers",
+      "difference": "The triggers stand in the Tooltip. The source has them outside, with `createHandle()`."
+    },
     "nested tooltips > should not open the outer tooltip when hovering over a nested tooltip trigger": {
       "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > nested triggers open their own only"
     },
@@ -381,7 +384,7 @@
       "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip in a tooltip's trigger > one opened by focus stays while a nested one is hovered, and the focus opens only its own"
     },
     "nested tooltips > should keep a controlled-open outer tooltip open when hovering over a nested trigger": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > a Tooltip held open stays while a trigger inside it is hovered"
     },
     "nested tooltips > should not open the outer tooltip when focusing a nested tooltip trigger": {
       "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip in a tooltip's trigger > one opened by focus stays while a nested one is hovered, and the focus opens only its own"

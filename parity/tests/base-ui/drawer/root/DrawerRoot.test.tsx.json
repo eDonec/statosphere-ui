@@ -18,22 +18,23 @@
       "ported": "packages/ui/test/browser/drawer.test.ts > Drawer snap points > starts at defaultSnapPoint"
     },
     "<Drawer.Root /> > provides event details when snap point changes": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/edges.test.ts > the snap point of a Drawer > follows the page and reports a swipe, and closing puts it back to the first",
+      "difference": "There is no `reason`. The page gets the event `snap`."
     },
     "<Drawer.Root /> > does not reset snap point when a close is canceled": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > a swipe that closes a Drawer > refused by the handler puts it back at its snap point"
     },
     "<Drawer.Root /> > clears swipe-dismiss styles when swipe close is canceled": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > a swipe that closes a Drawer > refused by the handler puts it back at its snap point"
     },
     "<Drawer.Root /> > does not dismiss a controlled drawer via swipe when open is always true": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > a swipe that closes a Drawer > not taken by the page puts it back at its snap point"
     },
     "<Drawer.Root /> > does not restore snap point when a controlled swipe close is accepted by the parent": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/edges.test.ts > the snap point of a Drawer > follows the page and reports a swipe, and closing puts it back to the first"
     },
     "<Drawer.Root /> > restores snap point and swipe offsets when swipe close is canceled": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > a swipe that closes a Drawer > refused by the handler puts it back at its snap point"
     },
     "<Drawer.Root /> > damps active snap point overshoot after the swipe direction is established": {
       "ported": "packages/ui/test/browser/drawer.test.ts > Drawer snap points > a pull beyond the full height is damped"
@@ -47,7 +48,12 @@
     "<Drawer.Root /> > keeps the drawer open on low-velocity swipes near a snap point": {
       "ported": "packages/ui/test/browser/drawer.test.ts > Drawer snap points > opens at the first, moves with the drag to the nearest and closes below"
     },
-    "<Drawer.Root /> > keeps the drawer open when the release velocity reverses during an upward swipe": "open",
-    "<Drawer.Root /> > closes when CloseWatcher emits a close event": "open"
+    "<Drawer.Root /> > keeps the drawer open when the release velocity reverses during an upward swipe": {
+      "ported": "packages/ui/test/browser/edges.test.ts > a Drawer > stays open when a fast pull upwards turns back at its end"
+    },
+    "<Drawer.Root /> > closes when CloseWatcher emits a close event": {
+      "covered": "packages/ui/test/browser/drawer.test.ts > Drawer > closes on a press outside, on DrawerClose and on Escape",
+      "difference": "The drawer is a `dialog` of the browser, which has its own CloseWatcher. A script cannot give it a false one, so the test asks with Escape."
+    }
   }
 }

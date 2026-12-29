@@ -2,10 +2,10 @@
   "source": "packages/react/src/alert-dialog/root/AlertDialogRoot.test.tsx",
   "cases": {
     "<AlertDialog.Root /> > Popup conformance > controlled mode > opens the popup with the `open` prop": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Alert Dialog open state > stays open while `open` is true"
     },
     "<AlertDialog.Root /> > Popup conformance > uncontrolled mode > opens the popup when clicking on the trigger": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Alert Dialog open state > without `open` it reports each change once and its end"
     },
     "<AlertDialog.Root /> > Popup conformance > ARIA attributes > has the alertdialog role on the popup": {
       "ported": "packages/ui/test/browser/alert-dialog.test.ts > Alert Dialog > opens from its trigger as an alertdialog named by its title and description"
@@ -35,7 +35,7 @@
       "ported": "packages/ui/test/browser/alert-dialog.test.ts > Alert Dialog > opens from its trigger as an alertdialog named by its title and description"
     },
     "<AlertDialog.Root /> > synchronizes trigger ARIA attributes in controlled mode": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > an Alert Dialog held open marks its only trigger"
     },
     "<AlertDialog.Root /> > synchronizes trigger ARIA attributes when initially open with a handle": {
       "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
@@ -47,13 +47,15 @@
       "excluded": "shadcn's AlertDialog has no viewport, and none of its parts passes an option on to one."
     },
     "<AlertDialog.Root /> > prop: onOpenChange > calls onOpenChange with the new open state": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Alert Dialog open state > without `open` it reports each change once and its end"
     },
     "<AlertDialog.Root /> > prop: onOpenChange > calls onOpenChange with the reason for change when clicked on trigger and close button": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Alert Dialog open state > without `open` it reports each change once and its end",
+      "difference": "There is no `reason`. The page gets the event, which tells a request to close (`cancel`) from a popup that opens or closes (`beforetoggle`), but not a press outside from Escape or the close button."
     },
     "<AlertDialog.Root /> > prop: onOpenChange > calls onOpenChange with the reason for change when pressed Esc while the dialog is open": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Alert Dialog open state > without `open` it reports each change once and its end",
+      "difference": "There is no `reason`. The page gets the event, which tells a request to close (`cancel`) from a popup that opens or closes (`beforetoggle`), but not a press outside from Escape or the close button."
     },
     "<AlertDialog.Root /> > prop: onOpenChange > does not close when the backdrop is clicked": {
       "ported": "packages/ui/test/browser/alert-dialog.test.ts > Alert Dialog > does not close when the backdrop is clicked"
@@ -74,7 +76,7 @@
       "ported": "packages/ui/test/browser/alert-dialog.test.ts > Alert Dialog > opens with any of its triggers and returns focus to the one used"
     },
     "<AlertDialog.Root /> > multiple triggers within Root > sets the payload and renders content based on its value": {
-      "open": "docs/upstream/function-child.md"
+      "open": "docs/upstream/function-child-given-state.md"
     },
     "<AlertDialog.Root /> > multiple triggers within Root > reuses the popup DOM node when switching triggers": {
       "excluded": "Tests when React mounts and unmounts the popup. The element is always in the page here, hidden while closed."
@@ -123,16 +125,16 @@
       "ported": "packages/ui/test/browser/alert-dialog.test.ts > Alert Dialog > makes the rest of the page inert"
     },
     "<AlertDialog.Root /> > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Alert Dialog open state > without `open` it reports each change once and its end"
     },
     "<AlertDialog.Root /> > prop: onOpenChangeComplete > is called on close when the exit animation finishes": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Alert Dialog open state > the end is reported after the animation"
     },
     "<AlertDialog.Root /> > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Alert Dialog open state > without `open` it reports each change once and its end"
     },
     "<AlertDialog.Root /> > prop: onOpenChangeComplete > is called on open when the enter animation finishes": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Alert Dialog open state > the end is reported after the animation"
     }
   }
 }

@@ -1,8 +1,10 @@
 import type { Children } from "statosphere";
 import contextMenu from "../behaviours/context-menu.client";
 import menu, { type MenuOptions } from "../behaviours/menu.client";
+import menuHover from "../behaviours/menu-hover.client";
 import { cn } from "./cn";
 import { type Placement, offsets, placed } from "./placement";
+import { Opening, type OpenProps } from "./opening";
 import type { Props } from "./props";
 import { type Attributes, ButtonPart, Part, type PartProps, type Render } from "./slot";
 import { styled } from "./style";
@@ -13,6 +15,7 @@ interface Root {
   atCursor: boolean;
   lying: boolean;
   options: MenuOptions;
+  marks: Attributes;
 }
 
 type Choice = string | number;
@@ -27,7 +30,7 @@ const RadioContext = $context.live<{ picked: Choice | null; asked: Choice | null
 
 const anchorOf = (id: string): string => `--${id}`;
 
-export interface MenuRootProps {
+export interface MenuRootProps extends OpenProps {
   id?: string;
   defaultOpen?: boolean;
   disabled?: boolean;
@@ -41,7 +44,11 @@ export interface MenuRootProps {
 
 export function MenuRoot({
   id: given,
+  open,
   defaultOpen,
+  triggerId,
+  onOpenChange,
+  onOpenChangeComplete,
   disabled = false,
   modal = true,
   loopFocus = true,
@@ -57,11 +64,12 @@ export function MenuRoot({
   const off = $use(MenuDisabled);
   return (
     <MenuContext.Provider
-      value={{ id, modal: bar?.modal ?? modal, atCursor, lying: orientation === "horizontal", options: { open: defaultOpen || undefined, still: !loopFocus || undefined, plain: !highlightItemOnHover || undefined, escapeAll: closeParentOnEsc || undefined} }}
+      value={{ id, modal: bar?.modal ?? modal, atCursor, lying: orientation === "horizontal", options: { open: (open === undefined && defaultOpen) || undefined }, marks: { "data-still": loopFocus ? undefined : "", "data-plain": highlightItemOnHover ? undefined : "", "data-escape-all": closeParentOnEsc ? "" : undefined } }}
     >
       <Outside.Provider value={id}>
         <MenuDisabled.Provider value={disabled || off}>{children}</MenuDisabled.Provider>
       </Outside.Provider>
+      {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id} open={open} triggerId={triggerId} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
     </MenuContext.Provider>
   );
 }
@@ -84,8 +92,8 @@ export function MenuTrigger({ handle, openOnHover = false, delay, closeDelay, di
         "aria-expanded": "false",
         popovertarget: id,
         style: styled({ "anchor-name": anchorOf(id) }, style),
-        ...(openOnHover ? { "data-hover": "", "data-delay": delay, "data-close-delay": closeDelay } : {}),
-      }}
+        ...(openOnHover ? { use: menuHover.with({ of: id, delay, closeDelay }) } : {}),
+      } as Attributes}
       {...props}
     />
   );
@@ -110,7 +118,7 @@ export function MenuArea({ render, style, children, ...props }: MenuAreaProps) {
 export type MenuPopupProps = Props<"div"> & Placement & { sub?: boolean; finalFocus?: string | false };
 
 export function MenuPopup({ sub = false, finalFocus, side = "bottom", align = "start", sideOffset = 0, alignOffset = 0, class: look, style, ...props }: MenuPopupProps) {
-  const { id, modal, atCursor, lying, options } = $use(MenuContext);
+  const { id, modal, atCursor, lying, options, marks } = $use(MenuContext);
   const disabled = $use(MenuDisabled);
   const attributes = {
     id,
@@ -121,6 +129,7 @@ export function MenuPopup({ sub = false, finalFocus, side = "bottom", align = "s
     "data-side": side,
     "data-align": align,
     "data-lying": lying ? "" : undefined,
+    ...marks,
     "aria-disabled": disabled || undefined,
     class: cn(placed(side, align), atCursor ? "at-cursor" : sub && "any-side", "outline-none", look),
     style: styled(offsets(anchorOf(id), sideOffset, alignOffset), style),
@@ -139,6 +148,7 @@ export function MenuPopup({ sub = false, finalFocus, side = "bottom", align = "s
 }
 
 export type MenuItemProps = Omit<Props<"div">, "disabled"> & { disabled?: boolean; closeOnClick?: boolean; label?: string };
+export type MenuActionProps = MenuItemProps & { render?: Render };
 
 const itemAttributes = (role: string, disabled: boolean, closeOnClick: boolean, label: string | undefined): Attributes => ({
   role,
@@ -148,9 +158,16 @@ const itemAttributes = (role: string, disabled: boolean, closeOnClick: boolean, 
   "data-label": label,
 });
 
-export function MenuItem({ disabled = false, closeOnClick = true, label, ...props }: MenuItemProps) {
+export function MenuItem({ disabled = false, closeOnClick = true, label, render, children, ...props }: MenuActionProps) {
   const off = $use(MenuDisabled);
-  return <div {...itemAttributes("menuitem", disabled || off, closeOnClick, label)} {...props} />;
+  const attributes = itemAttributes("menuitem", disabled || off, closeOnClick, label);
+  return render ? (
+    <Part render={render} attributes={{ ...attributes, ...(props as Attributes) }} children={children} />
+  ) : (
+    <div {...attributes} {...props}>
+      {children}
+    </div>
+  );
 }
 
 export type MenuSubTriggerProps = Omit<Props<"div">, "disabled"> & { disabled?: boolean; label?: string; openOnHover?: boolean; delay?: number; closeDelay?: number };
@@ -215,6 +232,7 @@ export function MenuCheckboxItem({
       aria-checked={on}
       onClick={(event) => {
         onClick?.(event);
+        if (event.defaultPrevented) return;
         onCheckedChange?.(!on, event);
         if (!event.defaultPrevented) own = !on;
       }}
@@ -224,11 +242,12 @@ export function MenuCheckboxItem({
   );
 }
 
-export type MenuRadioGroupProps = Props<"div"> & { defaultValue?: Choice | null; onValueChange?: Change<Choice> };
+export type MenuRadioGroupProps = Props<"div"> & { value?: Choice | null; defaultValue?: Choice | null; onValueChange?: Change<Choice> };
 
-export function MenuRadioGroup({ defaultValue = null, onValueChange, onClick, children, ...props }: MenuRadioGroupProps) {
+export function MenuRadioGroup({ value, defaultValue = null, onValueChange, onClick, children, ...props }: MenuRadioGroupProps) {
   const id = $id();
-  let picked = $state(defaultValue);
+  let own = $state(defaultValue);
+  const picked = $derived(value === undefined ? own : value);
   let asked = $state<Choice | null>(null);
   return (
     <div
@@ -239,7 +258,7 @@ export function MenuRadioGroup({ defaultValue = null, onValueChange, onClick, ch
         onClick?.(event);
         if (asked === null) return;
         onValueChange?.(asked, event);
-        if (!event.defaultPrevented) picked = asked;
+        if (!event.defaultPrevented) own = asked;
         asked = null;
       }}
     >
@@ -262,7 +281,7 @@ export function MenuRadioItem({ value, onClick, disabled = false, closeOnClick =
       aria-checked={radio.picked === value}
       onClick={(event) => {
         onClick?.(event);
-        radio.asked = value;
+        if (!event.defaultPrevented) radio.asked = value;
       }}
     >
       {children}

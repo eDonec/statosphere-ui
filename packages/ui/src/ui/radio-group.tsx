@@ -42,6 +42,7 @@ export function RadioGroup({
   const own = $id();
   const group = $ref<HTMLDivElement>();
   const shared = name ?? own;
+  let first = $state(value ?? defaultValue);
   let last = $state(value ?? defaultValue);
 
   $effect(() => {
@@ -75,7 +76,7 @@ export function RadioGroup({
         const items = [...group.querySelectorAll<HTMLInputElement>("input[type=radio]:enabled")].filter((item) => item.name === shared);
         const at = items.indexOf(event.target as HTMLInputElement);
         const back = group.matches(":dir(rtl)") ? "ArrowRight" : "ArrowLeft";
-        if (event.defaultPrevented || at < 0 || !event.key.startsWith("Arrow")) return;
+        if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || at < 0 || !event.key.startsWith("Arrow")) return;
         event.preventDefault();
         const next = items.at((at + (event.key === "ArrowUp" || event.key === back ? -1 : 1)) % items.length)!;
         next.focus();
@@ -91,7 +92,7 @@ export function RadioGroup({
         else if (!event.defaultPrevented) last = item.value;
       }}
     >
-      <Group.Provider value={{ name: shared, form: form ?? (name === undefined && !required ? "" : undefined), value: value ?? defaultValue, disabled, required }}>
+      <Group.Provider value={{ name: shared, form: form ?? (name === undefined && !required ? "" : undefined), value: first, disabled, required }}>
         {children}
       </Group.Provider>
     </div>

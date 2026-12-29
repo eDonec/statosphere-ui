@@ -1,6 +1,7 @@
 # A text binding replaces its text node, and Safari then loses the click
 
-Severity: low since `statosphere` 0.8.2, which closes it for texts in rows and texts that follow a prop: every day of `Calendar` takes one click again. A single text that follows the state of its own component, as below, still loses the click in WebKit when the press itself changes that state; the fix is eDonec/statosphere#46. The rest of this report describes 0.8.1 and earlier.
+Closed by 0.9.0: the 39 tests that waited for it pass in WebKit on ccd2434a5.
+Severity: high. `statosphere` 0.4.0, still so in 0.8.0 (`0ee408f92`). Wrong at run time, in WebKit only: every day of `Calendar` needs two clicks, on `master` since the Calendar landed.
 
 ## Smallest code
 

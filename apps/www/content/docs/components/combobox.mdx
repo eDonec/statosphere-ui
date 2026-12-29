@@ -267,7 +267,7 @@ To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
 
 ### Combobox
 
-The root. `items` is the list, or a list of groups `{ items }`. With `limit` no more than so many are shown, and `filter={null}` leaves the filtering to you.
+The root. `items` is the list, or a list of groups `{ items }`. With `limit` no more than so many are shown, and `filter={null}` leaves the filtering to you. Two objects with the same `value`, or without one the same content, are one item. Base UI compares with `Object.is`. Give `isItemEqualToValue` to decide otherwise.
 
 | Prop | Type | Default |
 | --- | --- | --- |

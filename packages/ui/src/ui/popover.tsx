@@ -1,8 +1,13 @@
 import hover from "../behaviours/hover.client";
 import popover from "../behaviours/popover.client";
+import popoverFocus from "../behaviours/popover-focus.client";
+import quarter from "../behaviours/quarter.client";
+import severalTriggers from "../behaviours/several-triggers.client";
+import shield from "../behaviours/shield.client";
 import type { Children } from "statosphere";
 import { cn } from "../lib/cn";
 import { type Placement, offsets, placed } from "../lib/placement";
+import { Opening, type OpenProps } from "../lib/opening";
 import type { Props } from "../lib/props";
 import { ButtonPart, type PartProps } from "../lib/slot";
 import { styled } from "../lib/style";
@@ -15,47 +20,70 @@ interface Root {
 
 const PopoverContext = $context<Root>();
 
-export interface PopoverProps {
+export interface PopoverProps extends OpenProps {
   id?: string;
   modal?: boolean;
-  defaultOpen?: boolean;
   children?: Children;
 }
 
-export function Popover({ id, modal = false, defaultOpen = false, children }: PopoverProps) {
-  const own = $id();
-  return <PopoverContext.Provider value={{ id: id ?? own, modal, open: defaultOpen }}>{children}</PopoverContext.Provider>;
+interface Triggers {
+  hover: boolean;
+  count: number;
 }
 
-export type PopoverTriggerProps = PartProps & { openOnHover?: boolean; delay?: number; closeDelay?: number };
+const PopoverTriggers = $context<Triggers | null>(null);
 
-function PopoverHover({ id }: { id: string }) {
-  return <span hidden use={hover.with({ for: id })} />;
-}
+const count = (all: Triggers | null, hover: boolean): void => {
+  if (!all) return;
+  all.count += 1;
+  if (hover) all.hover = true;
+};
 
-export function PopoverTrigger({ openOnHover = false, delay = 300, closeDelay = 0, disabled, style, ...props }: PopoverTriggerProps) {
-  const { id } = $use(PopoverContext);
+function PopoverParts({ id, all }: { id: string; all: Triggers }) {
   return (
     <>
-      <ButtonPart
-        data-slot="popover-trigger"
-        attributes={{
-          "aria-haspopup": "dialog",
-          popovertarget: id,
-          disabled: !!disabled,
-          style: styled({ "anchor-name": `--${id}` }, style),
-          ...(openOnHover ? { "data-popup": id, "data-delay": delay, "data-close-delay": closeDelay, "data-off": disabled ? "" : undefined } : {}),
-        }}
-        {...props}
-      />
-      {openOnHover && <PopoverHover id={id} />}
+      {all.hover && <span hidden use={hover.with({ for: id })} />}
+      {all.count !== 1 && <span hidden use={severalTriggers.with({ of: id })} />}
     </>
   );
 }
 
-export type PopoverContentProps = Omit<Props<"div">, "id"> & Placement;
+export function Popover({ id, modal = false, open, defaultOpen = false, triggerId, onOpenChange, onOpenChangeComplete, children }: PopoverProps) {
+  const own = $id();
+  const all: Triggers = { hover: false, count: 0 };
+  return (
+    <PopoverContext.Provider value={{ id: id ?? own, modal, open: open === undefined && defaultOpen }}>
+      <PopoverTriggers.Provider value={all}>{children}</PopoverTriggers.Provider>
+      <PopoverParts id={id ?? own} all={all} />
+      {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id ?? own} open={open} triggerId={triggerId} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
+    </PopoverContext.Provider>
+  );
+}
 
-export function PopoverContent({ side = "bottom", align = "center", sideOffset = 4, alignOffset = 0, class: look, style, ...props }: PopoverContentProps) {
+export type PopoverTriggerProps = PartProps & { openOnHover?: boolean; delay?: number; closeDelay?: number };
+
+export function PopoverTrigger({ openOnHover = false, delay = 300, closeDelay = 0, disabled, style, ...props }: PopoverTriggerProps) {
+  const { id } = $use(PopoverContext);
+  const all = $use(PopoverTriggers);
+  count(all, openOnHover);
+  return (
+    <ButtonPart
+      data-slot="popover-trigger"
+      attributes={{
+        "aria-haspopup": "dialog",
+        popovertarget: id,
+        disabled: !!disabled,
+        style: styled({ "anchor-name": `--${id}` }, style),
+        ...(openOnHover ? { "data-popup": id, "data-delay": delay, "data-close-delay": closeDelay, "data-off": disabled ? "" : undefined } : {}),
+      }}
+      {...props}
+    />
+  );
+}
+
+export type PopoverContentProps = Omit<Props<"div">, "id"> & Placement & { initialFocus?: string | false; finalFocus?: string | false };
+
+export function PopoverContent({ side = "bottom", align = "center", sideOffset = 4, alignOffset = 0, initialFocus, finalFocus, class: look, style, ...props }: PopoverContentProps) {
   const { id, modal, open } = $use(PopoverContext);
   return (
     <div class="anchoring">
@@ -70,11 +98,15 @@ export function PopoverContent({ side = "bottom", align = "center", sideOffset =
         data-side={side}
         data-align={align}
         data-modal={modal ? "" : undefined}
+        data-unfocused={initialFocus === false ? "" : undefined}
         class={cn(placed(side, align), "any-side cn-popover-content cn-popover-content-logical z-50 w-72 origin-(--transform-origin) outline-hidden", look)}
         style={styled(offsets(`--${id}`, sideOffset, alignOffset), style)}
         {...props}
         use={popover.with({ open: open || undefined })}
       />
+      {align !== "center" && <span hidden use={quarter.with({ of: id })} />}
+      {modal && <span hidden use={shield.with({ of: id })} />}
+      {(initialFocus || finalFocus !== undefined) && <span hidden use={popoverFocus.with({ of: id, first: initialFocus, last: finalFocus })} />}
     </div>
   );
 }

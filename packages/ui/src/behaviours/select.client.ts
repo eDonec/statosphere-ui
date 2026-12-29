@@ -1,11 +1,12 @@
 import { choice, isOff as off, labelled, nameOf, optionAt } from "./choice";
-import { isRtl, reflect, resized } from "./popup";
+import { clickedOutside, isRtl, leave, reflect, resized, seen } from "./popup";
 import { shield } from "./shield";
 import { isLetter, typeahead } from "./typeahead";
 
 export interface SelectOptions {
   plain?: boolean;
   begin?: boolean;
+  last?: string | false;
   of: string;
 }
 
@@ -13,7 +14,7 @@ type Timer = ReturnType<typeof setTimeout> | undefined;
 
 const clamp = (value: number, from: number, to: number): number => Math.max(from, Math.min(value, to));
 
-export default (list: HTMLElement, { plain, begin, of: id }: SelectOptions) => {
+export default (list: HTMLElement, { plain, begin, last, of: id }: SelectOptions) => {
   const stop = new AbortController();
   const { signal } = stop;
   const typing = typeahead();
@@ -23,6 +24,7 @@ export default (list: HTMLElement, { plain, begin, of: id }: SelectOptions) => {
   const shown = trigger.querySelector<HTMLElement>("[data-shown]");
   const arrows = [...popup.querySelectorAll<HTMLElement>("[data-scroll]")];
   let pressed = 0;
+  let refused = false;
   let start: readonly [number, number] = [0, 0];
   let sure = false;
   let dragged = 0;
@@ -137,7 +139,7 @@ export default (list: HTMLElement, { plain, begin, of: id }: SelectOptions) => {
   };
   const show = (at?: number, told = false): void => {
     if (isOpen() || fixed() || !(told || ask(true))) return;
-    if (!told || begin) before = document.activeElement;
+    if (!back) before = document.activeElement;
     own = true;
     popup.showPopover();
     own = false;
@@ -145,7 +147,7 @@ export default (list: HTMLElement, { plain, begin, of: id }: SelectOptions) => {
     dragged = 0;
     place();
     const first = "over" in popup.dataset && !plain ? 0 : at;
-    const target = picked() ?? (first === undefined ? undefined : options().at(first));
+    const target = picked() ?? (first === undefined ? undefined : options().filter(seen).at(first));
     (target ?? list).focus({ preventScroll: true });
     reach();
   };
@@ -172,13 +174,15 @@ export default (list: HTMLElement, { plain, begin, of: id }: SelectOptions) => {
     clearTimeout(scrolling);
     if (isOpen()) return;
     if (back) {
-      back = false;
       show(undefined, true);
+      back = false;
       return;
     }
     settle();
-    if (document.activeElement === document.body || popup.contains(document.activeElement)) (before && before !== document.body ? (before as HTMLElement) : trigger).focus({ preventScroll: true });
+    if (last !== undefined) leave(last, trigger);
+    else if (document.activeElement === document.body || popup.contains(document.activeElement)) (before && before !== document.body ? (before as HTMLElement) : trigger).focus({ preventScroll: true });
   });
+  clickedOutside(popup, () => [trigger], signal, hide);
   listen(list, "scroll", grow);
   listen(window, "resize", () => "over" in popup.dataset && hide());
 
@@ -187,7 +191,8 @@ export default (list: HTMLElement, { plain, begin, of: id }: SelectOptions) => {
     if (option && !event.defaultPrevented && (event.detail || sure || option === document.activeElement)) pick(option);
   });
   listen(popup, "keydown", (event) => {
-    const all = options();
+    if (event.defaultPrevented) return;
+    const all = options().filter(seen);
     const at = all.indexOf(optionAt(event.target)!);
     const { key } = event;
     const move = (to: number): void => all[clamp(to, 0, all.length - 1)]?.focus();
@@ -242,8 +247,9 @@ export default (list: HTMLElement, { plain, begin, of: id }: SelectOptions) => {
   }
 
   listen(trigger, "pointerdown", (event) => {
+    refused = event.defaultPrevented;
     if ("modal" in popup.dataset) popup.dataset.modal = event.pointerType === "touch" ? "touch" : "";
-    if (event.pointerType !== "mouse" || event.button || event.ctrlKey || isOpen() || trigger.disabled) return;
+    if (event.pointerType !== "mouse" || event.button || event.ctrlKey || refused || isOpen() || trigger.disabled) return;
     pressed = event.timeStamp;
     start = [event.clientX, event.clientY];
     trigger.focus();
@@ -253,6 +259,7 @@ export default (list: HTMLElement, { plain, begin, of: id }: SelectOptions) => {
   listen(trigger, "click", (event) => {
     if (event.defaultPrevented) return;
     event.preventDefault();
+    if (refused && event.detail) return;
     if (!isOpen() && !pressed) show(event.detail ? undefined : 0);
     else if (!pressed) hide();
     if (popup.dataset.modal && popup.offsetWidth >= innerWidth - 20) popup.dataset.modal = "";
@@ -260,6 +267,7 @@ export default (list: HTMLElement, { plain, begin, of: id }: SelectOptions) => {
   });
   listen(trigger, "keydown", (event) => {
     const { key } = event;
+    if (event.defaultPrevented) return;
     if (key === "ArrowDown" || key === "ArrowUp") show(key === "ArrowDown" ? 0 : -1);
     else if (isLetter(event) && !store.multiple && !fixed() && (key !== " " || typing.active())) {
       const all = options();

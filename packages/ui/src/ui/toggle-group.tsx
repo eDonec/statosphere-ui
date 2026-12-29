@@ -47,6 +47,8 @@ export function ToggleGroup({
   ...props
 }: ToggleGroupProps) {
   const group = $ref<HTMLDivElement>();
+  let first = $state<readonly string[]>(value ?? defaultValue ?? []);
+  let valued = $state(value !== null || defaultValue !== undefined);
   let own = $state<readonly string[]>(defaultValue ?? []);
   const pressed = $derived(value ?? own);
 
@@ -98,7 +100,7 @@ export function ToggleGroup({
         if (!event.defaultPrevented) rove(event, itemsOf(group).filter((item) => !item.disabled), { vertical: orientation === "vertical", loop: loopFocus });
       }}
     >
-      <Group.Provider value={{ variant, size, spacing, disabled, value: value ?? defaultValue ?? [], valued: value !== null || defaultValue !== undefined }}>{children}</Group.Provider>
+      <Group.Provider value={{ variant, size, spacing, disabled, value: first, valued }}>{children}</Group.Provider>
     </div>
   );
 }
@@ -122,7 +124,7 @@ export function ToggleGroupItem({
 }: ToggleGroupItemProps) {
   const group = $use(Group);
   const id = $id();
-  const own = value || id;
+  const own = $derived(value || id);
   const drawn = { variant: group.variant ?? variant, size: group.size ?? size };
   return (
     <button

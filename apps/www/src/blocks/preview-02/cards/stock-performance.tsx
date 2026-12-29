@@ -14,7 +14,6 @@ import {
   ComboboxList,
 } from "@statosphere/ui/combobox"
 import { Field, FieldGroup, FieldLabel } from "@statosphere/ui/field"
-import { Separator } from "@statosphere/ui/separator"
 
 const TICKERS = ["VOO", "VIG", "AAPL", "MSFT", "GOOGL", "AMZN", "TSLA"]
 
@@ -23,9 +22,9 @@ export function StockPerformance() {
     <Card>
       <CardHeader>
         <CardTitle>Stock Performance</CardTitle>
-        <CardDescription>6-month price history.</CardDescription>
+        <CardDescription>Choose a ticker to follow.</CardDescription>
       </CardHeader>
-      <CardContent class="flex flex-col gap-4">
+      <CardContent>
         <FieldGroup>
           <Field>
             <FieldLabel for="ticker-select">Ticker</FieldLabel>
@@ -50,8 +49,6 @@ export function StockPerformance() {
             </Combobox>
           </Field>
         </FieldGroup>
-        <Separator class="style-sera:hidden" />
-        <div data-later="chart" class="aspect-video h-[200px] w-full" />
       </CardContent>
     </Card>
   )

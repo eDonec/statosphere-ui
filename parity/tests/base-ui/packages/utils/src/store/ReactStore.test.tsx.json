@@ -1,27 +1,71 @@
 {
   "source": "packages/utils/src/store/ReactStore.test.tsx",
   "cases": {
-    "ReactStore > syncs internal state from controlled prop": "open",
-    "ReactStore > syncs internal state from controlled prop when the store changes": "open",
-    "ReactStore > warns on switching from uncontrolled to controlled": "open",
-    "ReactStore > warns on switching from controlled to uncontrolled": "open",
-    "ReactStore > useProp updates a single key when the passed value changes": "open",
-    "ReactStore > useProp syncs the same value when the store changes": "open",
-    "ReactStore > useProps applies multiple keys from a props object": "open",
-    "ReactStore > useSyncedValues depends on entries instead of object identity": "open",
-    "ReactStore > warns if useSyncedValues keys change between renders": "open",
-    "ReactStore > useSyncedValueWithCleanup synchronizes value and resets on cleanup": "open",
-    "ReactStore > useStateSetter returns a stable callback that updates the store state": "open",
-    "ReactStore > supports nested stores as state values": "open",
-    "ReactStore > updates useState result when selector arguments change in a fast component": "open",
-    "ReactStore > observeSelector > accepts selector functions": "open",
-    "ReactStore > observeSelector > calls listener immediately with current selector result on subscription": "open",
-    "ReactStore > observeSelector > calls listener when selector result changes": "open",
-    "ReactStore > observeSelector > does not call listener when selector result is unchanged": "open",
-    "ReactStore > observeSelector > calls listener when any dependency of the selector changes": "open",
-    "ReactStore > observeSelector > provides the store instance to the listener": "open",
-    "ReactStore > observeSelector > returns an unsubscribe function that stops observing": "open",
-    "ReactStore > observeSelector > supports multiple observers on the same selector": "open",
-    "ReactStore > observeSelector > supports observers on different selectors": "open"
+    "ReactStore > syncs internal state from controlled prop": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "ReactStore > syncs internal state from controlled prop when the store changes": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "ReactStore > warns on switching from uncontrolled to controlled": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "ReactStore > warns on switching from controlled to uncontrolled": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "ReactStore > useProp updates a single key when the passed value changes": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "ReactStore > useProp syncs the same value when the store changes": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "ReactStore > useProps applies multiple keys from a props object": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "ReactStore > useSyncedValues depends on entries instead of object identity": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "ReactStore > warns if useSyncedValues keys change between renders": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "ReactStore > useSyncedValueWithCleanup synchronizes value and resets on cleanup": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "ReactStore > useStateSetter returns a stable callback that updates the store state": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "ReactStore > supports nested stores as state values": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "ReactStore > updates useState result when selector arguments change in a fast component": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "ReactStore > observeSelector > accepts selector functions": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "ReactStore > observeSelector > calls listener immediately with current selector result on subscription": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "ReactStore > observeSelector > calls listener when selector result changes": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "ReactStore > observeSelector > does not call listener when selector result is unchanged": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "ReactStore > observeSelector > calls listener when any dependency of the selector changes": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "ReactStore > observeSelector > provides the store instance to the listener": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "ReactStore > observeSelector > returns an unsubscribe function that stops observing": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "ReactStore > observeSelector > supports multiple observers on the same selector": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "ReactStore > observeSelector > supports observers on different selectors": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    }
   }
 }

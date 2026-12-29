@@ -82,7 +82,7 @@ const config = await getRegistriesConfig(process.cwd())
 
 Fetch a single registry by name.
 
-```ts showLineNumbers
+```ts showLineNumbers fragment
 import { getRegistry } from "@statosphere/ui-cli/registry"
 
 const registry = await getRegistry("@acme", {
@@ -95,7 +95,7 @@ const registry = await getRegistry("@acme", {
 
 Fetch one or more registry items by their qualified names.
 
-```ts showLineNumbers
+```ts showLineNumbers fragment
 import { getRegistryItems } from "@statosphere/ui-cli/registry"
 
 const items = await getRegistryItems(["@acme/button", "@acme/card"], {
@@ -130,7 +130,7 @@ single tree. Unlike [`getRegistryItems`](#getregistryitems), which returns the
 items as a list, this walks each item's `registryDependencies` and flattens
 everything (files, dependencies, CSS variables) into one installable object.
 
-```ts showLineNumbers
+```ts showLineNumbers fragment
 import { resolveRegistryItems } from "@statosphere/ui-cli/registry"
 
 const tree = await resolveRegistryItems(
@@ -222,7 +222,7 @@ Returns an array of registry entries:
 
 Search across one or more registries with fuzzy matching.
 
-```ts showLineNumbers
+```ts showLineNumbers fragment
 import { searchRegistries } from "@statosphere/ui-cli/registry"
 
 const results = await searchRegistries(["@statosphere"], {
@@ -318,7 +318,7 @@ Returns a fully resolved registry item with file contents:
 All registry functions throw typed errors that extend `RegistryError`. Use the
 `RegistryErrorCode` enum or `instanceof` checks to handle them.
 
-```ts showLineNumbers
+```ts showLineNumbers fragment
 import { RegistryError, RegistryNotFoundError } from "@statosphere/ui-cli/registry"
 
 try {
@@ -351,7 +351,7 @@ Available error classes:
 The Zod schemas used to validate `registry.json`, `registry-item.json` and
 `components.json`. Useful for validating registry data in your own tooling.
 
-```ts
+```ts fragment
 import { registryItemSchema, registrySchema } from "@statosphere/ui-cli/schema"
 
 const result = registryItemSchema.safeParse(json)

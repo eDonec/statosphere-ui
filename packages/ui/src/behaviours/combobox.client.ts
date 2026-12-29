@@ -1,5 +1,5 @@
 import { choice, isOff as off, labelled, nameOf, optionAt } from "./choice";
-import { isRtl, reflect, resized } from "./popup";
+import { clickedOutside, isRtl, reflect, resized, seen } from "./popup";
 import { shield } from "./shield";
 import { isLetter, typeahead } from "./typeahead";
 
@@ -33,7 +33,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
   const chips = document.querySelector<HTMLElement>(`[data-chips-of="${id}"]`);
   const shown = document.querySelector<HTMLElement>(`[data-value-of="${id}"]`);
   const spare = new Map<string, HTMLElement>();
-  const inside = popup.contains(input);
+  const inside = popup.contains(input) || (!!inline && !!input.closest("dialog"));
   const button = inside ? triggers[0] : undefined;
   let active: HTMLElement | undefined;
   let left: HTMLElement | undefined;
@@ -61,7 +61,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
       if (isOpen()) sift();
     },
   });
-  const visible = (): HTMLElement[] => options().filter((option) => !option.hidden);
+  const visible = (): HTMLElement[] => options().filter((option) => !option.hidden && (!isOpen() || seen(option)));
   const picked = (): HTMLElement | undefined => visible().find((option) => option.dataset.value === keys().at(-1));
   const chipsNow = (): HTMLElement[] => [...(chips?.querySelectorAll<HTMLElement>("[data-chip]") ?? [])];
 
@@ -81,7 +81,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
     const text = input.value.trim();
     const query = whole || (!typed && (store.multiple || text === labelOf(keys()[0] ?? ""))) ? "" : text;
     let left = Number(store.dataset.limit ?? -1);
-    for (const option of options()) option.hidden = left === 0 || !(contains(labelOf(option.dataset.value!), query, collator) && left--);
+    if (!whole || left >= 0) for (const option of options()) option.hidden = left === 0 || !(contains(labelOf(option.dataset.value!), query, collator) && left--);
     for (const group of list.querySelectorAll<HTMLElement>("[role=group]")) group.hidden = !group.querySelector("[role=option]:not([hidden])");
     const none = !visible().length;
     for (const part of [popup, list, input, ...triggers]) part.toggleAttribute("data-empty", none);
@@ -139,6 +139,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
   };
   const hide = (): void => {
     if (inline) {
+      if (store.dataset.open === "true") ask(false);
       settle();
       sift();
       return;
@@ -165,6 +166,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
     if (!inside) hide();
     else if (type("")) {
       typed = false;
+      point();
       sift();
     }
   };
@@ -218,6 +220,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
   };
   listen(input, "keydown", (event) => {
     moved = false;
+    if (event.defaultPrevented) return;
     if (input.readOnly && event.key === "Backspace") event.preventDefault();
     if (fixed() || event.isComposing || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
     const { key } = event;
@@ -261,7 +264,11 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
     touched(event);
     pressed = 0;
   });
-  listen(input, "click", () => quiet || show());
+  listen(input, "click", (event) => {
+    if (quiet || event.defaultPrevented) return;
+    if (inside || popup.dataset.touch === undefined) show();
+    else setTimeout(() => signal.aborted || show(), 100);
+  });
   listen(input, "focusout", (event) => {
     const to = event.relatedTarget as Node | null;
     if (inline) {
@@ -299,7 +306,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
     }
     listen(trigger, "pointerdown", (event) => {
       touched(event);
-      if (event.pointerType !== "mouse" || event.button || event.ctrlKey || isOpen() || trigger.disabled) return;
+      if (event.pointerType !== "mouse" || event.button || event.ctrlKey || event.defaultPrevented || isOpen() || trigger.disabled) return;
       pressed = event.timeStamp;
       show();
     });
@@ -315,6 +322,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
       pressed = 0;
     });
     listen(trigger, "keydown", (event) => {
+      if (event.defaultPrevented) return;
       if (event.key === "ArrowDown" || event.key === "ArrowUp") {
         show(event.key === "ArrowDown" ? 0 : -1);
         input.focus();
@@ -340,9 +348,13 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
     const ended = pressed;
     setTimeout(() => pressed === ended && (pressed = 0));
   });
+  const parts = (): (Element | null | undefined)[] => [input, chips, ...triggers, ...clears];
   listen(document, "pointerdown", ({ target }) => {
-    if (!inline && isOpen() && ![popup, input, chips, ...triggers, ...clears].some((part) => part?.contains(target as Node))) hide();
+    if (inline || !isOpen() || [popup, ...parts()].some((part) => part?.contains(target as Node))) return;
+    hide();
+    if (inside && !isOpen()) document.addEventListener("pointerup", () => document.activeElement === document.body && button?.focus({ preventScroll: true }), { signal, once: true });
   }, true);
+  if (!inline) clickedOutside(popup, parts, signal, hide);
 
   for (const part of clears) {
     listen(part, "mousedown", (event) => event.preventDefault());

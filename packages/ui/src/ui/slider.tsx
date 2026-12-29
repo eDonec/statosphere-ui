@@ -138,6 +138,9 @@ export function Slider({
   const vertical = orientation === "vertical";
   const single = $derived(!Array.isArray(value ?? defaultValue));
 
+  let first = $state(listOf(value ?? defaultValue ?? min, min, max));
+  let off = $state(disabled);
+
   const inputs = () => [...root.querySelectorAll("input")];
   const current = () => inputs().map((input) => Number(input.ariaValueNow));
   const shaped = (values: number[]) => (single ? values[0]! : values);
@@ -289,13 +292,13 @@ export function Slider({
       >
         <Drawing.Provider
           value={{
-            values: listOf(value ?? defaultValue ?? min, min, max),
+            values: first,
             min,
             max,
             step,
             orientation,
             centred: thumbAlignment === "center",
-            disabled,
+            disabled: off,
             name,
             form,
             label: props["aria-label"],

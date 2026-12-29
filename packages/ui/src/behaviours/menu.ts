@@ -1,10 +1,7 @@
-import { inside, isRtl, leave, opener, type Point, reflect, resized, triggersOf } from "./popup";
+import { clickedOutside, inside, isRtl, leave, opener, type Point, reflect, resized, seen, triggersOf } from "./popup";
 import { shield } from "./shield";
 
 export interface MenuOptions {
-  still?: boolean;
-  plain?: boolean;
-  escapeAll?: boolean;
   open?: boolean;
   last?: string | false;
 }
@@ -16,29 +13,36 @@ export type Openers = (
   isOpen: (popup: Element | null) => boolean,
   itemOf: (node: EventTarget | null) => HTMLElement | null,
   listen: Listen,
+  signal: AbortSignal,
 ) => void;
 
 export type Timer = ReturnType<typeof setTimeout> | undefined;
 
-export function startMenu(menu: HTMLElement, { still, plain, escapeAll, open, last }: MenuOptions, openers: Openers): () => void {
+export function startMenu(menu: HTMLElement, { open, last }: MenuOptions, openers: Openers): () => void {
   const stop = new AbortController();
   const { signal } = stop;
   let typed = "";
   let forget: Timer;
   let wait: Timer;
   let apex: Point = [0, 0];
+  let own = false;
+  let over: HTMLElement | null = null;
+  let kind = "";
+  let before: Element | null = null;
 
   const popupOf = (node: EventTarget | null): HTMLElement => (node as Element).closest<HTMLElement>("[role=menu]")!;
   const itemOf = (node: EventTarget | null): HTMLElement | null => (node as Element).closest<HTMLElement>("[role^=menuitem]");
   const itemsOf = (popup: HTMLElement): HTMLElement[] =>
-    [...popup.querySelectorAll<HTMLElement>("[role^=menuitem]")].filter((item) => popupOf(item) === popup && item.checkVisibility());
+    [...popup.querySelectorAll<HTMLElement>("[role^=menuitem]")].filter((item) => popupOf(item) === popup && seen(item));
   const subOf = (item: Element | null): HTMLElement | null => (item?.ariaHasPopup === "menu" ? document.getElementById(item.getAttribute("aria-controls")!) : null);
   const isOpen = (popup: Element | null): boolean => !!popup?.matches(":popover-open");
   const off = (item: Element): boolean => !!item.closest("[aria-disabled=true]");
 
   const show = (popup: HTMLElement, at?: number): void => {
     clearTimeout(wait);
+    own = true;
     if (!isOpen(popup)) popup.showPopover();
+    own = false;
     if (!isOpen(popup)) return;
     reflect(popup, true);
     if (at !== undefined) (itemsOf(popup).at(at) ?? popup).focus();
@@ -60,7 +64,10 @@ export function startMenu(menu: HTMLElement, { still, plain, escapeAll, open, la
       const open = (event as ToggleEvent).newState === "open";
       if (popup.role !== "menu") return;
       reflect(popup, open);
-      if (open) return;
+      if (open) {
+        if (popup === menu && !("hovered" in menu.dataset) && !menu.contains(document.activeElement)) menu.focus({ preventScroll: true });
+        return;
+      }
       delete popup.dataset.hovered;
       if (popup === menu && last !== undefined) leave(last, [...triggersOf(menu)].find((trigger) => trigger === document.activeElement));
     },
@@ -71,10 +78,17 @@ export function startMenu(menu: HTMLElement, { still, plain, escapeAll, open, la
     menu,
     "beforetoggle",
     (event) => {
-      if (event.target === menu && (event as ToggleEvent).newState === "closed" && menu.contains(document.activeElement)) opener(menu)?.focus({ preventScroll: true });
+      if (event.target !== menu) return;
+      if ((event as ToggleEvent).newState === "closed") {
+        if (menu.contains(document.activeElement) || (document.activeElement === document.body && !("hovered" in menu.dataset))) ((before as HTMLElement | null) ?? opener(menu))?.focus({ preventScroll: true });
+        return;
+      }
+      before = own || document.activeElement === document.body ? null : document.activeElement;
     },
     true,
   );
+
+  clickedOutside(menu, () => triggersOf(menu), signal, () => menu.hidePopover());
 
   for (const name of ["click", "keydown", "keyup"] as const)
     listen(
@@ -88,21 +102,27 @@ export function startMenu(menu: HTMLElement, { still, plain, escapeAll, open, la
       },
       true,
     );
+  listen(menu, "pointerdown", ({ pointerType }) => (kind = pointerType));
   listen(menu, "click", (event) => {
     const item = itemOf(event.target);
     const sub = subOf(item);
-    if (sub) show(sub, event.detail ? undefined : 0);
+    if (sub) {
+      const hovers = item!.dataset.hover !== "false";
+      if (event.defaultPrevented || (hovers && event.detail && kind === "mouse")) return;
+      if (!hovers && isOpen(sub)) close(sub);
+      else show(sub, event.detail ? undefined : 0);
+    }
     else if (item && !event.defaultPrevented && !("keepOpen" in item.dataset)) menu.hidePopover();
   });
 
   listen(menu, "keydown", (event) => {
     const popup = popupOf(event.target);
     const item = itemOf(event.target);
-    if (event.target !== popup && !item) return;
+    if (event.defaultPrevented || (event.target !== popup && !item)) return;
     if (off(menu) && event.key !== "Escape" && event.key !== "Tab") return;
     const items = itemsOf(popup);
     const at = item ? items.indexOf(item) : -1;
-    const move = (to: number): void => items[still ? Math.max(0, Math.min(to, items.length - 1)) : (to + items.length) % items.length]?.focus();
+    const move = (to: number): void => items["still" in popup.dataset ? Math.max(0, Math.min(to, items.length - 1)) : (to + items.length) % items.length]?.focus();
     const rtl = isRtl(popup);
     const forward = rtl ? "ArrowLeft" : "ArrowRight";
     const back = rtl ? "ArrowRight" : "ArrowLeft";
@@ -121,7 +141,11 @@ export function startMenu(menu: HTMLElement, { still, plain, escapeAll, open, la
       const others = itemsOf(outer);
       if (!lying && "lying" in outer.dataset) others.at(others.indexOf(document.activeElement as HTMLElement) - 1)?.focus();
     }
-    else if (key === "Escape") close(escapeAll ? menu : popup);
+    else if (key === "Escape") {
+      let outermost = popup;
+      while (outermost !== menu && "escapeAll" in outermost.dataset) outermost = popupOf(outermost.parentElement);
+      close(outermost);
+    }
     else if (key === "Tab" && event.shiftKey && popup !== menu) close(popup);
     else if (key === "Tab") {
       menu.hidePopover();
@@ -143,7 +167,8 @@ export function startMenu(menu: HTMLElement, { still, plain, escapeAll, open, la
   const enter = (item: HTMLElement): void => {
     const popup = popupOf(item);
     const sub = subOf(item);
-    item.focus({ preventScroll: true });
+    over = item;
+    if (!("plain" in popup.dataset)) item.focus({ preventScroll: true });
     clearTimeout(wait);
     if (sub && isOpen(sub)) return;
     wait = setTimeout(() => {
@@ -153,11 +178,11 @@ export function startMenu(menu: HTMLElement, { still, plain, escapeAll, open, la
   };
 
   listen(menu, "pointermove", (event) => {
-    if (event.pointerType === "touch" || plain || off(menu)) return;
+    if (event.pointerType === "touch" || off(menu)) return;
     const item = itemOf(event.target);
     const from = apex;
     apex = [event.clientX, event.clientY];
-    if (!item || item === document.activeElement) return;
+    if (!item || (item === over && ("plain" in popupOf(item).dataset || item === document.activeElement))) return;
     const open = openSub(popupOf(item));
     if (open) {
       const box = open.getBoundingClientRect();
@@ -172,16 +197,20 @@ export function startMenu(menu: HTMLElement, { still, plain, escapeAll, open, la
     enter(item);
   });
   listen(menu, "pointerout", (event) => {
-    if (event.pointerType === "touch" || plain) return;
+    if (event.pointerType === "touch") return;
     const item = itemOf(event.target);
     const to = event.relatedTarget as Element | null;
-    if (!item || item !== document.activeElement || (to && item.contains(to)) || isOpen(subOf(item))) return;
-    clearTimeout(wait);
+    if (!item || (to && item.contains(to)) || isOpen(subOf(item))) return;
+    if (item === over) {
+      over = null;
+      clearTimeout(wait);
+    }
+    if (item !== document.activeElement || "plain" in popupOf(item).dataset) return;
     if (isOpen(popupOf(item))) popupOf(item).focus({ preventScroll: true });
   });
 
   shield(menu, signal);
-  openers(show, isOpen, itemOf, listen);
+  openers(show, isOpen, itemOf, listen, signal);
   const settle = (): void => reflect(menu, isOpen(menu));
   if (open) {
     show(menu);

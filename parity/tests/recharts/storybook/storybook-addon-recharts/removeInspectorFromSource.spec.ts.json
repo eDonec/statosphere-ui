@@ -1,7 +1,7 @@
 {
   "source": "storybook/storybook-addon-recharts/removeInspectorFromSource.spec.ts",
   "standing": {
-    "later": "docs/exclusions/later.md"
+    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
   },
   "cases": [
     "removeInspectorFromSource > should do nothing in story source code that does not have the inspector",

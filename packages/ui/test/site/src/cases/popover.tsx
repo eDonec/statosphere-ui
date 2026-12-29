@@ -56,6 +56,11 @@ export const Modal = () => (
     <button type="button">After</button>
   </div>
 );
+export const ModalOpen = () => (
+  <div style="height: 3000px">
+    <Sample root={{ modal: true, defaultOpen: true }} />
+  </div>
+);
 export const Off = () => (
   <div>
     <Sample trigger={{ disabled: true }} />
@@ -82,6 +87,22 @@ export const Several = () => (
     </PopoverContent>
   </Popover>
 );
+
+export function Later() {
+  let more = $state(false);
+  return (
+    <div style="display: flex; gap: 300px">
+      <button type="button" onClick={() => (more = true)}>More</button>
+      <Popover>
+        <PopoverTrigger>One</PopoverTrigger>
+        {more && <PopoverTrigger>Two</PopoverTrigger>}
+        <PopoverContent>
+          <PopoverTitle>Later</PopoverTitle>
+        </PopoverContent>
+      </Popover>
+    </div>
+  );
+}
 
 export const Nested = () => (
   <Sample name="outer">

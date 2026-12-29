@@ -987,3 +987,22 @@ test.describe("Dropdown Menu parts", () => {
     await expect(menus(page)).toHaveCount(1);
   });
 });
+
+test("the radio group follows a value of the page, and keeps it when the page does not take the change", async ({ page, visit, calls }) => {
+  const radio = (name: string): Locator => page.getByRole("menuitemradio", { name });
+  await visit("dropdown-menu/RadiosFollow");
+  await trigger(page).click();
+  await expect(radio("Two")).toBeChecked();
+  await radio("Four").click();
+  await expect(radio("Four")).not.toBeChecked();
+  await expect(radio("Two")).toBeChecked();
+  await radio("One").click();
+  await expect(radio("One")).toBeChecked();
+  await expect(radio("Two")).not.toBeChecked();
+  await radio("Two").click();
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "First" }).click();
+  await trigger(page).click();
+  await expect(radio("One")).toBeChecked();
+  expect(await calls("change")).toEqual([["four"], ["one"], ["two"]]);
+});

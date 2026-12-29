@@ -2,7 +2,7 @@
   "source": "test/tests/initial-snap.spec.ts",
   "cases": {
     "Initial-snap > should be open and snapped on initial load": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/drawer.test.ts > held by the page > open from the start it stands at the snap point of the page"
     }
   }
 }

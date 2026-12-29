@@ -80,6 +80,6 @@ An element around the root is not an answer: a trigger stands in a flex row, a l
 
 `open`, `onOpenChange` and `onOpenChangeComplete` on `AlertDialog`, `Dialog`, `Sheet`, `Drawer`, `Popover`, `Tooltip` and `HoverCard`, `snapPoint` and `onSnapPointChange` on `Drawer`, and `value`, `onValueChange`, `open` on `Select` as soon as a page gives them state or a handler. The examples `drawer-demo`, `drawer-dialog` and `drawer-rtl`. 85 cases of Base UI in the ledger.
 
-The code for the seven popups is written and waits in `docs/held/open-state/`.
+The code for the seven popups is in place since 0.9.0: `packages/ui/src/lib/opening.tsx`.
 
 Still in 0.8.1: `SS1001` for `Pop`: it "must return one HTML element".

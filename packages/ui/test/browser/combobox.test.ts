@@ -1417,3 +1417,10 @@ test.describe("Combobox", () => {
     }
   });
 });
+
+test("ComboboxList takes a handler of the page", async ({ page, visit, calls }) => {
+  await visit("combobox/ListHandler");
+  await field(page).click();
+  await option(page, "Banana").hover();
+  await expect.poll(async () => (await calls("move")).length).toBeGreaterThan(0);
+});

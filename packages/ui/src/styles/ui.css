@@ -187,6 +187,13 @@
     }
   }
 
+  @supports (position-try-fallbacks: flip-block) and (not (position-try-fallbacks: flip-x)) and (not (overlay: auto)) {
+    [popover] {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+
   @supports (-moz-appearance: none) {
     :where(dialog) {
       display: block;
@@ -269,6 +276,14 @@
 @position-try --nearer {
   min-height: calc(((100dvh - anchor-size(height)) / 2 + 1px - 100%) * 9999);
   margin-block: var(--near);
+}
+
+@position-try --nearer-to-edge {
+  position-area: var(--area) span-all;
+  justify-self: var(--edge, end);
+  min-height: calc(((100dvh - anchor-size(height)) / 2 + 1px - 100%) * 9999);
+  margin-block: var(--near);
+  margin-inline: 5px;
 }
 
 @position-try --shift-y {
@@ -374,8 +389,38 @@
     @supports (overlay: auto) {
       position-try-fallbacks: flip-inline, flip-block --back, --back flip-block flip-inline, --beside, flip-block --nearer;
 
+      &[data-quarter^="high"] {
+        position-try-fallbacks: flip-inline, --to-edge, --to-edge, --to-edge, --to-edge;
+      }
+
+      &[data-quarter="low-near"] {
+        position-try-fallbacks: flip-block --back, --to-edge, flip-block --nearer, --nearer-to-edge flip-block, --nearer-to-edge flip-block;
+      }
+
+      &[data-quarter="low-far"] {
+        position-try-fallbacks: flip-inline, flip-block --back, --back flip-block flip-inline, --to-edge, --nearer-to-edge flip-block;
+      }
+
       @media (width >= 48rem) {
-        position-try-fallbacks: flip-inline, flip-block --back, --back flip-block flip-inline, --beside-top, --beside-bottom;
+        &[data-quarter="high-near"] {
+          position-try-fallbacks: flip-inline, --beside, --beside flip-inline, --beside-bottom, --beside-bottom flip-inline;
+        }
+
+        &[data-quarter="high-far"] {
+          position-try-fallbacks: flip-inline, --beside, --beside flip-inline, --beside-bottom, --beside-bottom flip-inline;
+        }
+
+        &[data-quarter="low-near"] {
+          position-try-fallbacks: flip-block --back, --beside, --beside flip-block, --beside-top, flip-block --nearer;
+        }
+
+        &.along-x-end[data-quarter="low-near"] {
+          position-try-fallbacks: flip-block --back, --beside, --beside-top, --beside-top flip-inline, flip-block --nearer;
+        }
+
+        &[data-quarter="low-far"] {
+          position-try-fallbacks: flip-inline, flip-block --back, --back flip-block flip-inline, --beside-top, --beside-top flip-inline;
+        }
       }
     }
   }

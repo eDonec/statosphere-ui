@@ -26,6 +26,24 @@ jobs:
       - run: npm run build
       - run: npm run test:unit
 
+  pages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: npm run test:www -- --trace retain-on-failure
+      - uses: actions/upload-artifact@v5
+        if: failure()
+        with:
+          name: results-pages
+          path: test-results/www
+
   browser:
     runs-on: ubuntu-latest
     strategy:

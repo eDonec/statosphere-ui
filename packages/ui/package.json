@@ -19,7 +19,6 @@
     "./behaviours/*": "./src/behaviours/*.client.ts",
     "./slot": "./src/lib/slot.tsx",
     "./themes/*": "./src/themes/*.ts",
-    "./charts/*": "./src/charts/*.tsx",
     "./*": "./src/ui/*.tsx"
   },
   "dependencies": { "cn": "^0.5.2", "tw-animate-css": "^1.5.0" },

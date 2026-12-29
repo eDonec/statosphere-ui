@@ -1,9 +1,17 @@
 {
   "source": "packages/react/src/utils/formatNumber.test.ts",
   "cases": {
-    "NumberField format > getFormatter > caches the formatter based on options": "open",
-    "NumberField format > getFormatter > caches different Intl.Locale objects separately": "open",
-    "NumberField format > formatNumber > formats a number": "open",
-    "NumberField format > formatNumber > formats a number with different options": "open"
+    "NumberField format > getFormatter > caches the formatter based on options": {
+      "excluded": "Tests a cache of `Intl.NumberFormat` inside Base UI. Numbers here are formatted when the page is built."
+    },
+    "NumberField format > getFormatter > caches different Intl.Locale objects separately": {
+      "excluded": "Tests a cache of `Intl.NumberFormat` inside Base UI. Numbers here are formatted when the page is built."
+    },
+    "NumberField format > formatNumber > formats a number": {
+      "excluded": "Tests a cache of `Intl.NumberFormat` inside Base UI. Numbers here are formatted when the page is built."
+    },
+    "NumberField format > formatNumber > formats a number with different options": {
+      "excluded": "Tests a cache of `Intl.NumberFormat` inside Base UI. Numbers here are formatted when the page is built."
+    }
   }
 }

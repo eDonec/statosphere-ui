@@ -5,7 +5,8 @@
       "ported": "packages/ui/test/browser/drawer.test.ts > Drawer > a press outside does not close it with disablePointerDismissal, a swipe does"
     },
     "Non-dismissible > should not close when dragged down": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/drawer.test.ts > held by the page > a press outside, a swipe and DrawerClose leave it with `open` alone, and a button of the page closes it",
+      "difference": "`dismissible={false}` of vaul is `open` without a handler, or one that calls `preventDefault()`. A mouse drags the handle, as in the drawer of Base UI that shadcn uses; vaul drags the whole content."
     },
     "Non-dismissible > should close when the dismiss button is clicked": {
       "ported": "packages/ui/test/browser/drawer.test.ts > Drawer > closes on a press outside, on DrawerClose and on Escape"

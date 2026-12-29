@@ -1,7 +1,7 @@
 {
   "source": "www/test/docs/apiExamples/apiExamples.spec.tsx",
   "standing": {
-    "later": "docs/exclusions/later.md"
+    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
   },
   "cases": [
     "API Examples > AreaChart > should have at least one example",

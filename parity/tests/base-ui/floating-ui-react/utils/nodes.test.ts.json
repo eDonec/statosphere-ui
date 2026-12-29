@@ -1,11 +1,23 @@
 {
   "source": "packages/react/src/floating-ui-react/utils/nodes.test.ts",
   "cases": {
-    "getNodeChildren returns an array of children, ignoring closed ones when onlyOpenChildren=true": "open",
-    "getNodeChildren returns an array of children, including closed ones when onlyOpenChildren=false": "open",
-    "getNodeChildren handles deep parent structures correctly (onlyOpenChildren=true)": "open",
-    "getNodeChildren includes open descendants behind contextless intermediary nodes": "open",
-    "getNodeChildren handles deep parent structures correctly (onlyOpenChildren=false)": "open",
-    "getNodeAncestors returns an array of ancestors": "open"
+    "getNodeChildren returns an array of children, ignoring closed ones when onlyOpenChildren=true": {
+      "excluded": "Tests the tree of open popups that Base UI keeps for React. The top layer of the browser and the nesting of the elements hold it here."
+    },
+    "getNodeChildren returns an array of children, including closed ones when onlyOpenChildren=false": {
+      "excluded": "Tests the tree of open popups that Base UI keeps for React. The top layer of the browser and the nesting of the elements hold it here."
+    },
+    "getNodeChildren handles deep parent structures correctly (onlyOpenChildren=true)": {
+      "excluded": "Tests the tree of open popups that Base UI keeps for React. The top layer of the browser and the nesting of the elements hold it here."
+    },
+    "getNodeChildren includes open descendants behind contextless intermediary nodes": {
+      "excluded": "Tests the tree of open popups that Base UI keeps for React. The top layer of the browser and the nesting of the elements hold it here."
+    },
+    "getNodeChildren handles deep parent structures correctly (onlyOpenChildren=false)": {
+      "excluded": "Tests the tree of open popups that Base UI keeps for React. The top layer of the browser and the nesting of the elements hold it here."
+    },
+    "getNodeAncestors returns an array of ancestors": {
+      "excluded": "Tests the tree of open popups that Base UI keeps for React. The top layer of the browser and the nesting of the elements hold it here."
+    }
   }
 }

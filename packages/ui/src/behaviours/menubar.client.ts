@@ -57,16 +57,6 @@ export default (bar: HTMLElement, { still, vertical }: MenubarOptions) => {
     const trigger = triggerOf(event.target);
     if (trigger) rest(trigger);
   });
-  listen(
-    bar,
-    "keydown",
-    (event) => {
-      if (!vertical || !triggerOf(event.target) || !/^Arrow(Down|Up)$/.test(event.key)) return;
-      event.stopPropagation();
-      move(event);
-    },
-    true,
-  );
   listen(bar, "keydown", move);
 
   listen(bar, "pointermove", (event) => {

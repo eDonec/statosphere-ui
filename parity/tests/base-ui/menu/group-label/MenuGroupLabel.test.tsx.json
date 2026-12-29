@@ -56,13 +56,13 @@
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > items > a group is named by its label"
     },
     "<Menu.GroupLabel /> > a11y attributes > should reference the generated id in RadioGroup's `aria-labelledby`": {
-      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > radio items > a group is named by its label"
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > items > a group is named by its label"
     },
     "<Menu.GroupLabel /> > a11y attributes > should reference the provided id in RadioGroup's `aria-labelledby`": {
-      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > radio items > a group is named by its label"
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > items > a group is named by its label"
     },
     "<Menu.GroupLabel /> > a11y attributes > should support GroupLabel when RadioGroup is rendered as Group": {
-      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > radio items > a group is named by its label"
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > items > a group is named by its label"
     }
   }
 }

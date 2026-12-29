@@ -1,7 +1,7 @@
 {
   "source": "test/state/selectors/legendSelectors.spec.tsx",
   "standing": {
-    "later": "docs/exclusions/later.md"
+    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
   },
   "cases": [
     "selectLegendSettings > should return undefined when called out of Recharts context",

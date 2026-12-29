@@ -57,17 +57,14 @@ export default (panel: HTMLElement) => {
     rows.ariaLabel = heading;
     return [box, ...own.map((item) => row(kind, item, heading))];
   };
-  const filter = (results: HTMLElement[] = []) => {
+  const filled = ([box, ...rows]: HTMLElement[]): HTMLElement[] => {
+    if (!box || !rows.length) return [];
+    box.lastElementChild!.replaceChildren(...rows);
+    return [box];
+  };
+  const filter = () => {
     const words = input.value.trim().toLowerCase();
-    const kept = groups.map(([box, ...rows]) => [box!, ...rows.filter((line) => texts.get(line)!.includes(words))]).concat([results]);
-    list.replaceChildren(
-      empty,
-      ...kept.flatMap(([box, ...rows]) => {
-        if (!box || !rows.length) return [];
-        box.lastElementChild!.replaceChildren(...rows);
-        return [box];
-      }),
-    );
+    list.replaceChildren(empty, ...groups.flatMap(([box, ...rows]) => filled([box!, ...rows.filter((line) => texts.get(line)!.includes(words))])));
   };
 
   const load = (): Promise<Page[]> => {
@@ -94,7 +91,7 @@ export default (panel: HTMLElement) => {
       const line = description.toLowerCase().includes(words) ? description : at < 0 ? "" : text.slice(text.lastIndexOf(" ", Math.max(0, at - 30)) + 1, at + 90);
       return line ? [...sections, { label: `${title}: ${line}`, href: url }] : sections;
     });
-    filter(hits.length ? group({ heading: "Search Results", kind: "result", items: hits.slice(0, 20) }) : undefined);
+    list.append(...filled(group({ heading: "Search Results", kind: "result", items: hits.slice(0, 20) })));
   };
 
   const current = () => {

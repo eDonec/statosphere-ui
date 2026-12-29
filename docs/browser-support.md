@@ -14,6 +14,10 @@ Versions are from `@mdn/browser-compat-data` 8.1.14. What happens below them was
 
 Tried as they are and in order, for the openings listed below: Chromium 143, 145 and 147, Firefox 148, WebKit 26.4. Not tried: Firefox 147, Safari 26.2.
 
+## One place where Chromium differs
+
+Chromium looks at the first five entries of `position-try-fallbacks` only. In a window of 48rem or wider, a Popover, Hover Card, Tooltip or submenu with `align` start or end that fits on no side stays on the side that was asked for, also when the other side has more room. Firefox, Safari and shadcn/ui take the side with more room.
+
 ## What the components rely on
 
 | Feature | Chrome | Firefox | Safari | Used by | Without it |

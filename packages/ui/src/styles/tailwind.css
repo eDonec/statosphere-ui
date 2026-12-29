@@ -86,7 +86,7 @@
 
 @custom-variant aria-checked {
   &[aria-checked="true"],
-  &:is(input:checked:not(:indeterminate)) {
+  &:checked:where(input:not(:indeterminate)) {
     @slot;
   }
 }

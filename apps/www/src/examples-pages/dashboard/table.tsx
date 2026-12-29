@@ -24,9 +24,11 @@ import {
 } from "@statosphere/ui/icons/tabler";
 import { Input } from "@statosphere/ui/input";
 import { Label } from "@statosphere/ui/label";
+import { allToggled, pagesOf, toggled } from "@statosphere/ui/lib/data-table";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@statosphere/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@statosphere/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@statosphere/ui/tabs";
+import reorder from "../../behaviours/reorder.client";
 import { type Section, sections } from "./data";
 import { SectionViewer } from "./viewer";
 
@@ -37,12 +39,11 @@ const views = [
   { value: "focus-documents", label: "Focus Documents" },
 ];
 
-const size = 10;
 const sizes = ["10", "20", "30", "40", "50"].map((value) => ({ value, label: value }));
 const reviewers = ["Eddie Lake", "Jamik Tashpulatov"].map((value) => ({ value, label: value }));
 
 const Amount = ({ id, label, value }: { id: string; label: string; value: string }) => (
-  <>
+  <form onSubmit={(event) => event.preventDefault()}>
     <Label for={id} class="sr-only">
       {label}
     </Label>
@@ -51,7 +52,7 @@ const Amount = ({ id, label, value }: { id: string; label: string; value: string
       value={value}
       class="h-8 w-16 border-transparent bg-transparent text-end shadow-none hover:bg-input/30 focus-visible:border focus-visible:bg-background dark:bg-transparent dark:hover:bg-input/30 dark:focus-visible:bg-input/30"
     />
-  </>
+  </form>
 );
 
 const RowMenu = () => (
@@ -70,137 +71,160 @@ const RowMenu = () => (
   </DropdownMenu>
 );
 
-const Row = ({ item }: { item: Section }) => (
-  <TableRow class="relative z-0">
-    <TableCell>
-      <Button variant="ghost" size="icon" class="size-7 text-muted-foreground hover:bg-transparent">
-        <IconGripVertical class="size-3 text-muted-foreground" />
-        <span class="sr-only">Drag to reorder</span>
-      </Button>
-    </TableCell>
-    <TableCell>
-      <div class="flex items-center justify-center">
-        <Checkbox aria-label="Select row" />
-      </div>
-    </TableCell>
-    <TableCell>
-      <SectionViewer item={item} />
-    </TableCell>
-    <TableCell data-column="type">
-      <div class="w-32">
-        <Badge variant="outline" class="px-1.5 text-muted-foreground">
-          {item.type}
-        </Badge>
-      </div>
-    </TableCell>
-    <TableCell data-column="status">
-      <Badge variant="outline" class="px-1.5 text-muted-foreground">
-        {item.status === "Done" ? <IconCircleCheckFilled class="fill-green-500 dark:fill-green-400" /> : <IconLoader />}
-        {item.status}
-      </Badge>
-    </TableCell>
-    <TableCell data-column="target">
-      <Amount id={`${item.id}-target`} label="Target" value={item.target} />
-    </TableCell>
-    <TableCell data-column="limit">
-      <Amount id={`${item.id}-limit`} label="Limit" value={item.limit} />
-    </TableCell>
-    <TableCell data-column="reviewer">
-      {item.reviewer === "Assign reviewer" ? (
-        <Select items={reviewers}>
-          <SelectTrigger size="sm" aria-label="Reviewer" class="w-38 **:data-[slot=select-value]:block **:data-[slot=select-value]:truncate">
-            <SelectValue placeholder="Assign reviewer" />
-          </SelectTrigger>
-          <SelectContent align="end">
-            {reviewers.map(({ value, label }) => (
-              <SelectItem value={value}>{label}</SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      ) : (
-        item.reviewer
-      )}
-    </TableCell>
-    <TableCell>
-      <RowMenu />
-    </TableCell>
-  </TableRow>
-);
-
-const Rows = () => (
-  <Table>
-    <TableHeader class="sticky top-0 z-10 bg-muted">
-      <TableRow>
-        <TableHead />
-        <TableHead>
-          <div class="flex items-center justify-center">
-            <Checkbox aria-label="Select all" />
-          </div>
-        </TableHead>
-        <TableHead>Header</TableHead>
-        <TableHead data-column="type">Section Type</TableHead>
-        <TableHead data-column="status">Status</TableHead>
-        <TableHead data-column="target">
-          <div class="w-full text-end">Target</div>
-        </TableHead>
-        <TableHead data-column="limit">
-          <div class="w-full text-end">Limit</div>
-        </TableHead>
-        <TableHead data-column="reviewer">Reviewer</TableHead>
-        <TableHead />
-      </TableRow>
-    </TableHeader>
-    <TableBody class="**:data-[slot=table-cell]:first:w-8">
-      {sections.slice(0, size).map((item) => (
-        <Row item={item} />
+const Reviewer = () => (
+  <Select items={reviewers}>
+    <SelectTrigger size="sm" aria-label="Reviewer" class="w-38 **:data-[slot=select-value]:block **:data-[slot=select-value]:truncate">
+      <SelectValue placeholder="Assign reviewer" />
+    </SelectTrigger>
+    <SelectContent align="end">
+      {reviewers.map(({ value, label }) => (
+        <SelectItem value={value}>{label}</SelectItem>
       ))}
-    </TableBody>
-  </Table>
+    </SelectContent>
+  </Select>
 );
 
-const Pages = () => (
-  <div class="flex items-center justify-between px-4">
-    <div class="hidden flex-1 text-sm text-muted-foreground lg:flex">0 of {sections.length} row(s) selected.</div>
-    <div class="flex w-full items-center gap-8 lg:w-fit">
-      <div class="hidden items-center gap-2 lg:flex">
-        <Label for="rows-per-page" class="text-sm font-medium">
-          Rows per page
-        </Label>
-        <Select items={sizes} defaultValue="10">
-          <SelectTrigger id="rows-per-page" size="sm" class="w-20">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent side="top">
-            {sizes.map(({ value, label }) => (
-              <SelectItem value={value}>{label}</SelectItem>
+function Sections() {
+  let all = $state<Section[]>([...sections]);
+  let selected = $state<string[]>([]);
+  let page = $state(0);
+  let size = $state(10);
+
+  const pages = $derived(pagesOf(all.length, size));
+  const rows = $derived(all.slice(page * size, (page + 1) * size));
+  const ids = $derived(rows.map(({ id }) => `${id}`));
+  const chosen = $derived(ids.filter((id) => selected.includes(id)).length);
+
+  return (
+    <div class="contents">
+      <div
+        class="overflow-hidden rounded-lg border"
+        use={reorder}
+        onReorder={(event) => {
+          const moved = [...all];
+          const start = page * size;
+          moved.splice(start + event.detail.to, 0, ...moved.splice(start + event.detail.from, 1));
+          all = moved;
+        }}
+      >
+        <Table>
+          <TableHeader class="sticky top-0 z-10 bg-muted">
+            <TableRow>
+              <TableHead />
+              <TableHead>
+                <div class="flex items-center justify-center">
+                  <Checkbox
+                    aria-label="Select all"
+                    checked={ids.length > 0 && chosen === ids.length}
+                    indeterminate={chosen > 0 && chosen < ids.length}
+                    onCheckedChange={(on) => (selected = allToggled(selected, ids, on))}
+                  />
+                </div>
+              </TableHead>
+              <TableHead>Header</TableHead>
+              <TableHead data-column="type">Section Type</TableHead>
+              <TableHead data-column="status">Status</TableHead>
+              <TableHead data-column="target">
+                <div class="w-full text-end">Target</div>
+              </TableHead>
+              <TableHead data-column="limit">
+                <div class="w-full text-end">Limit</div>
+              </TableHead>
+              <TableHead data-column="reviewer">Reviewer</TableHead>
+              <TableHead />
+            </TableRow>
+          </TableHeader>
+          <TableBody class="**:data-[slot=table-cell]:first:w-8">
+            {rows.map((item) => (
+              <TableRow key={item.id} data-state={selected.includes(`${item.id}`) ? "selected" : undefined} class="relative z-0 data-dragging:z-10 data-dragging:opacity-80">
+                <TableCell>
+                  <Button data-drag variant="ghost" size="icon" class="size-7 touch-none text-muted-foreground hover:bg-transparent">
+                    <IconGripVertical class="size-3 text-muted-foreground" />
+                    <span class="sr-only">Drag to reorder</span>
+                  </Button>
+                </TableCell>
+                <TableCell>
+                  <div class="flex items-center justify-center">
+                    <Checkbox aria-label="Select row" checked={selected.includes(`${item.id}`)} onCheckedChange={(on) => (selected = toggled(selected, `${item.id}`, on))} />
+                  </div>
+                </TableCell>
+                <TableCell>
+                  <SectionViewer item={item} />
+                </TableCell>
+                <TableCell data-column="type">
+                  <div class="w-32">
+                    <Badge variant="outline" class="px-1.5 text-muted-foreground">
+                      {item.type}
+                    </Badge>
+                  </div>
+                </TableCell>
+                <TableCell data-column="status">
+                  <Badge variant="outline" class="px-1.5 text-muted-foreground">
+                    {item.status === "Done" ? <IconCircleCheckFilled class="fill-green-500 dark:fill-green-400" /> : <IconLoader />}
+                    {item.status}
+                  </Badge>
+                </TableCell>
+                <TableCell data-column="target">
+                  <Amount id={`${item.id}-target`} label="Target" value={item.target} />
+                </TableCell>
+                <TableCell data-column="limit">
+                  <Amount id={`${item.id}-limit`} label="Limit" value={item.limit} />
+                </TableCell>
+                <TableCell data-column="reviewer">{item.reviewer === "Assign reviewer" ? <Reviewer /> : <span>{item.reviewer}</span>}</TableCell>
+                <TableCell>
+                  <RowMenu />
+                </TableCell>
+              </TableRow>
             ))}
-          </SelectContent>
-        </Select>
+          </TableBody>
+        </Table>
       </div>
-      <div class="flex w-fit items-center justify-center text-sm font-medium">
-        Page 1 of {Math.ceil(sections.length / size)}
-      </div>
-      <div class="ms-auto flex items-center gap-2 lg:ms-0">
-        <Button variant="outline" class="hidden h-8 w-8 p-0 lg:flex" disabled>
-          <span class="sr-only">Go to first page</span>
-          <IconChevronsLeft />
-        </Button>
-        <Button variant="outline" size="icon" class="size-8" disabled>
-          <span class="sr-only">Go to previous page</span>
-          <IconChevronLeft />
-        </Button>
-        <Button variant="outline" size="icon" class="size-8" disabled>
-          <span class="sr-only">Go to next page</span>
-          <IconChevronRight />
-        </Button>
-        <Button variant="outline" size="icon" class="hidden size-8 lg:flex" disabled>
-          <span class="sr-only">Go to last page</span>
-          <IconChevronsRight />
-        </Button>
+      <div class="flex items-center justify-between px-4">
+        <div class="hidden flex-1 text-sm text-muted-foreground lg:flex">
+          {`${selected.length} of ${all.length} row(s) selected.`}
+        </div>
+        <div class="flex w-full items-center gap-8 lg:w-fit">
+          <div class="hidden items-center gap-2 lg:flex" onChange={(event) => event instanceof CustomEvent && ((size = Number(event.detail)), (page = 0))}>
+            <Label for="rows-per-page" class="text-sm font-medium">
+              Rows per page
+            </Label>
+            <Select items={sizes} defaultValue="10">
+              <SelectTrigger id="rows-per-page" size="sm" class="w-20">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent side="top">
+                {sizes.map(({ value, label }) => (
+                  <SelectItem value={value}>{label}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <div class="flex w-fit items-center justify-center text-sm font-medium">
+            Page {page + 1} of {pages}
+          </div>
+          <div class="ms-auto flex items-center gap-2 lg:ms-0">
+            <Button variant="outline" class="hidden h-8 w-8 p-0 lg:flex" disabled={page === 0} onClick={() => (page = 0)}>
+              <span class="sr-only">Go to first page</span>
+              <IconChevronsLeft />
+            </Button>
+            <Button variant="outline" size="icon" class="size-8" disabled={page === 0} onClick={() => (page -= 1)}>
+              <span class="sr-only">Go to previous page</span>
+              <IconChevronLeft />
+            </Button>
+            <Button variant="outline" size="icon" class="size-8" disabled={page + 1 >= pages} onClick={() => (page += 1)}>
+              <span class="sr-only">Go to next page</span>
+              <IconChevronRight />
+            </Button>
+            <Button variant="outline" size="icon" class="hidden size-8 lg:flex" disabled={page + 1 >= pages} onClick={() => (page = pages - 1)}>
+              <span class="sr-only">Go to last page</span>
+              <IconChevronsRight />
+            </Button>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-);
+  );
+}
 
 export function SectionsTable() {
   let type = $state(true);
@@ -259,10 +283,7 @@ export function SectionsTable() {
           </div>
         </div>
         <TabsContent value="outline" class="relative flex flex-col gap-4 overflow-auto px-4 lg:px-6">
-          <div class="overflow-hidden rounded-lg border">
-            <Rows />
-          </div>
-          <Pages />
+          <Sections />
         </TabsContent>
         {views.slice(1).map(({ value }) => (
           <TabsContent value={value} class="flex flex-col px-4 lg:px-6">

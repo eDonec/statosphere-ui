@@ -23,6 +23,7 @@
     "test:browser": "npm run build:cases && playwright test -c packages/ui/playwright.config.ts",
     "test:www": "playwright test -c apps/www/playwright.config.ts",
     "themes": "node packages/ui/scripts/themes.ts",
+    "parity:props": "node parity/props.ts",
     "parity:tests": "node parity/tests/src/cli.ts",
     "parity:tests:self": "node --test \"parity/tests/src/*.test.ts\"",
     "bench": "npm run bench -w bench",

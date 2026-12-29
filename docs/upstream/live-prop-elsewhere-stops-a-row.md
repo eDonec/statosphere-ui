@@ -80,3 +80,5 @@ Without `other.tsx` the page builds. In one file it is the same: `<Row hidden={f
 ## Blocks
 
 Nothing now: the three tables of the site write their "No results." row in a condition. A site that uses `TableRow` for a data table cannot write `<TableRow hidden={state}>` on any of its pages, and learns of it at the table.
+
+In 0.8.1: the same `SS1900`.

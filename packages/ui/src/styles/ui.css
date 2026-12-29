@@ -479,7 +479,7 @@
   --anchor-width: anchor-size(width);
   --anchor-height: anchor-size(height);
   --available-width: 100vw;
-  --available-height: 100dvh;
+  --available-height: calc(100dvh - 10px);
   position: fixed;
   position-area: var(--area) var(--along);
   position-try-fallbacks:

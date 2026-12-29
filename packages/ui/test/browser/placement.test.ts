@@ -206,3 +206,34 @@ test.describe("placing on a phone", () => {
     expect(box.y).toBeCloseTo(140, 0);
   });
 });
+
+test.describe("a menu higher than the window", () => {
+  test.use({ viewport: { width: 800, height: 500 } });
+
+  for (const y of [60, 250, 460])
+    test(`keeps its distance to both edges with the pointer at ${y}`, async ({ page, visit }) => {
+      await visit("placement/TallAtPointer");
+      await page.mouse.click(100, y, { button: "right" });
+      await expect(page.getByRole("menu")).toBeVisible();
+      await settled(page);
+      const box = (await page.getByRole("menu").boundingBox())!;
+      expect(box.height).toBeCloseTo(490, 0);
+      expect(box.y).toBeCloseTo(5, 0);
+      await page.keyboard.press("End");
+      await expect(page.getByRole("menuitem", { name: "Row 40", exact: true })).toBeInViewport({ ratio: 1 });
+    });
+
+  test("stays whole in the window as a submenu", async ({ page, visit }) => {
+    await visit("placement/TallSub");
+    await page.getByRole("button", { name: "Open" }).focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("menuitem", { name: "More", exact: true })).toBeFocused();
+    await page.keyboard.press("ArrowRight");
+    await expect(page.getByRole("menu")).toHaveCount(2);
+    await settled(page);
+    const box = (await page.getByRole("menu").last().boundingBox())!;
+    expect(box.height).toBeCloseTo(490, 0);
+    expect(box.y).toBeGreaterThanOrEqual(0);
+    expect(box.y + box.height).toBeLessThanOrEqual(500.5);
+  });
+});

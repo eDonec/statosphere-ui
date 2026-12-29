@@ -1,6 +1,7 @@
 import { meet } from "./meet";
 import { partsOf } from "./parts";
 import { flip, inside, isRtl, type Point, resized } from "./popup";
+import { whileOpen } from "./while-open";
 
 export interface HoverOptions {
   for?: string;
@@ -146,8 +147,8 @@ export const startHover = (element: HTMLElement, { for: id, group: name, timeout
     else hide();
   };
 
-  on(document, "pointermove", (event) => {
-    if (!hovered || !isOpen() || event.pointerType === "touch") return;
+  const travel = (event: PointerEvent): void => {
+    if (!hovered || event.pointerType === "touch") return;
     const at: Point = [event.clientX, event.clientY];
     const over = popup.contains(event.target as Node);
     if ((over && !still) || layer(event) === source) {
@@ -168,8 +169,7 @@ export const startHover = (element: HTMLElement, { for: id, group: name, timeout
       leaving = undefined;
     }
     leave(toward ? 40 : 0);
-  });
-  on(document.documentElement, "pointerleave", () => leave());
+  };
 
   const blur = (event: FocusEvent): void => {
     if (focused && ![popup, ...triggers()].some((area) => area.contains(event.relatedTarget as Node | null))) hide();
@@ -206,6 +206,7 @@ export const startHover = (element: HTMLElement, { for: id, group: name, timeout
       });
       return;
     }
+    on(trigger, "pointerdown", (event) => isOpen() || press(event));
     if (!card && trigger.dataset.keep === undefined) on(trigger, "click", () => hide());
     on(trigger, "focusin", (event) => {
       if (blocked || layer(event) !== trigger || !(event.target as Element).matches(":focus-visible")) return;
@@ -214,29 +215,31 @@ export const startHover = (element: HTMLElement, { for: id, group: name, timeout
     });
     on(trigger, "focusout", blur);
   };
-  meet(popup, signal, bind, () => selector);
-  if (id) return () => stop.abort();
-  on(popup, "focusout", blur);
-
-  on(
-    document,
-    "keydown",
-    (event) => {
-      if (event.key !== "Escape" || !isOpen()) return;
-      event.preventDefault();
-      event.stopPropagation();
-      blocked = !!source?.matches(":hover");
-      hide();
-    },
-    true,
-  );
-  on(document, "pointerdown", (event) => {
+  const escape = (event: KeyboardEvent): void => {
+    if (event.key !== "Escape") return;
+    event.preventDefault();
+    event.stopPropagation();
+    blocked = !!source?.matches(":hover");
+    hide();
+  };
+  const press = (event: PointerEvent): void => {
     const target = event.target as Element;
     const trigger = target.closest<HTMLElement>(selector);
     if (popup.contains(target) || (trigger && (card || trigger.dataset.keep !== undefined))) return;
     blocked = !!trigger;
     hide();
+  };
+  meet(popup, signal, bind, ["data-popup"]);
+  whileOpen(popup, signal, (signal) => {
+    document.addEventListener("pointermove", travel, { signal });
+    document.documentElement.addEventListener("pointerleave", () => leave(), { signal });
+    if (id) return;
+    document.addEventListener("keydown", escape, { signal, capture: true });
+    document.addEventListener("pointerdown", press, { signal });
   });
+  if (id) return () => stop.abort();
+  on(popup, "focusout", blur);
+
   if (open && source) {
     show(source);
     resized(popup, () => source && isOpen() && !hovered && place(source), signal);

@@ -1,3 +1,5 @@
+import { whileOpen } from "./while-open";
+
 const opposite: Record<string, string> = { top: "bottom", bottom: "top", left: "right", right: "left", "inline-start": "inline-end", "inline-end": "inline-start" };
 
 export const namedBy = (popup: HTMLElement): string => `[popovertarget="${popup.id}"],[aria-controls="${popup.id}"]`;
@@ -21,12 +23,14 @@ export function leave(last: string | false, source: Element | null | undefined):
 }
 
 export function clickedOutside(popup: HTMLElement, parts: () => Iterable<Element | null | undefined>, signal: AbortSignal, close: () => void): void {
-  document.addEventListener(
-    "click",
-    ({ detail, target }) => {
-      if (!detail && popup.matches(":popover-open") && ![popup, ...parts()].some((part) => part?.contains(target as Node))) close();
-    },
-    { signal, capture: true },
+  whileOpen(popup, signal, (signal) =>
+    document.addEventListener(
+      "click",
+      ({ detail, target }) => {
+        if (!detail && ![popup, ...parts()].some((part) => part?.contains(target as Node))) close();
+      },
+      { signal, capture: true },
+    ),
   );
 }
 

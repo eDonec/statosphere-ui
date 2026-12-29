@@ -3,6 +3,7 @@ import { partsOf } from "./parts";
 import { clickedOutside, isRtl, leave, reflect, resized, seen } from "./popup";
 import { shield } from "./shield";
 import { isLetter, typeahead } from "./typeahead";
+import { whileOpen } from "./while-open";
 
 export interface SelectOptions {
   plain?: boolean;
@@ -185,7 +186,7 @@ export default (list: HTMLElement, { plain, begin, last, of: id }: SelectOptions
   });
   clickedOutside(popup, () => [trigger], signal, hide);
   listen(list, "scroll", grow);
-  listen(window, "resize", () => "over" in popup.dataset && hide());
+  whileOpen(popup, signal, (signal) => addEventListener("resize", () => "over" in popup.dataset && hide(), { signal }));
 
   listen(popup, "click", (event) => {
     const option = optionAt(event.target);
@@ -247,11 +248,28 @@ export default (list: HTMLElement, { plain, begin, last, of: id }: SelectOptions
     });
   }
 
+  const release = (event: PointerEvent): void => {
+    if (!pressed) return;
+    const { target, clientX: x, clientY: y } = event;
+    const option = popup.contains(target as Node) ? optionAt(target) : null;
+    const box = trigger.getBoundingClientRect();
+    const long = event.timeStamp - pressed > 400 && (x !== start[0] || y !== start[1]);
+    if (option) {
+      if (long || (Math.abs(dragged) >= 8 && option.ariaSelected !== "true")) {
+        sure = true;
+        option.click();
+        sure = false;
+      }
+    } else if (![popup, trigger].some((part) => part.contains(target as Node)) && (x < box.left - 2 || x > box.right + 2 || y < box.top - 2 || y > box.bottom + 2)) hide();
+    const ended = pressed;
+    setTimeout(() => pressed === ended && (pressed = 0));
+  };
   listen(trigger, "pointerdown", (event) => {
     refused = event.defaultPrevented;
     if ("modal" in popup.dataset) popup.dataset.modal = event.pointerType === "touch" ? "touch" : "";
     if (event.pointerType !== "mouse" || event.button || event.ctrlKey || refused || isOpen() || trigger.disabled) return;
     pressed = event.timeStamp;
+    document.addEventListener("pointerup", release, { signal, once: true });
     start = [event.clientX, event.clientY];
     trigger.focus();
     show();
@@ -279,22 +297,6 @@ export default (list: HTMLElement, { plain, begin, last, of: id }: SelectOptions
   });
   labelled(trigger, list, id, signal);
   listen(trigger, "focus", () => "over" in popup.dataset && isOpen() && hide());
-  listen(document, "pointerup", (event) => {
-    if (!pressed) return;
-    const { target, clientX: x, clientY: y } = event;
-    const option = popup.contains(target as Node) ? optionAt(target) : null;
-    const box = trigger.getBoundingClientRect();
-    const long = event.timeStamp - pressed > 400 && (x !== start[0] || y !== start[1]);
-    if (option) {
-      if (long || (Math.abs(dragged) >= 8 && option.ariaSelected !== "true")) {
-        sure = true;
-        option.click();
-        sure = false;
-      }
-    } else if (![popup, trigger].some((part) => part.contains(target as Node)) && (x < box.left - 2 || x > box.right + 2 || y < box.top - 2 || y > box.bottom + 2)) hide();
-    const ended = pressed;
-    setTimeout(() => pressed === ended && (pressed = 0));
-  });
 
   listen(store, "focus", () => setTimeout(() => trigger.focus()));
   if (popup.id !== id) trigger.setAttribute("popovertarget", popup.id);

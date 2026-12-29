@@ -18,11 +18,16 @@ interface Root {
   marks: Attributes;
 }
 
+interface Named {
+  id?: string | undefined;
+}
+
 type Choice = string | number;
 type Change<Value> = (value: Value, event: MouseEvent) => void;
 
 const MenuContext = $context<Root>();
 const Outside = $context<string | null>(null);
+const MenuTriggerId = $context<Named | null>(null);
 export const MenuDisabled = $context<boolean>(false);
 export const MenuBar = $context<{ modal: boolean } | null>(null);
 const GroupContext = $context<string | null>(null);
@@ -62,12 +67,15 @@ export function MenuRoot({
   const id = given ?? own;
   const bar = $use(MenuBar);
   const off = $use(MenuDisabled);
+  const named: Named = {};
   return (
     <MenuContext.Provider
       value={{ id, modal: bar?.modal ?? modal, atCursor, lying: orientation === "horizontal", options: { open: (open === undefined && defaultOpen) || undefined }, marks: { "data-still": loopFocus ? undefined : "", "data-plain": highlightItemOnHover ? undefined : "", "data-escape-all": closeParentOnEsc ? "" : undefined } }}
     >
       <Outside.Provider value={id}>
-        <MenuDisabled.Provider value={disabled || off}>{children}</MenuDisabled.Provider>
+        <MenuTriggerId.Provider value={named}>
+          <MenuDisabled.Provider value={disabled || off}>{children}</MenuDisabled.Provider>
+        </MenuTriggerId.Provider>
       </Outside.Provider>
       {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id} open={open} triggerId={triggerId} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
     </MenuContext.Provider>
@@ -82,6 +90,8 @@ export function MenuTrigger({ handle, openOnHover = false, delay, closeDelay, di
   if (!id) throw new Error("A trigger that stands outside its menu needs `handle`, the `id` of the menu.");
   const off = $use(MenuDisabled);
   const bar = $use(MenuBar);
+  const named = $use(MenuTriggerId);
+  if (named && !handle && props.id) named.id = props.id as string;
   return (
     <ButtonPart
       attributes={{
@@ -120,12 +130,13 @@ export type MenuPopupProps = Props<"div"> & Placement & { sub?: boolean; finalFo
 export function MenuPopup({ sub = false, finalFocus, side = "bottom", align = "start", sideOffset = 0, alignOffset = 0, class: look, style, ...props }: MenuPopupProps) {
   const { id, modal, atCursor, lying, options, marks } = $use(MenuContext);
   const disabled = $use(MenuDisabled);
+  const named = $use(MenuTriggerId);
   const attributes = {
     id,
     popover: atCursor ? "manual" : "auto",
     role: "menu",
     tabindex: -1,
-    ...(atCursor ? {} : { "aria-labelledby": `${id}-trigger` }),
+    ...(atCursor ? {} : { "aria-labelledby": named?.id ?? `${id}-trigger` }),
     "data-side": side,
     "data-align": align,
     "data-lying": lying ? "" : undefined,
@@ -174,7 +185,9 @@ export type MenuSubTriggerProps = Omit<Props<"div">, "disabled"> & { disabled?: 
 
 export function MenuSubTrigger({ disabled = false, label, openOnHover = true, delay, closeDelay, style, ...props }: MenuSubTriggerProps) {
   const { id } = $use(MenuContext);
+  const named = $use(MenuTriggerId);
   const off = $use(MenuDisabled);
+  if (named && props.id) named.id = props.id as string;
   return (
     <div
       {...itemAttributes("menuitem", disabled || off, false, label)}

@@ -20,6 +20,16 @@ export default (menu: HTMLElement, options: MenuOptions) =>
       show(menu, at);
     };
 
+    const release = (event: PointerEvent): void => {
+      if (!pressed) return;
+      const long = event.timeStamp - pressed > 200;
+      const item = menu.contains(event.target as Node) ? itemOf(event.target) : null;
+      if (long && item) item.click();
+      else if (long && ![menu, ...triggersOf(menu)].some((area) => within(event, area))) menu.hidePopover();
+      const ended = pressed;
+      setTimeout(() => pressed === ended && (pressed = 0));
+    };
+
     meet(menu, signal, (trigger) => {
       listen(trigger, "keydown", (event) => {
         const presses = trigger.localName !== "button" && (event.key === "Enter" || event.key === " ");
@@ -33,6 +43,7 @@ export default (menu: HTMLElement, options: MenuOptions) =>
         refused = event.defaultPrevented;
         if (event.pointerType !== "mouse" || trigger.localName !== "button" || event.button || event.ctrlKey || refused || isOpen(menu) || trigger.matches(":disabled")) return;
         pressed = event.timeStamp;
+        document.addEventListener("pointerup", release, { signal, once: true });
         trigger.focus();
         from(trigger);
       });
@@ -48,14 +59,5 @@ export default (menu: HTMLElement, options: MenuOptions) =>
         pressed = 0;
       });
       listen(trigger, "show" as "toggle", () => from(trigger));
-    });
-    listen(document, "pointerup", (event) => {
-      if (!pressed) return;
-      const long = event.timeStamp - pressed > 200;
-      const item = menu.contains(event.target as Node) ? itemOf(event.target) : null;
-      if (long && item) item.click();
-      else if (long && ![menu, ...triggersOf(menu)].some((area) => within(event, area))) menu.hidePopover();
-      const ended = pressed;
-      setTimeout(() => pressed === ended && (pressed = 0));
     });
   });

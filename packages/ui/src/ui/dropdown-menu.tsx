@@ -89,7 +89,7 @@ export function DropdownMenuSubTrigger({ class: look, inset, children, ...props 
         hugeicons="ArrowRight01Icon"
         phosphor="CaretRightIcon"
         remixicon="RiArrowRightSLine"
-        class="cn-rtl-flip ml-auto"
+        class="cn-rtl-flip ms-auto"
       />
     </MenuSubTrigger>
   );

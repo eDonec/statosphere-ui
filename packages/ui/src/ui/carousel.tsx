@@ -73,7 +73,7 @@ export function CarouselContent({ class: look, ...props }: Props<"div">) {
   const orientation = $use(CarouselOrientation);
   return (
     <div class="overflow-hidden noscript:snap-both noscript:snap-mandatory noscript:overflow-auto" data-slot="carousel-content">
-      <div class={cn("flex", orientation === "horizontal" ? "-ml-4" : "-mt-4 flex-col", look)} {...props} />
+      <div class={cn("flex", orientation === "horizontal" ? "-ms-4" : "-mt-4 flex-col", look)} {...props} />
     </div>
   );
 }
@@ -85,7 +85,7 @@ export function CarouselItem({ class: look, ...props }: Props<"div">) {
       role="group"
       aria-roledescription="slide"
       data-slot="carousel-item"
-      class={cn("min-w-0 shrink-0 grow-0 basis-full noscript:snap-start", orientation === "horizontal" ? "pl-4" : "pt-4", look)}
+      class={cn("min-w-0 shrink-0 grow-0 basis-full noscript:snap-start", orientation === "horizontal" ? "ps-4" : "pt-4", look)}
       {...props}
     />
   );
@@ -99,7 +99,7 @@ export function CarouselPrevious({ class: look, variant = "outline", size = "ico
       data-slot="carousel-previous"
       variant={variant}
       size={size}
-      class={cn("cn-carousel-previous absolute touch-manipulation", orientation === "horizontal" ? "inset-y-0 -left-12 my-auto" : "-top-12 left-1/2 -translate-x-1/2 rotate-90", look)}
+      class={cn("cn-carousel-previous absolute touch-manipulation", orientation === "horizontal" ? "inset-y-0 -start-12 my-auto" : "-top-12 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 rotate-90", look)}
       {...props}
       disabled={disabled ?? !carousel.canScrollPrev}
       onClick={(event) => (onClick ? onClick(event) : carousel.api?.scrollPrev())}
@@ -118,7 +118,7 @@ export function CarouselNext({ class: look, variant = "outline", size = "icon-sm
       data-slot="carousel-next"
       variant={variant}
       size={size}
-      class={cn("cn-carousel-next absolute touch-manipulation", orientation === "horizontal" ? "inset-y-0 -right-12 my-auto" : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90", look)}
+      class={cn("cn-carousel-next absolute touch-manipulation", orientation === "horizontal" ? "inset-y-0 -end-12 my-auto" : "-bottom-12 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 rotate-90", look)}
       {...props}
       disabled={disabled ?? !carousel.canScrollNext}
       onClick={(event) => (onClick ? onClick(event) : carousel.api?.scrollNext())}

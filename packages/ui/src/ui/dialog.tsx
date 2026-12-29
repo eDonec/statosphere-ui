@@ -42,7 +42,7 @@ export function DialogContent({
     <DialogPortal {...naming({ role, "aria-label": label, "aria-labelledby": labelledby, "aria-describedby": describedby }, id)}>
       <div
         data-slot="dialog-content"
-        class={cn("cn-dialog-content fixed top-1/2 left-1/2 z-50 w-full -translate-x-1/2 -translate-y-1/2 outline-none", look)}
+        class={cn("cn-dialog-content fixed top-1/2 start-1/2 z-50 w-full -translate-x-1/2 rtl:translate-x-1/2 -translate-y-1/2 outline-none", look)}
         {...props}
       >
         {children}

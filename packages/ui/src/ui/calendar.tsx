@@ -209,7 +209,7 @@ interface MonthProps {
 
 type DayHandlers = Pick<MonthProps, "onPick" | "onEnter" | "onLeave" | "onKey" | "onOver" | "onOut">;
 
-function CalendarDay({ day, at, look, css, children, onPick, onEnter, onLeave, onKey, onOver, onOut }: DayHandlers & { day: Day; at: number; look: string; css: string | undefined; children?: Children }) {
+function NotedDay({ day, at, look, css, onPick, onEnter, onLeave, onKey, onOver, onOut }: DayHandlers & { day: Day; at: number; look: string; css: string | undefined }) {
   return (
     <button
       type="button"
@@ -230,7 +230,8 @@ function CalendarDay({ day, at, look, css, children, onPick, onEnter, onLeave, o
       onMouseEnter={(event) => onOver(at, event)}
       onMouseLeave={(event) => onOut(at, event)}
     >
-      {children}
+      <b class="[font-weight:inherit]">{day.text}</b>
+      <span hidden={!day.note}>{day.note}</span>
     </button>
   );
 }
@@ -306,12 +307,29 @@ function CalendarMonth({ index, last, days, heads, weekdays, years, bounds, syst
                 >
                   {interactive ? (
                     noted ? (
-                      <CalendarDay day={days[at]!} at={at} look={classes.day_button} css={styles.day_button} onPick={onPick} onEnter={onEnter} onLeave={onLeave} onKey={onKey} onOver={onOver} onOut={onOut}>
-                        <b class="[font-weight:inherit]">{days[at]!.text}</b>
-                        <span hidden={!days[at]!.note}>{days[at]!.note}</span>
-                      </CalendarDay>
+                      <NotedDay day={days[at]!} at={at} look={classes.day_button} css={styles.day_button} onPick={onPick} onEnter={onEnter} onLeave={onLeave} onKey={onKey} onOver={onOver} onOut={onOut} />
                     ) : (
-                      <CalendarDay day={days[at]!} at={at} look={classes.day_button} css={styles.day_button} onPick={onPick} onEnter={onEnter} onLeave={onLeave} onKey={onKey} onOver={onOver} onOut={onOut}>{days[at]!.text}</CalendarDay>
+                      <button
+                        type="button"
+                        class={classes.day_button} style={styles.day_button}
+                        hidden={days[at]!.hidden}
+                        disabled={days[at]!.disabled}
+                        tabindex={days[at]!.tab ? 0 : -1}
+                        aria-label={days[at]!.label}
+                        data-day={days[at]!.stamp}
+                        data-selected-single={days[at]!.single}
+                        data-range-start={days[at]!.start}
+                        data-range-end={days[at]!.end}
+                        data-range-middle={days[at]!.middle}
+                        onClick={(event) => onPick(at, event)}
+                        onFocus={(event) => onEnter(at, event)}
+                        onBlur={(event) => onLeave(at, event)}
+                        onKeyDown={(event) => onKey(at, event)}
+                        onMouseEnter={(event) => onOver(at, event)}
+                        onMouseLeave={(event) => onOut(at, event)}
+                      >
+                        {days[at]!.text}
+                      </button>
                     )
                   ) : (
                     <span hidden={days[at]!.hidden}>{days[at]!.text}</span>

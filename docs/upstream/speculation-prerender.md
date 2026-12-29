@@ -16,7 +16,7 @@ From the page of Button to the page of Badge of this site, from the click until 
 | `prefetch` | 126 ms | 115 ms |
 | `prerender` | 81 ms | 73 ms |
 
-All 8 clicks used the prerendered page. shadcn's site, which swaps the page in the browser, took 59 to 86 ms on the same machine.
+The rule named the one page with eagerness `immediate`, and the page clicked its own link 2.5 s after it had loaded, because a browser that a test drives refuses to prerender. So this is the gain when the page is ready at the click; how often `moderate` has it ready after a real hover is not measured. All 8 clicks used the prerendered page. shadcn's site, which swaps the page in the browser, took 59 to 86 ms on the same machine.
 
 ## What is needed
 

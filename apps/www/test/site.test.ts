@@ -377,3 +377,37 @@ test("the sidebar of the documentation keeps its place from page to page", async
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Popover");
   expect(Math.abs((await place()) - before)).toBeLessThan(2);
 });
+
+test("the search is gone in the frame after Escape, and opens again whole and at its top", async ({ page }) => {
+  await page.goto("/docs/");
+  const panel = page.locator("header [data-slot=dialog-content]");
+  const rows = panel.locator("[data-slot=command-item]");
+  await page.keyboard.press("Control+k");
+  await expect.poll(() => rows.count()).toBeGreaterThan(300);
+  const all = await rows.count();
+  await page.keyboard.type("button");
+  await expect.poll(() => rows.count()).toBeLessThan(100);
+  await page.evaluate(() => {
+    addEventListener("keydown", () => requestAnimationFrame(() => requestAnimationFrame(() => Object.assign(window, { gone: !document.querySelector("header [data-slot=dialog-content]")!.checkVisibility() }))), { once: true });
+  });
+  await page.keyboard.press("Escape");
+  await expect.poll(() => page.evaluate(() => (window as unknown as { gone?: boolean }).gone)).toBe(true);
+  await page.keyboard.press("Control+k");
+  await expect(rows).toHaveCount(all);
+  await expect(rows.first()).toHaveAttribute("aria-selected", "true");
+  const list = panel.locator("[data-slot=command-list]");
+  expect(await list.evaluate((element) => element.scrollTop)).toBe(0);
+  const height = await list.evaluate((element) => element.scrollHeight);
+  await panel.locator("[data-slot=command-group]").evaluateAll((groups) => groups.forEach((group) => ((group as HTMLElement).style.contentVisibility = "visible")));
+  expect(await list.evaluate((element) => element.scrollHeight)).toBe(height);
+});
+
+test("a change of theme leaves no colour on its way", async ({ page }) => {
+  await page.goto("/docs/components/button/");
+  const moving = await page.evaluate(() => {
+    document.querySelector<HTMLElement>("[data-switch=mode]")!.click();
+    return document.getAnimations().filter((change) => change instanceof CSSTransition && change.playState === "running").length;
+  });
+  expect(moving).toBe(0);
+  await expect(page.locator("html")).toHaveClass(/dark/);
+});

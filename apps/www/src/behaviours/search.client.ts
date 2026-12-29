@@ -10,6 +10,8 @@ interface Page {
 
 const actions: Record<Kind, string> = { result: "Go to Page", page: "Go to Page", component: "Go to Page", block: "Go to Block", color: "Copy OKLCH", style: "Open in Create" };
 const runners: Record<string, string> = { npm: "npx", pnpm: "pnpm dlx", yarn: "yarn dlx", bun: "bunx --bun" };
+const titleHeight = 32;
+const rowHeight = 36;
 const typing = "input, textarea, select, [contenteditable]:not([contenteditable=false])";
 
 const read = async <Data>(path: string): Promise<Data> => {
@@ -31,6 +33,7 @@ export default (panel: HTMLElement) => {
   let loading: Promise<Page[]> | undefined;
   let groups: HTMLElement[][] = [];
   let timer = 0;
+  let filtered = "";
 
   const clone = (name: string): HTMLElement => (panel.querySelector<HTMLTemplateElement>(name)!.content.cloneNode(true) as DocumentFragment).firstElementChild as HTMLElement;
   const payload = ({ copy = "" }: CommandItem): string => copy.replace(/^npx /, `${runners[document.documentElement.dataset.manager ?? ""] ?? "pnpm dlx"} `);
@@ -60,10 +63,12 @@ export default (panel: HTMLElement) => {
   const filled = ([box, ...rows]: HTMLElement[]): HTMLElement[] => {
     if (!box || !rows.length) return [];
     box.lastElementChild!.replaceChildren(...rows);
+    box.style.containIntrinsicBlockSize = `${titleHeight + rows.length * rowHeight}px`;
     return [box];
   };
   const filter = () => {
     const words = input.value.trim().toLowerCase();
+    filtered = words;
     list.replaceChildren(empty, ...groups.flatMap(([box, ...rows]) => filled([box!, ...rows.filter((line) => texts.get(line)!.includes(words))])));
   };
 
@@ -112,7 +117,7 @@ export default (panel: HTMLElement) => {
       if (event.newState !== "open") return;
       clearTimeout(timer);
       input.value = "";
-      filter();
+      if (filtered) filter();
       load().catch(() => {});
     },
     { signal },

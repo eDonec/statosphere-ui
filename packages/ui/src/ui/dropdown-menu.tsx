@@ -21,6 +21,7 @@ import {
   MenuTrigger,
   type MenuTriggerProps,
 } from "../lib/menu";
+import { colored, MenuColor } from "../lib/menu-color";
 import type { Props } from "../lib/props";
 
 type Inset = { inset?: boolean };
@@ -41,7 +42,8 @@ const content =
   "cn-dropdown-menu-content cn-dropdown-menu-content-logical isolate z-50 max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto outline-none data-closed:overflow-hidden";
 
 export function DropdownMenuContent({ class: look, sideOffset = 4, ...props }: MenuPopupProps) {
-  return <MenuPopup data-slot="dropdown-menu-content" sideOffset={sideOffset} class={cn(content, look)} {...props} />;
+  const color = $use(MenuColor);
+  return <MenuPopup data-slot="dropdown-menu-content" sideOffset={sideOffset} class={colored(color, content, "cn-menu-target cn-menu-translucent", look)} {...props} />;
 }
 
 export function DropdownMenuGroup(props: Props<"div">) {
@@ -96,13 +98,14 @@ export function DropdownMenuSubTrigger({ class: look, inset, children, ...props 
 }
 
 export function DropdownMenuSubContent({ class: look, side = "right", alignOffset = -3, ...props }: Omit<MenuPopupProps, "sub">) {
+  const color = $use(MenuColor);
   return (
     <MenuPopup
       sub
       data-slot="dropdown-menu-sub-content"
       side={side}
       alignOffset={alignOffset}
-      class={cn(content, "cn-dropdown-menu-sub-content w-auto", look)}
+      class={colored(color, content, "cn-dropdown-menu-sub-content cn-menu-target cn-menu-translucent w-auto", look)}
       {...props}
     />
   );

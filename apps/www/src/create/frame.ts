@@ -33,7 +33,7 @@ show(readDesign(address));
 point(address.get("pointer") === "true");
 
 addEventListener("DOMContentLoaded", () => {
-  menus = [...document.querySelectorAll(".cn-menu-translucent")];
+  menus = [...document.querySelectorAll(".cn-menu-target")];
   dress();
 });
 

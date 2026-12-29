@@ -15,9 +15,14 @@ export default (popup: HTMLElement, { open }: { open?: boolean }) => {
       if (event.target !== popup) return;
       const shown = event.newState === "open";
       reflect(popup, shown);
-      for (const trigger of triggers) trigger.toggleAttribute("data-popup-open", shown);
+      const hovered = "hovered" in popup.dataset;
+      for (const trigger of triggers) {
+        trigger.toggleAttribute("data-popup-open", shown);
+        trigger.toggleAttribute("data-pressed", shown && !hovered);
+      }
       if (!shown) delete popup.dataset.hovered;
-      if (!shown || "hovered" in popup.dataset || popup.contains(document.activeElement)) return;
+      else if (popup.dataset.modal && popup.offsetWidth >= document.documentElement.clientWidth - 20) popup.dataset.modal = "";
+      if (!shown || hovered || popup.contains(document.activeElement)) return;
       const first = [...popup.querySelectorAll<HTMLElement>(tabbable)].filter((element) => element.tabIndex >= 0 && !element.matches(":disabled") && element.checkVisibility({ visibilityProperty: true }));
       (popup.querySelector<HTMLElement>("[autofocus]") ?? (touched ? popup : (first[0] ?? popup))).focus({ preventScroll: true });
     },

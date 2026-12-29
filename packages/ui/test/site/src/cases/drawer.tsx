@@ -1,7 +1,7 @@
 import type { Children } from "statosphere";
 import { AlertDialog, AlertDialogContent, AlertDialogTitle, AlertDialogTrigger } from "@statosphere/ui/alert-dialog";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@statosphere/ui/dialog";
-import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger, type DrawerProps } from "@statosphere/ui/drawer";
+import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerSwipeHandle, DrawerTitle, DrawerTrigger, type DrawerProps } from "@statosphere/ui/drawer";
 
 function Sample({ name = "Drawer", children, ...props }: DrawerProps & { name?: string; children?: Children }) {
   return (
@@ -126,4 +126,22 @@ export const Others = () => (
       </AlertDialog>
     </Sample>
   </Sample>
+);
+
+const mark = (id: string) => ({ "data-testid": id, lang: "fr", class: "author", style: { color: "rgb(0, 128, 0)" } });
+
+export const Forwarded = () => (
+  <Drawer>
+    <DrawerTrigger {...mark("trigger")}>Open</DrawerTrigger>
+    <DrawerContent {...mark("content")} id="own">
+      <DrawerSwipeHandle {...mark("handle")} />
+      <DrawerHeader {...mark("header")}>
+        <DrawerTitle {...mark("title")}>Title</DrawerTitle>
+        <DrawerDescription {...mark("description")}>Description</DrawerDescription>
+      </DrawerHeader>
+      <DrawerFooter {...mark("footer")}>
+        <DrawerClose {...mark("close")}>Close</DrawerClose>
+      </DrawerFooter>
+    </DrawerContent>
+  </Drawer>
 );

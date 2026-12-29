@@ -29,6 +29,47 @@ export const Default = () => (
   </div>
 );
 
+export const Lines = () => (
+  <div style="padding: 120px; width: 420px">
+    <HoverCard>
+      <HoverCardTrigger href="#there" delay={0} closeDelay={0} style={{ "line-height": "40px" }}>
+        This is a long text that will wrap across multiple lines in the trigger element of the card
+      </HoverCardTrigger>
+      <HoverCardContent sideOffset={5} alignOffset={0} style={{ width: "80px", animation: "none", transition: "none" }}>
+        Card
+      </HoverCardContent>
+    </HoverCard>
+  </div>
+);
+
+export const Nested = () => (
+  <div style="padding: 120px">
+    <HoverCard>
+      <HoverCardTrigger href="#there" delay={0} closeDelay={0}>
+        Outer
+      </HoverCardTrigger>
+      <HoverCardContent>
+        <HoverCard>
+          <HoverCardTrigger href="#in" delay={0} closeDelay={0}>
+            Inner
+          </HoverCardTrigger>
+          <HoverCardContent side="right">Deep</HoverCardContent>
+        </HoverCard>
+      </HoverCardContent>
+    </HoverCard>
+  </div>
+);
+
+export const Several = () => (
+  <div style="padding: 120px; display: flex; gap: 60px">
+    <HoverCard>
+      <HoverCardTrigger href="#1">One</HoverCardTrigger>
+      <HoverCardTrigger href="#2">Two</HoverCardTrigger>
+      <HoverCardContent>Shared</HoverCardContent>
+    </HoverCard>
+  </div>
+);
+
 export const Opened = () => (
   <div style="padding: 120px">
     <HoverCard defaultOpen>
@@ -36,4 +77,15 @@ export const Opened = () => (
       <HoverCardContent>Card</HoverCardContent>
     </HoverCard>
   </div>
+);
+
+const mark = (id: string) => ({ "data-testid": id, lang: "fr", class: "author", style: { color: "rgb(0, 128, 0)" } });
+
+export const Forwarded = () => (
+  <HoverCard id="own">
+    <HoverCardTrigger {...mark("trigger")} delay={0}>
+      Link
+    </HoverCardTrigger>
+    <HoverCardContent {...mark("content")}>Content</HoverCardContent>
+  </HoverCard>
 );

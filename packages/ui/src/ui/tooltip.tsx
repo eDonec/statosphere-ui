@@ -27,6 +27,7 @@ export function TooltipProvider({ delay = 0, closeDelay = 0, timeout = 400, chil
 }
 
 export interface TooltipProps {
+  id?: string;
   disabled?: boolean;
   defaultOpen?: boolean;
   disableHoverablePopup?: boolean;
@@ -34,12 +35,13 @@ export interface TooltipProps {
   children?: Children;
 }
 
-export function Tooltip({ disabled = false, defaultOpen = false, disableHoverablePopup = false, trackCursorAxis = "none", children }: TooltipProps) {
+export function Tooltip({ id, disabled = false, defaultOpen = false, disableHoverablePopup = false, trackCursorAxis = "none", children }: TooltipProps) {
+  const own = $id();
   const group = $use(TooltipGroup);
   return (
     <TooltipContext.Provider
       value={{
-        id: $id(),
+        id: id ?? own,
         disabled,
         options: {
           group: group?.id,
@@ -76,7 +78,7 @@ export function TooltipTrigger({ delay, closeDelay, closeOnClick = true, disable
   );
 }
 
-export type TooltipContentProps = Props<"div"> & Placement;
+export type TooltipContentProps = Omit<Props<"div">, "id"> & Placement;
 
 function TooltipPopup({ children, options, ...props }: Props<"div"> & { options: HoverOptions; children?: Children }) {
   return (

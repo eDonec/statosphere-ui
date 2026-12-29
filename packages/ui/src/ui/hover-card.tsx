@@ -8,12 +8,14 @@ import { type Attributes, Part, type Render } from "../lib/slot";
 const HoverCardContext = $context<{ id: string; open: boolean }>();
 
 export interface HoverCardProps {
+  id?: string;
   defaultOpen?: boolean;
   children?: Children;
 }
 
-export function HoverCard({ defaultOpen = false, children }: HoverCardProps) {
-  return <HoverCardContext.Provider value={{ id: $id(), open: defaultOpen }}>{children}</HoverCardContext.Provider>;
+export function HoverCard({ id, defaultOpen = false, children }: HoverCardProps) {
+  const own = $id();
+  return <HoverCardContext.Provider value={{ id: id ?? own, open: defaultOpen }}>{children}</HoverCardContext.Provider>;
 }
 
 export type HoverCardTriggerProps = Props<"a"> & { render?: Render; delay?: number; closeDelay?: number };
@@ -28,9 +30,7 @@ export function HoverCardTrigger({ render, delay = 600, closeDelay = 300, style,
     style: { "anchor-name": `--${id}`, ...(style as object | undefined) },
   };
   return render ? (
-    <Part render={render} attributes={{ ...attributes, ...(props as Attributes) }}>
-      {children}
-    </Part>
+    <Part render={render} attributes={{ ...attributes, ...(props as Attributes) }} children={children} />
   ) : (
     <a {...attributes} {...props}>
       {children}
@@ -38,7 +38,7 @@ export function HoverCardTrigger({ render, delay = 600, closeDelay = 300, style,
   );
 }
 
-export type HoverCardContentProps = Props<"div"> & Placement;
+export type HoverCardContentProps = Omit<Props<"div">, "id"> & Placement;
 
 export function HoverCardContent({ side = "bottom", align = "center", sideOffset = 4, alignOffset = 4, class: look, style, ...props }: HoverCardContentProps) {
   const { id, open } = $use(HoverCardContext);

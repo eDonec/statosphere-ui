@@ -1,5 +1,6 @@
 import type { Children } from "statosphere";
 import { Button } from "@statosphere/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@statosphere/ui/dropdown-menu";
 import { Popover, PopoverContent, type PopoverContentProps, PopoverDescription, PopoverHeader, type PopoverProps, PopoverTitle, PopoverTrigger, type PopoverTriggerProps } from "@statosphere/ui/popover";
 
 function Sample({ name = "Popover", root, trigger, content, children }: { name?: string; root?: PopoverProps; trigger?: PopoverTriggerProps; content?: PopoverContentProps; children?: Children }) {
@@ -103,5 +104,54 @@ export const Places = () => (
 export const Corner = () => (
   <div style="position: absolute; top: 0; left: 200px">
     <Sample content={{ side: "top" }} />
+  </div>
+);
+
+const mark = (id: string) => ({ "data-testid": id, lang: "fr", class: "author", style: { color: "rgb(0, 128, 0)" } });
+
+export const Forwarded = () => (
+  <Popover id="own">
+    <PopoverTrigger {...mark("trigger")}>Open</PopoverTrigger>
+    <PopoverContent {...mark("content")}>
+      <PopoverHeader {...mark("header")}>
+        <PopoverTitle {...mark("title")}>Title</PopoverTitle>
+        <PopoverDescription {...mark("description")}>Description</PopoverDescription>
+      </PopoverHeader>
+    </PopoverContent>
+  </Popover>
+);
+
+export const WithMenu = () => (
+  <div>
+    <Sample>
+      <DropdownMenu>
+        <DropdownMenuTrigger>Menu</DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem>First item</DropdownMenuItem>
+          <DropdownMenuItem>Second item</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <input aria-label="After the menu" />
+    </Sample>
+    <button type="button">After</button>
+  </div>
+);
+
+export const Preceding = () => (
+  <Popover>
+    <PopoverContent>
+      <PopoverTitle>Popover</PopoverTitle>
+      <input aria-label="First" />
+    </PopoverContent>
+    <button type="button">Between</button>
+    <PopoverTrigger>Open Popover</PopoverTrigger>
+    <button type="button">After</button>
+  </Popover>
+);
+
+export const Touch = () => (
+  <div style="height: 3000px">
+    <Sample name="narrow" root={{ modal: true }} content={{ style: { width: "240px" } }} />
+    <Sample name="wide" root={{ modal: true }} content={{ style: { width: "calc(100vw - 10px)", "max-width": "none" } }} />
   </div>
 );

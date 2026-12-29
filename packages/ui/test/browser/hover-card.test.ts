@@ -84,10 +84,74 @@ test.describe("Hover Card", () => {
     await expect(card(page)).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(card(page)).toBeHidden();
+    await link(page).hover({ position: { x: 5, y: 5 } });
+    await page.mouse.move(1000, 650);
+    await link(page).hover();
+    await expect(card(page)).toBeVisible();
     await visit("hover-card/Opened");
+    await expect(card(page)).toBeVisible();
+    await page.mouse.move(900, 600);
+    await page.waitForTimeout(400);
     await expect(card(page)).toBeVisible();
     await page.mouse.click(1000, 650);
     await expect(card(page)).toBeHidden();
+  });
+
+  test("stands at the line of a wrapped link that is hovered, and at the last one on focus", async ({ page, visit }) => {
+    await visit("hover-card/Lines");
+    const lines = await link(page).evaluate((element) => [...element.getClientRects()].map(({ x, y, width, height }) => ({ x, y, width, height })));
+    expect(lines.length).toBeGreaterThan(2);
+    for (const line of [lines[1]!, lines[0]!, undefined]) {
+      if (line) await page.mouse.move(line.x + line.width / 2, line.y + line.height / 2);
+      else await link(page).focus();
+      await expect(card(page)).toBeVisible();
+      const [at, to] = [line ?? lines.at(-1)!, (await card(page).boundingBox())!];
+      expect(Math.abs(to.y - at.y - at.height - 5)).toBeLessThan(1);
+      expect(Math.abs(to.x + to.width / 2 - at.x - at.width / 2)).toBeLessThan(1);
+      await page.mouse.move(1000, 650);
+      if (line) await expect(card(page)).toBeHidden();
+    }
+  });
+
+  test("a card in a card keeps the outer one open, and leaving both closes both", async ({ page, visit }) => {
+    await visit("hover-card/Nested");
+    const [outer, inner] = [card(page).first(), card(page).last()];
+    await page.getByRole("link", { name: "Outer" }).hover();
+    await expect(outer).toBeVisible();
+    await page.getByRole("link", { name: "Inner" }).hover();
+    await expect(inner).toBeVisible();
+    await page.getByText("Deep").hover();
+    await page.waitForTimeout(100);
+    await expect(inner).toBeVisible();
+    await expect(outer).toBeVisible();
+    await page.mouse.click((await inner.boundingBox())!.x + 5, (await inner.boundingBox())!.y + 5);
+    await expect(outer).toBeVisible();
+    await page.mouse.move(1000, 650);
+    await expect(inner).toBeHidden();
+    await expect(outer).toBeHidden();
+  });
+
+  test("a second trigger takes the open card over at once", async ({ page, visit }) => {
+    await visit("hover-card/Several");
+    const [one, two] = [page.getByRole("link", { name: "One" }), page.getByRole("link", { name: "Two" })];
+    await one.focus();
+    await expect(card(page)).toBeVisible();
+    await two.focus();
+    await expect(card(page)).toBeVisible();
+    await expect(two).toHaveAttribute("data-popup-open", "");
+    await expect(one).not.toHaveAttribute("data-popup-open");
+    await page.keyboard.press("Escape");
+    await expect(card(page)).toBeHidden();
+    await one.focus();
+    await expect(card(page)).toBeVisible();
+    await page.keyboard.press("Escape");
+    await one.hover();
+    await expect(card(page)).toBeVisible();
+    const open = await two.evaluate((element) => {
+      element.dispatchEvent(new PointerEvent("pointerover", { bubbles: true, pointerType: "mouse" }));
+      return [...document.querySelectorAll("[data-popup-open]")].map((trigger) => trigger.textContent);
+    });
+    expect(open).toEqual(["Two"]);
   });
 
   test("stands at its side with the offsets", async ({ page, visit }) => {
@@ -99,4 +163,16 @@ test.describe("Hover Card", () => {
     expect(to.x - from.x - from.width).toBeCloseTo(10, 0);
     expect(to.y).toBeCloseTo(from.y, 0);
   });
+});
+
+test("forwards props, class and style to every part", async ({ page, visit }) => {
+  await visit("hover-card/Forwarded");
+  for (const id of ["trigger", "content"]) {
+    await expect(page.getByTestId(id)).toHaveAttribute("lang", "fr");
+    await expect(page.getByTestId(id)).toHaveCSS("color", "rgb(0, 128, 0)");
+    await expect(page.getByTestId(id)).toHaveClass(/\bauthor\b/);
+  }
+  await expect(page.getByTestId("content")).toHaveAttribute("id", "own");
+  await page.getByTestId("trigger").hover();
+  await expect(page.getByTestId("content")).toBeVisible();
 });

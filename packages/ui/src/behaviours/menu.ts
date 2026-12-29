@@ -63,6 +63,15 @@ export function startMenu(menu: HTMLElement, { still, plain, escapeAll, horizont
     true,
   );
 
+  listen(
+    menu,
+    "beforetoggle",
+    (event) => {
+      if (event.target === menu && (event as ToggleEvent).newState === "closed" && menu.contains(document.activeElement)) triggersOf(menu)[0]?.focus({ preventScroll: true });
+    },
+    true,
+  );
+
   for (const name of ["click", "keydown", "keyup"] as const)
     listen(
       menu,

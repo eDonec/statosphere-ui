@@ -6,6 +6,7 @@ import {
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
+  AlertDialogMedia,
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@statosphere/ui/alert-dialog";
@@ -56,6 +57,25 @@ export const Nested = () => (
         </AlertDialogContent>
       </AlertDialog>
       <AlertDialogCancel>Close outer</AlertDialogCancel>
+    </AlertDialogContent>
+  </AlertDialog>
+);
+
+const mark = (id: string) => ({ "data-testid": id, lang: "fr", class: "author", style: { color: "rgb(0, 128, 0)" } });
+
+export const Forwarded = () => (
+  <AlertDialog>
+    <AlertDialogTrigger {...mark("trigger")}>Open</AlertDialogTrigger>
+    <AlertDialogContent {...mark("content")} id="own">
+      <AlertDialogHeader {...mark("header")}>
+        <AlertDialogMedia {...mark("media")}>!</AlertDialogMedia>
+        <AlertDialogTitle {...mark("title")}>Title</AlertDialogTitle>
+        <AlertDialogDescription {...mark("description")}>Description</AlertDialogDescription>
+      </AlertDialogHeader>
+      <AlertDialogFooter {...mark("footer")}>
+        <AlertDialogCancel {...mark("cancel")}>Cancel</AlertDialogCancel>
+        <AlertDialogAction {...mark("action")}>Continue</AlertDialogAction>
+      </AlertDialogFooter>
     </AlertDialogContent>
   </AlertDialog>
 );

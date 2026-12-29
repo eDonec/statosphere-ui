@@ -1,6 +1,8 @@
 import type { Children } from "statosphere";
+import type { RenderProps } from "../../../../src/lib/slot";
 import { Button } from "@statosphere/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@statosphere/ui/dialog";
+import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "@statosphere/ui/popover";
 import { Tooltip, TooltipContent, type TooltipContentProps, type TooltipProps, TooltipProvider, TooltipTrigger, type TooltipTriggerProps } from "@statosphere/ui/tooltip";
 
 function Sample({ name = "Tip", root, trigger, content, children }: { name?: string; root?: TooltipProps; trigger?: TooltipTriggerProps; content?: TooltipContentProps; children?: Children }) {
@@ -113,4 +115,73 @@ export const InDialog = () => (
       </DialogContent>
     </Dialog>
   </TooltipProvider>
+);
+
+const mark = (id: string) => ({ "data-testid": id, lang: "fr", class: "author", style: { color: "rgb(0, 128, 0)" } });
+
+export const Forwarded = () => (
+  <Room>
+    <Tooltip id="own">
+      <TooltipTrigger {...mark("trigger")} delay={0}>
+        Tip
+      </TooltipTrigger>
+      <TooltipContent {...mark("content")}>Content</TooltipContent>
+    </Tooltip>
+  </Room>
+);
+
+export const Both = () => (
+  <Room>
+    <Tooltip>
+      <Dialog>
+        <TooltipTrigger delay={0} render={<DialogTrigger />}>
+          Tip
+        </TooltipTrigger>
+        <DialogContent>
+          <DialogTitle>Dialog</DialogTitle>
+        </DialogContent>
+      </Dialog>
+      <TooltipContent>About Tip</TooltipContent>
+    </Tooltip>
+    <Popover>
+      <Tooltip>
+        <TooltipTrigger delay={0} render={<PopoverTrigger render={<Button variant="outline" />} />}>
+          Pop
+        </TooltipTrigger>
+        <TooltipContent>About Pop</TooltipContent>
+      </Tooltip>
+      <PopoverContent>
+        <PopoverTitle>Popped</PopoverTitle>
+      </PopoverContent>
+    </Popover>
+  </Room>
+);
+
+const area = (padding: string) => (props: RenderProps) => <div tabindex={0} {...props} style={{ ...(props.style as object), padding, border: "1px solid" }} />;
+
+export const Deep = () => (
+  <div style="padding: 200px">
+    <Tooltip>
+      <TooltipTrigger delay={200} data-testid="outer" render={area("50px")}>
+        <Tooltip>
+          <TooltipTrigger delay={200} data-testid="middle" render={area("40px")}>
+            <Tooltip>
+              <TooltipTrigger delay={200} data-testid="inner">
+                Inner
+              </TooltipTrigger>
+              <TooltipContent data-testid="inner-tip">Inner tip</TooltipContent>
+            </Tooltip>
+          </TooltipTrigger>
+          <TooltipContent data-testid="middle-tip">Middle tip</TooltipContent>
+        </Tooltip>
+        <Tooltip>
+          <TooltipTrigger delay={200} data-testid="sibling">
+            Sibling
+          </TooltipTrigger>
+          <TooltipContent data-testid="sibling-tip">Sibling tip</TooltipContent>
+        </Tooltip>
+      </TooltipTrigger>
+      <TooltipContent data-testid="outer-tip">Outer tip</TooltipContent>
+    </Tooltip>
+  </div>
 );

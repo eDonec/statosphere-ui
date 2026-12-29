@@ -1,5 +1,5 @@
 import type { Locator, Page } from "@playwright/test";
-import { expect, settled, test } from "./support.ts";
+import { expect, finish, restyle, settled, test } from "./support.ts";
 
 const button = (page: Page, name: string): Locator => page.getByRole("button", { name, exact: true });
 const tip = (page: Page, name = "Tip"): Locator => page.locator("[data-slot=tooltip-content]", { hasText: `About ${name}` });
@@ -226,6 +226,26 @@ test.describe("Tooltip", () => {
     }
   });
 
+  test("shares its trigger with a dialog and with a popover, each in its place", async ({ page, visit }) => {
+    await visit("tooltip/Both");
+    await button(page, "Tip").hover();
+    await expect(tip(page)).toBeVisible();
+    await button(page, "Tip").click();
+    await expect(page.getByRole("dialog", { name: "Dialog" })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await away(page);
+    for (const [popup, act] of [
+      [tip(page, "Pop"), () => button(page, "Pop").hover()],
+      [page.getByRole("dialog", { name: "Popped" }), () => button(page, "Pop").click()],
+    ] as const) {
+      await act();
+      await expect(popup).toBeVisible();
+      await settled(page);
+      const [from, to] = [(await button(page, "Pop").boundingBox())!, (await popup.boundingBox())!];
+      expect(Math.abs(to.x + to.width / 2 - from.x - from.width / 2)).toBeLessThan(1);
+    }
+  });
+
   test("Escape closes it and leaves the dialog around it open", async ({ page, visit }) => {
     await visit("tooltip/InDialog");
     await button(page, "Open").click();
@@ -238,3 +258,99 @@ test.describe("Tooltip", () => {
     await expect(page.getByRole("dialog")).toHaveCount(0);
   });
 });
+
+test("forwards props, class and style to every part", async ({ page, visit }) => {
+  await visit("tooltip/Forwarded");
+  for (const id of ["trigger", "content"]) {
+    await expect(page.getByTestId(id)).toHaveAttribute("lang", "fr");
+    await expect(page.getByTestId(id)).toHaveCSS("color", "rgb(0, 128, 0)");
+    await expect(page.getByTestId(id)).toHaveClass(/\bauthor\b/);
+  }
+  await expect(page.getByTestId("content")).toHaveAttribute("id", "own");
+  await page.getByTestId("trigger").hover();
+  await expect(page.getByTestId("content")).toBeVisible();
+});
+
+type Step = readonly [target: string | null, wait: number, kind?: string];
+
+const walk = (page: Page, steps: readonly Step[]): Promise<string[][]> =>
+  page.evaluate(async (steps) => {
+    const seen: string[][] = [];
+    let from: Element | null = null;
+    for (const [id, wait, pointerType = "mouse"] of steps) {
+      const target = id ? document.querySelector(`[data-testid=${id}]`)! : document.body;
+      const { left, top } = target.getBoundingClientRect();
+      const at = { pointerType, clientX: id ? left + 3 : 1, clientY: id ? top + 3 : 1, movementX: 9 };
+      if (from !== target) {
+        for (let element = from; element; element = element.parentElement)
+          if (!element.contains(target)) element.dispatchEvent(new PointerEvent("pointerleave", { ...at, relatedTarget: target }));
+        target.dispatchEvent(new PointerEvent("pointerover", { ...at, bubbles: true, relatedTarget: from }));
+      }
+      target.dispatchEvent(new PointerEvent("pointermove", { ...at, bubbles: true }));
+      from = target;
+      if (wait) await new Promise((done) => setTimeout(done, wait));
+      seen.push([...document.querySelectorAll<HTMLElement>("[data-testid$=tip]:popover-open")].map((element) => element.dataset.testid!));
+    }
+    return seen;
+  }, steps);
+
+test.describe("Tooltip in a tooltip's trigger", () => {
+  test.beforeEach(({ visit }) => visit("tooltip/Deep"));
+
+  test("the innermost trigger under the pointer opens, at the third level and between siblings", async ({ page }) => {
+    expect(await walk(page, [["inner", 300], ["sibling", 300], ["inner", 300]])).toEqual([["inner-tip"], ["sibling-tip"], ["inner-tip"]]);
+  });
+
+  test("the way out of a nested trigger starts the delay of the outer one again", async ({ page }) => {
+    expect(await walk(page, [["inner", 300], ["outer", 20], ["outer", 300]])).toEqual([["inner-tip"], [], ["outer-tip"]]);
+    await page.reload();
+    expect((await walk(page, [["outer", 100], ["inner", 20], ["outer", 120], ["outer", 300]])).slice(0, 3)).toEqual([[], [], []]);
+  });
+
+  test("a pointer that comes back or leaves in time keeps the outer one closed", async ({ page }) => {
+    const seen = await walk(page, [["inner", 300], ["outer", 60], ["inner", 300], ["outer", 60], [null, 300]]);
+    expect(seen).toEqual([["inner-tip"], [], ["inner-tip"], [], []]);
+    expect(await walk(page, [["outer", 60], ["inner", 160]])).toEqual([[], []]);
+  });
+
+  test("neither the popup of a nested one nor the way from the outer popup opens the outer one", async ({ page }) => {
+    expect(await walk(page, [["inner", 300], ["inner-tip", 300]])).toEqual([["inner-tip"], ["inner-tip"]]);
+    await page.reload();
+    expect(await walk(page, [["outer", 300], ["outer-tip", 60], ["inner", 60], ["inner", 300]])).toEqual([["outer-tip"], ["outer-tip"], [], ["inner-tip"]]);
+  });
+
+  test("one opened by focus stays while a nested one is hovered, and the focus opens only its own", async ({ page }) => {
+    await page.keyboard.press("Shift");
+    await page.getByTestId("outer").focus();
+    expect(await walk(page, [["inner", 60]])).toEqual([["outer-tip"]]);
+    await page.reload();
+    await page.keyboard.press("Shift");
+    await page.getByTestId("inner").focus();
+    expect(await opened(page.getByTestId("inner-tip"))).toBe(true);
+    expect(await opened(page.getByTestId("outer-tip"))).toBe(false);
+    await page.getByTestId("inner").blur();
+    await expect(page.getByTestId("inner-tip")).toBeHidden();
+  });
+
+  test("a touch opens none, and a mouse after it does", async ({ page }) => {
+    expect(await walk(page, [["inner", 100, "touch"], ["outer", 300, "touch"], [null, 0, "touch"], ["outer", 300]])).toEqual([[], [], [], ["outer-tip"]]);
+  });
+});
+
+for (const name of ["tooltip", "hover-card"] as const)
+  test(`${name} is gone at the end of its exit animation, or at once without one`, async ({ page, visit }) => {
+    await visit(`${name}/Opened`);
+    const element = page.locator(`[data-slot=${name}-content]`);
+    await restyle(page, "[popover]{animation-duration:5s!important;transition-duration:5s!important}");
+    await expect(element).toBeVisible();
+    await finish(page);
+    await page.keyboard.press("Escape");
+    await expect(element).toHaveCSS("animation-name", "exit");
+    await expect(element).toBeVisible();
+    await finish(page);
+    await expect(element).toBeHidden();
+    await visit(`${name}/Opened`);
+    await restyle(page, "[popover]{animation:none!important;transition:none!important}");
+    await page.keyboard.press("Escape");
+    await expect(element).toBeHidden();
+  });

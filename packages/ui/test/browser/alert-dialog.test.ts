@@ -117,3 +117,15 @@ test.describe("Alert Dialog animation", () => {
     await expect(dialog).toBeHidden();
   });
 });
+
+test("forwards props, class and style to every part", async ({ page, visit }) => {
+  await visit("alert-dialog/Forwarded");
+  for (const id of ["trigger", "content", "header", "media", "title", "description", "footer", "cancel", "action"]) {
+    await expect(page.getByTestId(id)).toHaveAttribute("lang", "fr");
+    await expect(page.getByTestId(id)).toHaveCSS("color", "rgb(0, 128, 0)");
+    await expect(page.getByTestId(id)).toHaveClass(/\bauthor\b/);
+  }
+  await expect(page.getByTestId("content")).toHaveAttribute("id", "own");
+  await page.getByTestId("trigger").click();
+  await expect(page.getByTestId("content")).toBeVisible();
+});

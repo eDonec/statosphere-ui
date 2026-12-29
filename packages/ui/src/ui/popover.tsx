@@ -15,13 +15,15 @@ interface Root {
 const PopoverContext = $context<Root>();
 
 export interface PopoverProps {
+  id?: string;
   modal?: boolean;
   defaultOpen?: boolean;
   children?: Children;
 }
 
-export function Popover({ modal = false, defaultOpen = false, children }: PopoverProps) {
-  return <PopoverContext.Provider value={{ id: $id(), modal, open: defaultOpen }}>{children}</PopoverContext.Provider>;
+export function Popover({ id, modal = false, defaultOpen = false, children }: PopoverProps) {
+  const own = $id();
+  return <PopoverContext.Provider value={{ id: id ?? own, modal, open: defaultOpen }}>{children}</PopoverContext.Provider>;
 }
 
 export type PopoverTriggerProps = PartProps & { openOnHover?: boolean; delay?: number; closeDelay?: number };
@@ -50,7 +52,7 @@ export function PopoverTrigger({ openOnHover = false, delay = 300, closeDelay = 
   );
 }
 
-export type PopoverContentProps = Props<"div"> & Placement;
+export type PopoverContentProps = Omit<Props<"div">, "id"> & Placement;
 
 export function PopoverContent({ side = "bottom", align = "center", sideOffset = 4, alignOffset = 0, class: look, style, ...props }: PopoverContentProps) {
   const { id, modal, open } = $use(PopoverContext);
@@ -78,12 +80,12 @@ export function PopoverHeader({ class: look, ...props }: Props<"div">) {
   return <div data-slot="popover-header" class={cn("cn-popover-header", look)} {...props} />;
 }
 
-export function PopoverTitle({ class: look, ...props }: Props<"h2">) {
+export function PopoverTitle({ class: look, ...props }: Omit<Props<"h2">, "id">) {
   const { id } = $use(PopoverContext);
   return <h2 id={`${id}-title`} data-slot="popover-title" class={cn("cn-popover-title", look)} {...props} />;
 }
 
-export function PopoverDescription({ class: look, ...props }: Props<"p">) {
+export function PopoverDescription({ class: look, ...props }: Omit<Props<"p">, "id">) {
   const { id } = $use(PopoverContext);
   return <p id={`${id}-description`} data-slot="popover-description" class={cn("cn-popover-description", look)} {...props} />;
 }

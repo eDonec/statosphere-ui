@@ -145,6 +145,58 @@ test.describe("Popover", () => {
     await expect(button(page, "Open outer")).toBeFocused();
   });
 
+  test("a press that starts in the inner one and ends outside closes neither", async ({ page, visit }) => {
+    await visit("popover/Nested");
+    await button(page, "Open outer").click();
+    await button(page, "Open inner").click();
+    const box = (await popup(page, "inner").boundingBox())!;
+    await page.mouse.move(box.x + 5, box.y + 5);
+    await page.mouse.down();
+    await page.mouse.move(1000, 650);
+    await page.mouse.up();
+    await page.waitForTimeout(50);
+    await expect(popup(page, "inner")).toBeVisible();
+    await expect(popup(page, "outer")).toBeVisible();
+  });
+
+  test("stays open while a menu in it is used, by key and by pointer", async ({ page, visit }) => {
+    await visit("popover/WithMenu");
+    await button(page, "Open Popover").click();
+    await expect(button(page, "Menu")).toBeFocused();
+    for (const open of [() => page.keyboard.press("Enter"), () => button(page, "Menu").click()]) {
+      await open();
+      await expect(page.getByRole("menu")).toBeVisible();
+      await page.keyboard.press("ArrowDown");
+      await expect(popup(page)).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(page.getByRole("menu")).toBeHidden();
+      await expect(popup(page)).toBeVisible();
+      await expect(button(page, "Menu")).toBeFocused();
+    }
+  });
+
+  test("Tab goes through it and on from the trigger also when it stands before the trigger", async ({ page, visit, browserName }) => {
+    await visit("popover/Preceding");
+    await button(page, "Open Popover").focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByLabel("First")).toBeFocused();
+    await page.keyboard.press(tab(browserName));
+    await expect(button(page, "After")).toBeFocused();
+    await expect(popup(page)).toHaveCount(0);
+  });
+
+  test("opened by touch, a modal one locks the page only when it is as wide", async ({ page, visit }) => {
+    await visit("popover/Touch");
+    for (const [name, overflow] of [["narrow", "visible"], ["wide", "hidden"]] as const) {
+      await button(page, `Open ${name}`).dispatchEvent("pointerdown", { pointerType: "touch" });
+      await button(page, `Open ${name}`).evaluate((trigger: HTMLElement) => trigger.click());
+      await expect(popup(page, name)).toBeVisible();
+      await expect(page.locator("html")).toHaveCSS("overflow", overflow);
+      await page.keyboard.press("Escape");
+      await expect(popup(page, name)).toHaveCount(0);
+    }
+  });
+
   test("stands at its side with the offsets", async ({ page, visit }) => {
     await visit("popover/Places");
     await restyle(page, "[popover]{animation:none!important}");
@@ -207,6 +259,20 @@ test.describe("Popover openOnHover", () => {
     await expect(button(page, "Before")).toBeFocused();
   });
 
+  test("comes back while it is fading out", async ({ page, visit }) => {
+    await visit("popover/Hover");
+    await restyle(page, "[data-slot=popover-content]{animation-duration:5s!important;transition-duration:5s!important}");
+    const element = page.locator("[data-slot=popover-content]").last();
+    await button(page, "Open slow").hover();
+    await expect(element).toBeVisible();
+    await finish(page);
+    await page.mouse.move(900, 600);
+    await expect(element).toHaveCSS("animation-name", "exit");
+    await button(page, "Open slow").hover();
+    await expect(element).not.toHaveCSS("animation-name", "exit");
+    expect(await element.evaluate((popover) => popover.matches(":popover-open"))).toBe(true);
+  });
+
   test("waits for closeDelay", async ({ page, visit }) => {
     await visit("popover/Hover");
     await button(page, "Open slow").hover();
@@ -239,6 +305,19 @@ test.describe("Popover openOnHover", () => {
     await expect(popup(page, "slow")).toHaveCount(0);
   });
 
+  test("the trigger is pressed when it was clicked and not when it was hovered", async ({ page, visit }) => {
+    await visit("popover/Hover");
+    const trigger = button(page, "Open slow");
+    await trigger.hover();
+    await expect(trigger).toHaveAttribute("data-popup-open", "");
+    await expect(trigger).not.toHaveAttribute("data-pressed");
+    await visit("popover/Basic");
+    await button(page, "Open Popover").click();
+    await expect(button(page, "Open Popover")).toHaveAttribute("data-pressed", "");
+    await page.keyboard.press("Escape");
+    await expect(button(page, "Open Popover")).not.toHaveAttribute("data-pressed");
+  });
+
   test("a click before the delay opens it for good, and the focus goes back", async ({ page, visit }) => {
     await visit("popover/Hover");
     await button(page, "Open Popover").evaluate((trigger: HTMLElement) => {
@@ -252,4 +331,16 @@ test.describe("Popover openOnHover", () => {
     await page.keyboard.press("Escape");
     await expect(button(page, "Open Popover")).toBeFocused();
   });
+});
+
+test("forwards props, class and style to every part", async ({ page, visit }) => {
+  await visit("popover/Forwarded");
+  for (const id of ["trigger", "content", "header", "title", "description"]) {
+    await expect(page.getByTestId(id)).toHaveAttribute("lang", "fr");
+    await expect(page.getByTestId(id)).toHaveCSS("color", "rgb(0, 128, 0)");
+    await expect(page.getByTestId(id)).toHaveClass(/\bauthor\b/);
+  }
+  await expect(page.getByTestId("content")).toHaveAttribute("id", "own");
+  await page.getByTestId("trigger").click();
+  await expect(page.getByTestId("content")).toBeVisible();
 });

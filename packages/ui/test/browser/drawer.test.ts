@@ -683,3 +683,15 @@ test("Drawer animation › slides in from its side and out from where it was lef
   await finish(page);
   await expect(element).toBeHidden();
 });
+
+test("forwards props, class and style to every part", async ({ page, visit }) => {
+  await visit("drawer/Forwarded");
+  for (const id of ["trigger", "content", "handle", "header", "title", "description", "footer", "close"]) {
+    await expect(page.getByTestId(id)).toHaveAttribute("lang", "fr");
+    await expect(page.getByTestId(id)).toHaveCSS("color", "rgb(0, 128, 0)");
+    await expect(page.getByTestId(id)).toHaveClass(/\bauthor\b/);
+  }
+  await expect(page.getByTestId("content")).toHaveAttribute("id", "own");
+  await page.getByTestId("trigger").click();
+  await expect(page.getByTestId("content")).toBeVisible();
+});

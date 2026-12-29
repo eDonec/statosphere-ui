@@ -1,4 +1,4 @@
-import { flip, inside, type Point } from "./popup";
+import { flip, inside, isRtl, type Point } from "./popup";
 
 export interface HoverOptions {
   for?: string;
@@ -16,6 +16,22 @@ interface Group {
 }
 
 const groups = new Map<string, Group>();
+const shift = (from: number, to: number, start: number, end: number, at: number): number => (from - start) * (1 - at) + (to - end) * at;
+
+function reachLine(popup: HTMLElement, trigger: HTMLElement, at: Point | undefined): void {
+  const lines = [...trigger.getClientRects()];
+  const { side = "", align = "" } = popup.dataset;
+  const before = ["top", "left"].includes(side);
+  const line = lines.find(({ left, right, top, bottom }) => at && at[0] >= left && at[0] <= right && at[1] >= top && at[1] <= bottom) ?? lines.at(before ? 0 : -1)!;
+  const box = trigger.getBoundingClientRect();
+  const along = { start: 0, end: 1 }[align] ?? 0.5;
+  const rtl = isRtl(popup);
+  const down = side === "top" || side === "bottom";
+  const x = down ? (rtl ? 1 - along : along) : side === "left" || side === (rtl ? "inline-end" : "inline-start") ? 0 : 1;
+  const y = down ? (before ? 0 : 1) : along;
+  popup.style.translate = lines[1] ? `${shift(line.left, line.right, box.left, box.right, x)}px ${shift(line.top, line.bottom, box.top, box.bottom, y)}px` : "";
+}
+
 const layers = "[data-popup]:not([data-off]),[popover]";
 
 export default (element: HTMLElement, { for: id, card, group: name, timeout = 400, still, track, open }: HoverOptions) => {
@@ -51,7 +67,7 @@ export default (element: HTMLElement, { for: id, card, group: name, timeout = 40
     wait = leaving = undefined;
     if (isOpen()) popup.hidePopover();
   };
-  const show = (trigger: HTMLElement): void => {
+  const show = (trigger: HTMLElement, at?: Point): void => {
     clearTimeout(wait);
     wait = undefined;
     if (trigger.dataset.off !== undefined || (isOpen() && source === trigger)) return;
@@ -63,7 +79,9 @@ export default (element: HTMLElement, { for: id, card, group: name, timeout = 40
     if (group) group.close = hide;
     if (!isOpen()) popup.showPopover();
     trigger.toggleAttribute("data-popup-open", true);
+    popup.style.translate = "";
     flip(popup, true, trigger);
+    if (card) reachLine(popup, trigger, at);
     const arrow = popup.querySelector<HTMLElement>("[data-slot=tooltip-arrow]");
     if (!arrow) return;
     arrow.dataset.side = popup.dataset.side;
@@ -89,11 +107,11 @@ export default (element: HTMLElement, { for: id, card, group: name, timeout = 40
     clearTimeout(leaving);
     leaving = undefined;
     if (blocked || wait || (isOpen() && source === trigger)) return;
-    const delay = warm() ? 0 : Number(trigger.dataset.delay);
+    const delay = isOpen() || warm() ? 0 : Number(trigger.dataset.delay);
     const run = (): void => {
       if (!isOpen()) hovered = performance.now();
       if (id && hovered) popup.dataset.hovered = "";
-      show(trigger);
+      show(trigger, [event.clientX, event.clientY]);
       follow(event);
     };
     if (delay) wait = setTimeout(run, delay);
@@ -157,6 +175,7 @@ export default (element: HTMLElement, { for: id, card, group: name, timeout = 40
         if (event.timeStamp - hovered < 500) event.preventDefault();
         hovered = 0;
         delete popup.dataset.hovered;
+        trigger.toggleAttribute("data-pressed", isOpen());
       });
       continue;
     }
@@ -169,7 +188,7 @@ export default (element: HTMLElement, { for: id, card, group: name, timeout = 40
   if (id) return () => stop.abort();
 
   const blur = (event: FocusEvent): void => {
-    if (focused && !popup.contains(event.relatedTarget as Node | null) && !source!.contains(event.relatedTarget as Node | null)) hide();
+    if (focused && ![popup, ...triggers].some((area) => area.contains(event.relatedTarget as Node | null))) hide();
   };
   for (const area of [popup, ...triggers]) on(area, "focusout", blur);
   on(

@@ -38,7 +38,7 @@ export function ButtonPart({ render, attributes, children, ...props }: PartProps
   return render ? (
     <Part render={render} attributes={{ ...attributes, ...(props as Attributes) }} children={children} />
   ) : (
-    <button type="button" {...merged(attributes, slot?.attributes)} {...props} {...(outer ? { class: `${outer} ${props.class ?? ""}` } : {})}>
+    <button type="button" {...merged(attributes, slot?.attributes)} {...props} {...(props.style ? { style: merged({ style: props.style }, slot?.attributes).style } : {})} {...(outer ? { class: `${outer} ${props.class ?? ""}` } : {})}>
       <Slot.Provider value={null}>{children ?? slot?.children}</Slot.Provider>
     </button>
   );

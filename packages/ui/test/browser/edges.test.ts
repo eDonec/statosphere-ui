@@ -411,7 +411,7 @@ test.describe("a Drawer", () => {
     expect(await overlay.evaluate((element) => element.hasAttribute("data-swiping"))).toBe(true);
     await press(page, "Remove");
     await expect(page.getByTestId("content")).toHaveCount(0);
-    expect(await overlay.evaluate((element) => [element.isConnected, element.hasAttribute("data-swiping")])).toEqual([false, false]);
+    await expect.poll(() => overlay.evaluate((element) => [element.isConnected, element.hasAttribute("data-swiping")])).toEqual([false, false]);
   });
 
   test("stays open when a fast pull upwards turns back at its end", async ({ page, visit, calls }) => {

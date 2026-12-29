@@ -1,7 +1,1 @@
-{
-  "behaviour-in-a-condition.md": {
-    "tests": [
-      "edges.test.ts > a Drawer > that leaves the page in a swipe leaves no trace of it"
-    ]
-  }
-}
+{}

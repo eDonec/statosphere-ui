@@ -45,4 +45,4 @@ The element goes and the title stays `started`. The script of `Root` replaces th
 
 ## Blocks
 
-Every popup in a condition keeps its listeners on the document. A drawer that a page takes away in the middle of a swipe keeps the marks of the swipe, and has them when it is shown again. One test of Base UI waits: "clears the backdrop data-swiping attribute when the drawer unmounts mid-swipe".
+No test. Every popup in a condition keeps its listeners on the document after a page took it away, which costs work and memory, and no visitor sees it. The drawer did show it: taken away in the middle of a swipe it kept the marks of the swipe, and the drawer around it stayed scaled back. It now looks for this itself, with the `ResizeObserver` it has anyway, which also runs when its element leaves the page.

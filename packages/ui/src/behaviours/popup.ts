@@ -32,16 +32,13 @@ export function leave(last: string | false, source: Element | null | undefined):
 }
 
 export function clickedOutside(popup: HTMLElement, parts: () => Iterable<Element | null | undefined>, signal: AbortSignal, close: () => void): void {
-  let outside = false;
-  const isOpen = (): boolean => popup.matches(":popover-open");
   document.addEventListener(
     "click",
     ({ detail, target }) => {
-      outside = !detail && isOpen() && ![popup, ...parts()].some((part) => part?.contains(target as Node));
+      if (!detail && popup.matches(":popover-open") && ![popup, ...parts()].some((part) => part?.contains(target as Node))) close();
     },
     { signal, capture: true },
   );
-  document.addEventListener("click", () => outside && isOpen() && close(), { signal });
 }
 
 export function shield(popup: HTMLElement, signal: AbortSignal): void {

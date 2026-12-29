@@ -324,7 +324,7 @@ export default (popup: HTMLElement, { points = [], start = points[0], step }: Dr
     { signal },
   );
   on("beforetoggle", (event) => event.target === dialog && turn((event as ToggleEvent).newState === "open"));
-  const sizes = new ResizeObserver(measure);
+  const sizes = new ResizeObserver(() => (dialog.isConnected ? measure() : turn(false)));
   sizes.observe(popup);
   sizes.observe(viewport);
   turn(dialog.matches("[open],:popover-open"));

@@ -75,7 +75,6 @@ test("the shades follow their buttons", async ({ page }) => {
 });
 
 test("a scene sets the four sliders of the light", async ({ page }) => {
-  test.fail(true, "docs/upstream/state-writes-without-semicolon.md");
   await page.goto("/preview/preview-02/");
   const card = page.locator("[data-slot=card]", { hasText: "Kitchen Island" });
   await card.getByRole("button", { name: "Dining" }).click();

@@ -1,3 +1,4 @@
+import refusePress from "../behaviours/refuse-press.client";
 import type { Props } from "../lib/props";
 import { cn } from "../lib/cn";
 import { Slot } from "../lib/slot";
@@ -31,15 +32,28 @@ export const buttonVariants = variants(base, { variants: looks, defaults: { vari
 
 export type ButtonProps = Props<"button"> & VariantProps<typeof buttonVariants>;
 
-export function Button({ class: look = "", variant = "default", size = "default", children, ...props }: ButtonProps) {
+export function Button({
+  class: look = "",
+  variant = "default",
+  size = "default",
+  focusableWhenDisabled = false,
+  disabled,
+  children,
+  ...props
+}: ButtonProps & { focusableWhenDisabled?: boolean }) {
   const slot = $use(Slot);
   const own = cn(base, slot?.attributes.class, look);
+  const held = slot?.attributes.disabled === true;
   return (
     <button
       type="button"
       data-slot="button"
+      aria-disabled={focusableWhenDisabled && disabled ? "true" : undefined}
+      data-disabled={focusableWhenDisabled && disabled ? "" : undefined}
       {...slot?.attributes}
+      {...(focusableWhenDisabled ? { use: refusePress, tabindex: 0 } : {})}
       {...props}
+      disabled={!focusableWhenDisabled && (disabled || held)}
       class={`${own} ${looks.variant[variant]} ${looks.size[size]}`}
     >
       <Slot.Provider value={null}>{children ?? slot?.children}</Slot.Provider>

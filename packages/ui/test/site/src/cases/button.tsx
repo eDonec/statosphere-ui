@@ -16,3 +16,25 @@ export const Disabled = () => (
     </Button>
   </div>
 );
+
+export function FocusableWhenDisabled() {
+  let disabled = $state(true);
+  return (
+    <div>
+      <Button
+        disabled={disabled}
+        focusableWhenDisabled
+        onClick={() => record("event", "click")}
+        onMouseDown={() => record("event", "mousedown")}
+        onPointerDown={() => record("event", "pointerdown")}
+        onKeyDown={() => record("event", "keydown")}
+        onMouseMove={() => record("move")}
+      >
+        Save
+      </Button>
+      <button type="button" onClick={() => (disabled = false)}>
+        Allow
+      </button>
+    </div>
+  );
+}

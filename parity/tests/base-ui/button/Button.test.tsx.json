@@ -54,10 +54,10 @@
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Button /> > prop: focusableWhenDisabled > native button: prevents interactions but remains focusable": {
-      "open": "docs/upstream/use-on-live-root.md"
+      "ported": "packages/ui/test/browser/button.test.ts > Button > focusableWhenDisabled takes the focus and refuses every press"
     },
     "<Button /> > prop: focusableWhenDisabled > native button: allows hover handlers while blocking activation": {
-      "open": "docs/upstream/use-on-live-root.md"
+      "ported": "packages/ui/test/browser/button.test.ts > Button > focusableWhenDisabled hears the pointer move, and no press"
     },
     "<Button /> > prop: focusableWhenDisabled > custom element: prevents interactions but remains focusable": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"

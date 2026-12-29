@@ -13,6 +13,9 @@ export interface ComboboxOptions {
   quiet?: boolean;
   whole?: boolean;
   inline?: boolean;
+  locale?: string;
+  first?: string | false;
+  final?: string | false;
   of: string;
 }
 
@@ -22,11 +25,11 @@ const contains = (text: string, query: string, { compare }: Intl.Collator): bool
   return letters.some((_, at) => compare(letters.slice(at, at + length).join(""), query) === 0);
 };
 
-export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, inline, of: id }: ComboboxOptions) => {
+export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, inline, locale, first, final, of: id }: ComboboxOptions) => {
   const stop = new AbortController();
   const { signal } = stop;
   const typing = typeahead();
-  const collator = new Intl.Collator(document.documentElement.lang || undefined, { usage: "search", sensitivity: "base", ignorePunctuation: true });
+  const collator = new Intl.Collator(locale ?? (document.documentElement.lang || undefined), { usage: "search", sensitivity: "base", ignorePunctuation: true });
   const list = inline ? popup : popup.querySelector<HTMLElement>("[role=listbox]")!;
   const input = partsOf("data-input-of", id!)[0] as HTMLInputElement;
   const store = document.getElementById(`${id}-store`) as HTMLSelectElement;
@@ -128,7 +131,8 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
     if (popup.dataset.modal && popup.offsetWidth >= innerWidth - 20) popup.dataset.modal = "";
     turn();
     input.ariaExpanded = "true";
-    if (inside) (popup.dataset.touch === undefined ? input : popup).focus({ preventScroll: true });
+    if (first) document.getElementById(first)?.focus({ preventScroll: true });
+    else if (inside && first !== false) (popup.dataset.touch === undefined ? input : popup).focus({ preventScroll: true });
     const start = picked();
     start?.scrollIntoView({ block: "nearest" });
     if (!typed) point(start ?? (at === undefined ? (auto === "always" ? visible()[0] : undefined) : visible().at(at)));
@@ -146,13 +150,14 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
       return;
     }
     if (!isOpen() || !ask(false)) return;
-    const back = popup.contains(document.activeElement);
+    const back = popup.contains(document.activeElement) || (!!final && document.activeElement === input);
     popup.hidePopover();
     input.ariaExpanded = "false";
     reflect(popup, false);
     delete input.dataset.popupSide;
     settle();
-    if (back && inside) button?.focus({ preventScroll: true });
+    if (back && final) document.getElementById(final)?.focus();
+    else if (back && inside && final !== false) button?.focus({ preventScroll: true });
   };
   const pick = (option: HTMLElement): void => {
     if (off(option) || fixed()) return;

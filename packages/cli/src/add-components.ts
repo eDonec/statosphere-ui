@@ -17,6 +17,7 @@ import {
 import { z } from "./schema/z.ts";
 import { getFilesUsedByUi, importFromUiPackage } from "./shared-files.ts";
 import { spinner } from "./spinner.ts";
+import { requireStatosphere } from "./statosphere-version.ts";
 import { getTargetAliasKey, type TargetAliasKey } from "./target-aliases.ts";
 import { updateCss } from "./updaters/update-css.ts";
 import { updateDependencies } from "./updaters/update-dependencies.ts";
@@ -74,6 +75,7 @@ async function addProjectComponents(
   }
 
   let tree = await resolveAndValidateRegistryTree(components, config, options);
+  await requireStatosphere([config.resolvedPaths.cwd], tree.dependencies);
 
   const tailwindVersion = await getProjectTailwindVersionFromConfig(config);
 
@@ -131,6 +133,7 @@ async function addWorkspaceComponents(
   }
 
   let tree = await resolveAndValidateRegistryTree(components, config, options);
+  await requireStatosphere([config.resolvedPaths.cwd, workspaceConfig.ui.resolvedPaths.cwd], tree.dependencies);
 
   const filesCreated: string[] = [];
   const filesUpdated: string[] = [];

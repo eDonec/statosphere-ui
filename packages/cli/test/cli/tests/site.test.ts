@@ -52,8 +52,11 @@ describe("a StatoSphere site", () => {
     expect(login).not.toContain("cn-")
   }, 600000)
 
-  it.each(["npm", "pnpm"])(
-    "is created as a monorepo with %s, and builds",
+  it.each([
+    ["npm", ""],
+    ["pnpm", " (docs/upstream/package-of-a-library.md)"],
+  ])(
+    "is created as a monorepo with %s, and builds%s",
     async (manager) => {
       const name = `mono-${manager}`
       process.env.npm_config_user_agent = `${manager}/10.0.0`

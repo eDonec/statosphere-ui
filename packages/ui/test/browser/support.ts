@@ -24,7 +24,12 @@ export const test = base.extend<Fixtures>({
     page.on("console", (message) => message.type() === "error" && problems.push(message.text()));
     await use(async (path) => {
       await page.goto(`/${path}/`);
-      await page.waitForFunction(() => [...document.querySelectorAll("[data-c]:not([data-load])")].every((element) => element.hasAttribute("data-enhanced")));
+      await page.waitForFunction(() =>
+        [...document.querySelectorAll("[data-c]:not([data-enhanced])")].every((element) => {
+          const { top, bottom, left, right } = element.getBoundingClientRect();
+          return element.hasAttribute("data-l") && !(top < innerHeight && bottom > 0 && left < innerWidth && right > 0 && element.checkVisibility());
+        }),
+      );
     });
     if (problems.length > 0) throw new Error(problems.join("\n"));
   },

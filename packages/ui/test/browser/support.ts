@@ -22,7 +22,6 @@ export const test = base.extend<Fixtures>({
     const problems: string[] = [];
     page.on("pageerror", (error) => problems.push(String(error)));
     page.on("console", (message) => message.type() === "error" && problems.push(message.text()));
-    if (process.env.LATE) await late(page);
     await use(async (path) => {
       await page.goto(`/${path}/`);
       await page.waitForFunction(() =>
@@ -31,7 +30,6 @@ export const test = base.extend<Fixtures>({
           return element.hasAttribute("data-l") && !(top < innerHeight && bottom > 0 && left < innerWidth && right > 0 && element.checkVisibility());
         }),
       );
-      if (process.env.LATE) await arrive(page);
     });
     if (problems.length > 0) throw new Error(problems.join("\n"));
   },

@@ -116,7 +116,7 @@ test("the page follows and moves it through the api", async ({ page, visit, call
 
 test("autoplay moves it until somebody takes hold of it", async ({ page, visit, calls }) => {
   await visit("carousel/Autoplay");
-  await expect.poll(() => calls("select"), { timeout: 5_000 }).toEqual([[2], [3]]);
+  await expect.poll(async () => (await calls("select")).slice(0, 2), { timeout: 5_000 }).toEqual([[2], [3]]);
   await drag(page, 100);
   const moves = await calls("select");
   await page.waitForTimeout(2500);

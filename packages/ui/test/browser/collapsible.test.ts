@@ -170,10 +170,12 @@ test.describe("CSS transitions", () => {
 
   test("restores a measured height before applying closing transition styles", async ({ page, visit }) => {
     await visit("collapsible/TransitionOpen");
-    await button(page).click();
-    await expect(panel(page)).toHaveAttribute("data-ending-style", "");
-    expect(await panel(page).evaluate((element, name) => element.style.getPropertyValue(name), height)).toMatch(/px$/);
-    expect(await animations(page)).toBe(1);
+    const closing = await button(page).evaluate((element: HTMLElement, name) => {
+      element.click();
+      const content = document.querySelector<HTMLElement>("[data-testid=panel]")!;
+      return { ends: content.getAttribute("data-ending-style"), height: content.style.getPropertyValue(name), running: content.getAnimations().length };
+    }, height);
+    expect(closing).toEqual({ ends: "", height: expect.stringMatching(/px$/), running: 1 });
     await expect(panel(page)).toBeHidden();
   });
 
@@ -270,7 +272,7 @@ test.describe("found in the page", () => {
     await button(page).click();
     expect(await said("open")).toEqual([true, true, true]);
     await expect(panel(page)).toHaveAttribute("data-open", "");
-    expect(await style(page, "transition-duration")).toBe("0.3s");
+    expect(await style(page, "transition-duration")).toBe("0.9s");
   });
 
   test("keeps the animation off until the panel closes", async ({ page, visit }) => {
@@ -283,7 +285,7 @@ test.describe("found in the page", () => {
     await button(page).click();
     await expect(panel(page)).toHaveAttribute("data-closed", "");
     expect(await animations(page)).toBe(1);
-    expect(await style(page, "animation-duration")).toBe("0.323s");
+    expect(await style(page, "animation-duration")).toBe("0.923s");
   });
 
   test("restores the transition before the first close, and animates a later open", async ({ page, visit }) => {
@@ -306,7 +308,7 @@ test.describe("found in the page", () => {
     await hideAndShow(page);
     await expect(panel(page)).toHaveAttribute("data-open", "");
     await button(page).click();
-    expect(await style(page, "transition-duration")).toBe("0.3s");
+    expect(await style(page, "transition-duration")).toBe("0.9s");
   });
 
   test("does not keep a hidden transition running after the panel closes", async ({ page, visit }) => {

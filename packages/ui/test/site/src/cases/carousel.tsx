@@ -29,8 +29,23 @@ export const Rtl = () => (
     <Slides opts={{ direction: "rtl" }} />
   </div>
 );
-export const Autoplay = () => <Slides plugins={[autoplay.with({ delay: 1200 })]} />;
-export const AutoplayGoesOn = () => <Slides opts={{ loop: true }} plugins={[autoplay.with({ delay: 1200, stopOnInteraction: false })]} />;
+const follow = (made: CarouselApi) => made.on("select", () => record("select", made.selectedScrollSnap() + 1));
+
+export function Autoplay() {
+  return (
+    <div>
+      <Slides onApi={follow} plugins={[autoplay.with({ delay: 1000 })]} />
+    </div>
+  );
+}
+
+export function AutoplayGoesOn() {
+  return (
+    <div>
+      <Slides opts={{ loop: true }} onApi={follow} plugins={[autoplay.with({ delay: 1000, stopOnInteraction: false })]} />
+    </div>
+  );
+}
 
 export function Api() {
   let current = $state(0);

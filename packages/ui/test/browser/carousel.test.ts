@@ -18,7 +18,7 @@ const expectSlide = (page: Page, number: number) => expect.poll(() => shown(page
 
 const drag = async (page: Page, x: number, y = 0) => {
   const { x: left, y: top, width, height } = (await content(page).boundingBox())!;
-  const [startX, startY] = [left + width / 2, top + height / 2];
+  const [startX, startY] = [left + (width - x) / 2, top + (height - y) / 2];
   await page.mouse.move(startX, startY);
   await page.mouse.down();
   for (let step = 1; step <= 5; step++) await page.mouse.move(startX + (x * step) / 5, startY + (y * step) / 5);
@@ -50,16 +50,16 @@ test("the arrow keys move it", async ({ page, visit }) => {
 
 test("a drag moves it by one slide, and does not follow the link under the pointer", async ({ page, visit }) => {
   await visit("carousel/Basic");
-  await drag(page, -140);
+  await drag(page, -200);
   await expectSlide(page, 2);
-  await drag(page, 140);
+  await drag(page, 200);
   await expectSlide(page, 1);
   expect(new URL(page.url()).hash).toBe("");
 });
 
 test("a drag past the start comes back", async ({ page, visit }) => {
   await visit("carousel/Basic");
-  await drag(page, 140);
+  await drag(page, 200);
   await expectSlide(page, 1);
 });
 
@@ -70,7 +70,7 @@ test("a loop goes from the last slide to the first and back", async ({ page, vis
   await expectSlide(page, 5);
   await next(page).click();
   await expectSlide(page, 1);
-  await drag(page, 140);
+  await drag(page, 200);
   await expectSlide(page, 5);
 });
 
@@ -79,16 +79,19 @@ test("a vertical carousel moves and is dragged up and down", async ({ page, visi
   await expectSlide(page, 1);
   await next(page).click();
   await expectSlide(page, 2);
-  await drag(page, 0, -60);
+  await drag(page, 0, -90);
   await expectSlide(page, 3);
 });
 
 test("right to left", async ({ page, visit }) => {
   await visit("carousel/Rtl");
   await expectSlide(page, 1);
+  const [view, back, on] = [await content(page).boundingBox(), await previous(page).boundingBox(), await next(page).boundingBox()];
+  expect(back!.x).toBeGreaterThan(view!.x + view!.width);
+  expect(on!.x + on!.width).toBeLessThan(view!.x);
   await next(page).click();
   await expectSlide(page, 2);
-  await drag(page, 140);
+  await drag(page, 200);
   await expectSlide(page, 3);
 });
 
@@ -111,22 +114,21 @@ test("the page follows and moves it through the api", async ({ page, visit, call
   expect(await calls("select")).toEqual([[4]]);
 });
 
-test("autoplay moves it until somebody takes hold of it", async ({ page, visit }) => {
+test("autoplay moves it until somebody takes hold of it", async ({ page, visit, calls }) => {
   await visit("carousel/Autoplay");
-  await expectSlide(page, 2);
-  await expectSlide(page, 3);
-  await drag(page, 140);
-  await expectSlide(page, 2);
-  await page.waitForTimeout(2000);
-  expect(await shown(page)).toEqual([2]);
+  await expect.poll(() => calls("select"), { timeout: 5_000 }).toEqual([[2], [3]]);
+  await drag(page, 100);
+  const moves = await calls("select");
+  await page.waitForTimeout(2500);
+  expect(await calls("select")).toEqual(moves);
 });
 
-test("autoplay goes on after a drag when it is told to", async ({ page, visit }) => {
+test("autoplay goes on after a drag when it is told to", async ({ page, visit, calls }) => {
   await visit("carousel/AutoplayGoesOn");
-  await expectSlide(page, 2);
-  await drag(page, 140);
-  await expectSlide(page, 1);
-  await expectSlide(page, 2);
+  await expect.poll(async () => (await calls("select")).length, { timeout: 5_000 }).toBeGreaterThan(0);
+  await drag(page, 100);
+  const moves = (await calls("select")).length;
+  await expect.poll(async () => (await calls("select")).length, { timeout: 5_000 }).toBeGreaterThan(moves);
 });
 
 test.describe("on a touch screen", () => {

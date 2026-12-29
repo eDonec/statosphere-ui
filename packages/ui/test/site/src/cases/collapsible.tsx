@@ -6,14 +6,14 @@ import { record } from "../record";
 const styles = `
 @keyframes panel-slide-down { from { height: 0 } to { height: var(--collapsible-panel-height) } }
 @keyframes panel-slide-up { from { height: var(--collapsible-panel-height) } to { height: 0 } }
-.moves { overflow: hidden; height: var(--collapsible-panel-height); transition: height 300ms linear }
+.moves { overflow: hidden; height: var(--collapsible-panel-height); transition: height 900ms linear }
 .moves[data-starting-style], .moves[data-ending-style] { height: 0 }
-.fades { overflow: hidden; height: var(--collapsible-panel-height); opacity: 1; transition: height 300ms linear, opacity 300ms linear }
+.fades { overflow: hidden; height: var(--collapsible-panel-height); opacity: 1; transition: height 900ms linear, opacity 900ms linear }
 .fades[data-starting-style], .fades[data-ending-style] { height: 0; opacity: 0 }
-.animates { overflow: hidden; animation-duration: 323ms }
+.animates { overflow: hidden; animation-duration: 923ms }
 .animates[data-open] { animation-name: panel-slide-down }
 .animates[data-closed] { animation-name: panel-slide-up }
-.opens[data-open] { overflow: hidden; animation: panel-slide-down 300ms linear }
+.opens[data-open] { overflow: hidden; animation: panel-slide-down 900ms linear }
 `;
 
 const Case = ({ panel = {}, ...props }: CollapsibleProps & { panel?: CollapsibleContentProps }) => (
@@ -44,7 +44,7 @@ export const AnimationOpen = () => <Styled look="animates" defaultOpen />;
 export const AnimationFound = () => <Styled look="animates" panel={{ hiddenUntilFound: true }} />;
 export const AnimationOpening = () => <Styled look="opens" defaultOpen />;
 export const AnimationInline = () => (
-  <Styled look="" defaultOpen panel={{ style: "animation-duration:300ms;animation-name:panel-slide-down;animation-timing-function:linear;overflow:hidden" }} />
+  <Styled look="" defaultOpen panel={{ style: "animation-duration:900ms;animation-name:panel-slide-down;animation-timing-function:linear;overflow:hidden" }} />
 );
 
 export const Forwarded = () => (

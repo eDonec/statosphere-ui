@@ -5,10 +5,17 @@ import { type VariantProps, variants } from "../lib/variants";
 
 type Value = string | number;
 type Orientation = "horizontal" | "vertical";
-type Direction = "none" | "left" | "right" | "up" | "down";
 
-const TabsContext = $context.live<{ picked: Value | null; asked: Value | null; fresh: boolean }>();
-const TabsRoot = $context<{ id: string; orientation: Orientation; first: { value?: Value } }>();
+declare global {
+  namespace JSX {
+    interface HandlerEvents {
+      onTabsFall: CustomEvent<string>;
+    }
+  }
+}
+
+const TabsContext = $context<{ picked: Value | null; fresh: boolean }>();
+const TabsRoot = $context<{ id: string; orientation: Orientation; first: { value?: Value }; free: boolean; wants: boolean }>();
 
 function claim(first: { value?: Value }, value: Value, disabled: boolean): boolean {
   if (!disabled) first.value ??= value;
@@ -19,43 +26,43 @@ const idOf = (id: string, part: "tab" | "panel", value: Value): string => `${id}
 
 export type TabsProps = Props<"div"> & {
   orientation?: Orientation;
+  value?: Value | null;
   defaultValue?: Value | null;
-  onValueChange?: (value: Value, event: MouseEvent) => void;
+  onValueChange?: (value: Value | null, event: Event) => void;
 };
 
-export function Tabs({ class: look, orientation = "horizontal", defaultValue, onValueChange, onClick, children, ...props }: TabsProps) {
+export function Tabs({ class: look, orientation = "horizontal", value, defaultValue, onValueChange, onClick, children, ...props }: TabsProps) {
   const id = $id();
   const chosen = defaultValue ?? null;
-  const implicit = defaultValue === undefined;
-  let picked = $state(chosen);
+  const free = value === undefined;
+  const implicit = free && defaultValue === undefined;
+  let own = $state(chosen);
   let fresh = $state(implicit);
-  let asked = $state<Value | null>(null);
-  let direction = $state<Direction>("none");
+  const picked = $derived(value === undefined ? own : value);
+  const choose = (next: string, event: Event) => {
+    const asked: Value | null = JSON.parse(next);
+    onValueChange?.(asked, event);
+    if (event.defaultPrevented) return;
+    own = asked;
+    fresh = false;
+  };
   return (
     <div
       data-slot="tabs"
       data-orientation={orientation}
       class={cn("cn-tabs group/tabs flex data-horizontal:flex-col", look)}
       {...props}
-      data-activation-direction={direction}
+      data-activation-direction="none"
       onClick={(event) => {
         onClick?.(event);
-        const tab = (event.target as Element).closest("[role=tab]");
-        if (asked === null || !tab) return;
-        const next = asked;
-        asked = null;
-        if (tab.ariaSelected === "true") return;
-        onValueChange?.(next, event);
-        if (event.defaultPrevented) return;
-        const from = tab.parentElement!.querySelector("[aria-selected=true]")?.getBoundingClientRect();
-        const to = tab.getBoundingClientRect();
-        if (from) direction = orientation === "vertical" ? (to.top > from.top ? "down" : "up") : to.left > from.left ? "right" : "left";
-        picked = next;
-        fresh = false;
+        const tab = (event.target as Element).closest<HTMLElement>("[role=tab]");
+        if (!tab || event.defaultPrevented || tab.ariaDisabled === "true" || tab.ariaSelected === "true" || tab.closest("[data-activation-direction]") !== event.currentTarget) return;
+        choose(tab.dataset.value!, event);
       }}
+      onTabsFall={(event) => choose(event.detail, event)}
     >
-      <TabsRoot.Provider value={{ id, orientation, first: {} }}>
-        <TabsContext.Provider value={{ picked, asked, fresh }}>{children}</TabsContext.Provider>
+      <TabsRoot.Provider value={{ id, orientation, first: {}, free, wants: chosen !== null }}>
+        <TabsContext.Provider value={{ picked, fresh }}>{children}</TabsContext.Provider>
       </TabsRoot.Provider>
     </div>
   );
@@ -76,7 +83,7 @@ export const tabsListVariants = variants(
 export type TabsListProps = Props<"div"> & VariantProps<typeof tabsListVariants> & { activateOnFocus?: boolean; loopFocus?: boolean };
 
 export function TabsList({ class: look, variant = "default", activateOnFocus = false, loopFocus = true, ...props }: TabsListProps) {
-  const { orientation } = $use(TabsRoot);
+  const { orientation, free, wants } = $use(TabsRoot);
   const vertical = orientation === "vertical" || undefined;
   return (
     <div
@@ -87,7 +94,7 @@ export function TabsList({ class: look, variant = "default", activateOnFocus = f
       aria-orientation={vertical && "vertical"}
       class={cn(tabsListVariants({ variant }), look)}
       {...props}
-      use={keys.with({ activate: activateOnFocus || undefined, still: !loopFocus || undefined, vertical })}
+      use={keys.with({ activate: activateOnFocus || undefined, still: !loopFocus || undefined, vertical, free: free || undefined, wants: wants || undefined })}
     />
   );
 }
@@ -114,12 +121,11 @@ export function TabsTrigger({ class: look, value, disabled = false, onClick, chi
         look,
       )}
       {...props}
+      data-value={JSON.stringify(value)}
       aria-disabled={disabled || undefined}
       aria-selected={tabs.fresh ? leads : tabs.picked === value}
       onClick={(event) => {
-        if (disabled) return;
-        onClick?.(event);
-        if (!event.defaultPrevented) tabs.asked = value;
+        if (!disabled) onClick?.(event);
       }}
     >
       {children}

@@ -200,3 +200,62 @@ export function DisabledRootChanges() {
     </div>
   );
 }
+
+export const Follows = () => {
+  let value = $state<(string | number)[]>([]);
+  return (
+    <div>
+      <button type="button" onClick={() => (value = ["one"])}>One</button>
+      <button type="button" onClick={() => (value = ["two"])}>Two</button>
+      <button type="button" onClick={() => (value = [])}>None</button>
+      <Two value={value} first={{ onOpenChange: (open) => record("open", open) }} onValueChange={(next) => record("value", next)} />
+    </div>
+  );
+};
+export const FollowsMultiple = () => {
+  let value = $state<(string | number)[]>(["two"]);
+  return (
+    <div>
+      <button type="button" onClick={() => (value = ["one", "two"])}>Both</button>
+      <button type="button" onClick={() => (value = [])}>None</button>
+      <Two multiple value={value} />
+    </div>
+  );
+};
+export const Takes = () => {
+  let value = $state<(string | number)[]>(["one"]);
+  return (
+    <div>
+      <output>{value.join()}</output>
+      <Two
+        value={value}
+        onValueChange={(next) => {
+          record("value", next);
+          value = next;
+        }}
+      />
+    </div>
+  );
+};
+export const HeldItem = () => (
+  <Two
+    value={[]}
+    first={{
+      onOpenChange: (_, event) => event.preventDefault(),
+    }}
+    onValueChange={(next) => record("value", next)}
+  />
+);
+export const HeldRoot = () => {
+  let value = $state<(string | number)[]>([]);
+  return (
+    <Two
+      value={value}
+      onValueChange={(next, event) => {
+        record("value", next);
+        event.preventDefault();
+        if (!event.defaultPrevented) value = next;
+      }}
+    />
+  );
+};

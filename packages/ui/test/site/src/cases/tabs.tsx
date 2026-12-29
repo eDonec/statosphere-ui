@@ -105,3 +105,120 @@ export const InPopover = () => (
     </PopoverContent>
   </Popover>
 );
+
+export const Follows = () => {
+  let value = $state<string | number | null>(1);
+  return (
+    <div>
+      <button type="button" onClick={() => (value = 3)}>Third</button>
+      <button type="button" onClick={() => (value = 1)}>First</button>
+      <button type="button" onClick={() => (value = null)}>None</button>
+      <button type="button" onClick={() => setTimeout(() => (value = 3), 300)}>Third soon</button>
+      <Three root={{ value }} />
+    </div>
+  );
+};
+export const FollowsVertical = () => {
+  let value = $state(1);
+  return (
+    <div>
+      <button type="button" onClick={() => (value = 3)}>Third</button>
+      <button type="button" onClick={() => (value = 1)}>First</button>
+      <Three root={{ value, orientation: "vertical" }} />
+    </div>
+  );
+};
+export const FollowsDisabled = () => {
+  let value = $state(2);
+  return (
+    <div>
+      <button type="button" onClick={() => (value = 1)}>First</button>
+      <Three root={{ value }} disabled={[1]} />
+    </div>
+  );
+};
+export const Holds = () => {
+  let value = $state<string | number | null>("a");
+  return (
+    <div>
+      <button type="button" onClick={() => (value = "b")}>Second</button>
+      <Tabs value={value} onValueChange={(next, event) => { record("change", next); event.preventDefault(); }}>
+        <TabsList>
+          <TabsTrigger value="a">A</TabsTrigger>
+          <TabsTrigger value="b">B</TabsTrigger>
+        </TabsList>
+      </Tabs>
+    </div>
+  );
+};
+export const Takes = () => {
+  let value = $state<string | number | null>("a");
+  return (
+    <div>
+      <output>{value}</output>
+      <Tabs value={value} onValueChange={(next) => { record("change", next); value = next; }}>
+        <TabsList>
+          <TabsTrigger value="a">A</TabsTrigger>
+          <TabsTrigger value="b">B</TabsTrigger>
+        </TabsList>
+        <TabsContent value="a">Panel a</TabsContent>
+        <TabsContent value="b">Panel b</TabsContent>
+      </Tabs>
+    </div>
+  );
+};
+export const Grows = () => {
+  let names = $state(["b", "c"]);
+  let value = $state("b");
+  return (
+    <div>
+      <button type="button" onClick={() => { names = ["b", "c", "a"]; value = "a"; }}>Add</button>
+      <Tabs value={value}>
+        <TabsList>{names.map((name) => <TabsTrigger key={name} value={name}>{name}</TabsTrigger>)}</TabsList>
+      </Tabs>
+    </div>
+  );
+};
+
+const Switching = ({ value, defaultValue, off: start = false, second = false }: Pick<TabsProps, "value" | "defaultValue"> & { off?: boolean; second?: boolean }) => {
+  let off = $state(start);
+  return (
+    <div>
+      <button type="button" onClick={() => (off = !off)}>Switch</button>
+      <Tabs value={value} defaultValue={defaultValue} onValueChange={(next) => record("change", next)}>
+        <TabsList>
+          <TabsTrigger value={0} disabled={off}>Tab 0</TabsTrigger>
+          <TabsTrigger value={1} disabled={second}>Tab 1</TabsTrigger>
+        </TabsList>
+        <TabsContent value={0}>Panel 0</TabsContent>
+        <TabsContent value={1}>Panel 1</TabsContent>
+      </Tabs>
+    </div>
+  );
+};
+export const Falls = () => <Switching defaultValue={0} />;
+export const FallsImplicit = () => <Switching />;
+export const FallsAll = () => <Switching defaultValue={0} second />;
+export const FallsAgain = () => <Switching defaultValue={0} off />;
+export const FallsNever = () => <Switching value={0} />;
+export const Late = () => <Switching off second />;
+
+const Removing = ({ value, defaultValue, others = true }: Pick<TabsProps, "value" | "defaultValue"> & { others?: boolean }) => {
+  let shown = $state(true);
+  return (
+    <div>
+      <button type="button" onClick={() => (shown = false)}>Remove</button>
+      <Tabs value={value} defaultValue={defaultValue} onValueChange={(next) => record("change", next)}>
+        <TabsList>
+          {shown && <TabsTrigger value={0}>Tab 0</TabsTrigger>}
+          {others && <TabsTrigger value={1}>Tab 1</TabsTrigger>}
+        </TabsList>
+        <TabsContent value={0}>Panel 0</TabsContent>
+      </Tabs>
+    </div>
+  );
+};
+export const Removed = () => <Removing defaultValue={0} />;
+export const RemovedAll = () => <Removing defaultValue={0} others={false} />;
+export const RemovedHeld = () => <Removing value={0} />;
+export const Missing = () => <Three root={{ defaultValue: 9 }} />;

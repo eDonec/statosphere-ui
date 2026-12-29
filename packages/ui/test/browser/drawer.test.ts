@@ -695,3 +695,39 @@ test("forwards props, class and style to every part", async ({ page, visit }) =>
   await page.getByTestId("trigger").click();
   await expect(page.getByTestId("content")).toBeVisible();
 });
+
+test.describe("where the focus goes", () => {
+  test("to the drawer", async ({ page, visit }) => {
+    await visit("drawer/FocusPopup");
+    await open(page);
+    await expect(popup(page)).toBeFocused();
+  });
+
+  test("to the element that initialFocus names", async ({ page, visit }) => {
+    await visit("drawer/FocusSecond");
+    await open(page);
+    await expect(page.getByRole("textbox", { name: "Second" })).toBeFocused();
+  });
+
+  test("to nothing in the drawer with initialFocus={false}", async ({ page, visit }) => {
+    await visit("drawer/FocusNone");
+    await open(page);
+    await expect(page.getByRole("dialog", { name: "Drawer" })).toBeFocused();
+  });
+
+  test("to the element that finalFocus names, when it closes", async ({ page, visit }) => {
+    await visit("drawer/FinalElsewhere");
+    await open(page);
+    await page.keyboard.press("Escape");
+    await gone(page);
+    await expect(page.getByRole("textbox", { name: "Elsewhere" })).toBeFocused();
+  });
+
+  test("not back to the trigger with finalFocus={false}", async ({ page, visit }) => {
+    await visit("drawer/FinalNone");
+    await open(page);
+    await page.keyboard.press("Escape");
+    await gone(page);
+    await expect(page.getByRole("button", { name: "Open Drawer" })).not.toBeFocused();
+  });
+});

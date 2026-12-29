@@ -524,3 +524,26 @@ export const Parts = () => (
     </DropdownMenuContent>
   </DropdownMenu>
 );
+
+export const RadiosFollow = () => {
+  let value = $state<string | number | null>("two");
+  return (
+    <div>
+      <button type="button" onClick={() => (value = "one")}>First</button>
+      <output>{value ?? "null"}</output>
+      <Menu>
+        <DropdownMenuRadioGroup
+          value={value}
+          onValueChange={(next) => {
+            record("change", next);
+            if (next !== "four") value = next;
+          }}
+        >
+          <DropdownMenuRadioItem value="one">One</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="two">Two</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="four">Four</DropdownMenuRadioItem>
+        </DropdownMenuRadioGroup>
+      </Menu>
+    </div>
+  );
+};

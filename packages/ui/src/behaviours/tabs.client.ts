@@ -1,12 +1,34 @@
 import { isRtl } from "./popup";
 
-export default (list: HTMLElement, { activate, still, vertical }: { activate?: boolean; still?: boolean; vertical?: boolean }) => {
+export default (list: HTMLElement, { activate, still, vertical, free, wants }: { activate?: boolean; still?: boolean; vertical?: boolean; free?: boolean; wants?: boolean }) => {
   const stop = new AbortController();
   const tabs = (): HTMLElement[] => [...list.querySelectorAll<HTMLElement>("[role=tab]")];
+  const isOff = (tab: HTMLElement): boolean => tab.ariaDisabled === "true";
+  const root = list.closest<HTMLElement>("[data-activation-direction]")!;
+  let last: HTMLElement | undefined;
+  let had = wants;
+  let honoured = true;
+  let fell = false;
   const settle = (): void => {
     const all = tabs();
-    const open = all.find((tab) => tab.ariaSelected === "true" && tab.ariaDisabled !== "true") ?? all.find((tab) => tab.ariaDisabled !== "true") ?? all[0];
+    const now = all.find((tab) => tab.ariaSelected === "true");
+    const first = all.find((tab) => !isOff(tab));
+    const open = now && !isOff(now) ? now : (first ?? all[0]);
     if (!list.contains(document.activeElement)) for (const tab of all) tab.tabIndex = tab === open ? 0 : -1;
+    if (now && now !== last) {
+      const from = last?.isConnected && !fell && last.getBoundingClientRect();
+      const to = now.getBoundingClientRect();
+      root.dataset.activationDirection = !from ? "none" : vertical ? (to.top > from.top ? "down" : "up") : to.left > from.left ? "right" : "left";
+      last = now;
+      fell = false;
+      if (!isOff(now)) honoured = false;
+    }
+    const lost = free && (now ? isOff(now) && !honoured : had);
+    had = !!now && !lost;
+    if (lost) {
+      fell = honoured = true;
+      root.dispatchEvent(new CustomEvent("tabsfall", { detail: first?.dataset.value ?? "null" }));
+    }
   };
   const changes = new MutationObserver(settle);
 

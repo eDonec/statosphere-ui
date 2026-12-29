@@ -244,11 +244,12 @@ export function MenuCheckboxItem({
   );
 }
 
-export type MenuRadioGroupProps = Props<"div"> & { defaultValue?: Choice | null; onValueChange?: Change<Choice> };
+export type MenuRadioGroupProps = Props<"div"> & { value?: Choice | null; defaultValue?: Choice | null; onValueChange?: Change<Choice> };
 
-export function MenuRadioGroup({ defaultValue = null, onValueChange, onClick, children, ...props }: MenuRadioGroupProps) {
+export function MenuRadioGroup({ value, defaultValue = null, onValueChange, onClick, children, ...props }: MenuRadioGroupProps) {
   const id = $id();
-  let picked = $state(defaultValue);
+  let own = $state(defaultValue);
+  const picked = $derived(value === undefined ? own : value);
   let asked = $state<Choice | null>(null);
   return (
     <div
@@ -259,7 +260,7 @@ export function MenuRadioGroup({ defaultValue = null, onValueChange, onClick, ch
         onClick?.(event);
         if (asked === null) return;
         onValueChange?.(asked, event);
-        if (!event.defaultPrevented) picked = asked;
+        if (!event.defaultPrevented) own = asked;
         asked = null;
       }}
     >

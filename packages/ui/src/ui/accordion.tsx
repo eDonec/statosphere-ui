@@ -8,22 +8,39 @@ export type AccordionValue = string | number;
 const AccordionRoot = $context<{ name: string | undefined; disabled: boolean; open: AccordionValue[] }>();
 const AccordionPart = $context<{ id: string; disabled: boolean }>();
 
+function Follow({ id, value }: { id: string; value: AccordionValue[] }) {
+  $effect(() => {
+    const root = document.getElementById(id)!.parentElement!;
+    for (const item of root.querySelectorAll<HTMLDetailsElement>("details[data-value]")) {
+      const open = value.includes(JSON.parse(item.dataset.value!));
+      if (item.closest("[data-accordion]") !== root || item.open === open) continue;
+      if (open) item.addEventListener("toggle", (event) => event.stopImmediatePropagation(), { capture: true, once: true });
+      item.open = open;
+    }
+  });
+  return <span hidden id={id} />;
+}
+
 export type AccordionProps = Props<"div"> & {
+  value?: AccordionValue[];
   defaultValue?: AccordionValue[];
   disabled?: boolean;
   multiple?: boolean;
   onValueChange?: (value: AccordionValue[], event: Event) => void;
 };
 
-export function Accordion({ class: look, defaultValue = [], disabled = false, multiple = false, onClick, onValueChange, children, ...props }: AccordionProps) {
+export function Accordion({ class: look, value, defaultValue = [], disabled = false, multiple = false, onClick, onValueChange, children, ...props }: AccordionProps) {
   const id = $id();
-  let open = $state(defaultValue);
+  let first = $state(value ?? defaultValue);
+  let own = $state(defaultValue);
+  const open = $derived(value ?? own);
   const change = (item: HTMLDetailsElement, opens: boolean, event: Event) => {
-    const value: AccordionValue = JSON.parse(item.dataset.value!);
-    const others = multiple ? open.filter((each) => each !== value) : [];
-    const next = opens ? [...others, value] : others;
+    const its: AccordionValue = JSON.parse(item.dataset.value!);
+    const others = multiple ? open.filter((each) => each !== its) : [];
+    const next = opens ? [...others, its] : others;
     onValueChange?.(next, event);
-    if (!event.defaultPrevented) open = next;
+    if (value) event.preventDefault();
+    if (!event.defaultPrevented) own = next;
   };
   return (
     <div
@@ -42,10 +59,11 @@ export function Accordion({ class: look, defaultValue = [], disabled = false, mu
         if (!(item instanceof HTMLDetailsElement) || !item.open || !item.dataset.value || item.closest("[data-accordion]") !== event.currentTarget || open.includes(JSON.parse(item.dataset.value))) return;
         const asked = new Event("toggle", { cancelable: true });
         change(item, true, asked);
-        if (asked.defaultPrevented) item.open = false;
+        if (asked.defaultPrevented && !open.includes(JSON.parse(item.dataset.value))) item.open = false;
       }}
     >
-      <AccordionRoot.Provider value={{ name: multiple ? undefined : id, disabled, open: defaultValue }}>{children}</AccordionRoot.Provider>
+      {value && <Follow id={`${id}-value`} value={value} />}
+      <AccordionRoot.Provider value={{ name: multiple ? undefined : id, disabled, open: first }}>{children}</AccordionRoot.Provider>
     </div>
   );
 }

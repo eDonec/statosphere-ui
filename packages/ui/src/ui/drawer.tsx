@@ -1,7 +1,7 @@
 import type { Children } from "statosphere";
 import drawer from "../behaviours/drawer.client";
 import { cn } from "../lib/cn";
-import { Modal, ModalClose, ModalDescription, ModalOverlay, ModalPortal, ModalRoot, type ModalRootProps, ModalTitle, ModalTrigger, type ModalTriggerProps, naming } from "../lib/modal";
+import { Modal, ModalClose, ModalDescription, ModalOverlay, ModalPortal, ModalRoot, type ModalFocus, type ModalRootProps, ModalTitle, ModalTrigger, type ModalTriggerProps, naming } from "../lib/modal";
 import type { Props } from "../lib/props";
 import type { PartProps } from "../lib/slot";
 
@@ -82,7 +82,7 @@ export function DrawerClose(props: PartProps) {
   return <ModalClose data-slot="drawer-close" {...props} />;
 }
 
-export function DrawerPortal({ class: look, ...props }: Props<"dialog">) {
+export function DrawerPortal({ class: look, ...props }: Props<"dialog"> & ModalFocus) {
   const { scale } = $use(Swiping);
   return <ModalPortal data-slot="drawer-portal" data-scale-background={scale || undefined} class={cn("duration-450", look)} {...props} />;
 }
@@ -116,7 +116,7 @@ export function DrawerSwipeHandle({ class: look, ...props }: Props<"div">) {
 
 function DrawerPopup({ children, points, start, step, ...props }: Props<"div"> & Pick<Swiping, "points" | "start" | "step"> & { children?: Children }) {
   return (
-    <div data-slot="drawer-popup" tabindex={-1} autofocus {...props} use={drawer.with({ points, start, step })}>
+    <div data-slot="drawer-popup" tabindex={-1} {...props} use={drawer.with({ points, start, step })}>
       {children}
     </div>
   );
@@ -129,15 +129,18 @@ export function DrawerContent({
   "aria-label": label,
   "aria-labelledby": labelledby,
   "aria-describedby": describedby,
+  initialFocus,
+  finalFocus,
   ...props
-}: Props<"div">) {
+}: Props<"div"> & ModalFocus) {
   const { id, modal } = $use(Modal);
   const { direction, handle, points, start, step } = $use(Swiping);
   const snaps = points.length > 0 || undefined;
   return (
-    <DrawerPortal {...naming({ role, "aria-label": label, "aria-labelledby": labelledby, "aria-describedby": describedby }, id)}>
+    <DrawerPortal initialFocus={initialFocus} finalFocus={finalFocus} {...naming({ role, "aria-label": label, "aria-labelledby": labelledby, "aria-describedby": describedby }, id)}>
       <div data-slot="drawer-viewport" data-modal={`${modal}`} class="pointer-events-none fixed inset-0 z-50 select-none">
         <DrawerPopup
+          autofocus={!initialFocus}
           points={points}
           start={start}
           step={step}

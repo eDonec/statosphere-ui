@@ -145,3 +145,22 @@ export const Forwarded = () => (
     </DrawerContent>
   </Drawer>
 );
+
+const Focusing = (content: Parameters<typeof DrawerContent>[0]) => (
+  <div>
+    <input aria-label="Elsewhere" id="elsewhere" />
+    <Drawer>
+      <DrawerTrigger>Open Drawer</DrawerTrigger>
+      <DrawerContent {...content}>
+        <DrawerTitle>Drawer</DrawerTitle>
+        <input aria-label="First" />
+        <input aria-label="Second" id="second" />
+      </DrawerContent>
+    </Drawer>
+  </div>
+);
+export const FocusPopup = () => <Focusing />;
+export const FocusSecond = () => <Focusing initialFocus="second" />;
+export const FocusNone = () => <Focusing initialFocus={false} />;
+export const FinalElsewhere = () => <Focusing finalFocus="elsewhere" />;
+export const FinalNone = () => <Focusing finalFocus={false} />;

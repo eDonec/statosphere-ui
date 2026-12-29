@@ -825,6 +825,33 @@ test.describe("Toast", () => {
   });
 
   test.describe("with a dialog", () => {
+    test("does nothing at a dialog while it is empty, and stands above it at the first toast", async ({ page, visit }) => {
+      await visit("toast/InDialog");
+      await expect(viewport(page)).toHaveAttribute("popover");
+      const place = await viewport(page).evaluateHandle((element) => {
+        const seen = { changes: 0, home: element.parentNode, element };
+        const count = (): void => void (seen.changes += 1);
+        element.addEventListener("beforetoggle", count);
+        new MutationObserver(count).observe(element.parentNode!, { childList: true });
+        return seen;
+      });
+      for (let turn = 0; turn < 3; turn += 1) {
+        await button(page, "Open").click();
+        await expect(page.locator("dialog")).toBeVisible();
+        await page.keyboard.press("Escape");
+        await expect(page.locator("dialog")).toBeHidden();
+      }
+      expect(await place.evaluate(({ changes }) => changes)).toBe(0);
+      await button(page, "Open").click();
+      await add(page, { id: "first", title: "First" });
+      await expect(page.locator("dialog [data-toast=first]")).toBeVisible();
+      await page.locator("[data-toast=first] [data-slot=toast-close]").click();
+      await expect(all(page)).toHaveCount(0);
+      await page.keyboard.press("Escape");
+      await expect(page.locator("dialog")).toBeHidden();
+      expect(await place.evaluate(({ home, element }) => element.parentNode === home && element.matches(":popover-open"))).toBe(true);
+    });
+
     test("stands above it and can be used, and stays when it closes", async ({ page, visit }) => {
       await visit("toast/InDialog");
       await add(page, { id: "before", title: "Before it" });

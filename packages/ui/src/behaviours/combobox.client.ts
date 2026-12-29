@@ -1,0 +1,360 @@
+import { choice, isOff as off, labelled, optionAt } from "./choice";
+import { isRtl, reflect } from "./popup";
+import { isLetter, typeahead } from "./typeahead";
+
+export interface ComboboxOptions {
+  plain?: boolean;
+  begin?: boolean;
+  auto?: boolean | "always";
+  still?: boolean;
+  quiet?: boolean;
+  whole?: boolean;
+  limit?: number;
+}
+
+const contains = (text: string, query: string, { compare }: Intl.Collator): boolean => {
+  const letters = [...text];
+  const { length } = [...query];
+  return letters.some((_, at) => compare(letters.slice(at, at + length).join(""), query) === 0);
+};
+
+export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, limit = -1 }: ComboboxOptions) => {
+  const stop = new AbortController();
+  const { signal } = stop;
+  const { id } = popup;
+  const typing = typeahead();
+  const collator = new Intl.Collator(document.documentElement.lang || undefined, { usage: "search", sensitivity: "base", ignorePunctuation: true });
+  const list = popup.querySelector<HTMLElement>("[role=listbox]")!;
+  const input = document.querySelector<HTMLInputElement>(`[data-input-of="${id}"]`)!;
+  const store = document.getElementById(`${id}-store`) as HTMLSelectElement;
+  const triggers = [...document.querySelectorAll<HTMLButtonElement>(`[popovertarget="${id}"]`)];
+  const clears = [...document.querySelectorAll<HTMLElement>(`[data-clear-of="${id}"]`)];
+  const chips = document.querySelector<HTMLElement>(`[data-chips-of="${id}"]`);
+  const shown = document.querySelector<HTMLElement>(`[data-value-of="${id}"]`);
+  const spare = new Map<string, HTMLElement>();
+  const inside = popup.contains(input);
+  const button = inside ? triggers[0] : undefined;
+  let active: HTMLElement | undefined;
+  let typed = false;
+  let last = input.value;
+  let pressed = 0;
+
+  const isOpen = (): boolean => popup.matches(":popover-open");
+  const fixed = (): boolean => input.matches(":disabled, :read-only");
+  const empty = shown && !store.selectedOptions[0]?.value ? [...shown.childNodes] : [];
+  const { options, keys, valueOf, labelOf, report, commit, draw } = choice({
+    store,
+    list,
+    signal,
+    isOpen,
+    show: () => show(),
+    hide: () => hide(),
+    render: () => render(),
+    type: (text) => {
+      last = input.value = text;
+      if (isOpen()) sift();
+    },
+  });
+  const visible = (): HTMLElement[] => options().filter((option) => !option.hidden);
+  const picked = (): HTMLElement | undefined => visible().find((option) => option.dataset.value === keys().at(-1));
+  const chipsNow = (): HTMLElement[] => [...(chips?.querySelectorAll<HTMLElement>("[data-chip]") ?? [])];
+
+  const point = (option?: HTMLElement, quietly = false): void => {
+    if (option === active) return;
+    active?.removeAttribute("data-highlighted");
+    active = option;
+    if (option) {
+      option.id ||= `${id}-${options().indexOf(option)}`;
+      option.dataset.highlighted = "";
+      input.setAttribute("aria-activedescendant", option.id);
+      if (!quietly) option.scrollIntoView({ block: "nearest" });
+    } else input.removeAttribute("aria-activedescendant");
+    report("select", option ? valueOf(option.dataset.value!) : null);
+  };
+  const sift = (): void => {
+    const text = input.value.trim();
+    const query = whole || (!typed && (store.multiple || text === labelOf(keys()[0] ?? ""))) ? "" : text;
+    let left = limit;
+    for (const option of options()) option.hidden = left === 0 || !(contains(labelOf(option.dataset.value!), query, collator) && left--);
+    for (const group of list.querySelectorAll<HTMLElement>("[role=group]")) group.hidden = !group.querySelector("[role=option]:not([hidden])");
+    const none = !visible().length;
+    for (const part of [popup, list, input, ...triggers]) part.toggleAttribute("data-empty", none);
+    if (active?.hidden || !active?.isConnected) point();
+  };
+  const type = (text: string): boolean => {
+    if (text === last && text === input.value) return true;
+    const agreed = report("input", text);
+    if (agreed) last = text;
+    input.value = last;
+    return agreed;
+  };
+  const render = (): void => {
+    const now = keys();
+    const some = !!now.join("");
+    for (const part of [...clears]) part.hidden = !some;
+    for (const trigger of triggers) trigger.toggleAttribute("data-placeholder", !some);
+    if (!inside && !store.multiple && !typed) last = input.value = some ? labelOf(now[0]!) : "";
+    if (shown) draw(shown, empty);
+    if (isOpen()) sift();
+    if (!chips) return;
+    for (const chip of chipsNow()) {
+      spare.set(chip.dataset.chip!, chip);
+      if (!now.includes(chip.dataset.chip!)) chip.remove();
+    }
+    for (const key of now) {
+      const chip = spare.get(key);
+      if (chip) input.before(chip);
+    }
+    if (some) chips.role = "toolbar";
+    else chips.removeAttribute("role");
+  };
+
+  const show = (at?: number): void => {
+    if (isOpen() || fixed() || !report("beforetoggle", true)) return;
+    sift();
+    popup.showPopover();
+    if (!isOpen()) return;
+    reflect(popup, true);
+    input.ariaExpanded = "true";
+    if (inside) (popup.dataset.touch === undefined ? input : popup).focus({ preventScroll: true });
+    const start = picked();
+    start?.scrollIntoView({ block: "nearest" });
+    if (!typed) point(start ?? (at === undefined ? (auto === "always" ? visible()[0] : undefined) : visible().at(at)));
+  };
+  const hide = (): void => {
+    if (!isOpen() || !report("beforetoggle", false)) return;
+    const back = popup.contains(document.activeElement);
+    popup.hidePopover();
+    input.ariaExpanded = "false";
+    reflect(popup, false);
+    point();
+    typed = false;
+    type(inside || store.multiple ? "" : labelOf(keys()[0] ?? ""));
+    if (back && inside) button?.focus({ preventScroll: true });
+  };
+  const pick = (option: HTMLElement): void => {
+    if (off(option) || fixed()) return;
+    const key = option.dataset.value!;
+    if (!store.multiple) {
+      typed = false;
+      if (commit([key])) hide();
+      else typed = input.value !== labelOf(keys()[0] ?? "");
+      return;
+    }
+    if (!commit(keys().includes(key) ? keys().filter((other) => other !== key) : [...keys(), key]) || !input.value.trim()) return;
+    if (!inside) hide();
+    else if (type("")) {
+      typed = false;
+      sift();
+    }
+  };
+  const remove = (key: string | undefined): void => {
+    if (key === undefined || fixed()) return;
+    if (active?.dataset.value === key) point();
+    commit(keys().filter((other) => other !== key));
+  };
+  const clear = (): void => {
+    typed = false;
+    if (type("")) commit(store.multiple ? [] : [""]);
+    point();
+  };
+
+  const listen = <Name extends keyof HTMLElementEventMap>(to: EventTarget, name: Name, run: (event: HTMLElementEventMap[Name]) => void, capture = false): void =>
+    to.addEventListener(name, run as EventListener, { signal, capture });
+
+  const typedIn = (event: InputEvent | CompositionEvent): void => {
+    if (event instanceof InputEvent && event.isComposing) return;
+    const text = input.value;
+    const own = event.type === "compositionend" || (!!(event as InputEvent).inputType && (event as InputEvent).inputType !== "insertReplacementText");
+    if (!own) {
+      const lower = text.toLowerCase();
+      const found = options().find((option) => option.dataset.value!.toLowerCase() === lower || labelOf(option.dataset.value!).toLowerCase() === lower);
+      if (found && !store.multiple && !inside) commit([found.dataset.value!]);
+      return;
+    }
+    if (!type(text)) return;
+    typed = true;
+    if (!text && !inside) {
+      if (!store.multiple) commit([""]);
+      if (quiet) hide();
+    }
+    if (text.trim()) show();
+    if (!isOpen()) return;
+    if (!auto) point();
+    sift();
+    if (auto && (text.trim() || auto === "always" || active)) point(visible()[0]);
+  };
+  listen(input, "input", (event) => typedIn(event as InputEvent));
+  listen(input, "compositionend", typedIn);
+
+  const move = (way: 1 | -1): void => {
+    const all = visible();
+    const at = active ? all.indexOf(active) : way > 0 ? -1 : all.length;
+    const to = at + way;
+    if (to >= 0 && to < all.length) point(all[to]);
+    else if (!still) point(auto ? all.at(way > 0 ? 0 : -1) : undefined);
+  };
+  listen(input, "keydown", (event) => {
+    if (fixed() || event.isComposing || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
+    const { key } = event;
+    const some = chipsNow();
+    if (key === "ArrowDown" || key === "ArrowUp") {
+      if (isOpen()) move(key === "ArrowDown" ? 1 : -1);
+      else show(key === "ArrowDown" ? 0 : -1);
+    } else if (key === "Enter" && isOpen()) {
+      if (!active) {
+        hide();
+        return;
+      }
+      active.click();
+    } else if (key === "Escape" && isOpen()) {
+      if (!visible().length && !popup.querySelector("[role=status]")) {
+        hide();
+        return;
+      }
+      hide();
+    } else if (key === "Escape" && !inside && (input.value || keys().join(""))) clear();
+    else if (key === "Tab") {
+      hide();
+      return;
+    } else if (key === "Home" || key === "End") {
+      const caret = key === "Home" ? 0 : input.value.length;
+      input.setSelectionRange(caret, caret);
+      input.scrollLeft = key === "Home" ? 0 : (isRtl(input) ? -1 : 1) * input.scrollWidth;
+    } else if (chips && key === "Backspace" && !input.value && keys().length) remove(some.at(-1)?.dataset.chip ?? keys().at(-1));
+    else if (some.length && key === (isRtl(chips!) ? "ArrowRight" : "ArrowLeft") && !input.selectionStart && !input.selectionEnd) some.at(-1)!.focus();
+    else return;
+    event.preventDefault();
+    event.stopPropagation();
+  });
+  listen(input, "pointerdown", () => {
+    pressed = 0;
+  });
+  listen(input, "click", () => quiet || show());
+  listen(input, "focusout", (event) => {
+    const to = event.relatedTarget as Node | null;
+    if (to && !popup.contains(to) && !triggers.some((trigger) => trigger.contains(to)) && !chips?.contains(to)) hide();
+  });
+
+  listen(popup, "click", (event) => {
+    const option = optionAt(event.target);
+    const link = (event.target as Element).closest("a[href]");
+    if (link) {
+      if (link.getAttribute("href")!.startsWith("#")) hide();
+    } else if (option && !event.defaultPrevented) pick(option);
+  });
+  listen(popup, "mousedown", (event) => event.target !== input && event.preventDefault());
+  listen(list, "pointermove", (event) => {
+    const option = optionAt(event.target);
+    if (event.pointerType !== "touch" && !plain && option && (event.movementX || event.movementY)) point(option, true);
+  });
+  listen(list, "pointerleave", (event) => event.pointerType !== "touch" && !plain && point());
+
+  for (const trigger of triggers) {
+    if (!inside) {
+      trigger.tabIndex = -1;
+      trigger.removeAttribute("role");
+      trigger.ariaHasPopup = "listbox";
+    }
+    listen(trigger, "pointerdown", (event) => {
+      popup.toggleAttribute("data-touch", event.pointerType === "touch");
+      if (event.pointerType !== "mouse" || event.button || event.ctrlKey || isOpen() || trigger.disabled) return;
+      pressed = event.timeStamp;
+      show();
+    });
+    listen(trigger, "mousedown", (event) => {
+      if (!inside) input.focus();
+      event.preventDefault();
+    });
+    listen(trigger, "click", (event) => {
+      if (event.defaultPrevented) return;
+      event.preventDefault();
+      if (!isOpen() && !pressed) show();
+      else if (!pressed) hide();
+      pressed = 0;
+    });
+    listen(trigger, "keydown", (event) => {
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        show(event.key === "ArrowDown" ? 0 : -1);
+        input.focus();
+      } else if (isLetter(event) && !store.multiple && !isOpen() && !fixed() && (event.key !== " " || typing.active())) {
+        const all = options();
+        const found = all[typing.seek(event.key, all.map((option) => (off(option) ? undefined : labelOf(option.dataset.value!))), all.findIndex((option) => option.dataset.value === keys()[0]))];
+        if (found) commit([found.dataset.value!]);
+      } else return;
+      event.preventDefault();
+      event.stopPropagation();
+    });
+  }
+  listen(document, "pointerup", (event) => {
+    if (!pressed) return;
+    const { target, clientX: x, clientY: y } = event;
+    const near = triggers.some((trigger) => {
+      const box = trigger.getBoundingClientRect();
+      return x >= box.left - 2 && x <= box.right + 2 && y >= box.top - 2 && y <= box.bottom + 2;
+    });
+    if (inside && !near && !popup.contains(target as Node)) hide();
+    setTimeout(() => (pressed = 0));
+  });
+  listen(document, "pointerdown", ({ target }) => {
+    if (isOpen() && ![popup, input, chips, ...triggers, ...clears].some((part) => part?.contains(target as Node))) hide();
+  }, true);
+
+  for (const part of clears) {
+    listen(part, "mousedown", (event) => event.preventDefault());
+    listen(part, "click", (event) => {
+      if (event.defaultPrevented || fixed()) return;
+      clear();
+      input.focus();
+    });
+  }
+  if (chips) {
+    for (const template of chips.querySelectorAll<HTMLTemplateElement>("template[data-chips]"))
+      for (const chip of template.content.querySelectorAll<HTMLElement>("[data-chip]")) spare.set(chip.dataset.chip!, chip);
+    listen(chips, "mousedown", (event) => {
+      const target = event.target as Element;
+      if (target === input) return;
+      event.preventDefault();
+      if (target.closest("[data-chip]") || fixed()) return;
+      input.focus();
+      if (!quiet) show();
+    });
+    listen(chips, "click", (event) => {
+      const target = event.target as Element;
+      if (!target.closest("[data-chip-remove]") || event.defaultPrevented || fixed()) return;
+      remove(target.closest<HTMLElement>("[data-chip]")?.dataset.chip);
+      input.focus();
+    });
+    listen(chips, "keydown", (event) => {
+      const chip = (event.target as Element).closest<HTMLElement>("[data-chip]");
+      if (!chip || fixed()) return;
+      const { key } = event;
+      const all = chipsNow();
+      const at = all.indexOf(chip);
+      const [back, forward] = isRtl(chips) ? ["ArrowRight", "ArrowLeft"] : ["ArrowLeft", "ArrowRight"];
+      let to: HTMLElement | undefined = input;
+      if (key === back) to = all[at - 1] ?? input;
+      else if (key === forward) to = all[at + 1] ?? input;
+      else if (key === "Backspace" || key === "Delete") {
+        remove(chip.dataset.chip);
+        const rest = chipsNow();
+        to = rest[Math.min(at, rest.length - 1)] ?? input;
+      } else if (key === "ArrowDown" || key === "ArrowUp") show();
+      else if (isLetter(event) && key !== " ") {
+        input.focus();
+        return;
+      } else if (key !== "Enter" && key !== " ") return;
+      event.preventDefault();
+      event.stopPropagation();
+      to.focus();
+    });
+  }
+  labelled(button ?? input, list, id, signal);
+  listen(store, "focus", () => setTimeout(() => (button ?? input).focus()));
+  sift();
+  reflect(popup, false);
+  if (begin) show();
+  if (begin) point();
+
+  return () => stop.abort();
+};

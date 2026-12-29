@@ -1,0 +1,144 @@
+export interface Choice {
+  options(): HTMLElement[];
+  keys(): string[];
+  valueOf(key: string): unknown;
+  labelOf(key: string): string;
+  report(name: string, detail: unknown): boolean;
+  commit(next: readonly string[]): boolean;
+  draw(shown: HTMLElement, empty: readonly Node[]): void;
+}
+
+export const nameOf = (option: HTMLElement): string => (option.dataset.name ?? option.textContent).trim();
+export const optionAt = (node: EventTarget | null): HTMLElement | null => (node as Element).closest<HTMLElement>("[role=option]");
+export const isOff = (option: Element): boolean => option.ariaDisabled === "true";
+
+export interface ChoiceOptions {
+  store: HTMLSelectElement;
+  list: HTMLElement;
+  signal: AbortSignal;
+  render(): void;
+  show(): void;
+  hide(): void;
+  isOpen(): boolean;
+  type?(text: string): void;
+}
+
+export function choice({ store, list, signal, render, show, hide, isOpen, type }: ChoiceOptions): Choice {
+  const options = (): HTMLElement[] => [...list.querySelectorAll<HTMLElement>("[role=option]")];
+  const optionOf = (key: string): HTMLElement | undefined => options().find((option) => option.dataset.value === key);
+  const keys = (): string[] => [...store.selectedOptions].map((option) => option.value);
+  const labels = new Map([...store.options].map((option) => [option.value, option.label]));
+  const jsons = new Map([...store.options].map((option) => [option.value, option.dataset.json]));
+  let kept = keys();
+
+  const write = (next: readonly string[]): void => {
+    for (const key of next) {
+      const option = [...store.options].find((other) => other.value === key) ?? store.appendChild(new Option("", key));
+      if (store.multiple) store.append(option);
+    }
+    for (const option of store.options) option.selected = next.includes(option.value);
+    if (!next.length) store.selectedIndex = -1;
+    if (store.required) {
+      store.required = false;
+      store.required = true;
+    }
+    kept = keys();
+  };
+  const update = (): void => {
+    kept = keys();
+    for (const option of options()) option.ariaSelected = `${kept.includes(option.dataset.value!)}`;
+    store.toggleAttribute("data-picked", !!kept.join(""));
+    render();
+  };
+  const valueOf = (key: string): unknown => {
+    const json = optionOf(key)?.dataset.json ?? jsons.get(key);
+    return json ? JSON.parse(json) : key || (optionOf(key) ? "" : null);
+  };
+  const labelOf = (key: string): string => {
+    const option = optionOf(key);
+    return (option?.dataset.label ?? option?.textContent ?? labels.get(key)) || key;
+  };
+  const report = (name: string, detail: unknown): boolean => store.dispatchEvent(new CustomEvent(name, { bubbles: name === "change", cancelable: true, detail }));
+  const commit = (next: readonly string[]): boolean => {
+    const values = next.map(valueOf);
+    const agreed = report("change", store.multiple ? values : (values[0] ?? null));
+    if (agreed) write(next);
+    update();
+    return agreed;
+  };
+  const fill = (): void => {
+    for (const option of options()) if (![...store.options].some((other) => other.value === option.dataset.value)) store.append(new Option(nameOf(option), option.dataset.value, false, false));
+  };
+
+  store.addEventListener(
+    "change",
+    (event) => {
+      if (event instanceof CustomEvent) return;
+      event.stopImmediatePropagation();
+      const next = keys();
+      write(kept);
+      commit(next);
+    },
+    { signal, capture: true },
+  );
+  store.form?.addEventListener("reset", () => setTimeout(update), { signal });
+
+  const follow = new MutationObserver(() => {
+    const { value, open, input } = store.dataset;
+    if (value !== undefined) {
+      const wanted = JSON.parse(value) as unknown;
+      const all = (store.multiple ? wanted : [wanted]) as unknown[];
+      write(all.map((one) => options().find((option) => (option.dataset.json ?? JSON.stringify(option.dataset.value)) === JSON.stringify(one))?.dataset.value ?? (one === null ? "" : String(one))));
+      update();
+    }
+    if (input !== undefined) type?.(input);
+    if (open !== undefined && (open === "true") !== isOpen()) (open === "true" ? show : hide)();
+  });
+  follow.observe(store, { attributeFilter: ["data-value", "data-open", "data-input"] });
+  const rows = new MutationObserver(() => {
+    fill();
+    update();
+  });
+  rows.observe(list, { childList: true, subtree: true });
+  signal.addEventListener("abort", () => {
+    follow.disconnect();
+    rows.disconnect();
+  });
+  fill();
+  write(kept);
+
+  return {
+    options,
+    keys,
+    valueOf,
+    labelOf,
+    report,
+    commit,
+    draw(shown, empty) {
+      const templates = [...shown.parentElement!.querySelectorAll<HTMLTemplateElement>("template[data-for]")];
+      const now = kept.length ? kept : [""];
+      shown.replaceChildren(
+        ...now.flatMap((key, at) => {
+          const template = templates.find((other) => other.dataset.for === key);
+          const nodes = template ? [...template.content.cloneNode(true).childNodes] : key === "" && !optionOf(key) ? empty.map((node) => node.cloneNode(true)) : [new Text(labelOf(key))];
+          return at ? [new Text(", "), ...nodes] : nodes;
+        }),
+      );
+    },
+  };
+}
+
+export function labelled(control: HTMLButtonElement | HTMLInputElement, list: HTMLElement, id: string, signal: AbortSignal): void {
+  for (const label of control.labels ?? []) {
+    label.id ||= `${id}-label`;
+    list.setAttribute("aria-labelledby", label.id);
+    label.addEventListener(
+      "click",
+      (event) => {
+        event.preventDefault();
+        control.focus();
+      },
+      { signal },
+    );
+  }
+}

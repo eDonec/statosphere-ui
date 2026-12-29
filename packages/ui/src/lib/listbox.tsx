@@ -1,0 +1,70 @@
+import type { Children } from "statosphere";
+import type { Props } from "./props";
+
+export type Items<Value> = Readonly<Record<string, Children>> | readonly { value: Value; label: Children }[];
+
+const field = (value: unknown, name: "value" | "label"): unknown => (value && typeof value === "object" && name in value ? (value as Record<string, unknown>)[name] : undefined);
+
+export function keyOf(value: unknown): string {
+  const own = field(value, "value") ?? value;
+  if (own === null || own === undefined) return "";
+  return typeof own === "object" ? JSON.stringify(own) : String(own);
+}
+
+export function labelOf<Value>(value: Value, items: Items<Value> | undefined): Children | undefined {
+  const own = field(value, "label");
+  if (own !== undefined) return own as Children;
+  if (Array.isArray(items)) return (items as readonly { value: Value; label: Children }[]).find((item) => keyOf(item.value) === keyOf(value))?.label;
+  return (items as Readonly<Record<string, Children>> | undefined)?.[String(value)];
+}
+
+export const isText = (label: unknown): label is string | number => typeof label === "string" || typeof label === "number";
+
+export const jsonOf = (value: unknown): string | undefined => (typeof value === "string" ? undefined : JSON.stringify(value));
+
+export const textOf = (label: unknown, key: string): string => (isText(label) ? String(label) : key);
+
+export type Change<Value> = (value: Value, event: Event) => void;
+
+interface StoreProps extends Pick<Props<"select">, "name" | "form" | "autocomplete" | "required" | "disabled" | "multiple"> {
+  id: string;
+  first: readonly { key: string; label: string; json?: string }[];
+  value?: string | null;
+  open?: boolean | null;
+  onValueChange?: Change<never>;
+  onOpenChange?: Change<boolean>;
+  input?: string | null;
+  onInputValueChange?: Change<string>;
+  onItemHighlighted?: Change<never>;
+}
+
+export function ChoiceStore({ first, value = null, open = null, onValueChange, onOpenChange, input = null, onInputValueChange, onItemHighlighted, ...props }: StoreProps) {
+  return (
+    <select
+      {...props}
+      tabindex={-1}
+      aria-hidden="true"
+      class="pointer-events-none sr-only"
+      data-value={value ?? undefined}
+      data-open={open === null ? undefined : `${open}`}
+      data-input={input ?? undefined}
+      onChange={(event) => {
+        onValueChange?.((event as unknown as CustomEvent<never>).detail, event);
+        if (value !== null) event.preventDefault();
+      }}
+      onBeforeToggle={(event) => {
+        onOpenChange?.((event as unknown as CustomEvent<boolean>).detail, event);
+        if (open !== null) event.preventDefault();
+      }}
+      onInput={(event) => {
+        onInputValueChange?.((event as unknown as CustomEvent<string>).detail, event);
+        if (input !== null) event.preventDefault();
+      }}
+      onSelect={(event) => onItemHighlighted?.((event as unknown as CustomEvent<never>).detail, event)}
+    >
+      {first.map((one) => (
+        <option key={one.key} value={one.key} label={one.label} data-json={one.json} selected />
+      ))}
+    </select>
+  );
+}

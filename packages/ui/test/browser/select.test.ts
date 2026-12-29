@@ -1,0 +1,539 @@
+import type { Locator, Page } from "@playwright/test";
+import { expect, settled, test } from "./support.ts";
+
+const trigger = (page: Page, name = "Fruit"): Locator => page.getByRole("combobox", { name });
+const option = (page: Page, name: string): Locator => page.getByRole("option", { name, exact: true });
+const list = (page: Page): Locator => page.getByRole("listbox");
+const store = (page: Page): Locator => page.locator("select");
+const sent = async (page: Page, calls: (name: string) => Promise<unknown[][]>): Promise<unknown> => {
+  await page.getByRole("button", { name: "Send" }).click();
+  return (await calls("submit")).at(-1)?.[0];
+};
+const open = async (page: Page, name = "Fruit"): Promise<void> => {
+  await trigger(page, name).focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(list(page)).toBeVisible();
+};
+const middle = async (part: Locator): Promise<{ x: number; y: number; left: number; right: number }> => {
+  const box = (await part.boundingBox())!;
+  return { x: box.x + box.width / 2, y: box.y + box.height / 2, left: box.x, right: box.x + box.width };
+};
+
+test.describe("Select", () => {
+  test("says what it is", async ({ page, visit }) => {
+    await visit("select/Default");
+    await expect(trigger(page)).toHaveAttribute("aria-haspopup", "listbox");
+    await expect(trigger(page)).toHaveAttribute("aria-expanded", "false");
+    await expect(trigger(page)).not.toHaveAttribute("data-placeholder");
+    await expect(trigger(page)).toHaveText("Banana");
+    await open(page);
+    await expect(trigger(page)).toHaveAttribute("aria-expanded", "true");
+    await expect(trigger(page)).toHaveAttribute("aria-controls", (await list(page).getAttribute("id"))!);
+    await expect(option(page, "Banana")).toHaveAttribute("aria-selected", "true");
+    await expect(option(page, "Apple")).toHaveAttribute("aria-selected", "false");
+    await expect(page.getByRole("group", { name: "Fruits" })).toBeVisible();
+  });
+
+  test("shows its value without script", async ({ browser, baseURL }) => {
+    const page = await browser.newPage({ javaScriptEnabled: false });
+    await page.goto(`${baseURL}/select/Default/`);
+    await expect(trigger(page)).toHaveText("Banana");
+    await expect(store(page)).toHaveValue("banana");
+    await page.close();
+  });
+
+  test.describe("opening", () => {
+    test("a press opens, focuses the selected item and a second press outside closes", async ({ page, visit }) => {
+      await visit("select/DefaultBelow");
+      await trigger(page).click();
+      await expect(option(page, "Banana")).toBeFocused();
+      await page.mouse.click(2, 2);
+      await expect(list(page)).toBeHidden();
+      await expect(trigger(page)).toBeFocused();
+    });
+
+    test("a press on the trigger closes", async ({ page, visit }) => {
+      await visit("select/NotModal");
+      await trigger(page).click();
+      await expect(list(page)).toBeVisible();
+      await trigger(page).click();
+      await expect(list(page)).toBeHidden();
+    });
+
+    for (const [key, name] of [["ArrowDown", "Apple"], ["ArrowUp", "Cherry"], ["Enter", "Apple"], [" ", "Apple"]] as const) {
+      test(`${key} opens on ${name} when nothing is selected`, async ({ page, visit }) => {
+        await visit("select/PlaceholderBelow");
+        await trigger(page).focus();
+        await page.keyboard.press(key);
+        await expect(option(page, name)).toBeFocused();
+      });
+    }
+
+    test("Escape closes and focus returns", async ({ page, visit, calls }) => {
+      await visit("select/Default");
+      await open(page);
+      await page.keyboard.press("ArrowDown");
+      await page.keyboard.press("Escape");
+      await expect(list(page)).toBeHidden();
+      await expect(trigger(page)).toBeFocused();
+      expect(await calls("change")).toEqual([]);
+    });
+
+    test("Tab closes and leaves no option in the order", async ({ page, visit, browserName }) => {
+      await visit("select/Default");
+      await open(page);
+      await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
+      await expect(list(page)).toBeHidden();
+      await expect(page.getByRole("button", { name: "Send" })).toBeFocused();
+    });
+
+    test("a disabled select cannot be focused or opened, and is not sent", async ({ page, visit, calls }) => {
+      await visit("select/DisabledRoot");
+      await expect(trigger(page)).toBeDisabled();
+      await trigger(page).click({ force: true });
+      await expect(list(page)).toBeHidden();
+      expect(await sent(page, calls)).toEqual([]);
+    });
+
+    test("a read-only select does not open or change", async ({ page, visit, calls }) => {
+      await visit("select/ReadOnly");
+      await expect(trigger(page)).toHaveAttribute("aria-readonly", "true");
+      await trigger(page).click();
+      await expect(list(page)).toBeHidden();
+      for (const key of ["ArrowDown", "Enter", " ", "b"]) await page.keyboard.press(key);
+      await expect(list(page)).toBeHidden();
+      expect(await calls("change")).toEqual([]);
+    });
+  });
+
+  test.describe("choosing", () => {
+    test("a click selects, reports once and closes", async ({ page, visit, calls }) => {
+      await visit("select/Below");
+      await trigger(page).click();
+      await option(page, "Cherry").click();
+      await expect(list(page)).toBeHidden();
+      await expect(trigger(page)).toHaveText("Cherry");
+      await expect(trigger(page)).not.toHaveAttribute("data-placeholder");
+      expect(await calls("change")).toEqual([["cherry"]]);
+      expect(await sent(page, calls)).toEqual([["fruit", "cherry"]]);
+      await trigger(page).click();
+      await expect(option(page, "Cherry")).toBeFocused();
+      await option(page, "Pick one").click();
+      await expect(trigger(page)).toHaveText("Pick one");
+      await expect(trigger(page)).toHaveAttribute("data-placeholder", "");
+      expect(await calls("change")).toEqual([["cherry"], [null]]);
+    });
+
+    for (const key of ["Enter", " "]) {
+      test(`'${key}' selects`, async ({ page, visit, calls }) => {
+        await visit("select/PlaceholderBelow");
+        await open(page);
+        await page.keyboard.press("ArrowDown");
+        await page.keyboard.press(key);
+        await expect(list(page)).toBeHidden();
+        await expect(trigger(page)).toHaveText("Banana");
+        expect(await calls("change")).toEqual([["banana"]]);
+      });
+    }
+
+    test("arrows stop at the ends", async ({ page, visit }) => {
+      await visit("select/PlaceholderBelow");
+      await open(page);
+      await page.keyboard.press("ArrowUp");
+      await expect(option(page, "Apple")).toBeFocused();
+      await page.keyboard.press("End");
+      await page.keyboard.press("ArrowDown");
+      await expect(option(page, "Cherry")).toBeFocused();
+      await page.keyboard.press("Home");
+      await expect(option(page, "Apple")).toBeFocused();
+    });
+
+    test("a disabled item takes focus and is not selected", async ({ page, visit, calls }) => {
+      await visit("select/DisabledItem");
+      await open(page);
+      await page.keyboard.press("ArrowDown");
+      await expect(option(page, "Banana")).toBeFocused();
+      await page.keyboard.press("Enter");
+      await option(page, "Banana").dispatchEvent("click");
+      await expect(list(page)).toBeVisible();
+      expect(await calls("change")).toEqual([]);
+    });
+
+    test("a refused change is not made", async ({ page, visit, calls }) => {
+      await visit("select/Refused");
+      await open(page);
+      await page.keyboard.press("End");
+      await page.keyboard.press("Enter");
+      await expect(trigger(page)).toHaveText("Pick one");
+      await expect(store(page)).toHaveValue("");
+      expect(await calls("change")).toEqual([["cherry"]]);
+    });
+
+    test("an item has its own onClick, which can refuse", async ({ page, visit, calls }) => {
+      await visit("select/Handler");
+      await trigger(page).click();
+      await option(page, "Banana").click();
+      await expect(list(page)).toBeVisible();
+      await option(page, "Apple").click();
+      await expect(trigger(page)).toHaveText("Apple");
+      expect(await calls("click")).toEqual([["apple"]]);
+    });
+  });
+
+  test.describe("the pointer", () => {
+    test("moving highlights, leaving takes it away", async ({ page, visit }) => {
+      await visit("select/PlaceholderBelow");
+      await trigger(page).click();
+      await expect(page.locator("[role=option]:focus")).toHaveCount(0);
+      await option(page, "Banana").hover();
+      await expect(option(page, "Banana")).toBeFocused();
+      await page.mouse.move(2, 2);
+      await expect(page.locator("[role=option]:focus")).toHaveCount(0);
+    });
+
+    test("highlightItemOnHover={false} leaves the highlight to the keys", async ({ page, visit }) => {
+      await visit("select/NoHover");
+      await open(page);
+      const first = page.locator("[role=option]:focus");
+      await expect(first).toHaveText("Pick one");
+      await option(page, "Banana").hover();
+      await expect(first).toHaveText("Pick one");
+      await page.mouse.move(2, 2);
+      await expect(first).toHaveText("Pick one");
+      await option(page, "Banana").click();
+      await expect(trigger(page)).toHaveText("Banana");
+    });
+
+    test("a quick release over an item does not select it", async ({ page, visit, calls }) => {
+      await visit("select/Aligned");
+      const { x, y } = await middle(trigger(page));
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.up();
+      await expect(list(page)).toBeVisible();
+      await expect(trigger(page)).toHaveText("Banana");
+    });
+
+    test("press, drag to an item and release selects", async ({ page, visit, calls }) => {
+      await visit("select/Below");
+      const { x, y } = await middle(trigger(page));
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      const to = await middle(option(page, "Cherry"));
+      await page.mouse.move(to.x, to.y, { steps: 8 });
+      await page.mouse.up();
+      await expect(trigger(page)).toHaveText("Cherry");
+      expect(await calls("change")).toEqual([["cherry"]]);
+    });
+
+    test("press, drag outside and release closes", async ({ page, visit }) => {
+      await visit("select/Below");
+      const { x, y } = await middle(trigger(page));
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await expect(list(page)).toBeVisible();
+      await page.mouse.move(x + 500, y + 300, { steps: 4 });
+      await page.mouse.up();
+      await expect(list(page)).toBeHidden();
+    });
+
+    test("modal locks scrolling and the page, not modal does not", async ({ page, visit }) => {
+      const overflow = (): Promise<string> => page.evaluate(() => getComputedStyle(document.documentElement).overflowY);
+      await visit("select/Below");
+      await open(page);
+      expect(await overflow()).toBe("hidden");
+      await visit("select/NotModal");
+      await open(page);
+      expect(await overflow()).toBe("visible");
+    });
+  });
+
+  test.describe("typing", () => {
+    test("finds an item in the open list", async ({ page, visit }) => {
+      await visit("select/PlaceholderBelow");
+      await open(page);
+      await page.keyboard.type("ch");
+      await expect(option(page, "Cherry")).toBeFocused();
+    });
+
+    test("selects on the closed trigger", async ({ page, visit, calls }) => {
+      await visit("select/Placeholder");
+      await trigger(page).focus();
+      await page.keyboard.press("b");
+      await expect(trigger(page)).toHaveText("Banana");
+      await expect(list(page)).toBeHidden();
+      expect(await calls("change")).toEqual([["banana"]]);
+    });
+
+    test("skips a disabled item", async ({ page, visit, calls }) => {
+      await visit("select/DisabledItem");
+      await trigger(page).focus();
+      await page.keyboard.press("b");
+      expect(await calls("change")).toEqual([]);
+      await open(page);
+      await page.waitForTimeout(550);
+      await page.keyboard.press("b");
+      await expect(option(page, "Apple")).toBeFocused();
+    });
+
+    test("does nothing on the closed trigger of a multiple select", async ({ page, visit, calls }) => {
+      await visit("select/Multiple");
+      await trigger(page).focus();
+      await page.keyboard.press("b");
+      expect(await calls("change")).toEqual([]);
+    });
+  });
+
+  test.describe("several values", () => {
+    test("adds, takes away and stays open", async ({ page, visit, calls }) => {
+      await visit("select/Multiple");
+      await expect(trigger(page)).toHaveText("Choose");
+      await open(page);
+      await expect(list(page)).toHaveAttribute("aria-multiselectable", "true");
+      await option(page, "Cherry").click();
+      await option(page, "Apple").click();
+      await expect(list(page)).toBeVisible();
+      await expect(trigger(page)).toHaveText("Cherry, Apple");
+      await option(page, "Cherry").click();
+      await expect(option(page, "Cherry")).toBeFocused();
+      await expect(trigger(page)).toHaveText("Apple");
+      await option(page, "Apple").click();
+      await expect(trigger(page)).toHaveText("Choose");
+      expect(await calls("change")).toEqual([[["cherry"]], [["cherry", "apple"]], [["apple"]], [[]]]);
+    });
+
+    test("starts with its values and sends each", async ({ page, visit, calls }) => {
+      await visit("select/MultipleDefault");
+      await expect(trigger(page)).toHaveText("Cherry, Apple");
+      expect(await sent(page, calls)).toEqual([["fruit", "cherry"], ["fruit", "apple"]]);
+    });
+
+    test("is required until one is picked", async ({ page, visit, calls }) => {
+      await visit("select/MultipleRequired");
+      expect(await sent(page, calls)).toBeUndefined();
+      await open(page);
+      await option(page, "Apple").click();
+      await page.keyboard.press("Escape");
+      expect(await sent(page, calls)).toEqual([["fruit", "apple"]]);
+    });
+  });
+
+  test.describe("values and labels", () => {
+    test("a value that is not among the items is shown as it is", async ({ page, visit }) => {
+      await visit("select/Unknown");
+      await expect(trigger(page)).toHaveText("durian");
+    });
+
+    test("without items the value itself is shown, and keeps its type", async ({ page, visit, calls }) => {
+      await visit("select/Numbers");
+      await expect(trigger(page, "Any")).toHaveText("2");
+      await open(page, "Any");
+      await option(page, "One").click();
+      await expect(trigger(page, "Any")).toHaveText("1");
+      expect(await calls("change")).toEqual([[1]]);
+    });
+
+    test("an object is shown by its label and sent by its value", async ({ page, visit, calls }) => {
+      await visit("select/Objects");
+      await expect(trigger(page, "Any")).toHaveText("Canada");
+      await open(page, "Any");
+      await option(page, "USA").click();
+      await expect(trigger(page, "Any")).toHaveText("United States");
+      expect(await calls("change")).toEqual([[{ value: "us", label: "United States" }]]);
+      expect(await sent(page, calls)).toEqual([["any", "us"]]);
+    });
+
+    test("itemToStringLabel, itemToStringValue and isItemEqualToValue", async ({ page, visit, calls }) => {
+      await visit("select/Custom");
+      expect(await sent(page, calls)).toEqual([["person", "person-2"]]);
+      await open(page, "Person");
+      await expect(option(page, "Grace")).toHaveAttribute("aria-selected", "true");
+      await option(page, "Ada").click();
+      await expect(trigger(page, "Person")).toHaveText("ADA");
+      expect(await sent(page, calls)).toEqual([["person", "person-1"]]);
+    });
+
+    test("labels may be elements", async ({ page, visit }) => {
+      await visit("select/Rich");
+      await expect(trigger(page, "Rich").locator("b")).toHaveText("Bold");
+      await open(page, "Rich");
+      await option(page, "B").click();
+      await expect(trigger(page, "Rich").locator("i")).toHaveText("Slanted");
+      await expect(trigger(page, "Rich").locator("b")).toHaveCount(0);
+    });
+
+    test("items may be a record", async ({ page, visit }) => {
+      await visit("select/Record");
+      await expect(trigger(page, "Letter")).toHaveText("Letter A");
+      await open(page, "Letter");
+      await option(page, "B").click();
+      await expect(trigger(page, "Letter")).toHaveText("Letter B");
+    });
+
+    test("children as a function write the value", async ({ page, visit }) => {
+      await visit("select/Written");
+      await expect(trigger(page)).toHaveText("It is apple");
+      await open(page);
+      await option(page, "Cherry").click();
+      await expect(trigger(page)).toHaveText("It is cherry");
+    });
+
+    test("fixed children stay", async ({ page, visit }) => {
+      await visit("select/Fixed");
+      await open(page);
+      await option(page, "Cherry").click();
+      await expect(trigger(page)).toHaveText("Always");
+    });
+  });
+
+  test.describe("in a form", () => {
+    test("reset brings the first value back", async ({ page, visit }) => {
+      await visit("select/Placeholder");
+      await open(page);
+      await option(page, "Cherry").click();
+      await expect(trigger(page)).toHaveText("Cherry");
+      await page.getByRole("button", { name: "Reset" }).click();
+      await expect(trigger(page)).toHaveText("Choose");
+      await expect(trigger(page)).toHaveAttribute("data-placeholder", "");
+      await open(page);
+      await expect(option(page, "Cherry")).toHaveAttribute("aria-selected", "false");
+    });
+
+    test("required stops the form and points at the trigger", async ({ page, visit, calls }) => {
+      await visit("select/Required");
+      await expect(trigger(page)).toHaveAttribute("aria-required", "true");
+      expect(await sent(page, calls)).toBeUndefined();
+      await expect(trigger(page)).toBeFocused();
+    });
+
+    test("what the browser fills in is taken over", async ({ page, visit, calls }) => {
+      await visit("select/Basic");
+      await store(page).evaluate((element: HTMLSelectElement) => {
+        element.value = "cherry";
+        element.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+      await expect(trigger(page)).toHaveText("Cherry");
+      expect(await calls("change")).toEqual([["cherry"]]);
+    });
+
+    test("a refused fill is put back", async ({ page, visit }) => {
+      await visit("select/Refused");
+      await store(page).evaluate((element: HTMLSelectElement) => {
+        element.value = "cherry";
+        element.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+      await expect(trigger(page)).toHaveText("Pick one");
+      await expect(store(page)).toHaveValue("");
+    });
+
+    test("a label points at the trigger and names the list", async ({ page, visit }) => {
+      await visit("select/Labelled");
+      await expect(trigger(page, "Your fruit")).toHaveAttribute("aria-invalid", "true");
+      await page.getByText("Your fruit").click();
+      await open(page, "Your fruit");
+      await expect(page.getByRole("listbox", { name: "Your fruit" })).toBeVisible();
+    });
+  });
+
+  test.describe("placing", () => {
+    for (const [name, edge] of [["Aligned", "left"], ["AlignedRtl", "right"]] as const) {
+      test(`the selected text lies on the value in ${name}, again after reopening`, async ({ page, visit }) => {
+        await visit(`select/${name}`);
+        const value = await middle(trigger(page).locator("[data-slot=select-value]"));
+        for (let round = 0; round < 2; round += 1) {
+          await trigger(page).click();
+          const text = option(page, "Banana").locator("div");
+          const words = await text.evaluate((element) => {
+            const range = document.createRange();
+            range.selectNodeContents(element);
+            const box = range.getBoundingClientRect();
+            return { left: box.left, right: box.right, y: box.top + box.height / 2 };
+          });
+          expect(Math.abs(words.y - value.y)).toBeLessThan(1);
+          expect(Math.abs(words[edge] - value[edge])).toBeLessThan(1);
+          expect((await page.locator("[data-slot=select-content]").boundingBox())!.height).toBeLessThan(150);
+          await page.keyboard.press("Escape");
+          await expect(list(page)).toBeHidden();
+        }
+      });
+    }
+
+    test("a long list shows its selected row over the trigger, with arrows that scroll", async ({ page, visit }) => {
+      await visit("select/LongMiddle");
+      const value = await middle(trigger(page, "Row"));
+      await trigger(page, "Row").click();
+      expect(Math.abs((await middle(option(page, "Row 30"))).y - value.y)).toBeLessThan(2);
+      const down = page.locator("[data-slot=select-scroll-down-button]");
+      const up = page.locator("[data-slot=select-scroll-up-button]");
+      await expect(up).toBeVisible();
+      const to = await middle(down);
+      await page.mouse.move(to.x, to.y - 30);
+      await page.mouse.move(to.x, to.y, { steps: 3 });
+      await expect(option(page, "Row 60")).toBeInViewport({ timeout: 15000 });
+      await expect(down).toBeHidden();
+      const back = await middle(up);
+      await page.mouse.move(back.x, back.y + 30);
+      await page.mouse.move(back.x, back.y, { steps: 3 });
+      await expect(option(page, "Row 1")).toBeInViewport({ timeout: 15000 });
+      await expect(up).toBeHidden();
+    });
+
+    for (const [name, row, arrow] of [["LongTop", "Row 1", "up"], ["LongEnd", "Row 60", "down"]] as const) {
+      test(`${name} grows as it is scrolled and stays in the window`, async ({ page, visit }) => {
+        await visit(`select/${name}`);
+        const value = await middle(trigger(page, "Row"));
+        await trigger(page, "Row").click();
+        const popup = page.locator("[data-slot=select-content]");
+        expect(Math.abs((await middle(option(page, row))).y - value.y)).toBeLessThan(2);
+        await expect(page.locator(`[data-slot=select-scroll-${arrow}-button]`)).toBeHidden();
+        const before = (await popup.boundingBox())!.height;
+        await list(page).evaluate((element, down) => element.scrollBy(0, down ? 120 : -120), arrow === "up");
+        await expect.poll(async () => (await popup.boundingBox())!.height).toBeGreaterThan(before);
+        const box = (await popup.boundingBox())!;
+        expect(box.y).toBeGreaterThanOrEqual(9);
+        expect(box.y + box.height).toBeLessThanOrEqual(page.viewportSize()!.height - 9);
+      });
+    }
+
+    test("too near the edge it opens below", async ({ page, visit }) => {
+      await visit("select/NearTop");
+      await trigger(page, "Row").click();
+      const from = (await trigger(page, "Row").boundingBox())!;
+      expect((await page.locator("[data-slot=select-content]").boundingBox())!.y).toBeGreaterThanOrEqual(from.y + from.height);
+      await expect(option(page, "Row 30")).toBeInViewport();
+    });
+
+    test("side, align and offsets", async ({ page, visit }) => {
+      await visit("select/Offset");
+      await trigger(page).click();
+      await settled(page);
+      const from = (await trigger(page).boundingBox())!;
+      const to = (await page.locator("[data-slot=select-content]").boundingBox())!;
+      expect(to.x).toBeCloseTo(from.x + from.width + 12, 0);
+      expect(to.y).toBeCloseTo(from.y + 7, 0);
+    });
+
+    test("a new size of the window closes an aligned list", async ({ page, visit }) => {
+      await visit("select/Aligned");
+      await trigger(page).click();
+      await expect(list(page)).toBeVisible();
+      await page.setViewportSize({ width: 900, height: 600 });
+      await expect(list(page)).toBeHidden();
+    });
+  });
+
+  test("Escape in a dialog closes the list alone", async ({ page, visit }) => {
+    await visit("select/InDialog");
+    await page.getByRole("button", { name: "Open dialog" }).click();
+    await trigger(page).click();
+    await expect(list(page)).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(list(page)).toBeHidden();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await trigger(page).click();
+    await option(page, "Cherry").click();
+    await expect(trigger(page)).toHaveText("Cherry");
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toBeHidden();
+  });
+});

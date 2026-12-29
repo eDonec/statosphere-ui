@@ -176,7 +176,7 @@
     }
   }
 
-  :root:has(dialog:modal, [data-modal=""]:popover-open:not([data-hovered])) {
+  :root:has(dialog:modal, [data-over]:popover-open, [data-modal=""]:popover-open:not([data-hovered])) {
     overflow: hidden;
     scrollbar-gutter: stable;
 
@@ -185,6 +185,10 @@
       animation: keep-gutter 1ms;
       animation-timeline: scroll(self);
     }
+  }
+
+  [popover][data-align-trigger="true"]:is(:popover-open, :not(:popover-open)) {
+    transition: none;
   }
 
   dialog::backdrop {
@@ -258,6 +262,26 @@
 
   &:dir(rtl) {
     direction: rtl;
+  }
+}
+
+@utility over-trigger {
+  &[data-over] {
+    inset: auto;
+    max-height: none !important;
+    margin: 10px 0;
+    overflow: hidden;
+    place-self: auto;
+    position-area: none;
+    position-try-fallbacks: none;
+    translate: none;
+
+    > [role="listbox"] {
+      position: relative;
+      height: 100%;
+      overflow: hidden auto;
+      scrollbar-width: none;
+    }
   }
 }
 

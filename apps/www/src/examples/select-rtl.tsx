@@ -1,0 +1,105 @@
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+} from "@statosphere/ui/select";
+import { Translation } from "../lib/language";
+
+const texts = {
+  en: {
+    selectFruit: "Select a fruit",
+    fruits: "Fruits",
+    apple: "Apple",
+    banana: "Banana",
+    blueberry: "Blueberry",
+    grapes: "Grapes",
+    pineapple: "Pineapple",
+    vegetables: "Vegetables",
+    carrot: "Carrot",
+    broccoli: "Broccoli",
+    spinach: "Spinach",
+  },
+  ar: {
+    selectFruit: "اختر فاكهة",
+    fruits: "الفواكه",
+    apple: "تفاح",
+    banana: "موز",
+    blueberry: "توت أزرق",
+    grapes: "عنب",
+    pineapple: "أناناس",
+    vegetables: "الخضروات",
+    carrot: "جزر",
+    broccoli: "بروكلي",
+    spinach: "سبانخ",
+  },
+  he: {
+    selectFruit: "בחר פרי",
+    fruits: "פירות",
+    apple: "תפוח",
+    banana: "בננה",
+    blueberry: "אוכמניה",
+    grapes: "ענבים",
+    pineapple: "אננס",
+    vegetables: "ירקות",
+    carrot: "גזר",
+    broccoli: "ברוקולי",
+    spinach: "תרד",
+  },
+};
+
+export default function SelectRtl() {
+  const { language, dir } = $use(Translation);
+  const t = texts[language];
+
+  const fruits = [
+    { label: t.apple, value: "apple" },
+    { label: t.banana, value: "banana" },
+    { label: t.blueberry, value: "blueberry" },
+    { label: t.grapes, value: "grapes" },
+    { label: t.pineapple, value: "pineapple" },
+  ];
+
+  const vegetables = [
+    { label: t.carrot, value: "carrot" },
+    { label: t.broccoli, value: "broccoli" },
+    { label: t.spinach, value: "spinach" },
+  ];
+
+  const allItems = [
+    { label: t.selectFruit, value: null },
+    ...fruits,
+    ...vegetables,
+  ];
+
+  return (
+    <Select items={allItems}>
+      <SelectTrigger class="w-32" dir={dir}>
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent dir={dir} data-lang={dir === "rtl" ? language : undefined}>
+        <SelectGroup>
+          <SelectLabel>{t.fruits}</SelectLabel>
+          {fruits.map((item) => (
+            <SelectItem value={item.value}>
+              {item.label}
+            </SelectItem>
+          ))}
+        </SelectGroup>
+        <SelectSeparator />
+        <SelectGroup>
+          <SelectLabel>{t.vegetables}</SelectLabel>
+          {vegetables.map((item) => (
+            <SelectItem value={item.value}>
+              {item.label}
+            </SelectItem>
+          ))}
+        </SelectGroup>
+      </SelectContent>
+    </Select>
+  );
+}

@@ -115,7 +115,7 @@
 
 @custom-variant data-highlighted {
   &:where([data-highlighted]:not([data-highlighted="false"])),
-  &:where([role^="menuitem"]:focus) {
+  &:where([role^="menuitem"]:focus, [role="option"]:focus) {
     @slot;
   }
 }

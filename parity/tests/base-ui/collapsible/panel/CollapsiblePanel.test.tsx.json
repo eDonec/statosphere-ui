@@ -115,7 +115,7 @@
       "difference": "A change is refused with event.preventDefault()."
     },
     "<Collapsible.Panel /> > prop: hiddenUntilFound > uses `hidden=\"until-found\" to hide panel when true": {
-      "open": "docs/upstream/hidden-until-found.md"
+      "ported": "packages/ui/test/browser/collapsible.test.ts > found in the page > the page says until-found"
     }
   }
 }

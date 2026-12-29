@@ -338,30 +338,28 @@ export const Overlap = () => (
 );
 
 export const Clicks = () => (
-  <div>
-    <Watch>
-      <Combobox name="fruit">
-        <ComboboxInput aria-label="Fruit" />
-        <ComboboxContent>
-          <ComboboxList>
-            <ComboboxItem value="Apple" onClick={() => record("click", "Apple")}>Apple</ComboboxItem>
-            <ComboboxItem
-              value="Banana"
-              onClick={(event) => {
-                record("click", "Banana");
-                event.preventDefault();
-              }}
-            >
-              Banana
-            </ComboboxItem>
-            <ComboboxItem value="Page"><a href="/combobox/Basic/" onClick={(event) => event.preventDefault()}>Page</a></ComboboxItem>
-            <ComboboxItem value="Place"><a href="#place">Place</a></ComboboxItem>
-            <ComboboxItem value="Plain"><a>Plain</a></ComboboxItem>
-          </ComboboxList>
-        </ComboboxContent>
-      </Combobox>
-    </Watch>
-  </div>
+  <Watch>
+    <Combobox name="fruit">
+      <ComboboxInput aria-label="Fruit" />
+      <ComboboxContent>
+        <ComboboxList>
+          <ComboboxItem value="Apple" onClick={() => record("click", "Apple")}>Apple</ComboboxItem>
+          <ComboboxItem
+            value="Banana"
+            onClick={(event) => {
+              record("click", "Banana");
+              event.preventDefault();
+            }}
+          >
+            Banana
+          </ComboboxItem>
+          <ComboboxItem value="Page"><a href="/combobox/Basic/" onClick={(event) => event.preventDefault()}>Page</a></ComboboxItem>
+          <ComboboxItem value="Place"><a href="#place">Place</a></ComboboxItem>
+          <ComboboxItem value="Plain"><a>Plain</a></ComboboxItem>
+        </ComboboxList>
+      </ComboboxContent>
+    </Combobox>
+  </Watch>
 );
 
 const Refusing = ({ children }: { children: Children }) => (
@@ -376,28 +374,26 @@ const Refusing = ({ children }: { children: Children }) => (
 );
 const Clicked = ({ children }: { children: Children }) => <ComboboxChip onClick={() => record("chip")}>{children}</ComboboxChip>;
 export const ChipsRefuse = () => (
-  <div>
-    <Watch>
-      <Combobox multiple items={fruits} defaultValue={["Banana"]} name="fruit">
-        <ComboboxChips class="w-96"
-          onMouseDown={(event) => {
-            record("press");
-            event.preventDefault();
-          }}
-        >
-          <ComboboxValue
-            children={(values: string[]) => (
-              <>
-                {values.map((value) => <ComboboxChip>{value}</ComboboxChip>)}
-                <ComboboxChipsInput aria-label="Fruits" />
-              </>
-            )}
-          />
-        </ComboboxChips>
-        <ComboboxContent>{list()}</ComboboxContent>
-      </Combobox>
-    </Watch>
-  </div>
+  <Watch>
+    <Combobox multiple items={fruits} defaultValue={["Banana"]} name="fruit">
+      <ComboboxChips class="w-96"
+        onMouseDown={(event) => {
+          record("press");
+          event.preventDefault();
+        }}
+      >
+        <ComboboxValue
+          children={(values: string[]) => (
+            <>
+              {values.map((value) => <ComboboxChip>{value}</ComboboxChip>)}
+              <ComboboxChipsInput aria-label="Fruits" />
+            </>
+          )}
+        />
+      </ComboboxChips>
+      <ComboboxContent>{list()}</ComboboxContent>
+    </Combobox>
+  </Watch>
 );
 export const ChipRefuse = () => (
   <Watch>

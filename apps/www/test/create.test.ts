@@ -84,6 +84,24 @@ test.describe("create", () => {
     await expect.poll(() => new URL(page.url()).searchParams.get("preset")).toBe("b2D0wqNxT");
   });
 
+  test("the toasts of an example take the chosen style, where shadcn has them", async ({ page }) => {
+    await open(page, "/create/?style=lyra&item=sonner-example");
+    const frame = page.frameLocator('iframe[title="Preview"]');
+    const middle = await frame.locator("html").evaluate(() => innerWidth / 2);
+    await frame.getByRole("button", { name: "Show Toast" }).first().click();
+    const sonner = frame.locator("[data-sonner-toast]");
+    await expect(sonner).toContainText("Event has been created");
+    await expect(sonner).toHaveCSS("border-radius", "0px");
+    await expect.poll(() => sonner.evaluate((toast) => toast.getBoundingClientRect().top)).toBe(24);
+    expect(Math.abs((await sonner.evaluate((toast) => toast.getBoundingClientRect().left + toast.getBoundingClientRect().width / 2)) - middle)).toBeLessThan(1);
+
+    await open(page, "/create/?style=lyra&item=toast-example");
+    await frame.getByRole("button", { name: "Show Toast" }).first().click();
+    const toast = frame.locator("[data-slot=toast]");
+    await expect(toast).toContainText("Sunday, December 3 at 9:00 AM");
+    await expect(toast).toHaveCSS("border-radius", "0px");
+  });
+
   test("the preview goes to an example that is searched for", async ({ page }) => {
     await open(page, "/create/");
     await page.keyboard.press("Control+p");

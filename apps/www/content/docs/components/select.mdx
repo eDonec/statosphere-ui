@@ -112,7 +112,7 @@ To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
 
 ### Select
 
-The root. A value may be a text, a number or an object. `null` is no choice.
+The root. A value may be a text, a number or an object. `null` is no choice. Two objects with the same `value`, or without one the same content, are one item. Base UI compares with `Object.is`. Give `isItemEqualToValue` to decide otherwise.
 
 | Prop | Type | Default |
 | --- | --- | --- |

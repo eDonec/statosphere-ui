@@ -288,7 +288,8 @@ test.describe("a Combobox and the page", () => {
     const field = page.getByRole("combobox", { name: "Fruit" });
     await field.click();
     await expect(page.getByRole("option", { selected: true })).toHaveText(["apple"]);
-    await button(page, "Set").click();
+    await press(page, "Set");
+    await page.mouse.click(1000, 650);
     await expect(page.getByRole("listbox")).toBeHidden();
     await field.click();
     await expect(page.getByRole("option", { selected: true })).toHaveText(["cherry"]);
@@ -313,7 +314,8 @@ for (const [kind, where] of [["Menu", ""], ["MenuAway", " with its triggers else
 
 test("a Dropdown Menu with its trigger elsewhere follows the pointer only when the trigger opened it", async ({ page, visit }) => {
   await visit("edges/MenuAwayHover");
-  await button(page, "Show").click();
+  await button(page, "Show").focus();
+  await page.keyboard.press("Enter");
   await expect(popup(page)).toBeVisible();
   await settled(page);
   await popup(page).hover();
@@ -563,3 +565,23 @@ test.describe("rows that the page hides with CSS are skipped by the arrows and b
     await expect(item("Second")).toBeFocused();
   });
 });
+
+for (const [kind, role] of [["Menu", "menu"], ["Select", "listbox"], ["Combobox", "listbox"]] as const)
+  test(`a long press on a ${kind} released on a pseudo element of its trigger leaves it open, and further out closes it`, async ({ page, visit }) => {
+    await visit(`edges/Wide${kind}`);
+    const trigger = page.locator("[aria-haspopup]").first();
+    const box = (await trigger.boundingBox())!;
+    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+    for (const [left, open] of [[20, true], [80, false]] as const) {
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await expect(page.getByRole(role)).toBeVisible();
+      await page.mouse.move(box.x - left, y, { steps: 4 });
+      await page.waitForTimeout(500);
+      await page.mouse.up();
+      await settled(page);
+      await expect(page.getByRole(role)).toBeVisible({ visible: open });
+      if (open) await page.keyboard.press("Escape");
+      await expect(page.getByRole(role)).toBeHidden();
+    }
+  });

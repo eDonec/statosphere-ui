@@ -19,7 +19,7 @@ const slowly = (page: Page) =>
   page.evaluate(() => {
     const sheet = new CSSStyleSheet();
     sheet.replaceSync(
-      "@keyframes slow { from { opacity: 0.2 } } @keyframes other { from { opacity: 0.3 } } @keyframes endless { to { outline-offset: 1px } } [data-testid=content] { animation: slow 60s !important; transition: none !important } [data-testid=content].other { animation-name: other !important } [data-testid=content] > :first-child { animation: endless 1s infinite !important }",
+      "@keyframes slow { from { opacity: 0.2 } } @keyframes other { from { opacity: 0.3 } } @keyframes endless { to { outline-offset: 1px } } [data-testid=content]:is(:popover-open, :popover-open *, [open], [open] *) { animation: slow 60s !important } [data-testid=content] { transition: none !important } [data-testid=content].other:is(:popover-open, :popover-open *, [open], [open] *) { animation-name: other !important } [data-testid=content] > :first-child { animation: endless 1s infinite !important }",
     );
     document.adoptedStyleSheets.push(sheet);
   });

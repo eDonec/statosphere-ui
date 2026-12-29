@@ -3,9 +3,10 @@ import { follow, triggersOf } from "./popup";
 
 export type { MenuOptions };
 
-const within = ({ clientX: x, clientY: y }: MouseEvent, element: Element): boolean => {
+const within = (event: MouseEvent, element: Element): boolean => {
+  const { clientX: x, clientY: y } = event;
   const { left, right, top, bottom } = element.getBoundingClientRect();
-  return x >= left && x <= right && y >= top && y <= bottom;
+  return element.contains(event.target as Node) || (x >= left && x <= right && y >= top && y <= bottom);
 };
 
 export default (menu: HTMLElement, options: MenuOptions) =>

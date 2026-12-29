@@ -44,5 +44,10 @@
       "calendar-controlled.test.ts > ModifiersToday > when another date is clicked > should update the footer",
       "calendar-controlled.test.ts > KeptRange > what the page selected stays when the page does not take the choice"
     ]
+  },
+  "behaviour-in-a-condition.md": {
+    "tests": [
+      "edges.test.ts > a Drawer > that leaves the page in a swipe leaves no trace of it"
+    ]
   }
 }

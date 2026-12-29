@@ -456,7 +456,7 @@
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > opening > defaultOpen opens without a highlight"
     },
     "<Combobox.Root /> > prop: defaultOpen > remains uncontrolled (can be closed via interaction)": {
-      "open": "docs/upstream/root-is-live-with-data.md"
+      "ported": "packages/ui/test/browser/held.test.ts > Combobox whose open state the page holds > `defaultOpen` opens it and a press outside closes it"
     },
     "<Combobox.Root /> > prop: defaultOpen > is overridden by controlled open={false}": {
       "ported": "packages/ui/test/browser/controlled.test.ts > Combobox from the page > open={false} wins over defaultOpen"

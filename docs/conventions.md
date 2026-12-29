@@ -255,6 +255,8 @@ The build warns above 2048 B of script for one component. One is over it on purp
 
 The docs site sets the budget at 4096 B, and the `Toaster` of Sonner is over it, with 4.7 KB. The one of Toast would be, with 5.0 KB, but its script is shared and not counted. Both were over it from the commit that ported them. Later fixes to toasts over dialogs added about 0.2 KB. The largest parts, with gzip:
 
+Two parts of the popups stay in the main script although few pages need them. Loaded on demand, the code for wrapped links took 154 B off Hover Card (3052 to 2898, gzip), and `follow` 119 B off a menu (4465 to 4346). For that the first opening depended on the network: a second file that comes late leaves the popup at the wrong place.
+
 | Sonner | B | Toast | B |
 | --- | --- | --- | --- |
 | Elements of the list, with a class and a style for each part | 1132 | Elements of the list, icons and small parts | 1234 |

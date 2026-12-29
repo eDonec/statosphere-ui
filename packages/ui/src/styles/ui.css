@@ -302,7 +302,7 @@
   &:where(.side-top, .side-bottom) {
     position-try-fallbacks:
       flip-inline, flip-block --back, flip-block --back flip-inline,
-      --beside, --beside flip-inline, flip-block --near, var(--again, flip-block --near);
+      --beside, --beside flip-inline, --to-edge, flip-block --back --to-edge, flip-block --near, --near, var(--again, --near);
 
     @supports (overlay: auto) {
       position-try-fallbacks: flip-inline, flip-block --back, flip-block --back flip-inline, --beside, flip-block --near;
@@ -310,7 +310,7 @@
   }
 
   &.along-x-center {
-    position-try-fallbacks: flip-block --back, --beside, --beside flip-inline, flip-block --near, var(--again, flip-block --near);
+    position-try-fallbacks: flip-block --back, --beside, --beside flip-inline, flip-block --near, --near, var(--again, --near);
   }
 
   &:where(.side-left, .side-right, .side-inline-start, .side-inline-end) {
@@ -446,7 +446,7 @@
 }
 
 @utility along-x-start {
-  --beside: span-self-y-end;
+  --beside: span-y-end;
   --along: span-x-end;
   --origin-x: left;
   --beside-gap: var(--align-offset, 0px) 5px;
@@ -469,7 +469,7 @@
 }
 
 @utility along-x-end {
-  --beside: span-self-y-start;
+  --beside: span-y-start;
   --along: span-x-start;
   --origin-x: right;
   --beside-gap: 5px var(--align-offset, 0px);

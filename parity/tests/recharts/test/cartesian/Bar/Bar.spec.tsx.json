@@ -1,7 +1,7 @@
 {
   "source": "test/cartesian/Bar/Bar.spec.tsx",
   "standing": {
-    "later": "docs/exclusions/later.md"
+    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
   },
   "cases": [
     "<Bar /> as a child of ComposedChart > should render rectangles in horizontal Bar",

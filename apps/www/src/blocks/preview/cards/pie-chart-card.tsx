@@ -2,7 +2,6 @@ import { Badge } from "@statosphere/ui/badge"
 import {
   Card,
   CardAction,
-  CardContent,
   CardDescription,
   CardFooter,
   CardHeader,
@@ -33,9 +32,6 @@ export function PieChartCard() {
           <Badge variant="outline">{top.browser}</Badge>
         </CardAction>
       </CardHeader>
-      <CardContent class="pt-0">
-        <div data-later="chart" class="mx-auto aspect-square max-h-[190px]" />
-      </CardContent>
       <CardFooter class="flex-col items-stretch gap-2">
         <div class="flex items-center text-xs">
           <span class="font-medium">{top.browser}</span>

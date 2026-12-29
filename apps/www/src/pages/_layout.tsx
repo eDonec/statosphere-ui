@@ -19,7 +19,7 @@ const alone = /^\/(view|preview)\//;
 const designer = /^\/(create|typeset)\//;
 const docs = /^\/docs\//;
 const soft = /^\/(blocks|examples)\//;
-const styledByPage = /^\/(|404\/|(colors|examples|blocks|charts|create|typeset)\/.*)$/;
+const styledByPage = /^\/(|404\/|(colors|examples|blocks|create|typeset)\/.*)$/;
 
 export default function Root({ children, url }: LayoutProps) {
   return (

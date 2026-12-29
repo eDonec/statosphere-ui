@@ -1,7 +1,7 @@
 import { join } from "node:path";
 import type { Alias } from "./collect.ts";
 
-export type Standing = { excluded: string } | { later: string };
+export type Standing = { excluded: string };
 
 export interface Rule {
   files: RegExp;
@@ -120,7 +120,7 @@ export const sources: Record<string, Source> = {
   recharts: {
     folder: "libs/recharts",
     tests: /\.(?:test|spec|spec-vr)\.tsx?$/,
-    rules: [{ files: /./, component: "chart", standing: { later: "docs/exclusions/later.md" } }],
+    rules: [{ files: /./, component: "chart", standing: { excluded: "Charts are not part of this port (owner, 2026-12-29)" } }],
   },
 };
 

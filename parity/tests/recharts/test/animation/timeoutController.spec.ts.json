@@ -1,7 +1,7 @@
 {
   "source": "test/animation/timeoutController.spec.ts",
   "standing": {
-    "later": "docs/exclusions/later.md"
+    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
   },
   "cases": [
     "RequestAnimationFrameTimeoutController > should call requestAnimationFrame with a callback",

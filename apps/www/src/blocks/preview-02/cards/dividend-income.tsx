@@ -21,21 +21,45 @@ const HOLDINGS = [
     name: "Vanguard VIG",
     shares: "450 Shares",
     amount: "$1,842.10",
+    data: [
+      { q: "Q1", value: 380 },
+      { q: "Q2", value: 420 },
+      { q: "Q3", value: 390 },
+      { q: "Q4", value: 652 },
+    ],
   },
   {
     name: "S&P 500 VOO",
     shares: "112 Shares",
     amount: "$928.40",
+    data: [
+      { q: "Q1", value: 180 },
+      { q: "Q2", value: 210 },
+      { q: "Q3", value: 320 },
+      { q: "Q4", value: 218 },
+    ],
   },
   {
     name: "Apple AAPL",
     shares: "85 Shares",
     amount: "$340.00",
+    data: [
+      { q: "Q1", value: 60 },
+      { q: "Q2", value: 70 },
+      { q: "Q3", value: 120 },
+      { q: "Q4", value: 90 },
+    ],
   },
   {
     name: "Realty Income",
     shares: "320 Shares",
     amount: "$1,139.50",
+    data: [
+      { q: "Q1", value: 240 },
+      { q: "Q2", value: 260 },
+      { q: "Q3", value: 280 },
+      { q: "Q4", value: 360 },
+    ],
   },
 ]
 
@@ -67,7 +91,20 @@ export function DividendIncome() {
                 <ItemTitle>{holding.name}</ItemTitle>
                 <ItemDescription>{holding.shares}</ItemDescription>
               </ItemContent>
-              <div data-later="chart" class="aspect-video hidden h-8 w-24 md:block" />
+              <div
+                class="hidden h-8 w-24 items-end gap-1 md:flex"
+                role="img"
+                aria-label={`${holding.name} quarterly dividends`}
+              >
+                {holding.data.map((item) => (
+                  <div
+                    class="min-h-1 flex-1 rounded-t-sm bg-chart-2"
+                    style={{
+                      height: `${(item.value / Math.max(...holding.data.map((point) => point.value))) * 100}%`,
+                    }}
+                  />
+                ))}
+              </div>
               <span class="hidden text-sm font-semibold tabular-nums md:block">
                 {holding.amount}
               </span>

@@ -1,10 +1,8 @@
 import { Button } from "@statosphere/ui/button";
 import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "@statosphere/ui/drawer";
-import { IconTrendingUp } from "@statosphere/ui/icons/tabler";
 import { Input } from "@statosphere/ui/input";
 import { Label } from "@statosphere/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@statosphere/ui/select";
-import { Separator } from "@statosphere/ui/separator";
 import type { Section } from "./data";
 
 const types = ["Table of Contents", "Executive Summary", "Technical Approach", "Design", "Capabilities", "Focus Documents", "Narrative", "Cover Page"];
@@ -40,20 +38,9 @@ export const SectionViewer = ({ item }: { item: Section }) => (
     <DrawerContent>
       <DrawerHeader class="gap-1">
         <DrawerTitle>{item.header}</DrawerTitle>
-        <DrawerDescription>Showing total visitors for the last 6 months</DrawerDescription>
+        <DrawerDescription>Edit this section of the document</DrawerDescription>
       </DrawerHeader>
       <div class="flex flex-col gap-4 overflow-y-auto px-4 text-sm">
-        <div data-later="chart" class="aspect-video" />
-        <Separator />
-        <div class="grid gap-2">
-          <div class="flex gap-2 leading-none font-medium">
-            Trending up by 5.2% this month <IconTrendingUp class="size-4" />
-          </div>
-          <div class="text-muted-foreground">
-            Showing total visitors for the last 6 months. This is just some random text to test the layout. It spans multiple lines and should wrap around.
-          </div>
-        </div>
-        <Separator />
         <form class="flex flex-col gap-4">
           <Text id={`header-${item.id}`} label="Header" value={item.header} />
           <div class="grid grid-cols-2 gap-4">

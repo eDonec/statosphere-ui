@@ -26,7 +26,7 @@ A state is one of
   --ported "<file> > <describe> > <test>"    --covered "<file> > <test>"
   --excluded "<reason>"                      --open ["docs/upstream/<slug>.md"]`;
 
-const states: State[] = ["ported", "covered", "excluded", "later", "open"];
+const states: State[] = ["ported", "covered", "excluded", "open"];
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -64,7 +64,7 @@ function rowsOf(component: string | undefined): Row[] {
 function totals() {
   const rows = readRows();
   const counts = new Map<string, Record<State, number>>();
-  const empty = (): Record<State, number> => ({ ported: 0, covered: 0, excluded: 0, later: 0, open: 0 });
+  const empty = (): Record<State, number> => ({ ported: 0, covered: 0, excluded: 0, open: 0 });
   const sum = empty();
   for (const { component, entry } of rows) {
     const own = counts.get(component) ?? empty();
@@ -77,8 +77,8 @@ function totals() {
   print("component".padEnd(20) + states.map((state) => state.padStart(10)).join(""));
   for (const [name, count] of [...counts].sort(([a], [b]) => a.localeCompare(b))) print(line(name, count));
   print(line("total", sum));
-  const due = rows.length - sum.later - sum.excluded;
-  print(`\n${sum.ported + sum.covered} of ${due} done. ${sum.excluded} excluded, ${sum.later} later and not counted.`);
+  const due = rows.length - sum.excluded;
+  print(`\n${sum.ported + sum.covered} of ${due} done. ${sum.excluded} excluded.`);
 }
 
 function list(component: string) {
@@ -136,13 +136,11 @@ function check(component: string | undefined) {
   const verify = createVerifier();
   const problems: string[] = [];
   let open = 0;
-  let later = 0;
 
   for (const { origin, file, name, entry } of rowsOf(component)) {
     const where = `${origin}: ${file} > ${name}`;
     const state = stateOf(entry);
     if (state === "open") open += 1;
-    if (state === "later") later += 1;
     if (typeof entry === "string") {
       if (entry !== "open") problems.push(`${where}\n    unknown entry ${JSON.stringify(entry)}`);
       continue;
@@ -169,9 +167,8 @@ function check(component: string | undefined) {
 
   for (const problem of problems) print(problem);
   if (open > 0) print(`${open} open.`);
-  if (later > 0) print(`${later} later: the port is not complete without them.`);
   if (problems.length > 0) print(`${problems.length} not proved.`);
-  if (problems.length > 0 || (open + later > 0 && !values.claims)) process.exit(1);
+  if (problems.length > 0 || (open > 0 && !values.claims)) process.exit(1);
   print("Every claim is proved.");
 }
 

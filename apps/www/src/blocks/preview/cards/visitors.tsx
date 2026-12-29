@@ -2,7 +2,6 @@ import { Badge } from "@statosphere/ui/badge"
 import {
   Card,
   CardAction,
-  CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
@@ -28,7 +27,7 @@ const trendPrefix = trendPercent > 0 ? "+" : ""
 
 export function Visitors() {
   return (
-    <Card class="pb-0">
+    <Card>
       <CardHeader>
         <CardTitle>Visitors</CardTitle>
         <CardDescription>Last 6 months </CardDescription>
@@ -39,9 +38,6 @@ export function Visitors() {
           </Badge>
         </CardAction>
       </CardHeader>
-      <CardContent class="px-0">
-        <div data-later="chart" class="aspect-video h-48 w-full" />
-      </CardContent>
     </Card>
   )
 }

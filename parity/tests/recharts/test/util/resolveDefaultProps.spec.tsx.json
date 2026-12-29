@@ -1,7 +1,7 @@
 {
   "source": "test/util/resolveDefaultProps.spec.tsx",
   "standing": {
-    "later": "docs/exclusions/later.md"
+    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
   },
   "cases": [
     "resolveDefaultProps > should return original object if all properties are already defined",

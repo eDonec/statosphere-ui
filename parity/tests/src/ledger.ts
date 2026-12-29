@@ -23,10 +23,10 @@ export interface Row {
   path: string;
   name: string;
   component: string;
-  entry: Entry | { later: string };
+  entry: Entry;
 }
 
-export type State = "open" | "ported" | "covered" | "excluded" | "later";
+export type State = "open" | "ported" | "covered" | "excluded";
 
 export const root = resolve(import.meta.dirname, "../../..");
 export const ledgerFolder = resolve(import.meta.dirname, "..");
@@ -77,7 +77,7 @@ export function readRows(): Row[] {
 }
 
 function initialEntry(name: string, skipped: boolean, standing?: Standing): Entry {
-  if (standing && "excluded" in standing) return standing;
+  if (standing) return standing;
   if (skipped) return { excluded: "The source skips this case itself." };
   if (/(?:^| > )ref > attaches the ref$/.test(name)) return { excluded: "Tests the forwarding of a React ref." };
   return "open";

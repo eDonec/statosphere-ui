@@ -1,0 +1,9 @@
+{
+  "title": "Sidebar 15",
+  "description": "A left and right sidebar.",
+  "page": "dashboard",
+  "categories": [
+    "sidebar",
+    "dashboard"
+  ]
+}

@@ -81,3 +81,47 @@ test("a scene sets the four sliders of the light", async ({ page }) => {
   await card.getByRole("button", { name: "Dining" }).click();
   await expect.poll(() => card.getByRole("slider").evaluateAll((all) => all.map((one) => (one as HTMLInputElement).value))).toEqual(["50", "40", "20", "60"]);
 });
+
+test("the version of the documentation is switched", async ({ page }) => {
+  await page.goto("/view/vega/sidebar-01/");
+  const button = page.getByRole("button", { name: /Documentation/ });
+  await expect(button).toContainText("v1.0.1");
+  await button.click();
+  await page.getByRole("menuitem", { name: "v2.0.0-beta1" }).click();
+  await expect(button).toContainText("v2.0.0-beta1");
+});
+
+test("the team is switched, a group unfolds and the sidebar shrinks to its icons", async ({ page }) => {
+  await page.goto("/view/vega/sidebar-07/");
+  await page.getByRole("button", { name: /Acme Inc/ }).click();
+  await page.getByRole("menuitem", { name: /Evil Corp/ }).click();
+  await expect(page.getByRole("button", { name: /Evil Corp/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Genesis" })).toBeHidden();
+  await page.getByRole("button", { name: "Models" }).click();
+  await expect(page.getByRole("link", { name: "Genesis" })).toBeVisible();
+  const inset = page.getByRole("main");
+  const before = (await inset.boundingBox())!.x;
+  await page.locator("[data-slot=sidebar-trigger]").click();
+  await expect.poll(async () => (await inset.boundingBox())!.x).toBeLessThan(before - 150);
+});
+
+test("on a phone the menu of a project opens under its button", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/view/vega/sidebar-07/");
+  await page.locator("[data-slot=sidebar-trigger]").click();
+  const user = page.getByRole("button", { name: /Acme Inc/ });
+  await user.click();
+  const menu = page.getByRole("menu");
+  await expect(menu).toBeVisible();
+  const [below, above] = [(await menu.boundingBox())!, (await user.boundingBox())!];
+  expect(below.y).toBeGreaterThanOrEqual(above.y + above.height);
+  expect(below.x + below.width).toBeLessThanOrEqual(390);
+});
+
+test("the button in the header folds the sidebar", async ({ page }) => {
+  await page.goto("/view/vega/sidebar-16/");
+  const link = page.getByRole("link", { name: "Design Engineering" });
+  await expect(link).toBeInViewport();
+  await page.getByRole("button", { name: "Toggle Sidebar" }).first().click();
+  await expect(link).not.toBeInViewport();
+});

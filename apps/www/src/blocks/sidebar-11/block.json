@@ -1,0 +1,9 @@
+{
+  "title": "Sidebar 11",
+  "description": "A sidebar with a collapsible file tree.",
+  "page": "dashboard",
+  "categories": [
+    "sidebar",
+    "dashboard"
+  ]
+}

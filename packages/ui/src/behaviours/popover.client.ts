@@ -1,7 +1,7 @@
 import { tabbables } from "../lib/tabbable";
-import { clickedOutside, follow, leave, opener, reflect, resized, seen, shield, triggersOf } from "./popup";
+import { clickedOutside, opener, reflect, resized, seen, shield, triggersOf } from "./popup";
 
-export default (popup: HTMLElement, { open, first, last }: { open?: boolean; first?: string | false; last?: string | false }) => {
+export default (popup: HTMLElement, { open }: { open?: boolean }) => {
   const stop = new AbortController();
   const { signal } = stop;
   const triggers = (): HTMLElement[] => [...triggersOf(popup)];
@@ -18,28 +18,28 @@ export default (popup: HTMLElement, { open, first, last }: { open?: boolean; fir
   let touched = false;
   let within = false;
   let left = false;
+  let held = false;
   let pressed: HTMLElement | undefined;
   let source: HTMLElement | undefined;
   let before: Element | null = null;
   const begin = (): void => {
     before = document.activeElement;
     source = pressed ?? document.getElementById(popup.dataset.trigger ?? "") ?? undefined;
-    if (source) follow(popup, source, false);
     if (!pressed && before !== document.body) source = undefined;
   };
   const lost = new MutationObserver(() =>
     requestAnimationFrame(() => {
       const active = document.activeElement;
-      if (within && (active === document.body || (active !== popup && popup.contains(active) && !seen(active!))) && isOpen()) popup.focus({ preventScroll: true });
+      if (within && (active === document.body || (active !== popup && active?.closest("[popover]") === popup && !seen(active))) && isOpen()) popup.focus({ preventScroll: true });
     }),
   );
   const dismiss = (): void => {
     if (popup.dispatchEvent(new Event("cancel", { cancelable: true }))) popup.hidePopover();
   };
   const enter = (): void => {
-    if (first === false || popup.contains(document.activeElement)) return;
+    if ("unfocused" in popup.dataset || popup.contains(document.activeElement)) return;
     const [one] = tabbables(popup);
-    ((first && document.getElementById(first)) || (popup.querySelector<HTMLElement>("[autofocus]") ?? (touched ? popup : (one ?? popup)))).focus({ preventScroll: true });
+    (popup.querySelector<HTMLElement>("[autofocus]") ?? (touched ? popup : (one ?? popup))).focus({ preventScroll: true });
   };
   shield(popup, signal);
   clickedOutside(popup, triggers, signal, dismiss);
@@ -59,10 +59,7 @@ export default (popup: HTMLElement, { open, first, last }: { open?: boolean; fir
       if (shown) {
         lost.observe(popup, { attributes: true, childList: true, subtree: true });
         replaced.observe(document.body, { childList: true, subtree: true });
-      } else {
-        within = false;
-        if (last !== undefined) leave(last, triggers().find((trigger) => trigger === document.activeElement));
-      }
+      } else within = false;
       if (shown && !hovered) enter();
     },
     { signal },
@@ -72,18 +69,7 @@ export default (popup: HTMLElement, { open, first, last }: { open?: boolean; fir
     (event) => {
       if (event.target !== popup) return;
       if (event.newState === "open") begin();
-      else if (last === undefined && (popup.contains(document.activeElement) || (document.activeElement === document.body && !left && !("hovered" in popup.dataset)))) ((source?.isConnected && source) || (before === document.body ? opener(popup) : (before as HTMLElement | null)))?.focus({ preventScroll: true });
-    },
-    { signal },
-  );
-  popup.addEventListener(
-    "follow",
-    () => {
-      const named = document.getElementById(popup.dataset.trigger ?? "");
-      if (!named) return;
-      follow(popup, named, false);
-      reflect(popup, true);
-      for (const trigger of triggers()) trigger.toggleAttribute("data-popup-open", trigger === named);
+      else if (popup.contains(document.activeElement) || (document.activeElement === document.body && !left && !("hovered" in popup.dataset))) ((source?.isConnected && source) || (before === document.body ? opener(popup) : (before as HTMLElement | null)))?.focus({ preventScroll: true });
     },
     { signal },
   );
@@ -94,7 +80,7 @@ export default (popup: HTMLElement, { open, first, last }: { open?: boolean; fir
       const parts = [popup, ...triggers()];
       if (!isOpen() || !(relatedTarget instanceof Node) || !parts.some((part) => part.contains(target as Node))) return;
       if (popup.contains(target as Node)) within = false;
-      if ("hovered" in popup.dataset || parts.some((part) => part.contains(relatedTarget))) return;
+      if (held || "hovered" in popup.dataset || parts.some((part) => part.contains(relatedTarget))) return;
       left = true;
       dismiss();
       left = false;
@@ -106,6 +92,14 @@ export default (popup: HTMLElement, { open, first, last }: { open?: boolean; fir
     ({ target }) => {
       pressed = triggers().find((trigger) => trigger.contains(target as Node));
       setTimeout(() => (pressed = undefined));
+    },
+    { signal, capture: true },
+  );
+  document.addEventListener(
+    "mousedown",
+    ({ target }) => {
+      held = triggers().some((trigger) => trigger.contains(target as Node));
+      setTimeout(() => (held = false));
     },
     { signal, capture: true },
   );

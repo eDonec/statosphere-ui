@@ -138,7 +138,7 @@ export default (list: HTMLElement, { plain, begin, last, of: id }: SelectOptions
   };
   const show = (at?: number, told = false): void => {
     if (isOpen() || fixed() || !(told || ask(true))) return;
-    if (!told || begin) before = document.activeElement;
+    if (!back) before = document.activeElement;
     own = true;
     popup.showPopover();
     own = false;
@@ -174,8 +174,8 @@ export default (list: HTMLElement, { plain, begin, last, of: id }: SelectOptions
     clearTimeout(scrolling);
     if (isOpen()) return;
     if (back) {
-      back = false;
       show(undefined, true);
+      back = false;
       return;
     }
     settle();

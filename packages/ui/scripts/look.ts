@@ -21,7 +21,11 @@ const fitted = (name: string, params: string): string => {
     .join(" ");
 };
 
-const narrowed = (params: string): string => params.replaceAll(/(?<=(?:^|\s)\S*has-\S*:)\*:data-(\[[^\]]*\]):/g, (_, state: string) => `[&>[data-${state.slice(1)}]:`);
+const narrowed = (params: string): string =>
+  params
+    .replaceAll(/(?<=(?:^|\s)\S*has-\S*:)\*:data-(\[[^\]]*\]):/g, (_, state: string) => `[&>[data-${state.slice(1)}]:`)
+    .replaceAll(/(?<=^|[\s:])\*\*:/g, "[&_*]:")
+    .replaceAll(/(?<=^|[\s:])\*:/g, "[&>*]:");
 
 const logical = (params: string): string => params.split(/\s+/).flatMap(directed).join(" ");
 

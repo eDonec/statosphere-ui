@@ -1,4 +1,4 @@
-import { ended } from "./popup";
+import { ended } from "./ended";
 
 export interface Choice {
   options(): HTMLElement[];

@@ -1,5 +1,7 @@
 import type { Children } from "statosphere";
+import closeOnLeave from "../behaviours/close-on-leave.client";
 import behaviour, { type ModalOptions } from "../behaviours/modal.client";
+import trapFocus from "../behaviours/trap-focus.client";
 import { cn } from "./cn";
 import { Opening, type OpenProps } from "./opening";
 import type { Props } from "./props";
@@ -34,13 +36,15 @@ export function ModalRoot({ id: given, modal = true, disablePointerDismissal = f
     modal: modal === true,
     dismissable: !disablePointerDismissal,
     nested,
-    options: { open: (open === undefined && defaultOpen) || undefined, trap: modal === "trap-focus" || undefined },
+    options: { open: (open === undefined && defaultOpen) || undefined },
   };
   return (
     <Modal.Provider value={root}>
       <Outside.Provider value={root}>
         <Inside.Provider value={true}>{children}</Inside.Provider>
       </Outside.Provider>
+      {modal === "trap-focus" && <span hidden use={trapFocus.with({ of: id })} />}
+      {modal === false && !disablePointerDismissal && <span hidden use={closeOnLeave.with({ of: id })} />}
       {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id} open={open} triggerId={triggerId} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
     </Modal.Provider>
   );

@@ -176,3 +176,17 @@ export const Touch = () => (
     <Sample name="wide" root={{ modal: true }} content={{ style: { width: "calc(100vw - 10px)", "max-width": "none" } }} />
   </div>
 );
+
+export const ManyPopovers = () => (
+  <div>
+    {Array.from({ length: 20 }, (_, row) => (
+      <Popover>
+        <PopoverTrigger>Row {row + 1}</PopoverTrigger>
+        <PopoverContent>
+          <button type="button">Edit</button>
+        </PopoverContent>
+      </Popover>
+    ))}
+    <button type="button">Elsewhere</button>
+  </div>
+);

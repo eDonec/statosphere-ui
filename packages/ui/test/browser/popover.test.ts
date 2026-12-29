@@ -394,3 +394,37 @@ test("the shield measures its layers once for an opening", async ({ page, visit 
   await settled(page);
   expect(await page.evaluate(() => (window as unknown as { read: number }).read)).toBe(await page.locator("[data-shield]").count());
 });
+
+test("closed popovers do not search the page when they start or when the page is pressed", async ({ page, visit }) => {
+  await page.addInitScript(() => {
+    const seen = { popups: new Set<EventTarget>(), searches: 0 };
+    Object.assign(window, { seen });
+    const listen = EventTarget.prototype.addEventListener;
+    EventTarget.prototype.addEventListener = function (this: EventTarget, ...given: Parameters<typeof listen>) {
+      if (given[0] === "stay" && this instanceof Element && this.hasAttribute("popover")) seen.popups.add(this);
+      return listen.apply(this, given);
+    };
+    const search = Document.prototype.querySelectorAll;
+    Document.prototype.querySelectorAll = function (this: Document, selector: string) {
+      if (selector.includes("popovertarget")) seen.searches++;
+      return search.call(this, selector);
+    } as typeof search;
+  });
+  await visit("popover/ManyPopovers");
+  const seen = (): Promise<[number, number]> =>
+    page.evaluate(() => {
+      const { popups, searches } = (window as unknown as { seen: { popups: Set<EventTarget>; searches: number } }).seen;
+      return [popups.size, searches];
+    });
+  await expect.poll(async () => (await seen())[0]).toBe(20);
+  const last = page.getByRole("button", { name: "Row 20", exact: true });
+  await expect(last).toHaveAttribute("aria-expanded", "false");
+  await page.getByRole("button", { name: "Row 1", exact: true }).focus();
+  await page.getByRole("button", { name: "Elsewhere", exact: true }).click();
+  expect((await seen())[1]).toBe(0);
+  await last.click();
+  await expect(last).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Escape");
+  await expect(last).toHaveAttribute("aria-expanded", "false");
+  await expect(last).toBeFocused();
+});

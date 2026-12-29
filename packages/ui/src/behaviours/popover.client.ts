@@ -1,10 +1,11 @@
 import { tabbables } from "../lib/tabbable";
-import { clickedOutside, opener, reflect, resized, seen, triggersOf } from "./popup";
+import { clickedOutside, namedBy, opener, reflect, resized, seen, triggersOf } from "./popup";
 
 export default (popup: HTMLElement, { open }: { open?: boolean }) => {
   const stop = new AbortController();
   const { signal } = stop;
   const triggers = (): HTMLElement[] => [...triggersOf(popup)];
+  const triggerAt = (target: EventTarget | null): HTMLElement | undefined => (target as Element).closest?.<HTMLElement>(namedBy(popup)) ?? undefined;
   const isOpen = (): boolean => popup.matches(":popover-open");
   const mark = (): void => {
     reflect(popup, isOpen());
@@ -76,8 +77,9 @@ export default (popup: HTMLElement, { open }: { open?: boolean }) => {
   document.addEventListener(
     "focusout",
     ({ target, relatedTarget }) => {
+      if (!isOpen()) return;
       const parts = [popup, ...triggers()];
-      if (!isOpen() || !(relatedTarget instanceof Node) || !parts.some((part) => part.contains(target as Node))) return;
+      if (!(relatedTarget instanceof Node) || !parts.some((part) => part.contains(target as Node))) return;
       if (popup.contains(target as Node)) within = false;
       if (held || "hovered" in popup.dataset || parts.some((part) => part.contains(relatedTarget))) return;
       left = true;
@@ -89,7 +91,7 @@ export default (popup: HTMLElement, { open }: { open?: boolean }) => {
   document.addEventListener(
     "click",
     ({ target }) => {
-      pressed = triggers().find((trigger) => trigger.contains(target as Node));
+      pressed = triggerAt(target);
       setTimeout(() => (pressed = undefined));
     },
     { signal, capture: true },
@@ -97,7 +99,7 @@ export default (popup: HTMLElement, { open }: { open?: boolean }) => {
   document.addEventListener(
     "mousedown",
     ({ target }) => {
-      held = triggers().some((trigger) => trigger.contains(target as Node));
+      held = !!triggerAt(target);
       setTimeout(() => (held = false));
     },
     { signal, capture: true },
@@ -105,7 +107,7 @@ export default (popup: HTMLElement, { open }: { open?: boolean }) => {
   document.addEventListener(
     "pointerdown",
     ({ target, pointerType }) => {
-      if (!triggers().some((trigger) => trigger.contains(target as Node))) return;
+      if (!triggerAt(target)) return;
       touched = pointerType === "touch";
       if ("modal" in popup.dataset) popup.dataset.modal = touched ? "touch" : "";
     },
@@ -115,7 +117,7 @@ export default (popup: HTMLElement, { open }: { open?: boolean }) => {
     popup.showPopover();
     resized(popup, mark, signal);
   } else if (isOpen()) begin();
-  mark();
+  if (isOpen()) mark();
 
   return () => {
     stop.abort();

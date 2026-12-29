@@ -70,6 +70,7 @@ export function PopoverTrigger({ openOnHover = false, delay = 300, closeDelay = 
       data-slot="popover-trigger"
       attributes={{
         "aria-haspopup": "dialog",
+        "aria-expanded": "false",
         popovertarget: id,
         disabled: !!disabled,
         style: styled({ "anchor-name": `--${id}` }, style),

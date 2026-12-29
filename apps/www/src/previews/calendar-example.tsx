@@ -1,4 +1,4 @@
-import type { DateRange } from "@statosphere/ui/lib/dates";
+import { addDays, type DateRange, startOfMonth, today } from "@statosphere/ui/lib/dates";
 import {
   Example,
   ExampleWrapper,
@@ -19,7 +19,6 @@ import {
 } from "@statosphere/ui/popover";
 import { Icon } from "@statosphere/ui/icons";
 
-const year = new Date().getFullYear();
 const long = (date: string) => new Date(`${date}T00:00`).toLocaleDateString("en-US", { dateStyle: "long" });
 const short = (date: string) => new Date(`${date}T00:00`).toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" });
 
@@ -33,6 +32,10 @@ export default function CalendarExample() {
       <CalendarRange />
       <CalendarRangeMultipleMonths />
       <CalendarWithTime />
+      <CalendarWithPresets />
+      <DatePickerSimple />
+      <DataPickerWithDropdowns />
+      <DatePickerWithRange />
       <CalendarInCard />
       <CalendarInPopover />
     </ExampleWrapper>
@@ -105,6 +108,7 @@ function CalendarMultiple() {
 }
 
 function CalendarRange() {
+
   return (
     <Example
       title="Range"
@@ -127,6 +131,7 @@ function CalendarRange() {
 }
 
 function CalendarRangeMultipleMonths() {
+
   return (
     <Example
       title="Range Multiple Months"
@@ -175,6 +180,7 @@ function CalendarBookedDates() {
 }
 
 function CalendarWithTime() {
+
   return (
     <Example title="With Time">
       <Card size="sm" class="mx-auto w-fit">
@@ -238,7 +244,189 @@ function CalendarWithTime() {
   );
 }
 
+function CalendarWithPresets() {
+  let date = $state("XXXX-02-12");
+  let month = $state("XXXX-XX-01");
+
+  return (
+    <Example title="With Presets">
+      <Card class="mx-auto w-fit max-w-[300px]" size="sm">
+        <CardContent>
+          <Calendar
+            mode="single"
+            selected={date}
+            onSelect={(next) => (date = next ?? date)}
+            month={month}
+            onMonthChange={(next) => (month = next)}
+            fixedWeeks
+            class="p-0 [--cell-size:--spacing(9.5)]"
+          />
+        </CardContent>
+        <CardFooter class="flex flex-wrap gap-2 border-t">
+          {[
+            { label: "Today", value: 0 },
+            { label: "Tomorrow", value: 1 },
+            { label: "In 3 days", value: 3 },
+            { label: "In a week", value: 7 },
+            { label: "In 2 weeks", value: 14 },
+          ].map((preset) => (
+            <Button
+              variant="outline"
+              size="sm"
+              class="flex-1"
+              onClick={() => {
+                date = addDays(today(), preset.value);
+                month = startOfMonth(date);
+              }}
+            >
+              {preset.label}
+            </Button>
+          ))}
+        </CardFooter>
+      </Card>
+    </Example>
+  )
+}
+
+function DatePickerSimple() {
+  let date = $state<string | null>(null);
+
+  return (
+    <Example title="Date Picker Simple">
+      <Field class="mx-auto w-72">
+        <FieldLabel for="date-picker-simple">Date</FieldLabel>
+        <Popover>
+          <PopoverTrigger
+            render={
+              <Button
+                variant="outline"
+                id="date-picker-simple"
+                class="justify-start px-2.5 font-normal"
+              />
+            }
+          >
+            <Icon
+              lucide="CalendarIcon"
+              tabler="IconCalendar"
+              hugeicons="CalendarIcon"
+              phosphor="CalendarBlankIcon"
+              remixicon="RiCalendarLine"
+              data-icon="inline-start"
+            />
+            {date ? long(date) : "Pick a date"}
+          </PopoverTrigger>
+          <PopoverContent class="w-auto p-0" align="start">
+            <Calendar mode="single" selected={date} onSelect={(next) => (date = next)} />
+          </PopoverContent>
+        </Popover>
+      </Field>
+    </Example>
+  );
+}
+
+function DatePickerWithRange() {
+  let date = $state<DateRange | null>(null);
+
+  $client(() => {
+    const year = today().slice(0, 4);
+    date = { from: `${year}-01-20`, to: `${year}-02-09` };
+  });
+
+  return (
+    <Example title="Date Picker Range">
+      <Field class="mx-auto w-72">
+        <FieldLabel for="date-picker-range">Date Picker Range</FieldLabel>
+        <Popover>
+          <PopoverTrigger
+            render={
+              <Button
+                variant="outline"
+                id="date-picker-range"
+                class="justify-start px-2.5 font-normal"
+              />
+            }
+          >
+            <Icon
+              lucide="CalendarIcon"
+              tabler="IconCalendar"
+              hugeicons="CalendarIcon"
+              phosphor="CalendarBlankIcon"
+              remixicon="RiCalendarLine"
+              data-icon="inline-start"
+            />
+            {date?.from ? `${short(date.from)}${date.to ? ` - ${short(date.to)}` : ""}` : "Pick a date"}
+          </PopoverTrigger>
+          <PopoverContent class="w-auto p-0" align="start">
+            <Calendar
+              mode="range"
+              defaultMonth="XXXX-01-20"
+              selected={date}
+              onSelect={(next) => (date = next)}
+              numberOfMonths={2}
+            />
+          </PopoverContent>
+        </Popover>
+      </Field>
+    </Example>
+  );
+}
+
+function DataPickerWithDropdowns() {
+  let date = $state<string | null>(null);
+
+  return (
+    <Example title="Date Picker with Dropdowns">
+      <Field class="mx-auto w-72">
+        <Popover>
+          <FieldLabel for="date-picker-with-dropdowns-desktop">
+            Date
+          </FieldLabel>
+          <PopoverTrigger
+            render={
+              <Button
+                variant="outline"
+                id="date-picker-with-dropdowns-desktop"
+                class="justify-start px-2.5 font-normal"
+              />
+            }
+          >
+            {date ? long(date) : "Pick a date"}
+            <Icon
+              lucide="ChevronDownIcon"
+              tabler="IconChevronDown"
+              hugeicons="ArrowDownIcon"
+              phosphor="CaretDownIcon"
+              remixicon="RiArrowDownSLine"
+              data-icon="inline-start"
+              class="ml-auto"
+            />
+          </PopoverTrigger>
+          <PopoverContent class="w-auto p-0" align="start">
+            <Calendar
+              mode="single"
+              selected={date}
+              onSelect={(next) => (date = next)}
+              captionLayout="dropdown"
+            />
+            <div class="flex gap-2 border-t p-2">
+              <Button
+                variant="outline"
+                size="sm"
+                class="w-full"
+                onClick={(event) => event.currentTarget.closest<HTMLElement>("[popover]")!.hidePopover()}
+              >
+                Done
+              </Button>
+            </div>
+          </PopoverContent>
+        </Popover>
+      </Field>
+    </Example>
+  );
+}
+
 function CalendarWeekNumbers() {
+
   return (
     <Example title="Week Numbers" class="justify-center">
       <Card class="mx-auto w-fit p-0">

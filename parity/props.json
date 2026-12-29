@@ -6,12 +6,7 @@
     "calendar/Calendar.components": "docs/upstream/function-props.md",
     "carousel/Carousel.setApi": "docs/upstream/function-props.md. It is `onApi` until then, because client code can call a function prop only if its name starts with `on`",
     "collapsible/Collapsible.render": "docs/upstream/rest-props-through-context.md",
-    "context-menu/ContextMenuRadioGroup.value": "Branch tabs-value, controlled. Needs 0.9.0",
-    "dropdown-menu/DropdownMenuRadioGroup.value": "Branch tabs-value, controlled. Needs 0.9.0",
-    "menubar/MenubarRadioGroup.value": "Branch tabs-value, controlled. Needs 0.9.0",
-    "drawer/DrawerContent.initialFocus": "Branch tabs-value, with finalFocus",
-    "popover/PopoverTrigger.nativeButton": "After Button, with Enter and Space: docs/upstream/spread-object-hides-an-unset-prop.md",
-    "tabs/Tabs.value": "Branch tabs-value, controlled. Needs 0.9.0"
+    "popover/PopoverTrigger.nativeButton": "After Button, with Enter and Space: docs/upstream/spread-object-hides-an-unset-prop.md"
   },
   "never": {
     "button/Button.asChild": "An old name, in the page's text on moving from the Vaul or Radix version",

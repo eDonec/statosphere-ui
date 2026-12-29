@@ -2,7 +2,7 @@
   "source": "packages/react/src/use-render/useRender.test.tsx",
   "cases": {
     "useRender > render props does not overwrite className in a render function when unspecified": {
-      "covered": "packages/ui/test/unit/static.test.tsx > Badge > forwards custom props to the element a function renders"
+      "covered": "packages/ui/test/unit/conformance.tsx > Badge > forwards custom props to the element a function renders"
     },
     "useRender > refs are handled as expected": {
       "excluded": "Tests React refs, or what a component does on another render. A part here is HTML that is written once."
@@ -11,10 +11,10 @@
       "excluded": "Tests a component of the page without a tag of its own. Every part here has one."
     },
     "useRender > param: defaultTagName > renders the element with the default tag with no render prop": {
-      "covered": "packages/ui/test/unit/static.test.tsx > Badge > forwards custom props to the default element"
+      "covered": "packages/ui/test/unit/conformance.tsx > Badge > forwards custom props to the default element"
     },
     "useRender > param: defaultTagName > is overwritten by the render prop": {
-      "covered": "packages/ui/test/unit/static.test.tsx > Badge > renders the root with a function"
+      "covered": "packages/ui/test/unit/conformance.tsx > Badge > renders the root with a function"
     },
     "useRender > state to data attributes > converts state to data attributes automatically": {
       "excluded": "Tests `useRender`, with which the authors of React components turn a state into attributes. Here a part writes its `data-` attributes itself, and the tests of each component read them."

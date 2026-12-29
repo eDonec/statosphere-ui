@@ -53,8 +53,8 @@
     },
     "useRenderElement > prop: render > accepts render as a function that receives props and state": {
       "covered": [
-        "packages/ui/test/unit/static.test.tsx > Badge > renders the root with a function",
-        "packages/ui/test/unit/static.test.tsx > Badge > forwards custom props to the element a function renders"
+        "packages/ui/test/unit/conformance.tsx > Badge > renders the root with a function",
+        "packages/ui/test/unit/conformance.tsx > Badge > forwards custom props to the element a function renders"
       ],
       "difference": "The function gets the attributes, not the state, which the attributes hold."
     },
@@ -78,23 +78,23 @@
     },
     "useRenderElement > prop: render > accepts render as a React element and clones it with merged props": {
       "covered": [
-        "packages/ui/test/unit/static.test.tsx > Badge > forwards custom props to the component in render",
-        "packages/ui/test/unit/static.test.tsx > Badge > renders the root with a component"
+        "packages/ui/test/unit/conformance.tsx > Badge > forwards custom props to the component in render",
+        "packages/ui/test/unit/conformance.tsx > Badge > renders the root with a component"
       ]
     },
     "useRenderElement > prop: render > forwards ref to render element": {
       "excluded": "Tests React refs, or what a component does on another render. A part here is HTML that is written once."
     },
     "useRenderElement > prop: render > merges className from render element and component props": {
-      "covered": "packages/ui/test/unit/static.test.tsx > Badge > merges the class of the part and of the component in render"
+      "covered": "packages/ui/test/unit/conformance.tsx > Badge > merges the class of the part and of the component in render"
     },
     "useRenderElement > prop: render > merges className function with render element": {
       "excluded": "A class or a style that is a function of the state is an API of React components. The parts carry the state in `data-` attributes, and CSS reads them."
     },
     "useRenderElement > prop: render > merges style from render element and component props": {
       "covered": [
-        "packages/ui/test/unit/static.test.tsx > Badge > keeps the style of the component in render",
-        "packages/ui/test/unit/static.test.tsx > Badge > forwards the custom style defined on the component"
+        "packages/ui/test/unit/conformance.tsx > Badge > keeps the style of the component in render",
+        "packages/ui/test/unit/conformance.tsx > Badge > forwards the custom style defined on the component"
       ]
     },
     "useRenderElement > prop: render > merges style function with render element": {
@@ -111,10 +111,10 @@
       "excluded": "Tests React refs, or what a component does on another render. A part here is HTML that is written once."
     },
     "useRenderElement > EMPTY_OBJECT mutation safety > does not throw when className is provided with minimal props": {
-      "covered": "packages/ui/test/unit/static.test.tsx > Badge > applies the class"
+      "covered": "packages/ui/test/unit/conformance.tsx > Badge > applies the class"
     },
     "useRenderElement > EMPTY_OBJECT mutation safety > does not throw when style is provided with minimal props": {
-      "covered": "packages/ui/test/unit/static.test.tsx > Badge > forwards the custom style defined on the component"
+      "covered": "packages/ui/test/unit/conformance.tsx > Badge > forwards the custom style defined on the component"
     }
   }
 }

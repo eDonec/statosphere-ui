@@ -80,7 +80,7 @@
       "difference": "`preventDefault()` is what `preventBaseUIHandler()` is in Base UI."
     },
     "mergeProps > merges styles": {
-      "covered": "packages/ui/test/unit/static.test.tsx > Badge > forwards the custom style defined on the component"
+      "covered": "packages/ui/test/unit/conformance.tsx > Badge > forwards the custom style defined on the component"
     },
     "mergeProps > merges styles with undefined": {
       "excluded": "Tests the function that merges the props of React components. It has no counterpart here: StatoSphere has one element with attributes, and no props of parts to merge."
@@ -90,14 +90,14 @@
     },
     "mergeProps > merges classNames with rightmost first": {
       "covered": [
-        "packages/ui/test/unit/static.test.tsx > Badge > merges the class of the part and of the component in render",
-        "packages/ui/test/unit/static.test.tsx > Badge > applies the class"
+        "packages/ui/test/unit/conformance.tsx > Badge > merges the class of the part and of the component in render",
+        "packages/ui/test/unit/conformance.tsx > Badge > applies the class"
       ]
     },
     "mergeProps > merges multiple classNames": {
       "covered": [
-        "packages/ui/test/unit/static.test.tsx > Badge > merges the class of the part and of the component in render",
-        "packages/ui/test/unit/static.test.tsx > Badge > applies the class"
+        "packages/ui/test/unit/conformance.tsx > Badge > merges the class of the part and of the component in render",
+        "packages/ui/test/unit/conformance.tsx > Badge > applies the class"
       ]
     },
     "mergeProps > merges classNames with undefined": {

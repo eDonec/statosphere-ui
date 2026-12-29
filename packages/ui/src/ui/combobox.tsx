@@ -402,7 +402,7 @@ export function ComboboxItem({ class: look, value = null, disabled = false, chil
       data-slot="combobox-item"
       data-value={key(value)}
       data-json={jsonOf(value)}
-      data-label={isText(children) && String(children) === shown ? undefined : shown}
+      data-label={String(children) === shown ? undefined : shown}
       aria-selected={picked.some((one) => same(value, one))}
       class={cn(
         "cn-combobox-item relative flex w-full cursor-default items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",

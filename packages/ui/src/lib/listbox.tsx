@@ -6,7 +6,8 @@ export type Items<Value> = Readonly<Record<string, Children>> | readonly { value
 const field = (value: unknown, name: "value" | "label"): unknown => (value && typeof value === "object" && name in value ? (value as Record<string, unknown>)[name] : undefined);
 
 export function keyOf(value: unknown): string {
-  const own = field(value, "value") ?? value;
+  const inner = field(value, "value");
+  const own = inner === undefined ? value : inner;
   if (own === null || own === undefined) return "";
   return typeof own === "object" ? JSON.stringify(own) : String(own);
 }

@@ -13,9 +13,7 @@
     "Composite > list > keeps native input behavior when the native target differs from the synthetic target": {
       "covered": "packages/ui/test/browser/combobox.test.ts > Combobox > typing > Home and End move the caret"
     },
-    "Composite > list > updates the order of items": {
-      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > arrows, Home and End go through the triggers"
-    },
+    "Composite > list > updates the order of items": "open",
     "Composite > list > Home and End keys > Home key moves focus to the first item": {
       "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > arrows, Home and End go through the triggers"
     },
@@ -67,15 +65,9 @@
     "Composite > prop: disabledIndices > moves the initial tab stop to the first enabled item when the default item is disabled": {
       "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > disabled > its first trigger does not take the only tab stop"
     },
-    "Composite > prop: disabledIndices > keeps the initial tab stop when all items are disabled": {
-      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > disabled > its first trigger does not take the only tab stop"
-    },
-    "Composite > prop: disabledIndices > disables navigating item when their index is included": {
-      "excluded": "Tests how an internal hook of Base UI works with React. It has no counterpart here; what a visitor sees of it is tested in each component."
-    },
-    "Composite > prop: disabledIndices > allows navigating items disabled in the DOM when their index is excluded": {
-      "excluded": "Tests how an internal hook of Base UI works with React. It has no counterpart here; what a visitor sees of it is tested in each component."
-    },
+    "Composite > prop: disabledIndices > keeps the initial tab stop when all items are disabled": "open",
+    "Composite > prop: disabledIndices > disables navigating item when their index is included": "open",
+    "Composite > prop: disabledIndices > allows navigating items disabled in the DOM when their index is excluded": "open",
     "Composite > prop: modifierKeys > prevents arrow key navigation when any modifier key is pressed by default": {
       "covered": "packages/ui/test/browser/tabs.test.ts > Tabs > Shift with an arrow does not move in Basic"
     },

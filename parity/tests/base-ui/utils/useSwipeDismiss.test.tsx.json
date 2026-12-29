@@ -5,7 +5,8 @@
       "covered": "packages/ui/test/browser/toast.test.ts > Toast > swipe > stops the page from scrolling only while it lasts"
     },
     "useSwipeDismiss > does not prevent touch scrolling during swipe interactions": {
-      "covered": "packages/ui/test/browser/toast.test.ts > Toast > swipe > stops the page from scrolling only while it lasts"
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > swipe > stops the page from scrolling only while it lasts",
+      "difference": "The hook alone lets the page scroll. The Toast of Base UI adds a `touchmove` listener that stops it while a finger holds the toast (ToastRoot.tsx), and the test of ours asserts that."
     },
     "useSwipeDismiss > fires onProgress relative to the element size": {
       "covered": "packages/ui/test/browser/drawer.test.ts > Drawer > follows the pointer, fades the overlay and returns after less than half its size"
@@ -25,33 +26,19 @@
     "useSwipeDismiss > respects custom swipeThreshold": {
       "covered": "packages/ui/test/browser/toast.test.ts > Toast > swipe > says that it is swiped, and which way"
     },
-    "useSwipeDismiss > fires onSwipingChange on start and end": {
-      "covered": "packages/ui/test/browser/toast.test.ts > Toast > swipe > says that it is swiped, and which way"
-    },
-    "useSwipeDismiss > cancels pointer swipe when the primary mouse button is released without pointerup": {
-      "covered": "packages/ui/test/browser/drawer.test.ts > Drawer > another button ends the swipe, and the secondary button starts none"
-    },
-    "useSwipeDismiss > commits the swipe when the primary button is released past the threshold without pointerup": {
-      "covered": "packages/ui/test/browser/drawer.test.ts > Drawer > another button ends the swipe, and the secondary button starts none"
-    },
-    "useSwipeDismiss > uses the final buttons:0 release move to decide dismissal when it crosses the threshold": {
-      "covered": "packages/ui/test/browser/drawer.test.ts > Drawer > another button ends the swipe, and the secondary button starts none"
-    },
+    "useSwipeDismiss > fires onSwipingChange on start and end": "open",
+    "useSwipeDismiss > cancels pointer swipe when the primary mouse button is released without pointerup": "open",
+    "useSwipeDismiss > commits the swipe when the primary button is released past the threshold without pointerup": "open",
+    "useSwipeDismiss > uses the final buttons:0 release move to decide dismissal when it crosses the threshold": "open",
     "useSwipeDismiss > resets swiping when touch ends over a scrollable descendant": {
       "covered": "packages/ui/test/browser/toast.test.ts > Toast > swipe > stops the page from scrolling only while it lasts"
     },
-    "useSwipeDismiss > allows onRelease to override dismissal": {
-      "covered": "packages/ui/test/browser/drawer.test.ts > Drawer > a short fast swipe closes it, faster than a slow one"
-    },
+    "useSwipeDismiss > allows onRelease to override dismissal": "open",
     "useSwipeDismiss > provides swipe velocity on release": {
       "covered": "packages/ui/test/browser/drawer.test.ts > Drawer > a short fast swipe closes it, faster than a slow one"
     },
-    "useSwipeDismiss > provides release velocity from the latest swipe movement": {
-      "covered": "packages/ui/test/browser/drawer.test.ts > Drawer > a short fast swipe closes it, faster than a slow one"
-    },
-    "useSwipeDismiss > clamps short swipe durations when computing velocity": {
-      "covered": "packages/ui/test/browser/drawer.test.ts > Drawer > a short fast swipe closes it, faster than a slow one"
-    },
+    "useSwipeDismiss > provides release velocity from the latest swipe movement": "open",
+    "useSwipeDismiss > clamps short swipe durations when computing velocity": "open",
     "useSwipeDismiss > ignores pointer interactions that were default prevented": {
       "covered": "packages/ui/test/browser/toast.test.ts > Toast > swipe > does not start on a control or where it is ignored, nor without a direction"
     }

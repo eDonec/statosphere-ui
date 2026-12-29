@@ -22,9 +22,7 @@
     "useListNavigation > skips visibility:hidden items in navigation": {
       "ported": "packages/ui/test/browser/edges.test.ts > rows that the page hides with CSS are skipped by the arrows and by letters > Dropdown Menu"
     },
-    "useListNavigation > resets indexRef to -1 upon close": {
-      "covered": "packages/ui/test/browser/combobox.test.ts > Combobox > opening > defaultOpen opens without a highlight"
-    },
+    "useListNavigation > resets indexRef to -1 upon close": "open",
     "useListNavigation > prop: loopFocus > ArrowDown looping": {
       "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > moves with Home and End, and round the ends"
     },
@@ -49,30 +47,22 @@
     "useListNavigation > prop: focusItemOnOpen > does not focus the first item on click when false": {
       "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > opens with ArrowUp and focuses the last item"
     },
-    "useListNavigation > prop: selectedIndex > scrolls the selected item into view on open": {
-      "covered": "packages/ui/test/browser/select.test.ts > Select > by touch > the selected item has the highlight when it opens again"
-    },
+    "useListNavigation > prop: selectedIndex > scrolls the selected item into view on open": "open",
     "useListNavigation > allowEscape + virtual > when true": {
       "covered": "packages/ui/test/browser/combobox.test.ts > Combobox > choosing > the keys go round through the input"
     },
     "useListNavigation > allowEscape + virtual > when false": {
       "covered": "packages/ui/test/browser/combobox.test.ts > Combobox > choosing > the keys go round through the input"
     },
-    "useListNavigation > allowEscape + virtual > true - onNavigate is called with `null` when escaped": {
-      "covered": "packages/ui/test/browser/combobox.test.ts > Combobox > choosing > the keys go round through the input"
-    },
+    "useListNavigation > allowEscape + virtual > true - onNavigate is called with `null` when escaped": "open",
     "useListNavigation > prop: openOnArrowKeyDown > opens on ArrowDown when true": {
       "covered": "packages/ui/test/browser/combobox.test.ts > Combobox > the trigger > ArrowDown and ArrowUp open it"
     },
     "useListNavigation > prop: openOnArrowKeyDown > opens on ArrowUp when true": {
       "covered": "packages/ui/test/browser/combobox.test.ts > Combobox > opening > ArrowUp opens on the last item"
     },
-    "useListNavigation > prop: openOnArrowKeyDown > does not open on ArrowDown when false": {
-      "excluded": "Tests `openOnArrowKeyDown={false}` of the internal hook `useListNavigation`, which no component of shadcn/ui lets the page set and Base UI sets in none of them."
-    },
-    "useListNavigation > prop: openOnArrowKeyDown > does not open on ArrowUp when false": {
-      "excluded": "Tests `openOnArrowKeyDown={false}` of the internal hook `useListNavigation`, which no component of shadcn/ui lets the page set and Base UI sets in none of them."
-    },
+    "useListNavigation > prop: openOnArrowKeyDown > does not open on ArrowDown when false": "open",
+    "useListNavigation > prop: openOnArrowKeyDown > does not open on ArrowUp when false": "open",
     "useListNavigation > prop: disabledIndices > indices are skipped in focus order": {
       "excluded": "Tests lists whose keys pass over what is disabled. In Select, Combobox and the menus of Base UI a disabled item takes the keys, and so it does here."
     },
@@ -82,15 +72,11 @@
     "useListNavigation > prop: focusItemOnHover > true - focuses item on hover and syncs the active index": {
       "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > mouse > highlights the item under the mouse"
     },
-    "useListNavigation > prop: focusItemOnHover > true - syncs an item on hover when activeIndex is null but selectedIndex matches": {
-      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > mouse > highlights the item under the mouse"
-    },
+    "useListNavigation > prop: focusItemOnHover > true - syncs an item on hover when activeIndex is null but selectedIndex matches": "open",
     "useListNavigation > prop: focusItemOnHover > false - does not focus item on hover and does not sync the active index": {
       "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > mouse > does not with highlightItemOnHover={false}"
     },
-    "useListNavigation > prop: focusItemOnHover > clears the active item when the pointer leaves a clipped container while still within the item bounds": {
-      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > mouse > highlights the item under the mouse"
-    },
+    "useListNavigation > prop: focusItemOnHover > clears the active item when the pointer leaves a clipped container while still within the item bounds": "open",
     "useListNavigation > grid navigation > ArrowDown focuses first item": {
       "excluded": "Tests lists with columns. Only `Combobox.Row` of Base UI makes one, which shadcn/ui does not have."
     },
@@ -169,9 +155,7 @@
     "useListNavigation > grid navigation with disabled list items": {
       "excluded": "Tests lists with columns. Only `Combobox.Row` of Base UI makes one, which shadcn/ui does not have."
     },
-    "useListNavigation > selectedIndex changing does not steal focus": {
-      "covered": "packages/ui/test/browser/select.test.ts > Select > by touch > the selected item has the highlight when it opens again"
-    },
+    "useListNavigation > selectedIndex changing does not steal focus": "open",
     "useListNavigation > focus management in nested lists": {
       "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > ArrowLeft in an upright submenu of a menu that lies closes it and goes on to the item before"
     },

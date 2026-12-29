@@ -1,18 +1,10 @@
 {
   "source": "packages/react/src/internals/resolveValueLabel.test.ts",
   "cases": {
-    "resolveValueLabel > hasNullItemLabel > returns true when grouped items contain a null-valued item with a label": {
-      "covered": "packages/ui/test/browser/select.test.ts > Select > names and attributes > an empty value counts as none, and shows its label or the placeholder"
-    },
-    "resolveValueLabel > hasNullItemLabel > returns false when grouped items contain a null-valued item without a label": {
-      "covered": "packages/ui/test/browser/select.test.ts > Select > names and attributes > an empty value counts as none, and shows its label or the placeholder"
-    },
-    "resolveValueLabel > hasNullItemLabel > returns false when grouped items do not contain a null-valued item": {
-      "covered": "packages/ui/test/browser/select.test.ts > Select > names and attributes > an empty value counts as none, and shows its label or the placeholder"
-    },
-    "resolveValueLabel > hasNullItemLabel > supports grouped items with custom heading keys": {
-      "covered": "packages/ui/test/browser/select.test.ts > Select > names and attributes > an empty value counts as none, and shows its label or the placeholder"
-    },
+    "resolveValueLabel > hasNullItemLabel > returns true when grouped items contain a null-valued item with a label": "open",
+    "resolveValueLabel > hasNullItemLabel > returns false when grouped items contain a null-valued item without a label": "open",
+    "resolveValueLabel > hasNullItemLabel > returns false when grouped items do not contain a null-valued item": "open",
+    "resolveValueLabel > hasNullItemLabel > supports grouped items with custom heading keys": "open",
     "resolveValueLabel > hasNullItemLabel > returns true when flat items contain a null-valued item with a label": {
       "covered": "packages/ui/test/browser/select.test.ts > Select > names and attributes > an empty value counts as none, and shows its label or the placeholder"
     },

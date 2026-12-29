@@ -7,9 +7,7 @@
     "useDismiss > default options > calls preventDefault on escape key dismiss": {
       "covered": "packages/ui/test/browser/tooltip.test.ts > Tooltip > Escape closes it and leaves the dialog around it open"
     },
-    "useDismiss > default options > does not call preventDefault on escape key if close is canceled": {
-      "covered": "packages/ui/test/browser/opening.test.ts > Alert Dialog open state > preventDefault() keeps it open"
-    },
+    "useDismiss > default options > does not call preventDefault on escape key if close is canceled": "open",
     "useDismiss > default options > does not dismiss with escape key if IME is active": {
       "excluded": "The browser closes a `dialog` and a `popover` on Escape itself, and gives the key to the input method first. What a script of ours reads is tested by \"composed text counts when it is done\" of the Combobox."
     },
@@ -19,9 +17,7 @@
     "useDismiss > default options > dismisses with reference press": {
       "covered": "packages/ui/test/browser/tooltip.test.ts > Tooltip > a press closes it or keeps it from opening, until the pointer comes back"
     },
-    "useDismiss > default options > dismisses with native click": {
-      "covered": "packages/ui/test/browser/popover.test.ts > Popover > a press outside closes it, on the release"
-    },
+    "useDismiss > default options > dismisses with native click": "open",
     "useDismiss > default options > outsidePress function guard": {
       "excluded": "Tests `outsidePress` of the internal hook `useDismiss`, which no component of shadcn/ui lets the page set and Base UI sets in none of them."
     },
@@ -46,9 +42,7 @@
     "useDismiss > options set to false > does not dismiss with reference pointer down": {
       "covered": "packages/ui/test/browser/tooltip.test.ts > Tooltip > closeOnClick={false} ignores the press"
     },
-    "useDismiss > options set to false > does not dismiss when clicking portaled children": {
-      "covered": "packages/ui/test/browser/popover.test.ts > Popover > stays open while a menu in it is used, by key and by pointer"
-    },
+    "useDismiss > options set to false > does not dismiss when clicking portaled children": "open",
     "useDismiss > options set to false > outsidePress function guard": {
       "excluded": "Tests `outsidePress` of the internal hook `useDismiss`, which no component of shadcn/ui lets the page set and Base UI sets in none of them."
     },
@@ -67,9 +61,7 @@
     "useDismiss > prop: bubbles > normalizeProp > { outsidePress: false }": {
       "excluded": "Tests how an internal hook of Base UI works with React. It has no counterpart here; what a visitor sees of it is tested in each component."
     },
-    "useDismiss > prop: bubbles > prop: bubbles.outsidePress > when true": {
-      "covered": "packages/ui/test/browser/popover.test.ts > Popover > nested ones close from the inside, and a press in the outer closes the inner"
-    },
+    "useDismiss > prop: bubbles > prop: bubbles.outsidePress > when true": "open",
     "useDismiss > prop: bubbles > prop: bubbles.outsidePress > when false": {
       "covered": "packages/ui/test/browser/popover.test.ts > Popover > nested ones close from the inside, and a press in the outer closes the inner"
     },
@@ -112,33 +104,19 @@
     "useDismiss > prop: capture > prop: capture.escapeKey > when false": {
       "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > submenus > Escape closes the submenu only"
     },
-    "useDismiss > outsidePressEvent: intentional > dragging outside the floating element does not close": {
-      "covered": "packages/ui/test/browser/popover.test.ts > Popover > a press that starts in the inner one and ends outside closes neither"
-    },
-    "useDismiss > outsidePressEvent: intentional > dragging inside the floating element does not close": {
-      "covered": "packages/ui/test/browser/popover.test.ts > Popover > a press that starts in the inner one and ends outside closes neither"
-    },
-    "useDismiss > outsidePressEvent: intentional > dragging outside the floating element then clicking outside closes": {
-      "covered": "packages/ui/test/browser/popover.test.ts > Popover > a press outside closes it, on the release"
-    },
-    "useDismiss > outsidePressEvent: intentional > inside click then programmatic outside click closes": {
-      "covered": "packages/ui/test/browser/popover.test.ts > Popover > a press outside closes it, on the release"
-    },
+    "useDismiss > outsidePressEvent: intentional > dragging outside the floating element does not close": "open",
+    "useDismiss > outsidePressEvent: intentional > dragging inside the floating element does not close": "open",
+    "useDismiss > outsidePressEvent: intentional > dragging outside the floating element then clicking outside closes": "open",
+    "useDismiss > outsidePressEvent: intentional > inside click then programmatic outside click closes": "open",
     "useDismiss > outsidePressEvent: intentional > inside click after drag does not cause immediate close on first outside click": {
       "covered": "packages/ui/test/browser/popover.test.ts > Popover > a press that starts in the inner one and ends outside closes neither"
     },
     "useDismiss > outsidePressEvent: intentional > drag ending on outsidePress-ignored target does not consume next outside click": {
       "covered": "packages/ui/test/browser/popover.test.ts > Popover > a press that starts in the inner one and ends outside closes neither"
     },
-    "useDismiss > outsidePressEvent: intentional > press start prevented inside does not require double outside click": {
-      "covered": "packages/ui/test/browser/popover.test.ts > Popover > a press that starts in the inner one and ends outside closes neither"
-    },
-    "useDismiss > outsidePressEvent: intentional > press start prevented inside suppresses only immediate outside click": {
-      "covered": "packages/ui/test/browser/popover.test.ts > Popover > a press that starts in the inner one and ends outside closes neither"
-    },
-    "useDismiss > outsidePressEvent: intentional > pointercancel after prevented press start suppresses immediate outside click": {
-      "covered": "packages/ui/test/browser/popover.test.ts > Popover > a press that starts in the inner one and ends outside closes neither"
-    },
+    "useDismiss > outsidePressEvent: intentional > press start prevented inside does not require double outside click": "open",
+    "useDismiss > outsidePressEvent: intentional > press start prevented inside suppresses only immediate outside click": "open",
+    "useDismiss > outsidePressEvent: intentional > pointercancel after prevented press start suppresses immediate outside click": "open",
     "useDismiss > nested floating elements with different portal containers": {
       "covered": "packages/ui/test/browser/popover.test.ts > Popover > nested ones close from the inside, and a press in the outer closes the inner"
     }

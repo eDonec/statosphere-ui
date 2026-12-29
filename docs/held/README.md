@@ -8,8 +8,13 @@ Each is finished and moves to `apps/www/src/examples` when what it waits for is 
 | `progress-demo` | `docs/upstream/context-value-from-state.md` |
 | `progress-rtl` | `docs/upstream/context-value-from-state.md` and `docs/upstream/function-child.md` |
 | `sidebar-group-action` | `docs/upstream/root-chosen-by-fixed-prop.md`: the `onClick` of its button |
+<<<<<<< HEAD
 | `calendar-example`, for `apps/www/src/previews`: With Presets and the date pickers | `docs/upstream/handler-given-as-fixed-prop.md` (0.8.0) |
-| `form-state-complex`, and `form-complex.test.ts` for `apps/www/test` | `Select` with a handler: 0.9.0 refuses the functions and the labels that `ui/select.tsx` reads. Then a preview of it under "Complex Forms", before "Resetting the Form", in `content/docs/forms/state.mdx` |
+=======
+| `date-picker-dob`, `date-picker-input`, `date-picker-natural-language`, `date-picker-time` | `open` with `onOpenChange` of `Popover` (0.9.0) |
+| `date-picker.mdx`, for `apps/www/content/docs/components` | The four above. Run `node docs-engine/samples.ts date-picker` in `apps/www` first. It needs its line in `meta.json` |
+| `date-picker.test.ts`, for `apps/www/test` | The page above. In WebKit both tests wait for `docs/upstream/text-node-replaced.md` |
+>>>>>>> dates
 
 ## Blocks
 

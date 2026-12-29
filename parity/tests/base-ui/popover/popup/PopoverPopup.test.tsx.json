@@ -56,24 +56,50 @@
       "ported": "packages/ui/test/browser/popover.test.ts > Popover > focuses the popup when nothing in it takes it, and autofocus before the first",
       "difference": "The element is chosen with the `autofocus` attribute, not with a React ref."
     },
-    "<Popover.Popup /> > prop: initialFocus > should focus the element provided to `initialFocus` as a function when open": "open",
-    "<Popover.Popup /> > prop: initialFocus > should support element-returning function and no-op via false/void for initialFocus": "open",
-    "<Popover.Popup /> > prop: initialFocus > passes the latest interaction type to initialFocus after reopening": "open",
-    "<Popover.Popup /> > prop: initialFocus > should not move focus when initialFocus is false": "open",
-    "<Popover.Popup /> > prop: initialFocus > should default focus when initialFocus returns true": "open",
-    "<Popover.Popup /> > prop: initialFocus > uses default behavior when initialFocus returns null": "open",
-    "<Popover.Popup /> > focuses the popup when the active element becomes display:none": "open",
+    "<Popover.Popup /> > prop: initialFocus > should focus the element provided to `initialFocus` as a function when open": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<Popover.Popup /> > prop: initialFocus > should support element-returning function and no-op via false/void for initialFocus": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<Popover.Popup /> > prop: initialFocus > passes the latest interaction type to initialFocus after reopening": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<Popover.Popup /> > prop: initialFocus > should not move focus when initialFocus is false": {
+      "ported": "packages/ui/test/browser/edges.test.ts > the focus of a Popover > `false` for both leaves it where it is"
+    },
+    "<Popover.Popup /> > prop: initialFocus > should default focus when initialFocus returns true": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<Popover.Popup /> > prop: initialFocus > uses default behavior when initialFocus returns null": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<Popover.Popup /> > focuses the popup when the active element becomes display:none": {
+      "ported": "packages/ui/test/browser/edges.test.ts > the focus of a Popover > goes to the popup when the element that has it is hidden"
+    },
     "<Popover.Popup /> > openOnHover: delay + click > returns focus to the trigger if opened by click before the hover delay completes": {
       "ported": "packages/ui/test/browser/popover.test.ts > Popover openOnHover > a click before the delay opens it for good, and the focus goes back"
     },
     "<Popover.Popup /> > prop: finalFocus > should focus the trigger by default when closed": {
       "ported": "packages/ui/test/browser/popover.test.ts > Popover > focuses the first field that takes it, and gives the focus back"
     },
-    "<Popover.Popup /> > prop: finalFocus > should focus the element provided to the prop when closed": "open",
-    "<Popover.Popup /> > prop: finalFocus > should focus the element provided to `finalFocus` as a function when closed": "open",
-    "<Popover.Popup /> > prop: finalFocus > should not move focus when finalFocus is false": "open",
-    "<Popover.Popup /> > prop: finalFocus > should move focus to the trigger when finalFocus returns true": "open",
-    "<Popover.Popup /> > prop: finalFocus > should support element-returning function and default via true + no-op via void for finalFocus based on closeType": "open",
-    "<Popover.Popup /> > prop: finalFocus > uses default behavior when finalFocus returns null": "open"
+    "<Popover.Popup /> > prop: finalFocus > should focus the element provided to the prop when closed": {
+      "ported": "packages/ui/test/browser/edges.test.ts > the focus of a Popover > `initialFocus` and `finalFocus` name the elements that get it"
+    },
+    "<Popover.Popup /> > prop: finalFocus > should focus the element provided to `finalFocus` as a function when closed": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<Popover.Popup /> > prop: finalFocus > should not move focus when finalFocus is false": {
+      "ported": "packages/ui/test/browser/edges.test.ts > the focus of a Popover > `false` for both leaves it where it is"
+    },
+    "<Popover.Popup /> > prop: finalFocus > should move focus to the trigger when finalFocus returns true": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<Popover.Popup /> > prop: finalFocus > should support element-returning function and default via true + no-op via void for finalFocus based on closeType": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<Popover.Popup /> > prop: finalFocus > uses default behavior when finalFocus returns null": {
+      "open": "docs/upstream/function-props.md"
+    }
   }
 }

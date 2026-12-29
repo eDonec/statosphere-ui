@@ -184,9 +184,9 @@ export function SelectTrigger({ class: look, size = "default", id: own, style, c
   );
 }
 
-export type SelectContentProps = Props<"div"> & Placement & { alignItemWithTrigger?: boolean };
+export type SelectContentProps = Props<"div"> & Placement & { alignItemWithTrigger?: boolean; finalFocus?: string | false };
 
-export function SelectContent({ class: look, side = "bottom", sideOffset = 4, align = "center", alignOffset = 0, alignItemWithTrigger = true, style, children, ...props }: SelectContentProps) {
+export function SelectContent({ class: look, side = "bottom", sideOffset = 4, align = "center", alignOffset = 0, alignItemWithTrigger = true, finalFocus, style, children, ...props }: SelectContentProps) {
   const { id, labels, multiple, modal, plain, begin } = $use(SelectContext);
   return (
     <div class="anchoring">
@@ -216,7 +216,7 @@ export function SelectContent({ class: look, side = "bottom", sideOffset = 4, al
           aria-labelledby={labels.trigger}
           aria-multiselectable={multiple || undefined}
           class="outline-none"
-          use={select.with({ of: id, plain: plain || undefined, begin: begin || undefined })}
+          use={select.with({ of: id, plain: plain || undefined, begin: begin || undefined, last: finalFocus })}
         >
           {children}
         </div>

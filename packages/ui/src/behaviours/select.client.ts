@@ -1,10 +1,11 @@
 import { choice, isOff as off, labelled, nameOf, optionAt } from "./choice";
-import { isRtl, reflect, shield } from "./popup";
+import { isRtl, leave, reflect, shield } from "./popup";
 import { isLetter, typeahead } from "./typeahead";
 
 export interface SelectOptions {
   plain?: boolean;
   begin?: boolean;
+  last?: string | false;
   of: string;
 }
 
@@ -12,7 +13,7 @@ type Timer = ReturnType<typeof setTimeout> | undefined;
 
 const clamp = (value: number, from: number, to: number): number => Math.max(from, Math.min(value, to));
 
-export default (list: HTMLElement, { plain, begin, of: id }: SelectOptions) => {
+export default (list: HTMLElement, { plain, begin, last, of: id }: SelectOptions) => {
   const stop = new AbortController();
   const { signal } = stop;
   const typing = typeahead();
@@ -170,7 +171,8 @@ export default (list: HTMLElement, { plain, begin, of: id }: SelectOptions) => {
       return;
     }
     settle();
-    if (document.activeElement === document.body || popup.contains(document.activeElement)) (before && before !== document.body ? (before as HTMLElement) : trigger).focus({ preventScroll: true });
+    if (last !== undefined) leave(last, trigger);
+    else if (document.activeElement === document.body || popup.contains(document.activeElement)) (before && before !== document.body ? (before as HTMLElement) : trigger).focus({ preventScroll: true });
   });
   listen(list, "scroll", grow);
   listen(window, "resize", () => "over" in popup.dataset && hide());

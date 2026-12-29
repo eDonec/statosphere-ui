@@ -436,3 +436,14 @@ test.describe("a Drawer", () => {
     await expect(content).not.toHaveAttribute("data-base-ui-swipe-ignore");
   });
 });
+
+test("a Select gives the focus to the element that `finalFocus` names, and to none with `false`", async ({ page, visit }) => {
+  for (const [name, given] of [["SelectGiven", true], ["SelectLeft", false]] as const) {
+    await visit(`edges/${name}`);
+    await page.getByRole("combobox").click();
+    await page.getByRole("option", { name: "One" }).click();
+    await expect(page.getByRole("listbox")).toBeHidden();
+    if (given) await expect(button(page, "Other")).toBeFocused();
+    else await expect(page.getByRole("combobox")).not.toBeFocused();
+  }
+});

@@ -1,6 +1,8 @@
 {
   "source": "packages/react/src/input/Input.spec.tsx",
   "cases": {
-    "types": "open"
+    "types": {
+      "excluded": "Checks the names of the types of Base UI. The types here are those of the elements, and `stato check` holds them on every example and test page."
+    }
   }
 }

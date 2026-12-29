@@ -98,7 +98,7 @@
       "ported": "packages/ui/test/browser/controlled.test.ts > Combobox from the page > several values can be emptied by the page"
     },
     "<Combobox.Root /> > selection behavior > multiple > re-syncs selectedIndex after an external controlled update when closing": {
-      "open": "docs/upstream/root-is-live-with-data.md"
+      "ported": "packages/ui/test/browser/edges.test.ts > a Combobox and the page > a value set by the page while it is open is the selected one when it opens again"
     },
     "<Combobox.Root /> > selection behavior > multiple > should create multiple hidden inputs for form submission": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips > picking adds a chip, picking again takes it away"
@@ -501,10 +501,10 @@
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > inline > in a dialog, the highlight stays on what is picked, leaves with the focus and comes back with it"
     },
     "<Combobox.Root /> > dialog pattern > single > closes the dialog after selecting an item and updates the trigger value": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/edges.test.ts > a Combobox and the page > in a Dialog of the same state a choice closes the Dialog, changes the trigger and empties the filter"
     },
     "<Combobox.Root /> > dialog pattern > single > clears the filter input when re-opening after a selection": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/edges.test.ts > a Combobox and the page > in a Dialog of the same state a choice closes the Dialog, changes the trigger and empties the filter"
     },
     "<Combobox.Root /> > dialog pattern > single > restores highlight when the input regains focus": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > inline > in a dialog, the highlight stays on what is picked, leaves with the focus and comes back with it"
@@ -634,7 +634,8 @@
       "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
     },
     "<Combobox.Root /> > prop: isItemEqualToValue > matches object values using the provided comparator": {
-      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > values that are objects > are compared, named and sent by the functions of the page"
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > values that are objects > are compared, named and sent by the functions of the page",
+      "difference": "Without `isItemEqualToValue` two objects with the same content are one item, where Base UI compares with `Object.is`: a value travels from the build to the page as data, so there is no identity to compare."
     },
     "<Combobox.Root /> > prop: isItemEqualToValue > properly deselects object values using the provided comparator": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > values that are objects > several: an equal one is taken away, not added"

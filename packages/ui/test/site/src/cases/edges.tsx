@@ -4,6 +4,7 @@ import { Drawer, DrawerContent, DrawerTitle } from "@statosphere/ui/drawer";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@statosphere/ui/dropdown-menu";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@statosphere/ui/hover-card";
 import { Popover, PopoverContent, type PopoverContentProps, PopoverTrigger } from "@statosphere/ui/popover";
+import { Select, SelectContent, type SelectContentProps, SelectItem, SelectTrigger, SelectValue } from "@statosphere/ui/select";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@statosphere/ui/tooltip";
 import { record } from "../record";
 
@@ -418,3 +419,15 @@ export function DrawerGoes() {
     </div>
   );
 }
+
+const Chosen = (props: SelectContentProps) => (
+  <div>
+    <button type="button" id="other">Other</button>
+    <Select>
+      <SelectTrigger aria-label="Number"><SelectValue placeholder="Pick one" /></SelectTrigger>
+      <SelectContent {...props}><SelectItem value="1">One</SelectItem></SelectContent>
+    </Select>
+  </div>
+);
+export const SelectGiven = () => <Chosen finalFocus="other" />;
+export const SelectLeft = () => <Chosen finalFocus={false} />;

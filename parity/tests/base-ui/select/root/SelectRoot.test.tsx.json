@@ -434,7 +434,8 @@
       "ported": "packages/ui/test/browser/controlled.test.ts > Select from the page > several values follow the page, also while it is open"
     },
     "<Select.Root /> > prop: isItemEqualToValue > matches object values using the provided comparator": {
-      "ported": "packages/ui/test/browser/select.test.ts > Select > values and labels > itemToStringLabel, itemToStringValue and isItemEqualToValue"
+      "ported": "packages/ui/test/browser/select.test.ts > Select > values and labels > itemToStringLabel, itemToStringValue and isItemEqualToValue",
+      "difference": "Without `isItemEqualToValue` two objects with the same content are one item, where Base UI compares with `Object.is`: a value travels from the build to the page as data, so there is no identity to compare."
     },
     "<Select.Root /> > prop: isItemEqualToValue > matches object values when the popup is mounted on the initial render": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > values and labels > itemToStringLabel, itemToStringValue and isItemEqualToValue"

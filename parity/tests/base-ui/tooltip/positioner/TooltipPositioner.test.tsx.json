@@ -49,17 +49,33 @@
     "<Tooltip.Positioner /> > prop: sideOffset > offsets the side when a number is specified": {
       "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > stands at its side, with the arrow at the middle of the trigger"
     },
-    "<Tooltip.Positioner /> > prop: sideOffset > offsets the side when a function is specified": "open",
-    "<Tooltip.Positioner /> > prop: sideOffset > can read the latest side inside sideOffset": "open",
-    "<Tooltip.Positioner /> > prop: sideOffset > can read the latest align inside sideOffset": "open",
-    "<Tooltip.Positioner /> > prop: sideOffset > reads logical side inside sideOffset": "open",
+    "<Tooltip.Positioner /> > prop: sideOffset > offsets the side when a function is specified": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<Tooltip.Positioner /> > prop: sideOffset > can read the latest side inside sideOffset": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<Tooltip.Positioner /> > prop: sideOffset > can read the latest align inside sideOffset": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<Tooltip.Positioner /> > prop: sideOffset > reads logical side inside sideOffset": {
+      "open": "docs/upstream/function-props.md"
+    },
     "<Tooltip.Positioner /> > prop: alignOffset > offsets the align when a number is specified": {
       "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > stands at its side, with the arrow at the middle of the trigger"
     },
-    "<Tooltip.Positioner /> > prop: alignOffset > offsets the align when a function is specified": "open",
-    "<Tooltip.Positioner /> > prop: alignOffset > can read the latest side inside alignOffset": "open",
-    "<Tooltip.Positioner /> > prop: alignOffset > can read the latest align inside alignOffset": "open",
-    "<Tooltip.Positioner /> > prop: alignOffset > reads logical side inside alignOffset": "open",
+    "<Tooltip.Positioner /> > prop: alignOffset > offsets the align when a function is specified": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<Tooltip.Positioner /> > prop: alignOffset > can read the latest side inside alignOffset": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<Tooltip.Positioner /> > prop: alignOffset > can read the latest align inside alignOffset": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<Tooltip.Positioner /> > prop: alignOffset > reads logical side inside alignOffset": {
+      "open": "docs/upstream/function-props.md"
+    },
     "<Tooltip.Positioner /> > uses transform positioning without Viewport": {
       "excluded": "Tests the props of a part. shadcn's TooltipContent renders the positioner itself and passes nothing to it."
     },

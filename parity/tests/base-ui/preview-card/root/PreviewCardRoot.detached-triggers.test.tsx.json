@@ -17,18 +17,20 @@
       "ported": "packages/ui/test/browser/hover-card.test.ts > Hover Card > a second trigger takes the open card over at once"
     },
     "<PreviewCard.Root /> > multiple triggers within Root > should set the payload and render content based on its value": {
-      "open": "docs/upstream/function-child.md"
+      "open": "docs/upstream/function-child-given-state.md"
     },
-    "<PreviewCard.Root /> > multiple triggers within Root > should close when the active trigger unmounts": "open",
+    "<PreviewCard.Root /> > multiple triggers within Root > should close when the active trigger unmounts": {
+      "ported": "packages/ui/test/browser/edges.test.ts > Hover Card closes when its trigger leaves the page"
+    },
     "<PreviewCard.Root /> > multiple triggers within Root > should remain open when the active trigger unmount close is canceled": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/edges.test.ts > Hover Card stays without its trigger when the close is refused"
     },
     "<PreviewCard.Root /> > multiple triggers within Root > should reuse the popup and positioner DOM nodes when switching triggers": {
       "excluded": "Tests when React mounts and unmounts the popup. The element is always in the page here, hidden while closed."
     },
     "<PreviewCard.Root /> > multiple triggers within Root > should allow controlling the preview card state programmatically": {
       "ported": "packages/ui/test/browser/opening.test.ts > Hover Card opened by the page goes to the trigger that `triggerId` names",
-      "difference": "Without the payload, which is `docs/upstream/function-child.md`."
+      "difference": "Without the payload, which is `docs/upstream/function-child-given-state.md`."
     },
     "<PreviewCard.Root /> > multiple triggers within Root > allows setting an initially open preview card": {
       "ported": "packages/ui/test/browser/hover-card.test.ts > Hover Card > Escape and a press outside close it"

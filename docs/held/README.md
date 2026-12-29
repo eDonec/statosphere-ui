@@ -1,12 +1,6 @@
-# Examples that wait
+# Work that waits
 
-Each is finished and moves to `apps/www/src/examples` when what it waits for is there.
-
-| Example | Waits for |
-| --- | --- |
-| `progress-demo` | `docs/upstream/context-value-from-state.md` |
-| `progress-rtl` | `docs/upstream/context-value-from-state.md` and `docs/upstream/function-child.md` |
-| `sidebar-group-action` | `docs/upstream/root-chosen-by-fixed-prop.md`: the `onClick` of its button |
+Each part is finished and moves to its place when what it waits for is there.
 
 ## Rows that the page changes
 

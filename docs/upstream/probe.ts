@@ -61,6 +61,12 @@ const early = async (on: Page, address: string) => {
 
 const probes: Probe[] = [
   {
+    report: "behaviour-in-a-condition",
+    files: ([root = "", watch = ""]) => ({ "src/components/root.tsx": root, "src/components/watch.client.ts": watch, "src/pages/index.tsx": `import { Root } from "../components/root";\nexport default () => <main><Root /></main>;\n` }),
+    see: (on) => press(on, "Remove").then(() => on.title()),
+    closed: "stopped",
+  },
+  {
     report: "bound-control-loses-early-input",
     files: ([, code = ""]) => component("<Page />")([code]),
     opens: false,
@@ -70,17 +76,15 @@ const probes: Probe[] = [
     },
     closed: [true, "on"],
   },
-  { report: "children-string", files: page, see: (on) => on.locator("pre").evaluateAll((all) => all.map((one) => one.children.length)), closed: [2, 2] },
-  { report: "context-value-from-state", files: component("<Demo />"), see: (on) => press(on, "Go").then(() => on.locator("span").innerText()), closed: "66" },
-  { report: "function-child", files: page, see: (on) => on.locator("p").allInnerTexts(), closed: ["5 of 10", "5 of 10"] },
   {
-    report: "function-child-beside-state",
-    files: ([bar = "", index = ""]) => ({ "src/components/bar.tsx": bar, "src/pages/index.tsx": index }),
+    report: "function-child-given-state",
+    files: ([root = "", index = ""]) => ({ "src/components/root.tsx": root, "src/pages/index.tsx": index }),
     see: async (on) => {
-      await press(on, "Go on");
-      return [await on.locator("[role=progressbar]").first().getAttribute("aria-valuenow"), await on.locator("span").innerText()];
+      const seen = [await on.locator("p").innerText()];
+      for (const name of ["One", "Two"]) seen.push(await press(on, name).then(() => on.locator("p").innerText()));
+      return seen;
     },
-    closed: ["77", "3 of 10"],
+    closed: ["Chosen", "Chosen one", "Chosen two"],
   },
   {
     report: "function-of-the-root-in-a-row",
@@ -97,7 +101,16 @@ const probes: Probe[] = [
     },
     closed: ["4", true],
   },
-  { report: "handler-on-a-root-of-many", files: component("<Pager />"), see: (on) => on.locator("input").fill("25").then(() => on.locator("output").innerText()), closed: "25" },
+  {
+    report: "handler-elsewhere-stops-a-render",
+    files: ([trigger = "", index = ""]) => ({ "src/trigger.tsx": trigger, "src/pages/index.tsx": index }),
+    see: async (on) => {
+      const said = on.waitForEvent("console", { timeout: 2000 });
+      await press(on, "Menu");
+      return [await said.then((message) => message.text()), await on.locator("button").allInnerTexts()];
+    },
+    closed: ["open", ["Menu", "Team"]],
+  },
   {
     report: "late-script-starts-late",
     files: () => ({
@@ -141,19 +154,6 @@ const probes: Probe[] = [
     refused: /other\.tsx/,
   },
   {
-    report: "live-root-without-element",
-    files: component("<Page />"),
-    see: async (on) => {
-      await on.locator("select").evaluate((select: HTMLSelectElement) => {
-        select.add(new Option("b", "b"));
-        select.value = "b";
-        select.dispatchEvent(new Event("change", { bubbles: true }));
-      });
-      return [await on.locator("p").innerText(), await on.locator("select").getAttribute("data-value")];
-    },
-    closed: ["b", "b"],
-  },
-  {
     report: "render-plain-element",
     files: ([code = ""]) => ({ "src/pages/index.tsx": code.replace('href="/x"', 'href="/"') }),
     see: async (on) => {
@@ -181,54 +181,30 @@ const probes: Probe[] = [
     },
     closed: at === 1 ? ["open"] : true,
   })),
-  {
-    report: "root-chosen-by-fixed-prop",
-    files: component("<Filter />"),
-    see: async (on) => {
-      await on.getByText("Open").click();
-      return [await on.getByText("Open").getAttribute("aria-pressed"), await on.locator("a").innerText()];
-    },
-    closed: ["true", "Link"],
-  },
-  {
-    report: "root-without-element",
-    files: component("<Demo />"),
-    see: async (on) => {
-      const shown: boolean[] = [];
-      const look = async () => {
-        await on.waitForTimeout(100);
-        shown.push(await on.locator("[popover]").isVisible());
-      };
-      await press(on, "Outside");
-      await look();
-      await on.keyboard.press("Escape");
-      await look();
-      await press(on, "Outside");
-      await look();
-      return shown;
-    },
-    closed: [true, false, true],
-  },
   { report: "row-prop-that-decides-the-build", files: component('<Rows items={[{ id: "a", start: "x" }]} />'), see: (on) => on.locator("input").inputValue(), closed: "X" },
   {
-    report: "row-prop-that-decides-the-build",
-    name: "provider",
-    files: ([, code = ""]) => component("<Menus />")([code]),
-    see: (on) => press(on, "Next").then(() => on.locator("b").allInnerTexts()),
-    closed: ["two", "three"],
+    report: "spread-object-hides-an-unset-prop",
+    files: page,
+    see: async (on) => {
+      const said = on.waitForEvent("console", { timeout: 2000 });
+      await on.locator("[role=dialog]").press("a");
+      return (await said).text();
+    },
+    closed: "key",
   },
   {
-    report: "state-undefined",
-    files: component("<Picker />"),
+    report: "spread-object-hides-an-unset-prop",
+    name: "beside state",
+    files: ([parts = "", wrapped = ""]) => page([parts.slice(0, parts.indexOf("const own")) + wrapped]),
     see: async (on) => {
-      const first = await on.locator("button").innerText();
-      await on.locator("button").click();
-      return [first, await on.locator("button").innerText()];
+      const next = on.locator("[data-slot=next]");
+      const before = await next.getAttribute("aria-disabled");
+      await press(on, "Work");
+      return [before, await next.getAttribute("aria-disabled")];
     },
-    closed: ["Pick a date", "2025-06-12"],
+    closed: ["false", "true"],
   },
   { report: "text-node-replaced", files: component("<Pick />"), engine: "webkit", see: (on) => on.locator("button").click().then(() => on.locator("output").innerText()), closed: "1" },
-  { report: "unpassed-function-beside-context", files: page, see: (on) => press(on, "More").then(() => on.locator("span").innerText()), closed: "2" },
 ];
 
 const codeOf = (report: string) => [...readFileSync(join(reports, `${report}.md`), "utf8").replaceAll("\r\n", "\n").matchAll(/^```tsx?[^\n]*\n([\s\S]*?)^```/gm)].map(([, code = ""]) => code);

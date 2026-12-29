@@ -149,7 +149,7 @@ export function SelectValue({ class: look, placeholder, children, render, ...pro
 
 export type SelectTriggerProps = { render?: Render } & Props<"button"> & { size?: "sm" | "default"; nativeButton?: boolean };
 
-export function SelectTrigger({ class: look, size = "default", nativeButton = true, id: own, style, children, render, "aria-disabled": told, tabindex: stop, ...props }: SelectTriggerProps) {
+export function SelectTrigger({ class: look, size = "default", nativeButton = true, id: own, style, children, render, ...props }: SelectTriggerProps) {
   const { id, labels, picked, key } = $use(SelectContext);
   const { disabled, readOnly, required } = $use(SelectField);
   labels.trigger = String(own ?? labels.trigger);
@@ -170,9 +170,10 @@ export function SelectTrigger({ class: look, size = "default", nativeButton = tr
       data-size={size}
       data-placeholder={picked.map(key).join("") ? undefined : ""}
       style={styled({ "--a-open": `--${id}` }, style)}
+      aria-disabled={!nativeButton && disabled ? "true" : undefined}
+      data-disabled={!nativeButton && disabled ? "" : undefined}
+      tabindex={nativeButton ? undefined : disabled ? -1 : 0}
       {...props}
-      aria-disabled={!nativeButton && disabled ? "true" : told}
-      tabindex={stop ?? (nativeButton ? undefined : disabled ? -1 : 0)}
       class={cn(
         "cn-select-trigger flex w-fit items-center justify-between whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center [&_svg]:pointer-events-none [&_svg]:shrink-0",
         look,

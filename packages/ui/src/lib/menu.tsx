@@ -89,7 +89,7 @@ export function MenuRoot({
 
 export type MenuTriggerProps = ButtonPartProps & { handle?: string; openOnHover?: boolean; delay?: number; closeDelay?: number };
 
-export function MenuTrigger({ handle, nativeButton = true, openOnHover = false, delay, closeDelay, disabled = false, render, style, children, "aria-disabled": told, tabindex: stop, ...props }: MenuTriggerProps) {
+export function MenuTrigger({ handle, nativeButton = true, openOnHover = false, delay, closeDelay, disabled = false, render, style, children, ...props }: MenuTriggerProps) {
   const around = $use(Outside);
   const id = handle ?? around;
   if (!id) throw new Error("A trigger that stands outside its menu needs `handle`, the `handle` or `id` of the menu.");
@@ -108,9 +108,10 @@ export function MenuTrigger({ handle, nativeButton = true, openOnHover = false, 
       popovertarget={id}
       style={styled({ "--a-open": anchorOf(id) }, style)}
       use={openOnHover ? menuHover.with({ of: id, delay, closeDelay }) : undefined}
+      aria-disabled={!nativeButton && (disabled || off) ? "true" : undefined}
+      data-disabled={!nativeButton && (disabled || off) ? "" : undefined}
+      tabindex={nativeButton ? undefined : disabled || off ? -1 : 0}
       {...props}
-      aria-disabled={!nativeButton && (disabled || off) ? "true" : told}
-      tabindex={stop ?? (nativeButton ? undefined : disabled || off ? -1 : 0)}
     >
       {children}
     </Slot>

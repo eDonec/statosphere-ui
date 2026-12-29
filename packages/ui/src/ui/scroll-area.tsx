@@ -13,8 +13,8 @@ export type ScrollAreaProps = Props<"div"> & { overflowEdgeThreshold?: Threshold
 
 export function ScrollArea({ class: look, children, overflowEdgeThreshold = 0, render, ...props }: ScrollAreaProps) {
   const own = cn("cn-scroll-area relative", look);
-  const parts = (
-    <>
+  return (
+    <Slot of={render ?? <div />} role="presentation" data-slot="scroll-area" data-scroll-area {...props} class={own}>
       <div
         use={scrollArea}
         role="presentation"
@@ -27,11 +27,6 @@ export function ScrollArea({ class: look, children, overflowEdgeThreshold = 0, r
       </div>
       <ScrollBar />
       <div hidden data-scroll-corner class="absolute end-0 bottom-0 h-(--scroll-area-corner-height) w-(--scroll-area-corner-width)" />
-    </>
-  );
-  return (
-    <Slot of={render ?? <div />} role="presentation" data-slot="scroll-area" data-scroll-area {...props} class={own}>
-      {parts}
     </Slot>
   );
 }

@@ -2,7 +2,7 @@
   "source": "packages/react/src/button/Button.spec.tsx",
   "cases": {
     "types": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+      "excluded": "Asserts only types. `stato check` holds them on the pages of as-button.tsx: `render` with an element and `nativeButton={false}`, also disabled."
     }
   }
 }

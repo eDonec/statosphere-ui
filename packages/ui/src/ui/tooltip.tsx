@@ -15,7 +15,7 @@ interface Group {
 }
 
 const TooltipGroup = $context<Group | null>(null);
-const TooltipContext = $context<{ id: string; disabled: boolean; options: HoverOptions }>({ id: "", disabled: false, options: {} });
+const TooltipContext = $context<{ id: string; disabled: boolean; track?: string; options: HoverOptions }>({ id: "", disabled: false, options: {} });
 
 export interface TooltipProviderProps {
   delay?: number;
@@ -47,11 +47,11 @@ export function Tooltip({ id: given, handle, disabled = false, open, defaultOpen
       value={{
         id,
         disabled,
+        track: trackCursorAxis === "none" ? undefined : trackCursorAxis,
         options: {
           group: group?.id,
           timeout: group && group.timeout !== 400 ? group.timeout : undefined,
           still: disableHoverablePopup || undefined,
-          track: trackCursorAxis === "none" ? undefined : trackCursorAxis,
           open: begin || undefined,
         },
       }}
@@ -101,7 +101,7 @@ function TooltipPopup({ children, options, render, ...props }: Props<"div"> & { 
 }
 
 export function TooltipContent({ side = "top", align = "center", sideOffset = 4, alignOffset = 0, class: look, style, children, ...props }: TooltipContentProps) {
-  const { id, options } = $use(TooltipContext);
+  const { id, disabled, track, options } = $use(TooltipContext);
   return (
     <TooltipPopup
       id={id}
@@ -116,6 +116,8 @@ export function TooltipContent({ side = "top", align = "center", sideOffset = 4,
       )}
       style={styled(offsets(`--${id}`, sideOffset, alignOffset), style)}
       {...props}
+      data-off={disabled ? "" : undefined}
+      data-track={track}
     >
       {children}
       <div

@@ -158,7 +158,7 @@
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > names and attributes > the root names its control, the content its popup"
     },
     "<Combobox.Root /> > aria attributes > points aria-controls at a popup id supplied through the render prop": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+      "ported": "packages/ui/test/browser/slots.test.ts > a part that hands its attributes on > the trigger of a combobox points at the id that the page gives its popup"
     },
     "<Combobox.Root /> > should handle browser autofill": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > disabled, read-only and required > what the browser fills in is taken over"

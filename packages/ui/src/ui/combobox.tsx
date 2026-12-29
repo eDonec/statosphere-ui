@@ -221,7 +221,7 @@ export function ComboboxValue({ placeholder, children }: ComboboxValueProps) {
 
 export type ComboboxTriggerProps = ButtonPartProps;
 
-export function ComboboxTrigger({ class: look, id: own, disabled, nativeButton = true, render, children, "aria-disabled": told, tabindex: stop, ...props }: ComboboxTriggerProps) {
+export function ComboboxTrigger({ class: look, id: own, disabled, nativeButton = true, render, children, ...props }: ComboboxTriggerProps) {
   const { id, parts, picked, key } = $use(ComboboxContext);
   const { disabled: off, readOnly, required } = $use(ComboboxField);
   if (!parts.outside) parts.control = String(own ?? parts.control);
@@ -241,9 +241,10 @@ export function ComboboxTrigger({ class: look, id: own, disabled, nativeButton =
       use={nativeButton ? undefined : asButton}
       disabled={nativeButton && !!(disabled ?? off)}
       style={parts.outside ? undefined : { "--a-open": `--${id}` }}
+      aria-disabled={!nativeButton && (disabled ?? off) ? "true" : undefined}
+      data-disabled={!nativeButton && (disabled ?? off) ? "" : undefined}
+      tabindex={parts.outside ? -1 : nativeButton ? undefined : (disabled ?? off) ? -1 : 0}
       {...props}
-      aria-disabled={!nativeButton && (disabled ?? off) ? "true" : told}
-      tabindex={stop ?? (parts.outside ? -1 : nativeButton ? undefined : (disabled ?? off) ? -1 : 0)}
       class={cn("cn-combobox-trigger", look)}
     >
       {children}
@@ -276,8 +277,8 @@ export function ComboboxClear({ class: look, disabled, tabindex = -1, ...props }
       data-clear-of={id}
       hidden={!picked.length}
       class={cn("cn-combobox-clear", look)}
-      {...props}
       tabindex={tabindex}
+      {...props}
       disabled={disabled ?? off}
     >
       <Icon lucide="XIcon" tabler="IconX" hugeicons="Cancel01Icon" phosphor="XIcon" remixicon="RiCloseLine" class="cn-combobox-clear-icon pointer-events-none" />

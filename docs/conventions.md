@@ -86,6 +86,14 @@ export function ItemTitle({ class: look, render, children, ...props }: PartProps
 - A function gets everything in `props`, and nothing is joined for it: `<a {...props} class={`mine ${props.class ?? ""}`} />`.
 - `ItemTitle` without `render` costs no byte more than a plain `<div>`.
 
+### `nativeButton={false}`
+
+A trigger, a close part, a tab or a `Button` whose `render` draws something other than a `<button>` takes `nativeButton={false}`, as in Base UI. It then has `role="button"`, a tab stop, `aria-disabled` and `data-disabled` in place of `disabled`, and the behaviour `as-button.client.ts`: Enter and Space press it, a disabled one refuses every press, and `popovertarget` and `commandfor` work, which the browser gives to buttons only. A link keeps its own Enter, and Space presses it without following it. A page that never writes the prop does not load the file.
+
+Menu triggers do without the behaviour, since a menu opens itself from any element. Items of a menu or a list, `AccordionTrigger` and the native controls do not take the prop: `parity/exclusions.json` has the reasons.
+
+An attribute that follows state may stand before `{...props}`, so that the page can replace it. Where another part gives the same name with state (Button inside `ComboboxTrigger`, for one), take that name out of the props and write it after the spread.
+
 ## Icons
 
 `<Icon lucide="XIcon" tabler="IconX" hugeicons="Cancel01Icon" phosphor="XIcon" remixicon="RiCloseLine" />` from `../icons/icon` is shadcn's `IconPlaceholder`. The library comes from the context `IconLibrary`; Lucide is the default. Examples import the icon itself: `import { ArrowUpIcon } from "@statosphere/ui/icons/lucide"`.
@@ -152,7 +160,6 @@ Models: `dialog.tsx` with `lib/modal.tsx` (a small behaviour beside the platform
 - `open`, `onOpenChange`, `onOpenChangeComplete` and `triggerId` of a popup go to `Opening` in `src/lib/opening.tsx`, which every popup but `Select` and `Combobox` renders beside its children. It writes the wish of the page to the popup as `data-held` and `data-trigger`, asks the page at `cancel` or `beforetoggle`, and brings back a popup that the browser closed although the page keeps it open. When the page names another trigger while the popup is open, `refer` moves it there, and a popup with a place of its own (Hover Card, Drawer) hears a `follow` event for it. A file of `src/behaviours/` is a file of the site: what only some popups use stands in a file of its own (`follow`, `meet`, `ended`, `menu-hover`, `popover-focus`, `several-triggers`, `shield`), or every popup loads it. `Popover` counts its triggers while the page is built and brings `several-triggers` only where there is not exactly one.
 - A modal `<dialog>` makes the rest of the page inert, and Chromium then computes the style of every element with a `var()` in it once more, at opening and at closing. The rule `* { border-color: var(--border) }` puts one in every element. A popup that opens with `showPopover()` does not pay this. What the page changes itself is not reported.
 - A first value taken from a prop that may follow the page is a `$state`: `let first = $state(value === undefined ? defaultValue : value)`. `disabled`, `readOnly` and `required` have a context of their own, so that the other fields stay values of the build.
-- A part with `render` gets no handlers yet in a site that uses both on one component: `docs/upstream/root-chosen-by-fixed-prop.md`.
 
 ### Looks that follow state
 

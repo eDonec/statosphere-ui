@@ -133,7 +133,35 @@ const Several = ({ disabled = false }: { disabled?: boolean }) => (
 
 export const Popups = () => <Several />;
 
+export const PopoverDisabled = () => (
+  <div>
+    <Popover>
+      <PopoverTrigger disabled nativeButton={false} render={<span />}>
+        Popover
+      </PopoverTrigger>
+      <PopoverContent>Content</PopoverContent>
+    </Popover>
+  </div>
+);
+
 export const PopupsDisabled = () => <Several disabled />;
+
+export const Prevented = () => (
+  <div>
+    <DropdownMenu>
+      <DropdownMenuTrigger onClick={(event) => event.preventDefault()}>Menu</DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuItem>Item</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+    <DropdownMenu>
+      <DropdownMenuTrigger onPointerDown={(event) => event.preventDefault()}>Pressed</DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuItem>Item</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  </div>
+);
 
 export const LinkTabs = () => (
   <Tabs defaultValue="overview">

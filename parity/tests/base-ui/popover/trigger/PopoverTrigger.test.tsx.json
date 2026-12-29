@@ -50,7 +50,7 @@
       "ported": "packages/ui/test/browser/popover.test.ts > Popover > a disabled trigger does not open it, by click or hover"
     },
     "<Popover.Trigger /> > prop: disabled > custom element": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+      "ported": "packages/ui/test/browser/as-button.test.ts > a trigger that is no <button> > a disabled one opens no popover and is no stop of the Tab key"
     },
     "<Popover.Trigger /> > prop: disabled > does not open on hover when disabled": {
       "ported": "packages/ui/test/browser/popover.test.ts > Popover > a disabled trigger does not open it, by click or hover"
@@ -86,7 +86,7 @@
       "ported": "packages/ui/test/browser/popover.test.ts > Popover openOnHover > a quick click keeps it open for good, a later one closes it"
     },
     "<Popover.Trigger /> > should toggle closed with Enter or Space when rendering a <div>": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+      "ported": "packages/ui/test/browser/as-button.test.ts > a trigger that is no <button> > closes a popover with Enter and Space once Shift and Tab have brought the focus back to it"
     }
   }
 }

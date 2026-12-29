@@ -44,6 +44,7 @@ export function Button({
   render,
   children,
   "aria-disabled": told,
+  "data-disabled": marked,
   tabindex: stop,
   ...props
 }: ButtonProps & { focusableWhenDisabled?: boolean }) {
@@ -53,10 +54,10 @@ export function Button({
       of={render ?? <button type="button" />}
       data-slot="button"
       role={nativeButton ? undefined : "button"}
-      data-disabled={(focusableWhenDisabled || !nativeButton) && disabled ? "" : undefined}
       use={nativeButton ? (focusableWhenDisabled ? refusePress : undefined) : asButton}
       {...props}
       aria-disabled={(focusableWhenDisabled || !nativeButton) && disabled ? "true" : told}
+      data-disabled={(focusableWhenDisabled || !nativeButton) && disabled ? "" : marked}
       tabindex={stop ?? (focusableWhenDisabled ? 0 : nativeButton ? undefined : disabled ? -1 : 0)}
       disabled={nativeButton && !focusableWhenDisabled && disabled}
       class={`${own} ${looks.variant[variant]} ${looks.size[size]}`}

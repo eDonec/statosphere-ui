@@ -63,6 +63,34 @@ test.describe("a trigger that is no <button>", () => {
     }
   });
 
+  test("a disabled one opens no popover and is no stop of the Tab key", async ({ page, visit, browserName }) => {
+    await visit("as-button/PopoverDisabled");
+    const trigger = page.getByRole("button", { name: "Popover" });
+    await expect(trigger).not.toHaveAttribute("disabled");
+    await expect(trigger).toHaveAttribute("data-disabled");
+    await expect(trigger).toHaveAttribute("aria-disabled", "true");
+    await press(trigger);
+    await expect(page.getByText("Content", { exact: true })).toBeHidden();
+    await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
+    await expect(trigger).not.toBeFocused();
+  });
+
+  test("closes a popover with Enter and Space once Shift and Tab have brought the focus back to it", async ({ page, visit, browserName }) => {
+    await visit("as-button/Parts");
+    const trigger = page.getByRole("button", { name: "Popover" });
+    const popup = page.getByRole("dialog", { name: "Popover title" });
+    await trigger.focus();
+    for (const key of ["Enter", "Space"]) {
+      await page.keyboard.press(key);
+      await expect(popup).toBeVisible();
+      await expect(popup).toBeFocused();
+      await page.keyboard.press(browserName === "webkit" ? "Alt+Shift+Tab" : "Shift+Tab");
+      await expect(trigger).toBeFocused();
+      await page.keyboard.press(key);
+      await expect(popup).toBeHidden();
+    }
+  });
+
   test("opens a dialog, and its close part closes it", async ({ page, visit }) => {
     await visit("as-button/Parts");
     const trigger = page.getByRole("button", { name: "Dialog" });
@@ -141,4 +169,18 @@ test.describe("a trigger of a list or a menu that is no <button>", () => {
     await tab("Overview").press("Space");
     await expect(tab("Overview")).toHaveAttribute("aria-selected", "true");
   });
+});
+
+test("a page that prevents the click of a trigger keeps its menu closed for Enter", async ({ page, visit }) => {
+  await visit("as-button/Prevented");
+  await page.getByRole("button", { name: "Menu" }).press("Enter");
+  await page.waitForTimeout(100);
+  await expect(page.getByRole("menu")).toHaveCount(0);
+});
+
+test("a page that prevents the pointerdown of a trigger keeps its menu closed for the mouse", async ({ page, visit }) => {
+  await visit("as-button/Prevented");
+  await page.getByRole("button", { name: "Pressed" }).click();
+  await page.waitForTimeout(100);
+  await expect(page.getByRole("menu")).toHaveCount(0);
 });

@@ -66,7 +66,7 @@ export function Popover({ id: given, handle, modal = false, open, defaultOpen = 
 
 export type PopoverTriggerProps = ButtonPartProps & { handle?: string; openOnHover?: boolean; delay?: number; closeDelay?: number };
 
-export function PopoverTrigger({ handle, openOnHover = false, delay = 300, closeDelay = 0, nativeButton = true, disabled, "data-off": refused, render, style, children, "aria-disabled": told, tabindex: stop, ...props }: PopoverTriggerProps & { "data-off"?: string }) {
+export function PopoverTrigger({ handle, openOnHover = false, delay = 300, closeDelay = 0, nativeButton = true, disabled, "data-off": refused, "data-delay": wait, "data-close-delay": rest, render, style, children, ...props }: PopoverTriggerProps & { "data-off"?: string; "data-delay"?: number; "data-close-delay"?: number }) {
   const root = $use(PopoverContext);
   const id = handle ?? root.id;
   if (!id) throw new Error("A trigger that stands outside its popover needs `handle`, the `handle` or `id` of the popover.");
@@ -84,12 +84,13 @@ export function PopoverTrigger({ handle, openOnHover = false, delay = 300, close
       disabled={nativeButton && !!disabled}
       style={styled({ "--a-open": `--${id}` }, style)}
       data-popup={openOnHover ? id : undefined}
-      data-delay={openOnHover ? delay : undefined}
-      data-close-delay={openOnHover ? closeDelay : undefined}
+      aria-disabled={!nativeButton && disabled ? "true" : undefined}
+      data-disabled={!nativeButton && disabled ? "" : undefined}
+      tabindex={nativeButton ? undefined : disabled ? -1 : 0}
       {...props}
-      aria-disabled={!nativeButton && disabled ? "true" : told}
-      tabindex={stop ?? (nativeButton ? undefined : disabled ? -1 : 0)}
       data-off={openOnHover ? (disabled ? "" : undefined) : refused}
+      data-delay={openOnHover ? delay : wait}
+      data-close-delay={openOnHover ? closeDelay : rest}
     >
       {children}
     </Slot>

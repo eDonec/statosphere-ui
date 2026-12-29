@@ -138,10 +138,11 @@
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > openOnHover and clicks > a click after the pointer left and came back keeps it open"
     },
     "<Menu.Trigger /> > preventBaseUIHandler > prevents opening the menu with a mouse when `preventBaseUIHandler` is called in onMouseDown": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+      "ported": "packages/ui/test/browser/as-button.test.ts > a page that prevents the pointerdown of a trigger keeps its menu closed for the mouse",
+      "difference": "The menu opens on `pointerdown`, so `onPointerDown` with `preventDefault()` stops it."
     },
     "<Menu.Trigger /> > preventBaseUIHandler > prevents opening the menu with keyboard when `preventBaseUIHandler` is called in onClick": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+      "ported": "packages/ui/test/browser/as-button.test.ts > a page that prevents the click of a trigger keeps its menu closed for Enter"
     },
     "<Menu.Trigger /> > does not have role prop inside a Popover": {
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > a native trigger opens by each key, and has no role in a popover"

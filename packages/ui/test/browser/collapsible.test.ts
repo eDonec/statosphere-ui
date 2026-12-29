@@ -1,5 +1,5 @@
 import { type Page } from "@playwright/test";
-import { expect, test as base } from "./support.ts";
+import { expect, settled, test as base } from "./support.ts";
 
 const test = base.extend<{ said: (name: string) => Promise<unknown[]> }>({
   said: async ({ calls }, use) => {
@@ -233,6 +233,7 @@ test.describe("hidden and shown again with what is around it", () => {
       await visit(`collapsible/${file}`);
       if (opens) {
         await button(page).click();
+        await settled(page);
         await expect.poll(() => style(page, height)).toBe("auto");
       }
       await panel(page).evaluate((element) => {

@@ -13,7 +13,9 @@ import { SavingsTargets } from "./cards/savings-targets";
 import { AccountAccess as SkeletonAccountAccess } from "./skeletons/account-access";
 import { AnalyticsCard as SkeletonAnalyticsCard } from "./skeletons/analytics-card";
 import { ClaimableBalance as SkeletonClaimableBalance } from "./skeletons/claimable-balance";
+import { PayoutThreshold } from "./cards/payout-threshold";
 import { SidebarNav } from "./cards/sidebar-nav";
+import { TransferFunds } from "./cards/transfer-funds";
 import { UIElements } from "./cards/ui-elements";
 import { ContributionHistory as SkeletonContributionHistory } from "./skeletons/contribution-history";
 import { DividendIncome as SkeletonDividendIncome } from "./skeletons/dividend-income";
@@ -90,10 +92,12 @@ export const Cards = () => (
       </div>
       <div class="hidden flex-col gap-(--gap) min-[1400px]:flex">
         <NewMilestone />
+        <PayoutThreshold />
         <AccountAccess />
       </div>
       <div class="hidden flex-col gap-(--gap) md:flex">
         <QrConnect />
+        <TransferFunds />
         <Payments />
       </div>
       <div class="hidden flex-col gap-(--gap) min-[1900px]:flex">

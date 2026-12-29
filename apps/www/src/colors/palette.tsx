@@ -1,5 +1,5 @@
-import { NativeSelect, NativeSelectOption } from "@statosphere/ui/native-select";
-import { type Color, type ColorPalette, colorFormats } from "@statosphere/ui/themes/colors";
+import type { Color, ColorPalette } from "@statosphere/ui/themes/colors";
+import { FormatSelect } from "./format";
 
 const Swatch = ({ color }: { color: Color }) => (
   <button
@@ -41,16 +41,7 @@ export const Palette = ({ palette }: { palette: ColorPalette }) => (
   <div id={palette.name} class="scroll-mt-20 rounded-lg">
     <div class="flex items-center px-4">
       <h2 class="flex-1 ps-1 text-sm font-medium capitalize">{palette.name}</h2>
-      <label class="ms-auto flex h-8 items-center rounded-md bg-secondary ps-3 text-sm font-medium text-secondary-foreground focus-within:ring-3 focus-within:ring-ring/50">
-        Format:
-        <NativeSelect size="sm" class="font-mono text-muted-foreground *:data-[slot=native-select]:field-sizing-content *:data-[slot=native-select]:h-8 *:data-[slot=native-select]:border-0 *:data-[slot=native-select]:bg-transparent *:data-[slot=native-select]:text-sm *:data-[slot=native-select]:ring-0">
-          {colorFormats.map((format) => (
-            <NativeSelectOption value={format} selected={format === "hsl"}>
-              {format}
-            </NativeSelectOption>
-          ))}
-        </NativeSelect>
-      </label>
+      <FormatSelect color={palette.colors[0]!} />
     </div>
     <div class="flex flex-col gap-4 py-4 sm:flex-row sm:gap-2">
       {palette.colors.map((color) => (

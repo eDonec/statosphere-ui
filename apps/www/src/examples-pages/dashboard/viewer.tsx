@@ -3,7 +3,7 @@ import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, Dr
 import { IconTrendingUp } from "@statosphere/ui/icons/tabler";
 import { Input } from "@statosphere/ui/input";
 import { Label } from "@statosphere/ui/label";
-import { NativeSelect, NativeSelectOption } from "@statosphere/ui/native-select";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@statosphere/ui/select";
 import { Separator } from "@statosphere/ui/separator";
 import type { Section } from "./data";
 
@@ -21,13 +21,16 @@ const Text = ({ id, label, value }: { id: string; label: string; value: string }
 const Choice = ({ id, label, value, options }: { id: string; label: string; value: string; options: readonly string[] }) => (
   <div class="flex flex-col gap-3">
     <Label for={id}>{label}</Label>
-    <NativeSelect id={id} class="w-full *:[select]:w-full">
-      {(options.includes(value) ? options : [value, ...options]).map((option) => (
-        <NativeSelectOption value={option} selected={option === value}>
-          {option}
-        </NativeSelectOption>
-      ))}
-    </NativeSelect>
+    <Select items={options.map((option) => ({ label: option, value: option }))} defaultValue={value}>
+      <SelectTrigger id={id} class="w-full">
+        <SelectValue placeholder={`Select a ${label.toLowerCase()}`} />
+      </SelectTrigger>
+      <SelectContent>
+        {options.map((option) => (
+          <SelectItem value={option}>{option}</SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
   </div>
 );
 

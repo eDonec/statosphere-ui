@@ -24,7 +24,7 @@ import {
 } from "@statosphere/ui/icons/tabler";
 import { Input } from "@statosphere/ui/input";
 import { Label } from "@statosphere/ui/label";
-import { NativeSelect, NativeSelectOption } from "@statosphere/ui/native-select";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@statosphere/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@statosphere/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@statosphere/ui/tabs";
 import { type Section, sections } from "./data";
@@ -38,6 +38,8 @@ const views = [
 ];
 
 const size = 10;
+const sizes = ["10", "20", "30", "40", "50"].map((value) => ({ value, label: value }));
+const reviewers = ["Eddie Lake", "Jamik Tashpulatov"].map((value) => ({ value, label: value }));
 
 const Amount = ({ id, label, value }: { id: string; label: string; value: string }) => (
   <>
@@ -105,11 +107,16 @@ const Row = ({ item }: { item: Section }) => (
     </TableCell>
     <TableCell data-column="reviewer">
       {item.reviewer === "Assign reviewer" ? (
-        <NativeSelect size="sm" aria-label="Reviewer" class="w-38 *:[select]:w-full">
-          <NativeSelectOption value="">Assign reviewer</NativeSelectOption>
-          <NativeSelectOption value="Eddie Lake">Eddie Lake</NativeSelectOption>
-          <NativeSelectOption value="Jamik Tashpulatov">Jamik Tashpulatov</NativeSelectOption>
-        </NativeSelect>
+        <Select items={reviewers}>
+          <SelectTrigger size="sm" aria-label="Reviewer" class="w-38 **:data-[slot=select-value]:block **:data-[slot=select-value]:truncate">
+            <SelectValue placeholder="Assign reviewer" />
+          </SelectTrigger>
+          <SelectContent align="end">
+            {reviewers.map(({ value, label }) => (
+              <SelectItem value={value}>{label}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       ) : (
         item.reviewer
       )}
@@ -159,11 +166,16 @@ const Pages = () => (
         <Label for="rows-per-page" class="text-sm font-medium">
           Rows per page
         </Label>
-        <NativeSelect id="rows-per-page" size="sm" class="w-20 *:[select]:w-full">
-          {[10, 20, 30, 40, 50].map((count) => (
-            <NativeSelectOption value={`${count}`}>{count}</NativeSelectOption>
-          ))}
-        </NativeSelect>
+        <Select items={sizes} defaultValue="10">
+          <SelectTrigger id="rows-per-page" size="sm" class="w-20">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent side="top">
+            {sizes.map(({ value, label }) => (
+              <SelectItem value={value}>{label}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </div>
       <div class="flex w-fit items-center justify-center text-sm font-medium">
         Page 1 of {Math.ceil(sections.length / size)}
@@ -207,11 +219,16 @@ export function SectionsTable() {
     >
       <Tabs defaultValue="outline" class="w-full flex-col justify-start gap-6">
         <div class="flex items-center justify-between px-4 lg:px-6">
-          <NativeSelect size="sm" aria-label="View" class="flex w-fit @4xl/main:hidden">
-            {views.map(({ value, label }) => (
-              <NativeSelectOption value={value}>{label}</NativeSelectOption>
-            ))}
-          </NativeSelect>
+          <Select items={views} defaultValue="outline">
+            <SelectTrigger size="sm" aria-label="View" class="flex w-fit @4xl/main:hidden">
+              <SelectValue placeholder="Select a view" />
+            </SelectTrigger>
+            <SelectContent>
+              {views.map(({ value, label }) => (
+                <SelectItem value={value}>{label}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
           <TabsList class="hidden **:data-[slot=badge]:size-5 **:data-[slot=badge]:rounded-full **:data-[slot=badge]:bg-muted-foreground/30 **:data-[slot=badge]:px-1 @4xl/main:flex">
             {views.map(({ value, label, count }) => (
               <TabsTrigger value={value}>

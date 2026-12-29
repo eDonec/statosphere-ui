@@ -1,16 +1,18 @@
+import { pick } from "../lib/pick";
+
 export default (chooser: HTMLElement) => {
-  const select = chooser.querySelector("select")!;
   const root = document.documentElement;
   const current = () => [...root.classList].find((name) => name.startsWith("theme-"))?.slice(6);
-  const change = () => {
+  const change = (event: Event) => {
+    const name = (event as CustomEvent<string>).detail;
     root.classList.remove(`theme-${current()}`);
-    root.classList.add(`theme-${select.value}`);
+    root.classList.add(`theme-${name}`);
     try {
-      sessionStorage.palette = select.value;
+      sessionStorage.palette = name;
     } catch {}
   };
   const kept = current();
-  if (kept && kept !== "default") select.value = kept;
-  select.addEventListener("change", change);
-  return () => select.removeEventListener("change", change);
+  if (kept && kept !== "default") pick(chooser, kept);
+  chooser.addEventListener("change", change);
+  return () => chooser.removeEventListener("change", change);
 };

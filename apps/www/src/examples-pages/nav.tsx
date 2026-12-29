@@ -1,9 +1,5 @@
-import { NativeSelect, NativeSelectOption } from "@statosphere/ui/native-select";
-import { baseColors } from "@statosphere/ui/themes/legacy";
-import palette from "../behaviours/palette.client";
 import { ThemeCode } from "./theme-code";
-
-const themes = baseColors.filter(({ name }) => !["slate", "stone", "gray", "zinc"].includes(name)).toSorted((a, b) => a.name.localeCompare(b.name));
+import { ThemeSelect } from "./theme-select";
 
 const examples = [
   { href: "/", label: "Examples" },
@@ -15,7 +11,7 @@ const examples = [
 ];
 
 export const ExamplesNav = ({ path }: { path: string }) => (
-  <div id="examples" class="style-nova container-wrapper hidden scroll-mt-24 md:block">
+  <div id="examples" class="container-wrapper hidden scroll-mt-24 md:block">
     <div class="container flex items-center justify-between gap-4 py-4">
       <nav aria-label="Examples" class="no-scrollbar flex flex-1 items-center overflow-x-auto">
         {examples.map(({ href, label, fresh }) => (
@@ -30,16 +26,12 @@ export const ExamplesNav = ({ path }: { path: string }) => (
         ))}
       </nav>
       <div class="me-4 flex items-center gap-2">
-        <div use={palette}>
-          <NativeSelect aria-label="Theme" class="w-36 *:[select]:w-full">
-            {themes.map(({ name, label }) => (
-              <NativeSelectOption value={name} selected={name === "neutral"}>
-                {label}
-              </NativeSelectOption>
-            ))}
-          </NativeSelect>
+        <div class="style-nova">
+          <ThemeSelect />
         </div>
-        <ThemeCode />
+        <div class="style-vega">
+          <ThemeCode />
+        </div>
       </div>
     </div>
   </div>

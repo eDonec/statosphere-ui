@@ -1,3 +1,5 @@
+import { pick } from "../lib/pick";
+
 type Format = "className" | "hex" | "rgb" | "hsl" | "oklch" | "var";
 
 const values: Record<Format, (swatch: HTMLElement) => string> = {
@@ -11,7 +13,6 @@ const values: Record<Format, (swatch: HTMLElement) => string> = {
 
 export default (palettes: HTMLElement) => {
   const listening = new AbortController();
-  const selects = palettes.querySelectorAll("select");
   const status = palettes.querySelector<HTMLElement>("[role=status]")!;
   let format: Format = "hsl";
   let copied: string | undefined;
@@ -20,16 +21,13 @@ export default (palettes: HTMLElement) => {
     palettes.querySelector("[data-last-copied]")?.removeAttribute("data-last-copied");
     if (copied) palettes.querySelector(`[data-color="${CSS.escape(copied)}"]`)?.setAttribute("data-last-copied", "true");
   };
-  const show = () => {
-    for (const select of selects) select.value = format;
-  };
   const read = () => {
     try {
       const kept = JSON.parse(localStorage.colors ?? "{}");
       if (kept.format in values) format = kept.format;
       copied = kept.copied;
     } catch {}
-    show();
+    if (format !== "hsl") pick(palettes, format);
     mark();
   };
   const keep = () => {
@@ -41,8 +39,8 @@ export default (palettes: HTMLElement) => {
   palettes.addEventListener(
     "change",
     (event) => {
-      format = (event.target as HTMLSelectElement).value as Format;
-      show();
+      format = (event as CustomEvent<Format>).detail;
+      pick(palettes, format);
       keep();
     },
     { signal: listening.signal },

@@ -57,22 +57,29 @@ test("a swatch copies its colour in the chosen format, and both are kept", async
   await page.goto("/colors/");
   const values = { className: "red-500", hex: "#ef4444", rgb: "239 68 68", hsl: "0 84.2% 60.2%", oklch: "oklch(0.64 0.21 25)", var: "--color-red-500" };
   for (const [format, value] of Object.entries(values)) {
-    await page.locator("#red select").selectOption(format);
+    await page.locator("#red").getByRole("combobox", { name: "Format" }).click();
+    await page.getByRole("option", { name: new RegExp(`^${format} `) }).click();
     await page.getByRole("button", { name: "Copy red-500" }).click();
     await expect(page.getByRole("status")).toHaveText(`Copied ${value} to clipboard.`);
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(value);
   }
   await page.reload();
-  await expect(page.locator("#neutral select")).toHaveValue("var");
+  await expect(page.locator("#neutral").getByRole("combobox", { name: "Format" })).toHaveText(/var/);
+  await page.locator("#neutral").getByRole("combobox", { name: "Format" }).click();
+  await expect(page.getByRole("option", { name: /^var / })).toHaveAttribute("aria-selected", "true");
   await expect(page.locator("[data-color=red-500]")).toHaveAttribute("data-last-copied", "true");
 });
 
 test("the palette of the examples follows the visitor to the next example", async ({ page }) => {
   await page.goto("/examples/authentication/");
-  await page.getByLabel("Theme", { exact: true }).selectOption("blue");
+  await page.getByRole("combobox", { name: "Theme" }).click();
+  await page.getByRole("option", { name: "Blue" }).click();
+  await expect(page.locator("html")).toHaveClass(/theme-blue/);
   await page.goto("/examples/rtl/");
   await expect(page.locator("html")).toHaveClass(/theme-blue/);
-  await expect(page.getByLabel("Theme", { exact: true })).toHaveValue("blue");
+  await expect(page.getByRole("combobox", { name: "Theme" })).toHaveText("Blue");
+  await page.getByRole("combobox", { name: "Theme" }).click();
+  await expect(page.getByRole("option", { name: "Blue" })).toHaveAttribute("aria-selected", "true");
 });
 
 test("the authentication form waits and comes back", async ({ page }) => {
@@ -86,9 +93,44 @@ test("the authentication form waits and comes back", async ({ page }) => {
 test("the RTL example shows one language at a time", async ({ page }) => {
   await page.goto("/examples/rtl/");
   await expect(page.locator("[data-lang=ar]").first()).toBeVisible();
-  await page.getByLabel("Language").selectOption("he");
+  await page.getByRole("combobox", { name: "Language" }).click();
+  await page.getByRole("option", { name: /Hebrew/ }).click();
   await expect(page.locator("[data-lang=he]").first()).toBeVisible();
   await expect(page.locator("[data-lang=ar]").first()).toBeHidden();
+});
+
+test("the code of the chosen theme opens and is copied", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/examples/dashboard/");
+  await page.getByRole("combobox", { name: "Theme" }).click();
+  await page.getByRole("option", { name: "Rose" }).click();
+  await page.getByRole("button", { name: "Copy Code" }).click();
+  const dialog = page.getByRole("dialog", { name: "rose" });
+  await expect(dialog).toContainText("--primary: oklch(");
+  await dialog.getByRole("tab", { name: "Tailwind v3" }).click();
+  await expect(dialog).toContainText("@layer base {");
+  await dialog.getByRole("tab", { name: "HSL" }).click();
+  await dialog.getByRole("button", { name: "Copy" }).filter({ visible: true }).click();
+  const copied = (await page.evaluate(() => navigator.clipboard.readText())).replaceAll("\r\n", "\n");
+  expect(copied).toMatch(/^:root \{\n {2}--radius: 0\.65rem;\n {2}--background: hsl\(0 0% 100%\);/);
+  expect(copied).toContain("\n.dark {\n");
+});
+
+test("the dashboard hides a column, turns a tab and opens a section", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/examples/dashboard/");
+  await page.getByRole("button", { name: "Customize Columns" }).click();
+  await page.getByRole("menuitemcheckbox", { name: "limit" }).click();
+  await expect(page.getByRole("columnheader", { name: "Limit" })).toBeHidden();
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Cover page" }).click();
+  const section = page.getByRole("dialog", { name: "Cover page" });
+  await expect(section.getByLabel("Target")).toHaveValue("18");
+  await section.getByRole("button", { name: "Done" }).click();
+  await expect(section).toBeHidden();
+  await page.getByRole("tab", { name: "Key Personnel" }).click();
+  await expect(page.getByRole("table")).toBeHidden();
 });
 
 for (const path of ["/", "/colors/", "/examples/authentication/", "/examples/dashboard/", "/examples/rtl/", "/404.html"]) {

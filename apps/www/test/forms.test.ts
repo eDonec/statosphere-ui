@@ -134,6 +134,8 @@ test.describe("forms with state", () => {
 
 test("errors from a server leave what was written, and success empties the form", async ({ page }) => {
   const form = await show(page, "form-server-demo");
+  await page.clock.install();
+  await page.clock.pauseAt(Date.now() + 1000);
   const title = form.getByLabel("Bug Title");
   const description = form.getByLabel("Description");
   await title.fill("Login broken");
@@ -141,11 +143,14 @@ test("errors from a server leave what was written, and success empties the form"
   await button(form, "Submit").click();
   await expect(description).toBeDisabled();
   await expect(form.getByRole("status")).toBeVisible();
+  await page.clock.runFor(1000);
   await expect(errors(form)).toHaveText("Description must be at least 20 characters.");
   await expect(title).toHaveValue("Login broken");
   await expect(description).toHaveValue("short");
   await description.fill("y".repeat(30));
   await button(form, "Submit").click();
+  await expect(description).toBeDisabled();
+  await page.clock.runFor(1000);
   await expect(description).toHaveValue("");
   await expect(errors(form)).toHaveCount(0);
   await expect(form.getByText("0/100 characters")).toBeVisible();

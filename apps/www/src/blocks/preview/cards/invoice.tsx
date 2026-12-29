@@ -55,45 +55,45 @@ export function Invoice() {
           <TableHeader>
             <TableRow>
               <TableHead>Item</TableHead>
-              <TableHead class="text-right">Qty</TableHead>
-              <TableHead class="text-right">Rate</TableHead>
-              <TableHead class="text-right">Amount</TableHead>
+              <TableHead class="text-end">Qty</TableHead>
+              <TableHead class="text-end">Rate</TableHead>
+              <TableHead class="text-end">Amount</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {INVOICE_ITEMS.map((row) => (
               <TableRow>
                 <TableCell>{row.item}</TableCell>
-                <TableCell class="text-right tabular-nums">
+                <TableCell class="text-end tabular-nums">
                   {row.qty}
                 </TableCell>
-                <TableCell class="text-right tabular-nums">
+                <TableCell class="text-end tabular-nums">
                   {formatCurrency(row.unitPrice)}
                 </TableCell>
-                <TableCell class="text-right tabular-nums">
+                <TableCell class="text-end tabular-nums">
                   {formatCurrency(row.qty * row.unitPrice)}
                 </TableCell>
               </TableRow>
             ))}
             <TableRow>
-              <TableCell colspan={3} class="text-right">
+              <TableCell colspan={3} class="text-end">
                 Subtotal
               </TableCell>
-              <TableCell class="text-right tabular-nums">
+              <TableCell class="text-end tabular-nums">
                 {formatCurrency(subtotal)}
               </TableCell>
             </TableRow>
             <TableRow>
-              <TableCell colspan={3} class="text-right">
+              <TableCell colspan={3} class="text-end">
                 Tax
               </TableCell>
-              <TableCell class="text-right tabular-nums">$0.00</TableCell>
+              <TableCell class="text-end tabular-nums">$0.00</TableCell>
             </TableRow>
             <TableRow>
-              <TableCell colspan={3} class="text-right">
+              <TableCell colspan={3} class="text-end">
                 Total Due
               </TableCell>
-              <TableCell class="text-right tabular-nums">
+              <TableCell class="text-end tabular-nums">
                 {formatCurrency(totalDue)}
               </TableCell>
             </TableRow>
@@ -104,7 +104,7 @@ export function Invoice() {
         <Button variant="outline" size="sm">
           Download PDF
         </Button>
-        <Button size="sm" class="ml-auto">
+        <Button size="sm" class="ms-auto">
           Pay Now
         </Button>
       </CardFooter>

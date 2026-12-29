@@ -25,7 +25,7 @@ export function EnvironmentVariables() {
             class="flex items-center gap-2 rounded-md px-2.5 py-2 font-mono text-xs ring ring-border"
           >
             <span class="font-medium">{env.key}</span>
-            <span class="ml-auto text-muted-foreground">
+            <span class="ms-auto text-muted-foreground">
               {env.masked ? "••••••••" : "https://api.example.com"}
             </span>
           </div>
@@ -33,7 +33,7 @@ export function EnvironmentVariables() {
       </CardContent>
       <CardFooter>
         <Button variant="outline">Edit</Button>
-        <Button class="ml-auto">Deploy</Button>
+        <Button class="ms-auto">Deploy</Button>
       </CardFooter>
     </Card>
   )

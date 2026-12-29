@@ -31,7 +31,7 @@ export function FrontDoor() {
       </CardHeader>
       <CardContent>
         <div class="relative flex aspect-video items-center justify-center overflow-hidden rounded-lg bg-muted bg-[repeating-linear-gradient(45deg,transparent,transparent_10px,var(--border)_10px,var(--border)_11px)]">
-          <Badge variant="destructive" class="absolute top-2 right-2">
+          <Badge variant="destructive" class="absolute top-2 end-2">
             Live
           </Badge>
         </div>

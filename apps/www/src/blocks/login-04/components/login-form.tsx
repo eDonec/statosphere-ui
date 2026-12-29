@@ -42,7 +42,7 @@ export function LoginForm({
                   <FieldLabel for="password">Password</FieldLabel>
                   <a
                     href="#"
-                    class="ml-auto text-sm underline-offset-2 hover:underline"
+                    class="ms-auto text-sm underline-offset-2 hover:underline"
                   >
                     Forgot your password?
                   </a>

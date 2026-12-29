@@ -61,7 +61,7 @@ export function RecentTransactions() {
               <TableCell class="text-sm text-muted-foreground">
                 Today, 10:24 AM
               </TableCell>
-              <TableCell class="text-right">
+              <TableCell class="text-end">
                 <span class="text-sm font-semibold tabular-nums">
                   -$6.50
                 </span>
@@ -113,7 +113,7 @@ export function RecentTransactions() {
               <TableCell class="text-sm text-muted-foreground">
                 Yesterday
               </TableCell>
-              <TableCell class="text-right">
+              <TableCell class="text-end">
                 <span class="text-sm font-semibold tabular-nums">
                   -$142.30
                 </span>
@@ -163,7 +163,7 @@ export function RecentTransactions() {
               <TableCell class="text-sm text-muted-foreground">
                 Oct 12
               </TableCell>
-              <TableCell class="text-right">
+              <TableCell class="text-end">
                 <span class="text-sm font-semibold text-emerald-500 tabular-nums">
                   +$4,200.00
                 </span>
@@ -215,7 +215,7 @@ export function RecentTransactions() {
               <TableCell class="text-sm text-muted-foreground">
                 Oct 11
               </TableCell>
-              <TableCell class="text-right">
+              <TableCell class="text-end">
                 <span class="text-sm font-semibold tabular-nums">
                   -$24.10
                 </span>
@@ -267,7 +267,7 @@ export function RecentTransactions() {
               <TableCell class="text-sm text-muted-foreground">
                 Oct 10
               </TableCell>
-              <TableCell class="text-right">
+              <TableCell class="text-end">
                 <span class="text-sm font-semibold tabular-nums">
                   -$19.99
                 </span>

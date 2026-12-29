@@ -222,4 +222,4 @@ Builds the example of ours and the same file of the reference with React, opens 
 
 - A new block gets a line in `apps/www/src/blocks/index.ts` and its two pictures: `node apps/www/scripts/block-pictures.ts http://localhost:<port> <name>`, with the built site served there.
 - `preview`, `preview-02` and `preview-03` have no `block.json`: they are the cards of the create page, at `/preview/<name>/`. The class `style-*` on the outer element is the style. `data-design="style"`, `"font"`, `"heading"` and `"body"` mark the names that follow a chosen design.
-- The cards `assign-issue` and `bar-visualizer` are left out: shadcn's previews for Base UI do not show them.
+- The cards `assign-issue` and `bar-visualizer` are ported but on no page, as in shadcn's preview for Base UI.

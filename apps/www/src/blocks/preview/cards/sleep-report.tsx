@@ -34,7 +34,7 @@ export function SleepReport() {
       </CardContent>
       <CardFooter>
         <Badge variant="outline">Good</Badge>
-        <Button variant="outline" size="sm" class="ml-auto">
+        <Button variant="outline" size="sm" class="ms-auto">
           Details
         </Button>
       </CardFooter>

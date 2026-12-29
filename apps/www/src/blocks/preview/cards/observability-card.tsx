@@ -39,7 +39,7 @@ export function ObservabilityCard() {
             data-icon="inline-end"
           />
         </Button>
-        <Badge variant="secondary" class="ml-auto">
+        <Badge variant="secondary" class="ms-auto">
           Warning
         </Badge>
       </CardFooter>

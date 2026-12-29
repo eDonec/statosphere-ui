@@ -18,7 +18,7 @@ export function AlbumCard() {
             alt="Synthetic Horizons EP cover art"
             class="aspect-square w-full object-cover"
           />
-          <Badge class="absolute top-3 right-3">$26,033.79</Badge>
+          <Badge class="absolute top-3 end-3">$26,033.79</Badge>
         </div>
         <div class="flex flex-col gap-1">
           <CardTitle>Synthetic Horizons EP</CardTitle>

@@ -18,7 +18,6 @@ export default (menu: HTMLElement, options: MenuOptions) => {
     const near = (x: number, y: number, room: number): boolean => Math.abs(x - start[0]) <= room && Math.abs(y - start[1]) <= room;
     const open = (x: number, y: number, size: number): void => {
       start = [x, y];
-      opened = performance.now();
       if (!isOpen(menu)) back = document.activeElement;
       menu.dataset.modal = size ? "touch" : "";
       spot.style = `position:fixed;left:0;top:0;width:${size}px;height:${size}px;anchor-name:--${menu.id}`;
@@ -38,6 +37,7 @@ export default (menu: HTMLElement, options: MenuOptions) => {
       event.preventDefault();
       event.stopPropagation();
       turning = true;
+      opened = event.timeStamp;
       open(event.clientX, event.clientY, 0);
     });
     listen(menu, "contextmenu", (event) => {
@@ -61,7 +61,7 @@ export default (menu: HTMLElement, options: MenuOptions) => {
       if (!turning) return;
       turning = false;
       if (!inMenu(event)) {
-        if (performance.now() - opened >= holdFor) menu.hidePopover();
+        if (event.timeStamp - opened >= holdFor) menu.hidePopover();
       } else if (event.button === 2 && /mac/i.test(navigator.platform) && !near(event.clientX, event.clientY, 1)) itemOf(event.target)?.click();
     });
     listen(document, "pointerdown", (event) => inMenu(event) || menu.hidePopover(), true);

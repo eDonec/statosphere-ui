@@ -39,7 +39,7 @@ export default (menu: HTMLElement, options: MenuOptions) =>
         if (event.defaultPrevented) return;
         event.preventDefault();
         if (!isOpen(menu)) from(trigger, event.detail ? undefined : 0);
-        else if (!pressed && !("hovered" in menu.dataset && performance.now() - hovered < 500)) menu.hidePopover();
+        else if (!pressed && !("hovered" in menu.dataset && event.timeStamp - hovered < 500)) menu.hidePopover();
         if (menu.dataset.modal && menu.offsetWidth >= innerWidth - 20) menu.dataset.modal = "";
         delete menu.dataset.hovered;
         pressed = 0;

@@ -23,7 +23,6 @@ export default (list: HTMLElement, { plain, begin, of: id }: SelectOptions) => {
   const arrows = [...popup.querySelectorAll<HTMLElement>("[data-scroll]")];
   let pressed = 0;
   let sure = false;
-  let opened = 0;
   let dragged = 0;
   let own = false;
   let back = false;
@@ -141,7 +140,6 @@ export default (list: HTMLElement, { plain, begin, of: id }: SelectOptions) => {
     popup.showPopover();
     own = false;
     if (!isOpen()) return;
-    opened = performance.now();
     dragged = 0;
     place();
     const first = "over" in popup.dataset && !plain ? 0 : at;
@@ -274,7 +272,7 @@ export default (list: HTMLElement, { plain, begin, of: id }: SelectOptions) => {
     const { target, clientX: x, clientY: y } = event;
     const option = popup.contains(target as Node) ? optionAt(target) : null;
     const box = trigger.getBoundingClientRect();
-    const long = performance.now() - opened > 400;
+    const long = event.timeStamp - pressed > 400;
     if (option) {
       if (long || (Math.abs(dragged) >= 8 && option.ariaSelected !== "true")) {
         sure = true;

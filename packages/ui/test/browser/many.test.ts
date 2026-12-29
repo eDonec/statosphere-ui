@@ -92,3 +92,25 @@ test.describe("twice as many in a page search at most two and a half times as ma
       for (const [step, count] of Object.entries(many)) expect(count, `${step}, ${few[step]} elements searched with 50`).toBeLessThanOrEqual(Math.max(few[step]!, 100) * 2.5);
     });
 });
+
+test("parts that one press shows in several places find each its own trigger", async ({ page, visit }) => {
+  await visit("many/ShownTogether");
+  const turn = page.getByRole("button", { name: "Turn" });
+  for (let round = 0; round < 3; round++) {
+    await turn.click();
+    await expect(page.getByTestId("four")).toBeVisible();
+    await expect(page.locator("[data-c]:not([data-enhanced])")).toHaveCount(0);
+    for (const name of ["One", "Two", "Three"]) {
+      const control = page.getByRole("combobox", { name, exact: true });
+      await control.click();
+      await expect(control).toHaveAttribute("aria-expanded", "true");
+      await expect(page.getByRole("option", { name: "Banana" })).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(control).toHaveAttribute("aria-expanded", "false");
+    }
+    await page.getByRole("button", { name: "Four" }).hover();
+    await expect(page.locator("[data-slot=tooltip-content]")).toBeVisible();
+    await turn.click();
+    await expect(page.getByTestId("four")).toHaveCount(0);
+  }
+});

@@ -352,3 +352,32 @@ export function Collapsibles() {
     </div>
   );
 }
+
+export function ShownTogether() {
+  let shown = $state(false);
+  return (
+    <div>
+      <button type="button" onClick={() => (shown = !shown)}>Turn</button>
+      {shown && (
+        <div data-testid="one">
+          <Select items={choices}><SelectTrigger aria-label="One"><SelectValue /></SelectTrigger><SelectContent>{choices.map(({ label, value }) => <SelectItem value={value}>{label}</SelectItem>)}</SelectContent></Select>
+        </div>
+      )}
+      {shown && (
+        <div data-testid="two">
+          <Select items={choices}><SelectTrigger aria-label="Two"><SelectValue /></SelectTrigger><SelectContent>{choices.map(({ label, value }) => <SelectItem value={value}>{label}</SelectItem>)}</SelectContent></Select>
+        </div>
+      )}
+      {shown && (
+        <div data-testid="three">
+          <Combobox items={fruits}><ComboboxInput aria-label="Three" /><ComboboxContent><ComboboxList>{(fruit: string) => <ComboboxItem value={fruit}>{fruit}</ComboboxItem>}</ComboboxList></ComboboxContent></Combobox>
+        </div>
+      )}
+      {shown && (
+        <div data-testid="four">
+          <Tooltip><TooltipTrigger>Four</TooltipTrigger><TooltipContent>About</TooltipContent></Tooltip>
+        </div>
+      )}
+    </div>
+  );
+}

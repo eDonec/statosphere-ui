@@ -1,8 +1,7 @@
 import { tabbables } from "../lib/tabbable";
-import { follow } from "./follow";
-import { clickedOutside, leave, opener, reflect, resized, seen, shield, triggersOf } from "./popup";
+import { clickedOutside, opener, reflect, resized, seen, shield, triggersOf } from "./popup";
 
-export default (popup: HTMLElement, { open, first, last }: { open?: boolean; first?: string | false; last?: string | false }) => {
+export default (popup: HTMLElement, { open }: { open?: boolean }) => {
   const stop = new AbortController();
   const { signal } = stop;
   const triggers = (): HTMLElement[] => [...triggersOf(popup)];
@@ -26,7 +25,6 @@ export default (popup: HTMLElement, { open, first, last }: { open?: boolean; fir
   const begin = (): void => {
     before = document.activeElement;
     source = pressed ?? document.getElementById(popup.dataset.trigger ?? "") ?? undefined;
-    if (source) follow(popup, source, false);
     if (!pressed && before !== document.body) source = undefined;
   };
   const lost = new MutationObserver(() =>
@@ -39,9 +37,9 @@ export default (popup: HTMLElement, { open, first, last }: { open?: boolean; fir
     if (popup.dispatchEvent(new Event("cancel", { cancelable: true }))) popup.hidePopover();
   };
   const enter = (): void => {
-    if (first === false || popup.contains(document.activeElement)) return;
+    if ("unfocused" in popup.dataset || popup.contains(document.activeElement)) return;
     const [one] = tabbables(popup);
-    ((first && document.getElementById(first)) || (popup.querySelector<HTMLElement>("[autofocus]") ?? (touched ? popup : (one ?? popup)))).focus({ preventScroll: true });
+    (popup.querySelector<HTMLElement>("[autofocus]") ?? (touched ? popup : (one ?? popup))).focus({ preventScroll: true });
   };
   shield(popup, signal);
   clickedOutside(popup, triggers, signal, dismiss);
@@ -61,10 +59,7 @@ export default (popup: HTMLElement, { open, first, last }: { open?: boolean; fir
       if (shown) {
         lost.observe(popup, { attributes: true, childList: true, subtree: true });
         replaced.observe(document.body, { childList: true, subtree: true });
-      } else {
-        within = false;
-        if (last !== undefined) leave(last, triggers().find((trigger) => trigger === document.activeElement));
-      }
+      } else within = false;
       if (shown && !hovered) enter();
     },
     { signal },
@@ -74,7 +69,7 @@ export default (popup: HTMLElement, { open, first, last }: { open?: boolean; fir
     (event) => {
       if (event.target !== popup) return;
       if (event.newState === "open") begin();
-      else if (last === undefined && (popup.contains(document.activeElement) || (document.activeElement === document.body && !left && !("hovered" in popup.dataset)))) ((source?.isConnected && source) || (before === document.body ? opener(popup) : (before as HTMLElement | null)))?.focus({ preventScroll: true });
+      else if (popup.contains(document.activeElement) || (document.activeElement === document.body && !left && !("hovered" in popup.dataset))) ((source?.isConnected && source) || (before === document.body ? opener(popup) : (before as HTMLElement | null)))?.focus({ preventScroll: true });
     },
     { signal },
   );

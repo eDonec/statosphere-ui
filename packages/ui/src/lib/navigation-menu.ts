@@ -6,6 +6,7 @@ declare global {
   namespace JSX {
     interface HandlerEvents {
       onNavigationMenuChange: NavigationMenuChange;
+      onNavigationMenuComplete: CustomEvent<boolean>;
     }
   }
 }

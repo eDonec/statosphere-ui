@@ -30,6 +30,7 @@ export default (root: HTMLElement, { delay, closeDelay, vertical, nested }: Navi
   let blocked = false;
   let pressed = false;
   let since = 0;
+  let turns = 0;
   let resting: Timer;
   let closing: Timer;
   let apex: Point = [0, 0];
@@ -72,14 +73,17 @@ export default (root: HTMLElement, { delay, closeDelay, vertical, nested }: Navi
   const changes = new MutationObserver(() => active && morph(seen));
   const sizes = new ResizeObserver(() => (seen = positioner.getBoundingClientRect()));
 
-  const leave = (element: HTMLElement, done: () => void): void => {
-    element.dataset.endingStyle = "";
+  const still = (element: HTMLElement): Promise<unknown> => {
     const left = element
       .getAnimations()
       .map((animation) => ({ animation, time: Number(animation.effect!.getComputedTiming().endTime) - Number(animation.currentTime ?? 0) }));
     const finite = left.filter(({ time }) => time < Infinity);
     const longest = new Promise((settle) => setTimeout(settle, Math.max(0, ...finite.map(({ time }) => time)) + 100));
-    void Promise.race([Promise.allSettled(finite.map(({ animation }) => animation.finished)), longest]).then(() => {
+    return Promise.race([Promise.allSettled(finite.map(({ animation }) => animation.finished)), longest]);
+  };
+  const leave = (element: HTMLElement, done: () => void): void => {
+    element.dataset.endingStyle = "";
+    void still(element).then(() => {
       if (!("endingStyle" in element.dataset)) return;
       done();
       changes.takeRecords();
@@ -112,7 +116,9 @@ export default (root: HTMLElement, { delay, closeDelay, vertical, nested }: Navi
     trigger.closest(slot("-item"))!.querySelector(slot("-indicator"))?.toggleAttribute("data-popup-open", open);
   };
 
-  const apply = (still = false, back = true): void => {
+  const complete = (open: boolean): void => void nav.dispatchEvent(new CustomEvent("navigationmenucomplete", { detail: open }));
+
+  const apply = (first = false, back = true): void => {
     const next = [...nav.querySelectorAll<HTMLElement>(slot("-trigger"))].find((trigger) => mine(trigger) && trigger.dataset.value === nav.dataset.value);
     if (next === active) return;
     const last = active;
@@ -141,6 +147,7 @@ export default (root: HTMLElement, { delay, closeDelay, vertical, nested }: Navi
       leave(popup, () => {
         positioner.hidePopover();
         for (const content of shown) if ("endingStyle" in content.dataset) hide(content);
+        complete(false);
       });
       return;
     }
@@ -151,12 +158,12 @@ export default (root: HTMLElement, { delay, closeDelay, vertical, nested }: Navi
       direction = vertical ? (b.top > a.top ? "down" : "up") : b.left > a.left ? "right" : "left";
     }
     for (const trigger of owned.keys()) trigger.style.removeProperty("anchor-name");
-    next.style.setProperty("anchor-name", positioner.style.getPropertyValue("position-anchor"));
+    next.style.setProperty("anchor-name", `--${popup.id}`);
     positioner.inert = false;
     const fresh = last && from && !("endingStyle" in popup.dataset) ? contents : [popup, ...contents];
     for (const element of fresh) {
       delete element.dataset.endingStyle;
-      if (!still) element.dataset.startingStyle = "";
+      if (!first) element.dataset.startingStyle = "";
     }
     for (const content of [...contents, ...shown]) {
       if (direction) content.dataset.activationDirection = direction;
@@ -178,6 +185,9 @@ export default (root: HTMLElement, { delay, closeDelay, vertical, nested }: Navi
     reflect(positioner, true, next);
     morph(from);
     changes.takeRecords();
+    if (first || !fresh.includes(popup)) return;
+    const turn = ++turns;
+    void still(popup).then(() => turn === turns && active && complete(true));
   };
   const ask = (trigger: HTMLElement | undefined, event: Event, back = false): boolean => {
     const value = trigger?.dataset.value;

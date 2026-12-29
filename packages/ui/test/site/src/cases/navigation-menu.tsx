@@ -7,6 +7,7 @@ import {
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuList,
+  NavigationMenuPositioner,
   type NavigationMenuProps,
   NavigationMenuTrigger,
 } from "@statosphere/ui/navigation-menu";
@@ -78,6 +79,7 @@ export const VerticalRtl = () => (
 );
 export const End = () => <Menu align="end" />;
 export const Recorded = () => <Menu onValueChange={(value) => record("value", value)} />;
+export const Completed = () => <Menu onOpenChangeComplete={(open) => record("complete", open)} />;
 export const Refused = () => (
   <Menu
     onValueChange={(value, event) => {
@@ -289,6 +291,15 @@ export const Growing = () => (
     </NavigationMenuList>
   </NavigationMenu>
 );
+
+export const Elsewhere = () => (
+  <div>
+    <NavigationMenuPositioner anchor="--spot" />
+    <div style={{ position: "fixed", left: "400px", top: "300px", width: "100px", height: "20px", "anchor-name": "--spot" }}>Spot</div>
+  </div>
+);
+
+export const IndicatorElement = () => <NavigationMenuIndicator render={(props) => <i {...props} />} />;
 
 export const Indicators = () => (
   <NavigationMenu defaultValue="one">

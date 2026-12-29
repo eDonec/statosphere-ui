@@ -1,5 +1,5 @@
 import { cn } from "../lib/cn";
-import { Modal, ModalClose, ModalDescription, type ModalFocus, ModalPortal, ModalRoot, type ModalRootProps, ModalTitle, ModalTrigger, type ModalTriggerProps, naming } from "../lib/modal";
+import { lasting, Modal, ModalClose, ModalDescription, type ModalFocus, ModalPortal, ModalRoot, type ModalRootProps, ModalTitle, ModalTrigger, type ModalTriggerProps, naming } from "../lib/modal";
 import type { Props } from "../lib/props";
 import type { PartProps } from "../lib/slot";
 import { Button, type ButtonProps } from "./button";
@@ -43,7 +43,7 @@ export function AlertDialogContent({
 }: Props<"div"> & ModalFocus & { size?: "default" | "sm" }) {
   const { id, nested } = $use(Modal);
   return (
-    <AlertDialogPortal initialFocus={initialFocus} finalFocus={finalFocus} {...naming({ role, "aria-label": label, "aria-labelledby": labelledby, "aria-describedby": describedby }, id)}>
+    <AlertDialogPortal class={lasting("duration-100", look)} initialFocus={initialFocus} finalFocus={finalFocus} {...naming({ role, "aria-label": label, "aria-labelledby": labelledby, "aria-describedby": describedby }, id)}>
       <AlertDialogOverlay />
       <div
         data-slot="alert-dialog-content"

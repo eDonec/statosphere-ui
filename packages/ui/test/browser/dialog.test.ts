@@ -220,7 +220,7 @@ test.describe("Dialog", () => {
     for (const kind of ["Contained", "Detached", "Several"])
       test(`stays on the screen until its exit animation ends, except in WebKit (${kind})`, async ({ page, visit, browserName }) => {
         await visit(`dialog/${kind}`);
-        await restyle(page, "[data-slot^=dialog]{--tw-duration:5s!important;animation-duration:5s!important} dialog{--tw-duration:5s}");
+        await restyle(page, "[data-slot^=dialog]{--tw-duration:5s!important;animation-duration:5s!important} dialog{--tw-duration:5s;transition-duration:5s!important}");
         await button(page, "Open").click();
         await finish(page);
         await page.keyboard.press("Escape");

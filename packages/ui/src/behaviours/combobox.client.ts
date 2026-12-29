@@ -375,6 +375,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
     listen(chips, "keydown", (event) => {
       const chip = (event.target as Element).closest<HTMLElement>("[data-chip]");
       const { key } = event;
+      if (chip && input.readOnly && key === "Backspace") event.preventDefault();
       if (!chip || fixed() || (event.target !== chip && (key === "Enter" || key === " "))) return;
       const all = chipsNow();
       const at = all.indexOf(chip);

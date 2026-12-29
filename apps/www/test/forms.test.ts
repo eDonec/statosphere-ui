@@ -90,6 +90,32 @@ test.describe("forms with state", () => {
     await expect(form.getByRole("radio", { checked: true })).toHaveCount(0);
   });
 
+  test("a list of fields", async ({ page }) => {
+    const form = await show(page, "form-state-array");
+    const fields = form.getByRole("textbox");
+    await button(form, "Save").click();
+    await expect(errors(form)).toHaveText(["Enter a valid email address.", "Enter a valid email address."]);
+    await fields.nth(0).pressSequentially("ann@example.com");
+    await expect(fields.nth(0)).toBeFocused();
+    await expect(errors(form)).toHaveCount(1);
+    await fields.nth(1).fill("bob@example.com");
+    await button(form, "Add Email Address").click();
+    await expect(fields).toHaveCount(3);
+    await button(form, "Remove email 1").click();
+    await expect(fields).toHaveCount(2);
+    await expect(fields.nth(0)).toHaveValue("bob@example.com");
+    await button(form, "Remove email 2").click();
+    await expect(button(form, "Remove email 1")).toBeHidden();
+    await button(form, "Save").click();
+    await expect(button(form, "Saved")).toBeVisible();
+    for (let count = 2; count <= 5; count += 1) await button(form, "Add Email Address").click();
+    await expect(button(form, "Add Email Address")).toBeDisabled();
+    await expect(button(form, "Save")).toBeVisible();
+    await button(form, "Reset").click();
+    await expect(fields).toHaveCount(2);
+    await expect(fields.nth(0)).toHaveValue("");
+  });
+
   test("a password and its requirements", async ({ page }) => {
     const form = await show(page, "form-state-password");
     const field = form.getByLabel("Password", { exact: true });

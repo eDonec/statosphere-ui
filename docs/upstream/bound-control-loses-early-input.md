@@ -1,6 +1,6 @@
 # A control bound to a prop loses what the visitor did before the script ran
 
-Severity: medium. `statosphere` 0.4.0.
+Severity: medium. `statosphere` 0.4.0 to 0.6.0.
 
 ## Smallest code
 

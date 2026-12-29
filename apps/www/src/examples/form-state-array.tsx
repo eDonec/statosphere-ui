@@ -31,6 +31,12 @@ export default function FormStateArray() {
   function add() {
     emails = [...emails, { id: next, address: "" }];
     next += 1;
+    sent = false;
+  }
+
+  function remove(id: number) {
+    emails = emails.filter((email) => email.id !== id);
+    sent = false;
   }
 
   return (
@@ -66,7 +72,7 @@ export default function FormStateArray() {
                         <InputGroupButton
                           size="icon-xs"
                           aria-label={`Remove email ${index + 1}`}
-                          onClick={() => (emails = emails.filter((other) => other.id !== email.id))}
+                          onClick={() => remove(email.id)}
                         >
                           <XIcon />
                         </InputGroupButton>

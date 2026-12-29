@@ -75,5 +75,3 @@ Both lists compile. What a component may hold elsewhere under a condition on sta
 Every live transcript: the examples of Message, MessageScroller, Bubble, Attachment, Trace, `ai-sdk-helper-demo`, `chat-demo`, prompt input, tool approval. Also any list of ours whose rows change.
 
 `Toast` and `Sonner`, the whole of both: a toast is a row of a list that the page adds to at any time. It holds the icon of its type from the icon library of the site (`<Icon … />`, a component), a title, a description and an action that are there or not (conditions with JSX), a close button with a handler, and `$ref` and `$effect` to measure its height and to be swiped away (`client-rows-ref.md`). With them wait `toast-demo`, `toast-promise`, `toast-types`, `drawer-demo` and `drawer-rtl`, and 295 cases of the two libraries in the ledger.
-
-`docs/held/form-state-array.tsx` is the example of array fields as it should be. It compiles with nine `SS1900` today. Move it to `apps/www/src/examples` when this is mended.

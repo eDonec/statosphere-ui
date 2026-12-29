@@ -37,6 +37,7 @@ test.describe("an Alert Dialog whose triggers stand elsewhere", () => {
 
 test.describe("a Hover Card whose triggers stand elsewhere", () => {
   const slow = "[data-slot=hover-card-content]{animation-duration:5s!important;transition-duration:5s!important}";
+  test.use({ contextOptions: { reducedMotion: "no-preference" } });
   const fading = async (page: Page, name: string): Promise<void> => {
     await trigger(page, name).hover();
     await expect(popup(page)).toBeVisible();

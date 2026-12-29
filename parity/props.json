@@ -3,9 +3,14 @@
     "calendar/CalendarDayButton": "docs/upstream/function-props.md",
     "calendar/Calendar.components": "docs/upstream/function-props.md"
   },
+  "renamed": {
+    "carousel/Carousel.setApi": {
+      "to": "onApi",
+      "why": "The page keeps the API, or what it reads from it, in its state. StatoSphere lets a function that is given as a prop change state only if it is named for an event"
+    }
+  },
   "never": {
     "button/Button.asChild": "An old name, in the page's text on moving from the Vaul or Radix version",
-    "carousel/Carousel.setApi": "It is `onApi`. The page keeps the API in its state there, and StatoSphere lets only a function named for an event change state",
     "drawer/Drawer.direction": "An old name, in the page's text on moving from the Vaul or Radix version",
     "drawer/Drawer.dismissible": "An old name, in the page's text on moving from the Vaul or Radix version",
     "drawer/Drawer.handleOnly": "An old name, in the page's text on moving from the Vaul or Radix version",

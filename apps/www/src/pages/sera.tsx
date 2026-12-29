@@ -8,7 +8,6 @@ import { MediaLibrary } from "../sera/media-library";
 import { MediaLibraryTable } from "../sera/media-library-table";
 import { Meta } from "../shell/meta";
 import { PageActions, PageHeader, PageHeaderDescription, PageHeaderHeading } from "../shell/page-header";
-import "../create/fonts.css";
 import "../sera/sera.css";
 
 const title = "Introducing Sera";
@@ -22,13 +21,13 @@ const Picture = ({ name }: { name: string }) => (
 );
 
 export default () => (
-  <div class="style-sera">
+  <div class="sera-page">
     <Meta title={title} description={description} picture="site" />
     <PageHeader>
       <PageHeaderHeading class="font-(family-name:--font-playfair-display) text-[2.875rem] tracking-tight!">{title}</PageHeaderHeading>
       <PageHeaderDescription class="max-w-2xl text-pretty md:text-balance">{description}</PageHeaderDescription>
       <PageActions>
-        <a href="/create/?preset=b4xFeBLg4O" data-slot="button" class={["style-sera", buttonVariants({ size: "sm" })]}>
+        <a href="/create/?preset=b4xFeBLg4O" data-slot="button" class={buttonVariants({ size: "sm" })}>
           Open in Create
           <ArrowRightIcon data-icon="inline-end" />
         </a>
@@ -39,7 +38,7 @@ export default () => (
         <Picture name={name} />
       ))}
     </div>
-    <div class="container-wrapper hidden flex-1 flex-col section-soft px-0 md:flex md:px-2 md:py-12">
+    <div class="style-sera container-wrapper hidden flex-1 flex-col section-soft px-0 md:flex md:px-2 md:py-12">
       <div class="container flex flex-1 flex-col gap-10 px-0 3xl:max-w-[2000px] md:px-6">
         <AudienceAnalytics />
         <ArticleDirectory />

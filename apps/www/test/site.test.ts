@@ -468,6 +468,9 @@ test("the boards of Sera have its look and answer", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1, name: "Introducing Sera" })).toBeVisible();
   const more = page.getByRole("button", { name: "Load more content" });
   expect(await more.evaluate((element) => getComputedStyle(element).textTransform)).toBe("uppercase");
+  const title = page.getByRole("heading", { name: "Audience Analytics" });
+  expect(await title.evaluate((element) => getComputedStyle(element).fontFamily)).toContain("Playfair Display");
+  expect(await page.getByPlaceholder("Search articles...").evaluate((element) => getComputedStyle(element.closest("[data-slot=input-group]")!).borderLeftColor)).toBe("rgba(0, 0, 0, 0)");
   const rows = page.locator("[data-slot=card]", { hasText: "Top Editorials" }).locator("tbody tr");
   await expect(rows.locator("visible=true").first()).toBeVisible();
   const before = await rows.evaluateAll((all) => all.filter((row) => row.checkVisibility()).length);
@@ -481,7 +484,7 @@ test("the boards of Sera have its look and answer", async ({ page }) => {
   await expect(page.getByRole("button", { name: "This month" })).toBeVisible();
 
   const asset = page.locator("button[aria-pressed]", { has: page.locator("p") }).nth(2);
-  const name = await asset.locator("p").first().innerText();
+  const name = (await asset.locator("p").first().textContent())!;
   await asset.click();
   await expect(asset).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();

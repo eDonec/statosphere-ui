@@ -129,7 +129,7 @@ test("the code of the chosen theme opens and is copied", async ({ page, context 
 
 test("a star variant on a component wins over the one that the component writes", async ({ page }) => {
   await page.goto("/examples/dashboard/");
-  const value = page.locator("[data-slot=select-trigger] > [data-slot=select-value]", { hasText: "Assign reviewer" }).first();
+  const value = page.locator("[data-slot=select-trigger][aria-label=Reviewer] > [data-slot=select-value]").first();
   await expect(value).toHaveCSS("display", "block");
 });
 

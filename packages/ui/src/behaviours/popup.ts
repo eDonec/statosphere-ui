@@ -26,7 +26,10 @@ export function shield(popup: HTMLElement, signal: AbortSignal): void {
   const layers: HTMLElement[] = [];
   const blocks = (): boolean => "modal" in popup.dataset && !("hovered" in popup.dataset);
   const uncover = (): void => {
-    for (const layer of layers.splice(0)) layer.remove();
+    for (const layer of layers.splice(0)) {
+      layer.style.pointerEvents = "none";
+      setTimeout(() => layer.remove());
+    }
   };
   const cover = (): void => {
     const trigger = opener(popup);

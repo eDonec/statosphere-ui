@@ -132,9 +132,7 @@ function withContent(
 const KEPT_MARKER = /^cn-(?:menu-target|menu-translucent|logical-sides|rtl-flip|font-heading|check-\w+)$/;
 
 const dropUnstyled = (code: string) =>
-  code.replace(/(["'`\s])cn-[a-z0-9-]+( ?)/g, (marker, before: string, after: string) =>
-    KEPT_MARKER.test(marker.slice(1).trim()) ? marker : before === " " ? after : before,
-  );
+  code.replace(/(?<=["'`\s])cn-[a-z0-9-]+ ?/g, (marker) => (KEPT_MARKER.test(marker.trim()) ? marker : ""));
 
 const withoutContent = (item: RegistryItem) =>
   ({ ...item, files: item.files?.map(({ content, ...file }) => file) }) as RegistryItem;

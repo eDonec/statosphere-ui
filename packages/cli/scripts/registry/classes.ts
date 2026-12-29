@@ -27,9 +27,19 @@ export function mergeClassTemplates(code: string, filename: string) {
       ? [{ name: declaration.id.name, args: init.arguments.map((arg) => getText(code, arg)), statement, scope }]
       : [];
   });
-  const given = getDescendants(file, t.isObjectProperty).flatMap(({ key, value }) =>
-    key.type === "Identifier" && key.name === "class" && value.type === "Identifier" ? [value.name] : [],
-  );
+  const given = getDescendants(file, t.isObjectPattern).flatMap((pattern) => {
+    const scope = scopes.filter((candidate) => isInside(pattern, candidate)).at(-1) ?? file;
+    return pattern.properties.flatMap((property) =>
+      property.type === "ObjectProperty" &&
+      property.key.type === "Identifier" &&
+      property.key.name === "class" &&
+      property.value.type === "Identifier"
+        ? [{ name: property.value.name, scope }]
+        : [],
+    );
+  });
+  const isGiven = (node: t.Node) =>
+    node.type === "Identifier" && given.some(({ name, scope }) => name === node.name && isInside(node, scope));
   const mergeOf = (node: t.Node) =>
     node.type === "Identifier"
       ? merges.filter(({ name, scope }) => name === node.name && isInside(node, scope)).at(-1)
@@ -45,9 +55,7 @@ export function mergeClassTemplates(code: string, filename: string) {
     }
     const merge = template.quasis[0].value.raw === "" ? mergeOf(first) : undefined;
     const others = merge ? rest : template.expressions;
-    const unmerged = others.find(
-      (other) => mergeOf(other) || (other.type === "Identifier" && given.includes(other.name)),
-    );
+    const unmerged = others.find((other) => mergeOf(other) || isGiven(other));
     if (unmerged) {
       throw new Error(
         `${filename}: the class ${getText(code, template)} joins "${getText(code, unmerged)}" without cn(), so the classes given to the component would not win. Start the template with a constant made by cn().`,

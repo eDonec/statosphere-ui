@@ -46,4 +46,17 @@ describe("mergeClassTemplates", () => {
     const code = "const a = (n) => <i id={`item-${n}`} />;\n"
     expect(mergeClassTemplates(code, "a.tsx")).toBe(code)
   })
+
+  it("leaves a template alone that uses the name of another component's classes", () => {
+    const code = `function A({ class: look }) {
+  const own = cn("a", look);
+  return <Part attributes={{ class: own }} />;
+}
+function B({ style }) {
+  const own = styleText(style);
+  return <i style={\`\${own}top:0\`} />;
+}
+`
+    expect(mergeClassTemplates(code, "a.tsx")).toBe(code)
+  })
 })

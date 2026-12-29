@@ -20,6 +20,7 @@ const flag = (key: string, fallback: string): string => {
 const loads = Number(flag("loads", "15"));
 const rates = flag("cpu", "1,4").split(",").map(Number);
 const latency = Number(flag("latency", "0"));
+const scroll = flag("part", "all") !== "nav";
 const out = resolve(root, `bench/speed/results/${flag("as", name)}-site${latency ? `-${latency}ms` : ""}.json`);
 const path = (page: string): string => (live ? `/docs/components/base/${page}` : `/docs/components/${page}/`);
 
@@ -55,13 +56,13 @@ if (!live && existsSync(`${certificate}/k.pem`)) {
   await wait(1000);
 }
 
-const nav = async (page: Page): Promise<{ shown: number; document: boolean; paint?: number; protocol?: string } | undefined> => {
+const nav = async (page: Page): Promise<{ shown: number; document: boolean; paint?: number; protocol?: string; restored: boolean } | undefined> => {
   for (let tries = 0; tries < 200; tries += 1) {
     const found = await page.evaluate(() => (window as unknown as { speedNav?: { shown: number; input: number; document: unknown } }).speedNav).catch(() => undefined);
     if (found) {
       await wait(400);
-      const loaded = await page.evaluate(() => ({ paint: performance.timeOrigin + (performance.getEntriesByName("first-contentful-paint")[0]?.startTime ?? Number.NaN), protocol: (performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)?.nextHopProtocol }));
-      return { shown: found.shown - found.input, document: found.document === true, paint: found.document === true ? loaded.paint - found.input : undefined, protocol: loaded.protocol };
+      const loaded = await page.evaluate(() => ({ restored: (window as unknown as { speedRestored?: boolean }).speedRestored === true, paint: performance.timeOrigin + (performance.getEntriesByName("first-contentful-paint")[0]?.startTime ?? Number.NaN), protocol: (performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)?.nextHopProtocol }));
+      return { shown: found.shown - found.input, document: found.document === true, paint: found.document === true ? loaded.paint - found.input : undefined, protocol: loaded.protocol, restored: loaded.restored };
     }
     await wait(50);
   }
@@ -72,7 +73,8 @@ const results: Record<string, number[]> = {};
 const add = (key: string, value: number | undefined): void => {
   if (value !== undefined && Number.isFinite(value)) (results[key] ??= []).push(Math.round(value * 10) / 10);
 };
-const browser = await chromium.launch();
+const channel = flag("channel", "");
+const browser = await chromium.launch(channel ? { channel, ignoreDefaultArgs: ["--disable-back-forward-cache"] } : {});
 const context = await browser.newContext({ viewport: { width: 1400, height: 1000 }, ignoreHTTPSErrors: true });
 try {
   for (const rate of rates)
@@ -80,11 +82,11 @@ try {
       const page = await context.newPage();
       try {
         await page.addInitScript(probe);
-        const session = await context.newCDPSession(page);
-        if (latency) await session.send("Network.emulateNetworkConditions", { offline: false, latency, downloadThroughput: 1_250_000, uploadThroughput: 625_000 });
+        const session = latency || rate !== 1 ? await context.newCDPSession(page) : undefined;
+        if (latency) await session!.send("Network.emulateNetworkConditions", { offline: false, latency, downloadThroughput: 1_250_000, uploadThroughput: 625_000 });
         await page.goto(`${origin}${path("button")}`, { waitUntil: "load", timeout: 90_000 });
         await wait(live ? 4000 : 1500);
-        await session.send("Emulation.setCPUThrottlingRate", { rate });
+        await session?.send("Emulation.setCPUThrottlingRate", { rate });
         const from = await page.evaluate(() => location.pathname.replace(/\/$/, ""));
         const link = page.locator("a").filter({ hasText: /^Badge$/ }).filter({ visible: true }).first();
         await link.scrollIntoViewIfNeeded();
@@ -98,15 +100,19 @@ try {
         const forward = await nav(page);
         add(`link|${rate}`, forward?.shown);
         add(`link to first contentful paint|${rate}`, forward?.paint);
-        if (load === 0) console.log(`link x${rate}: ${forward?.document ? "new document" : "same document"} over ${forward?.protocol}`);
+        if (load === 0) console.log(`link x${rate}: ${forward?.document ? "new document" : "same document"} over ${forward?.protocol}, ${browser.version()}${channel ? ` (${channel})` : " (headless shell)"}`);
         await wait(1200);
         await page.evaluate(([target]) => {
           (window as unknown as { speedNavArm: (path: string, title: string) => void }).speedNavArm(target!, "Button");
           sessionStorage.setItem("speed-input", String(performance.timeOrigin + performance.now()));
           history.back();
         }, [from]);
-        add(`back|${rate}`, (await nav(page))?.shown);
+        const back = await nav(page);
+        add(`back|${rate}`, back?.shown);
+        add(`back from the back-forward cache|${rate}`, back ? Number(back.restored) : undefined);
+        if (load === 0) console.log(`back x${rate}: ${back?.restored ? "restored from the back-forward cache" : back?.document ? "new document" : "same document"}`);
         await wait(1200);
+        if (!scroll) continue;
 
         await page.goto(`${origin}${path("combobox")}`, { waitUntil: "load", timeout: 90_000 });
         await wait(live ? 4000 : 1500);

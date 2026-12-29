@@ -115,8 +115,11 @@ export function probe(): void {
     } catch {}
     if (!wanted) return;
     const [path, title] = wanted.split("|");
+    const turn = Number(page.speedTurn ?? 0) + 1;
+    page.speedTurn = turn;
     const channel = new MessageChannel();
     channel.port1.onmessage = () => {
+      if (page.speedTurn !== turn) return;
       const heading = document.querySelector("h1")?.textContent ?? "";
       if (location.pathname.replace(/\/$/, "") === path && heading.includes(title!)) {
         page.speedNav = { shown: performance.timeOrigin + performance.now(), input: Number(sessionStorage.getItem("speed-input")), document: fresh };
@@ -133,7 +136,9 @@ export function probe(): void {
     pending(false);
   };
   addEventListener("pageshow", (event) => {
-    if (event.persisted) pending(true);
+    if (!event.persisted) return;
+    page.speedRestored = true;
+    pending(true);
   });
   pending(true);
 }

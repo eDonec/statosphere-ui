@@ -118,6 +118,8 @@ export default (panel: HTMLElement) => {
       clearTimeout(timer);
       input.value = "";
       if (filtered) filter();
+      panel.toggleAttribute("data-opening", true);
+      requestAnimationFrame(() => setTimeout(() => panel.removeAttribute("data-opening")));
       load().catch(() => {});
     },
     { signal },

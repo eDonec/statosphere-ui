@@ -112,6 +112,7 @@ test("on a phone the menu of a project opens under its button", async ({ page })
   await user.click();
   const menu = page.getByRole("menu");
   await expect(menu).toBeVisible();
+  await menu.evaluate((element) => Promise.all(element.getAnimations({ subtree: true }).map(({ finished }) => finished)));
   const [below, above] = [(await menu.boundingBox())!, (await user.boundingBox())!];
   expect(below.y).toBeGreaterThanOrEqual(above.y + above.height);
   expect(below.x + below.width).toBeLessThanOrEqual(390);

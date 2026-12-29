@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import tailwind from "@tailwindcss/postcss";
+import { transform } from "esbuild";
 import postcss from "postcss";
 
 const extra = ["lyra", "maia", "mira", "sera"];
@@ -22,6 +23,7 @@ export async function styleSheet(): Promise<string> {
     `@source inline("${[...names].join(" ")}");`,
     marks,
   ].join("\n");
-  const { css } = await postcss([tailwind({ base, optimize: { minify: true } })]).process(source, { from: join(base, "src/preview.css") });
-  return css;
+  const { css } = await postcss([tailwind({ base, optimize: false })]).process(source, { from: join(base, "src/preview.css") });
+  const { code } = await transform(css, { loader: "css", minify: true });
+  return code;
 }

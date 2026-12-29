@@ -11,6 +11,7 @@ import { changeOf } from "../change";
 import { attributesOf, codeOf, DEFAULT_DESIGN, designOf, isAvailable, normalise, readDesign } from "../design";
 import { titleOf } from "../names";
 import { SHUFFLE_PRESETS } from "../shuffle-presets";
+import { presetOf } from "../preset-input";
 import { radii } from "../radii";
 import { themeCss } from "../theme-css";
 import { themeRules } from "../theme-rules";
@@ -152,5 +153,16 @@ describe("the code", () => {
     const text = promptOf("npx it", true);
     assert.match(text, /npx skills add eDonec\/statosphere-ui/);
     assert.match(text, /StatoSphere monorepo using the following command:\n\nnpx it$/);
+  });
+});
+
+describe("presetOf", () => {
+  test("reads a code, alone or as the option of the command", () => {
+    assert.equal(presetOf("b2D0wqNxT"), "b2D0wqNxT");
+    assert.equal(presetOf("  --preset b2D0wqNxT "), "b2D0wqNxT");
+    assert.equal(presetOf("--PRESET   b2D0wqNxT"), "b2D0wqNxT");
+  });
+  test("refuses what is no code", () => {
+    for (const text of ["", "--preset", "nova", "--preset not a code", "https://ui.shadcn.com"]) assert.equal(presetOf(text), null, text);
   });
 });

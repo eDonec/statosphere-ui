@@ -27,6 +27,7 @@ export const themeRules = (): string =>
     ...FONT_DEFINITIONS.flatMap(({ name, family }) => [
       rule(`:root[data-font=${name}]`, { "font-sans": family }),
       rule(`:root[data-heading=${name}]`, { "font-heading": family }),
+      rule(`:root[data-mono=${name}]`, { "font-mono": family }),
     ]),
     rule(":root[data-heading=inherit]", { "font-heading": "var(--font-sans)" }),
     ...PRESET_ICON_LIBRARIES.map((name) => `:root:not([data-icons=${name}]) .icons-${name}{display:none}`),

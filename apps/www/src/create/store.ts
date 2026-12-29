@@ -61,7 +61,7 @@ export function choose(part: Partial<Design>): void {
 }
 
 export function attempt(part: Partial<Design> | null): void {
-  create.trial = part && normalise({ ...create.design, ...part });
+  if (part || create.trial) create.trial = part && normalise({ ...create.design, ...part });
 }
 
 export function set(part: Partial<Omit<State, "design">>): void {

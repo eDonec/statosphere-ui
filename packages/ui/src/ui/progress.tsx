@@ -20,6 +20,7 @@ export type ProgressProps = Props<"div"> & {
   max?: number;
   format?: Intl.NumberFormatOptions;
   locale?: string;
+  render?: Render;
 };
 
 const write = (value: number | null, locale: string, options: string, scale: number): string =>
@@ -28,18 +29,50 @@ const write = (value: number | null, locale: string, options: string, scale: num
 const statusOf = (value: number | null, max: number): Status =>
   value == null || !Number.isFinite(value) ? "indeterminate" : value === max ? "complete" : "progressing";
 
-export function Progress({ class: look, children, value, min = 0, max = 100, format, locale = "en-US", ...props }: ProgressProps) {
+export function Progress({ class: look, children, value, min = 0, max = 100, format, locale = "en-US", render, ...props }: ProgressProps) {
   const label = $id();
   const options = JSON.stringify(format ?? { style: "percent" });
   const scale = format ? 1 : 100;
-  return (
+  const own = cn("cn-progress-root flex flex-wrap gap-3", look);
+  const content = (
+    <Bar.Provider value={{ value, text: write(value, locale, options, scale), percent: value == null ? null : ((value - min) * 100) / (max - min), label }}>
+      {children}
+      <ProgressTrack>
+        <ProgressIndicator />
+      </ProgressTrack>
+      <span role="presentation" class="sr-only">
+        x
+      </span>
+    </Bar.Provider>
+  );
+  return render ? (
+    <Part
+      render={render}
+      attributes={
+        {
+          "data-slot": "progress",
+          role: "progressbar",
+          "aria-labelledby": children && !props["aria-label"] ? label : undefined,
+          "aria-valuemin": min,
+          "aria-valuemax": max,
+          class: own,
+          ...props,
+          "aria-valuenow": value ?? undefined,
+          "aria-valuetext": value == null ? "indeterminate progress" : write(value, locale, options, scale),
+          [`data-${statusOf(value, max)}`]: "",
+        } as Attributes
+      }
+    >
+      {content}
+    </Part>
+  ) : (
     <div
       data-slot="progress"
       role="progressbar"
       aria-labelledby={children && !props["aria-label"] ? label : undefined}
       aria-valuemin={min}
       aria-valuemax={max}
-      class={cn("cn-progress-root flex flex-wrap gap-3", look)}
+      class={own}
       {...props}
       aria-valuenow={value ?? undefined}
       aria-valuetext={value == null ? "indeterminate progress" : write(value, locale, options, scale)}
@@ -47,15 +80,7 @@ export function Progress({ class: look, children, value, min = 0, max = 100, for
       data-progressing={statusOf(value, max) === "progressing" ? "" : undefined}
       data-complete={statusOf(value, max) === "complete" ? "" : undefined}
     >
-      <Bar.Provider value={{ value, text: write(value, locale, options, scale), percent: value == null ? null : ((value - min) * 100) / (max - min), label }}>
-        {children}
-        <ProgressTrack>
-          <ProgressIndicator />
-        </ProgressTrack>
-        <span role="presentation" class="sr-only">
-          x
-        </span>
-      </Bar.Provider>
+      {content}
     </div>
   );
 }

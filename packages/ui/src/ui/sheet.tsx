@@ -2,7 +2,7 @@ import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
 import { lasting, Modal, ModalClose, ModalDescription, type ModalFocus, ModalOverlay, ModalPortal, ModalRoot, type ModalRootProps, ModalTitle, ModalTrigger, type ModalTriggerProps, naming } from "../lib/modal";
 import type { Props } from "../lib/props";
-import type { PartProps } from "../lib/slot";
+import type { PartProps, Render } from "../lib/slot";
 import { Button } from "./button";
 
 export type SheetProps = ModalRootProps;
@@ -79,10 +79,10 @@ export function SheetFooter({ class: look, ...props }: Props<"div">) {
   return <div data-slot="sheet-footer" class={cn("cn-sheet-footer mt-auto flex flex-col", look)} {...props} />;
 }
 
-export function SheetTitle({ class: look, ...props }: Props<"h2">) {
+export function SheetTitle({ class: look, ...props }: Props<"h2"> & { render?: Render }) {
   return <ModalTitle data-slot="sheet-title" class={cn("cn-sheet-title cn-font-heading", look)} {...props} />;
 }
 
-export function SheetDescription({ class: look, ...props }: Props<"p">) {
+export function SheetDescription({ class: look, ...props }: Props<"p"> & { render?: Render }) {
   return <ModalDescription data-slot="sheet-description" class={cn("cn-sheet-description", look)} {...props} />;
 }

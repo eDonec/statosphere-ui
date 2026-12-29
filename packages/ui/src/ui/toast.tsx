@@ -2,6 +2,7 @@ import type { Children } from "statosphere";
 import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
 import type { Props } from "../lib/props";
+import { type Attributes, Box, Part, type Render } from "../lib/slot";
 import { type ToastManager, type ToastObject, toast as shared } from "../lib/toast";
 import { runToasts } from "../lib/toast-view";
 import { Button, type ButtonProps } from "./button";
@@ -88,28 +89,25 @@ export function ToastViewport({ class: extra = "", toastManager, limit, timeout,
 }
 
 export type SwipeDirection = "up" | "down" | "left" | "right";
-export type ToastProps = Props<"div"> & { toast: ToastObject; swipeDirection?: SwipeDirection | readonly SwipeDirection[] };
+export type ToastProps = Props<"div"> & { toast: ToastObject; swipeDirection?: SwipeDirection | readonly SwipeDirection[]; render?: Render };
 
-export function Toast({ class: extra = "", toast, swipeDirection, children, ...props }: ToastProps) {
-  return (
-    <div
-      data-slot="toast"
-      data-toast={toast.id}
-      data-swipe={swipeDirection === undefined ? undefined : [swipeDirection].flat().join(" ")}
-      role="dialog"
-      tabindex={0}
-      aria-modal="false"
-      class={cn(look, extra)}
-      {...props}
-    >
+export function Toast({ class: extra = "", toast, swipeDirection, render, children, ...props }: ToastProps) {
+  const swipe = swipeDirection === undefined ? undefined : [swipeDirection].flat().join(" ");
+  return render ? (
+    <Part render={render} attributes={{ "data-slot": "toast", "data-toast": toast.id, "data-swipe": swipe, role: "dialog", tabindex: 0, "aria-modal": "false", class: cn(look, extra), ...(props as Attributes) }}>
+      {children}
+    </Part>
+  ) : (
+    <div data-slot="toast" data-toast={toast.id} data-swipe={swipe} role="dialog" tabindex={0} aria-modal="false" class={cn(look, extra)} {...props}>
       {children}
     </div>
   );
 }
 
-export function ToastContent({ class: extra = "", ...props }: Props<"div">) {
+export function ToastContent({ class: extra = "", render, ...props }: Props<"div"> & { render?: Render }) {
   return (
-    <div
+    <Box
+      render={render}
       data-slot="toast-content"
       class={cn(
         "flex h-full items-center gap-3 overflow-hidden p-4 transition-opacity duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] data-behind:opacity-0 data-expanded:opacity-100",
@@ -120,12 +118,28 @@ export function ToastContent({ class: extra = "", ...props }: Props<"div">) {
   );
 }
 
-export function ToastTitle({ class: extra = "", ...props }: Props<"h2">) {
-  return <h2 data-slot="toast-title" class={cn("text-sm font-medium", extra)} {...props} />;
+export function ToastTitle({ class: extra = "", render, children, ...props }: Props<"h2"> & { render?: Render }) {
+  return render ? (
+    <Part render={render} attributes={{ "data-slot": "toast-title", class: cn("text-sm font-medium", extra), ...(props as Attributes) }}>
+      {children}
+    </Part>
+  ) : (
+    <h2 data-slot="toast-title" class={cn("text-sm font-medium", extra)} {...props}>
+      {children}
+    </h2>
+  );
 }
 
-export function ToastDescription({ class: extra = "", ...props }: Props<"p">) {
-  return <p data-slot="toast-description" class={cn("text-sm text-muted-foreground", extra)} {...props} />;
+export function ToastDescription({ class: extra = "", render, children, ...props }: Props<"p"> & { render?: Render }) {
+  return render ? (
+    <Part render={render} attributes={{ "data-slot": "toast-description", class: cn("text-sm text-muted-foreground", extra), ...(props as Attributes) }}>
+      {children}
+    </Part>
+  ) : (
+    <p data-slot="toast-description" class={cn("text-sm text-muted-foreground", extra)} {...props}>
+      {children}
+    </p>
+  );
 }
 
 export function ToastAction({ class: extra = "", variant = "outline", size = "sm", ...props }: ButtonProps) {

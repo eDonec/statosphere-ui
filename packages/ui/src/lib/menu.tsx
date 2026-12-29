@@ -6,7 +6,7 @@ import { cn } from "./cn";
 import { type Placement, offsets, placed } from "./placement";
 import { Opening, type OpenProps } from "./opening";
 import type { Props } from "./props";
-import { type Attributes, ButtonPart, Part, type PartProps, type Render } from "./slot";
+import { type Attributes, Box, ButtonPart, Part, type PartProps, type Render } from "./slot";
 import { styled } from "./style";
 
 interface Root {
@@ -115,34 +115,62 @@ export function MenuArea({ render, style, children, ...props }: MenuAreaProps) {
   );
 }
 
-export type MenuPopupProps = Props<"div"> & Placement & { sub?: boolean; finalFocus?: string | false };
+function CursorPopup({ render, options, children, ...props }: Props<"div"> & { render?: Render | undefined; options: MenuOptions }) {
+  return render ? (
+    <Part render={render} attributes={{ ...props, use: contextMenu.with(options) } as Attributes}>
+      {children}
+    </Part>
+  ) : (
+    <div {...props} use={contextMenu.with(options)}>
+      {children}
+    </div>
+  );
+}
 
-export function MenuPopup({ sub = false, finalFocus, side = "bottom", align = "start", sideOffset = 0, alignOffset = 0, class: look, style, ...props }: MenuPopupProps) {
+function TriggerPopup({ render, options, children, ...props }: Props<"div"> & { render?: Render | undefined; options: MenuOptions }) {
+  return render ? (
+    <Part render={render} attributes={{ ...props, use: menu.with(options) } as Attributes}>
+      {children}
+    </Part>
+  ) : (
+    <div {...props} use={menu.with(options)}>
+      {children}
+    </div>
+  );
+}
+
+function MenuBox({ by, options, ...props }: Props<"div"> & { render?: Render | undefined; by: "cursor" | "trigger" | undefined; options: MenuOptions }) {
+  return by === "cursor" ? <CursorPopup options={options} {...props} /> : by ? <TriggerPopup options={options} {...props} /> : <Box {...props} />;
+}
+
+export type MenuPopupProps = Props<"div"> & Placement & { render?: Render; sub?: boolean; finalFocus?: string | false };
+
+export function MenuPopup({ sub = false, finalFocus, side = "bottom", align = "start", sideOffset = 0, alignOffset = 0, class: look, style, render, ...props }: MenuPopupProps) {
   const { id, modal, atCursor, lying, options, marks } = $use(MenuContext);
   const disabled = $use(MenuDisabled);
-  const attributes = {
-    id,
-    popover: atCursor ? "manual" : "auto",
-    role: "menu",
-    tabindex: -1,
-    ...(atCursor ? {} : { "aria-labelledby": `${id}-trigger` }),
-    "data-side": side,
-    "data-align": align,
-    "data-lying": lying ? "" : undefined,
-    ...marks,
-    "aria-disabled": disabled || undefined,
-    class: cn(placed(side, align), atCursor ? "at-cursor" : sub && "any-side", "outline-none", look),
-    style: styled(offsets(anchorOf(id), sideOffset, alignOffset), style),
-  } as const;
   return (
     <div class="anchoring">
-      {sub || (atCursor && disabled) ? (
-        <div {...attributes} {...props} />
-      ) : atCursor ? (
-        <div {...attributes} data-modal="" {...props} use={contextMenu.with({ ...options, last: finalFocus })} />
-      ) : (
-        <div {...attributes} data-modal={modal || undefined} {...props} use={menu.with({ ...options, last: finalFocus })} />
-      )}
+      <MenuBox
+        render={render}
+        by={sub || (atCursor && disabled) ? undefined : atCursor ? "cursor" : "trigger"}
+        options={{ ...options, last: finalFocus }}
+        id={id}
+        popover={atCursor ? "manual" : "auto"}
+        role="menu"
+        tabindex={-1}
+        aria-labelledby={atCursor ? undefined : `${id}-trigger`}
+        data-side={side}
+        data-align={align}
+        data-lying={lying ? "" : undefined}
+        data-still={marks["data-still"]}
+        data-plain={marks["data-plain"]}
+        data-escape-all={marks["data-escape-all"]}
+        aria-disabled={disabled || undefined}
+        class={cn(placed(side, align), atCursor ? "at-cursor" : sub && "any-side", "outline-none", look)}
+        style={styled(offsets(anchorOf(id), sideOffset, alignOffset), style)}
+        data-modal={sub ? undefined : atCursor ? (disabled ? undefined : "") : modal || undefined}
+        {...props}
+      />
     </div>
   );
 }
@@ -170,14 +198,19 @@ export function MenuItem({ disabled = false, closeOnClick = true, label, render,
   );
 }
 
-export type MenuSubTriggerProps = Omit<Props<"div">, "disabled"> & { disabled?: boolean; label?: string; openOnHover?: boolean; delay?: number; closeDelay?: number };
+export type MenuSubTriggerProps = Omit<Props<"div">, "disabled"> & { render?: Render; disabled?: boolean; label?: string; openOnHover?: boolean; delay?: number; closeDelay?: number };
 
-export function MenuSubTrigger({ disabled = false, label, openOnHover = true, delay, closeDelay, style, ...props }: MenuSubTriggerProps) {
+export function MenuSubTrigger({ disabled = false, label, openOnHover = true, delay, closeDelay, style, render, ...props }: MenuSubTriggerProps) {
   const { id } = $use(MenuContext);
   const off = $use(MenuDisabled);
   return (
-    <div
-      {...itemAttributes("menuitem", disabled || off, false, label)}
+    <Box
+      render={render}
+      role="menuitem"
+      tabindex={-1}
+      aria-disabled={disabled || off || undefined}
+      data-keep-open=""
+      data-label={label}
       id={`${id}-trigger`}
       aria-haspopup="menu"
       aria-controls={id}
@@ -191,18 +224,33 @@ export function MenuSubTrigger({ disabled = false, label, openOnHover = true, de
   );
 }
 
-export function MenuGroup({ children, ...props }: Props<"div">) {
+export function MenuGroup({ render, children, ...props }: Props<"div"> & { render?: Render }) {
   const id = $id();
-  return (
-    <div role="group" aria-labelledby={`${id}-label`} {...props}>
-      <GroupContext.Provider value={id}>{children}</GroupContext.Provider>
+  const attributes = { role: "group", "aria-labelledby": `${id}-label` } as const;
+  const content = <GroupContext.Provider value={id}>{children}</GroupContext.Provider>;
+  return render ? (
+    <Part render={render} attributes={{ ...attributes, ...(props as Attributes) }}>
+      {content}
+    </Part>
+  ) : (
+    <div {...attributes} {...props}>
+      {content}
     </div>
   );
 }
 
-export function MenuLabel(props: Props<"div">) {
+export function MenuLabel({ render, children, ...props }: Props<"div"> & { render?: Render }) {
   const group = $use(GroupContext);
-  return <div id={group ? `${group}-label` : undefined} role="presentation" {...props} />;
+  const attributes = { id: group ? `${group}-label` : undefined, role: "presentation" } as const;
+  return render ? (
+    <Part render={render} attributes={{ ...attributes, ...(props as Attributes) }}>
+      {children}
+    </Part>
+  ) : (
+    <div {...attributes} {...props}>
+      {children}
+    </div>
+  );
 }
 
 export type MenuCheckboxItemProps = MenuItemProps & {

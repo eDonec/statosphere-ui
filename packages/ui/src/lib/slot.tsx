@@ -56,6 +56,16 @@ function Checked({ taken, part }: { taken: () => boolean; part: string }) {
   return null;
 }
 
+export function Box({ render, children, ...props }: Props<"div"> & { render?: Render }) {
+  return render ? (
+    <Part render={render} attributes={props as Attributes}>
+      {children}
+    </Part>
+  ) : (
+    <div {...props}>{children}</div>
+  );
+}
+
 export type PartProps = Props<"button"> & { render?: Render };
 
 export function ButtonPart({ render, attributes, children, ...props }: PartProps & { attributes: Attributes }) {

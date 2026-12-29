@@ -5,31 +5,31 @@
       "ported": "packages/ui/test/unit/conformance.tsx > Button > forwards custom props to the default element"
     },
     "<Button /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+      "open": "docs/upstream/spread-object-hides-an-unset-prop.md"
     },
     "<Button /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+      "open": "docs/upstream/spread-object-hides-an-unset-prop.md"
     },
     "<Button /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
       "ported": "packages/ui/test/unit/conformance.tsx > Button > forwards the custom style defined on the component"
     },
     "<Button /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+      "open": "docs/upstream/spread-object-hides-an-unset-prop.md"
     },
     "<Button /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+      "open": "docs/upstream/spread-object-hides-an-unset-prop.md"
     },
     "<Button /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
     "<Button /> > Base UI component API > prop: render > renders a customized root element with a function": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+      "open": "docs/upstream/spread-object-hides-an-unset-prop.md"
     },
     "<Button /> > Base UI component API > prop: render > renders a customized root element with an element": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+      "open": "docs/upstream/spread-object-hides-an-unset-prop.md"
     },
     "<Button /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+      "open": "docs/upstream/spread-object-hides-an-unset-prop.md"
     },
     "<Button /> > Base UI component API > prop: render > should pass the ref to the custom component": {
       "excluded": "Tests the forwarding of a React ref."
@@ -38,7 +38,7 @@
       "excluded": "Tests the forwarding of a React ref."
     },
     "<Button /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+      "open": "docs/upstream/spread-object-hides-an-unset-prop.md"
     },
     "<Button /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
       "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
@@ -51,7 +51,7 @@
       "difference": "No data-disabled: the data-disabled: variant also matches :disabled."
     },
     "<Button /> > prop: disabled > custom element: applies aria-disabled and is not focusable": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+      "open": "docs/upstream/spread-object-hides-an-unset-prop.md"
     },
     "<Button /> > prop: focusableWhenDisabled > native button: prevents interactions but remains focusable": {
       "ported": "packages/ui/test/browser/button.test.ts > Button > focusableWhenDisabled takes the focus and refuses every press"
@@ -60,7 +60,7 @@
       "ported": "packages/ui/test/browser/button.test.ts > Button > focusableWhenDisabled hears the pointer move, and no press"
     },
     "<Button /> > prop: focusableWhenDisabled > custom element: prevents interactions but remains focusable": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+      "open": "docs/upstream/spread-object-hides-an-unset-prop.md"
     }
   }
 }

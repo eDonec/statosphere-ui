@@ -59,6 +59,7 @@ SS1900 in `Trigger` at `...props`: "A use of `props` other than `props.name` and
 
 - `slots/HandlerOnRender` on the branch `controlled`: `<DrawerTrigger render={<Button variant="outline" />} onClick={…}>`. `packages/ui/src/lib/slot.tsx` hands the props on in `ButtonPart` and `Part`.
 - A Combobox with `disabled` from state, for the same place: `ComboboxTrigger` gives it to `ButtonPart`, whose `render` puts it into the context.
+- `render` of the parts that follow state themselves: `Accordion`, `Collapsible`, `ComboboxItem`, `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup`, `DropdownMenuRadioItem`, `NavigationMenu`, `ProgressIndicator`, `ProgressValue`, `RadioGroup`, `SelectItem`, `SelectTrigger`, `SelectValue`, `Slider`, `Tabs`, `TabsTrigger`, `TabsContent`, `ToastViewport`, `Toggle` and `ToggleGroup`. What they give to the element of a `render` holds state, such as `aria-selected`. The ledger cases of Base UI for it name this report.
 
 The components are not changed.
 

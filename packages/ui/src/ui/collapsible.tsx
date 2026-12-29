@@ -1,7 +1,7 @@
 import { cn } from "../lib/cn";
 import { show } from "../lib/collapsible";
 import type { Props } from "../lib/props";
-import { ButtonPart, type PartProps } from "../lib/slot";
+import { Box, ButtonPart, type PartProps, type Render } from "../lib/slot";
 
 const CollapsibleRoot = $context<{ id: string; open: boolean; disabled: boolean }>();
 
@@ -79,12 +79,13 @@ export function CollapsibleTrigger({ disabled: own = false, ...props }: PartProp
   );
 }
 
-export type CollapsibleContentProps = Props<"div"> & { hiddenUntilFound?: boolean };
+export type CollapsibleContentProps = Props<"div"> & { render?: Render; hiddenUntilFound?: boolean };
 
-export function CollapsibleContent({ class: look, hiddenUntilFound = false, ...props }: CollapsibleContentProps) {
+export function CollapsibleContent({ class: look, hiddenUntilFound = false, render, ...props }: CollapsibleContentProps) {
   const { id, open, disabled } = $use(CollapsibleRoot);
   return (
-    <div
+    <Box
+      render={render}
       id={id}
       hidden={open ? undefined : hiddenUntilFound ? "until-found" : true}
       data-slot="collapsible-content"

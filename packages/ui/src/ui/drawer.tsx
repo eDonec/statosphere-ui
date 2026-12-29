@@ -3,7 +3,7 @@ import drawer from "../behaviours/drawer.client";
 import { cn } from "../lib/cn";
 import { Modal, ModalClose, ModalDescription, ModalOverlay, ModalPortal, ModalRoot, type ModalFocus, type ModalRootProps, ModalTitle, ModalTrigger, type ModalTriggerProps, naming } from "../lib/modal";
 import type { Props } from "../lib/props";
-import type { PartProps } from "../lib/slot";
+import { type Attributes, Part, type PartProps, type Render } from "../lib/slot";
 
 export type DrawerDirection = "up" | "down" | "left" | "right";
 export type DrawerSnapPoint = number | string;
@@ -114,8 +114,12 @@ export function DrawerSwipeHandle({ class: look, ...props }: Props<"div">) {
   );
 }
 
-function DrawerPopup({ children, points, start, step, ...props }: Props<"div"> & Pick<Swiping, "points" | "start" | "step"> & { children?: Children }) {
-  return (
+function DrawerPopup({ render, children, points, start, step, ...props }: Props<"div"> & Pick<Swiping, "points" | "start" | "step"> & { render?: Render | undefined; children?: Children }) {
+  return render ? (
+    <Part render={render} attributes={{ "data-slot": "drawer-popup", tabindex: -1, ...props, use: drawer.with({ points, start, step }) } as Attributes}>
+      {children}
+    </Part>
+  ) : (
     <div data-slot="drawer-popup" tabindex={-1} {...props} use={drawer.with({ points, start, step })}>
       {children}
     </div>
@@ -131,8 +135,9 @@ export function DrawerContent({
   "aria-describedby": describedby,
   initialFocus,
   finalFocus,
+  render,
   ...props
-}: Props<"div"> & ModalFocus) {
+}: Props<"div"> & ModalFocus & { render?: Render }) {
   const { id, modal } = $use(Modal);
   const { direction, handle, points, start, step } = $use(Swiping);
   const snaps = points.length > 0 || undefined;
@@ -141,6 +146,7 @@ export function DrawerContent({
       <div data-slot="drawer-viewport" data-modal={`${modal}`} class="pointer-events-none fixed inset-0 z-50 select-none">
         <DrawerPopup
           autofocus={!initialFocus}
+          render={render}
           points={points}
           start={start}
           step={step}
@@ -186,10 +192,10 @@ export function DrawerFooter({ class: look, ...props }: Props<"div">) {
   return <div data-slot="drawer-footer" class={cn("cn-drawer-footer-base mt-auto flex shrink-0 flex-col", look)} {...props} />;
 }
 
-export function DrawerTitle({ class: look, ...props }: Props<"h2">) {
+export function DrawerTitle({ class: look, ...props }: Props<"h2"> & { render?: Render }) {
   return <ModalTitle data-slot="drawer-title" class={cn("cn-drawer-title cn-font-heading", look)} {...props} />;
 }
 
-export function DrawerDescription({ class: look, ...props }: Props<"p">) {
+export function DrawerDescription({ class: look, ...props }: Props<"p"> & { render?: Render }) {
   return <ModalDescription data-slot="drawer-description" class={cn("cn-drawer-description text-balance", look)} {...props} />;
 }

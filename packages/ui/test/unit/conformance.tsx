@@ -10,6 +10,7 @@ interface Options {
   props?: Record<string, unknown>;
   wrap?: (element: JSX.Element) => JSX.Element;
   render?: boolean;
+  inner?: string;
 }
 
 function Box({ class: look, ...props }: { class?: string } & Record<string, unknown>) {
@@ -38,7 +39,13 @@ const tagWith = (html: string, name: string, value: string): string => {
   return tag;
 };
 
-export function conformance(name: string, component: Component, { props = {}, wrap = (element) => element, render = true }: Options = {}): void {
+const holding = (html: string, name: string): string => {
+  const tag = html.match(/<[a-z]+[^>]*>/g)?.find((one) => / class="([^"]*)"/.exec(one)?.[1]?.split(" ").includes(name));
+  assert.ok(tag, `No element has the class ${name} in ${html}`);
+  return tag;
+};
+
+export function conformance(name: string, component: Component, { props = {}, wrap = (element) => element, render = true, inner }: Options = {}): void {
   const Part = component as unknown as Open;
   const show = async (own: Record<string, unknown>) => (await renderHtml(wrap(<Part {...props} {...own} />))).html;
 
@@ -55,8 +62,8 @@ export function conformance(name: string, component: Component, { props = {}, wr
     });
 
     test("applies the class", async () => {
-      const root = tagWith(await show({ "data-testid": "root", class: "test-class" }), "data-testid", "root");
-      assert.match(root, / class="[^"]*\btest-class\b/);
+      const html = await show({ "data-testid": "root", class: "test-class" });
+      assert.match(inner ? holding(html, inner) : tagWith(html, "data-testid", "root"), / class="[^"]*\btest-class\b/);
     });
 
     if (!render) return;
@@ -107,8 +114,12 @@ export function conformance(name: string, component: Component, { props = {}, wr
     });
 
     test("merges the class of the part and of the component in render", async () => {
-      const root = tagWith(await show({ "data-testid": "root", class: "part-class", render: <Box class="render-class" /> }), "data-testid", "root");
-      assert.match(root, / class="[^"]*\bpart-class\b[^"]*\brender-class\b/);
+      const html = await show({ "data-testid": "root", class: "part-class", render: <Box class="render-class" /> });
+      const root = tagWith(html, "data-testid", "root");
+      if (inner) {
+        assert.match(root, / class="[^"]*\brender-class\b/);
+        assert.match(holding(html, inner), / class="[^"]*\bpart-class\b/);
+      } else assert.match(root, / class="[^"]*\bpart-class\b[^"]*\brender-class\b/);
     });
   });
 }

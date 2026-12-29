@@ -9,7 +9,7 @@ import { cn } from "../lib/cn";
 import { type Placement, offsets, placed } from "../lib/placement";
 import { Opening, type OpenProps } from "../lib/opening";
 import type { Props } from "../lib/props";
-import { ButtonPart, type PartProps } from "../lib/slot";
+import { type Attributes, ButtonPart, Part, type PartProps, type Render } from "../lib/slot";
 import { styled } from "../lib/style";
 
 interface Root {
@@ -82,13 +82,27 @@ export function PopoverTrigger({ openOnHover = false, delay = 300, closeDelay = 
   );
 }
 
-export type PopoverContentProps = Omit<Props<"div">, "id"> & Placement & { initialFocus?: string | false; finalFocus?: string | false };
+export type PopoverContentProps = Omit<Props<"div">, "id"> & Placement & { render?: Render; initialFocus?: string | false; finalFocus?: string | false };
 
-export function PopoverContent({ side = "bottom", align = "center", sideOffset = 4, alignOffset = 0, initialFocus, finalFocus, class: look, style, ...props }: PopoverContentProps) {
+function PopoverPopup({ render, options, children, ...props }: Props<"div"> & { render?: Render | undefined; options: { open?: true | undefined } }) {
+  return render ? (
+    <Part render={render} attributes={{ ...props, use: popover.with(options) } as Attributes}>
+      {children}
+    </Part>
+  ) : (
+    <div {...props} use={popover.with(options)}>
+      {children}
+    </div>
+  );
+}
+
+export function PopoverContent({ side = "bottom", align = "center", sideOffset = 4, alignOffset = 0, initialFocus, finalFocus, render, class: look, style, children, ...props }: PopoverContentProps) {
   const { id, modal, open } = $use(PopoverContext);
   return (
     <div class="anchoring">
-      <div
+      <PopoverPopup
+        render={render}
+        options={{ open: open || undefined }}
         id={id}
         popover="auto"
         role="dialog"
@@ -103,8 +117,9 @@ export function PopoverContent({ side = "bottom", align = "center", sideOffset =
         class={cn(placed(side, align), "any-side cn-popover-content cn-popover-content-logical z-50 w-72 origin-(--transform-origin) outline-hidden", look)}
         style={styled(offsets(`--${id}`, sideOffset, alignOffset), style)}
         {...props}
-        use={popover.with({ open: open || undefined })}
-      />
+      >
+        {children}
+      </PopoverPopup>
       {align !== "center" && <span hidden use={quarter.with({ of: id })} />}
       {modal && <span hidden use={shield.with({ of: id })} />}
       {(initialFocus || finalFocus !== undefined) && <span hidden use={popoverFocus.with({ of: id, first: initialFocus, last: finalFocus })} />}
@@ -116,12 +131,28 @@ export function PopoverHeader({ class: look, ...props }: Props<"div">) {
   return <div data-slot="popover-header" class={cn("cn-popover-header", look)} {...props} />;
 }
 
-export function PopoverTitle({ class: look, ...props }: Omit<Props<"h2">, "id">) {
+export function PopoverTitle({ class: look, render, children, ...props }: Omit<Props<"h2">, "id"> & { render?: Render }) {
   const { id } = $use(PopoverContext);
-  return <h2 id={`${id}-title`} data-slot="popover-title" class={cn("cn-popover-title", look)} {...props} />;
+  return render ? (
+    <Part render={render} attributes={{ id: `${id}-title`, "data-slot": "popover-title", class: cn("cn-popover-title", look), ...(props as Attributes) }}>
+      {children}
+    </Part>
+  ) : (
+    <h2 id={`${id}-title`} data-slot="popover-title" class={cn("cn-popover-title", look)} {...props}>
+      {children}
+    </h2>
+  );
 }
 
-export function PopoverDescription({ class: look, ...props }: Omit<Props<"p">, "id">) {
+export function PopoverDescription({ class: look, render, children, ...props }: Omit<Props<"p">, "id"> & { render?: Render }) {
   const { id } = $use(PopoverContext);
-  return <p id={`${id}-description`} data-slot="popover-description" class={cn("cn-popover-description", look)} {...props} />;
+  return render ? (
+    <Part render={render} attributes={{ id: `${id}-description`, "data-slot": "popover-description", class: cn("cn-popover-description", look), ...(props as Attributes) }}>
+      {children}
+    </Part>
+  ) : (
+    <p id={`${id}-description`} data-slot="popover-description" class={cn("cn-popover-description", look)} {...props}>
+      {children}
+    </p>
+  );
 }

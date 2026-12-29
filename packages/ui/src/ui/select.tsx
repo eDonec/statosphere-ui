@@ -7,6 +7,7 @@ import { MenuGroup, MenuLabel } from "../lib/menu";
 import { colored, MenuColor } from "../lib/menu-color";
 import { type Placement, offsets, placed } from "../lib/placement";
 import type { Props } from "../lib/props";
+import { Box, type Render } from "../lib/slot";
 import { styled } from "../lib/style";
 
 interface Root {
@@ -108,7 +109,7 @@ export function Select<Value, Multiple extends boolean = false>({
   );
 }
 
-export type SelectGroupProps = Props<"div">;
+export type SelectGroupProps = Props<"div"> & { render?: Render };
 
 export function SelectGroup({ class: look, ...props }: SelectGroupProps) {
   return <MenuGroup data-slot="select-group" class={cn("cn-select-group", look)} {...props} />;
@@ -186,14 +187,15 @@ export function SelectTrigger({ class: look, size = "default", id: own, style, c
   );
 }
 
-export type SelectContentProps = Props<"div"> & Placement & { alignItemWithTrigger?: boolean; finalFocus?: string | false };
+export type SelectContentProps = { render?: Render } & Props<"div"> & Placement & { alignItemWithTrigger?: boolean; finalFocus?: string | false };
 
-export function SelectContent({ class: look, side = "bottom", sideOffset = 4, align = "center", alignOffset = 0, alignItemWithTrigger = true, finalFocus, style, children, ...props }: SelectContentProps) {
+export function SelectContent({ class: look, side = "bottom", sideOffset = 4, align = "center", alignOffset = 0, alignItemWithTrigger = true, finalFocus, render, style, children, ...props }: SelectContentProps) {
   const { id, labels, multiple, modal, plain, begin } = $use(SelectContext);
   const color = $use(MenuColor);
   return (
     <div class="anchoring">
-      <div
+      <Box
+        render={render}
         id={id}
         popover="auto"
         role="presentation"
@@ -225,12 +227,12 @@ export function SelectContent({ class: look, side = "bottom", sideOffset = 4, al
           {children}
         </div>
         <SelectScrollDownButton />
-      </div>
+      </Box>
     </div>
   );
 }
 
-export type SelectLabelProps = Props<"div">;
+export type SelectLabelProps = Props<"div"> & { render?: Render };
 
 export function SelectLabel({ class: look, ...props }: SelectLabelProps) {
   return <MenuLabel data-slot="select-label" class={cn("cn-select-label", look)} {...props} />;
@@ -280,20 +282,20 @@ export function SelectSeparator({ class: look, ...props }: SelectSeparatorProps)
   return <div role="separator" aria-orientation="horizontal" data-slot="select-separator" class={cn("cn-select-separator pointer-events-none", look)} {...props} />;
 }
 
-export type SelectScrollButtonProps = Props<"div">;
+export type SelectScrollButtonProps = Props<"div"> & { render?: Render };
 
-export function SelectScrollUpButton({ class: look, ...props }: SelectScrollButtonProps) {
+export function SelectScrollUpButton({ class: look, render, ...props }: SelectScrollButtonProps) {
   return (
-    <div data-slot="select-scroll-up-button" data-scroll="-1" aria-hidden="true" hidden class={cn("cn-select-scroll-up-button absolute top-0 w-full", look)} {...props}>
+    <Box render={render} data-slot="select-scroll-up-button" data-scroll="-1" aria-hidden="true" hidden class={cn("cn-select-scroll-up-button absolute top-0 w-full", look)} {...props}>
       <Icon lucide="ChevronUpIcon" tabler="IconChevronUp" hugeicons="ArrowUp01Icon" phosphor="CaretUpIcon" remixicon="RiArrowUpSLine" />
-    </div>
+    </Box>
   );
 }
 
-export function SelectScrollDownButton({ class: look, ...props }: SelectScrollButtonProps) {
+export function SelectScrollDownButton({ class: look, render, ...props }: SelectScrollButtonProps) {
   return (
-    <div data-slot="select-scroll-down-button" data-scroll="1" aria-hidden="true" hidden class={cn("cn-select-scroll-down-button absolute bottom-0 w-full", look)} {...props}>
+    <Box render={render} data-slot="select-scroll-down-button" data-scroll="1" aria-hidden="true" hidden class={cn("cn-select-scroll-down-button absolute bottom-0 w-full", look)} {...props}>
       <Icon lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" />
-    </div>
+    </Box>
   );
 }

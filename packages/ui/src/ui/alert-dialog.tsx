@@ -1,7 +1,7 @@
 import { cn } from "../lib/cn";
 import { lasting, Modal, ModalClose, ModalDescription, type ModalFocus, ModalPortal, ModalRoot, type ModalRootProps, ModalTitle, ModalTrigger, type ModalTriggerProps, naming } from "../lib/modal";
 import type { Props } from "../lib/props";
-import type { PartProps } from "../lib/slot";
+import type { PartProps, Render } from "../lib/slot";
 import { Button, type ButtonProps, buttonVariants } from "./button";
 
 export type AlertDialogProps = Omit<ModalRootProps, "modal" | "disablePointerDismissal">;
@@ -80,11 +80,11 @@ export function AlertDialogMedia({ class: look, ...props }: Props<"div">) {
   return <div data-slot="alert-dialog-media" class={cn("cn-alert-dialog-media", look)} {...props} />;
 }
 
-export function AlertDialogTitle({ class: look, ...props }: Props<"h2">) {
+export function AlertDialogTitle({ class: look, ...props }: Props<"h2"> & { render?: Render }) {
   return <ModalTitle data-slot="alert-dialog-title" class={cn("cn-alert-dialog-title cn-font-heading", look)} {...props} />;
 }
 
-export function AlertDialogDescription({ class: look, ...props }: Props<"p">) {
+export function AlertDialogDescription({ class: look, ...props }: Props<"p"> & { render?: Render }) {
   return <ModalDescription data-slot="alert-dialog-description" class={cn("cn-alert-dialog-description", look)} {...props} />;
 }
 

@@ -4,7 +4,7 @@ import { cn } from "../lib/cn";
 import { type Placement, offsets, placed } from "../lib/placement";
 import { Opening, type OpenProps } from "../lib/opening";
 import type { Props } from "../lib/props";
-import { ButtonPart, type PartProps } from "../lib/slot";
+import { type Attributes, ButtonPart, Part, type PartProps, type Render } from "../lib/slot";
 import { styled } from "../lib/style";
 
 interface Group {
@@ -80,42 +80,49 @@ export function TooltipTrigger({ delay, closeDelay, closeOnClick = true, disable
   );
 }
 
-export type TooltipContentProps = Omit<Props<"div">, "id"> & Placement;
+export type TooltipContentProps = Omit<Props<"div">, "id"> & Placement & { render?: Render };
 
-function TooltipPopup({ children, options, ...props }: Props<"div"> & { options: HoverOptions; children?: Children }) {
-  return (
-    <div class="anchoring">
-      <div popover="manual" data-slot="tooltip-content" {...props} use={hover.with(options)}>
-        {children}
-      </div>
+function TooltipPopup({ render, options, children, ...props }: Props<"div"> & { render?: Render | undefined; options: HoverOptions }) {
+  return render ? (
+    <Part render={render} attributes={{ ...props, use: hover.with(options) } as Attributes}>
+      {children}
+    </Part>
+  ) : (
+    <div {...props} use={hover.with(options)}>
+      {children}
     </div>
   );
 }
 
-export function TooltipContent({ side = "top", align = "center", sideOffset = 4, alignOffset = 0, class: look, style, children, ...props }: TooltipContentProps) {
+export function TooltipContent({ side = "top", align = "center", sideOffset = 4, alignOffset = 0, class: look, style, render, children, ...props }: TooltipContentProps) {
   const { id, options } = $use(TooltipContext);
   return (
-    <TooltipPopup
-      id={id}
-      options={options}
-      data-side={side}
-      data-align={align}
-      class={cn(
-        placed(side, align),
-        "any-side cn-tooltip-content cn-tooltip-content-logical z-50 w-fit max-w-xs origin-(--transform-origin) bg-foreground text-background",
-        options.still && "pointer-events-none",
-        look,
-      )}
-      style={styled(offsets(`--${id}`, sideOffset, alignOffset), style)}
-      {...props}
-    >
-      {children}
-      <div
-        aria-hidden="true"
-        data-slot="tooltip-arrow"
+    <div class="anchoring">
+      <TooltipPopup
+        render={render}
+        id={id}
+        options={options}
+        popover="manual"
+        data-slot="tooltip-content"
         data-side={side}
-        class="absolute left-[calc(var(--arrow-x,50%)-0.3125rem)] cn-tooltip-arrow cn-tooltip-arrow-logical z-50 bg-foreground fill-foreground data-[side=bottom]:top-1 data-[side=left]:left-auto data-[side=left]:top-1/2! data-[side=left]:-right-1 data-[side=left]:-translate-y-1/2 data-[side=right]:top-1/2! data-[side=right]:-left-1 data-[side=right]:-translate-y-1/2 data-[side=top]:-bottom-2.5 data-[side=inline-end]:left-auto data-[side=inline-start]:left-auto"
-      />
-    </TooltipPopup>
+        data-align={align}
+        class={cn(
+          placed(side, align),
+          "any-side cn-tooltip-content cn-tooltip-content-logical z-50 w-fit max-w-xs origin-(--transform-origin) bg-foreground text-background",
+          options.still && "pointer-events-none",
+          look,
+        )}
+        style={styled(offsets(`--${id}`, sideOffset, alignOffset), style)}
+        {...props}
+      >
+        {children}
+        <div
+          aria-hidden="true"
+          data-slot="tooltip-arrow"
+          data-side={side}
+          class="absolute left-[calc(var(--arrow-x,50%)-0.3125rem)] cn-tooltip-arrow cn-tooltip-arrow-logical z-50 bg-foreground fill-foreground data-[side=bottom]:top-1 data-[side=left]:left-auto data-[side=left]:top-1/2! data-[side=left]:-right-1 data-[side=left]:-translate-y-1/2 data-[side=right]:top-1/2! data-[side=right]:-left-1 data-[side=right]:-translate-y-1/2 data-[side=top]:-bottom-2.5 data-[side=inline-end]:left-auto data-[side=inline-start]:left-auto"
+        />
+      </TooltipPopup>
+    </div>
   );
 }

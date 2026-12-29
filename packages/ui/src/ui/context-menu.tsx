@@ -23,6 +23,7 @@ import {
 } from "../lib/menu";
 import { colored, MenuColor } from "../lib/menu-color";
 import type { Props } from "../lib/props";
+import type { Render } from "../lib/slot";
 
 type Inset = { inset?: boolean };
 
@@ -48,11 +49,11 @@ export function ContextMenuContent({ class: look, side = "right", alignOffset = 
   return <MenuPopup data-slot="context-menu-content" side={side} alignOffset={alignOffset} class={colored(color, content, "cn-menu-target cn-menu-translucent", look)} {...props} />;
 }
 
-export function ContextMenuGroup(props: Props<"div">) {
+export function ContextMenuGroup(props: Props<"div"> & { render?: Render }) {
   return <MenuGroup data-slot="context-menu-group" {...props} />;
 }
 
-export function ContextMenuLabel({ class: look, inset, ...props }: Props<"div"> & Inset) {
+export function ContextMenuLabel({ class: look, inset, ...props }: Props<"div"> & Inset & { render?: Render }) {
   return <MenuLabel data-slot="context-menu-label" data-inset={inset} class={cn("cn-context-menu-label", look)} {...props} />;
 }
 

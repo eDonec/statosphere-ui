@@ -32,34 +32,32 @@ export function Avatar({ class: look, size = "default", render, children, ...pro
 
 export type AvatarImageProps = Props<"img"> & {
   onLoadingStatusChange?: JSX.Handler<CustomEvent<ImageLoadingStatus>, HTMLImageElement>;
+  render?: Render;
 };
 
-export function AvatarImage({ class: look, ...props }: AvatarImageProps) {
-  return (
-    <img
-      data-slot="avatar-image"
-      class={cn(
-        "cn-avatar-image absolute inset-0 aspect-square size-full object-cover text-transparent data-[status=error]:invisible data-[status=loading]:invisible",
-        look,
-      )}
-      {...props}
-    />
+const picture = "cn-avatar-image absolute inset-0 aspect-square size-full object-cover text-transparent data-[status=error]:invisible data-[status=loading]:invisible";
+
+export function AvatarImage({ class: look, render, ...props }: AvatarImageProps) {
+  return render ? (
+    <Part render={render} attributes={{ "data-slot": "avatar-image", class: cn(picture, look), ...(props as Attributes) }} />
+  ) : (
+    <img data-slot="avatar-image" class={cn(picture, look)} {...props} />
   );
 }
 
-export function AvatarFallback({ class: look, delay = null, style, ...props }: Props<"span"> & { delay?: number | null }) {
-  const own = styleText(style);
-  return (
-    <span
-      data-slot="avatar-fallback"
-      class={cn(
-        "cn-avatar-fallback flex size-full items-center justify-center text-sm group-data-[size=sm]/avatar:text-xs group-has-data-[status=loaded]/avatar:hidden data-delay:not-data-ready:[animation:appear_var(--delay)_steps(1)]",
-        look,
-      )}
-      {...props}
-      data-delay={delay}
-      style={`${own}${delay === null ? "" : `--delay:${delay}ms`}`}
-    />
+const fallback =
+  "cn-avatar-fallback flex size-full items-center justify-center text-sm group-data-[size=sm]/avatar:text-xs group-has-data-[status=loaded]/avatar:hidden data-delay:not-data-ready:[animation:appear_var(--delay)_steps(1)]";
+
+export function AvatarFallback({ class: look, delay = null, style, render, children, ...props }: Props<"span"> & { delay?: number | null; render?: Render }) {
+  const own = `${styleText(style)}${delay === null ? "" : `--delay:${delay}ms`}`;
+  return render ? (
+    <Part render={render} attributes={{ "data-slot": "avatar-fallback", class: cn(fallback, look), ...(props as Attributes), "data-delay": delay ?? undefined, style: own }}>
+      {children}
+    </Part>
+  ) : (
+    <span data-slot="avatar-fallback" class={cn(fallback, look)} {...props} data-delay={delay} style={own}>
+      {children}
+    </span>
   );
 }
 

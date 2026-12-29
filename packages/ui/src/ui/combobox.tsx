@@ -8,7 +8,7 @@ import { MenuGroup, MenuLabel } from "../lib/menu";
 import { colored, MenuColor } from "../lib/menu-color";
 import { type Placement, offsets, placed } from "../lib/placement";
 import type { Props } from "../lib/props";
-import { ButtonPart, type PartProps } from "../lib/slot";
+import { type Attributes, Box, ButtonPart, Part, type PartProps, type Render } from "../lib/slot";
 import { Button } from "./button";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "./input-group";
 import { styled } from "../lib/style";
@@ -341,14 +341,28 @@ export function ComboboxInput({ class: look, children, disabled, showTrigger = t
   );
 }
 
-export type ComboboxContentProps = Props<"div"> & Placement & { anchor?: string };
+export type ComboboxContentProps = Props<"div"> & Placement & { render?: Render; anchor?: string };
 
-export function ComboboxContent({ class: look, side = "bottom", sideOffset = 6, align = "start", alignOffset = 0, anchor, style, children, ...props }: ComboboxContentProps) {
+function ComboboxPopup({ render, options, children, ...props }: Props<"div"> & { render?: Render | undefined; options: ComboboxOptions }) {
+  return render ? (
+    <Part render={render} attributes={{ ...props, use: combobox.with(options) } as Attributes}>
+      {children}
+    </Part>
+  ) : (
+    <div {...props} use={combobox.with(options)}>
+      {children}
+    </div>
+  );
+}
+
+export function ComboboxContent({ class: look, side = "bottom", sideOffset = 6, align = "start", alignOffset = 0, anchor, style, render, children, ...props }: ComboboxContentProps) {
   const { id, parts, modal, options } = $use(ComboboxContext);
   const color = $use(MenuColor);
   return (
     <div class="anchoring">
-      <div
+      <ComboboxPopup
+        render={render}
+        options={options}
         id={id}
         popover="manual"
         role={parts.outside ? "presentation" : "dialog"}
@@ -368,10 +382,9 @@ export function ComboboxContent({ class: look, side = "bottom", sideOffset = 6, 
         )}
         style={styled(offsets(anchor ?? `--${id}`, sideOffset, alignOffset), style)}
         {...props}
-        use={combobox.with(options)}
       >
         <Inside.Provider value={true}>{children}</Inside.Provider>
-      </div>
+      </ComboboxPopup>
       {modal && <span hidden use={shield.with({ of: id })} />}
     </div>
   );
@@ -383,9 +396,9 @@ type Rows = Children | ((item: Item, index: number) => Children);
 const rows = (children: Rows | undefined, items: readonly unknown[]): Children =>
   typeof children === "function" ? items.map((item, index) => (children as (item: Item, index: number) => Children)(item, index)) : children;
 
-export type ComboboxListProps = Omit<Props<"div">, "children"> & { children?: Rows };
+export type ComboboxListProps = Omit<Props<"div">, "children"> & { render?: Render; children?: Rows };
 
-export function ComboboxList({ class: look, children, ...props }: ComboboxListProps) {
+export function ComboboxList({ class: look, render, children, ...props }: ComboboxListProps) {
   const { id, items, multiple, parts, options } = $use(ComboboxContext);
   const inside = $use(Inside);
   const attributes = {
@@ -397,7 +410,14 @@ export function ComboboxList({ class: look, children, ...props }: ComboboxListPr
     "data-slot": "combobox-list",
     class: cn("cn-combobox-list overflow-y-auto overscroll-contain", look),
   } as const;
-  if (options.inline && !inside)
+  const own = options.inline && !inside;
+  if (render)
+    return (
+      <Part render={render} attributes={{ ...attributes, ...props, ...(own ? { use: combobox.with(options) } : {}) } as Attributes}>
+        {rows(children, items)}
+      </Part>
+    );
+  if (own)
     return (
       <div {...attributes} {...props} use={combobox.with(options)}>
         {rows(children, items)}
@@ -446,7 +466,7 @@ export function ComboboxItem({ class: look, value = null, disabled = false, chil
   );
 }
 
-export type ComboboxGroupProps = Props<"div"> & { items?: readonly unknown[] };
+export type ComboboxGroupProps = Props<"div"> & { render?: Render; items?: readonly unknown[] };
 
 export function ComboboxGroup({ class: look, items = [], children, ...props }: ComboboxGroupProps) {
   return (
@@ -456,7 +476,7 @@ export function ComboboxGroup({ class: look, items = [], children, ...props }: C
   );
 }
 
-export type ComboboxLabelProps = Props<"div">;
+export type ComboboxLabelProps = Props<"div"> & { render?: Render };
 
 export function ComboboxLabel({ class: look, ...props }: ComboboxLabelProps) {
   return <MenuLabel data-slot="combobox-label" class={cn("cn-combobox-label", look)} {...props} />;
@@ -467,10 +487,10 @@ export function ComboboxCollection({ children }: { children?: Rows }) {
   return <>{rows(children, items)}</>;
 }
 
-export type ComboboxEmptyProps = Props<"div">;
+export type ComboboxEmptyProps = Props<"div"> & { render?: Render };
 
-export function ComboboxEmpty({ class: look, ...props }: ComboboxEmptyProps) {
-  return <div role="status" aria-live="polite" aria-atomic="true" data-slot="combobox-empty" class={cn("cn-combobox-empty", look)} {...props} />;
+export function ComboboxEmpty({ class: look, render, ...props }: ComboboxEmptyProps) {
+  return <Box render={render} role="status" aria-live="polite" aria-atomic="true" data-slot="combobox-empty" class={cn("cn-combobox-empty", look)} {...props} />;
 }
 
 export type ComboboxSeparatorProps = Props<"div">;
@@ -479,13 +499,14 @@ export function ComboboxSeparator({ class: look, ...props }: ComboboxSeparatorPr
   return <div role="separator" aria-orientation="horizontal" data-slot="combobox-separator" class={cn("cn-combobox-separator", look)} {...props} />;
 }
 
-export type ComboboxChipsProps = Props<"div">;
+export type ComboboxChipsProps = Props<"div"> & { render?: Render };
 
-export function ComboboxChips({ class: look, style, ...props }: ComboboxChipsProps) {
+export function ComboboxChips({ class: look, style, render, ...props }: ComboboxChipsProps) {
   const { id, parts, picked } = $use(ComboboxContext);
   parts.chips = true;
   return (
-    <div
+    <Box
+      render={render}
       role={picked.length ? "toolbar" : undefined}
       data-slot="combobox-chips"
       data-chips-of={id}
@@ -496,14 +517,15 @@ export function ComboboxChips({ class: look, style, ...props }: ComboboxChipsPro
   );
 }
 
-export type ComboboxChipProps = Props<"div"> & { showRemove?: boolean };
+export type ComboboxChipProps = Props<"div"> & { render?: Render; showRemove?: boolean };
 
-export function ComboboxChip({ class: look, children, showRemove = true, ...props }: ComboboxChipProps) {
+export function ComboboxChip({ class: look, children, showRemove = true, render, ...props }: ComboboxChipProps) {
   const { key } = $use(ComboboxContext);
   const { disabled, readOnly } = $use(ComboboxField);
   const turn = $use(Turn);
   return (
-    <div
+    <Box
+      render={render}
       tabindex={-1}
       data-slot="combobox-chip"
       data-chip={turn ? key(turn.values[turn.next++]) : undefined}
@@ -525,7 +547,7 @@ export function ComboboxChip({ class: look, children, showRemove = true, ...prop
           />
         </Button>
       )}
-    </div>
+    </Box>
   );
 }
 

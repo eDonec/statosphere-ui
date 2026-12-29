@@ -54,6 +54,22 @@ test.describe("placing in a small window", () => {
       else expect(box.y).toBeCloseTo(top + 34, 0);
     });
 
+  test("where both sides have the same room it stays at the side that was asked for", async ({ page, visit }) => {
+    await visit("popover/Basic");
+    const { side, box } = await stand(page, "Open Popover", 350, 285, 500, 400);
+    expect(side).toBe("bottom");
+    expect(box.y).toBeCloseTo(319, 0);
+  });
+
+  for (const [top, wanted] of [[330, 5], [240, 145]] as const)
+    test(`beside a trigger at ${top} it moves along until all of it is in the window`, async ({ page, visit }) => {
+      await visit("popover/OtherWay");
+      const { side, box } = await stand(page, "Open start", 300, top, 200, 450);
+      expect(side).toBe("right");
+      expect(box.x).toBeCloseTo(404, 0);
+      expect(box.y).toBeCloseTo(wanted, 0);
+    });
+
   for (const [align, left] of [["start", 300], ["end", 200]] as const)
     test(`\`dir\` on the content does not turn its ${align}`, async ({ page, visit }) => {
       await visit("popover/OtherWay");

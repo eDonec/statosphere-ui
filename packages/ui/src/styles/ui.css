@@ -262,7 +262,12 @@
 }
 
 @position-try --near {
-  min-height: calc(((100dvh - anchor-size(height)) / 2 + 1px - 100%) * 999);
+  min-height: calc(((100dvh - anchor-size(height)) / 2 - 100%) * 9999);
+  margin-block: var(--near);
+}
+
+@position-try --nearer {
+  min-height: calc(((100dvh - anchor-size(height)) / 2 + 1px - 100%) * 9999);
   margin-block: var(--near);
 }
 
@@ -364,10 +369,10 @@
     position-try-fallbacks:
       flip-inline, flip-block --back, --back flip-block flip-inline,
       --beside, --beside flip-inline, --to-edge, --back-to-edge flip-block,
-      --beside-top, --beside-bottom, --beside-top flip-inline, --beside-bottom flip-inline, flip-block --near, --near, var(--again, --near);
+      --beside-top, --beside-bottom, --beside-top flip-inline, --beside-bottom flip-inline, flip-block --nearer, --near, var(--again, --near);
 
     @supports (overlay: auto) {
-      position-try-fallbacks: flip-inline, flip-block --back, --back flip-block flip-inline, --beside, flip-block --near;
+      position-try-fallbacks: flip-inline, flip-block --back, --back flip-block flip-inline, --beside, flip-block --nearer;
 
       @media (width >= 48rem) {
         position-try-fallbacks: flip-inline, flip-block --back, --back flip-block flip-inline, --beside-top, --beside-bottom;
@@ -376,7 +381,7 @@
   }
 
   &.along-x-center {
-    position-try-fallbacks: flip-block --back, --beside, --beside flip-inline, flip-block --near, --near, var(--again, --near);
+    position-try-fallbacks: flip-block --back, --beside, --beside flip-inline, flip-block --nearer, --near, var(--again, --near);
   }
 
   &:where(.side-left, .side-right, .side-inline-start, .side-inline-end) {

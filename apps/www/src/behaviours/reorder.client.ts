@@ -52,7 +52,7 @@ export default (root: HTMLElement) => {
     delete rows[from]!.dataset.dragging;
     from = -1;
     said.textContent = keep ? `Dropped at row ${detail.to + 1}.` : "The move was cancelled.";
-    if (keep && detail.from !== detail.to) root.dispatchEvent(new CustomEvent("reorder", { detail }));
+    if (keep && detail.from !== detail.to) root.dispatchEvent(new CustomEvent("reorder", { bubbles: true, detail }));
   };
   const handleOf = (event: Event): HTMLElement | null => (event.target as Element).closest<HTMLElement>("[data-drag]");
 

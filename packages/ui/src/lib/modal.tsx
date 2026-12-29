@@ -3,7 +3,7 @@ import closeOnLeave from "../behaviours/close-on-leave.client";
 import behaviour, { type ModalOptions } from "../behaviours/modal.client";
 import trapFocus from "../behaviours/trap-focus.client";
 import { type ClassValue, cn } from "./cn";
-import { Opening, type OpenProps } from "./opening";
+import { FirstTrigger, Opening, type OpenProps } from "./opening";
 import type { Props } from "./props";
 import { ButtonPart, type PartProps } from "./slot";
 
@@ -21,15 +21,16 @@ const Inside = $context<boolean>(false);
 
 export interface ModalRootProps extends OpenProps {
   id?: string;
+  handle?: string;
   defaultOpen?: boolean;
   modal?: boolean | "trap-focus";
   disablePointerDismissal?: boolean;
   children?: Children;
 }
 
-export function ModalRoot({ id: given, modal = true, disablePointerDismissal = false, open, defaultOpen, triggerId, onOpenChange, onOpenChangeComplete, children }: ModalRootProps) {
+export function ModalRoot({ id: given, handle, modal = true, disablePointerDismissal = false, open, defaultOpen, triggerId, defaultTriggerId, onOpenChange, onOpenChangeComplete, children }: ModalRootProps) {
   const own = $id();
-  const id = given ?? own;
+  const id = given ?? handle ?? own;
   const nested = $use(Inside);
   const root = {
     id,
@@ -46,6 +47,7 @@ export function ModalRoot({ id: given, modal = true, disablePointerDismissal = f
       {modal === "trap-focus" && <span hidden use={trapFocus.with({ of: id })} />}
       {modal === false && !disablePointerDismissal && <span hidden use={closeOnLeave.with({ of: id })} />}
       {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id} open={open} triggerId={triggerId} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
+      {open === undefined && defaultOpen && defaultTriggerId && <FirstTrigger id={id} triggerId={defaultTriggerId} />}
     </Modal.Provider>
   );
 }
@@ -55,7 +57,7 @@ export type ModalTriggerProps = PartProps & { handle?: string; modal?: boolean }
 export function ModalTrigger({ handle, modal, ...props }: ModalTriggerProps) {
   const root = $use(Outside);
   const id = handle ?? root?.id;
-  if (!id) throw new Error("A trigger that stands outside its dialog needs `handle`, the `id` of the dialog.");
+  if (!id) throw new Error("A trigger that stands outside its dialog needs `handle`, the `handle` or `id` of the dialog.");
   const command = (modal ?? (handle ? true : root!.modal)) ? "show-modal" : "toggle-popover";
   return <ButtonPart attributes={{ "aria-haspopup": "dialog", "aria-expanded": "false", "aria-controls": id, tabindex: 0, commandfor: id, command }} {...props} />;
 }
@@ -88,7 +90,9 @@ export function ModalPortal({ initialFocus, finalFocus, children, ...props }: Pr
   );
 }
 
-export function ModalOverlay({ class: look, ...props }: Props<"button">) {
+export type OverlayProps = Props<"button"> & { forceRender?: boolean };
+
+export function ModalOverlay({ class: look, forceRender = false, ...props }: OverlayProps) {
   const { id, modal, dismissable, nested } = $use(Modal);
   return (
     <button
@@ -97,7 +101,7 @@ export function ModalOverlay({ class: look, ...props }: Props<"button">) {
       aria-hidden="true"
       hidden={!modal}
       {...(dismissable ? { commandfor: id, command: "close" } : {})}
-      class={cn("cursor-auto outline-none", look, nested && "opacity-0")}
+      class={cn("cursor-auto outline-none", look, nested && !forceRender && "opacity-0")}
       {...props}
     />
   );

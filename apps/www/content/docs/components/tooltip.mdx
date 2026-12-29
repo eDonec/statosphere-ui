@@ -66,22 +66,25 @@ To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
 
 ### Tooltip
 
-The root. It renders no element.
+The root. It renders no element. `handle` is a name that triggers elsewhere on the page open it by. With `defaultOpen`, `defaultTriggerId` is the `id` of the trigger that counts as the one that opened it.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `disabled` | `boolean` | `false` |
 | `defaultOpen` | `boolean` | `false` |
+| `handle` | `string` | - |
+| `defaultTriggerId` | `string \| null` | - |
 | `disableHoverablePopup` | `boolean` | `false` |
 | `trackCursorAxis` | `"none" \| "x" \| "y" \| "both"` | `"none"` |
 
 ### TooltipTrigger
 
-A `<button>`, or the element in `render`. The delays are in milliseconds. In a `TooltipProvider` they are the ones of the provider, outside of one the tooltip waits 600.
+A `<button>`, or the element in `render`. The delays are in milliseconds. In a `TooltipProvider` they are the ones of the provider, outside of one the tooltip waits 600. One outside of its `Tooltip` takes the same `handle`.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `render` | `Render` | - |
+| `handle` | `string` | - |
 | `delay` | `number` | - |
 | `closeDelay` | `number` | - |
 | `closeOnClick` | `boolean` | `true` |

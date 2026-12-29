@@ -67,6 +67,7 @@ export interface ComboboxProps<Value, Multiple extends boolean = boolean> {
   openOnInputClick?: boolean;
   filter?: null;
   limit?: number;
+  locale?: string;
   itemToStringLabel?: (value: Value) => string;
   itemToStringValue?: (value: Value) => string;
   isItemEqualToValue?: (item: Value, value: Value) => boolean;
@@ -104,6 +105,7 @@ export function Combobox<Value, Multiple extends boolean = false>({
   openOnInputClick = true,
   filter,
   limit = -1,
+  locale,
   itemToStringLabel,
   itemToStringValue,
   isItemEqualToValue,
@@ -143,6 +145,7 @@ export function Combobox<Value, Multiple extends boolean = false>({
       quiet: !openOnInputClick || undefined,
       whole: filter === null || undefined,
       inline: inline || undefined,
+      locale,
       of: id,
     },
   };
@@ -341,9 +344,9 @@ export function ComboboxInput({ class: look, children, disabled, showTrigger = t
   );
 }
 
-export type ComboboxContentProps = Props<"div"> & Placement & { anchor?: string };
+export type ComboboxContentProps = Props<"div"> & Placement & { anchor?: string; initialFocus?: string | false; finalFocus?: string | false };
 
-export function ComboboxContent({ class: look, side = "bottom", sideOffset = 6, align = "start", alignOffset = 0, anchor, style, children, ...props }: ComboboxContentProps) {
+export function ComboboxContent({ class: look, side = "bottom", sideOffset = 6, align = "start", alignOffset = 0, anchor, initialFocus, finalFocus, style, children, ...props }: ComboboxContentProps) {
   const { id, parts, modal, options } = $use(ComboboxContext);
   const color = $use(MenuColor);
   return (
@@ -368,7 +371,7 @@ export function ComboboxContent({ class: look, side = "bottom", sideOffset = 6, 
         )}
         style={styled(offsets(anchor ?? `--${id}`, sideOffset, alignOffset), style)}
         {...props}
-        use={combobox.with(options)}
+        use={combobox.with({ ...options, first: initialFocus, final: finalFocus })}
       >
         <Inside.Provider value={true}>{children}</Inside.Provider>
       </div>

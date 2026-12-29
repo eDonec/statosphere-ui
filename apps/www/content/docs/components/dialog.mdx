@@ -85,20 +85,24 @@ To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
 
 ### Dialog
 
-The root. It renders no element. It opens and closes with the `command` attribute of its buttons, so a dialog needs no script.
+The root. It renders no element. It opens and closes with the `command` attribute of its buttons, so a dialog needs no script. `handle` is a name that triggers elsewhere on the page open it by. With `defaultOpen`, `defaultTriggerId` is the `id` of the trigger that counts as the one that opened it.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `modal` | `boolean` | `true` |
 | `disablePointerDismissal` | `boolean` | `false` |
+| `defaultOpen` | `boolean` | `false` |
+| `handle` | `string` | - |
+| `defaultTriggerId` | `string \| null` | - |
 
 ### DialogTrigger, DialogClose
 
-A `<button>`, or the element in `render`.
+A `<button>`, or the element in `render`. A `DialogTrigger` outside of its `Dialog` takes the same `handle`.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `render` | `Render` | - |
+| `handle` | `string` | - |
 
 ### DialogContent
 

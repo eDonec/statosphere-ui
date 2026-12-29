@@ -102,6 +102,11 @@ describe("Progress", () => {
     assert.equal(attribute(html, "progress", "aria-valuetext"), expected);
   });
 
+  test("says the value in the words of the page", async () => {
+    assert.equal(attribute(await show(<Progress value={30} aria-valuetext="30 of 100 files" />), "progress", "aria-valuetext"), "30 of 100 files");
+    assert.equal(attribute(await show(<Progress value={null} aria-valuetext="Counting" />), "progress", "aria-valuetext"), "Counting");
+  });
+
   test("formats in the locale", async () => {
     const html = await show(
       <Progress value={70.51} format={{ style: "decimal", minimumFractionDigits: 2, maximumFractionDigits: 2 }} locale="de-DE">

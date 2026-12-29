@@ -154,7 +154,7 @@ You can combine the `Dialog` and `Drawer` components to create a responsive dial
 
 ### Drawer
 
-The root. It renders no element.
+The root. It renders no element. `handle` is a name that triggers elsewhere on the page open it by. With `defaultOpen`, `defaultTriggerId` is the `id` of the trigger that counts as the one that opened it.
 
 | Prop | Type | Default |
 | --- | --- | --- |
@@ -166,14 +166,18 @@ The root. It renders no element.
 | `shouldScaleBackground` | `boolean` | `false` |
 | `modal` | `boolean` | `true` |
 | `disablePointerDismissal` | `boolean` | `false` |
+| `defaultOpen` | `boolean` | `false` |
+| `handle` | `string` | - |
+| `defaultTriggerId` | `string \| null` | - |
 
 ### DrawerTrigger, DrawerClose
 
-A `<button>`, or the element in `render`. They work without script, which only the swipe needs.
+A `<button>`, or the element in `render`. They work without script, which only the swipe needs. A `DrawerTrigger` outside of its `Drawer` takes the same `handle`.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `render` | `Render` | - |
+| `handle` | `string` | - |
 
 ### DrawerContent
 

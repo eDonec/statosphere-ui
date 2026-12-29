@@ -1,7 +1,7 @@
 {
   "source": "test/util/getRelativeCoordinate.spec.ts",
   "standing": {
-    "later": "docs/exclusions/later.md"
+    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
   },
   "cases": [
     "getRelativeCoordinate > with HTML elements > should return chart coordinates relative to the top-left corner of the chart",

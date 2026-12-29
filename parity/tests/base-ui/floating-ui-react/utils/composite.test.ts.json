@@ -1,7 +1,11 @@
 {
   "source": "packages/react/src/floating-ui-react/utils/composite.test.ts",
   "cases": {
-    "treats hidden visibility styles as hidden": "open",
-    "uses CSS visibility fallbacks when checkVisibility is unavailable": "open"
+    "treats hidden visibility styles as hidden": {
+      "ported": "packages/ui/test/browser/edges.test.ts > what Tab reaches in a popup > nothing with visibility hidden"
+    },
+    "uses CSS visibility fallbacks when checkVisibility is unavailable": {
+      "excluded": "Tests a browser without `checkVisibility()`. Every browser that has `popover` has it."
+    }
   }
 }

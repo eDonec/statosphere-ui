@@ -49,17 +49,33 @@
     "<PreviewCard.Positioner /> > prop: sideOffset > offsets the side when a number is specified": {
       "ported": "packages/ui/test/browser/hover-card.test.ts > Hover Card > stands at its side with the offsets"
     },
-    "<PreviewCard.Positioner /> > prop: sideOffset > offsets the side when a function is specified": "open",
-    "<PreviewCard.Positioner /> > prop: sideOffset > can read the latest side inside sideOffset": "open",
-    "<PreviewCard.Positioner /> > prop: sideOffset > can read the latest align inside sideOffset": "open",
-    "<PreviewCard.Positioner /> > prop: sideOffset > reads logical side inside sideOffset": "open",
+    "<PreviewCard.Positioner /> > prop: sideOffset > offsets the side when a function is specified": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<PreviewCard.Positioner /> > prop: sideOffset > can read the latest side inside sideOffset": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<PreviewCard.Positioner /> > prop: sideOffset > can read the latest align inside sideOffset": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<PreviewCard.Positioner /> > prop: sideOffset > reads logical side inside sideOffset": {
+      "open": "docs/upstream/function-props.md"
+    },
     "<PreviewCard.Positioner /> > prop: alignOffset > offsets the align when a number is specified": {
       "ported": "packages/ui/test/browser/hover-card.test.ts > Hover Card > stands at its side with the offsets"
     },
-    "<PreviewCard.Positioner /> > prop: alignOffset > offsets the align when a function is specified": "open",
-    "<PreviewCard.Positioner /> > prop: alignOffset > can read the latest side inside alignOffset": "open",
-    "<PreviewCard.Positioner /> > prop: alignOffset > can read the latest align inside alignOffset": "open",
-    "<PreviewCard.Positioner /> > prop: alignOffset > reads logical side inside alignOffset": "open",
+    "<PreviewCard.Positioner /> > prop: alignOffset > offsets the align when a function is specified": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<PreviewCard.Positioner /> > prop: alignOffset > can read the latest side inside alignOffset": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<PreviewCard.Positioner /> > prop: alignOffset > can read the latest align inside alignOffset": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<PreviewCard.Positioner /> > prop: alignOffset > reads logical side inside alignOffset": {
+      "open": "docs/upstream/function-props.md"
+    },
     "<PreviewCard.Positioner /> > uses transform positioning without Viewport": {
       "excluded": "Tests the props of a part. shadcn's HoverCardContent renders the positioner itself and passes nothing to it."
     },
@@ -69,18 +85,26 @@
     "<PreviewCard.Positioner /> > multiline inline trigger > positions the popup relative to the hovered line of a multiline trigger": {
       "ported": "packages/ui/test/browser/hover-card.test.ts > Hover Card > stands at the line of a wrapped link that is hovered, and at the last one on focus"
     },
-    "<PreviewCard.Positioner /> > multiline inline trigger > uses the latest hovered line when opening after a delay": "open",
-    "<PreviewCard.Positioner /> > multiline inline trigger > keeps the popup aligned after page scroll": "open",
-    "<PreviewCard.Positioner /> > multiline inline trigger > stays anchored to the opened line while already open": "open",
-    "<PreviewCard.Positioner /> > multiline inline trigger > re-anchors to a newly entered line while reopening during close transition": "open",
+    "<PreviewCard.Positioner /> > multiline inline trigger > uses the latest hovered line when opening after a delay": {
+      "ported": "packages/ui/test/browser/edges.test.ts > a Hover Card at a link of several lines > after a delay it stands at the line where the pointer is by then, also when the page is scrolled"
+    },
+    "<PreviewCard.Positioner /> > multiline inline trigger > keeps the popup aligned after page scroll": {
+      "ported": "packages/ui/test/browser/edges.test.ts > a Hover Card at a link of several lines > after a delay it stands at the line where the pointer is by then, also when the page is scrolled"
+    },
+    "<PreviewCard.Positioner /> > multiline inline trigger > stays anchored to the opened line while already open": {
+      "ported": "packages/ui/test/browser/edges.test.ts > a Hover Card at a link of several lines > open, it stays at its line when the pointer goes to another"
+    },
+    "<PreviewCard.Positioner /> > multiline inline trigger > re-anchors to a newly entered line while reopening during close transition": {
+      "ported": "packages/ui/test/browser/edges.test.ts > a Hover Card at a link of several lines > opened again while it fades it goes to the new line"
+    },
     "<PreviewCard.Positioner /> > multiline inline trigger > positions the popup relative to the side-aligned rect when open is controlled": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/edges.test.ts > a Hover Card at a link of several lines > held open by the page it stands at the last line"
     },
     "<PreviewCard.Positioner /> > multiline inline trigger > clears hovered-line coords after close before controlled reopen of the same trigger": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/edges.test.ts > a Hover Card at a link of several lines > opened again by the page it forgets the line that was hovered"
     },
     "<PreviewCard.Positioner /> > multiline inline trigger > ignores stale hovered coords when a controlled trigger switch reuses the popup": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/edges.test.ts > a Hover Card at a link of several lines > moved by the page to another link it stands at the last line there"
     },
     "<PreviewCard.Positioner /> > multiline inline trigger > uses the hovered line with a custom anchor in a clipped keepMounted portal": {
       "excluded": "Tests the props of a part. shadcn's HoverCardContent renders the positioner itself and passes nothing to it."

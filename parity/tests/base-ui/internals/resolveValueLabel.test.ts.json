@@ -1,14 +1,32 @@
 {
   "source": "packages/react/src/internals/resolveValueLabel.test.ts",
   "cases": {
-    "resolveValueLabel > hasNullItemLabel > returns true when grouped items contain a null-valued item with a label": "open",
-    "resolveValueLabel > hasNullItemLabel > returns false when grouped items contain a null-valued item without a label": "open",
-    "resolveValueLabel > hasNullItemLabel > returns false when grouped items do not contain a null-valued item": "open",
-    "resolveValueLabel > hasNullItemLabel > supports grouped items with custom heading keys": "open",
-    "resolveValueLabel > hasNullItemLabel > returns true when flat items contain a null-valued item with a label": "open",
-    "resolveValueLabel > hasNullItemLabel > returns false when flat items do not contain a null-valued item": "open",
-    "resolveValueLabel > hasNullItemLabel > returns false when items is a Record without a \"null\" key": "open",
-    "resolveValueLabel > hasNullItemLabel > returns true when items is a Record with a \"null\" key": "open",
-    "resolveValueLabel > hasNullItemLabel > returns false when items is undefined": "open"
+    "resolveValueLabel > hasNullItemLabel > returns true when grouped items contain a null-valued item with a label": {
+      "ported": "packages/ui/test/browser/outside.test.ts > the label of an empty value is found in a group"
+    },
+    "resolveValueLabel > hasNullItemLabel > returns false when grouped items contain a null-valued item without a label": {
+      "ported": "packages/ui/test/browser/outside.test.ts > a grouped empty value without a label, or none at all, leaves the placeholder or the value"
+    },
+    "resolveValueLabel > hasNullItemLabel > returns false when grouped items do not contain a null-valued item": {
+      "ported": "packages/ui/test/browser/outside.test.ts > a grouped empty value without a label, or none at all, leaves the placeholder or the value"
+    },
+    "resolveValueLabel > hasNullItemLabel > supports grouped items with custom heading keys": {
+      "ported": "packages/ui/test/browser/outside.test.ts > a grouped empty value without a label, or none at all, leaves the placeholder or the value"
+    },
+    "resolveValueLabel > hasNullItemLabel > returns true when flat items contain a null-valued item with a label": {
+      "covered": "packages/ui/test/browser/select.test.ts > Select > names and attributes > an empty value counts as none, and shows its label or the placeholder"
+    },
+    "resolveValueLabel > hasNullItemLabel > returns false when flat items do not contain a null-valued item": {
+      "covered": "packages/ui/test/browser/select.test.ts > Select > names and attributes > an empty value counts as none, and shows its label or the placeholder"
+    },
+    "resolveValueLabel > hasNullItemLabel > returns false when items is a Record without a \"null\" key": {
+      "covered": "packages/ui/test/browser/select.test.ts > Select > names and attributes > an empty value counts as none, and shows its label or the placeholder"
+    },
+    "resolveValueLabel > hasNullItemLabel > returns true when items is a Record with a \"null\" key": {
+      "covered": "packages/ui/test/browser/select.test.ts > Select > names and attributes > an empty value counts as none, and shows its label or the placeholder"
+    },
+    "resolveValueLabel > hasNullItemLabel > returns false when items is undefined": {
+      "covered": "packages/ui/test/browser/select.test.ts > Select > names and attributes > an empty value counts as none, and shows its label or the placeholder"
+    }
   }
 }

@@ -98,6 +98,14 @@ export default (popup: HTMLElement, { points = [], start = points[0], step }: Dr
     progress(0);
   };
 
+  const wish = (): number | string | null | undefined => (popup.dataset.snap === undefined ? undefined : (JSON.parse(popup.dataset.snap) as number | string | null));
+  const pick = (point: number | string | null | undefined): void => {
+    if (point === active) return;
+    const agreed = popup.dispatchEvent(new CustomEvent("snap", { detail: point ?? null, cancelable: true }));
+    if (popup.dataset.snap !== undefined) active = wish();
+    else if (agreed) active = point;
+  };
+
   const measure = (): void => {
     if (!open || busy() || popup.style.getPropertyValue("--drawer-height")) return;
     height = popup.offsetHeight;
@@ -123,9 +131,12 @@ export default (popup: HTMLElement, { points = [], start = points[0], step }: Dr
     open = next;
     release();
     if (open) {
-      active = start;
+      active = wish() ?? start;
       rest();
-    }
+    } else pick(start);
+    const scaled = [...(open ? [popup] : []), ...parents].find((drawer) => "scaleBackground" in drawer.closest("dialog")!.dataset);
+    if (scaled) document.body.dataset.behind = scaled.dataset.swipeDirection;
+    else delete document.body.dataset.behind;
     for (const parent of parents) {
       const count = Number(parent.style.getPropertyValue("--nested-drawers")) + (open ? 1 : -1);
       if (open && !parent.style.getPropertyValue("--drawer-height")) put(parent, "height", `${parent.offsetHeight}px`);
@@ -173,7 +184,7 @@ export default (popup: HTMLElement, { points = [], start = points[0], step }: Dr
     if (velocity > 0.2 && left > 0) put(popup, "swipe-strength", 0.1 + ((clamp(left / Math.min(velocity, 4), 80, 360) - 80) / 280) * 0.9);
     flag([popup, overlay], "swipe-dismiss", true);
     if (dialog.popover) dialog.hidePopover();
-    else dialog.requestClose();
+    else if (dialog.dispatchEvent(new Event("cancel", { cancelable: true }))) dialog.close();
     requestAnimationFrame(() => {
       if (!open) return;
       active = kept;
@@ -212,13 +223,13 @@ export default (popup: HTMLElement, { points = [], start = points[0], step }: Dr
     }
     const place = nearest([...all, shut], to)!;
     if (place.point === null) return dismiss(velocity || average, along);
-    active = place.point;
+    pick(place.point);
     rest();
     settle();
   };
 
   const on = <Name extends keyof HTMLElementEventMap>(name: Name, run: (event: HTMLElementEventMap[Name]) => void, options: AddEventListenerOptions = {}): void =>
-    dialog.addEventListener(name, (event) => (event.target as Element).closest("dialog") === dialog && run(event), { signal, ...options });
+    dialog.addEventListener(name, (event) => (event.target as Element).closest("dialog,[popover]") === dialog && run(event), { signal, ...options });
   const scrolls = (from: Element, down: boolean): HTMLElement | undefined => {
     for (let at: Element | null = from; at && at !== dialog; at = at.parentElement) {
       const style = getComputedStyle(at);
@@ -306,8 +317,17 @@ export default (popup: HTMLElement, { points = [], start = points[0], step }: Dr
   );
   for (const name of ["touchend", "touchcancel"] as const) on(name, (event) => hold && end(event.timeStamp));
 
+  popup.addEventListener(
+    "follow",
+    () => {
+      if (!open) return;
+      active = wish() ?? start;
+      settle();
+    },
+    { signal },
+  );
   on("beforetoggle", (event) => event.target === dialog && turn((event as ToggleEvent).newState === "open"));
-  const sizes = new ResizeObserver(measure);
+  const sizes = new ResizeObserver(() => (dialog.isConnected ? measure() : turn(false)));
   sizes.observe(popup);
   sizes.observe(viewport);
   turn(dialog.matches("[open],:popover-open"));

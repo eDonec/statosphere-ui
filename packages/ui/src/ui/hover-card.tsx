@@ -1,22 +1,28 @@
 import type { Children } from "statosphere";
-import hover from "../behaviours/hover.client";
+import hover from "../behaviours/hover-card.client";
+import quarter from "../behaviours/quarter.client";
 import { cn } from "../lib/cn";
 import { type Placement, offsets, placed } from "../lib/placement";
+import { Opening, type OpenProps } from "../lib/opening";
 import type { Props } from "../lib/props";
 import { type Attributes, Part, type Render } from "../lib/slot";
 import { styled } from "../lib/style";
 
 const HoverCardContext = $context<{ id: string; open: boolean }>();
 
-export interface HoverCardProps {
+export interface HoverCardProps extends OpenProps {
   id?: string;
-  defaultOpen?: boolean;
   children?: Children;
 }
 
-export function HoverCard({ id, defaultOpen = false, children }: HoverCardProps) {
+export function HoverCard({ id, open, defaultOpen = false, triggerId, onOpenChange, onOpenChangeComplete, children }: HoverCardProps) {
   const own = $id();
-  return <HoverCardContext.Provider value={{ id: id ?? own, open: defaultOpen }}>{children}</HoverCardContext.Provider>;
+  return (
+    <HoverCardContext.Provider value={{ id: id ?? own, open: open === undefined && defaultOpen }}>
+      {children}
+      {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id ?? own} open={open} triggerId={triggerId} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
+    </HoverCardContext.Provider>
+  );
 }
 
 export type HoverCardTriggerProps = Props<"a"> & { render?: Render; delay?: number; closeDelay?: number };
@@ -54,8 +60,9 @@ export function HoverCardContent({ side = "bottom", align = "center", sideOffset
         class={cn(placed(side, align), "any-side cn-hover-card-content cn-hover-card-content-logical z-50 origin-(--transform-origin) outline-hidden", look)}
         style={styled(offsets(`--${id}`, sideOffset, alignOffset), style)}
         {...props}
-        use={hover.with({ card: true, open: open || undefined })}
+        use={hover.with({ open: open || undefined })}
       />
+      {align !== "center" && <span hidden use={quarter.with({ of: id })} />}
     </div>
   );
 }

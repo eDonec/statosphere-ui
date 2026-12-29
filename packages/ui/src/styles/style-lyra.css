@@ -65,7 +65,7 @@
 @utility cn-alert-description {
   @layer components {
     &:where(.style-lyra *) {
-      @apply text-muted-foreground text-xs/relaxed text-balance md:text-pretty [&_p:not(:last-child)]:mb-2;
+      @apply text-muted-foreground text-xs/relaxed text-balance md:text-pretty [&_p]:not-last:mb-2;
     }
   }
 }
@@ -441,7 +441,7 @@
 @utility cn-card {
   @layer components {
     &:where(.style-lyra *) {
-      @apply ring-foreground/10 bg-card text-card-foreground gap-(--card-spacing) overflow-hidden rounded-none py-(--card-spacing) text-xs/relaxed ring-1 [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 [&>:is(img:first-child)]:rounded-none [&>:is(img:last-child)]:rounded-none;
+      @apply ring-foreground/10 bg-card text-card-foreground gap-(--card-spacing) overflow-hidden rounded-none py-(--card-spacing) text-xs/relaxed ring-1 [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[>img:nth-child(1_of_:where(:not(template,script)))]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 [&>:is(img)]:first:rounded-none [&>:is(img)]:last:rounded-none;
     }
   }
 }
@@ -1225,7 +1225,7 @@
 @utility cn-field-description {
   @layer components {
     &:where(.style-lyra *) {
-      @apply text-muted-foreground text-start text-xs/relaxed [[data-variant=legend]+&]:-mt-1.5;
+      @apply text-muted-foreground text-start text-xs/relaxed [:is([data-variant=legend],[data-variant=legend]+template)+&]:-mt-1.5;
     }
   }
 }
@@ -2443,7 +2443,7 @@
 @utility cn-table-body {
   @layer components {
     &:where(.style-lyra *) {
-      @apply [&_tr:last-child]:border-0;
+      @apply [&_tr]:last:border-0;
     }
   }
 }

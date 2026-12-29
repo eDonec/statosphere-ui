@@ -183,7 +183,7 @@ export function NavigationMenuPositioner({
         <div
           id={`${root?.id}-popup`}
           tabindex={-1}
-          class="cn-navigation-menu-popup data-[ending-style]:easing-[ease] xs:w-(--popup-width) relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) transition-[opacity,transform,width,height,scale,translate] duration-[0.35s] ease-[cubic-bezier(0.22,1,0.36,1)]"
+          class="cn-navigation-menu-popup data-[ending-style]:easing-[ease] xs:w-(--popup-width) relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) transition-[opacity,transform,width,height,scale,translate] duration-[0.35s] data-ending-style:duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
         >
           <div class="relative size-full overflow-hidden" />
         </div>

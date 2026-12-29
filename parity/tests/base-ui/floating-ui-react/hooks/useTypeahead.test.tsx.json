@@ -1,16 +1,38 @@
 {
   "source": "packages/react/src/floating-ui-react/hooks/useTypeahead.test.tsx",
   "cases": {
-    "useTypeahead > rapidly focuses list items when they start with the same letter": "open",
-    "useTypeahead > bails out of rapid focus of first letter if the list contains a string that starts with two of the same letter": "open",
-    "useTypeahead > starts from the current activeIndex and correctly loops": "open",
-    "useTypeahead > capslock characters continue to match": "open",
-    "useTypeahead > does not depend on locale-sensitive lowercasing": "open",
-    "useTypeahead > matches when focus is within reference": "open",
-    "useTypeahead > matches when focus is within floating": "open",
-    "useTypeahead > onTyping is called with typing activity": "open",
-    "useTypeahead > skips hidden items when matching with elementsRef": "open",
-    "useTypeahead > does not let hidden double-letter items block rapid cycling with elementsRef": "open",
-    "useTypeahead > skips visibility:hidden items when matching with elementsRef": "open"
+    "useTypeahead > rapidly focuses list items when they start with the same letter": {
+      "ported": "packages/ui/test/unit/typeahead.test.ts > the same letter again goes to the next name that begins with it, and round"
+    },
+    "useTypeahead > bails out of rapid focus of first letter if the list contains a string that starts with two of the same letter": {
+      "ported": "packages/ui/test/unit/typeahead.test.ts > a name that begins with the letter twice is found by typing it twice"
+    },
+    "useTypeahead > starts from the current activeIndex and correctly loops": {
+      "ported": "packages/ui/test/unit/typeahead.test.ts > a word that is typed after a pause begins after the current name, and goes round"
+    },
+    "useTypeahead > capslock characters continue to match": {
+      "ported": "packages/ui/test/unit/typeahead.test.ts > a capital is the same letter, in every language of the visitor"
+    },
+    "useTypeahead > does not depend on locale-sensitive lowercasing": {
+      "ported": "packages/ui/test/unit/typeahead.test.ts > a capital is the same letter, in every language of the visitor"
+    },
+    "useTypeahead > matches when focus is within reference": {
+      "covered": "packages/ui/test/browser/select.test.ts > Select > typing > selects on the closed trigger"
+    },
+    "useTypeahead > matches when focus is within floating": {
+      "covered": "packages/ui/test/browser/select.test.ts > Select > typing > finds an item in the open list"
+    },
+    "useTypeahead > onTyping is called with typing activity": {
+      "ported": "packages/ui/test/unit/typeahead.test.ts > it is active from the first letter until the pause"
+    },
+    "useTypeahead > skips hidden items when matching with elementsRef": {
+      "ported": "packages/ui/test/browser/edges.test.ts > rows that the page hides with CSS are skipped by the arrows and by letters > Select"
+    },
+    "useTypeahead > does not let hidden double-letter items block rapid cycling with elementsRef": {
+      "ported": "packages/ui/test/unit/typeahead.test.ts > a name that is left out is not found and does not keep the same letter from going on"
+    },
+    "useTypeahead > skips visibility:hidden items when matching with elementsRef": {
+      "ported": "packages/ui/test/browser/edges.test.ts > rows that the page hides with CSS are skipped by the arrows and by letters > Select"
+    }
   }
 }

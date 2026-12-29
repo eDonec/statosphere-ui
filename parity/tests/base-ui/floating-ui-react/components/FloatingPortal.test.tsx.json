@@ -1,11 +1,23 @@
 {
   "source": "packages/react/src/floating-ui-react/components/FloatingPortal.test.tsx",
   "cases": {
-    "FloatingPortal > allows custom containers": "open",
-    "FloatingPortal > allows refs as containers": "open",
-    "FloatingPortal > allows containers to be initially null": "open",
-    "FloatingPortal > reattaches the portal when the container changes": "open",
-    "FloatingPortal > forwards HTML props to the portal element": "open",
-    "FloatingPortal > FloatingPortalLite forwards HTML props to the portal element": "open"
+    "FloatingPortal > allows custom containers": {
+      "excluded": "Tests where a popup is moved in the document. Nothing is moved here: a popup stays where it is written and opens in the top layer."
+    },
+    "FloatingPortal > allows refs as containers": {
+      "excluded": "Tests where a popup is moved in the document. Nothing is moved here: a popup stays where it is written and opens in the top layer."
+    },
+    "FloatingPortal > allows containers to be initially null": {
+      "excluded": "Tests where a popup is moved in the document. Nothing is moved here: a popup stays where it is written and opens in the top layer."
+    },
+    "FloatingPortal > reattaches the portal when the container changes": {
+      "excluded": "Tests where a popup is moved in the document. Nothing is moved here: a popup stays where it is written and opens in the top layer."
+    },
+    "FloatingPortal > forwards HTML props to the portal element": {
+      "excluded": "Tests where a popup is moved in the document. Nothing is moved here: a popup stays where it is written and opens in the top layer."
+    },
+    "FloatingPortal > FloatingPortalLite forwards HTML props to the portal element": {
+      "excluded": "Tests where a popup is moved in the document. Nothing is moved here: a popup stays where it is written and opens in the top layer."
+    }
   }
 }

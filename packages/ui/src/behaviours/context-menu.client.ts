@@ -1,11 +1,12 @@
 import { type MenuOptions, type Timer, startMenu } from "./menu";
 import { reflect } from "./popup";
+import { whileOpen } from "./while-open";
 
 const holdFor = 500;
 
 export default (menu: HTMLElement, options: MenuOptions) => {
   const spot = document.createElement("span");
-  const stop = startMenu(menu, options, (show, isOpen, itemOf, listen) => {
+  const stop = startMenu(menu, options, (show, isOpen, itemOf, listen, signal) => {
     const trigger = document.getElementById(`${menu.id}-trigger`)!;
     let back: Element | null = null;
     let hold: Timer;
@@ -33,7 +34,7 @@ export default (menu: HTMLElement, options: MenuOptions) => {
     };
 
     listen(trigger, "contextmenu", (event) => {
-      if (!mine(event)) return;
+      if (event.defaultPrevented || !mine(event)) return;
       event.preventDefault();
       event.stopPropagation();
       turning = true;
@@ -57,14 +58,17 @@ export default (menu: HTMLElement, options: MenuOptions) => {
     listen(trigger, "touchmove", ({ touches: [touch] }) => near(touch!.clientX, touch!.clientY, 10) || clearTimeout(hold));
     for (const name of ["touchend", "touchcancel"] as const) listen(trigger, name, () => clearTimeout(hold));
 
-    listen(document, "mouseup", (event) => {
+    const release = (event: MouseEvent): void => {
       if (!turning) return;
       turning = false;
       if (!inMenu(event)) {
         if (event.timeStamp - opened >= holdFor && !near(event.clientX, event.clientY, 1)) menu.hidePopover();
       } else if (event.button === 2 && /mac/i.test(navigator.platform) && !near(event.clientX, event.clientY, 1)) itemOf(event.target)?.click();
+    };
+    whileOpen(menu, signal, (signal) => {
+      document.addEventListener("mouseup", release, { signal });
+      document.addEventListener("pointerdown", (event) => inMenu(event) || menu.hidePopover(), { signal, capture: true });
     });
-    listen(document, "pointerdown", (event) => inMenu(event) || menu.hidePopover(), true);
 
     listen(menu, "beforetoggle", (event) => {
       if (event.target !== menu || event.newState === "open") return;

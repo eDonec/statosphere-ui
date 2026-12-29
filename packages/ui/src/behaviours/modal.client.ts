@@ -1,13 +1,23 @@
-import { leave, tabbables, triggersOf } from "./popup";
+import { lock } from "./lock";
+import { leave, triggersOf, whileOpen } from "./while-open";
 
 export interface ModalOptions {
   open?: boolean;
-  trap?: boolean;
   first?: string | false;
   last?: string | false;
 }
 
-export default (dialog: HTMLDialogElement, { open, trap, first, last }: ModalOptions) => {
+const presses = ["pointerdown", "keydown"] as const;
+const modals = new Set<() => void>();
+let touched = false;
+
+function note(event: PointerEvent | KeyboardEvent): void {
+  const before = touched;
+  touched = "pointerType" in event && event.pointerType === "touch";
+  if (touched || before) for (const quieten of modals) quieten();
+}
+
+export default (dialog: HTMLDialogElement, { open, first, last }: ModalOptions) => {
   const stop = new AbortController();
   const { signal } = stop;
   const loose = !!dialog.popover;
@@ -17,16 +27,30 @@ export default (dialog: HTMLDialogElement, { open, trap, first, last }: ModalOpt
   dialog.tabIndex = -1;
   if (start) start.autofocus = true;
 
-  for (const name of ["pointerdown", "keydown"] as const)
-    document.addEventListener(
-      name,
-      (event) => {
-        const quiet = first === false || ("pointerType" in event && event.pointerType === "touch" && !dialog.querySelector("[autofocus]:not([aria-hidden])"));
-        dialog.autofocus = quiet;
-        dialog.querySelector(":scope > [aria-hidden]")?.toggleAttribute("autofocus", quiet && !loose);
-      },
-      { signal, capture: true },
-    );
+  const quieten = (): void => {
+    const quiet = first === false || (touched && !dialog.querySelector("[autofocus]:not([aria-hidden])"));
+    dialog.autofocus = quiet;
+    dialog.querySelector(":scope > [aria-hidden]")?.toggleAttribute("autofocus", quiet && !loose);
+  };
+  if (!modals.size) for (const name of presses) document.addEventListener(name, note, true);
+  modals.add(quieten);
+  signal.addEventListener("abort", () => {
+    modals.delete(quieten);
+    if (!modals.size) for (const name of presses) document.removeEventListener(name, note, true);
+  });
+  quieten();
+  if (!loose)
+    whileOpen(dialog, signal, (signal) => {
+      lock(dialog, true);
+      signal.addEventListener("abort", () => lock(dialog, false));
+    });
+  dialog.addEventListener(
+    "mousedown",
+    (event) => {
+      if (event.target === dialog || (event.target as Element).matches("dialog > [aria-hidden]")) event.preventDefault();
+    },
+    { signal },
+  );
   dialog.addEventListener(
     "command",
     (event) => {
@@ -43,7 +67,9 @@ export default (dialog: HTMLDialogElement, { open, trap, first, last }: ModalOpt
       content?.toggleAttribute("data-nested-dialog-open", inner > 0);
       if (event.target !== dialog) return;
       const shown = event.newState === "open";
-      for (const trigger of document.querySelectorAll<HTMLElement>(`[aria-haspopup][commandfor="${dialog.id}"]`)) {
+      const triggers = document.querySelectorAll<HTMLElement>(`[aria-haspopup][commandfor="${dialog.id}"]`);
+      if (shown) source = document.getElementById(dialog.dataset.trigger ?? "") ?? source ?? (triggers.length === 1 ? triggers[0]! : null);
+      for (const trigger of triggers) {
         const on = shown && trigger === source;
         trigger.ariaExpanded = `${on}`;
         trigger.toggleAttribute("data-popup-open", on);
@@ -51,31 +77,22 @@ export default (dialog: HTMLDialogElement, { open, trap, first, last }: ModalOpt
       const active = document.activeElement as HTMLElement;
       if (shown) {
         if (loose && first === false) source?.focus({ preventScroll: true });
-        else if (loose) start?.focus();
-        else if (dialog.autofocus) dialog.focus({ preventScroll: true });
+        else if (loose) {
+          dialog.dataset.placing = "";
+          start?.focus();
+          delete dialog.dataset.placing;
+        } else if (dialog.autofocus) dialog.focus({ preventScroll: true });
+        else if (active?.matches("[type=radio]:not(:checked,[autofocus])")) dialog.querySelector<HTMLElement>(`[type=radio][name="${CSS.escape((active as HTMLInputElement).name)}"]:checked`)?.focus();
       } else if (last !== undefined) leave(last, source);
       else if (start && active === start) source?.focus();
       else if (active === document.body && !source?.checkVisibility()) {
         const around = source?.closest<HTMLElement>("[popover]");
         if (around) triggersOf(around)[0]?.focus();
       }
+      if (!shown) source = null;
     },
     { signal, capture: true },
   );
-  if (trap)
-    dialog.addEventListener(
-      "keydown",
-      (event) => {
-        if (event.key !== "Tab") return;
-        const all = tabbables(dialog);
-        const at = all.indexOf(document.activeElement as HTMLElement);
-        const next = event.shiftKey ? (at < 1 ? all.at(-1) : undefined) : at === all.length - 1 ? all[0] : undefined;
-        if (!next && all.length) return;
-        event.preventDefault();
-        next?.focus();
-      },
-      { signal },
-    );
   if (open) loose ? dialog.showPopover() : dialog.showModal();
 
   return () => stop.abort();

@@ -240,6 +240,7 @@ test.describe("Select", () => {
       const { x, y } = await middle(trigger(page));
       await page.mouse.move(x, y);
       await page.mouse.down();
+      await settled(page);
       const to = await middle(option(page, "Cherry"));
       await page.mouse.move(to.x, to.y, { steps: 8 });
       await page.mouse.up();
@@ -479,6 +480,18 @@ test.describe("Select", () => {
       });
     }
 
+    test("a list that has no room over its trigger goes to its side without a try", async ({ page, visit }) => {
+      await visit("select/NearTop");
+      const popup = page.locator("[data-slot=select-content]");
+      await popup.evaluate((element) => {
+        new MutationObserver((changes) => (element.dataset.changes = `${+(element.dataset.changes ?? 0) + changes.length}`)).observe(element, { attributeFilter: ["data-over"] });
+      });
+      await page.getByRole("combobox").click();
+      await expect(popup).toBeVisible();
+      await expect(popup).not.toHaveAttribute("data-over");
+      await expect(popup).not.toHaveAttribute("data-changes");
+    });
+
     test("a long list shows its selected row over the trigger, with arrows that scroll", async ({ page, visit }) => {
       await visit("select/LongMiddle");
       const value = await middle(trigger(page, "Row"));
@@ -640,6 +653,7 @@ test.describe("Select", () => {
         const { x, y } = await middle(trigger(page));
         await page.mouse.move(x, y);
         await page.mouse.down();
+        await settled(page);
         const to = await middle(option(page, row));
         await page.mouse.move(to.x, to.y, { steps: 8 });
         await page.mouse.up();
@@ -653,6 +667,7 @@ test.describe("Select", () => {
       const { x, y } = await middle(trigger(page));
       await page.mouse.move(x, y);
       await page.mouse.down();
+      await settled(page);
       const to = await middle(option(page, "Banana"));
       await page.mouse.move(to.x, to.y, { steps: 8 });
       await page.mouse.up();
@@ -859,6 +874,7 @@ test.describe("Select", () => {
       const at = await middle(trigger(page));
       await page.mouse.move(at.x, at.y);
       await page.mouse.down();
+      await settled(page);
       const to = await middle(option(page, "Cherry"));
       await page.mouse.move(to.x, to.y - 6);
       await page.mouse.move(to.x, to.y - 2);

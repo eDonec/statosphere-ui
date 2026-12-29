@@ -2,7 +2,7 @@
   "source": "packages/react/src/popover/root/PopoverRoot.test.tsx",
   "cases": {
     "<Popover.Root /> > Popup conformance > controlled mode > opens the popup with the `open` prop": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Popover open state > stays open while `open` is true"
     },
     "<Popover.Root /> > Popup conformance > uncontrolled mode > opens the popup when clicking on the trigger": {
       "ported": "packages/ui/test/browser/popover.test.ts > Popover > opens from its trigger, named and described, and closes with it"
@@ -42,19 +42,19 @@
       ]
     },
     "<Popover.Root /> > when using contained triggers > controlled open > should call onChange when the open state changes": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Popover open state > follows `open` and reports what the reader asks for"
     },
     "<Popover.Root /> > when using contained triggers > controlled open > unmounts on a normal close after preventUnmountOnClose and external reopen": {
       "excluded": "Tests when React mounts and unmounts the popup. The element is always in the page here, hidden while closed."
     },
     "<Popover.Root /> > when using contained triggers > controlled open > does not close after hovering out of a popup opened externally": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Popover opened by the page > stays when the pointer leaves it, also with a trigger that opens on hover"
     },
     "<Popover.Root /> > when using contained triggers > controlled open > closes after hovering out of a popup opened by its trigger": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Popover opened by the page > closes when the pointer leaves it after its trigger opened it on hover"
     },
     "<Popover.Root /> > when using contained triggers > controlled open > cleans up the safe polygon handler after a hover-opened popup becomes click-sticky": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Popover opened by the page > a press on the trigger keeps a popup that hover opened"
     },
     "<Popover.Root /> > when using contained triggers > nested menu interactions > keeps the popover open when a nested menu opens via Enter using a shared container": {
       "ported": "packages/ui/test/browser/popover.test.ts > Popover > stays open while a menu in it is used, by key and by pointer"
@@ -66,10 +66,10 @@
       "ported": "packages/ui/test/browser/popover.test.ts > Popover > defaultOpen is open at the start and closes as usual"
     },
     "<Popover.Root /> > when using contained triggers > prop: defaultOpen > should not open when the component is rendered and open is controlled": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Popover open state > stays closed while `open` is false, with `defaultOpen` too"
     },
     "<Popover.Root /> > when using contained triggers > prop: defaultOpen > should not close when the component is rendered and open is controlled": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Popover open state > stays open while `open` is true"
     },
     "<Popover.Root /> > when using contained triggers > prop: defaultOpen > should remain uncontrolled": {
       "ported": "packages/ui/test/browser/popover.test.ts > Popover > defaultOpen is open at the start and closes as usual"
@@ -87,10 +87,11 @@
       "ported": "packages/ui/test/browser/popover.test.ts > Popover openOnHover > comes back while it is fading out"
     },
     "<Popover.Root /> > when using contained triggers > BaseUIChangeEventDetails > onOpenChange cancel() prevents opening while uncontrolled": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Popover open state > preventDefault() keeps it closed"
     },
     "<Popover.Root /> > when using contained triggers > BaseUIChangeEventDetails > onOpenChange cancel() prevents closing from a close press without changing the trigger": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Popover open state > preventDefault() keeps it open",
+      "difference": "Closed by Escape. There is no `reason`. The page gets the event, which tells a request to close (`cancel`) from a popup that opens or closes (`beforetoggle`), but not a press outside from Escape or the close button."
     },
     "<Popover.Root /> > when using contained triggers > BaseUIChangeEventDetails > unmounts on a later normal close after a preventUnmountOnClose cycle and reopen": {
       "excluded": "Tests when React mounts and unmounts the popup. The element is always in the page here, hidden while closed."
@@ -110,8 +111,12 @@
     "<Popover.Root /> > when using contained triggers > focus management > with the popup following immediately the only trigger > moves focus to the element following the trigger, excluding the popup, when tabbing forward from the open popup": {
       "ported": "packages/ui/test/browser/popover.test.ts > Popover > Tab leaves it for what follows the trigger and closes it, Shift+Tab goes to the trigger"
     },
-    "<Popover.Root /> > when using contained triggers > focus management > with the popup following immediately the only trigger > closes a nested combobox popup when tabbing out of the popover": "open",
-    "<Popover.Root /> > when using contained triggers > focus management > with the popup following immediately the only trigger > closes a nested combobox popup when tabbing backward to the trigger": "open",
+    "<Popover.Root /> > when using contained triggers > focus management > with the popup following immediately the only trigger > closes a nested combobox popup when tabbing out of the popover": {
+      "ported": "packages/ui/test/browser/edges.test.ts > popups inside a Popover > Tab forward closes a Combobox inside"
+    },
+    "<Popover.Root /> > when using contained triggers > focus management > with the popup following immediately the only trigger > closes a nested combobox popup when tabbing backward to the trigger": {
+      "ported": "packages/ui/test/browser/edges.test.ts > popups inside a Popover > Tab backward to the trigger closes a Combobox inside"
+    },
     "<Popover.Root /> > when using contained triggers > focus management > with the popup following immediately the only trigger > moves focus to the trigger when tabbing backward from the open popup then to the popup when tabbing forward": {
       "ported": "packages/ui/test/browser/popover.test.ts > Popover > Tab leaves it for what follows the trigger and closes it, Shift+Tab goes to the trigger"
     },
@@ -144,8 +149,12 @@
     "<Popover.Root /> > when using contained triggers > non-modal focus transitions > closes as soon as focus leaves the popup on pointer down outside": {
       "ported": "packages/ui/test/browser/popover.test.ts > Popover > Tab leaves it for what follows the trigger and closes it, Shift+Tab goes to the trigger"
     },
-    "<Popover.Root /> > when using contained triggers > non-modal focus transitions > moves focus to the next element when tabbing out of a nested menu inside the popover": "open",
-    "<Popover.Root /> > when using contained triggers > pointerdown removal > moves focus to the popup when a focused child is removed on pointerdown and outside press still dismisses": "open",
+    "<Popover.Root /> > when using contained triggers > non-modal focus transitions > moves focus to the next element when tabbing out of a nested menu inside the popover": {
+      "ported": "packages/ui/test/browser/edges.test.ts > popups inside a Popover > Tab in a menu inside goes to the element after the menu, and the Popover stays"
+    },
+    "<Popover.Root /> > when using contained triggers > pointerdown removal > moves focus to the popup when a focused child is removed on pointerdown and outside press still dismisses": {
+      "ported": "packages/ui/test/browser/edges.test.ts > the focus of a Popover > goes to the popup when the element that has it is removed on pointerdown, and a press outside still closes"
+    },
     "<Popover.Root /> > when using contained triggers > prop: actionsRef > unmounts the popover when the `unmount` method is called": {
       "excluded": "actionsRef is a React ref on a popup that is mounted and unmounted. The popup is always in the page here and `hidePopover()` and `close()` of the element do the rest."
     },
@@ -182,27 +191,29 @@
       "ported": "packages/ui/test/browser/popover.test.ts > Popover > opened by touch, a modal one locks the page only when it is as wide"
     },
     "<Popover.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Popover open state > without `open` it reports each change once and its end"
     },
     "<Popover.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on close when the exit animation finishes": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Popover open state > the end is reported after the animation"
     },
     "<Popover.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Popover open state > without `open` it reports each change once and its end"
     },
     "<Popover.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on open when the enter animation finishes": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Popover open state > the end is reported after the animation"
     },
     "<Popover.Root /> > when using contained triggers > prop: onOpenChangeComplete > does not get called on mount when not open": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Popover open state > without `open` it reports each change once and its end"
     },
     "<Popover.Root /> > when using contained triggers > nested popup interactions > returns focus through nested programmatic popovers in close order": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Popover opened by the page > nested ones give the focus back in the order they close"
     },
     "<Popover.Root /> > when using contained triggers > nested popup interactions > keeps the parent popover open when press starts in nested popover and ends outside": {
       "ported": "packages/ui/test/browser/popover.test.ts > Popover > a press that starts in the inner one and ends outside closes neither"
     },
-    "<Popover.Root /> > when using contained triggers > nested popup interactions > should not close popover when scrolling nested popup on touch": "open",
+    "<Popover.Root /> > when using contained triggers > nested popup interactions > should not close popover when scrolling nested popup on touch": {
+      "ported": "packages/ui/test/browser/edges.test.ts > popups inside a Popover > scrolling a list inside by touch closes neither"
+    },
     "<Popover.Root /> > when using contained triggers > nested popup interactions > should close child popover when clicking parent popover": {
       "ported": "packages/ui/test/browser/popover.test.ts > Popover > nested ones close from the inside, and a press in the outer closes the inner"
     },

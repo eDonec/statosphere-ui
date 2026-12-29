@@ -9,6 +9,8 @@ import { type Block, tree, viewStyle } from "./data";
 import { CodePanel } from "./code";
 import { Viewer } from "./state";
 import { Tree } from "./tree";
+import "../../docs-engine/palette.css";
+import "../../docs-engine/docs.css";
 
 const tab =
   "inline-flex h-6 cursor-pointer items-center justify-center rounded-sm border border-transparent px-2 text-xs font-medium whitespace-nowrap text-foreground/60 transition-all outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-selected:bg-background aria-selected:text-foreground aria-selected:shadow-sm dark:text-muted-foreground dark:aria-selected:border-input dark:aria-selected:bg-input/30 dark:aria-selected:text-foreground";

@@ -24,21 +24,21 @@
   }
 }
 
+@custom-variant first (&:nth-child(1 of :where(:not(template, script, [data-shield]))));
+@custom-variant last (&:nth-last-child(1 of :where(:not(template, script, [data-shield]))));
+@custom-variant only (&:nth-child(1 of :where(:not(template, script, [data-shield]))):where(:nth-last-child(1 of :where(:not(template, script, [data-shield])))));
+@custom-variant nth-last-2 (&:nth-last-child(2 of :where(:not(template, script, [data-shield]))));
+@custom-variant odd (&:nth-child(odd of :where(:not(template, script, [data-shield]))));
+@custom-variant even (&:nth-child(even of :where(:not(template, script, [data-shield]))));
+
 @custom-variant data-open {
-  &:where([data-state="open"]),
-  &:where([data-open]:not([data-open="false"])),
-  &:where(:popover-open),
-  &:where(details[open], dialog[open]),
-  &:where(dialog:is([open], :popover-open) > *) {
+  &:where([data-state="open"], [data-open]:not([data-open="false"]), :popover-open, details[open], dialog[open], dialog:is([open], :popover-open) > *) {
     @slot;
   }
 }
 
 @custom-variant data-closed {
-  &:where([data-state="closed"]),
-  &:where([data-closed]:not([data-closed="false"])),
-  &:where([popover]:not(:popover-open)),
-  &:where(dialog:not([open], :popover-open) > *) {
+  &:where([data-state="closed"], [data-closed]:not([data-closed="false"]), [popover]:not(:popover-open), dialog:not([open], :popover-open) > *) {
     @slot;
   }
 }
@@ -55,31 +55,25 @@
 }
 
 @custom-variant data-ending-style {
-  &:where([data-ending-style]),
-  &:where([popover]:not(:popover-open), dialog:not([open], :popover-open) > *, dialog:not([open], :popover-open) > [data-slot$="-viewport"] > *) {
+  &:where([data-ending-style], [popover]:not(:popover-open), dialog:not([open], :popover-open) > *, dialog:not([open], :popover-open) > [data-slot$="-viewport"] > *) {
     @slot;
   }
 }
 
 @custom-variant data-checked {
-  &:where([data-state="checked"]),
-  &:where([data-checked]:not([data-checked="false"])),
-  &:where([aria-checked="true"], [aria-checked="mixed"], input:checked:not(:indeterminate)) {
+  &:where([data-state="checked"], [data-checked]:not([data-checked="false"]), [aria-checked="true"], [aria-checked="mixed"], input:checked:not(:indeterminate)) {
     @slot;
   }
 }
 
 @custom-variant data-unchecked {
-  &:where([data-state="unchecked"]),
-  &:where([data-unchecked]:not([data-unchecked="false"])),
-  &:where([aria-checked="false"], input[type="checkbox"]:not(:checked, :indeterminate), input[type="radio"]:not(:checked)) {
+  &:where([data-state="unchecked"], [data-unchecked]:not([data-unchecked="false"]), [aria-checked="false"], input[type="checkbox"]:not(:checked, :indeterminate), input[type="radio"]:not(:checked)) {
     @slot;
   }
 }
 
 @custom-variant data-indeterminate {
-  &:where([data-indeterminate]:not([data-indeterminate="false"])),
-  &:where(input[type="checkbox"]:indeterminate) {
+  &:where([data-indeterminate]:not([data-indeterminate="false"]), input[type="checkbox"]:indeterminate) {
     @slot;
   }
 }
@@ -97,31 +91,25 @@
 }
 
 @custom-variant data-disabled {
-  &:where([data-disabled="true"]),
-  &:where([data-disabled]:not([data-disabled="false"])),
-  &:where([aria-disabled="true"], :disabled) {
+  &:where([data-disabled="true"], [data-disabled]:not([data-disabled="false"]), [aria-disabled="true"], :disabled) {
     @slot;
   }
 }
 
 @custom-variant data-active {
-  &:where([data-state="active"]),
-  &:where([data-active]:not([data-active="false"])),
-  &:where([role="tab"][aria-selected="true"]) {
+  &:where([data-state="active"], [data-active]:not([data-active="false"]), [role="tab"][aria-selected="true"]) {
     @slot;
   }
 }
 
 @custom-variant data-highlighted {
-  &:where([data-highlighted]:not([data-highlighted="false"])),
-  &:where([role^="menuitem"]:focus, [role="option"]:focus) {
+  &:where([data-highlighted]:not([data-highlighted="false"]), [role^="menuitem"]:focus, [role="option"]:focus) {
     @slot;
   }
 }
 
 @custom-variant data-popup-open {
-  &:where([data-popup-open]:not([data-popup-open="false"])),
-  &:where([aria-expanded="true"]) {
+  &:where([data-popup-open]:not([data-popup-open="false"]), [aria-expanded="true"]) {
     @slot;
   }
 }
@@ -693,8 +681,7 @@
 }
 
 @custom-variant data-pressed {
-  &:where([data-pressed]:not([data-pressed="false"])),
-  &:where([aria-pressed="true"]) {
+  &:where([data-pressed]:not([data-pressed="false"]), [aria-pressed="true"]) {
     @slot;
   }
 }

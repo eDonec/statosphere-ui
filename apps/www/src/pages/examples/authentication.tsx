@@ -3,11 +3,13 @@ import { FieldDescription } from "@statosphere/ui/field";
 import { AuthenticationForm } from "../../examples-pages/authentication/form";
 import { Picture } from "../../examples-pages/picture";
 import { Meta } from "../../shell/meta";
+import { Vega } from "../../styles/vega";
 
 export default function Authentication() {
   return (
     <>
       <Meta title="Authentication" description="Authentication forms built using the components." picture="examples" />
+      <Vega />
       <Picture name="authentication" label="Authentication" height={843} />
       <div class="style-vega relative container hidden flex-1 shrink-0 items-center justify-center md:grid lg:max-w-none lg:grid-cols-2 lg:px-0">
         <a href="/examples/authentication/" class={buttonVariants({ variant: "ghost", class: "absolute top-4 end-4 z-10 md:top-8 md:end-8" })}>

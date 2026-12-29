@@ -1,4 +1,4 @@
-import { isRtl } from "./popup";
+import { isRtl } from "./place";
 
 export interface MenubarOptions {
   still?: boolean;
@@ -57,30 +57,21 @@ export default (bar: HTMLElement, { still, vertical }: MenubarOptions) => {
     const trigger = triggerOf(event.target);
     if (trigger) rest(trigger);
   });
-  listen(
-    bar,
-    "keydown",
-    (event) => {
-      if (!vertical || !triggerOf(event.target) || !/^Arrow(Down|Up)$/.test(event.key)) return;
-      event.stopPropagation();
-      move(event);
-    },
-    true,
-  );
   listen(bar, "keydown", move);
 
   listen(bar, "pointermove", (event) => {
     const trigger = triggerOf(event.target);
     if (event.pointerType === "mouse" && trigger && !isOpen(trigger) && enabled.some(isOpen)) turnTo(trigger, false);
   });
-  listen(bar, "pointerdown", (event) => {
-    from = triggerOf(event.target) ?? null;
-    since = event.timeStamp;
-  });
-  listen(document, "pointerup", (event) => {
+  const release = (event: PointerEvent): void => {
     const item = (event.target as Element).closest<HTMLElement>("[role^=menuitem]");
     if (from && event.timeStamp - since > 200 && item && bar.contains(item) && !triggerOf(item) && !menuOf(from).contains(item)) item.click();
     from = null;
+  };
+  listen(bar, "pointerdown", (event) => {
+    from = triggerOf(event.target) ?? null;
+    since = event.timeStamp;
+    if (from) document.addEventListener("pointerup", release, { signal, once: true });
   });
   rest(enabled[0]);
 

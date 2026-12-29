@@ -694,6 +694,8 @@ test.describe("Navigation Menu", () => {
       await link(page, "Nested link 3").focus();
       await page.keyboard.press(tab);
       await expect(trigger(page, "Item 2")).toBeFocused();
+      await expect(link(page, "Nested link 3")).toBeVisible();
+      await expect(trigger(page, "Nested 2")).toHaveAttribute("aria-expanded", "true");
     });
   });
 
@@ -705,6 +707,7 @@ test.describe("Navigation Menu", () => {
         ["End", "end"],
       ] as const) {
         await visit(`navigation-menu/${name}`);
+        await page.evaluate((dir) => (document.documentElement.dir = dir), name === "Rtl" ? "rtl" : "ltr");
         await trigger(page, "Item 2").click();
         await settled(page);
         const from = await box(trigger(page, "Item 2"));
@@ -875,12 +878,6 @@ test.describe("Navigation Menu", () => {
       await trigger(page, "Item 1").click();
       await trigger(page, "Item 2").click();
       await settled(page);
-      await page.evaluate(() =>
-        document.styleSheets[0]!.insertRule(
-          ".cn-navigation-menu-popup[data-ending-style] { transition-duration: 150ms !important; }",
-          document.styleSheets[0]!.cssRules.length,
-        ),
-      );
       const time = await page.evaluate(async () => {
         const popup = document.querySelector<HTMLElement>(".cn-navigation-menu-popup")!;
         document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
@@ -931,4 +928,23 @@ test.describe("Navigation Menu", () => {
       for (const part of parts) await expect(page.locator(`[data-slot=navigation-menu${part}]`)).toHaveCSS("text-indent", "3px");
       await expect(page.getByText("Link 1")).toBeVisible();
     });
+
+  test.describe("with motion", () => {
+    test.use({ contextOptions: { reducedMotion: "no-preference" } });
+
+    test("the popup goes when its exit has ended, which is shorter than its entrance", async ({ page, visit }) => {
+      await visit("navigation-menu/Basic");
+      const opens = await popup(page).evaluate((element) => getComputedStyle(element).transitionDuration);
+      await trigger(page, "Item 1").click();
+      await isOpen(page, "Item 1");
+      await popup(page).evaluate((element) => Promise.all(element.getAnimations().map((animation) => animation.finish())));
+      await page.keyboard.press("Escape");
+      const exits = await popup(page).evaluate((element) =>
+        element.getAnimations().map((animation) => Number(animation.effect!.getComputedTiming().endTime)),
+      );
+      expect(opens).toBe("0.35s");
+      expect(Math.max(...exits)).toBe(150);
+      await expect(popup(page)).toBeHidden();
+    });
+  });
 });

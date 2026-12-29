@@ -1,6 +1,7 @@
 import { raw } from "statosphere";
 import { type Language, languages, Translation } from "../../src/lib/language";
 import { examples } from "docs:examples";
+import { MarkdownCopy } from "../copy";
 import { CopyButton } from "./code";
 import { IconInfoCircle } from "@statosphere/ui/icons/tabler";
 
@@ -73,7 +74,10 @@ function split(html: string) {
   return { sight: html.slice(0, at), rest: html.slice(at) };
 }
 
-const Code = ({ sight, rest }: { sight: string; rest: string }) => (
+const viewer =
+  "relative z-10 inline-flex h-8 cursor-pointer items-center rounded-lg border bg-background px-3 text-sm font-medium text-foreground hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50";
+
+const Code = ({ sight, rest, copy }: { sight: string; rest: string; copy: string | null }) => (
   <div
     data-slot="code"
     data-code
@@ -85,7 +89,7 @@ const Code = ({ sight, rest }: { sight: string; rest: string }) => (
       <pre
         tabindex={0}
         data-language="tsx"
-        class="no-scrollbar max-h-72 min-w-0 overflow-auto overscroll-contain py-3.5 outline-none group-data-[state=closed]/code:max-h-24 group-data-[state=closed]/code:overflow-hidden group-data-[state=closed]/code:[contain-intrinsic-block-size:auto_6rem] group-data-[state=closed]/code:[content-visibility:auto]"
+        class="no-scrollbar max-h-72 min-w-0 overflow-auto overscroll-contain py-3.5 outline-none group-data-[state=closed]/code:max-h-27 group-data-[state=closed]/code:overflow-hidden group-data-[state=closed]/code:[contain-intrinsic-block-size:auto_6.75rem] group-data-[state=closed]/code:[content-visibility:auto]"
       >
         <code data-line-numbers>
           {raw(sight)}
@@ -94,18 +98,22 @@ const Code = ({ sight, rest }: { sight: string; rest: string }) => (
       </pre>
     </figure>
     <div data-code-cover class="absolute inset-0 hidden items-center justify-center bg-linear-to-t from-code via-code/60 to-transparent pb-4 group-data-[state=closed]/code:flex">
-      <button
-        type="button"
-        data-code-open
-        class="relative z-10 inline-flex h-8 cursor-pointer items-center rounded-lg border bg-background px-3 text-sm font-medium text-foreground hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
-      >
+      <button type="button" data-code-open class={viewer}>
         View Code
       </button>
     </div>
+    {rest && copy ? (
+      <noscript class="flex justify-center bg-code pb-4">
+        <a href={copy} class={viewer}>
+          View the whole code
+        </a>
+      </noscript>
+    ) : null}
   </div>
 );
 
 export function ComponentPreview(props: PreviewProps) {
+  const copy = $use(MarkdownCopy);
   const { name, html, type, direction = "ltr", className, caption, hideCode = false } = props;
   const content =
     type === "block" ? (
@@ -121,7 +129,7 @@ export function ComponentPreview(props: PreviewProps) {
             <Stage {...props} />
           </div>
         )}
-        {html && !hideCode ? <Code {...split(html)} /> : null}
+        {html && !hideCode ? <Code {...split(html)} copy={copy} /> : null}
       </div>
     );
   return caption ? (

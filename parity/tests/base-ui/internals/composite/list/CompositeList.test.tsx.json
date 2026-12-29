@@ -1,6 +1,8 @@
 {
   "source": "packages/react/src/internals/composite/list/CompositeList.test.tsx",
   "cases": {
-    "<CompositeList /> > prop: elementsRef > cleans up refs on unmount": "open"
+    "<CompositeList /> > prop: elementsRef > cleans up refs on unmount": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    }
   }
 }

@@ -13,15 +13,18 @@ const popups = [
   ["dropdown-menu/Basic", "[data-slot=dropdown-menu-content]", 100],
   ["context-menu/Basic", "[data-slot=context-menu-content]", 100],
   ["menubar/Basic", "[data-slot=menubar-content]", 100],
+  ["select/Below", "[data-slot=select-content]", 100],
+  ["combobox/Basic", "[data-slot=combobox-content]", 100],
 ] as const;
 
-const closed = (page: Page, popup: string): Promise<{ hides: number; exits: number; shown: boolean }> =>
-  page
+const closed = async (page: Page, popup: string): Promise<{ hides: number; exits: number; shown: boolean }> => {
+  if (/select|combobox/.test(popup)) await page.getByRole("combobox").first().click();
+  return page
     .locator(popup)
     .first()
     .evaluate(async (element: HTMLElement) => {
       const dialog = element instanceof HTMLDialogElement && !element.popover ? element : undefined;
-      dialog ? dialog.showModal() : element.showPopover();
+      if (!element.matches(":popover-open")) dialog ? dialog.showModal() : element.showPopover();
       await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
       for (const animation of element.getAnimations({ subtree: true })) if (animation.timeline === document.timeline) animation.finish();
       dialog ? dialog.close() : element.hidePopover();
@@ -38,6 +41,7 @@ const closed = (page: Page, popup: string): Promise<{ hides: number; exits: numb
       }
       return { hides, exits, shown: display !== "none" && visibility === "visible" };
     });
+};
 
 test.describe("a popup that closes", () => {
   test.describe("with motion", () => {
@@ -53,6 +57,25 @@ test.describe("a popup that closes", () => {
         expect(hides).toBe(time);
         expect(exits).toBe(time);
       });
+
+    for (const [at, popup] of popups.filter(([, part]) => part.endsWith("-content]")))
+      test(`${at} moves when it opens`, async ({ page, visit }) => {
+        await visit(at);
+        const names = await page
+          .locator(popup)
+          .first()
+          .evaluate((element: HTMLElement) => {
+            if (element.matches("[data-slot=select-content]")) document.querySelector<HTMLElement>("[role=combobox]")!.click();
+            else element.showPopover();
+            return element.getAnimations().map((animation) => (animation as CSSAnimation).animationName);
+          });
+        expect(names).toContain("enter");
+      });
+
+    test("no browser of today is taken for the WebKit that hangs on moving popups", async ({ page, visit }) => {
+      await visit("popover/Basic");
+      expect(await page.evaluate(() => CSS.supports("position-try-fallbacks: flip-x") || CSS.supports("overlay: auto"))).toBe(true);
+    });
   });
 
   for (const [at, popup] of popups)

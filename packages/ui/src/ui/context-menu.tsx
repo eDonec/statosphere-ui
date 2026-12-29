@@ -8,7 +8,7 @@ import {
   type MenuCheckboxItemProps,
   MenuGroup,
   MenuItem,
-  type MenuItemProps,
+  type MenuActionProps,
   MenuLabel,
   MenuPopup,
   type MenuPopupProps,
@@ -21,6 +21,7 @@ import {
   MenuSubTrigger,
   type MenuSubTriggerProps,
 } from "../lib/menu";
+import { colored, MenuColor } from "../lib/menu-color";
 import type { Props } from "../lib/props";
 
 type Inset = { inset?: boolean };
@@ -43,7 +44,8 @@ const content =
   "cn-context-menu-content cn-context-menu-content-logical isolate z-50 max-h-(--available-height) origin-(--transform-origin) overflow-x-hidden overflow-y-auto outline-none";
 
 export function ContextMenuContent({ class: look, side = "right", alignOffset = 4, ...props }: Omit<MenuPopupProps, "sub">) {
-  return <MenuPopup data-slot="context-menu-content" side={side} alignOffset={alignOffset} class={cn(content, look)} {...props} />;
+  const color = $use(MenuColor);
+  return <MenuPopup data-slot="context-menu-content" side={side} alignOffset={alignOffset} class={colored(color, content, "cn-menu-target cn-menu-translucent", look)} {...props} />;
 }
 
 export function ContextMenuGroup(props: Props<"div">) {
@@ -54,7 +56,7 @@ export function ContextMenuLabel({ class: look, inset, ...props }: Props<"div"> 
   return <MenuLabel data-slot="context-menu-label" data-inset={inset} class={cn("cn-context-menu-label", look)} {...props} />;
 }
 
-export function ContextMenuItem({ class: look, inset, variant = "default", ...props }: MenuItemProps & Inset & { variant?: "default" | "destructive" }) {
+export function ContextMenuItem({ class: look, inset, variant = "default", ...props }: MenuActionProps & Inset & { variant?: "default" | "destructive" }) {
   return (
     <MenuItem
       data-slot="context-menu-item"
@@ -98,13 +100,14 @@ export function ContextMenuSubTrigger({ class: look, inset, children, ...props }
 }
 
 export function ContextMenuSubContent({ class: look, side = "right", alignOffset = 4, ...props }: Omit<MenuPopupProps, "sub">) {
+  const color = $use(MenuColor);
   return (
     <MenuPopup
       sub
       data-slot="context-menu-sub-content"
       side={side}
       alignOffset={alignOffset}
-      class={cn(content, "cn-context-menu-subcontent", look)}
+      class={colored(color, content, "cn-context-menu-subcontent cn-menu-target cn-menu-translucent", look)}
       {...props}
     />
   );

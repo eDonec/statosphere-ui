@@ -8,7 +8,7 @@ import { attributesOf, DEFAULT_DESIGN } from "../create/design";
 import { appearance } from "../shell/appearance";
 import { Footer } from "../shell/footer";
 import { Header } from "../shell/header";
-import "../styles.css";
+import "../styles/shared.css";
 import "../shell/fonts.css";
 
 const plain = { ...attributesOf(DEFAULT_DESIGN), class: `style-${DEFAULT_DESIGN.style}` };
@@ -19,7 +19,8 @@ const alone = /^\/(view|preview)\//;
 const designer = /^\/(create|typeset)\//;
 const docs = /^\/docs\//;
 const soft = /^\/(blocks|examples)\//;
-const styledByPage = /^\/(|404\/|(colors|examples|blocks|charts|create|typeset)\/.*)$/;
+const styledByPage = /^\/(|404\/|(colors|examples|blocks|create|typeset)\/.*)$/;
+const withoutToasts = /^\/view\/[^/]+\/(?!dashboard-01\/)/;
 
 export default function Root({ children, url }: LayoutProps) {
   return (
@@ -63,12 +64,14 @@ export default function Root({ children, url }: LayoutProps) {
             {designer.test(url.pathname) || docs.test(url.pathname) ? null : <Footer soft={soft.test(url.pathname)} />}
           </div>
         )}
-        {url.pathname.startsWith("/view/") ? null : (
+        {withoutToasts.test(url.pathname) ? null : (
           <div data-slot="toasters">
             <Sonner position="top-center" load="idle" />
-            <div class={!url.pathname.startsWith("/preview/") && plain.class}>
-              <Toaster load="idle" />
-            </div>
+            {url.pathname.startsWith("/view/") ? null : (
+              <div class={!url.pathname.startsWith("/preview/") && plain.class}>
+                <Toaster load="idle" />
+              </div>
+            )}
           </div>
         )}
       </body>

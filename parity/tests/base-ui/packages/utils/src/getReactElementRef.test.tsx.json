@@ -1,9 +1,17 @@
 {
   "source": "packages/utils/src/getReactElementRef.test.tsx",
   "cases": {
-    "getReactElementRef > returns null when not provided a React element": "open",
-    "getReactElementRef > returns the ref of a React element": "open",
-    "getReactElementRef > returns null for a fragment": "open",
-    "getReactElementRef > returns null for an element without a ref": "open"
+    "getReactElementRef > returns null when not provided a React element": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "getReactElementRef > returns the ref of a React element": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "getReactElementRef > returns null for a fragment": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "getReactElementRef > returns null for an element without a ref": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    }
   }
 }

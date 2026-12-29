@@ -1,6 +1,7 @@
 import type { NavigationMenuChange } from "../lib/navigation-menu";
 import type { Timer } from "./menu";
-import { inside, isRtl, type Point, reflect } from "./popup";
+import { inside, isRtl, type Point } from "./place";
+import { reflect } from "./popup";
 
 export interface NavigationMenuOptions {
   delay: number;
@@ -22,6 +23,7 @@ export default (root: HTMLElement, { delay, closeDelay, vertical, nested }: Navi
   const viewport = popup.firstElementChild as HTMLElement;
   const owned = new Map<HTMLElement, HTMLElement[]>();
   let active: HTMLElement | undefined;
+  let ears: AbortController | undefined;
   let over: HTMLElement | undefined;
   let pending = false;
   let pinned = false;
@@ -114,6 +116,7 @@ export default (root: HTMLElement, { delay, closeDelay, vertical, nested }: Navi
     const next = [...nav.querySelectorAll<HTMLElement>(slot("-trigger"))].find((trigger) => mine(trigger) && trigger.dataset.value === nav.dataset.value);
     if (next === active) return;
     const last = active;
+    if (next) attend();
     const contents = next ? contentsOf(next) : [];
     const from = isOpen() ? positioner.getBoundingClientRect() : undefined;
     const shown = [...viewport.children].filter(
@@ -129,6 +132,7 @@ export default (root: HTMLElement, { delay, closeDelay, vertical, nested }: Navi
     if (!next || contents.length === 0) {
       pinned = false;
       if (back && last && (document.activeElement === document.body || positioner.contains(document.activeElement))) last.focus({ preventScroll: true });
+      if (!nav.matches(":hover")) rest();
       positioner.inert = true;
       for (const content of shown) {
         delete content.dataset.activationDirection;
@@ -236,52 +240,76 @@ export default (root: HTMLElement, { delay, closeDelay, vertical, nested }: Navi
   const listen = <Name extends keyof HTMLElementEventMap>(to: EventTarget, name: Name, run: (event: HTMLElementEventMap[Name]) => void): void =>
     to.addEventListener(name, run as EventListener, stop);
 
-  listen(document, "pointermove", (event) => {
-    if (event.pointerType === "touch") return;
-    const point: Point = [event.clientX, event.clientY];
-    let target = event.target as Element;
-    if (blocked && !active!.contains(target)) {
-      if (!positioner.contains(target) && heading(point)) {
-        over = undefined;
-        depart(event, true);
-        return;
-      }
-      free();
-      target = document.elementFromPoint(...point) ?? target;
-    }
-    const trigger = triggerOf(target);
-    if (trigger !== over) {
-      over = trigger;
-      clearTimeout(resting);
-      pending = !!trigger && !isOpen();
-      if (trigger && trigger === active) block();
-      else if (trigger && !pending) arrive(trigger, event);
-    }
-    if (trigger && pending) {
-      clearTimeout(resting);
-      resting = setTimeout(() => arrive(trigger, event), delay);
-    }
-    if (trigger) apex = point;
-    if ((trigger && trigger === active) || positioner.contains(target)) {
-      clearTimeout(closing);
-      closing = undefined;
-    } else depart(event);
-  });
-  listen(document.documentElement, "pointerleave", (event) => {
+  const rest = (target?: EventTarget | null): boolean => {
+    if (active || (target && nav.contains(target as Node))) return false;
+    clearTimeout(resting);
     over = undefined;
-    clearTimeout(resting);
-    depart(event);
-  });
-  listen(document, "pointerdown", ({ target }) => {
-    clearTimeout(resting);
-    free();
-    pressed = nav.contains(target as Node);
-    if (positioner.contains(target as Node) && (target as Element).closest("[aria-haspopup],[popovertarget],[commandfor]")) pinned = true;
-  });
-  listen(document, "click", (event) => {
-    if (active && !pressed && !nav.contains(event.target as Node)) ask(undefined, event);
     pressed = false;
-  });
+    ears?.abort();
+    ears = undefined;
+    return true;
+  };
+  const attend = (): void => {
+    if (ears) return;
+    ears = new AbortController();
+    const { signal } = ears;
+    const hear = <Name extends keyof HTMLElementEventMap>(to: EventTarget, name: Name, run: (event: HTMLElementEventMap[Name]) => void): void =>
+      to.addEventListener(name, run as EventListener, { signal });
+    hear(document, "pointermove", (event) => {
+      if (rest(event.target)) return;
+      if (event.pointerType === "touch") return;
+      const point: Point = [event.clientX, event.clientY];
+      let target = event.target as Element;
+      if (blocked && !active!.contains(target)) {
+        if (!positioner.contains(target) && heading(point)) {
+          over = undefined;
+          depart(event, true);
+          return;
+        }
+        free();
+        target = document.elementFromPoint(...point) ?? target;
+      }
+      const trigger = triggerOf(target);
+      if (trigger !== over) {
+        over = trigger;
+        clearTimeout(resting);
+        pending = !!trigger && !isOpen();
+        if (trigger && trigger === active) block();
+        else if (trigger && !pending) arrive(trigger, event);
+      }
+      if (trigger && pending) {
+        clearTimeout(resting);
+        resting = setTimeout(() => arrive(trigger, event), delay);
+      }
+      if (trigger) apex = point;
+      if ((trigger && trigger === active) || positioner.contains(target)) {
+        clearTimeout(closing);
+        closing = undefined;
+      } else depart(event);
+    });
+    hear(document.documentElement, "pointerleave", (event) => {
+      over = undefined;
+      clearTimeout(resting);
+      depart(event);
+      rest();
+    });
+    hear(document, "pointerdown", ({ target }) => {
+      if (rest(target)) return;
+      clearTimeout(resting);
+      free();
+      pressed = nav.contains(target as Node);
+      if (positioner.contains(target as Node) && (target as Element).closest("[aria-haspopup],[popovertarget],[commandfor]")) pinned = true;
+    });
+    hear(document, "click", (event) => {
+      if (active && !pressed && !nav.contains(event.target as Node)) ask(undefined, event);
+      pressed = false;
+    });
+    hear(document, "keydown", (event) => {
+      if (event.key === "Escape" && active && !positioner.querySelector(":popover-open,dialog[open]")) ask(undefined, event, true);
+    });
+  };
+  listen(nav, "pointermove", attend);
+  listen(nav, "pointerdown", attend);
   listen(nav, "click", (event) => {
     if (event.defaultPrevented && triggerOf(event.target)) return;
     const trigger = triggerOf(event.target);
@@ -300,10 +328,7 @@ export default (root: HTMLElement, { delay, closeDelay, vertical, nested }: Navi
     }
   });
   listen(nav, "focusout", (event) => {
-    if (active && event.relatedTarget && !nav.contains(event.relatedTarget as Node)) ask(undefined, event);
-  });
-  listen(document, "keydown", (event) => {
-    if (event.key === "Escape" && active && !positioner.querySelector(":popover-open,dialog[open]")) ask(undefined, event, true);
+    if (!nested && active && event.relatedTarget && !nav.contains(event.relatedTarget as Node)) ask(undefined, event);
   });
   listen(nav, "keydown", (event) => {
     const { key, shiftKey } = event;
@@ -364,6 +389,7 @@ export default (root: HTMLElement, { delay, closeDelay, vertical, nested }: Navi
 
   return () => {
     stop.abort();
+    ears?.abort();
     asked.disconnect();
     changes.disconnect();
     sizes.disconnect();

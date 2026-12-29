@@ -12,7 +12,7 @@ import { Tooltip, TooltipContent, type TooltipContentProps, TooltipTrigger } fro
 import { styled } from "../lib/style";
 
 export const SidebarContext = $context.live<{ open: boolean; openMobile: boolean; isMobile: boolean }>();
-const SidebarRoot = $context<{ open: boolean; memory?: string }>();
+const SidebarRoot = $context<{ open: boolean; memory: string | null }>();
 
 export type SidebarProviderProps = Props<"div"> & {
   defaultOpen?: boolean;
@@ -80,6 +80,8 @@ export function SidebarProvider({
     addEventListener("keydown", press);
     return () => removeEventListener("keydown", press);
   });
+  let first = $state(given ?? defaultOpen);
+  let kept = $state(memory && given === null ? memory : null);
   return (
     <div
       ref={wrapper}
@@ -95,7 +97,7 @@ export function SidebarProvider({
         toggle(event);
       }}
     >
-      <SidebarRoot.Provider value={{ open: given ?? defaultOpen, ...(memory && given === null ? { memory } : {}) }}>
+      <SidebarRoot.Provider value={{ open: first, memory: kept }}>
         <SidebarContext.Provider value={{ open, openMobile, isMobile }}>{children}</SidebarContext.Provider>
       </SidebarRoot.Provider>
     </div>
@@ -123,7 +125,7 @@ export function Sidebar({ side = "left", variant = "sidebar", collapsible = "off
       data-state={open ? "expanded" : "collapsed"}
       data-collapsible={open ? "" : collapsible}
       data-collapse={collapsible}
-      data-remember={memory}
+      data-remember={memory ?? undefined}
       data-variant={variant}
       data-side={side}
       data-slot="sidebar"
@@ -283,7 +285,7 @@ export function SidebarMenuItem({ class: look, ...props }: Props<"li">) {
 }
 
 const base =
-  "cn-sidebar-menu-button peer/menu-button group/menu-button flex w-full items-center overflow-hidden outline-hidden disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 [&>span:last-child]:truncate";
+  "cn-sidebar-menu-button peer/menu-button group/menu-button flex w-full items-center overflow-hidden outline-hidden disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 [&>span]:last:truncate";
 
 const looks = {
   variant: {
@@ -424,7 +426,7 @@ export function SidebarMenuSubButton({
   const slot = $use(Slot);
   const attributes = { "data-slot": "sidebar-menu-sub-button", "data-sidebar": "menu-sub-button", "data-size": size };
   const own = cn(
-    "cn-sidebar-menu-sub-button flex min-w-0 -translate-x-px items-center overflow-hidden outline-hidden group-data-[collapsible=icon]:hidden disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&>span:last-child]:truncate [&>svg]:shrink-0",
+    "cn-sidebar-menu-sub-button flex min-w-0 -translate-x-px items-center overflow-hidden outline-hidden group-data-[collapsible=icon]:hidden disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&>span]:last:truncate [&>svg]:shrink-0",
     look,
   );
   return render ? (

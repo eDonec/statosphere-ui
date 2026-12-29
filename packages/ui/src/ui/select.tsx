@@ -2,8 +2,9 @@ import type { Children } from "statosphere";
 import select from "../behaviours/select.client";
 import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
-import { type Change, ChoiceStore, type Items, isText, jsonOf, keyOf, labelOf, textOf } from "../lib/listbox";
+import { type Change, ChoiceStore, flat, type Groups, type Items, isText, jsonOf, keyOf, labelOf, textOf } from "../lib/listbox";
 import { MenuGroup, MenuLabel } from "../lib/menu";
+import { colored, MenuColor } from "../lib/menu-color";
 import { type Placement, offsets, placed } from "../lib/placement";
 import type { Props } from "../lib/props";
 import { styled } from "../lib/style";
@@ -20,16 +21,14 @@ interface Root {
   modal: boolean;
   plain: boolean;
   begin: boolean;
-  disabled: boolean;
-  readOnly: boolean;
-  required: boolean;
 }
 
 const SelectContext = $context<Root>();
+const SelectField = $context<{ disabled: boolean; readOnly: boolean; required: boolean }>();
 
 export interface SelectProps<Value, Multiple extends boolean = boolean> {
   id?: string;
-  items?: Items<Value>;
+  items?: Items<Value> | Groups<Value>;
   value?: Value | null | readonly Value[];
   defaultValue?: Value | null | readonly Value[];
   onValueChange?: Change<Multiple extends true ? Value[] : Value | null>;
@@ -78,16 +77,18 @@ export function Select<Value, Multiple extends boolean = false>({
 }: SelectProps<Value, Multiple>) {
   const id = $id();
   const multiple: boolean = many ?? false;
-  const first = value === undefined ? defaultValue : value;
+  let first = $state(value === undefined ? defaultValue : value);
+  let begin = $state(open ?? defaultOpen);
   const picked: readonly unknown[] = multiple ? ((first ?? []) as readonly unknown[]) : first === null ? [] : [first];
   const key = (one: unknown): string => (one !== null && itemToStringValue ? itemToStringValue(one as Value) : keyOf(one));
-  const label = (one: unknown): Children | undefined => (one !== null && itemToStringLabel ? itemToStringLabel(one as Value) : labelOf(one, items as Items<unknown> | undefined));
+  const list = flat(items as Items<unknown> | Groups<unknown> | undefined);
+  const label = (one: unknown): Children | undefined => (one !== null && itemToStringLabel ? itemToStringLabel(one as Value) : labelOf(one, list));
   const same = (item: unknown, one: unknown): boolean => (isItemEqualToValue && item !== null ? isItemEqualToValue(item as Value, one as Value) : key(item) === key(one));
-  const root: Root = { id, labels: { trigger: own ?? `${id}-trigger` }, picked, items: items as Items<unknown> | undefined, label, key, same, multiple, modal, plain: !highlightItemOnHover, begin: open ?? defaultOpen, disabled, readOnly, required };
+  const root: Root = { id, labels: { trigger: own ?? `${id}-trigger` }, picked, items: list, label, key, same, multiple, modal, plain: !highlightItemOnHover, begin };
   const stored = picked.length || multiple ? picked.map((one) => ({ key: key(one), label: textOf(label(one), key(one)), json: jsonOf(one) })) : [{ key: "", label: "", json: "null" }];
   return (
     <SelectContext.Provider value={root}>
-      {children}
+      <SelectField.Provider value={{ disabled, readOnly, required }}>{children}</SelectField.Provider>
       <ChoiceStore
         id={`${id}-store`}
         first={stored}
@@ -147,7 +148,8 @@ export function SelectValue({ class: look, placeholder, children, ...props }: Se
 export type SelectTriggerProps = Props<"button"> & { size?: "sm" | "default" };
 
 export function SelectTrigger({ class: look, size = "default", id: own, style, children, ...props }: SelectTriggerProps) {
-  const { id, labels, picked, key, readOnly, required, disabled } = $use(SelectContext);
+  const { id, labels, picked, key } = $use(SelectContext);
+  const { disabled, readOnly, required } = $use(SelectField);
   labels.trigger = String(own ?? labels.trigger);
   return (
     <button
@@ -184,10 +186,11 @@ export function SelectTrigger({ class: look, size = "default", id: own, style, c
   );
 }
 
-export type SelectContentProps = Props<"div"> & Placement & { alignItemWithTrigger?: boolean };
+export type SelectContentProps = Props<"div"> & Placement & { alignItemWithTrigger?: boolean; finalFocus?: string | false };
 
-export function SelectContent({ class: look, side = "bottom", sideOffset = 4, align = "center", alignOffset = 0, alignItemWithTrigger = true, style, children, ...props }: SelectContentProps) {
+export function SelectContent({ class: look, side = "bottom", sideOffset = 4, align = "center", alignOffset = 0, alignItemWithTrigger = true, finalFocus, style, children, ...props }: SelectContentProps) {
   const { id, labels, multiple, modal, plain, begin } = $use(SelectContext);
+  const color = $use(MenuColor);
   return (
     <div class="anchoring">
       <div
@@ -198,7 +201,8 @@ export function SelectContent({ class: look, side = "bottom", sideOffset = 4, al
         data-side={side}
         data-align={align}
         data-modal={modal || undefined}
-        class={cn(
+        class={colored(
+          color,
           placed(side, align),
           "over-trigger outline-none",
           "cn-select-content cn-select-content-logical cn-menu-target cn-menu-translucent isolate z-50 max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto data-[align-trigger=true]:animate-none",
@@ -216,7 +220,7 @@ export function SelectContent({ class: look, side = "bottom", sideOffset = 4, al
           aria-labelledby={labels.trigger}
           aria-multiselectable={multiple || undefined}
           class="outline-none"
-          use={select.with({ of: id, plain: plain || undefined, begin: begin || undefined })}
+          use={select.with({ of: id, plain: plain || undefined, begin: begin || undefined, last: finalFocus })}
         >
           {children}
         </div>

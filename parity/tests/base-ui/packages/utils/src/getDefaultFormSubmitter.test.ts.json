@@ -1,10 +1,23 @@
 {
   "source": "packages/utils/src/getDefaultFormSubmitter.test.ts",
   "cases": {
-    "getDefaultFormSubmitter > returns the first submit button associated with the form": "open",
-    "getDefaultFormSubmitter > returns a disabled submit button when it is first in form.elements": "open",
-    "getDefaultFormSubmitter > supports buttons with the default submit type": "open",
-    "getDefaultFormSubmitter > supports input submitters from form.elements and ignores non-submit controls": "open",
-    "getDefaultFormSubmitter > returns null when there is no default submitter": "open"
+    "getDefaultFormSubmitter > returns the first submit button associated with the form": {
+      "covered": [
+        "packages/ui/test/browser/checkbox.test.ts > Checkbox > Form > submits the form when Enter is pressed while focused",
+        "packages/ui/test/browser/checkbox.test.ts > Checkbox > Form > submits to an external form with Enter when `form` is provided"
+      ]
+    },
+    "getDefaultFormSubmitter > returns a disabled submit button when it is first in form.elements": {
+      "covered": "packages/ui/test/browser/checkbox.test.ts > Checkbox > Form > Enter does what it does on a native checkbox when the default button is disabled"
+    },
+    "getDefaultFormSubmitter > supports buttons with the default submit type": {
+      "ported": "packages/ui/test/browser/shared.test.ts > Enter on a Checkbox submits by the first submit button, also one without a type"
+    },
+    "getDefaultFormSubmitter > supports input submitters from form.elements and ignores non-submit controls": {
+      "ported": "packages/ui/test/browser/shared.test.ts > Enter on a Checkbox submits by the first submit button, also an <input>"
+    },
+    "getDefaultFormSubmitter > returns null when there is no default submitter": {
+      "covered": "packages/ui/test/browser/checkbox.test.ts > Checkbox > Form > does not submit the form with Enter when there is no submit button"
+    }
   }
 }

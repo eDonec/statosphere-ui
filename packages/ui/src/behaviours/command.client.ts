@@ -182,7 +182,7 @@ export default (label: HTMLElement, { id, filter, loop, still, vim }: CommandOpt
   });
   listen(root, "click", (event) => {
     const item = itemOf(event);
-    if (item) run(item, event);
+    if (item && !event.defaultPrevented) run(item, event);
   });
   listen(root, "keydown", (event) => {
     if (event.defaultPrevented || event.isComposing || event.keyCode === 229) return;

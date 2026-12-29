@@ -2,10 +2,10 @@
   "source": "test/tests/controlled.spec.ts",
   "cases": {
     "Initial-snap > should not close when clicked on overlay and only the open prop is passsed": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/drawer.test.ts > held by the page > a press outside, a swipe and DrawerClose leave it with `open` alone, and a button of the page closes it"
     },
     "Initial-snap > should close when clicked on overlay and open and onOpenChange props are passed": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/drawer.test.ts > held by the page > a press outside closes it with `open` and `onOpenChange`"
     }
   }
 }

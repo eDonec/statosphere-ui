@@ -264,3 +264,80 @@ test.describe("without script", () => {
     await expectOpen(page, 1, false);
   });
 });
+
+test.describe("a value of the page", () => {
+  const press = (page: Page, name: string): Promise<void> => page.getByRole("button", { name, exact: true }).click();
+
+  test("decides what is open, and nothing is reported", async ({ page, visit, said }) => {
+    await visit("accordion/Follows");
+    await expectOpen(page, 1, false);
+    await press(page, "One");
+    await expectOpen(page, 1, true);
+    await press(page, "Two");
+    await expectOpen(page, 1, false);
+    await expectOpen(page, 2, true);
+    await press(page, "None");
+    await expectOpen(page, 2, false);
+    await settled(page);
+    expect(await said("open")).toEqual([]);
+    expect(await said("value")).toEqual([]);
+  });
+
+  test("opens what it names from the start, more than one with `multiple`", async ({ page, visit }) => {
+    await visit("accordion/FollowsMultiple");
+    await expectOpen(page, 1, false);
+    await expectOpen(page, 2, true);
+    await press(page, "Both");
+    await expectOpen(page, 1, true);
+    await expectOpen(page, 2, true);
+    await press(page, "None");
+    await expectOpen(page, 1, false);
+    await expectOpen(page, 2, false);
+  });
+
+  test("stays when the page does not take the change", async ({ page, visit, said }) => {
+    await visit("accordion/Follows");
+    await trigger(page, 1).click();
+    expect(await said("value")).toEqual([["one"]]);
+    expect(await said("open")).toEqual([true]);
+    await settled(page);
+    await expectOpen(page, 1, false);
+  });
+
+  test("follows what the page takes", async ({ page, visit, said }) => {
+    await visit("accordion/Takes");
+    await expectOpen(page, 1, true);
+    await trigger(page, 2).click();
+    await expect(page.getByRole("status")).toHaveText("two");
+    await settled(page);
+    await expectOpen(page, 1, false);
+    await expectOpen(page, 2, true);
+    await trigger(page, 2).click();
+    await settled(page);
+    await expectOpen(page, 2, false);
+    expect(await said("value")).toEqual([["two"], []]);
+  });
+
+  test("an item that the browser opens closes again when the page does not take it", async ({ page, visit, said }) => {
+    await visit("accordion/Follows");
+    await item(page, 1).evaluate((element: HTMLDetailsElement) => (element.open = true));
+    await expect.poll(() => said("value")).toEqual([["one"]]);
+    await expectOpen(page, 1, false);
+  });
+
+  test("onOpenChange prevents opening, and onValueChange is not called", async ({ page, visit, said }) => {
+    await visit("accordion/HeldItem");
+    await trigger(page, 1).click();
+    await settled(page);
+    await expectOpen(page, 1, false);
+    expect(await said("value")).toEqual([]);
+  });
+
+  test("onValueChange prevents opening", async ({ page, visit, said }) => {
+    await visit("accordion/HeldRoot");
+    await trigger(page, 1).click();
+    await settled(page);
+    await expectOpen(page, 1, false);
+    expect(await said("value")).toEqual([["one"]]);
+  });
+});

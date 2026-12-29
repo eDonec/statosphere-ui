@@ -1,66 +1,210 @@
 {
   "source": "packages/react/src/floating-ui-react/hooks/useListNavigation.test.tsx",
   "cases": {
-    "useListNavigation > opens on ArrowDown and focuses first item": "open",
-    "useListNavigation > opens on ArrowUp and focuses last item": "open",
-    "useListNavigation > navigates down on ArrowDown": "open",
-    "useListNavigation > navigates up on ArrowUp": "open",
-    "useListNavigation > skips disabled item on initial navigation": "open",
-    "useListNavigation > skips items hidden with CSS in navigation": "open",
-    "useListNavigation > skips visibility:hidden items in navigation": "open",
-    "useListNavigation > resets indexRef to -1 upon close": "open",
-    "useListNavigation > prop: loopFocus > ArrowDown looping": "open",
-    "useListNavigation > prop: loopFocus > ArrowUp looping": "open",
-    "useListNavigation > prop: orientation > navigates down on ArrowRight": "open",
-    "useListNavigation > prop: orientation > navigates up on ArrowLeft": "open",
-    "useListNavigation > prop: rtl > navigates down on ArrowLeft": "open",
-    "useListNavigation > prop: rtl > navigates up on ArrowRight": "open",
-    "useListNavigation > prop: focusItemOnOpen > focuses the first item on click when true": "open",
-    "useListNavigation > prop: focusItemOnOpen > does not focus the first item on click when false": "open",
-    "useListNavigation > prop: selectedIndex > scrolls the selected item into view on open": "open",
-    "useListNavigation > allowEscape + virtual > when true": "open",
-    "useListNavigation > allowEscape + virtual > when false": "open",
-    "useListNavigation > allowEscape + virtual > true - onNavigate is called with `null` when escaped": "open",
-    "useListNavigation > prop: openOnArrowKeyDown > opens on ArrowDown when true": "open",
-    "useListNavigation > prop: openOnArrowKeyDown > opens on ArrowUp when true": "open",
-    "useListNavigation > prop: openOnArrowKeyDown > does not open on ArrowDown when false": "open",
-    "useListNavigation > prop: openOnArrowKeyDown > does not open on ArrowUp when false": "open",
-    "useListNavigation > prop: disabledIndices > indices are skipped in focus order": "open",
-    "useListNavigation > prop: focusItemOnHover > cancels pending item focus when the pointer leaves before focus lands": "open",
-    "useListNavigation > prop: focusItemOnHover > true - focuses item on hover and syncs the active index": "open",
-    "useListNavigation > prop: focusItemOnHover > true - syncs an item on hover when activeIndex is null but selectedIndex matches": "open",
-    "useListNavigation > prop: focusItemOnHover > false - does not focus item on hover and does not sync the active index": "open",
-    "useListNavigation > prop: focusItemOnHover > clears the active item when the pointer leaves a clipped container while still within the item bounds": "open",
-    "useListNavigation > grid navigation > ArrowDown focuses first item": "open",
-    "useListNavigation > grid navigation > focuses first non-disabled item in grid": "open",
-    "useListNavigation > grid navigation > focuses next item using ArrowRight key, skipping disabled items": "open",
-    "useListNavigation > grid navigation > focuses previous item using ArrowLeft key, skipping disabled items": "open",
-    "useListNavigation > grid navigation > skips row and remains on same column when pressing ArrowDown": "open",
-    "useListNavigation > grid navigation > skips row and remains on same column when pressing ArrowUp": "open",
-    "useListNavigation > grid navigation > loops on the same column with ArrowDown": "open",
-    "useListNavigation > grid navigation > loops on the same column with ArrowUp": "open",
-    "useListNavigation > grid navigation > does not leave row with \"both\" orientation while looping": "open",
-    "useListNavigation > grid navigation > looping works on last row": "open",
-    "useListNavigation > grid navigation > wraps ArrowUp to the last row in the full list for virtualized rows": "open",
-    "useListNavigation > grid navigation > clamps ArrowUp to the last item in a partial last row for virtualized rows": "open",
-    "useListNavigation > grid navigation > clamps ArrowDown into a partial last row for virtualized rows": "open",
-    "useListNavigation > grid navigation > does not wrap ArrowUp when loopFocus is false for virtualized rows": "open",
-    "useListNavigation > grid navigation > still clamps ArrowDown into a partial last row when loopFocus is false": "open",
-    "useListNavigation > grid navigation > falls back left in a partial last row when the preferred candidate is disabled": "open",
-    "useListNavigation > grid navigation > falls back left when the preferred candidate is hidden": "open",
-    "useListNavigation > grid navigation in a multi-column grid with disabled items > focuses first non-disabled item in grid": "open",
-    "useListNavigation > grid navigation in a multi-column grid with disabled items > with rtl false > focuses next item using ArrowRight key, skipping disabled items": "open",
-    "useListNavigation > grid navigation in a multi-column grid with disabled items > with rtl false > focuses previous item using ArrowLeft key, skipping disabled items": "open",
-    "useListNavigation > grid navigation in a multi-column grid with disabled items > with rtl false > looping works on last row": "open",
-    "useListNavigation > grid navigation in a multi-column grid with disabled items > with rtl true > focuses next item using ArrowLeft key, skipping disabled items": "open",
-    "useListNavigation > grid navigation in a multi-column grid with disabled items > with rtl true > focuses previous item using ArrowRight key, skipping disabled items": "open",
-    "useListNavigation > grid navigation in a multi-column grid with disabled items > with rtl true > looping works on last row": "open",
-    "useListNavigation > grid navigation with changing list items": "open",
-    "useListNavigation > grid navigation with disabled list items": "open",
-    "useListNavigation > selectedIndex changing does not steal focus": "open",
-    "useListNavigation > focus management in nested lists": "open",
-    "useListNavigation > keyboard navigation in nested menus lists": "open",
-    "useListNavigation > keyboard navigation in nested menus with different orientation": "open",
-    "useListNavigation > Home or End key press is ignored for typeable combobox reference": "open"
+    "useListNavigation > opens on ArrowDown and focuses first item": {
+      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > opens with ArrowDown and focuses the first item"
+    },
+    "useListNavigation > opens on ArrowUp and focuses last item": {
+      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > opens with ArrowUp and focuses the last item"
+    },
+    "useListNavigation > navigates down on ArrowDown": {
+      "covered": [
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > moves with the arrow keys",
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > stops at the ends without loopFocus"
+      ]
+    },
+    "useListNavigation > navigates up on ArrowUp": {
+      "covered": [
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > moves with the arrow keys",
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > stops at the ends without loopFocus"
+      ]
+    },
+    "useListNavigation > skips disabled item on initial navigation": {
+      "excluded": "Tests lists whose keys pass over what is disabled. In Select, Combobox and the menus of Base UI a disabled item takes the keys, and so it does here."
+    },
+    "useListNavigation > skips items hidden with CSS in navigation": {
+      "ported": "packages/ui/test/browser/edges.test.ts > rows that the page hides with CSS are skipped by the arrows and by letters > Dropdown Menu"
+    },
+    "useListNavigation > skips visibility:hidden items in navigation": {
+      "ported": "packages/ui/test/browser/edges.test.ts > rows that the page hides with CSS are skipped by the arrows and by letters > Dropdown Menu"
+    },
+    "useListNavigation > resets indexRef to -1 upon close": {
+      "ported": "packages/ui/test/browser/outside.test.ts > the highlight of a Select > is on the selected row again when it opens again"
+    },
+    "useListNavigation > prop: loopFocus > ArrowDown looping": {
+      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > moves with Home and End, and round the ends"
+    },
+    "useListNavigation > prop: loopFocus > ArrowUp looping": {
+      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > moves with Home and End, and round the ends"
+    },
+    "useListNavigation > prop: orientation > navigates down on ArrowRight": {
+      "covered": [
+        "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > arrows, Home and End go through the triggers",
+        "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > stops at the ends without loopFocus"
+      ]
+    },
+    "useListNavigation > prop: orientation > navigates up on ArrowLeft": {
+      "covered": [
+        "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > arrows, Home and End go through the triggers",
+        "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > stops at the ends without loopFocus"
+      ]
+    },
+    "useListNavigation > prop: rtl > navigates down on ArrowLeft": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > are mirrored from right to left"
+    },
+    "useListNavigation > prop: rtl > navigates up on ArrowRight": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > are mirrored from right to left"
+    },
+    "useListNavigation > prop: focusItemOnOpen > focuses the first item on click when true": {
+      "excluded": "Tests `focusItemOnOpen={true}` of the internal hook `useListNavigation`. The components of Base UI leave it at `auto` or set it to `false`; `auto` is tested by Select, Combobox and the menus."
+    },
+    "useListNavigation > prop: focusItemOnOpen > does not focus the first item on click when false": {
+      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > mouse > does not with highlightItemOnHover={false}"
+    },
+    "useListNavigation > prop: selectedIndex > scrolls the selected item into view on open": {
+      "ported": "packages/ui/test/browser/outside.test.ts > a long Select opens with its value in view"
+    },
+    "useListNavigation > allowEscape + virtual > when true": {
+      "covered": "packages/ui/test/browser/combobox.test.ts > Combobox > choosing > the keys go round through the input"
+    },
+    "useListNavigation > allowEscape + virtual > when false": {
+      "covered": "packages/ui/test/browser/combobox.test.ts > Combobox > choosing > loopFocus={false} stops at the ends"
+    },
+    "useListNavigation > allowEscape + virtual > true - onNavigate is called with `null` when escaped": {
+      "covered": "packages/ui/test/browser/combobox.test.ts > Combobox > choosing > the keys go round through the input",
+      "difference": "Reads `aria-activedescendant`, not a callback."
+    },
+    "useListNavigation > prop: openOnArrowKeyDown > opens on ArrowDown when true": {
+      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > opens with ArrowDown and focuses the first item"
+    },
+    "useListNavigation > prop: openOnArrowKeyDown > opens on ArrowUp when true": {
+      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > opens with ArrowUp and focuses the last item"
+    },
+    "useListNavigation > prop: openOnArrowKeyDown > does not open on ArrowDown when false": {
+      "ported": "packages/ui/test/browser/outside.test.ts > arrows on the area of a Context Menu open nothing"
+    },
+    "useListNavigation > prop: openOnArrowKeyDown > does not open on ArrowUp when false": {
+      "ported": "packages/ui/test/browser/outside.test.ts > arrows on the area of a Context Menu open nothing"
+    },
+    "useListNavigation > prop: disabledIndices > indices are skipped in focus order": {
+      "excluded": "Tests lists whose keys pass over what is disabled. In Select, Combobox and the menus of Base UI a disabled item takes the keys, and so it does here."
+    },
+    "useListNavigation > prop: focusItemOnHover > cancels pending item focus when the pointer leaves before focus lands": {
+      "excluded": "Tests a focus that waits for the next frame and is cancelled. Here the item gets the focus at once, so none can be waiting; that it goes when the pointer leaves has a test."
+    },
+    "useListNavigation > prop: focusItemOnHover > true - focuses item on hover and syncs the active index": {
+      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > mouse > highlights the item under the mouse"
+    },
+    "useListNavigation > prop: focusItemOnHover > true - syncs an item on hover when activeIndex is null but selectedIndex matches": {
+      "ported": "packages/ui/test/browser/outside.test.ts > the highlight of a Select > leaves with the pointer and comes back on the selected row"
+    },
+    "useListNavigation > prop: focusItemOnHover > false - does not focus item on hover and does not sync the active index": {
+      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > mouse > does not with highlightItemOnHover={false}"
+    },
+    "useListNavigation > prop: focusItemOnHover > clears the active item when the pointer leaves a clipped container while still within the item bounds": {
+      "ported": "packages/ui/test/browser/outside.test.ts > the highlight of a Select > leaves when the pointer goes over the clipped part of its row"
+    },
+    "useListNavigation > grid navigation > ArrowDown focuses first item": {
+      "excluded": "Tests lists with columns. Only `Combobox.Row` of Base UI makes one, which shadcn/ui does not have."
+    },
+    "useListNavigation > grid navigation > focuses first non-disabled item in grid": {
+      "excluded": "Tests lists with columns. Only `Combobox.Row` of Base UI makes one, which shadcn/ui does not have."
+    },
+    "useListNavigation > grid navigation > focuses next item using ArrowRight key, skipping disabled items": {
+      "excluded": "Tests lists with columns. Only `Combobox.Row` of Base UI makes one, which shadcn/ui does not have."
+    },
+    "useListNavigation > grid navigation > focuses previous item using ArrowLeft key, skipping disabled items": {
+      "excluded": "Tests lists with columns. Only `Combobox.Row` of Base UI makes one, which shadcn/ui does not have."
+    },
+    "useListNavigation > grid navigation > skips row and remains on same column when pressing ArrowDown": {
+      "excluded": "Tests lists with columns. Only `Combobox.Row` of Base UI makes one, which shadcn/ui does not have."
+    },
+    "useListNavigation > grid navigation > skips row and remains on same column when pressing ArrowUp": {
+      "excluded": "Tests lists with columns. Only `Combobox.Row` of Base UI makes one, which shadcn/ui does not have."
+    },
+    "useListNavigation > grid navigation > loops on the same column with ArrowDown": {
+      "excluded": "Tests lists with columns. Only `Combobox.Row` of Base UI makes one, which shadcn/ui does not have."
+    },
+    "useListNavigation > grid navigation > loops on the same column with ArrowUp": {
+      "excluded": "Tests lists with columns. Only `Combobox.Row` of Base UI makes one, which shadcn/ui does not have."
+    },
+    "useListNavigation > grid navigation > does not leave row with \"both\" orientation while looping": {
+      "excluded": "Tests lists with columns. Only `Combobox.Row` of Base UI makes one, which shadcn/ui does not have."
+    },
+    "useListNavigation > grid navigation > looping works on last row": {
+      "excluded": "Tests lists with columns. Only `Combobox.Row` of Base UI makes one, which shadcn/ui does not have."
+    },
+    "useListNavigation > grid navigation > wraps ArrowUp to the last row in the full list for virtualized rows": {
+      "excluded": "Tests lists with columns. Only `Combobox.Row` of Base UI makes one, which shadcn/ui does not have."
+    },
+    "useListNavigation > grid navigation > clamps ArrowUp to the last item in a partial last row for virtualized rows": {
+      "excluded": "Tests lists with columns. Only `Combobox.Row` of Base UI makes one, which shadcn/ui does not have."
+    },
+    "useListNavigation > grid navigation > clamps ArrowDown into a partial last row for virtualized rows": {
+      "excluded": "Tests lists with columns. Only `Combobox.Row` of Base UI makes one, which shadcn/ui does not have."
+    },
+    "useListNavigation > grid navigation > does not wrap ArrowUp when loopFocus is false for virtualized rows": {
+      "excluded": "Tests lists with columns. Only `Combobox.Row` of Base UI makes one, which shadcn/ui does not have."
+    },
+    "useListNavigation > grid navigation > still clamps ArrowDown into a partial last row when loopFocus is false": {
+      "excluded": "Tests lists with columns. Only `Combobox.Row` of Base UI makes one, which shadcn/ui does not have."
+    },
+    "useListNavigation > grid navigation > falls back left in a partial last row when the preferred candidate is disabled": {
+      "excluded": "Tests lists with columns. Only `Combobox.Row` of Base UI makes one, which shadcn/ui does not have."
+    },
+    "useListNavigation > grid navigation > falls back left when the preferred candidate is hidden": {
+      "excluded": "Tests lists with columns. Only `Combobox.Row` of Base UI makes one, which shadcn/ui does not have."
+    },
+    "useListNavigation > grid navigation in a multi-column grid with disabled items > focuses first non-disabled item in grid": {
+      "excluded": "Tests lists with columns. Only `Combobox.Row` of Base UI makes one, which shadcn/ui does not have."
+    },
+    "useListNavigation > grid navigation in a multi-column grid with disabled items > with rtl false > focuses next item using ArrowRight key, skipping disabled items": {
+      "excluded": "Tests lists with columns. Only `Combobox.Row` of Base UI makes one, which shadcn/ui does not have."
+    },
+    "useListNavigation > grid navigation in a multi-column grid with disabled items > with rtl false > focuses previous item using ArrowLeft key, skipping disabled items": {
+      "excluded": "Tests lists with columns. Only `Combobox.Row` of Base UI makes one, which shadcn/ui does not have."
+    },
+    "useListNavigation > grid navigation in a multi-column grid with disabled items > with rtl false > looping works on last row": {
+      "excluded": "Tests lists with columns. Only `Combobox.Row` of Base UI makes one, which shadcn/ui does not have."
+    },
+    "useListNavigation > grid navigation in a multi-column grid with disabled items > with rtl true > focuses next item using ArrowLeft key, skipping disabled items": {
+      "excluded": "Tests lists with columns. Only `Combobox.Row` of Base UI makes one, which shadcn/ui does not have."
+    },
+    "useListNavigation > grid navigation in a multi-column grid with disabled items > with rtl true > focuses previous item using ArrowRight key, skipping disabled items": {
+      "excluded": "Tests lists with columns. Only `Combobox.Row` of Base UI makes one, which shadcn/ui does not have."
+    },
+    "useListNavigation > grid navigation in a multi-column grid with disabled items > with rtl true > looping works on last row": {
+      "excluded": "Tests lists with columns. Only `Combobox.Row` of Base UI makes one, which shadcn/ui does not have."
+    },
+    "useListNavigation > grid navigation with changing list items": {
+      "excluded": "Tests lists with columns. Only `Combobox.Row` of Base UI makes one, which shadcn/ui does not have."
+    },
+    "useListNavigation > grid navigation with disabled list items": {
+      "excluded": "Tests lists with columns. Only `Combobox.Row` of Base UI makes one, which shadcn/ui does not have."
+    },
+    "useListNavigation > selectedIndex changing does not steal focus": {
+      "ported": "packages/ui/test/browser/outside.test.ts > the highlight of a Select > stays where it is when the page changes the value"
+    },
+    "useListNavigation > focus management in nested lists": {
+      "covered": [
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > submenus > opens with ArrowRight and closes with ArrowLeft in Basic",
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > submenus > Escape closes the submenu only"
+      ]
+    },
+    "useListNavigation > keyboard navigation in nested menus lists": {
+      "covered": [
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > submenus > opens with ArrowRight and closes with ArrowLeft in Basic",
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > moves with the arrow keys"
+      ]
+    },
+    "useListNavigation > keyboard navigation in nested menus with different orientation": {
+      "covered": [
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > a menu that lies > goes on with ArrowRight, opens a submenu with ArrowDown and closes it with ArrowUp (Lying)",
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > ArrowLeft in an upright submenu of a menu that lies closes it and goes on to the item before"
+      ]
+    },
+    "useListNavigation > Home or End key press is ignored for typeable combobox reference": {
+      "covered": "packages/ui/test/browser/combobox.test.ts > Combobox > typing > Home and End move the caret"
+    }
   }
 }

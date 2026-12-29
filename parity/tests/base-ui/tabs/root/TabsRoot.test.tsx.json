@@ -71,7 +71,7 @@
       "excluded": "shadcn's TabsContent stays in the page here, hidden, so that it is there without script. No tab ever points at a panel that is absent."
     },
     "<Tabs.Root /> > prop: value > should pass selected prop to children": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > a value of the page > decides what is selected, without a report"
     },
     "<Tabs.Root /> > prop: value > should support values of different types": {
       "covered": [
@@ -89,13 +89,14 @@
       "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > the first selection > DisabledDefault shows 1"
     },
     "<Tabs.Root /> > disabled tabs > continues honoring an initially disabled explicit defaultValue after defaultValue changes": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > a selected tab that goes > is kept as a disabled default when the page changes defaultValue later",
+      "difference": "No warning in the console: the build reads `defaultValue`."
     },
     "<Tabs.Root /> > disabled tabs > should still honor explicit value prop even if it points to a disabled tab": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > a value of the page > may be a disabled tab, which does not come into the order of Tab"
     },
     "<Tabs.Root /> > disabled tabs > does not set tabIndex=0 on disabled tabs when they are programmatically selected": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > a value of the page > may be a disabled tab, which does not come into the order of Tab"
     },
     "<Tabs.Root /> > disabled tabs > does not select any tab when all tabs are disabled": {
       "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > the first selection > AllDisabled shows null"
@@ -154,15 +155,10 @@
       "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > the pointer > a prevented change is not made"
     },
     "<Tabs.Root /> > prop: onValueChange > calls onValueChange with null when all tabs are initially disabled": {
-      "covered": [
-        "packages/ui/test/browser/tabs.test.ts > Tabs > the first selection > Implicit shows 1",
-        "packages/ui/test/browser/tabs.test.ts > Tabs > the first selection > FirstDisabled shows 2",
-        "packages/ui/test/browser/tabs.test.ts > Tabs > the first selection > AllDisabled shows null"
-      ],
-      "difference": "The first selection is made in the build and is in the page before any script. Nothing changes in the browser, so no change is reported: a page knows its own markup. The tests assert the selection and that no call was made."
+      "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > the first selection > AllDisabled shows null"
     },
     "<Tabs.Root /> > prop: onValueChange > does not emit missing when an enabled tab appears after all tabs were disabled": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > a selected tab that goes > no tab is selected when one is enabled later"
     },
     "<Tabs.Root /> > prop: onValueChange > does not call onValueChange on initial render when defaultValue is provided": {
       "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > the first selection > Basic shows 1"
@@ -179,28 +175,31 @@
       "difference": "The first selection is made in the build and is in the page before any script. Nothing changes in the browser, so no change is reported: a page knows its own markup. The tests assert the selection and that no call was made."
     },
     "<Tabs.Root /> > prop: onValueChange > calls onValueChange when the selected tab becomes disabled": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": [
+        "packages/ui/test/browser/tabs.test.ts > Tabs > a selected tab that goes > gives way to the next one when it is disabled in Falls",
+        "packages/ui/test/browser/tabs.test.ts > Tabs > a selected tab that goes > gives way to the next one when it is disabled in FallsImplicit"
+      ]
     },
     "<Tabs.Root /> > prop: onValueChange > calls onValueChange when an explicit disabled default becomes disabled again": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > a selected tab that goes > is kept while it is a disabled default, until it was enabled once"
     },
     "<Tabs.Root /> > prop: onValueChange > calls onValueChange when the selected tab becomes disabled with keepMounted panels": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > a selected tab that goes > gives way to the next one when it is disabled in Falls"
     },
     "<Tabs.Root /> > prop: onValueChange > calls onValueChange when the selected tab is removed": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > a selected tab that goes > gives way when it is removed"
     },
     "<Tabs.Root /> > prop: onValueChange > calls onValueChange with null when the selected tab is removed and no tabs remain": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > a selected tab that goes > reports null when it was the last one"
     },
     "<Tabs.Root /> > prop: onValueChange > calls onValueChange when an explicit defaultValue points at a tab that is never present": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > a selected tab that goes > a default that no tab has gives way to the first"
     },
     "<Tabs.Root /> > prop: onValueChange > does not call onValueChange when a controlled selected tab becomes disabled": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > a selected tab that goes > is selected still when the page holds the value"
     },
     "<Tabs.Root /> > prop: onValueChange > does not call onValueChange when a controlled selected tab is removed": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > a selected tab that goes > is not replaced when the page holds the value"
     },
     "<Tabs.Root /> > prop: orientation > does not add aria-orientation by default": {
       "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > tabs and panels point at each other"
@@ -392,25 +391,25 @@
       "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > data-activation-direction follows the way in Vertical"
     },
     "<Tabs.Root /> > activation direction > should update `data-activation-direction` on programmatic value changes with orientation=horizontal": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > a value of the page > sets data-activation-direction in Follows"
     },
     "<Tabs.Root /> > activation direction > should update `data-activation-direction` on programmatic value changes with orientation=vertical": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > a value of the page > sets data-activation-direction in FollowsVertical"
     },
     "<Tabs.Root /> > activation direction > keeps activation direction none after automatic disabled fallback": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > a selected tab that goes > gives way to the next one when it is disabled in Falls"
     },
     "<Tabs.Root /> > activation direction > should update `data-activation-direction` on programmatic change after a canceled click": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > a value of the page > stays when the change is prevented"
     },
     "<Tabs.Root /> > activation direction > should update `data-activation-direction` on programmatic change after a controlled parent ignores click": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > a value of the page > stays when the page does not take the change, and the way is still right later"
     },
     "<Tabs.Root /> > activation direction > should compute correct direction when adding and selecting a new tab in one controlled update": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > a value of the page > may select a tab that comes with it"
     },
     "<Tabs.Root /> > activation direction > should compute correct direction on final render when adding and selecting a new tab in one controlled update with out of order string values": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > a value of the page > may select a tab that comes with it"
     },
     "<Tabs.Root /> > popups > works inside Popover": {
       "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > works InPopover"
@@ -419,10 +418,10 @@
       "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > works InDialog"
     },
     "<Tabs.Root /> > highlight synchronization on external value change relative to focus > when focus is outside the tablist, highlight follows the new active tab (tabIndex=0 moves)": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > a value of the page > moves the tab in the order of Tab while the focus is elsewhere"
     },
     "<Tabs.Root /> > highlight synchronization on external value change relative to focus > when focus is inside the tablist, highlight stays put on external change and arrow keys continue from the focused tab": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > a value of the page > leaves the focus where it is, and the arrows go on from there"
     }
   }
 }

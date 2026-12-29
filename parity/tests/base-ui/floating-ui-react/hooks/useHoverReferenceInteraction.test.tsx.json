@@ -1,10 +1,20 @@
 {
   "source": "packages/react/src/floating-ui-react/hooks/useHoverReferenceInteraction.test.tsx",
   "cases": {
-    "useHoverReferenceInteraction > does not treat child target as inactive when handlers are on a wrapper": "open",
-    "useHoverReferenceInteraction > does not treat a synthetic child target as inactive when the native path differs": "open",
-    "useHoverReferenceInteraction > treats disabled child trigger as inactive in wrapper fallback mode": "open",
-    "useHoverReferenceInteraction > reopens immediately for same trigger in delegated wrapper mode during close transition": "open",
-    "useHoverReferenceInteraction > reopens immediately when close transition state is provided externally": "open"
+    "useHoverReferenceInteraction > does not treat child target as inactive when handlers are on a wrapper": {
+      "excluded": "Tests how an internal hook of Base UI works with React. It has no counterpart here; what a visitor sees of it is tested in each component."
+    },
+    "useHoverReferenceInteraction > does not treat a synthetic child target as inactive when the native path differs": {
+      "excluded": "Tests how an internal hook of Base UI works with React. It has no counterpart here; what a visitor sees of it is tested in each component."
+    },
+    "useHoverReferenceInteraction > treats disabled child trigger as inactive in wrapper fallback mode": {
+      "covered": "packages/ui/test/browser/tooltip.test.ts > Tooltip > does not open while disabled, not at the start and not on focus"
+    },
+    "useHoverReferenceInteraction > reopens immediately for same trigger in delegated wrapper mode during close transition": {
+      "covered": "packages/ui/test/browser/popover.test.ts > Popover openOnHover > comes back while it is fading out"
+    },
+    "useHoverReferenceInteraction > reopens immediately when close transition state is provided externally": {
+      "covered": "packages/ui/test/browser/popover.test.ts > Popover openOnHover > comes back while it is fading out"
+    }
   }
 }

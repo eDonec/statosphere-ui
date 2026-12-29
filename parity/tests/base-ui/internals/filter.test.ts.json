@@ -1,6 +1,8 @@
 {
   "source": "packages/react/src/internals/filter.test.ts",
   "cases": {
-    "getFilter > caches different Intl.Locale objects separately": "open"
+    "getFilter > caches different Intl.Locale objects separately": {
+      "excluded": "Tests a cache of `Intl.Collator` inside Base UI. Here each list makes one collator."
+    }
   }
 }

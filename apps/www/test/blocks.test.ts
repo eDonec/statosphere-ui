@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { choose } from "./choose";
 
 const viewer = async (page: Page, name: string) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
@@ -25,6 +26,7 @@ test("the width of a block follows the buttons, the pointer and the keyboard", a
   await expect.poll(async () => (await width()) / full).toBeCloseTo(0.3, 1);
   const narrow = await width();
   const handle = block.getByRole("separator", { name: "Width of the preview" });
+  await handle.evaluate((element) => element.scrollIntoView({ block: "center" }));
   const box = (await handle.boundingBox())!;
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await page.mouse.down();
@@ -35,10 +37,14 @@ test("the width of a block follows the buttons, the pointer and the keyboard", a
   await expect.poll(width).toBe(full);
 });
 
-test("the code of a block is shown and copied file by file", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+test("the code of a block is shown and copied file by file", async ({ page }) => {
+  const written: string[] = [];
+  await page.exposeFunction("keep", (text: string) => void written.push(text));
+  await page.addInitScript(() => {
+    navigator.clipboard.writeText = (window as unknown as { keep(text: string): Promise<void> }).keep;
+  });
   const { block } = await viewer(page, "login-03");
-  const copied = () => page.evaluate(() => navigator.clipboard.readText());
+  const copied = async () => written.at(-1);
   await block.getByRole("tab", { name: "Code" }).click();
   await block.getByRole("button", { name: "login-form.tsx" }).click();
   await expect(block.locator("figure:visible figcaption")).toContainText("src/components/login-form.tsx");
@@ -112,6 +118,7 @@ test("on a phone the menu of a project opens under its button", async ({ page })
   await user.click();
   const menu = page.getByRole("menu");
   await expect(menu).toBeVisible();
+  await menu.evaluate((element) => Promise.all(element.getAnimations({ subtree: true }).map(({ finished }) => finished)));
   const [below, above] = [(await menu.boundingBox())!, (await user.boundingBox())!];
   expect(below.y).toBeGreaterThanOrEqual(above.y + above.height);
   expect(below.x + below.width).toBeLessThanOrEqual(390);
@@ -153,4 +160,117 @@ test("the settings stand open, and their button opens them again", async ({ page
   await expect(settings).toBeHidden();
   await page.getByRole("button", { name: "Open Dialog" }).click();
   await expect(settings.getByRole("link", { name: "Notifications" })).toBeVisible();
+});
+
+test("the items of a menu in the sidebar are links", async ({ page }) => {
+  await page.goto("/view/vega/sidebar-06/");
+  await page.getByRole("button", { name: "Getting Started" }).click();
+  const item = page.getByRole("menuitem", { name: "Installation" });
+  await expect(item).toHaveAttribute("href", "#");
+  expect(await item.evaluate((element) => element.tagName)).toBe("A");
+  await item.press("Enter");
+  await expect(item).toBeHidden();
+  expect(new URL(page.url()).hash || page.url().slice(-1)).toBe("#");
+});
+
+test("each folder of the inbox names itself and shows its mails", async ({ page }) => {
+  await page.goto("/view/vega/sidebar-09/");
+  const mails = page.locator('[data-slot="sidebar-group-content"] a');
+  await expect(mails.filter({ visible: true })).toHaveCount(10);
+  await page.getByRole("button", { name: "Sent" }).click();
+  await expect(page.locator('[data-slot="sidebar-header"]').getByText("Sent", { exact: true })).toBeVisible();
+  await expect.poll(() => mails.filter({ visible: true }).count()).toBeGreaterThanOrEqual(5);
+});
+
+test.describe("dashboard-01", () => {
+  const rowsOf = (page: Page) => page.locator("tbody tr[data-row]").filter({ visible: true });
+
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/view/vega/dashboard-01/");
+  });
+
+  test("has the rows of the first page in its HTML, and makes the others when they are asked for", async ({ page, request }) => {
+    const html = await (await request.get("/view/vega/dashboard-01/")).text();
+    expect(html.match(/<tr[^>]* data-row=/g)).toHaveLength(10);
+    await page.getByRole("button", { name: /next page/i }).click();
+    const made = rowsOf(page).nth(3);
+    await expect(rowsOf(page)).toHaveCount(10);
+    await expect(made).toContainText("Customer Feedback and Satisfaction Levels");
+    await made.locator('[data-slot="dropdown-menu-trigger"]').click();
+    await expect(page.getByRole("menuitem").filter({ visible: true })).toHaveText(["Edit", "Make a copy", "Favorite", "Delete"]);
+    await page.keyboard.press("Escape");
+    await page.getByRole("button", { name: "Customer Feedback and Satisfaction Levels" }).click();
+    await expect(page.getByRole("dialog").getByLabel("Header")).toHaveValue("Customer Feedback and Satisfaction Levels");
+  });
+
+  test("selects rows and turns the pages", async ({ page }) => {
+    const rows = rowsOf(page);
+    await rows.first().getByRole("checkbox").click();
+    await expect(page.getByText("1 of 68 row(s) selected.")).toBeVisible();
+    await page.locator("thead").getByRole("checkbox").click();
+    await expect(page.getByText("10 of 68 row(s) selected.")).toBeVisible();
+    await page.getByRole("button", { name: /next page/i }).click();
+    await expect(page.getByText("Page 2 of 7")).toBeVisible();
+    await expect(rows.first()).not.toContainText("Cover page");
+    await page.locator("#rows-per-page").click();
+    await choose(page.getByRole("option", { name: "20" }));
+    await expect(rows).toHaveCount(20);
+    await expect(page.getByText("Page 1 of 4")).toBeVisible();
+  });
+
+  test("hides a column", async ({ page }) => {
+    await page.getByRole("button", { name: "Columns" }).click();
+    await choose(page.getByRole("menuitemcheckbox", { name: "status" }));
+    await page.keyboard.press("Escape");
+    await expect(page.locator("thead")).not.toContainText("Status", { useInnerText: true });
+    await expect(rowsOf(page).first()).not.toContainText("In Process", { useInnerText: true });
+  });
+
+  test("saves a number with a toast", async ({ page }) => {
+    await page.waitForLoadState("networkidle");
+    await page.locator('input[id$="-target"]').first().press("Enter");
+    const toast = page.locator("[data-sonner-toast]");
+    await expect(toast).toContainText("Saving Cover page");
+    await expect(toast).toContainText("Done");
+  });
+
+  test("gives each row its menu and its reviewer", async ({ page }) => {
+    await rowsOf(page).nth(1).locator('[data-slot="dropdown-menu-trigger"]').click();
+    await expect(page.getByRole("menuitem").filter({ visible: true })).toHaveText(["Edit", "Make a copy", "Favorite", "Delete"]);
+    await page.keyboard.press("Escape");
+    const reviewer = rowsOf(page).filter({ hasText: "Innovation and Advantages" }).locator('[data-slot="select-trigger"]');
+    await reviewer.click();
+    await choose(page.getByRole("option", { name: "Jamik Tashpulatov" }).filter({ visible: true }));
+    await expect(reviewer).toContainText("Jamik Tashpulatov");
+  });
+
+  test("opens each section in the drawer", async ({ page }) => {
+    const drawer = page.getByRole("dialog");
+    for (const name of ["Executive summary", "Capabilities"]) {
+      await page.getByRole("button", { name, exact: true }).click();
+      await expect(drawer.getByLabel("Header")).toHaveValue(name);
+      await page.keyboard.press("Escape");
+      await expect(drawer).toBeHidden();
+    }
+  });
+
+  test("moves a row with the pointer and with the keys", async ({ page }) => {
+    const rows = rowsOf(page);
+    const handle = rows.first().locator("[data-handle]");
+    await rows.nth(3).scrollIntoViewIfNeeded();
+    const from = (await handle.boundingBox())!;
+    const to = (await rows.nth(2).locator("[data-handle]").boundingBox())!;
+    await page.mouse.move(from.x + 5, from.y + 5);
+    await page.mouse.down();
+    await page.mouse.move(to.x + 5, to.y + 10, { steps: 10 });
+    await page.mouse.up();
+    await expect(rows.nth(2)).toContainText("Cover page");
+    await expect(rows.first()).toContainText("Table of contents");
+    await rows.nth(2).locator("[data-handle]").focus();
+    await page.keyboard.press("Space");
+    await page.keyboard.press("ArrowUp");
+    await page.keyboard.press("ArrowUp");
+    await page.keyboard.press("Space");
+    await expect(rows.first()).toContainText("Cover page");
+  });
 });

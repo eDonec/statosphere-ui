@@ -2,7 +2,7 @@
   "source": "packages/react/src/combobox/positioner/ComboboxPositioner.test.tsx",
   "cases": {
     "<Combobox.Positioner /> > should not lock body scroll when controlled value={[]} triggers a re-render": {
-      "open": "docs/upstream/root-is-live-with-data.md"
+      "ported": "packages/ui/test/browser/controlled.test.ts > a Combobox with an empty list from the page leaves the scrolling of the page alone"
     },
     "<Combobox.Positioner /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > forwards props, class and style to every part"

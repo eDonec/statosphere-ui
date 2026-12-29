@@ -1,4 +1,3 @@
-import type { Children } from "statosphere";
 import copy from "../behaviours/copy.client";
 import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
@@ -163,9 +162,6 @@ export function CodeBlockContent({
   );
 }
 
-const isEmpty = (children: Children | undefined) =>
-  children === undefined || children === null || children === "" || (Array.isArray(children) && children.length === 0);
-
 export function CodeBlockLine({
   class: look,
   variant = "default",
@@ -176,7 +172,8 @@ export function CodeBlockLine({
   return (
     <span data-slot="code-block-line" {...props} data-variant={variant} class={`${own} ${lineLooks.variant[variant]}`}>
       <span data-slot="code-block-line-content" class="min-w-0">
-        {isEmpty(children) ? "\n" : children}
+        {children}
+        {"\n"}
       </span>
     </span>
   );

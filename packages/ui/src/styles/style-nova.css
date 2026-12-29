@@ -65,7 +65,7 @@
 @utility cn-alert-description {
   @layer components {
     &:where(.style-nova *) {
-      @apply text-muted-foreground text-sm text-balance md:text-pretty [&_p:not(:last-child)]:mb-4;
+      @apply text-muted-foreground text-sm text-balance md:text-pretty [&_p]:not-last:mb-4;
     }
   }
 }
@@ -481,7 +481,7 @@
 @utility cn-card {
   @layer components {
     &:where(.style-nova *) {
-      @apply ring-foreground/10 bg-card text-card-foreground gap-(--card-spacing) overflow-hidden rounded-xl py-(--card-spacing) text-sm ring-1 [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 [&>:is(img:first-child)]:rounded-t-xl [&>:is(img:last-child)]:rounded-b-xl;
+      @apply ring-foreground/10 bg-card text-card-foreground gap-(--card-spacing) overflow-hidden rounded-xl py-(--card-spacing) text-sm ring-1 [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[>img:nth-child(1_of_:where(:not(template,script)))]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 [&>:is(img)]:first:rounded-t-xl [&>:is(img)]:last:rounded-b-xl;
     }
   }
 }
@@ -1289,7 +1289,7 @@
 @utility cn-field-description {
   @layer components {
     &:where(.style-nova *) {
-      @apply text-muted-foreground text-start text-sm [[data-variant=legend]+&]:-mt-1.5;
+      @apply text-muted-foreground text-start text-sm [:is([data-variant=legend],[data-variant=legend]+template)+&]:-mt-1.5;
     }
   }
 }
@@ -2507,7 +2507,7 @@
 @utility cn-table-body {
   @layer components {
     &:where(.style-nova *) {
-      @apply [&_tr:last-child]:border-0;
+      @apply [&_tr]:last:border-0;
     }
   }
 }

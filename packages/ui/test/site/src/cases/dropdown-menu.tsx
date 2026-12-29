@@ -100,8 +100,8 @@ export const NonModal = () => (
   </Menu>
 );
 export const EscapeAll = () => (
-  <Menu root={{ closeParentOnEsc: true }}>
-    <Full />
+  <Menu>
+    <Full root={{ closeParentOnEsc: true }} />
   </Menu>
 );
 export const NoLoop = () => (
@@ -519,6 +519,56 @@ export const Parts = () => (
         </DropdownMenuSubTrigger>
         <DropdownMenuSubContent data-testid="sub-content" {...look}>
           <DropdownMenuItem>Inside</DropdownMenuItem>
+        </DropdownMenuSubContent>
+      </DropdownMenuSub>
+    </DropdownMenuContent>
+  </DropdownMenu>
+);
+
+export const RadiosFollow = () => {
+  let value = $state<string | number | null>("two");
+  return (
+    <div>
+      <button type="button" onClick={() => (value = "one")}>First</button>
+      <output>{String(value)}</output>
+      <Menu>
+        <DropdownMenuRadioGroup
+          value={value}
+          onValueChange={(next) => {
+            record("change", next);
+            if (next !== "four") value = next;
+          }}
+        >
+          <DropdownMenuRadioItem value="one">One</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="two">Two</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="four">Four</DropdownMenuRadioItem>
+        </DropdownMenuRadioGroup>
+      </Menu>
+    </div>
+  );
+};
+
+export const ManyMenus = () => (
+  <div>
+    {Array.from({ length: 20 }, (_, row) => (
+      <DropdownMenu>
+        <DropdownMenuTrigger>Row {row + 1}</DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem>Edit</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    ))}
+  </div>
+);
+
+export const OwnTriggerId = () => (
+  <DropdownMenu>
+    <DropdownMenuTrigger id="mine">File</DropdownMenuTrigger>
+    <DropdownMenuContent>
+      <DropdownMenuSub>
+        <DropdownMenuSubTrigger id="inner">More</DropdownMenuSubTrigger>
+        <DropdownMenuSubContent>
+          <DropdownMenuItem>Deep</DropdownMenuItem>
         </DropdownMenuSubContent>
       </DropdownMenuSub>
     </DropdownMenuContent>

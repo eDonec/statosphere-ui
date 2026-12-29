@@ -1,9 +1,11 @@
 import type { Children } from "statosphere";
 import combobox, { type ComboboxOptions } from "../behaviours/combobox.client";
+import shield from "../behaviours/shield.client";
 import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
 import { type Change, ChoiceStore, isText, jsonOf, keyOf, labelOf, textOf } from "../lib/listbox";
 import { MenuGroup, MenuLabel } from "../lib/menu";
+import { colored, MenuColor } from "../lib/menu-color";
 import { type Placement, offsets, placed } from "../lib/placement";
 import type { Props } from "../lib/props";
 import { ButtonPart, type PartProps } from "../lib/slot";
@@ -26,13 +28,18 @@ interface Root {
   same(item: unknown, value: unknown): boolean;
   multiple: boolean;
   modal: boolean;
-  disabled: boolean;
-  readOnly: boolean;
-  required: boolean;
   options: ComboboxOptions;
 }
 
 const ComboboxContext = $context<Root>();
+
+interface Field {
+  disabled: boolean;
+  readOnly: boolean;
+  required: boolean;
+}
+
+const ComboboxField = $context<Field>();
 const Inside = $context(false);
 const Collection = $context<readonly unknown[]>([]);
 const Turn = $context<{ values: readonly unknown[]; next: number } | null>(null);
@@ -110,7 +117,9 @@ export function Combobox<Value, Multiple extends boolean = false>({
 }: ComboboxProps<Value, Multiple>) {
   const id = $id();
   const multiple: boolean = many ?? false;
-  const first = value === undefined ? defaultValue : value;
+  let first = $state(value === undefined ? defaultValue : value);
+  let typed = $state(inputValue ?? defaultInputValue);
+  let begin = $state(open ?? defaultOpen);
   const picked: readonly unknown[] = multiple ? ((first ?? []) as readonly unknown[]) : first === null ? [] : [first];
   const key = (one: unknown): string => (one !== null && itemToStringValue ? itemToStringValue(one as Value) : keyOf(one));
   const label = (one: unknown): string => (one === null ? "" : itemToStringLabel ? itemToStringLabel(one as Value) : textOf(labelOf(one, undefined), keyOf(one)));
@@ -120,18 +129,15 @@ export function Combobox<Value, Multiple extends boolean = false>({
     parts: { control: own ?? `${id}-input`, outside: false, chips: false },
     items,
     picked,
-    text: inputValue ?? defaultInputValue ?? (multiple || !picked.length ? "" : label(picked[0])),
+    text: typed ?? (multiple || !picked.length ? "" : label(picked[0])),
     key,
     label,
     same,
     multiple,
     modal,
-    disabled,
-    readOnly,
-    required,
     options: {
       plain: !highlightItemOnHover || undefined,
-      begin: (open ?? defaultOpen) || undefined,
+      begin: begin || undefined,
       auto: autoHighlight || undefined,
       still: !loopFocus || undefined,
       quiet: !openOnInputClick || undefined,
@@ -143,7 +149,7 @@ export function Combobox<Value, Multiple extends boolean = false>({
   const stored = picked.length || multiple ? picked.map((one) => ({ key: key(one), label: label(one), json: jsonOf(one) })) : [{ key: "", label: "", json: "null" }];
   return (
     <ComboboxContext.Provider value={root}>
-      {children}
+      <ComboboxField.Provider value={{ disabled, readOnly, required }}>{children}</ComboboxField.Provider>
       <ChoiceStore
         id={`${id}-store`}
         first={stored}
@@ -157,9 +163,9 @@ export function Combobox<Value, Multiple extends boolean = false>({
         open={open}
         input={inputValue}
         onValueChange={onValueChange}
+        limit={limit < 0 || !items.length ? undefined : limit}
         onOpenChange={onOpenChange}
         onOpenChangeComplete={onOpenChangeComplete}
-        limit={limit < 0 || !items.length ? undefined : limit}
         onInputValueChange={onInputValueChange}
         onItemHighlighted={onItemHighlighted}
       />
@@ -212,7 +218,8 @@ export function ComboboxValue({ placeholder, children }: ComboboxValueProps) {
 export type ComboboxTriggerProps = PartProps;
 
 export function ComboboxTrigger({ class: look, id: own, disabled, children, ...props }: ComboboxTriggerProps) {
-  const { id, parts, picked, key, disabled: off, readOnly, required } = $use(ComboboxContext);
+  const { id, parts, picked, key } = $use(ComboboxContext);
+  const { disabled: off, readOnly, required } = $use(ComboboxField);
   if (!parts.outside) parts.control = String(own ?? parts.control);
   return (
     <ButtonPart
@@ -254,7 +261,8 @@ const ComboboxTriggerIcon = () => (
 export type ComboboxClearProps = Omit<Props<"button">, "type">;
 
 export function ComboboxClear({ class: look, ...props }: ComboboxClearProps) {
-  const { id, picked, disabled } = $use(ComboboxContext);
+  const { id, picked } = $use(ComboboxContext);
+  const { disabled } = $use(ComboboxField);
   return (
     <InputGroupButton
       variant="ghost"
@@ -272,8 +280,7 @@ export function ComboboxClear({ class: look, ...props }: ComboboxClearProps) {
   );
 }
 
-function useField(root: Root, inside: boolean, own: string | undefined, disabled: boolean | undefined) {
-  const { id, parts, text, readOnly, required } = root;
+function fieldOf({ id, parts, text }: Root, { disabled: off, readOnly, required }: Field, inside: boolean, own: string | undefined, disabled: boolean | undefined) {
   if (!inside) {
     parts.outside = true;
     parts.control = own ?? parts.control;
@@ -295,7 +302,7 @@ function useField(root: Root, inside: boolean, own: string | undefined, disabled
     "aria-readonly": readOnly || undefined,
     "data-input-of": id,
     readonly: readOnly,
-    disabled: disabled ?? root.disabled,
+    disabled: disabled ?? off,
     style: inside || parts.chips ? undefined : { "anchor-name": `--${id}` },
   } as const;
 }
@@ -305,7 +312,8 @@ export type ComboboxInputProps = Omit<Props<"input">, "disabled" | "id"> & { id?
 export function ComboboxInput({ class: look, children, disabled, showTrigger = true, showClear = false, id: own, ...props }: ComboboxInputProps) {
   const root = $use(ComboboxContext);
   const inside = $use(Inside);
-  const field = useField(root, inside, own, disabled);
+  const state = $use(ComboboxField);
+  const field = fieldOf(root, state, inside, own, disabled);
   return (
     <InputGroup class={cn("cn-combobox-input w-auto", look)}>
       <InputGroupInput {...field} {...props} />
@@ -337,6 +345,7 @@ export type ComboboxContentProps = Props<"div"> & Placement & { anchor?: string 
 
 export function ComboboxContent({ class: look, side = "bottom", sideOffset = 6, align = "start", alignOffset = 0, anchor, style, children, ...props }: ComboboxContentProps) {
   const { id, parts, modal, options } = $use(ComboboxContext);
+  const color = $use(MenuColor);
   return (
     <div class="anchoring">
       <div
@@ -350,7 +359,8 @@ export function ComboboxContent({ class: look, side = "bottom", sideOffset = 6, 
         data-align={align}
         data-chips={anchor !== undefined || parts.chips ? "true" : "false"}
         data-modal={modal || undefined}
-        class={cn(
+        class={colored(
+          color,
           placed(side, align),
           "outline-none",
           "cn-combobox-content cn-combobox-content-logical cn-menu-target cn-menu-translucent group/combobox-content max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] origin-(--transform-origin) data-[chips=true]:min-w-(--anchor-width)",
@@ -362,6 +372,7 @@ export function ComboboxContent({ class: look, side = "bottom", sideOffset = 6, 
       >
         <Inside.Provider value={true}>{children}</Inside.Provider>
       </div>
+      {modal && <span hidden use={shield.with({ of: id })} />}
     </div>
   );
 }
@@ -385,15 +396,18 @@ export function ComboboxList({ class: look, children, ...props }: ComboboxListPr
     "aria-multiselectable": multiple || undefined,
     "data-slot": "combobox-list",
     class: cn("cn-combobox-list overflow-y-auto overscroll-contain", look),
-    ...props,
   } as const;
   if (options.inline && !inside)
     return (
-      <div {...attributes} use={combobox.with(options)}>
+      <div {...attributes} {...props} use={combobox.with(options)}>
         {rows(children, items)}
       </div>
     );
-  return <div {...attributes}>{rows(children, items)}</div>;
+  return (
+    <div {...attributes} {...props}>
+      {rows(children, items)}
+    </div>
+  );
 }
 
 export type ComboboxItemProps = Omit<Props<"div">, "disabled"> & { value?: unknown; disabled?: boolean };
@@ -485,7 +499,8 @@ export function ComboboxChips({ class: look, style, ...props }: ComboboxChipsPro
 export type ComboboxChipProps = Props<"div"> & { showRemove?: boolean };
 
 export function ComboboxChip({ class: look, children, showRemove = true, ...props }: ComboboxChipProps) {
-  const { key, disabled, readOnly } = $use(ComboboxContext);
+  const { key } = $use(ComboboxContext);
+  const { disabled, readOnly } = $use(ComboboxField);
   const turn = $use(Turn);
   return (
     <div
@@ -518,6 +533,7 @@ export type ComboboxChipsInputProps = Omit<Props<"input">, "disabled" | "id"> & 
 
 export function ComboboxChipsInput({ class: look, id: own, disabled, ...props }: ComboboxChipsInputProps) {
   const root = $use(ComboboxContext);
-  const field = useField(root, false, own, disabled);
+  const state = $use(ComboboxField);
+  const field = fieldOf(root, state, false, own, disabled);
   return <input data-slot="combobox-chip-input" class={cn("cn-combobox-chip-input min-w-16 flex-1 outline-none", look)} {...field} {...props} />;
 }

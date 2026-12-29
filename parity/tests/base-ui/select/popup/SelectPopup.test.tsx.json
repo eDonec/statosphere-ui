@@ -92,13 +92,13 @@
       "ported": "packages/ui/test/browser/select.test.ts > Select > opening > Escape closes and focus returns"
     },
     "<Select.Popup /> > prop: finalFocus > should focus the element provided to the prop when closed": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/edges.test.ts > a Select gives the focus to the element that `finalFocus` names, and to none with `false`"
     },
     "<Select.Popup /> > prop: finalFocus > should focus the element provided to `finalFocus` as a function when closed": {
       "open": "docs/upstream/function-props.md"
     },
     "<Select.Popup /> > prop: finalFocus > should not move focus when finalFocus is false": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/edges.test.ts > a Select gives the focus to the element that `finalFocus` names, and to none with `false`"
     },
     "<Select.Popup /> > prop: finalFocus > should move focus to trigger when finalFocus returns true": {
       "open": "docs/upstream/function-props.md"

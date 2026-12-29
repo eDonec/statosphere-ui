@@ -207,6 +207,6 @@ There is no `ThemeProvider` and no `TooltipProvider` to wrap the app in for its 
 1. Change the names in the table above.
 2. Turn hooks into runes. `npx statosphere guide react` has the pairs.
 3. `asChild` and `render={<a />}` become the forms on this page.
-4. Replace React libraries. `next-themes`, `react-hook-form`, `cmdk`, `vaul`, `recharts` and `embla-carousel-react` do not run here. See `npx @statosphere/ui-cli@latest docs <component>` for what stands in their place.
+4. Replace React libraries. `next-themes`, `react-hook-form`, `cmdk`, `vaul`, `recharts` and `embla-carousel-react` do not run here. See `npx @statosphere/ui-cli@latest docs <component>` for what stands in their place. There is no chart component.
 5. Give a live component one root element, one `return`, and a name at the top level of its module.
 6. Run `npx statosphere check` and fix what it reports. Each error names the form to use.

@@ -29,4 +29,6 @@ The first works. In the second `children` is an object, `{ "html": "(value) =&gt
 
 `<ProgressValue>{(text, value) => …}</ProgressValue>` (`progress-rtl`), `<SelectValue>{(value) => …}</SelectValue>`, the lists of combobox and command, slider values.
 
-Still in 0.8.1: `check` passes and `build` stops with `children is not a function`.
+0.9.0 (`release/0.9.0`, 954cfc8e7) builds the code above as expected. What it still refuses is `docs/upstream/function-child-given-state.md`.
+
+Still in 0.7.0: `check` passes and `build` stops with `children is not a function`.

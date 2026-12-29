@@ -11,10 +11,10 @@
       "ported": "packages/ui/test/browser/drawer.test.ts > Drawer > closes on a press outside, on DrawerClose and on Escape"
     },
     "Base tests > should close when controlled": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/drawer.test.ts > held by the page > a press outside, a swipe and DrawerClose leave it with `open` alone, and a button of the page closes it"
     },
     "Base tests > should be open by defafult when `defaultOpen` is true": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/drawer.test.ts > held by the page > defaultOpen opens it from the start"
     },
     "Base tests > should close when dragged down": {
       "ported": "packages/ui/test/browser/drawer.test.ts > Drawer > with down it stays at that side, closes there and not the other way",

@@ -12,8 +12,9 @@ export type CollapsibleProps = Props<"div"> & {
   open?: boolean | null;
 };
 
-export function Collapsible({ open = null, defaultOpen = false, disabled = false, onOpenChange, children, ...props }: CollapsibleProps) {
+export function Collapsible({ open = null, defaultOpen = false, disabled = false, onClick, onOpenChange, children, ...props }: CollapsibleProps) {
   const id = $id();
+  let first = $state(open ?? defaultOpen);
   let own = $state(defaultOpen);
   const shown = $derived(open ?? own);
   let found = $state(false);
@@ -49,11 +50,12 @@ export function Collapsible({ open = null, defaultOpen = false, disabled = false
       {...props}
       data-state={shown ? "open" : "closed"}
       onClick={(event) => {
+        onClick?.(event);
         const trigger = (event.target as Element).closest("[data-collapsible-trigger]");
         if (trigger && trigger.ariaDisabled !== "true" && !event.defaultPrevented && trigger.closest("[data-collapsible]") === root) ask(!shown, event);
       }}
     >
-      <CollapsibleRoot.Provider value={{ id, open: open ?? defaultOpen, disabled }}>{children}</CollapsibleRoot.Provider>
+      <CollapsibleRoot.Provider value={{ id, open: first, disabled }}>{children}</CollapsibleRoot.Provider>
     </div>
   );
 }

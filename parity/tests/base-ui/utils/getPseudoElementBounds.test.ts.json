@@ -1,7 +1,11 @@
 {
   "source": "packages/react/src/utils/getPseudoElementBounds.test.ts",
   "cases": {
-    "getPseudoElementBounds > does not read pseudo-element styles in jsdom": "open",
-    "getPseudoElementBounds > includes pseudo-element bounds in browsers": "open"
+    "getPseudoElementBounds > does not read pseudo-element styles in jsdom": {
+      "excluded": "Tests how Base UI measures the pseudo elements of a tab list or a menu trigger to know whether a release was near it. A release over them has the trigger as its target here."
+    },
+    "getPseudoElementBounds > includes pseudo-element bounds in browsers": {
+      "excluded": "Tests how Base UI measures the pseudo elements of a tab list or a menu trigger to know whether a release was near it. A release over them has the trigger as its target here."
+    }
   }
 }

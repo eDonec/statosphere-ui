@@ -8,22 +8,43 @@ export type AccordionValue = string | number;
 const AccordionRoot = $context<{ name: string | undefined; disabled: boolean; open: AccordionValue[] }>();
 const AccordionPart = $context<{ id: string; disabled: boolean }>();
 
+function Follow({ id, value }: { id: string; value: AccordionValue[] }) {
+  $effect(() => {
+    const root = document.getElementById(id)!.parentElement!;
+    for (const item of root.querySelectorAll<HTMLDetailsElement>("details[data-value]")) {
+      const open = value.includes(JSON.parse(item.dataset.value!));
+      if (item.closest("[data-accordion]") !== root || item.open === open) continue;
+      if (open) item.addEventListener("toggle", (event) => event.stopImmediatePropagation(), { capture: true, once: true });
+      item.open = open;
+    }
+  });
+  return <span hidden id={id} />;
+}
+
 export type AccordionProps = Props<"div"> & {
+  value?: AccordionValue[];
   defaultValue?: AccordionValue[];
   disabled?: boolean;
   multiple?: boolean;
   onValueChange?: (value: AccordionValue[], event: Event) => void;
 };
 
-export function Accordion({ class: look, defaultValue = [], disabled = false, multiple = false, onValueChange, children, ...props }: AccordionProps) {
+export function Accordion({ class: look, value, defaultValue = [], disabled = false, multiple = false, onClick, onValueChange, children, ...props }: AccordionProps) {
   const id = $id();
-  let open = $state(defaultValue);
-  const change = (item: HTMLDetailsElement, opens: boolean, event: Event) => {
-    const value: AccordionValue = JSON.parse(item.dataset.value!);
-    const others = multiple ? open.filter((each) => each !== value) : [];
-    const next = opens ? [...others, value] : others;
-    onValueChange?.(next, event);
-    if (!event.defaultPrevented) open = next;
+  let first = $state(value ?? defaultValue);
+  let own = $state(defaultValue);
+  const open = $derived(value ?? own);
+  const change = (item: Element | null | undefined, event: Event, found: boolean) => {
+    if (!(item instanceof HTMLDetailsElement) || !item.dataset.value || item.closest("[data-accordion]") !== event.currentTarget) return;
+    const its: AccordionValue = JSON.parse(item.dataset.value);
+    if (found && (!item.open || open.includes(its))) return;
+    const asked = found ? new Event("toggle", { cancelable: true }) : event;
+    const others = multiple ? open.filter((each) => each !== its) : [];
+    const next = found || !item.open ? [...others, its] : others;
+    onValueChange?.(next, asked);
+    if (value) asked.preventDefault();
+    if (!asked.defaultPrevented) own = next;
+    else if (found) item.open = open.includes(its);
   };
   return (
     <div
@@ -33,25 +54,20 @@ export function Accordion({ class: look, defaultValue = [], disabled = false, mu
       class={cn("cn-accordion flex w-full flex-col", look)}
       {...props}
       onClick={(event) => {
-        const item = (event.target as Element).closest("a,button,summary")?.parentElement;
-        if (item instanceof HTMLDetailsElement && !event.defaultPrevented && item.dataset.value && item.closest("[data-accordion]") === event.currentTarget) change(item, !item.open, event);
+        onClick?.(event);
+        if (!event.defaultPrevented) change((event.target as Element).closest("a,button,summary")?.parentElement, event, false);
       }}
-      onToggleCapture={(event) => {
-        const item = event.target;
-        if (!(item instanceof HTMLDetailsElement) || !item.open || !item.dataset.value || item.closest("[data-accordion]") !== event.currentTarget || open.includes(JSON.parse(item.dataset.value))) return;
-        const asked = new Event("toggle", { cancelable: true });
-        change(item, true, asked);
-        if (asked.defaultPrevented) item.open = false;
-      }}
+      onToggleCapture={(event) => change(event.target as Element, event, true)}
     >
-      <AccordionRoot.Provider value={{ name: multiple ? undefined : id, disabled, open: defaultValue }}>{children}</AccordionRoot.Provider>
+      {value && <Follow id={`${id}-value`} value={value} />}
+      <AccordionRoot.Provider value={{ name: multiple ? undefined : id, disabled, open: first }}>{children}</AccordionRoot.Provider>
     </div>
   );
 }
 
 export type AccordionItemProps = Props<"details"> & { disabled?: boolean; onOpenChange?: (open: boolean, event: Event) => void; value?: AccordionValue };
 
-export function AccordionItem({ class: look, children, disabled: own = false, onOpenChange, value: given, ...props }: AccordionItemProps) {
+export function AccordionItem({ class: look, children, disabled: own = false, onClick, onToggle, onOpenChange, value: given, ...props }: AccordionItemProps) {
   const id = $id();
   const root = $use(AccordionRoot);
   const value = given ?? id;
@@ -67,13 +83,16 @@ export function AccordionItem({ class: look, children, disabled: own = false, on
       class={cn("cn-accordion-item", unfold, look)}
       {...props}
       onClick={(event) => {
+        onClick?.(event);
         const { currentTarget: item } = event;
         if ((event.target as Element).closest("a,button,summary")?.parentElement === item && !event.defaultPrevented) {
           onOpenChange?.(!item.open, event);
           told = !event.defaultPrevented;
         }
       }}
-      onToggle={({ currentTarget: item }) => {
+      onToggle={(event) => {
+        onToggle?.(event);
+        const { currentTarget: item } = event;
         const asked = new Event("toggle", { cancelable: true });
         if (item.open && !told) onOpenChange?.(true, asked);
         told = false;
@@ -141,7 +160,7 @@ export function AccordionContent({ class: look, children, ...props }: Props<"div
   const { id, disabled } = $use(AccordionPart);
   return (
     <div role="region" aria-labelledby={`${id}-heading`} data-slot="accordion-content" data-disabled={disabled || undefined} class="cn-accordion-content min-h-0 overflow-hidden" {...props}>
-      <div class={cn("cn-accordion-content-inner [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4", look)}>{children}</div>
+      <div class={cn("cn-accordion-content-inner [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p]:not-last:mb-4", look)}>{children}</div>
     </div>
   );
 }

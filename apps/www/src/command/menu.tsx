@@ -87,7 +87,7 @@ export const CommandMenu = () => (
           </div>
         </div>
         <template data-group>
-          <CommandGroup heading=" " class="p-0! [content-visibility:auto] **:[[cmdk-group-heading]]:scroll-mt-16 **:[[cmdk-group-heading]]:p-3! **:[[cmdk-group-heading]]:pb-1!" />
+          <CommandGroup heading=" " class="p-0! group-data-opening/search:[content-visibility:auto] **:[[cmdk-group-heading]]:scroll-mt-16 **:[[cmdk-group-heading]]:p-3! **:[[cmdk-group-heading]]:pb-1!" />
         </template>
         {Object.entries(marks).map(([kind, mark]) => (
           <template data-row={kind}>

@@ -6,6 +6,10 @@ export default (content: HTMLElement) => {
     try {
       localStorage[key] = "seen";
     } catch {}
+    const start = document.querySelector("header")!;
+    start.tabIndex = -1;
+    start.focus({ preventScroll: true });
+    start.removeAttribute("tabindex");
   };
   try {
     if (!localStorage[key]) dialog.showModal();

@@ -33,4 +33,47 @@ test.describe("Page behind a modal", () => {
       await page.mouse.click(width - 50, height - 50);
       await expect(under).toHaveAttribute("data-clicks", "1");
     });
+
+  test("stays locked until the last of the modals has closed", async ({ page, visit }) => {
+    await visit("dialog/Nested");
+    const html = page.locator("html");
+    for (const level of [1, 2, 3]) {
+      await page.getByRole("button", { name: `Open ${level}` }).click();
+      await expect(page.getByTestId(`level-${level}`)).toBeVisible();
+      await expect(html).toHaveCSS("overflow-y", "hidden");
+    }
+    for (const level of [3, 2, 1]) {
+      await expect(html).toHaveCSS("overflow-y", "hidden");
+      await page.keyboard.press("Escape");
+      await expect(page.getByTestId(`level-${level}`)).toBeHidden();
+    }
+    await expect(html).toHaveCSS("overflow-y", "visible");
+  });
+
+  test("is locked by a dialog without script", async ({ browser, baseURL }) => {
+    const page = await browser.newPage({ baseURL: baseURL!, javaScriptEnabled: false });
+    await page.goto("/dialog/Tall/");
+    test.skip(!(await page.evaluate(() => "commandForElement" in HTMLButtonElement.prototype)), "the browser has no invoker commands");
+    await page.getByRole("button", { name: "Open" }).click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await expect(page.locator("html")).toHaveCSS("overflow-y", "hidden");
+    await page.close();
+  });
+
+  test("is not searched by a rule on the root or the body", async ({ page, visit }) => {
+    await visit("dialog/Tall");
+    const searching = await page.evaluate(() => {
+      const found: string[] = [];
+      const read = (rules: CSSRuleList): void => {
+        for (const rule of rules) {
+          if (rule instanceof CSSMediaRule && rule.conditionText.includes("scripting: none")) continue;
+          if (rule instanceof CSSStyleRule && /(^|[\s,(])(html|body|:root)[^\s,>+~]*:has\(/.test(rule.selectorText)) found.push(rule.selectorText);
+          if ("cssRules" in rule) read(rule.cssRules as CSSRuleList);
+        }
+      };
+      for (const sheet of document.styleSheets) read(sheet.cssRules);
+      return found;
+    });
+    expect(searching).toEqual([]);
+  });
 });

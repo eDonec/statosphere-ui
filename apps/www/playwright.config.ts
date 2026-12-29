@@ -12,6 +12,6 @@ export default defineConfig({
   timeout: 15_000,
   workers: 2,
   reporter: "list",
-  use: { ...devices["Desktop Chrome"], baseURL, colorScheme: "light", launchOptions: { args: ["--font-render-hinting=none"] } },
+  use: { ...devices["Desktop Chrome"], baseURL, colorScheme: "light", launchOptions: { args: ["--font-render-hinting=none", "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost"] } },
   webServer: { command: `node "${serve}" ${port} "${import.meta.dirname}/dist"`, url: baseURL, reuseExistingServer: false },
 });

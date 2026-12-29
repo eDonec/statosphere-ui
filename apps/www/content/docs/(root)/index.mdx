@@ -32,6 +32,14 @@ If you know shadcn/ui, you know these components. The names, the parts, the vari
 | `className`, `htmlFor`, `onChange` on a text field | `class`, `for`, `onInput`, the names HTML has |
 | Runs in any React framework | Runs in a StatoSphere site, and its HTML runs on any host |
 
+### What is left out
+
+- **Charts.** There is no `Chart` component here and there are no chart examples. shadcn/ui has both, in [its docs](https://ui.shadcn.com/docs/components/chart) and in [its gallery](https://ui.shadcn.com/charts/area). The colour tokens `chart-1` to `chart-5` are in every theme, for a chart library of your choice.
+- **Chat and AI.** The components for messages, and the docs about them.
+- **The registry directory.** shadcn/ui keeps [the list](https://ui.shadcn.com/docs/directory).
+
+The whole list, with the reasons, is in [`docs/exclusions`](https://github.com/eDonec/statosphere-ui/tree/master/docs/exclusions).
+
 ### Why it is smaller
 
 A React component arrives in the browser twice: as HTML, and as the code that can make that HTML again. React itself comes on top, and the primitives, and the class merger.
@@ -45,6 +53,20 @@ npx statosphere explain Dialog
 ```
 
 We measure the script of each component against its shadcn/ui counterpart, with React left out of the comparison, and a component that is not smaller does not pass. The measurement is in [`bench`](https://github.com/eDonec/statosphere-ui/tree/master/bench), so you can run it yourself.
+
+### Browsers
+
+The components use what current browsers bring, so they need Chrome or Edge 135, Firefox 147, or Safari 26.2. In older ones the triggers of Dialog, Alert Dialog, Sheet and Drawer do nothing, or popups open in the wrong place.
+
+An optional script, 0.7 kB with gzip, makes those dialogs work in older browsers too, and takes the minimum to Chrome 129 and Safari 26.0. It does not move popups, so Firefox stays at 147. Put it on one element of your layout:
+
+```tsx
+import olderBrowsers from "@statosphere/ui/behaviours/older-browsers";
+
+<main use={olderBrowsers}>{children}</main>
+```
+
+What a visitor gets in each version, with it and without it, is in [`docs/browser-support.md`](https://github.com/eDonec/statosphere-ui/blob/master/docs/browser-support.md).
 
 ## Open Code
 

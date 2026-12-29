@@ -3,6 +3,7 @@ import { type FullConfig, webkit } from "@playwright/test";
 const pages = [
   ["alert-dialog/Basic", 1],
   ["combobox/Basic", 1],
+  ["combobox/InDialog", 2],
   ["context-menu/Basic", 0],
   ["dialog/Contained", 1],
   ["drawer/Nested", 3],

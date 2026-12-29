@@ -65,6 +65,8 @@ const slow = async (on: Page, address: string) => {
   await on.waitForTimeout(1000);
 };
 
+const [, anchors = ""] = /^```css\n([\s\S]*?)^```/m.exec(readFileSync(join(import.meta.dirname, "rest-props-through-context.md"), "utf8").replaceAll("\r\n", "\n")) ?? [];
+
 const probes: Probe[] = [
   {
     report: "behaviour-in-a-condition",
@@ -201,12 +203,13 @@ const probes: Probe[] = [
     },
     closed: ["item", "underline flex gap-2", "Text", "part"],
   })),
-  ...(["handler", "state", "Slot, handler", "Slot, state", "Slot, function", "Slot, two parts"] as const).map((name, at): Probe => ({
+  ...(["handler", "state", "Slot, handler", "Slot, state", "Slot, function", "Slot, two parts", "Slot, two parts, own properties"] as const).map((name, at): Probe => ({
     report: "rest-props-through-context",
     name,
     files: (all) => ({
-      "src/components/slot.tsx": all[at < 2 ? 0 : 3]!,
-      "src/pages/index.tsx": `import { Button, Menu, Tip, Trigger } from "../components/slot";\n${all[[1, 2, 1, 2, 4, 5][at]!]}export default () => <main><Example /></main>;\n`.replace(at < 2 ? ", Menu, Tip" : "\0", ""),
+      "src/components/slot.tsx": at < 6 ? all[at < 2 ? 0 : 3]! : all[3]!.replace("anchor-name: --tip", "--a-tip: --tip").replace("anchor-name: --menu", "--a-menu: --menu"),
+      "src/pages/index.tsx": `import { ${at < 2 ? "Button, Trigger" : "Button, Menu, Tip, Trigger"} } from "../components/slot";\n${at < 6 ? "" : 'import "../anchors.css";\n'}${all[[1, 2, 1, 2, 4, 5, 5][at]!]}export default () => <main><Example /></main>;\n`,
+      ...(at === 6 && { "src/anchors.css": anchors }),
     }),
     see: async (on) => {
       const said: string[] = [];
@@ -215,7 +218,7 @@ const probes: Probe[] = [
       if (name.endsWith("state")) return press(on, "Work").then(() => open.isDisabled());
       await open.click();
       if (at < 5) return said;
-      return [...said, await open.getAttribute("aria-haspopup"), await open.getAttribute("data-tip"), await open.evaluate((one) => one.style.getPropertyValue("anchor-name"))];
+      return [...said, await open.getAttribute("aria-haspopup"), await open.getAttribute("data-tip"), await open.evaluate((one) => getComputedStyle(one).getPropertyValue("anchor-name"))];
     },
     closed: name.endsWith("state") ? true : at < 5 ? ["open"] : ["open", "menu", "open", "--menu, --tip"],
   })),

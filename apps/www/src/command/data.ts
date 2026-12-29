@@ -1,6 +1,8 @@
 import { STYLES } from "@statosphere/ui/themes/styles";
 import { colorPalettes } from "@statosphere/ui/themes/colors";
 import { groups } from "docs:content";
+import { block } from "../blocks-page/data";
+import { blocks } from "../blocks/index";
 import { navigation } from "../config";
 
 export type Kind = "page" | "component" | "style" | "color" | "block";
@@ -32,7 +34,18 @@ const docs = groups.flatMap(({ title, pages }): CommandGroup[] => {
   ].filter(({ items }) => items.length > 0);
 });
 
-export const commands: readonly CommandGroup[] = [
+const described = async (): Promise<CommandItem[]> => {
+  const known = await Promise.all(Object.keys(blocks).map(block));
+  return known.map(({ name, description, categories }) => ({
+    label: description,
+    href: `/blocks/${categories[0]}/#${name}`,
+    note: name,
+    copy: add(name),
+    words: `block ${name} ${categories.join(" ")}`,
+  }));
+};
+
+export const commands = async (): Promise<readonly CommandGroup[]> => [
   { heading: "Pages", kind: "page", items: navigation.map(({ label, href }) => ({ label, href, words: "nav navigation" })) },
   {
     heading: "Styles",
@@ -47,4 +60,5 @@ export const commands: readonly CommandGroup[] = [
       items: colors.map(({ className, oklch }) => ({ label: className, copy: oklch, note: oklch, words: "color" })),
     }),
   ),
+  { heading: "Blocks", kind: "block", items: await described() },
 ];

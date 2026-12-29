@@ -3,6 +3,7 @@ import { PlusSignIcon } from "@statosphere/ui/icons/hugeicons";
 import { GalleryHorizontalIcon } from "@statosphere/ui/icons/lucide";
 import { Separator } from "@statosphere/ui/separator";
 import shell from "../behaviours/shell.client";
+import { CommandMenu } from "../command/menu";
 import { navigation, site } from "../config";
 import { GitHubMark } from "./marks";
 import { MobileNav } from "./mobile-nav";
@@ -39,6 +40,10 @@ export const Header = ({ path }: { path: string }) => (
         <MobileNav />
         <MainNav path={path} />
         <div class="ms-auto flex items-center gap-2 md:flex-1 md:justify-end">
+          <div class="hidden w-full flex-1 md:flex md:w-auto md:flex-none">
+            <CommandMenu />
+          </div>
+          <Divider class="ms-2 hidden lg:block" />
           <GitHubLink />
           <Divider />
           <Button variant="ghost" size="icon" class="hidden rounded-md 3xl:flex" data-switch="layout" title="Toggle layout">

@@ -1,3 +1,3 @@
 import { commands } from "../command/data";
 
-export default () => JSON.stringify(commands);
+export default async () => JSON.stringify(await commands());

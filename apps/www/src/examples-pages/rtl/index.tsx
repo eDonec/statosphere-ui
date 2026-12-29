@@ -15,6 +15,7 @@ import { FieldSlider } from "./field-slider";
 import { InputGroupButtonExample } from "./input-group-button";
 import { InputGroupDemo } from "./input-group-demo";
 import { ItemDemo } from "./item-demo";
+import { NotionPromptForm } from "./notion-prompt-form";
 import { SpinnerBadge } from "./spinner-badge";
 import { SpinnerEmpty } from "./spinner-empty";
 
@@ -40,6 +41,7 @@ const Board = ({ language }: { language: Language }) => (
       <AppearanceSettings />
     </div>
     <div class={`order-first lg:hidden xl:order-last xl:flex ${column}`}>
+      <NotionPromptForm />
       <ButtonGroupDemo />
       <FieldCheckbox />
       <div class="flex justify-between gap-4">

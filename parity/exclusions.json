@@ -73,6 +73,7 @@
     { "match": "ui/accordion#prop:Accordion.{loopFocus,orientation}", "category": "react", "reason": "Base UI marks both as deprecated: they no longer do anything" },
     { "match": "ui/accordion#prop:{Accordion,AccordionContent}.hiddenUntilFound", "category": "platform", "reason": "An item is a `<details>`, which the search of the browser always finds and opens" },
     { "match": "ui/combobox#prop:Combobox.{grid,virtualized}", "category": "react", "reason": "A grid needs `Combobox.Row` and a virtual list `Combobox.useFilteredItems`, which shadcn does not export" },
+    { "match": "ui/combobox#prop:Combobox.filteredItems", "category": "react", "reason": "The rows in `ComboboxList` are the filtered items: the page writes them from its state, with `filter={null}`. Base UI's tests of the prop run on such rows, in changing-rows.test.ts" },
     { "match": "ui/combobox#prop:ComboboxItem.index", "category": "react", "reason": "The place of a row in a virtual list" },
     { "match": "ui/{context-menu,dropdown-menu,select,combobox}#prop:*Separator.orientation", "category": "platform", "reason": "All it writes is `aria-orientation`, an attribute that the part takes" },
     { "match": "ui/navigation-menu#prop:NavigationMenuPositioner.{disableAnchorTracking,arrowPadding,collisionAvoidance,collisionBoundary,collisionPadding,sticky,positionMethod}", "category": "platform", "reason": "Settings of the script that places a popup. Here the browser places it, with CSS anchor positioning, in the top layer" },

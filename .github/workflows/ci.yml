@@ -74,6 +74,23 @@ jobs:
       - run: npm run lint -w @statosphere/ui-cli
       - run: npm test -w @statosphere/ui-cli
 
+  cli-sites:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm i -g pnpm@11.25.0
+      - run: npm run test:cli -w @statosphere/ui-cli
+
   bench:
     runs-on: ubuntu-latest
     steps:

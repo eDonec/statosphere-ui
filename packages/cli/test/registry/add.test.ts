@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest"
 
 import { addRegistryItems } from "../../src/registry/add.ts"
 import { ConfigParseError } from "../../src/registry/errors.ts"
+import { native } from "../test-helpers/native.ts"
 
 const {
   mockAddComponents,
@@ -56,14 +57,14 @@ describe("addRegistryItems", () => {
       "@acme": "https://acme.com/{name}.json",
     },
     resolvedPaths: {
-      cwd: "/project",
-      tailwindConfig: "/project/tailwind.config.ts",
-      tailwindCss: "/project/app/globals.css",
-      utils: "/project/lib/utils",
-      components: "/project/components",
-      ui: "/project/components/ui",
-      lib: "/project/lib",
-      hooks: "/project/hooks",
+      cwd: native("/project"),
+      tailwindConfig: native("/project/tailwind.config.ts"),
+      tailwindCss: native("/project/app/globals.css"),
+      utils: native("/project/lib/utils"),
+      components: native("/project/components"),
+      ui: native("/project/components/ui"),
+      lib: native("/project/lib"),
+      hooks: native("/project/hooks"),
     },
   }
   const projectEnv = { REGISTRY_TOKEN: "project-token" }
@@ -81,7 +82,7 @@ describe("addRegistryItems", () => {
     mockResolveRegistryTree.mockResolvedValueOnce(resolvedTree)
 
     await addRegistryItems(["@acme/button"], {
-      cwd: "/project",
+      cwd: native("/project"),
       config: projectConfig,
       overwrite: true,
       silent: true,
@@ -89,7 +90,7 @@ describe("addRegistryItems", () => {
       path: "src/components",
     })
 
-    expect(mockLoadEnvFiles).toHaveBeenCalledWith("/project", {
+    expect(mockLoadEnvFiles).toHaveBeenCalledWith(native("/project"), {
       processEnv: expect.any(Object),
     })
     expect(mockLoadEnvFiles.mock.calls[0][1].processEnv).not.toBe(process.env)
@@ -127,7 +128,7 @@ describe("addRegistryItems", () => {
       ...projectConfig,
       resolvedPaths: {
         ...projectConfig.resolvedPaths,
-        cwd: "/project",
+        cwd: native("/project"),
       },
       registries: inputConfig.registries,
     }
@@ -144,13 +145,13 @@ describe("addRegistryItems", () => {
     mockResolveRegistryTree.mockResolvedValueOnce(resolvedTree)
 
     await addRegistryItems(["@acme/agent"], {
-      cwd: "/project",
+      cwd: native("/project"),
       config: inputConfig,
     })
 
     expect(mockConfigWithDefaults).toHaveBeenCalledWith({
       registries: inputConfig.registries,
-      resolvedPaths: { cwd: "/project" },
+      resolvedPaths: { cwd: native("/project") },
     })
     expect(mockResolveRegistryTree).toHaveBeenCalledWith(
       ["@acme/agent"],
@@ -173,7 +174,7 @@ describe("addRegistryItems", () => {
       ...projectConfig,
       resolvedPaths: {
         ...projectConfig.resolvedPaths,
-        cwd: "/project",
+        cwd: native("/project"),
       },
     }
     const resolvedTree = {
@@ -189,11 +190,11 @@ describe("addRegistryItems", () => {
     mockResolveRegistryTree.mockResolvedValueOnce(resolvedTree)
 
     await addRegistryItems(["https://example.com/agent.json"], {
-      cwd: "/project",
+      cwd: native("/project"),
     })
 
     expect(mockConfigWithDefaults).toHaveBeenCalledWith({
-      resolvedPaths: { cwd: "/project" },
+      resolvedPaths: { cwd: native("/project") },
     })
     expect(mockResolveRegistryTree).toHaveBeenCalledWith(
       ["https://example.com/agent.json"],
@@ -216,13 +217,13 @@ describe("addRegistryItems", () => {
       config: projectConfig,
     })
 
-    expect(mockLoadEnvFiles).toHaveBeenCalledWith("/project", {
+    expect(mockLoadEnvFiles).toHaveBeenCalledWith(native("/project"), {
       processEnv: expect.any(Object),
     })
   })
 
   it("defaults cwd to process.cwd()", async () => {
-    const cwd = "/default/project"
+    const cwd = native("/default/project")
     const cwdSpy = vi.spyOn(process, "cwd").mockReturnValue(cwd)
 
     try {
@@ -242,7 +243,7 @@ describe("addRegistryItems", () => {
   it("rejects a cwd that conflicts with a full project config", async () => {
     await expect(
       addRegistryItems(["@acme/button"], {
-        cwd: "/other-project",
+        cwd: native("/other-project"),
         config: projectConfig,
       })
     ).rejects.toThrow("The provided cwd must match config.resolvedPaths.cwd.")
@@ -262,7 +263,7 @@ describe("addRegistryItems", () => {
 
     await expect(
       addRegistryItems(["@acme/button"], {
-        cwd: "/project",
+        cwd: native("/project"),
         config: {
           ...projectConfig,
           resolvedPaths: {
@@ -281,7 +282,7 @@ describe("addRegistryItems", () => {
   it("reports partial configs with resolvedPaths as invalid", async () => {
     await expect(
       addRegistryItems(["@acme/agent"], {
-        cwd: "/other-project",
+        cwd: native("/other-project"),
         config: {
           registries: projectConfig.registries,
           resolvedPaths: projectConfig.resolvedPaths,
@@ -302,7 +303,7 @@ describe("addRegistryItems", () => {
 
     await expect(
       addRegistryItems(["@acme/button"], {
-        cwd: "/project",
+        cwd: native("/project"),
         config: invalidConfig,
       })
     ).rejects.toBeInstanceOf(ConfigParseError)
@@ -325,7 +326,7 @@ describe("addRegistryItems", () => {
 
     await expect(
       addRegistryItems(["@acme/button"], {
-        cwd: "/project",
+        cwd: native("/project"),
         config: invalidConfig as never,
       })
     ).rejects.toThrow("tailwind.baseColor")
@@ -356,7 +357,7 @@ describe("addRegistryItems", () => {
       ...projectConfig,
       resolvedPaths: {
         ...projectConfig.resolvedPaths,
-        cwd: "/project",
+        cwd: native("/project"),
       },
     }
     mockConfigWithDefaults.mockReturnValueOnce(universalConfig)
@@ -368,7 +369,7 @@ describe("addRegistryItems", () => {
 
     await expect(
       addRegistryItems(["@acme/button"], {
-        cwd: "/project",
+        cwd: native("/project"),
         config: {
           registries: projectConfig.registries,
         },
@@ -383,7 +384,7 @@ describe("addRegistryItems", () => {
       ...projectConfig,
       resolvedPaths: {
         ...projectConfig.resolvedPaths,
-        cwd: "/project",
+        cwd: native("/project"),
         ui: "",
       },
     }
@@ -400,7 +401,7 @@ describe("addRegistryItems", () => {
 
     await expect(
       addRegistryItems(["https://example.com/agent.json"], {
-        cwd: "/project",
+        cwd: native("/project"),
       })
     ).rejects.toThrow(
       "A full project config is required to resolve target aliases."
@@ -414,7 +415,7 @@ describe("addRegistryItems", () => {
       ...projectConfig,
       resolvedPaths: {
         ...projectConfig.resolvedPaths,
-        cwd: "/project",
+        cwd: native("/project"),
       },
     }
     mockConfigWithDefaults.mockReturnValueOnce(universalConfig)
@@ -422,7 +423,7 @@ describe("addRegistryItems", () => {
 
     await expect(
       addRegistryItems(["https://example.com/missing.json"], {
-        cwd: "/project",
+        cwd: native("/project"),
       })
     ).rejects.toThrow("Failed to fetch components from registry.")
 
@@ -434,7 +435,7 @@ describe("addRegistryItems", () => {
 
     await expect(
       addRegistryItems(["@acme/button"], {
-        cwd: "/project",
+        cwd: native("/project"),
         config: projectConfig,
       })
     ).rejects.toThrow("Installation failed.")
@@ -442,7 +443,7 @@ describe("addRegistryItems", () => {
 
   it("does nothing when no items are provided", async () => {
     await addRegistryItems([], {
-      cwd: "/project",
+      cwd: native("/project"),
       config: projectConfig,
     })
 

@@ -9,52 +9,53 @@ import {
   resolveImport,
   resolveImportWithMetadata,
 } from "../src/resolve-import.ts"
+import { native } from "./test-helpers/native.ts"
 
 describe("resolveImport", () => {
   it("resolve import", async () => {
     expect(
       await resolveImport("@/foo/bar", {
-        absoluteBaseUrl: "/Users/shadcn/Projects/foobar",
+        absoluteBaseUrl: native("/Users/shadcn/Projects/foobar"),
         paths: {
           "@/*": ["./src/*"],
           "~/components/*": ["./src/components/*"],
           "~/lib": ["./src/lib"],
         },
       })
-    ).toEqual("/Users/shadcn/Projects/foobar/src/foo/bar")
+    ).toEqual(native("/Users/shadcn/Projects/foobar/src/foo/bar"))
 
     expect(
       await resolveImport("~/components/foo/bar/baz", {
-        absoluteBaseUrl: "/Users/shadcn/Projects/foobar",
+        absoluteBaseUrl: native("/Users/shadcn/Projects/foobar"),
         paths: {
           "@/*": ["./src/*"],
           "~/components/*": ["./src/components/*"],
           "~/lib": ["./src/lib"],
         },
       })
-    ).toEqual("/Users/shadcn/Projects/foobar/src/components/foo/bar/baz")
+    ).toEqual(native("/Users/shadcn/Projects/foobar/src/components/foo/bar/baz"))
 
     expect(
       await resolveImport("components/foo/bar", {
-        absoluteBaseUrl: "/Users/shadcn/Projects/foobar",
+        absoluteBaseUrl: native("/Users/shadcn/Projects/foobar"),
         paths: {
           "components/*": ["./src/app/components/*"],
           "ui/*": ["./src/ui/primities/*"],
           lib: ["./lib"],
         },
       })
-    ).toEqual("/Users/shadcn/Projects/foobar/src/app/components/foo/bar")
+    ).toEqual(native("/Users/shadcn/Projects/foobar/src/app/components/foo/bar"))
 
     expect(
       await resolveImport("lib/utils", {
-        absoluteBaseUrl: "/Users/shadcn/Projects/foobar",
+        absoluteBaseUrl: native("/Users/shadcn/Projects/foobar"),
         paths: {
           "components/*": ["./src/app/components/*"],
           "ui/*": ["./src/ui/primities/*"],
           lib: ["./lib"],
         },
       })
-    ).toEqual("/Users/shadcn/Projects/foobar/lib/utils")
+    ).toEqual(native("/Users/shadcn/Projects/foobar/lib/utils"))
   })
 
   it("resolve import with base url", async () => {
@@ -149,14 +150,14 @@ describe("resolve package imports", () => {
   it("falls back to tsconfig paths when package imports do not match", async () => {
     expect(
       await resolveImportWithMetadata("#/components/ui", {
-        absoluteBaseUrl: "/Users/shadcn/Projects/foobar",
+        absoluteBaseUrl: native("/Users/shadcn/Projects/foobar"),
         cwd,
         paths: {
           "#/*": ["./src/*"],
         },
       })
     ).toEqual({
-      path: "/Users/shadcn/Projects/foobar/src/components/ui",
+      path: native("/Users/shadcn/Projects/foobar/src/components/ui"),
       source: "tsconfig_paths",
       matchedAlias: "#/*",
       matchedTarget: "./src/components/ui",

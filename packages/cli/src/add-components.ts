@@ -7,6 +7,7 @@ import { logger } from "./logger.ts";
 import { getRegistryItems } from "./registry/api.ts";
 import { configWithDefaults } from "./registry/config.ts";
 import { resolveRegistryTree } from "./registry/resolver.ts";
+import { relativePath } from "./relative-path.ts";
 import {
   type configSchema,
   type registryItemFileSchema,
@@ -157,7 +158,7 @@ async function addWorkspaceComponents(
       workspaceRoot,
     });
     if (!tailwindConfigWarning) {
-      filesUpdated.push(path.relative(workspaceRoot, mainTargetConfig.resolvedPaths.tailwindConfig));
+      filesUpdated.push(relativePath(workspaceRoot, mainTargetConfig.resolvedPaths.tailwindConfig));
     }
   }
 
@@ -225,13 +226,13 @@ async function addWorkspaceComponents(
     });
 
     filesCreated.push(
-      ...files.filesCreated.map((file) => path.relative(typeWorkspaceRoot, path.join(packageRoot, file))),
+      ...files.filesCreated.map((file) => relativePath(typeWorkspaceRoot, path.join(packageRoot, file))),
     );
     filesUpdated.push(
-      ...files.filesUpdated.map((file) => path.relative(typeWorkspaceRoot, path.join(packageRoot, file))),
+      ...files.filesUpdated.map((file) => relativePath(typeWorkspaceRoot, path.join(packageRoot, file))),
     );
     filesSkipped.push(
-      ...files.filesSkipped.map((file) => path.relative(typeWorkspaceRoot, path.join(packageRoot, file))),
+      ...files.filesSkipped.map((file) => relativePath(typeWorkspaceRoot, path.join(packageRoot, file))),
     );
   }
 
@@ -244,7 +245,7 @@ async function addWorkspaceComponents(
     tailwindConfig: tree.tailwind?.config,
   });
   if (tree.cssVars || tree.css) {
-    filesUpdated.push(path.relative(workspaceRoot, mainTargetConfig.resolvedPaths.tailwindCss));
+    filesUpdated.push(relativePath(workspaceRoot, mainTargetConfig.resolvedPaths.tailwindCss));
   }
 
   rootSpinner?.succeed();

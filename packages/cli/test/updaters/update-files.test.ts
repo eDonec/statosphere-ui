@@ -21,6 +21,7 @@ import {
   toAliasedImport,
   updateFiles,
 } from "../../src/updaters/update-files.ts"
+import { native } from "../test-helpers/native.ts"
 
 vi.mock("../../src/registry/api.ts", () => ({
   getRegistryBaseColor: vi.fn().mockResolvedValue(undefined),
@@ -121,7 +122,7 @@ describe("resolveFilePath", () => {
         type: "registry:ui",
         target: "ui/button.tsx",
       },
-      resolvedPath: "/foo/bar/ui/button.tsx",
+      resolvedPath: native("/foo/bar/ui/button.tsx"),
       projectInfo: {
         isSrcDir: false,
       },
@@ -133,7 +134,7 @@ describe("resolveFilePath", () => {
         type: "registry:component",
         target: "components/cards/example-card.tsx",
       },
-      resolvedPath: "/foo/bar/components/cards/example-card.tsx",
+      resolvedPath: native("/foo/bar/components/cards/example-card.tsx"),
       projectInfo: {
         isSrcDir: false,
       },
@@ -145,7 +146,7 @@ describe("resolveFilePath", () => {
         type: "registry:lib",
         target: "~/foo.json",
       },
-      resolvedPath: "/foo/bar/foo.json",
+      resolvedPath: native("/foo/bar/foo.json"),
       projectInfo: {
         isSrcDir: false,
       },
@@ -156,11 +157,11 @@ describe("resolveFilePath", () => {
         file as any,
         {
           resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/components",
-            ui: "/foo/bar/components/ui",
-            lib: "/foo/bar/lib",
-            hooks: "/foo/bar/hooks",
+            cwd: native("/foo/bar"),
+            components: native("/foo/bar/components"),
+            ui: native("/foo/bar/components/ui"),
+            lib: native("/foo/bar/lib"),
+            hooks: native("/foo/bar/hooks"),
           },
         } as Config,
         projectInfo
@@ -172,22 +173,22 @@ describe("resolveFilePath", () => {
     {
       description: "should resolve @components target aliases",
       target: "@components/charts/pie.tsx",
-      resolvedPath: "/foo/bar/components/charts/pie.tsx",
+      resolvedPath: native("/foo/bar/components/charts/pie.tsx"),
     },
     {
       description: "should resolve @ui target aliases",
       target: "@ui/button.tsx",
-      resolvedPath: "/foo/bar/components/ui/button.tsx",
+      resolvedPath: native("/foo/bar/components/ui/button.tsx"),
     },
     {
       description: "should resolve @lib target aliases",
       target: "@lib/format.ts",
-      resolvedPath: "/foo/bar/lib/format.ts",
+      resolvedPath: native("/foo/bar/lib/format.ts"),
     },
     {
       description: "should resolve @hooks target aliases",
       target: "@hooks/use-theme.ts",
-      resolvedPath: "/foo/bar/hooks/use-theme.ts",
+      resolvedPath: native("/foo/bar/hooks/use-theme.ts"),
     },
   ])("$description", ({ target, resolvedPath }) => {
     expect(
@@ -199,11 +200,11 @@ describe("resolveFilePath", () => {
         },
         {
           resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/components",
-            ui: "/foo/bar/components/ui",
-            lib: "/foo/bar/lib",
-            hooks: "/foo/bar/hooks",
+            cwd: native("/foo/bar"),
+            components: native("/foo/bar/components"),
+            ui: native("/foo/bar/components/ui"),
+            lib: native("/foo/bar/lib"),
+            hooks: native("/foo/bar/hooks"),
           },
         } as Config,
         {
@@ -229,18 +230,18 @@ describe("resolveFilePath", () => {
             hooks: "#hooks",
           },
           resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/src/components",
-            ui: "/foo/bar/src/components/ui",
-            lib: "/foo/bar/src/lib",
-            hooks: "/foo/bar/src/hooks",
+            cwd: native("/foo/bar"),
+            components: native("/foo/bar/src/components"),
+            ui: native("/foo/bar/src/components/ui"),
+            lib: native("/foo/bar/src/lib"),
+            hooks: native("/foo/bar/src/hooks"),
           },
         } as Config,
         {
           isSrcDir: false,
         }
       )
-    ).toBe("/foo/bar/src/components/ui/button.tsx")
+    ).toBe(native("/foo/bar/src/components/ui/button.tsx"))
   })
 
   it("should fall back to normal target resolution for unknown aliases", () => {
@@ -253,18 +254,18 @@ describe("resolveFilePath", () => {
         },
         {
           resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/components",
-            ui: "/foo/bar/components/ui",
-            lib: "/foo/bar/lib",
-            hooks: "/foo/bar/hooks",
+            cwd: native("/foo/bar"),
+            components: native("/foo/bar/components"),
+            ui: native("/foo/bar/components/ui"),
+            lib: native("/foo/bar/lib"),
+            hooks: native("/foo/bar/hooks"),
           },
         } as Config,
         {
           isSrcDir: true,
         }
       )
-    ).toBe("/foo/bar/src/foo/bar.ts")
+    ).toBe(native("/foo/bar/src/foo/bar.ts"))
   })
 
   it("should not resolve embedded alias-like path segments", () => {
@@ -277,18 +278,18 @@ describe("resolveFilePath", () => {
         },
         {
           resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/components",
-            ui: "/foo/bar/components/ui",
-            lib: "/foo/bar/lib",
-            hooks: "/foo/bar/hooks",
+            cwd: native("/foo/bar"),
+            components: native("/foo/bar/components"),
+            ui: native("/foo/bar/components/ui"),
+            lib: native("/foo/bar/lib"),
+            hooks: native("/foo/bar/hooks"),
           },
         } as Config,
         {
           isSrcDir: false,
         }
       )
-    ).toBe("/foo/bar/components/@ui/button.tsx")
+    ).toBe(native("/foo/bar/components/@ui/button.tsx"))
   })
 
   it("should bypass page target mapping for target aliases", () => {
@@ -301,11 +302,11 @@ describe("resolveFilePath", () => {
         },
         {
           resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/src/components",
-            ui: "/foo/bar/src/primitives",
-            lib: "/foo/bar/src/lib",
-            hooks: "/foo/bar/src/hooks",
+            cwd: native("/foo/bar"),
+            components: native("/foo/bar/src/components"),
+            ui: native("/foo/bar/src/primitives"),
+            lib: native("/foo/bar/src/lib"),
+            hooks: native("/foo/bar/src/hooks"),
           },
         } as Config,
         {
@@ -313,7 +314,7 @@ describe("resolveFilePath", () => {
           framework: "manual",
         }
       )
-    ).toBe("/foo/bar/src/primitives/page.tsx")
+    ).toBe(native("/foo/bar/src/primitives/page.tsx"))
   })
 
   it("should reject target aliases that escape the alias root", () => {
@@ -326,11 +327,11 @@ describe("resolveFilePath", () => {
         },
         {
           resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/components",
-            ui: "/foo/bar/components/ui",
-            lib: "/foo/bar/lib",
-            hooks: "/foo/bar/hooks",
+            cwd: native("/foo/bar"),
+            components: native("/foo/bar/components"),
+            ui: native("/foo/bar/components/ui"),
+            lib: native("/foo/bar/lib"),
+            hooks: native("/foo/bar/hooks"),
           },
         } as Config,
         {
@@ -348,7 +349,7 @@ describe("resolveFilePath", () => {
         type: "registry:ui",
         target: "design-system/ui/button.tsx",
       },
-      resolvedPath: "/foo/bar/src/design-system/ui/button.tsx",
+      resolvedPath: native("/foo/bar/src/design-system/ui/button.tsx"),
       projectInfo: {
         isSrcDir: true,
       },
@@ -360,7 +361,7 @@ describe("resolveFilePath", () => {
         type: "registry:file",
         target: "~/.env",
       },
-      resolvedPath: "/foo/bar/.env",
+      resolvedPath: native("/foo/bar/.env"),
       projectInfo: {
         isSrcDir: true,
       },
@@ -372,7 +373,7 @@ describe("resolveFilePath", () => {
         type: "registry:lib",
         target: "lib/foo.ts",
       },
-      resolvedPath: "/foo/bar/src/lib/foo.ts",
+      resolvedPath: native("/foo/bar/src/lib/foo.ts"),
       projectInfo: {
         isSrcDir: true,
       },
@@ -384,7 +385,7 @@ describe("resolveFilePath", () => {
         type: "registry:lib",
         target: "src/path/to/bar/baz.ts",
       },
-      resolvedPath: "/foo/bar/path/to/bar/baz.ts",
+      resolvedPath: native("/foo/bar/path/to/bar/baz.ts"),
       projectInfo: {
         isSrcDir: false,
       },
@@ -395,11 +396,11 @@ describe("resolveFilePath", () => {
         file as any,
         {
           resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/src/components",
-            ui: "/foo/bar/src/primitives",
-            lib: "/foo/bar/src/lib",
-            hooks: "/foo/bar/src/hooks",
+            cwd: native("/foo/bar"),
+            components: native("/foo/bar/src/components"),
+            ui: native("/foo/bar/src/primitives"),
+            lib: native("/foo/bar/src/lib"),
+            hooks: native("/foo/bar/src/hooks"),
           },
         } as Config,
         projectInfo
@@ -416,18 +417,18 @@ describe("resolveFilePath", () => {
         },
         {
           resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/components",
-            ui: "/foo/bar/components/ui",
-            lib: "/foo/bar/lib",
-            hooks: "/foo/bar/hooks",
+            cwd: native("/foo/bar"),
+            components: native("/foo/bar/components"),
+            ui: native("/foo/bar/components/ui"),
+            lib: native("/foo/bar/lib"),
+            hooks: native("/foo/bar/hooks"),
           },
         } as Config,
         {
           isSrcDir: false,
         }
       )
-    ).toBe("/foo/bar/components/ui/button.tsx")
+    ).toBe(native("/foo/bar/components/ui/button.tsx"))
 
     expect(
       resolveFilePath(
@@ -437,18 +438,18 @@ describe("resolveFilePath", () => {
         },
         {
           resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/src/components",
-            ui: "/foo/bar/src/primitives",
-            lib: "/foo/bar/src/lib",
-            hooks: "/foo/bar/src/hooks",
+            cwd: native("/foo/bar"),
+            components: native("/foo/bar/src/components"),
+            ui: native("/foo/bar/src/primitives"),
+            lib: native("/foo/bar/src/lib"),
+            hooks: native("/foo/bar/src/hooks"),
           },
         } as Config,
         {
           isSrcDir: true,
         }
       )
-    ).toBe("/foo/bar/src/primitives/button.tsx")
+    ).toBe(native("/foo/bar/src/primitives/button.tsx"))
   })
 
   it("should resolve registry:component and registry:block file types", () => {
@@ -460,18 +461,18 @@ describe("resolveFilePath", () => {
         },
         {
           resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/components",
-            ui: "/foo/bar/components/ui",
-            lib: "/foo/bar/lib",
-            hooks: "/foo/bar/hooks",
+            cwd: native("/foo/bar"),
+            components: native("/foo/bar/components"),
+            ui: native("/foo/bar/components/ui"),
+            lib: native("/foo/bar/lib"),
+            hooks: native("/foo/bar/hooks"),
           },
         } as Config,
         {
           isSrcDir: false,
         }
       )
-    ).toBe("/foo/bar/components/example-card.tsx")
+    ).toBe(native("/foo/bar/components/example-card.tsx"))
 
     expect(
       resolveFilePath(
@@ -481,18 +482,18 @@ describe("resolveFilePath", () => {
         },
         {
           resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/components",
-            ui: "/foo/bar/components/ui",
-            lib: "/foo/bar/lib",
-            hooks: "/foo/bar/hooks",
+            cwd: native("/foo/bar"),
+            components: native("/foo/bar/components"),
+            ui: native("/foo/bar/components/ui"),
+            lib: native("/foo/bar/lib"),
+            hooks: native("/foo/bar/hooks"),
           },
         } as Config,
         {
           isSrcDir: false,
         }
       )
-    ).toBe("/foo/bar/components/example-card.tsx")
+    ).toBe(native("/foo/bar/components/example-card.tsx"))
 
     expect(
       resolveFilePath(
@@ -502,18 +503,18 @@ describe("resolveFilePath", () => {
         },
         {
           resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/src/components",
-            ui: "/foo/bar/src/primitives",
-            lib: "/foo/bar/src/lib",
-            hooks: "/foo/bar/src/hooks",
+            cwd: native("/foo/bar"),
+            components: native("/foo/bar/src/components"),
+            ui: native("/foo/bar/src/primitives"),
+            lib: native("/foo/bar/src/lib"),
+            hooks: native("/foo/bar/src/hooks"),
           },
         } as Config,
         {
           isSrcDir: true,
         }
       )
-    ).toBe("/foo/bar/src/components/example-card.tsx")
+    ).toBe(native("/foo/bar/src/components/example-card.tsx"))
 
     expect(
       resolveFilePath(
@@ -523,18 +524,18 @@ describe("resolveFilePath", () => {
         },
         {
           resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/src/components",
-            ui: "/foo/bar/src/primitives",
-            lib: "/foo/bar/src/lib",
-            hooks: "/foo/bar/src/hooks",
+            cwd: native("/foo/bar"),
+            components: native("/foo/bar/src/components"),
+            ui: native("/foo/bar/src/primitives"),
+            lib: native("/foo/bar/src/lib"),
+            hooks: native("/foo/bar/src/hooks"),
           },
         } as Config,
         {
           isSrcDir: true,
         }
       )
-    ).toBe("/foo/bar/src/components/example-card.tsx")
+    ).toBe(native("/foo/bar/src/components/example-card.tsx"))
   })
 
   it("should resolve registry:lib file types", () => {
@@ -546,18 +547,18 @@ describe("resolveFilePath", () => {
         },
         {
           resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/components",
-            ui: "/foo/bar/components/ui",
-            lib: "/foo/bar/lib",
-            hooks: "/foo/bar/hooks",
+            cwd: native("/foo/bar"),
+            components: native("/foo/bar/components"),
+            ui: native("/foo/bar/components/ui"),
+            lib: native("/foo/bar/lib"),
+            hooks: native("/foo/bar/hooks"),
           },
         } as Config,
         {
           isSrcDir: false,
         }
       )
-    ).toBe("/foo/bar/lib/foo.ts")
+    ).toBe(native("/foo/bar/lib/foo.ts"))
 
     expect(
       resolveFilePath(
@@ -567,18 +568,18 @@ describe("resolveFilePath", () => {
         },
         {
           resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/src/components",
-            ui: "/foo/bar/src/primitives",
-            lib: "/foo/bar/src/lib",
-            hooks: "/foo/bar/src/hooks",
+            cwd: native("/foo/bar"),
+            components: native("/foo/bar/src/components"),
+            ui: native("/foo/bar/src/primitives"),
+            lib: native("/foo/bar/src/lib"),
+            hooks: native("/foo/bar/src/hooks"),
           },
         } as Config,
         {
           isSrcDir: true,
         }
       )
-    ).toBe("/foo/bar/src/lib/foo.ts")
+    ).toBe(native("/foo/bar/src/lib/foo.ts"))
   })
 
   it("should resolve registry:hook file types", () => {
@@ -590,18 +591,18 @@ describe("resolveFilePath", () => {
         },
         {
           resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/components",
-            ui: "/foo/bar/components/ui",
-            lib: "/foo/bar/lib",
-            hooks: "/foo/bar/hooks",
+            cwd: native("/foo/bar"),
+            components: native("/foo/bar/components"),
+            ui: native("/foo/bar/components/ui"),
+            lib: native("/foo/bar/lib"),
+            hooks: native("/foo/bar/hooks"),
           },
         } as Config,
         {
           isSrcDir: false,
         }
       )
-    ).toBe("/foo/bar/hooks/use-foo.ts")
+    ).toBe(native("/foo/bar/hooks/use-foo.ts"))
 
     expect(
       resolveFilePath(
@@ -611,18 +612,18 @@ describe("resolveFilePath", () => {
         },
         {
           resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/src/components",
-            ui: "/foo/bar/src/primitives",
-            lib: "/foo/bar/src/lib",
-            hooks: "/foo/bar/src/hooks",
+            cwd: native("/foo/bar"),
+            components: native("/foo/bar/src/components"),
+            ui: native("/foo/bar/src/primitives"),
+            lib: native("/foo/bar/src/lib"),
+            hooks: native("/foo/bar/src/hooks"),
           },
         } as Config,
         {
           isSrcDir: true,
         }
       )
-    ).toBe("/foo/bar/src/hooks/use-foo.ts")
+    ).toBe(native("/foo/bar/src/hooks/use-foo.ts"))
   })
 
   it("should resolve registry:file file types", () => {
@@ -635,14 +636,14 @@ describe("resolveFilePath", () => {
         },
         {
           resolvedPaths: {
-            cwd: "/foo/bar",
+            cwd: native("/foo/bar"),
           },
         } as Config,
         {
           isSrcDir: false,
         }
       )
-    ).toBe("/foo/bar/baz/.env")
+    ).toBe(native("/foo/bar/baz/.env"))
   })
 
   it("should resolve nested files", () => {
@@ -654,18 +655,18 @@ describe("resolveFilePath", () => {
         },
         {
           resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/components",
-            ui: "/foo/bar/components/ui",
-            lib: "/foo/bar/lib",
-            hooks: "/foo/bar/hooks",
+            cwd: native("/foo/bar"),
+            components: native("/foo/bar/components"),
+            ui: native("/foo/bar/components/ui"),
+            lib: native("/foo/bar/lib"),
+            hooks: native("/foo/bar/hooks"),
           },
         } as Config,
         {
           isSrcDir: false,
         }
       )
-    ).toBe("/foo/bar/components/path/to/example-card.tsx")
+    ).toBe(native("/foo/bar/components/path/to/example-card.tsx"))
 
     expect(
       resolveFilePath(
@@ -675,35 +676,35 @@ describe("resolveFilePath", () => {
         },
         {
           resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/components",
-            ui: "/foo/bar/components/ui",
-            lib: "/foo/bar/lib",
-            hooks: "/foo/bar/hooks",
+            cwd: native("/foo/bar"),
+            components: native("/foo/bar/components"),
+            ui: native("/foo/bar/components/ui"),
+            lib: native("/foo/bar/lib"),
+            hooks: native("/foo/bar/hooks"),
           },
         } as Config,
         {
           isSrcDir: false,
         }
       )
-    ).toBe("/foo/bar/components/ui/button.tsx")
+    ).toBe(native("/foo/bar/components/ui/button.tsx"))
   })
 
   it.each([
     {
       type: "registry:example",
       path: "registry/new-york/examples/button-demo.tsx",
-      resolvedPath: "/foo/bar/components/button-demo.tsx",
+      resolvedPath: native("/foo/bar/components/button-demo.tsx"),
     },
     {
       type: "registry:page",
       path: "registry/new-york/blocks/login/page.tsx",
-      resolvedPath: "/foo/bar/components/page.tsx",
+      resolvedPath: native("/foo/bar/components/page.tsx"),
     },
     {
       type: "registry:file",
       path: "registry/new-york/components/data/config.json",
-      resolvedPath: "/foo/bar/components/data/config.json",
+      resolvedPath: native("/foo/bar/components/data/config.json"),
     },
   ])(
     "should fall back to the components directory for $type without a target",
@@ -713,11 +714,11 @@ describe("resolveFilePath", () => {
           { path: filePath, type } as any,
           {
             resolvedPaths: {
-              cwd: "/foo/bar",
-              components: "/foo/bar/components",
-              ui: "/foo/bar/components/ui",
-              lib: "/foo/bar/lib",
-              hooks: "/foo/bar/hooks",
+              cwd: native("/foo/bar"),
+              components: native("/foo/bar/components"),
+              ui: native("/foo/bar/components/ui"),
+              lib: native("/foo/bar/lib"),
+              hooks: native("/foo/bar/hooks"),
             },
           } as Config,
           {
@@ -739,20 +740,20 @@ describe("resolveFilePath with custom path", () => {
         },
         {
           resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/components",
-            ui: "/foo/bar/components/ui",
-            lib: "/foo/bar/lib",
-            hooks: "/foo/bar/hooks",
+            cwd: native("/foo/bar"),
+            components: native("/foo/bar/components"),
+            ui: native("/foo/bar/components/ui"),
+            lib: native("/foo/bar/lib"),
+            hooks: native("/foo/bar/hooks"),
           },
         } as Config,
         {
           isSrcDir: false,
-          path: "/foo/bar/custom/my-button.tsx",
+          path: native("/foo/bar/custom/my-button.tsx"),
           fileIndex: 0,
         }
       )
-    ).toBe("/foo/bar/custom/my-button.tsx")
+    ).toBe(native("/foo/bar/custom/my-button.tsx"))
   })
 
   it("should use custom directory path and strip type prefix", () => {
@@ -764,20 +765,20 @@ describe("resolveFilePath with custom path", () => {
         },
         {
           resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/components",
-            ui: "/foo/bar/components/ui",
-            lib: "/foo/bar/lib",
-            hooks: "/foo/bar/hooks",
+            cwd: native("/foo/bar"),
+            components: native("/foo/bar/components"),
+            ui: native("/foo/bar/components/ui"),
+            lib: native("/foo/bar/lib"),
+            hooks: native("/foo/bar/hooks"),
           },
         } as Config,
         {
           isSrcDir: false,
-          path: "/foo/bar/custom",
+          path: native("/foo/bar/custom"),
           fileIndex: 0,
         }
       )
-    ).toBe("/foo/bar/custom/button.tsx")
+    ).toBe(native("/foo/bar/custom/button.tsx"))
   })
 
   it("should strip nested paths when using custom directory", () => {
@@ -789,20 +790,20 @@ describe("resolveFilePath with custom path", () => {
         },
         {
           resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/components",
-            ui: "/foo/bar/components/ui",
-            lib: "/foo/bar/lib",
-            hooks: "/foo/bar/hooks",
+            cwd: native("/foo/bar"),
+            components: native("/foo/bar/components"),
+            ui: native("/foo/bar/components/ui"),
+            lib: native("/foo/bar/lib"),
+            hooks: native("/foo/bar/hooks"),
           },
         } as Config,
         {
           isSrcDir: false,
-          path: "/foo/bar/custom",
+          path: native("/foo/bar/custom"),
           fileIndex: 0,
         }
       )
-    ).toBe("/foo/bar/custom/card.tsx")
+    ).toBe(native("/foo/bar/custom/card.tsx"))
   })
 
   it("should handle lib files with custom directory", () => {
@@ -814,20 +815,20 @@ describe("resolveFilePath with custom path", () => {
         },
         {
           resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/components",
-            ui: "/foo/bar/components/ui",
-            lib: "/foo/bar/lib",
-            hooks: "/foo/bar/hooks",
+            cwd: native("/foo/bar"),
+            components: native("/foo/bar/components"),
+            ui: native("/foo/bar/components/ui"),
+            lib: native("/foo/bar/lib"),
+            hooks: native("/foo/bar/hooks"),
           },
         } as Config,
         {
           isSrcDir: false,
-          path: "/foo/bar/custom",
+          path: native("/foo/bar/custom"),
           fileIndex: 0,
         }
       )
-    ).toBe("/foo/bar/custom/utils.ts")
+    ).toBe(native("/foo/bar/custom/utils.ts"))
   })
 
   it("should handle hooks with custom directory", () => {
@@ -839,20 +840,20 @@ describe("resolveFilePath with custom path", () => {
         },
         {
           resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/components",
-            ui: "/foo/bar/components/ui",
-            lib: "/foo/bar/lib",
-            hooks: "/foo/bar/hooks",
+            cwd: native("/foo/bar"),
+            components: native("/foo/bar/components"),
+            ui: native("/foo/bar/components/ui"),
+            lib: native("/foo/bar/lib"),
+            hooks: native("/foo/bar/hooks"),
           },
         } as Config,
         {
           isSrcDir: false,
-          path: "/foo/bar/custom",
+          path: native("/foo/bar/custom"),
           fileIndex: 0,
         }
       )
-    ).toBe("/foo/bar/custom/use-toast.ts")
+    ).toBe(native("/foo/bar/custom/use-toast.ts"))
   })
 
   it("should use custom file path with different extension", () => {
@@ -864,20 +865,20 @@ describe("resolveFilePath with custom path", () => {
         },
         {
           resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/components",
-            ui: "/foo/bar/components/ui",
-            lib: "/foo/bar/lib",
-            hooks: "/foo/bar/hooks",
+            cwd: native("/foo/bar"),
+            components: native("/foo/bar/components"),
+            ui: native("/foo/bar/components/ui"),
+            lib: native("/foo/bar/lib"),
+            hooks: native("/foo/bar/hooks"),
           },
         } as Config,
         {
           isSrcDir: false,
-          path: "/foo/bar/my-components/custom-card.jsx",
+          path: native("/foo/bar/my-components/custom-card.jsx"),
           fileIndex: 0,
         }
       )
-    ).toBe("/foo/bar/my-components/custom-card.jsx")
+    ).toBe(native("/foo/bar/my-components/custom-card.jsx"))
   })
 
   it("should not use custom path when not provided", () => {
@@ -889,18 +890,18 @@ describe("resolveFilePath with custom path", () => {
         },
         {
           resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/components",
-            ui: "/foo/bar/components/ui",
-            lib: "/foo/bar/lib",
-            hooks: "/foo/bar/hooks",
+            cwd: native("/foo/bar"),
+            components: native("/foo/bar/components"),
+            ui: native("/foo/bar/components/ui"),
+            lib: native("/foo/bar/lib"),
+            hooks: native("/foo/bar/hooks"),
           },
         } as Config,
         {
           isSrcDir: false,
         }
       )
-    ).toBe("/foo/bar/components/ui/button.tsx")
+    ).toBe(native("/foo/bar/components/ui/button.tsx"))
   })
 
   it("should support any file extension for file paths", () => {
@@ -913,20 +914,20 @@ describe("resolveFilePath with custom path", () => {
         },
         {
           resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/components",
-            ui: "/foo/bar/components/ui",
-            lib: "/foo/bar/lib",
-            hooks: "/foo/bar/hooks",
+            cwd: native("/foo/bar"),
+            components: native("/foo/bar/components"),
+            ui: native("/foo/bar/components/ui"),
+            lib: native("/foo/bar/lib"),
+            hooks: native("/foo/bar/hooks"),
           },
         } as Config,
         {
           isSrcDir: false,
-          path: "/foo/bar/custom/my-config.json",
+          path: native("/foo/bar/custom/my-config.json"),
           fileIndex: 0,
         }
       )
-    ).toBe("/foo/bar/custom/my-config.json")
+    ).toBe(native("/foo/bar/custom/my-config.json"))
 
     expect(
       resolveFilePath(
@@ -937,20 +938,20 @@ describe("resolveFilePath with custom path", () => {
         },
         {
           resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/components",
-            ui: "/foo/bar/components/ui",
-            lib: "/foo/bar/lib",
-            hooks: "/foo/bar/hooks",
+            cwd: native("/foo/bar"),
+            components: native("/foo/bar/components"),
+            ui: native("/foo/bar/components/ui"),
+            lib: native("/foo/bar/lib"),
+            hooks: native("/foo/bar/hooks"),
           },
         } as Config,
         {
           isSrcDir: false,
-          path: "/foo/bar/custom/theme.css",
+          path: native("/foo/bar/custom/theme.css"),
           fileIndex: 0,
         }
       )
-    ).toBe("/foo/bar/custom/theme.css")
+    ).toBe(native("/foo/bar/custom/theme.css"))
 
     expect(
       resolveFilePath(
@@ -961,20 +962,20 @@ describe("resolveFilePath with custom path", () => {
         },
         {
           resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/components",
-            ui: "/foo/bar/components/ui",
-            lib: "/foo/bar/lib",
-            hooks: "/foo/bar/hooks",
+            cwd: native("/foo/bar"),
+            components: native("/foo/bar/components"),
+            ui: native("/foo/bar/components/ui"),
+            lib: native("/foo/bar/lib"),
+            hooks: native("/foo/bar/hooks"),
           },
         } as Config,
         {
           isSrcDir: false,
-          path: "/foo/bar/docs/guide.md",
+          path: native("/foo/bar/docs/guide.md"),
           fileIndex: 0,
         }
       )
-    ).toBe("/foo/bar/docs/guide.md")
+    ).toBe(native("/foo/bar/docs/guide.md"))
   })
 
   it.each([
@@ -994,20 +995,20 @@ describe("resolveFilePath with custom path", () => {
           },
           {
             resolvedPaths: {
-              cwd: "/foo/bar",
-              components: "/foo/bar/components",
-              ui: "/foo/bar/components/ui",
-              lib: "/foo/bar/lib",
-              hooks: "/foo/bar/hooks",
+              cwd: native("/foo/bar"),
+              components: native("/foo/bar/components"),
+              ui: native("/foo/bar/components/ui"),
+              lib: native("/foo/bar/lib"),
+              hooks: native("/foo/bar/hooks"),
             },
           } as Config,
           {
             isSrcDir: false,
-            path: customPath,
+            path: native(customPath),
             fileIndex: 0,
           }
         )
-      ).toBe(expected)
+      ).toBe(native(expected))
     }
   )
 })
@@ -1023,11 +1024,11 @@ describe("resolveFilePath with framework", () => {
         },
         {
           resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/components",
-            ui: "/foo/bar/components/ui",
-            lib: "/foo/bar/lib",
-            hooks: "/foo/bar/hooks",
+            cwd: native("/foo/bar"),
+            components: native("/foo/bar/components"),
+            ui: native("/foo/bar/components/ui"),
+            lib: native("/foo/bar/lib"),
+            hooks: native("/foo/bar/hooks"),
           },
         } as Config,
         {
@@ -1045,11 +1046,11 @@ describe("resolveFilePath with framework", () => {
         },
         {
           resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/components",
-            ui: "/foo/bar/components/ui",
-            lib: "/foo/bar/lib",
-            hooks: "/foo/bar/hooks",
+            cwd: native("/foo/bar"),
+            components: native("/foo/bar/components"),
+            ui: native("/foo/bar/components/ui"),
+            lib: native("/foo/bar/lib"),
+            hooks: native("/foo/bar/hooks"),
           },
         } as Config,
         {
@@ -1070,11 +1071,11 @@ describe("resolveFilePath with framework", () => {
         },
         {
           resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/src/components",
-            ui: "/foo/bar/src/primitives",
-            lib: "/foo/bar/src/lib",
-            hooks: "/foo/bar/src/hooks",
+            cwd: native("/foo/bar"),
+            components: native("/foo/bar/src/components"),
+            ui: native("/foo/bar/src/primitives"),
+            lib: native("/foo/bar/src/lib"),
+            hooks: native("/foo/bar/src/hooks"),
           },
         } as Config,
         {
@@ -1082,7 +1083,7 @@ describe("resolveFilePath with framework", () => {
           framework: "statosphere",
         }
       )
-    ).toBe("/foo/bar/src/pages/login.tsx")
+    ).toBe(native("/foo/bar/src/pages/login.tsx"))
 
     expect(
       resolveFilePath(
@@ -1093,11 +1094,11 @@ describe("resolveFilePath with framework", () => {
         },
         {
           resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/components",
-            ui: "/foo/bar/primitives",
-            lib: "/foo/bar/lib",
-            hooks: "/foo/bar/hooks",
+            cwd: native("/foo/bar"),
+            components: native("/foo/bar/components"),
+            ui: native("/foo/bar/primitives"),
+            lib: native("/foo/bar/lib"),
+            hooks: native("/foo/bar/hooks"),
           },
         } as Config,
         {
@@ -1105,29 +1106,29 @@ describe("resolveFilePath with framework", () => {
           framework: "statosphere",
         }
       )
-    ).toBe("/foo/bar/src/pages/blog/[slug].tsx")
+    ).toBe(native("/foo/bar/src/pages/blog/[slug].tsx"))
   })
 
   it.each([
-    ["app/page.tsx", "/foo/bar/src/pages/index.tsx"],
-    ["app/about/page.tsx", "/foo/bar/src/pages/about.tsx"],
-    ["app/layout.tsx", "/foo/bar/src/pages/_layout.tsx"],
-    ["app/docs/layout.tsx", "/foo/bar/src/pages/docs/_layout.tsx"],
-    ["app/(marketing)/pricing/page.tsx", "/foo/bar/src/pages/pricing.tsx"],
-    ["app/docs/[...slug]/page.tsx", "/foo/bar/src/pages/docs/[...slug].tsx"],
-    ["src/pages/contact.tsx", "/foo/bar/src/pages/contact.tsx"],
-    ["components/chart.tsx", "/foo/bar/src/components/chart.tsx"],
+    ["app/page.tsx", native("/foo/bar/src/pages/index.tsx")],
+    ["app/about/page.tsx", native("/foo/bar/src/pages/about.tsx")],
+    ["app/layout.tsx", native("/foo/bar/src/pages/_layout.tsx")],
+    ["app/docs/layout.tsx", native("/foo/bar/src/pages/docs/_layout.tsx")],
+    ["app/(marketing)/pricing/page.tsx", native("/foo/bar/src/pages/pricing.tsx")],
+    ["app/docs/[...slug]/page.tsx", native("/foo/bar/src/pages/docs/[...slug].tsx")],
+    ["src/pages/contact.tsx", native("/foo/bar/src/pages/contact.tsx")],
+    ["components/chart.tsx", native("/foo/bar/src/components/chart.tsx")],
   ])("should resolve the page target %s for statosphere", (target, expected) => {
     expect(
       resolveFilePath(
         { path: `hello-world/${target}`, type: "registry:page", target },
         {
           resolvedPaths: {
-            cwd: "/foo/bar",
-            components: "/foo/bar/src/components",
-            ui: "/foo/bar/src/components/ui",
-            lib: "/foo/bar/src/lib",
-            hooks: "/foo/bar/src/hooks",
+            cwd: native("/foo/bar"),
+            components: native("/foo/bar/src/components"),
+            ui: native("/foo/bar/src/components/ui"),
+            lib: native("/foo/bar/src/lib"),
+            hooks: native("/foo/bar/src/hooks"),
           },
         } as Config,
         { isSrcDir: true, framework: "statosphere" }
@@ -1813,7 +1814,7 @@ export function LoginForm() {
     expect(result.filesCreated).toContain("src/components/login-form.tsx")
 
     const writtenContent = (fs.writeFile as any).mock.calls.find((call: any) =>
-      call[0].endsWith("src/components/login-form.tsx")
+      call[0].endsWith(path.normalize("src/components/login-form.tsx"))
     )?.[1]
 
     expect(writtenContent).toContain(`from "@workspace/ui/lib/utils"`)
@@ -2418,7 +2419,7 @@ export function RegularComponent() {
     })
     expect(
       (fs.writeFile as any).mock.calls.map((call: any) =>
-        path.relative(cwd, call[0])
+        path.relative(cwd, call[0]).split(path.sep).join("/")
       )
     ).toEqual(["src/components/ui/toggle.tsx", "src/lib/format.ts"])
   })
@@ -3040,11 +3041,11 @@ describe("resolveModuleByProbablePath", () => {
     ]
     const config = {
       resolvedPaths: {
-        cwd: "/foo/bar",
+        cwd: native("/foo/bar"),
       },
     } as Config
     expect(
-      resolveModuleByProbablePath("/foo/bar/components/button", files, config)
+      resolveModuleByProbablePath(native("/foo/bar/components/button"), files, config)
     ).toBe("components/button.tsx")
   })
 
@@ -3052,11 +3053,11 @@ describe("resolveModuleByProbablePath", () => {
     const files = ["components/button/index.tsx", "components/card.tsx"]
     const config = {
       resolvedPaths: {
-        cwd: "/foo/bar",
+        cwd: native("/foo/bar"),
       },
     } as Config
     expect(
-      resolveModuleByProbablePath("/foo/bar/components/button", files, config)
+      resolveModuleByProbablePath(native("/foo/bar/components/button"), files, config)
     ).toBe("components/button/index.tsx")
   })
 
@@ -3064,11 +3065,11 @@ describe("resolveModuleByProbablePath", () => {
     const files = ["components/button.jsx", "components/card.tsx"]
     const config = {
       resolvedPaths: {
-        cwd: "/foo/bar",
+        cwd: native("/foo/bar"),
       },
     } as Config
     expect(
-      resolveModuleByProbablePath("/foo/bar/components/button", files, config)
+      resolveModuleByProbablePath(native("/foo/bar/components/button"), files, config)
     ).toBe("components/button.jsx")
   })
 
@@ -3076,11 +3077,11 @@ describe("resolveModuleByProbablePath", () => {
     const files = ["components/ui/button.tsx", "components/card.tsx"]
     const config = {
       resolvedPaths: {
-        cwd: "/foo/bar",
+        cwd: native("/foo/bar"),
       },
     } as Config
     expect(
-      resolveModuleByProbablePath("/foo/bar/components/button", files, config)
+      resolveModuleByProbablePath(native("/foo/bar/components/button"), files, config)
     ).toBe("components/ui/button.tsx")
   })
 
@@ -3088,11 +3089,11 @@ describe("resolveModuleByProbablePath", () => {
     const files = ["components/card.tsx", "lib/utils.ts"]
     const config = {
       resolvedPaths: {
-        cwd: "/foo/bar",
+        cwd: native("/foo/bar"),
       },
     } as Config
     expect(
-      resolveModuleByProbablePath("/foo/bar/components/button", files, config)
+      resolveModuleByProbablePath(native("/foo/bar/components/button"), files, config)
     ).toBeNull()
   })
 
@@ -3104,11 +3105,11 @@ describe("resolveModuleByProbablePath", () => {
     ]
     const config = {
       resolvedPaths: {
-        cwd: "/foo/bar",
+        cwd: native("/foo/bar"),
       },
     } as Config
     expect(
-      resolveModuleByProbablePath("/foo/bar/components/button", files, config, [
+      resolveModuleByProbablePath(native("/foo/bar/components/button"), files, config, [
         ".tsx",
         ".jsx",
         ".js",
@@ -3120,12 +3121,12 @@ describe("resolveModuleByProbablePath", () => {
     const files = ["components/button.tsx", "components/button.css"]
     const config = {
       resolvedPaths: {
-        cwd: "/foo/bar",
+        cwd: native("/foo/bar"),
       },
     } as Config
     expect(
       resolveModuleByProbablePath(
-        "/foo/bar/components/button.css",
+        native("/foo/bar/components/button.css"),
         files,
         config
       )
@@ -3135,12 +3136,12 @@ describe("resolveModuleByProbablePath", () => {
   it("should prefer the candidate under the probable path when extensions tie", () => {
     const config = {
       resolvedPaths: {
-        cwd: "/foo/bar",
+        cwd: native("/foo/bar"),
       },
     } as Config
     expect(
       resolveModuleByProbablePath(
-        "/foo/bar/components/button",
+        native("/foo/bar/components/button"),
         ["components/ui/button.tsx", "components/button.tsx"],
         config
       )
@@ -3148,7 +3149,7 @@ describe("resolveModuleByProbablePath", () => {
 
     expect(
       resolveModuleByProbablePath(
-        "/foo/bar/components/button",
+        native("/foo/bar/components/button"),
         ["components/ui/button.tsx", "components/button/button.tsx"],
         config
       )
@@ -3158,12 +3159,12 @@ describe("resolveModuleByProbablePath", () => {
   it("should keep candidate order when the probable path is the cwd", () => {
     const config = {
       resolvedPaths: {
-        cwd: "/foo/bar",
+        cwd: native("/foo/bar"),
       },
     } as Config
     expect(
       resolveModuleByProbablePath(
-        "/foo/bar",
+        native("/foo/bar"),
         ["src/bar.tsx", "index.tsx"],
         config
       )
@@ -3173,7 +3174,7 @@ describe("resolveModuleByProbablePath", () => {
   it("should return the exact match over a same-named file elsewhere", () => {
     const config = {
       resolvedPaths: {
-        cwd: "/foo/bar",
+        cwd: native("/foo/bar"),
       },
     } as Config
     const files = [
@@ -3183,14 +3184,14 @@ describe("resolveModuleByProbablePath", () => {
 
     expect(
       resolveModuleByProbablePath(
-        "/foo/bar/resources/js/routes/profile",
+        native("/foo/bar/resources/js/routes/profile"),
         files,
         config
       )
     ).toBe("resources/js/routes/profile.ts")
     expect(
       resolveModuleByProbablePath(
-        "/foo/bar/resources/js/pages/settings/profile",
+        native("/foo/bar/resources/js/pages/settings/profile"),
         files,
         config
       )
@@ -3203,7 +3204,7 @@ describe("getPlannedFilePaths", () => {
     expect(
       getPlannedFilePaths(
         undefined,
-        { resolvedPaths: { cwd: "/foo/bar" } } as Config,
+        { resolvedPaths: { cwd: native("/foo/bar") } } as Config,
         {}
       )
     ).toEqual([])
@@ -3215,10 +3216,10 @@ describe("toAliasedImport", () => {
     const filePath = "components/button.tsx"
     const config = {
       resolvedPaths: {
-        cwd: "/foo/bar",
-        components: "/foo/bar/components",
-        ui: "/foo/bar/components/ui",
-        lib: "/foo/bar/lib",
+        cwd: native("/foo/bar"),
+        components: native("/foo/bar/components"),
+        ui: native("/foo/bar/components/ui"),
+        lib: native("/foo/bar/lib"),
       },
       aliases: {
         components: "@/components",
@@ -3238,10 +3239,10 @@ describe("toAliasedImport", () => {
     const filePath = "components/ui/button.tsx"
     const config = {
       resolvedPaths: {
-        cwd: "/foo/bar",
-        components: "/foo/bar/components",
-        ui: "/foo/bar/components/ui",
-        lib: "/foo/bar/lib",
+        cwd: native("/foo/bar"),
+        components: native("/foo/bar/components"),
+        ui: native("/foo/bar/components/ui"),
+        lib: native("/foo/bar/lib"),
       },
       aliases: {
         components: "@/components",
@@ -3261,10 +3262,10 @@ describe("toAliasedImport", () => {
     const filePath = "components/ui/button/index.tsx"
     const config = {
       resolvedPaths: {
-        cwd: "/foo/bar",
-        components: "/foo/bar/components",
-        ui: "/foo/bar/components/ui",
-        lib: "/foo/bar/lib",
+        cwd: native("/foo/bar"),
+        components: native("/foo/bar/components"),
+        ui: native("/foo/bar/components/ui"),
+        lib: native("/foo/bar/lib"),
       },
       aliases: {
         components: "@/components",
@@ -3284,10 +3285,10 @@ describe("toAliasedImport", () => {
     const filePath = "src/pages/index.tsx"
     const config = {
       resolvedPaths: {
-        cwd: "/foo/bar",
-        components: "/foo/bar/components",
-        ui: "/foo/bar/components/ui",
-        lib: "/foo/bar/lib",
+        cwd: native("/foo/bar"),
+        components: native("/foo/bar/components"),
+        ui: native("/foo/bar/components/ui"),
+        lib: native("/foo/bar/lib"),
       },
       aliases: {
         components: "@/components",
@@ -3305,10 +3306,10 @@ describe("toAliasedImport", () => {
     const filePath = "components/forms/inputs/text-input.tsx"
     const config = {
       resolvedPaths: {
-        cwd: "/foo/bar",
-        components: "/foo/bar/components",
-        ui: "/foo/bar/components/ui",
-        lib: "/foo/bar/lib",
+        cwd: native("/foo/bar"),
+        components: native("/foo/bar/components"),
+        ui: native("/foo/bar/components/ui"),
+        lib: native("/foo/bar/lib"),
       },
       aliases: {
         components: "@/components",
@@ -3328,10 +3329,10 @@ describe("toAliasedImport", () => {
     const filePath = "components/styles/theme.css"
     const config = {
       resolvedPaths: {
-        cwd: "/foo/bar",
-        components: "/foo/bar/components",
-        ui: "/foo/bar/components/ui",
-        lib: "/foo/bar/lib",
+        cwd: native("/foo/bar"),
+        components: native("/foo/bar/components"),
+        ui: native("/foo/bar/components/ui"),
+        lib: native("/foo/bar/lib"),
       },
       aliases: {
         components: "@/components",
@@ -3351,9 +3352,9 @@ describe("toAliasedImport", () => {
     const filePath = "components/ui/button.tsx"
     const config = {
       resolvedPaths: {
-        cwd: "/foo/bar",
-        components: "/foo/bar/components",
-        ui: "/foo/bar/components/ui",
+        cwd: native("/foo/bar"),
+        components: native("/foo/bar/components"),
+        ui: native("/foo/bar/components/ui"),
       },
       aliases: {
         components: "@/components",
@@ -3370,8 +3371,8 @@ describe("toAliasedImport", () => {
     const filePath = "components/button.tsx"
     const config = {
       resolvedPaths: {
-        cwd: "/foo/bar",
-        components: "/foo/bar/components",
+        cwd: native("/foo/bar"),
+        components: native("/foo/bar/components"),
       },
       aliases: {
         components: "~components",
@@ -3389,9 +3390,9 @@ describe("toAliasedImport", () => {
     const filePath = "components/ui/button.tsx"
     const config = {
       resolvedPaths: {
-        cwd: "/foo/bar",
-        components: "/foo/bar/components",
-        ui: "/foo/bar/components/ui",
+        cwd: native("/foo/bar"),
+        components: native("/foo/bar/components"),
+        ui: native("/foo/bar/components/ui"),
       },
       aliases: {
         components: "@statosphere/components",
@@ -3410,8 +3411,8 @@ describe("toAliasedImport", () => {
     const filePath = "lib/utils/index.tsx"
     const config = {
       resolvedPaths: {
-        cwd: "/foo/bar",
-        lib: "/foo/bar/lib",
+        cwd: native("/foo/bar"),
+        lib: native("/foo/bar/lib"),
       },
       aliases: {
         lib: "~cn/lib",
@@ -3427,10 +3428,10 @@ describe("toAliasedImport", () => {
     const filePath = "src/pages/home.tsx"
     const config = {
       resolvedPaths: {
-        cwd: "/foo/bar",
-        components: "/foo/bar/components",
-        ui: "/foo/bar/components/ui",
-        lib: "/foo/bar/lib",
+        cwd: native("/foo/bar"),
+        components: native("/foo/bar/components"),
+        ui: native("/foo/bar/components/ui"),
+        lib: native("/foo/bar/lib"),
       },
       aliases: {
         components: "@/components",
@@ -3527,9 +3528,9 @@ describe("toAliasedImport", () => {
   it("should match a non-package alias root exactly", () => {
     const config = {
       resolvedPaths: {
-        cwd: "/foo/bar",
-        lib: "/foo/bar/lib",
-        utils: "/foo/bar/lib/utils",
+        cwd: native("/foo/bar"),
+        lib: native("/foo/bar/lib"),
+        utils: native("/foo/bar/lib/utils"),
       },
       aliases: {
         lib: "@/lib",
@@ -3545,8 +3546,8 @@ describe("toAliasedImport", () => {
   it("should return null when the file is outside every alias root", () => {
     const config = {
       resolvedPaths: {
-        cwd: "/foo/bar",
-        components: "/foo/bar/components",
+        cwd: native("/foo/bar"),
+        components: native("/foo/bar/components"),
       },
       aliases: {
         components: "@/components",
@@ -3563,12 +3564,12 @@ describe("toAliasedImport", () => {
   describe("with a non-src alias root", () => {
     const config = {
       resolvedPaths: {
-        cwd: "/foo/bar",
-        components: "/foo/bar/resources/js/components",
-        ui: "/foo/bar/resources/js/components/ui",
-        lib: "/foo/bar/resources/js/lib",
-        hooks: "/foo/bar/resources/js/hooks",
-        utils: "/foo/bar/resources/js/lib/utils",
+        cwd: native("/foo/bar"),
+        components: native("/foo/bar/resources/js/components"),
+        ui: native("/foo/bar/resources/js/components/ui"),
+        lib: native("/foo/bar/resources/js/lib"),
+        hooks: native("/foo/bar/resources/js/hooks"),
+        utils: native("/foo/bar/resources/js/lib/utils"),
       },
       aliases: {
         components: "@/components",
@@ -3602,7 +3603,7 @@ describe("toAliasedImport", () => {
 
     it("should strip the alias root from tsconfig paths", () => {
       const tsConfig = {
-        absoluteBaseUrl: "/foo/bar",
+        absoluteBaseUrl: native("/foo/bar"),
         paths: { "@/*": ["./resources/js/*"] },
       }
 
@@ -3629,8 +3630,8 @@ describe("toAliasedImport", () => {
     it("should keep src stripping when the alias root is src or cwd", () => {
       const srcConfig = {
         resolvedPaths: {
-          cwd: "/foo/bar",
-          components: "/foo/bar/src/components",
+          cwd: native("/foo/bar"),
+          components: native("/foo/bar/src/components"),
         },
         aliases: { components: "@/components" },
       } as Config
@@ -3640,7 +3641,7 @@ describe("toAliasedImport", () => {
       )
       expect(
         toAliasedImport("src/app/page.tsx", srcConfig, projectInfo, undefined, {
-          absoluteBaseUrl: "/foo/bar",
+          absoluteBaseUrl: native("/foo/bar"),
           paths: { "@/*": ["./*"] },
         })
       ).toBe("@/app/page")
@@ -3650,8 +3651,8 @@ describe("toAliasedImport", () => {
   it("should return null when the matching alias is not configured", () => {
     const config = {
       resolvedPaths: {
-        cwd: "/foo/bar",
-        hooks: "/foo/bar/hooks",
+        cwd: native("/foo/bar"),
+        hooks: native("/foo/bar/hooks"),
       },
       aliases: {},
     } as Config
@@ -3729,7 +3730,7 @@ describe("toAliasedImport", () => {
 })
 
 describe("rewriteResolvedImportsInContent", () => {
-  const cwd = "/virtual/app"
+  const cwd = native("/virtual/app")
   const config = {
     aliases: {
       components: "@/components",

@@ -27,7 +27,6 @@ import type { Config } from "../get-config.ts";
 import type { TailwindVersion } from "../get-project-info.ts";
 import { highlighter } from "../highlighter.ts";
 import { logger } from "../logger.ts";
-import { relativePath } from "../relative-path.ts";
 import type { registryItemTailwindSchema } from "../schema/schema.ts";
 import type { z } from "../schema/z.ts";
 import { spinner } from "../spinner.ts";
@@ -63,7 +62,7 @@ export async function updateTailwindConfig(
     return;
   }
 
-  const tailwindFileRelativePath = relativePath(
+  const tailwindFileRelativePath = path.relative(
     options.workspaceRoot ?? config.resolvedPaths.cwd,
     config.resolvedPaths.tailwindConfig,
   );

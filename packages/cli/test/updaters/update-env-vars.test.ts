@@ -3,6 +3,7 @@ import type { Config } from "../../src/get-config.ts"
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest"
 
 import { updateEnvVars } from "../../src/updaters/update-env-vars.ts"
+import { native } from "../test-helpers/native.ts"
 
 vi.mock("node:fs", () => ({
   existsSync: vi.fn(),
@@ -48,14 +49,14 @@ const mockConfig: Config = {
     utils: "@/utils",
   },
   resolvedPaths: {
-    cwd: "/test/project",
-    tailwindConfig: "/test/project/tailwind.config.js",
-    tailwindCss: "/test/project/app/globals.css",
-    components: "/test/project/components",
-    ui: "/test/project/components/ui",
-    lib: "/test/project/lib",
-    hooks: "/test/project/hooks",
-    utils: "/test/project/utils",
+    cwd: native("/test/project"),
+    tailwindConfig: native("/test/project/tailwind.config.js"),
+    tailwindCss: native("/test/project/app/globals.css"),
+    components: native("/test/project/components"),
+    ui: native("/test/project/components/ui"),
+    lib: native("/test/project/lib"),
+    hooks: native("/test/project/hooks"),
+    utils: native("/test/project/utils"),
   },
 }
 
@@ -79,7 +80,7 @@ describe("updateEnvVars", () => {
     const result = await updateEnvVars(envVars, mockConfig, { silent: true })
 
     expect(vi.mocked(fs.writeFile)).toHaveBeenCalledWith(
-      "/test/project/.env.local",
+      native("/test/project/.env.local"),
       "API_KEY=test-key\nAPI_URL=https://api.example.com\n",
       "utf-8"
     )
@@ -102,7 +103,7 @@ describe("updateEnvVars", () => {
     const result = await updateEnvVars(envVars, mockConfig, { silent: true })
 
     expect(vi.mocked(fs.writeFile)).toHaveBeenCalledWith(
-      "/test/project/.env.local",
+      native("/test/project/.env.local"),
       "EXISTING_KEY=existing-value\n\nNEW_KEY=new-value\nANOTHER_KEY=another-value\n",
       "utf-8"
     )
@@ -148,7 +149,7 @@ describe("updateEnvVars", () => {
     const result = await updateEnvVars(envVars, mockConfig, { silent: true })
 
     expect(vi.mocked(fs.writeFile)).toHaveBeenCalledWith(
-      "/test/project/.env.local",
+      native("/test/project/.env.local"),
       "EXISTING_VAR=value\n\nNEW_VAR=new-value\n",
       "utf-8"
     )

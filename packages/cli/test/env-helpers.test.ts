@@ -8,6 +8,7 @@ import {
   mergeEnvContent,
   parseEnvContent,
 } from "../src/env-helpers.ts"
+import { native } from "./test-helpers/native.ts"
 
 vi.mock("node:fs", () => ({
   existsSync: vi.fn(),
@@ -306,9 +307,9 @@ describe("findExistingEnvFile", () => {
       return pathStr.endsWith(".env.local")
     })
 
-    const result = findExistingEnvFile("/test/dir")
-    expect(result).toBe("/test/dir/.env.local")
-    expect(existsSync).toHaveBeenCalledWith("/test/dir/.env.local")
+    const result = findExistingEnvFile(native("/test/dir"))
+    expect(result).toBe(native("/test/dir/.env.local"))
+    expect(existsSync).toHaveBeenCalledWith(native("/test/dir/.env.local"))
     expect(existsSync).toHaveBeenCalledTimes(1)
   })
 
@@ -318,10 +319,10 @@ describe("findExistingEnvFile", () => {
       return pathStr.endsWith(".env")
     })
 
-    const result = findExistingEnvFile("/test/dir")
-    expect(result).toBe("/test/dir/.env")
-    expect(existsSync).toHaveBeenCalledWith("/test/dir/.env.local")
-    expect(existsSync).toHaveBeenCalledWith("/test/dir/.env")
+    const result = findExistingEnvFile(native("/test/dir"))
+    expect(result).toBe(native("/test/dir/.env"))
+    expect(existsSync).toHaveBeenCalledWith(native("/test/dir/.env.local"))
+    expect(existsSync).toHaveBeenCalledWith(native("/test/dir/.env"))
     expect(existsSync).toHaveBeenCalledTimes(2)
   })
 
@@ -331,18 +332,18 @@ describe("findExistingEnvFile", () => {
       return pathStr.endsWith(".env.development.local")
     })
 
-    const result = findExistingEnvFile("/test/dir")
-    expect(result).toBe("/test/dir/.env.development.local")
-    expect(existsSync).toHaveBeenCalledWith("/test/dir/.env.local")
-    expect(existsSync).toHaveBeenCalledWith("/test/dir/.env")
-    expect(existsSync).toHaveBeenCalledWith("/test/dir/.env.development.local")
+    const result = findExistingEnvFile(native("/test/dir"))
+    expect(result).toBe(native("/test/dir/.env.development.local"))
+    expect(existsSync).toHaveBeenCalledWith(native("/test/dir/.env.local"))
+    expect(existsSync).toHaveBeenCalledWith(native("/test/dir/.env"))
+    expect(existsSync).toHaveBeenCalledWith(native("/test/dir/.env.development.local"))
     expect(existsSync).toHaveBeenCalledTimes(3)
   })
 
   test("should return null if no env files exist", () => {
     vi.mocked(existsSync).mockReturnValue(false)
 
-    const result = findExistingEnvFile("/test/dir")
+    const result = findExistingEnvFile(native("/test/dir"))
     expect(result).toBeNull()
     expect(existsSync).toHaveBeenCalledTimes(4)
   })
@@ -350,11 +351,11 @@ describe("findExistingEnvFile", () => {
   test("should check all variants in correct order", () => {
     vi.mocked(existsSync).mockReturnValue(false)
 
-    findExistingEnvFile("/test/dir")
+    findExistingEnvFile(native("/test/dir"))
 
-    expect(existsSync).toHaveBeenCalledWith("/test/dir/.env.local")
-    expect(existsSync).toHaveBeenCalledWith("/test/dir/.env")
-    expect(existsSync).toHaveBeenCalledWith("/test/dir/.env.development.local")
-    expect(existsSync).toHaveBeenCalledWith("/test/dir/.env.development")
+    expect(existsSync).toHaveBeenCalledWith(native("/test/dir/.env.local"))
+    expect(existsSync).toHaveBeenCalledWith(native("/test/dir/.env"))
+    expect(existsSync).toHaveBeenCalledWith(native("/test/dir/.env.development.local"))
+    expect(existsSync).toHaveBeenCalledWith(native("/test/dir/.env.development"))
   })
 })

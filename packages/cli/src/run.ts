@@ -1,7 +1,11 @@
 import { spawn } from "node:child_process";
 
-const quote = (argument: string) =>
-  /^[\w@%+=:,./~-]+$/.test(argument) ? argument : `"${argument.replaceAll('"', '\\"')}"`;
+const quote = (argument: string) => {
+  if (/["%\r\n]/.test(argument)) {
+    throw new Error(`The Windows command line cannot take ${JSON.stringify(argument)} as an argument.`);
+  }
+  return /^[\w@+=:,./~-]+$/.test(argument) ? argument : `"${argument}"`;
+};
 
 export interface RunOptions {
   cwd?: string;

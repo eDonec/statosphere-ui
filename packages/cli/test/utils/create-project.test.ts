@@ -1,3 +1,4 @@
+import { native } from "../test-helpers/native.ts"
 import {
   getPackageManager,
   getPackageManagerFromUserAgent,
@@ -101,12 +102,12 @@ describe("createProject", () => {
     vi.mocked(prompts).mockResolvedValue({ type: "site", name: "my-app" })
 
     const result = await createProject({
-      cwd: "/test",
+      cwd: native("/test"),
       force: false,
     })
 
     expect(result).toEqual({
-      projectPath: "/test/my-app",
+      projectPath: native("/test/my-app"),
       projectName: "my-app",
       template: "site",
     })
@@ -119,13 +120,13 @@ describe("createProject", () => {
     })
 
     const result = await createProject({
-      cwd: "/test",
+      cwd: native("/test"),
       force: false,
       monorepo: true,
     })
 
     expect(result).toEqual({
-      projectPath: "/test/my-monorepo",
+      projectPath: native("/test/my-monorepo"),
       projectName: "my-monorepo",
       template: "site",
     })
@@ -133,7 +134,7 @@ describe("createProject", () => {
 
   it("should throw error if project path already exists", async () => {
     vi.mocked(fs.existsSync).mockImplementation((path: any) => {
-      return path.toString().includes("existing-app/package.json")
+      return path.toString() === native("/test/existing-app/package.json")
     })
     vi.mocked(prompts).mockResolvedValue({ type: "site", name: "existing-app" })
 
@@ -142,7 +143,7 @@ describe("createProject", () => {
       .mockImplementation(() => undefined as never)
 
     await createProject({
-      cwd: "/test",
+      cwd: native("/test"),
       force: false,
     })
 
@@ -158,7 +159,7 @@ describe("createProject", () => {
       .mockImplementation(() => undefined as never)
 
     await createProject({
-      cwd: "/test",
+      cwd: native("/test"),
       force: false,
     })
 

@@ -10,6 +10,7 @@ import { massageTreeForFonts } from "../src/updaters/update-fonts.ts"
 import { updateTailwindConfig } from "../src/updaters/update-tailwind-config.ts"
 import fs from "../src/fs.ts"
 import { afterEach, describe, expect, it, vi } from "vitest"
+import { native } from "./test-helpers/native.ts"
 
 vi.mock("../src/registry/resolver.ts", () => ({
   resolveRegistryTree: vi.fn(),
@@ -118,14 +119,14 @@ function createMockConfig(overrides: Partial<Config> = {}): Config {
       hooks: "@/hooks",
     },
     resolvedPaths: {
-      cwd: "/apps/web",
-      tailwindConfig: "/apps/web/tailwind.config.ts",
-      tailwindCss: "/apps/web/app/globals.css",
-      utils: "/apps/web/lib/utils",
-      components: "/apps/web/components",
-      lib: "/apps/web/lib",
-      hooks: "/apps/web/hooks",
-      ui: "/apps/web/components/ui",
+      cwd: native("/apps/web"),
+      tailwindConfig: native("/apps/web/tailwind.config.ts"),
+      tailwindCss: native("/apps/web/app/globals.css"),
+      utils: native("/apps/web/lib/utils"),
+      components: native("/apps/web/components"),
+      lib: native("/apps/web/lib"),
+      hooks: native("/apps/web/hooks"),
+      ui: native("/apps/web/components/ui"),
     },
     ...overrides,
   } as Config
@@ -210,7 +211,7 @@ describe("addComponents workspace routing", () => {
     const uiConfig = createMockConfig({
       resolvedPaths: {
         ...appConfig.resolvedPaths,
-        cwd: "/packages/ui",
+        cwd: native("/packages/ui"),
       },
     })
 
@@ -230,27 +231,27 @@ describe("addComponents workspace routing", () => {
     const appConfig = createMockConfig()
     const uiConfig = createMockConfig({
       resolvedPaths: {
-        cwd: "/packages/ui",
-        tailwindConfig: "/packages/ui/tailwind.config.ts",
-        tailwindCss: "/packages/ui/src/globals.css",
-        utils: "/packages/ui/src/lib/utils",
-        components: "/packages/ui/src/components",
-        lib: "/packages/ui/src/lib",
-        hooks: "/packages/ui/src/hooks",
-        ui: "/packages/ui/src/components/ui",
+        cwd: native("/packages/ui"),
+        tailwindConfig: native("/packages/ui/tailwind.config.ts"),
+        tailwindCss: native("/packages/ui/src/globals.css"),
+        utils: native("/packages/ui/src/lib/utils"),
+        components: native("/packages/ui/src/components"),
+        lib: native("/packages/ui/src/lib"),
+        hooks: native("/packages/ui/src/hooks"),
+        ui: native("/packages/ui/src/components/ui"),
       },
     })
 
     const hooksConfig = createMockConfig({
       resolvedPaths: {
-        cwd: "/packages/ui",
-        tailwindConfig: "/packages/ui/tailwind.config.ts",
-        tailwindCss: "/packages/ui/src/globals.css",
-        utils: "/packages/ui/src/lib/utils",
-        components: "/packages/ui/src/components",
-        lib: "/packages/ui/src/lib",
-        hooks: "/packages/ui/src/hooks",
-        ui: "/packages/ui/src/components/ui",
+        cwd: native("/packages/ui"),
+        tailwindConfig: native("/packages/ui/tailwind.config.ts"),
+        tailwindCss: native("/packages/ui/src/globals.css"),
+        utils: native("/packages/ui/src/lib/utils"),
+        components: native("/packages/ui/src/components"),
+        lib: native("/packages/ui/src/lib"),
+        hooks: native("/packages/ui/src/hooks"),
+        ui: native("/packages/ui/src/components/ui"),
       },
     })
 
@@ -276,7 +277,7 @@ describe("addComponents workspace routing", () => {
       devDependencies: [],
     })
 
-    vi.mocked(findPackageRoot).mockResolvedValue("/packages/ui")
+    vi.mocked(findPackageRoot).mockResolvedValue(native("/packages/ui"))
 
     await addComponents(["sidebar"], appConfig, { silent: true })
 
@@ -311,26 +312,26 @@ describe("addComponents workspace routing", () => {
     const appConfig = createMockConfig()
     const uiConfig = createMockConfig({
       resolvedPaths: {
-        cwd: "/packages/ui",
-        tailwindConfig: "/packages/ui/tailwind.config.ts",
-        tailwindCss: "/packages/ui/src/globals.css",
-        utils: "/packages/ui/src/lib/utils",
-        components: "/packages/ui/src/components",
-        lib: "/packages/ui/src/lib",
-        hooks: "/packages/ui/src/hooks",
-        ui: "/packages/ui/src/components/ui",
+        cwd: native("/packages/ui"),
+        tailwindConfig: native("/packages/ui/tailwind.config.ts"),
+        tailwindCss: native("/packages/ui/src/globals.css"),
+        utils: native("/packages/ui/src/lib/utils"),
+        components: native("/packages/ui/src/components"),
+        lib: native("/packages/ui/src/lib"),
+        hooks: native("/packages/ui/src/hooks"),
+        ui: native("/packages/ui/src/components/ui"),
       },
     })
     const libConfig = createMockConfig({
       resolvedPaths: {
-        cwd: "/packages/ui",
-        tailwindConfig: "/packages/ui/tailwind.config.ts",
-        tailwindCss: "/packages/ui/src/globals.css",
-        utils: "/packages/ui/src/lib/utils",
-        components: "/packages/ui/src/components",
-        lib: "/packages/ui/src/lib",
-        hooks: "/packages/ui/src/hooks",
-        ui: "/packages/ui/src/components/ui",
+        cwd: native("/packages/ui"),
+        tailwindConfig: native("/packages/ui/tailwind.config.ts"),
+        tailwindCss: native("/packages/ui/src/globals.css"),
+        utils: native("/packages/ui/src/lib/utils"),
+        components: native("/packages/ui/src/components"),
+        lib: native("/packages/ui/src/lib"),
+        hooks: native("/packages/ui/src/hooks"),
+        ui: native("/packages/ui/src/components/ui"),
       },
     })
 
@@ -356,7 +357,7 @@ describe("addComponents workspace routing", () => {
       devDependencies: [],
     })
 
-    vi.mocked(findPackageRoot).mockResolvedValue("/packages/ui")
+    vi.mocked(findPackageRoot).mockResolvedValue(native("/packages/ui"))
 
     await addComponents(["button"], appConfig, { silent: true })
 
@@ -381,14 +382,14 @@ describe("addComponents workspace routing", () => {
     const appConfig = createMockConfig()
     const uiConfig = createMockConfig({
       resolvedPaths: {
-        cwd: "/packages/ui",
-        tailwindConfig: "/packages/ui/tailwind.config.ts",
-        tailwindCss: "/packages/ui/src/globals.css",
-        utils: "/packages/ui/src/lib/utils",
-        components: "/packages/ui/src/components",
-        lib: "/packages/ui/src/lib",
-        hooks: "/packages/ui/src/hooks",
-        ui: "/packages/ui/src/components/ui",
+        cwd: native("/packages/ui"),
+        tailwindConfig: native("/packages/ui/tailwind.config.ts"),
+        tailwindCss: native("/packages/ui/src/globals.css"),
+        utils: native("/packages/ui/src/lib/utils"),
+        components: native("/packages/ui/src/components"),
+        lib: native("/packages/ui/src/lib"),
+        hooks: native("/packages/ui/src/hooks"),
+        ui: native("/packages/ui/src/components/ui"),
       },
     })
 
@@ -408,7 +409,7 @@ describe("addComponents workspace routing", () => {
       devDependencies: [],
     })
 
-    vi.mocked(findPackageRoot).mockResolvedValue("/apps/web")
+    vi.mocked(findPackageRoot).mockResolvedValue(native("/apps/web"))
 
     await addComponents(["login-01"], appConfig, { silent: true })
 
@@ -426,14 +427,14 @@ describe("addComponents workspace routing", () => {
     const appConfig = createMockConfig()
     const uiConfig = createMockConfig({
       resolvedPaths: {
-        cwd: "/packages/ui",
-        tailwindConfig: "/packages/ui/tailwind.config.ts",
-        tailwindCss: "/packages/ui/src/globals.css",
-        utils: "/packages/ui/src/lib/utils",
-        components: "/packages/ui/src/components",
-        lib: "/packages/ui/src/lib",
-        hooks: "/packages/ui/src/hooks",
-        ui: "/packages/ui/src/components/ui",
+        cwd: native("/packages/ui"),
+        tailwindConfig: native("/packages/ui/tailwind.config.ts"),
+        tailwindCss: native("/packages/ui/src/globals.css"),
+        utils: native("/packages/ui/src/lib/utils"),
+        components: native("/packages/ui/src/components"),
+        lib: native("/packages/ui/src/lib"),
+        hooks: native("/packages/ui/src/hooks"),
+        ui: native("/packages/ui/src/components/ui"),
       },
     })
 
@@ -458,7 +459,7 @@ describe("addComponents workspace routing", () => {
       devDependencies: [],
     })
 
-    vi.mocked(findPackageRoot).mockResolvedValue("/packages/ui")
+    vi.mocked(findPackageRoot).mockResolvedValue(native("/packages/ui"))
 
     await addComponents(["sidebar"], appConfig, { silent: true })
 
@@ -483,14 +484,14 @@ describe("addComponents workspace routing", () => {
     const appConfig = createMockConfig()
     const uiConfig = createMockConfig({
       resolvedPaths: {
-        cwd: "/packages/ui",
-        tailwindConfig: "/packages/ui/tailwind.config.ts",
-        tailwindCss: "/packages/ui/src/globals.css",
-        utils: "/packages/ui/src/lib/utils",
-        components: "/packages/ui/src/components",
-        lib: "/packages/ui/src/lib",
-        hooks: "/packages/ui/src/hooks",
-        ui: "/packages/ui/src/components/ui",
+        cwd: native("/packages/ui"),
+        tailwindConfig: native("/packages/ui/tailwind.config.ts"),
+        tailwindCss: native("/packages/ui/src/globals.css"),
+        utils: native("/packages/ui/src/lib/utils"),
+        components: native("/packages/ui/src/components"),
+        lib: native("/packages/ui/src/lib"),
+        hooks: native("/packages/ui/src/hooks"),
+        ui: native("/packages/ui/src/components/ui"),
       },
     })
 
@@ -522,7 +523,7 @@ describe("addComponents workspace routing", () => {
       devDependencies: [],
     })
 
-    vi.mocked(findPackageRoot).mockResolvedValue("/packages/ui")
+    vi.mocked(findPackageRoot).mockResolvedValue(native("/packages/ui"))
 
     await addComponents(["sidebar"], appConfig, { silent: true })
 
@@ -552,14 +553,14 @@ describe("addComponents workspace routing", () => {
     const appConfig = createMockConfig()
     const uiConfig = createMockConfig({
       resolvedPaths: {
-        cwd: "/packages/ui",
-        tailwindConfig: "/packages/ui/tailwind.config.ts",
-        tailwindCss: "/packages/ui/src/globals.css",
-        utils: "/packages/ui/src/lib/utils",
-        components: "/packages/ui/src/components",
-        lib: "/packages/ui/src/lib",
-        hooks: "/packages/ui/src/hooks",
-        ui: "/packages/ui/src/components/ui",
+        cwd: native("/packages/ui"),
+        tailwindConfig: native("/packages/ui/tailwind.config.ts"),
+        tailwindCss: native("/packages/ui/src/globals.css"),
+        utils: native("/packages/ui/src/lib/utils"),
+        components: native("/packages/ui/src/components"),
+        lib: native("/packages/ui/src/lib"),
+        hooks: native("/packages/ui/src/hooks"),
+        ui: native("/packages/ui/src/components/ui"),
       },
     })
 
@@ -585,7 +586,7 @@ describe("addComponents workspace routing", () => {
       devDependencies: [],
     })
 
-    vi.mocked(findPackageRoot).mockResolvedValue("/packages/ui")
+    vi.mocked(findPackageRoot).mockResolvedValue(native("/packages/ui"))
 
     await addComponents(["some-component"], appConfig, { silent: true })
 
@@ -610,14 +611,14 @@ describe("addComponents workspace routing", () => {
     const appConfig = createMockConfig()
     const uiConfig = createMockConfig({
       resolvedPaths: {
-        cwd: "/packages/ui",
-        tailwindConfig: "/packages/ui/tailwind.config.ts",
-        tailwindCss: "/packages/ui/src/globals.css",
-        utils: "/packages/ui/src/lib/utils",
-        components: "/packages/ui/src/components",
-        lib: "/packages/ui/src/lib",
-        hooks: "/packages/ui/src/hooks",
-        ui: "/packages/ui/src/components/ui",
+        cwd: native("/packages/ui"),
+        tailwindConfig: native("/packages/ui/tailwind.config.ts"),
+        tailwindCss: native("/packages/ui/src/globals.css"),
+        utils: native("/packages/ui/src/lib/utils"),
+        components: native("/packages/ui/src/components"),
+        lib: native("/packages/ui/src/lib"),
+        hooks: native("/packages/ui/src/hooks"),
+        ui: native("/packages/ui/src/components/ui"),
       },
     })
 
@@ -636,7 +637,7 @@ describe("addComponents workspace routing", () => {
       devDependencies: [],
     } as any)
 
-    vi.mocked(findPackageRoot).mockResolvedValue("/packages/ui")
+    vi.mocked(findPackageRoot).mockResolvedValue(native("/packages/ui"))
 
     await addComponents(["button"], appConfig, { silent: true })
 
@@ -654,14 +655,14 @@ describe("addComponents workspace routing", () => {
     const appConfig = createMockConfig()
     const uiConfig = createMockConfig({
       resolvedPaths: {
-        cwd: "/packages/ui",
-        tailwindConfig: "/packages/ui/tailwind.config.ts",
-        tailwindCss: "/packages/ui/src/globals.css",
-        utils: "/packages/ui/src/lib/utils",
-        components: "/packages/ui/src/components",
-        lib: "/packages/ui/src/lib",
-        hooks: "/packages/ui/src/hooks",
-        ui: "/packages/ui/src/components/ui",
+        cwd: native("/packages/ui"),
+        tailwindConfig: native("/packages/ui/tailwind.config.ts"),
+        tailwindCss: native("/packages/ui/src/globals.css"),
+        utils: native("/packages/ui/src/lib/utils"),
+        components: native("/packages/ui/src/components"),
+        lib: native("/packages/ui/src/lib"),
+        hooks: native("/packages/ui/src/hooks"),
+        ui: native("/packages/ui/src/components/ui"),
       },
     })
 
@@ -691,7 +692,7 @@ describe("addComponents workspace routing", () => {
       devDependencies: [],
     })
 
-    vi.mocked(findPackageRoot).mockResolvedValue("/packages/ui")
+    vi.mocked(findPackageRoot).mockResolvedValue(native("/packages/ui"))
 
     await addComponents(["sidebar"], appConfig, { silent: true })
 
@@ -720,27 +721,27 @@ describe("addComponents workspace routing", () => {
 
     const uiPackageConfig = createMockConfig({
       resolvedPaths: {
-        cwd: "/packages/ui",
-        tailwindConfig: "/packages/ui/tailwind.config.ts",
-        tailwindCss: "/packages/ui/src/globals.css",
-        utils: "/packages/ui/src/lib/utils",
-        components: "/packages/ui/src/components",
-        lib: "/packages/ui/src/lib",
-        hooks: "/packages/ui/src/hooks",
-        ui: "/packages/ui/src/components/ui",
+        cwd: native("/packages/ui"),
+        tailwindConfig: native("/packages/ui/tailwind.config.ts"),
+        tailwindCss: native("/packages/ui/src/globals.css"),
+        utils: native("/packages/ui/src/lib/utils"),
+        components: native("/packages/ui/src/components"),
+        lib: native("/packages/ui/src/lib"),
+        hooks: native("/packages/ui/src/hooks"),
+        ui: native("/packages/ui/src/components/ui"),
       },
     })
 
     const hooksPackageConfig = createMockConfig({
       resolvedPaths: {
-        cwd: "/packages/hooks",
-        tailwindConfig: "/packages/hooks/tailwind.config.ts",
-        tailwindCss: "/packages/hooks/src/globals.css",
-        utils: "/packages/hooks/src/lib/utils",
-        components: "/packages/hooks/src/components",
-        lib: "/packages/hooks/src/lib",
-        hooks: "/packages/hooks/src/hooks",
-        ui: "/packages/hooks/src/components/ui",
+        cwd: native("/packages/hooks"),
+        tailwindConfig: native("/packages/hooks/tailwind.config.ts"),
+        tailwindCss: native("/packages/hooks/src/globals.css"),
+        utils: native("/packages/hooks/src/lib/utils"),
+        components: native("/packages/hooks/src/components"),
+        lib: native("/packages/hooks/src/lib"),
+        hooks: native("/packages/hooks/src/hooks"),
+        ui: native("/packages/hooks/src/components/ui"),
       },
     })
 
@@ -769,10 +770,10 @@ describe("addComponents workspace routing", () => {
 
     vi.mocked(findPackageRoot).mockImplementation(
       async (_cwd, resolvedPath) => {
-        if (resolvedPath.startsWith("/packages/hooks")) {
-          return "/packages/hooks"
+        if (resolvedPath.startsWith(native("/packages/hooks"))) {
+          return native("/packages/hooks")
         }
-        return "/packages/ui"
+        return native("/packages/ui")
       }
     )
 
@@ -866,14 +867,14 @@ export function ExampleCard() {
     const appConfig = createMockConfig()
     const uiConfig = createMockConfig({
       resolvedPaths: {
-        cwd: "/packages/ui",
-        tailwindConfig: "/packages/ui/tailwind.config.ts",
-        tailwindCss: "/packages/ui/src/globals.css",
-        utils: "/packages/ui/src/lib/utils",
-        components: "/packages/ui/src/components",
-        lib: "/packages/ui/src/lib",
-        hooks: "/packages/ui/src/hooks",
-        ui: "/packages/ui/src/components/ui",
+        cwd: native("/packages/ui"),
+        tailwindConfig: native("/packages/ui/tailwind.config.ts"),
+        tailwindCss: native("/packages/ui/src/globals.css"),
+        utils: native("/packages/ui/src/lib/utils"),
+        components: native("/packages/ui/src/components"),
+        lib: native("/packages/ui/src/lib"),
+        hooks: native("/packages/ui/src/hooks"),
+        ui: native("/packages/ui/src/components/ui"),
       },
     })
 
@@ -908,7 +909,7 @@ export function ExampleCard() {
       devDependencies: [],
     })
 
-    vi.mocked(findPackageRoot).mockResolvedValue("/packages/ui")
+    vi.mocked(findPackageRoot).mockResolvedValue(native("/packages/ui"))
 
     await addComponents(["button"], appConfig, { silent: true })
 
@@ -938,14 +939,14 @@ export function ExampleCard() {
       vi.mocked(getWorkspaceConfig).mockResolvedValue({
         ui: createMockConfig({
           resolvedPaths: {
-            cwd: "/repo/packages/ui",
-            tailwindConfig: "/repo/packages/ui/tailwind.config.ts",
-            tailwindCss: "/repo/packages/ui/src/globals.css",
-            utils: "/repo/packages/ui/src/lib/utils",
-            components: "/repo/packages/ui/src/components",
-            lib: "/repo/packages/ui/src/lib",
-            hooks: "/repo/packages/ui/src/hooks",
-            ui: "/repo/packages/ui/src/components/ui",
+            cwd: native("/repo/packages/ui"),
+            tailwindConfig: native("/repo/packages/ui/tailwind.config.ts"),
+            tailwindCss: native("/repo/packages/ui/src/globals.css"),
+            utils: native("/repo/packages/ui/src/lib/utils"),
+            components: native("/repo/packages/ui/src/components"),
+            lib: native("/repo/packages/ui/src/lib"),
+            hooks: native("/repo/packages/ui/src/hooks"),
+            ui: native("/repo/packages/ui/src/components/ui"),
           },
         }),
       })
@@ -955,14 +956,14 @@ export function ExampleCard() {
         devDependencies: [],
         tailwind: { config: { theme: { extend: { colors: {} } } } },
       })
-      vi.mocked(findPackageRoot).mockResolvedValue("/repo/packages/ui")
+      vi.mocked(findPackageRoot).mockResolvedValue(native("/repo/packages/ui"))
 
       await addComponents(
         ["sidebar"],
         createMockConfig({
           resolvedPaths: {
             ...createMockConfig().resolvedPaths,
-            cwd: "/repo/apps/web",
+            cwd: native("/repo/apps/web"),
           },
         }),
         { silent }
@@ -971,7 +972,7 @@ export function ExampleCard() {
       expect(updateTailwindConfig).toHaveBeenCalledWith(
         { theme: { extend: { colors: {} } } },
         expect.anything(),
-        expect.objectContaining({ silent: true, workspaceRoot: "/repo" })
+        expect.objectContaining({ silent: true, workspaceRoot: native("/repo") })
       )
       if (skipped && !silent) {
         expect(logger.warn).toHaveBeenCalledWith(warning)

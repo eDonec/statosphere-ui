@@ -167,6 +167,71 @@ test.describe("Sidebar", () => {
     await expect(page.locator("[data-sidebar=menu-skeleton-icon]")).toHaveCount(1);
   });
 
+  test("tooltip names a menu button only when the sidebar is closed to icons", async ({ page, visit }) => {
+    await visit("sidebar/Tips");
+    const design = page.getByRole("button", { name: "Design" });
+    const tip = page.locator("[data-slot=tooltip-content]", { hasText: "About Design" });
+    await expect(design).toHaveAttribute("data-slot", "sidebar-menu-button");
+    await design.hover();
+    await expect(design).toHaveAttribute("data-popup-open", "");
+    await expect(tip).toBeHidden();
+    await trigger(page).click();
+    await settled(page);
+    await design.hover();
+    await expect(tip).toBeVisible();
+    await settled(page);
+    const [button, popup] = [(await design.boundingBox())!, (await tip.boundingBox())!];
+    expect(popup.x).toBeGreaterThanOrEqual(button.x + button.width);
+    expect(Math.abs(popup.y + popup.height / 2 - button.y - button.height / 2)).toBeLessThan(2);
+  });
+
+  test("tooltip takes the props of TooltipContent, and works with render", async ({ page, visit }) => {
+    await visit("sidebar/Tips");
+    await trigger(page).click();
+    await settled(page);
+    const travel = page.getByRole("link", { name: "Travel" });
+    const tip = page.locator("[data-slot=tooltip-content]", { hasText: "About Travel" });
+    await expect(travel).toHaveAttribute("data-active");
+    await travel.hover();
+    await expect(tip).toBeVisible();
+    await expect(tip).toHaveClass(/text-lg/);
+    await expect(tip.locator("b")).toHaveText("About Travel");
+    await settled(page);
+    const [link, popup] = [(await travel.boundingBox())!, (await tip.boundingBox())!];
+    expect(popup.y).toBeGreaterThanOrEqual(link.y + link.height);
+  });
+
+  test("a button with a tooltip can open a menu, and both stand beside it", async ({ page, visit }) => {
+    await visit("sidebar/Tips");
+    await trigger(page).click();
+    await settled(page);
+    const team = page.getByRole("button", { name: "Team" });
+    const tip = page.locator("[data-slot=tooltip-content]", { hasText: "About Team" });
+    await team.hover();
+    await expect(tip).toBeVisible();
+    await settled(page);
+    const at = (await team.boundingBox())!;
+    expect(Math.abs((await tip.boundingBox())!.x - at.x - at.width)).toBeLessThan(12);
+    await team.click();
+    const menu = page.getByRole("menu");
+    await expect(menu).toBeVisible();
+    await expect(tip).toBeHidden();
+    await settled(page);
+    expect(Math.abs((await menu.boundingBox())!.x - at.x - at.width)).toBeLessThan(12);
+  });
+
+  test("tooltip stays away on a small screen", async ({ page, visit }) => {
+    await visit("sidebar/Tips");
+    await trigger(page).click();
+    await page.setViewportSize(small);
+    await trigger(page).click();
+    await expect(sheet(page)).toBeVisible();
+    const design = page.getByRole("button", { name: "Design" });
+    await design.hover();
+    await expect(design).toHaveAttribute("data-popup-open", "");
+    await expect(page.locator("[data-slot=tooltip-content]", { hasText: "About Design" })).toBeHidden();
+  });
+
   test("a group label can be the trigger of a collapsible", async ({ page, visit }) => {
     await visit("sidebar/Folding");
     const label = page.getByRole("button", { name: "Help" });
@@ -186,6 +251,7 @@ test.describe("Sidebar", () => {
     await expect(second).toHaveAttribute("data-state", "collapsed");
     await expect(first).toHaveAttribute("data-state", "expanded");
     await page.setViewportSize(small);
+    await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
     await page.keyboard.press("Control+b");
     await expect(sheet(page)).toBeVisible();
     await expect(sheet(page).getByLabel("Search")).toBeVisible();

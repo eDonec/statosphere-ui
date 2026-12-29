@@ -9,6 +9,7 @@ import { Button, type ButtonProps } from "./button";
 import { Input } from "./input";
 import { Separator, type SeparatorProps } from "./separator";
 import { Skeleton } from "./skeleton";
+import { Tooltip, TooltipContent, type TooltipContentProps, TooltipTrigger } from "./tooltip";
 
 export const SidebarContext = $context.live<{ open: boolean; openMobile: boolean; isMobile: boolean }>();
 const SidebarRoot = $context<{ open: boolean; memory?: string }>();
@@ -245,9 +246,7 @@ export function SidebarGroupLabel({ class: look, render, children, ...props }: P
   const attributes = { "data-slot": "sidebar-group-label", "data-sidebar": "group-label" };
   const own = cn("cn-sidebar-group-label flex shrink-0 items-center outline-hidden [&>svg]:shrink-0", look);
   return render ? (
-    <Part render={render} attributes={{ ...attributes, ...(props as Attributes), class: own }}>
-      {children}
-    </Part>
+    <Part render={render} attributes={{ ...attributes, ...(props as Attributes), class: own }} children={children} />
   ) : (
     <div {...attributes} {...(slot?.attributes as object | undefined)} {...props} class={cn(own, slot?.attributes.class)}>
       <Slot.Provider value={null}>{children ?? slot?.children}</Slot.Provider>
@@ -263,9 +262,7 @@ export function SidebarGroupAction({ class: look, render, children, ...props }: 
   const attributes = { "data-slot": "sidebar-group-action", "data-sidebar": "group-action" };
   const own = cn("cn-sidebar-group-action aspect-square", action, look);
   return render ? (
-    <Part render={render} attributes={{ ...attributes, ...(props as Attributes), class: own }}>
-      {children}
-    </Part>
+    <Part render={render} attributes={{ ...attributes, ...(props as Attributes), class: own }} children={children} />
   ) : (
     <button type="button" {...attributes} {...slot?.attributes} {...props} class={cn(own, slot?.attributes.class)}>
       <Slot.Provider value={null}>{children ?? slot?.children}</Slot.Provider>
@@ -303,18 +300,32 @@ const looks = {
 const sidebarMenuButtonVariants = variants(base, { variants: looks, defaults: { variant: "default", size: "default" } });
 
 export type SidebarMenuButtonProps = Props<"button"> &
-  VariantProps<typeof sidebarMenuButtonVariants> & { render?: Render; isActive?: boolean; tooltip?: string };
+  VariantProps<typeof sidebarMenuButtonVariants> & { render?: Render; isActive?: boolean; tooltip?: string | TooltipContentProps };
 
-export function SidebarMenuButton({
+export function SidebarMenuButton({ tooltip, ...props }: SidebarMenuButtonProps) {
+  if (!tooltip) return <MenuButton {...props} />;
+  const { children, class: look, ...content }: TooltipContentProps = typeof tooltip === "string" ? { children: tooltip } : tooltip;
+  return (
+    <Tooltip>
+      <TooltipTrigger data-slot="sidebar-menu-button" render={<MenuButton {...props} />} />
+      <Slot.Provider value={null}>
+        <TooltipContent side="right" align="center" class={cn("not-group-data-[collapsible=icon]:hidden max-md:hidden", look)} {...content}>
+          {children}
+        </TooltipContent>
+      </Slot.Provider>
+    </Tooltip>
+  );
+}
+
+function MenuButton({
   render,
   isActive = false,
   variant = "default",
   size = "default",
-  tooltip,
   class: look,
   children,
   ...props
-}: SidebarMenuButtonProps) {
+}: Omit<SidebarMenuButtonProps, "tooltip">) {
   const slot = $use(Slot);
   const own = cn(base, look);
   const attributes = { "data-slot": "sidebar-menu-button", "data-sidebar": "menu-button", "data-size": size };
@@ -327,9 +338,8 @@ export function SidebarMenuButton({
         "data-active": isActive || undefined,
         class: `${own} ${looks.variant[variant]} ${looks.size[size]}`,
       }}
-    >
-      {children}
-    </Part>
+      children={children}
+    />
   ) : (
     <button
       type="button"
@@ -355,9 +365,7 @@ export function SidebarMenuAction({ class: look, render, showOnHover = false, ch
     look,
   );
   return render ? (
-    <Part render={render} attributes={{ ...attributes, ...(props as Attributes), class: own }}>
-      {children}
-    </Part>
+    <Part render={render} attributes={{ ...attributes, ...(props as Attributes), class: own }} children={children} />
   ) : (
     <button type="button" {...attributes} {...slot?.attributes} {...props} class={cn(own, slot?.attributes.class)}>
       <Slot.Provider value={null}>{children ?? slot?.children}</Slot.Provider>
@@ -414,9 +422,7 @@ export function SidebarMenuSubButton({
     look,
   );
   return render ? (
-    <Part render={render} attributes={{ ...attributes, ...(props as Attributes), "data-active": isActive || undefined, class: own }}>
-      {children}
-    </Part>
+    <Part render={render} attributes={{ ...attributes, ...(props as Attributes), "data-active": isActive || undefined, class: own }} children={children} />
   ) : (
     <a {...attributes} {...(slot?.attributes as object | undefined)} {...props} data-active={isActive || undefined} class={cn(own, slot?.attributes.class)}>
       <Slot.Provider value={null}>{children ?? slot?.children}</Slot.Provider>

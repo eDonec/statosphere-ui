@@ -29,6 +29,8 @@ import {
   SidebarTrigger,
 } from "@statosphere/ui/sidebar";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@statosphere/ui/collapsible";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@statosphere/ui/dropdown-menu";
+import { TooltipProvider } from "@statosphere/ui/tooltip";
 import { record } from "../record";
 
 const Frame = ({ provider, children, ...props }: SidebarProps & { provider?: Omit<SidebarProviderProps, "open" | "onOpenChange" | "onClick"> }) => (
@@ -184,6 +186,43 @@ export const Hook = () => (
       <button type="button" data-sidebar="trigger" onClick={(event) => event.preventDefault()}>Refused</button>
     </SidebarInset>
   </SidebarProvider>
+);
+
+export const Tips = () => (
+  <TooltipProvider>
+    <SidebarProvider remember={false}>
+      <Sidebar collapsible="icon">
+        <SidebarContent>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton tooltip="About Design">
+                <FrameIcon />
+                <span>Design</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton isActive tooltip={{ children: <b>About Travel</b>, side: "bottom", class: "text-lg" }} render={(props) => <a href="#travel" {...props} />}>
+                <MapIcon />
+                <span>Travel</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <DropdownMenu>
+                <DropdownMenuTrigger render={<SidebarMenuButton tooltip="About Team" />}>
+                  <PlusIcon />
+                  <span>Team</span>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent side="right">
+                  <DropdownMenuItem>Acme</DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarContent>
+      </Sidebar>
+      <SidebarTrigger />
+    </SidebarProvider>
+  </TooltipProvider>
 );
 
 export const Folding = () => (

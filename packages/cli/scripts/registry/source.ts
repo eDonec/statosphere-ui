@@ -22,7 +22,7 @@ const KINDS: { from: string; to: string; type: FileType }[] = [
 ];
 const PACKAGE = "@statosphere/ui";
 const ICON_PLACEHOLDER = "@/registry/icons/icon-placeholder";
-const PROVIDED_BY_CLI = new Set(["icons", "icons/icon", "lib/icon-library"]);
+const PROVIDED_BY_CLI = new Set(["icons", "icons/icon", "lib/icon-library", "lib/menu-color"]);
 const SOURCE = /\.tsx?$/;
 
 const listFiles = (folder: string): string[] =>
@@ -120,11 +120,17 @@ export function readBlocks(folder: string, components: Map<string, SourceFile>):
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
+const withoutMenuColor = (code: string) =>
+  code
+    .replace(/^import \{ colored, MenuColor \} from "[^"]*";\n/m, "")
+    .replaceAll("  const color = $use(MenuColor);\n", "")
+    .replaceAll(/\bcolored\((\s*)color,\s*/g, "cn($1");
+
 function readSource(
   file: string,
   { source, path, type, paths }: { source: string; path: string; type: FileType; paths: Map<string, string> },
 ): SourceFile {
-  const code = readFileSync(file, "utf8").replaceAll("\r\n", "\n");
+  const code = withoutMenuColor(readFileSync(file, "utf8").replaceAll("\r\n", "\n"));
   const imports = new Set<string>();
   const packages = new Set<string>();
   const edits: TextEdit[] = [];

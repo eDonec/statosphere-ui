@@ -4,6 +4,7 @@ import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
 import { type Change, ChoiceStore, isText, jsonOf, keyOf, labelOf, textOf } from "../lib/listbox";
 import { MenuGroup, MenuLabel } from "../lib/menu";
+import { colored, MenuColor } from "../lib/menu-color";
 import { type Placement, offsets, placed } from "../lib/placement";
 import type { Props } from "../lib/props";
 import { ButtonPart, type PartProps } from "../lib/slot";
@@ -343,6 +344,7 @@ export type ComboboxContentProps = Props<"div"> & Placement & { anchor?: string 
 
 export function ComboboxContent({ class: look, side = "bottom", sideOffset = 6, align = "start", alignOffset = 0, anchor, style, children, ...props }: ComboboxContentProps) {
   const { id, parts, modal, options } = $use(ComboboxContext);
+  const color = $use(MenuColor);
   return (
     <div class="anchoring">
       <div
@@ -356,7 +358,8 @@ export function ComboboxContent({ class: look, side = "bottom", sideOffset = 6, 
         data-align={align}
         data-chips={anchor !== undefined || parts.chips ? "true" : "false"}
         data-modal={modal || undefined}
-        class={cn(
+        class={colored(
+          color,
           placed(side, align),
           "outline-none",
           "cn-combobox-content cn-combobox-content-logical cn-menu-target cn-menu-translucent group/combobox-content max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] origin-(--transform-origin) data-[chips=true]:min-w-(--anchor-width)",

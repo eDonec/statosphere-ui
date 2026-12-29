@@ -262,6 +262,8 @@ Builds the example of ours and the same file of the reference with React, opens 
 
 Two differences of an open list are on purpose, both seen when the list has little room below its trigger. A Select over its trigger shows all rows that fit in the window; Base UI measures the list while it still hangs below the trigger, and hides rows that would fit until the visitor scrolls. A Combobox fills the room down to 5 pixels from the edge; shadcn takes 36 pixels off for a search field in the popup, also when there is none. The text of an open menu or list can differ on every letter with the shapes the same: Chromium smooths ours in colour and shadcn's in grey.
 
+One difference of an open list is not on purpose. When the trigger of an open Select moves or grows, by 1 pixel or more, Chromium and WebKit set a list that the visitor has scrolled back by 80 to 200 pixels, because the list is for a moment laid out taller than it stays. Firefox does not, and shadcn's moves by 7 pixels at most.
+
 `node scripts/port-example.ts dialog-demo` writes a first draft of an example from the reference: imports, attribute names, `useState`, translations. Read it before you keep it.
 
 ## Blocks

@@ -5,6 +5,7 @@ import { STYLES } from "../../../ui/src/themes/styles.ts"
 import { buildRegistry } from "../../scripts/registry/build.ts"
 import fs from "../../src/fs.ts"
 import { registryItemSchema, registrySchema } from "../../src/schema/schema.ts"
+import { transformMenu } from "../../src/transformers/transform-menu.ts"
 import { withTempDir } from "../test-helpers/index.ts"
 
 const UI = path.resolve(import.meta.dirname, "../../../ui")
@@ -77,6 +78,30 @@ describe("the public registry of packages/ui", () => {
           `${name}/${file}`
         ).toBeNull()
         expect(text, `${name}/${file}`).not.toMatch(/from \\"\.\.?\//)
+      }
+    }
+  }, 60000)
+
+  it("gives every popup of a menu the colour that a project chose, as plain classes", async () => {
+    const popups = { "dropdown-menu": 2, "context-menu": 2, select: 1, combobox: 1 }
+    for (const { name } of STYLES) {
+      for (const [item, count] of Object.entries(popups)) {
+        const { files } = await fs.readJson(path.join(output, `styles/${name}/${item}.json`))
+        const { content } = files.find((file: { path: string }) => file.path.endsWith(`ui/${item}.tsx`))
+        expect(content).not.toMatch(/MenuColor|colored\(/)
+        for (const menuColor of ["default", "inverted", "default-translucent", "inverted-translucent"] as const) {
+          const written = await transformMenu(content, { config: { menuColor } } as Parameters<typeof transformMenu>[1])
+          const times = (pattern: RegExp) => written.match(pattern)?.length ?? 0
+          expect({
+            markers: times(/cn-menu-/g),
+            dark: times(/"(?:[^"]* )?dark(?: [^"]*)?"/g),
+            translucent: times(/before:backdrop-blur-2xl/g),
+          }, `${name}/${item} ${menuColor}`).toEqual({
+            markers: 0,
+            dark: menuColor.startsWith("inverted") ? count : 0,
+            translucent: menuColor.endsWith("translucent") ? count : 0,
+          })
+        }
       }
     }
   }, 60000)

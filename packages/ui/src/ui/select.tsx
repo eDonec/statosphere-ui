@@ -4,6 +4,7 @@ import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
 import { type Change, ChoiceStore, flat, type Groups, type Items, isText, jsonOf, keyOf, labelOf, textOf } from "../lib/listbox";
 import { MenuGroup, MenuLabel } from "../lib/menu";
+import { colored, MenuColor } from "../lib/menu-color";
 import { type Placement, offsets, placed } from "../lib/placement";
 import type { Props } from "../lib/props";
 import { styled } from "../lib/style";
@@ -189,6 +190,7 @@ export type SelectContentProps = Props<"div"> & Placement & { alignItemWithTrigg
 
 export function SelectContent({ class: look, side = "bottom", sideOffset = 4, align = "center", alignOffset = 0, alignItemWithTrigger = true, finalFocus, style, children, ...props }: SelectContentProps) {
   const { id, labels, multiple, modal, plain, begin } = $use(SelectContext);
+  const color = $use(MenuColor);
   return (
     <div class="anchoring">
       <div
@@ -199,7 +201,8 @@ export function SelectContent({ class: look, side = "bottom", sideOffset = 4, al
         data-side={side}
         data-align={align}
         data-modal={modal || undefined}
-        class={cn(
+        class={colored(
+          color,
           placed(side, align),
           "over-trigger outline-none",
           "cn-select-content cn-select-content-logical cn-menu-target cn-menu-translucent isolate z-50 max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto data-[align-trigger=true]:animate-none",

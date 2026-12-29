@@ -240,6 +240,7 @@ test.describe("Select", () => {
       const { x, y } = await middle(trigger(page));
       await page.mouse.move(x, y);
       await page.mouse.down();
+      await settled(page);
       const to = await middle(option(page, "Cherry"));
       await page.mouse.move(to.x, to.y, { steps: 8 });
       await page.mouse.up();
@@ -640,6 +641,7 @@ test.describe("Select", () => {
         const { x, y } = await middle(trigger(page));
         await page.mouse.move(x, y);
         await page.mouse.down();
+        await settled(page);
         const to = await middle(option(page, row));
         await page.mouse.move(to.x, to.y, { steps: 8 });
         await page.mouse.up();
@@ -653,6 +655,7 @@ test.describe("Select", () => {
       const { x, y } = await middle(trigger(page));
       await page.mouse.move(x, y);
       await page.mouse.down();
+      await settled(page);
       const to = await middle(option(page, "Banana"));
       await page.mouse.move(to.x, to.y, { steps: 8 });
       await page.mouse.up();
@@ -859,6 +862,7 @@ test.describe("Select", () => {
       const at = await middle(trigger(page));
       await page.mouse.move(at.x, at.y);
       await page.mouse.down();
+      await settled(page);
       const to = await middle(option(page, "Cherry"));
       await page.mouse.move(to.x, to.y - 6);
       await page.mouse.move(to.x, to.y - 2);

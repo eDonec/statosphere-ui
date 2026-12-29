@@ -2,6 +2,7 @@ import hover from "../behaviours/hover.client";
 import popover from "../behaviours/popover.client";
 import popoverFocus from "../behaviours/popover-focus.client";
 import severalTriggers from "../behaviours/several-triggers.client";
+import shield from "../behaviours/shield.client";
 import type { Children } from "statosphere";
 import { cn } from "../lib/cn";
 import { type Placement, offsets, placed } from "../lib/placement";
@@ -102,6 +103,7 @@ export function PopoverContent({ side = "bottom", align = "center", sideOffset =
         {...props}
         use={popover.with({ open: open || undefined })}
       />
+      {modal && <span hidden use={shield.with({ of: id })} />}
       {(initialFocus || finalFocus !== undefined) && <span hidden use={popoverFocus.with({ of: id, first: initialFocus, last: finalFocus })} />}
     </div>
   );

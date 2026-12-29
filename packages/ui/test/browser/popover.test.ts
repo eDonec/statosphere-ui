@@ -107,6 +107,16 @@ test.describe("Popover", () => {
     await expect(page.locator("html")).not.toHaveCSS("overflow", "hidden");
   });
 
+  test("modal and open from the start, it keeps a press outside from the page", async ({ page, visit }) => {
+    await visit("popover/ModalOpen");
+    await expect(popup(page)).toBeVisible();
+    const covered = () => page.evaluate(() => document.elementFromPoint(900, 600)?.hasAttribute("data-shield"));
+    await expect.poll(covered).toBe(true);
+    await page.mouse.click(900, 600);
+    await expect(popup(page)).toHaveCount(0);
+    await expect.poll(covered).toBe(false);
+  });
+
   test("a disabled trigger does not open it, by click or hover", async ({ page, visit }) => {
     await visit("popover/Off");
     for (const name of ["Open Popover", "Open hovered"]) {

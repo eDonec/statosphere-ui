@@ -1,6 +1,5 @@
 import { tabbables } from "../lib/tabbable";
 import { clickedOutside, opener, reflect, resized, seen, triggersOf } from "./popup";
-import { shield } from "./shield";
 
 export default (popup: HTMLElement, { open }: { open?: boolean }) => {
   const stop = new AbortController();
@@ -42,7 +41,6 @@ export default (popup: HTMLElement, { open }: { open?: boolean }) => {
     const [one] = tabbables(popup);
     (popup.querySelector<HTMLElement>("[autofocus]") ?? (touched ? popup : (one ?? popup))).focus({ preventScroll: true });
   };
-  shield(popup, signal);
   clickedOutside(popup, triggers, signal, dismiss);
   popup.addEventListener("focusin", () => (within = true), { signal });
 

@@ -56,6 +56,11 @@ export const Modal = () => (
     <button type="button">After</button>
   </div>
 );
+export const ModalOpen = () => (
+  <div style="height: 3000px">
+    <Sample root={{ modal: true, defaultOpen: true }} />
+  </div>
+);
 export const Off = () => (
   <div>
     <Sample trigger={{ disabled: true }} />

@@ -281,7 +281,7 @@ export const PopupRefused = () => <Watch refuse="change"><Search multiple /></Wa
 export const InputDisabled = () => <Watch><Fruit disabled={false} input={{ disabled: true }} /></Watch>;
 export const NotReadOnly = () => <Watch><Fruit readOnly={false} disabled={false} /></Watch>;
 export const AutoComplete = () => <Watch><Fruit autoComplete="country-name" /></Watch>;
-export const Wide = () => <Watch><Fruit modal content={{ style: { width: "calc(100vw - 10px)", maxWidth: "none" } }} /></Watch>;
+export const Wide = () => <Watch><Fruit modal content={{ style: { width: "calc(100vw - 10px)", "max-width": "none" } }} /></Watch>;
 export const Narrow = () => <Watch><Fruit modal /></Watch>;
 export const Long = () => <Watch><Fruit defaultValue="Banana" defaultInputValue={"long ".repeat(80)} /></Watch>;
 

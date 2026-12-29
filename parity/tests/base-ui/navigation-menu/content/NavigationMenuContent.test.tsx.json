@@ -46,11 +46,25 @@
     "<NavigationMenu.Content /> > Base UI component API > prop: className > should apply the className when passed as a string": {
       "excluded": "The source skips this case itself."
     },
-    "<NavigationMenu.Content /> > server-side rendering > keeps the content mounted (hidden) in the DOM when keepMounted is true": "open",
-    "<NavigationMenu.Content /> > server-side rendering > does not keep the content mounted in the DOM when keepMounted is false": "open",
-    "<NavigationMenu.Content /> > keeps the content mounted (hidden) post-hydration when keepMounted is true": "open",
-    "<NavigationMenu.Content /> > does not keep the content mounted post-hydration when keepMounted is false": "open",
-    "<NavigationMenu.Content /> > moves content into the popup and keeps it there when switching triggers": "open",
-    "<NavigationMenu.Content /> > keeps content mounted inside the popup when closed if the portal is kept mounted": "open"
+    "<NavigationMenu.Content /> > server-side rendering > keeps the content mounted (hidden) in the DOM when keepMounted is true": {
+      "covered": "packages/ui/test/browser/navigation-menu.test.ts > Navigation Menu > the contents are in the page, hidden, and move into the popup"
+    },
+    "<NavigationMenu.Content /> > server-side rendering > does not keep the content mounted in the DOM when keepMounted is false": {
+      "covered": "packages/ui/test/browser/navigation-menu.test.ts > Navigation Menu > the contents are in the page, hidden, and move into the popup",
+      "difference": "The contents are in the page from the start, hidden, whatever `keepMounted` says: there is no renderer in the browser that could add them, and a search engine and a page without script have them too."
+    },
+    "<NavigationMenu.Content /> > keeps the content mounted (hidden) post-hydration when keepMounted is true": {
+      "covered": "packages/ui/test/browser/navigation-menu.test.ts > Navigation Menu > the contents are in the page, hidden, and move into the popup"
+    },
+    "<NavigationMenu.Content /> > does not keep the content mounted post-hydration when keepMounted is false": {
+      "covered": "packages/ui/test/browser/navigation-menu.test.ts > Navigation Menu > the contents are in the page, hidden, and move into the popup",
+      "difference": "The contents are in the page from the start, hidden, whatever `keepMounted` says: there is no renderer in the browser that could add them, and a search engine and a page without script have them too."
+    },
+    "<NavigationMenu.Content /> > moves content into the popup and keeps it there when switching triggers": {
+      "ported": "packages/ui/test/browser/navigation-menu.test.ts > Navigation Menu > the contents are in the page, hidden, and move into the popup"
+    },
+    "<NavigationMenu.Content /> > keeps content mounted inside the popup when closed if the portal is kept mounted": {
+      "ported": "packages/ui/test/browser/navigation-menu.test.ts > Navigation Menu > the contents are in the page, hidden, and move into the popup"
+    }
   }
 }

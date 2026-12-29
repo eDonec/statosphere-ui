@@ -22,6 +22,12 @@
     "e2e > <Menu /> > <Menu.LinkItem /> > navigates on click": "open",
     "e2e > <Menu /> > <Menu.LinkItem /> > navigates on Enter key press": "open",
     "e2e > <Menu /> > <Menu.LinkItem /> > navigates when rendering React Router Link component": "open",
-    "e2e > <NavigationMenu /> > keeps the inline branch open while moving across the submenu gap into the popup": "open"
+    "e2e > <NavigationMenu /> > keeps the inline branch open while moving across the submenu gap into the popup": {
+      "covered": [
+        "packages/ui/test/browser/navigation-menu.test.ts > Navigation Menu > hover > another item on the way to the popup changes nothing",
+        "packages/ui/test/browser/navigation-menu.test.ts > Navigation Menu > nested menus > open on hover inside the open one, and all close when the pointer leaves"
+      ],
+      "difference": "shadcn exports no viewport, so a nested menu has a popup of its own and no inline one. The same scenario runs on that."
+    }
   }
 }

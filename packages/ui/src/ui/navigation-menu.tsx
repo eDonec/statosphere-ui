@@ -1,4 +1,4 @@
-import navigation from "../behaviours/navigation-menu.client";
+import navigation, { type NavigationMenuOptions } from "../behaviours/navigation-menu.client";
 import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
 import type { NavigationMenuValue } from "../lib/navigation-menu";
@@ -7,7 +7,7 @@ import type { Props } from "../lib/props";
 import { type Attributes, ButtonPart, Part, type PartProps, type Render } from "../lib/slot";
 import { variants } from "../lib/variants";
 
-const Root = $context<{ id: string; first: string | undefined } | null>(null);
+const Root = $context<{ id: string; first: string | undefined; options: NavigationMenuOptions } | null>(null);
 const Item = $context<string>();
 
 const written = (value: NavigationMenuValue | null | undefined): string | undefined => JSON.stringify(value ?? undefined);
@@ -35,20 +35,20 @@ export function NavigationMenu({
   ...props
 }: NavigationMenuProps) {
   const id = $id();
-  const nested = $use(Root) !== null;
+  const outer = $use(Root);
   return (
     <nav
       data-slot="navigation-menu"
-      role={nested ? "presentation" : undefined}
+      role={outer ? "presentation" : undefined}
       class={cn("cn-navigation-menu group/navigation-menu relative flex max-w-max flex-1 items-center justify-center", look)}
       {...props}
       data-value={JSON.stringify((value === undefined ? defaultValue : value) ?? undefined)}
       onNavigationMenuChange={(event) => {
         onValueChange?.(event.detail.value, event);
       }}
-      use={navigation.with({ delay, closeDelay, vertical: orientation === "vertical" || undefined, nested: nested || undefined, controlled: value !== undefined || undefined })}
+      data-controlled={value !== undefined || undefined}
     >
-      <Root.Provider value={{ id, first: written(defaultValue) }}>
+      <Root.Provider value={{ id, first: written(defaultValue), options: { delay, closeDelay, vertical: orientation === "vertical" || undefined, nested: outer ? true : undefined } }}>
         {children}
         <NavigationMenuPositioner align={align} />
       </Root.Provider>
@@ -56,17 +56,35 @@ export function NavigationMenu({
   );
 }
 
-export function NavigationMenuList({ class: look, ...props }: Props<"ul">) {
-  return <ul data-slot="navigation-menu-list" class={cn("cn-navigation-menu-list group flex flex-1 list-none items-center justify-center", look)} {...props} />;
+export function NavigationMenuList({ class: look, render, children, ...props }: Props<"ul"> & { render?: Render }) {
+  const attributes = {
+    "data-slot": "navigation-menu-list",
+    class: cn("cn-navigation-menu-list group flex flex-1 list-none items-center justify-center", look),
+  } as const;
+  return render ? (
+    <Part render={render} attributes={{ ...attributes, ...(props as Attributes) }}>
+      {children}
+    </Part>
+  ) : (
+    <ul {...attributes} {...props}>
+      {children}
+    </ul>
+  );
 }
 
-export type NavigationMenuItemProps = Omit<Props<"li">, "value"> & { value?: NavigationMenuValue };
+export type NavigationMenuItemProps = Omit<Props<"li">, "value"> & { value?: NavigationMenuValue; render?: Render };
 
-export function NavigationMenuItem({ class: look, value, children, ...props }: NavigationMenuItemProps) {
+export function NavigationMenuItem({ class: look, value, render, children, ...props }: NavigationMenuItemProps) {
   const id = $id();
-  return (
-    <li data-slot="navigation-menu-item" class={cn("cn-navigation-menu-item relative", look)} {...props}>
-      <Item.Provider value={written(value ?? id)!}>{children}</Item.Provider>
+  const attributes = { "data-slot": "navigation-menu-item", class: cn("cn-navigation-menu-item relative", look) } as const;
+  const content = <Item.Provider value={written(value ?? id)!}>{children}</Item.Provider>;
+  return render ? (
+    <Part render={render} attributes={{ ...attributes, ...(props as Attributes) }}>
+      {content}
+    </Part>
+  ) : (
+    <li {...attributes} {...props}>
+      {content}
     </li>
   );
 }
@@ -106,17 +124,23 @@ export function NavigationMenuTrigger({ class: look, disabled = false, children,
   );
 }
 
-export function NavigationMenuContent({ class: look, ...props }: Props<"div">) {
-  return (
-    <div
-      data-slot="navigation-menu-content"
-      hidden
-      class={cn(
-        "cn-navigation-menu-content data-ending-style:data-activation-direction=left:translate-x-[50%] data-ending-style:data-activation-direction=right:translate-x-[-50%] data-starting-style:data-activation-direction=left:translate-x-[-50%] data-starting-style:data-activation-direction=right:translate-x-[50%] h-full w-auto transition-[opacity,transform,translate] duration-[0.35s] data-ending-style:opacity-0 data-starting-style:opacity-0 **:data-[slot=navigation-menu-link]:focus:ring-0 **:data-[slot=navigation-menu-link]:focus:outline-none",
-        look,
-      )}
-      {...props}
-    />
+export function NavigationMenuContent({ class: look, render, children, ...props }: Props<"div"> & { render?: Render }) {
+  const attributes = {
+    "data-slot": "navigation-menu-content",
+    hidden: true,
+    class: cn(
+      "cn-navigation-menu-content data-ending-style:data-activation-direction=left:translate-x-[50%] data-ending-style:data-activation-direction=right:translate-x-[-50%] data-starting-style:data-activation-direction=left:translate-x-[-50%] data-starting-style:data-activation-direction=right:translate-x-[50%] h-full w-auto transition-[opacity,transform,translate] duration-[0.35s] data-ending-style:opacity-0 data-starting-style:opacity-0 **:data-[slot=navigation-menu-link]:focus:ring-0 **:data-[slot=navigation-menu-link]:focus:outline-none",
+      look,
+    ),
+  } as const;
+  return render ? (
+    <Part render={render} attributes={{ ...attributes, ...(props as Attributes) }}>
+      {children}
+    </Part>
+  ) : (
+    <div {...attributes} {...props}>
+      {children}
+    </div>
   );
 }
 
@@ -125,7 +149,7 @@ export type NavigationMenuPositionerProps = Props<"div"> & Placement;
 export function NavigationMenuPositioner({ class: look, side = "bottom", sideOffset = 8, align = "start", alignOffset = 0, style, ...props }: NavigationMenuPositionerProps) {
   const root = $use(Root);
   return (
-    <div class="anchoring">
+    <div class="anchoring" use={navigation.with(root?.options ?? { delay: 50, closeDelay: 50 })}>
       <div
         popover="manual"
         inert

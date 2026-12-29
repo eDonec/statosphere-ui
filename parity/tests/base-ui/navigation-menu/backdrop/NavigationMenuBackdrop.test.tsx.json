@@ -1,22 +1,50 @@
 {
   "source": "packages/react/src/navigation-menu/backdrop/NavigationMenuBackdrop.test.tsx",
   "cases": {
-    "<NavigationMenu.Backdrop /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<NavigationMenu.Backdrop /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<NavigationMenu.Backdrop /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<NavigationMenu.Backdrop /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<NavigationMenu.Backdrop /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<NavigationMenu.Backdrop /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<NavigationMenu.Backdrop /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "excluded": "shadcn exports no backdrop of a navigation menu."
+    },
+    "<NavigationMenu.Backdrop /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "excluded": "shadcn exports no backdrop of a navigation menu."
+    },
+    "<NavigationMenu.Backdrop /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "excluded": "shadcn exports no backdrop of a navigation menu."
+    },
+    "<NavigationMenu.Backdrop /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "excluded": "shadcn exports no backdrop of a navigation menu."
+    },
+    "<NavigationMenu.Backdrop /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "excluded": "shadcn exports no backdrop of a navigation menu."
+    },
+    "<NavigationMenu.Backdrop /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "excluded": "shadcn exports no backdrop of a navigation menu."
+    },
     "<NavigationMenu.Backdrop /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<NavigationMenu.Backdrop /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<NavigationMenu.Backdrop /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<NavigationMenu.Backdrop /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<NavigationMenu.Backdrop /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<NavigationMenu.Backdrop /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<NavigationMenu.Backdrop /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<NavigationMenu.Backdrop /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<NavigationMenu.Backdrop /> > Base UI component API > prop: className > should apply the className when passed as a string": "open"
+    "<NavigationMenu.Backdrop /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "excluded": "shadcn exports no backdrop of a navigation menu."
+    },
+    "<NavigationMenu.Backdrop /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "excluded": "shadcn exports no backdrop of a navigation menu."
+    },
+    "<NavigationMenu.Backdrop /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "excluded": "shadcn exports no backdrop of a navigation menu."
+    },
+    "<NavigationMenu.Backdrop /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "shadcn exports no backdrop of a navigation menu."
+    },
+    "<NavigationMenu.Backdrop /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "shadcn exports no backdrop of a navigation menu."
+    },
+    "<NavigationMenu.Backdrop /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "excluded": "shadcn exports no backdrop of a navigation menu."
+    },
+    "<NavigationMenu.Backdrop /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "shadcn exports no backdrop of a navigation menu."
+    },
+    "<NavigationMenu.Backdrop /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "excluded": "shadcn exports no backdrop of a navigation menu."
+    }
   }
 }

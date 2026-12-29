@@ -1,28 +1,68 @@
 {
   "source": "packages/react/src/navigation-menu/trigger/NavigationMenuTrigger.test.tsx",
   "cases": {
-    "<NavigationMenu.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<NavigationMenu.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<NavigationMenu.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<NavigationMenu.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<NavigationMenu.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<NavigationMenu.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<NavigationMenu.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/browser/navigation-menu.test.ts > Navigation Menu > every part keeps what it is given (Plain)"
+    },
+    "<NavigationMenu.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "ported": "packages/ui/test/browser/navigation-menu.test.ts > Navigation Menu > every part keeps what it is given (Rendered)"
+    },
+    "<NavigationMenu.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "ported": "packages/ui/test/browser/navigation-menu.test.ts > Navigation Menu > every part keeps what it is given (Slotted)"
+    },
+    "<NavigationMenu.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/browser/navigation-menu.test.ts > Navigation Menu > every part keeps what it is given (Plain)"
+    },
+    "<NavigationMenu.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "ported": "packages/ui/test/browser/navigation-menu.test.ts > Navigation Menu > what stands in for a part keeps its own style (StyledByRender)"
+    },
+    "<NavigationMenu.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "ported": "packages/ui/test/browser/navigation-menu.test.ts > Navigation Menu > what stands in for a part keeps its own style (StyledBySlot)"
+    },
     "<NavigationMenu.Trigger /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<NavigationMenu.Trigger /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<NavigationMenu.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<NavigationMenu.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<NavigationMenu.Trigger /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<NavigationMenu.Trigger /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<NavigationMenu.Trigger /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<NavigationMenu.Trigger /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<NavigationMenu.Trigger /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<NavigationMenu.Trigger /> > opens a vertical menu with the mirrored arrow key in RTL mode": "open",
-    "<NavigationMenu.Trigger /> > handles focus and positioner height": "open",
-    "<NavigationMenu.Trigger /> > handles positioner width correctly": "open",
-    "<NavigationMenu.Trigger /> > repositions the positioner when switching triggers via hover": "open",
-    "<NavigationMenu.Trigger /> > does not let a previously hovered trigger reapply popup sizes after a later switch": "open",
-    "<NavigationMenu.Trigger /> > does not let interrupted mutation resizing reapply popup sizes after a later switch": "open"
+    "<NavigationMenu.Trigger /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "ported": "packages/ui/test/browser/navigation-menu.test.ts > Navigation Menu > every part keeps what it is given (Rendered)"
+    },
+    "<NavigationMenu.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "ported": "packages/ui/test/browser/navigation-menu.test.ts > Navigation Menu > every part keeps what it is given (Slotted)"
+    },
+    "<NavigationMenu.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "ported": "packages/ui/test/browser/navigation-menu.test.ts > Navigation Menu > every part keeps what it is given (Slotted)"
+    },
+    "<NavigationMenu.Trigger /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<NavigationMenu.Trigger /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<NavigationMenu.Trigger /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "ported": "packages/ui/test/browser/navigation-menu.test.ts > Navigation Menu > every part keeps what it is given (Slotted)"
+    },
+    "<NavigationMenu.Trigger /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "ported": "packages/ui/test/browser/navigation-menu.test.ts > Navigation Menu > every part keeps what it is given (Slotted)"
+    },
+    "<NavigationMenu.Trigger /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/browser/navigation-menu.test.ts > Navigation Menu > every part keeps what it is given (Plain)"
+    },
+    "<NavigationMenu.Trigger /> > opens a vertical menu with the mirrored arrow key in RTL mode": {
+      "ported": "packages/ui/test/browser/navigation-menu.test.ts > Navigation Menu > keyboard > a vertical menu opens with the key that points at the popup"
+    },
+    "<NavigationMenu.Trigger /> > handles focus and positioner height": {
+      "ported": "packages/ui/test/browser/navigation-menu.test.ts > Navigation Menu > keyboard > ArrowDown goes in, Shift+Tab out, and the popup has the size of each content"
+    },
+    "<NavigationMenu.Trigger /> > handles positioner width correctly": {
+      "ported": "packages/ui/test/browser/navigation-menu.test.ts > Navigation Menu > keyboard > ArrowDown goes in, Shift+Tab out, and the popup has the size of each content"
+    },
+    "<NavigationMenu.Trigger /> > repositions the positioner when switching triggers via hover": {
+      "ported": "packages/ui/test/browser/navigation-menu.test.ts > Navigation Menu > size and place > goes from one size and place to the next"
+    },
+    "<NavigationMenu.Trigger /> > does not let a previously hovered trigger reapply popup sizes after a later switch": {
+      "ported": "packages/ui/test/browser/navigation-menu.test.ts > Navigation Menu > size and place > a change of content during a switch does not bring the old size back"
+    },
+    "<NavigationMenu.Trigger /> > does not let interrupted mutation resizing reapply popup sizes after a later switch": {
+      "ported": "packages/ui/test/browser/navigation-menu.test.ts > Navigation Menu > size and place > a change of content during a switch does not bring the old size back"
+    }
   }
 }

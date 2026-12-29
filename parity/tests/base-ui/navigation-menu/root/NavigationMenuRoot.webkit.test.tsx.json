@@ -1,7 +1,11 @@
 {
   "source": "packages/react/src/navigation-menu/root/NavigationMenuRoot.webkit.test.tsx",
   "cases": {
-    "<NavigationMenu.Root /> (Safari) > blocks top-level pointer events for hover-open menus": "open",
-    "<NavigationMenu.Root /> (Safari) > keeps nested safePolygon pointer events scoped on WebKit": "open"
+    "<NavigationMenu.Root /> (Safari) > blocks top-level pointer events for hover-open menus": {
+      "ported": "packages/ui/test/browser/navigation-menu.test.ts > Navigation Menu > hover > another item on the way to the popup changes nothing"
+    },
+    "<NavigationMenu.Root /> (Safari) > keeps nested safePolygon pointer events scoped on WebKit": {
+      "ported": "packages/ui/test/browser/navigation-menu.test.ts > Navigation Menu > nested menus > open on hover inside the open one, and all close when the pointer leaves"
+    }
   }
 }

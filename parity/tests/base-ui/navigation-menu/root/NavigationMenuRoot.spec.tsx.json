@@ -1,6 +1,8 @@
 {
   "source": "packages/react/src/navigation-menu/root/NavigationMenuRoot.spec.tsx",
   "cases": {
-    "types": "open"
+    "types": {
+      "excluded": "Asserts only types."
+    }
   }
 }

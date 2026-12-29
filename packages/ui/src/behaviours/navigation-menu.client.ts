@@ -7,16 +7,17 @@ export interface NavigationMenuOptions {
   closeDelay: number;
   vertical?: boolean;
   nested?: boolean;
-  controlled?: boolean;
 }
 
 const slot = (name: string): string => `[data-slot=navigation-menu${name}]`;
 const items = `${slot("-link")},${slot("-trigger")}`;
 const stops = "a[href],button,input,select,textarea,[tabindex]";
 
-export default (nav: HTMLElement, { delay, closeDelay, vertical, nested, controlled }: NavigationMenuOptions) => {
+export default (root: HTMLElement, { delay, closeDelay, vertical, nested }: NavigationMenuOptions) => {
   const stop = new AbortController();
-  const positioner = [...nav.querySelectorAll<HTMLElement>(slot("-positioner"))].at(-1)!;
+  const nav = root.closest<HTMLElement>(slot(""))!;
+  const positioner = root.firstElementChild as HTMLElement;
+  const controlled = "controlled" in nav.dataset;
   const popup = positioner.firstElementChild as HTMLElement;
   const viewport = popup.firstElementChild as HTMLElement;
   const owned = new Map<HTMLElement, HTMLElement[]>();
@@ -25,6 +26,7 @@ export default (nav: HTMLElement, { delay, closeDelay, vertical, nested, control
   let pending = false;
   let pinned = false;
   let blocked = false;
+  let pressed = false;
   let since = 0;
   let resting: Timer;
   let closing: Timer;
@@ -40,7 +42,7 @@ export default (nav: HTMLElement, { delay, closeDelay, vertical, nested, control
   const contentsOf = (trigger: HTMLElement): HTMLElement[] => {
     let contents = owned.get(trigger);
     if (!contents) {
-      contents = [...trigger.closest("li")!.querySelectorAll<HTMLElement>(slot("-content"))].filter(mine);
+      contents = [...trigger.closest(slot("-item"))!.querySelectorAll<HTMLElement>(slot("-content"))].filter(mine);
       owned.set(trigger, contents);
       for (const content of contents) changes.observe(content, { subtree: true, childList: true, characterData: true, attributeFilter: ["hidden"] });
       viewport.append(...contents);
@@ -49,7 +51,7 @@ export default (nav: HTMLElement, { delay, closeDelay, vertical, nested, control
   };
   const isOpen = (): boolean => positioner.matches(":popover-open");
   const tabbable = (within: Element): HTMLElement[] =>
-    [...within.querySelectorAll<HTMLElement>(stops)].filter((element) => element.tabIndex >= 0 && !element.matches(":disabled") && element.checkVisibility());
+    [...within.querySelectorAll<HTMLElement>(stops)].filter((element) => element.tabIndex >= 0 && !element.closest("[inert],:disabled") && element.checkVisibility());
 
   const morph = (from: DOMRect | undefined): void => {
     for (const move of moves) move.cancel();
@@ -58,7 +60,8 @@ export default (nav: HTMLElement, { delay, closeDelay, vertical, nested, control
     const { transitionDuration, transitionTimingFunction: easing } = getComputedStyle(popup);
     const timing = { duration: Number.parseFloat(transitionDuration) * 1000, easing };
     if (!from || !timing.duration) return;
-    if (from.width !== width || from.height !== height) moves.push(popup.animate({ width: [`${from.width}px`, `${width}px`], height: [`${from.height}px`, `${height}px`] }, timing));
+    if (from.width !== width || from.height !== height)
+      moves.push(popup.animate({ width: [`${from.width}px`, `${width}px`], height: [`${from.height}px`, `${height}px`] }, timing));
     const { x, y } = positioner.getBoundingClientRect();
     if (from.x !== x || from.y !== y) moves.push(positioner.animate({ transform: [`translate(${from.x - x}px, ${from.y - y}px)`, "none"] }, timing));
   };
@@ -97,7 +100,7 @@ export default (nav: HTMLElement, { delay, closeDelay, vertical, nested, control
     trigger.ariaExpanded = `${open}`;
     if (open) trigger.setAttribute("aria-controls", popup.id);
     else trigger.removeAttribute("aria-controls");
-    trigger.closest("li")!.querySelector(slot("-indicator"))?.toggleAttribute("data-popup-open", open);
+    trigger.closest(slot("-item"))!.querySelector(slot("-indicator"))?.toggleAttribute("data-popup-open", open);
   };
 
   const apply = (still = false, back = true): void => {
@@ -106,7 +109,9 @@ export default (nav: HTMLElement, { delay, closeDelay, vertical, nested, control
     const last = active;
     const contents = next ? contentsOf(next) : [];
     const from = isOpen() ? positioner.getBoundingClientRect() : undefined;
-    const shown = [...viewport.children].filter((content): content is HTMLElement => !(content as HTMLElement).hidden && !contents.includes(content as HTMLElement));
+    const shown = [...viewport.children].filter(
+      (content): content is HTMLElement => !(content as HTMLElement).hidden && !contents.includes(content as HTMLElement),
+    );
     clearTimeout(closing);
     closing = undefined;
     free();
@@ -166,7 +171,10 @@ export default (nav: HTMLElement, { delay, closeDelay, vertical, nested, control
   const ask = (trigger: HTMLElement | undefined, event: Event, back = false): boolean => {
     const value = trigger?.dataset.value;
     if (value === nav.dataset.value) return true;
-    const change: NavigationMenuChange = new CustomEvent("navigationmenuchange", { cancelable: true, detail: { value: value === undefined ? null : JSON.parse(value), event } });
+    const change: NavigationMenuChange = new CustomEvent("navigationmenuchange", {
+      cancelable: true,
+      detail: { value: value === undefined ? null : JSON.parse(value), event },
+    });
     if (!nav.dispatchEvent(change)) return false;
     if (!controlled) {
       if (value === undefined) delete nav.dataset.value;
@@ -196,10 +204,25 @@ export default (nav: HTMLElement, { delay, closeDelay, vertical, nested, control
     const from = active!.getBoundingClientRect();
     const to = positioner.getBoundingClientRect();
     const near: readonly [Point, Point] =
-      to.top >= from.bottom ? [[to.left, to.top], [to.right, to.top]]
-      : to.bottom <= from.top ? [[to.left, to.bottom], [to.right, to.bottom]]
-      : to.left >= from.right ? [[to.left, to.top], [to.left, to.bottom]]
-      : [[to.right, to.top], [to.right, to.bottom]];
+      to.top >= from.bottom
+        ? [
+            [to.left, to.top],
+            [to.right, to.top],
+          ]
+        : to.bottom <= from.top
+          ? [
+              [to.left, to.bottom],
+              [to.right, to.bottom],
+            ]
+          : to.left >= from.right
+            ? [
+                [to.left, to.top],
+                [to.left, to.bottom],
+              ]
+            : [
+                [to.right, to.top],
+                [to.right, to.bottom],
+              ];
     return inside(point, apex, ...near);
   };
 
@@ -243,11 +266,14 @@ export default (nav: HTMLElement, { delay, closeDelay, vertical, nested, control
     depart(event);
   });
   listen(document, "pointerdown", ({ target }) => {
+    clearTimeout(resting);
     free();
+    pressed = nav.contains(target as Node);
     if (positioner.contains(target as Node) && (target as Element).closest("[aria-haspopup],[popovertarget],[commandfor]")) pinned = true;
   });
   listen(document, "click", (event) => {
-    if (active && !nav.contains(event.target as Node)) ask(undefined, event);
+    if (active && !pressed && !nav.contains(event.target as Node)) ask(undefined, event);
+    pressed = false;
   });
   listen(nav, "click", (event) => {
     if (event.defaultPrevented && triggerOf(event.target)) return;
@@ -290,9 +316,13 @@ export default (nav: HTMLElement, { delay, closeDelay, vertical, nested, control
       const outer = tabbable(nav).filter((element) => !positioner.contains(element));
       const after = outer[outer.indexOf(active) + 1];
       if (within) {
-        if (shiftKey && target === inner[0]) go(active);
-        else if (!shiftKey && target === inner.at(-1)) go(after);
+        const to = inner.indexOf(target) + (shiftKey ? -1 : 1);
+        go(to < 0 ? active : (inner[to] ?? after));
       } else if (shiftKey ? target === after : target === active) go(inner.at(shiftKey ? -1 : 0));
+      else {
+        positioner.inert = true;
+        setTimeout(() => (positioner.inert = !active));
+      }
       return;
     }
 

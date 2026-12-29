@@ -1,0 +1,222 @@
+---
+title: Calendar
+description: A calendar component that allows users to select a date or a range of dates.
+---
+
+<ComponentPreview name="calendar-demo" previewClassName="h-96" />
+
+## Installation
+
+<Install name="calendar" />
+
+## Usage
+
+```tsx showLineNumbers
+import { Calendar } from "@/components/ui/calendar"
+```
+
+```tsx showLineNumbers
+import { Calendar } from "@/components/ui/calendar"
+import { today } from "@/lib/dates"
+
+export function Example() {
+  let date = $state<string | null>(today())
+
+  return (
+    <Calendar
+      mode="single"
+      selected={date}
+      onSelect={(next) => (date = next)}
+      class="rounded-lg border"
+    />
+  )
+}
+```
+
+Where nothing else reads the date, leave `onSelect` out: the calendar keeps the choice, and `selected` is what it starts with.
+
+## Dates
+
+A date is a text, `"2026-12-29"`: a day without an hour and without a time zone, so it is the same day for everyone who looks at it. `lib/dates` has what goes with it, such as `today`, `addDays`, `addMonths`, `formatDate` and `fromDate`, which makes one from a `Date`.
+
+The page is built once and read on another day. `"today"` is therefore the day of the visitor, and an `X` stands for a digit of that day: `"XXXX-XX-12"` is the 12th of this month.
+
+## About
+
+The `Calendar` component follows [React DayPicker](https://react-day-picker.js.org): it has its modes, its props and its keyboard, and is written for this port on the `Intl` of the browser, without a date library.
+
+## Date Picker
+
+You can use the `<Calendar>` component to build a date picker. See the [Date Picker](/docs/components/date-picker) page for more information.
+
+## Persian / Hijri / Jalali Calendar
+
+Set `calendar` to `"persian"`, `"islamic-umalqura"` or another calendar that [`Intl`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale/getCalendars) knows. `numerals` sets the digits. The dates you give and get stay ISO dates.
+
+```tsx showLineNumbers
+<Calendar mode="single" calendar="persian" numerals="arabext" locale="fa-IR" dir="rtl" />
+```
+
+<ComponentPreview name="calendar-hijri" title="Persian / Hijri / Jalali Calendar" previewClassName="h-[400px]" />
+
+## Selected Date (With TimeZone)
+
+A selected date never moves with the time zone, because it holds none. Only today depends on it: it is the day where the visitor is. Set `timeZone` when it should be the day somewhere else.
+
+```tsx showLineNumbers
+<Calendar mode="single" selected="today" timeZone="Asia/Tokyo" />
+```
+
+## Basic
+
+A basic calendar component. We used `class="rounded-lg border"` to style the calendar.
+
+<ComponentPreview name="calendar-basic" previewClassName="h-96" />
+
+## Range Calendar
+
+Use the `mode="range"` prop to enable range selection.
+
+<ComponentPreview name="calendar-range" previewClassName="h-[36rem] md:h-96" />
+
+## Month and Year Selector
+
+Use `captionLayout="dropdown"` to show month and year dropdowns.
+
+<ComponentPreview name="calendar-caption" previewClassName="h-96" />
+
+## Presets
+
+<ComponentPreview name="calendar-presets" previewClassName="h-[650px]" />
+
+## Date and Time Picker
+
+<ComponentPreview name="calendar-time" previewClassName="h-[600px]" />
+
+## Booked dates
+
+<ComponentPreview name="calendar-booked-dates" previewClassName="h-96" />
+
+## Custom Cell Size
+
+<ComponentPreview name="calendar-custom-days" title="Custom Cell Size" className="**:[.preview]:h-[560px]" />
+
+You can customize the size of calendar cells using the `--cell-size` CSS variable. You can also make it responsive by using breakpoint-specific values:
+
+```tsx showLineNumbers
+<Calendar
+  mode="single"
+  selected={date}
+  onSelect={(next) => (date = next)}
+  class="rounded-lg border [--cell-size:--spacing(11)] md:[--cell-size:--spacing(12)]"
+/>
+```
+
+Or use fixed values:
+
+```tsx showLineNumbers
+<Calendar
+  mode="single"
+  selected={date}
+  onSelect={(next) => (date = next)}
+  class="rounded-lg border [--cell-size:2.75rem] md:[--cell-size:3rem]"
+/>
+```
+
+## Week Numbers
+
+Use `showWeekNumber` to show week numbers.
+
+<ComponentPreview name="calendar-week-numbers" previewClassName="h-96" />
+
+## RTL
+
+To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
+
+See also the [Hijri Guide](#persian--hijri--jalali-calendar) for enabling the Persian / Hijri / Jalali calendar.
+
+<ComponentPreview name="calendar-rtl" direction="rtl" previewClassName="h-96" />
+
+Pass the `locale` and the `dir`. The names of the months and days come from the browser, so there is no locale to import:
+
+```tsx showLineNumbers
+<Calendar mode="single" selected="today" locale="ar-SA" dir="rtl" />
+```
+
+## API Reference
+
+### Calendar
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `mode` | `"single" \| "multiple" \| "range"` | - |
+| `selected` | `CalendarDate \| CalendarDate[] \| DateRange \| null` | `null` |
+| `onSelect` | `(selected, date: CalendarDate, modifiers: Modifiers, event: MouseEvent) => void` | - |
+| `required` | `boolean` | `false` |
+| `min` | `number` | `0` |
+| `max` | `number` | `0` |
+| `excludeDisabled` | `boolean` | `false` |
+| `disabled` | `DateRule \| DateRule[]` | `[]` |
+| `hidden` | `DateRule \| DateRule[]` | `[]` |
+
+### Months
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `defaultMonth` | `CalendarDate` | `"today"` |
+| `month` | `CalendarDate` | - |
+| `onMonthChange` | `(month: CalendarDate) => void` | - |
+| `startMonth` | `CalendarDate` | - |
+| `endMonth` | `CalendarDate` | - |
+| `numberOfMonths` | `number` | `1` |
+| `pagedNavigation` | `boolean` | `false` |
+| `reverseMonths` | `boolean` | `false` |
+| `captionLayout` | `"label" \| "dropdown" \| "dropdown-months" \| "dropdown-years"` | `"label"` |
+| `navLayout` | `"around" \| "after"` | - |
+| `hideNavigation` | `boolean` | `false` |
+| `disableNavigation` | `boolean` | `false` |
+| `animate` | `boolean` | `false` |
+
+### Weeks and days
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `showOutsideDays` | `boolean` | `true` |
+| `showWeekNumber` | `boolean` | `false` |
+| `fixedWeeks` | `boolean` | `false` |
+| `hideWeekdays` | `boolean` | `false` |
+| `weekStartsOn` | `number` | - |
+| `ISOWeek` | `boolean` | `false` |
+| `today` | `CalendarDate` | - |
+| `timeZone` | `string` | - |
+| `onDayClick` | `(date: CalendarDate, modifiers: Modifiers, event: MouseEvent) => void` | - |
+| `footer` | `Children` | - |
+
+### Language
+
+`labels` are the texts for assistive technology and `formatters` the `Intl` options of each part.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `locale` | `string` | `"en-US"` |
+| `calendar` | `string` | `"gregory"` |
+| `numerals` | `string` | `"latn"` |
+| `labels` | `Labels` | - |
+| `formatters` | `Formatters` | - |
+
+### Looks
+
+`classNames` and `styles` have the names of React DayPicker, such as `day_button` and `month_caption`.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `buttonVariant` | `ButtonProps["variant"]` | `"ghost"` |
+| `classNames` | `Partial<ClassNames>` | - |
+| `styles` | `Partial<ClassNames>` | - |
+| `modifiers` | `Record<string, DateRule \| DateRule[]>` | - |
+| `modifiersClassNames` | `Record<string, string>` | - |
+| `modifiersStyles` | `Record<string, string>` | - |
+
+### DateRule
+
+What `disabled`, `hidden` and `modifiers` match: `true`, a date, a range `{ from, to }`, `{ before }`, `{ after }`, both of them for what is between, or `{ dayOfWeek: [0, 6] }`. It is data and not a function, so that the calendar can be written at build time.

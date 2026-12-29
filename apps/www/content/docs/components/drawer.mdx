@@ -1,0 +1,192 @@
+---
+title: Drawer
+description: A panel that slides in from an edge of the screen and follows the finger.
+---
+
+<ComponentPreview name="drawer-demo" />
+
+## Installation
+
+<Install name="drawer" />
+
+## Usage
+
+```tsx showLineNumbers
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/components/ui/drawer"
+```
+
+```tsx showLineNumbers
+<Drawer>
+  <DrawerTrigger render={<Button variant="outline" />}>Open</DrawerTrigger>
+  <DrawerContent>
+    <DrawerHeader>
+      <DrawerTitle>Are you absolutely sure?</DrawerTitle>
+      <DrawerDescription>This action cannot be undone.</DrawerDescription>
+    </DrawerHeader>
+    <div class="p-4">{/* Content here */}</div>
+    <DrawerFooter>
+      <Button>Submit</Button>
+      <DrawerClose render={<Button variant="outline" />}>Cancel</DrawerClose>
+    </DrawerFooter>
+  </DrawerContent>
+</Drawer>
+```
+
+## Composition
+
+Use the following composition to build a `Drawer`:
+
+```text
+Drawer
+├── DrawerTrigger
+└── DrawerContent
+    ├── DrawerHeader
+    │   ├── DrawerTitle
+    │   └── DrawerDescription
+    └── DrawerFooter
+```
+
+`DrawerContent` composes the portal, overlay, viewport, and popup. For lower-level control, `DrawerPortal`, `DrawerOverlay`, and `DrawerSwipeHandle` are also exported.
+
+## Custom Sizes
+
+A vertical drawer sizes itself to its content and is capped at `calc(100dvh - 6rem)` by default. A side drawer spans `75%` of the viewport width, or `24rem` on larger screens.
+
+To customize the height of a vertical drawer, use the `h-*` and `max-h-*` utilities on `DrawerContent`.
+
+```tsx
+<DrawerContent class="h-[50vh]">
+```
+
+To customize the width of a side drawer, use the `w-*` and `max-w-*` utilities on `DrawerContent`.
+
+```tsx
+<DrawerContent class="w-96">
+```
+
+When the same component renders in multiple directions, scope an override to one axis using the `data-[swipe-axis=*]` variants.
+
+```tsx
+<DrawerContent class="data-[swipe-axis=y]:max-h-[50vh] data-[swipe-axis=x]:w-96">
+```
+
+To make a region of the drawer scrollable, make the scroll container a flex item. Avoid `h-full`, which does not resolve inside a content-sized drawer.
+
+```tsx
+<DrawerContent>
+  <DrawerHeader>...</DrawerHeader>
+  <div class="flex-1 overflow-y-auto p-4">{/* Scrollable content */}</div>
+  <DrawerFooter>...</DrawerFooter>
+</DrawerContent>
+```
+
+## Styling
+
+The drawer exposes CSS variables for style-level customization. Set the sizing variables on `DrawerContent`. Set the overlay variable on `[data-slot=drawer-overlay]` in your CSS.
+
+| Variable                       | Default                | Description                                                             |
+| ------------------------------ | ---------------------- | ----------------------------------------------------------------------- |
+| `--drawer-inset`               | `0px`                  | Floats the drawer from the viewport edges.                              |
+| `--drawer-bleed-background`    | `var(--color-popover)` | Fills the gap behind the drawer on swipe overshoot.                     |
+| `--drawer-overlay-min-opacity` | `0`                    | Minimum overlay opacity. Defaults to `0.5` when snap points are active. |
+
+The drawer also sets data attributes you can target with variants such as `data-[swipe-direction=down]:` on `DrawerContent`, or `group-data-[swipe-axis=y]/drawer-popup:` on its descendants.
+
+| Attribute                 | Values                        | Set when                              |
+| ------------------------- | ----------------------------- | ------------------------------------- |
+| `data-swipe-direction`    | `up`, `right`, `down`, `left` | Always.                               |
+| `data-swipe-axis`         | `x`, `y`                      | Always.                               |
+| `data-snap-points`        | Present                       | The drawer has snap points.           |
+| `data-expanded`           | Present                       | The drawer is at the full snap point. |
+| `data-swiping`            | Present                       | A swipe is in progress.               |
+| `data-nested-drawer-open` | Present                       | A nested drawer is open on top.       |
+
+## Position
+
+Use the `swipeDirection` prop to set the side of the drawer.
+
+Available options are `up`, `right`, `down`, and `left`.
+
+<ComponentPreview name="drawer-sides" />
+
+## Swipe Handle
+
+Use `showSwipeHandle` on `Drawer` to render a swipe handle.
+
+<ComponentPreview name="drawer-swipe-handle" />
+
+## Nested
+
+Open drawers from inside another drawer. Parent drawers stay mounted and stack behind the frontmost drawer.
+
+<ComponentPreview name="drawer-nested" />
+
+## Non Modal
+
+Set `modal={false}` to allow interaction with the rest of the page while the drawer is open. Combine with `disablePointerDismissal` to prevent the drawer from closing on outside presses. 
+
+<ComponentPreview name="drawer-non-modal" />
+
+## Snap Points
+
+Use `snapPoints` to snap a drawer to preset heights. Numbers between `0` and `1` represent fractions of the viewport. Numbers greater than `1` are treated as pixel values. String values support `px` and `rem` units. Snap points apply to vertical drawers.
+
+At the full snap point, the drawer gets a `data-expanded` attribute you can style with the `data-expanded:` variant.
+
+<ComponentPreview name="drawer-snap-points" />
+
+## Responsive
+
+You can combine the `Dialog` and `Drawer` components to create a responsive dialog. This renders a `Dialog` component on desktop and a `Drawer` on mobile.
+
+<ComponentPreview name="drawer-dialog" />
+
+## API Reference
+
+### Drawer
+
+The root. It renders no element.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `swipeDirection` | `"up" \| "down" \| "left" \| "right"` | `"down"` |
+| `showSwipeHandle` | `boolean` | `false` |
+| `snapPoints` | `(number \| string)[]` | `[]` |
+| `defaultSnapPoint` | `number \| string \| null` | - |
+| `snapToSequentialPoints` | `boolean` | `false` |
+| `shouldScaleBackground` | `boolean` | `false` |
+| `modal` | `boolean` | `true` |
+| `disablePointerDismissal` | `boolean` | `false` |
+
+### DrawerTrigger, DrawerClose
+
+A `<button>`, or the element in `render`. They work without script, which only the swipe needs.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `Render` | - |
+
+### DrawerContent
+
+The panel, inside a native `<dialog>`.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `class` | `string` | - |
+
+### DrawerHeader, DrawerTitle, DrawerDescription, DrawerFooter
+
+The title and the description name the drawer for assistive technology.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `class` | `string` | - |

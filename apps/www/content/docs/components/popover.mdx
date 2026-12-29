@@ -1,0 +1,114 @@
+---
+title: Popover
+description: Displays rich content in a portal, triggered by a button.
+---
+
+<ComponentPreview name="popover-demo" />
+
+## Installation
+
+<Install name="popover" />
+
+## Usage
+
+```tsx showLineNumbers
+import {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@/components/ui/popover"
+```
+
+```tsx showLineNumbers
+<Popover>
+  <PopoverTrigger render={<Button variant="outline" />}>
+    Open Popover
+  </PopoverTrigger>
+  <PopoverContent>
+    <PopoverHeader>
+      <PopoverTitle>Title</PopoverTitle>
+      <PopoverDescription>Description text here.</PopoverDescription>
+    </PopoverHeader>
+  </PopoverContent>
+</Popover>
+```
+
+## Composition
+
+Use the following composition to build a `Popover`:
+
+```text
+Popover
+├── PopoverTrigger
+└── PopoverContent
+```
+
+## Basic
+
+A simple popover with a header, title, and description.
+
+<ComponentPreview name="popover-basic" />
+
+## Align
+
+Use the `align` prop on `PopoverContent` to control the horizontal alignment.
+
+<ComponentPreview name="popover-alignments" />
+
+## With Form
+
+A popover with form fields inside.
+
+<ComponentPreview name="popover-form" />
+
+## RTL
+
+To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
+
+<ComponentPreview name="popover-rtl" direction="rtl" />
+
+## API Reference
+
+### Popover
+
+The root. It renders no element.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `defaultOpen` | `boolean` | `false` |
+| `modal` | `boolean` | `false` |
+
+### PopoverTrigger
+
+A `<button>`, or the element in `render`. It opens the popover without script.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `Render` | - |
+| `openOnHover` | `boolean` | `false` |
+| `delay` | `number` | `300` |
+| `closeDelay` | `number` | `0` |
+| `disabled` | `boolean` | `false` |
+
+### PopoverContent
+
+A `popover`, placed with CSS anchor positioning. It turns to the other side where there is no room.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `side` | `"top" \| "bottom" \| "left" \| "right" \| "inline-start" \| "inline-end"` | `"bottom"` |
+| `align` | `"start" \| "center" \| "end"` | `"center"` |
+| `sideOffset` | `number` | `4` |
+| `alignOffset` | `number` | `0` |
+| `class` | `string` | - |
+
+### PopoverHeader, PopoverTitle, PopoverDescription
+
+The title and the description name the popover for assistive technology.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `class` | `string` | - |

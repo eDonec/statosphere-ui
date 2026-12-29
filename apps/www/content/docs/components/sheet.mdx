@@ -1,0 +1,106 @@
+---
+title: Sheet
+description: Extends the Dialog component to display content that complements the main content of the screen.
+---
+
+<ComponentPreview name="sheet-demo" />
+
+## Installation
+
+<Install name="sheet" />
+
+## Usage
+
+```tsx showLineNumbers
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet"
+```
+
+```tsx showLineNumbers
+<Sheet>
+  <SheetTrigger>Open</SheetTrigger>
+  <SheetContent>
+    <SheetHeader>
+      <SheetTitle>Are you absolutely sure?</SheetTitle>
+      <SheetDescription>This action cannot be undone.</SheetDescription>
+    </SheetHeader>
+  </SheetContent>
+</Sheet>
+```
+
+## Composition
+
+Use the following composition to build a `Sheet`:
+
+```text
+Sheet
+├── SheetTrigger
+└── SheetContent
+    ├── SheetHeader
+    │   ├── SheetTitle
+    │   └── SheetDescription
+    └── SheetFooter
+```
+
+## Side
+
+Use the `side` prop on `SheetContent` to set the edge of the screen where the sheet appears. Values are `top`, `right`, `bottom`, or `left`.
+
+<ComponentPreview name="sheet-side" />
+
+## No Close Button
+
+Use `showCloseButton={false}` on `SheetContent` to hide the close button.
+
+<ComponentPreview name="sheet-no-close-button" />
+
+## RTL
+
+To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
+
+<ComponentPreview name="sheet-rtl" direction="rtl" />
+
+## API Reference
+
+### Sheet
+
+The root. It renders no element. It opens and closes with the `command` attribute of its buttons, so it needs no script.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `modal` | `boolean` | `true` |
+| `disablePointerDismissal` | `boolean` | `false` |
+
+### SheetTrigger, SheetClose
+
+A `<button>`, or the element in `render`.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `Render` | - |
+
+### SheetContent
+
+The panel, inside a native `<dialog>`. `left` and `right` stay where they are in right-to-left text.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `side` | `"top" \| "right" \| "bottom" \| "left"` | `"right"` |
+| `showCloseButton` | `boolean` | `true` |
+| `class` | `string` | - |
+
+### SheetHeader, SheetTitle, SheetDescription, SheetFooter
+
+The title and the description name the sheet for assistive technology.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `class` | `string` | - |

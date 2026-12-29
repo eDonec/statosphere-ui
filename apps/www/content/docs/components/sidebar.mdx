@@ -48,7 +48,7 @@ export default function Layout({ children }: LayoutProps) {
 }
 ```
 
-```tsx showLineNumbers title="components/app-sidebar.tsx"
+```tsx showLineNumbers title="src/components/app-sidebar.tsx"
 import {
   Sidebar,
   SidebarContent,
@@ -244,7 +244,7 @@ For looks no script is needed: `group-data-[state=collapsed]:` works in the side
 
 Use the `SidebarHeader` component to add a sticky header to the sidebar.
 
-```tsx showLineNumbers title="components/app-sidebar.tsx"
+```tsx showLineNumbers title="src/components/app-sidebar.tsx"
 <Sidebar>
   <SidebarHeader>
     <SidebarMenu>
@@ -485,6 +485,8 @@ The `SidebarRail` component is used to render a rail within a `Sidebar`. This ra
 Use the `open` and `onOpenChange` props to control the sidebar.
 
 ```tsx showLineNumbers
+import { Sidebar, SidebarProvider } from "@/components/ui/sidebar"
+
 export function AppSidebar() {
   let open = $state(false)
 

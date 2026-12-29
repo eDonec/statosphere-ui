@@ -1,0 +1,110 @@
+---
+title: Tooltip
+description: A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.
+---
+
+<ComponentPreview name="tooltip-demo" />
+
+## Installation
+
+<Install name="tooltip" />
+
+## Usage
+
+```tsx showLineNumbers
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
+```
+
+```tsx showLineNumbers
+<Tooltip>
+  <TooltipTrigger>Hover</TooltipTrigger>
+  <TooltipContent>
+    <p>Add to library</p>
+  </TooltipContent>
+</Tooltip>
+```
+
+## Composition
+
+Use the following composition to build a `Tooltip`:
+
+```text
+Tooltip
+├── TooltipTrigger
+└── TooltipContent
+```
+
+A `TooltipProvider` around a group of tooltips is optional. In one, a tooltip opens at once when another of the group was open a moment before.
+
+## Side
+
+Use the `side` prop to change the position of the tooltip.
+
+<ComponentPreview name="tooltip-sides" />
+
+## With Keyboard Shortcut
+
+<ComponentPreview name="tooltip-keyboard" />
+
+## Disabled Button
+
+Show a tooltip on a disabled button by wrapping it with a span.
+
+<ComponentPreview name="tooltip-disabled" />
+
+## RTL
+
+To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
+
+<ComponentPreview name="tooltip-rtl" direction="rtl" />
+
+## API Reference
+
+### Tooltip
+
+The root. It renders no element.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `disabled` | `boolean` | `false` |
+| `defaultOpen` | `boolean` | `false` |
+| `disableHoverablePopup` | `boolean` | `false` |
+| `trackCursorAxis` | `"none" \| "x" \| "y" \| "both"` | `"none"` |
+
+### TooltipTrigger
+
+A `<button>`, or the element in `render`. The delays are in milliseconds. In a `TooltipProvider` they are the ones of the provider, outside of one the tooltip waits 600.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `Render` | - |
+| `delay` | `number` | - |
+| `closeDelay` | `number` | - |
+| `closeOnClick` | `boolean` | `true` |
+| `disabled` | `boolean` | `false` |
+
+### TooltipContent
+
+A `popover`, placed with CSS anchor positioning. It turns to the other side where there is no room.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `side` | `"top" \| "bottom" \| "left" \| "right" \| "inline-start" \| "inline-end"` | `"top"` |
+| `align` | `"start" \| "center" \| "end"` | `"center"` |
+| `sideOffset` | `number` | `4` |
+| `alignOffset` | `number` | `0` |
+| `class` | `string` | - |
+
+### TooltipProvider
+
+`timeout` is how long after one tooltip has closed the next one still opens at once.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `delay` | `number` | `0` |
+| `closeDelay` | `number` | `0` |
+| `timeout` | `number` | `400` |

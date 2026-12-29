@@ -1,0 +1,186 @@
+---
+title: Menubar
+description: A visually persistent menu common in desktop applications that provides quick access to a consistent set of commands.
+---
+
+<ComponentPreview name="menubar-demo" />
+
+## Installation
+
+<Install name="menubar" />
+
+## Usage
+
+```tsx showLineNumbers
+import {
+  Menubar,
+  MenubarContent,
+  MenubarGroup,
+  MenubarItem,
+  MenubarMenu,
+  MenubarSeparator,
+  MenubarShortcut,
+  MenubarTrigger,
+} from "@/components/ui/menubar"
+```
+
+```tsx showLineNumbers
+<Menubar>
+  <MenubarMenu>
+    <MenubarTrigger>File</MenubarTrigger>
+    <MenubarContent>
+      <MenubarGroup>
+        <MenubarItem>
+          New Tab <MenubarShortcut>⌘T</MenubarShortcut>
+        </MenubarItem>
+        <MenubarItem>New Window</MenubarItem>
+      </MenubarGroup>
+      <MenubarSeparator />
+      <MenubarGroup>
+        <MenubarItem>Share</MenubarItem>
+        <MenubarItem>Print</MenubarItem>
+      </MenubarGroup>
+    </MenubarContent>
+  </MenubarMenu>
+</Menubar>
+```
+
+## Composition
+
+Use the following composition to build a `Menubar`:
+
+```text
+Menubar
+├── MenubarMenu
+│   ├── MenubarTrigger
+│   └── MenubarContent
+│       ├── MenubarGroup
+│       │   ├── MenubarLabel
+│       │   ├── MenubarItem
+│       │   └── MenubarItem
+│       ├── MenubarSeparator
+│       ├── MenubarGroup
+│       │   ├── MenubarLabel
+│       │   ├── MenubarCheckboxItem
+│       │   └── MenubarCheckboxItem
+│       ├── MenubarSeparator
+│       ├── MenubarGroup
+│       │   ├── MenubarLabel
+│       │   └── MenubarRadioGroup
+│       │       ├── MenubarRadioGroupItem
+│       │       └── MenubarRadioGroupItem
+│       └── MenubarSub
+│           ├── MenubarSubTrigger
+│           └── MenubarSubContent
+│               └── MenubarGroup
+│                   ├── MenubarLabel
+│                   ├── MenubarItem
+│                   └── MenubarItem
+└── MenubarMenu
+    ├── MenubarTrigger
+    └── MenubarContent
+        └── MenubarGroup
+            ├── MenubarLabel
+            ├── MenubarItem
+            └── MenubarItem
+```
+
+## Checkbox
+
+Use `MenubarCheckboxItem` for toggleable options.
+
+<ComponentPreview name="menubar-checkbox" />
+
+## Radio
+
+Use `MenubarRadioGroup` and `MenubarRadioGroupItem` for single-select options.
+
+<ComponentPreview name="menubar-radio" />
+
+## Submenu
+
+Use `MenubarSub`, `MenubarSubTrigger`, and `MenubarSubContent` for nested menus.
+
+<ComponentPreview name="menubar-submenu" />
+
+## With Icons
+
+<ComponentPreview name="menubar-icons" />
+
+## RTL
+
+To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
+
+<ComponentPreview name="menubar-rtl" direction="rtl" />
+
+## API Reference
+
+### Menubar
+
+The arrow keys move between its menus. When one is open, the pointer opens the next.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+| `loopFocus` | `boolean` | `true` |
+| `modal` | `boolean` | `true` |
+| `disabled` | `boolean` | `false` |
+
+### MenubarMenu, MenubarSub
+
+One menu. It renders no element and takes the props of [DropdownMenu](/docs/components/dropdown-menu#dropdownmenu-dropdownmenusub).
+
+### MenubarTrigger
+
+A `<button>`, or the element in `render`.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `Render` | - |
+| `disabled` | `boolean` | `false` |
+
+### MenubarContent
+
+A `popover`, placed with CSS anchor positioning. It turns to the other side where there is no room.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `side` | `"top" \| "bottom" \| "left" \| "right" \| "inline-start" \| "inline-end"` | `"bottom"` |
+| `align` | `"start" \| "center" \| "end"` | `"start"` |
+| `sideOffset` | `number` | `8` |
+| `alignOffset` | `number` | `-4` |
+
+### MenubarItem
+
+Its `onClick` is where the action goes. `event.preventDefault()` in it keeps the menu open.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"default" \| "destructive"` | `"default"` |
+| `inset` | `boolean` | - |
+| `disabled` | `boolean` | `false` |
+| `closeOnClick` | `boolean` | `true` |
+| `label` | `string` | - |
+
+### MenubarCheckboxItem
+
+Takes the props of an item, with `closeOnClick` off, and:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `checked` | `boolean \| null` | `null` |
+| `defaultChecked` | `boolean` | `false` |
+| `onCheckedChange` | `(checked: boolean, event: MouseEvent) => void` | - |
+
+### MenubarRadioGroup
+
+Holds the choice of its `MenubarRadioItem`s, each of which has a `value`.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `defaultValue` | `string \| number \| null` | `null` |
+| `onValueChange` | `(value: string \| number, event: MouseEvent) => void` | - |
+
+### MenubarSubTrigger, MenubarSubContent, MenubarLabel, MenubarSeparator, MenubarShortcut
+
+As in [DropdownMenu](/docs/components/dropdown-menu#api-reference). `event.preventDefault()` in a change handler refuses the change.

@@ -48,3 +48,7 @@ It compiles when `text` reads `value` and `own` itself, and when `chosen` reads 
 ## Blocks
 
 Every component with a controlled and an uncontrolled form that hands a computed value to a part, when the choice is made with `||` or `??` on the live prop.
+
+## Still in 0.5.0
+
+`<Calendar selected={date} onSelect={…}>` with `date` from `$state` is refused for this reason (`days` of `CalendarMonth`), so a calendar controlled by the page does not compile. It is the first sample of the calendar page.

@@ -1,0 +1,218 @@
+---
+title: Context Menu
+description: Displays a menu of actions triggered by a right click.
+---
+
+<ComponentPreview name="context-menu-demo" />
+
+## Installation
+
+<Install name="context-menu" />
+
+## Usage
+
+```tsx showLineNumbers
+import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuTrigger,
+} from "@/components/ui/context-menu"
+```
+
+```tsx showLineNumbers
+<ContextMenu>
+  <ContextMenuTrigger>Right click here</ContextMenuTrigger>
+  <ContextMenuContent>
+    <ContextMenuItem>Profile</ContextMenuItem>
+    <ContextMenuItem>Billing</ContextMenuItem>
+    <ContextMenuItem>Team</ContextMenuItem>
+    <ContextMenuItem>Subscription</ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenu>
+```
+
+## Composition
+
+Use the following composition to build a `ContextMenu`:
+
+```text
+ContextMenu
+├── ContextMenuTrigger
+└── ContextMenuContent
+    ├── ContextMenuGroup
+    │   ├── ContextMenuLabel
+    │   ├── ContextMenuItem
+    │   └── ContextMenuItem
+    ├── ContextMenuSeparator
+    ├── ContextMenuGroup
+    │   ├── ContextMenuLabel
+    │   ├── ContextMenuCheckboxItem
+    │   └── ContextMenuCheckboxItem
+    ├── ContextMenuSeparator
+    ├── ContextMenuGroup
+    │   ├── ContextMenuLabel
+    │   └── ContextMenuRadioGroup
+    │       ├── ContextMenuRadioGroupItem
+    │       └── ContextMenuRadioGroupItem
+    └── ContextMenuSub
+        ├── ContextMenuSubTrigger
+        └── ContextMenuSubContent
+            └── ContextMenuGroup
+                ├── ContextMenuItem
+                └── ContextMenuItem
+```
+
+## Basic
+
+A simple context menu with a few actions.
+
+<ComponentPreview name="context-menu-basic" />
+
+## Submenu
+
+Use `ContextMenuSub` to nest secondary actions.
+
+<ComponentPreview name="context-menu-submenu" />
+
+## Shortcuts
+
+Add `ContextMenuShortcut` to show keyboard hints.
+
+<ComponentPreview name="context-menu-shortcuts" />
+
+## Groups
+
+Group related actions and separate them with dividers.
+
+<ComponentPreview name="context-menu-groups" />
+
+## Icons
+
+Combine icons with labels for quick scanning.
+
+<ComponentPreview name="context-menu-icons" />
+
+## Checkboxes
+
+Use `ContextMenuCheckboxItem` for toggles.
+
+<ComponentPreview name="context-menu-checkboxes" />
+
+## Radio
+
+Use `ContextMenuRadioGroupItem` for exclusive choices.
+
+<ComponentPreview name="context-menu-radio" />
+
+## Destructive
+
+Use `variant="destructive"` to style the menu item as destructive.
+
+<ComponentPreview name="context-menu-destructive" />
+
+## Sides
+
+Control submenu placement with side and align props.
+
+<ComponentPreview name="context-menu-sides" />
+
+## RTL
+
+To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
+
+<ComponentPreview name="context-menu-rtl" direction="rtl" />
+
+Use `side="inline-end"` to place the menu on the logical right side of the trigger.
+
+```tsx showLineNumbers
+<ContextMenu>
+  <ContextMenuTrigger>Right click here</ContextMenuTrigger>
+  <ContextMenuContent side="inline-end">
+    <ContextMenuItem>Profile</ContextMenuItem>
+    <ContextMenuItem>Billing</ContextMenuItem>
+    <ContextMenuItem>Team</ContextMenuItem>
+    <ContextMenuItem>Subscription</ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenu>
+```
+
+## API Reference
+
+### ContextMenu, ContextMenuSub
+
+The root. It renders no element.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `disabled` | `boolean` | `false` |
+| `loopFocus` | `boolean` | `true` |
+| `highlightItemOnHover` | `boolean` | `true` |
+| `closeParentOnEsc` | `boolean` | `false` |
+| `orientation` | `"horizontal" \| "vertical"` | `"vertical"` |
+
+### ContextMenuTrigger
+
+The area that answers a right click, a long press and the menu key.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `Render` | - |
+
+### ContextMenuContent, ContextMenuSubContent
+
+A `popover` at the pointer. A submenu is placed beside its trigger with CSS anchor positioning.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `side` | `"top" \| "bottom" \| "left" \| "right" \| "inline-start" \| "inline-end"` | `"right"` |
+| `align` | `"start" \| "center" \| "end"` | `"start"` |
+| `sideOffset` | `number` | `0` |
+| `alignOffset` | `number` | `4` |
+
+### ContextMenuItem
+
+Its `onClick` is where the action goes. `event.preventDefault()` in it keeps the menu open.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"default" \| "destructive"` | `"default"` |
+| `inset` | `boolean` | - |
+| `disabled` | `boolean` | `false` |
+| `closeOnClick` | `boolean` | `true` |
+| `label` | `string` | - |
+
+### ContextMenuCheckboxItem
+
+Takes the props of an item, with `closeOnClick` off, and:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `checked` | `boolean \| null` | `null` |
+| `defaultChecked` | `boolean` | `false` |
+| `onCheckedChange` | `(checked: boolean, event: MouseEvent) => void` | - |
+
+### ContextMenuRadioGroup
+
+Holds the choice of its `ContextMenuRadioItem`s, each of which has a `value`.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `defaultValue` | `string \| number \| null` | `null` |
+| `onValueChange` | `(value: string \| number, event: MouseEvent) => void` | - |
+
+### ContextMenuSubTrigger
+
+The item that opens a submenu.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `inset` | `boolean` | - |
+| `disabled` | `boolean` | `false` |
+| `openOnHover` | `boolean` | `true` |
+| `delay` | `number` | - |
+| `closeDelay` | `number` | - |
+
+### ContextMenuLabel, ContextMenuSeparator, ContextMenuShortcut
+
+A heading, a line and a key hint. The label takes `inset`. `event.preventDefault()` in a change handler refuses the change.

@@ -1,0 +1,64 @@
+---
+title: Scroll Area
+description: Augments native scroll functionality for custom, cross-browser styling.
+---
+
+<ComponentPreview name="scroll-area-demo" previewClassName="h-96" />
+
+## Installation
+
+<Install name="scroll-area" />
+
+## Usage
+
+```tsx showLineNumbers
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
+```
+
+```tsx showLineNumbers
+<ScrollArea class="h-[200px] w-[350px] rounded-md border p-4">
+  Your scrollable content here.
+</ScrollArea>
+```
+
+## Composition
+
+Use the following composition to build a `ScrollArea`:
+
+```text
+ScrollArea
+└── ScrollBar
+```
+
+## Horizontal
+
+Use `ScrollBar` with `orientation="horizontal"` for horizontal scrolling.
+
+<ComponentPreview name="scroll-area-horizontal-demo" />
+
+## RTL
+
+To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
+
+<ComponentPreview name="scroll-area-rtl" direction="rtl" previewClassName="h-auto" />
+
+## API Reference
+
+### ScrollArea
+
+The browser scrolls; the script only draws the bars. `overflowEdgeThreshold` is how many pixels from an edge count as being at it.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `overflowEdgeThreshold` | `number \| { xStart?: number; xEnd?: number; yStart?: number; yEnd?: number }` | `0` |
+| `render` | `Render` | - |
+
+### ScrollBar
+
+`ScrollArea` has the vertical one. Add one for the other direction.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `orientation` | `"horizontal" \| "vertical"` | `"vertical"` |
+| `keepMounted` | `boolean` | `false` |
+| `render` | `Render` | - |

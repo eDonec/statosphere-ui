@@ -147,7 +147,7 @@ function readSource(
       edits.push({ start: literal.start! + 1, end: literal.end! - 1, text: ICON_PLACEHOLDER });
       continue;
     }
-    if (wanted.startsWith("icons/")) {
+    if (wanted.startsWith("icons/") || wanted.startsWith("styles/")) {
       packages.add(PACKAGE);
       edits.push({ start: literal.start! + 1, end: literal.end! - 1, text: `${PACKAGE}/${wanted}` });
       continue;

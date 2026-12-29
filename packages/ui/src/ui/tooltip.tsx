@@ -4,6 +4,7 @@ import { cn } from "../lib/cn";
 import { type Placement, offsets, placed } from "../lib/placement";
 import type { Props } from "../lib/props";
 import { ButtonPart, type PartProps } from "../lib/slot";
+import { styled } from "../lib/style";
 
 interface Group {
   id: string;
@@ -71,7 +72,7 @@ export function TooltipTrigger({ delay, closeDelay, closeOnClick = true, disable
         "data-close-delay": closeDelay ?? group?.closeDelay ?? 0,
         "data-keep": closeOnClick ? undefined : "",
         "data-off": off || disabled ? "" : undefined,
-        style: { "anchor-name": `--${id}`, ...(style as object | undefined) },
+        style: styled({ "anchor-name": `--${id}` }, style),
       }}
       {...props}
     />
@@ -104,7 +105,7 @@ export function TooltipContent({ side = "top", align = "center", sideOffset = 4,
         options.still && "pointer-events-none",
         look,
       )}
-      style={{ ...offsets(`--${id}`, sideOffset, alignOffset), ...(style as object | undefined) }}
+      style={styled(offsets(`--${id}`, sideOffset, alignOffset), style)}
       {...props}
     >
       {children}

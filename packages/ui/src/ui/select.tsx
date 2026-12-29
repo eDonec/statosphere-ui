@@ -6,6 +6,7 @@ import { type Change, ChoiceStore, type Items, isText, jsonOf, keyOf, labelOf, t
 import { MenuGroup, MenuLabel } from "../lib/menu";
 import { type Placement, offsets, placed } from "../lib/placement";
 import type { Props } from "../lib/props";
+import { styled } from "../lib/style";
 
 interface Root {
   id: string;
@@ -164,7 +165,7 @@ export function SelectTrigger({ class: look, size = "default", id: own, style, c
         "cn-select-trigger flex w-fit items-center justify-between whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center [&_svg]:pointer-events-none [&_svg]:shrink-0",
         look,
       )}
-      style={{ "anchor-name": `--${id}`, ...(style as object | undefined) }}
+      style={styled({ "anchor-name": `--${id}` }, style)}
       {...props}
     >
       {children}
@@ -200,7 +201,7 @@ export function SelectContent({ class: look, side = "bottom", sideOffset = 4, al
           "cn-select-content cn-select-content-logical cn-menu-target cn-menu-translucent isolate z-50 max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto data-[align-trigger=true]:animate-none",
           look,
         )}
-        style={{ ...offsets(`--${id}`, sideOffset, alignOffset), ...(style as object | undefined) }}
+        style={styled(offsets(`--${id}`, sideOffset, alignOffset), style)}
         {...props}
         data-align-trigger={alignItemWithTrigger ? "true" : "false"}
       >

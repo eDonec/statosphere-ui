@@ -1,6 +1,7 @@
 import type { Children } from "statosphere";
 import { cn } from "./cn";
 import type { Props } from "./props";
+import { styled } from "./style";
 
 export type Attributes = { [name: `data-${string}` | `aria-${string}`]: string | number | boolean | undefined } & Pick<
   JSX.IntrinsicElements["button"],
@@ -14,9 +15,9 @@ export const Slot = $context<{ attributes: Attributes; children?: Children } | n
 const merged = (own: Attributes, outer?: Attributes): Attributes => {
   const all = { ...own, ...outer };
   if (!own.style || !outer?.style) return all;
-  const [inner, over] = [own.style, outer.style] as Record<string, string | undefined>[];
-  const anchors = [inner["anchor-name"], over["anchor-name"]].filter(Boolean).join(", ");
-  return { ...all, style: { ...inner, ...over, ...(anchors ? { "anchor-name": anchors } : {}) } };
+  const style = styled(own.style, outer.style);
+  const anchors = new Set(Array.from(style.matchAll(/(?:^|;)\s*anchor-name:([^;]+)/g), ([, name]) => name!.trim()));
+  return { ...all, style: anchors.size > 1 ? `${style}anchor-name:${[...anchors].join(", ")};` : style };
 };
 
 export function Part({ render, attributes, children }: { render: Render; attributes: Attributes; children?: Children }) {

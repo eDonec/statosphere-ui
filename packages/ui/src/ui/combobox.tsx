@@ -9,6 +9,7 @@ import type { Props } from "../lib/props";
 import { ButtonPart, type PartProps } from "../lib/slot";
 import { Button } from "./button";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "./input-group";
+import { styled } from "../lib/style";
 
 interface Group<Value> {
   items: readonly Value[];
@@ -352,7 +353,7 @@ export function ComboboxContent({ class: look, side = "bottom", sideOffset = 6, 
           "cn-combobox-content cn-combobox-content-logical cn-menu-target cn-menu-translucent group/combobox-content max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] origin-(--transform-origin) data-[chips=true]:min-w-(--anchor-width)",
           look,
         )}
-        style={{ ...offsets(anchor ?? `--${id}`, sideOffset, alignOffset), ...(style as object | undefined) }}
+        style={styled(offsets(anchor ?? `--${id}`, sideOffset, alignOffset), style)}
         {...props}
         use={combobox.with(options)}
       >
@@ -472,7 +473,7 @@ export function ComboboxChips({ class: look, style, ...props }: ComboboxChipsPro
       data-slot="combobox-chips"
       data-chips-of={id}
       class={cn("cn-combobox-chips", look)}
-      style={{ "anchor-name": `--${id}`, ...(style as object | undefined) }}
+      style={styled({ "anchor-name": `--${id}` }, style)}
       {...props}
     />
   );

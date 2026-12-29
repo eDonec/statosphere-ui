@@ -4,6 +4,7 @@ import { cn } from "../lib/cn";
 import { type Placement, offsets, placed } from "../lib/placement";
 import type { Props } from "../lib/props";
 import { type Attributes, Part, type Render } from "../lib/slot";
+import { styled } from "../lib/style";
 
 const HoverCardContext = $context<{ id: string; open: boolean }>();
 
@@ -27,7 +28,7 @@ export function HoverCardTrigger({ render, delay = 600, closeDelay = 300, style,
     "data-popup": id,
     "data-delay": delay,
     "data-close-delay": closeDelay,
-    style: { "anchor-name": `--${id}`, ...(style as object | undefined) },
+    style: styled({ "anchor-name": `--${id}` }, style),
   };
   return render ? (
     <Part render={render} attributes={{ ...attributes, ...(props as Attributes) }} children={children} />
@@ -51,7 +52,7 @@ export function HoverCardContent({ side = "bottom", align = "center", sideOffset
         data-side={side}
         data-align={align}
         class={cn(placed(side, align), "any-side cn-hover-card-content cn-hover-card-content-logical z-50 origin-(--transform-origin) outline-hidden", look)}
-        style={{ ...offsets(`--${id}`, sideOffset, alignOffset), ...(style as object | undefined) }}
+        style={styled(offsets(`--${id}`, sideOffset, alignOffset), style)}
         {...props}
         use={hover.with({ card: true, open: open || undefined })}
       />

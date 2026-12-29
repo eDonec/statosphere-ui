@@ -5,6 +5,7 @@ import { cn } from "../lib/cn";
 import { type Placement, offsets, placed } from "../lib/placement";
 import type { Props } from "../lib/props";
 import { ButtonPart, type PartProps } from "../lib/slot";
+import { styled } from "../lib/style";
 
 interface Root {
   id: string;
@@ -42,7 +43,7 @@ export function PopoverTrigger({ openOnHover = false, delay = 300, closeDelay = 
           "aria-haspopup": "dialog",
           popovertarget: id,
           disabled: !!disabled,
-          style: { "anchor-name": `--${id}`, ...(style as object | undefined) },
+          style: styled({ "anchor-name": `--${id}` }, style),
           ...(openOnHover ? { "data-popup": id, "data-delay": delay, "data-close-delay": closeDelay, "data-off": disabled ? "" : undefined } : {}),
         }}
         {...props}
@@ -70,7 +71,7 @@ export function PopoverContent({ side = "bottom", align = "center", sideOffset =
         data-align={align}
         data-modal={modal ? "" : undefined}
         class={cn(placed(side, align), "any-side cn-popover-content cn-popover-content-logical z-50 w-72 origin-(--transform-origin) outline-hidden", look)}
-        style={{ ...offsets(`--${id}`, sideOffset, alignOffset), ...(style as object | undefined) }}
+        style={styled(offsets(`--${id}`, sideOffset, alignOffset), style)}
         {...props}
         use={popover.with({ open: open || undefined })}
       />

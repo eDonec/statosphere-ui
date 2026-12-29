@@ -117,11 +117,12 @@ export default (element: HTMLElement, { for: id, card, group: name, timeout = 40
       if (!over) follow(event);
       return;
     }
-    const box = popup.getBoundingClientRect();
-    const across = apex[1] <= box.top || apex[1] >= box.bottom;
-    const y = apex[1] <= box.top ? box.top : box.bottom;
-    const x = apex[0] <= box.left ? box.left : box.right;
-    const toward = !still && !source!.contains(event.target as Node) && inside(at, apex, across ? [box.left, y] : [x, box.top], across ? [box.right, y] : [x, box.bottom]);
+    const { offsetLeft: left, offsetTop: top } = popup;
+    const [right, bottom] = [left + popup.offsetWidth, top + popup.offsetHeight];
+    const across = apex[1] <= top || apex[1] >= bottom;
+    const y = apex[1] <= top ? top : bottom;
+    const x = apex[0] <= left ? left : right;
+    const toward = !still && !source!.contains(event.target as Node) && inside(at, apex, across ? [left, y] : [x, top], across ? [right, y] : [x, bottom]);
     if (toward) {
       clearTimeout(leaving);
       leaving = undefined;

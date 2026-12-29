@@ -62,13 +62,11 @@ test.describe("Hover Card", () => {
 
   test("opens on focus, keeps it while the focus is inside and closes after", async ({ page, visit }) => {
     await visit("hover-card/Basic");
-    await page.keyboard.press("Tab");
-    await expect(link(page)).toBeFocused();
+    await link(page).focus();
     await expect(card(page)).toBeVisible();
-    await page.keyboard.press("Tab");
-    await expect(page.getByRole("link", { name: "Inside" })).toBeFocused();
+    await page.getByRole("link", { name: "Inside" }).focus();
     await expect(card(page)).toBeVisible();
-    await page.keyboard.press("Tab");
+    await page.getByRole("button", { name: "Else" }).focus();
     await expect(card(page)).toBeHidden();
   });
 

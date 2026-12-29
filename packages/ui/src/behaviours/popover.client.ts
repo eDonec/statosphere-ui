@@ -19,7 +19,7 @@ export default (popup: HTMLElement, { open }: { open?: boolean }) => {
       if (!shown) delete popup.dataset.hovered;
       if (!shown || "hovered" in popup.dataset || popup.contains(document.activeElement)) return;
       const first = [...popup.querySelectorAll<HTMLElement>(tabbable)].filter((element) => element.tabIndex >= 0 && !element.matches(":disabled") && element.checkVisibility({ visibilityProperty: true }));
-      ((!touched && first[0]) || popup).focus({ preventScroll: true });
+      (popup.querySelector<HTMLElement>("[autofocus]") ?? (touched ? popup : (first[0] ?? popup))).focus({ preventScroll: true });
     },
     { signal },
   );

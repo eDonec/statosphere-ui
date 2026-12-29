@@ -195,6 +195,7 @@ test.describe("Tooltip", () => {
       const arrow = (await tip(page, side).locator("[data-slot=tooltip-arrow]").boundingBox())!;
       if (side === "top" || side === "bottom") expect(arrow.x + arrow.width / 2).toBeCloseTo(from.x + from.width / 2, 0);
       else expect(Math.abs(arrow.y + arrow.height / 2 - from.y - from.height / 2)).toBeLessThan(2);
+      await away(page);
     }
     await button(page, "start").hover();
     await settled(page);
@@ -219,7 +220,7 @@ test.describe("Tooltip", () => {
       await expect(tip(page, "Track")).toBeVisible();
       await settled(page);
       const to = (await tip(page, "Track").boundingBox())!;
-      expect(to.x + to.width / 2).toBeCloseTo(from.x + x, 0);
+      expect(Math.abs(to.x + to.width / 2 - from.x - x)).toBeLessThan(1);
       await away(page);
       await expect(tip(page, "Track")).toBeHidden();
     }

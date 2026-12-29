@@ -239,14 +239,17 @@ test.describe("Popover openOnHover", () => {
     await expect(popup(page, "slow")).toHaveCount(0);
   });
 
-  test("a click before the delay opens it for good, and the focus goes back", async ({ page, visit, browserName }) => {
+  test("a click before the delay opens it for good, and the focus goes back", async ({ page, visit }) => {
     await visit("popover/Hover");
-    await button(page, "Open Popover").click();
+    await button(page, "Open Popover").evaluate((trigger: HTMLElement) => {
+      trigger.dispatchEvent(new PointerEvent("pointerover", { bubbles: true, pointerType: "mouse" }));
+      trigger.click();
+    });
     await expect(page.getByLabel("First")).toBeFocused();
     await page.mouse.move(900, 600);
     await page.waitForTimeout(150);
     await expect(popup(page)).toBeVisible();
     await page.keyboard.press("Escape");
-    if (browserName !== "webkit") await expect(button(page, "Open Popover")).toBeFocused();
+    await expect(button(page, "Open Popover")).toBeFocused();
   });
 });

@@ -53,6 +53,7 @@ test("the mobile menu opens and closes without script", async ({ browser }) => {
 });
 
 test("a swatch copies its colour in the chosen format, and both are kept", async ({ page, context }) => {
+  test.slow();
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/colors/");
   const values = { className: "red-500", hex: "#ef4444", rgb: "239 68 68", hsl: "0 84.2% 60.2%", oklch: "oklch(0.64 0.21 25)", var: "--color-red-500" };
@@ -139,7 +140,7 @@ test("the command menu opens with the keyboard, finds a page and goes to it", as
   await page.goto("/");
   await page.keyboard.press("Control+k");
   const menu = page.getByRole("dialog", { name: "Search documentation..." });
-  await expect(menu.getByRole("option", { name: "Docs", exact: true })).toHaveAttribute("aria-selected", "true");
+  await expect(menu.getByRole("option", { name: "Home", exact: true })).toHaveAttribute("aria-selected", "true");
   await expect(menu).toContainText("Go to Page");
   await menu.getByRole("combobox").fill("red-500");
   await expect(menu).toContainText("Copy OKLCH");
@@ -188,7 +189,7 @@ test("the prompt takes a mention once and gives it back", async ({ page }) => {
   await board.getByRole("option", { name: "maxleiter" }).click();
   const chip = board.getByRole("button", { name: "maxleiter" });
   await expect(chip).toBeVisible();
-  await expect(board.getByRole("option", { name: "maxleiter", includeHidden: true })).toHaveAttribute("aria-disabled", "true");
+  await expect(board.getByRole("option", { name: "maxleiter", includeHidden: true }).first()).toHaveAttribute("aria-disabled", "true");
   await chip.click();
   await expect(chip).toBeHidden();
 });

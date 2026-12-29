@@ -8,7 +8,7 @@ interface Page {
   text: string;
 }
 
-const actions: Record<Kind, string> = { page: "Go to Page", component: "Go to Page", block: "Go to Block", color: "Copy OKLCH", style: "Open in Create" };
+const actions: Record<Kind, string> = { result: "Go to Page", page: "Go to Page", component: "Go to Page", block: "Go to Block", color: "Copy OKLCH", style: "Open in Create" };
 const runners: Record<string, string> = { npm: "npx", pnpm: "pnpm dlx", yarn: "yarn dlx", bun: "bunx --bun" };
 const typing = "input, textarea, select, [contenteditable]:not([contenteditable=false])";
 
@@ -23,11 +23,13 @@ export default (panel: HTMLElement) => {
   const dialog = panel.closest("dialog")!;
   const input = panel.querySelector("input")!;
   const list = panel.querySelector("[data-slot=command-list] > div")!;
+  const empty = list.firstElementChild!;
   const action = panel.querySelector("[data-action]")!;
   const copied = panel.querySelector("[data-copy]")!;
   const items = new WeakMap<Element, { kind: Kind; item: CommandItem }>();
+  const texts = new WeakMap<Element, string>();
   let loading: Promise<Page[]> | undefined;
-  let found: Element | undefined;
+  let groups: HTMLElement[][] = [];
   let timer = 0;
 
   const clone = (name: string): HTMLElement => (panel.querySelector<HTMLTemplateElement>(name)!.content.cloneNode(true) as DocumentFragment).firstElementChild as HTMLElement;
@@ -37,7 +39,7 @@ export default (panel: HTMLElement) => {
     const { label, note = "", icon, words = "" } = item;
     const line = clone(`[data-row=${kind}]`);
     line.dataset.value = `${heading} ${label}`;
-    line.dataset.keywords = words;
+    texts.set(line, `${heading} ${label} ${words}`.toLowerCase());
     line.querySelector("[data-label]")!.textContent = label;
     line.querySelector("[data-note]")!.textContent = note;
     if (icon) line.querySelector("path")!.setAttribute("d", icon);
@@ -45,7 +47,7 @@ export default (panel: HTMLElement) => {
     items.set(line, { kind, item });
     return line;
   };
-  const group = ({ heading, kind, items: own }: CommandGroup): HTMLElement => {
+  const group = ({ heading, kind, items: own }: CommandGroup): HTMLElement[] => {
     const box = clone("[data-group]");
     const title = box.querySelector("[cmdk-group-heading]")!;
     title.textContent = heading;
@@ -53,16 +55,28 @@ export default (panel: HTMLElement) => {
     const rows = box.lastElementChild!;
     rows.removeAttribute("aria-labelledby");
     rows.ariaLabel = heading;
-    rows.append(...own.map((item) => row(kind, item, heading)));
-    return box;
+    return [box, ...own.map((item) => row(kind, item, heading))];
+  };
+  const filter = (results: HTMLElement[] = []) => {
+    const words = input.value.trim().toLowerCase();
+    const kept = groups.map(([box, ...rows]) => [box!, ...rows.filter((line) => texts.get(line)!.includes(words))]).concat([results]);
+    list.replaceChildren(
+      empty,
+      ...kept.flatMap(([box, ...rows]) => {
+        if (!box || !rows.length) return [];
+        box.lastElementChild!.replaceChildren(...rows);
+        return [box];
+      }),
+    );
   };
 
   const load = (): Promise<Page[]> => {
     if (loading) return loading;
     panel.ariaBusy = "true";
     loading = Promise.all([read<CommandGroup[]>("/command.json"), read<Page[]>("/docs/search.json")])
-      .then(([groups, pages]) => {
-        list.append(...groups.map(group));
+      .then(([known, pages]) => {
+        groups = known.map(group);
+        filter();
         return pages;
       })
       .finally(() => (panel.ariaBusy = null));
@@ -75,14 +89,12 @@ export default (panel: HTMLElement) => {
     const pages = words ? await load() : [];
     if (words !== input.value.trim().toLowerCase()) return;
     const hits = pages.flatMap(({ title, url, description, headings, text }) => {
-      const sections = headings.filter(({ title: name }) => name.toLowerCase().includes(words)).map(({ id, title: name }) => ({ label: `${title}: ${name}`, href: `${url}#${id}`, words }));
+      const sections = headings.filter(({ title: name }) => name.toLowerCase().includes(words)).map(({ id, title: name }) => ({ label: `${title}: ${name}`, href: `${url}#${id}` }));
       const at = text.toLowerCase().indexOf(words);
       const line = description.toLowerCase().includes(words) ? description : at < 0 ? "" : text.slice(text.lastIndexOf(" ", Math.max(0, at - 30)) + 1, at + 90);
-      return line ? [...sections, { label: `${title}: ${line}`, href: url, words }] : sections;
+      return line ? [...sections, { label: `${title}: ${line}`, href: url }] : sections;
     });
-    found?.remove();
-    found = hits.length ? group({ heading: "Search Results", kind: "page", items: hits.slice(0, 20) }) : undefined;
-    if (found) list.append(found);
+    filter(hits.length ? group({ heading: "Search Results", kind: "result", items: hits.slice(0, 20) }) : undefined);
   };
 
   const current = () => {
@@ -97,10 +109,21 @@ export default (panel: HTMLElement) => {
   tell.observe(panel.querySelector("[data-slot=command]")!, { attributes: true, attributeFilter: ["data-value"] });
 
   const { signal } = stop;
-  dialog.addEventListener("beforetoggle", (event) => event.newState === "open" && load().catch(() => {}), { signal });
+  dialog.addEventListener(
+    "beforetoggle",
+    (event) => {
+      if (event.newState !== "open") return;
+      clearTimeout(timer);
+      input.value = "";
+      filter();
+      load().catch(() => {});
+    },
+    { signal },
+  );
   input.addEventListener(
     "input",
     () => {
+      filter();
       clearTimeout(timer);
       timer = window.setTimeout(() => look().catch(() => {}), 200);
     },

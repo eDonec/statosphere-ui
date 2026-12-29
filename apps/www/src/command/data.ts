@@ -5,7 +5,7 @@ import { block } from "../blocks-page/data";
 import { blocks } from "../blocks/index";
 import { navigation } from "../config";
 
-export type Kind = "page" | "component" | "style" | "color" | "block";
+export type Kind = "page" | "component" | "style" | "color" | "block" | "result";
 
 export interface CommandItem {
   readonly label: string;

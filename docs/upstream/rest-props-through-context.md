@@ -85,14 +85,14 @@ export function Trigger({ render, children, ...rest }: Given) {
 export function Tip({ render, children, ...rest }: Given) {
   let over = $state(false);
   return (
-    <Slot of={render ?? <button type="button" />} {...rest} data-tip={over ? "open" : "closed"} style="anchor-name: --tip" onPointerEnter={() => (over = true)}>
+    <Slot of={render ?? <button type="button" />} {...rest} data-tip={over ? "open" : "closed"} style={{ "--a-tip": "--tip", ...(rest.style as object) }} onPointerEnter={() => (over = true)}>
       {children}
     </Slot>
   );
 }
 
 export function Menu({ render, children, ...rest }: Given) {
-  return <Slot of={render ?? <button type="button" />} aria-haspopup="menu" {...rest} style="anchor-name: --menu">{children}</Slot>;
+  return <Slot of={render ?? <button type="button" />} aria-haspopup="menu" {...rest} style={{ "--a-menu": "--menu", ...(rest.style as object) }}>{children}</Slot>;
 }
 ```
 
@@ -108,9 +108,14 @@ Two parts on one element, as a tooltip on the button of a menu. Both place their
 const Example = () => <Tip render={<Menu render={<Button>Open</Button>} onClick={() => console.log("open")} />} />;
 ```
 
-Expected: one `<button class="button" aria-haspopup="menu">`, whose `data-tip` turns to `open` under the pointer, whose handler runs, and whose `anchor-name` holds `--menu` and `--tip`. The last is what `merged` in `packages/ui/src/lib/slot.tsx` does today. By the rule of `<Slot>` for `style`, the given element wins and `--tip` is lost.
+Expected: one `<button class="button" aria-haspopup="menu">`, whose `data-tip` turns to `open` under the pointer, whose handler runs, and whose `anchor-name` holds `--menu` and `--tip`. The last is what `merged` in `packages/ui/src/lib/slot.tsx` does today.
 
-Each part can name its anchor in a property of its own instead, `style="--a-tip: --tip"` and `style="--a-menu: --menu"`, since two properties both stay. One rule joins them, and a child does not inherit them:
+Two things in the parts make it so:
+
+- Each part names its anchor in a property of its own, since `<Slot>` merges `style` by property and one `anchor-name` would win.
+- Each part spreads `rest.style` into its own. The part between gets the style of the outer one in `rest`, and a `style` after `{...rest}` takes its place. A `style` that a page gives as a string has to be an object by then.
+
+One rule joins the names, and a child does not inherit them:
 
 ```css
 @property --a-tip { syntax: "*"; inherits: false }

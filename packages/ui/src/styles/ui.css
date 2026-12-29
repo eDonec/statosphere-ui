@@ -187,6 +187,13 @@
     }
   }
 
+  @supports (position-try-fallbacks: flip-block) and (not (position-try-fallbacks: flip-x)) and (not (overlay: auto)) {
+    [popover] {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+
   @supports (-moz-appearance: none) {
     :where(dialog) {
       display: block;

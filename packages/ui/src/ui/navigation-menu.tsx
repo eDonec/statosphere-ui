@@ -1,3 +1,4 @@
+import asButton from "../behaviours/as-button.client";
 import { Slot } from "statosphere";
 import navigation, { type NavigationMenuOptions } from "../behaviours/navigation-menu.client";
 import { Icon } from "../icons/icon";
@@ -7,7 +8,7 @@ import { type Align, offsets, type Placement, placed } from "../lib/placement";
 import type { Props } from "../lib/props";
 import { styled } from "../lib/style";
 import { variants } from "../lib/variants";
-import type { PartProps, Render } from "../lib/slot";
+import type { ButtonPartProps, Render } from "../lib/slot";
 
 const Root = $context<{ id: string; first: string | undefined; options: NavigationMenuOptions } | null>(null);
 const Item = $context<string>();
@@ -94,9 +95,9 @@ export const navigationMenuTriggerStyle = variants(
   { variants: {}, defaults: {} },
 );
 
-export type NavigationMenuTriggerProps = Omit<PartProps, "disabled"> & { disabled?: boolean };
+export type NavigationMenuTriggerProps = Omit<ButtonPartProps, "disabled"> & { disabled?: boolean };
 
-export function NavigationMenuTrigger({ class: look, disabled = false, render, children, ...props }: NavigationMenuTriggerProps) {
+export function NavigationMenuTrigger({ class: look, disabled = false, nativeButton = true, render, children, ...props }: NavigationMenuTriggerProps) {
   const root = $use(Root);
   const value = $use(Item);
   return (
@@ -104,6 +105,9 @@ export function NavigationMenuTrigger({ class: look, disabled = false, render, c
       of={render ?? <button type="button" />}
       data-slot="navigation-menu-trigger"
       data-value={value}
+      role={nativeButton ? undefined : "button"}
+      tabindex={nativeButton ? undefined : 0}
+      use={nativeButton ? undefined : asButton}
       aria-expanded={root?.first === value ? "true" : "false"}
       aria-disabled={disabled || undefined}
       {...props}

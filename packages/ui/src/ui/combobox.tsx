@@ -1,3 +1,4 @@
+import asButton from "../behaviours/as-button.client";
 import { type Children, Slot } from "statosphere";
 import combobox, { type ComboboxOptions } from "../behaviours/combobox.client";
 import shield from "../behaviours/shield.client";
@@ -11,7 +12,7 @@ import type { Props } from "../lib/props";
 import { Button } from "./button";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "./input-group";
 import { styled } from "../lib/style";
-import type { PartProps, Render } from "../lib/slot";
+import type { ButtonPartProps, Render } from "../lib/slot";
 
 interface Group<Value> {
   items: readonly Value[];
@@ -218,9 +219,9 @@ export function ComboboxValue({ placeholder, children }: ComboboxValueProps) {
   );
 }
 
-export type ComboboxTriggerProps = PartProps;
+export type ComboboxTriggerProps = ButtonPartProps;
 
-export function ComboboxTrigger({ class: look, id: own, disabled, render, children, ...props }: ComboboxTriggerProps) {
+export function ComboboxTrigger({ class: look, id: own, disabled, nativeButton = true, render, children, "aria-disabled": told, tabindex: stop, ...props }: ComboboxTriggerProps) {
   const { id, parts, picked, key } = $use(ComboboxContext);
   const { disabled: off, readOnly, required } = $use(ComboboxField);
   if (!parts.outside) parts.control = String(own ?? parts.control);
@@ -228,8 +229,7 @@ export function ComboboxTrigger({ class: look, id: own, disabled, render, childr
     <Slot
       of={render ?? <button type="button" />}
       id={(own as string | undefined) ?? (parts.outside ? undefined : parts.control)}
-      role={parts.outside ? undefined : "combobox"}
-      tabindex={parts.outside ? -1 : undefined}
+      role={parts.outside ? (nativeButton ? undefined : "button") : "combobox"}
       aria-expanded="false"
       aria-haspopup={parts.outside ? "listbox" : "dialog"}
       aria-controls={id}
@@ -238,9 +238,12 @@ export function ComboboxTrigger({ class: look, id: own, disabled, render, childr
       data-placeholder={picked.map(key).join("") ? undefined : ""}
       data-slot="combobox-trigger"
       popovertarget={id}
-      disabled={(disabled ?? off) as boolean}
+      use={nativeButton ? undefined : asButton}
+      disabled={nativeButton && !!(disabled ?? off)}
       style={parts.outside ? undefined : { "--a-open": `--${id}` }}
       {...props}
+      aria-disabled={!nativeButton && (disabled ?? off) ? "true" : told}
+      tabindex={stop ?? (parts.outside ? -1 : nativeButton ? undefined : (disabled ?? off) ? -1 : 0)}
       class={cn("cn-combobox-trigger", look)}
     >
       {children}
@@ -262,7 +265,7 @@ const ComboboxTriggerIcon = () => (
 
 export type ComboboxClearProps = Omit<Props<"button">, "type">;
 
-export function ComboboxClear({ class: look, disabled, ...props }: ComboboxClearProps) {
+export function ComboboxClear({ class: look, disabled, tabindex = -1, ...props }: ComboboxClearProps) {
   const { id, picked } = $use(ComboboxContext);
   const { disabled: off } = $use(ComboboxField);
   return (
@@ -271,10 +274,10 @@ export function ComboboxClear({ class: look, disabled, ...props }: ComboboxClear
       size="icon-xs"
       data-slot="combobox-clear"
       data-clear-of={id}
-      tabindex={-1}
       hidden={!picked.length}
       class={cn("cn-combobox-clear", look)}
       {...props}
+      tabindex={tabindex}
       disabled={disabled ?? off}
     >
       <Icon lucide="XIcon" tabler="IconX" hugeicons="Cancel01Icon" phosphor="XIcon" remixicon="RiCloseLine" class="cn-combobox-clear-icon pointer-events-none" />

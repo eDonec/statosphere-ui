@@ -64,7 +64,7 @@ export function Collapsible({ open = null, defaultOpen = false, disabled = false
   );
 }
 
-export function CollapsibleTrigger({ disabled: own = false, nativeButton = true, render, children, ...props }: ButtonPartProps) {
+export function CollapsibleTrigger({ disabled: own = false, nativeButton = true, render, children, "aria-disabled": told, tabindex: stop, ...props }: ButtonPartProps) {
   const { id, open, disabled: off } = $use(CollapsibleRoot);
   const disabled = own || off;
   return (
@@ -75,12 +75,12 @@ export function CollapsibleTrigger({ disabled: own = false, nativeButton = true,
       data-panel-open={open ? "" : undefined}
       data-disabled={disabled ? "" : undefined}
       role={nativeButton ? undefined : "button"}
-      tabindex={nativeButton ? undefined : disabled ? -1 : 0}
       use={nativeButton ? undefined : asButton}
-      aria-disabled={disabled || undefined}
       aria-expanded={open}
       aria-controls={open ? id : undefined}
       {...props}
+      aria-disabled={disabled || told}
+      tabindex={stop ?? (nativeButton ? undefined : disabled ? -1 : 0)}
     >
       {children}
     </Slot>

@@ -1,7 +1,12 @@
 import { Button } from "@statosphere/ui/button";
+import { Combobox, ComboboxContent, ComboboxInput, ComboboxItem, ComboboxList, ComboboxTrigger } from "@statosphere/ui/combobox";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@statosphere/ui/collapsible";
 import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from "@statosphere/ui/dialog";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@statosphere/ui/dropdown-menu";
+import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuList, NavigationMenuTrigger } from "@statosphere/ui/navigation-menu";
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "@statosphere/ui/popover";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@statosphere/ui/select";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@statosphere/ui/tabs";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@statosphere/ui/tooltip";
 import { record } from "../record";
 
@@ -82,4 +87,65 @@ export const Shared = () => (
       <PopoverContent data-testid="content">Content</PopoverContent>
     </Popover>
   </div>
+);
+
+const Several = ({ disabled = false }: { disabled?: boolean }) => (
+  <div class="flex gap-4">
+    <DropdownMenu disabled={disabled}>
+      <DropdownMenuTrigger nativeButton={false} render={<div />}>
+        Menu
+      </DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuItem>Item</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+    <Select disabled={disabled}>
+      <SelectTrigger nativeButton={false} render={<div />} aria-label="Select">
+        <SelectValue placeholder="Pick" />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="a">A</SelectItem>
+      </SelectContent>
+    </Select>
+    <Combobox disabled={disabled}>
+      <ComboboxTrigger nativeButton={false} render={<div />} aria-label="Combobox">
+        Pick
+      </ComboboxTrigger>
+      <ComboboxContent>
+        <ComboboxInput aria-label="Search" showTrigger={false} />
+        <ComboboxList>
+          <ComboboxItem value="a">A</ComboboxItem>
+        </ComboboxList>
+      </ComboboxContent>
+    </Combobox>
+    <NavigationMenu>
+      <NavigationMenuList>
+        <NavigationMenuItem>
+          <NavigationMenuTrigger disabled={disabled} nativeButton={false} render={<div />}>
+            Navigation
+          </NavigationMenuTrigger>
+          <NavigationMenuContent>Content</NavigationMenuContent>
+        </NavigationMenuItem>
+      </NavigationMenuList>
+    </NavigationMenu>
+  </div>
+);
+
+export const Popups = () => <Several />;
+
+export const PopupsDisabled = () => <Several disabled />;
+
+export const LinkTabs = () => (
+  <Tabs defaultValue="overview">
+    <TabsList>
+      <TabsTrigger nativeButton={false} render={<a href="#overview" />} value="overview">
+        Overview
+      </TabsTrigger>
+      <TabsTrigger nativeButton={false} render={<a href="#details" />} value="details">
+        Details
+      </TabsTrigger>
+    </TabsList>
+    <TabsContent value="overview">First</TabsContent>
+    <TabsContent value="details">Second</TabsContent>
+  </Tabs>
 );

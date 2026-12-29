@@ -1,5 +1,5 @@
 import { Button } from "@statosphere/ui/button";
-import { Combobox, ComboboxContent, ComboboxItem, ComboboxList, ComboboxTrigger } from "@statosphere/ui/combobox";
+import { Combobox, ComboboxContent, ComboboxInput, ComboboxItem, ComboboxList, ComboboxTrigger } from "@statosphere/ui/combobox";
 import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from "@statosphere/ui/drawer";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@statosphere/ui/tooltip";
 import { record } from "../record";
@@ -35,7 +35,7 @@ export const ComboboxDisabled = () => {
   let disabled = $state(true);
   return (
     <div>
-      <Combobox disabled={disabled} defaultValue="Apple"><ComboboxTrigger aria-label="Fruit" /><ComboboxContent><ComboboxList><ComboboxItem value="Apple">Apple</ComboboxItem></ComboboxList></ComboboxContent></Combobox>
+      <Combobox disabled={disabled} defaultValue="Apple"><ComboboxTrigger aria-label="Fruit" /><ComboboxContent><ComboboxInput showTrigger={false} aria-label="Search" /><ComboboxList><ComboboxItem value="Apple">Apple</ComboboxItem></ComboboxList></ComboboxContent></Combobox>
       <button type="button" onClick={() => (disabled = !disabled)}>Toggle</button>
     </div>
   );

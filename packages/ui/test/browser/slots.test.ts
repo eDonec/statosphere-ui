@@ -18,7 +18,7 @@ test.describe("a part that hands its attributes on", () => {
 
   test("a combobox follows `disabled` of the page", async ({ page, visit }) => {
     await visit("slots/ComboboxDisabled");
-    const control = page.getByRole("combobox");
+    const control = page.getByRole("combobox", { name: "Fruit" });
     await expect(control).toBeDisabled();
     await page.getByRole("button", { name: "Toggle" }).click();
     await expect(control).toBeEnabled();

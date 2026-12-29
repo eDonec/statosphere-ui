@@ -13,7 +13,7 @@ export default (element: HTMLElement) => {
   on("pointerdown", () => {
     shown = popup()?.matches(":popover-open");
   });
-  on("click", (event) => {
+  const act = (event: MouseEvent): void => {
     const open = shown;
     shown = undefined;
     if (event.defaultPrevented) return;
@@ -21,7 +21,8 @@ export default (element: HTMLElement) => {
     const target = popup();
     if (open ?? target?.matches(":popover-open")) target!.hidePopover();
     else target?.showPopover();
-  });
+  };
+  element.addEventListener("click", () => element.addEventListener("click", act, { once: true }), { capture: true, signal: stop.signal });
   on("keydown", (event) => {
     if (event.target !== element || event.defaultPrevented || (event.key !== " " && (event.key !== "Enter" || isLink()))) return;
     event.preventDefault();
@@ -29,8 +30,10 @@ export default (element: HTMLElement) => {
   });
   on("keyup", (event) => {
     if (event.target !== element || event.key !== " ") return;
-    if (isLink()) element.addEventListener("click", (click) => click.preventDefault(), { once: true });
+    const stay = (click: Event): void => click.preventDefault();
+    if (isLink()) addEventListener("click", stay);
     element.click();
+    removeEventListener("click", stay);
   });
   return () => {
     stop.abort();

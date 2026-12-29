@@ -55,7 +55,7 @@ export function ModalRoot({ id: given, handle, modal = true, disablePointerDismi
 
 export type ModalTriggerProps = ButtonPartProps & { handle?: string; modal?: boolean };
 
-export function ModalTrigger({ handle, modal, nativeButton = true, disabled, render, children, ...props }: ModalTriggerProps) {
+export function ModalTrigger({ handle, modal, nativeButton = true, disabled, render, children, "aria-disabled": told, tabindex: stop, ...props }: ModalTriggerProps) {
   const root = $use(Outside);
   const id = handle ?? root?.id;
   if (!id) throw new Error("A trigger that stands outside its dialog needs `handle`, the `handle` or `id` of the dialog.");
@@ -67,32 +67,32 @@ export function ModalTrigger({ handle, modal, nativeButton = true, disabled, ren
       aria-expanded="false"
       aria-controls={id}
       role={nativeButton ? undefined : "button"}
-      tabindex={!nativeButton && disabled ? -1 : 0}
-      aria-disabled={!nativeButton && disabled ? "true" : undefined}
       use={nativeButton ? undefined : asButton}
       disabled={nativeButton && disabled}
       commandfor={id}
       command={command}
       {...props}
+      aria-disabled={!nativeButton && disabled ? "true" : told}
+      tabindex={stop ?? (!nativeButton && disabled ? -1 : 0)}
     >
       {children}
     </Slot>
   );
 }
 
-export function ModalClose({ nativeButton = true, disabled, render, children, ...props }: ButtonPartProps) {
+export function ModalClose({ nativeButton = true, disabled, render, children, "aria-disabled": told, tabindex: stop, ...props }: ButtonPartProps) {
   const { id, modal } = $use(Modal);
   return (
     <Slot
       of={render ?? <button type="button" />}
       role={nativeButton ? undefined : "button"}
-      tabindex={nativeButton ? undefined : disabled ? -1 : 0}
-      aria-disabled={!nativeButton && disabled ? "true" : undefined}
       use={nativeButton ? undefined : asButton}
       disabled={nativeButton && disabled}
       commandfor={id}
       command={modal ? "close" : "hide-popover"}
       {...props}
+      aria-disabled={!nativeButton && disabled ? "true" : told}
+      tabindex={stop ?? (nativeButton ? undefined : disabled ? -1 : 0)}
     >
       {children}
     </Slot>

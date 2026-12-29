@@ -1,9 +1,10 @@
+import asButton from "../behaviours/as-button.client";
 import { Slot } from "statosphere";
 import keys from "../behaviours/tabs.client";
 import { cn } from "../lib/cn";
 import type { Props } from "../lib/props";
 import { type VariantProps, variants } from "../lib/variants";
-import type { Render } from "../lib/slot";
+import type { ButtonPartProps, Render } from "../lib/slot";
 
 type Value = string | number;
 type Orientation = "horizontal" | "vertical";
@@ -100,9 +101,9 @@ export function TabsList({ class: look, variant = "default", activateOnFocus = f
   );
 }
 
-export type TabsTriggerProps = { render?: Render } & Omit<Props<"button">, "disabled"> & { value: Value; disabled?: boolean };
+export type TabsTriggerProps = { render?: Render } & Omit<Props<"button">, "disabled"> & { value: Value; disabled?: boolean; nativeButton?: boolean };
 
-export function TabsTrigger({ class: look, value, disabled = false, onClick, children, render, ...props }: TabsTriggerProps) {
+export function TabsTrigger({ class: look, value, disabled = false, nativeButton = true, onClick, children, render, ...props }: TabsTriggerProps) {
   const { id, orientation, first } = $use(TabsRoot);
   const tabs = $use(TabsContext);
   const leads = $derived(claim(first, value, disabled));
@@ -110,6 +111,7 @@ export function TabsTrigger({ class: look, value, disabled = false, onClick, chi
     <Slot
       of={render ?? <button type="button" />}
       role="tab"
+      use={nativeButton ? undefined : asButton}
       id={idOf(id, "tab", value)}
       aria-controls={idOf(id, "panel", value)}
       data-slot="tabs-trigger"

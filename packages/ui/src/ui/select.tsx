@@ -1,3 +1,4 @@
+import asButton from "../behaviours/as-button.client";
 import { type Children, Slot } from "statosphere";
 import select from "../behaviours/select.client";
 import { Icon } from "../icons/icon";
@@ -8,7 +9,7 @@ import { colored, MenuColor } from "../lib/menu-color";
 import { type Placement, offsets, placed } from "../lib/placement";
 import type { Props } from "../lib/props";
 import { styled } from "../lib/style";
-import type { Render } from "../lib/slot";
+import type { ButtonPartProps, Render } from "../lib/slot";
 
 interface Root {
   id: string;
@@ -146,9 +147,9 @@ export function SelectValue({ class: look, placeholder, children, render, ...pro
   );
 }
 
-export type SelectTriggerProps = { render?: Render } & Props<"button"> & { size?: "sm" | "default" };
+export type SelectTriggerProps = { render?: Render } & Props<"button"> & { size?: "sm" | "default"; nativeButton?: boolean };
 
-export function SelectTrigger({ class: look, size = "default", id: own, style, children, render, ...props }: SelectTriggerProps) {
+export function SelectTrigger({ class: look, size = "default", nativeButton = true, id: own, style, children, render, "aria-disabled": told, tabindex: stop, ...props }: SelectTriggerProps) {
   const { id, labels, picked, key } = $use(SelectContext);
   const { disabled, readOnly, required } = $use(SelectField);
   labels.trigger = String(own ?? labels.trigger);
@@ -163,12 +164,15 @@ export function SelectTrigger({ class: look, size = "default", id: own, style, c
       aria-readonly={readOnly || undefined}
       aria-required={required || undefined}
       popovertarget={id}
-      disabled={disabled}
+      use={nativeButton ? undefined : asButton}
+      disabled={nativeButton && disabled}
       data-slot="select-trigger"
       data-size={size}
       data-placeholder={picked.map(key).join("") ? undefined : ""}
       style={styled({ "--a-open": `--${id}` }, style)}
       {...props}
+      aria-disabled={!nativeButton && disabled ? "true" : told}
+      tabindex={stop ?? (nativeButton ? undefined : disabled ? -1 : 0)}
       class={cn(
         "cn-select-trigger flex w-fit items-center justify-between whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center [&_svg]:pointer-events-none [&_svg]:shrink-0",
         look,

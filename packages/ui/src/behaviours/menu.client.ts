@@ -16,6 +16,7 @@ export default (menu: HTMLElement, options: MenuOptions) =>
     let pressed = 0;
     let refused = false;
     const from = (trigger: HTMLElement, at?: number): void => {
+      if (trigger.ariaDisabled === "true") return;
       follow(menu, trigger);
       show(menu, at);
     };

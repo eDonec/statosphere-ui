@@ -4,7 +4,7 @@ import refusePress from "../behaviours/refuse-press.client";
 import type { Props } from "../lib/props";
 import { cn } from "../lib/cn";
 import { variants, type VariantProps } from "../lib/variants";
-import type { PartProps } from "../lib/slot";
+import type { ButtonPartProps } from "../lib/slot";
 
 const base =
   "cn-button group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-all outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0";
@@ -32,7 +32,7 @@ const looks = {
 
 export const buttonVariants = variants(base, { variants: looks, defaults: { variant: "default", size: "default" } });
 
-export type ButtonProps = PartProps & VariantProps<typeof buttonVariants>;
+export type ButtonProps = ButtonPartProps & VariantProps<typeof buttonVariants>;
 
 export function Button({
   class: look,
@@ -43,19 +43,21 @@ export function Button({
   disabled,
   render,
   children,
+  "aria-disabled": told,
+  tabindex: stop,
   ...props
-}: ButtonProps & { focusableWhenDisabled?: boolean; nativeButton?: boolean }) {
+}: ButtonProps & { focusableWhenDisabled?: boolean }) {
   const own = cn(base, look);
   return (
     <Slot
       of={render ?? <button type="button" />}
       data-slot="button"
       role={nativeButton ? undefined : "button"}
-      aria-disabled={(focusableWhenDisabled || !nativeButton) && disabled ? "true" : undefined}
       data-disabled={(focusableWhenDisabled || !nativeButton) && disabled ? "" : undefined}
       use={nativeButton ? (focusableWhenDisabled ? refusePress : undefined) : asButton}
-      tabindex={focusableWhenDisabled ? 0 : nativeButton ? undefined : disabled ? -1 : 0}
       {...props}
+      aria-disabled={(focusableWhenDisabled || !nativeButton) && disabled ? "true" : told}
+      tabindex={stop ?? (focusableWhenDisabled ? 0 : nativeButton ? undefined : disabled ? -1 : 0)}
       disabled={nativeButton && !focusableWhenDisabled && disabled}
       class={`${own} ${looks.variant[variant]} ${looks.size[size]}`}
     >

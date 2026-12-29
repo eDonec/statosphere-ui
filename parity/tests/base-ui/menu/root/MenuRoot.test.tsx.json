@@ -2,10 +2,10 @@
   "source": "packages/react/src/menu/root/MenuRoot.test.tsx",
   "cases": {
     "<Menu.Root /> > Popup conformance > controlled mode > opens the popup with the `open` prop": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Menu.Root /> > Popup conformance > uncontrolled mode > opens the popup when clicking on the trigger": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Menu.Root /> > Popup conformance > ARIA attributes > has the menu role on the popup": {
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > forwards props, class and style to every part"
@@ -101,7 +101,7 @@
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > submenus > Escape closes the submenu only"
     },
     "<Menu.Root /> > when using contained triggers > controlled open > returns focus to the opener when a menu is opened programmatically": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Menu.Root /> > when using contained triggers > nested popups > keeps the menu and dialog open when pressing Shift+Tab inside a nested dialog": {
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > a dialog in a menu > Shift+Tab in it leaves both open"
@@ -152,10 +152,10 @@
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > opened from the start > stays when the pointer goes over it and away (Opened)"
     },
     "<Menu.Root /> > when using contained triggers > controlled open > does not close after hovering out of a popup opened externally": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Menu.Root /> > when using contained triggers > controlled open > closes after hovering out of a popup opened by its trigger": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Menu.Root /> > when using contained triggers > scroll locking > interaction type tracking (openMethod) > should not apply scroll lock when opened via touch": {
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > modal > by touch > scrolling stays free under a narrow menu"
@@ -173,19 +173,19 @@
       "excluded": "Tests `actionsRef`, a React ref to unmount the popup by hand. The popup stays in the page here."
     },
     "<Menu.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Menu.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on close when the exit animation finishes": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Menu.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Menu.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on open when the enter animation finishes": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Menu.Root /> > when using contained triggers > prop: onOpenChangeComplete > does not get called on mount when not open": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Menu.Root /> > when using contained triggers > prop: openOnHover > should open the menu when the trigger is hovered": {
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > openOnHover > opens on hover and closes when the mouse leaves"
@@ -239,7 +239,7 @@
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > mouse > press, drag outside and release closes"
     },
     "<Menu.Root /> > when using contained triggers > BaseUIChangeEventDetails > onOpenChange cancel() prevents opening while uncontrolled": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Menu.Root /> > when using contained triggers > BaseUIChangeEventDetails > unmounts on a later normal close after a preventUnmountOnClose cycle and reopen": {
       "excluded": "Tests `actionsRef`, a React ref to unmount the popup by hand. The popup stays in the page here."
@@ -314,7 +314,7 @@
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > submenus > Escape closes the submenu only"
     },
     "<Menu.Root /> > when using detached triggers > controlled open > returns focus to the opener when a menu is opened programmatically": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Menu.Root /> > when using detached triggers > nested popups > keeps the menu and dialog open when pressing Shift+Tab inside a nested dialog": {
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > a dialog in a menu > Shift+Tab in it leaves both open"
@@ -365,10 +365,10 @@
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > opened from the start > stays when the pointer goes over it and away (Opened)"
     },
     "<Menu.Root /> > when using detached triggers > controlled open > does not close after hovering out of a popup opened externally": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Menu.Root /> > when using detached triggers > controlled open > closes after hovering out of a popup opened by its trigger": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Menu.Root /> > when using detached triggers > scroll locking > interaction type tracking (openMethod) > should not apply scroll lock when opened via touch": {
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > modal > by touch > scrolling stays free under a narrow menu"
@@ -386,19 +386,19 @@
       "excluded": "Tests `actionsRef`, a React ref to unmount the popup by hand. The popup stays in the page here."
     },
     "<Menu.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Menu.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on close when the exit animation finishes": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Menu.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Menu.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on open when the enter animation finishes": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Menu.Root /> > when using detached triggers > prop: onOpenChangeComplete > does not get called on mount when not open": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Menu.Root /> > when using detached triggers > prop: openOnHover > should open the menu when the trigger is hovered": {
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > openOnHover > opens on hover and closes when the mouse leaves"
@@ -452,7 +452,7 @@
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > mouse > press, drag outside and release closes"
     },
     "<Menu.Root /> > when using detached triggers > BaseUIChangeEventDetails > onOpenChange cancel() prevents opening while uncontrolled": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Menu.Root /> > when using detached triggers > BaseUIChangeEventDetails > unmounts on a later normal close after a preventUnmountOnClose cycle and reopen": {
       "excluded": "Tests `actionsRef`, a React ref to unmount the popup by hand. The popup stays in the page here."

@@ -11,7 +11,7 @@
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with several triggers > each opens the one menu, under itself, named by itself, and gets the focus back"
     },
     "<MenuRoot /> > multiple triggers within Root > should allow controlling the menu state programmatically": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<MenuRoot /> > multiple triggers within Root > allows setting an initially open menu": {
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > opened from the start > defaultOpen"
@@ -38,7 +38,7 @@
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with several triggers elsewhere > each opens the one menu, under itself, named by itself, and gets the focus back"
     },
     "<MenuRoot /> > multiple detached triggers > should allow controlling the menu state programmatically": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<MenuRoot /> > multiple detached triggers > allows setting an initially open menu": {
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > opened from the start > defaultOpen"
@@ -59,10 +59,10 @@
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with several triggers elsewhere > press, drag to an item of a submenu and release clicks it"
     },
     "<MenuRoot /> > imperative actions on the handle > opens and closes the menu": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<MenuRoot /> > imperative actions on the handle > sets the payload associated with the trigger": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     }
   }
 }

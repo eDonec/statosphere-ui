@@ -117,7 +117,7 @@
       "difference": "`aria-expanded` tells it. The variant `data-popup-open:` of shadcn's classes matches it."
     },
     "<Menu.Trigger /> > style hooks > keeps the data-popup-open attribute and handle.isOpen when a controlled close is vetoed": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Menu.Trigger /> > impatient clicks with `openOnHover=true` > does not close the menu if the user clicks too quickly": {
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > openOnHover and clicks > a quick click keeps it open when the pointer leaves"

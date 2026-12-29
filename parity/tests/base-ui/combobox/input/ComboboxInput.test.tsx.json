@@ -104,7 +104,7 @@
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > Home and End scroll a text that is longer than the input"
     },
     "<Combobox.Input /> > interaction behavior > preserves caret position when controlled and inserting in the middle": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Combobox.Input /> > interaction behavior > removes the last rendered chip when pressing Backspace in an empty input": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips > Backspace in an empty input takes the last away"

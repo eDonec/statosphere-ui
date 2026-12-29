@@ -17,10 +17,10 @@
       "difference": "A trigger names its dialog by `handle`, the `id` of the dialog, in place of an object from `createHandle()`."
     },
     "<Dialog.Root /> > multiple triggers within Root > synchronizes ARIA attributes in controlled mode": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Dialog.Root /> > multiple triggers within Root > sets the payload when opening programmatically with a controlled triggerId": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Dialog.Root /> > multiple triggers within Root > keeps the payload reactive": {
       "open": "docs/upstream/function-child.md"
@@ -58,13 +58,13 @@
       "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with several triggers elsewhere > closes and opens again, each time by Escape, a press outside and the button"
     },
     "<Dialog.Root /> > imperative actions on the handle > opens and closes the dialog": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Dialog.Root /> > imperative actions on the handle > sets the payload assosiated with the trigger": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Dialog.Root /> > imperative actions on the handle > sets the payload programmatically": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     }
   }
 }

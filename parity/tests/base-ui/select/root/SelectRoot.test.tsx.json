@@ -197,25 +197,25 @@
       "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > in a popover, a choice and Escape leave it open, and one press outside closes it"
     },
     "<Select.Root /> > select inside popover > returns focus to the opener when a select is opened programmatically inside a popover": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Select.Root /> > select inside popover > does not consume the next outside press after a native drag from a modal select trigger outside all popups": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > in a popover that the pointer uses > a press that ends outside closes the list alone, the next one the popover"
     },
     "<Select.Root /> > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Select.Root /> > prop: onOpenChangeComplete > is called on close when the exit animation finishes": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Select.Root /> > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Select.Root /> > prop: onOpenChangeComplete > is called on open when the enter animation finishes": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Select.Root /> > prop: onOpenChangeComplete > does not get called on mount when not open": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Select.Root /> > prop: disabled > sets the disabled state": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > opening > a disabled select cannot be focused or opened, and is not sent"

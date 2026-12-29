@@ -95,7 +95,7 @@
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips > picking adds a chip, picking again takes it away"
     },
     "<Combobox.Root /> > selection behavior > multiple > resets selectedIndex when clearing all selections while open": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Combobox.Root /> > selection behavior > multiple > re-syncs selectedIndex after an external controlled update when closing": {
       "open": "docs/upstream/root-is-live-with-data.md"
@@ -501,10 +501,10 @@
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > inline > in a dialog, the highlight stays on what is picked, leaves with the focus and comes back with it"
     },
     "<Combobox.Root /> > dialog pattern > single > closes the dialog after selecting an item and updates the trigger value": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Combobox.Root /> > dialog pattern > single > clears the filter input when re-opening after a selection": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Combobox.Root /> > dialog pattern > single > restores highlight when the input regains focus": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > inline > in a dialog, the highlight stays on what is picked, leaves with the focus and comes back with it"
@@ -646,7 +646,7 @@
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > values that are objects > are compared, named and sent by the functions of the page"
     },
     "<Combobox.Root /> > prop: isItemEqualToValue > does not call comparator with undefined when items load asynchronously after opening": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Combobox.Root /> > prop: isItemEqualToValue > keeps showing items after selecting in controlled input-inside-popup async load flow": {
       "open": "docs/upstream/root-is-live-with-data.md"

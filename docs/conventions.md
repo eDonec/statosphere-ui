@@ -99,13 +99,27 @@ export default function ButtonRtl() {
 
 ## State that parts share
 
-Models: `dialog.tsx` (no script), `lib/menu.tsx` with `dropdown-menu.tsx` (a behaviour and small live items).
+Models: `dialog.tsx` with `lib/modal.tsx` (a small behaviour beside the platform), `lib/menu.tsx` with `dropdown-menu.tsx` (a behaviour and small live items).
 
 1. **The state lives in the native element where there is one.** A `<dialog>` or a `popover` knows whether it is open, a checkbox whether it is ticked, a `<details>` whether it is unfolded. Nobody keeps a copy.
 2. The root (`Dialog`, `DropdownMenu`) renders no element. It is a `$context` of the build that holds an `$id()` and the fixed options. The ids of its parts come from that one id: `${id}-title`, `${id}-trigger`.
 3. Parts point at each other in HTML: `commandfor` and `command`, `popovertarget`, `aria-labelledby`, `aria-controls`.
 4. `$context.live` only where siblings share a value that no element holds: tabs, select, combobox, command, a radio group of a menu. The provider is the element of the group. An item writes what it asks for and the click goes on to the group, which reports it and decides. See `MenuRadioGroup`.
 5. What one element does with keys, focus and the pointer is a behaviour on that element, in `src/behaviours/`. It listens on the root of the popup, finds items in the DOM by role (`[role^=menuitem]`), and keeps no list of them. Options that a trigger owns are `data-*` on the trigger.
+
+### What a root takes in place of Base UI's objects
+
+| Base UI | Here |
+| --- | --- |
+| `createHandle()`, `handle={menu}` on a root and its triggers | `id="menu"` on the root, `handle="menu"` on a trigger that stands elsewhere in the page |
+| `initialFocus={ref}`, `finalFocus={ref}` | the `id` of the element, or `false`. A function waits for `docs/upstream/function-props.md` |
+| `defaultOpen` | the same: the behaviour opens it when the page has loaded |
+| `modal="trap-focus"` on a dialog | the same: not modal, and Tab goes round inside |
+
+- `id` on `Select` and `Combobox` is the `id` of the control, as in Base UI. An `id` on the content names the popup: the behaviour gets the first id as `of` and points the triggers at the new one.
+- Several triggers of one popup each need an `id` of their own when they stand inside the root. The one that was used is the anchor and gives the popup its name: `follow(popup, trigger)` in `behaviours/popup.ts`. `reflect()` marks that one alone as expanded.
+- `behaviours/modal.client.ts` does what `<dialog>` does not: `aria-expanded` on the trigger, `--nested-dialogs` and `data-nested-dialog-open` on the content, `initialFocus`, `finalFocus`, no keyboard on touch, `trap-focus`. Alert dialog, sheet and drawer have it through `ModalPortal`.
+- `<Combobox inline>` has its list in the page, with no `ComboboxContent`: the list itself has the behaviour.
 
 `$use(Context)` must be the whole right side of a `const` at the top of the component. Give a context without a fallback when a part outside its root is a mistake: the build then stops.
 
@@ -146,7 +160,7 @@ An indicator that shows only when ticked is in the page from the start: `<span c
 
 ## Positioning
 
-CSS anchor positioning, no script. `placed(side, align)` gives the classes and `offsets(anchor, sideOffset, alignOffset)` the style, both from `lib/placement.ts`. The trigger has `style={{ "anchor-name": "--" + id }}`. shadcn's variables keep their names: `--anchor-width`, `--available-height`, `--transform-origin`. When the popup had to flip, `reflect()` of `behaviours/popup.ts` corrects `data-side`; it also sets `aria-expanded` on the triggers.
+CSS anchor positioning, no script. `placed(side, align)` gives the classes and `offsets(anchor, sideOffset, alignOffset)` the style, both from `lib/placement.ts`. The trigger has `style={{ "anchor-name": "--" + id }}`. shadcn's variables keep their names: `--anchor-width`, `--available-height`, `--transform-origin`. When the popup had to flip, `reflect()` of `behaviours/popup.ts` corrects `data-side`; it also sets `aria-expanded` and `data-popup-side` on the triggers.
 
 The popup stands alone in a `<div class="anchoring">`. Firefox places an anchored element by the direction of its parent and is wrong when the page runs the other way (`docs/upstream/firefox-anchor-in-rtl-parent.md`). The wrapper has the direction of the page and takes no room; `placed()` gives the popup its own direction back. See `MenuPopup`.
 
@@ -174,7 +188,7 @@ What is nested stays nested in the page: a drawer in a drawer is inside its elem
 
 ## A value picked from a list
 
-`Select` and `Combobox` keep their value in a hidden native `<select>`, `ChoiceStore` in `src/lib/listbox.tsx`. It sends, resets, requires and autofills by itself. The order of its options is the order in which several were picked. `src/behaviours/choice.ts` reads and writes it, and dispatches cancelable events on it: `change` with the value, `beforetoggle` with whether it opens, `input` with the text, `select` with the highlighted item. `preventDefault()` refuses. A prop that follows state is an attribute of the store: `data-value`, `data-open`, `data-input`.
+`Select` and `Combobox` keep their value in a hidden native `<select>`, `ChoiceStore` in `src/lib/listbox.tsx`. It sends, resets, requires and autofills by itself. The order of its options is the order in which several were picked. `src/behaviours/choice.ts` reads and writes it, and dispatches cancelable events on it: `change` with the value, `beforetoggle` with whether it opens, `input` with the text, `select` with the highlighted item. `preventDefault()` refuses. When the row of a value of `Select` goes away, the value falls back to the first one and then to none, and the page hears it; `Combobox` keeps its value. A prop that follows state is an attribute of the store: `data-value`, `data-open`, `data-input`.
 
 - The popup of `Select` is `popover="auto"` and its options take the focus. That of `Combobox` is `popover="manual"`: the focus stays in the input and `aria-activedescendant` names the option.
 - `ComboboxChips` is the anchor of its popup, so there is no `useComboboxAnchor`. For another anchor give `anchor` a CSS name, such as `--field`.

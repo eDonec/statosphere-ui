@@ -74,7 +74,7 @@
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > opening > a click on the input or the button opens, the button closes"
     },
     "<Combobox.Trigger /> > interaction behavior > should call onOpenChange when toggling": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Combobox.Trigger /> > interaction behavior > opens popup when pressing ArrowDown or ArrowUp": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > the trigger > ArrowDown and ArrowUp open it"
@@ -83,7 +83,7 @@
       "excluded": "Tests a textarea that Base UI's hook takes for the trigger. The trigger is always a button here."
     },
     "<Combobox.Trigger /> > interaction behavior > fires with reason trigger-press when Trigger is clicked": {
-      "open": "docs/upstream/handler-in-a-context.md"
+      "open": "docs/upstream/root-without-element.md"
     },
     "<Combobox.Trigger /> > drag selection > commits selection when the input is outside the popup": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > the trigger > press, drag to an item and release picks it (Basic)"

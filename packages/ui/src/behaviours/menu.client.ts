@@ -29,7 +29,7 @@ export default (menu: HTMLElement, options: MenuOptions) =>
       });
       listen(trigger, "pointerdown", (event) => {
         if ("modal" in menu.dataset) menu.dataset.modal = event.pointerType === "touch" ? "touch" : "";
-        if (event.pointerType !== "mouse" || event.button || event.ctrlKey || isOpen(menu) || trigger.matches(":disabled")) return;
+        if (event.pointerType !== "mouse" || trigger.localName !== "button" || event.button || event.ctrlKey || isOpen(menu) || trigger.matches(":disabled")) return;
         clearTimeout(wait);
         pressed = event.timeStamp;
         trigger.focus();

@@ -337,20 +337,24 @@ test.describe("Tooltip in a tooltip's trigger", () => {
   });
 });
 
-for (const name of ["tooltip", "hover-card"] as const)
-  test(`${name} is gone at the end of its exit animation, or at once without one`, async ({ page, visit }) => {
-    await visit(`${name}/Opened`);
-    const element = page.locator(`[data-slot=${name}-content]`);
-    await restyle(page, "[popover]{animation-duration:5s!important;transition-duration:5s!important}");
-    await expect(element).toBeVisible();
-    await finish(page);
-    await page.keyboard.press("Escape");
-    await expect(element).toHaveCSS("animation-name", "exit");
-    await expect(element).toBeVisible();
-    await finish(page);
-    await expect(element).toBeHidden();
-    await visit(`${name}/Opened`);
-    await restyle(page, "[popover]{animation:none!important;transition:none!important}");
-    await page.keyboard.press("Escape");
-    await expect(element).toBeHidden();
-  });
+test.describe(() => {
+  test.use({ contextOptions: { reducedMotion: "no-preference" } });
+
+  for (const name of ["tooltip", "hover-card"] as const)
+    test(`${name} is gone at the end of its exit animation, or at once without one`, async ({ page, visit }) => {
+      await visit(`${name}/Opened`);
+      const element = page.locator(`[data-slot=${name}-content]`);
+      await restyle(page, "[popover]{animation-duration:5s!important;transition-duration:5s!important}");
+      await expect(element).toBeVisible();
+      await finish(page);
+      await page.keyboard.press("Escape");
+      await expect(element).toHaveCSS("animation-name", "exit");
+      await expect(element).toBeVisible();
+      await finish(page);
+      await expect(element).toBeHidden();
+      await visit(`${name}/Opened`);
+      await restyle(page, "[popover]{animation:none!important;transition:none!important}");
+      await page.keyboard.press("Escape");
+      await expect(element).toBeHidden();
+    });
+});

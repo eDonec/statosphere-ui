@@ -149,6 +149,10 @@
     [popover]:not(:popover-open) {
       visibility: hidden;
       transition: visibility var(--tw-duration, 200ms);
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
     }
   }
 

@@ -218,6 +218,10 @@ test.describe("Popover", () => {
     await button(page, "Open Popover").click();
     await expect(popup(page)).toHaveAttribute("data-side", "bottom");
   });
+});
+
+test.describe("Popover", () => {
+  test.use({ contextOptions: { reducedMotion: "no-preference" } });
 
   test("is gone at the end of its exit animation, or at once without one", async ({ page, visit }) => {
     await visit("popover/Basic");

@@ -44,5 +44,5 @@ createRoot(document.getElementById("root")).render(createElement(DirectionProvid
     Object.keys(metafile.inputs).filter((path) => path.includes("apps/v4/")),
     look,
   );
-  return body.replace("<!--head-->", `<style>${style}</style>`).replace("<!--main-->", `<div id="root" style="display:contents"></div><script>${outputFiles[0]!.text.replaceAll("</script", "<\\/script")}</script>`);
+  return body.replace("<!--head-->", () => `<style>${style}</style>`).replace("<!--main-->", () => `<div id="root" style="display:contents"></div><script>${outputFiles[0]!.text.replaceAll("</script", "<\\/script")}</script>`);
 }

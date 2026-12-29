@@ -17,10 +17,9 @@ const monthDropdown = (page: Page) => page.getByRole("combobox", { name: "Choose
 const yearDropdown = (page: Page) => page.getByRole("combobox", { name: "Choose the Year" });
 const root = (page: Page) => page.getByTestId("test");
 const selected = async (page: Page, dates: string[], on = true) => {
-  const report = page.context().browser()?.browserType().name() === "webkit" ? "docs/upstream/text-node-replaced.md" : undefined;
   for (const date of dates) {
-    if (on) await expect(gridcell(page, date), report).toHaveAttribute("aria-selected", "true");
-    else await expect(gridcell(page, date), report).not.toHaveAttribute("aria-selected");
+    if (on) await expect(gridcell(page, date)).toHaveAttribute("aria-selected", "true");
+    else await expect(gridcell(page, date)).not.toHaveAttribute("aria-selected");
   }
 };
 const tabs = async (page: Page, count: number) => {
@@ -88,7 +87,7 @@ suite("DayPicker", "2024-02-04", () => {
   for (const [name, path] of [["when interactive", "Single"], ["when not interactive", "Plain"]] as const) {
     test(`${name} > render a valid HTML`, async ({ page, visit }) => {
       await visit(`calendar/${path}`);
-      const report = await new HtmlValidate({ extends: ["html-validate:recommended"], rules: { "no-redundant-role": "off", "attribute-empty-style": "off" } }).validateString((await page.locator("main").innerHTML()).replaceAll(' style=""', ""));
+      const report = await new HtmlValidate({ extends: ["html-validate:recommended"], rules: { "no-redundant-role": "off", "attribute-empty-style": "off" } }).validateString(await page.locator("main").innerHTML());
       expect(report.results.flatMap(({ messages }) => messages.map(({ ruleId, message }) => `${ruleId}: ${message}`))).toEqual([]);
     });
   }

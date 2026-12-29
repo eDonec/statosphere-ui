@@ -249,7 +249,7 @@ test.describe("hidden and shown again with what is around it", () => {
 });
 
 test.describe("found in the page", () => {
-  test.fixme("the page says until-found", async ({ page, visit }) => {
+  test("the page says until-found", async ({ page, visit }) => {
     await visit("collapsible/Changes");
     await expect(panel(page)).toHaveAttribute("hidden", "until-found");
   });

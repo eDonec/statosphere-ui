@@ -78,6 +78,6 @@ Three more abilities would bring the page under the budget, or show its size as 
 
 The budget `pageJs` on `/preview/preview-02/`. Every page that has a calendar, a date picker or a select below its first screen pays for it at once.
 
-Still in 0.7.0: the first script is the chunk of 431 bytes with both components, and `Day` starts from it.
+Still in 0.8.1: the first script is the chunk of 431 bytes with both components, and `Day` starts from it.
 
 The toasts show it on every page of the site: the root layout has `<Toaster load="idle" />`, and the `ToastIcon` in its rows is imported by the first script, with the code of the toasts behind it. The two chunks that came with it on `/create/` are 5.4 KB with gzip. In the trial site, `/create/` loaded 21462 B at once before the layout had the toasters and 27640 B after.

@@ -82,4 +82,4 @@ An element around the root is not an answer: a trigger stands in a flex row, a l
 
 The code for the seven popups is in place since 0.9.0: `packages/ui/src/lib/opening.tsx`.
 
-Still in 0.7.0: `SS1001` for `Pop`: it "must return one HTML element".
+Still in 0.8.1: `SS1001` for `Pop`: it "must return one HTML element".

@@ -62,3 +62,5 @@ SS1131 at `textOf(value)`: "Client code reads `textOf`, whose type `(one: Countr
 `changing-rows/*` on the branch `controlled`: `SelectRemoved`, `SelectReplaced`, `ComboboxFiltered`, `ComboboxReversed`. `SelectItem` and `ComboboxItem` call `key`, `label` and `same` of their root, which use the three functions of the page where they are given. With them wait the tests of Base UI for dynamic items (5), for `filteredItems` (3) and for items that load later (2).
 
 The components are not changed.
+
+In 0.8.1: `SS1131` for `textOf`.

@@ -1,5 +1,5 @@
 import { tabbables } from "../lib/tabbable";
-import { clickedOutside, follow, leave, opener, reflect, seen, shield, triggersOf } from "./popup";
+import { clickedOutside, follow, leave, opener, reflect, resized, seen, shield, triggersOf } from "./popup";
 
 export default (popup: HTMLElement, { open, first, last }: { open?: boolean; first?: string | false; last?: string | false }) => {
   const stop = new AbortController();
@@ -118,8 +118,10 @@ export default (popup: HTMLElement, { open, first, last }: { open?: boolean; fir
     },
     { signal, capture: true },
   );
-  if (open) popup.showPopover();
-  else if (isOpen()) begin();
+  if (open) {
+    popup.showPopover();
+    resized(popup, mark, signal);
+  } else if (isOpen()) begin();
   mark();
 
   return () => {

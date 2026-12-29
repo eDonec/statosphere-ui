@@ -49,4 +49,4 @@ If that is not wanted, the provider is refused with a code.
 
 `ProgressValue` and `ProgressIndicator` under a value that changes (`progress-demo`, `progress-controlled`). Every other compound component whose value the page controls has the same shape: tabs, toggle group, radio group, accordion, select.
 
-Still in 0.7.0: it compiles, and the text of `Value` stays 13.
+Still in 0.8.1: it compiles, and the text of `Value` stays 13.

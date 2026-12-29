@@ -1,4 +1,4 @@
-import { flip, inside, isRtl, meet, type Point } from "./popup";
+import { flip, inside, isRtl, meet, type Point, resized } from "./popup";
 
 export interface HoverOptions {
   for?: string;
@@ -77,12 +77,15 @@ export default (element: HTMLElement, { for: id, card, group: name, timeout = 40
     if (isOpen() && popup.dispatchEvent(new Event("cancel", { cancelable: true }))) popup.hidePopover();
   };
   const named = (): HTMLElement | undefined => triggers().find((trigger) => trigger.id && trigger.id === popup.dataset.trigger);
-  const place = (trigger: HTMLElement, at?: Point): void => {
+  const attach = (trigger: HTMLElement, at?: Point): void => {
     const all = triggers();
     if (all.length > 1) for (const other of all) other.style.setProperty("anchor-name", other === trigger ? `--${popup.id}` : "none");
     if (source !== trigger) source?.removeAttribute("data-popup-open");
     source = trigger;
     trigger.toggleAttribute("data-popup-open", true);
+    place(trigger, at);
+  };
+  const place = (trigger: HTMLElement, at?: Point): void => {
     popup.style.translate = "";
     flip(popup, true, trigger);
     if (card) reachLine(popup, trigger, at);
@@ -102,7 +105,7 @@ export default (element: HTMLElement, { for: id, card, group: name, timeout = 40
     source?.removeAttribute("data-popup-open");
     source = trigger;
     if (!isOpen()) popup.showPopover();
-    if (isOpen()) return place(trigger, at);
+    if (isOpen()) return attach(trigger, at);
     if (group?.close === hide) group.close = undefined;
     hovered = 0;
     delete popup.dataset.hovered;
@@ -122,7 +125,7 @@ export default (element: HTMLElement, { for: id, card, group: name, timeout = 40
     gone.disconnect();
     if (isOpen()) {
       gone.observe(document.body, { childList: true, subtree: true });
-      if (source && source.dataset.popupOpen === undefined) place(named() ?? source);
+      if (source && source.dataset.popupOpen === undefined) attach(named() ?? source);
       return;
     }
     focused = false;
@@ -134,7 +137,7 @@ export default (element: HTMLElement, { for: id, card, group: name, timeout = 40
     "follow",
     () => {
       const trigger = named();
-      if (trigger && trigger !== source) place(trigger);
+      if (trigger && trigger !== source) attach(trigger);
     },
     { signal },
   );
@@ -256,7 +259,10 @@ export default (element: HTMLElement, { for: id, card, group: name, timeout = 40
     blocked = !!trigger;
     hide();
   });
-  if (open && source) show(source);
+  if (open && source) {
+    show(source);
+    resized(popup, () => isOpen() && !hovered && place(source!), signal);
+  }
 
   return () => {
     stop.abort();

@@ -61,3 +61,5 @@ Whoever writes the library cannot prevent it: one page that changes `value` brea
 ## What waits
 
 `static/ChangingBar` in `packages/ui/test/site/src/cases/static.tsx` builds with 0.7.0. With 0.9.0 it breaks `ProgressValue` in `packages/ui/src/ui/progress.tsx`, and with it the site of the cases. The component is not changed.
+
+In 0.8.1: `SS1001` for `Progress`, whose root is a provider.

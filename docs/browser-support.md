@@ -60,9 +60,11 @@ Playwright's WebKit 18.4 and its first 26.0 froze on pages with a Dropdown Menu 
 
 A Popover crashed that first 26.0 in 5 of 10 runs on one Windows machine. It did not happen on CI, and the cause is unknown.
 
-## One place where Chromium differs
+## Where Chromium differs
 
-Chromium looks at the first five entries of `position-try-fallbacks` only. In a window of 48rem or wider, a Popover or Hover Card for below its trigger with `align` start can fit nowhere. When its trigger stands in the lower right quarter, it then stays below, although above has more room. With `align` end it is the lower left quarter. Firefox and Safari take the side with more room.
+Chromium looks at the first five entries of `position-try-fallbacks` only, too few for all places of a Popover or Hover Card with `align` start or end. A small script, `behaviours/quarter.client.ts`, notes in which quarter of the window the trigger stands, and `ui.css` gives each quarter its own five.
+
+Of 121 layouts at random, 12 still differ from Firefox. In most of them the popup is too large for every side of its trigger, and the two browsers cut off another part of it.
 
 ## What the components rely on
 

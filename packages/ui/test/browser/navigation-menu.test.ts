@@ -746,7 +746,6 @@ test.describe("Navigation Menu", () => {
         [...document.querySelectorAll<HTMLElement>("[data-slot=navigation-menu-trigger]")].at(-1)!.click();
         const seen: { x: number; width: number; height: number; direction: string | undefined }[] = [];
         const content = popup.querySelectorAll<HTMLElement>("[data-slot=navigation-menu-content]")[1]!;
-        await new Promise(requestAnimationFrame);
         const moves = [popup, popup.parentElement!].flatMap((element) => element.getAnimations()).filter((move) => !(move instanceof CSSTransition));
         for (const move of moves) move.pause();
         for (let step = 0; step <= 10; step += 1) {
@@ -807,18 +806,31 @@ test.describe("Navigation Menu", () => {
         const popup = document.querySelector<HTMLElement>(".cn-navigation-menu-popup")!;
         const grow = [...popup.querySelectorAll("button")].find(({ textContent }) => textContent?.includes("Grow"))!;
         const seen: number[] = [];
-        grow.click();
-        for (let index = 0; index < 90 && (index < 12 || popup.getAnimations().length > 0); index += 1) {
+        const step = async (from: number, to: number): Promise<void> => {
+          grow.click();
+          await Promise.resolve();
+          const [move] = popup.getAnimations().filter((animation) => !(animation instanceof CSSTransition));
+          move!.pause();
+          for (let part = from; part <= to; part += 1) {
+            move!.currentTime = (Number(move!.effect!.getComputedTiming().endTime) * part) / 10;
+            seen.push(popup.offsetHeight);
+          }
           await new Promise(requestAnimationFrame);
-          seen.push(popup.offsetHeight);
-          if (index === 5) grow.click();
-        }
+          await new Promise(requestAnimationFrame);
+          if (to === 10) move!.finish();
+        };
+        await step(0, 3);
+        await step(0, 10);
         return seen;
       });
       await settled(page);
       const after = await box(popup(page));
       expect(after.height).toBeCloseTo(before.height + 150, 0);
-      expect(frames[0]).toBeLessThan(before.height + 60);
+      expect(frames[0]).toBeCloseTo(before.height, 0);
+      expect(frames[3]).toBeGreaterThan(before.height + 5);
+      expect(frames[3]).toBeLessThan(before.height + 95);
+      expect(frames[4]).toBeCloseTo(frames[3]!, 0);
+      expect(frames.at(-1)).toBeCloseTo(after.height, 0);
       expect(frames.every((height, index) => index === 0 || height >= frames[index - 1]! - 1)).toBe(true);
     });
 

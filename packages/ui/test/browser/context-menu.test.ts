@@ -112,6 +112,7 @@ test.describe("Context Menu", () => {
   });
 
   test("stays where it turned to until it is gone", async ({ page, visit }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
     await visit("context-menu/Corner");
     const { width, height } = page.viewportSize()!;
     await turn(area(page), width - 20, height - 20);
@@ -129,17 +130,35 @@ test.describe("Context Menu", () => {
     expect(places).toHaveLength(1);
   });
 
-  test("moves along the pointer where it fits on neither side of it", async ({ page, visit }) => {
-    await visit("context-menu/High");
-    const { height } = page.viewportSize()!;
-    await turn(area(page), 200, height / 2);
-    await settled(page);
-    const box = (await menus(page).boundingBox())!;
-    expect(box.height).toBeGreaterThan(480);
-    expect(box.y).toBeGreaterThanOrEqual(0);
-    expect(box.y + box.height).toBeLessThanOrEqual(height);
-    expect(box.x).toBeCloseTo(200, 0);
-  });
+  for (const [half, from] of [
+    ["upper", -20],
+    ["lower", 20],
+  ] as const)
+    test(`moves no further along the pointer than it has to where it fits on neither side of it (${half} half)`, async ({ page, visit }) => {
+      await visit("context-menu/High");
+      const { height } = page.viewportSize()!;
+      await turn(area(page), 200, height / 2 + from);
+      await settled(page);
+      const box = (await menus(page).boundingBox())!;
+      expect(box.height).toBeGreaterThan(480);
+      expect(half === "upper" ? height - box.y - box.height : box.y).toBeCloseTo(5, 0);
+      expect(box.x).toBeCloseTo(200, 0);
+    });
+
+  for (const [half, from] of [
+    ["left", -20],
+    ["right", 20],
+  ] as const)
+    test(`moves no further to the side than it has to where it fits on neither side of it (${half} half)`, async ({ page, visit }) => {
+      await visit("context-menu/Broad");
+      const width = await page.evaluate(() => document.documentElement.clientWidth);
+      await turn(area(page), width / 2 + from, 200);
+      await settled(page);
+      const box = (await menus(page).boundingBox())!;
+      expect(box.width).toBe(700);
+      expect(half === "left" ? width - box.x - box.width : box.x).toBeCloseTo(5, 0);
+      expect(box.y).toBeCloseTo(200, 0);
+    });
 
   test("inline sides follow the direction, and so do the keys", async ({ page, visit }) => {
     await visit("context-menu/Rtl");

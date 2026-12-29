@@ -112,6 +112,14 @@ export const High = () => (
     </ContextMenuContent>
   </ContextMenu>
 );
+export const Broad = () => (
+  <ContextMenu>
+    <ContextMenuTrigger class="fixed inset-0">Surface</ContextMenuTrigger>
+    <ContextMenuContent side="bottom" class="w-175">
+      <ContextMenuItem>One</ContextMenuItem>
+    </ContextMenuContent>
+  </ContextMenu>
+);
 export const Moved = () => (
   <div class="translate-x-10 translate-y-10">
     <Menu content={{ alignOffset: 0 }}>

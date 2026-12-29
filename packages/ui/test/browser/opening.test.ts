@@ -15,6 +15,16 @@ const away = async (page: Page): Promise<void> => {
   await page.mouse.move(900, 600, { steps: 4 });
 };
 
+const slowly = (page: Page) =>
+  page.evaluate(() => {
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(
+      "@keyframes slow { from { opacity: 0.2 } } @keyframes other { from { opacity: 0.3 } } @keyframes endless { to { outline-offset: 1px } } [data-testid=content] { animation: slow 700ms !important; transition: none !important } [data-testid=content].other { animation-name: other !important } [data-testid=content] > :first-child { animation: endless 1s infinite !important }",
+    );
+    document.adoptedStyleSheets.push(sheet);
+  });
+const running = (page: Page, name: string) => page.evaluate((wanted) => document.getAnimations().some((one) => (one as CSSAnimation).animationName === wanted), name);
+
 const kinds = [
   { kind: "Alert", name: "Alert Dialog", open: press, close: escape, modal: true },
   { kind: "Plain", name: "Dialog", open: press, close: escape, modal: true },
@@ -84,16 +94,34 @@ for (const { kind, name, open, close, modal } of kinds) {
 
     test("the end is reported after the animation", async ({ page, visit, calls }) => {
       await visit(`opening/${kind}Changes`);
-      await page.evaluate(() => {
-        const sheet = new CSSStyleSheet();
-        sheet.replaceSync("@keyframes slow { from { opacity: 0.2 } } [data-testid=content] { animation: slow 700ms !important; transition: none !important }");
-        document.adoptedStyleSheets.push(sheet);
-      });
+      await slowly(page);
       await open(page);
       await expect(popup(page)).toBeVisible();
       await expect.poll(() => page.evaluate(() => document.getAnimations().some((one) => (one as CSSAnimation).animationName === "slow"))).toBe(true);
       expect(await calls("done")).toEqual([]);
       await expect.poll(() => calls("done")).toEqual([[true]]);
+    });
+
+    test("an animation that starts again is waited for", async ({ page, visit, calls }) => {
+      await visit(`opening/${kind}Changes`);
+      await slowly(page);
+      await open(page);
+      await expect.poll(() => running(page, "slow")).toBe(true);
+      await popup(page).evaluate((element) => element.classList.add("other"));
+      await expect.poll(() => running(page, "other")).toBe(true);
+      expect(await calls("done")).toEqual([]);
+      await expect.poll(() => calls("done")).toEqual([[true]]);
+    });
+
+    test("closed during its animation it reports only the end of closing", async ({ page, visit, calls }) => {
+      await visit(`opening/${kind}Changes`);
+      await slowly(page);
+      await open(page);
+      await expect.poll(() => running(page, "slow")).toBe(true);
+      await page.keyboard.press("Escape");
+      await expect.poll(() => calls("done")).toEqual([[false]]);
+      await expect(popup(page)).toBeHidden();
+      expect(await calls("done")).toEqual([[false]]);
     });
 
     test("`defaultOpen` opens it once and says nothing", async ({ page, visit, calls }) => {
@@ -283,4 +311,31 @@ test("an Alert Dialog held open marks its only trigger", async ({ page, visit })
   await visit("opening/AlertStays");
   await expect(popup(page)).toBeVisible();
   await expect(trigger(page)).toHaveAttribute("aria-expanded", "true");
+});
+
+test("only the main button on the backdrop asks a Dialog to close", async ({ page, visit, calls }) => {
+  await visit("opening/PlainStays");
+  await expect(popup(page)).toBeVisible();
+  await settled(page);
+  await page.mouse.click(8, 8, { button: "right" });
+  await settled(page);
+  expect(await calls("open")).toEqual([]);
+  await page.mouse.click(8, 8);
+  await expect.poll(async () => (await calls("open")).length).toBe(1);
+});
+
+test("a question that a refused close opens gives the focus back into the Dialog", async ({ page, visit }) => {
+  await visit("opening/PlainConfirms");
+  await trigger(page, "Write").click();
+  const text = page.getByLabel("Text");
+  await text.click();
+  await page.keyboard.type("x");
+  await settled(page);
+  await page.mouse.click(8, 8);
+  const back = page.getByRole("button", { name: "Go back" });
+  await expect(back).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("question")).toBeHidden();
+  await expect(text).toBeFocused();
+  await expect(popup(page)).toBeVisible();
 });

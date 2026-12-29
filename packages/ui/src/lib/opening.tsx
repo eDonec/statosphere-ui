@@ -1,3 +1,5 @@
+import { ended } from "../behaviours/popup";
+
 export type OpenChange = (open: boolean, event: Event) => void;
 
 export interface OpenProps {
@@ -57,8 +59,8 @@ export function Opening({ id, open = null, triggerId = null, onOpenChange, onOpe
         }
         if (again || returned) return;
         const shown = isOpen(popup);
-        void Promise.allSettled(popup.getAnimations({ subtree: true }).map((animation) => animation.finished)).then(() => {
-          if (shown === isOpen(popup)) onOpenChangeComplete?.(shown);
+        void ended(popup, () => shown === isOpen(popup)).then((done) => {
+          if (done) onOpenChangeComplete?.(shown);
         });
       },
       options,

@@ -901,3 +901,32 @@ export const PlainSecond = () => (
     <DialogContent data-testid="content"><DialogTitle>Title</DialogTitle></DialogContent>
   </Dialog>
 );
+
+export function PlainConfirms() {
+  let open = $state(false);
+  let asks = $state(false);
+  let text = $state("");
+  return (
+    <div>
+      <Dialog open={open} onOpenChange={(next, event) => {
+        if (next || !text) open = next;
+        else {
+          event.preventDefault();
+          asks = true;
+        }
+      }}>
+        <DialogTrigger>Write</DialogTrigger>
+        <DialogContent data-testid="content">
+          <DialogTitle>Title</DialogTitle>
+          <textarea aria-label="Text" value={text} onInput={(event) => (text = event.currentTarget.value)} />
+          <AlertDialog open={asks} onOpenChange={(next) => (asks = next)}>
+            <AlertDialogContent data-testid="question">
+              <AlertDialogTitle>Leave?</AlertDialogTitle>
+              <AlertDialogCancel>Go back</AlertDialogCancel>
+            </AlertDialogContent>
+          </AlertDialog>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}

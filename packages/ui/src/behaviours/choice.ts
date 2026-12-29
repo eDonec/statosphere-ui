@@ -1,3 +1,5 @@
+import { ended } from "./popup";
+
 export interface Choice {
   options(): HTMLElement[];
   keys(): string[];
@@ -123,9 +125,7 @@ export function choice({ store, list, signal, render, show, hide, isOpen, fixed,
     ({ target }) => {
       const shown = isOpen();
       if (target === popup)
-        void Promise.allSettled(popup.getAnimations({ subtree: true }).map((animation) => animation.finished)).then(() => {
-          if (shown === isOpen()) report("toggle", shown);
-        });
+        void ended(popup, () => shown === isOpen()).then((done) => done && report("toggle", shown));
     },
     { signal },
   );

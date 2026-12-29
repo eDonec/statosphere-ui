@@ -14,15 +14,17 @@ const onCard =
 const item =
   "relative flex cursor-default items-center gap-2 rounded-lg py-1.5 text-sm font-medium outline-hidden select-none **:text-neutral-100 focus:bg-neutral-600 focus:text-neutral-100 focus:**:text-neutral-100 dark:focus:bg-neutral-700/80 pointer-coarse:gap-3 pointer-coarse:py-2.5 pointer-coarse:pl-3 pointer-coarse:text-base data-disabled:pointer-events-none data-disabled:opacity-50";
 
-export const Picker = ({ label, part, swatch, height, class: look, children }: { label: string; part?: string; swatch: JSX.Element; height?: string; class?: string; children: Children }) => (
+export const Picker = ({ label, part, shown, swatch, height, class: look, children }: { label: string; part?: string; shown: string; swatch: JSX.Element; height?: string; class?: string; children: Children }) => (
   <div class={["group/picker relative", look]} data-picker>
     <MenuRoot>
       <MenuTrigger data-slot="dropdown-menu-trigger" class={trigger}>
         <span class="flex flex-col justify-start text-left">
           <span class="text-xs text-muted-foreground">{label}</span>
-          <span data-shown class="line-clamp-1 h-5 max-w-[80%] truncate text-sm font-medium text-foreground" />
+          <span data-shown class="line-clamp-1 h-5 max-w-[80%] truncate text-sm font-medium text-foreground in-data-waiting:invisible">
+            {shown}
+          </span>
         </span>
-        <span data-swatch class="pointer-events-none absolute top-1/2 right-4 flex size-4 -translate-y-1/2 items-center justify-center text-base text-foreground select-none md:right-2.5">
+        <span data-swatch class="in-data-waiting:invisible pointer-events-none absolute top-1/2 right-4 flex size-4 -translate-y-1/2 items-center justify-center text-base text-foreground select-none md:right-2.5">
           {swatch}
         </span>
       </MenuTrigger>

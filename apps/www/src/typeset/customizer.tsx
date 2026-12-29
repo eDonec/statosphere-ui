@@ -5,7 +5,8 @@ import { ArrowHorizontalIcon, ParagraphSpacingIcon, TextSmallcapsIcon } from "@s
 import { MenuGroup } from "@statosphere/ui/lib/menu";
 import { FONT_DEFINITIONS } from "@statosphere/ui/themes/font-definitions";
 import { Action, Choice, Choices, MainMenu, Picker, PickerLabel, PickerSeparator } from "../create/picker";
-import { flows, fonts, leadings, measures, type Param, sizes } from "./params";
+import { titleOf } from "../create/names";
+import { DEFAULTS, flows, fonts, leadings, measures, type Param, sizes } from "./params";
 
 const Divider = () => <FieldSeparator class="hidden md:block" />;
 
@@ -16,7 +17,7 @@ const LineHeight = () => (
 );
 
 const OptionPicker = ({ label, param, swatch, options, class: look }: { label: string; param: Param; swatch: JSX.Element; options: readonly { value: string; label: string }[]; class?: string }) => (
-  <Picker label={label} part={param} swatch={swatch} class={look}>
+  <Picker label={label} part={param} shown={options.find(({ value }) => value === DEFAULTS[param])!.label} swatch={swatch} class={look}>
     <Choices field={param}>
       {options.map(({ value, label: title }) => (
         <Choice value={value}>{title}</Choice>
@@ -32,7 +33,7 @@ const kinds = [
 ] as const;
 
 const FontPicker = ({ label, param }: { label: string; param: Param }) => (
-  <Picker label={label} part={param} swatch={<span class="[font-family:var(--look)]">Aa</span>} height="max-h-96">
+  <Picker label={label} part={param} shown={titleOf(DEFAULTS[param === "heading" ? "body" : param])} swatch={<span class="[font-family:var(--look)]">Aa</span>} height="max-h-96">
     <Choices field={param}>
       {param === "heading" ? (
         <>

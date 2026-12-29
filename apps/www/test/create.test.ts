@@ -1,0 +1,110 @@
+import { expect, type Page, test } from "@playwright/test";
+
+const open = async (page: Page, address: string) => {
+  await page.addInitScript(() => localStorage.setItem("create-welcome", "seen"));
+  await page.goto(address);
+  const frame = page.frameLocator('iframe[title="Preview"]').locator("html");
+  await expect(frame).toHaveAttribute("data-style", /./);
+  return frame;
+};
+
+const pick = (page: Page, name: string) => page.getByRole("menuitemradio", { name, exact: true });
+
+test.describe("create", () => {
+  test("a first visit is welcomed, once", async ({ page }) => {
+    await page.goto("/create/");
+    const welcome = page.getByRole("dialog", { name: "Build your own StatoSphere UI" });
+    await expect(welcome).toBeVisible();
+    await page.screenshot({ path: ".tmp/welcome.png" });
+    await welcome.getByRole("button", { name: "Get Started" }).click();
+    await expect(welcome).toBeHidden();
+    await page.reload();
+    await expect(page.getByRole("button", { name: /^Style/ })).toContainText("Rhea");
+    await expect(welcome).toBeHidden();
+  });
+
+  test("a style shows under the pointer, and stays once chosen", async ({ page }) => {
+    const frame = await open(page, "/create/");
+    await expect(frame).toHaveAttribute("data-style", "rhea");
+    await page.getByRole("button", { name: /^Style/ }).click();
+    await pick(page, "Lyra").hover();
+    await expect(frame).toHaveAttribute("data-style", "lyra");
+    expect(new URL(page.url()).search).toBe("");
+    await page.mouse.move(1200, 600);
+    await expect(frame).toHaveAttribute("data-style", "rhea");
+    await pick(page, "Sera").click();
+    await expect(frame).toHaveAttribute("data-style", "sera");
+    expect(new URL(page.url()).searchParams.get("preset")).toMatch(/^b/);
+  });
+
+  test("the preview changes in the document it has", async ({ page }) => {
+    const frame = await open(page, "/create/");
+    await frame.evaluate((root) => root.setAttribute("data-kept", ""));
+    await page.getByRole("button", { name: /^Theme/ }).click();
+    await pick(page, "Blue").click();
+    await expect(frame).toHaveAttribute("data-theme", "blue");
+    await expect(frame).toHaveAttribute("data-kept", "");
+  });
+
+  test("keys undo, redo, shuffle and reset", async ({ page }) => {
+    const frame = await open(page, "/create/");
+    await page.getByRole("button", { name: /^Theme/ }).click();
+    await pick(page, "Blue").click();
+    await page.keyboard.press("Escape");
+    await expect(frame).toHaveAttribute("data-theme", "blue");
+    await page.keyboard.press("Control+z");
+    await expect(frame).not.toHaveAttribute("data-theme", "blue");
+    await page.keyboard.press("Control+Shift+z");
+    await expect(frame).toHaveAttribute("data-theme", "blue");
+    const before = page.url();
+    await page.keyboard.press("r");
+    await expect.poll(() => page.url()).not.toBe(before);
+    await page.keyboard.press("Shift+R");
+    await page.getByRole("button", { name: "Reset", exact: true }).click();
+    await expect(frame).toHaveAttribute("data-style", "rhea");
+  });
+
+  test("an address opens its design, and a pasted code replaces it", async ({ page }) => {
+    const frame = await open(page, "/create/?style=lyra&item=preview");
+    await expect(frame).toHaveAttribute("data-style", "lyra");
+    await expect(page.locator('iframe[title="Preview"]')).toHaveAttribute("src", /\/preview\/preview\/$/);
+    await page.keyboard.press("o");
+    await page.getByRole("textbox", { name: "Preset code" }).fill("--preset b2D0wqNxT");
+    await page.keyboard.press("Enter");
+    await expect.poll(() => new URL(page.url()).searchParams.get("preset")).toBe("b2D0wqNxT");
+  });
+
+  test("the command carries the preset of the address", async ({ page }) => {
+    await open(page, "/create/?preset=b2D0wqNxT");
+    await page.getByRole("button", { name: "Get Code" }).first().click();
+    await expect(page.getByRole("dialog").getByText(/init .*--preset b2D0wqNxT/).first()).toBeVisible();
+  });
+});
+
+test.describe("typeset", () => {
+  test("a font shows under the pointer, and stays once chosen", async ({ page }) => {
+    await page.goto("/typeset/");
+    const frame = page.frameLocator('iframe[title="Typeset preview"]').locator("html");
+    await page.getByRole("button", { name: /^Body/ }).click();
+    await pick(page, "Lora").hover();
+    await expect(frame).toHaveAttribute("data-font", "lora");
+    expect(new URL(page.url()).search).toBe("");
+    await pick(page, "Lora").click();
+    await expect.poll(() => page.url()).toContain("lora");
+    await page.keyboard.press("Escape");
+    await page.keyboard.press("Control+z");
+    await expect(frame).not.toHaveAttribute("data-font", "lora");
+  });
+
+  test("the prompt names the font of the address", async ({ page }) => {
+    await page.goto("/typeset/?body=lora");
+    await page.getByRole("tab", { name: "Prompt" }).first().click();
+    await expect(page.getByRole("tabpanel", { name: "Prompt" }).first()).toContainText("Lora");
+  });
+
+  test("the style sheet is a file", async ({ request }) => {
+    const answer = await request.get("/typeset.css");
+    expect(answer.headers()["content-type"]).toContain("text/css");
+    expect(await answer.text()).toContain(".typeset");
+  });
+});

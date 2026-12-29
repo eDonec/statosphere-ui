@@ -8,21 +8,25 @@ import { FONT_DEFINITIONS } from "@statosphere/ui/themes/font-definitions";
 import { STYLES } from "@statosphere/ui/themes/styles";
 import { THEMES } from "@statosphere/ui/themes/themes";
 import { CopyPreset } from "./copy-preset";
+import { DEFAULT_DESIGN } from "./design";
 import { logos } from "./logos";
+import { titleOf } from "./names";
 import { Action, Choice, Choices, MainMenu, Picker, PickerLabel, PickerSeparator } from "./picker";
 
 const isBase = (name: string): boolean => BASE_COLORS.some((base) => base.name === name);
 const Dot = () => <span class="size-4 rounded-full bg-(--look)" />;
+const menuTitle = `${DEFAULT_DESIGN.menuColor.startsWith("inverted") ? "Inverted" : "Default"} / ${DEFAULT_DESIGN.menuColor.endsWith("translucent") ? "Translucent" : "Solid"}`;
 const Divider = () => <FieldSeparator class="hidden md:block" />;
 
 const StylePicker = () => (
   <Picker
     label="Style"
     part="style"
+    shown={titleOf(DEFAULT_DESIGN.style)}
     swatch={
       <>
         {STYLES.map(({ name, path }) => (
-          <svg data-when={name} hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true">
+          <svg data-when={name} hidden={name !== DEFAULT_DESIGN.style} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true">
             <path d={path} />
           </svg>
         ))}
@@ -38,7 +42,7 @@ const StylePicker = () => (
 );
 
 const BaseColorPicker = () => (
-  <Picker label="Base Color" part="baseColor" swatch={<Dot />}>
+  <Picker label="Base Color" part="baseColor" shown={titleOf(DEFAULT_DESIGN.baseColor)} swatch={<Dot />}>
     <Choices field="baseColor">
       {BASE_COLORS.map(({ name, title, cssVars }) => (
         <Choice value={name} look={cssVars.dark["muted-foreground"]}>
@@ -50,7 +54,7 @@ const BaseColorPicker = () => (
 );
 
 const ColorPicker = ({ label, part }: { label: string; part: "theme" | "chartColor" }) => (
-  <Picker label={label} part={part} swatch={<Dot />} height="max-h-92">
+  <Picker label={label} part={part} shown={titleOf(DEFAULT_DESIGN[part])} swatch={<Dot />} height="max-h-92">
     <Choices field={part}>
       {THEMES.filter(({ name }) => isBase(name)).map(({ name, title, cssVars }) => (
         <Choice value={name} look={cssVars.dark["muted-foreground"]}>
@@ -70,7 +74,7 @@ const ColorPicker = ({ label, part }: { label: string; part: "theme" | "chartCol
 const fontKinds = ["sans", "mono", "serif"] as const;
 
 const FontPicker = ({ label, part }: { label: string; part: "font" | "fontHeading" }) => (
-  <Picker label={label} part={part} swatch={<span class="[font-family:var(--look)]">Aa</span>} height="max-h-96">
+  <Picker label={label} part={part} shown={titleOf(DEFAULT_DESIGN.font)} swatch={<span class="[font-family:var(--look)]">Aa</span>} height="max-h-96">
     <Choices field={part}>
       {part === "fontHeading" ? (
         <>
@@ -96,10 +100,11 @@ const IconLibraryPicker = () => (
   <Picker
     label="Icon Library"
     part="iconLibrary"
+    shown={logos[DEFAULT_DESIGN.iconLibrary].title}
     swatch={
       <>
         {Object.entries(logos).map(([name, { logo }]) => (
-          <span data-when={name} hidden class="flex size-4 *:size-full">
+          <span data-when={name} hidden={name !== DEFAULT_DESIGN.iconLibrary} class="flex size-4 *:size-full">
             {logo}
           </span>
         ))}
@@ -118,6 +123,7 @@ const RadiusPicker = () => (
   <Picker
     label="Radius"
     part="radius"
+    shown={titleOf(DEFAULT_DESIGN.radius)}
     swatch={
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-6 shrink-0 rotate-90" aria-hidden="true">
         <path d="M4 20v-5C4 8.925 8.925 4 15 4h5" />
@@ -136,7 +142,7 @@ const RadiusPicker = () => (
 );
 
 const MenuPicker = () => (
-  <Picker label="Menu" part="menuColor" swatch={<Menu02Icon class="size-4" />}>
+  <Picker label="Menu" part="menuColor" shown={menuTitle} swatch={<Menu02Icon class="size-4" />}>
     <Choices field="color" label="Color">
       <Choice value="default">Default</Choice>
       <Choice value="inverted">Inverted</Choice>
@@ -153,6 +159,7 @@ const AccentPicker = () => (
   <Picker
     label="Menu Accent"
     part="menuAccent"
+    shown={titleOf(DEFAULT_DESIGN.menuAccent)}
     class="pr-3 md:pr-0"
     swatch={
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 fill-muted-foreground/30 in-data-[chosen=bold]:fill-foreground" aria-hidden="true">
@@ -175,7 +182,7 @@ export const Customizer = () => (
     <CardHeader class="hidden items-center justify-between gap-2 border-b md:flex">
       <MainMenu>
         <MenuGroup aria-labelledby={undefined}>
-          <Action data-action="navigate" keys="Ctrl+P" mac="⌘P">
+          <Action data-action="navigate" data-later="command" aria-disabled="true" keys="Ctrl+P" mac="⌘P">
             Navigate...
           </Action>
           <Action data-action="open" keys="O">

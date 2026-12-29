@@ -14,13 +14,15 @@ export const Modal = $context<Root>();
 const Inside = $context<boolean>(false);
 
 export interface ModalRootProps {
+  id?: string;
   modal?: boolean;
   disablePointerDismissal?: boolean;
   children?: Children;
 }
 
-export function ModalRoot({ modal = true, disablePointerDismissal = false, children }: ModalRootProps) {
-  const id = $id();
+export function ModalRoot({ id: given, modal = true, disablePointerDismissal = false, children }: ModalRootProps) {
+  const own = $id();
+  const id = given ?? own;
   const nested = $use(Inside);
   return (
     <Modal.Provider value={{ id, modal, dismissable: !disablePointerDismissal, nested }}>

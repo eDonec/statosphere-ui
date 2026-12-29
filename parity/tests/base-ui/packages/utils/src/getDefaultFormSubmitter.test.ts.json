@@ -1,10 +1,20 @@
 {
   "source": "packages/utils/src/getDefaultFormSubmitter.test.ts",
   "cases": {
-    "getDefaultFormSubmitter > returns the first submit button associated with the form": "open",
-    "getDefaultFormSubmitter > returns a disabled submit button when it is first in form.elements": "open",
-    "getDefaultFormSubmitter > supports buttons with the default submit type": "open",
-    "getDefaultFormSubmitter > supports input submitters from form.elements and ignores non-submit controls": "open",
-    "getDefaultFormSubmitter > returns null when there is no default submitter": "open"
+    "getDefaultFormSubmitter > returns the first submit button associated with the form": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "getDefaultFormSubmitter > returns a disabled submit button when it is first in form.elements": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "getDefaultFormSubmitter > supports buttons with the default submit type": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "getDefaultFormSubmitter > supports input submitters from form.elements and ignores non-submit controls": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "getDefaultFormSubmitter > returns null when there is no default submitter": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    }
   }
 }

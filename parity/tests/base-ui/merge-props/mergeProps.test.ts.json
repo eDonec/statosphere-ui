@@ -1,40 +1,110 @@
 {
   "source": "packages/react/src/merge-props/mergeProps.test.ts",
   "cases": {
-    "mergeProps > merges event handlers": "open",
-    "mergeProps > merges multiple event handlers": "open",
-    "mergeProps > merges undefined event handlers": "open",
-    "mergeProps > makes a lone synthetic event handler preventable": "open",
-    "mergeProps > makes a first-position synthetic event handler preventable": "open",
-    "mergeProps > makes a first-position synthetic event handler preventable in mergePropsN": "open",
-    "mergeProps > makes a lone obscure synthetic event handler preventable": "open",
-    "mergeProps > merges styles": "open",
-    "mergeProps > merges styles with undefined": "open",
-    "mergeProps > does not merge styles if both are undefined": "open",
-    "mergeProps > merges classNames with rightmost first": "open",
-    "mergeProps > merges multiple classNames": "open",
-    "mergeProps > merges classNames with undefined": "open",
-    "mergeProps > does not merge classNames if both are undefined": "open",
-    "mergeProps > does not prevent internal handler if event.preventBaseUIHandler() is not called": "open",
-    "mergeProps > prevents internal handler if event.preventBaseUIHandler() is called": "open",
-    "mergeProps > prevents handlers merged after event.preventBaseUIHandler() is called": "open",
-    "mergeProps > handles non-standard event handlers without error": "open",
-    "mergeProps > handles non-standard event handlers without error (2)": "open",
-    "mergeProps > handles non-standard event handlers without error (3)": "open",
-    "mergeProps > handles non-standard event handlers without error (4)": "open",
-    "mergeProps > handles non-standard event handlers without error (5)": "open",
-    "mergeProps > handles non-standard event handlers without error (6)": "open",
-    "mergeProps > forwards all arguments for a lone non-standard event handler": "open",
-    "mergeProps > forwards all arguments for merged non-standard event handlers": "open",
-    "mergeProps > forwards additional arguments for synthetic event handlers": "open",
-    "mergeProps > merges internal props so that the ones defined first override the ones defined later": "open",
-    "mergeProps > sets baseUIHandlerPrevented to true after calling preventBaseUIHandler()": "open",
-    "mergeProps > props getters > calls the props getter with the props defined after it": "open",
-    "mergeProps > props getters > calls the props getter with merged props defined after it": "open",
-    "mergeProps > props getters > calls the props getter with an empty object if no props are defined after it": "open",
-    "mergeProps > props getters > does not mutate a reused object returned by the first props getter": "open",
-    "mergeProps > props getters > accepts the result of the props getter": "open",
-    "mergeProps > props getters > does not automatically prevent handlers that are manually called by getter handlers": "open",
-    "mergeProps > props getters > allows props getter handlers to check baseUIHandlerPrevented manually": "open"
+    "mergeProps > merges event handlers": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "mergeProps > merges multiple event handlers": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "mergeProps > merges undefined event handlers": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "mergeProps > makes a lone synthetic event handler preventable": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "mergeProps > makes a first-position synthetic event handler preventable": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "mergeProps > makes a first-position synthetic event handler preventable in mergePropsN": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "mergeProps > makes a lone obscure synthetic event handler preventable": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "mergeProps > merges styles": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "mergeProps > merges styles with undefined": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "mergeProps > does not merge styles if both are undefined": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "mergeProps > merges classNames with rightmost first": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "mergeProps > merges multiple classNames": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "mergeProps > merges classNames with undefined": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "mergeProps > does not merge classNames if both are undefined": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "mergeProps > does not prevent internal handler if event.preventBaseUIHandler() is not called": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "mergeProps > prevents internal handler if event.preventBaseUIHandler() is called": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "mergeProps > prevents handlers merged after event.preventBaseUIHandler() is called": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "mergeProps > handles non-standard event handlers without error": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "mergeProps > handles non-standard event handlers without error (2)": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "mergeProps > handles non-standard event handlers without error (3)": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "mergeProps > handles non-standard event handlers without error (4)": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "mergeProps > handles non-standard event handlers without error (5)": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "mergeProps > handles non-standard event handlers without error (6)": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "mergeProps > forwards all arguments for a lone non-standard event handler": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "mergeProps > forwards all arguments for merged non-standard event handlers": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "mergeProps > forwards additional arguments for synthetic event handlers": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "mergeProps > merges internal props so that the ones defined first override the ones defined later": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "mergeProps > sets baseUIHandlerPrevented to true after calling preventBaseUIHandler()": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "mergeProps > props getters > calls the props getter with the props defined after it": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "mergeProps > props getters > calls the props getter with merged props defined after it": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "mergeProps > props getters > calls the props getter with an empty object if no props are defined after it": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "mergeProps > props getters > does not mutate a reused object returned by the first props getter": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "mergeProps > props getters > accepts the result of the props getter": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "mergeProps > props getters > does not automatically prevent handlers that are manually called by getter handlers": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "mergeProps > props getters > allows props getter handlers to check baseUIHandlerPrevented manually": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    }
   }
 }

@@ -1,19 +1,47 @@
 {
   "source": "packages/react/src/use-render/useRender.test.tsx",
   "cases": {
-    "useRender > render props does not overwrite className in a render function when unspecified": "open",
-    "useRender > refs are handled as expected": "open",
-    "useRender > param: defaultTagName > renders div by default if no defaultTagName and no render params are provided": "open",
-    "useRender > param: defaultTagName > renders the element with the default tag with no render prop": "open",
-    "useRender > param: defaultTagName > is overwritten by the render prop": "open",
-    "useRender > state to data attributes > converts state to data attributes automatically": "open",
-    "useRender > state to data attributes > handles undefined values in state": "open",
-    "useRender > state to data attributes > merges state-based data attributes with existing props": "open",
-    "useRender > state to data attributes > props override state-based data attributes": "open",
-    "useRender > state to data attributes > handles empty state": "open",
-    "useRender > state to data attributes > handles undefined state": "open",
-    "useRender > state to data attributes > converts boolean values in state to data attributes": "open",
-    "useRender > state to data attributes > converts number values in state to data attributes": "open",
-    "useRender > state to data attributes > supports custom stateAttributesMapping for kebab-case conversion": "open"
+    "useRender > render props does not overwrite className in a render function when unspecified": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useRender > refs are handled as expected": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useRender > param: defaultTagName > renders div by default if no defaultTagName and no render params are provided": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useRender > param: defaultTagName > renders the element with the default tag with no render prop": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useRender > param: defaultTagName > is overwritten by the render prop": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useRender > state to data attributes > converts state to data attributes automatically": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useRender > state to data attributes > handles undefined values in state": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useRender > state to data attributes > merges state-based data attributes with existing props": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useRender > state to data attributes > props override state-based data attributes": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useRender > state to data attributes > handles empty state": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useRender > state to data attributes > handles undefined state": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useRender > state to data attributes > converts boolean values in state to data attributes": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useRender > state to data attributes > converts number values in state to data attributes": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useRender > state to data attributes > supports custom stateAttributesMapping for kebab-case conversion": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    }
   }
 }

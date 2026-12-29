@@ -1,11 +1,23 @@
 {
   "source": "packages/utils/src/useId.test.tsx",
   "cases": {
-    "useId > returns the provided ID": "open",
-    "useId > generates an ID if one isn't provided": "open",
-    "useId > can be suffixed": "open",
-    "useId > can be used in in IDREF attributes": "open",
-    "useId > provides an ID on server in React 18": "open",
-    "useId > can be prefixed": "open"
+    "useId > returns the provided ID": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useId > generates an ID if one isn't provided": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useId > can be suffixed": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useId > can be used in in IDREF attributes": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useId > provides an ID on server in React 18": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useId > can be prefixed": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    }
   }
 }

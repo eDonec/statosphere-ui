@@ -1,8 +1,14 @@
 {
   "source": "packages/react/src/utils/popups/store.test.ts",
   "cases": {
-    "popupStoreSelectors > isOpenedByTrigger > uses the controlled open state when present": "open",
-    "popupStoreSelectors > isOpenedByTrigger > uses the internal open state when uncontrolled": "open",
-    "popupStoreSelectors > isOpenedByTrigger > requires the trigger to be active": "open"
+    "popupStoreSelectors > isOpenedByTrigger > uses the controlled open state when present": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "popupStoreSelectors > isOpenedByTrigger > uses the internal open state when uncontrolled": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "popupStoreSelectors > isOpenedByTrigger > requires the trigger to be active": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    }
   }
 }

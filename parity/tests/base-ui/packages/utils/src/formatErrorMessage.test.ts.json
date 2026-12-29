@@ -1,10 +1,20 @@
 {
   "source": "packages/utils/src/formatErrorMessage.test.ts",
   "cases": {
-    "formatErrorMessage > default export > formats error message with code only": "open",
-    "formatErrorMessage > default export > formats error message with code and args": "open",
-    "formatErrorMessage > createFormatErrorMessage > creates a formatter with custom URL and prefix": "open",
-    "formatErrorMessage > createFormatErrorMessage > creates a formatter that handles args correctly": "open",
-    "formatErrorMessage > createFormatErrorMessage > handles special characters in args": "open"
+    "formatErrorMessage > default export > formats error message with code only": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "formatErrorMessage > default export > formats error message with code and args": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "formatErrorMessage > createFormatErrorMessage > creates a formatter with custom URL and prefix": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "formatErrorMessage > createFormatErrorMessage > creates a formatter that handles args correctly": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "formatErrorMessage > createFormatErrorMessage > handles special characters in args": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    }
   }
 }

@@ -1,8 +1,14 @@
 {
   "source": "packages/react/src/utils/useIsHydrating.test.tsx",
   "cases": {
-    "useIsHydrating > returns false for client-only mounts": "open",
-    "useIsHydrating > returns true before hydration for server-rendered markup": "open",
-    "useIsHydrating > switches to false after hydration completes": "open"
+    "useIsHydrating > returns false for client-only mounts": {
+      "excluded": "Tests hydration, which does not exist here: a page is finished when it is built."
+    },
+    "useIsHydrating > returns true before hydration for server-rendered markup": {
+      "excluded": "Tests hydration, which does not exist here: a page is finished when it is built."
+    },
+    "useIsHydrating > switches to false after hydration completes": {
+      "excluded": "Tests hydration, which does not exist here: a page is finished when it is built."
+    }
   }
 }

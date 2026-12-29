@@ -32,4 +32,4 @@ It compiles as an `onPick` handler does: the function is written in place or nam
 
 Options that are functions in the originals: `disabled`, `hidden`, `modifiers`, `formatters` and `labels` of the calendar, `filter` and `itemToStringLabel` of combobox and select, `filter` of the command menu, `sortFn`, `filterFn` and `cell` of a data table, `format` of a chart axis. Until then the calendar takes data for these: `{ before: "2025-01-01" }`, `{ dayOfWeek: [0, 6] }`, options of `Intl`.
 
-Still in 0.7.0: `SS1131` for `disabled`, with the type `((day: number) => boolean) | undefined`.
+Still in 0.9.0 (`release/0.9.0`, 954cfc8e7): `SS1131` for `disabled`, with the type `((day: number) => boolean) | undefined`.

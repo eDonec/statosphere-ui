@@ -1,6 +1,8 @@
 {
   "source": "packages/react/src/utils/stringifyLocale.test.ts",
   "cases": {
-    "stringifyLocale > stringifies Intl locale arguments for cache keys": "open"
+    "stringifyLocale > stringifies Intl locale arguments for cache keys": {
+      "excluded": "Tests the key of a cache of `Intl` objects inside Base UI, which does not exist here."
+    }
   }
 }

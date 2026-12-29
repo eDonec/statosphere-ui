@@ -1,5 +1,5 @@
 import { choice, isOff as off, labelled, nameOf, optionAt } from "./choice";
-import { isRtl, reflect, shield } from "./popup";
+import { isRtl, reflect, resized, shield } from "./popup";
 import { isLetter, typeahead } from "./typeahead";
 
 export interface SelectOptions {
@@ -126,6 +126,14 @@ export default (list: HTMLElement, { plain, begin, of: id }: SelectOptions) => {
     arrange();
   };
 
+  const place = (): void => {
+    if (popup.dataset.alignTrigger === "true" && popup.dataset.modal !== "touch") cover();
+    reflect(popup, true);
+    arrange();
+  };
+  const reach = (): void => {
+    if (!("over" in popup.dataset)) (optionAt(document.activeElement) ?? list).scrollIntoView({ block: "nearest" });
+  };
   const show = (at?: number, told = false): void => {
     if (isOpen() || fixed() || !(told || ask(true))) return;
     if (!told || begin) before = document.activeElement;
@@ -135,12 +143,11 @@ export default (list: HTMLElement, { plain, begin, of: id }: SelectOptions) => {
     if (!isOpen()) return;
     opened = performance.now();
     dragged = 0;
-    if (popup.dataset.alignTrigger === "true" && popup.dataset.modal !== "touch") cover();
-    reflect(popup, true);
-    arrange();
+    place();
     const first = "over" in popup.dataset && !plain ? 0 : at;
     const target = picked() ?? (first === undefined ? undefined : options().at(first));
-    (target ?? list).focus({ preventScroll: "over" in popup.dataset });
+    (target ?? list).focus({ preventScroll: true });
+    reach();
   };
   const hide = (): void => {
     if (!isOpen() || !ask(false)) return;
@@ -281,7 +288,19 @@ export default (list: HTMLElement, { plain, begin, of: id }: SelectOptions) => {
 
   listen(store, "focus", () => setTimeout(() => trigger.focus()));
   if (popup.id !== id) trigger.setAttribute("popovertarget", popup.id);
-  if (begin) show(undefined, true);
+  if (begin) {
+    show(undefined, true);
+    resized(
+      trigger,
+      () => {
+        if (!isOpen()) return;
+        place();
+        reach();
+      },
+      signal,
+    );
+    resized(popup, () => isOpen() && reach(), signal);
+  }
   begin = false;
   reflect(popup, isOpen());
 

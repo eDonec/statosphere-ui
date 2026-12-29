@@ -1,4 +1,4 @@
-import { flip, inside, isRtl, type Point } from "./popup";
+import { flip, inside, isRtl, type Point, resized } from "./popup";
 
 export interface HoverOptions {
   for?: string;
@@ -79,6 +79,9 @@ export default (element: HTMLElement, { for: id, card, group: name, timeout = 40
     if (group) group.close = hide;
     if (!isOpen()) popup.showPopover();
     trigger.toggleAttribute("data-popup-open", true);
+    place(trigger, at);
+  };
+  const place = (trigger: HTMLElement, at?: Point): void => {
     popup.style.translate = "";
     flip(popup, true, trigger);
     if (card) reachLine(popup, trigger, at);
@@ -210,7 +213,10 @@ export default (element: HTMLElement, { for: id, card, group: name, timeout = 40
     blocked = !!trigger;
     hide();
   });
-  if (open && source) show(source);
+  if (open && source) {
+    show(source);
+    resized(popup, () => isOpen() && !hovered && place(source!), signal);
+  }
 
   return () => {
     stop.abort();

@@ -65,6 +65,19 @@ test("the sidebar shows where the page is", async ({ page }) => {
   await expect(page.locator("[data-slot=sidebar-menu-button][aria-current=page], [aria-current=page]").first()).toBeInViewport();
 });
 
+test("the sidebar shows where the page is when the styles come late", async ({ page }) => {
+  const links: string[] = [];
+  await page.route("**/docs/components/toggle/", async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace(/<link rel="stylesheet" href="([^"]+)">/g, (_, href: string) => (links.push(href), ""));
+    await route.fulfill({ response, body });
+  });
+  await page.goto("/docs/components/toggle/");
+  expect(links.length).toBeGreaterThan(0);
+  await page.evaluate((all) => document.head.append(...all.map((href) => Object.assign(document.createElement("link"), { rel: "stylesheet", href }))), links);
+  await expect(page.locator("[data-slot=sidebar-menu-button][aria-current=page]").first()).toBeInViewport();
+});
+
 test("a page can be read without script", async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1400, height: 900 }, ...(baseURL ? { baseURL } : {}) });
   const page = await context.newPage();

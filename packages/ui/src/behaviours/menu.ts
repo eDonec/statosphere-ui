@@ -1,4 +1,4 @@
-import { inside, isRtl, leave, opener, type Point, reflect, shield, triggersOf } from "./popup";
+import { inside, isRtl, leave, opener, type Point, reflect, resized, shield, triggersOf } from "./popup";
 
 export interface MenuOptions {
   still?: boolean;
@@ -181,8 +181,12 @@ export function startMenu(menu: HTMLElement, { still, plain, escapeAll, open, la
 
   shield(menu, signal);
   openers(show, isOpen, itemOf, listen);
-  if (open) show(menu);
-  reflect(menu, isOpen(menu));
+  const settle = (): void => reflect(menu, isOpen(menu));
+  if (open) {
+    show(menu);
+    resized(menu, settle, signal);
+  }
+  settle();
 
   return () => stop.abort();
 }

@@ -11,7 +11,7 @@ Each is finished and moves to `apps/www/src/examples` when what it waits for is 
 | `form-state-complex` | `docs/upstream/root-chosen-by-fixed-prop.md`: a `Select` whose `value` is state of the page; then a preview of it under "Complex Forms" in `content/docs/forms/state.mdx` |
 | `date-picker-dob`, `date-picker-input`, `date-picker-natural-language`, `date-picker-time` | `open` with `onOpenChange` of `Popover` (0.9.0) |
 | `date-picker.mdx`, for `apps/www/content/docs/components` | The four above. Run `node docs-engine/samples.ts date-picker` in `apps/www` first. It needs its line in `meta.json` |
-| `date-picker.test.ts`, for `apps/www/test` | The page above. In WebKit both tests wait for `docs/upstream/text-node-replaced.md` |
+| `date-picker.test.ts`, for `apps/www/test` | The page above. In WebKit they need StatoSphere 0.8.2 or later |
 
 ## Blocks
 
@@ -21,7 +21,7 @@ Each is finished and moves to `apps/www/src/examples` when what it waits for is 
 | --- | --- |
 | `sidebar-06` | `DropdownMenuItem` with `render` |
 | `sidebar-09` | `docs/upstream/root-chosen-by-fixed-prop.md` |
-| `dashboard-01` | `docs/upstream/projection-through-components.md`, `docs/upstream/root-chosen-by-fixed-prop.md`, and `docs/upstream/handler-on-a-root-of-many.md` for `Select`. Written in full, but never built: its `data-table.tsx`, `section-editor.tsx` and `sortable.client.ts` replace TanStack Table, dnd-kit and one drawer for each row. When it moves in, `_layout.tsx` of the site must give its page under `/view/` the toaster that the other blocks go without |
+| `dashboard-01` | `docs/upstream/root-chosen-by-fixed-prop.md` and `docs/upstream/handler-on-a-root-of-many.md` for `Select`. Written in full, but never built: its `data-table.tsx`, `section-editor.tsx` and `sortable.client.ts` replace TanStack Table, dnd-kit and one drawer for each row. When it moves in, `_layout.tsx` of the site must give its page under `/view/` the toaster that the other blocks go without |
 
 ## The open state of seven popups
 

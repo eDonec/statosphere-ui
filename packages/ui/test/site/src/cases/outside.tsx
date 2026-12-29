@@ -221,6 +221,7 @@ export function ValueTurns() {
         </SelectContent>
       </Select>
       <button type="button" onClick={() => (value = "Row 3")}>Turn</button>
+      <button type="button" onClick={() => setTimeout(() => (value = "Row 3"), 700)}>Turn later</button>
     </div>
   );
 }

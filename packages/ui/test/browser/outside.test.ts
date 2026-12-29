@@ -506,10 +506,11 @@ test.describe("the highlight of a Select", () => {
 
   test("stays where it is when the page changes the value", async ({ page, visit }) => {
     await visit("outside/ValueTurns");
+    await button(page, "Turn later").click();
     await trigger(page).click();
     await page.keyboard.press("ArrowDown");
     await expect(row(page, "Row 2")).toBeFocused();
-    await page.getByText("Turn").evaluate((element: HTMLElement) => element.dispatchEvent(new MouseEvent("click")));
+    await expect(row(page, "Row 3")).toHaveAttribute("aria-selected", "false");
     await expect(row(page, "Row 3")).toHaveAttribute("aria-selected", "true");
     await settled(page);
     await expect(row(page, "Row 2")).toBeFocused();

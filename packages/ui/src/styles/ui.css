@@ -224,13 +224,14 @@
     background: none;
   }
 
-  body:has([data-modal]:popover-open:not([data-hovered])) {
-    pointer-events: none;
-  }
+  @media (scripting: none) {
+    body:has([data-modal]:popover-open) {
+      pointer-events: none;
+    }
 
-  [popovertarget][aria-expanded="true"],
-  [role="menubar"]:has([aria-expanded="true"]) [popovertarget] {
-    pointer-events: auto;
+    [popovertarget] {
+      pointer-events: auto;
+    }
   }
 }
 

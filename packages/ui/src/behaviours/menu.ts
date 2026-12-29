@@ -26,6 +26,7 @@ export function startMenu(menu: HTMLElement, { open, last }: MenuOptions, opener
   let apex: Point = [0, 0];
   let own = false;
   let over: HTMLElement | null = null;
+  let kind = "";
   let before: Element | null = null;
 
   const popupOf = (node: EventTarget | null): HTMLElement => (node as Element).closest<HTMLElement>("[role=menu]")!;
@@ -113,12 +114,13 @@ export function startMenu(menu: HTMLElement, { open, last }: MenuOptions, opener
       },
       true,
     );
+  listen(menu, "pointerdown", ({ pointerType }) => (kind = pointerType));
   listen(menu, "click", (event) => {
     const item = itemOf(event.target);
     const sub = subOf(item);
     if (sub) {
       const hovers = item!.dataset.hover !== "false";
-      if (event.defaultPrevented || (hovers && (event as PointerEvent).pointerType === "mouse")) return;
+      if (event.defaultPrevented || (hovers && event.detail && kind === "mouse")) return;
       if (!hovers && isOpen(sub)) close(sub);
       else show(sub, event.detail ? undefined : 0);
     }

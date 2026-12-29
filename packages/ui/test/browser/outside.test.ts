@@ -215,6 +215,7 @@ test.describe("a Popover with popups in it", () => {
     await page.mouse.move(...inside, { steps: 3 });
     await page.mouse.up();
     await expect(outer(page)).toBeVisible();
+    await page.evaluate(() => getSelection()!.removeAllRanges());
     await page.mouse.down();
     await page.mouse.move(1000, 650, { steps: 3 });
     await page.mouse.up();
@@ -426,13 +427,14 @@ test("a mouse button let go where the page is not told ends the swipe of a Drawe
   await visit("drawer/Basic");
   const panel = page.locator("[data-slot=drawer-popup]");
   const handle = page.locator("[data-slot=drawer-swipe-handle]");
+  await page.evaluate(() => addEventListener("pointerdown", (event) => (document.body.dataset.pointer = `${event.pointerId}`), { once: true, capture: true }));
   for (const [by, stays] of [[20, true], [400, false]] as const) {
     await button(page, "Open Drawer").click();
     await settled(page);
     await handle.evaluate(async (element, distance) => {
       const box = element.getBoundingClientRect();
       const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
-      const send = (type: string, down: number, buttons: number) => element.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 1, isPrimary: true, pointerType: "mouse", button: 0, buttons, clientX: x, clientY: y + down }));
+      const send = (type: string, down: number, buttons: number) => element.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: Number(document.body.dataset.pointer), isPrimary: true, pointerType: "mouse", button: 0, buttons, clientX: x, clientY: y + down }));
       send("pointerdown", 0, 1);
       for (const part of [0.25, 0.5, 0.75, 1]) {
         await new Promise((done) => setTimeout(done, 100));
@@ -467,7 +469,7 @@ test("a Drawer whose close the page refuses goes back after a swipe", async ({ p
   const before = (await panel.boundingBox())!;
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await page.mouse.down();
-  await page.mouse.move(box.x + box.width / 2, box.y + 250, { steps: 5 });
+  await page.mouse.move(box.x + box.width / 2, box.y + before.height * 0.75, { steps: 5 });
   await page.mouse.up();
   await expect.poll(() => calls("open")).toEqual([[true], [false]]);
   await expect(panel).not.toHaveAttribute("data-swiping");

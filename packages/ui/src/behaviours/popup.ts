@@ -12,7 +12,7 @@ export function meet(popup: HTMLElement, signal: AbortSignal, bind: (trigger: HT
     met.add(trigger);
     bind(trigger);
   };
-  for (const name of ["pointerover", "pointerdown", "focusin", "keydown", "click"]) document.addEventListener(name, look, { signal, capture: true });
+  for (const name of ["pointerenter", "pointerover", "pointerdown", "focusin", "keydown", "click"]) document.addEventListener(name, look, { signal, capture: true });
 }
 
 export const seen = (element: Element): boolean => element.checkVisibility({ visibilityProperty: true });

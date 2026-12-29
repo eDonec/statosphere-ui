@@ -299,7 +299,7 @@ export const Elsewhere = () => (
   </div>
 );
 
-export const IndicatorElement = () => <NavigationMenuIndicator render={(props) => <i {...props} />} />;
+export const IndicatorElement = () => <NavigationMenuIndicator render={<i />} />;
 
 export const Indicators = () => (
   <NavigationMenu defaultValue="one">

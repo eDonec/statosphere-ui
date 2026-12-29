@@ -1,11 +1,14 @@
 import { Card, CardContent, CardFooter } from "@statosphere/ui/card"
+import { Progress } from "@statosphere/ui/progress"
 import { Separator } from "@statosphere/ui/separator"
 
 export function SavingsProgress() {
   return (
     <Card>
-      <CardContent>
-        <div data-later="chart" class="mx-auto aspect-square max-h-[220px]" />
+      <CardContent class="flex flex-col gap-2">
+        <span class="text-2xl font-bold tabular-nums">$24,000</span>
+        <Progress value={80} aria-label="Saved" />
+        <span class="text-xs text-muted-foreground">80% of $30,000</span>
       </CardContent>
       <CardFooter class="flex-col gap-0">
         <div class="flex w-full items-center justify-between py-3">

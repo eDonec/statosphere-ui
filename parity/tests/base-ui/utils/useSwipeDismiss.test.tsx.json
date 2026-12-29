@@ -1,23 +1,71 @@
 {
   "source": "packages/react/src/utils/useSwipeDismiss.test.tsx",
   "cases": {
-    "useSwipeDismiss > does not start swiping within a scrollable element when ignoreScrollableAncestors is true": "open",
-    "useSwipeDismiss > does not prevent touch scrolling during swipe interactions": "open",
-    "useSwipeDismiss > fires onProgress relative to the element size": "open",
-    "useSwipeDismiss > continues firing onProgress when swipe progress is clamped": "open",
-    "useSwipeDismiss > applies exponential damping for opposite-direction movement": "open",
-    "useSwipeDismiss > preserves inline transform and transition when resetting drag styles": "open",
-    "useSwipeDismiss > applies the drag transform imperatively while swiping": "open",
-    "useSwipeDismiss > respects custom swipeThreshold": "open",
-    "useSwipeDismiss > fires onSwipingChange on start and end": "open",
-    "useSwipeDismiss > cancels pointer swipe when the primary mouse button is released without pointerup": "open",
-    "useSwipeDismiss > commits the swipe when the primary button is released past the threshold without pointerup": "open",
-    "useSwipeDismiss > uses the final buttons:0 release move to decide dismissal when it crosses the threshold": "open",
-    "useSwipeDismiss > resets swiping when touch ends over a scrollable descendant": "open",
-    "useSwipeDismiss > allows onRelease to override dismissal": "open",
-    "useSwipeDismiss > provides swipe velocity on release": "open",
-    "useSwipeDismiss > provides release velocity from the latest swipe movement": "open",
-    "useSwipeDismiss > clamps short swipe durations when computing velocity": "open",
-    "useSwipeDismiss > ignores pointer interactions that were default prevented": "open"
+    "useSwipeDismiss > does not start swiping within a scrollable element when ignoreScrollableAncestors is true": {
+      "covered": [
+        "packages/ui/test/browser/drawer.test.ts > Drawer > a mouse does not swipe the content, where it selects text",
+        "packages/ui/test/browser/drawer.test.ts > Drawer touch > a list that is scrolled keeps the finger"
+      ]
+    },
+    "useSwipeDismiss > does not prevent touch scrolling during swipe interactions": {
+      "ported": "packages/ui/test/browser/toast.test.ts > Toast > swipe > stops the page from scrolling only while it lasts",
+      "difference": "The hook alone lets the page scroll. The Toast of Base UI adds a `touchmove` listener that stops it while a finger holds the toast (ToastRoot.tsx), and the test of ours asserts that."
+    },
+    "useSwipeDismiss > fires onProgress relative to the element size": {
+      "covered": "packages/ui/test/browser/drawer.test.ts > Drawer > follows the pointer, fades the overlay and returns after less than half its size"
+    },
+    "useSwipeDismiss > continues firing onProgress when swipe progress is clamped": {
+      "covered": "packages/ui/test/browser/drawer.test.ts > Drawer nested > the swipe that turns back before it is let go is none"
+    },
+    "useSwipeDismiss > applies exponential damping for opposite-direction movement": {
+      "covered": "packages/ui/test/browser/drawer.test.ts > Drawer > a pull against its direction is damped"
+    },
+    "useSwipeDismiss > preserves inline transform and transition when resetting drag styles": {
+      "ported": "packages/ui/test/browser/shared.test.ts > a swipe of a Drawer > leaves the style of the page on it"
+    },
+    "useSwipeDismiss > applies the drag transform imperatively while swiping": {
+      "covered": "packages/ui/test/browser/drawer.test.ts > Drawer > follows the pointer, fades the overlay and returns after less than half its size"
+    },
+    "useSwipeDismiss > respects custom swipeThreshold": {
+      "covered": [
+        "packages/ui/test/browser/toast.test.ts > Toast > swipe > up closes past forty pixels, and nothing else does",
+        "packages/ui/test/browser/toast.test.ts > Toast > swipe > down closes past forty pixels, and nothing else does",
+        "packages/ui/test/browser/toast.test.ts > Toast > swipe > left closes past forty pixels, and nothing else does",
+        "packages/ui/test/browser/toast.test.ts > Toast > swipe > right closes past forty pixels, and nothing else does"
+      ],
+      "difference": "The threshold is that of the toast. A page cannot set it, as in shadcn/ui."
+    },
+    "useSwipeDismiss > fires onSwipingChange on start and end": {
+      "ported": "packages/ui/test/browser/shared.test.ts > a swipe of a Drawer > does not start from a pointerdown that the page prevented",
+      "difference": "The state is `data-swiping`."
+    },
+    "useSwipeDismiss > cancels pointer swipe when the primary mouse button is released without pointerup": {
+      "ported": "packages/ui/test/browser/outside.test.ts > a mouse button let go where the page is not told ends the swipe of a Drawer by its distance"
+    },
+    "useSwipeDismiss > commits the swipe when the primary button is released past the threshold without pointerup": {
+      "ported": "packages/ui/test/browser/outside.test.ts > a mouse button let go where the page is not told ends the swipe of a Drawer by its distance"
+    },
+    "useSwipeDismiss > uses the final buttons:0 release move to decide dismissal when it crosses the threshold": {
+      "ported": "packages/ui/test/browser/outside.test.ts > a mouse button let go where the page is not told ends the swipe of a Drawer by its distance"
+    },
+    "useSwipeDismiss > resets swiping when touch ends over a scrollable descendant": {
+      "covered": "packages/ui/test/browser/drawer.test.ts > Drawer touch on a scroller > the swipe begins once the list has scrolled back to its edge"
+    },
+    "useSwipeDismiss > allows onRelease to override dismissal": {
+      "ported": "packages/ui/test/browser/outside.test.ts > a Drawer whose close the page refuses goes back after a swipe",
+      "difference": "Ours has no option for the decision: it is the refusal of the page."
+    },
+    "useSwipeDismiss > provides swipe velocity on release": {
+      "ported": "packages/ui/test/browser/shared.test.ts > a swipe of a Drawer > counts the speed over the whole of it when the finger rested before it left"
+    },
+    "useSwipeDismiss > provides release velocity from the latest swipe movement": {
+      "ported": "packages/ui/test/browser/shared.test.ts > a swipe of a Drawer > closes at the speed of its last movement"
+    },
+    "useSwipeDismiss > clamps short swipe durations when computing velocity": {
+      "ported": "packages/ui/test/browser/shared.test.ts > a swipe of a Drawer > counts a very short one as 50 milliseconds"
+    },
+    "useSwipeDismiss > ignores pointer interactions that were default prevented": {
+      "ported": "packages/ui/test/browser/shared.test.ts > a swipe of a Drawer > does not start from a pointerdown that the page prevented"
+    }
   }
 }

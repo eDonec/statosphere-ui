@@ -40,6 +40,13 @@ for (const kind of ["Select", "Combobox"])
       await expect(list(page)).toBeVisible();
     });
 
+    test("`defaultOpen` opens it and a press outside closes it", async ({ page, visit }) => {
+      await visit(`held/${kind}Free`);
+      await expect(list(page)).toBeVisible();
+      await page.mouse.click(900, 600);
+      await expect(list(page)).toBeHidden();
+    });
+
     test("`open={false}` wins over `defaultOpen` and stays closed", async ({ page, visit }) => {
       await visit(`held/${kind}Closed`);
       await listen(page, false);

@@ -34,8 +34,7 @@ export function BarChartCard() {
           volume and mix across platforms and devices at a glance.
         </CardDescription>
       </CardHeader>
-      <CardContent class="flex flex-col gap-4 pt-0">
-        <div data-later="chart" class="aspect-video max-h-[180px] w-full" />
+      <CardContent class="pt-0">
         <div class="grid w-full grid-cols-3 divide-x divide-border/60">
           <div class="px-2 text-center">
             <div class="text-[0.65rem] text-muted-foreground uppercase">

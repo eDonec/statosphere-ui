@@ -1,11 +1,23 @@
 {
   "source": "packages/react/src/internals/TimeoutManager.test.ts",
   "cases": {
-    "TimeoutManager > calls the callback after the specified delay": "open",
-    "TimeoutManager > replaces a timeout when start is called with the same key": "open",
-    "TimeoutManager > clears a pending timeout": "open",
-    "TimeoutManager > does not error when clearing a non-existent key": "open",
-    "TimeoutManager > clears all active timeouts": "open",
-    "TimeoutManager > allows safe clear after a timeout has fired": "open"
+    "TimeoutManager > calls the callback after the specified delay": {
+      "excluded": "Tests a store of timers of Base UI that nothing in it uses."
+    },
+    "TimeoutManager > replaces a timeout when start is called with the same key": {
+      "excluded": "Tests a store of timers of Base UI that nothing in it uses."
+    },
+    "TimeoutManager > clears a pending timeout": {
+      "excluded": "Tests a store of timers of Base UI that nothing in it uses."
+    },
+    "TimeoutManager > does not error when clearing a non-existent key": {
+      "excluded": "Tests a store of timers of Base UI that nothing in it uses."
+    },
+    "TimeoutManager > clears all active timeouts": {
+      "excluded": "Tests a store of timers of Base UI that nothing in it uses."
+    },
+    "TimeoutManager > allows safe clear after a timeout has fired": {
+      "excluded": "Tests a store of timers of Base UI that nothing in it uses."
+    }
   }
 }

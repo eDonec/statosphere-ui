@@ -55,16 +55,27 @@
     "<Drawer.Viewport /> > starts touch swipes from interactive elements": {
       "ported": "packages/ui/test/browser/drawer.test.ts > Drawer pointers > a finger swipes from a button and from data-swipe-ignore, and a tap is a click"
     },
-    "<Drawer.Viewport /> > clears the backdrop data-swiping attribute when the drawer unmounts mid-swipe": "open",
-    "<Drawer.Viewport /> > uses the event target for non-keyboard touch scroll arbitration": "open",
+    "<Drawer.Viewport /> > clears the backdrop data-swiping attribute when the drawer unmounts mid-swipe": {
+      "ported": "packages/ui/test/browser/edges.test.ts > a Drawer > that leaves the page in a swipe leaves no trace of it"
+    },
+    "<Drawer.Viewport /> > uses the event target for non-keyboard touch scroll arbitration": {
+      "covered": "packages/ui/test/browser/drawer.test.ts > Drawer touch > a list at its top is swiped down, and scrolls up",
+      "difference": "The scroller is always looked for from the target of the touch. `elementFromPoint`, which the source replaces by a false one, only says whether the finger is over the drawer."
+    },
     "<Drawer.Viewport /> > allows clicks on non-interactive elements without data-base-ui-swipe-ignore": {
       "ported": "packages/ui/test/browser/drawer.test.ts > Drawer pointers > a finger swipes from a button and from data-swipe-ignore, and a tap is a click"
     },
     "<Drawer.Viewport /> > does not start touch swipes from elements with data-base-ui-swipe-ignore": {
       "ported": "packages/ui/test/browser/drawer.test.ts > Drawer touch > a range, a selection and data-swipe-ignore keep the finger"
     },
-    "<Drawer.Viewport /> > does not prevent native touch scrolling in portaled descendants": "open",
-    "<Drawer.Viewport /> > allows touch gestures on a portaled combobox popup without starting drawer swipe": "open",
+    "<Drawer.Viewport /> > does not prevent native touch scrolling in portaled descendants": {
+      "ported": "packages/ui/test/browser/edges.test.ts > a Drawer > leaves a finger on the list of a Combobox inside to the list",
+      "difference": "Nothing is moved to the end of the page: the popup stands in the drawer and in the top layer."
+    },
+    "<Drawer.Viewport /> > allows touch gestures on a portaled combobox popup without starting drawer swipe": {
+      "ported": "packages/ui/test/browser/edges.test.ts > a Drawer > leaves a finger on the list of a Combobox inside to the list",
+      "difference": "Nothing is moved to the end of the page: the popup stands in the drawer and in the top layer."
+    },
     "<Drawer.Viewport /> > still allows touch swipes from elements with legacy data-swipe-ignore": {
       "ported": "packages/ui/test/browser/drawer.test.ts > Drawer pointers > a finger swipes from a button and from data-swipe-ignore, and a tap is a click"
     },
@@ -92,7 +103,9 @@
     "<Drawer.Viewport /> > prevents touchmove at scroll bottom when swiping up on scrollable content": {
       "ported": "packages/ui/test/browser/drawer.test.ts > Drawer touch on a scroller > with up the tall scroller swipes from its end edge only, and only that way"
     },
-    "<Drawer.Viewport /> > prevents touchmove when a scrollable ancestor wraps the popup at the top": "open",
+    "<Drawer.Viewport /> > prevents touchmove when a scrollable ancestor wraps the popup at the top": {
+      "excluded": "Puts an element between the viewport and the popup of Base UI. `DrawerContent` of shadcn/ui makes both and leaves no place between them."
+    },
     "<Drawer.Viewport /> > prevents touchmove when there is no scroll container": {
       "ported": "packages/ui/test/browser/drawer.test.ts > Drawer touch > a finger swipes the content"
     },
@@ -138,17 +151,27 @@
     "<Drawer.Viewport /> > dismisses from a right-edge horizontal scroll container with a touch swipe left": {
       "ported": "packages/ui/test/browser/drawer.test.ts > Drawer touch on a scroller > with left the wide scroller swipes from its end edge only, and only that way"
     },
-    "<Drawer.Viewport /> > allows horizontal swipe dismiss from a vertical scroll container": "open",
-    "<Drawer.Viewport /> > does not lock vertical swipe after minor cross-axis jitter in down drawers": "open",
+    "<Drawer.Viewport /> > allows horizontal swipe dismiss from a vertical scroll container": {
+      "ported": "packages/ui/test/browser/drawer.test.ts > Drawer touch on a scroller > with right the wide scroller swipes from its start edge only, and only that way"
+    },
+    "<Drawer.Viewport /> > does not lock vertical swipe after minor cross-axis jitter in down drawers": {
+      "ported": "packages/ui/test/browser/drawer.test.ts > Drawer touch on a scroller > with down the tall scroller swipes from its start edge only, and only that way"
+    },
     "<Drawer.Viewport /> > does not hijack cross-axis gestures from mixed-axis scroll containers": {
       "ported": "packages/ui/test/browser/drawer.test.ts > Drawer touch > a sideways list keeps a sideways finger, and a downward one swipes"
     },
-    "<Drawer.Viewport /> > does not block vertical scrolling in right drawers when only vertical overflow exists": "open",
-    "<Drawer.Viewport /> > does not block vertical scrolling in left drawers when only vertical overflow exists": "open",
+    "<Drawer.Viewport /> > does not block vertical scrolling in right drawers when only vertical overflow exists": {
+      "ported": "packages/ui/test/browser/drawer.test.ts > Drawer touch on a scroller > with right the wide scroller swipes from its start edge only, and only that way"
+    },
+    "<Drawer.Viewport /> > does not block vertical scrolling in left drawers when only vertical overflow exists": {
+      "ported": "packages/ui/test/browser/drawer.test.ts > Drawer touch on a scroller > with left the wide scroller swipes from its end edge only, and only that way"
+    },
     "<Drawer.Viewport /> > does not block horizontal scrolling in down drawers when only horizontal overflow exists": {
       "ported": "packages/ui/test/browser/drawer.test.ts > Drawer touch > a sideways list keeps a sideways finger, and a downward one swipes"
     },
-    "<Drawer.Viewport /> > does not block horizontal scrolling in up drawers when only horizontal overflow exists": "open",
+    "<Drawer.Viewport /> > does not block horizontal scrolling in up drawers when only horizontal overflow exists": {
+      "ported": "packages/ui/test/browser/drawer.test.ts > Drawer touch on a scroller > with up the tall scroller swipes from its end edge only, and only that way"
+    },
     "<Drawer.Viewport /> > toggles data-swiping on the backdrop while swiping": {
       "ported": "packages/ui/test/browser/drawer.test.ts > Drawer > follows the pointer, fades the overlay and returns after less than half its size"
     },

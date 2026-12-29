@@ -125,13 +125,12 @@ function shown({ id, kind, needs }: Item, need: string): boolean {
   return false;
 }
 
-const later = (key: string): boolean => /^(chart\/|ui\/chart#|example\/chart|preview\/chart|route\/charts|docs\/components\/chart#)/.test(key);
-const totals: Record<string, { done: number; missing: number; later: number; excluded: number }> = {};
+const totals: Record<string, { done: number; missing: number; excluded: number }> = {};
 const report: string[] = [];
 let missingInWanted = 0;
 
 for (const item of ledger) {
-  const total = (totals[item.kind] ??= { done: 0, missing: 0, later: 0, excluded: 0 });
+  const total = (totals[item.kind] ??= { done: 0, missing: 0, excluded: 0 });
   const missing: string[] = [];
   for (const need of Object.keys(item.needs)) {
     const key = `${item.id}#${need}`;
@@ -140,7 +139,6 @@ for (const item of ledger) {
       rule.count += 1;
       total.excluded += 1;
     } else if (shown(item, need)) total.done += 1;
-    else if (later(key)) total.later += 1;
     else {
       total.missing += 1;
       missing.push(need);

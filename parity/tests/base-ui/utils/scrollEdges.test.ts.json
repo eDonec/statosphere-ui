@@ -1,10 +1,21 @@
 {
   "source": "packages/react/src/utils/scrollEdges.test.ts",
   "cases": {
-    "normalizeScrollOffset > returns 0 when max is non-positive": "open",
-    "normalizeScrollOffset > snaps to the start edge within the tolerance": "open",
-    "normalizeScrollOffset > snaps to the end edge within the tolerance": "open",
-    "normalizeScrollOffset > keeps values away from edges unchanged": "open",
-    "normalizeScrollOffset > chooses the closest edge when tolerances overlap": "open"
+    "normalizeScrollOffset > returns 0 when max is non-positive": {
+      "covered": "packages/ui/test/browser/select.test.ts > Select > placing under odd conditions > rows of a broken height: a short list stays on the value, a long one scrolls to its true ends"
+    },
+    "normalizeScrollOffset > snaps to the start edge within the tolerance": {
+      "covered": "packages/ui/test/browser/select.test.ts > Select > placing under odd conditions > rows of a broken height: a short list stays on the value, a long one scrolls to its true ends"
+    },
+    "normalizeScrollOffset > snaps to the end edge within the tolerance": {
+      "covered": "packages/ui/test/browser/select.test.ts > Select > placing under odd conditions > rows of a broken height: a short list stays on the value, a long one scrolls to its true ends"
+    },
+    "normalizeScrollOffset > keeps values away from edges unchanged": {
+      "covered": "packages/ui/test/browser/select.test.ts > Select > placing > a long list shows its selected row over the trigger, with arrows that scroll"
+    },
+    "normalizeScrollOffset > chooses the closest edge when tolerances overlap": {
+      "covered": "packages/ui/test/browser/select.test.ts > Select > placing under odd conditions > rows of a broken height: a short list stays on the value, a long one scrolls to its true ends",
+      "difference": "The original says which end is taken where one offset is near both. Either way no arrow shows, and the test looks at the arrows."
+    }
   }
 }

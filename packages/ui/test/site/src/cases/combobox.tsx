@@ -283,6 +283,7 @@ export const NotReadOnly = () => <Watch><Fruit readOnly={false} disabled={false}
 export const AutoComplete = () => <Watch><Fruit autoComplete="country-name" /></Watch>;
 export const Wide = () => <Watch><Fruit modal content={{ style: { width: "calc(100vw - 10px)", "max-width": "none" } }} /></Watch>;
 export const Narrow = () => <Watch><Fruit modal /></Watch>;
+export const ModalFromStart = () => <Watch><Fruit modal defaultOpen /></Watch>;
 export const Long = () => <Watch><Fruit defaultValue="Banana" defaultInputValue={"long ".repeat(80)} /></Watch>;
 
 export const Around = () => (
@@ -508,4 +509,13 @@ export const Parts = () => (
       <ComboboxContent><ComboboxInput aria-label="Search" /><ComboboxList><ComboboxItem value="Three">Three</ComboboxItem></ComboboxList></ComboboxContent>
     </Combobox>
   </div>
+);
+
+export const ListHandler = () => (
+  <Combobox items={["Apple", "Banana"]}>
+    <ComboboxInput aria-label="Fruit" />
+    <ComboboxContent>
+      <ComboboxList onPointerMove={() => record("move", true)}>{(name: string) => <ComboboxItem value={name}>{name}</ComboboxItem>}</ComboboxList>
+    </ComboboxContent>
+  </Combobox>
 );

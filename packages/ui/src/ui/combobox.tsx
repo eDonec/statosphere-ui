@@ -1,5 +1,6 @@
 import type { Children } from "statosphere";
 import combobox, { type ComboboxOptions } from "../behaviours/combobox.client";
+import shield from "../behaviours/shield.client";
 import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
 import { type Change, ChoiceStore, isText, jsonOf, keyOf, labelOf, textOf } from "../lib/listbox";
@@ -371,6 +372,7 @@ export function ComboboxContent({ class: look, side = "bottom", sideOffset = 6, 
       >
         <Inside.Provider value={true}>{children}</Inside.Provider>
       </div>
+      {modal && <span hidden use={shield.with({ of: id })} />}
     </div>
   );
 }
@@ -394,15 +396,18 @@ export function ComboboxList({ class: look, children, ...props }: ComboboxListPr
     "aria-multiselectable": multiple || undefined,
     "data-slot": "combobox-list",
     class: cn("cn-combobox-list overflow-y-auto overscroll-contain", look),
-    ...props,
   } as const;
   if (options.inline && !inside)
     return (
-      <div {...attributes} use={combobox.with(options)}>
+      <div {...attributes} {...props} use={combobox.with(options)}>
         {rows(children, items)}
       </div>
     );
-  return <div {...attributes}>{rows(children, items)}</div>;
+  return (
+    <div {...attributes} {...props}>
+      {rows(children, items)}
+    </div>
+  );
 }
 
 export type ComboboxItemProps = Omit<Props<"div">, "disabled"> & { value?: unknown; disabled?: boolean };

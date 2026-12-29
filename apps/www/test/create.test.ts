@@ -23,6 +23,46 @@ test.describe("create", () => {
     await expect(welcome).toBeHidden();
   });
 
+  test("on a phone the design is chosen by keyboard alone", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/create/");
+    const welcome = page.getByRole("dialog", { name: "Build your own StatoSphere UI" });
+    await expect(welcome.getByRole("button", { name: "Get Started" })).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(welcome).toBeHidden();
+    await page.keyboard.press("Tab");
+    await expect(page.locator("header button").first()).toBeFocused();
+    const style = page.getByRole("button", { name: /^Style/ });
+    await style.focus();
+    await page.keyboard.press("Enter");
+    await expect(pick(page, "Vega")).toBeFocused();
+    const [menu, card] = [(await page.getByRole("menu").boundingBox())!, (await page.locator("[data-slot=card]").last().boundingBox())!];
+    expect([menu.x, menu.width].map(Math.round)).toEqual([card.x + 1, card.width - 2].map(Math.round));
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("Escape");
+    await expect(style).toContainText("Nova");
+    await expect(style).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("button", { name: "Lock Style" })).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("button", { name: /^Base Color/ })).toBeFocused();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  });
+
+  test("without script the preview shows, and the page says what needs it", async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 }, baseURL: baseURL! });
+    const page = await context.newPage();
+    await page.goto("/create/");
+    const note = page.locator("[data-slot=card] noscript");
+    expect(await note.textContent()).toBe("Changing the design needs JavaScript.");
+    await expect(note).toBeInViewport({ ratio: 1 });
+    await expect(page.frameLocator("noscript iframe").getByText("Contribution History").first()).toBeVisible();
+    await page.goto("/themes/");
+    await page.waitForURL("**/create/");
+    await context.close();
+  });
+
   test("a style shows under the pointer, and stays once chosen", async ({ page }) => {
     const frame = await open(page, "/create/");
     await expect(frame).toHaveAttribute("data-style", "rhea");

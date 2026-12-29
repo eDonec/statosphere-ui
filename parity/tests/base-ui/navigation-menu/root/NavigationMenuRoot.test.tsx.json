@@ -343,7 +343,7 @@
       "difference": "The size is not measured on closing: the popup keeps it because its contents stay in it until it is gone."
     },
     "<NavigationMenu.Root /> > nested menus > inline nested viewport > tabs from the last link of the last nested panel to the next top-level trigger": {
-      "covered": "packages/ui/test/browser/navigation-menu.test.ts > Navigation Menu > nested menus > Tab goes in and out of a nested menu",
+      "ported": "packages/ui/test/browser/navigation-menu.test.ts > Navigation Menu > nested menus > Tab goes in and out of a nested menu",
       "difference": "shadcn exports no viewport, so a nested menu has a popup of its own and no inline one. The same scenario runs on that."
     },
     "<NavigationMenu.Root /> > nested menus > inline nested viewport > tabs between nested triggers and links without opening inactive panels": {

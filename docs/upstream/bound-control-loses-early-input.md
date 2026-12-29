@@ -20,6 +20,24 @@ export function Page() {
 }
 ```
 
+Decided: a control with no handler, as above, goes back to what the state says. The case that counts has the handler of a controlled field:
+
+```tsx
+function Tied({ on, onChange }: { on: boolean; onChange: (on: boolean) => void }) {
+  return <input type="checkbox" checked={on} onChange={(event) => onChange(event.currentTarget.checked)} />;
+}
+
+export function Page() {
+  let on = $state(false);
+  return (
+    <p>
+      <Tied on={on} onChange={(next) => (on = next)} />
+      <output>{on ? "on" : "off"}</output>
+    </p>
+  );
+}
+```
+
 ## Expected
 
 The page is ready before the script. A visitor on a slow connection ticks the box, or comes back to the page and the browser puts the tick back. When the script starts, it takes that value as the change it is, by running the `onChange` of the author, or leaves the control alone until the state changes.

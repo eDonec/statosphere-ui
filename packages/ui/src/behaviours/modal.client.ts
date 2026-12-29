@@ -1,13 +1,12 @@
-import { leave, tabbables, triggersOf } from "./popup";
+import { leave, triggersOf } from "./popup";
 
 export interface ModalOptions {
   open?: boolean;
-  trap?: boolean;
   first?: string | false;
   last?: string | false;
 }
 
-export default (dialog: HTMLDialogElement, { open, trap, first, last }: ModalOptions) => {
+export default (dialog: HTMLDialogElement, { open, first, last }: ModalOptions) => {
   const stop = new AbortController();
   const { signal } = stop;
   const loose = !!dialog.popover;
@@ -60,8 +59,12 @@ export default (dialog: HTMLDialogElement, { open, trap, first, last }: ModalOpt
       const active = document.activeElement as HTMLElement;
       if (shown) {
         if (loose && first === false) source?.focus({ preventScroll: true });
-        else if (loose) start?.focus();
-        else if (dialog.autofocus) dialog.focus({ preventScroll: true });
+        else if (loose) {
+          dialog.dataset.placing = "";
+          start?.focus();
+          delete dialog.dataset.placing;
+        } else if (dialog.autofocus) dialog.focus({ preventScroll: true });
+        else if (active?.matches("[type=radio]:not(:checked,[autofocus])")) dialog.querySelector<HTMLElement>(`[type=radio][name="${CSS.escape((active as HTMLInputElement).name)}"]:checked`)?.focus();
       } else if (last !== undefined) leave(last, source);
       else if (start && active === start) source?.focus();
       else if (active === document.body && !source?.checkVisibility()) {
@@ -72,20 +75,6 @@ export default (dialog: HTMLDialogElement, { open, trap, first, last }: ModalOpt
     },
     { signal, capture: true },
   );
-  if (trap)
-    dialog.addEventListener(
-      "keydown",
-      (event) => {
-        if (event.key !== "Tab") return;
-        const all = tabbables(dialog);
-        const at = all.indexOf(document.activeElement as HTMLElement);
-        const next = event.shiftKey ? (at < 1 ? all.at(-1) : undefined) : at === all.length - 1 ? all[0] : undefined;
-        if (!next && all.length) return;
-        event.preventDefault();
-        next?.focus();
-      },
-      { signal },
-    );
   if (open) loose ? dialog.showPopover() : dialog.showModal();
 
   return () => stop.abort();

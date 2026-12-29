@@ -116,12 +116,18 @@ Models: `dialog.tsx` with `lib/modal.tsx` (a small behaviour beside the platform
 | --- | --- |
 | `createHandle()`, `handle={menu}` on a root and its triggers | `id="menu"` on the root, `handle="menu"` on a trigger that stands elsewhere in the page |
 | `initialFocus={ref}`, `finalFocus={ref}` | the `id` of the element, or `false`. A function waits for `docs/upstream/function-props.md` |
+| `payload` on a trigger, and a function between the tags of the root | waits for `docs/upstream/function-child-given-state.md` |
+| `snapPoint`, `onSnapPointChange` of a drawer | the same: the popup sends `snap`, and `data-snap` holds the point of the page |
 | `defaultOpen` | the same: the behaviour opens it when the page has loaded |
 | `modal="trap-focus"` on a dialog | the same: not modal, and Tab goes round inside |
 
 - `id` on `Select` and `Combobox` is the `id` of the control, as in Base UI. An `id` on the content names the popup: the behaviour gets the first id as `of` and points the triggers at the new one.
 - Several triggers of one popup each need an `id` of their own when they stand inside the root. The one that was used is the anchor and gives the popup its name: `follow(popup, trigger)` in `behaviours/popup.ts`. `reflect()` marks that one alone as expanded.
-- `behaviours/modal.client.ts` does what `<dialog>` does not: `aria-expanded` on the trigger, `--nested-dialogs` and `data-nested-dialog-open` on the content, `initialFocus`, `finalFocus`, no keyboard on touch, `trap-focus`. Alert dialog, sheet and drawer have it through `ModalPortal`.
+- `preventDefault()` in a handler of the page stops the part, where Base UI has `preventBaseUIHandler()`. The handler of the page runs first: a behaviour binds a trigger on first contact (`meet` in `behaviours/popup.ts`), which also finds a trigger that comes to the page later. A menu and a Select open on `pointerdown`, so that is the event to prevent there.
+- The trigger of a menu that is no `<button>` opens on `click`. Firefox and WebKit close at `pointerup` a popover that opened at `pointerdown`, unless a button opened it.
+- `tabbables()` in `lib/tabbable.ts` is what Tab reaches in a popup: of a group of radios the checked one, and nothing inert or hidden.
+- A popup that hover opened closes when its trigger leaves the page. A popover gives the focus to itself when the element that has it goes away, and closes to what had the focus before when its trigger is gone.
+- `behaviours/modal.client.ts` does what `<dialog>` does not: `aria-expanded` on the trigger, `--nested-dialogs` and `data-nested-dialog-open` on the content, `initialFocus`, `finalFocus`, no keyboard on touch. `modal="trap-focus"` and `modal={false}` bring a small behaviour of their own (`trap-focus.client.ts`, `close-on-leave.client.ts`). Alert dialog, sheet and drawer have it through `ModalPortal`.
 - `<Combobox inline>` has its list in the page, with no `ComboboxContent`: the list itself has the behaviour.
 
 `$use(Context)` must be the whole right side of a `const` at the top of the component. Give a context without a fallback when a part outside its root is a mistake: the build then stops.
@@ -131,7 +137,8 @@ Models: `dialog.tsx` with `lib/modal.tsx` (a small behaviour beside the platform
 - `defaultChecked`, `defaultValue`: the component's own `$state`. `checked`, `value`: the page's. In one component: `checked = null`, then `const on = $derived(checked ?? own)`.
 - A change handler is `(value, event)`. `event.preventDefault()` refuses the change: it is Base UI's `details.cancel()`. There is no `details.reason`: the event tells it (`event.type`, `event.target`).
 - `event.preventDefault()` in the `onClick` of an item is Base UI's `preventBaseUIHandler()`: the menu stays open.
-- `open`, `onOpenChange`, `onOpenChangeComplete` and `triggerId` of a popup go to `Opening` in `src/lib/opening.tsx`, which every popup but `Select` and `Combobox` renders beside its children. It writes the wish of the page to the popup as `data-held` and `data-trigger`, asks the page at `cancel` or `beforetoggle`, and brings back a popup that the browser closed although the page keeps it open. When the page names another trigger while the popup is open, the popup gets a `follow` event. What the page changes itself is not reported.
+- `open`, `onOpenChange`, `onOpenChangeComplete` and `triggerId` of a popup go to `Opening` in `src/lib/opening.tsx`, which every popup but `Select` and `Combobox` renders beside its children. It writes the wish of the page to the popup as `data-held` and `data-trigger`, asks the page at `cancel` or `beforetoggle`, and brings back a popup that the browser closed although the page keeps it open. When the page names another trigger while the popup is open, `refer` moves it there, and a popup with a place of its own (Hover Card, Drawer) hears a `follow` event for it. A file of `src/behaviours/` is a file of the site: what only some popups use stands in a file of its own (`follow`, `meet`, `ended`, `menu-hover`, `popover-focus`, `several-triggers`, `shield`), or every popup loads it. `Popover` counts its triggers while the page is built and brings `several-triggers` only where there is not exactly one.
+- A modal `<dialog>` makes the rest of the page inert, and Chromium then computes the style of every element with a `var()` in it once more, at opening and at closing. The rule `* { border-color: var(--border) }` puts one in every element. A popup that opens with `showPopover()` does not pay this. What the page changes itself is not reported.
 - A first value taken from a prop that may follow the page is a `$state`: `let first = $state(value === undefined ? defaultValue : value)`. `disabled`, `readOnly` and `required` have a context of their own, so that the other fields stay values of the build.
 - A part with `render` gets no handlers yet in a site that uses both on one component: `docs/upstream/root-chosen-by-fixed-prop.md`.
 
@@ -167,6 +174,10 @@ An indicator that shows only when ticked is in the page from the start: `<span c
 
 CSS anchor positioning, no script. `placed(side, align)` gives the classes and `offsets(anchor, sideOffset, alignOffset)` the style, both from `lib/placement.ts`. The trigger has `style={{ "anchor-name": "--" + id }}`. shadcn's variables keep their names: `--anchor-width`, `--available-height`, `--transform-origin`. When the popup had to flip, `reflect()` of `behaviours/popup.ts` corrects `data-side`; it also sets `aria-expanded` and `data-popup-side` on the triggers.
 
+Chromium looks at the first five entries of `position-try-fallbacks` and at no other; Firefox and WebKit look at all. Put what matters among the first five. When none fits, the browser pushes the popup back into the window, over its trigger. An `any-side` popup has `unsafe` in `align-self` and stays at its trigger, on the side with more room (`--near`), as in Base UI. With the same room on both it keeps the side that was asked for (`--nearer` is the strict form, for the far side). Beside its trigger a popup with `align` start or end moves along until all of it is in the window (`--beside-top`, `--beside-bottom`). For `align` start and end five entries are not enough, so `behaviours/quarter.client.ts` writes before each opening in which quarter of the window the trigger stands (`data-quarter`), and Chromium gets the five that can apply there; from 48rem on they include the places beside the trigger. The script notes it again when the page scrolls or the window changes its size while the popup is open. Every list of `position-try-fallbacks` has five entries or more, filled up with a repeat where need be, or is `none`; a test in `placement.test.ts` reads the built CSS for it.
+
+`start` and `end` follow the direction of the page, not `dir` on the content; `side="inline-start"` follows that of the content. Base UI does the same.
+
 Every side keeps 5 pixels to the edge of the window, as in Base UI, and a side with less does not count as room. A menu, a Select and a Combobox stay above or below their trigger. The class `any-side` is for a popup that may also go beside it when neither has room, or below it when it was meant to stand beside: popover, hover card, tooltip and submenu.
 
 The popup stands alone in a `<div class="anchoring">`. Firefox places an anchored element by the direction of its parent and is wrong when the page runs the other way (`docs/upstream/firefox-anchor-in-rtl-parent.md`). The wrapper has the direction of the page and takes no room; `placed()` gives the popup its own direction back. It also keeps the rules of a parent for its children off the popup, which shadcn has in a portal: `*:w-full` of a `Field` made the list of a Select as wide as the window. See `MenuPopup`.
@@ -198,6 +209,9 @@ What is nested stays nested in the page: a drawer in a drawer is inside its elem
 `Select` and `Combobox` keep their value in a hidden native `<select>`, `ChoiceStore` in `src/lib/listbox.tsx`. It sends, resets, requires and autofills by itself. The order of its options is the order in which several were picked. `src/behaviours/choice.ts` reads and writes it, and dispatches cancelable events on it: `change` with the value, `beforetoggle` with whether it opens, `input` with the text, `select` with the highlighted item. `preventDefault()` refuses. When the row of a value of `Select` goes away, the value falls back to the first one and then to none, and the page hears it; `Combobox` keeps its value. A prop that follows state is an attribute of the store: `data-value`, `data-open`, `data-input`, `data-limit`. `ask` in `choice.ts` tells a refusal by the handler from a value that the page keeps.
 
 - The popup of `Select` is `popover="auto"` and its options take the focus. That of `Combobox` is `popover="manual"`: the focus stays in the input and `aria-activedescendant` names the option.
+- Two values are the same when their keys are: the `value` field of an object, or its JSON. Base UI compares with `Object.is`, so two objects with the same content are two items there and one here. A value travels from the build to the page as data, and identity does not travel with it. `isItemEqualToValue` decides otherwise in both. No test of Base UI rests on it.
+- `filter={null}` leaves the rows alone, so the page may filter them. While the text is the label of the chosen value the page has to show all of them, as `useFilter({ value })` of Base UI does.
+- Arrows and letters pass over what the page hides with CSS: `seen()` in `behaviours/popup.ts`.
 - `ComboboxChips` is the anchor of its popup, so there is no `useComboboxAnchor`. For another anchor give `anchor` a CSS name, such as `--field`.
 - An attribute that is `true` is written without a value. Where CSS asks for `[data-x="true"]` write `x ? "true" : "false"`.
 
@@ -215,6 +229,7 @@ ENGINES=chromium,firefox,webkit npm run test:browser  # before you call it done
 
 - A page for each case: an exported component in `packages/ui/test/site/src/cases/<name>.tsx`, served as `/<name>/<Export>/`. The list of files is generated.
 - `packages/ui/test/browser/<name>.test.ts` uses `test` and `expect` from `./support.ts`. `visit("dialog/Basic")` opens a case, waits until its scripts have started, and fails the test on any error of the page. `record("change", value)` from `src/record.ts` in a case and `await calls("change")` in the test stand for a spy. `settled(page)` waits for animations before you measure.
+- In the ledger `covered` names a test of ours, and stands only where someone has read the source of both tests. A title that sounds alike is not enough, and neither is it for the reason of an `excluded`.
 - Find elements by role and name. Press keys with `page.keyboard`. Never `waitForTimeout` to make a test pass, only to show that something does not happen.
 - `settled(page)` comes before every `boundingBox()` of a popup and every press at a point of it. A popup that has just opened still grows or slides, and the point lies elsewhere a moment later.
 - WebKit on Linux draws in software. The first time it draws a blur or a shadow the next frame comes 1 to 3 seconds late, on an empty page too, and tests that wait for a frame time out. `packages/ui/test/warm.ts` therefore opens every kind of popup once before the first test, at the size and scale of the tests. Add a page to its list for a new kind of popup. The scale is 1 there, as in Chromium and Firefox: at the 2 of "Desktop Safari" each frame behind a blurred overlay took 0.2 to 0.4 seconds. CI also runs the popups in WebKit with normal motion: `ENGINES=webkit MOTION=normal`. With the warm-up and 4 workers a stall still came in 1 of 5 runs with normal motion (52455695852), so that job has 2 workers. In this setup, 4 workers with reduced motion and 2 with normal, all ten runs of 52459299270 passed without a retry. If tests of WebKit miss frames again, one worker for each is the way back.
@@ -238,6 +253,19 @@ A component joins the bench with a page `bench/site/src/pages/<name>.tsx` that u
 
 The build warns above 2048 B of script for one component. One is over it on purpose: Slider, about 2.4 KB. All of it is behaviour of the original that no native input has: several thumbs that push, swap or stop each other, a press on the track, a grip that does not jump, thumbs kept inside the track, vertical and mirrored axes, large steps, and a visible focus ring after a key. shadcn's is about ten times that. The budget stays where it is, so the next component over it is seen.
 
+The docs site sets the budget at 4096 B, and the `Toaster` of Sonner is over it, with 4.7 KB. The one of Toast would be, with 5.0 KB, but its script is shared and not counted. Both were over it from the commit that ported them. Later fixes to toasts over dialogs added about 0.2 KB. The largest parts, with gzip:
+
+| Sonner | B | Toast | B |
+| --- | --- | --- | --- |
+| Elements of the list, with a class and a style for each part | 1132 | Elements of the list, icons and small parts | 1234 |
+| Settings, and the options of one toast | 948 | Place, size, states, and alerts for screen readers | 740 |
+| Swipe | 526 | Swipe | 880 |
+| Contents, pictures and own buttons | 450 | Adding, changing, closing, and the focus after it | 422 |
+| Place, size and states | 388 | Hover, focus, keys, leaving the window, a touch outside | 386 |
+| Hover, focus, clicks and keys | 288 | Drawing and timers | 282 |
+
+Loading the swipe with the first toast would still leave both just over, and a first toast that says the connection is gone could then not be swiped away. On the bench page of each, shadcn's script is 1.6 times ours for Sonner and 5.4 times for Toast.
+
 ## Pictures beside the reference
 
 ```sh
@@ -246,7 +274,7 @@ npm run pictures -- dropdown-menu-demo --click Open --press ArrowDown --style lu
 npm run pictures -- select-demo select-rtl --open --style all --both
 ```
 
-An open popover or hover card differs by 500 to 2700 pixels, and that is the smoothing of its text: the browser places ours, and Base UI moves its own with a transform to whole pixels. Measured on `popover-basic`, `popover-demo`, `popover-form`, `popover-rtl` and `hover-card-demo` in the eight styles, in light and in dark: every element and every line of text has the same size and stands within half a pixel, and only properties that place, move or hide the popup itself have other values.
+An open popover or hover card differs by 500 to 2700 pixels, and that is the smoothing of its text: the browser places ours, and Base UI moves its own with a transform to whole pixels. Measured on `popover-basic`, `popover-demo`, `popover-form`, `popover-rtl` and `hover-card-demo` in the eight styles, in light and in dark: every element and every line of text has the same size and stands within half a pixel, and only properties that place, move or hide the popup itself have other values. Where the trigger stands on a fraction of a pixel, the whole popup can look one pixel off: `date-picker-basic` in RTL at 360 by 420 stands at -54.66 pixels, shadcn's at -55.
 
 Builds the example of ours and the same file of the reference with React, opens both, and writes `.tmp/pictures/<name>-<style>.png`: ours, shadcn's and the difference in red. The number of pixels that differ is 0 for most, or some hundreds where text stands on a fraction of a pixel. When the accessibility trees differ, both are printed. Look at every example this way, in each style, in light and dark.
 

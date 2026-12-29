@@ -1,11 +1,23 @@
 {
   "source": "packages/utils/src/useMergedRefs.test.tsx",
   "cases": {
-    "useMergedRefs > returns a single ref-setter function that forks the ref to its inputs": "open",
-    "useMergedRefs > forks if only one of the branches requires a ref": "open",
-    "useMergedRefs > does nothing if none of the forked branches requires a ref": "open",
-    "useMergedRefs > changing refs > handles changing from no ref to some ref": "open",
-    "useMergedRefs > changing refs > cleans up detached refs": "open",
-    "useMergedRefs > calls clean up function if it exists": "open"
+    "useMergedRefs > returns a single ref-setter function that forks the ref to its inputs": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useMergedRefs > forks if only one of the branches requires a ref": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useMergedRefs > does nothing if none of the forked branches requires a ref": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useMergedRefs > changing refs > handles changing from no ref to some ref": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useMergedRefs > changing refs > cleans up detached refs": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useMergedRefs > calls clean up function if it exists": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    }
   }
 }

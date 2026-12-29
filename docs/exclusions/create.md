@@ -13,6 +13,7 @@ The site is static, so nothing is computed when a page is requested.
 | The template grid, `template` | One template, `site`. `template=site-monorepo` stands for the monorepo switch |
 | The framework list of `/typeset` | One way to load fonts, Fontsource |
 | `preview`: Devtools, the testing baselines of typeset, `recipe` and `elements` | Shown in development only, or not offered at all |
+| `chart-example` in the preview, and the charts in the cards of the two boards | `docs/exclusions/charts.md` |
 | The examples of chat components in the preview | `docs/exclusions/chat.md`. The typeset content named Chat stays: it is plain rendered markdown |
 
 ## How the preview changes with no reload
@@ -27,6 +28,5 @@ The frame is one static page per item. A design is attributes on its `<html>`, a
 | --- | --- |
 | In `calendar-example`: Custom Days | Content of one's own in a day of `Calendar` |
 | In `combobox-example`: the toast of Confirm in the dialog | An `onClick` on `DialogClose`: `docs/upstream/root-chosen-by-fixed-prop.md` |
-| `chart-example` | `docs/exclusions/later.md` |
 
 In the examples, dialogs open and close by themselves, with no state in the page: `open` on a root waits, as `docs/conventions.md` says. For the same reason the tabs of `dialog-example` have no select beside them on a narrow screen. The items of a dropdown in `sidebar-floating-example` are no links.

@@ -8,7 +8,7 @@ import {
   type MenuCheckboxItemProps,
   MenuGroup,
   MenuItem,
-  type MenuItemProps,
+  type MenuActionProps,
   MenuLabel,
   MenuPopup,
   type MenuPopupProps,
@@ -56,7 +56,7 @@ export function ContextMenuLabel({ class: look, inset, ...props }: Props<"div"> 
   return <MenuLabel data-slot="context-menu-label" data-inset={inset} class={cn("cn-context-menu-label", look)} {...props} />;
 }
 
-export function ContextMenuItem({ class: look, inset, variant = "default", ...props }: MenuItemProps & Inset & { variant?: "default" | "destructive" }) {
+export function ContextMenuItem({ class: look, inset, variant = "default", ...props }: MenuActionProps & Inset & { variant?: "default" | "destructive" }) {
   return (
     <MenuItem
       data-slot="context-menu-item"

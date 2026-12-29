@@ -1,31 +1,87 @@
 {
   "source": "packages/react/src/floating-ui-react/utils/tabbable.test.ts",
   "cases": {
-    "includes basic tabbable controls and excludes hidden inputs": "open",
-    "includes embedded focusable elements in the tab order": "open",
-    "excludes disabled controls from the tab order": "open",
-    "includes slotted light DOM elements in the tab order": "open",
-    "excludes unslotted light DOM elements from a shadow host tab order": "open",
-    "keeps the summary tabbable but excludes closed details content": "open",
-    "keeps only the first summary tabbable and includes details without a summary": "open",
-    "keeps aria-disabled elements in the tab order": "open",
-    "excludes elements hidden with CSS visibility from the tab order": "open",
-    "keeps descendants of display: contents ancestors in the tab order": "open",
-    "keeps visible descendants of display: contents ancestors in the tab order in Chromium": "open",
-    "excludes descendants of hidden display: contents ancestors from the tab order": "open",
-    "keeps descendants that override ancestor visibility in the tab order": "open",
-    "excludes display: contents candidates when checkVisibility reports them hidden": "open",
-    "excludes display: contents candidates when checkVisibility is unavailable": "open",
-    "excludes descendants of display: none ancestors from the tab order": "open",
-    "excludes descendants of block content-visibility:hidden ancestors from the tab order": "open",
-    "keeps descendants of display: contents content-visibility:hidden ancestors in the tab order": "open",
-    "keeps descendants of inline content-visibility:hidden ancestors in the tab order": "open",
-    "keeps content-visibility:hidden candidates in the tab order": "open",
-    "keeps zero-size elements in the tab order": "open",
-    "keeps visuallyHidden elements in the tab order": "open",
-    "keeps visuallyHiddenInput elements in the tab order": "open",
-    "keeps only the checked radio in a named group": "open",
-    "keeps only the first radio when a named group has no checked item": "open",
-    "treats slotted elements inside inert shadow content as untabbable": "open"
+    "includes basic tabbable controls and excludes hidden inputs": {
+      "ported": "packages/ui/test/browser/edges.test.ts > what Tab reaches in a popup > buttons and fields, not a hidden one"
+    },
+    "includes embedded focusable elements in the tab order": {
+      "ported": "packages/ui/test/browser/edges.test.ts > what Tab reaches in a popup > a frame"
+    },
+    "excludes disabled controls from the tab order": {
+      "ported": "packages/ui/test/browser/edges.test.ts > what Tab reaches in a popup > nothing that is disabled"
+    },
+    "includes slotted light DOM elements in the tab order": {
+      "ported": "packages/ui/test/browser/edges.test.ts > what Tab reaches in a popup > what a custom element shows of its children, and nothing in an inert part of it",
+      "difference": "A button inside the shadow root of a custom element is not looked for: no component here has one."
+    },
+    "excludes unslotted light DOM elements from a shadow host tab order": {
+      "ported": "packages/ui/test/browser/edges.test.ts > what Tab reaches in a popup > what a custom element shows of its children, and nothing in an inert part of it",
+      "difference": "A button inside the shadow root of a custom element is not looked for: no component here has one."
+    },
+    "keeps the summary tabbable but excludes closed details content": {
+      "ported": "packages/ui/test/browser/edges.test.ts > what Tab reaches in a popup > the summary of closed details, not their content"
+    },
+    "keeps only the first summary tabbable and includes details without a summary": {
+      "ported": "packages/ui/test/browser/edges.test.ts > what Tab reaches in a popup > only the first summary of open details",
+      "difference": "`details` without a `summary` are not looked for: `focus()` does nothing on them."
+    },
+    "keeps aria-disabled elements in the tab order": {
+      "ported": "packages/ui/test/browser/edges.test.ts > what Tab reaches in a popup > what is only marked as disabled"
+    },
+    "excludes elements hidden with CSS visibility from the tab order": {
+      "ported": "packages/ui/test/browser/edges.test.ts > what Tab reaches in a popup > nothing with visibility hidden"
+    },
+    "keeps descendants of display: contents ancestors in the tab order": {
+      "ported": "packages/ui/test/browser/edges.test.ts > what Tab reaches in a popup > what stands in display contents, not that itself"
+    },
+    "keeps visible descendants of display: contents ancestors in the tab order in Chromium": {
+      "ported": "packages/ui/test/browser/edges.test.ts > what Tab reaches in a popup > what stands in display contents, not that itself"
+    },
+    "excludes descendants of hidden display: contents ancestors from the tab order": {
+      "ported": "packages/ui/test/browser/edges.test.ts > what Tab reaches in a popup > nothing in display contents that is hidden"
+    },
+    "keeps descendants that override ancestor visibility in the tab order": {
+      "ported": "packages/ui/test/browser/edges.test.ts > what Tab reaches in a popup > what is visible again in something hidden"
+    },
+    "excludes display: contents candidates when checkVisibility reports them hidden": {
+      "ported": "packages/ui/test/browser/edges.test.ts > what Tab reaches in a popup > no button that is display contents"
+    },
+    "excludes display: contents candidates when checkVisibility is unavailable": {
+      "excluded": "Tests a browser without `checkVisibility()`. Every browser that has `popover` has it."
+    },
+    "excludes descendants of display: none ancestors from the tab order": {
+      "ported": "packages/ui/test/browser/edges.test.ts > what Tab reaches in a popup > nothing in display none"
+    },
+    "excludes descendants of block content-visibility:hidden ancestors from the tab order": {
+      "ported": "packages/ui/test/browser/edges.test.ts > what Tab reaches in a popup > nothing in a block with content-visibility hidden"
+    },
+    "keeps descendants of display: contents content-visibility:hidden ancestors in the tab order": {
+      "ported": "packages/ui/test/browser/edges.test.ts > what Tab reaches in a popup > what stands in display contents with content-visibility hidden"
+    },
+    "keeps descendants of inline content-visibility:hidden ancestors in the tab order": {
+      "ported": "packages/ui/test/browser/edges.test.ts > what Tab reaches in a popup > what stands in something inline with content-visibility hidden"
+    },
+    "keeps content-visibility:hidden candidates in the tab order": {
+      "ported": "packages/ui/test/browser/edges.test.ts > what Tab reaches in a popup > what hides only its own content"
+    },
+    "keeps zero-size elements in the tab order": {
+      "ported": "packages/ui/test/browser/edges.test.ts > what Tab reaches in a popup > what has no size"
+    },
+    "keeps visuallyHidden elements in the tab order": {
+      "ported": "packages/ui/test/browser/edges.test.ts > what Tab reaches in a popup > what only a screen reader sees"
+    },
+    "keeps visuallyHiddenInput elements in the tab order": {
+      "ported": "packages/ui/test/browser/edges.test.ts > what Tab reaches in a popup > what only a screen reader sees"
+    },
+    "keeps only the checked radio in a named group": {
+      "ported": "packages/ui/test/browser/edges.test.ts > what Tab reaches in a popup > of radios with a name the checked one"
+    },
+    "keeps only the first radio when a named group has no checked item": {
+      "ported": "packages/ui/test/browser/edges.test.ts > what Tab reaches in a popup > of radios with a name and none checked the first"
+    },
+    "treats slotted elements inside inert shadow content as untabbable": {
+      "ported": "packages/ui/test/browser/edges.test.ts > what Tab reaches in a popup > what a custom element shows of its children, and nothing in an inert part of it",
+      "difference": "A button inside the shadow root of a custom element is not looked for: no component here has one."
+    }
   }
 }

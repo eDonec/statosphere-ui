@@ -300,7 +300,7 @@ export default (root: HTMLElement, { delay, closeDelay, vertical, nested }: Navi
     }
   });
   listen(nav, "focusout", (event) => {
-    if (active && event.relatedTarget && !nav.contains(event.relatedTarget as Node)) ask(undefined, event);
+    if (!nested && active && event.relatedTarget && !nav.contains(event.relatedTarget as Node)) ask(undefined, event);
   });
   listen(document, "keydown", (event) => {
     if (event.key === "Escape" && active && !positioner.querySelector(":popover-open,dialog[open]")) ask(undefined, event, true);

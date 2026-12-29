@@ -1,5 +1,6 @@
 import type { Children } from "statosphere";
-import hover from "../behaviours/hover.client";
+import hover from "../behaviours/hover-card.client";
+import quarter from "../behaviours/quarter.client";
 import { cn } from "../lib/cn";
 import { type Placement, offsets, placed } from "../lib/placement";
 import { Opening, type OpenProps } from "../lib/opening";
@@ -59,8 +60,9 @@ export function HoverCardContent({ side = "bottom", align = "center", sideOffset
         class={cn(placed(side, align), "any-side cn-hover-card-content cn-hover-card-content-logical z-50 origin-(--transform-origin) outline-hidden", look)}
         style={styled(offsets(`--${id}`, sideOffset, alignOffset), style)}
         {...props}
-        use={hover.with({ card: true, open: open || undefined })}
+        use={hover.with({ open: open || undefined })}
       />
+      {align !== "center" && <span hidden use={quarter.with({ of: id })} />}
     </div>
   );
 }

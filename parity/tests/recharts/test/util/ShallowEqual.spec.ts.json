@@ -1,7 +1,7 @@
 {
   "source": "test/util/ShallowEqual.spec.ts",
   "standing": {
-    "later": "docs/exclusions/later.md"
+    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
   },
   "cases": [
     "shallowEqual > return true when the same top level keys have the same top level values, when they are different instances",

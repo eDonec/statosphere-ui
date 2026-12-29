@@ -1,11 +1,23 @@
 {
   "source": "packages/react/src/internals/getStateAttributesProps.test.ts",
   "cases": {
-    "getStateAttributesProps > converts the state fields to data attributes": "open",
-    "getStateAttributesProps > changes the fields names to lowercase": "open",
-    "getStateAttributesProps > changes true values to a data-attribute without a value": "open",
-    "getStateAttributesProps > does not include false values": "open",
-    "getStateAttributesProps > supports custom mapping": "open",
-    "getStateAttributesProps > supports nulls returned from custom mapping": "open"
+    "getStateAttributesProps > converts the state fields to data attributes": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "getStateAttributesProps > changes the fields names to lowercase": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "getStateAttributesProps > changes true values to a data-attribute without a value": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "getStateAttributesProps > does not include false values": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "getStateAttributesProps > supports custom mapping": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "getStateAttributesProps > supports nulls returned from custom mapping": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    }
   }
 }

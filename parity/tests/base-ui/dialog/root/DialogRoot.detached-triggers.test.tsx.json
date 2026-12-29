@@ -6,7 +6,7 @@
       "difference": "A trigger names its dialog by `handle`, the `id` of the dialog, in place of an object from `createHandle()`."
     },
     "<Dialog.Root /> > multiple triggers within Root > sets the payload and renders content based on its value": {
-      "open": "docs/upstream/function-child.md"
+      "open": "docs/upstream/function-child-given-state.md"
     },
     "<Dialog.Root /> > multiple triggers within Root > reuses the popup DOM node when switching triggers": {
       "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with several triggers elsewhere > says what the trigger opens and whether it is open",
@@ -20,10 +20,10 @@
       "ported": "packages/ui/test/browser/opening.test.ts > a Dialog that is open from the start marks the trigger that `triggerId` names"
     },
     "<Dialog.Root /> > multiple triggers within Root > sets the payload when opening programmatically with a controlled triggerId": {
-      "open": "docs/upstream/root-without-element.md"
+      "open": "docs/upstream/function-child-given-state.md"
     },
     "<Dialog.Root /> > multiple triggers within Root > keeps the payload reactive": {
-      "open": "docs/upstream/function-child.md"
+      "open": "docs/upstream/function-child-given-state.md"
     },
     "<Dialog.Root /> > multiple detached triggers > opens the dialog with any trigger": {
       "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with several triggers elsewhere > says what the trigger opens and whether it is open",
@@ -45,26 +45,26 @@
       "excluded": "Tests that React mounts, moves or replaces the trigger of a handle again. A trigger here is HTML that names its dialog, and nothing registers it."
     },
     "<Dialog.Root /> > multiple detached triggers > sets the payload and renders content based on its value": {
-      "open": "docs/upstream/function-child.md"
+      "open": "docs/upstream/function-child-given-state.md"
     },
     "<Dialog.Root /> > multiple detached triggers > reuses the popup DOM node when switching triggers": {
       "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with several triggers elsewhere > says what the trigger opens and whether it is open",
       "difference": "A trigger names its dialog by `handle`, the `id` of the dialog, in place of an object from `createHandle()`."
     },
     "<Dialog.Root /> > multiple detached triggers > keeps the payload reactive": {
-      "open": "docs/upstream/function-child.md"
+      "open": "docs/upstream/function-child-given-state.md"
     },
     "<Dialog.Root /> > multiple detached triggers > closes a non-modal dialog with Escape from an inactive detached trigger": {
       "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with several triggers elsewhere > closes and opens again, each time by Escape, a press outside and the button"
     },
     "<Dialog.Root /> > imperative actions on the handle > opens and closes the dialog": {
-      "open": "docs/upstream/root-without-element.md"
+      "excluded": "Needs `createHandle()` of Base UI, which shadcn/ui neither exports nor gives to a component."
     },
     "<Dialog.Root /> > imperative actions on the handle > sets the payload assosiated with the trigger": {
-      "open": "docs/upstream/root-without-element.md"
+      "excluded": "Needs `createHandle()` of Base UI, which shadcn/ui neither exports nor gives to a component."
     },
     "<Dialog.Root /> > imperative actions on the handle > sets the payload programmatically": {
-      "open": "docs/upstream/root-without-element.md"
+      "excluded": "Needs `createHandle()` of Base UI, which shadcn/ui neither exports nor gives to a component."
     }
   }
 }

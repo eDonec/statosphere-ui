@@ -64,7 +64,7 @@ export default function BreadcrumbRtl() {
               <ChevronDownIcon data-icon="inline-end" class="size-3.5" />
             </DropdownMenuTrigger>
             <DropdownMenuContent
-              align={dir === "rtl" ? "end" : "start"}
+              align="start"
               data-lang={dir === "rtl" ? language : undefined}
               dir={dir}
             >

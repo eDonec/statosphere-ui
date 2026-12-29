@@ -84,6 +84,14 @@ test("a page can be read without script", async ({ browser, baseURL }) => {
   await page.goto("/docs/components/calendar/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Calendar");
   await expect(page.locator("pre").first()).toBeVisible();
+  await page.goto("/docs/components/badge/");
+  const code = page.locator("[data-slot=code]").first();
+  await expect(code.locator("[data-code-open]")).toBeHidden();
+  for (const line of await code.locator("[data-line]").all()) await expect(line).toBeInViewport();
+  const link = code.locator("noscript a", { hasText: "View the whole code" });
+  await expect(link).toBeVisible();
+  const text = await (await page.request.get(new URL((await link.getAttribute("href"))!, page.url()).href)).text();
+  expect(text).toMatch(/export default function BadgeDemo[\s\S]*?\n}\n```/);
   await context.close();
 });
 

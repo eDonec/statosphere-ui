@@ -195,6 +195,7 @@ test.describe("Context Menu", () => {
 
   test("the start is on the right from right to left", async ({ page, visit }) => {
     await visit("context-menu/RtlBelow");
+    await page.evaluate(() => (document.documentElement.dir = "rtl"));
     const from = (await area(page).boundingBox())!;
     await turn(area(page), from.x + 200, from.y + 20);
     await settled(page);

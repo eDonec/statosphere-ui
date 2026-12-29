@@ -1,13 +1,29 @@
 {
   "source": "packages/utils/src/usePreviousValue.test.tsx",
   "cases": {
-    "usePrevious > should return null on the first render": "open",
-    "usePrevious > should return the previous value on subsequent renders": "open",
-    "usePrevious > should work with primitive values": "open",
-    "usePrevious > should ignore renders where the value does not change": "open",
-    "usePrevious > should work with object values": "open",
-    "usePrevious > should handle undefined and null values": "open",
-    "usePrevious > should handle rapid value changes": "open",
-    "usePrevious > should maintain type safety": "open"
+    "usePrevious > should return null on the first render": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "usePrevious > should return the previous value on subsequent renders": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "usePrevious > should work with primitive values": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "usePrevious > should ignore renders where the value does not change": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "usePrevious > should work with object values": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "usePrevious > should handle undefined and null values": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "usePrevious > should handle rapid value changes": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "usePrevious > should maintain type safety": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    }
   }
 }

@@ -1,40 +1,215 @@
 {
   "source": "packages/react/src/merge-props/mergeProps.test.ts",
   "cases": {
-    "mergeProps > merges event handlers": "open",
-    "mergeProps > merges multiple event handlers": "open",
-    "mergeProps > merges undefined event handlers": "open",
-    "mergeProps > makes a lone synthetic event handler preventable": "open",
-    "mergeProps > makes a first-position synthetic event handler preventable": "open",
-    "mergeProps > makes a first-position synthetic event handler preventable in mergePropsN": "open",
-    "mergeProps > makes a lone obscure synthetic event handler preventable": "open",
-    "mergeProps > merges styles": "open",
-    "mergeProps > merges styles with undefined": "open",
-    "mergeProps > does not merge styles if both are undefined": "open",
-    "mergeProps > merges classNames with rightmost first": "open",
-    "mergeProps > merges multiple classNames": "open",
-    "mergeProps > merges classNames with undefined": "open",
-    "mergeProps > does not merge classNames if both are undefined": "open",
-    "mergeProps > does not prevent internal handler if event.preventBaseUIHandler() is not called": "open",
-    "mergeProps > prevents internal handler if event.preventBaseUIHandler() is called": "open",
-    "mergeProps > prevents handlers merged after event.preventBaseUIHandler() is called": "open",
-    "mergeProps > handles non-standard event handlers without error": "open",
-    "mergeProps > handles non-standard event handlers without error (2)": "open",
-    "mergeProps > handles non-standard event handlers without error (3)": "open",
-    "mergeProps > handles non-standard event handlers without error (4)": "open",
-    "mergeProps > handles non-standard event handlers without error (5)": "open",
-    "mergeProps > handles non-standard event handlers without error (6)": "open",
-    "mergeProps > forwards all arguments for a lone non-standard event handler": "open",
-    "mergeProps > forwards all arguments for merged non-standard event handlers": "open",
-    "mergeProps > forwards additional arguments for synthetic event handlers": "open",
-    "mergeProps > merges internal props so that the ones defined first override the ones defined later": "open",
-    "mergeProps > sets baseUIHandlerPrevented to true after calling preventBaseUIHandler()": "open",
-    "mergeProps > props getters > calls the props getter with the props defined after it": "open",
-    "mergeProps > props getters > calls the props getter with merged props defined after it": "open",
-    "mergeProps > props getters > calls the props getter with an empty object if no props are defined after it": "open",
-    "mergeProps > props getters > does not mutate a reused object returned by the first props getter": "open",
-    "mergeProps > props getters > accepts the result of the props getter": "open",
-    "mergeProps > props getters > does not automatically prevent handlers that are manually called by getter handlers": "open",
-    "mergeProps > props getters > allows props getter handlers to check baseUIHandlerPrevented manually": "open"
+    "mergeProps > merges event handlers": {
+      "ported": [
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DialogTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > PopoverTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DropdownMenuTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DropdownMenuCheckboxItem",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DropdownMenuRadioItem",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > SelectTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > AccordionTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > CollapsibleTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > Checkbox",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > Switch",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > TabsTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > Toggle"
+      ],
+      "difference": "`preventDefault()` is what `preventBaseUIHandler()` is in Base UI."
+    },
+    "mergeProps > merges multiple event handlers": {
+      "ported": [
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DialogTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > PopoverTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DropdownMenuTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DropdownMenuCheckboxItem",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DropdownMenuRadioItem",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > SelectTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > AccordionTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > CollapsibleTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > Checkbox",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > Switch",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > TabsTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > Toggle"
+      ],
+      "difference": "`preventDefault()` is what `preventBaseUIHandler()` is in Base UI."
+    },
+    "mergeProps > merges undefined event handlers": {
+      "excluded": "Tests the function that merges the props of React components. It has no counterpart here: StatoSphere has one element with attributes, and no props of parts to merge."
+    },
+    "mergeProps > makes a lone synthetic event handler preventable": {
+      "ported": [
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DialogTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > PopoverTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DropdownMenuTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DropdownMenuCheckboxItem",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DropdownMenuRadioItem",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > SelectTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > AccordionTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > CollapsibleTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > Checkbox",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > Switch",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > TabsTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > Toggle"
+      ],
+      "difference": "`preventDefault()` is what `preventBaseUIHandler()` is in Base UI."
+    },
+    "mergeProps > makes a first-position synthetic event handler preventable": {
+      "ported": [
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DialogTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > PopoverTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DropdownMenuTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DropdownMenuCheckboxItem",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DropdownMenuRadioItem",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > SelectTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > AccordionTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > CollapsibleTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > Checkbox",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > Switch",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > TabsTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > Toggle"
+      ],
+      "difference": "`preventDefault()` is what `preventBaseUIHandler()` is in Base UI."
+    },
+    "mergeProps > makes a first-position synthetic event handler preventable in mergePropsN": {
+      "excluded": "Tests `mergePropsN`, the same function for a list of props. It has no counterpart here: StatoSphere has one element with attributes, and no props of parts to merge."
+    },
+    "mergeProps > makes a lone obscure synthetic event handler preventable": {
+      "ported": "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > ContextMenuTrigger",
+      "difference": "`preventDefault()` is what `preventBaseUIHandler()` is in Base UI."
+    },
+    "mergeProps > merges styles": {
+      "covered": "packages/ui/test/unit/conformance.tsx > Badge > forwards the custom style defined on the component"
+    },
+    "mergeProps > merges styles with undefined": {
+      "excluded": "Tests the function that merges the props of React components. It has no counterpart here: StatoSphere has one element with attributes, and no props of parts to merge."
+    },
+    "mergeProps > does not merge styles if both are undefined": {
+      "excluded": "Tests the function that merges the props of React components. It has no counterpart here: StatoSphere has one element with attributes, and no props of parts to merge."
+    },
+    "mergeProps > merges classNames with rightmost first": {
+      "covered": [
+        "packages/ui/test/unit/conformance.tsx > Badge > merges the class of the part and of the component in render",
+        "packages/ui/test/unit/conformance.tsx > Badge > applies the class"
+      ]
+    },
+    "mergeProps > merges multiple classNames": {
+      "covered": [
+        "packages/ui/test/unit/conformance.tsx > Badge > merges the class of the part and of the component in render",
+        "packages/ui/test/unit/conformance.tsx > Badge > applies the class"
+      ]
+    },
+    "mergeProps > merges classNames with undefined": {
+      "excluded": "Tests the function that merges the props of React components. It has no counterpart here: StatoSphere has one element with attributes, and no props of parts to merge."
+    },
+    "mergeProps > does not merge classNames if both are undefined": {
+      "excluded": "Tests the function that merges the props of React components. It has no counterpart here: StatoSphere has one element with attributes, and no props of parts to merge."
+    },
+    "mergeProps > does not prevent internal handler if event.preventBaseUIHandler() is not called": {
+      "ported": [
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DialogTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > PopoverTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DropdownMenuTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DropdownMenuCheckboxItem",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DropdownMenuRadioItem",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > SelectTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > AccordionTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > CollapsibleTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > Checkbox",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > Switch",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > TabsTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > Toggle"
+      ],
+      "difference": "`preventDefault()` is what `preventBaseUIHandler()` is in Base UI."
+    },
+    "mergeProps > prevents internal handler if event.preventBaseUIHandler() is called": {
+      "ported": [
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DialogTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > PopoverTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DropdownMenuTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DropdownMenuCheckboxItem",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DropdownMenuRadioItem",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > SelectTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > AccordionTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > CollapsibleTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > Checkbox",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > Switch",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > TabsTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > Toggle"
+      ],
+      "difference": "`preventDefault()` is what `preventBaseUIHandler()` is in Base UI."
+    },
+    "mergeProps > prevents handlers merged after event.preventBaseUIHandler() is called": {
+      "ported": [
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DialogTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > PopoverTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DropdownMenuTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DropdownMenuCheckboxItem",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DropdownMenuRadioItem",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > SelectTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > AccordionTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > CollapsibleTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > Checkbox",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > Switch",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > TabsTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > Toggle"
+      ],
+      "difference": "`preventDefault()` is what `preventBaseUIHandler()` is in Base UI."
+    },
+    "mergeProps > handles non-standard event handlers without error": {
+      "excluded": "Tests the function that merges the props of React components. It has no counterpart here: StatoSphere has one element with attributes, and no props of parts to merge."
+    },
+    "mergeProps > handles non-standard event handlers without error (2)": {
+      "excluded": "Tests the function that merges the props of React components. It has no counterpart here: StatoSphere has one element with attributes, and no props of parts to merge."
+    },
+    "mergeProps > handles non-standard event handlers without error (3)": {
+      "excluded": "Tests the function that merges the props of React components. It has no counterpart here: StatoSphere has one element with attributes, and no props of parts to merge."
+    },
+    "mergeProps > handles non-standard event handlers without error (4)": {
+      "excluded": "Tests the function that merges the props of React components. It has no counterpart here: StatoSphere has one element with attributes, and no props of parts to merge."
+    },
+    "mergeProps > handles non-standard event handlers without error (5)": {
+      "excluded": "Tests the function that merges the props of React components. It has no counterpart here: StatoSphere has one element with attributes, and no props of parts to merge."
+    },
+    "mergeProps > handles non-standard event handlers without error (6)": {
+      "excluded": "Tests the function that merges the props of React components. It has no counterpart here: StatoSphere has one element with attributes, and no props of parts to merge."
+    },
+    "mergeProps > forwards all arguments for a lone non-standard event handler": {
+      "excluded": "Tests the function that merges the props of React components. It has no counterpart here: StatoSphere has one element with attributes, and no props of parts to merge."
+    },
+    "mergeProps > forwards all arguments for merged non-standard event handlers": {
+      "excluded": "Tests the function that merges the props of React components. It has no counterpart here: StatoSphere has one element with attributes, and no props of parts to merge."
+    },
+    "mergeProps > forwards additional arguments for synthetic event handlers": {
+      "excluded": "Tests the function that merges the props of React components. It has no counterpart here: StatoSphere has one element with attributes, and no props of parts to merge."
+    },
+    "mergeProps > merges internal props so that the ones defined first override the ones defined later": {
+      "excluded": "Tests the function that merges the props of React components. It has no counterpart here: StatoSphere has one element with attributes, and no props of parts to merge."
+    },
+    "mergeProps > sets baseUIHandlerPrevented to true after calling preventBaseUIHandler()": {
+      "excluded": "Tests the function that merges the props of React components. It has no counterpart here: StatoSphere has one element with attributes, and no props of parts to merge."
+    },
+    "mergeProps > props getters > calls the props getter with the props defined after it": {
+      "excluded": "Tests props that a function returns, an API of `mergeProps` for the authors of React components. No part here takes one."
+    },
+    "mergeProps > props getters > calls the props getter with merged props defined after it": {
+      "excluded": "Tests props that a function returns, an API of `mergeProps` for the authors of React components. No part here takes one."
+    },
+    "mergeProps > props getters > calls the props getter with an empty object if no props are defined after it": {
+      "excluded": "Tests props that a function returns, an API of `mergeProps` for the authors of React components. No part here takes one."
+    },
+    "mergeProps > props getters > does not mutate a reused object returned by the first props getter": {
+      "excluded": "Tests props that a function returns, an API of `mergeProps` for the authors of React components. No part here takes one."
+    },
+    "mergeProps > props getters > accepts the result of the props getter": {
+      "excluded": "Tests props that a function returns, an API of `mergeProps` for the authors of React components. No part here takes one."
+    },
+    "mergeProps > props getters > does not automatically prevent handlers that are manually called by getter handlers": {
+      "excluded": "Tests props that a function returns, an API of `mergeProps` for the authors of React components. No part here takes one."
+    },
+    "mergeProps > props getters > allows props getter handlers to check baseUIHandlerPrevented manually": {
+      "excluded": "Tests props that a function returns, an API of `mergeProps` for the authors of React components. No part here takes one."
+    }
   }
 }

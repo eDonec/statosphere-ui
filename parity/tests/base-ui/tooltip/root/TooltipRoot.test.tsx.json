@@ -80,7 +80,7 @@
       "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > does not open while disabled, not at the start and not on focus"
     },
     "<Tooltip.Root /> > when using contained triggers > prop: disabled > should close if open when becoming disabled": {
-      "open": "docs/upstream/root-without-element.md"
+      "open": "docs/upstream/rest-props-through-context.md"
     },
     "<Tooltip.Root /> > when using contained triggers > prop: disabled > does not throw error when combined with defaultOpen": {
       "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > does not open while disabled, not at the start and not on focus"
@@ -95,7 +95,7 @@
       "ported": "packages/ui/test/browser/opening.test.ts > Tooltip open state > preventDefault() keeps it closed"
     },
     "<Tooltip.Root /> > when using contained triggers > BaseUIChangeEventDetails > allowPropagation() prevents stopPropagation on Escape while still closing": {
-      "open": "docs/upstream/root-without-element.md"
+      "excluded": "Belongs to the details object of Base UI. A handler here gets the event of the browser, and Escape on a Tooltip always goes to the Tooltip alone."
     },
     "<Tooltip.Root /> > when using contained triggers > dismissal > should not open when the trigger was clicked before delay duration": {
       "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > a press closes it or keeps it from opening, until the pointer comes back"
@@ -332,12 +332,15 @@
       "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > trackCursorAxis follows the pointer, also the second time"
     },
     "<Tooltip.Root /> > stops tracking the cursor after trackCursorAxis is disabled while closed": {
-      "open": "docs/upstream/root-without-element.md"
+      "open": "docs/upstream/rest-props-through-context.md"
     },
     "<Tooltip.Root /> > updates the tracked cursor position after closing and reopening": {
       "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > trackCursorAxis follows the pointer, also the second time"
     },
-    "<Tooltip.Root /> > keeps the tooltip open when moving across spaced triggers without a closeDelay": "open",
+    "<Tooltip.Root /> > keeps the tooltip open when moving across spaced triggers without a closeDelay": {
+      "ported": "packages/ui/test/browser/edges.test.ts > a Tooltip stays open on the way over spaced triggers",
+      "difference": "The triggers stand in the Tooltip. The source has them outside, with `createHandle()`."
+    },
     "nested tooltips > should not open the outer tooltip when hovering over a nested tooltip trigger": {
       "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > nested triggers open their own only"
     },

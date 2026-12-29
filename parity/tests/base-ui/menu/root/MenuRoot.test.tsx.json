@@ -314,7 +314,7 @@
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > submenus > Escape closes the submenu only"
     },
     "<Menu.Root /> > when using detached triggers > controlled open > returns focus to the opener when a menu is opened programmatically": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/edges.test.ts > a Dropdown Menu with its trigger elsewhere follows the pointer only when the trigger opened it"
     },
     "<Menu.Root /> > when using detached triggers > nested popups > keeps the menu and dialog open when pressing Shift+Tab inside a nested dialog": {
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > a dialog in a menu > Shift+Tab in it leaves both open"
@@ -365,10 +365,10 @@
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > opened from the start > stays when the pointer goes over it and away (Opened)"
     },
     "<Menu.Root /> > when using detached triggers > controlled open > does not close after hovering out of a popup opened externally": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/edges.test.ts > a Dropdown Menu with its trigger elsewhere follows the pointer only when the trigger opened it"
     },
     "<Menu.Root /> > when using detached triggers > controlled open > closes after hovering out of a popup opened by its trigger": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/edges.test.ts > a Dropdown Menu with its trigger elsewhere follows the pointer only when the trigger opened it"
     },
     "<Menu.Root /> > when using detached triggers > scroll locking > interaction type tracking (openMethod) > should not apply scroll lock when opened via touch": {
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > modal > by touch > scrolling stays free under a narrow menu"

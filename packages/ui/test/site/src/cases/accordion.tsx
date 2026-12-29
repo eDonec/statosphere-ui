@@ -200,3 +200,70 @@ export function DisabledRootChanges() {
     </div>
   );
 }
+
+export const Follows = () => {
+  let value = $state<(string | number)[]>([]);
+  return (
+    <div>
+      <button type="button" onClick={() => (value = ["one"])}>One</button>
+      <button type="button" onClick={() => (value = ["two"])}>Two</button>
+      <button type="button" onClick={() => (value = [])}>None</button>
+      <Accordion value={value} onValueChange={(next) => record("value", next)}>
+        <AccordionItem value="one" onOpenChange={(open) => record("open", open)}>
+          <AccordionTrigger>Trigger 1</AccordionTrigger>
+          <AccordionContent>Panel contents 1</AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="two">
+          <AccordionTrigger>Trigger 2</AccordionTrigger>
+          <AccordionContent>Panel contents 2</AccordionContent>
+        </AccordionItem>
+      </Accordion>
+    </div>
+  );
+};
+export const FollowsMultiple = () => {
+  let value = $state<(string | number)[]>(["two"]);
+  return (
+    <div>
+      <button type="button" onClick={() => (value = ["one", "two"])}>Both</button>
+      <button type="button" onClick={() => (value = [])}>None</button>
+      <Two multiple value={value} />
+    </div>
+  );
+};
+export const Takes = () => {
+  let value = $state<(string | number)[]>(["one"]);
+  return (
+    <div>
+      <output>{value.join()}</output>
+      <Two
+        value={value}
+        onValueChange={(next) => {
+          record("value", next);
+          value = next;
+        }}
+      />
+    </div>
+  );
+};
+export const HeldItem = () => (
+  <Accordion value={[]} onValueChange={(next) => record("value", next)}>
+    <AccordionItem value="one" onOpenChange={(_, event) => event.preventDefault()}>
+      <AccordionTrigger>Trigger 1</AccordionTrigger>
+      <AccordionContent>Panel contents 1</AccordionContent>
+    </AccordionItem>
+  </Accordion>
+);
+export const HeldRoot = () => {
+  let value = $state<(string | number)[]>([]);
+  return (
+    <Two
+      value={value}
+      onValueChange={(next, event) => {
+        record("value", next);
+        event.preventDefault();
+        if (!event.defaultPrevented) value = next;
+      }}
+    />
+  );
+};

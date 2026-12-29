@@ -1,19 +1,47 @@
 {
   "source": "packages/utils/src/useControlled.test.tsx",
   "cases": {
-    "useControlled > works correctly when is not controlled": "open",
-    "useControlled > works correctly when is controlled": "open",
-    "useControlled > warns when switching from uncontrolled to controlled": "open",
-    "useControlled > should warn when switching from controlled to uncontrolled": "open",
-    "useControlled > prop: defaultValue > warns when changed after initial rendering": "open",
-    "useControlled > prop: defaultValue > does not warn when controlled": "open",
-    "useControlled > prop: defaultValue > does not warn when NaN": "open",
-    "useControlled > prop: defaultValue > does not warn when an array": "open",
-    "useControlled > prop: defaultValue > does not throw when defaultValue has React elements": "open",
-    "useControlled > prop: defaultValue > does not throw when defaultValue has function": "open",
-    "useControlled > prop: defaultValue > does not throw when defaultValue has bigint": "open",
-    "useControlled > prop: defaultValue > should warn only when defaultValue changes": "open",
-    "useControlled > prop: defaultValue > should warn only when defaultValue has functions/components and changes": "open",
-    "useControlled > prop: defaultValue > should not fail on null values": "open"
+    "useControlled > works correctly when is not controlled": {
+      "covered": "packages/ui/test/browser/accordion.test.ts > open state > uncontrolled"
+    },
+    "useControlled > works correctly when is controlled": {
+      "covered": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > controlled > pressed state"
+    },
+    "useControlled > warns when switching from uncontrolled to controlled": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useControlled > should warn when switching from controlled to uncontrolled": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useControlled > prop: defaultValue > warns when changed after initial rendering": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useControlled > prop: defaultValue > does not warn when controlled": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useControlled > prop: defaultValue > does not warn when NaN": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useControlled > prop: defaultValue > does not warn when an array": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useControlled > prop: defaultValue > does not throw when defaultValue has React elements": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useControlled > prop: defaultValue > does not throw when defaultValue has function": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useControlled > prop: defaultValue > does not throw when defaultValue has bigint": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useControlled > prop: defaultValue > should warn only when defaultValue changes": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useControlled > prop: defaultValue > should warn only when defaultValue has functions/components and changes": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    },
+    "useControlled > prop: defaultValue > should not fail on null values": {
+      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+    }
   }
 }

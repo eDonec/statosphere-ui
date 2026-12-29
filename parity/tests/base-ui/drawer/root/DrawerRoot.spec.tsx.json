@@ -2,7 +2,7 @@
   "source": "packages/react/src/drawer/root/DrawerRoot.spec.tsx",
   "cases": {
     "types": {
-      "open": "docs/upstream/root-without-element.md"
+      "excluded": "Checks the types of `createHandle()` and of the `reason` of each event. shadcn/ui exports no handle, and an event here has no `reason`."
     }
   }
 }

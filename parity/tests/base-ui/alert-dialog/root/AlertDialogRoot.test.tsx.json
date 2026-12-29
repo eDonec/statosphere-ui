@@ -76,7 +76,7 @@
       "ported": "packages/ui/test/browser/alert-dialog.test.ts > Alert Dialog > opens with any of its triggers and returns focus to the one used"
     },
     "<AlertDialog.Root /> > multiple triggers within Root > sets the payload and renders content based on its value": {
-      "open": "docs/upstream/function-child.md"
+      "open": "docs/upstream/function-child-given-state.md"
     },
     "<AlertDialog.Root /> > multiple triggers within Root > reuses the popup DOM node when switching triggers": {
       "excluded": "Tests when React mounts and unmounts the popup. The element is always in the page here, hidden while closed."

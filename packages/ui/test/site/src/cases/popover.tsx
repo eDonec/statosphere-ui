@@ -56,6 +56,11 @@ export const Modal = () => (
     <button type="button">After</button>
   </div>
 );
+export const ModalOpen = () => (
+  <div style="height: 3000px">
+    <Sample root={{ modal: true, defaultOpen: true }} />
+  </div>
+);
 export const Off = () => (
   <div>
     <Sample trigger={{ disabled: true }} />
@@ -83,6 +88,22 @@ export const Several = () => (
   </Popover>
 );
 
+export function Later() {
+  let more = $state(false);
+  return (
+    <div style="display: flex; gap: 300px">
+      <button type="button" onClick={() => (more = true)}>More</button>
+      <Popover>
+        <PopoverTrigger>One</PopoverTrigger>
+        {more && <PopoverTrigger>Two</PopoverTrigger>}
+        <PopoverContent>
+          <PopoverTitle>Later</PopoverTitle>
+        </PopoverContent>
+      </Popover>
+    </div>
+  );
+}
+
 export const Nested = () => (
   <Sample name="outer">
     <Sample name="inner">
@@ -98,6 +119,14 @@ export const Places = () => (
         <Sample name={side} content={{ side, sideOffset: 10, alignOffset: 5, align: "start" }} />
       ))}
     </div>
+  </div>
+);
+
+export const OtherWay = () => (
+  <div>
+    {(["start", "end"] as const).map((align) => (
+      <Sample name={align} content={{ align, dir: "rtl" }} />
+    ))}
   </div>
 );
 
@@ -153,5 +182,19 @@ export const Touch = () => (
   <div style="height: 3000px">
     <Sample name="narrow" root={{ modal: true }} content={{ style: { width: "240px" } }} />
     <Sample name="wide" root={{ modal: true }} content={{ style: { width: "calc(100vw - 10px)", "max-width": "none" } }} />
+  </div>
+);
+
+export const ManyPopovers = () => (
+  <div>
+    {Array.from({ length: 20 }, (_, row) => (
+      <Popover>
+        <PopoverTrigger>Row {row + 1}</PopoverTrigger>
+        <PopoverContent>
+          <button type="button">Edit</button>
+        </PopoverContent>
+      </Popover>
+    ))}
+    <button type="button">Elsewhere</button>
   </div>
 );

@@ -22,3 +22,9 @@ Repositories and commits are in `docs/reference.json`. The checkouts are not com
 7. A check fails when a case of a source has no entry, when a named test does not exist, and when a named test did not run and pass.
 
 How to list, fill in and check the entries: `parity/tests/README.md`.
+
+## The props of shadcn
+
+`npm run parity:props` reads the Base UI pages of shadcn's docs, its form pages, examples and blocks, and looks for each prop in the types of our parts. `parity/props.json` names the ones that we do not take: `waits` with the report or branch that brings it, `never` with the reason. The command fails for a prop that stands in neither, and for a name that is no longer missing.
+
+It shows that a prop is declared, not that it works. Attributes of HTML are left out, and so are props that Base UI has but shadcn never uses, such as `value` of Accordion.

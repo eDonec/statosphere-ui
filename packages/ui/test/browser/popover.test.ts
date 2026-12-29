@@ -107,6 +107,16 @@ test.describe("Popover", () => {
     await expect(page.locator("html")).not.toHaveCSS("overflow", "hidden");
   });
 
+  test("modal and open from the start, it keeps a press outside from the page", async ({ page, visit }) => {
+    await visit("popover/ModalOpen");
+    await expect(popup(page)).toBeVisible();
+    const covered = () => page.evaluate(() => document.elementFromPoint(900, 600)?.hasAttribute("data-shield"));
+    await expect.poll(covered).toBe(true);
+    await page.mouse.click(900, 600);
+    await expect(popup(page)).toHaveCount(0);
+    await expect.poll(covered).toBe(false);
+  });
+
   test("a disabled trigger does not open it, by click or hover", async ({ page, visit }) => {
     await visit("popover/Off");
     for (const name of ["Open Popover", "Open hovered"]) {
@@ -352,4 +362,69 @@ test("forwards props, class and style to every part", async ({ page, visit }) =>
   await expect(page.getByTestId("content")).toHaveAttribute("id", "own");
   await page.getByTestId("trigger").click();
   await expect(page.getByTestId("content")).toBeVisible();
+});
+
+test("Popover follows a second trigger that the page brings later", async ({ page, visit }) => {
+  await visit("popover/Later");
+  await page.getByRole("button", { name: "More", exact: true }).click();
+  for (const name of ["One", "Two", "One"]) {
+    const trigger = page.getByRole("button", { name, exact: true });
+    await trigger.click();
+    await settled(page);
+    const [at, box] = [(await trigger.boundingBox())!, (await page.getByRole("dialog").boundingBox())!];
+    expect(Math.abs(at.x + at.width / 2 - box.x - box.width / 2)).toBeLessThan(2);
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    await page.keyboard.press("Escape");
+    await expect(trigger).toBeFocused();
+  }
+});
+
+test("the shield measures its layers once for an opening", async ({ page, visit }) => {
+  await page.addInitScript(() => {
+    const read = Element.prototype.getBoundingClientRect;
+    Object.assign(window, { read: 0 });
+    Element.prototype.getBoundingClientRect = function (this: Element) {
+      if (this.hasAttribute("data-shield")) (window as unknown as { read: number }).read++;
+      return read.call(this);
+    };
+  });
+  await visit("popover/Modal");
+  await page.locator("[data-slot=popover-trigger]").first().click();
+  await expect(page.locator("[data-shield]").first()).toBeAttached();
+  await settled(page);
+  expect(await page.evaluate(() => (window as unknown as { read: number }).read)).toBe(await page.locator("[data-shield]").count());
+});
+
+test("closed popovers do not search the page when they start or when the page is pressed", async ({ page, visit }) => {
+  await page.addInitScript(() => {
+    const seen = { popups: new Set<EventTarget>(), searches: 0 };
+    Object.assign(window, { seen });
+    const listen = EventTarget.prototype.addEventListener;
+    EventTarget.prototype.addEventListener = function (this: EventTarget, ...given: Parameters<typeof listen>) {
+      if (given[0] === "stay" && this instanceof Element && this.hasAttribute("popover")) seen.popups.add(this);
+      return listen.apply(this, given);
+    };
+    const search = Document.prototype.querySelectorAll;
+    Document.prototype.querySelectorAll = function (this: Document, selector: string) {
+      if (selector.includes("popovertarget")) seen.searches++;
+      return search.call(this, selector);
+    } as typeof search;
+  });
+  await visit("popover/ManyPopovers");
+  const seen = (): Promise<[number, number]> =>
+    page.evaluate(() => {
+      const { popups, searches } = (window as unknown as { seen: { popups: Set<EventTarget>; searches: number } }).seen;
+      return [popups.size, searches];
+    });
+  await expect.poll(async () => (await seen())[0]).toBe(20);
+  const last = page.getByRole("button", { name: "Row 20", exact: true });
+  await expect(last).toHaveAttribute("aria-expanded", "false");
+  await page.getByRole("button", { name: "Row 1", exact: true }).focus();
+  await page.getByRole("button", { name: "Elsewhere", exact: true }).click();
+  expect((await seen())[1]).toBe(0);
+  await last.click();
+  await expect(last).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Escape");
+  await expect(last).toHaveAttribute("aria-expanded", "false");
+  await expect(last).toBeFocused();
 });

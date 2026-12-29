@@ -1,7 +1,7 @@
 {
   "source": "test/cartesian/Area.spec.tsx",
   "standing": {
-    "later": "docs/exclusions/later.md"
+    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
   },
   "cases": [
     "<Area /> as a child of ComposedChart > label > Render customized label when label is set to be a function",

@@ -145,3 +145,63 @@ export const Forwarded = () => (
     </DrawerContent>
   </Drawer>
 );
+
+const Focusing = (content: Parameters<typeof DrawerContent>[0]) => (
+  <div>
+    <input aria-label="Elsewhere" id="elsewhere" />
+    <Drawer>
+      <DrawerTrigger>Open Drawer</DrawerTrigger>
+      <DrawerContent {...content}>
+        <DrawerTitle>Drawer</DrawerTitle>
+        <input aria-label="First" />
+        <input aria-label="Second" id="second" />
+      </DrawerContent>
+    </Drawer>
+  </div>
+);
+export const FocusPopup = () => <Focusing />;
+export const FocusSecond = () => <Focusing initialFocus="second" />;
+export const FocusNone = () => <Focusing initialFocus={false} />;
+export const FinalElsewhere = () => <Focusing finalFocus="elsewhere" />;
+export const FinalNone = () => <Focusing finalFocus={false} />;
+
+export const Held = () => {
+  let open = $state(false);
+  return (
+    <Drawer open={open} showSwipeHandle>
+      <DrawerTrigger onClick={() => (open = true)}>Open Drawer</DrawerTrigger>
+      <DrawerContent>
+        <DrawerTitle>Drawer</DrawerTitle>
+        <DrawerClose>Close Drawer</DrawerClose>
+        <button type="button" onClick={() => (open = false)}>Done</button>
+      </DrawerContent>
+    </Drawer>
+  );
+};
+export const Taken = () => {
+  let open = $state(false);
+  return (
+    <Drawer open={open} onOpenChange={(next) => (open = next)}>
+      <DrawerTrigger>Open Drawer</DrawerTrigger>
+      <DrawerContent>
+        <DrawerTitle>Drawer</DrawerTitle>
+      </DrawerContent>
+    </Drawer>
+  );
+};
+export const DefaultOpen = () => <Sample defaultOpen />;
+export const SnapsHeld = () => {
+  const points = [0.1, "148px", "355px", 1];
+  let point = $state<number | string | null>("148px");
+  return (
+    <div>
+      <output>{points.indexOf(point!)}</output>
+      <button type="button" onClick={() => (point = "355px")}>Further</button>
+      <Drawer open showSwipeHandle snapPoints={points} snapPoint={point} onSnapPointChange={(next) => (point = next)}>
+        <DrawerContent>
+          <DrawerTitle>Drawer</DrawerTitle>
+        </DrawerContent>
+      </Drawer>
+    </div>
+  );
+};

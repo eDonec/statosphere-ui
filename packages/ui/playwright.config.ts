@@ -13,7 +13,7 @@ export default defineConfig({
   timeout: 10_000,
   expect: { timeout: 2_000 },
   reporter: [[process.env.CI ? "dot" : "list"], ["../../parity/tests/reporters/playwright.ts"], ["./test/waiting.ts"]],
-  use: { baseURL: address, contextOptions: { reducedMotion: "reduce" } },
+  use: { baseURL: address, contextOptions: { reducedMotion: process.env.MOTION as "reduce" } },
   webServer: { command: `node test/serve.ts ${port}`, url: `${address}/button/Plain/`, reuseExistingServer: false },
   projects: [
     { name: "chromium", use: devices["Desktop Chrome"] },

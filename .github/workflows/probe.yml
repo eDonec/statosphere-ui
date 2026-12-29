@@ -1,0 +1,28 @@
+name: probe
+on:
+  push:
+    branches: ["probe/**"]
+permissions:
+  contents: read
+jobs:
+  webkit:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        workers: ["4", "2"]
+        motion: [reduce, no-preference]
+        round: [1, 2]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps webkit
+      - run: npm run build:cases
+      - run: npx playwright test -c packages/ui/playwright.config.ts popover combobox drawer dialog navigation-menu select dropdown-menu --workers=${{ matrix.workers }}
+        env:
+          ENGINES: webkit
+          MOTION: ${{ matrix.motion }}

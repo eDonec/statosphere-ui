@@ -104,7 +104,7 @@ export async function highlight({ code, language, palette = "prose", lines = new
   const rows: Piece[][] = plain.has(name)
     ? code.split("\n").map((text) => [{ text, tag: "" }])
     : of
-        .codeToTokens(code, {
+        .codeToTokens(code, { tokenizeTimeLimit: 0,
           lang: name as BundledLanguage,
           themes: palette === "prose" ? { light: themes.light, dark: themes.dark } : { light: themes["source-light"], dark: themes["source-dark"] },
         })

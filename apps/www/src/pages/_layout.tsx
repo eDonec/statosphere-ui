@@ -1,3 +1,4 @@
+import { TooltipProvider } from "@statosphere/ui/tooltip";
 import { Head, type LayoutProps } from "statosphere";
 import { site, themeColors } from "../config";
 import { appearance } from "../shell/appearance";
@@ -40,11 +41,13 @@ export default function Root({ children, url }: LayoutProps) {
       </head>
       <body class="group/body overscroll-none antialiased">
         {alone.test(url.pathname) ? (
-          children
+          <TooltipProvider>{children}</TooltipProvider>
         ) : (
           <div data-slot="layout" class="group/layout relative z-10 flex min-h-svh flex-col bg-background has-data-[slot=designer]:h-svh has-data-[slot=designer]:overflow-hidden">
             <Header path={url.pathname} />
-            <main class={["flex min-h-0 flex-1 flex-col", !styledByPage.test(url.pathname) && "style-nova"]}>{children}</main>
+            <main class={["flex min-h-0 flex-1 flex-col", !styledByPage.test(url.pathname) && "style-nova"]}>
+              <TooltipProvider>{children}</TooltipProvider>
+            </main>
             <Footer />
           </div>
         )}

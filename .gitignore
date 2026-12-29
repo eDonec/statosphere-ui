@@ -9,3 +9,4 @@ dist/
 test-results/
 packages/ui/test/site/src/cases/index.ts
 parity/pictures/site/src/
+apps/www/public/r/

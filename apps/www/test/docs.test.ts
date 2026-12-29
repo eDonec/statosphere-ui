@@ -156,3 +156,19 @@ test("code streams again and ends as it was", async ({ page }) => {
   await expect(demo.getByRole("button", { name: "Replay" })).toBeEnabled({ timeout: 30_000 });
   expect(await lines.allTextContents()).toEqual(before);
 });
+
+test("the bars of Progress follow the page, and write their value in the language of the reader", async ({ page }) => {
+  await page.goto("/docs/components/progress/");
+  await expect(page.locator('[data-preview="progress-demo"]').getByRole("progressbar")).toHaveAttribute("aria-valuenow", "66");
+  const demo = page.locator('[data-preview="progress-controlled"]');
+  const bar = demo.getByRole("progressbar");
+  await expect(bar).toHaveAttribute("aria-valuenow", "50");
+  await demo.getByRole("slider").focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(bar).toHaveAttribute("aria-valuenow", "51");
+  await expect(bar).toHaveAttribute("aria-valuetext", "51%");
+  expect(await bar.locator("[data-slot=progress-indicator]").evaluate((element) => (element as HTMLElement).style.width)).toBe("51%");
+  await page.keyboard.press("End");
+  await expect(bar).toHaveAttribute("data-complete", "");
+  await expect(page.locator('[data-preview="progress-rtl"] [data-slot=progress-value]').first()).toHaveText("٥٦%");
+});

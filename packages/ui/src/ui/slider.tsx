@@ -39,7 +39,7 @@ const places = {
   },
   vertical: {
     range: "bottom-(--from) top-[calc(100%-var(--to))]",
-    thumb: "bottom-(--at) left-1/2 -translate-x-1/2",
+    thumb: "bottom-(--at) start-1/2 -translate-x-1/2 rtl:translate-x-1/2",
     edge: "translate-y-(--at)",
     centre: "translate-y-1/2",
     input: "[direction:rtl] [writing-mode:vertical-lr]",
@@ -134,140 +134,113 @@ export function Slider({
 }: SliderProps) {
   const root = $ref<HTMLDivElement>();
   const control = $ref<HTMLDivElement>();
-  let own = $state<Value>(defaultValue ?? min);
-  const values = $derived(listOf(value ?? own, min, max));
   const scale = $derived<Scale>({ min, max, step, gap: step * minStepsBetweenValues });
   const vertical = orientation === "vertical";
-  let pressed = $state(-1);
-  let grip = $state(0);
-  let finger = $state(-1);
-  let moves = $state(0);
-  let applied = $state<number[]>([]);
-  let began = $state<number[]>([]);
-  let moved = $state(false);
+  const single = $derived(!Array.isArray(value ?? defaultValue));
 
   const inputs = () => [...root.querySelectorAll("input")];
+  const current = () => inputs().map((input) => Number(input.ariaValueNow));
+  const shaped = (values: number[]) => (single ? values[0]! : values);
 
-  function paint() {
+  function paint(values: number[]) {
     const [from, to] = ends(values, scale);
-    const range = root.querySelector<HTMLElement>("[data-slot=slider-range]")!;
-    range.style.setProperty("--from", from);
-    range.style.setProperty("--to", to);
+    root.querySelector<HTMLElement>("[data-slot=slider-range]")!.style.cssText = `--from:${from};--to:${to}`;
     for (const [index, input] of inputs().entries()) {
       const at = values[index] ?? min;
-      input.min = String(min);
-      input.max = String(max);
-      input.step = String(step);
-      input.value = String(at);
-      input.ariaValueNow = String(at);
-      input.disabled = disabled;
+      Object.assign(input, { min, max, step, value: at, disabled, ariaValueNow: at, ariaValueText: spoken(values, index, format, locale ?? undefined) });
       input.parentElement!.style.setProperty("--at", `${percent(at, scale)}%`);
-      const text = spoken(values, index, format, locale ?? undefined);
-      if (text) input.setAttribute("aria-valuetext", text);
     }
     for (const part of root.querySelectorAll("[data-orientation]")) part.toggleAttribute("data-disabled", disabled);
   }
 
-  const shaped = (next: number[]) => (typeof (value ?? own) === "number" ? next[0]! : next);
-
   function change(next: number[], index: number, event: Event): boolean {
-    if (String(next) === String(value ?? own)) return false;
-    onValueChange?.(shaped(next), event, index);
-    if (event.defaultPrevented) return false;
-    own = shaped(next);
-    return true;
+    let done = spaced(next, scale.gap) && String(next) !== String(value ?? current());
+    if (done) {
+      onValueChange?.(shaped(next), event, index);
+      done = !event.defaultPrevented;
+    }
+    paint(done && value === null ? next : current());
+    return done;
   }
 
   function set(to: number, index: number, event: Event) {
-    const next = placeAt(values, index, to, scale);
-    if (spaced(next, scale.gap) && change(next, index, event)) onValueCommitted?.(shaped(next), event);
-    paint();
+    const next = placeAt(current(), index, to, scale);
+    if (change(next, index, event)) onValueCommitted?.(shaped(next), event);
   }
 
-  function focus(index: number, visible: boolean) {
+  function focus(index: number, visible = false) {
     inputs()[index]?.focus({ preventScroll: true, focusVisible: visible } as FocusOptions);
   }
 
-  const middle = (input: HTMLInputElement) => {
-    const box = input.parentElement!.getBoundingClientRect();
-    return vertical ? box.top + box.height / 2 : box.left + box.width / 2;
+  const edges = (part: Element) => {
+    const { left, right, top, bottom } = part.getBoundingClientRect();
+    return vertical ? ([bottom, top] as const) : root.matches(":dir(rtl)") ? ([right, left] as const) : ([left, right] as const);
   };
 
-  function drag(event: PointerEvent) {
-    const box = control.getBoundingClientRect();
-    const thumb = inputs()[pressed]!.parentElement!.getBoundingClientRect();
-    const inset = thumbAlignment === "center" ? 0 : (vertical ? thumb.height : thumb.width) / 2;
-    const at = (vertical ? event.clientY : event.clientX) - grip;
-    const from = vertical ? box.bottom - at : root.matches(":dir(rtl)") ? box.right - at : at - box.left;
-    const share = clamp((from - inset) / ((vertical ? box.height : box.width) - inset * 2), 0, 1);
-    const to = clamp(toStep(min + (max - min) * share, step, min), min, max);
-    const next = move(thumbCollisionBehavior, values, began, pressed, to, scale);
-    if (!spaced(next.values, scale.gap)) return;
-    if (change(next.values, next.index, event)) {
-      moved = true;
-      applied = next.values;
-      if (next.index !== pressed) focus((pressed = next.index), false);
-    }
-  }
-
   function press(event: PointerEvent) {
-    if (disabled || event.button !== 0 || event.defaultPrevented || pressed >= 0) return;
-    const all = inputs();
-    const at = vertical ? event.clientY : event.clientX;
-    const hit = all.findIndex((input) => input.parentElement!.contains(event.target as Node));
+    if (disabled || control.onpointermove || event.button || event.defaultPrevented) return;
+    const thumbs = inputs().map((input) => input.parentElement!);
+    const along = (event: PointerEvent) => (vertical ? event.clientY : event.clientX);
+    const off = (thumb: Element) => along(event) - (edges(thumb)[0] + edges(thumb)[1]) / 2;
+    const hit = thumbs.findIndex((thumb) => thumb.contains(event.target as Node));
+    const first = current();
+    const id = event.pointerId;
     let index = hit;
-    if (hit < 0) {
-      let nearest = Infinity;
-      for (const [other, input] of all.entries()) {
-        const far = Math.abs(at - middle(input));
-        if (far <= nearest) [index, nearest] = [other, far];
-      }
-    } else while (index > 0 && values[index] === max && values[index - 1] === max) index -= 1;
-    grip = hit < 0 ? 0 : at - middle(all[hit]!);
-    began = values;
-    pressed = index;
-    finger = event.pointerId;
-    moves = 0;
-    moved = false;
-    control.setPointerCapture(event.pointerId);
-    focus(index, false);
+    let moves = 0;
+    let applied: number[] | null = null;
+    if (hit < 0) index = thumbs.reduce((near, thumb, at) => (Math.abs(off(thumb)) <= Math.abs(off(thumbs[near]!)) ? at : near), 0);
+    else while (first[index - 1] === max) index -= 1;
+    const grip = hit < 0 ? 0 : off(thumbs[hit]!);
+
+    const drag = (event: PointerEvent) => {
+      const [start, end] = edges(control);
+      const [from, to] = edges(thumbs[index]!);
+      const inset = thumbAlignment === "center" ? 0 : (to - from) / 2;
+      const share = clamp((along(event) - grip - start - inset) / (end - start - inset * 2), 0, 1);
+      const next = move(thumbCollisionBehavior, current(), first, index, clamp(toStep(min + (max - min) * share, scale), min, max), scale);
+      if (!change(next.values, next.index, event)) return;
+      applied = next.values;
+      if (next.index !== index) focus((index = next.index));
+    };
+    const release = (event: PointerEvent) => {
+      if (event.pointerId !== id) return;
+      control.onpointermove = control.onpointerup = control.onpointercancel = null;
+      root.removeAttribute("data-dragging");
+      if (applied && !disabled) onValueCommitted?.(shaped(applied), event);
+    };
+
+    control.onpointerup = control.onpointercancel = release;
+    control.onpointermove = (event) => {
+      if (event.pointerId !== id || disabled) return;
+      if (event.buttons === 0) return release(event);
+      moves += 1;
+      if (moves > 2) root.toggleAttribute("data-dragging", true);
+      drag(event);
+    };
+
+    control.setPointerCapture(id);
+    focus(index);
     if (hit < 0) drag(event);
     event.preventDefault();
-  }
-
-  function slide(event: PointerEvent) {
-    if (pressed < 0 || disabled || event.pointerId !== finger) return;
-    if (event.buttons === 0) return release(event);
-    moves += 1;
-    if (moves > 2) root.toggleAttribute("data-dragging", true);
-    drag(event);
-  }
-
-  function release(event: PointerEvent) {
-    if (pressed < 0 || event.pointerId !== finger) return;
-    pressed = -1;
-    root.removeAttribute("data-dragging");
-    if (moved && !disabled) onValueCommitted?.(shaped(applied), event);
   }
 
   function key(event: KeyboardEvent) {
     const input = event.target as HTMLInputElement;
     const index = inputs().indexOf(input);
     if (index < 0 || event.defaultPrevented) return;
-    const now = toStep(values[index]!, step, min);
+    const values = current();
+    const now = toStep(values[index]!, scale);
     const by = event.shiftKey ? largeStep : step;
-    const ahead = root.matches(":dir(rtl)") ? -by : by;
-    const keys: Record<string, number> = {
-      ArrowUp: stepBy(now, by, scale),
-      ArrowDown: stepBy(now, -by, scale),
-      ArrowRight: stepBy(now, ahead, scale),
-      ArrowLeft: stepBy(now, -ahead, scale),
-      PageUp: stepBy(now, largeStep, scale),
-      PageDown: stepBy(now, -largeStep, scale),
-      Home: index > 0 ? values[index - 1]! + scale.gap : min,
-      End: index < values.length - 1 ? values[index + 1]! - scale.gap : max,
-    };
-    const to = keys[event.key];
+    const ahead = root.matches(":dir(rtl)") ? -1 : 1;
+    const ways: Record<string, number> = { ArrowUp: by, ArrowDown: -by, ArrowRight: by * ahead, ArrowLeft: -by * ahead, PageUp: largeStep, PageDown: -largeStep };
+    const way = ways[event.key];
+    const to = way
+      ? stepBy(now, way, scale)
+      : event.key === "Home"
+        ? (values[index - 1] ?? min - scale.gap) + scale.gap
+        : event.key === "End"
+          ? (values[index + 1] ?? max + scale.gap) - scale.gap
+          : undefined;
     if (to === undefined) return;
     if (!input.matches(":focus-visible")) {
       quietly(() => {
@@ -279,13 +252,10 @@ export function Slider({
     event.preventDefault();
   }
 
-  $effect(() => paint());
   $effect(() => {
+    paint(value === null ? current() : listOf(value, min, max));
     const { form } = root.querySelector("input")!;
-    const reset = () => setTimeout(() => {
-      own = defaultValue ?? min;
-      paint();
-    });
+    const reset = () => setTimeout(() => paint(listOf(value ?? defaultValue ?? min, min, max)));
     form?.addEventListener("reset", reset);
     return () => form?.removeEventListener("reset", reset);
   });
@@ -306,9 +276,6 @@ export function Slider({
         data-disabled={disabled || undefined}
         class="cn-slider relative flex w-full touch-none items-center select-none noscript:flex-col data-disabled:opacity-50 data-vertical:h-full data-vertical:w-auto data-vertical:flex-col"
         onPointerDown={press}
-        onPointerMove={slide}
-        onPointerUp={release}
-        onPointerCancel={release}
         onKeyDown={key}
         onFocusIn={(event) => {
           for (const input of inputs()) input.parentElement!.style.zIndex = input === event.target ? "1" : "";

@@ -88,5 +88,5 @@ describe("getSliderValue", () => {
 });
 
 describe("roundValueToStep", () => {
-  it("preserves precision from the step origin", () => assert.equal(toStep(0.35, 0.1, 0.25), 0.35));
+  it("preserves precision from the step origin", () => assert.equal(toStep(0.35, { min: 0.25, max: 1, step: 0.1 }), 0.35));
 });

@@ -9,59 +9,37 @@ export type Collision = "push" | "swap" | "none";
 
 export const clamp = (value: number, low: number, high: number): number => Math.max(low, Math.min(value, high));
 
-const decimals = (value: number): number => {
-  const [digits = "", power = "0"] = value.toString().split("e");
-  return Math.max(0, (digits.split(".")[1]?.length ?? 0) - Number(power));
-};
-const exact = (value: number): number => Number(value.toFixed(12));
+const tidy = (value: number, { min, max }: Pick<Scale, "min" | "max">): number => Number(value.toFixed(clamp(14 - Math.ceil(Math.log10(Math.max(-min, max))), 0, 100)));
 
-export const toStep = (value: number, step: number, min: number): number =>
-  Number((Math.round((value - min) / step) * step + min).toFixed(Math.max(decimals(step), decimals(min))));
+export const toStep = (value: number, scale: Pick<Scale, "min" | "max" | "step">): number => tidy(Math.round((value - scale.min) / scale.step) * scale.step + scale.min, scale);
 
-export const stepBy = (value: number, by: number, { min, max }: Scale): number =>
-  clamp(Number((value + by).toFixed(Math.max(decimals(value), decimals(by), decimals(min)))), min, max);
+export const stepBy = (value: number, by: number, scale: Scale): number => clamp(tidy(value + by, scale), scale.min, scale.max);
 
 export const placeAt = (values: readonly number[], index: number, value: number, { min, max }: Pick<Scale, "min" | "max">): number[] =>
-  values.with(index, clamp(clamp(value, min, max), values[index - 1] ?? -Infinity, values[index + 1] ?? Infinity)).sort((a, b) => a - b);
+  values.with(index, clamp(clamp(value, min, max), values[index - 1] ?? -Infinity, values[index + 1] ?? Infinity));
 
 export const spaced = (values: readonly number[], gap: number): boolean => values.every((value, index) => index === 0 || Math.abs(value - values[index - 1]!) >= gap);
 
 export const percent = (value: number, { min, max }: Pick<Scale, "min" | "max">): number => ((clamp(value, min, max) - min) * 100) / (max - min);
 
-export const push = (values: readonly number[], index: number, value: number, { min, max, gap }: Scale, first: readonly number[] = values): number[] => {
+export const push = (values: readonly number[], index: number, value: number, scale: Scale, first: readonly number[] = values): number[] => {
+  const { min, max, gap } = scale;
   const next = [...values];
-  const last = values.length - 1;
-  next[index] = clamp(value, min + index * gap, max - (last - index) * gap);
-  for (let at = index + 1; at <= last; at += 1) {
-    const low = next[at - 1]! + gap;
-    next[at] = clamp(Math.max(Math.min(next[at]!, first[at]!), low), low, max - (last - at) * gap);
-  }
-  for (let at = index - 1; at >= 0; at -= 1) {
-    const high = next[at + 1]! - gap;
-    next[at] = clamp(Math.min(Math.max(next[at]!, first[at]!), high), min + at * gap, high);
-  }
-  return next.map(exact);
+  next[index] = clamp(value, min + index * gap, max - (values.length - 1 - index) * gap);
+  for (const [way, limit] of [[1, max], [-1, min]] as const)
+    for (let at = index + way; at in next; at += way) next[at] = way * Math.max(way * next[at - way]! + gap, Math.min(way * next[at]!, way * first[at]!, way * limit));
+  return next.map((value) => tidy(value, scale));
 };
 
 export const move = (behaviour: Collision, values: readonly number[], first: readonly number[], index: number, value: number, scale: Scale): { values: number[]; index: number } => {
-  if (behaviour === "push" || values.length === 1) return { values: push(values, index, value, scale), index };
-  const { min, max, gap } = scale;
-  const before = values[index - 1];
-  const after = values[index + 1];
-  const held = exact(clamp(value, before === undefined ? min : before + gap, after === undefined ? max : after - gap));
-  const kept = values.with(index, held);
+  if (behaviour === "push") return { values: push(values, index, value, scale), index };
   const now = values[index]!;
-  const swaps = behaviour === "swap" ? (after !== undefined && value > now && value >= after - 1e-7 ? 1 : before !== undefined && value < now && value <= before + 1e-7 ? -1 : 0) : 0;
-  if (!swaps) return { values: kept, index };
-  const target = index + swaps;
-  const reached = swaps > 0 ? Math.max(value, kept[target]!) : Math.min(value, kept[target]!);
-  const next = push(kept, target, reached, scale, kept.map((_, at) => (at === index ? held : (first[at] ?? values[at]!))));
-  const low = next[index - 1];
-  const high = next[index + 1];
-  next[index] = exact(
-    clamp(held, Math.max(low === undefined ? min : low + gap, min + index * gap), Math.min(high === undefined ? max : high - gap, max - (next.length - 1 - index) * gap)),
-  );
-  return { values: next, index: target };
+  const before = values[index - 1] ?? -Infinity;
+  const after = values[index + 1] ?? Infinity;
+  const held = tidy(clamp(value, before + scale.gap, after - scale.gap), scale);
+  const kept = values.with(index, held);
+  const target = index + (behaviour === "none" ? 0 : value > now && value >= after - 1e-7 ? 1 : value < now && value <= before + 1e-7 ? -1 : 0);
+  return { values: target === index ? kept : push(kept, target, value, scale, first.with(index, held)), index: target };
 };
 
 export const spoken = (values: readonly number[], index: number, format?: NumberFormat | null, locale?: string | string[]): string | undefined => {

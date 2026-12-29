@@ -1,8 +1,6 @@
-const types = ["focus", "blur", "focusin", "focusout"];
-const stop = (event: Event): void => event.stopImmediatePropagation();
-
 export const quietly = (moveFocus: () => void): void => {
-  for (const type of types) addEventListener(type, stop, true);
+  const hush = new AbortController();
+  for (const type of ["focus", "blur", "focusin", "focusout"]) addEventListener(type, (event) => event.stopImmediatePropagation(), { capture: true, signal: hush.signal });
   moveFocus();
-  for (const type of types) removeEventListener(type, stop, true);
+  hush.abort();
 };

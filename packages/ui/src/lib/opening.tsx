@@ -9,6 +9,7 @@ export interface OpenProps {
   onOpenChange?: OpenChange;
   onOpenChangeComplete?: (open: boolean) => void;
   triggerId?: string | null;
+  defaultTriggerId?: string | null;
 }
 
 const isOpen = (popup: HTMLElement): boolean => popup.matches(":popover-open,[open]");
@@ -90,6 +91,27 @@ export function Opening({ id, open = null, triggerId = null, onOpenChange, onOpe
       popup.dataset.held = `${open}`;
       if (popup.dataset.asking === undefined) turn(popup, open);
     }
+  });
+
+  return <span hidden />;
+}
+
+export function FirstTrigger({ id, triggerId }: { id: string; triggerId: string }) {
+  $effect(() => {
+    const popup = document.getElementById(id)!;
+    const stop = new AbortController();
+    popup.dataset.trigger = triggerId;
+    refer(popup);
+    popup.addEventListener(
+      "toggle",
+      ({ target, newState }) => {
+        if (target !== popup || newState === "open") return;
+        delete popup.dataset.trigger;
+        stop.abort();
+      },
+      { signal: stop.signal },
+    );
+    return () => stop.abort();
   });
 
   return <span hidden />;

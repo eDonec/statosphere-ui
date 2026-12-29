@@ -5,6 +5,8 @@ export const REGISTRY_URL = process.env.REGISTRY_URL ?? "https://ui.statosphere.
 
 export const SITE_URL = REGISTRY_URL.replace(/\/r\/?$/, "");
 
+export const NEEDED_STATOSPHERE = "0.9.0";
+
 export const FALLBACK_STYLE = "nova";
 
 export const BASE_COLORS = [

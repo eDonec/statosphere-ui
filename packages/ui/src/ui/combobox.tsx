@@ -67,6 +67,7 @@ export interface ComboboxProps<Value, Multiple extends boolean = boolean> {
   openOnInputClick?: boolean;
   filter?: null;
   limit?: number;
+  locale?: string;
   itemToStringLabel?: (value: Value) => string;
   itemToStringValue?: (value: Value) => string;
   isItemEqualToValue?: (item: Value, value: Value) => boolean;
@@ -104,6 +105,7 @@ export function Combobox<Value, Multiple extends boolean = false>({
   openOnInputClick = true,
   filter,
   limit = -1,
+  locale,
   itemToStringLabel,
   itemToStringValue,
   isItemEqualToValue,
@@ -143,6 +145,7 @@ export function Combobox<Value, Multiple extends boolean = false>({
       quiet: !openOnInputClick || undefined,
       whole: filter === null || undefined,
       inline: inline || undefined,
+      locale,
       of: id,
     },
   };
@@ -341,7 +344,7 @@ export function ComboboxInput({ class: look, children, disabled, showTrigger = t
   );
 }
 
-export type ComboboxContentProps = Props<"div"> & Placement & { render?: Render; anchor?: string };
+export type ComboboxContentProps = Props<"div"> & Placement & { render?: Render; anchor?: string; initialFocus?: string | false; finalFocus?: string | false };
 
 function ComboboxPopup({ render, options, children, ...props }: Props<"div"> & { render?: Render | undefined; options: ComboboxOptions }) {
   return render ? (
@@ -355,14 +358,14 @@ function ComboboxPopup({ render, options, children, ...props }: Props<"div"> & {
   );
 }
 
-export function ComboboxContent({ class: look, side = "bottom", sideOffset = 6, align = "start", alignOffset = 0, anchor, style, render, children, ...props }: ComboboxContentProps) {
+export function ComboboxContent({ class: look, side = "bottom", sideOffset = 6, align = "start", alignOffset = 0, anchor, initialFocus, finalFocus, style, render, children, ...props }: ComboboxContentProps) {
   const { id, parts, modal, options } = $use(ComboboxContext);
   const color = $use(MenuColor);
   return (
     <div class="anchoring">
       <ComboboxPopup
         render={render}
-        options={options}
+        options={{ ...options, first: initialFocus, final: finalFocus }}
         id={id}
         popover="manual"
         role={parts.outside ? "presentation" : "dialog"}

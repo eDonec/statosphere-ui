@@ -1,7 +1,7 @@
 import type { Children } from "statosphere";
 import drawer from "../behaviours/drawer.client";
 import { cn } from "../lib/cn";
-import { Modal, ModalClose, ModalDescription, ModalOverlay, ModalPortal, ModalRoot, type ModalFocus, type ModalRootProps, ModalTitle, ModalTrigger, type ModalTriggerProps, naming } from "../lib/modal";
+import { Modal, ModalClose, ModalDescription, ModalOverlay, ModalPortal, ModalRoot, type ModalFocus, type ModalRootProps, ModalTitle, ModalTrigger, type ModalTriggerProps, naming, type OverlayProps } from "../lib/modal";
 import type { Props } from "../lib/props";
 import { type Attributes, Part, type PartProps, type Render } from "../lib/slot";
 
@@ -53,6 +53,7 @@ export interface DrawerProps extends ModalRootProps {
 
 export function Drawer({
   id,
+  handle,
   showSwipeHandle = false,
   swipeDirection = "down",
   snapPoints = [],
@@ -68,8 +69,8 @@ export function Drawer({
     <Swiping.Provider
       value={{ direction: swipeDirection, handle: showSwipeHandle, scale: shouldScaleBackground, points: snapPoints, start: defaultSnapPoint, step: snapToSequentialPoints }}
     >
-      <ModalRoot id={id ?? own} {...props} />
-      {(snapPoint !== undefined || onSnapPointChange) && <Snapping id={id ?? own} point={snapPoint === undefined ? undefined : JSON.stringify(snapPoint)} onChange={onSnapPointChange} />}
+      <ModalRoot id={id ?? handle ?? own} {...props} />
+      {(snapPoint !== undefined || onSnapPointChange) && <Snapping id={id ?? handle ?? own} point={snapPoint === undefined ? undefined : JSON.stringify(snapPoint)} onChange={onSnapPointChange} />}
     </Swiping.Provider>
   );
 }
@@ -87,7 +88,7 @@ export function DrawerPortal({ class: look, ...props }: Props<"dialog"> & ModalF
   return <ModalPortal data-slot="drawer-portal" data-scale-background={scale || undefined} class={cn("duration-400", look)} {...props} />;
 }
 
-export function DrawerOverlay({ class: look, ...props }: Props<"button">) {
+export function DrawerOverlay({ class: look, ...props }: OverlayProps) {
   return (
     <ModalOverlay
       data-slot="drawer-overlay"

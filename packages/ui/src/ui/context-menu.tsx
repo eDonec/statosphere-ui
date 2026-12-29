@@ -27,7 +27,7 @@ import type { Render } from "../lib/slot";
 
 type Inset = { inset?: boolean };
 
-export type ContextMenuProps = Omit<MenuRootProps, "modal">;
+export type ContextMenuProps = Omit<MenuRootProps, "modal" | "handle" | "defaultTriggerId">;
 
 export function ContextMenu(props: ContextMenuProps) {
   return <MenuRoot {...props} atCursor />;

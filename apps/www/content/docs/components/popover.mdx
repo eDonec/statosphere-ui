@@ -74,20 +74,23 @@ To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
 
 ### Popover
 
-The root. It renders no element.
+The root. It renders no element. `handle` is a name that triggers elsewhere on the page open it by. With `defaultOpen`, `defaultTriggerId` is the `id` of the trigger that counts as the one that opened it.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `defaultOpen` | `boolean` | `false` |
+| `handle` | `string` | - |
+| `defaultTriggerId` | `string \| null` | - |
 | `modal` | `boolean` | `false` |
 
 ### PopoverTrigger
 
-A `<button>`, or the element in `render`. It opens the popover without script.
+A `<button>`, or the element in `render`. It opens the popover without script. One outside of its `Popover` takes the same `handle`.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `render` | `Render` | - |
+| `handle` | `string` | - |
 | `openOnHover` | `boolean` | `false` |
 | `delay` | `number` | `300` |
 | `closeDelay` | `number` | `0` |

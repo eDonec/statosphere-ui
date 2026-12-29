@@ -7,7 +7,7 @@ import shield from "../behaviours/shield.client";
 import type { Children } from "statosphere";
 import { cn } from "../lib/cn";
 import { type Placement, offsets, placed } from "../lib/placement";
-import { Opening, type OpenProps } from "../lib/opening";
+import { FirstTrigger, Opening, type OpenProps } from "../lib/opening";
 import type { Props } from "../lib/props";
 import { type Attributes, ButtonPart, Part, type PartProps, type Render } from "../lib/slot";
 import { styled } from "../lib/style";
@@ -18,10 +18,11 @@ interface Root {
   open: boolean;
 }
 
-const PopoverContext = $context<Root>();
+const PopoverContext = $context<Root>({ id: "", modal: false, open: false });
 
 export interface PopoverProps extends OpenProps {
   id?: string;
+  handle?: string;
   modal?: boolean;
   children?: Children;
 }
@@ -39,33 +40,37 @@ const count = (all: Triggers | null, hover: boolean): void => {
   if (hover) all.hover = true;
 };
 
-function PopoverParts({ id, all }: { id: string; all: Triggers }) {
+function PopoverParts({ id, all, apart }: { id: string; all: Triggers; apart: boolean }) {
   return (
     <>
-      {all.hover && <span hidden use={hover.with({ for: id })} />}
-      {all.count !== 1 && <span hidden use={severalTriggers.with({ of: id })} />}
+      {(all.hover || apart) && <span hidden use={hover.with({ for: id })} />}
+      {(all.count !== 1 || apart) && <span hidden use={severalTriggers.with({ of: id })} />}
     </>
   );
 }
 
-export function Popover({ id, modal = false, open, defaultOpen = false, triggerId, onOpenChange, onOpenChangeComplete, children }: PopoverProps) {
+export function Popover({ id: given, handle, modal = false, open, defaultOpen = false, triggerId, defaultTriggerId, onOpenChange, onOpenChangeComplete, children }: PopoverProps) {
   const own = $id();
+  const id = given ?? handle ?? own;
   const all: Triggers = { hover: false, count: 0 };
   return (
-    <PopoverContext.Provider value={{ id: id ?? own, modal, open: open === undefined && defaultOpen }}>
+    <PopoverContext.Provider value={{ id, modal, open: open === undefined && defaultOpen }}>
       <PopoverTriggers.Provider value={all}>{children}</PopoverTriggers.Provider>
-      <PopoverParts id={id ?? own} all={all} />
-      {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id ?? own} open={open} triggerId={triggerId} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
+      <PopoverParts id={id} all={all} apart={!!handle} />
+      {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id} open={open} triggerId={triggerId} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
+      {open === undefined && defaultOpen && defaultTriggerId && <FirstTrigger id={id} triggerId={defaultTriggerId} />}
     </PopoverContext.Provider>
   );
 }
 
-export type PopoverTriggerProps = PartProps & { openOnHover?: boolean; delay?: number; closeDelay?: number };
+export type PopoverTriggerProps = PartProps & { handle?: string; openOnHover?: boolean; delay?: number; closeDelay?: number };
 
-export function PopoverTrigger({ openOnHover = false, delay = 300, closeDelay = 0, disabled, style, ...props }: PopoverTriggerProps) {
-  const { id } = $use(PopoverContext);
+export function PopoverTrigger({ handle, openOnHover = false, delay = 300, closeDelay = 0, disabled, style, ...props }: PopoverTriggerProps) {
+  const root = $use(PopoverContext);
+  const id = handle ?? root.id;
+  if (!id) throw new Error("A trigger that stands outside its popover needs `handle`, the `handle` or `id` of the popover.");
   const all = $use(PopoverTriggers);
-  count(all, openOnHover);
+  if (!handle) count(all, openOnHover);
   return (
     <ButtonPart
       data-slot="popover-trigger"

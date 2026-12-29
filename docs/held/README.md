@@ -10,6 +10,10 @@ Each is finished and moves to `apps/www/src/examples` when what it waits for is 
 | `sidebar-group-action` | `Sonner`, and `docs/upstream/root-chosen-by-fixed-prop.md` for its `onClick` |
 | `form-state-complex` | `docs/upstream/root-chosen-by-fixed-prop.md`: a `Select` whose `value` is state of the page; then a preview of it under "Complex Forms" in `content/docs/forms/state.mdx` |
 | `calendar-example`, for `apps/www/src/previews`: With Presets and the date pickers | `docs/upstream/derived-of-derived-to-child.md`, still refused by 0.6.0 |
+| `calendar-presets`, `date-picker-basic`, `date-picker-demo`, `date-picker-range`, `date-picker-rtl` | `docs/upstream/handler-given-as-fixed-prop.md` (0.8.0). Built and compared with `controlled` and `interactive` of `ui/calendar.tsx` set to `true` |
+| `calendar-controlled/`: `cases.tsx` for `packages/ui/test/site/src/cases` and `browser.test.ts` for `packages/ui/test/browser`, both as `calendar-controlled` | The same |
+| `date-picker-dob`, `date-picker-input`, `date-picker-natural-language`, `date-picker-time` | The same, and `open` with `onOpenChange` of `Popover` (0.9.0) |
+| `data-table-demo`, `data-table-rtl` | `docs/upstream/projection-through-components.md` (0.8.0) |
 
 ## Blocks
 

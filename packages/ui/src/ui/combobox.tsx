@@ -282,7 +282,7 @@ export function ComboboxClear({ class: look, disabled, ...props }: ComboboxClear
   );
 }
 
-function Control({ of, inside = false, id: own, disabled, ...props }: Omit<Props<"input">, "disabled" | "id"> & { of: Render; inside?: boolean; id?: string; disabled?: boolean }) {
+function Control({ render, inside = false, id: own, disabled, ...props }: Omit<Props<"input">, "disabled" | "id"> & { render?: Render; inside?: boolean; id?: string; disabled?: boolean }) {
   const { id, parts, text } = $use(ComboboxContext);
   const { disabled: off, readOnly, required } = $use(ComboboxField);
   if (!inside) {
@@ -291,7 +291,7 @@ function Control({ of, inside = false, id: own, disabled, ...props }: Omit<Props
   }
   return (
     <Slot
-      of={of}
+      of={render ?? <input />}
       type="text"
       id={own ?? (inside ? `${id}-search` : parts.control)}
       role="combobox"
@@ -323,7 +323,7 @@ export function ComboboxInput({ class: look, children, disabled, render, showTri
   const inside = $use(Inside);
   return (
     <InputGroup class={cn("cn-combobox-input w-auto", look)}>
-      <Control of={<InputGroupInput render={render} />} inside={inside} id={own} {...props} disabled={disabled} />
+      <Control render={<InputGroupInput render={render} />} inside={inside} id={own} {...props} disabled={disabled} />
       <InputGroupAddon align="inline-end">
         {showTrigger && (
           <InputGroupButton
@@ -553,5 +553,5 @@ export function ComboboxChip({ class: look, children, showRemove = true, render,
 export type ComboboxChipsInputProps = { render?: Render } & Omit<Props<"input">, "disabled" | "id"> & { id?: string; disabled?: boolean };
 
 export function ComboboxChipsInput({ class: look, render, ...props }: ComboboxChipsInputProps) {
-  return <Control of={render ?? <input />} data-slot="combobox-chip-input" class={cn("cn-combobox-chip-input min-w-16 flex-1 outline-none", look)} {...props} />;
+  return <Control render={render} data-slot="combobox-chip-input" class={cn("cn-combobox-chip-input min-w-16 flex-1 outline-none", look)} {...props} />;
 }

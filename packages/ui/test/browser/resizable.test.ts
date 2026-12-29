@@ -50,6 +50,34 @@ test.describe("default panel sizes", () => {
   }
 });
 
+test.describe("a stylesheet that comes after the script", () => {
+  for (const [name, file, left, right] of [
+    ["percentages", "Percent", 30, 70],
+    ["pixels", "Pixels", 21, 79],
+    ["rems", "Rems", 17, 83],
+    ["vw", "Viewport", 26, 74],
+  ] as const) {
+    test(name, async ({ page, visit, calls }) => {
+      let link = "";
+      await page.route(`**/resizable/${file}/`, async (route) => {
+        const response = await route.fetch();
+        const body = (await response.text()).replace(/<link rel="stylesheet" href="([^"]+)">/, (_, href: string) => ((link = href), ""));
+        await route.fulfill({ response, body });
+      });
+      await visit(`resizable/${file}`);
+      const group = page.locator("[data-group]");
+      await expect(group).toHaveCSS("display", "block");
+      await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+      expect(await calls("layout")).toEqual([]);
+      await page.evaluate((href) => document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href })), link);
+      await expect(group).toHaveCSS("display", "flex");
+      await expectLayout(calls, 1, { left, right });
+      await expect(page.getByText("id: left")).toContainText(`${left}%`);
+      await expect(page.getByText("id: right")).toContainText(`${right}%`);
+    });
+  }
+});
+
 test.describe("keyboard interactions: window splitter api", () => {
   for (const { orientation, file, controls, grow, shrink, others } of [
     { orientation: "horizontal", file: "Arrows", controls: "left", grow: "ArrowRight", shrink: "ArrowLeft", others: ["ArrowUp", "ArrowDown"] },

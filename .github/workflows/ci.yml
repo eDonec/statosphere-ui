@@ -31,18 +31,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [chromium, firefox]
+        engine: [chromium, firefox, webkit]
+        motion: [reduced]
         include:
           - engine: webkit
-            part: 1
-            options: --workers=1 --shard=1/2
-          - engine: webkit
-            part: 2
-            options: --workers=1 --shard=2/2
-          - engine: webkit
-            part: -normal-motion
             motion: normal
-            options: --workers=1 alert-dialog combobox context-menu dialog drawer dropdown-menu hover-card menubar navigation-menu popover select sheet tooltip
+            options: --workers=2 alert-dialog combobox context-menu dialog drawer dropdown-menu hover-card menubar navigation-menu popover select sheet tooltip
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -58,7 +52,7 @@ jobs:
       - uses: actions/upload-artifact@v5
         if: always()
         with:
-          name: results-${{ matrix.engine }}${{ matrix.part }}
+          name: results-${{ matrix.engine }}-${{ matrix.motion }}
           path: test-results
 
   cli:

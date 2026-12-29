@@ -44,19 +44,18 @@ export async function findOldStatosphere(cwd: string) {
   }
 
   const command = UPGRADES[await getPackageManager(cwd)];
+  const installed = getInstalledVersion(cwd);
   return {
-    version: getInstalledVersion(cwd) ?? range,
+    version: installed && isTooOld(installed) ? installed : range,
     command: isDev ? command.replace(/ (npm:)?statosphere/, " -D $1statosphere") : command,
   };
 }
 
 export async function requireStatosphere(folders: string[], dependencies: string[] = [UI_PACKAGE]) {
-  if (!dependencies.some((name) => name === UI_PACKAGE || name.startsWith(`${UI_PACKAGE}@`))) {
-    return;
-  }
+  const isNeeded = dependencies.some((name) => name === UI_PACKAGE || name.startsWith(`${UI_PACKAGE}@`));
 
   for (const cwd of new Set(folders)) {
-    const old = await findOldStatosphere(cwd);
+    const old = isNeeded || getPackageInfo(cwd, false)?.dependencies?.[UI_PACKAGE] ? await findOldStatosphere(cwd) : null;
     if (!old) {
       continue;
     }

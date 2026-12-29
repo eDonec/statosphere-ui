@@ -18,7 +18,7 @@ describe("a site with an older StatoSphere", () => {
     const { stdout, stderr, exitCode } = await npxStatoUi(site, args)
     const output = stdout + stderr
     expect(exitCode).toBe(1)
-    expect(output).toMatch(/has StatoSphere \^?0\.8\.\d+/)
+    expect(output).toContain("has StatoSphere ^0.8.4")
     expect(output).toContain("needs 0.9.0 or later")
     expect(output).toContain("npm install statosphere@latest")
     expect(output).not.toContain("Something went wrong")

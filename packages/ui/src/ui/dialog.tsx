@@ -2,7 +2,7 @@ import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
 import { Modal, ModalClose, ModalDescription, type ModalFocus, ModalOverlay, ModalPortal, ModalRoot, type ModalRootProps, ModalTitle, ModalTrigger, type ModalTriggerProps, naming } from "../lib/modal";
 import type { Props } from "../lib/props";
-import type { PartProps } from "../lib/slot";
+import { Box, type PartProps, type Render } from "../lib/slot";
 import { Button } from "./button";
 
 export type DialogProps = ModalRootProps;
@@ -37,12 +37,14 @@ export function DialogContent({
   "aria-describedby": describedby,
   initialFocus,
   finalFocus,
+  render,
   ...props
-}: Props<"div"> & ModalFocus & { showCloseButton?: boolean }) {
+}: Props<"div"> & ModalFocus & { render?: Render; showCloseButton?: boolean }) {
   const { id, nested } = $use(Modal);
   return (
     <DialogPortal initialFocus={initialFocus} finalFocus={finalFocus} {...naming({ role, "aria-label": label, "aria-labelledby": labelledby, "aria-describedby": describedby }, id)}>
-      <div
+      <Box
+        render={render}
         data-slot="dialog-content"
         data-nested={nested || undefined}
         class={cn("cn-dialog-content fixed top-1/2 start-1/2 z-50 w-full -translate-x-1/2 rtl:translate-x-1/2 -translate-y-1/2 outline-none", look)}
@@ -55,7 +57,7 @@ export function DialogContent({
             <span class="sr-only">Close</span>
           </DialogClose>
         )}
-      </div>
+      </Box>
       <DialogOverlay />
     </DialogPortal>
   );
@@ -74,10 +76,10 @@ export function DialogFooter({ class: look, showCloseButton = false, children, .
   );
 }
 
-export function DialogTitle({ class: look, ...props }: Props<"h2">) {
+export function DialogTitle({ class: look, ...props }: Props<"h2"> & { render?: Render }) {
   return <ModalTitle data-slot="dialog-title" class={cn("cn-dialog-title cn-font-heading", look)} {...props} />;
 }
 
-export function DialogDescription({ class: look, ...props }: Props<"p">) {
+export function DialogDescription({ class: look, ...props }: Props<"p"> & { render?: Render }) {
   return <ModalDescription data-slot="dialog-description" class={cn("cn-dialog-description", look)} {...props} />;
 }

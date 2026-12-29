@@ -26,8 +26,33 @@ export function Part({ render, attributes, children }: { render: Render; attribu
   return typeof render === "function" ? (
     <Slot.Provider value={null}>{render({ ...all, children: content })}</Slot.Provider>
   ) : (
-    <Slot.Provider value={{ attributes: all, children: content }}>{render}</Slot.Provider>
+    <Offered attributes={all} content={content} render={render} />
   );
+}
+
+function Offered({ attributes, content, render }: { attributes: Attributes; content?: Children; render: JSX.Element }) {
+  let taken = false;
+  const offer = {
+    get attributes() {
+      taken = true;
+      return attributes;
+    },
+    children: content,
+  };
+  return (
+    <Slot.Provider value={offer}>
+      {render}
+      <Checked taken={() => taken} part={String(attributes["data-slot"] ?? "part")} />
+    </Slot.Provider>
+  );
+}
+
+function Checked({ taken, part }: { taken: () => boolean; part: string }) {
+  if (!taken())
+    throw new Error(
+      `\`${part}\` was given a \`render\` that takes neither its attributes nor its children, such as a plain element. The page would show it empty. Write a function in its place: render={(props) => <a href="/x" {...props} />}. A component of your own reads them with \`$use(Slot)\`, as Button does.`,
+    );
+  return null;
 }
 
 export type PartProps = Props<"button"> & { render?: Render };

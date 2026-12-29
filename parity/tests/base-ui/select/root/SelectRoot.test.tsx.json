@@ -27,7 +27,7 @@
       "difference": "The closed list stays in the page and is hidden, so the test asks whether it can be seen."
     },
     "<Select.Root /> > conformance > Popup conformance > animations > removes the popup when the animation finishes": {
-      "covered": "packages/ui/test/browser/popover.test.ts > Popover animation > stays on the screen until its exit animation ends",
+      "covered": "packages/ui/test/browser/popover.test.ts > Popover > is gone at the end of its exit animation, or at once without one",
       "difference": "The closed list stays in the page and is hidden, so the test asks whether it can be seen. One rule of ui.css does it for every popover."
     },
     "<Select.Root /> > server-side rendering > does not link Select.Label before hydration": {

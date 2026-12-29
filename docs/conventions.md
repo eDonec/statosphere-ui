@@ -68,7 +68,7 @@ Base UI's `render={<Button variant="outline" />}` stays. The outer part hands it
 
 - A part that has `render` in shadcn returns `<Part render={render} attributes={…}>{children}</Part>` when `render` is given.
 - A component that may stand in a `render`, such as `Button`, reads `const slot = $use(Slot)`, spreads `{...slot?.attributes}` before `{...props}`, merges `slot?.attributes.class`, shows `children ?? slot?.children` and wraps its children in `<Slot.Provider value={null}>`.
-- A plain element cannot read a context, so it is a function: `render={(props) => <a href="/docs/" {...props} />}`.
+- A plain element cannot read a context, so it is a function: `render={(props) => <a href="/docs/" {...props} />}`. With a class of its own: `<span {...props} class={["inline-block", props.class]} />`. A plain element without a function (`render={<a href="/docs/" />}`) stops the build with an error that names the part: `Part` sees that nothing has read the slot. `docs/upstream/render-plain-element.md` asks for the form of Base UI.
 - In a function given to `render`, nothing may read state and no element may have a handler. Make it a component.
 
 ## Icons

@@ -14,11 +14,11 @@ declare global {
   }
 }
 
-const TabsContext = $context<{ picked: Value | null; fresh: boolean }>();
+const TabsContext = $context<{ picked: Value | null | undefined }>();
 const TabsRoot = $context<{ id: string; orientation: Orientation; first: { value?: Value }; free: boolean; wants: boolean }>();
 
 function claim(first: { value?: Value }, value: Value, disabled: boolean): boolean {
-  if (!disabled) first.value ??= value;
+  if (!disabled && typeof document === "undefined") first.value ??= value;
   return first.value === value;
 }
 
@@ -33,17 +33,14 @@ export type TabsProps = Props<"div"> & {
 
 export function Tabs({ class: look, orientation = "horizontal", value, defaultValue, onValueChange, onClick, children, ...props }: TabsProps) {
   const id = $id();
-  let own = $state(defaultValue ?? null);
-  let fresh = $state(value === undefined && defaultValue === undefined);
+  let own = $state(defaultValue);
   let free = $state(value === undefined);
-  let wants = $state(defaultValue != null);
+  let wants = $state(defaultValue !== null);
   const picked = $derived(value === undefined ? own : value);
   const choose = (next: string, event: Event) => {
     const asked: Value | null = JSON.parse(next);
     onValueChange?.(asked, event);
-    if (event.defaultPrevented) return;
-    own = asked;
-    fresh = false;
+    if (!event.defaultPrevented) own = asked;
   };
   return (
     <div
@@ -54,14 +51,13 @@ export function Tabs({ class: look, orientation = "horizontal", value, defaultVa
       data-activation-direction="none"
       onClick={(event) => {
         onClick?.(event);
-        const tab = (event.target as Element).closest<HTMLElement>("[role=tab]");
-        if (!tab || event.defaultPrevented || tab.ariaDisabled === "true" || tab.ariaSelected === "true" || tab.closest("[data-activation-direction]") !== event.currentTarget) return;
-        choose(tab.dataset.value!, event);
+        const tab = (event.target as Element).closest<HTMLElement>("[role=tab]:not([aria-disabled],[aria-selected=true])");
+        if (tab && !event.defaultPrevented && tab.closest("[data-activation-direction]") === event.currentTarget) choose(tab.dataset.value!, event);
       }}
       onTabsFall={(event) => choose(event.detail, event)}
     >
       <TabsRoot.Provider value={{ id, orientation, first: {}, free, wants }}>
-        <TabsContext.Provider value={{ picked, fresh }}>{children}</TabsContext.Provider>
+        <TabsContext.Provider value={{ picked }}>{children}</TabsContext.Provider>
       </TabsRoot.Provider>
     </div>
   );
@@ -122,7 +118,7 @@ export function TabsTrigger({ class: look, value, disabled = false, onClick, chi
       {...props}
       data-value={JSON.stringify(value)}
       aria-disabled={disabled || undefined}
-      aria-selected={tabs.fresh ? leads : tabs.picked === value}
+      aria-selected={tabs.picked === undefined ? leads : tabs.picked === value}
       onClick={(event) => {
         if (!disabled) onClick?.(event);
       }}
@@ -148,7 +144,7 @@ export function TabsContent({ class: look, value, children, ...props }: TabsCont
       data-orientation={orientation}
       class={cn("cn-tabs-content flex-1 outline-none", look)}
       {...props}
-      hidden={tabs.fresh ? !leads : tabs.picked !== value}
+      hidden={tabs.picked === undefined ? !leads : tabs.picked !== value}
     >
       {children}
     </div>

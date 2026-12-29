@@ -155,16 +155,10 @@
       "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > the pointer > a prevented change is not made"
     },
     "<Tabs.Root /> > prop: onValueChange > calls onValueChange with null when all tabs are initially disabled": {
-      "covered": [
-        "packages/ui/test/browser/tabs.test.ts > Tabs > the first selection > Implicit shows 1",
-        "packages/ui/test/browser/tabs.test.ts > Tabs > the first selection > FirstDisabled shows 2",
-        "packages/ui/test/browser/tabs.test.ts > Tabs > the first selection > AllDisabled shows null"
-      ],
-      "difference": "The first selection is made in the build and is in the page before any script. Nothing changes in the browser, so no change is reported: a page knows its own markup. The tests assert the selection and that no call was made."
+      "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > the first selection > AllDisabled shows null"
     },
     "<Tabs.Root /> > prop: onValueChange > does not emit missing when an enabled tab appears after all tabs were disabled": {
-      "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > a selected tab that goes > no tab is selected when one is enabled later",
-      "difference": "The build decides the first selection and reports nothing, so there is no call with null at the start."
+      "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > a selected tab that goes > no tab is selected when one is enabled later"
     },
     "<Tabs.Root /> > prop: onValueChange > does not call onValueChange on initial render when defaultValue is provided": {
       "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > the first selection > Basic shows 1"

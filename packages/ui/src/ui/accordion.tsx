@@ -34,13 +34,17 @@ export function Accordion({ class: look, value, defaultValue = [], disabled = fa
   let first = $state(value ?? defaultValue);
   let own = $state(defaultValue);
   const open = $derived(value ?? own);
-  const change = (item: HTMLDetailsElement, opens: boolean, event: Event) => {
-    const its: AccordionValue = JSON.parse(item.dataset.value!);
+  const change = (item: Element | null | undefined, event: Event, found: boolean) => {
+    if (!(item instanceof HTMLDetailsElement) || !item.dataset.value || item.closest("[data-accordion]") !== event.currentTarget) return;
+    const its: AccordionValue = JSON.parse(item.dataset.value);
+    if (found && (!item.open || open.includes(its))) return;
+    const asked = found ? new Event("toggle", { cancelable: true }) : event;
     const others = multiple ? open.filter((each) => each !== its) : [];
-    const next = opens ? [...others, its] : others;
-    onValueChange?.(next, event);
-    if (value) event.preventDefault();
-    if (!event.defaultPrevented) own = next;
+    const next = found || !item.open ? [...others, its] : others;
+    onValueChange?.(next, asked);
+    if (value) asked.preventDefault();
+    if (!asked.defaultPrevented) own = next;
+    else if (found) item.open = open.includes(its);
   };
   return (
     <div
@@ -51,16 +55,9 @@ export function Accordion({ class: look, value, defaultValue = [], disabled = fa
       {...props}
       onClick={(event) => {
         onClick?.(event);
-        const item = (event.target as Element).closest("a,button,summary")?.parentElement;
-        if (item instanceof HTMLDetailsElement && !event.defaultPrevented && item.dataset.value && item.closest("[data-accordion]") === event.currentTarget) change(item, !item.open, event);
+        if (!event.defaultPrevented) change((event.target as Element).closest("a,button,summary")?.parentElement, event, false);
       }}
-      onToggleCapture={(event) => {
-        const item = event.target;
-        if (!(item instanceof HTMLDetailsElement) || !item.open || !item.dataset.value || item.closest("[data-accordion]") !== event.currentTarget || open.includes(JSON.parse(item.dataset.value))) return;
-        const asked = new Event("toggle", { cancelable: true });
-        change(item, true, asked);
-        if (asked.defaultPrevented && !open.includes(JSON.parse(item.dataset.value))) item.open = false;
-      }}
+      onToggleCapture={(event) => change(event.target as Element, event, true)}
     >
       {value && <Follow id={`${id}-value`} value={value} />}
       <AccordionRoot.Provider value={{ name: multiple ? undefined : id, disabled, open: first }}>{children}</AccordionRoot.Provider>

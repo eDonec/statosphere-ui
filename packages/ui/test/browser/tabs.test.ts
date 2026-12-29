@@ -68,7 +68,7 @@ test.describe("Tabs", () => {
       test(`${name} shows ${value}`, async ({ page, visit, calls }) => {
         await visit(`tabs/${name}`);
         await shows(page, value);
-        expect(await calls("change")).toEqual([]);
+        expect(await calls("change")).toEqual(name === "AllDisabled" ? [[null]] : []);
       });
     }
 
@@ -416,7 +416,17 @@ test.describe("Tabs", () => {
       await expect(first(page)).not.toHaveAttribute("aria-disabled");
       await expect(first(page)).toHaveAttribute("aria-selected", "false");
       await expect(second(page)).toHaveAttribute("aria-selected", "false");
+      expect(await calls("change")).toEqual([[null]]);
+    });
+
+    test("the first tab of a list that was empty is selected", async ({ page, visit, calls }) => {
+      await visit("tabs/Comes");
+      await expect(page.getByRole("tab")).toHaveCount(0);
       expect(await calls("change")).toEqual([]);
+      await press(page, "Add");
+      await expect(page.getByRole("tab", { name: "a" })).toHaveAttribute("aria-selected", "true");
+      await expect(page.getByRole("tab", { name: "b" })).toHaveAttribute("aria-selected", "false");
+      expect(await calls("change")).toEqual([["a"]]);
     });
 
     test("gives way when it is removed", async ({ page, visit, calls }) => {

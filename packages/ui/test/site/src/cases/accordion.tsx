@@ -208,7 +208,16 @@ export const Follows = () => {
       <button type="button" onClick={() => (value = ["one"])}>One</button>
       <button type="button" onClick={() => (value = ["two"])}>Two</button>
       <button type="button" onClick={() => (value = [])}>None</button>
-      <Two value={value} first={{ onOpenChange: (open) => record("open", open) }} onValueChange={(next) => record("value", next)} />
+      <Accordion value={value} onValueChange={(next) => record("value", next)}>
+        <AccordionItem value="one" onOpenChange={(open) => record("open", open)}>
+          <AccordionTrigger>Trigger 1</AccordionTrigger>
+          <AccordionContent>Panel contents 1</AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="two">
+          <AccordionTrigger>Trigger 2</AccordionTrigger>
+          <AccordionContent>Panel contents 2</AccordionContent>
+        </AccordionItem>
+      </Accordion>
     </div>
   );
 };
@@ -238,13 +247,12 @@ export const Takes = () => {
   );
 };
 export const HeldItem = () => (
-  <Two
-    value={[]}
-    first={{
-      onOpenChange: (_, event) => event.preventDefault(),
-    }}
-    onValueChange={(next) => record("value", next)}
-  />
+  <Accordion value={[]} onValueChange={(next) => record("value", next)}>
+    <AccordionItem value="one" onOpenChange={(_, event) => event.preventDefault()}>
+      <AccordionTrigger>Trigger 1</AccordionTrigger>
+      <AccordionContent>Panel contents 1</AccordionContent>
+    </AccordionItem>
+  </Accordion>
 );
 export const HeldRoot = () => {
   let value = $state<(string | number)[]>([]);

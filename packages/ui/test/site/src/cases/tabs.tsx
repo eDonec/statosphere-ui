@@ -245,3 +245,15 @@ export const DefaultChanges = () => {
     </div>
   );
 };
+
+export const Comes = () => {
+  let names = $state<string[]>([]);
+  return (
+    <div>
+      <button type="button" onClick={() => (names = ["a", "b"])}>Add</button>
+      <Tabs onValueChange={(next) => record("change", next)}>
+        <TabsList>{names.map((name) => <TabsTrigger key={name} value={name}>{name}</TabsTrigger>)}</TabsList>
+      </Tabs>
+    </div>
+  );
+};

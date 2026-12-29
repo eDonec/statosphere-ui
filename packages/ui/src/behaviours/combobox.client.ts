@@ -1,4 +1,5 @@
 import { choice, isOff as off, labelled, nameOf, optionAt } from "./choice";
+import { partsOf } from "./parts";
 import { clickedOutside, isRtl, reflect, resized, seen } from "./popup";
 import { shield } from "./shield";
 import { isLetter, typeahead } from "./typeahead";
@@ -26,12 +27,12 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
   const typing = typeahead();
   const collator = new Intl.Collator(document.documentElement.lang || undefined, { usage: "search", sensitivity: "base", ignorePunctuation: true });
   const list = inline ? popup : popup.querySelector<HTMLElement>("[role=listbox]")!;
-  const input = document.querySelector<HTMLInputElement>(`[data-input-of="${id}"]`)!;
+  const input = partsOf("data-input-of", id!)[0] as HTMLInputElement;
   const store = document.getElementById(`${id}-store`) as HTMLSelectElement;
-  const triggers = [...document.querySelectorAll<HTMLButtonElement>(`[popovertarget="${id}"]`)];
-  const clears = [...document.querySelectorAll<HTMLElement>(`[data-clear-of="${id}"]`)];
-  const chips = document.querySelector<HTMLElement>(`[data-chips-of="${id}"]`);
-  const shown = document.querySelector<HTMLElement>(`[data-value-of="${id}"]`);
+  const triggers = partsOf("popovertarget", id!) as HTMLButtonElement[];
+  const clears = partsOf("data-clear-of", id!);
+  const chips = partsOf("data-chips-of", id!)[0];
+  const shown = partsOf("data-value-of", id!)[0];
   const spare = new Map<string, HTMLElement>();
   const inside = popup.contains(input) || (!!inline && !!input.closest("dialog"));
   const button = inside ? triggers[0] : undefined;
@@ -419,7 +420,6 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
     }
   sift();
   if (inline) input.ariaExpanded = "true";
-  else reflect(popup, false);
   if (begin) {
     show(undefined, true);
     point();

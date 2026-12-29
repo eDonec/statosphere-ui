@@ -1,4 +1,5 @@
 import { choice, isOff as off, labelled, nameOf, optionAt } from "./choice";
+import { partsOf } from "./parts";
 import { clickedOutside, isRtl, leave, reflect, resized, seen } from "./popup";
 import { shield } from "./shield";
 import { isLetter, typeahead } from "./typeahead";
@@ -19,7 +20,7 @@ export default (list: HTMLElement, { plain, begin, last, of: id }: SelectOptions
   const { signal } = stop;
   const typing = typeahead();
   const popup = list.parentElement!;
-  const trigger = document.querySelector<HTMLButtonElement>(`[popovertarget="${id}"]`)!;
+  const trigger = partsOf("popovertarget", id!)[0] as HTMLButtonElement;
   const store = document.getElementById(`${id}-store`) as HTMLSelectElement;
   const shown = trigger.querySelector<HTMLElement>("[data-shown]");
   const arrows = [...popup.querySelectorAll<HTMLElement>("[data-scroll]")];
@@ -311,7 +312,7 @@ export default (list: HTMLElement, { plain, begin, last, of: id }: SelectOptions
     resized(popup, () => isOpen() && reach(), signal);
   }
   begin = false;
-  reflect(popup, isOpen());
+  if (isOpen()) reflect(popup, true);
 
   return () => {
     stop.abort();

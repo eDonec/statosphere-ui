@@ -1,4 +1,5 @@
 import { ended } from "./ended";
+import { partsOf } from "./parts";
 
 export interface Choice {
   options(): HTMLElement[];
@@ -159,7 +160,8 @@ export function choice({ store, list, signal, render, show, hide, isOpen, fixed,
 }
 
 export function labelled(control: HTMLButtonElement | HTMLInputElement, list: HTMLElement, id: string, signal: AbortSignal): void {
-  for (const label of control.labels ?? []) {
+  const around = control.closest<HTMLElement>("label:not([for])");
+  for (const label of [...(around ? [around] : []), ...partsOf("for", control.id)]) {
     label.id ||= `${id}-label`;
     list.setAttribute("aria-labelledby", label.id);
     label.addEventListener(

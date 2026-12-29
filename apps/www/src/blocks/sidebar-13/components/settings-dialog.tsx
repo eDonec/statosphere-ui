@@ -176,64 +176,69 @@ const data = {
 }
 
 export function SettingsDialog() {
+  const id = $id()
+
+  $effect(() => {
+    const dialog = document.getElementById(id) as HTMLDialogElement
+    dialog.showModal()
+  })
+
   return (
-    <Dialog defaultOpen>
-      <DialogTrigger render={<Button size="sm" />}>Open Dialog</DialogTrigger>
-      <DialogContent class="overflow-hidden p-0 md:max-h-[500px] md:max-w-[700px] lg:max-w-[800px]">
-        <DialogTitle class="sr-only">Settings</DialogTitle>
-        <DialogDescription class="sr-only">
-          Customize your settings here.
-        </DialogDescription>
-        <SidebarProvider class="items-start">
-          <Sidebar collapsible="none" class="hidden md:flex">
-            <SidebarContent>
-              <SidebarGroup>
-                <SidebarGroupContent>
-                  <SidebarMenu>
-                    {data.nav.map((item) => (
-                      <SidebarMenuItem>
-                        <SidebarMenuButton
-                          isActive={item.name === "Messages & media"}
-                          render={(props) => <a href="#" {...props} />}
-                        >
-                          {item.icon}
-                          <span>{item.name}</span>
-                        </SidebarMenuButton>
-                      </SidebarMenuItem>
-                    ))}
-                  </SidebarMenu>
-                </SidebarGroupContent>
-              </SidebarGroup>
-            </SidebarContent>
-          </Sidebar>
-          <main class="flex h-[480px] flex-1 flex-col overflow-hidden">
-            <header class="flex h-16 shrink-0 items-center gap-2 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
-              <div class="flex items-center gap-2 px-4">
-                <Breadcrumb>
-                  <BreadcrumbList>
-                    <BreadcrumbItem class="hidden md:block">
-                      <BreadcrumbLink href="#">Settings</BreadcrumbLink>
-                    </BreadcrumbItem>
-                    <BreadcrumbSeparator class="hidden md:block" />
-                    <BreadcrumbItem>
-                      <BreadcrumbPage>Messages & media</BreadcrumbPage>
-                    </BreadcrumbItem>
-                  </BreadcrumbList>
-                </Breadcrumb>
+    <div class="contents">
+      <Dialog id={id}>
+        <DialogTrigger render={<Button size="sm" />}>Open Dialog</DialogTrigger>
+        <DialogContent class="overflow-hidden p-0 md:max-h-[500px] md:max-w-[700px] lg:max-w-[800px]">
+          <DialogTitle class="sr-only">Settings</DialogTitle>
+          <DialogDescription class="sr-only">
+            Customize your settings here.
+          </DialogDescription>
+          <SidebarProvider class="items-start">
+            <Sidebar collapsible="none" class="hidden md:flex">
+              <SidebarContent>
+                <SidebarGroup>
+                  <SidebarGroupContent>
+                    <SidebarMenu>
+                      {data.nav.map((item) => (
+                        <SidebarMenuItem>
+                          <SidebarMenuButton
+                            isActive={item.name === "Messages & media"}
+                            render={(props) => <a href="#" {...props} />}
+                          >
+                            {item.icon}
+                            <span>{item.name}</span>
+                          </SidebarMenuButton>
+                        </SidebarMenuItem>
+                      ))}
+                    </SidebarMenu>
+                  </SidebarGroupContent>
+                </SidebarGroup>
+              </SidebarContent>
+            </Sidebar>
+            <main class="flex h-[480px] flex-1 flex-col overflow-hidden">
+              <header class="flex h-16 shrink-0 items-center gap-2 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
+                <div class="flex items-center gap-2 px-4">
+                  <Breadcrumb>
+                    <BreadcrumbList>
+                      <BreadcrumbItem class="hidden md:block">
+                        <BreadcrumbLink href="#">Settings</BreadcrumbLink>
+                      </BreadcrumbItem>
+                      <BreadcrumbSeparator class="hidden md:block" />
+                      <BreadcrumbItem>
+                        <BreadcrumbPage>Messages & media</BreadcrumbPage>
+                      </BreadcrumbItem>
+                    </BreadcrumbList>
+                  </Breadcrumb>
+                </div>
+              </header>
+              <div class="flex flex-1 flex-col gap-4 overflow-y-auto p-4 pt-0">
+                {Array.from({ length: 10 }, () => (
+                  <div class="aspect-video max-w-3xl rounded-xl bg-muted/50" />
+                ))}
               </div>
-            </header>
-            <div class="flex flex-1 flex-col gap-4 overflow-y-auto p-4 pt-0">
-              {Array.from({
-                length: 10,
-              }).map((_, i) => (
-                <div
-                  class="aspect-video max-w-3xl rounded-xl bg-muted/50"
-                />
-              ))}
-            </div>
-          </main>
-        </SidebarProvider>
-      </DialogContent>
-    </Dialog>
+            </main>
+          </SidebarProvider>
+        </DialogContent>
+      </Dialog>
+    </div>
   )
 }

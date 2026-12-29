@@ -145,3 +145,13 @@ test("the preview opens an alert dialog and the ways to clone", async ({ page })
   await page.getByRole("tab", { name: "SSH" }).click();
   await expect(page.locator("#ssh-url")).toHaveValue("git@github.com:shadcn-ui/ui.git");
 });
+
+test("the settings stand open, and their button opens them again", async ({ page }) => {
+  await page.goto("/view/vega/sidebar-13/");
+  const settings = page.getByRole("dialog", { name: "Settings" });
+  await expect(settings).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(settings).toBeHidden();
+  await page.getByRole("button", { name: "Open Dialog" }).click();
+  await expect(settings.getByRole("link", { name: "Notifications" })).toBeVisible();
+});

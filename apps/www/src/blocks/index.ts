@@ -13,6 +13,7 @@ import sidebar08 from "./sidebar-08/page";
 import sidebar10 from "./sidebar-10/page";
 import sidebar11 from "./sidebar-11/page";
 import sidebar12 from "./sidebar-12/page";
+import sidebar13 from "./sidebar-13/page";
 import sidebar14 from "./sidebar-14/page";
 import sidebar15 from "./sidebar-15/page";
 import sidebar16 from "./sidebar-16/page";
@@ -38,6 +39,7 @@ export const blocks: Readonly<Record<string, () => JSX.Element>> = {
   "sidebar-10": sidebar10,
   "sidebar-11": sidebar11,
   "sidebar-12": sidebar12,
+  "sidebar-13": sidebar13,
   "sidebar-14": sidebar14,
   "sidebar-15": sidebar15,
   "sidebar-16": sidebar16,

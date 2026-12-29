@@ -33,6 +33,7 @@ export const startHover = (element: HTMLElement, { for: id, group: name, timeout
   let leaving: ReturnType<typeof setTimeout> | undefined;
   let focused = false;
   let blocked = false;
+  let fading = false;
   let hovered = 0;
   let apex: Point = [0, 0];
 
@@ -83,6 +84,7 @@ export const startHover = (element: HTMLElement, { for: id, group: name, timeout
     if (group) group.close = hide;
     source?.removeAttribute("data-popup-open");
     source = trigger;
+    fading = false;
     if (!isOpen()) popup.showPopover();
     if (isOpen()) return attach(trigger, at);
     if (group?.close === hide) group.close = undefined;
@@ -131,7 +133,7 @@ export const startHover = (element: HTMLElement, { for: id, group: name, timeout
     clearTimeout(leaving);
     leaving = undefined;
     if (blocked || wait || (isOpen() && source === trigger)) return;
-    const delay = isOpen() || warm() ? 0 : Number(trigger.dataset.delay);
+    const delay = isOpen() || warm() || (fading && popup.checkVisibility()) ? 0 : Number(trigger.dataset.delay);
     const run = (): void => {
       if (!isOpen()) hovered = performance.now();
       if (id && hovered) popup.dataset.hovered = "";
@@ -144,8 +146,12 @@ export const startHover = (element: HTMLElement, { for: id, group: name, timeout
   const leave = (soon = 0): void => {
     if (!isOpen() || focused || !hovered || leaving) return;
     const delay = Math.max(soon, Number(source!.dataset.closeDelay));
-    if (delay) leaving = setTimeout(hide, delay);
-    else hide();
+    const fade = (): void => {
+      hide();
+      fading = !isOpen();
+    };
+    if (delay) leaving = setTimeout(fade, delay);
+    else fade();
   };
 
   const travel = (event: PointerEvent): void => {
@@ -173,7 +179,7 @@ export const startHover = (element: HTMLElement, { for: id, group: name, timeout
   };
 
   const blur = (event: FocusEvent): void => {
-    if (focused && ![popup, ...triggers()].some((area) => area.contains(event.relatedTarget as Node | null))) hide();
+    if (focused && ![popup, ...triggers().filter(({ dataset }) => dataset.off === undefined)].some((area) => area.contains(event.relatedTarget as Node | null))) hide();
   };
   const bind = (trigger: HTMLElement): void => {
     on(trigger, "pointerover", (event) => {

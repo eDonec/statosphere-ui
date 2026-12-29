@@ -27,43 +27,66 @@
       "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > defaultOpen is open at the start"
     },
     "<Tooltip.Root /> > multiple detached triggers > should open the tooltip with any trigger on hover": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/tooltip.test.ts > Tooltip > a shared one moves to the trigger that is hovered or focused",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Tooltip, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Tooltip.Root /> > multiple detached triggers > should open the tooltip with any trigger on focus": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/tooltip.test.ts > Tooltip > a shared one moves to the trigger that is hovered or focused",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Tooltip, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Tooltip.Root /> > multiple detached triggers > should close when focusing a disabled trigger while another trigger is open": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "ported": "packages/ui/test/browser/apart.test.ts > a Tooltip whose triggers stand elsewhere > closes when the focus goes to a disabled trigger",
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`."
     },
     "<Tooltip.Root /> > multiple detached triggers > should set the payload and render content based on its value": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "open": "docs/upstream/function-child-given-state.md"
     },
     "<Tooltip.Root /> > multiple detached triggers > should close when the active detached trigger unmounts": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/edges.test.ts > Tooltip closes when its trigger leaves the page",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Tooltip, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Tooltip.Root /> > multiple detached triggers > should close when hovering a disabled trigger while another trigger is open": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "ported": "packages/ui/test/browser/apart.test.ts > a Tooltip whose triggers stand elsewhere > closes when the pointer goes to a disabled trigger",
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`."
     },
     "<Tooltip.Root /> > multiple detached triggers > should switch to a rendered disabled button trigger when trigger hover is enabled": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "ported": "packages/ui/test/browser/apart.test.ts > a Tooltip whose triggers stand elsewhere > moves to a trigger that is a disabled button",
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`."
     },
     "<Tooltip.Root /> > multiple detached triggers > should reuse the popup and positioner DOM nodes when switching triggers": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "excluded": "Tests when React mounts and unmounts the popup. The element is always in the page here, hidden while closed."
     },
     "<Tooltip.Root /> > multiple detached triggers > should allow controlling the tooltip state programmatically": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Tooltip opened by the page goes to the trigger that `triggerId` names",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Tooltip, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it. Without the payload, which is `docs/upstream/function-child-given-state.md`."
     },
     "<Tooltip.Root /> > multiple detached triggers > allows setting an initially open tooltip": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/tooltip.test.ts > Tooltip > defaultOpen is open at the start",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Tooltip, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Tooltip.Root /> > multiple detached triggers > should not have inline scale style after switching triggers": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "excluded": "Tests an inline style that Base UI sets while its Viewport measures the popup. Nothing here measures it, and no script sets a scale."
     },
     "<Tooltip.Root /> > imperative actions on the handle > opens and closes the tooltip": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "excluded": "Needs `createHandle()` of Base UI, which shadcn/ui neither exports nor gives to a component."
     },
     "<Tooltip.Root /> > imperative actions on the handle > sets the payload associated with the trigger": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "excluded": "Needs `createHandle()` of Base UI, which shadcn/ui neither exports nor gives to a component."
     }
   }
 }

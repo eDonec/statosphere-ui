@@ -24,3 +24,5 @@ The same holds for an optional prop without a default, `{ selected }: { selected
 ## Blocks
 
 Nothing: `null` stands in. The API differs from shadcn's where it says `undefined`.
+
+Still in 0.7.0: `SS1131` for `undefined`.

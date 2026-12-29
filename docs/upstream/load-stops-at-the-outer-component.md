@@ -77,3 +77,5 @@ Three more abilities would bring the page under the budget, or show its size as 
 ## Blocks
 
 The budget `pageJs` on `/preview/preview-02/`. Every page that has a calendar, a date picker or a select below its first screen pays for it at once.
+
+Still in 0.7.0: the first script is the chunk of 431 bytes with both components, and `Day` starts from it.

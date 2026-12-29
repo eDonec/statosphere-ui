@@ -29,3 +29,5 @@ The same with a computed value and from a spread. The text is in the page and th
 ## Blocks
 
 `hiddenUntilFound` of `CollapsibleContent`, until the panel was opened and closed once: the script then writes the attribute itself. The test `the page says until-found` of `packages/ui/test/browser/collapsible.test.ts` waits for it.
+
+Still in 0.7.0: the page holds `<div hidden>Text</div>`.

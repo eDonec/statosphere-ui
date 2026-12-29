@@ -38,3 +38,5 @@ The other page is static: nothing on it can change.
 ## Blocks
 
 Nothing breaks. `FieldError` with fixed errors ships a script on every page, and so will any component that shows a list it is given.
+
+Still in 0.7.0: the fixed `List` still has `data-c`, `data-p` and a `<template>`. `Text` is static.

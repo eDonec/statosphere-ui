@@ -34,3 +34,5 @@ The build stops: `Cannot create property 'write' on string ' '`.
 ## What waits
 
 `combobox/ChipsRefuse` and `combobox/Clicks` in `packages/ui/test/site/src/cases/combobox.tsx` stand in a `<div>`, which keeps the site of the cases building. Take the two away with the fix. The component is not changed, and the tests run.
+
+Still in 0.7.0: `check` passes and `build` stops with the same message.

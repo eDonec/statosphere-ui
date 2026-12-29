@@ -28,3 +28,5 @@ The first works. In the second `children` is an object, `{ "html": "(value) =&gt
 ## Blocks
 
 `<ProgressValue>{(text, value) => …}</ProgressValue>` (`progress-rtl`), `<SelectValue>{(value) => …}</SelectValue>`, the lists of combobox and command, slider values.
+
+Still in 0.7.0: `check` passes and `build` stops with `children is not a function`.

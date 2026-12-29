@@ -23,3 +23,5 @@ Without a value the element has no `style` attribute, as `class`, `title` and `d
 ## Blocks
 
 Nothing. The days of `Calendar` carry an empty `style`.
+
+Still in 0.7.0: `SS1900` for the `style` binding.

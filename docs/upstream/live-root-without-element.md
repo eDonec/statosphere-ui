@@ -41,3 +41,5 @@ It compiles. The provider writes no element, and `Choice` has several: the insta
 ## Blocks
 
 `value`, `open`, `onValueChange` and `onOpenChange` of `Select`, as soon as a page passes state or a handler: `SS1001` at the provider, and `SS1105` for the plain value it works out. No example or test case passes one yet, so nothing was red. The website listens to the `change` event of the store of the select, which bubbles, and sets `data-value` on it, in `apps/www/src/lib/pick.ts`. That goes when this is there.
+
+Still in 0.7.0: `SS1001` for `Choice`: it "must return one HTML element".

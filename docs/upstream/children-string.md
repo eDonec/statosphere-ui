@@ -44,3 +44,5 @@ A part inside the `render` of another part takes the children of the outer one w
 Waiting for it, red: `packages/ui/test/browser/code-block.test.ts`, "splits a text into numbered lines, without the last line break" and "a selection keeps empty lines and leaves the numbers out".
 
 `<ComboboxItem value={item}>{item}</ComboboxItem>` writes the name twice, as its text and in `data-label`, and keeps the old name when a script gives the row a new text.
+
+Still in 0.7.0: between the tags the string still gives `<pre>one two</pre>`, and as a prop the two spans.

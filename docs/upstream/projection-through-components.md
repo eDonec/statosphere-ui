@@ -44,7 +44,7 @@ with `<Body>` in place of `<table><tbody>`, and a plain `<tr key={name}>` as the
 
 ## Expected
 
-Both compile. The call of `Row` shows which props it is given, and `hidden` is not among them; where it is, the refusal is right. `Body` puts its children in a `<tbody>`, so the list has a path through host elements. `client-list-in-component-children.md` asks the same for lists held in state.
+Both compile. The call of `Row` shows which props it is given, and `hidden` is not among them; where it is, the refusal is right. `Body` puts its children in a `<tbody>`, so the list has a path through host elements. A list held in state is accepted there since 0.7.0.
 
 ## What happened
 
@@ -66,3 +66,5 @@ Neither fix fits. A part of a library cannot list every attribute of a `<tr>`. A
 `data-table-demo`, `data-table-rtl`, the tables of the tasks page and of the dashboard: each is `<Table><TableBody>{rows.map((row) => <TableRow key={row.id}>…)}`.
 
 `docs/held/blocks/dashboard-01/components/data-table.tsx` is such a table, finished but for this. It meets a third face of the same rule: its root is a component, `<Tabs>`, and that is refused with `SS1900 A component with a projection whose root cannot hold a <script> is not supported`.
+
+Still in 0.7.0: `SS1900` for the spread on the element of `Row`.

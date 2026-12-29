@@ -33,3 +33,5 @@ The same holds for a component that returns its provider. `<DropdownMenu>` in a 
 Expected: the row compiles, or `check` refuses the row and names it. Nothing in the message leads to the list that caused it.
 
 What it blocks: the menu of each row in `/examples/tasks` (branch `tasks-row-menu`) and in `/examples/dashboard`. The tasks page is on master without its last column.
+
+Still in 0.7.0: `SS1105` for `first`. It names the use that passes the state now.

@@ -30,3 +30,5 @@ The page gets the attach function of `Item`. A plain `Accordion`, which is `<det
 ## Blocks
 
 Nothing. It costs script on every page with a plain `Accordion`, `Checkbox`, `Switch`, `RadioGroup` or `ToggleGroup`: native controls that a form reads, resets and checks without script. A page of plain forms could have none.
+
+Still in 0.7.0: the `<details>` still has `data-c` and its attach function.

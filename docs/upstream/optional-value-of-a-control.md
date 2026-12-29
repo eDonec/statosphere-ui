@@ -38,3 +38,5 @@ Checked in Chrome: hold back the scripts, type "early", let them go. With `value
 ## Blocks
 
 `value` from state on `Input`, `Textarea`, `NativeSelect`, `InputGroupInput` and `InputGroupTextarea`. They keep `value` in the spread until then: a page that passes state is refused, and none loses what was typed.
+
+Still in 0.7.0: `SS1142` for the smallest code, where `value` is written on the element.

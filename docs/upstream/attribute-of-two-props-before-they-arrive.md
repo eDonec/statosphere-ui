@@ -53,3 +53,5 @@ It takes a list in the rows of a list held in state, that reads one prop, and an
 ## Blocks
 
 Nothing now. `Toaster` of Sonner read `toastOptions` in its rows and in `data-sonner`, and lost its `theme`. Its rows read only their item now, which is less code as well.
+
+Still in 0.7.0: `data-both` becomes `{"theme":{},"look":"wide"}`, as before.

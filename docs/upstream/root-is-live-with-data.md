@@ -44,3 +44,5 @@ It works without `<p>Before</p>`, without the captured `name`, or with a `<div>`
 ## Blocks
 
 Nothing for good: a page can write a `<div>` around it. Any author can meet it.
+
+Still in 0.7.0: `check` passes and `build` stops with the same message.

@@ -22,3 +22,5 @@ It compiles without a word. The script holds `style.setProperty("backgroundColor
 ## Blocks
 
 Nothing: `"background-color"` works. It cost a wrong picture to find.
+
+Still in 0.7.0: it compiles without a word and the page holds `style="backgroundColor:red"`.

@@ -45,3 +45,5 @@ It compiles. `render` never follows state, so each use has one root, known in th
 The block `sidebar-09`: its page gives `isActive` from state to `SidebarMenuButton`, which has `render`. The block `sidebar-06`: the items of its menus are links, and `DropdownMenuItem` has no `render` for this reason.
 
 The block `dashboard-01`: the name in each row of its table is a `DrawerTrigger` with `render` and `onClick`, which tells the one drawer of the table what to show.
+
+Still in 0.7.0: `SS1001` for `Badge`: it "must return one HTML element".

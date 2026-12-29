@@ -60,7 +60,7 @@
       "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > a dialog in a dialog > only the first one darkens the page"
     },
     "<Dialog.Backdrop /> > prop: forceRender > always renders when true": {
-      "excluded": "shadcn's DialogContent renders the backdrop itself and does not expose `forceRender`."
+      "ported": "packages/ui/test/browser/handles.test.ts > Dialog: the overlay of a nested one is seen only where the page forces it"
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "source": "test/chart/RadialBarChart.5966.spec.tsx",
   "standing": {
-    "later": "docs/exclusions/later.md"
+    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
   },
   "cases": [
     "RadialBarChart reproducing bug #5966 > should not render RadialBar",

@@ -280,30 +280,27 @@ export const InDialog = () => (
   </div>
 );
 
-function Rows() {
+export function Added() {
   let names = $state(["Pear", "Apple"]);
   return (
-    <div class="contents">
+    <div>
       <button type="button" onClick={() => (names = [...names, "Peach", "Plum"])}>
         More
       </button>
       <button type="button" onClick={() => (names = names.slice(1))}>
         Fewer
       </button>
-      {names.map((name) => (
-        <div key={name} data-slot="command-item" role="option" aria-selected="false">
-          {name}
-        </div>
-      ))}
+      <Command>
+        <CommandInput />
+        <CommandList>
+          <CommandEmpty>No results.</CommandEmpty>
+          {names.map((name) => (
+            <CommandItem key={name} onSelect={(value) => record("select", value)}>
+              {name}
+            </CommandItem>
+          ))}
+        </CommandList>
+      </Command>
     </div>
   );
 }
-export const Added = () => (
-  <Command>
-    <CommandInput />
-    <CommandList>
-      <CommandEmpty>No results.</CommandEmpty>
-      <Rows />
-    </CommandList>
-  </Command>
-);

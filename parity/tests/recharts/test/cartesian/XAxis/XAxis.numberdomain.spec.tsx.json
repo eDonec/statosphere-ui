@@ -1,7 +1,7 @@
 {
   "source": "test/cartesian/XAxis/XAxis.numberdomain.spec.tsx",
   "standing": {
-    "later": "docs/exclusions/later.md"
+    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
   },
   "cases": [
     "numerical domain > when data defined on chart root > should start from 0 and calculate domain max by default",

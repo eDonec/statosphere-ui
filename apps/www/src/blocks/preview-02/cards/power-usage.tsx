@@ -9,7 +9,20 @@ import {
 import { Progress } from "@statosphere/ui/progress"
 import { Separator } from "@statosphere/ui/separator"
 
+const chartData = [
+  { hour: "6a", usage: 1.2 },
+  { hour: "8a", usage: 2.8 },
+  { hour: "10a", usage: 3.1 },
+  { hour: "12p", usage: 2.4 },
+  { hour: "2p", usage: 3.4 },
+  { hour: "4p", usage: 2.9 },
+  { hour: "6p", usage: 3.8 },
+  { hour: "8p", usage: 3.2 },
+]
+
 export function PowerUsage() {
+  const maxUsage = Math.max(...chartData.map((item) => item.usage))
+
   return (
     <Card>
       <CardHeader>
@@ -17,7 +30,25 @@ export function PowerUsage() {
         <CardDescription>Whole Home</CardDescription>
       </CardHeader>
       <CardContent class="flex flex-col gap-4">
-        <div data-later="chart" class="aspect-video h-[140px] w-full" />
+        <div
+          class="flex h-[140px] w-full items-end gap-2"
+          role="img"
+          aria-label="Power usage by hour"
+        >
+          {chartData.map((item) => (
+            <div
+              class="flex h-full flex-1 flex-col justify-end gap-1.5"
+            >
+              <div
+                class="min-h-2 rounded-t bg-chart-2"
+                style={{ height: `${(item.usage / maxUsage) * 100}%` }}
+              />
+              <span class="text-center text-xs text-muted-foreground">
+                {item.hour}
+              </span>
+            </div>
+          ))}
+        </div>
         <Separator />
         <div class="grid grid-cols-2 gap-4">
           <div class="flex flex-col gap-0.5">

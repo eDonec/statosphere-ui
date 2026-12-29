@@ -24,6 +24,31 @@ What it blocks: the table of `/examples/dashboard`. Each row opens a drawer whos
 
 ## A component whose root is a provider
 
+```tsx
+import type { Children } from "statosphere";
+
+const Root = $context<{ name: string }>();
+
+function Menu({ name, children }: { name: string; children: Children }) {
+  return <Root.Provider value={{ name }}>{children}</Root.Provider>;
+}
+
+function Label() {
+  const { name } = $use(Root);
+  return <b>{name}</b>;
+}
+
+export function Menus() {
+  let all = $state([{ id: 1, name: "one" }, { id: 2, name: "two" }]);
+  return (
+    <div>
+      <button type="button" onClick={() => (all = [...all.slice(1), { id: 3, name: "three" }])}>Next</button>
+      <ul>{all.map((item) => <li key={item.id}><Menu name={item.name}><Label /></Menu></li>)}</ul>
+    </div>
+  );
+}
+```
+
 The same holds for a component that returns its provider. `<DropdownMenu>` in a row of a state list passes `stato check`; then the build stops at the first page that uses the component anywhere, a changelog page here:
 
 ```

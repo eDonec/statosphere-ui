@@ -19,7 +19,7 @@ Port all of shadcn/ui, its component library and its website, to StatoSphere. Th
 | Styles | Keep the `cn-*` class contract and port the eight `style-*.css` files, so the look is shadcn's own |
 | Behaviour | The platform first: `<dialog>`, `popover`, invoker commands, `<details>`, anchor positioning, `:has()`, scroll snap, form controls. Script only for what the platform does not do or does not do accessibly |
 | Composition | shadcn's compound parts stay: `<Dialog><DialogTrigger/><DialogContent/></Dialog>` |
-| Third-party widgets (recharts, cmdk, embla, vaul, sonner, day-picker, resizable-panels, input-otp, tanstack-table, dnd-kit) | Written anew for what shadcn uses of them |
+| Third-party widgets (cmdk, embla, vaul, sonner, day-picker, resizable-panels, input-otp, tanstack-table, dnd-kit) | Written anew for what shadcn uses of them |
 | Class merging | At build time, so that no merger ships to the browser unless a class follows state |
 | Code comments | None. Documentation is Markdown |
 | React-only docs (Next.js install, react-hook-form, React 19) | Keep the page and its address where a StatoSphere counterpart exists and write that; otherwise `excluded` with a reason |
@@ -44,8 +44,7 @@ Port all of shadcn/ui, its component library and its website, to StatoSphere. Th
 | 1 Components | The others, in families: forms, overlays, menus, navigation, layout, data and dates | Ledger: `ui`, `hooks`, `lib` done |
 | 2 Website | Shell and docs engine first. Then docs text, examples, blocks, colours, themes, create, typeset, home, example apps, registry endpoints, search, feeds, `llms.txt` | Ledger: site done |
 | 3 CLI and registry | Commands, schema, MCP, templates, skills | A new site made from the published package |
-| 4 Charts | `docs/exclusions/later.md` | No `data-later` left |
-| 5 Proof | Side by side pictures with the reference, accessibility, keyboard, sizes, links, docs walk-through by an agent that has seen nothing | All of "Done means" |
+| 4 Proof | Side by side pictures with the reference, accessibility, keyboard, sizes, links, docs walk-through by an agent that has seen nothing | All of "Done means" |
 
 ## Working in parallel
 

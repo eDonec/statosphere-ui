@@ -1,7 +1,7 @@
 {
   "source": "test/util/TickUtils.spec.ts",
   "standing": {
-    "later": "docs/exclusions/later.md"
+    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
   },
   "cases": [
     "isVisible > is returns true if tick is inside limits: ('{ sign: 1, position: 50, size: 10, start: 0, end: 100 }')",

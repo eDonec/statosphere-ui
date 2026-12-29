@@ -1,5 +1,6 @@
 import type { Children } from "statosphere";
 import { groups } from "docs:content";
+import { MarkdownCopy } from "../copy";
 import type { NavPage, Page } from "../model";
 import { Body } from "./body";
 import code from "./code.client";
@@ -52,6 +53,7 @@ export const Frame = ({ aside, children }: { aside: Children; children: Children
 
 export function Article({ page, address }: { page: Page; address: string }) {
   const { previous, next } = around(page.url);
+  const file = page.slug ? `/docs/${page.slug}.md` : "/docs.md";
   return (
     <Frame aside={page.toc.length > 0 ? <Contents headings={page.toc} /> : null}>
       <div class="flex flex-col gap-2">
@@ -59,7 +61,7 @@ export function Article({ page, address }: { page: Page; address: string }) {
           <h1 class="scroll-m-24 text-3xl font-semibold tracking-tight">{page.meta.title}</h1>
           <div class="docs-nav flex items-center gap-2">
             <div class="hidden sm:block">
-              <CopyPage url={address} file={page.slug ? `/docs/${page.slug}.md` : "/docs.md"} />
+              <CopyPage url={address} file={file} />
             </div>
             <div class="ml-auto flex gap-2">
               {previous ? (
@@ -81,7 +83,9 @@ export function Article({ page, address }: { page: Page; address: string }) {
         <Origin page={page} />
       </div>
       <div class="typeset w-full flex-1 pb-16 [&>[data-slot=alert]]:first:mt-0 sm:pb-0">
-        <Body content={page.body} />
+        <MarkdownCopy.Provider value={file}>
+          <Body content={page.body} />
+        </MarkdownCopy.Provider>
       </div>
       <div class="hidden h-16 w-full items-center gap-2 px-4 sm:flex sm:px-0">
         {previous ? (

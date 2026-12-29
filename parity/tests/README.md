@@ -30,7 +30,7 @@ npm run parity:tests -- check dialog --claims
 
 `ported` and `covered` also take a list of tests, and a `difference` that says why another behaviour is no loss for a user.
 
-A file whose `cases` is a list has one `standing` for all of them, from `src/sources.ts`: charts come `later`, and what shadcn does not use of a library is excluded there with the reason. `types` stands for a file that only asserts types.
+A file whose `cases` is a list has one `standing` for all of them, from `src/sources.ts`: charts are excluded, and what shadcn does not use of a library is excluded there with the reason. `types` stands for a file that only asserts types.
 
 ## Names
 

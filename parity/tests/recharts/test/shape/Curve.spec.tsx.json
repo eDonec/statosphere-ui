@@ -1,7 +1,7 @@
 {
   "source": "test/shape/Curve.spec.tsx",
   "standing": {
-    "later": "docs/exclusions/later.md"
+    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
   },
   "cases": [
     "<Curve /> > all points defined > renders 1 curve",

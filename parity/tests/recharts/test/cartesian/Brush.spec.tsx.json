@@ -1,7 +1,7 @@
 {
   "source": "test/cartesian/Brush.spec.tsx",
   "standing": {
-    "later": "docs/exclusions/later.md"
+    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
   },
   "cases": [
     "<Brush /> > with panorama > should render two lines, one for the big chart another in the panorama",

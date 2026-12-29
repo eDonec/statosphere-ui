@@ -72,12 +72,17 @@ export default (panel: HTMLElement) => {
     list.replaceChildren(empty, ...groups.flatMap(([box, ...rows]) => filled([box!, ...rows.filter((line) => texts.get(line)!.includes(words))])));
   };
 
+  const lighten = () => {
+    panel.toggleAttribute("data-opening", true);
+    requestAnimationFrame(() => setTimeout(() => panel.removeAttribute("data-opening")));
+  };
   const load = (): Promise<Page[]> => {
     if (loading) return loading;
     panel.ariaBusy = "true";
     loading = Promise.all([read<CommandGroup[]>("/command.json"), read<Page[]>("/docs/search.json")])
       .then(([known, pages]) => {
         groups = known.map(group);
+        lighten();
         filter();
         return pages;
       })
@@ -118,6 +123,7 @@ export default (panel: HTMLElement) => {
       clearTimeout(timer);
       input.value = "";
       if (filtered) filter();
+      lighten();
       load().catch(() => {});
     },
     { signal },

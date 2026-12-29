@@ -1,7 +1,7 @@
 {
   "source": "storybook/storybook-addon-stackblitz/transformRechartsStory.spec.ts",
   "standing": {
-    "later": "docs/exclusions/later.md"
+    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
   },
   "cases": [
     "transformRechartsStory > should extract the render function from the code snippet and strip the type",

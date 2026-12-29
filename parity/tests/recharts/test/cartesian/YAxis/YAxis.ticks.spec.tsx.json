@@ -1,7 +1,7 @@
 {
   "source": "test/cartesian/YAxis/YAxis.ticks.spec.tsx",
   "standing": {
-    "later": "docs/exclusions/later.md"
+    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
   },
   "cases": [
     "YAxis ticks > with default props > should select YAxis settings",

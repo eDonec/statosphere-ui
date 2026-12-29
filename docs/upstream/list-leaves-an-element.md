@@ -55,6 +55,8 @@ The Data Table page of the docs with 1000 rows, time of the style step in Chromi
 | add a row at the end | 11 ms, 32 elements | 199 ms, 3032 elements |
 | filter from 1000 to 100 rows | 2 ms, 6 elements | 21 ms, 310 elements |
 
+The rows of this table were copied by hand into the page. In a demo whose component makes its 1000 rows, a row added at the end restyles about 2,000 elements with the new form.
+
 A comment would give both the right row and the small cost. A plain table of 1000 rows, one row added at the end, median of 7 in Chromium:
 
 | Behind the rows | Selector | Right row | Style |

@@ -38,9 +38,7 @@ export function Demographics({ ...props }: Props<"div">) {
             aria-label={item.age}
           >
             <ProgressLabel>{item.age}</ProgressLabel>
-            <ProgressValue>
-              {(formattedValue) => `${formattedValue}`}
-            </ProgressValue>
+            <ProgressValue />
           </Progress>
         ))}
       </CardContent>

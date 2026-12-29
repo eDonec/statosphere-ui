@@ -172,9 +172,7 @@ export function ArticleDirectory() {
                     aria-label={`${row.progress}% complete`}
                     class="flex flex-row-reverse items-center **:data-[slot=progress-track]:w-16"
                   >
-                    <ProgressValue>
-                      {(formattedValue) => `${formattedValue}`}
-                    </ProgressValue>
+                    <ProgressValue />
                   </Progress>
                 </TableCell>
               </TableRow>

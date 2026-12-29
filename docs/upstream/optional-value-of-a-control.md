@@ -1,6 +1,6 @@
 # A component cannot pass on a `value` that only some uses give
 
-Severity: high. `statosphere` 0.4.0. It blocks every controlled text field.
+Severity: high. `statosphere` 0.4.0 to 0.7.0. It blocks every controlled text field.
 
 ## Smallest code
 

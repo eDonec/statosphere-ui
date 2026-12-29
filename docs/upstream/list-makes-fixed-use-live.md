@@ -1,6 +1,6 @@
 # A list that follows state in one use makes every fixed use ship a script
 
-Severity: medium, script for nothing. `statosphere` 0.4.0.
+Severity: medium, script for nothing. `statosphere` 0.4.0 to 0.7.0.
 
 ## Smallest code
 

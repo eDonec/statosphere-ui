@@ -1,6 +1,6 @@
 # A `$context` value that follows state keeps its first value, in silence
 
-Severity: high. `statosphere` 0.4.0. Wrong output without an error.
+Severity: high. `statosphere` 0.4.0 to 0.7.0. Wrong output without an error.
 
 ## Smallest code
 

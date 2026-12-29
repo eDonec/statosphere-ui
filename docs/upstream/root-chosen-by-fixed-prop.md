@@ -1,6 +1,6 @@
 # A live component cannot choose its root by a prop that is fixed in the build
 
-Severity: high. `statosphere` 0.4.0 and 0.5.0.
+Severity: high. `statosphere` 0.4.0 to 0.7.0.
 
 ## Smallest code
 

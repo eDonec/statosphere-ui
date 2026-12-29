@@ -1,6 +1,6 @@
 # A function between the tags of a component arrives as its own source text
 
-Severity: high. `statosphere` 0.4.0. Wrong output without an error.
+Severity: high. `statosphere` 0.4.0 to 0.7.0. Wrong output without an error.
 
 ## Smallest code
 

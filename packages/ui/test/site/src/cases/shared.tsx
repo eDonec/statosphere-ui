@@ -128,7 +128,7 @@ export const Openers = () => (
       <PopoverContent><PopoverTitle>Popover</PopoverTitle></PopoverContent>
     </Popover>
     <DropdownMenu onOpenChange={change}>
-      <DropdownMenuTrigger data-testid="DropdownMenuTrigger" onClick={(event) => own(event)} onKeyDown={(event) => own(event)}>Menu</DropdownMenuTrigger>
+      <DropdownMenuTrigger data-testid="DropdownMenuTrigger" onPointerDown={(event) => own(event)} onKeyDown={(event) => own(event)}>Menu</DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuItem data-testid="DropdownMenuItem" onClick={(event) => own(event)}>Item</DropdownMenuItem>
         <DropdownMenuCheckboxItem data-testid="DropdownMenuCheckboxItem" onClick={(event) => own(event)} onCheckedChange={change}>Check</DropdownMenuCheckboxItem>

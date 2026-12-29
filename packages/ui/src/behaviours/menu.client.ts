@@ -14,6 +14,7 @@ export default (menu: HTMLElement, options: MenuOptions) =>
     let wait: Timer;
     let leave: Timer;
     let pressed = 0;
+    let refused = false;
     let hovered = 0;
     const from = (trigger: HTMLElement, at?: number): void => {
       follow(menu, trigger);
@@ -30,7 +31,8 @@ export default (menu: HTMLElement, options: MenuOptions) =>
       });
       listen(trigger, "pointerdown", (event) => {
         if ("modal" in menu.dataset) menu.dataset.modal = event.pointerType === "touch" ? "touch" : "";
-        if (event.pointerType !== "mouse" || trigger.localName !== "button" || event.button || event.ctrlKey || event.defaultPrevented || isOpen(menu) || trigger.matches(":disabled")) return;
+        refused = event.defaultPrevented;
+        if (event.pointerType !== "mouse" || trigger.localName !== "button" || event.button || event.ctrlKey || refused || isOpen(menu) || trigger.matches(":disabled")) return;
         clearTimeout(wait);
         pressed = event.timeStamp;
         trigger.focus();
@@ -40,6 +42,7 @@ export default (menu: HTMLElement, options: MenuOptions) =>
       listen(trigger, "click", (event) => {
         if (event.defaultPrevented) return;
         event.preventDefault();
+        if (refused && event.detail) return;
         if (!isOpen(menu)) pressed || from(trigger, event.detail ? undefined : 0);
         else if (!pressed && !("hovered" in menu.dataset && performance.now() - hovered < 500)) menu.hidePopover();
         if (menu.dataset.modal && menu.offsetWidth >= innerWidth - 20) menu.dataset.modal = "";

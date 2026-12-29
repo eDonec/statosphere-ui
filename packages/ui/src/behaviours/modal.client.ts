@@ -13,6 +13,7 @@ export default (dialog: HTMLDialogElement, { open, trap, first, last }: ModalOpt
   const { signal } = stop;
   const loose = !!dialog.popover;
   let source: HTMLElement | null = null;
+  let placing = false;
   const start = first ? document.getElementById(first) : null;
 
   dialog.tabIndex = -1;
@@ -61,7 +62,11 @@ export default (dialog: HTMLDialogElement, { open, trap, first, last }: ModalOpt
       const active = document.activeElement as HTMLElement;
       if (shown) {
         if (loose && first === false) source?.focus({ preventScroll: true });
-        else if (loose) start?.focus();
+        else if (loose) {
+          placing = true;
+          start?.focus();
+          placing = false;
+        }
         else if (dialog.autofocus) dialog.focus({ preventScroll: true });
         else if (active?.matches("[type=radio]:not(:checked,[autofocus])")) tabbables(dialog)[0]?.focus();
       } else if (last !== undefined) leave(last, source);
@@ -80,7 +85,7 @@ export default (dialog: HTMLDialogElement, { open, trap, first, last }: ModalOpt
       part.addEventListener(
         "focusout",
         ({ relatedTarget }) => {
-          if (!(relatedTarget instanceof Node) || !dialog.matches(":popover-open") || [dialog, ...triggers].some((area) => area.contains(relatedTarget))) return;
+          if (placing || !(relatedTarget instanceof Node) || !dialog.matches(":popover-open") || [dialog, ...triggers].some((area) => area.contains(relatedTarget))) return;
           if (dialog.dispatchEvent(new Event("cancel", { cancelable: true }))) dialog.hidePopover();
         },
         { signal },

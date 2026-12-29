@@ -34,7 +34,7 @@ export default (menu: HTMLElement, options: MenuOptions) => {
     };
 
     listen(trigger, "contextmenu", (event) => {
-      if (!mine(event)) return;
+      if (event.defaultPrevented || !mine(event)) return;
       event.preventDefault();
       event.stopPropagation();
       turning = true;

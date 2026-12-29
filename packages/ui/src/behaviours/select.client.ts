@@ -23,6 +23,7 @@ export default (list: HTMLElement, { plain, begin, last, of: id }: SelectOptions
   const shown = trigger.querySelector<HTMLElement>("[data-shown]");
   const arrows = [...popup.querySelectorAll<HTMLElement>("[data-scroll]")];
   let pressed = 0;
+  let refused = false;
   let sure = false;
   let opened = 0;
   let dragged = 0;
@@ -239,8 +240,9 @@ export default (list: HTMLElement, { plain, begin, last, of: id }: SelectOptions
   }
 
   listen(trigger, "pointerdown", (event) => {
+    refused = event.defaultPrevented;
     if ("modal" in popup.dataset) popup.dataset.modal = event.pointerType === "touch" ? "touch" : "";
-    if (event.pointerType !== "mouse" || event.button || event.ctrlKey || event.defaultPrevented || isOpen() || trigger.disabled) return;
+    if (event.pointerType !== "mouse" || event.button || event.ctrlKey || refused || isOpen() || trigger.disabled) return;
     pressed = event.timeStamp;
     trigger.focus();
     show();
@@ -249,6 +251,7 @@ export default (list: HTMLElement, { plain, begin, last, of: id }: SelectOptions
   listen(trigger, "click", (event) => {
     if (event.defaultPrevented) return;
     event.preventDefault();
+    if (refused && event.detail) return;
     if (!isOpen() && !pressed) show(event.detail ? undefined : 0);
     else if (!pressed) hide();
     if (popup.dataset.modal && popup.offsetWidth >= innerWidth - 20) popup.dataset.modal = "";

@@ -1,8 +1,9 @@
+import { Slot } from "statosphere";
 import imageStatus from "../behaviours/image-status.client";
 import { cn } from "../lib/cn";
 import type { Props } from "../lib/props";
 import { styleText } from "../lib/style";
-import { type Attributes, Part, type Render } from "../lib/slot";
+import type { Render } from "../lib/slot";
 
 export type ImageLoadingStatus = "loading" | "loaded" | "error";
 
@@ -19,14 +20,10 @@ export function Avatar({ class: look, size = "default", render, children, ...pro
     "cn-avatar group/avatar relative flex shrink-0 select-none after:absolute after:inset-0 after:border after:border-border after:mix-blend-darken dark:after:mix-blend-lighten",
     look,
   );
-  return render ? (
-    <Part render={render} attributes={{ "data-slot": "avatar", "data-size": size, use: imageStatus, ...props, class: own } as Attributes}>
+  return (
+    <Slot of={render ?? <span />} data-slot="avatar" use={imageStatus} {...props} class={own} data-size={size}>
       {children}
-    </Part>
-  ) : (
-    <span data-slot="avatar" use={imageStatus} {...props} class={own} data-size={size}>
-      {children}
-    </span>
+    </Slot>
   );
 }
 

@@ -10,7 +10,7 @@ import {
   type NavigationMenuProps,
   NavigationMenuTrigger,
 } from "@statosphere/ui/navigation-menu";
-import { Slot } from "@statosphere/ui/slot";
+import type { RenderProps } from "@statosphere/ui/slot";
 import type { Children } from "statosphere";
 import { record } from "../record";
 
@@ -323,11 +323,10 @@ export const AtTheEdge = () => (
   </div>
 );
 
-function Stand({ own }: { own?: boolean }) {
-  const slot = $use(Slot);
+function Stand({ own, class: look, children, ...props }: RenderProps & { own?: boolean }) {
   return (
-    <section data-own="yes" {...slot?.attributes} class={["mt-3", slot?.attributes.class]} {...(own ? { style: { "text-indent": "3px" } } : {})}>
-      <Slot.Provider value={null}>{slot?.children}</Slot.Provider>
+    <section data-own="yes" {...props} class={["mt-3", look]} {...(own ? { style: { "text-indent": "3px" } } : {})}>
+      {children}
     </section>
   );
 }
@@ -349,13 +348,13 @@ export const Plain = () => (
 );
 export const Rendered = () => (
   <NavigationMenu defaultValue="one">
-    <NavigationMenuList {...given} render={(props) => <section data-own="yes" {...props} />}>
-      <NavigationMenuItem {...given} value="one" render={(props) => <section data-own="yes" {...props} />}>
-        <NavigationMenuTrigger {...given} render={(props) => <section data-own="yes" {...props} />}>
+    <NavigationMenuList {...given} render={<section data-own="yes" />}>
+      <NavigationMenuItem {...given} value="one" render={<section data-own="yes" />}>
+        <NavigationMenuTrigger {...given} render={<section data-own="yes" />}>
           Item 1
         </NavigationMenuTrigger>
-        <NavigationMenuContent {...given} render={(props) => <section data-own="yes" {...props} />}>
-          <NavigationMenuLink {...given} render={(props) => <section data-own="yes" {...props} />}>
+        <NavigationMenuContent {...given} render={<section data-own="yes" />}>
+          <NavigationMenuLink {...given} render={<section data-own="yes" />}>
             Link 1
           </NavigationMenuLink>
         </NavigationMenuContent>
@@ -381,11 +380,11 @@ export const Slotted = () => (
 );
 export const StyledByRender = () => (
   <NavigationMenu defaultValue="one">
-    <NavigationMenuList render={(props) => <section {...props} style={{ "text-indent": "3px" }} />}>
-      <NavigationMenuItem value="one" render={(props) => <section {...props} style={{ "text-indent": "3px" }} />}>
-        <NavigationMenuTrigger render={(props) => <section {...props} style={{ "text-indent": "3px" }} />}>Item 1</NavigationMenuTrigger>
-        <NavigationMenuContent render={(props) => <section {...props} style={{ "text-indent": "3px" }} />}>
-          <NavigationMenuLink render={(props) => <section {...props} style={{ "text-indent": "3px" }} />}>Link 1</NavigationMenuLink>
+    <NavigationMenuList render={<section style={{ "text-indent": "3px" }} />}>
+      <NavigationMenuItem value="one" render={<section style={{ "text-indent": "3px" }} />}>
+        <NavigationMenuTrigger render={<section style={{ "text-indent": "3px" }} />}>Item 1</NavigationMenuTrigger>
+        <NavigationMenuContent render={<section style={{ "text-indent": "3px" }} />}>
+          <NavigationMenuLink render={<section style={{ "text-indent": "3px" }} />}>Link 1</NavigationMenuLink>
         </NavigationMenuContent>
       </NavigationMenuItem>
     </NavigationMenuList>

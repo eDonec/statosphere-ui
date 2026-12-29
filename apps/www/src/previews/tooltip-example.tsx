@@ -113,7 +113,7 @@ function TooltipDisabled() {
   return (
     <Example title="Disabled">
       <Tooltip>
-        <TooltipTrigger render={(props) => <span {...props} class={["inline-block w-fit", props.class]} />}>
+        <TooltipTrigger render={<span class="inline-block w-fit" />}>
           <Button variant="outline" disabled>
             Disabled
           </Button>
@@ -152,9 +152,7 @@ function TooltipOnLink() {
     <Example title="On Link">
       <Tooltip>
         <TooltipTrigger
-          render={(props) => (
-            <a href="#" {...props} class="w-fit text-sm text-primary underline-offset-4 hover:underline" />
-          )}
+          render={<a href="#" class="w-fit text-sm text-primary underline-offset-4 hover:underline" />}
         >
           Learn more
         </TooltipTrigger>

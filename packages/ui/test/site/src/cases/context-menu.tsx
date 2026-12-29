@@ -159,7 +159,7 @@ export const Nested = () => (
 );
 export const Rendered = () => (
   <ContextMenu>
-    <ContextMenuTrigger class="p-4" data-custom="yes" style={{ color: "green" }} render={(props) => <section data-own="yes" {...props} />}>
+    <ContextMenuTrigger class="p-4" data-custom="yes" style={{ color: "green" }} render={<section data-own="yes" />}>
       Surface
     </ContextMenuTrigger>
     <ContextMenuContent>
@@ -179,7 +179,7 @@ export const Slotted = () => (
 );
 export const StyledByRender = () => (
   <ContextMenu>
-    <ContextMenuTrigger render={(props) => <section {...props} style={{ "text-indent": "3px" }} />}>Surface</ContextMenuTrigger>
+    <ContextMenuTrigger render={<section style={{ "text-indent": "3px" }} />}>Surface</ContextMenuTrigger>
   </ContextMenu>
 );
 export const StyledBySlot = () => (

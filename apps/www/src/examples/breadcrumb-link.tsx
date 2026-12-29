@@ -12,11 +12,11 @@ export default function BreadcrumbLinkDemo() {
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink render={(props) => <a href="#link-component" {...props} />}>Home</BreadcrumbLink>
+          <BreadcrumbLink render={<a href="#link-component" />}>Home</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbLink render={(props) => <a href="#link-component" {...props} />}>Components</BreadcrumbLink>
+          <BreadcrumbLink render={<a href="#link-component" />}>Components</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>

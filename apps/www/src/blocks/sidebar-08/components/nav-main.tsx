@@ -42,7 +42,7 @@ export function NavMain({
             >
               <SidebarMenuButton
                 tooltip={item.title}
-                render={(props) => <a href={item.url} {...props} />}
+                render={<a href={item.url} />}
               >
                 {item.icon}
                 <span>{item.title}</span>
@@ -67,7 +67,7 @@ export function NavMain({
                     <SidebarMenuSub>
                       {item.items?.map((subItem) => (
                         <SidebarMenuSubItem>
-                          <SidebarMenuSubButton render={(props) => <a href={subItem.url} {...props} />}>
+                          <SidebarMenuSubButton render={<a href={subItem.url} />}>
                             <span>{subItem.title}</span>
                           </SidebarMenuSubButton>
                         </SidebarMenuSubItem>

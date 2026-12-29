@@ -52,14 +52,14 @@ export default function BreadcrumbRtl() {
     <Breadcrumb dir={dir}>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink render={(props) => <a href="/" {...props} />}>{t.home}</BreadcrumbLink>
+          <BreadcrumbLink render={<a href="/" />}>{t.home}</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator>
           <DotIcon />
         </BreadcrumbSeparator>
         <BreadcrumbItem>
           <DropdownMenu>
-            <DropdownMenuTrigger render={(props) => <button {...props} class="flex items-center gap-1" />}>
+            <DropdownMenuTrigger render={<button class="flex items-center gap-1" />}>
               {t.components}
               <ChevronDownIcon data-icon="inline-end" class="size-3.5" />
             </DropdownMenuTrigger>

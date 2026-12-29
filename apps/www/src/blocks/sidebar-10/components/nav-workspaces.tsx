@@ -38,7 +38,7 @@ export function NavWorkspaces({
           {workspaces.map((workspace) => (
             <SidebarMenuItem>
               <Collapsible>
-                <SidebarMenuButton render={(props) => <a href="#" {...props} />}>
+                <SidebarMenuButton render={<a href="#" />}>
                   <span>{workspace.emoji}</span>
                   <span>{workspace.name}</span>
                 </SidebarMenuButton>
@@ -68,7 +68,7 @@ export function NavWorkspaces({
                   <SidebarMenuSub>
                     {workspace.pages.map((page) => (
                       <SidebarMenuSubItem>
-                        <SidebarMenuSubButton render={(props) => <a href="#" {...props} />}>
+                        <SidebarMenuSubButton render={<a href="#" />}>
                           <span>{page.emoji}</span>
                           <span>{page.name}</span>
                         </SidebarMenuSubButton>

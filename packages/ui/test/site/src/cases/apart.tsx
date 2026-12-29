@@ -71,7 +71,7 @@ export const Tips = () => (
 export const Nested = () => (
   <TooltipProvider delay={100}>
     <div class="p-40">
-      <TooltipTrigger handle="far" render={(props) => <div {...props} />}>
+      <TooltipTrigger handle="far" render={<div />}>
         <span>Row</span>
         <Tooltip>
           <TooltipTrigger delay={0}>Inner</TooltipTrigger>

@@ -1,12 +1,12 @@
-import type { Children } from "statosphere";
+import { type Children, Slot } from "statosphere";
 import hover from "../behaviours/hover-card.client";
 import quarter from "../behaviours/quarter.client";
 import { cn } from "../lib/cn";
 import { type Placement, offsets, placed } from "../lib/placement";
 import { FirstTrigger, Opening, type OpenProps } from "../lib/opening";
 import type { Props } from "../lib/props";
-import { type Attributes, Part, type Render } from "../lib/slot";
 import { styled } from "../lib/style";
+import type { Render } from "../lib/slot";
 
 const HoverCardContext = $context<{ id: string; open: boolean }>({ id: "", open: false });
 
@@ -34,19 +34,18 @@ export function HoverCardTrigger({ render, handle, delay = 600, closeDelay = 300
   const root = $use(HoverCardContext);
   const id = handle ?? root.id;
   if (!id) throw new Error("A trigger that stands outside its hover card needs `handle`, the `handle` or `id` of the hover card.");
-  const attributes = {
-    "data-slot": "hover-card-trigger",
-    "data-popup": id,
-    "data-delay": delay,
-    "data-close-delay": closeDelay,
-    style: styled({ "anchor-name": `--${id}` }, style),
-  };
-  return render ? (
-    <Part render={render} attributes={{ ...attributes, ...(props as Attributes) }} children={children} />
-  ) : (
-    <a {...attributes} {...props}>
+  return (
+    <Slot
+      of={render ?? <a />}
+      data-slot="hover-card-trigger"
+      data-popup={id}
+      data-delay={delay}
+      data-close-delay={closeDelay}
+      style={styled({ "--a-over": `--${id},` }, style)}
+      {...props}
+    >
       {children}
-    </a>
+    </Slot>
   );
 }
 

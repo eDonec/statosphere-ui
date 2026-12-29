@@ -46,7 +46,7 @@ const textOf = (html: string, slot: string): string => new RegExp(`data-slot="${
 describe("render", () => {
   test("an element that a function returns takes the look of the part", async () => {
     const { html, live } = await render(
-      <Badge variant="outline" render={(props) => <a href="#link" {...props} />}>
+      <Badge variant="outline" render={<a href="#link" />}>
         Open
       </Badge>,
     );

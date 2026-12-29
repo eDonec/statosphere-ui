@@ -307,7 +307,7 @@ function NavMain({
                 <SidebarMenuSub>
                   {item.items?.map((subItem) => (
                     <SidebarMenuSubItem>
-                      <SidebarMenuSubButton render={(props) => <a href={subItem.url} {...props} />}>
+                      <SidebarMenuSubButton render={<a href={subItem.url} />}>
                         <span>{subItem.title}</span>
                       </SidebarMenuSubButton>
                     </SidebarMenuSubItem>
@@ -337,7 +337,7 @@ function NavProjects({
       <SidebarMenu>
         {projects.map((item) => (
           <SidebarMenuItem>
-            <SidebarMenuButton render={(props) => <a href={item.url} {...props} />}>
+            <SidebarMenuButton render={<a href={item.url} />}>
               <item.icon />
               <span>{item.name}</span>
             </SidebarMenuButton>

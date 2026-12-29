@@ -21,7 +21,7 @@ export default function BreadcrumbDemo() {
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink render={(props) => <a href="#" {...props} />}>Home</BreadcrumbLink>
+          <BreadcrumbLink render={<a href="#" />}>Home</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
@@ -41,7 +41,7 @@ export default function BreadcrumbDemo() {
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbLink render={(props) => <a href="#" {...props} />}>Components</BreadcrumbLink>
+          <BreadcrumbLink render={<a href="#" />}>Components</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>

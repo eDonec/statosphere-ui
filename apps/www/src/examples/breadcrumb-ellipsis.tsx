@@ -13,7 +13,7 @@ export default function BreadcrumbEllipsisDemo() {
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink render={(props) => <a href="/" {...props} />}>Home</BreadcrumbLink>
+          <BreadcrumbLink render={<a href="/" />}>Home</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
@@ -21,7 +21,7 @@ export default function BreadcrumbEllipsisDemo() {
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbLink render={(props) => <a href="/docs/components/" {...props} />}>Components</BreadcrumbLink>
+          <BreadcrumbLink render={<a href="/docs/components/" />}>Components</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>

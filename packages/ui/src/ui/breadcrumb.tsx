@@ -1,7 +1,8 @@
+import { Slot } from "statosphere";
 import { cn } from "../lib/cn";
 import type { Props } from "../lib/props";
-import { type Attributes, Part, type Render } from "../lib/slot";
 import { Icon } from "../icons/icon";
+import type { Render } from "../lib/slot";
 
 export function Breadcrumb({ class: look, ...props }: Props<"nav">) {
   return <nav aria-label="breadcrumb" data-slot="breadcrumb" class={cn("cn-breadcrumb", look)} {...props} />;
@@ -17,14 +18,10 @@ export function BreadcrumbItem({ class: look, ...props }: Props<"li">) {
 
 export function BreadcrumbLink({ class: look, render, children, ...props }: Props<"a"> & { render?: Render }) {
   const own = cn("cn-breadcrumb-link", look);
-  return render ? (
-    <Part render={render} attributes={{ "data-slot": "breadcrumb-link", ...(props as Attributes), class: own }}>
+  return (
+    <Slot of={render ?? <a />} data-slot="breadcrumb-link" {...props} class={own}>
       {children}
-    </Part>
-  ) : (
-    <a data-slot="breadcrumb-link" class={own} {...props}>
-      {children}
-    </a>
+    </Slot>
   );
 }
 

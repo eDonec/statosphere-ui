@@ -51,6 +51,21 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+@property --a-over {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --a-now {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --a-open {
+  syntax: "*";
+  inherits: false;
+}
+
 @property --cmdk-list-height {
   syntax: "*";
   inherits: false;
@@ -93,6 +108,10 @@
 }
 
 @layer base {
+  :where([popovertarget], [data-popup], [aria-controls], [data-slot="combobox-chips"]) {
+    anchor-name: var(--a-over,) var(--a-now,) var(--a-open, --0);
+  }
+
   * {
     @apply border-border outline-ring/50;
   }

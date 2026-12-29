@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { render as renderHtml } from "statosphere/test";
-import { type RenderProps, Slot } from "@statosphere/ui/slot";
+import type { RenderProps } from "@statosphere/ui/slot";
 
 type Component = (props: never) => JSX.Element;
 type Open = (props: Record<string, unknown>) => JSX.Element;
@@ -12,21 +12,15 @@ interface Options {
   render?: boolean;
 }
 
-function Box({ class: look, ...props }: { class?: string } & Record<string, unknown>) {
-  const slot = $use(Slot);
-  return (
-    <div {...slot?.attributes} {...props} class={[slot?.attributes.class, look]}>
-      {slot?.children}
-    </div>
-  );
+function Box({ children, ...props }: RenderProps) {
+  return <div {...props}>{children}</div>;
 }
 
-function Wrapper(props: Record<string, unknown>) {
-  const slot = $use(Slot);
+function Wrapper({ children, ...props }: RenderProps) {
   return (
     <div data-testid="base-ui-wrapper">
-      <div {...slot?.attributes} {...props} data-testid="wrapped">
-        {slot?.children}
+      <div {...props} data-testid="wrapped">
+        {children}
       </div>
     </div>
   );

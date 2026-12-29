@@ -21,14 +21,14 @@ export default function BreadcrumbDropdown() {
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink render={(props) => <a href="/" {...props} />}>Home</BreadcrumbLink>
+          <BreadcrumbLink render={<a href="/" />}>Home</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator>
           <DotIcon />
         </BreadcrumbSeparator>
         <BreadcrumbItem>
           <DropdownMenu>
-            <DropdownMenuTrigger render={(props) => <button {...props} class="flex items-center gap-1" />}>
+            <DropdownMenuTrigger render={<button class="flex items-center gap-1" />}>
               Components
               <ChevronDownIcon data-icon="inline-end" class="size-3.5" />
             </DropdownMenuTrigger>

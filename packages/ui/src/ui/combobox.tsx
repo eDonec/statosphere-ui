@@ -1,4 +1,4 @@
-import type { Children } from "statosphere";
+import { type Children, Slot } from "statosphere";
 import combobox, { type ComboboxOptions } from "../behaviours/combobox.client";
 import shield from "../behaviours/shield.client";
 import { Icon } from "../icons/icon";
@@ -8,10 +8,10 @@ import { MenuGroup, MenuLabel } from "../lib/menu";
 import { colored, MenuColor } from "../lib/menu-color";
 import { type Placement, offsets, placed } from "../lib/placement";
 import type { Props } from "../lib/props";
-import { ButtonPart, type PartProps } from "../lib/slot";
 import { Button } from "./button";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "./input-group";
 import { styled } from "../lib/style";
+import type { PartProps } from "../lib/slot";
 
 interface Group<Value> {
   items: readonly Value[];
@@ -220,33 +220,32 @@ export function ComboboxValue({ placeholder, children }: ComboboxValueProps) {
 
 export type ComboboxTriggerProps = PartProps;
 
-export function ComboboxTrigger({ class: look, id: own, disabled, children, ...props }: ComboboxTriggerProps) {
+export function ComboboxTrigger({ class: look, id: own, disabled, render, children, ...props }: ComboboxTriggerProps) {
   const { id, parts, picked, key } = $use(ComboboxContext);
   const { disabled: off, readOnly, required } = $use(ComboboxField);
   if (!parts.outside) parts.control = String(own ?? parts.control);
   return (
-    <ButtonPart
-      attributes={{
-        id: own as string | undefined ?? (parts.outside ? undefined : parts.control),
-        role: parts.outside ? undefined : "combobox",
-        tabindex: parts.outside ? -1 : undefined,
-        "aria-expanded": "false",
-        "aria-haspopup": parts.outside ? "listbox" : "dialog",
-        "aria-controls": id,
-        "aria-readonly": readOnly || undefined,
-        "aria-required": (!parts.outside && required) || undefined,
-        "data-placeholder": picked.map(key).join("") ? undefined : "",
-        "data-slot": "combobox-trigger",
-        popovertarget: id,
-        disabled: (disabled ?? off) as boolean,
-        style: parts.outside ? undefined : { "anchor-name": `--${id}` },
-      }}
-      class={cn("cn-combobox-trigger", look)}
+    <Slot
+      of={render ?? <button type="button" />}
+      id={(own as string | undefined) ?? (parts.outside ? undefined : parts.control)}
+      role={parts.outside ? undefined : "combobox"}
+      tabindex={parts.outside ? -1 : undefined}
+      aria-expanded="false"
+      aria-haspopup={parts.outside ? "listbox" : "dialog"}
+      aria-controls={id}
+      aria-readonly={readOnly || undefined}
+      aria-required={(!parts.outside && required) || undefined}
+      data-placeholder={picked.map(key).join("") ? undefined : ""}
+      data-slot="combobox-trigger"
+      popovertarget={id}
+      disabled={(disabled ?? off) as boolean}
+      style={parts.outside ? undefined : { "--a-open": `--${id}` }}
       {...props}
+      class={cn("cn-combobox-trigger", look)}
     >
       {children}
       <ComboboxTriggerIcon />
-    </ButtonPart>
+    </Slot>
   );
 }
 
@@ -306,7 +305,7 @@ function fieldOf({ id, parts, text }: Root, { disabled: off, readOnly, required 
     "data-input-of": id,
     readonly: readOnly,
     disabled: disabled ?? off,
-    style: inside || parts.chips ? undefined : { "anchor-name": `--${id}` },
+    style: inside || parts.chips ? undefined : { "--a-open": `--${id}` },
   } as const;
 }
 
@@ -493,7 +492,7 @@ export function ComboboxChips({ class: look, style, ...props }: ComboboxChipsPro
       data-slot="combobox-chips"
       data-chips-of={id}
       class={cn("cn-combobox-chips", look)}
-      style={styled({ "anchor-name": `--${id}` }, style)}
+      style={styled({ "--a-open": `--${id}` }, style)}
       {...props}
     />
   );

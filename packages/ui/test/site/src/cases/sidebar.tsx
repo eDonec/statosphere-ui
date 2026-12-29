@@ -50,7 +50,7 @@ const Frame = ({ provider, children, ...props }: SidebarProps & { provider?: Omi
           <SidebarGroupContent>
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton isActive render={(props) => <a href="#design" {...props} />}>
+                <SidebarMenuButton isActive render={<a href="#design" />}>
                   <FrameIcon />
                   <span>Design</span>
                 </SidebarMenuButton>
@@ -201,7 +201,7 @@ export const Tips = () => (
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton isActive tooltip={{ children: <b>About Travel</b>, side: "bottom", class: "text-lg" }} render={(props) => <a href="#travel" {...props} />}>
+              <SidebarMenuButton isActive tooltip={{ children: <b>About Travel</b>, side: "bottom", class: "text-lg" }} render={<a href="#travel" />}>
                 <MapIcon />
                 <span>Travel</span>
               </SidebarMenuButton>

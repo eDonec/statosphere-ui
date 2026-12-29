@@ -40,7 +40,7 @@ describe("render", () => {
     test(`${name} stops the build for a plain element and shows the way out`, async () => {
       await assert.rejects(render(part(<a href="/x" />)), (error: Error) => {
         assert.match(error.message, new RegExp(`\`${name}\``));
-        assert.ok(error.message.includes('render={(props) => <a href="/x" {...props} />}'), error.message);
+        assert.ok(error.message.includes('render={<a href="/x" />}'), error.message);
         return true;
       });
     });

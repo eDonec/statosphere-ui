@@ -94,8 +94,8 @@ export const Links = () => (
   <DropdownMenu>
     <DropdownMenuTrigger>Open</DropdownMenuTrigger>
     <DropdownMenuContent>
-      <DropdownMenuItem render={(props) => <a href="#one" {...props} />}>One</DropdownMenuItem>
-      <DropdownMenuItem render={(props) => <a href="#two" {...props} />}>Two</DropdownMenuItem>
+      <DropdownMenuItem render={<a href="#one" />}>One</DropdownMenuItem>
+      <DropdownMenuItem render={<a href="#two" />}>Two</DropdownMenuItem>
     </DropdownMenuContent>
   </DropdownMenu>
 );

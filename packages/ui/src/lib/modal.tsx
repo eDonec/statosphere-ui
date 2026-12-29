@@ -1,11 +1,11 @@
-import type { Children } from "statosphere";
+import { type Children, Slot } from "statosphere";
 import closeOnLeave from "../behaviours/close-on-leave.client";
 import behaviour, { type ModalOptions } from "../behaviours/modal.client";
 import trapFocus from "../behaviours/trap-focus.client";
 import { type ClassValue, cn } from "./cn";
 import { FirstTrigger, Opening, type OpenProps } from "./opening";
 import type { Props } from "./props";
-import { ButtonPart, type PartProps } from "./slot";
+import type { PartProps } from "./slot";
 
 interface Root {
   id: string;
@@ -54,17 +54,25 @@ export function ModalRoot({ id: given, handle, modal = true, disablePointerDismi
 
 export type ModalTriggerProps = PartProps & { handle?: string; modal?: boolean };
 
-export function ModalTrigger({ handle, modal, ...props }: ModalTriggerProps) {
+export function ModalTrigger({ handle, modal, render, children, ...props }: ModalTriggerProps) {
   const root = $use(Outside);
   const id = handle ?? root?.id;
   if (!id) throw new Error("A trigger that stands outside its dialog needs `handle`, the `handle` or `id` of the dialog.");
   const command = (modal ?? (handle ? true : root!.modal)) ? "show-modal" : "toggle-popover";
-  return <ButtonPart attributes={{ "aria-haspopup": "dialog", "aria-expanded": "false", "aria-controls": id, tabindex: 0, commandfor: id, command }} {...props} />;
+  return (
+    <Slot of={render ?? <button type="button" />} aria-haspopup="dialog" aria-expanded="false" aria-controls={id} tabindex={0} commandfor={id} command={command} {...props}>
+      {children}
+    </Slot>
+  );
 }
 
-export function ModalClose(props: PartProps) {
+export function ModalClose({ render, children, ...props }: PartProps) {
   const { id, modal } = $use(Modal);
-  return <ButtonPart attributes={{ commandfor: id, command: modal ? "close" : "hide-popover" }} {...props} />;
+  return (
+    <Slot of={render ?? <button type="button" />} commandfor={id} command={modal ? "close" : "hide-popover"} {...props}>
+      {children}
+    </Slot>
+  );
 }
 
 export interface ModalFocus {

@@ -94,7 +94,10 @@ export function flip(popup: HTMLElement, open: boolean, first: Element | undefin
 }
 
 export function resized(element: Element, run: () => void, signal: AbortSignal): void {
-  const sizes = new ResizeObserver(run);
+  const sizes = new ResizeObserver(() => {
+    run();
+    requestAnimationFrame(() => signal.aborted || run());
+  });
   sizes.observe(element);
   signal.addEventListener("abort", () => sizes.disconnect());
 }

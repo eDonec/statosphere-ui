@@ -8,7 +8,7 @@ const picture = (page: Page): Promise<Record<string, string>> =>
     const seen: Record<string, string> = { page: `${scrollX},${scrollY}` };
     const all = [...document.body.querySelectorAll<HTMLElement>("*")].filter((element) => !element.closest("select[aria-hidden],[data-slot$=store],script,template,svg *"));
     for (const [at, element] of all.entries()) {
-      if (element.id.endsWith("-store") || element.localName === "option") continue;
+      if (element.id.endsWith("-store") || !element.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
       const { x, y, width, height } = element.getBoundingClientRect();
       const { side, popupSide, index } = element.dataset;
       seen[`${at} ${element.localName} ${element.dataset.slot ?? element.id}`] = [

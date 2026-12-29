@@ -333,7 +333,8 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, l
     const option = popup.contains(target as Node) ? optionAt(target) : null;
     if (option && option === active) option.click();
     if (inside && !near && !popup.contains(target as Node)) hide();
-    setTimeout(() => (pressed = 0));
+    const ended = pressed;
+    setTimeout(() => pressed === ended && (pressed = 0));
   });
   listen(document, "pointerdown", ({ target }) => {
     if (!inline && isOpen() && ![popup, input, chips, ...triggers, ...clears].some((part) => part?.contains(target as Node))) hide();

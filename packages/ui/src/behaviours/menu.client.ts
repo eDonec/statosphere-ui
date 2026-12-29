@@ -71,6 +71,7 @@ export default (menu: HTMLElement, options: MenuOptions) =>
       const item = menu.contains(event.target as Node) ? itemOf(event.target) : null;
       if (long && item) item.click();
       else if (long && ![menu, ...triggersOf(menu)].some((area) => within(event, area))) menu.hidePopover();
-      setTimeout(() => (pressed = 0));
+      const ended = pressed;
+      setTimeout(() => pressed === ended && (pressed = 0));
     });
   });

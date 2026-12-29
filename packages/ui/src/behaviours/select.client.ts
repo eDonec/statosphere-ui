@@ -267,7 +267,8 @@ export default (list: HTMLElement, { plain, begin, of: id }: SelectOptions) => {
         sure = false;
       }
     } else if (!popup.contains(target as Node) && (x < box.left - 2 || x > box.right + 2 || y < box.top - 2 || y > box.bottom + 2)) hide();
-    setTimeout(() => (pressed = 0));
+    const ended = pressed;
+    setTimeout(() => pressed === ended && (pressed = 0));
   });
 
   listen(store, "focus", () => setTimeout(() => trigger.focus()));

@@ -39,6 +39,10 @@ jobs:
           - engine: webkit
             part: 2
             options: --workers=1 --shard=2/2
+          - engine: webkit
+            part: -normal-motion
+            motion: normal
+            options: --workers=1 alert-dialog combobox context-menu dialog drawer dropdown-menu hover-card menubar navigation-menu popover select sheet tooltip
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -50,6 +54,7 @@ jobs:
       - run: npm run test:browser -- ${{ matrix.options }}
         env:
           ENGINES: ${{ matrix.engine }}
+          MOTION: ${{ matrix.motion }}
       - uses: actions/upload-artifact@v5
         if: always()
         with:

@@ -1,0 +1,160 @@
+---
+title: Command
+description: Command menu for search and quick actions.
+---
+
+<ComponentPreview name="command-demo" align="start" previewClassName="h-[24.5rem]" />
+
+## About
+
+The `<Command />` component follows [`cmdk`](https://github.com/dip/cmdk) by [Dip](https://www.dip.org/): it has its parts, its props and its way of ranking, and is written for this port.
+
+## Installation
+
+<Install name="command" />
+
+## Usage
+
+```tsx showLineNumbers
+import {
+  Command,
+  CommandDialog,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandSeparator,
+  CommandShortcut,
+} from "@/components/ui/command"
+```
+
+```tsx showLineNumbers
+<Command class="max-w-sm rounded-lg border">
+  <CommandInput placeholder="Type a command or search..." />
+  <CommandList>
+    <CommandEmpty>No results found.</CommandEmpty>
+    <CommandGroup heading="Suggestions">
+      <CommandItem>Calendar</CommandItem>
+      <CommandItem>Search Emoji</CommandItem>
+      <CommandItem>Calculator</CommandItem>
+    </CommandGroup>
+    <CommandSeparator />
+    <CommandGroup heading="Settings">
+      <CommandItem>Profile</CommandItem>
+      <CommandItem>Billing</CommandItem>
+      <CommandItem>Settings</CommandItem>
+    </CommandGroup>
+  </CommandList>
+</Command>
+```
+
+## Composition
+
+Use the following composition to build a `Command`:
+
+```text
+Command
+├── CommandInput
+└── CommandList
+    ├── CommandEmpty
+    ├── CommandGroup
+    │   ├── CommandItem
+    │   └── CommandItem
+    ├── CommandSeparator
+    └── CommandGroup
+        ├── CommandItem
+        └── CommandItem
+```
+
+## Basic
+
+A simple command menu in a dialog.
+
+<ComponentPreview name="command-basic" />
+
+## Shortcuts
+
+<ComponentPreview name="command-shortcuts" />
+
+## Groups
+
+A command menu with groups, icons and separators.
+
+<ComponentPreview name="command-groups" />
+
+## Scrollable
+
+Scrollable command menu with multiple items.
+
+<ComponentPreview name="command-scrollable" />
+
+## RTL
+
+To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
+
+<ComponentPreview name="command-rtl" direction="rtl" align="start" previewClassName="h-[24.5rem]" />
+
+## API Reference
+
+### Command
+
+`value` is the item that is highlighted.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `label` | `string` | - |
+| `shouldFilter` | `boolean` | `true` |
+| `value` | `string \| null` | `null` |
+| `defaultValue` | `string` | `""` |
+| `onValueChange` | `(value: string, event: Event) => void` | - |
+| `loop` | `boolean` | `false` |
+| `disablePointerSelection` | `boolean` | `false` |
+| `vimBindings` | `boolean` | `true` |
+
+### CommandDialog
+
+A [Dialog](/docs/components/dialog) around a `Command`. The title and the description are read aloud and not shown.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `title` | `string` | `"Command Palette"` |
+| `description` | `string` | `"Search for a command to run..."` |
+| `showCloseButton` | `boolean` | `false` |
+
+### CommandInput
+
+Takes every attribute of an `<input>`, and:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `string \| null` | `null` |
+| `onValueChange` | `(value: string, event: Event) => void` | - |
+
+### CommandItem
+
+Without a `value` its text is one. `keywords` are found too, and `forceMount` shows the item whatever is typed.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `string` | - |
+| `keywords` | `string[]` | - |
+| `disabled` | `boolean` | `false` |
+| `forceMount` | `boolean` | `false` |
+| `onSelect` | `(value: string, event: Event) => void` | - |
+
+### CommandGroup
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `heading` | `Children` | - |
+| `value` | `string` | - |
+| `forceMount` | `boolean` | `false` |
+
+### CommandList, CommandEmpty, CommandLoading, CommandSeparator, CommandShortcut
+
+`CommandLoading` takes `progress` and a `label`, `CommandSeparator` `alwaysRender`.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `class` | `string` | - |

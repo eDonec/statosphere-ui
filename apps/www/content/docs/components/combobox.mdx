@@ -1,0 +1,369 @@
+---
+title: Combobox
+description: Autocomplete input with a list of suggestions.
+---
+
+<ComponentPreview name="combobox-demo" />
+
+## Installation
+
+<Install name="combobox" />
+
+## Usage
+
+```tsx showLineNumbers
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+} from "@/components/ui/combobox"
+
+const frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"]
+
+export function ExampleCombobox() {
+  return (
+    <Combobox items={frameworks}>
+      <ComboboxInput placeholder="Select a framework" />
+      <ComboboxContent>
+        <ComboboxEmpty>No items found.</ComboboxEmpty>
+        <ComboboxList
+          children={(item) => (
+            <ComboboxItem value={item}>
+              {item}
+            </ComboboxItem>
+          )}
+        />
+      </ComboboxContent>
+    </Combobox>
+  )
+}
+```
+
+## Composition
+
+### Simple
+
+A single-line input and a flat list (see [Basic](#basic)).
+
+```text
+Combobox
+├── ComboboxInput
+└── ComboboxContent
+    ├── ComboboxEmpty
+    └── ComboboxList
+        ├── ComboboxItem
+        └── ComboboxItem
+```
+
+### With chips
+
+Multi-select with `multiple`, chips, and a chips input (see [Multiple](#multiple)).
+
+```text
+Combobox
+├── ComboboxChips
+│   ├── ComboboxValue
+│   │   └── ComboboxChip
+│   └── ComboboxChipsInput
+└── ComboboxContent
+    ├── ComboboxEmpty
+    └── ComboboxList
+        ├── ComboboxItem
+        └── ComboboxItem
+```
+
+### With groups and collection
+
+Nested items per group using `ComboboxCollection` inside each `ComboboxGroup`, with a separator between groups (see [Groups](#groups)).
+
+```text
+Combobox
+├── ComboboxInput
+└── ComboboxContent
+    ├── ComboboxEmpty
+    └── ComboboxList
+        ├── ComboboxGroup
+        │   ├── ComboboxLabel
+        │   └── ComboboxCollection
+        │       ├── ComboboxItem
+        │       └── ComboboxItem
+        ├── ComboboxSeparator
+        └── ComboboxGroup
+            ├── ComboboxLabel
+            └── ComboboxCollection
+                ├── ComboboxItem
+                └── ComboboxItem
+```
+
+## Custom Items
+
+Use `itemToStringValue` when your items are objects.
+
+```tsx showLineNumbers
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+} from "@/components/ui/combobox"
+
+type Framework = {
+  label: string
+  value: string
+}
+
+const frameworks: Framework[] = [
+  { label: "Next.js", value: "next" },
+  { label: "SvelteKit", value: "sveltekit" },
+  { label: "Nuxt", value: "nuxt" },
+]
+
+export function ExampleComboboxCustomItems() {
+  return (
+    <Combobox
+      items={frameworks}
+      itemToStringValue={(framework) => framework.label}
+    >
+      <ComboboxInput placeholder="Select a framework" />
+      <ComboboxContent>
+        <ComboboxEmpty>No items found.</ComboboxEmpty>
+        <ComboboxList
+          children={(framework) => (
+            <ComboboxItem value={framework}>
+              {framework.label}
+            </ComboboxItem>
+          )}
+        />
+      </ComboboxContent>
+    </Combobox>
+  )
+}
+```
+
+## Multiple Selection
+
+Use `multiple` with chips for multi-select behavior.
+
+```tsx showLineNumbers
+import {
+  Combobox,
+  ComboboxChip,
+  ComboboxChips,
+  ComboboxChipsInput,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxItem,
+  ComboboxList,
+  ComboboxValue,
+} from "@/components/ui/combobox"
+
+const frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"]
+
+export function ExampleComboboxMultiple() {
+  return (
+    <Combobox
+      items={frameworks}
+      multiple
+    >
+      <ComboboxChips>
+        <ComboboxValue
+          children={(values) => (
+            <>
+              {values.map((item: string) => (
+                <ComboboxChip>{item}</ComboboxChip>
+              ))}
+              <ComboboxChipsInput placeholder="Add framework" />
+            </>
+          )}
+        />
+      </ComboboxChips>
+      <ComboboxContent>
+        <ComboboxEmpty>No items found.</ComboboxEmpty>
+        <ComboboxList
+          children={(item) => (
+            <ComboboxItem value={item}>
+              {item}
+            </ComboboxItem>
+          )}
+        />
+      </ComboboxContent>
+    </Combobox>
+  )
+}
+```
+
+## Basic
+
+A simple combobox with a list of frameworks.
+
+<ComponentPreview name="combobox-basic" />
+
+## Multiple
+
+A combobox with multiple selection using `multiple` and `ComboboxChips`.
+
+<ComponentPreview name="combobox-multiple" />
+
+## Clear Button
+
+Use the `showClear` prop to show a clear button.
+
+<ComponentPreview name="combobox-clear" />
+
+## Groups
+
+Use `ComboboxGroup` and `ComboboxSeparator` to group items.
+
+<ComponentPreview name="combobox-groups" />
+
+## Custom Items
+
+You can render a custom component inside `ComboboxItem`.
+
+<ComponentPreview name="combobox-custom" />
+
+## Invalid
+
+Use the `aria-invalid` prop to make the combobox invalid.
+
+<ComponentPreview name="combobox-invalid" />
+
+## Disabled
+
+Use the `disabled` prop to disable the combobox.
+
+<ComponentPreview name="combobox-disabled" />
+
+## Auto Highlight
+
+Use the `autoHighlight` prop to automatically highlight the first item on filter.
+
+<ComponentPreview name="combobox-auto-highlight" />
+
+## Popup
+
+You can trigger the combobox from a button or any other component by using the `render` prop. Move the `ComboboxInput` inside the `ComboboxContent`.
+
+<ComponentPreview name="combobox-popup" />
+
+## Input Group
+
+You can add an addon to the combobox by using the `InputGroupAddon` component inside the `ComboboxInput`.
+
+<ComponentPreview name="combobox-input-group" />
+
+## RTL
+
+To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
+
+<ComponentPreview name="combobox-rtl" direction="rtl" align="start" />
+
+## API Reference
+
+### Combobox
+
+The root. `items` is the list, or a list of groups `{ items }`. With `limit` no more than so many are shown, and `filter={null}` leaves the filtering to you.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `items` | `Value[] \| { items: Value[] }[]` | `[]` |
+| `value` | `Value \| Value[] \| null` | - |
+| `defaultValue` | `Value \| Value[] \| null` | `null` |
+| `onValueChange` | `(value, event: Event) => void` | - |
+| `multiple` | `boolean` | `false` |
+| `open` | `boolean` | - |
+| `defaultOpen` | `boolean` | `false` |
+| `onOpenChange` | `(open: boolean, event: Event) => void` | - |
+| `inputValue` | `string` | - |
+| `defaultInputValue` | `string` | - |
+| `onInputValueChange` | `(text: string, event: Event) => void` | - |
+| `onItemHighlighted` | `(value: Value \| null, event: Event) => void` | - |
+| `autoHighlight` | `boolean \| "always"` | `false` |
+| `openOnInputClick` | `boolean` | `true` |
+| `loopFocus` | `boolean` | `true` |
+| `modal` | `boolean` | `false` |
+| `filter` | `null` | - |
+| `limit` | `number` | `-1` |
+| `itemToStringLabel` | `(value: Value) => string` | - |
+| `itemToStringValue` | `(value: Value) => string` | - |
+| `isItemEqualToValue` | `(item: Value, value: Value) => boolean` | - |
+| `name` | `string` | - |
+| `form` | `string` | - |
+| `required` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+| `readOnly` | `boolean` | `false` |
+
+### ComboboxInput
+
+Takes every attribute of an `<input>`, and:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `showTrigger` | `boolean` | `true` |
+| `showClear` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+
+### ComboboxContent
+
+A `popover`, placed with CSS anchor positioning. It turns to the other side where there is no room. `anchor` is the name of another anchor to stand at.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `side` | `"top" \| "bottom" \| "left" \| "right" \| "inline-start" \| "inline-end"` | `"bottom"` |
+| `align` | `"start" \| "center" \| "end"` | `"start"` |
+| `sideOffset` | `number` | `6` |
+| `alignOffset` | `number` | `0` |
+| `anchor` | `string` | - |
+
+### ComboboxList, ComboboxCollection
+
+Its child is a function that writes one item. A list is filled in the browser from what it wrote at build time.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `children` | `Children \| ((item, index: number) => Children)` | - |
+
+### ComboboxItem
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `Value` | `null` |
+| `disabled` | `boolean` | `false` |
+
+### ComboboxValue
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `placeholder` | `Children` | - |
+| `children` | `Children \| ((value) => Children)` | - |
+
+### ComboboxGroup, ComboboxLabel, ComboboxSeparator, ComboboxEmpty
+
+`ComboboxGroup` takes the `items` of the group for a `ComboboxCollection` inside it.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `items` | `Value[]` | `[]` |
+
+### ComboboxTrigger, ComboboxClear
+
+Two buttons, for a popup with the input inside and for one more way to clear.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `Render` | - |
+
+### ComboboxChips, ComboboxChip, ComboboxChipsInput
+
+The choices of a `multiple` combobox. Backspace takes the last one away.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `showRemove` | `boolean` | `true` |
+
+`event.preventDefault()` in a change handler refuses the change.

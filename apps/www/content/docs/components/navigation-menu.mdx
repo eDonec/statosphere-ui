@@ -1,0 +1,136 @@
+---
+title: Navigation Menu
+description: A collection of links for navigating websites.
+---
+
+<ComponentPreview name="navigation-menu-demo" previewClassName="h-96" />
+
+## Installation
+
+<Install name="navigation-menu" />
+
+## Usage
+
+```tsx showLineNumbers
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@/components/ui/navigation-menu"
+```
+
+```tsx showLineNumbers
+<NavigationMenu>
+  <NavigationMenuList>
+    <NavigationMenuItem>
+      <NavigationMenuTrigger>Item One</NavigationMenuTrigger>
+      <NavigationMenuContent>
+        <NavigationMenuLink>Link</NavigationMenuLink>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+  </NavigationMenuList>
+</NavigationMenu>
+```
+
+## Composition
+
+Use the following composition to build a `NavigationMenu`:
+
+```text
+NavigationMenu
+├── NavigationMenuList
+│   ├── NavigationMenuItem
+│   │   ├── NavigationMenuTrigger
+│   │   └── NavigationMenuContent
+│   │       ├── NavigationMenuLink
+│   │       └── NavigationMenuLink
+│   └── NavigationMenuItem
+│       └── NavigationMenuLink
+└── NavigationMenuIndicator
+```
+
+## Link Component
+
+`NavigationMenuLink` is an `<a>`. Use the `render` prop to compose a link component of your own.
+
+```tsx showLineNumbers
+import {
+  NavigationMenuItem,
+  NavigationMenuLink,
+  navigationMenuTriggerStyle,
+} from "@/components/ui/navigation-menu"
+
+export function NavigationMenuDemo() {
+  return (
+    <NavigationMenuItem>
+      <NavigationMenuLink
+        href="/docs"
+        class={navigationMenuTriggerStyle()}
+      >
+        Documentation
+      </NavigationMenuLink>
+    </NavigationMenuItem>
+  )
+}
+```
+
+## RTL
+
+To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
+
+<ComponentPreview name="navigation-menu-rtl" direction="rtl" previewClassName="h-96" />
+
+## API Reference
+
+### NavigationMenu
+
+A `<nav>`. The delays are in milliseconds.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `string \| number \| null` | - |
+| `defaultValue` | `string \| number \| null` | `null` |
+| `onValueChange` | `(value, event: Event) => void` | - |
+| `align` | `"start" \| "center" \| "end"` | `"start"` |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+| `delay` | `number` | `50` |
+| `closeDelay` | `number` | `50` |
+
+### NavigationMenuItem
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `string \| number` | - |
+| `render` | `Render` | - |
+
+### NavigationMenuTrigger
+
+A `<button>`, or the element in `render`. `navigationMenuTriggerStyle()` gives a link the same look.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `Render` | - |
+| `disabled` | `boolean` | `false` |
+
+### NavigationMenuContent
+
+What the item shows. It is in the page from the start, so its links can be found without script.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `Render` | - |
+
+### NavigationMenuLink
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `active` | `boolean` | `false` |
+| `closeOnClick` | `boolean` | `false` |
+| `render` | `Render` | - |
+
+### NavigationMenuIndicator, NavigationMenuPositioner
+
+The arrow under the open trigger, and the place of the popup, which takes `side`, `align`, `sideOffset` and `alignOffset`.

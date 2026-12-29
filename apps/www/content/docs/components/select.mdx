@@ -1,0 +1,185 @@
+---
+title: Select
+description: Displays a list of options for the user to pick from, triggered by a button.
+---
+
+<ComponentPreview name="select-demo" />
+
+## Installation
+
+<Install name="select" />
+
+## Usage
+
+```tsx showLineNumbers
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+```
+
+```tsx showLineNumbers fragment
+const items = [
+  { label: "Light", value: "light" },
+  { label: "Dark", value: "dark" },
+  { label: "System", value: "system" },
+]
+
+<Select items={items}>
+  <SelectTrigger class="w-[180px]">
+    <SelectValue placeholder="Theme" />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectGroup>
+      {items.map((item) => (
+        <SelectItem value={item.value}>
+          {item.label}
+        </SelectItem>
+      ))}
+    </SelectGroup>
+  </SelectContent>
+</Select>
+```
+
+## Composition
+
+Use the following composition to build a `Select`:
+
+```text
+Select
+├── SelectTrigger
+│   └── SelectValue
+└── SelectContent
+    ├── SelectGroup
+    │   ├── SelectLabel
+    │   ├── SelectItem
+    │   └── SelectItem
+    ├── SelectSeparator
+    └── SelectGroup
+        ├── SelectLabel
+        ├── SelectItem
+        └── SelectItem
+```
+
+## Align Item With Trigger
+
+Use `alignItemWithTrigger` on `SelectContent` to control whether the selected item aligns with the trigger. When `true` (default), the popup positions so the selected item appears over the trigger. When `false`, the popup aligns to the trigger edge.
+
+<ComponentPreview name="select-align-item" />
+
+## Groups
+
+Use `SelectGroup`, `SelectLabel`, and `SelectSeparator` to organize items.
+
+<ComponentPreview name="select-groups" />
+
+## Scrollable
+
+A select with many items that scrolls.
+
+<ComponentPreview name="select-scrollable" />
+
+## Disabled
+
+<ComponentPreview name="select-disabled" />
+
+## Invalid
+
+Add the `data-invalid` attribute to the `Field` component and the `aria-invalid` attribute to the `SelectTrigger` component to show an error state.
+
+```tsx showLineNumbers /data-invalid/ /aria-invalid/
+<Field data-invalid>
+  <FieldLabel>Fruit</FieldLabel>
+  <SelectTrigger aria-invalid>
+    <SelectValue />
+  </SelectTrigger>
+</Field>
+```
+
+<ComponentPreview name="select-invalid" />
+
+## RTL
+
+To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
+
+<ComponentPreview name="select-rtl" direction="rtl" />
+
+## API Reference
+
+### Select
+
+The root. A value may be a text, a number or an object. `null` is no choice.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `items` | `{ label, value }[] \| Record<string, Children>` | - |
+| `value` | `Value \| Value[] \| null` | - |
+| `defaultValue` | `Value \| Value[] \| null` | `null` |
+| `onValueChange` | `(value, event: Event) => void` | - |
+| `multiple` | `boolean` | `false` |
+| `open` | `boolean` | - |
+| `defaultOpen` | `boolean` | `false` |
+| `onOpenChange` | `(open: boolean, event: Event) => void` | - |
+| `modal` | `boolean` | `true` |
+| `highlightItemOnHover` | `boolean` | `true` |
+| `itemToStringLabel` | `(value: Value) => string` | - |
+| `itemToStringValue` | `(value: Value) => string` | - |
+| `isItemEqualToValue` | `(item: Value, value: Value) => boolean` | - |
+| `name` | `string` | - |
+| `form` | `string` | - |
+| `required` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+| `readOnly` | `boolean` | `false` |
+
+### SelectTrigger
+
+A `<button>`.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `"sm" \| "default"` | `"default"` |
+| `class` | `string` | - |
+
+### SelectValue
+
+The label of what is chosen. Its children may be a function of the value.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `placeholder` | `Children` | - |
+| `children` | `Children \| ((value) => Children)` | - |
+
+### SelectContent
+
+A `popover`, placed with CSS anchor positioning. It turns to the other side where there is no room.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `alignItemWithTrigger` | `boolean` | `true` |
+| `side` | `"top" \| "bottom" \| "left" \| "right" \| "inline-start" \| "inline-end"` | `"bottom"` |
+| `align` | `"start" \| "center" \| "end"` | `"center"` |
+| `sideOffset` | `number` | `4` |
+| `alignOffset` | `number` | `0` |
+| `class` | `string` | - |
+
+### SelectItem
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `Value` | `null` |
+| `label` | `string` | - |
+| `disabled` | `boolean` | `false` |
+
+### SelectGroup, SelectLabel, SelectSeparator
+
+The label names the group for assistive technology.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `class` | `string` | - |
+
+`event.preventDefault()` in a change handler refuses the change.

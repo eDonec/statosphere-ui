@@ -147,6 +147,7 @@ export function MenuPopup({ sub = false, finalFocus, side = "bottom", align = "s
 }
 
 export type MenuItemProps = Omit<Props<"div">, "disabled"> & { disabled?: boolean; closeOnClick?: boolean; label?: string };
+export type MenuActionProps = MenuItemProps & { render?: Render };
 
 const itemAttributes = (role: string, disabled: boolean, closeOnClick: boolean, label: string | undefined): Attributes => ({
   role,
@@ -156,9 +157,16 @@ const itemAttributes = (role: string, disabled: boolean, closeOnClick: boolean, 
   "data-label": label,
 });
 
-export function MenuItem({ disabled = false, closeOnClick = true, label, ...props }: MenuItemProps) {
+export function MenuItem({ disabled = false, closeOnClick = true, label, render, children, ...props }: MenuActionProps) {
   const off = $use(MenuDisabled);
-  return <div {...itemAttributes("menuitem", disabled || off, closeOnClick, label)} {...props} />;
+  const attributes = itemAttributes("menuitem", disabled || off, closeOnClick, label);
+  return render ? (
+    <Part render={render} attributes={{ ...attributes, ...(props as Attributes) }} children={children} />
+  ) : (
+    <div {...attributes} {...props}>
+      {children}
+    </div>
+  );
 }
 
 export type MenuSubTriggerProps = Omit<Props<"div">, "disabled"> & { disabled?: boolean; label?: string; openOnHover?: boolean; delay?: number; closeDelay?: number };

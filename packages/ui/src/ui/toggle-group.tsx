@@ -124,7 +124,7 @@ export function ToggleGroupItem({
 }: ToggleGroupItemProps) {
   const group = $use(Group);
   const id = $id();
-  const own = value || id;
+  const own = $derived(value || id);
   const drawn = { variant: group.variant ?? variant, size: group.size ?? size };
   return (
     <button

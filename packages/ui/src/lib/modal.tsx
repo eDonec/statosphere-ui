@@ -1,6 +1,7 @@
 import type { Children } from "statosphere";
 import behaviour, { type ModalOptions } from "../behaviours/modal.client";
 import { cn } from "./cn";
+import { Opening, type OpenProps } from "./opening";
 import type { Props } from "./props";
 import { ButtonPart, type PartProps } from "./slot";
 
@@ -16,7 +17,7 @@ export const Modal = $context<Root>();
 const Outside = $context<Root | null>(null);
 const Inside = $context<boolean>(false);
 
-export interface ModalRootProps {
+export interface ModalRootProps extends OpenProps {
   id?: string;
   defaultOpen?: boolean;
   modal?: boolean | "trap-focus";
@@ -24,7 +25,7 @@ export interface ModalRootProps {
   children?: Children;
 }
 
-export function ModalRoot({ id: given, defaultOpen, modal = true, disablePointerDismissal = false, children }: ModalRootProps) {
+export function ModalRoot({ id: given, modal = true, disablePointerDismissal = false, open, defaultOpen, onOpenChange, onOpenChangeComplete, children }: ModalRootProps) {
   const own = $id();
   const id = given ?? own;
   const nested = $use(Inside);
@@ -33,13 +34,14 @@ export function ModalRoot({ id: given, defaultOpen, modal = true, disablePointer
     modal: modal === true,
     dismissable: !disablePointerDismissal,
     nested,
-    options: { open: defaultOpen || undefined, trap: modal === "trap-focus" || undefined },
+    options: { open: (open === undefined && defaultOpen) || undefined, trap: modal === "trap-focus" || undefined },
   };
   return (
     <Modal.Provider value={root}>
       <Outside.Provider value={root}>
         <Inside.Provider value={true}>{children}</Inside.Provider>
       </Outside.Provider>
+      {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id} open={open} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
     </Modal.Provider>
   );
 }
@@ -56,7 +58,7 @@ export function ModalTrigger({ handle, modal, ...props }: ModalTriggerProps) {
 
 export function ModalClose(props: PartProps) {
   const { id, modal } = $use(Modal);
-  return <ButtonPart attributes={{ commandfor: id, command: modal ? "close" : "hide-popover" }} {...props} />;
+  return <ButtonPart attributes={{ commandfor: id, command: modal ? "request-close" : "hide-popover" }} {...props} />;
 }
 
 export interface ModalFocus {
@@ -90,7 +92,7 @@ export function ModalOverlay({ class: look, ...props }: Props<"button">) {
       tabindex={-1}
       aria-hidden="true"
       hidden={!modal}
-      {...(dismissable ? { commandfor: id, command: "close" } : {})}
+      {...(dismissable ? { commandfor: id, command: "request-close" } : {})}
       class={cn("cursor-auto outline-none", look, nested && "opacity-0")}
       {...props}
     />

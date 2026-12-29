@@ -1,5 +1,5 @@
 import type { Locator, Page } from "@playwright/test";
-import { expect, settled, test } from "./support.ts";
+import { expect, holdIdle, settled, test } from "./support.ts";
 
 const all = (page: Page): Locator => page.locator("[data-sonner-toast]");
 const toaster = (page: Page, side = "right"): Locator => page.locator(`[data-sonner-toaster][data-x-position=${side}]`);
@@ -21,6 +21,26 @@ const pull = async (page: Page, x: number, y: number, rest = 0): Promise<void> =
 const hold = (page: Page): Promise<void> => page.evaluate(() => void window.sonner("Held", { duration: Infinity }));
 
 test.describe("Sonner", () => {
+  test("shows what was said before its script came, each at its own Toaster", async ({ page }) => {
+    const idle = await holdIdle(page);
+    await page.goto("/sonner/Late/");
+    await page.waitForFunction(() => window.sonner);
+    await page.evaluate(() => {
+      window.sonner("Closed again", { id: "gone" });
+      window.sonner("First", { duration: Infinity });
+      window.sonner.loading("Second", { id: "two" });
+      window.sonner.success("Second, done", { id: "two", duration: Infinity });
+      window.sonner("Elsewhere", { toasterId: "second", duration: Infinity });
+      window.sonner.dismiss("gone");
+    });
+    await expect(all(page)).toHaveCount(0);
+    await idle();
+    await expect(toaster(page).locator("[data-title]")).toHaveText(["Second, done", "First"]);
+    await expect(toaster(page, "left").locator("[data-title]")).toHaveText(["Elsewhere"]);
+    await page.evaluate(() => void window.sonner("Third", { duration: Infinity }));
+    await expect(all(page)).toHaveCount(4);
+  });
+
   test("is there, and goes after its time", async ({ page, visit }) => {
     await visit("sonner/Basic");
     await page.getByTestId("default-button").click();

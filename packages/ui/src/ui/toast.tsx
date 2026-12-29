@@ -2,7 +2,8 @@ import type { Children } from "statosphere";
 import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
 import type { Props } from "../lib/props";
-import { type ToastManager, type ToastObject, runToasts, toast as shared } from "../lib/toast";
+import { type ToastManager, type ToastObject, toast as shared } from "../lib/toast";
+import { runToasts } from "../lib/toast-view";
 import { Button, type ButtonProps } from "./button";
 
 export type { ToastActionProps, ToastManager, ToastObject, ToastOptions, ToastPromise, ToastUpdate } from "../lib/toast";

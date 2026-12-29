@@ -734,3 +734,63 @@ export function CardRefusesClose() {
     </div>
   );
 }
+
+export function PopSeveral() {
+  let open = $state(false);
+  let active = $state<string | null>(null);
+  return (
+    <div>
+      <Popover open={open} triggerId={active} onOpenChange={(next) => (open = next)}>
+        <PopoverTrigger id="first">First</PopoverTrigger>
+        <PopoverTrigger id="second">Second</PopoverTrigger>
+        <PopoverContent data-testid="content" side="bottom" align="start">
+          <button type="button" onClick={() => (open = false)}>Shut</button>
+        </PopoverContent>
+      </Popover>
+      <button type="button" onClick={() => { active = "first"; open = true; }}>By the first</button>
+      <button type="button" onClick={() => { active = "second"; open = true; }}>By the second</button>
+      <button type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => { active = "second"; open = true; }}>Without focus</button>
+    </div>
+  );
+}
+
+export const PopSecond = () => (
+  <Popover open triggerId="second">
+    <PopoverTrigger id="first">First</PopoverTrigger>
+    <PopoverTrigger id="second">Second</PopoverTrigger>
+    <PopoverContent data-testid="content">Content</PopoverContent>
+  </Popover>
+);
+
+export function PopHover() {
+  let open = $state(false);
+  return (
+    <div>
+      <Popover open={open} onOpenChange={(next) => (open = next)}>
+        <PopoverTrigger openOnHover delay={0}>Open</PopoverTrigger>
+        <PopoverContent data-testid="content">Content</PopoverContent>
+      </Popover>
+      <button type="button" onClick={() => (open = true)}>Show</button>
+    </div>
+  );
+}
+
+export function PopNested() {
+  let open = $state(false);
+  return (
+    <div>
+      <Popover>
+        <PopoverTrigger>Parent</PopoverTrigger>
+        <PopoverContent data-testid="parent">
+          <button type="button" onClick={() => (open = true)}>Open child</button>
+          <Popover open={open} triggerId="reference" onOpenChange={(next) => (open = next)}>
+            <PopoverTrigger id="reference">Reference</PopoverTrigger>
+            <PopoverContent data-testid="content">
+              <button type="button" onClick={() => (open = false)}>Close child</button>
+            </PopoverContent>
+          </Popover>
+        </PopoverContent>
+      </Popover>
+    </div>
+  );
+}

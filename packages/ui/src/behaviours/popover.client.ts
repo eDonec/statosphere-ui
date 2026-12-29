@@ -1,11 +1,19 @@
-import { reflect, shield, tabbables, triggersOf } from "./popup";
+import { follow, opener, reflect, shield, tabbables, triggersOf } from "./popup";
 
 export default (popup: HTMLElement, { open }: { open?: boolean }) => {
   const stop = new AbortController();
   const { signal } = stop;
   const triggers = triggersOf(popup);
   let touched = false;
+  let pressed: HTMLElement | undefined;
   let source: HTMLElement | undefined;
+  let before: Element | null = null;
+  const begin = (): void => {
+    before = document.activeElement;
+    source = pressed ?? document.getElementById(popup.dataset.trigger ?? "") ?? undefined;
+    if (source) follow(popup, source, false);
+    if (!pressed && before !== document.body) source = undefined;
+  };
   shield(popup, signal);
 
   popup.addEventListener(
@@ -30,19 +38,28 @@ export default (popup: HTMLElement, { open }: { open?: boolean }) => {
   popup.addEventListener(
     "beforetoggle",
     (event) => {
-      if (event.target === popup && event.newState === "closed" && popup.contains(document.activeElement)) source?.focus({ preventScroll: true });
+      if (event.target !== popup) return;
+      if (event.newState === "open") begin();
+      else if (popup.contains(document.activeElement)) (source ?? (before === document.body ? opener(popup) : (before as HTMLElement | null)))?.focus({ preventScroll: true });
     },
     { signal },
   );
   popup.addEventListener(
     "focusout",
     ({ relatedTarget }) => {
-      if (relatedTarget instanceof Node && ![popup, ...triggers].some((area) => area.contains(relatedTarget))) popup.hidePopover();
+      if (relatedTarget instanceof Node && ![popup, ...triggers].some((area) => area.contains(relatedTarget)) && popup.dispatchEvent(new Event("cancel", { cancelable: true }))) popup.hidePopover();
     },
     { signal },
   );
   for (const trigger of triggers) {
-    trigger.addEventListener("click", () => (source = trigger), { signal });
+    trigger.addEventListener(
+      "click",
+      () => {
+        pressed = trigger;
+        setTimeout(() => (pressed = undefined));
+      },
+      { signal },
+    );
     trigger.addEventListener(
       "pointerdown",
       ({ pointerType }) => {
@@ -53,6 +70,7 @@ export default (popup: HTMLElement, { open }: { open?: boolean }) => {
     );
   }
   if (open) popup.showPopover();
+  else if (popup.matches(":popover-open")) begin();
   reflect(popup, popup.matches(":popover-open"));
 
   return () => stop.abort();

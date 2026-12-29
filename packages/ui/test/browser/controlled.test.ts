@@ -1,0 +1,216 @@
+import type { Locator, Page } from "@playwright/test";
+import { expect, test } from "./support.ts";
+
+const list = (page: Page): Locator => page.getByRole("listbox");
+const option = (page: Page, name: string): Locator => page.getByRole("option", { name, exact: true });
+const button = (page: Page, name: string): Locator => page.getByRole("button", { name, exact: true });
+const said = (page: Page): Locator => page.locator("output");
+
+test.describe("Select from the page", () => {
+  const trigger = (page: Page): Locator => page.getByRole("combobox", { name: "Font" });
+
+  test("shows the value, and follows it before the popup was ever open", async ({ page, visit }) => {
+    await visit("controlled/SelectValues");
+    await expect(trigger(page)).toHaveText("Serif");
+    await button(page, "Mono").click();
+    await expect(trigger(page)).toHaveText("Monospace");
+    await trigger(page).click();
+    await expect(option(page, "Monospace")).toHaveAttribute("aria-selected", "true");
+    await expect(option(page, "Serif")).toHaveAttribute("aria-selected", "false");
+  });
+
+  test("reports a choice once, and the page takes it", async ({ page, visit, calls }) => {
+    await visit("controlled/SelectValues");
+    await trigger(page).click();
+    await option(page, "Sans-serif").click();
+    await expect(said(page)).toHaveText("sans");
+    await expect(trigger(page)).toHaveText("Sans-serif");
+    await expect(list(page)).toHaveCount(0);
+    expect(await calls("value")).toEqual([["sans"]]);
+  });
+
+  test("null empties it, and nothing is selected", async ({ page, visit, calls }) => {
+    await visit("controlled/SelectValues");
+    await button(page, "None").click();
+    await expect(trigger(page)).toHaveText("Choose");
+    await expect(trigger(page)).toHaveAttribute("data-placeholder", "");
+    await trigger(page).click();
+    await expect(page.locator("[role=option][aria-selected=true]")).toHaveCount(0);
+    expect(await calls("value")).toEqual([]);
+  });
+
+  test("keeps the value when the page does not take the choice", async ({ page, visit, calls }) => {
+    await visit("controlled/SelectFixed");
+    await trigger(page).click();
+    await option(page, "Monospace").click();
+    expect(await calls("value")).toEqual([["mono"]]);
+    await expect(trigger(page)).toHaveText("Sans-serif");
+    await button(page, "Serif").click();
+    await expect(trigger(page)).toHaveText("Serif");
+  });
+
+  test("open follows the page and reports what the reader asks for", async ({ page, visit, calls }) => {
+    await visit("controlled/SelectOpen");
+    await button(page, "Toggle").click();
+    await expect(list(page)).toBeVisible();
+    expect(await calls("open")).toEqual([]);
+    await page.keyboard.press("Escape");
+    await expect(list(page)).toHaveCount(0);
+    await expect(said(page)).toHaveText("closed");
+    await trigger(page).click();
+    await expect(list(page)).toBeVisible();
+    await expect(said(page)).toHaveText("open");
+    expect(await calls("open")).toEqual([[false], [true]]);
+  });
+
+  test("open on the first render, with its value selected", async ({ page, visit }) => {
+    await visit("controlled/SelectBegins");
+    await expect(list(page)).toBeVisible();
+    await expect(option(page, "Monospace")).toHaveAttribute("aria-selected", "true");
+    await option(page, "Serif").click();
+    await expect(list(page)).toHaveCount(0);
+    await expect(said(page)).toHaveText("closed");
+    await expect(trigger(page)).toHaveText("Serif");
+  });
+
+  test("without state it reports opening and closing once each", async ({ page, visit, calls }) => {
+    await visit("controlled/SelectReports");
+    await trigger(page).click();
+    await expect(list(page)).toBeVisible();
+    expect(await calls("open")).toEqual([[true]]);
+    await option(page, "Serif").click();
+    await expect(list(page)).toHaveCount(0);
+    expect(await calls("open")).toEqual([[true], [false]]);
+    expect(await calls("value")).toEqual([["serif"]]);
+  });
+
+  test("preventDefault() keeps it closed", async ({ page, visit, calls }) => {
+    await visit("controlled/SelectRefuses");
+    await trigger(page).click();
+    await expect.poll(() => calls("open")).toEqual([[true]]);
+    await expect(list(page)).toHaveCount(0);
+    await expect(trigger(page)).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("disabled follows the page", async ({ page, visit }) => {
+    await visit("controlled/SelectDisabled");
+    await expect(trigger(page)).toBeDisabled();
+    await button(page, "Toggle").click();
+    await expect(trigger(page)).toBeEnabled();
+    await trigger(page).click();
+    await expect(list(page)).toBeVisible();
+    await page.keyboard.press("Escape");
+    await button(page, "Toggle").click();
+    await expect(trigger(page)).toBeDisabled();
+  });
+
+  test("several values follow the page, also while it is open", async ({ page, visit, calls }) => {
+    await visit("controlled/SelectSeveral");
+    await trigger(page).click();
+    await option(page, "Serif").click();
+    await expect(said(page)).toHaveText("sans serif");
+    expect(await calls("value")).toEqual([[["sans", "serif"]]]);
+    await button(page, "Two").evaluate((element: HTMLElement) => element.click());
+    await expect(option(page, "Sans-serif")).toHaveAttribute("aria-selected", "false");
+    await expect(option(page, "Serif")).toHaveAttribute("aria-selected", "true");
+    await expect(option(page, "Monospace")).toHaveAttribute("aria-selected", "true");
+    await page.keyboard.press("Escape");
+    await expect(trigger(page)).toHaveText("Serif, Monospace");
+  });
+});
+
+test.describe("Combobox from the page", () => {
+  const field = (page: Page): Locator => page.getByRole("combobox", { name: "Fruit", exact: true });
+
+  test("the text comes from the first value and follows it", async ({ page, visit, calls }) => {
+    await visit("controlled/ComboboxValues");
+    await expect(field(page)).toHaveValue("Apple");
+    await button(page, "Cherry").click();
+    await expect(field(page)).toHaveValue("Cherry");
+    await field(page).click();
+    await expect(option(page, "Cherry")).toHaveAttribute("aria-selected", "true");
+    await option(page, "Banana").click();
+    await expect(said(page)).toHaveText("Banana");
+    await expect(field(page)).toHaveValue("Banana");
+    expect(await calls("value")).toEqual([["Banana"]]);
+    await button(page, "None").click();
+    await expect(field(page)).toHaveValue("");
+  });
+
+  test("the caret stays where a letter was put in the middle of the text of the page", async ({ page, visit }) => {
+    await visit("controlled/ComboboxText");
+    await field(page).click();
+    await page.keyboard.type("abcd");
+    await page.keyboard.press("ArrowLeft");
+    await page.keyboard.press("ArrowLeft");
+    await page.keyboard.type("X");
+    await expect(field(page)).toHaveValue("abXcd");
+    await expect(said(page)).toHaveText("abXcd");
+    expect(await field(page).evaluate((input: HTMLInputElement) => input.selectionStart)).toBe(3);
+  });
+
+  test("the text of the page filters", async ({ page, visit }) => {
+    await visit("controlled/ComboboxText");
+    await button(page, "Ban").click();
+    await expect(field(page)).toHaveValue("Ban");
+    await field(page).click();
+    await expect(option(page, "Banana")).toBeVisible();
+    await expect(page.getByRole("option")).toHaveCount(1);
+  });
+
+  test("open follows the page and reports what the reader asks for", async ({ page, visit, calls }) => {
+    await visit("controlled/ComboboxOpen");
+    await field(page).click();
+    await expect(list(page)).toBeVisible();
+    await expect(said(page)).toHaveText("open");
+    await option(page, "Apple").click();
+    await expect(list(page)).toHaveCount(0);
+    await expect(said(page)).toHaveText("closed");
+    expect(await calls("open")).toEqual([[true], [false]]);
+    await button(page, "Toggle").click();
+    await expect(list(page)).toBeVisible();
+  });
+
+  test("a choice does not close what the page holds open", async ({ page, visit, calls }) => {
+    await visit("controlled/ComboboxStays");
+    await expect(list(page)).toBeVisible();
+    await option(page, "Apple").click();
+    expect(await calls("value")).toEqual([["Apple"]]);
+    expect(await calls("open")).toEqual([[false]]);
+    await expect(list(page)).toBeVisible();
+    await button(page, "Close").evaluate((element: HTMLElement) => element.click());
+    await expect(list(page)).toHaveCount(0);
+  });
+
+  test("open={false} wins over defaultOpen", async ({ page, visit }) => {
+    await visit("controlled/ComboboxShut");
+    await expect(list(page)).toHaveCount(0);
+    await button(page, "Open it").click();
+    await expect(list(page)).toBeVisible();
+  });
+
+  test("several values can be emptied by the page", async ({ page, visit, calls }) => {
+    await visit("controlled/ComboboxSeveral");
+    const chips = page.locator("[data-slot=combobox-chip]");
+    await expect(chips).toHaveText(["Apple"]);
+    await page.getByRole("combobox", { name: "Fruits" }).click();
+    await option(page, "Banana").click();
+    await expect(chips).toHaveText(["Apple", "Banana"]);
+    expect(await calls("value")).toEqual([[["Apple", "Banana"]]]);
+    await button(page, "None").evaluate((element: HTMLElement) => element.click());
+    await expect(chips).toHaveCount(0);
+    await expect(page.locator("[role=option][aria-selected=true]")).toHaveCount(0);
+  });
+
+  test("without state it reports each thing once", async ({ page, visit, calls }) => {
+    await visit("controlled/ComboboxReports");
+    await field(page).click();
+    await page.keyboard.type("b");
+    await expect(page.getByRole("option")).toHaveCount(1);
+    await option(page, "Banana").click();
+    await expect(list(page)).toHaveCount(0);
+    expect(await calls("open")).toEqual([[true], [false]]);
+    expect(await calls("value")).toEqual([["Banana"]]);
+    expect(await calls("input")).toEqual([["b"], ["Banana"]]);
+  });
+});

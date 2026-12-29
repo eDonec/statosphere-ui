@@ -1,6 +1,6 @@
 import type { Locator, Page } from "@playwright/test";
 import type { ToastManager, ToastOptions, ToastUpdate } from "../../src/lib/toast.ts";
-import { expect, settled, test } from "./support.ts";
+import { expect, holdIdle, settled, test } from "./support.ts";
 
 type Quiet = Omit<ToastOptions, "onClose" | "onRemove" | "actionProps">;
 const all = (page: Page): Locator => page.locator("[data-slot=toast]");
@@ -51,6 +51,29 @@ const drag = (x: number, y: number): [number, number][] => [
 const styleOf = (at: Locator, name: string): Promise<string> => at.evaluate((element, key) => (element as HTMLElement).style.getPropertyValue(key), name);
 
 test.describe("Toast", () => {
+  test("shows what was said before its script came", async ({ page }) => {
+    const scripts: string[] = [];
+    page.on("request", (request) => request.resourceType() === "script" && scripts.push(request.url()));
+    const idle = await holdIdle(page);
+    await page.goto("/toast/Late/");
+    await page.waitForFunction(() => window.toasts);
+    await add(page, { id: "gone", title: "Closed again" });
+    await add(page, { id: "one", title: "First" });
+    await add(page, { id: "two", title: "Second", type: "loading" });
+    await update(page, "two", { title: "Second, done", type: "success" });
+    await close(page, "gone");
+    await expect(all(page)).toHaveCount(0);
+    expect(scripts.filter((url) => /toaster/.test(url))).toEqual([]);
+    const start = scripts.length;
+    await idle();
+    await expect(page.locator("[data-slot=toast-title]")).toHaveText(["Second, done", "First"]);
+    await expect(all(page).first().locator("[data-slot=toast-icon] svg")).toHaveCount(1);
+    expect(scripts.slice(start).some((url) => /toaster/.test(url))).toBe(true);
+    expect(await log(page)).toEqual(["close", "remove"]);
+    await add(page, { title: "Third" });
+    await expect(all(page)).toHaveCount(3);
+  });
+
   test.describe("manager", () => {
     test("adds a toast with its title, description and type, and returns its id", async ({ page, visit }) => {
       await visit("toast/Untimed");

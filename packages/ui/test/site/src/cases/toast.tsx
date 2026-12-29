@@ -33,6 +33,12 @@ function Sample({ children, ...props }: ToasterProps & { children?: Children }) 
 }
 
 export const Basic = () => <Sample />;
+export const Late = () => (
+  <>
+    <Expose />
+    <Toaster load="idle" timeout={0} />
+  </>
+);
 export const Untimed = () => <Sample timeout={0} />;
 export const Limited = () => <Sample limit={2} timeout={0} />;
 export const Short = () => (

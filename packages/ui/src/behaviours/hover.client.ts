@@ -65,7 +65,18 @@ export default (element: HTMLElement, { for: id, card, group: name, timeout = 40
     clearTimeout(wait);
     clearTimeout(leaving);
     wait = leaving = undefined;
-    if (isOpen()) popup.hidePopover();
+    if (isOpen() && popup.dispatchEvent(new Event("cancel", { cancelable: true }))) popup.hidePopover();
+  };
+  const place = (trigger: HTMLElement, at?: Point): void => {
+    trigger.toggleAttribute("data-popup-open", true);
+    popup.style.translate = "";
+    flip(popup, true, trigger);
+    if (card) reachLine(popup, trigger, at);
+    const arrow = popup.querySelector<HTMLElement>("[data-slot=tooltip-arrow]");
+    if (!arrow) return;
+    arrow.dataset.side = popup.dataset.side;
+    const box = trigger.getBoundingClientRect();
+    popup.style.setProperty("--arrow-x", `${box.left + box.width / 2 - popup.offsetLeft}px`);
   };
   const show = (trigger: HTMLElement, at?: Point): void => {
     clearTimeout(wait);
@@ -78,20 +89,19 @@ export default (element: HTMLElement, { for: id, card, group: name, timeout = 40
     if (group?.close !== hide) group?.close?.();
     if (group) group.close = hide;
     if (!isOpen()) popup.showPopover();
-    trigger.toggleAttribute("data-popup-open", true);
-    popup.style.translate = "";
-    flip(popup, true, trigger);
-    if (card) reachLine(popup, trigger, at);
-    const arrow = popup.querySelector<HTMLElement>("[data-slot=tooltip-arrow]");
-    if (!arrow) return;
-    arrow.dataset.side = popup.dataset.side;
-    const box = trigger.getBoundingClientRect();
-    popup.style.setProperty("--arrow-x", `${box.left + box.width / 2 - popup.offsetLeft}px`);
+    if (isOpen()) return place(trigger, at);
+    if (group?.close === hide) group.close = undefined;
+    hovered = 0;
+    delete popup.dataset.hovered;
   };
   const warm = (): boolean => !!group && (!!group.close || performance.now() < group.until);
 
   on(popup, "toggle", (event) => {
-    if (event.target !== popup || (event as ToggleEvent).newState === "open") return;
+    if (event.target !== popup) return;
+    if (isOpen()) {
+      if (source && source.dataset.popupOpen === undefined) place(source);
+      return;
+    }
     focused = false;
     hovered = 0;
     flip(popup, false, source);
@@ -182,7 +192,7 @@ export default (element: HTMLElement, { for: id, card, group: name, timeout = 40
     on(trigger, "focusin", (event) => {
       if (blocked || layer(event) !== trigger || !(event.target as Element).matches(":focus-visible")) return;
       show(trigger);
-      focused = true;
+      focused = isOpen();
     });
   }
   if (id) return () => stop.abort();

@@ -707,6 +707,7 @@ test.describe("Navigation Menu", () => {
         ["End", "end"],
       ] as const) {
         await visit(`navigation-menu/${name}`);
+        await page.evaluate((dir) => (document.documentElement.dir = dir), name === "Rtl" ? "rtl" : "ltr");
         await trigger(page, "Item 2").click();
         await settled(page);
         const from = await box(trigger(page, "Item 2"));

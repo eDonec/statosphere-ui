@@ -1,6 +1,7 @@
 import hover from "../behaviours/hover.client";
 import popover from "../behaviours/popover.client";
 import popoverFocus from "../behaviours/popover-focus.client";
+import quarter from "../behaviours/quarter.client";
 import severalTriggers from "../behaviours/several-triggers.client";
 import shield from "../behaviours/shield.client";
 import type { Children } from "statosphere";
@@ -104,6 +105,7 @@ export function PopoverContent({ side = "bottom", align = "center", sideOffset =
         {...props}
         use={popover.with({ open: open || undefined })}
       />
+      {align !== "center" && <span hidden use={quarter.with({ of: id })} />}
       {modal && <span hidden use={shield.with({ of: id })} />}
       {(initialFocus || finalFocus !== undefined) && <span hidden use={popoverFocus.with({ of: id, first: initialFocus, last: finalFocus })} />}
     </div>

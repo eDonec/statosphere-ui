@@ -122,6 +122,14 @@ export const Places = () => (
   </div>
 );
 
+export const OtherWay = () => (
+  <div>
+    {(["start", "end"] as const).map((align) => (
+      <Sample name={align} content={{ align, dir: "rtl" }} />
+    ))}
+  </div>
+);
+
 export const Corner = () => (
   <div style="position: absolute; top: 0; left: 200px">
     <Sample content={{ side: "top" }} />

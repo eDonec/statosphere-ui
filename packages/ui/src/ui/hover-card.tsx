@@ -1,5 +1,6 @@
 import type { Children } from "statosphere";
 import hover from "../behaviours/hover-card.client";
+import quarter from "../behaviours/quarter.client";
 import { cn } from "../lib/cn";
 import { type Placement, offsets, placed } from "../lib/placement";
 import { Opening, type OpenProps } from "../lib/opening";
@@ -61,6 +62,7 @@ export function HoverCardContent({ side = "bottom", align = "center", sideOffset
         {...props}
         use={hover.with({ open: open || undefined })}
       />
+      {align !== "center" && <span hidden use={quarter.with({ of: id })} />}
     </div>
   );
 }

@@ -409,15 +409,13 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
   if (begin) {
     show(undefined, true);
     point();
-    resized(
-      input,
-      () => {
-        if (!isOpen() || inline) return;
-        turn();
-        (active ?? picked())?.scrollIntoView({ block: "nearest" });
-      },
-      signal,
-    );
+    const settle = (): void => {
+      if (!isOpen() || inline || typed) return;
+      turn();
+      (active ?? picked())?.scrollIntoView({ block: "nearest" });
+    };
+    resized(input, settle, signal);
+    resized(popup, settle, signal);
   }
 
   return () => stop.abort();

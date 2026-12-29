@@ -299,6 +299,7 @@ export default (list: HTMLElement, { plain, begin, of: id }: SelectOptions) => {
       },
       signal,
     );
+    resized(popup, () => isOpen() && reach(), signal);
   }
   begin = false;
   reflect(popup, isOpen());

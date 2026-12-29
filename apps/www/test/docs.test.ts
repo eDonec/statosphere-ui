@@ -73,3 +73,11 @@ test("a page can be read without script", async ({ browser, baseURL }) => {
   await expect(page.locator("pre").first()).toBeVisible();
   await context.close();
 });
+
+test("the examples of Toast and of Sonner show their toasts", async ({ page }) => {
+  for (const [name, text] of [["toast", "Event created"], ["sonner", "Event has been created"]] as const) {
+    await page.goto(`/docs/components/${name}/`);
+    await page.locator(`[data-preview="${name}-demo"]`).getByRole("button", { name: "Show Toast" }).click();
+    await expect(page.locator("[data-slot=toasters]").getByText(text, { exact: true })).toBeVisible();
+  }
+});

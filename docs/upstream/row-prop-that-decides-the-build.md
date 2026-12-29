@@ -1,0 +1,23 @@
+# A component in a row of a state list cannot take a value that only its build reads
+
+Seen with statosphere 0.6.0. Severity: high.
+
+```tsx
+function Field({ id, start }: { id: string; start: string }) {
+  const first = start.toUpperCase();
+  return <input id={id} value={first} />;
+}
+
+export function Rows({ items }: { items: { id: string; start: string }[] }) {
+  let all = $state(items);
+  return <ul>{all.map((item) => <li key={item.id}><Field id={item.id} start={item.start} /></li>)}</ul>;
+}
+```
+
+Expected: every use of `Field` in the site compiles, as it does outside a row.
+
+Happened: each prop that reads the item is state, so the component is held to the rules of a live component at every use: `SS1105` on a constant made from the prop, `SS1104` on a statement that reads it, `SS1001` when it returns a provider.
+
+In the library, `<Select defaultValue={item.type}>` and `<SelectTrigger id={…}>` in a row do not compile.
+
+What it blocks: the table of `/examples/dashboard`. Each row opens a drawer whose three `Select` start at the values of the row. The paging, the selection and the change of order are written and wait on the branch `dashboard-rows`.

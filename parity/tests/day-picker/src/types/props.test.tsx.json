@@ -2,7 +2,7 @@
   "source": "src/types/props.test.tsx",
   "cases": {
     "should type-check": {
-      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+      "ported": "packages/ui/test/calendar/props.test.ts > should type-check"
     }
   }
 }

@@ -192,18 +192,33 @@ export function MenuSubTrigger({ disabled = false, label, openOnHover = true, de
   );
 }
 
-export function MenuGroup({ children, ...props }: Props<"div">) {
+export function MenuGroup({ render, children, ...props }: Props<"div"> & { render?: Render }) {
   const id = $id();
-  return (
-    <div role="group" aria-labelledby={`${id}-label`} {...props}>
-      <GroupContext.Provider value={id}>{children}</GroupContext.Provider>
+  const attributes = { role: "group", "aria-labelledby": `${id}-label` } as const;
+  const content = <GroupContext.Provider value={id}>{children}</GroupContext.Provider>;
+  return render ? (
+    <Part render={render} attributes={{ ...attributes, ...(props as Attributes) }}>
+      {content}
+    </Part>
+  ) : (
+    <div {...attributes} {...props}>
+      {content}
     </div>
   );
 }
 
-export function MenuLabel(props: Props<"div">) {
+export function MenuLabel({ render, children, ...props }: Props<"div"> & { render?: Render }) {
   const group = $use(GroupContext);
-  return <div id={group ? `${group}-label` : undefined} role="presentation" {...props} />;
+  const attributes = { id: group ? `${group}-label` : undefined, role: "presentation" } as const;
+  return render ? (
+    <Part render={render} attributes={{ ...attributes, ...(props as Attributes) }}>
+      {children}
+    </Part>
+  ) : (
+    <div {...attributes} {...props}>
+      {children}
+    </div>
+  );
 }
 
 export type MenuCheckboxItemProps = MenuItemProps & {

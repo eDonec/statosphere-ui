@@ -22,6 +22,7 @@ import {
   type MenuTriggerProps,
 } from "../lib/menu";
 import type { Props } from "../lib/props";
+import type { Render } from "../lib/slot";
 
 type Inset = { inset?: boolean };
 
@@ -44,11 +45,11 @@ export function DropdownMenuContent({ class: look, sideOffset = 4, ...props }: M
   return <MenuPopup data-slot="dropdown-menu-content" sideOffset={sideOffset} class={cn(content, look)} {...props} />;
 }
 
-export function DropdownMenuGroup(props: Props<"div">) {
+export function DropdownMenuGroup(props: Props<"div"> & { render?: Render }) {
   return <MenuGroup data-slot="dropdown-menu-group" {...props} />;
 }
 
-export function DropdownMenuLabel({ class: look, inset, ...props }: Props<"div"> & Inset) {
+export function DropdownMenuLabel({ class: look, inset, ...props }: Props<"div"> & Inset & { render?: Render }) {
   return <MenuLabel data-slot="dropdown-menu-label" data-inset={inset} class={cn("cn-dropdown-menu-label", look)} {...props} />;
 }
 

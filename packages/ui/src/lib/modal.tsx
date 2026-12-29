@@ -3,7 +3,7 @@ import behaviour, { type ModalOptions } from "../behaviours/modal.client";
 import { cn } from "./cn";
 import { Opening, type OpenProps } from "./opening";
 import type { Props } from "./props";
-import { ButtonPart, type PartProps } from "./slot";
+import { type Attributes, ButtonPart, Part, type PartProps, type Render } from "./slot";
 
 interface Root {
   id: string;
@@ -110,12 +110,30 @@ export function naming({ role, "aria-label": label, "aria-labelledby": labelledb
   };
 }
 
-export function ModalTitle(props: Props<"h2">) {
+export function ModalTitle({ render, children, ...props }: Props<"h2"> & { render?: Render }) {
   const { id } = $use(Modal);
-  return <h2 id={`${id}-title`} {...props} />;
+  const attributes = { id: `${id}-title` } as const;
+  return render ? (
+    <Part render={render} attributes={{ ...attributes, ...(props as Attributes) }}>
+      {children}
+    </Part>
+  ) : (
+    <h2 {...attributes} {...props}>
+      {children}
+    </h2>
+  );
 }
 
-export function ModalDescription(props: Props<"p">) {
+export function ModalDescription({ render, children, ...props }: Props<"p"> & { render?: Render }) {
   const { id } = $use(Modal);
-  return <p id={`${id}-description`} {...props} />;
+  const attributes = { id: `${id}-description` } as const;
+  return render ? (
+    <Part render={render} attributes={{ ...attributes, ...(props as Attributes) }}>
+      {children}
+    </Part>
+  ) : (
+    <p {...attributes} {...props}>
+      {children}
+    </p>
+  );
 }

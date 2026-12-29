@@ -3,7 +3,7 @@ import drawer from "../behaviours/drawer.client";
 import { cn } from "../lib/cn";
 import { Modal, ModalClose, ModalDescription, ModalOverlay, ModalPortal, ModalRoot, type ModalRootProps, ModalTitle, ModalTrigger, type ModalTriggerProps, naming } from "../lib/modal";
 import type { Props } from "../lib/props";
-import type { PartProps } from "../lib/slot";
+import type { PartProps, Render } from "../lib/slot";
 
 export type DrawerDirection = "up" | "down" | "left" | "right";
 export type DrawerSnapPoint = number | string;
@@ -183,10 +183,10 @@ export function DrawerFooter({ class: look, ...props }: Props<"div">) {
   return <div data-slot="drawer-footer" class={cn("cn-drawer-footer-base mt-auto flex shrink-0 flex-col", look)} {...props} />;
 }
 
-export function DrawerTitle({ class: look, ...props }: Props<"h2">) {
+export function DrawerTitle({ class: look, ...props }: Props<"h2"> & { render?: Render }) {
   return <ModalTitle data-slot="drawer-title" class={cn("cn-drawer-title cn-font-heading", look)} {...props} />;
 }
 
-export function DrawerDescription({ class: look, ...props }: Props<"p">) {
+export function DrawerDescription({ class: look, ...props }: Props<"p"> & { render?: Render }) {
   return <ModalDescription data-slot="drawer-description" class={cn("cn-drawer-description text-balance", look)} {...props} />;
 }

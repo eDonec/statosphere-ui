@@ -121,7 +121,7 @@
 @utility cn-alert-description {
   @layer components {
     &:where(.style-mira *) {
-      @apply text-muted-foreground text-xs/relaxed text-balance md:text-pretty [&_p:not(:last-child)]:mb-4;
+      @apply text-muted-foreground text-xs/relaxed text-balance md:text-pretty [&_p]:not-last:mb-4;
     }
   }
 }
@@ -481,7 +481,7 @@
 @utility cn-card {
   @layer components {
     &:where(.style-mira *) {
-      @apply ring-foreground/10 bg-card text-card-foreground gap-(--card-spacing) overflow-hidden rounded-lg py-(--card-spacing) text-xs/relaxed ring-1 [--card-spacing:--spacing(4)] has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] [&>:is(img:first-child)]:rounded-t-lg [&>:is(img:last-child)]:rounded-b-lg;
+      @apply ring-foreground/10 bg-card text-card-foreground gap-(--card-spacing) overflow-hidden rounded-lg py-(--card-spacing) text-xs/relaxed ring-1 [--card-spacing:--spacing(4)] has-[>img:nth-child(1_of_:where(:not(template,script)))]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] [&>:is(img)]:first:rounded-t-lg [&>:is(img)]:last:rounded-b-lg;
     }
   }
 }
@@ -1289,7 +1289,7 @@
 @utility cn-field-description {
   @layer components {
     &:where(.style-mira *) {
-      @apply text-muted-foreground text-start text-xs/relaxed [[data-variant=legend]+&]:-mt-1.5;
+      @apply text-muted-foreground text-start text-xs/relaxed [:is([data-variant=legend],[data-variant=legend]+template)+&]:-mt-1.5;
     }
   }
 }
@@ -2507,7 +2507,7 @@
 @utility cn-table-body {
   @layer components {
     &:where(.style-mira *) {
-      @apply [&_tr:last-child]:border-0;
+      @apply [&_tr]:last:border-0;
     }
   }
 }

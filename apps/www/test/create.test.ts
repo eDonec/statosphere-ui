@@ -46,6 +46,19 @@ test.describe("create", () => {
     await expect(frame).toHaveAttribute("data-kept", "");
   });
 
+  for (const menu of ["dropdown-menu", "context-menu", "menubar", "select", "combobox"])
+    test(`the colour of the menus reaches ${menu}`, async ({ page }) => {
+      for (const color of ["default", "inverted", "default-translucent", "inverted-translucent"]) {
+        await page.goto(`/preview/${menu}-example/?menuColor=${color}`);
+        const popups = page.locator(`[data-slot^=${menu}][data-slot$=content]`);
+        expect(await popups.count()).toBeGreaterThan(0);
+        const seen = await popups.evaluateAll((all) =>
+          all.map((popup) => ({ dark: popup.classList.contains("dark"), blurred: getComputedStyle(popup, "::before").backdropFilter.includes("blur(") })),
+        );
+        expect(new Set(seen.map((one) => JSON.stringify(one)))).toEqual(new Set([JSON.stringify({ dark: color.startsWith("inverted"), blurred: color.endsWith("translucent") })]));
+      }
+    });
+
   test("keys undo, redo, shuffle and reset", async ({ page }) => {
     const frame = await open(page, "/create/");
     await page.getByRole("button", { name: /^Theme/ }).click();

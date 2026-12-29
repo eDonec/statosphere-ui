@@ -4,6 +4,7 @@ export default (root: HTMLElement) => {
     const figure = button?.closest<HTMLElement>("[data-code]");
     if (!button || !figure) return;
     if ("codeOpen" in button.dataset) {
+      for (const rest of figure.querySelectorAll<HTMLTemplateElement>("[data-code-rest]")) rest.replaceWith(rest.content);
       const open = figure.dataset["state"] !== "open";
       figure.dataset["state"] = open ? "open" : "closed";
       for (const each of figure.querySelectorAll<HTMLElement>("[data-code-open][aria-expanded]")) each.ariaExpanded = `${open}`;

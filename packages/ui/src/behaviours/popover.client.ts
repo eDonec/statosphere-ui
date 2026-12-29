@@ -1,4 +1,5 @@
-import { reflect, resized, shield, tabbables, triggersOf } from "./popup";
+import { reflect, resized, tabbables, triggersOf } from "./popup";
+import { shield } from "./shield";
 
 export default (popup: HTMLElement, { open }: { open?: boolean }) => {
   const stop = new AbortController();

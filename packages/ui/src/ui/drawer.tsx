@@ -56,7 +56,7 @@ export function DrawerClose(props: PartProps) {
 
 export function DrawerPortal({ class: look, ...props }: Props<"dialog">) {
   const { scale } = $use(Swiping);
-  return <ModalPortal data-slot="drawer-portal" data-scale-background={scale || undefined} class={cn("duration-450", look)} {...props} />;
+  return <ModalPortal data-slot="drawer-portal" data-scale-background={scale || undefined} class={cn("duration-400", look)} {...props} />;
 }
 
 export function DrawerOverlay({ class: look, ...props }: Props<"button">) {

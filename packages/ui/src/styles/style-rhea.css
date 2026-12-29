@@ -793,7 +793,7 @@
 @utility cn-field-description {
   @layer components {
     &:where(.style-rhea *) {
-      @apply text-muted-foreground text-start text-sm [[data-variant=legend]+&]:-mt-1.5;
+      @apply text-muted-foreground text-start text-sm [:is([data-variant=legend],[data-variant=legend]+template)+&]:-mt-1.5;
     }
   }
 }
@@ -857,7 +857,7 @@
 @utility cn-card {
   @layer components {
     &:where(.style-rhea *) {
-      @apply bg-card text-card-foreground ring-foreground/5 dark:ring-foreground/10 gap-(--card-spacing) overflow-hidden rounded-[min(var(--radius-4xl),24px)] py-(--card-spacing) text-sm shadow-sm ring-1 [--card-spacing:--spacing(5)] has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(4)] [&>:is(img:first-child)]:rounded-t-[min(var(--radius-4xl),24px)] [&>:is(img:last-child)]:rounded-b-[min(var(--radius-4xl),24px)];
+      @apply bg-card text-card-foreground ring-foreground/5 dark:ring-foreground/10 gap-(--card-spacing) overflow-hidden rounded-[min(var(--radius-4xl),24px)] py-(--card-spacing) text-sm shadow-sm ring-1 [--card-spacing:--spacing(5)] has-[>img:nth-child(1_of_:where(:not(template,script)))]:pt-0 data-[size=sm]:[--card-spacing:--spacing(4)] [&>:is(img)]:first:rounded-t-[min(var(--radius-4xl),24px)] [&>:is(img)]:last:rounded-b-[min(var(--radius-4xl),24px)];
     }
   }
 }
@@ -1025,7 +1025,7 @@
 @utility cn-alert-description {
   @layer components {
     &:where(.style-rhea *) {
-      @apply text-muted-foreground text-sm text-balance md:text-pretty [&_p:not(:last-child)]:mb-4;
+      @apply text-muted-foreground text-sm text-balance md:text-pretty [&_p]:not-last:mb-4;
     }
   }
 }
@@ -2177,7 +2177,7 @@
 @utility cn-sidebar-menu-button {
   @layer components {
     &:where(.style-rhea *) {
-      @apply ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground active:bg-sidebar-accent active:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground gap-2 rounded-xl px-3 has-[>svg:first-child]:ps-2.5 has-[>svg:last-child]:pe-2.5 py-2 text-start text-sm transition-[width,height,padding] duration-200 group-has-data-[sidebar=menu-action]/menu-item:pe-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-3 data-active:font-medium whitespace-nowrap;
+      @apply ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground active:bg-sidebar-accent active:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground gap-2 rounded-xl px-3 has-[>svg:nth-child(1_of_:where(:not(template,script)))]:ps-2.5 has-[>svg:nth-last-child(1_of_:where(:not(template,script)))]:pe-2.5 py-2 text-start text-sm transition-[width,height,padding] duration-200 group-has-data-[sidebar=menu-action]/menu-item:pe-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-3 data-active:font-medium whitespace-nowrap;
     }
   }
 }
@@ -2523,7 +2523,7 @@
 @utility cn-table-body {
   @layer components {
     &:where(.style-rhea *) {
-      @apply [&_tr:last-child]:border-0;
+      @apply [&_tr]:last:border-0;
     }
   }
 }

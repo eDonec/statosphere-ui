@@ -668,6 +668,7 @@ test.describe("Drawer pointers", () => {
 });
 
 test("Drawer animation › slides in from its side and out from where it was left", async ({ page, visit, browserName }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await visit("drawer/Basic");
   await restyle(page, "[data-slot^=drawer-],dialog{--tw-duration:5s!important;transition-duration:5s!important}");
   await page.getByRole("button", { name: "Open Drawer" }).click();

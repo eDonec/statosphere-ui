@@ -149,8 +149,14 @@
   @supports (overlay: auto) {
     :where(dialog, [popover]) {
       transition:
-        display var(--tw-duration, 200ms) allow-discrete,
-        overlay var(--tw-duration, 200ms) allow-discrete;
+        display var(--tw-animation-duration, var(--tw-duration, 150ms)) allow-discrete,
+        overlay var(--tw-animation-duration, var(--tw-duration, 150ms)) allow-discrete;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      :where(dialog, [popover]) {
+        transition: none;
+      }
     }
 
     [popover]:not(:popover-open) {
@@ -173,7 +179,7 @@
     [popover]:not(:popover-open) {
       visibility: hidden;
       --again: flip-block;
-      transition: visibility var(--tw-duration, 200ms);
+      transition: visibility var(--tw-animation-duration, var(--tw-duration, 150ms));
 
       @media (prefers-reduced-motion: reduce) {
         transition: none;
@@ -195,7 +201,11 @@
 
     dialog:not([open], :popover-open) {
       visibility: hidden;
-      transition: visibility var(--tw-duration, 200ms);
+      transition: visibility var(--tw-animation-duration, var(--tw-duration, 150ms));
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
     }
   }
 

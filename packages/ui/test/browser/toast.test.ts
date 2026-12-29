@@ -852,6 +852,47 @@ test.describe("Toast", () => {
       expect(await place.evaluate(({ home, element }) => element.parentNode === home && element.matches(":popover-open"))).toBe(true);
     });
 
+    for (const reducedMotion of ["reduce", "no-preference"] as const)
+      test(`stays in view from the moment it closes, with motion set to ${reducedMotion}`, async ({ page, visit }) => {
+        await page.emulateMedia({ reducedMotion });
+        await visit("toast/InDialog");
+        const home = await viewport(page).evaluateHandle((element) => element.parentNode);
+        await button(page, "Open").click();
+        await add(page, { id: "first", title: "First" });
+        await expect(page.locator("dialog [data-toast=first]")).toBeVisible();
+        await page.locator("[data-toast=first] [data-slot=toast-close]").focus();
+        const seen = await viewport(page).evaluate((element, before) => {
+          element.closest("dialog")!.close();
+          return [element.parentNode === before, element.matches(":popover-open"), element.checkVisibility({ visibilityProperty: true })];
+        }, home);
+        expect(seen).toEqual([true, true, true]);
+        await expect(button(page, "Open")).toBeFocused();
+        await expect(page.locator("[data-toast=first]")).toBeVisible();
+      });
+
+    test("comes home from it too where a dialog sends no beforetoggle", async ({ page, visit }) => {
+      await page.addInitScript(() => {
+        window.addEventListener("beforetoggle", (event) => event.target instanceof HTMLDialogElement && event.stopImmediatePropagation(), true);
+      });
+      await visit("toast/InDialog");
+      const home = await viewport(page).evaluateHandle((element) => element.parentNode);
+      for (let turn = 0; turn < 2; turn += 1) {
+        await button(page, "Open").click();
+        await add(page, { id: "first", title: "First" });
+        await expect(page.locator("dialog [data-toast=first]")).toBeVisible();
+        const left = await viewport(page).evaluate((element) => {
+          const dialog = element.closest("dialog")!;
+          dialog.close();
+          return !dialog.contains(element);
+        });
+        expect(left).toBe(false);
+        await expect.poll(() => viewport(page).evaluate((element, before) => element.parentNode === before && element.matches(":popover-open"), home)).toBe(true);
+        await expect(button(page, "Open")).toBeFocused();
+        await page.locator("[data-toast=first] [data-slot=toast-close]").click();
+        await expect(all(page)).toHaveCount(0);
+      }
+    });
+
     test("stands above it and can be used, and stays when it closes", async ({ page, visit }) => {
       await visit("toast/InDialog");
       await add(page, { id: "before", title: "Before it" });

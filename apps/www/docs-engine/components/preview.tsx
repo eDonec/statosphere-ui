@@ -65,7 +65,15 @@ function Translated(props: PreviewProps) {
   );
 }
 
-const Code = ({ html }: { html: string }) => (
+const linesInSight = 5;
+
+function split(html: string) {
+  const starts = [...html.matchAll(/<span data-line/g)].map(({ index }) => index);
+  const at = starts[linesInSight] ?? html.length;
+  return { sight: html.slice(0, at), rest: html.slice(at) };
+}
+
+const Code = ({ sight, rest }: { sight: string; rest: string }) => (
   <div
     data-slot="code"
     data-code
@@ -79,7 +87,10 @@ const Code = ({ html }: { html: string }) => (
         data-language="tsx"
         class="no-scrollbar max-h-72 min-w-0 overflow-auto overscroll-contain py-3.5 outline-none group-data-[state=closed]/code:max-h-24 group-data-[state=closed]/code:overflow-hidden group-data-[state=closed]/code:[contain-intrinsic-block-size:auto_6rem] group-data-[state=closed]/code:[content-visibility:auto]"
       >
-        <code data-line-numbers>{raw(html)}</code>
+        <code data-line-numbers>
+          {raw(sight)}
+          {rest ? <template data-code-rest>{raw(rest)}</template> : null}
+        </code>
       </pre>
     </figure>
     <div data-code-cover class="absolute inset-0 hidden items-center justify-center bg-linear-to-t from-code via-code/60 to-transparent pb-4 group-data-[state=closed]/code:flex">
@@ -110,7 +121,7 @@ export function ComponentPreview(props: PreviewProps) {
             <Stage {...props} />
           </div>
         )}
-        {html && !hideCode ? <Code html={html} /> : null}
+        {html && !hideCode ? <Code {...split(html)} /> : null}
       </div>
     );
   return caption ? (

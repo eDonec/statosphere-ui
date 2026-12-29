@@ -1,5 +1,6 @@
 import { choice, isOff as off, labelled, nameOf, optionAt } from "./choice";
-import { isRtl, reflect, resized, shield } from "./popup";
+import { isRtl, reflect, resized } from "./popup";
+import { shield } from "./shield";
 import { isLetter, typeahead } from "./typeahead";
 
 export interface ComboboxOptions {
@@ -331,7 +332,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
     const { target, clientX: x, clientY: y } = event;
     const near = triggers.some((trigger) => {
       const box = trigger.getBoundingClientRect();
-      return x >= box.left - 2 && x <= box.right + 2 && y >= box.top - 2 && y <= box.bottom + 2;
+      return trigger.contains(target as Node) || (x >= box.left - 2 && x <= box.right + 2 && y >= box.top - 2 && y <= box.bottom + 2);
     });
     const option = popup.contains(target as Node) ? optionAt(target) : null;
     if (option && option === active) option.click();
@@ -375,6 +376,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
     listen(chips, "keydown", (event) => {
       const chip = (event.target as Element).closest<HTMLElement>("[data-chip]");
       const { key } = event;
+      if (chip && input.readOnly && key === "Backspace") event.preventDefault();
       if (!chip || fixed() || (event.target !== chip && (key === "Enter" || key === " "))) return;
       const all = chipsNow();
       const at = all.indexOf(chip);

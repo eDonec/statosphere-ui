@@ -1,15 +1,13 @@
 const root = document.documentElement;
 
 const keep = (key: "theme" | "layout", value: string) => {
-  root.classList.add("still");
   try {
     localStorage[key] = value;
     dispatchEvent(new Event("storage"));
   } catch {
     root.classList.toggle(key === "theme" ? "dark" : "layout-fixed");
   }
-  getComputedStyle(root).opacity;
-  root.classList.remove("still");
+  for (const change of document.getAnimations()) if (change instanceof CSSTransition) change.finish();
 };
 
 const switches: Record<string, () => void> = {

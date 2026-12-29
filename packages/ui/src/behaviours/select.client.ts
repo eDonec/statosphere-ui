@@ -1,5 +1,6 @@
 import { choice, isOff as off, labelled, nameOf, optionAt } from "./choice";
-import { isRtl, reflect, resized, shield } from "./popup";
+import { isRtl, reflect, resized } from "./popup";
+import { shield } from "./shield";
 import { isLetter, typeahead } from "./typeahead";
 
 export interface SelectOptions {
@@ -281,7 +282,7 @@ export default (list: HTMLElement, { plain, begin, of: id }: SelectOptions) => {
         option.click();
         sure = false;
       }
-    } else if (!popup.contains(target as Node) && (x < box.left - 2 || x > box.right + 2 || y < box.top - 2 || y > box.bottom + 2)) hide();
+    } else if (![popup, trigger].some((part) => part.contains(target as Node)) && (x < box.left - 2 || x > box.right + 2 || y < box.top - 2 || y > box.bottom + 2)) hide();
     const ended = pressed;
     setTimeout(() => pressed === ended && (pressed = 0));
   });

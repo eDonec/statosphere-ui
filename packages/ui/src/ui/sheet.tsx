@@ -1,6 +1,6 @@
 import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
-import { Modal, ModalClose, ModalDescription, type ModalFocus, ModalOverlay, ModalPortal, ModalRoot, type ModalRootProps, ModalTitle, ModalTrigger, type ModalTriggerProps, naming } from "../lib/modal";
+import { lasting, Modal, ModalClose, ModalDescription, type ModalFocus, ModalOverlay, ModalPortal, ModalRoot, type ModalRootProps, ModalTitle, ModalTrigger, type ModalTriggerProps, naming } from "../lib/modal";
 import type { Props } from "../lib/props";
 import type { PartProps } from "../lib/slot";
 import { Button } from "./button";
@@ -47,7 +47,7 @@ export function SheetContent({
 }: Props<"div"> & ModalFocus & { side?: "top" | "right" | "bottom" | "left"; showCloseButton?: boolean }) {
   const { id, nested } = $use(Modal);
   return (
-    <ModalPortal data-slot="sheet-portal" initialFocus={initialFocus} finalFocus={finalFocus} {...naming({ role, "aria-label": label, "aria-labelledby": labelledby, "aria-describedby": describedby }, id)}>
+    <ModalPortal data-slot="sheet-portal" class={lasting("duration-200", look)} initialFocus={initialFocus} finalFocus={finalFocus} {...naming({ role, "aria-label": label, "aria-labelledby": labelledby, "aria-describedby": describedby }, id)}>
       <div
         data-slot="sheet-content"
         data-nested={nested || undefined}

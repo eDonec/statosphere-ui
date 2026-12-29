@@ -15,6 +15,9 @@ test.describe("the payments of the data table", () => {
     const table = preview(page, "data-table-demo");
     const emails = table.locator("tbody .lowercase:visible");
     await expect(emails).toHaveCount(5);
+    const line = (row: number) => table.locator("tbody tr:visible").nth(row);
+    await expect(line(3)).toHaveCSS("border-bottom-width", "1px");
+    await expect(line(4)).toHaveCSS("border-bottom-width", "0px");
 
     await table.getByRole("button", { name: "Email" }).click();
     await expect(emails).toHaveText(["Abe45@example.com", "carmella@example.com", "ken99@example.com", "Monserrat44@example.com", "Silas22@example.com"]);
@@ -32,6 +35,7 @@ test.describe("the payments of the data table", () => {
     await expect(table.getByText("1 of 1 row(s) selected.")).toBeVisible();
     await table.getByPlaceholder("Filter emails...").fill("nobody");
     await expect(table.getByText("No results.")).toBeVisible();
+    await expect(line(0)).toHaveCSS("border-bottom-width", "0px");
     await table.getByPlaceholder("Filter emails...").fill("");
     await expect(emails).toHaveCount(5);
 

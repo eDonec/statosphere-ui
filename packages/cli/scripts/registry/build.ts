@@ -12,10 +12,10 @@ export async function buildRegistry({ output, ...options }: RegistryOptions & { 
       rmSync(join(output, entry), { recursive: true, force: true });
     }
   }
-  for (const [path, content] of files) {
+  for (const [path, contentOf] of files) {
     const file = join(output, path);
     await mkdir(dirname(file), { recursive: true });
-    await writeFile(file, content);
+    await writeFile(file, contentOf());
   }
   return { files: files.size, items };
 }

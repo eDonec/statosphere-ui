@@ -55,8 +55,9 @@ function shrink(popup: HTMLElement, open: boolean): void {
 export function reflect(popup: HTMLElement, open: boolean, first?: Element): void {
   const triggers = [...triggersOf(popup)];
   const now = triggers.find((trigger) => follows(popup, trigger));
-  flip(popup, open, first ?? now ?? triggers[0]);
-  shrink(popup, open);
+  const placed = open && !("over" in popup.dataset);
+  flip(popup, placed, first ?? now ?? triggers[0]);
+  shrink(popup, placed);
   for (const trigger of triggers) {
     const on = open && (!now || trigger === now);
     trigger.ariaExpanded = `${on}`;
@@ -65,10 +66,7 @@ export function reflect(popup: HTMLElement, open: boolean, first?: Element): voi
   }
 }
 
-export function flip(popup: HTMLElement, open: boolean, first: Element | undefined): void {
-  const side = (popup.dataset.wanted ??= popup.dataset.side ?? "");
-  popup.dataset.side = side;
-  if (!open || !first || !side) return;
+function sideOf(popup: HTMLElement, side: string, first: Element): string {
   const from = first.getBoundingClientRect();
   const to = popup.getBoundingClientRect();
   const { offsetLeft: left, offsetTop: top, offsetWidth: width, offsetHeight: height } = popup;
@@ -76,13 +74,15 @@ export function flip(popup: HTMLElement, open: boolean, first: Element | undefin
   const stacked = top >= from.bottom - 1 || top + height <= from.top + 1;
   const middle = (box: DOMRect, down: boolean): number => (down ? box.top + box.bottom : box.left + box.right);
   const down = side === "top" || side === "bottom";
-  const after = middle(to, down) > middle(from, down);
-  if (down ? beside && !stacked : stacked && !beside) {
-    popup.dataset.side = down ? (left < from.left ? "left" : "right") : top < from.top ? "top" : "bottom";
-    return;
-  }
+  if (down ? beside && !stacked : stacked && !beside) return down ? (left < from.left ? "left" : "right") : top < from.top ? "top" : "bottom";
   const wanted = side === "bottom" || side === "right" || side === (isRtl(popup) ? "inline-start" : "inline-end");
-  if (after !== wanted) popup.dataset.side = opposite[side]!;
+  return middle(to, down) > middle(from, down) === wanted ? side : opposite[side]!;
+}
+
+export function flip(popup: HTMLElement, open: boolean, first: Element | undefined): void {
+  const wanted = (popup.dataset.wanted ??= popup.dataset.side ?? "");
+  const side = open && first && wanted ? sideOf(popup, wanted, first) : wanted;
+  if (popup.dataset.side !== side) popup.dataset.side = side;
 }
 
 export function resized(element: Element, run: () => void, signal: AbortSignal): void {

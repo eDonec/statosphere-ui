@@ -480,6 +480,18 @@ test.describe("Select", () => {
       });
     }
 
+    test("a list that has no room over its trigger goes to its side without a try", async ({ page, visit }) => {
+      await visit("select/NearTop");
+      const popup = page.locator("[data-slot=select-content]");
+      await popup.evaluate((element) => {
+        new MutationObserver((changes) => (element.dataset.changes = `${+(element.dataset.changes ?? 0) + changes.length}`)).observe(element, { attributeFilter: ["data-over"] });
+      });
+      await page.getByRole("combobox").click();
+      await expect(popup).toBeVisible();
+      await expect(popup).not.toHaveAttribute("data-over");
+      await expect(popup).not.toHaveAttribute("data-changes");
+    });
+
     test("a long list shows its selected row over the trigger, with arrows that scroll", async ({ page, visit }) => {
       await visit("select/LongMiddle");
       const value = await middle(trigger(page, "Row"));

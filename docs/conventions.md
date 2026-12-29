@@ -181,7 +181,7 @@ Chromium looks at the first five entries of `position-try-fallbacks` and at no o
 
 Every side keeps 5 pixels to the edge of the window, as in Base UI, and a side with less does not count as room. A menu, a Select and a Combobox stay above or below their trigger. The class `any-side` is for a popup that may also go beside it when neither has room, or below it when it was meant to stand beside: popover, hover card, tooltip and submenu.
 
-The popup stands alone in a `<div class="anchoring">`. Firefox places an anchored element by the direction of its parent and is wrong when the page runs the other way (`docs/upstream/firefox-anchor-in-rtl-parent.md`). The wrapper has the direction of the page and takes no room; `placed()` gives the popup its own direction back. It also keeps the rules of a parent for its children off the popup, which shadcn has in a portal: `*:w-full` of a `Field` made the list of a Select as wide as the window. See `MenuPopup`.
+The popup stands alone in a `<div class="anchoring">`. Firefox places an anchored element by the direction of its parent and is wrong when the page runs the other way (`docs/upstream/firefox-anchor-in-rtl-parent.md`). The wrapper has the direction of the page and has a box in Firefox alone: elsewhere it is `display: contents`, since a fixed box around each closed popup is laid out again with every change (1000 of them cost 5 ms a layout); `placed()` gives the popup its own direction back. It also keeps the rules of a parent for its children off the popup, which shadcn has in a portal: `*:w-full` of a `Field` made the list of a Select as wide as the window. See `MenuPopup`.
 
 ## Exit animation
 

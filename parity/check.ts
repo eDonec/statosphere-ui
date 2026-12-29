@@ -117,7 +117,7 @@ function shown({ id, kind, needs }: Item, need: string): boolean {
   if (kind === "icons") return text(`packages/ui/src/icons/${name}.tsx`).includes(`export const ${rest} =`);
   if (kind === "theme" || kind === "font") return new RegExp(`name"?: "${name}"`).test(cliText);
   if (kind === "command") return new RegExp(fact === "option" ? `--${rest}\\b` : `"${rest}"|\\b${rest}:`).test(cliText);
-  if (kind === "skill") return exists(`skills/${name}/${rest}`);
+  if (kind === "skill") return exists(`skills/${name.replace("shadcn", "statosphere-ui")}/${rest.replace("shadcn", "statosphere-ui")}`);
   if (kind === "template") return exists(`templates/${name}`);
   if (fact === "route") return built(needs.route!);
   if (fact === "heading") return plain(page(needs.route!)).includes(plain(rest));

@@ -45,6 +45,11 @@
     { "match": "ui/{checkbox,radio-group,switch}#slot:*={checkbox-indicator,radio-group-indicator,switch-thumb}", "category": "platform", "reason": "The control is one native input, which has no children: its mark is its ::before, with the same look" },
     { "match": "ui/radio-group#class:*=cn-radio-group-indicator", "category": "platform", "reason": "The box around the dot, which nothing shows" },
     { "match": "ui/{checkbox,radio-group,switch}#prop:{Checkbox,RadioGroupItem,Switch}.render", "category": "platform", "reason": "The control is a native input, and no other element carries its form value, validity and keys" },
-    { "match": "ui/checkbox#prop:Checkbox.parent", "category": "platform", "reason": "Works only inside Base UI's CheckboxGroup, which shadcn does not have" }
+    { "match": "ui/checkbox#prop:Checkbox.parent", "category": "platform", "reason": "Works only inside Base UI's CheckboxGroup, which shadcn does not have" },
+    { "match": "skill/migrate-radix-to-base#*", "category": "other-base", "reason": "Moves a project from one base to another; there is one base here" },
+    { "match": "skill/shadcn#file:rules/chat.md", "category": "chat", "reason": "Rules for the chat components" },
+    { "match": "skill/shadcn#file:rules/{base-vs-radix,ui-sdk}.md", "category": "other-base", "reason": "Differences between bases. What is true here is in skills/statosphere-ui/rules/statosphere.md" },
+    { "match": "template/*#*", "category": "react", "reason": "Starters for React frameworks; the CLI has a StatoSphere site and monorepo in packages/cli/templates" },
+    { "match": "command/{docs,init}#option:base", "category": "other-base", "reason": "The choice of a base" }
   ]
 }

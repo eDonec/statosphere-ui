@@ -1,0 +1,91 @@
+import { AlertDialog, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from "@statosphere/ui/alert-dialog";
+import { ContextMenu, ContextMenuContent, ContextMenuGroup, ContextMenuItem, ContextMenuLabel } from "@statosphere/ui/context-menu";
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@statosphere/ui/dialog";
+import { Drawer, DrawerContent, DrawerDescription, DrawerTitle } from "@statosphere/ui/drawer";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "@statosphere/ui/dropdown-menu";
+import { HoverCard, HoverCardTrigger } from "@statosphere/ui/hover-card";
+import { Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from "@statosphere/ui/popover";
+import { Select, SelectContent, SelectGroup, SelectLabel, SelectScrollDownButton, SelectScrollUpButton } from "@statosphere/ui/select";
+import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@statosphere/ui/sheet";
+import { Tooltip, TooltipTrigger } from "@statosphere/ui/tooltip";
+import { conformance } from "./conformance";
+
+type Wrap = (part: JSX.Element) => JSX.Element;
+
+const inDialog: Wrap = (part) => <Dialog>{part}</Dialog>;
+const inDialogContent: Wrap = (part) => (
+  <Dialog>
+    <DialogContent showCloseButton={false}>{part}</DialogContent>
+  </Dialog>
+);
+const inAlert: Wrap = (part) => (
+  <AlertDialog>
+    <AlertDialogContent>{part}</AlertDialogContent>
+  </AlertDialog>
+);
+const inSheet: Wrap = (part) => (
+  <Sheet>
+    <SheetContent showCloseButton={false}>{part}</SheetContent>
+  </Sheet>
+);
+const inDrawer: Wrap = (part) => (
+  <Drawer>
+    <DrawerContent>{part}</DrawerContent>
+  </Drawer>
+);
+const inPopover: Wrap = (part) => <Popover>{part}</Popover>;
+const inPopoverContent: Wrap = (part) => (
+  <Popover>
+    <PopoverContent>{part}</PopoverContent>
+  </Popover>
+);
+const inMenu: Wrap = (part) => <DropdownMenu>{part}</DropdownMenu>;
+const inMenuContent: Wrap = (part) => (
+  <DropdownMenu>
+    <DropdownMenuContent>{part}</DropdownMenuContent>
+  </DropdownMenu>
+);
+const inMenuGroup: Wrap = (part) => inMenuContent(<DropdownMenuGroup>{part}</DropdownMenuGroup>);
+const inContextMenu: Wrap = (part) => (
+  <ContextMenu>
+    <ContextMenuContent>{part}</ContextMenuContent>
+  </ContextMenu>
+);
+const inContextGroup: Wrap = (part) => inContextMenu(<ContextMenuGroup>{part}</ContextMenuGroup>);
+const inSelect: Wrap = (part) => <Select>{part}</Select>;
+const inSelectContent: Wrap = (part) => (
+  <Select>
+    <SelectContent>{part}</SelectContent>
+  </Select>
+);
+const inSelectGroup: Wrap = (part) => inSelectContent(<SelectGroup>{part}</SelectGroup>);
+
+conformance("DialogTrigger", DialogTrigger, { wrap: inDialog });
+conformance("DialogContent", DialogContent, { wrap: inDialog, props: { showCloseButton: false } });
+conformance("DialogClose", DialogClose, { wrap: inDialogContent });
+conformance("DialogTitle", DialogTitle, { wrap: inDialogContent });
+conformance("DialogDescription", DialogDescription, { wrap: inDialogContent });
+conformance("AlertDialogTitle", AlertDialogTitle, { wrap: inAlert });
+conformance("AlertDialogDescription", AlertDialogDescription, { wrap: inAlert });
+conformance("SheetTitle", SheetTitle, { wrap: inSheet });
+conformance("SheetDescription", SheetDescription, { wrap: inSheet });
+conformance("DrawerTitle", DrawerTitle, { wrap: inDrawer });
+conformance("DrawerDescription", DrawerDescription, { wrap: inDrawer });
+conformance("PopoverTrigger", PopoverTrigger, { wrap: inPopover });
+conformance("PopoverContent", PopoverContent, { wrap: inPopover });
+conformance("PopoverTitle", PopoverTitle, { wrap: inPopoverContent });
+conformance("PopoverDescription", PopoverDescription, { wrap: inPopoverContent });
+conformance("HoverCardTrigger", HoverCardTrigger, { wrap: (part) => <HoverCard>{part}</HoverCard> });
+conformance("TooltipTrigger", TooltipTrigger, { wrap: (part) => <Tooltip>{part}</Tooltip> });
+conformance("DropdownMenuTrigger", DropdownMenuTrigger, { wrap: inMenu });
+conformance("DropdownMenuItem", DropdownMenuItem, { wrap: inMenuContent });
+conformance("DropdownMenuGroup", DropdownMenuGroup, { wrap: inMenuContent });
+conformance("DropdownMenuLabel", DropdownMenuLabel, { wrap: inMenuGroup });
+conformance("ContextMenuItem", ContextMenuItem, { wrap: inContextMenu });
+conformance("ContextMenuGroup", ContextMenuGroup, { wrap: inContextMenu });
+conformance("ContextMenuLabel", ContextMenuLabel, { wrap: inContextGroup });
+conformance("SelectContent", SelectContent, { wrap: inSelect });
+conformance("SelectGroup", SelectGroup, { wrap: inSelectContent });
+conformance("SelectLabel", SelectLabel, { wrap: inSelectGroup });
+conformance("SelectScrollUpButton", SelectScrollUpButton, { wrap: inSelectContent });
+conformance("SelectScrollDownButton", SelectScrollDownButton, { wrap: inSelectContent });

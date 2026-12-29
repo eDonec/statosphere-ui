@@ -93,6 +93,15 @@ test.describe("InputOTP", () => {
     await expect(codeOf(page)).toHaveValue("121");
   });
 
+  test("a key typed before the browser reports the caret still replaces the char", async ({ page, visit }) => {
+    await visit("input-otp/Base");
+    await codeOf(page).pressSequentially("123");
+    await page.evaluate(() => window.addEventListener("selectionchange", (event) => event.stopImmediatePropagation(), true));
+    await codeOf(page).press("ArrowLeft");
+    await codeOf(page).press("1");
+    await expect(codeOf(page)).toHaveValue("121");
+  });
+
   test("Base tests - Selections > should replace last char if another one is pressed", async ({ page, visit }) => {
     await visit("input-otp/Base");
     await codeOf(page).pressSequentially("1234567");

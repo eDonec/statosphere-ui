@@ -111,8 +111,12 @@ export function InputOTP({
   $effect(() => {
     if (document.activeElement === input) focused = true;
     select();
+    input.addEventListener("keydown", select);
     document.addEventListener("selectionchange", select);
-    return () => document.removeEventListener("selectionchange", select);
+    return () => {
+      input.removeEventListener("keydown", select);
+      document.removeEventListener("selectionchange", select);
+    };
   });
   $effect(() => {
     if (focused && pushPasswordManagerStrategy !== "none") return pushBadge(box, input);

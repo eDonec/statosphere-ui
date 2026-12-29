@@ -207,6 +207,34 @@ test.describe("placing on a phone", () => {
   });
 });
 
+test.describe("in a block of the other direction", () => {
+  for (const [whole, inner] of [["ltr", "rtl"], ["rtl", "ltr"]] as const)
+    test(`a menu starts at its trigger in ${inner} on a page in ${whole}`, async ({ page, visit }) => {
+      await visit("dropdown-menu/Basic");
+      const trigger = page.getByRole("button", { name: "Open" });
+      const menu = page.getByRole("menu");
+      await trigger.evaluate((element, [whole, inner]) => {
+        document.documentElement.dir = whole!;
+        const main = element.closest("main")!;
+        main.style.paddingInline = "300px";
+        for (const child of main.children) (child as HTMLElement).dir = inner!;
+        main.dir = inner!;
+      }, [whole, inner]);
+      await trigger.click();
+      await settled(page);
+      const from = (await trigger.boundingBox())!;
+      const to = (await menu.boundingBox())!;
+      if (whole === "ltr") expect(to.x).toBeCloseTo(from.x, 0);
+      else expect(to.x + to.width).toBeCloseTo(from.x + from.width, 0);
+    });
+
+  test("a closed popup leaves no box in the page", async ({ page, visit, browserName }) => {
+    test.skip(browserName === "firefox", "Firefox needs the box for the direction");
+    await visit("dropdown-menu/Basic");
+    expect(await page.locator(".anchoring").first().evaluate((element) => element.getClientRects().length)).toBe(0);
+  });
+});
+
 test.describe("a menu higher than the window", () => {
   test.use({ viewport: { width: 800, height: 500 } });
 

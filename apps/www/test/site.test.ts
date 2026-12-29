@@ -194,7 +194,44 @@ test("the prompt takes a mention once and gives it back", async ({ page }) => {
   await expect(chip).toBeHidden();
 });
 
-for (const path of ["/", "/colors/", "/examples/authentication/", "/examples/dashboard/", "/examples/playground/", "/examples/rtl/", "/404.html"]) {
+test("the tasks sort, filter, hide a column, select and turn the page", async ({ page }) => {
+  test.slow();
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/examples/tasks/");
+  const rows = page.locator("tbody tr:not([hidden])");
+  await expect(rows).toHaveCount(25);
+  await page.getByRole("button", { name: "Title" }).click();
+  await page.getByRole("menuitem", { name: "Desc" }).click();
+  await expect(rows.first()).toContainText("You can't");
+  await page.getByRole("button", { name: "Go to next page" }).click();
+  await expect(page.getByText("Page 2 of 4")).toBeVisible();
+  await page.getByRole("checkbox", { name: "Select all" }).check();
+  await expect(page.getByText("25 of 100 row(s) selected.")).toBeVisible();
+  await rows.first().getByRole("checkbox").uncheck();
+  await expect(page.getByText("24 of 100 row(s) selected.")).toBeVisible();
+  await page.getByRole("button", { name: "Status" }).first().click();
+  await page.getByRole("option", { name: "Done" }).click();
+  await expect(page.getByText("Page 1 of")).toBeVisible();
+  for (const text of await rows.allInnerTexts()) expect(text).toContain("Done");
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Reset" }).click();
+  await page.getByPlaceholder("Filter tasks...").fill("nothing like this");
+  await expect(page.getByText("No results.")).toBeVisible();
+  await page.getByRole("button", { name: "Reset" }).click();
+  await expect(rows).toHaveCount(25);
+  await rows.nth(2).getByRole("button", { name: "Open menu" }).click();
+  await expect(page.getByRole("menuitem", { name: "Make a copy" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "View" }).click();
+  await page.getByRole("menuitemcheckbox", { name: "priority" }).click();
+  await expect(page.getByRole("columnheader", { name: "Priority" })).toBeHidden();
+  await page.keyboard.press("Escape");
+  await page.getByRole("combobox", { name: "Rows per page" }).click();
+  await page.getByRole("option", { name: "50" }).click();
+  await expect(rows).toHaveCount(50);
+});
+
+for (const path of ["/", "/colors/", "/examples/authentication/", "/examples/dashboard/", "/examples/tasks/", "/examples/playground/", "/examples/rtl/", "/404.html"]) {
   for (const width of [360, 768, 1440]) {
     test(`${path} at ${width} has no error and fits the window`, async ({ page }) => {
       const errors: string[] = [];

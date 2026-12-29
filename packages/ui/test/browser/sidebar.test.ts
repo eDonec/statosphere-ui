@@ -167,6 +167,30 @@ test.describe("Sidebar", () => {
     await expect(page.locator("[data-sidebar=menu-skeleton-icon]")).toHaveCount(1);
   });
 
+  test("a group label can be the trigger of a collapsible", async ({ page, visit }) => {
+    await visit("sidebar/Folding");
+    const label = page.getByRole("button", { name: "Help" });
+    await expect(label).toHaveAttribute("data-slot", "sidebar-group-label");
+    await expect(label).toHaveAttribute("data-sidebar", "group-label");
+    await expect(label).toHaveClass(/cn-sidebar-group-label.*text-sm/);
+    await expect(page.getByText("Answers")).toBeHidden();
+    await label.click();
+    await expect(label).toHaveAttribute("aria-expanded", "true");
+    await expect(page.getByText("Answers")).toBeVisible();
+  });
+
+  test("a provider that is not shown leaves the shortcut to others", async ({ page, visit }) => {
+    await visit("sidebar/Hidden");
+    const [first, second] = [page.locator("[data-slot=sidebar]").nth(0), page.locator("[data-slot=sidebar]").nth(1)];
+    await page.keyboard.press("Control+b");
+    await expect(second).toHaveAttribute("data-state", "collapsed");
+    await expect(first).toHaveAttribute("data-state", "expanded");
+    await page.setViewportSize(small);
+    await page.keyboard.press("Control+b");
+    await expect(sheet(page)).toBeVisible();
+    await expect(sheet(page).getByLabel("Search")).toBeVisible();
+  });
+
   test("the inner of two providers has its own state", async ({ page, visit }) => {
     await visit("sidebar/Two");
     const [outer, inner] = [page.locator("[data-slot=sidebar]").nth(0), page.locator("[data-slot=sidebar]").nth(1)];

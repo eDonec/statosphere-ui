@@ -25,13 +25,15 @@ export function Part({ render, attributes, children }: { render: Render; attribu
 export type PartProps = Props<"button"> & { render?: Render };
 
 export function ButtonPart({ render, attributes, children, ...props }: PartProps & { attributes: Attributes }) {
+  const slot = $use(Slot);
+  const outer = slot?.attributes.class;
   return render ? (
     <Part render={render} attributes={{ ...attributes, ...(props as Attributes) }}>
       {children}
     </Part>
   ) : (
-    <button type="button" {...attributes} {...props}>
-      {children}
+    <button type="button" {...attributes} {...slot?.attributes} {...props} {...(outer ? { class: `${outer} ${props.class ?? ""}` } : {})}>
+      <Slot.Provider value={null}>{children ?? slot?.children}</Slot.Provider>
     </button>
   );
 }

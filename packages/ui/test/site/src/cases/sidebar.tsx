@@ -28,6 +28,7 @@ import {
   SidebarSeparator,
   SidebarTrigger,
 } from "@statosphere/ui/sidebar";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@statosphere/ui/collapsible";
 import { record } from "../record";
 
 const Frame = ({ provider, children, ...props }: SidebarProps & { provider?: Omit<SidebarProviderProps, "open" | "onOpenChange" | "onClick"> }) => (
@@ -183,6 +184,32 @@ export const Hook = () => (
       <button type="button" data-sidebar="trigger" onClick={(event) => event.preventDefault()}>Refused</button>
     </SidebarInset>
   </SidebarProvider>
+);
+
+export const Folding = () => (
+  <SidebarProvider>
+    <Sidebar>
+      <SidebarContent>
+        <Collapsible>
+          <SidebarGroup>
+            <SidebarGroupLabel render={<CollapsibleTrigger />} class="text-sm">
+              Help
+            </SidebarGroupLabel>
+            <CollapsibleContent>Answers</CollapsibleContent>
+          </SidebarGroup>
+        </Collapsible>
+      </SidebarContent>
+    </Sidebar>
+  </SidebarProvider>
+);
+
+export const Hidden = () => (
+  <div>
+    <div class="hidden">
+      <Frame provider={{ remember: false }} />
+    </div>
+    <Frame provider={{ remember: false }} />
+  </div>
 );
 
 export const Two = () => (

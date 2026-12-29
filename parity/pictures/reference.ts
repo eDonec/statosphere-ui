@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { build, type Plugin } from "esbuild";
 import { app, referenceStyle, root, shadcn, slashes } from "../../bench/src/reference.ts";
 
@@ -16,10 +17,13 @@ const next: Plugin = {
 };
 
 export async function referencePage(name: string, look: string, body: string): Promise<string> {
+  const file = `${app}/examples/base/${name}.tsx`;
+  const toasts = /from "(?:[^"]*\/ui\/(toast)|(sonner))"/.exec(await readFile(file, "utf8"))?.slice(1).find(Boolean);
   const { outputFiles, metafile } = await build({
     stdin: {
-      contents: `import { createRoot } from "react-dom/client"; import { createElement } from "react"; import * as all from ${JSON.stringify(slashes(`${app}/examples/base/${name}.tsx`))};
-createRoot(document.getElementById("root")).render(createElement(all.default ?? Object.values(all).find((value) => typeof value === "function")));`,
+      contents: `import { createRoot } from "react-dom/client"; import { createElement, Fragment } from "react"; import * as all from ${JSON.stringify(slashes(file))};
+${toasts ? `import { Toaster } from "@/registry/bases/base/ui/${toasts}";` : "const Toaster = Fragment;"}
+createRoot(document.getElementById("root")).render([createElement(all.default ?? Object.values(all).find((value) => typeof value === "function"), { key: "example" }), createElement(Toaster, { key: "toasts" })]);`,
       resolveDir: `${import.meta.dirname}/../../bench/src`,
       loader: "ts",
     },

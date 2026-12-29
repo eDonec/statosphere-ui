@@ -1,5 +1,5 @@
 import { execSync } from "node:child_process";
-import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "../..");
@@ -42,18 +42,22 @@ import "../../styles-${look}.css";
 export default ({ children }: LayoutProps) => <main>{children}</main>;
 `,
     );
-    for (const name of names)
+    for (const name of names) {
+      const toasts = /ui\/lib\/(toast|sonner)"/.exec(readFileSync(`${root}/apps/www/src/examples/${name}.tsx`, "utf8"))?.[1];
       writeFileSync(
         `${pages}/${look}/${name}.tsx`,
         `import Example from "../../../../../../apps/www/src/examples/${name}";
 import { Translation } from "../../../../../../apps/www/src/lib/language";
+${toasts ? `import { Toaster } from "@statosphere/ui/${toasts}";` : ""}
 export default () => (
   <Translation.Provider value={{ language: "ar", dir: "rtl" }}>
     <Example />
+    ${toasts ? "<Toaster />" : ""}
   </Translation.Provider>
 );
 `,
       );
+    }
   }
   execSync("npx stato build --config parity/pictures/site/stato.config.ts", { cwd: root, stdio: ["ignore", "ignore", "inherit"] });
 }

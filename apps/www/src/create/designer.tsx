@@ -9,7 +9,7 @@ const field = "input, textarea, select, [contenteditable]:not([contenteditable=f
 const dialogOf = (name: string): HTMLDialogElement | null | undefined => document.querySelector(`[data-dialog=${name}]`)?.closest("dialog");
 
 const toggle = (name: string): void => {
-  const dialog = dialogOf(name);
+  const dialog = (innerWidth < 768 && dialogOf(`${name}-narrow`)) || dialogOf(name);
   if (dialog?.open) dialog.close();
   else dialog?.showModal();
 };

@@ -3,6 +3,7 @@ import { Designer } from "../../create/designer";
 import { GetCode } from "../../create/get-code";
 import { OpenPreset } from "../../create/open-preset";
 import { Preview } from "../../create/preview";
+import { Reset } from "../../create/reset";
 import { Welcome } from "../../create/welcome";
 import { Meta } from "../../shell/meta";
 import "../../create/fonts.css";
@@ -16,6 +17,7 @@ export default () => (
     </Designer>
     <GetCode />
     <OpenPreset />
+    <Reset />
     <Welcome />
   </div>
 );

@@ -60,6 +60,7 @@ return <button {...props} class={`${own} ${looks.variant[variant]} ${looks.size[
 - `data-checked:`, `data-unchecked:`, `data-indeterminate:`, `data-disabled:` and `aria-checked:` also match the native states, on the element and in `has-*`, `group-*` and `peer-*`. Never write such an attribute on an input yourself.
 - `peer-disabled:` on a label works beside a disabled checkbox, radio or switch, because each is a real input. In shadcn's Base UI version the peer is a `<span>`, so its label stays dark there. That difference is wanted.
 - The styles of shadcn's side, in the bench and in the pictures, come from its own files through `utilities(…, "shadcn")` in `packages/ui/scripts/look.ts`: logical sides, and nothing that fits only our markup.
+- Never let a selector end in a bare `*` inside `:is()` after a `:has()`, which is what `has-[…]:*:data-[slot=x]:` makes. With it in the sheet, every change of an attribute that any `:has()` names restyles the whole page: 0.9 s for each key on `/docs/forms/state/`. Write `has-[…]:[&>[data-slot=x]]:`; `look.ts` does so for shadcn's.
 
 ## `render`: another element in place of ours
 

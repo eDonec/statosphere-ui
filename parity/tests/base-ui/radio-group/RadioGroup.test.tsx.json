@@ -32,16 +32,16 @@
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<RadioGroup /> > Base UI component API > prop: render > should pass the ref to the custom component": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+      "excluded": "Tests the forwarding of a React ref."
     },
     "<RadioGroup /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+      "excluded": "Tests the forwarding of a React ref."
     },
     "<RadioGroup /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<RadioGroup /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+      "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
     },
     "<RadioGroup /> > Base UI component API > prop: className > should apply the className when passed as a string": {
       "ported": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > Base UI component API > forwards attributes, `style` and `class`"

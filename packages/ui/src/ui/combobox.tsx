@@ -1,5 +1,6 @@
 import type { Children } from "statosphere";
 import combobox, { type ComboboxOptions } from "../behaviours/combobox.client";
+import shield from "../behaviours/shield.client";
 import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
 import { type Change, ChoiceStore, isText, jsonOf, keyOf, labelOf, textOf } from "../lib/listbox";
@@ -371,6 +372,7 @@ export function ComboboxContent({ class: look, side = "bottom", sideOffset = 6, 
       >
         <Inside.Provider value={true}>{children}</Inside.Provider>
       </div>
+      {modal && <span hidden use={shield.with({ of: id })} />}
     </div>
   );
 }

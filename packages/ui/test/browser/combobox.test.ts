@@ -1424,3 +1424,22 @@ test("ComboboxList takes a handler of the page", async ({ page, visit, calls }) 
   await option(page, "Banana").hover();
   await expect.poll(async () => (await calls("move")).length).toBeGreaterThan(0);
 });
+
+for (const [name, from] of [["Narrow", "opened by a press"], ["ModalFromStart", "open from the start"]] as const)
+  test(`a modal list ${from} takes the press beside it`, async ({ page, visit }) => {
+    await visit(`combobox/${name}`);
+    if (name === "Narrow") await page.locator("[data-slot=input-group-button]").click();
+    await expect(list(page)).toBeVisible();
+    const beside = () => page.evaluate(() => document.elementFromPoint(innerWidth - 40, innerHeight - 40)?.hasAttribute("data-shield"));
+    await expect.poll(beside).toBe(true);
+    await page.mouse.click((await page.evaluate(() => innerWidth)) - 40, (await page.evaluate(() => innerHeight)) - 40);
+    await expect(list(page)).toBeHidden();
+    await expect.poll(beside).toBeFalsy();
+  });
+
+test("a list that is not modal lays no shield", async ({ page, visit }) => {
+  await visit("combobox/Basic");
+  await field(page).click();
+  await expect(list(page)).toBeVisible();
+  await expect(page.locator("[data-shield]")).toHaveCount(0);
+});

@@ -1,6 +1,5 @@
 import { choice, isOff as off, labelled, nameOf, optionAt } from "./choice";
 import { clickedOutside, isRtl, reflect, resized, seen } from "./popup";
-import { shield } from "./shield";
 import { isLetter, typeahead } from "./typeahead";
 
 export interface ComboboxOptions {
@@ -41,7 +40,6 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
   let last = input.value;
   let pressed = 0;
   let moved = false;
-  shield(popup, signal);
 
   const isOpen = (): boolean => inline || popup.matches(":popover-open");
   const fixed = (): boolean => input.matches(":disabled, :read-only");

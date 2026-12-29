@@ -1,6 +1,8 @@
 {
   "source": "packages/core/test/core.test.tsx",
   "cases": {
-    "@dnd-kit/core > works": "open"
+    "@dnd-kit/core > works": {
+      "excluded": "A placeholder: it asserts that `true` is `true`."
+    }
   }
 }

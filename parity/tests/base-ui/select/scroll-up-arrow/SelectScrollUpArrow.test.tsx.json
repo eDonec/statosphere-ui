@@ -2,21 +2,43 @@
   "source": "packages/react/src/select/scroll-up-arrow/SelectScrollUpArrow.test.tsx",
   "cases": {
     "<Select.ScrollUpArrow /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Select.ScrollUpArrow /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Select.ScrollUpArrow /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
+    "<Select.ScrollUpArrow /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Select.ScrollUpArrow /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
     "<Select.ScrollUpArrow /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Select.ScrollUpArrow /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Select.ScrollUpArrow /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Select.ScrollUpArrow /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Select.ScrollUpArrow /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
     "<Select.ScrollUpArrow /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Select.ScrollUpArrow /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Select.ScrollUpArrow /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Select.ScrollUpArrow /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Select.ScrollUpArrow /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Select.ScrollUpArrow /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Select.ScrollUpArrow /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Select.ScrollUpArrow /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
+    "<Select.ScrollUpArrow /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Select.ScrollUpArrow /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Select.ScrollUpArrow /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Select.ScrollUpArrow /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Select.ScrollUpArrow /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Select.ScrollUpArrow /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Select.ScrollUpArrow /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
+    },
     "<Select.ScrollUpArrow /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
     "<Select.ScrollUpArrow /> > keeps advancing when the previous item top is fractionally within the visible top": "open"
   }

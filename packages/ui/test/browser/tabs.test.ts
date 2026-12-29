@@ -29,6 +29,32 @@ test.describe("Tabs", () => {
     await expect(page.getByRole("tablist")).toHaveAttribute("aria-orientation", "vertical");
   });
 
+  test("forwards props, class and style to every part", async ({ page, visit }) => {
+    await visit("tabs/Parts");
+    for (const part of ["root", "list", "tab", "panel"]) {
+      await expect(page.getByTestId(part)).toHaveAttribute("lang", "fr");
+      await expect(page.getByTestId(part)).toHaveClass(new RegExp(`\\bmy-${part}\\b`));
+      await expect(page.getByTestId(part)).toHaveCSS("color", "rgb(1, 2, 3)");
+    }
+    await expect(page.getByRole("tablist", { name: "Named" })).toBeVisible();
+  });
+
+  test("renders without children", async ({ page, visit }) => {
+    await visit("tabs/Empty");
+    await expect(page.getByTestId("empty")).toBeEmpty();
+    await expect(page.getByTestId("null")).toBeEmpty();
+  });
+
+  for (const [name, button] of [["InDialog", "Open dialog"], ["InPopover", "Open popover"]] as const) {
+    test(`works ${name}`, async ({ page, visit }) => {
+      await visit(`tabs/${name}`);
+      await page.getByRole("button", { name: button }).click();
+      await shows(page, 1);
+      await tab(page, 2).click();
+      await shows(page, 2);
+    });
+  }
+
   test.describe("the first selection", () => {
     for (const [name, value] of [
       ["Basic", 1],
@@ -74,6 +100,13 @@ test.describe("Tabs", () => {
       await tab(page, 1).click();
       await shows(page, 1);
       expect(await calls("change")).toEqual([[3], [1]]);
+    });
+
+    test("another button of the mouse does nothing", async ({ page, visit, calls }) => {
+      await visit("tabs/Basic");
+      for (const button of ["right", "middle"] as const) await tab(page, 2).click({ button });
+      await shows(page, 1);
+      expect(await calls("change")).toEqual([]);
     });
 
     test("a disabled tab is not selected", async ({ page, visit, calls }) => {
@@ -139,16 +172,38 @@ test.describe("Tabs", () => {
     ["MiddleDisabled", "ArrowLeft", 3],
     ["FocusDisabled", "ArrowRight", 1],
     ["FocusDisabled", "ArrowLeft", 3],
+    ["RtlDisabled", "ArrowLeft", 1],
+    ["RtlDisabled", "ArrowRight", 3],
+    ["RtlFocusDisabled", "ArrowLeft", 1],
+    ["RtlFocusDisabled", "ArrowRight", 3],
+    ["VerticalDisabled", "ArrowDown", 1],
+    ["VerticalDisabled", "ArrowUp", 3],
+    ["VerticalFocusDisabled", "ArrowDown", 1],
+    ["VerticalFocusDisabled", "ArrowUp", 3],
   ] as const) {
     test(`${key} reaches a disabled tab without selecting it in ${name}`, async ({ page, visit }) => {
       await visit(`tabs/${name}`);
       await tab(page, from).focus();
-      const shown = name === "FocusDisabled" ? from : 1;
+      const shown = name.includes("Focus") ? from : 1;
       await page.keyboard.press(key);
       await expect(tab(page, 2)).toBeFocused();
+      await shows(page, shown);
       await page.keyboard.press("Enter");
       await shows(page, shown);
     });
+  }
+
+  for (const name of ["EndsDisabled", "FocusEndsDisabled"] as const) {
+    for (const [key, to] of [["Home", 1], ["End", 3]] as const) {
+      test(`${key} reaches a disabled tab without selecting it in ${name}`, async ({ page, visit, calls }) => {
+        await visit(`tabs/${name}`);
+        await tab(page, 2).focus();
+        await page.keyboard.press(key);
+        await expect(tab(page, to)).toBeFocused();
+        await shows(page, 2);
+        expect(await calls("change")).toEqual([]);
+      });
+    }
   }
 
   test("loopFocus={false} stops at the ends", async ({ page, visit }) => {
@@ -161,13 +216,15 @@ test.describe("Tabs", () => {
     await expect(tab(page, 3)).toBeFocused();
   });
 
-  for (const key of ["Shift", "Control", "Alt", "Meta"]) {
-    test(`${key} with an arrow does not move`, async ({ page, visit }) => {
-      await visit("tabs/Basic");
-      await tab(page, 1).focus();
-      await tab(page, 1).dispatchEvent("keydown", { key: "ArrowRight", bubbles: true, [`${key === "Control" ? "ctrl" : key.toLowerCase()}Key`]: true });
-      await expect(tab(page, 1)).toBeFocused();
-    });
+  for (const [name, arrow] of [["Basic", "ArrowRight"], ["Rtl", "ArrowLeft"], ["Vertical", "ArrowDown"]] as const) {
+    for (const key of ["Shift", "Control", "Alt", "Meta"]) {
+      test(`${key} with an arrow does not move in ${name}`, async ({ page, visit }) => {
+        await visit(`tabs/${name}`);
+        await tab(page, 1).focus();
+        await tab(page, 1).dispatchEvent("keydown", { key: arrow, bubbles: true, [`${key === "Control" ? "ctrl" : key.toLowerCase()}Key`]: true });
+        await expect(tab(page, 1)).toBeFocused();
+      });
+    }
   }
 
   test("one tab is in the order of Tab: the selected one, the focused one while inside", async ({ page, visit }) => {

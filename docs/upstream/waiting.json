@@ -4,5 +4,30 @@
       "code-block.test.ts > CodeBlock > splits a text into numbered lines, without the last line break",
       "code-block.test.ts > CodeBlock > a selection keeps empty lines and leaves the numbers out"
     ]
+  },
+  "text-node-replaced.md": {
+    "engines": [
+      "webkit"
+    ],
+    "tests": [
+      "calendar.test.ts > Multiple > when a day is clicked > should appear as selected",
+      "calendar.test.ts > Multiple > when a day is clicked > when the same day is clicked again > should appear as not selected",
+      "calendar.test.ts > Multiple > when a day is clicked > when a second day is clicked > the first day should appear as selected",
+      "calendar.test.ts > Multiple > when a day is clicked > when a second day is clicked > the second day should appear as selected",
+      "calendar.test.ts > MultipleMinMax > when a day is clicked > when a second day is clicked > both days should appear as selected",
+      "calendar.test.ts > MultipleMinMax > when the days up to the most are clicked > they appear as selected and no other day does",
+      "calendar.test.ts > Range > when a day in the range is clicked > 2020-06-19 should not be selected",
+      "calendar.test.ts > Range > when a day in the range is clicked > when the day is clicked again > only that day should be selected",
+      "calendar.test.ts > Range > when a day in the range is clicked > when the day is clicked again > when a day in the range is clicked again > no day should be selected",
+      "calendar.test.ts > Range in the tree > should match the snapshot once no day is selected",
+      "calendar.test.ts > RangeMinMax > when a day is clicked > should be selected",
+      "calendar.test.ts > RangeMinMax > when a day is clicked > when the day after min is clicked > a range should be selected",
+      "calendar.test.ts > Single > when a day is clicked > should appear as selected",
+      "calendar.test.ts > Single > when a day is clicked > when the day is clicked again > should not appear as selected",
+      "calendar.test.ts > SingleRequired > when a day is clicked > should appear as selected",
+      "calendar.test.ts > Start > when a day is clicked > should appear as selected",
+      "calendar.test.ts > TestCase2389 > when moving to the next month > when clicking a day button > should select the day",
+      "calendar.test.ts > TestCase2389 > when moving to the next month > when clicking a day button > should still display the next month"
+    ]
   }
 }

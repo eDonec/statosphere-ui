@@ -2,31 +2,73 @@
   "source": "packages/react/src/select/positioner/SelectPositioner.test.tsx",
   "cases": {
     "<Select.Positioner /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Select.Positioner /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Select.Positioner /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
+    "<Select.Positioner /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Select.Positioner /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
     "<Select.Positioner /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Select.Positioner /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Select.Positioner /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Select.Positioner /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Select.Positioner /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
     "<Select.Positioner /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Select.Positioner /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Select.Positioner /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Select.Positioner /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Select.Positioner /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Select.Positioner /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Select.Positioner /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Select.Positioner /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
+    "<Select.Positioner /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Select.Positioner /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Select.Positioner /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Select.Positioner /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Select.Positioner /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Select.Positioner /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Select.Positioner /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
+    },
     "<Select.Positioner /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Select.Positioner /> > prop: sideOffset > offsets the side when a number is specified": "open",
-    "<Select.Positioner /> > prop: sideOffset > offsets the side when a function is specified": "open",
-    "<Select.Positioner /> > prop: sideOffset > can read the latest side inside sideOffset": "open",
-    "<Select.Positioner /> > prop: sideOffset > can read the latest align inside sideOffset": "open",
-    "<Select.Positioner /> > prop: sideOffset > reads logical side inside sideOffset": "open",
-    "<Select.Positioner /> > prop: alignOffset > offsets the align when a number is specified": "open",
-    "<Select.Positioner /> > prop: alignOffset > offsets the align when a function is specified": "open",
-    "<Select.Positioner /> > prop: alignOffset > can read the latest side inside alignOffset": "open",
-    "<Select.Positioner /> > prop: alignOffset > can read the latest align inside alignOffset": "open",
-    "<Select.Positioner /> > prop: alignOffset > reads logical side inside alignOffset": "open"
+    "<Select.Positioner /> > prop: sideOffset > offsets the side when a number is specified": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > placing > side, align and offsets"
+    },
+    "<Select.Positioner /> > prop: sideOffset > offsets the side when a function is specified": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<Select.Positioner /> > prop: sideOffset > can read the latest side inside sideOffset": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<Select.Positioner /> > prop: sideOffset > can read the latest align inside sideOffset": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<Select.Positioner /> > prop: sideOffset > reads logical side inside sideOffset": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<Select.Positioner /> > prop: alignOffset > offsets the align when a number is specified": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > placing > side, align and offsets"
+    },
+    "<Select.Positioner /> > prop: alignOffset > offsets the align when a function is specified": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<Select.Positioner /> > prop: alignOffset > can read the latest side inside alignOffset": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<Select.Positioner /> > prop: alignOffset > can read the latest align inside alignOffset": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<Select.Positioner /> > prop: alignOffset > reads logical side inside alignOffset": {
+      "open": "docs/upstream/function-props.md"
+    }
   }
 }

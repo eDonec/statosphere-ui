@@ -1,27 +1,65 @@
 {
   "source": "packages/react/src/tabs/list/TabsList.test.tsx",
   "cases": {
-    "<Tabs.List /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Tabs.List /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Tabs.List /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<Tabs.List /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Tabs.List /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Tabs.List /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Tabs.List /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > forwards props, class and style to every part"
+    },
+    "<Tabs.List /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Tabs.List /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Tabs.List /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > forwards props, class and style to every part"
+    },
+    "<Tabs.List /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Tabs.List /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
     "<Tabs.List /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Tabs.List /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Tabs.List /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Tabs.List /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Tabs.List /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Tabs.List /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Tabs.List /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Tabs.List /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<Tabs.List /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Tabs.List /> > accessibility attributes > sets the aria-selected attribute on the active tab": "open",
-    "<Tabs.List /> > prop: loopFocus > does not wrap focus past the first tab when `loopFocus` is false": "open",
-    "<Tabs.List /> > prop: loopFocus > does not wrap focus past the last tab when `loopFocus` is false": "open",
-    "<Tabs.List /> > can be named via `aria-label`": "open",
-    "<Tabs.List /> > can be named via `aria-labelledby`": "open"
+    "<Tabs.List /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Tabs.List /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Tabs.List /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Tabs.List /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Tabs.List /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Tabs.List /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Tabs.List /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
+    },
+    "<Tabs.List /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > forwards props, class and style to every part"
+    },
+    "<Tabs.List /> > accessibility attributes > sets the aria-selected attribute on the active tab": {
+      "covered": "packages/ui/test/browser/tabs.test.ts > Tabs > the pointer > a click selects and reports once"
+    },
+    "<Tabs.List /> > prop: loopFocus > does not wrap focus past the first tab when `loopFocus` is false": {
+      "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > loopFocus={false} stops at the ends"
+    },
+    "<Tabs.List /> > prop: loopFocus > does not wrap focus past the last tab when `loopFocus` is false": {
+      "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > loopFocus={false} stops at the ends"
+    },
+    "<Tabs.List /> > can be named via `aria-label`": {
+      "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > tabs and panels point at each other"
+    },
+    "<Tabs.List /> > can be named via `aria-labelledby`": {
+      "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > forwards props, class and style to every part"
+    }
   }
 }

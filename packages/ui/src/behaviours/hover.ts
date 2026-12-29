@@ -1,4 +1,5 @@
 import { meet } from "./meet";
+import { partsOf } from "./parts";
 import { flip, inside, isRtl, type Point, resized } from "./popup";
 
 export interface HoverOptions {
@@ -26,7 +27,7 @@ export const startHover = (element: HTMLElement, { for: id, group: name, timeout
   const triggers = (): HTMLElement[] => [...document.querySelectorAll<HTMLElement>(selector)];
   const group = name ? (groups.get(name) ?? { until: 0 }) : undefined;
   if (name) groups.set(name, group!);
-  let source: HTMLElement | undefined = triggers()[0];
+  let source: HTMLElement | undefined = partsOf("data-popup", popup.id)[0];
   let wait: ReturnType<typeof setTimeout> | undefined;
   let leaving: ReturnType<typeof setTimeout> | undefined;
   let focused = false;
@@ -230,8 +231,8 @@ export const startHover = (element: HTMLElement, { for: id, group: name, timeout
     true,
   );
   on(document, "pointerdown", (event) => {
-    const target = event.target as Node;
-    const trigger = triggers().find((other) => other.contains(target));
+    const target = event.target as Element;
+    const trigger = target.closest<HTMLElement>(selector);
     if (popup.contains(target) || (trigger && (card || trigger.dataset.keep !== undefined))) return;
     blocked = !!trigger;
     hide();

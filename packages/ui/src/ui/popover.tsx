@@ -69,7 +69,7 @@ export function PopoverContent({ side = "bottom", align = "center", sideOffset =
         data-side={side}
         data-align={align}
         data-modal={modal ? "" : undefined}
-        class={cn(placed(side, align), "cn-popover-content cn-popover-content-logical z-50 w-72 origin-(--transform-origin) outline-hidden", look)}
+        class={cn(placed(side, align), "any-side cn-popover-content cn-popover-content-logical z-50 w-72 origin-(--transform-origin) outline-hidden", look)}
         style={{ ...offsets(`--${id}`, sideOffset, alignOffset), ...(style as object | undefined) }}
         {...props}
         use={popover.with({ open: open || undefined })}

@@ -100,7 +100,7 @@ export function TooltipContent({ side = "top", align = "center", sideOffset = 4,
       data-align={align}
       class={cn(
         placed(side, align),
-        "cn-tooltip-content cn-tooltip-content-logical z-50 w-fit max-w-xs origin-(--transform-origin) bg-foreground text-background",
+        "any-side cn-tooltip-content cn-tooltip-content-logical z-50 w-fit max-w-xs origin-(--transform-origin) bg-foreground text-background",
         options.still && "pointer-events-none",
         look,
       )}

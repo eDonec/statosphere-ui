@@ -50,7 +50,7 @@ export function HoverCardContent({ side = "bottom", align = "center", sideOffset
         data-slot="hover-card-content"
         data-side={side}
         data-align={align}
-        class={cn(placed(side, align), "cn-hover-card-content cn-hover-card-content-logical z-50 origin-(--transform-origin) outline-hidden", look)}
+        class={cn(placed(side, align), "any-side cn-hover-card-content cn-hover-card-content-logical z-50 origin-(--transform-origin) outline-hidden", look)}
         style={{ ...offsets(`--${id}`, sideOffset, alignOffset), ...(style as object | undefined) }}
         {...props}
         use={hover.with({ card: true, open: open || undefined })}

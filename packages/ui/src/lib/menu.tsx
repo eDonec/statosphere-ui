@@ -123,7 +123,7 @@ export function MenuPopup({ sub = false, finalFocus, side = "bottom", align = "s
     "data-align": align,
     "data-lying": lying ? "" : undefined,
     "aria-disabled": disabled || undefined,
-    class: cn(placed(side, align), atCursor && "at-cursor", "outline-none", look, color.startsWith("inverted") && "dark", color.endsWith("translucent") && "cn-menu-translucent"),
+    class: cn(placed(side, align), atCursor ? "at-cursor" : sub && "any-side", "outline-none", look, color.startsWith("inverted") && "dark", color.endsWith("translucent") && "cn-menu-translucent"),
     style: { ...offsets(anchorOf(id), sideOffset, alignOffset), ...(style as object | undefined) },
   } as const;
   return (

@@ -2,91 +2,119 @@
   "source": "packages/react/src/internals/useRenderElement.test.tsx",
   "cases": {
     "useRenderElement > accepts className as function": {
-      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+      "excluded": "A class or a style that is a function of the state is an API of React components. The parts carry the state in `data-` attributes, and CSS reads them."
     },
     "useRenderElement > accepts className as function that returns undefined": {
-      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+      "excluded": "A class or a style that is a function of the state is an API of React components. The parts carry the state in `data-` attributes, and CSS reads them."
     },
     "useRenderElement > accepts style as function": {
-      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+      "excluded": "A class or a style that is a function of the state is an API of React components. The parts carry the state in `data-` attributes, and CSS reads them."
     },
     "useRenderElement > accepts style as function that returns undefined": {
-      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+      "excluded": "A class or a style that is a function of the state is an API of React components. The parts carry the state in `data-` attributes, and CSS reads them."
     },
     "useRenderElement > makes single prop objects preventable": {
-      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+      "ported": "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > Toggle",
+      "difference": "`preventDefault()` is what `preventBaseUIHandler()` is in Base UI."
     },
     "useRenderElement > makes multi-prop arrays preventable when the event handler is first": {
-      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+      "ported": [
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DialogTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > PopoverTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DropdownMenuTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DropdownMenuCheckboxItem",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DropdownMenuRadioItem",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > SelectTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > AccordionTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > CollapsibleTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > Checkbox",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > Switch",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > TabsTrigger",
+        "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > Toggle"
+      ],
+      "difference": "`preventDefault()` is what `preventBaseUIHandler()` is in Base UI."
     },
     "useRenderElement > makes obscure single-prop events preventable": {
-      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+      "ported": "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > ContextMenuTrigger",
+      "difference": "`preventDefault()` is what `preventBaseUIHandler()` is in Base UI."
     },
     "useRenderElement > makes obscure multi-prop array events preventable when the event handler is first": {
-      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+      "ported": "packages/ui/test/browser/shared.test.ts > the handler of the page runs first and preventDefault() stops the part > ContextMenuTrigger",
+      "difference": "`preventDefault()` is what `preventBaseUIHandler()` is in Base UI."
     },
     "useRenderElement > does not resolve props when disabled": {
-      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+      "excluded": "Tests React refs, or what a component does on another render. A part here is HTML that is written once."
     },
     "useRenderElement > handles enabled toggles across rerenders": {
-      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+      "excluded": "Tests React refs, or what a component does on another render. A part here is HTML that is written once."
     },
     "useRenderElement > updates merged refs and event handlers when ref shape changes across rerenders": {
-      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+      "excluded": "Tests React refs, or what a component does on another render. A part here is HTML that is written once."
     },
     "useRenderElement > prop: render > accepts render as a function that receives props and state": {
-      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+      "covered": [
+        "packages/ui/test/unit/static.test.tsx > Badge > renders the root with a function",
+        "packages/ui/test/unit/static.test.tsx > Badge > forwards custom props to the element a function renders"
+      ],
+      "difference": "The function gets the attributes, not the state, which the attributes hold."
     },
     "useRenderElement > prop: render > warns when render is passed a function with an uppercase name": {
-      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+      "excluded": "Tests a warning about the name of a component given as a function. Here a component is given as an element, and a function is one."
     },
     "useRenderElement > prop: render > warns when render is passed a function with an uppercase acronym prefix": {
-      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+      "excluded": "Tests a warning about the name of a component given as a function. Here a component is given as an element, and a function is one."
     },
     "useRenderElement > prop: render > does not warn when render is passed a lowercase callback": {
-      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+      "excluded": "Tests a warning about the name of a component given as a function. Here a component is given as an element, and a function is one."
     },
     "useRenderElement > prop: render > does not warn when render is passed a screaming snake case callback": {
-      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+      "excluded": "Tests a warning about the name of a component given as a function. Here a component is given as an element, and a function is one."
     },
     "useRenderElement > prop: render > does not warn when render is passed a callback with an inferred useCallback name": {
-      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+      "excluded": "Tests a warning about the name of a component given as a function. Here a component is given as an element, and a function is one."
     },
     "useRenderElement > prop: render > does not warn when render is passed as a React element": {
-      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+      "excluded": "Tests a warning about the name of a component given as a function. Here a component is given as an element, and a function is one."
     },
     "useRenderElement > prop: render > accepts render as a React element and clones it with merged props": {
-      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+      "covered": [
+        "packages/ui/test/unit/static.test.tsx > Badge > forwards custom props to the component in render",
+        "packages/ui/test/unit/static.test.tsx > Badge > renders the root with a component"
+      ]
     },
     "useRenderElement > prop: render > forwards ref to render element": {
-      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+      "excluded": "Tests React refs, or what a component does on another render. A part here is HTML that is written once."
     },
     "useRenderElement > prop: render > merges className from render element and component props": {
-      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+      "covered": "packages/ui/test/unit/static.test.tsx > Badge > merges the class of the part and of the component in render"
     },
     "useRenderElement > prop: render > merges className function with render element": {
-      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+      "excluded": "A class or a style that is a function of the state is an API of React components. The parts carry the state in `data-` attributes, and CSS reads them."
     },
     "useRenderElement > prop: render > merges style from render element and component props": {
-      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+      "covered": [
+        "packages/ui/test/unit/static.test.tsx > Badge > keeps the style of the component in render",
+        "packages/ui/test/unit/static.test.tsx > Badge > forwards the custom style defined on the component"
+      ]
     },
     "useRenderElement > prop: render > merges style function with render element": {
-      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+      "excluded": "A class or a style that is a function of the state is an API of React components. The parts carry the state in `data-` attributes, and CSS reads them."
     },
     "useRenderElement > prop: render > handles lazy elements": {
-      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+      "excluded": "Tests `React.lazy`. A page here has no component that comes later."
     },
     "useRenderElement > prop: render > throws error for invalid render element in development": {
-      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+      "covered": "packages/ui/test/unit/render.test.tsx > render > item stops the build for a plain element and shows the way out",
+      "difference": "What cannot be drawn is refused here as well, when the site is built."
     },
     "useRenderElement > prop: render > handles render element with existing ref": {
-      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+      "excluded": "Tests React refs, or what a component does on another render. A part here is HTML that is written once."
     },
     "useRenderElement > EMPTY_OBJECT mutation safety > does not throw when className is provided with minimal props": {
-      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+      "covered": "packages/ui/test/unit/static.test.tsx > Badge > applies the class"
     },
     "useRenderElement > EMPTY_OBJECT mutation safety > does not throw when style is provided with minimal props": {
-      "excluded": "Tests a helper that Base UI has for React: refs, hooks, props merged between components, or its store. No part here is a React component and none of these helpers has a counterpart; what a visitor sees of them is in the tests of each component."
+      "covered": "packages/ui/test/unit/static.test.tsx > Badge > forwards the custom style defined on the component"
     }
   }
 }

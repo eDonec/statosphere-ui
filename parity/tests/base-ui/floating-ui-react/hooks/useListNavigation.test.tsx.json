@@ -2,16 +2,22 @@
   "source": "packages/react/src/floating-ui-react/hooks/useListNavigation.test.tsx",
   "cases": {
     "useListNavigation > opens on ArrowDown and focuses first item": {
-      "covered": "packages/ui/test/browser/combobox.test.ts > Combobox > the trigger > ArrowDown and ArrowUp open it"
+      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > opens with ArrowDown and focuses the first item"
     },
     "useListNavigation > opens on ArrowUp and focuses last item": {
-      "covered": "packages/ui/test/browser/combobox.test.ts > Combobox > opening > ArrowUp opens on the last item"
+      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > opens with ArrowUp and focuses the last item"
     },
     "useListNavigation > navigates down on ArrowDown": {
-      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > moves with the arrow keys"
+      "covered": [
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > moves with the arrow keys",
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > stops at the ends without loopFocus"
+      ]
     },
     "useListNavigation > navigates up on ArrowUp": {
-      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > moves with the arrow keys"
+      "covered": [
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > moves with the arrow keys",
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > stops at the ends without loopFocus"
+      ]
     },
     "useListNavigation > skips disabled item on initial navigation": {
       "excluded": "Tests lists whose keys pass over what is disabled. In Select, Combobox and the menus of Base UI a disabled item takes the keys, and so it does here."
@@ -30,10 +36,16 @@
       "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > moves with Home and End, and round the ends"
     },
     "useListNavigation > prop: orientation > navigates down on ArrowRight": {
-      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > are mirrored from right to left"
+      "covered": [
+        "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > arrows, Home and End go through the triggers",
+        "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > stops at the ends without loopFocus"
+      ]
     },
     "useListNavigation > prop: orientation > navigates up on ArrowLeft": {
-      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > are mirrored from right to left"
+      "covered": [
+        "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > arrows, Home and End go through the triggers",
+        "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > stops at the ends without loopFocus"
+      ]
     },
     "useListNavigation > prop: rtl > navigates down on ArrowLeft": {
       "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > are mirrored from right to left"
@@ -42,24 +54,24 @@
       "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > are mirrored from right to left"
     },
     "useListNavigation > prop: focusItemOnOpen > focuses the first item on click when true": {
-      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > opens with ArrowUp and focuses the last item"
+      "excluded": "Tests `focusItemOnOpen={true}` of the internal hook `useListNavigation`. The components of Base UI leave it at `auto` or set it to `false`; `auto` is tested by Select, Combobox and the menus."
     },
     "useListNavigation > prop: focusItemOnOpen > does not focus the first item on click when false": {
-      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > opens with ArrowUp and focuses the last item"
+      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > mouse > does not with highlightItemOnHover={false}"
     },
     "useListNavigation > prop: selectedIndex > scrolls the selected item into view on open": "open",
     "useListNavigation > allowEscape + virtual > when true": {
       "covered": "packages/ui/test/browser/combobox.test.ts > Combobox > choosing > the keys go round through the input"
     },
     "useListNavigation > allowEscape + virtual > when false": {
-      "covered": "packages/ui/test/browser/combobox.test.ts > Combobox > choosing > the keys go round through the input"
+      "covered": "packages/ui/test/browser/combobox.test.ts > Combobox > choosing > loopFocus={false} stops at the ends"
     },
     "useListNavigation > allowEscape + virtual > true - onNavigate is called with `null` when escaped": "open",
     "useListNavigation > prop: openOnArrowKeyDown > opens on ArrowDown when true": {
-      "covered": "packages/ui/test/browser/combobox.test.ts > Combobox > the trigger > ArrowDown and ArrowUp open it"
+      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > opens with ArrowDown and focuses the first item"
     },
     "useListNavigation > prop: openOnArrowKeyDown > opens on ArrowUp when true": {
-      "covered": "packages/ui/test/browser/combobox.test.ts > Combobox > opening > ArrowUp opens on the last item"
+      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > opens with ArrowUp and focuses the last item"
     },
     "useListNavigation > prop: openOnArrowKeyDown > does not open on ArrowDown when false": "open",
     "useListNavigation > prop: openOnArrowKeyDown > does not open on ArrowUp when false": "open",
@@ -67,7 +79,7 @@
       "excluded": "Tests lists whose keys pass over what is disabled. In Select, Combobox and the menus of Base UI a disabled item takes the keys, and so it does here."
     },
     "useListNavigation > prop: focusItemOnHover > cancels pending item focus when the pointer leaves before focus lands": {
-      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > mouse > highlights the item under the mouse"
+      "excluded": "Tests a focus that waits for the next frame and is cancelled. Here the item gets the focus at once, so none can be waiting; that it goes when the pointer leaves has a test."
     },
     "useListNavigation > prop: focusItemOnHover > true - focuses item on hover and syncs the active index": {
       "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > mouse > highlights the item under the mouse"
@@ -157,13 +169,22 @@
     },
     "useListNavigation > selectedIndex changing does not steal focus": "open",
     "useListNavigation > focus management in nested lists": {
-      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > ArrowLeft in an upright submenu of a menu that lies closes it and goes on to the item before"
+      "covered": [
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > submenus > opens with ArrowRight and closes with ArrowLeft in Basic",
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > submenus > Escape closes the submenu only"
+      ]
     },
     "useListNavigation > keyboard navigation in nested menus lists": {
-      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > ArrowLeft in an upright submenu of a menu that lies closes it and goes on to the item before"
+      "covered": [
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > submenus > opens with ArrowRight and closes with ArrowLeft in Basic",
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > moves with the arrow keys"
+      ]
     },
     "useListNavigation > keyboard navigation in nested menus with different orientation": {
-      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > ArrowLeft in an upright submenu of a menu that lies closes it and goes on to the item before"
+      "covered": [
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > a menu that lies > goes on with ArrowRight, opens a submenu with ArrowDown and closes it with ArrowUp (Lying)",
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > ArrowLeft in an upright submenu of a menu that lies closes it and goes on to the item before"
+      ]
     },
     "useListNavigation > Home or End key press is ignored for typeable combobox reference": {
       "covered": "packages/ui/test/browser/combobox.test.ts > Combobox > typing > Home and End move the caret"

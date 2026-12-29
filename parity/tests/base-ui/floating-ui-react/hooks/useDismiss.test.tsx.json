@@ -5,7 +5,8 @@
       "covered": "packages/ui/test/browser/popover.test.ts > Popover > opens from its trigger, named and described, and closes with it"
     },
     "useDismiss > default options > calls preventDefault on escape key dismiss": {
-      "covered": "packages/ui/test/browser/tooltip.test.ts > Tooltip > Escape closes it and leaves the dialog around it open"
+      "covered": "packages/ui/test/browser/tooltip.test.ts > Tooltip > Escape closes it and leaves the dialog around it open",
+      "difference": "The original looks at `preventDefault`, which keeps the browser from closing the dialog around the popup with the same key. The test looks at that dialog."
     },
     "useDismiss > default options > does not call preventDefault on escape key if close is canceled": "open",
     "useDismiss > default options > does not dismiss with escape key if IME is active": {
@@ -19,7 +20,7 @@
     },
     "useDismiss > default options > dismisses with native click": "open",
     "useDismiss > default options > outsidePress function guard": {
-      "excluded": "Tests `outsidePress` of the internal hook `useDismiss`, which no component of shadcn/ui lets the page set and Base UI sets in none of them."
+      "excluded": "Tests a function for `outsidePress` of the internal hook `useDismiss`. Combobox, ContextMenu and NavigationMenu of Base UI set one so that a press on their own parts does not count as outside; a page cannot set it. Here those presses are tested in each component."
     },
     "useDismiss > default options > outsidePress ignored for third party elements": {
       "excluded": "Tests elements that a script adds beside a modal popup. In a modal `dialog` of the browser the rest of the page takes no press."
@@ -34,7 +35,7 @@
       "covered": "packages/ui/test/browser/popover.test.ts > Popover > nested ones close from the inside, and a press in the outer closes the inner"
     },
     "useDismiss > options set to false > does not dismiss with escape key": {
-      "covered": "packages/ui/test/browser/opening.test.ts > Alert Dialog open state > stays open while `open` is true"
+      "excluded": "Tests `escapeKey={false}` of the internal hook `useDismiss`, which no component of Base UI sets and no page can."
     },
     "useDismiss > options set to false > does not dismiss with outside press": {
       "covered": "packages/ui/test/browser/drawer.test.ts > Drawer > a press outside does not close it with disablePointerDismissal, a swipe does"
@@ -44,7 +45,7 @@
     },
     "useDismiss > options set to false > does not dismiss when clicking portaled children": "open",
     "useDismiss > options set to false > outsidePress function guard": {
-      "excluded": "Tests `outsidePress` of the internal hook `useDismiss`, which no component of shadcn/ui lets the page set and Base UI sets in none of them."
+      "excluded": "Tests a function for `outsidePress` of the internal hook `useDismiss`. Combobox, ContextMenu and NavigationMenu of Base UI set one so that a press on their own parts does not count as outside; a page cannot set it. Here those presses are tested in each component."
     },
     "useDismiss > prop: bubbles > normalizeProp > undefined": {
       "excluded": "Tests how an internal hook of Base UI works with React. It has no counterpart here; what a visitor sees of it is tested in each component."
@@ -63,22 +64,22 @@
     },
     "useDismiss > prop: bubbles > prop: bubbles.outsidePress > when true": "open",
     "useDismiss > prop: bubbles > prop: bubbles.outsidePress > when false": {
-      "covered": "packages/ui/test/browser/popover.test.ts > Popover > nested ones close from the inside, and a press in the outer closes the inner"
+      "covered": "packages/ui/test/browser/dialog.test.ts > Dialog > a dialog in a dialog > a press outside closes one at a time (Nested)"
     },
     "useDismiss > prop: bubbles > prop: bubbles.outsidePress > mixed": {
-      "covered": "packages/ui/test/browser/popover.test.ts > Popover > nested ones close from the inside, and a press in the outer closes the inner"
+      "excluded": "Tests `bubbles.outsidePress` of the internal hook `useDismiss` with another value in each level. No component of Base UI sets it, so every level has the same."
     },
     "useDismiss > prop: bubbles > prop: bubbles.escapeKey > without FloatingTree": {
-      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > submenus > Escape closes the submenu only"
+      "covered": "packages/ui/test/browser/tooltip.test.ts > Tooltip > Escape closes it and leaves the dialog around it open"
     },
     "useDismiss > prop: bubbles > prop: bubbles.escapeKey > when true": {
-      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > submenus > Escape closes the submenu only"
+      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > submenus > Escape closes all with closeParentOnEsc"
     },
     "useDismiss > prop: bubbles > prop: bubbles.escapeKey > when false": {
       "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > submenus > Escape closes the submenu only"
     },
     "useDismiss > prop: bubbles > prop: bubbles.escapeKey > mixed": {
-      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > submenus > Escape closes the submenu only"
+      "ported": "packages/ui/test/browser/shared.test.ts > options of a submenu > Escape closes the innermost alone, and one with closeParentOnEsc with the menu around it"
     },
     "useDismiss > prop: capture > normalizeProp > undefined": {
       "excluded": "Tests how an internal hook of Base UI works with React. It has no counterpart here; what a visitor sees of it is tested in each component."
@@ -102,17 +103,18 @@
       "excluded": "Tests `capture` of the internal hook `useDismiss`, which no component of shadcn/ui lets the page set and Base UI sets in none of them."
     },
     "useDismiss > prop: capture > prop: capture.escapeKey > when false": {
-      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > submenus > Escape closes the submenu only"
+      "excluded": "Tests `capture` of the internal hook `useDismiss`, which no component of shadcn/ui lets the page set and Base UI sets in none of them."
     },
     "useDismiss > outsidePressEvent: intentional > dragging outside the floating element does not close": "open",
     "useDismiss > outsidePressEvent: intentional > dragging inside the floating element does not close": "open",
     "useDismiss > outsidePressEvent: intentional > dragging outside the floating element then clicking outside closes": "open",
     "useDismiss > outsidePressEvent: intentional > inside click then programmatic outside click closes": "open",
     "useDismiss > outsidePressEvent: intentional > inside click after drag does not cause immediate close on first outside click": {
-      "covered": "packages/ui/test/browser/popover.test.ts > Popover > a press that starts in the inner one and ends outside closes neither"
+      "ported": "packages/ui/test/browser/shared.test.ts > a press that starts in a popup and ends outside leaves it open, and the next press outside closes it"
     },
     "useDismiss > outsidePressEvent: intentional > drag ending on outsidePress-ignored target does not consume next outside click": {
-      "covered": "packages/ui/test/browser/popover.test.ts > Popover > a press that starts in the inner one and ends outside closes neither"
+      "ported": "packages/ui/test/browser/shared.test.ts > a press that starts in a popup and ends outside leaves it open, and the next press outside closes it",
+      "difference": "The original marks the place where the drag ends as one that `outsidePress` ignores. Here no such mark is needed: the browser counts a press by where it starts and ends."
     },
     "useDismiss > outsidePressEvent: intentional > press start prevented inside does not require double outside click": "open",
     "useDismiss > outsidePressEvent: intentional > press start prevented inside suppresses only immediate outside click": "open",

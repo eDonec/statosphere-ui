@@ -1,32 +1,86 @@
 {
   "source": "packages/react/src/internals/composite/root/CompositeRoot.test.tsx",
   "cases": {
-    "Composite > list > does not add aria-orientation when orientation is set": "open",
-    "Composite > list > controlled mode": "open",
-    "Composite > list > uncontrolled mode": "open",
-    "Composite > list > keeps native input behavior when the native target differs from the synthetic target": "open",
-    "Composite > list > updates the order of items": "open",
-    "Composite > list > Home and End keys > Home key moves focus to the first item": "open",
-    "Composite > list > Home and End keys > End key moves focus to the last item": "open",
-    "Composite > list > calls onLoop and uses its return value": "open",
-    "Composite > list > does not loop or call onLoop when loopFocus is disabled": "open",
-    "Composite > list > rtl > horizontal orientation": "open",
-    "Composite > list > rtl > both horizontal and vertical orientation": "open",
-    "Composite > grid > uniform 1x1 items": "open",
-    "Composite > grid > calls onLoop while navigating through grid cells": "open",
-    "Composite > grid > calls onLoop when looping vertically between rows": "open",
-    "Composite > grid > stays on the current item when onLoop returns prevIndex": "open",
-    "Composite > grid > does not loop or call onLoop when loopFocus is disabled": "open",
-    "Composite > grid > skips disabled indices": "open",
-    "Composite > grid > packs items into earlier gaps when dense": "open",
-    "Composite > grid > rtl > horizontal orientation": "open",
-    "Composite > grid > rtl > both horizontal and vertical orientation": "open",
-    "Composite > grid > rtl > uses the forward edge when navigating from a spanning item": "open",
-    "Composite > prop: disabledIndices > moves the initial tab stop to the first enabled item when the default item is disabled": "open",
-    "Composite > prop: disabledIndices > keeps the initial tab stop when all items are disabled": "open",
-    "Composite > prop: disabledIndices > disables navigating item when their index is included": "open",
-    "Composite > prop: disabledIndices > allows navigating items disabled in the DOM when their index is excluded": "open",
-    "Composite > prop: modifierKeys > prevents arrow key navigation when any modifier key is pressed by default": "open",
-    "Composite > prop: modifierKeys > specifies allowed modifier keys that do not prevent arrow key navigation when pressed": "open"
+    "Composite > list > does not add aria-orientation when orientation is set": {
+      "covered": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > prop: orientation > vertical"
+    },
+    "Composite > list > controlled mode": {
+      "covered": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > prop: orientation > vertical"
+    },
+    "Composite > list > uncontrolled mode": {
+      "covered": "packages/ui/test/browser/toggle-group.test.ts > ToggleGroup > prop: orientation > vertical"
+    },
+    "Composite > list > keeps native input behavior when the native target differs from the synthetic target": {
+      "covered": "packages/ui/test/browser/combobox.test.ts > Combobox > typing > Home and End move the caret"
+    },
+    "Composite > list > updates the order of items": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > arrows, Home and End go through the triggers"
+    },
+    "Composite > list > Home and End keys > Home key moves focus to the first item": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > arrows, Home and End go through the triggers"
+    },
+    "Composite > list > Home and End keys > End key moves focus to the last item": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > arrows, Home and End go through the triggers"
+    },
+    "Composite > list > calls onLoop and uses its return value": {
+      "excluded": "Tests `onLoop`, which no component passes on."
+    },
+    "Composite > list > does not loop or call onLoop when loopFocus is disabled": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > stops at the ends without loopFocus"
+    },
+    "Composite > list > rtl > horizontal orientation": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > are mirrored from right to left"
+    },
+    "Composite > list > rtl > both horizontal and vertical orientation": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > keyboard > are mirrored from right to left"
+    },
+    "Composite > grid > uniform 1x1 items": {
+      "excluded": "Tests a list with columns, which no component of shadcn/ui makes."
+    },
+    "Composite > grid > calls onLoop while navigating through grid cells": {
+      "excluded": "Tests a list with columns, which no component of shadcn/ui makes."
+    },
+    "Composite > grid > calls onLoop when looping vertically between rows": {
+      "excluded": "Tests a list with columns, which no component of shadcn/ui makes."
+    },
+    "Composite > grid > stays on the current item when onLoop returns prevIndex": {
+      "excluded": "Tests a list with columns, which no component of shadcn/ui makes."
+    },
+    "Composite > grid > does not loop or call onLoop when loopFocus is disabled": {
+      "excluded": "Tests a list with columns, which no component of shadcn/ui makes."
+    },
+    "Composite > grid > skips disabled indices": {
+      "excluded": "Tests a list with columns, which no component of shadcn/ui makes."
+    },
+    "Composite > grid > packs items into earlier gaps when dense": {
+      "excluded": "Tests a list with columns, which no component of shadcn/ui makes."
+    },
+    "Composite > grid > rtl > horizontal orientation": {
+      "excluded": "Tests a list with columns, which no component of shadcn/ui makes."
+    },
+    "Composite > grid > rtl > both horizontal and vertical orientation": {
+      "excluded": "Tests a list with columns, which no component of shadcn/ui makes."
+    },
+    "Composite > grid > rtl > uses the forward edge when navigating from a spanning item": {
+      "excluded": "Tests a list with columns, which no component of shadcn/ui makes."
+    },
+    "Composite > prop: disabledIndices > moves the initial tab stop to the first enabled item when the default item is disabled": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > disabled > its first trigger does not take the only tab stop"
+    },
+    "Composite > prop: disabledIndices > keeps the initial tab stop when all items are disabled": {
+      "covered": "packages/ui/test/browser/menubar.test.ts > Menubar > disabled > its first trigger does not take the only tab stop"
+    },
+    "Composite > prop: disabledIndices > disables navigating item when their index is included": {
+      "excluded": "Tests how an internal hook of Base UI works with React. It has no counterpart here; what a visitor sees of it is tested in each component."
+    },
+    "Composite > prop: disabledIndices > allows navigating items disabled in the DOM when their index is excluded": {
+      "excluded": "Tests how an internal hook of Base UI works with React. It has no counterpart here; what a visitor sees of it is tested in each component."
+    },
+    "Composite > prop: modifierKeys > prevents arrow key navigation when any modifier key is pressed by default": {
+      "covered": "packages/ui/test/browser/tabs.test.ts > Tabs > Shift with an arrow does not move in Basic"
+    },
+    "Composite > prop: modifierKeys > specifies allowed modifier keys that do not prevent arrow key navigation when pressed": {
+      "covered": "packages/ui/test/browser/radio-group.test.ts > RadioGroup > should manage arrow key navigation > ltr > modifier keys > when Shift is pressed arrow keys move focus normally"
+    }
   }
 }

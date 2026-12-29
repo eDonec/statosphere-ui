@@ -1,6 +1,8 @@
 {
   "source": "packages/react/src/internals/clamp.test.ts",
   "cases": {
-    "clamp > clamps a value based on min and max": "open"
+    "clamp > clamps a value based on min and max": {
+      "excluded": "Tests `Math.min(Math.max())`."
+    }
   }
 }

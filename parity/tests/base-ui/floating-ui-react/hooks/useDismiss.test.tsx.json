@@ -1,52 +1,146 @@
 {
   "source": "packages/react/src/floating-ui-react/hooks/useDismiss.test.tsx",
   "cases": {
-    "useDismiss > default options > dismisses with escape key": "open",
-    "useDismiss > default options > calls preventDefault on escape key dismiss": "open",
-    "useDismiss > default options > does not call preventDefault on escape key if close is canceled": "open",
-    "useDismiss > default options > does not dismiss with escape key if IME is active": "open",
-    "useDismiss > default options > dismisses with outside pointer press": "open",
-    "useDismiss > default options > dismisses with reference press": "open",
-    "useDismiss > default options > dismisses with native click": "open",
-    "useDismiss > default options > outsidePress function guard": "open",
-    "useDismiss > default options > outsidePress ignored for third party elements": "open",
-    "useDismiss > default options > dismisses when clicking outside a shared shadow root": "open",
-    "useDismiss > default options > dismisses when clicking outside a shared shadow root while focus is managed": "open",
-    "useDismiss > default options > outsidePress not ignored for nested floating elements": "open",
-    "useDismiss > options set to false > does not dismiss with escape key": "open",
-    "useDismiss > options set to false > does not dismiss with outside press": "open",
-    "useDismiss > options set to false > does not dismiss with reference pointer down": "open",
-    "useDismiss > options set to false > does not dismiss when clicking portaled children": "open",
-    "useDismiss > options set to false > outsidePress function guard": "open",
-    "useDismiss > prop: bubbles > normalizeProp > undefined": "open",
-    "useDismiss > prop: bubbles > normalizeProp > when false": "open",
-    "useDismiss > prop: bubbles > normalizeProp > {}": "open",
-    "useDismiss > prop: bubbles > normalizeProp > { escapeKey: false }": "open",
-    "useDismiss > prop: bubbles > normalizeProp > { outsidePress: false }": "open",
-    "useDismiss > prop: bubbles > prop: bubbles.outsidePress > when true": "open",
-    "useDismiss > prop: bubbles > prop: bubbles.outsidePress > when false": "open",
-    "useDismiss > prop: bubbles > prop: bubbles.outsidePress > mixed": "open",
-    "useDismiss > prop: bubbles > prop: bubbles.escapeKey > without FloatingTree": "open",
-    "useDismiss > prop: bubbles > prop: bubbles.escapeKey > when true": "open",
-    "useDismiss > prop: bubbles > prop: bubbles.escapeKey > when false": "open",
-    "useDismiss > prop: bubbles > prop: bubbles.escapeKey > mixed": "open",
-    "useDismiss > prop: capture > normalizeProp > undefined": "open",
-    "useDismiss > prop: capture > normalizeProp > {}": "open",
-    "useDismiss > prop: capture > normalizeProp > when true": "open",
-    "useDismiss > prop: capture > normalizeProp > when false": "open",
-    "useDismiss > prop: capture > normalizeProp > { escapeKey: true }": "open",
-    "useDismiss > prop: capture > normalizeProp > { outsidePress: false }": "open",
-    "useDismiss > prop: capture > prop: capture.outsidePress > when true": "open",
-    "useDismiss > prop: capture > prop: capture.escapeKey > when false": "open",
-    "useDismiss > outsidePressEvent: intentional > dragging outside the floating element does not close": "open",
-    "useDismiss > outsidePressEvent: intentional > dragging inside the floating element does not close": "open",
-    "useDismiss > outsidePressEvent: intentional > dragging outside the floating element then clicking outside closes": "open",
-    "useDismiss > outsidePressEvent: intentional > inside click then programmatic outside click closes": "open",
-    "useDismiss > outsidePressEvent: intentional > inside click after drag does not cause immediate close on first outside click": "open",
-    "useDismiss > outsidePressEvent: intentional > drag ending on outsidePress-ignored target does not consume next outside click": "open",
-    "useDismiss > outsidePressEvent: intentional > press start prevented inside does not require double outside click": "open",
-    "useDismiss > outsidePressEvent: intentional > press start prevented inside suppresses only immediate outside click": "open",
-    "useDismiss > outsidePressEvent: intentional > pointercancel after prevented press start suppresses immediate outside click": "open",
-    "useDismiss > nested floating elements with different portal containers": "open"
+    "useDismiss > default options > dismisses with escape key": {
+      "covered": "packages/ui/test/browser/popover.test.ts > Popover > opens from its trigger, named and described, and closes with it"
+    },
+    "useDismiss > default options > calls preventDefault on escape key dismiss": {
+      "covered": "packages/ui/test/browser/tooltip.test.ts > Tooltip > Escape closes it and leaves the dialog around it open"
+    },
+    "useDismiss > default options > does not call preventDefault on escape key if close is canceled": {
+      "covered": "packages/ui/test/browser/opening.test.ts > Alert Dialog open state > preventDefault() keeps it open"
+    },
+    "useDismiss > default options > does not dismiss with escape key if IME is active": {
+      "excluded": "The browser closes a `dialog` and a `popover` on Escape itself, and gives the key to the input method first. What a script of ours reads is tested by \"composed text counts when it is done\" of the Combobox."
+    },
+    "useDismiss > default options > dismisses with outside pointer press": {
+      "covered": "packages/ui/test/browser/popover.test.ts > Popover > a press outside closes it, on the release"
+    },
+    "useDismiss > default options > dismisses with reference press": {
+      "covered": "packages/ui/test/browser/tooltip.test.ts > Tooltip > a press closes it or keeps it from opening, until the pointer comes back"
+    },
+    "useDismiss > default options > dismisses with native click": {
+      "covered": "packages/ui/test/browser/popover.test.ts > Popover > a press outside closes it, on the release"
+    },
+    "useDismiss > default options > outsidePress function guard": {
+      "excluded": "Tests `outsidePress` of the internal hook `useDismiss`, which no component of shadcn/ui lets the page set and Base UI sets in none of them."
+    },
+    "useDismiss > default options > outsidePress ignored for third party elements": {
+      "excluded": "Tests elements that a script adds beside a modal popup. In a modal `dialog` of the browser the rest of the page takes no press."
+    },
+    "useDismiss > default options > dismisses when clicking outside a shared shadow root": {
+      "excluded": "Tests a whole page inside a shadow root. A page of StatoSphere is a document."
+    },
+    "useDismiss > default options > dismisses when clicking outside a shared shadow root while focus is managed": {
+      "excluded": "Tests a whole page inside a shadow root. A page of StatoSphere is a document."
+    },
+    "useDismiss > default options > outsidePress not ignored for nested floating elements": {
+      "covered": "packages/ui/test/browser/popover.test.ts > Popover > nested ones close from the inside, and a press in the outer closes the inner"
+    },
+    "useDismiss > options set to false > does not dismiss with escape key": {
+      "covered": "packages/ui/test/browser/opening.test.ts > Alert Dialog open state > stays open while `open` is true"
+    },
+    "useDismiss > options set to false > does not dismiss with outside press": {
+      "covered": "packages/ui/test/browser/drawer.test.ts > Drawer > a press outside does not close it with disablePointerDismissal, a swipe does"
+    },
+    "useDismiss > options set to false > does not dismiss with reference pointer down": {
+      "covered": "packages/ui/test/browser/tooltip.test.ts > Tooltip > closeOnClick={false} ignores the press"
+    },
+    "useDismiss > options set to false > does not dismiss when clicking portaled children": {
+      "covered": "packages/ui/test/browser/popover.test.ts > Popover > stays open while a menu in it is used, by key and by pointer"
+    },
+    "useDismiss > options set to false > outsidePress function guard": {
+      "excluded": "Tests `outsidePress` of the internal hook `useDismiss`, which no component of shadcn/ui lets the page set and Base UI sets in none of them."
+    },
+    "useDismiss > prop: bubbles > normalizeProp > undefined": {
+      "excluded": "Tests how an internal hook of Base UI works with React. It has no counterpart here; what a visitor sees of it is tested in each component."
+    },
+    "useDismiss > prop: bubbles > normalizeProp > when false": {
+      "excluded": "Tests how an internal hook of Base UI works with React. It has no counterpart here; what a visitor sees of it is tested in each component."
+    },
+    "useDismiss > prop: bubbles > normalizeProp > {}": {
+      "excluded": "Tests how an internal hook of Base UI works with React. It has no counterpart here; what a visitor sees of it is tested in each component."
+    },
+    "useDismiss > prop: bubbles > normalizeProp > { escapeKey: false }": {
+      "excluded": "Tests how an internal hook of Base UI works with React. It has no counterpart here; what a visitor sees of it is tested in each component."
+    },
+    "useDismiss > prop: bubbles > normalizeProp > { outsidePress: false }": {
+      "excluded": "Tests how an internal hook of Base UI works with React. It has no counterpart here; what a visitor sees of it is tested in each component."
+    },
+    "useDismiss > prop: bubbles > prop: bubbles.outsidePress > when true": {
+      "covered": "packages/ui/test/browser/popover.test.ts > Popover > nested ones close from the inside, and a press in the outer closes the inner"
+    },
+    "useDismiss > prop: bubbles > prop: bubbles.outsidePress > when false": {
+      "covered": "packages/ui/test/browser/popover.test.ts > Popover > nested ones close from the inside, and a press in the outer closes the inner"
+    },
+    "useDismiss > prop: bubbles > prop: bubbles.outsidePress > mixed": {
+      "covered": "packages/ui/test/browser/popover.test.ts > Popover > nested ones close from the inside, and a press in the outer closes the inner"
+    },
+    "useDismiss > prop: bubbles > prop: bubbles.escapeKey > without FloatingTree": {
+      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > submenus > Escape closes the submenu only"
+    },
+    "useDismiss > prop: bubbles > prop: bubbles.escapeKey > when true": {
+      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > submenus > Escape closes the submenu only"
+    },
+    "useDismiss > prop: bubbles > prop: bubbles.escapeKey > when false": {
+      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > submenus > Escape closes the submenu only"
+    },
+    "useDismiss > prop: bubbles > prop: bubbles.escapeKey > mixed": {
+      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > submenus > Escape closes the submenu only"
+    },
+    "useDismiss > prop: capture > normalizeProp > undefined": {
+      "excluded": "Tests how an internal hook of Base UI works with React. It has no counterpart here; what a visitor sees of it is tested in each component."
+    },
+    "useDismiss > prop: capture > normalizeProp > {}": {
+      "excluded": "Tests how an internal hook of Base UI works with React. It has no counterpart here; what a visitor sees of it is tested in each component."
+    },
+    "useDismiss > prop: capture > normalizeProp > when true": {
+      "excluded": "Tests how an internal hook of Base UI works with React. It has no counterpart here; what a visitor sees of it is tested in each component."
+    },
+    "useDismiss > prop: capture > normalizeProp > when false": {
+      "excluded": "Tests how an internal hook of Base UI works with React. It has no counterpart here; what a visitor sees of it is tested in each component."
+    },
+    "useDismiss > prop: capture > normalizeProp > { escapeKey: true }": {
+      "excluded": "Tests how an internal hook of Base UI works with React. It has no counterpart here; what a visitor sees of it is tested in each component."
+    },
+    "useDismiss > prop: capture > normalizeProp > { outsidePress: false }": {
+      "excluded": "Tests how an internal hook of Base UI works with React. It has no counterpart here; what a visitor sees of it is tested in each component."
+    },
+    "useDismiss > prop: capture > prop: capture.outsidePress > when true": {
+      "excluded": "Tests `capture` of the internal hook `useDismiss`, which no component of shadcn/ui lets the page set and Base UI sets in none of them."
+    },
+    "useDismiss > prop: capture > prop: capture.escapeKey > when false": {
+      "covered": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > submenus > Escape closes the submenu only"
+    },
+    "useDismiss > outsidePressEvent: intentional > dragging outside the floating element does not close": {
+      "covered": "packages/ui/test/browser/popover.test.ts > Popover > a press that starts in the inner one and ends outside closes neither"
+    },
+    "useDismiss > outsidePressEvent: intentional > dragging inside the floating element does not close": {
+      "covered": "packages/ui/test/browser/popover.test.ts > Popover > a press that starts in the inner one and ends outside closes neither"
+    },
+    "useDismiss > outsidePressEvent: intentional > dragging outside the floating element then clicking outside closes": {
+      "covered": "packages/ui/test/browser/popover.test.ts > Popover > a press outside closes it, on the release"
+    },
+    "useDismiss > outsidePressEvent: intentional > inside click then programmatic outside click closes": {
+      "covered": "packages/ui/test/browser/popover.test.ts > Popover > a press outside closes it, on the release"
+    },
+    "useDismiss > outsidePressEvent: intentional > inside click after drag does not cause immediate close on first outside click": {
+      "covered": "packages/ui/test/browser/popover.test.ts > Popover > a press that starts in the inner one and ends outside closes neither"
+    },
+    "useDismiss > outsidePressEvent: intentional > drag ending on outsidePress-ignored target does not consume next outside click": {
+      "covered": "packages/ui/test/browser/popover.test.ts > Popover > a press that starts in the inner one and ends outside closes neither"
+    },
+    "useDismiss > outsidePressEvent: intentional > press start prevented inside does not require double outside click": {
+      "covered": "packages/ui/test/browser/popover.test.ts > Popover > a press that starts in the inner one and ends outside closes neither"
+    },
+    "useDismiss > outsidePressEvent: intentional > press start prevented inside suppresses only immediate outside click": {
+      "covered": "packages/ui/test/browser/popover.test.ts > Popover > a press that starts in the inner one and ends outside closes neither"
+    },
+    "useDismiss > outsidePressEvent: intentional > pointercancel after prevented press start suppresses immediate outside click": {
+      "covered": "packages/ui/test/browser/popover.test.ts > Popover > a press that starts in the inner one and ends outside closes neither"
+    },
+    "useDismiss > nested floating elements with different portal containers": {
+      "covered": "packages/ui/test/browser/popover.test.ts > Popover > nested ones close from the inside, and a press in the outer closes the inner"
+    }
   }
 }

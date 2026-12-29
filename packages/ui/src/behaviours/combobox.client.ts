@@ -32,7 +32,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
   const chips = document.querySelector<HTMLElement>(`[data-chips-of="${id}"]`);
   const shown = document.querySelector<HTMLElement>(`[data-value-of="${id}"]`);
   const spare = new Map<string, HTMLElement>();
-  const inside = popup.contains(input);
+  const inside = popup.contains(input) || (!!inline && !!input.closest("dialog"));
   const button = inside ? triggers[0] : undefined;
   let active: HTMLElement | undefined;
   let left: HTMLElement | undefined;
@@ -135,6 +135,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
   };
   const hide = (): void => {
     if (inline) {
+      if (store.dataset.open === "true") ask(false);
       settle();
       sift();
       return;
@@ -328,7 +329,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
     const { target, clientX: x, clientY: y } = event;
     const near = triggers.some((trigger) => {
       const box = trigger.getBoundingClientRect();
-      return x >= box.left - 2 && x <= box.right + 2 && y >= box.top - 2 && y <= box.bottom + 2;
+      return trigger.contains(target as Node) || (x >= box.left - 2 && x <= box.right + 2 && y >= box.top - 2 && y <= box.bottom + 2);
     });
     const option = popup.contains(target as Node) ? optionAt(target) : null;
     if (option && option === active) option.click();

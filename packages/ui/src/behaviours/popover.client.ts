@@ -1,5 +1,5 @@
 import { tabbables } from "../lib/tabbable";
-import { follow, leave, opener, reflect, shield, triggersOf } from "./popup";
+import { follow, leave, opener, reflect, seen, shield, triggersOf } from "./popup";
 
 export default (popup: HTMLElement, { open, first, last }: { open?: boolean; first?: string | false; last?: string | false }) => {
   const stop = new AbortController();
@@ -18,7 +18,8 @@ export default (popup: HTMLElement, { open, first, last }: { open?: boolean; fir
   };
   const lost = new MutationObserver(() =>
     requestAnimationFrame(() => {
-      if (within && document.activeElement === document.body && popup.matches(":popover-open")) popup.focus({ preventScroll: true });
+      const active = document.activeElement;
+      if (within && (active === document.body || (active !== popup && popup.contains(active) && !seen(active!))) && popup.matches(":popover-open")) popup.focus({ preventScroll: true });
     }),
   );
   shield(popup, signal);

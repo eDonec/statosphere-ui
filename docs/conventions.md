@@ -113,11 +113,15 @@ Models: `dialog.tsx` with `lib/modal.tsx` (a small behaviour beside the platform
 | --- | --- |
 | `createHandle()`, `handle={menu}` on a root and its triggers | `id="menu"` on the root, `handle="menu"` on a trigger that stands elsewhere in the page |
 | `initialFocus={ref}`, `finalFocus={ref}` | the `id` of the element, or `false`. A function waits for `docs/upstream/function-props.md` |
+| `payload` on a trigger, and a function between the tags of the root | waits for `docs/upstream/function-child-given-state.md` |
+| `snapPoint`, `onSnapPointChange` of a drawer | the same: the popup sends `snap`, and `data-snap` holds the point of the page |
 | `defaultOpen` | the same: the behaviour opens it when the page has loaded |
 | `modal="trap-focus"` on a dialog | the same: not modal, and Tab goes round inside |
 
 - `id` on `Select` and `Combobox` is the `id` of the control, as in Base UI. An `id` on the content names the popup: the behaviour gets the first id as `of` and points the triggers at the new one.
 - Several triggers of one popup each need an `id` of their own when they stand inside the root. The one that was used is the anchor and gives the popup its name: `follow(popup, trigger)` in `behaviours/popup.ts`. `reflect()` marks that one alone as expanded.
+- `tabbables()` in `lib/tabbable.ts` is what Tab reaches in a popup: of a group of radios the checked one, and nothing inert or hidden.
+- A popup that hover opened closes when its trigger leaves the page. A popover gives the focus to itself when the element that has it goes away, and closes to what had the focus before when its trigger is gone.
 - `behaviours/modal.client.ts` does what `<dialog>` does not: `aria-expanded` on the trigger, `--nested-dialogs` and `data-nested-dialog-open` on the content, `initialFocus`, `finalFocus`, no keyboard on touch, `trap-focus`. Alert dialog, sheet and drawer have it through `ModalPortal`.
 - `<Combobox inline>` has its list in the page, with no `ComboboxContent`: the list itself has the behaviour.
 
@@ -194,6 +198,9 @@ What is nested stays nested in the page: a drawer in a drawer is inside its elem
 `Select` and `Combobox` keep their value in a hidden native `<select>`, `ChoiceStore` in `src/lib/listbox.tsx`. It sends, resets, requires and autofills by itself. The order of its options is the order in which several were picked. `src/behaviours/choice.ts` reads and writes it, and dispatches cancelable events on it: `change` with the value, `beforetoggle` with whether it opens, `input` with the text, `select` with the highlighted item. `preventDefault()` refuses. When the row of a value of `Select` goes away, the value falls back to the first one and then to none, and the page hears it; `Combobox` keeps its value. A prop that follows state is an attribute of the store: `data-value`, `data-open`, `data-input`, `data-limit`. `ask` in `choice.ts` tells a refusal by the handler from a value that the page keeps.
 
 - The popup of `Select` is `popover="auto"` and its options take the focus. That of `Combobox` is `popover="manual"`: the focus stays in the input and `aria-activedescendant` names the option.
+- Two values are the same when their keys are: the `value` field of an object, or its JSON. Base UI compares with `Object.is`, so two objects with the same content are two items there and one here. A value travels from the build to the page as data, and identity does not travel with it. `isItemEqualToValue` decides otherwise in both. No test of Base UI rests on it.
+- `filter={null}` leaves the rows alone, so the page may filter them. While the text is the label of the chosen value the page has to show all of them, as `useFilter({ value })` of Base UI does.
+- Arrows and letters pass over what the page hides with CSS: `seen()` in `behaviours/popup.ts`.
 - `ComboboxChips` is the anchor of its popup, so there is no `useComboboxAnchor`. For another anchor give `anchor` a CSS name, such as `--field`.
 - An attribute that is `true` is written without a value. Where CSS asks for `[data-x="true"]` write `x ? "true" : "false"`.
 

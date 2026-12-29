@@ -1,3 +1,4 @@
+import { lock } from "../behaviours/while-open";
 import { MOBILE } from "../hooks/use-mobile";
 
 export const beforePaint = `{let s=document.currentScript.parentNode.dataset,k=s.remember,v=k&&("; "+document.cookie).split("; "+k+"=")[1];if(v)s.state=v.startsWith("true")?"expanded":"collapsed";s.collapsible=s.state=="expanded"||matchMedia("${MOBILE}").matches?"":s.collapse}`;
@@ -50,6 +51,7 @@ export function present(wrapper: HTMLElement, closed: () => void): (() => void) 
   const outside: HTMLElement[] = [];
   const stop = new AbortController();
   const release = (): void => {
+    lock(sheet, false);
     for (const element of outside.splice(0)) element.inert = false;
   };
   const leave = (event: ToggleEvent): void => {
@@ -62,6 +64,7 @@ export function present(wrapper: HTMLElement, closed: () => void): (() => void) 
   for (const [name, value] of Object.entries(asSheet)) sheet.setAttribute(name, value);
   sheet.addEventListener("beforetoggle", leave, stop);
   sheet.addEventListener("toggle", leave, stop);
+  lock(sheet, true);
   sheet.showPopover();
   for (let inner: HTMLElement = sheet; inner !== document.body; inner = inner.parentElement!)
     for (const element of inner.parentElement!.children)

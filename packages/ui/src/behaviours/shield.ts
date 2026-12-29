@@ -94,10 +94,6 @@ export function shield(popup: HTMLElement, signal: AbortSignal): (event: Pick<To
     else if (watched && !moved()) return;
     cover();
   };
-  popup.addEventListener("beforetoggle", turn, { signal });
-  popup.addEventListener("toggle", turn, { signal });
-  new MutationObserver(cover).observe(popup, { attributeFilter: ["data-hovered"] });
-  signal.addEventListener("abort", uncover);
   whileOpen(popup, signal, (signal) => {
     const hold = (): void => lock(popup, "over" in popup.dataset || (blocks() && !popup.dataset.modal));
     const changes = new MutationObserver(hold);
@@ -110,5 +106,9 @@ export function shield(popup: HTMLElement, signal: AbortSignal): (event: Pick<To
     addEventListener("resize", cover, { signal });
     document.addEventListener("pointerdown", ({ target }) => blocks() && !popup.contains(target as Node) && !(target as Element).closest("[popovertarget],input") && swallow(), { signal, capture: true });
   });
+  popup.addEventListener("beforetoggle", turn, { signal });
+  popup.addEventListener("toggle", turn, { signal });
+  new MutationObserver(cover).observe(popup, { attributeFilter: ["data-hovered"] });
+  signal.addEventListener("abort", uncover);
   return turn;
 }

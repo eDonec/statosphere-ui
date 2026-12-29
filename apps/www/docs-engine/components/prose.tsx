@@ -19,7 +19,7 @@ export function Callout({ title, icon, variant = "default", className, children 
       role="note"
       data-variant={variant}
       class={[
-        "not-typeset relative mt-6 grid w-auto grid-cols-[0_1fr] items-start gap-y-0.5 rounded-2xl border border-surface bg-surface px-4 py-3 text-sm text-surface-foreground has-[>svg]:grid-cols-[--spacing(4)_1fr] has-[>svg]:gap-x-3 md:-mx-1 **:[a]:font-medium **:[a]:underline **:[a]:decoration-current/30 **:[a]:hover:decoration-current **:[code]:border [&>svg]:size-4 [&>svg]:translate-y-0.5",
+        "not-typeset relative mt-6 grid w-auto grid-cols-[0_1fr] items-start gap-y-0.5 rounded-2xl border border-surface bg-surface px-4 py-3 text-sm text-surface-foreground has-[>svg]:grid-cols-[--spacing(4)_1fr] has-[>svg]:gap-x-3 md:-mx-1 [&_a]:font-medium [&_a]:underline [&_a]:decoration-current/30 [&_a]:hover:decoration-current [&_code]:border [&>svg]:size-4 [&>svg]:translate-y-0.5",
         className,
       ]}
     >

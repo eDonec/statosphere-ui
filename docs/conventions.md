@@ -153,6 +153,8 @@ The popup stands alone in a `<div class="anchoring">`. Firefox places an anchore
 
 Nothing to do. `ui.css` keeps a closing `<dialog>` or popover on the screen while `data-closed:animate-out` runs, through `transition-behavior: allow-discrete`. Never wait for `animationend`.
 
+Without `overlay` (WebKit, Firefox) a closed popover stays laid out, and WebKit goes back to the fallback it chose last, even for another anchor. The last fallback, `var(--again, --fit)`, repeats one of the list, and another one while the popover is closed: the list changes when it opens and when it closes, and the browser chooses again. A new utility with `position-try-fallbacks` ends in it too.
+
 `data-starting-style:` and `data-ending-style:` work too, on the children of a `<dialog>`, on a popover and on the child of a `data-slot="*-viewport"` in either: they follow `@starting-style` and the closed state, and the attribute where a script sets one.
 
 What each engine can do, in `ui.css`:

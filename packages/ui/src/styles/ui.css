@@ -148,6 +148,7 @@
 
     [popover]:not(:popover-open) {
       visibility: hidden;
+      --again: flip-block;
       transition: visibility var(--tw-duration, 200ms);
 
       @media (prefers-reduced-motion: reduce) {
@@ -240,7 +241,7 @@
 @utility within-window {
   &:where(.side-top, .side-bottom) {
     position-try-fallbacks:
-      --to-edge, flip-block, flip-block --to-edge;
+      --to-edge, flip-block, flip-block --to-edge, var(--again, --to-edge);
   }
 
   &:where(.along-x-end) {
@@ -250,11 +251,11 @@
 
 @utility at-cursor {
   position-try-fallbacks:
-    flip-block, flip-inline, flip-block flip-inline, --shift-y, flip-inline --shift-y, --fit, flip-block --fit;
+    flip-block, flip-inline, flip-block flip-inline, --shift-y, flip-inline --shift-y, --fit, flip-block --fit, var(--again, --fit);
 
   &:where(.side-top, .side-bottom) {
     position-try-fallbacks:
-      flip-block, flip-inline, flip-block flip-inline, --shift-x, flip-block --shift-x, --fit, flip-block --fit;
+      flip-block, flip-inline, flip-block flip-inline, --shift-x, flip-block --shift-x, --fit, flip-block --fit, var(--again, --fit);
   }
 }
 
@@ -275,7 +276,7 @@
   position: fixed;
   position-area: var(--area) var(--along);
   position-try-fallbacks:
-    flip-block, flip-inline, flip-block flip-inline, --fit, flip-block --fit;
+    flip-block, flip-inline, flip-block flip-inline, --fit, flip-block --fit, var(--again, --fit);
 
   &:dir(ltr) {
     direction: ltr;

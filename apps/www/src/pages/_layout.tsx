@@ -1,18 +1,20 @@
 import { TooltipProvider } from "@statosphere/ui/tooltip";
 import { Head, type LayoutProps } from "statosphere";
 import { site, themeColors } from "../config";
+import { attributesOf, DEFAULT_DESIGN } from "../create/design";
 import { appearance } from "../shell/appearance";
 import { Footer } from "../shell/footer";
 import { Header } from "../shell/header";
 import "../styles.css";
 import "../shell/fonts.css";
 
+const plain = { ...attributesOf(DEFAULT_DESIGN), class: `style-${DEFAULT_DESIGN.style}` };
 const alone = /^\/(view|preview)\//;
 const styledByPage = /^\/(|404\/|(colors|examples|blocks|charts|create|typeset)\/.*)$/;
 
 export default function Root({ children, url }: LayoutProps) {
   return (
-    <html lang="en" data-slot="site">
+    <html lang="en" data-slot="site" {...(url.pathname.startsWith("/preview/") ? plain : {})}>
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />

@@ -1,0 +1,27 @@
+@import "@statosphere/ui/styles/style-lyra.css";
+@import "@statosphere/ui/styles/style-maia.css";
+@import "@statosphere/ui/styles/style-mira.css";
+@import "@statosphere/ui/styles/style-sera.css";
+@reference "../styles.css";
+
+.cn-check-every {
+  [data-icons="lucide"] & {
+    @apply cn-check-lucide;
+  }
+
+  [data-icons="tabler"] & {
+    @apply cn-check-tabler;
+  }
+
+  [data-icons="hugeicons"] & {
+    @apply cn-check-hugeicons;
+  }
+
+  [data-icons="phosphor"] & {
+    @apply cn-check-phosphor;
+  }
+
+  [data-icons="remixicon"] & {
+    @apply cn-check-remixicon;
+  }
+}

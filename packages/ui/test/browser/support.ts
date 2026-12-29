@@ -38,6 +38,14 @@ export const test = base.extend<Fixtures>({
   },
 });
 
+export const holdIdle = async (page: Page): Promise<() => Promise<void>> => {
+  await page.addInitScript(() => {
+    const held: (() => void)[] = [];
+    Object.assign(window, { requestIdleCallback: (run: () => void) => held.push(run), idle: () => held.splice(0).forEach((run) => run()) });
+  });
+  return () => page.evaluate(() => (window as unknown as { idle(): void }).idle());
+};
+
 export const settled = (page: Page): Promise<void> =>
   page.evaluate(async () => {
     await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));

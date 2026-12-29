@@ -461,3 +461,35 @@ for (const [what, key] of [["typed into", "b"], ["closed", "Escape"]] as const)
       .poll(async () => (await session.send("Accessibility.getFullAXTree")).nodes.filter(({ ignored, role }) => !ignored && role?.value === "option").length - (await rows.count()))
       .toBe(0);
   });
+
+test("the boards of Sera have its look and answer", async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 1000 });
+  await page.goto("/sera/");
+  await expect(page.getByRole("heading", { level: 1, name: "Introducing Sera" })).toBeVisible();
+  const more = page.getByRole("button", { name: "Load more content" });
+  expect(await more.evaluate((element) => getComputedStyle(element).textTransform)).toBe("uppercase");
+  const rows = page.locator("[data-slot=card]", { hasText: "Top Editorials" }).locator("tbody tr");
+  await expect(rows.locator("visible=true").first()).toBeVisible();
+  const before = await rows.evaluateAll((all) => all.filter((row) => row.checkVisibility()).length);
+  expect(before).toBe(5);
+  await more.click();
+  await expect(more).toBeHidden({ timeout: 5000 });
+  await expect.poll(() => rows.evaluateAll((all) => all.every((row) => row.checkVisibility()))).toBe(true);
+
+  await page.getByRole("button", { name: "Last 30 days" }).click();
+  await page.getByRole("menuitemradio", { name: "This month" }).click();
+  await expect(page.getByRole("button", { name: "This month" })).toBeVisible();
+
+  const asset = page.locator("button[aria-pressed]").nth(2);
+  const name = await asset.locator("p").first().innerText();
+  await asset.click();
+  await expect(asset).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
+
+  const row = page.locator("tr[data-slot=table-row]", { has: page.getByRole("checkbox", { name: /^Select / }) }).nth(2);
+  await row.locator("td").nth(2).click();
+  await expect(row.getByRole("checkbox")).toBeChecked();
+  await row.getByRole("button", { name: /^Open actions/ }).click();
+  await page.getByRole("menuitem", { name: "Download" }).click();
+  await expect(row.getByRole("checkbox")).toBeChecked();
+});

@@ -363,10 +363,10 @@
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > typing > filters without regard to case or accents, and says when nothing is left"
     },
     "<Combobox.Root /> > prop: filter > uses custom filter to narrow results": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > a filter that the page gives > Combobox: shows only what the filter keeps"
     },
     "<Combobox.Root /> > prop: filter > resets filtered results after selecting when using a custom search stringifier": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > a filter that the page gives > Combobox: a filter that reads more than the label, and all items again after a choice"
     },
     "<Combobox.Root /> > prop: filteredItems > resets external filteredItems when reopening after a selection": {
       "open": "docs/upstream/function-of-the-root-in-a-row.md"

@@ -63,13 +63,13 @@
       "difference": "`initialFocus` takes the `id` of the element in place of a ref."
     },
     "<Dialog.Popup /> > prop: initialFocus > should focus the element provided to `initialFocus` as a function when open": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > a focus that the page works out > Dialog: initialFocus gives the element"
     },
     "<Dialog.Popup /> > prop: initialFocus > should support element-returning function and no-op via false/void for initialFocus": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > a focus that the page works out > Dialog with modal={false}: initialFocus that gives nothing leaves the focus on the trigger"
     },
     "<Dialog.Popup /> > prop: initialFocus > passes the latest interaction type to initialFocus after reopening": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > a focus that the page works out > Dialog: initialFocus hears how it was opened, each time, and is not asked when it closes"
     },
     "<Dialog.Popup /> > prop: initialFocus > focuses the popup itself rather than inner content when opened by touch": {
       "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > the focus on opening > by touch > goes to the dialog, so that no keyboard comes up, and to the field by key (Focus)"
@@ -78,13 +78,13 @@
       "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > the focus on opening > stays on the trigger with initialFocus={false}, by mouse and by key"
     },
     "<Dialog.Popup /> > prop: initialFocus > should default focus when initialFocus returns true": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > a focus that the page works out > Dialog: initialFocus that answers true leaves the focus as it is without it"
     },
     "<Dialog.Popup /> > prop: initialFocus > uses default behavior when initialFocus returns null": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > a focus that the page works out > Dialog: initialFocus that answers null leaves the focus as it is without it"
     },
     "<Dialog.Popup /> > prop: initialFocus > should not call initialFocus function when closing the dialog": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > a focus that the page works out > Dialog: initialFocus hears how it was opened, each time, and is not asked when it closes"
     },
     "<Dialog.Popup /> > display: contents ancestors > keeps initial focus working when the popup is wrapped by a display: contents ancestor": {
       "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > the focus on opening > goes to First in FocusInForm, each time"
@@ -100,16 +100,16 @@
       "difference": "`finalFocus` takes the `id` of the element in place of a ref."
     },
     "<Dialog.Popup /> > prop: finalFocus > should support function returning element for finalFocus when closed": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > a focus that the page works out > Dialog: finalFocus gives the element"
     },
     "<Dialog.Popup /> > prop: finalFocus > should not move focus when finalFocus is false": {
       "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > the focus on closing > does not go to the trigger with finalFocus={false}"
     },
     "<Dialog.Popup /> > prop: finalFocus > should move focus to the trigger when finalFocus returns true": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > a focus that the page works out > Dialog: finalFocus that answers true gives the focus to the trigger"
     },
     "<Dialog.Popup /> > prop: finalFocus > should support element-returning function and default via true + no-op via void for finalFocus based on closeType": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > a focus that the page works out > Dialog: finalFocus gives an element or the trigger by how it was closed"
     },
     "<Dialog.Popup /> > prop: finalFocus > respects finalFocus when initialFocus points outside the popup": {
       "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > the focus on closing > goes to the element of finalFocus (FinalBoth)"
@@ -118,7 +118,7 @@
       "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > the focus on closing > goes to the trigger when initialFocus was outside the dialog"
     },
     "<Dialog.Popup /> > prop: finalFocus > uses default behavior when finalFocus returns null": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > a focus that the page works out > Dialog: finalFocus that answers null gives the focus to the trigger"
     },
     "<Dialog.Popup /> > nested dialog count > provides the number of open nested dialogs as a CSS variable": {
       "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > a dialog in a dialog > counts what is open inside, and marks it"

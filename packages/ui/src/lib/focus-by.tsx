@@ -27,7 +27,7 @@ export function FocusBy({ id, first, last }: { id: string; first?: FocusFunction
           const element = typeof wish === "string" ? document.getElementById(wish) : wish || null;
           if (element) element.focus({ preventScroll: true });
           else if (!shown) leave(false, (document.activeElement as Element).closest(`[popovertarget="${id}"],[commandfor="${id}"]`));
-          else if (popup.localName === "dialog") popup.focus({ preventScroll: true });
+          else if (popup.localName === "dialog") (popup.popover ? document.querySelector<HTMLElement>(`[commandfor="${id}"][data-popup-open]`) : popup)?.focus({ preventScroll: true });
         });
       },
       options,

@@ -340,6 +340,21 @@ export const DialogFocusByKey = () => (
   </div>
 );
 
+export const DialogFocusByKeyLoose = () => (
+  <div>
+    <Dialog modal={false}>
+      <DialogTrigger>Open</DialogTrigger>
+      <DialogContent showCloseButton={false} data-testid="content" initialFocus={byKey}>
+        <DialogTitle>Title</DialogTitle>
+        <input id="one" />
+        <input id="two" />
+        <DialogClose>Close</DialogClose>
+      </DialogContent>
+    </Dialog>
+    <input id="outside" />
+  </div>
+);
+
 export const PopoverFocusByKey = () => (
   <div class="grid gap-40">
     <Popover id="focus">
@@ -676,4 +691,14 @@ export const CommandFilter = () => (
       <CommandItem keywords={["big cat", "elephant"]}>lion</CommandItem>
     </CommandList>
   </Command>
+);
+
+export const MenuTypes = () => (
+  <DropdownMenu>
+    <DropdownMenuTrigger>Open</DropdownMenuTrigger>
+    {/* @ts-expect-error `keepMounted` is no prop of the content */}
+    <DropdownMenuContent keepMounted>
+      <DropdownMenuItem>One</DropdownMenuItem>
+    </DropdownMenuContent>
+  </DropdownMenu>
 );

@@ -66,6 +66,18 @@ test.describe("an offset that the page works out", () => {
 test.describe("a focus that the page works out", () => {
   const field = (page: Page, id: string) => page.locator(`#${id}`);
 
+  test("Dialog with modal={false}: initialFocus that gives nothing leaves the focus on the trigger", async ({ page, visit }) => {
+    await visit("given-functions/DialogFocusByKeyLoose");
+    const trigger = page.getByRole("button", { name: "Open" });
+    await trigger.click();
+    await expect(popup(page)).toBeVisible();
+    await expect(trigger).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(popup(page)).toBeHidden();
+    await page.keyboard.press("Enter");
+    await expect(field(page, "two")).toBeFocused();
+  });
+
   for (const name of ["Dialog", "Popover"]) {
     const trigger = (page: Page) => page.getByRole("button", { name: "Open" });
     const shut = (page: Page) => page.getByRole("button", { name: "Close" });
@@ -174,4 +186,10 @@ test.describe("a filter that the page gives", () => {
     await expect(shown(page).and(page.locator('[data-value="lion"]'))).toHaveCount(1);
     expect(await calls("filter")).toContainEqual(["lion", "ant", ["big cat", "elephant"]]);
   });
+});
+
+test("DropdownMenuContent has no keepMounted: the type check of the cases holds it, and the menu opens", async ({ page, visit }) => {
+  await visit("given-functions/MenuTypes");
+  await page.getByRole("button", { name: "Open" }).click();
+  await expect(page.getByRole("menu")).toBeVisible();
 });

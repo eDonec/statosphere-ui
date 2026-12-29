@@ -50,31 +50,31 @@
       "ported": "packages/ui/test/browser/select.test.ts > Select > placing > side, align and offsets"
     },
     "<Select.Positioner /> > prop: sideOffset > offsets the side when a function is specified": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > Select: sideOffset gets the sizes of the popup and its trigger"
     },
     "<Select.Positioner /> > prop: sideOffset > can read the latest side inside sideOffset": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > Select: sideOffset reads the side that the popup took"
     },
     "<Select.Positioner /> > prop: sideOffset > can read the latest align inside sideOffset": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > Select: sideOffset reads the alignment that the popup took"
     },
     "<Select.Positioner /> > prop: sideOffset > reads logical side inside sideOffset": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > Select: sideOffset reads a side of the writing direction"
     },
     "<Select.Positioner /> > prop: alignOffset > offsets the align when a number is specified": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > placing > side, align and offsets"
     },
     "<Select.Positioner /> > prop: alignOffset > offsets the align when a function is specified": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > Select: alignOffset gets them too"
     },
     "<Select.Positioner /> > prop: alignOffset > can read the latest side inside alignOffset": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > Select: alignOffset reads the side that the popup took"
     },
     "<Select.Positioner /> > prop: alignOffset > can read the latest align inside alignOffset": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > Select: alignOffset reads the alignment that the popup took"
     },
     "<Select.Positioner /> > prop: alignOffset > reads logical side inside alignOffset": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > Select: alignOffset reads a side of the writing direction"
     }
   }
 }

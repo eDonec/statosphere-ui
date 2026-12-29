@@ -5,7 +5,7 @@
       "ported": "packages/ui/test/browser/command.test.ts > Command > props > results do not change when filtering is disabled"
     },
     "props > results match against custom filter": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > a filter that the page gives > Command: shows only what the filter ranks above nothing, and gives it the keywords"
     },
     "props > controlled value": {
       "ported": "packages/ui/test/browser/command.test.ts > Command > props > controlled value"

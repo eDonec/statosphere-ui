@@ -50,31 +50,31 @@
       "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > stands at its side, with the arrow at the middle of the trigger"
     },
     "<Tooltip.Positioner /> > prop: sideOffset > offsets the side when a function is specified": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > Tooltip: sideOffset gets the sizes of the popup and its trigger"
     },
     "<Tooltip.Positioner /> > prop: sideOffset > can read the latest side inside sideOffset": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > Tooltip: sideOffset reads the side that the popup took"
     },
     "<Tooltip.Positioner /> > prop: sideOffset > can read the latest align inside sideOffset": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > Tooltip: sideOffset reads the alignment that the popup took"
     },
     "<Tooltip.Positioner /> > prop: sideOffset > reads logical side inside sideOffset": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > Tooltip: sideOffset reads a side of the writing direction"
     },
     "<Tooltip.Positioner /> > prop: alignOffset > offsets the align when a number is specified": {
       "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > stands at its side, with the arrow at the middle of the trigger"
     },
     "<Tooltip.Positioner /> > prop: alignOffset > offsets the align when a function is specified": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > Tooltip: alignOffset gets them too"
     },
     "<Tooltip.Positioner /> > prop: alignOffset > can read the latest side inside alignOffset": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > Tooltip: alignOffset reads the side that the popup took"
     },
     "<Tooltip.Positioner /> > prop: alignOffset > can read the latest align inside alignOffset": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > Tooltip: alignOffset reads the alignment that the popup took"
     },
     "<Tooltip.Positioner /> > prop: alignOffset > reads logical side inside alignOffset": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > Tooltip: alignOffset reads a side of the writing direction"
     },
     "<Tooltip.Positioner /> > uses transform positioning without Viewport": {
       "excluded": "Tests the props of a part. shadcn's TooltipContent renders the positioner itself and passes nothing to it."

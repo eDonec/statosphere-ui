@@ -54,16 +54,16 @@
       "difference": "`finalFocus` takes the `id` of the element in place of a ref."
     },
     "<Menu.Popup /> > prop: finalFocus > should focus the element provided to `finalFocus` as a function when closed": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > a focus that the page works out > DropdownMenu: finalFocus gives the element"
     },
     "<Menu.Popup /> > prop: finalFocus > should not move focus when finalFocus is false": {
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > finalFocus > false: the trigger does not get it"
     },
     "<Menu.Popup /> > prop: finalFocus > should move focus to trigger when finalFocus returns true": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > a focus that the page works out > DropdownMenu: finalFocus that answers true gives the focus to the trigger"
     },
     "<Menu.Popup /> > prop: finalFocus > uses default behavior when finalFocus returns null": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > a focus that the page works out > DropdownMenu: finalFocus that answers null gives the focus to the trigger"
     }
   }
 }

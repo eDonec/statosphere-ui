@@ -170,5 +170,5 @@ test("the bars of Progress follow the page, and write their value in the languag
   expect(await bar.locator("[data-slot=progress-indicator]").evaluate((element) => (element as HTMLElement).style.width)).toBe("51%");
   await page.keyboard.press("End");
   await expect(bar).toHaveAttribute("data-complete", "");
-  await expect(page.locator('[data-preview="progress-rtl"] [data-slot=progress-value]').first()).toHaveText("٥٦%");
+  await expect(page.locator('[lang=ar] [data-preview="progress-rtl"] [data-slot=progress-value]')).toHaveText("٥٦%");
 });

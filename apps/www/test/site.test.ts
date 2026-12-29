@@ -495,6 +495,7 @@ test("the boards of Sera have its look and answer", async ({ page }) => {
   await row.locator("td").nth(2).click();
   await expect(row.getByRole("checkbox")).toBeChecked();
   await row.getByRole("button", { name: /^Open actions/ }).click();
+  await page.getByRole("menu").evaluate((menu) => Promise.all(menu.getAnimations().map(({ finished }) => finished)));
   await page.getByRole("menuitem", { name: "Download" }).click();
   await expect(row.getByRole("checkbox")).toBeChecked();
 });

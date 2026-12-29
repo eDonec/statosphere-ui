@@ -8,16 +8,10 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
   DropdownMenuSeparator,
-  DropdownMenuShortcut,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@statosphere/ui/dropdown-menu";
-import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, ChevronsUpDown, EyeOff, MoreHorizontal, Settings2, X } from "@statosphere/ui/icons/lucide";
+import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, ChevronsUpDown, EyeOff, Settings2, X } from "@statosphere/ui/icons/lucide";
 import { Input } from "@statosphere/ui/input";
 import { allToggled, compare, facetsOf, includes, isOneOf, pagesOf, toggled } from "@statosphere/ui/lib/data-table";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@statosphere/ui/select";
@@ -29,36 +23,6 @@ import { labels, Mark, priorities, statuses } from "./marks";
 type Column = "title" | "status" | "priority";
 const columns: readonly Column[] = ["title", "status", "priority"];
 const nameOf = (options: readonly { value: string; label: string }[], value: string) => options.find((option) => option.value === value)?.label ?? value;
-
-const RowMenu = ({ label }: { label: Task["label"] }) => (
-  <DropdownMenu>
-    <DropdownMenuTrigger render={<Button variant="ghost" size="icon" class="size-8 data-popup-open:bg-muted" />}>
-      <MoreHorizontal />
-      <span class="sr-only">Open menu</span>
-    </DropdownMenuTrigger>
-    <DropdownMenuContent align="end" class="w-[160px]">
-      <DropdownMenuItem>Edit</DropdownMenuItem>
-      <DropdownMenuItem>Make a copy</DropdownMenuItem>
-      <DropdownMenuItem>Favorite</DropdownMenuItem>
-      <DropdownMenuSeparator />
-      <DropdownMenuSub>
-        <DropdownMenuSubTrigger>Labels</DropdownMenuSubTrigger>
-        <DropdownMenuSubContent>
-          <DropdownMenuRadioGroup defaultValue={label}>
-            {Object.entries(labels).map(([value, name]) => (
-              <DropdownMenuRadioItem value={value}>{name}</DropdownMenuRadioItem>
-            ))}
-          </DropdownMenuRadioGroup>
-        </DropdownMenuSubContent>
-      </DropdownMenuSub>
-      <DropdownMenuSeparator />
-      <DropdownMenuItem variant="destructive">
-        Delete
-        <DropdownMenuShortcut>⌘⌫</DropdownMenuShortcut>
-      </DropdownMenuItem>
-    </DropdownMenuContent>
-  </DropdownMenu>
-);
 
 const Heading = ({ title, sorted, onSort, onHide }: { title: string; sorted: "asc" | "desc" | ""; onSort: (way: "asc" | "desc") => void; onHide: () => void }) => (
   <div class="flex items-center gap-2">
@@ -170,7 +134,6 @@ export function Tasks() {
                   />
                 </TableHead>
               ))}
-              <TableHead />
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -200,13 +163,10 @@ export function Tasks() {
                     <span>{nameOf(priorities, task.priority)}</span>
                   </div>
                 </TableCell>
-                <TableCell>
-                  <RowMenu label={task.label} />
-                </TableCell>
               </TableRow>
             ))}
             <TableRow hidden={rows.length > 0}>
-              <TableCell colspan={6} class="h-24 text-center">
+              <TableCell colspan={5} class="h-24 text-center">
                 No results.
               </TableCell>
             </TableRow>

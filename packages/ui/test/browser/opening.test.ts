@@ -460,7 +460,11 @@ const silent = (page: Page) =>
     });
   });
 const shortly = (page: Page, more = "") =>
-  page.addStyleTag({ content: `@keyframes short { from { opacity: 0.2 } } @keyframes scrolled { from { outline-offset: 1px } } [data-testid=content] { transition: none !important; animation: short 0.2s !important; ${more} }` });
+  page.evaluate((text) => {
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(text);
+    document.adoptedStyleSheets.push(sheet);
+  }, `@keyframes short { from { opacity: 0.2 } } @keyframes scrolled { from { outline-offset: 1px } } [data-testid=content] { transition: none !important; animation: short 0.2s !important; ${more} }`);
 const animation = (page: Page, change: "pause" | "play" | "lengthen" | "finish") =>
   page.evaluate((what) => {
     const one = document.getAnimations().find((each) => (each as CSSAnimation).animationName === "short")!;
@@ -531,5 +535,29 @@ test("the end does not wait for an animation that follows a scroller", async ({ 
   await visit("opening/SideChanges");
   await shortly(page, "animation: scrolled linear both !important; animation-timeline: scroll(root) !important;");
   await press(page);
+  await expect.poll(() => calls("done")).toEqual([[true]]);
+});
+
+test("an animation that is ended early does not leave the end to the clock of the longest", async ({ page, visit, calls }) => {
+  await page.addInitScript(() => {
+    const real = Object.getOwnPropertyDescriptor(Animation.prototype, "finished")!;
+    Object.defineProperty(Animation.prototype, "finished", {
+      get() {
+        return (this as CSSAnimation).animationName === "slow" ? real.get!.call(this) : new Promise(() => {});
+      },
+    });
+  });
+  await visit("opening/SideChanges");
+  await slowly(page);
+  await page.evaluate(() => {
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync("@keyframes brief { from { outline-offset: 1px } } [data-testid=content] > :first-child { animation: brief 0.2s !important }");
+    document.adoptedStyleSheets.push(sheet);
+  });
+  await press(page);
+  await expect.poll(() => running(page, "slow")).toBe(true);
+  await page.waitForTimeout(500);
+  expect(await calls("done")).toEqual([]);
+  await finish(page, "slow");
   await expect.poll(() => calls("done")).toEqual([[true]]);
 });

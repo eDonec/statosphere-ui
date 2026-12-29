@@ -287,9 +287,10 @@ test.describe("dashboard-01", () => {
     };
     const moveBy = async (page: Page, x: number, y: number) => {
       const box = (await grip(page, 0).boundingBox())!;
-      await page.mouse.move(box.x + 5, box.y + 5);
+      const [left, top] = [Math.round(box.x) + 5, Math.round(box.y) + 5];
+      await page.mouse.move(left, top);
       await page.mouse.down();
-      await page.mouse.move(box.x + 5 + x, box.y + 5 + y, { steps: 5 });
+      await page.mouse.move(left + x, top + y, { steps: 5 });
       const now = (await grip(page, 0).boundingBox())!;
       return [Math.round(now.x - box.x), Math.round(now.y - box.y)];
     };

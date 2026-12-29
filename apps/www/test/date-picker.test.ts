@@ -4,6 +4,10 @@ test.use({ viewport: { width: 1400, height: 1000 }, timezoneId: "Europe/Paris", 
 
 const preview = (page: Page, name: string) => page.locator(`[data-preview="${name}"]`).first();
 const day = (page: Page, name: RegExp) => page.getByRole("gridcell").getByRole("button", { name });
+const pick = async (page: Page, name: RegExp) => {
+  await page.locator("[data-slot=popover-content]:popover-open").evaluate((popup) => Promise.allSettled(popup.getAnimations({ subtree: true }).map(({ finished }) => finished)));
+  await day(page, name).click();
+};
 
 test.describe("the date pickers", () => {
   test.beforeEach(async ({ page }) => {
@@ -15,10 +19,10 @@ test.describe("the date pickers", () => {
     const trigger = preview(page, "date-picker-demo").getByRole("button").first();
     await expect(trigger).toHaveText("Pick a date");
     await trigger.click();
-    await day(page, /March 18th, 2026/).click();
+    await pick(page, /March 18th, 2026/);
     await expect(trigger).toHaveText("March 18th, 2026");
     await expect(trigger).toHaveAttribute("data-empty", "false");
-    await day(page, /March 18th, 2026/).click();
+    await pick(page, /March 18th, 2026/);
     await expect(trigger).toHaveText("Pick a date");
   });
 
@@ -26,7 +30,7 @@ test.describe("the date pickers", () => {
     const trigger = preview(page, "date-picker-range").getByRole("button").first();
     await expect(trigger).toHaveText("Jan 20, 2026 - Feb 09, 2026");
     await trigger.click();
-    await day(page, /January 25th, 2026/).click();
+    await pick(page, /January 25th, 2026/);
     await expect(trigger).toHaveText("Jan 20, 2026 - Jan 25, 2026");
   });
 
@@ -35,7 +39,7 @@ test.describe("the date pickers", () => {
     await expect(trigger).toHaveText("Select date");
     await trigger.click();
     await page.getByRole("combobox", { name: "Choose the Year" }).selectOption("1990");
-    await day(page, /March 18th, 1990/).click();
+    await pick(page, /March 18th, 1990/);
     await expect(page.getByRole("grid")).toBeHidden();
     await expect(trigger).toHaveText("3/18/1990");
     await trigger.click();
@@ -49,7 +53,7 @@ test.describe("the date pickers", () => {
     await expect(input).toHaveValue("June 01, 2025");
     await input.press("ArrowDown");
     await expect(page.getByRole("grid", { name: "June 2025" })).toBeVisible();
-    await day(page, /June 12th, 2025/).click();
+    await pick(page, /June 12th, 2025/);
     await expect(page.getByRole("grid")).toBeHidden();
     await expect(input).toHaveValue("June 12, 2025");
     await input.fill("August 04, 2025");
@@ -66,7 +70,7 @@ test.describe("the date pickers", () => {
     await picker.getByRole("textbox").fill("nonsense");
     await expect(picker.getByText("March 11, 2026")).toBeVisible();
     await picker.getByRole("textbox").press("ArrowDown");
-    await day(page, /March 20th, 2026/).click();
+    await pick(page, /March 20th, 2026/);
     await expect(picker.getByRole("textbox")).toHaveValue("March 20, 2026");
     await expect(page.getByRole("grid")).toBeHidden();
   });
@@ -74,7 +78,7 @@ test.describe("the date pickers", () => {
   test("with a time: closes on the choice", async ({ page }) => {
     const trigger = preview(page, "date-picker-time").getByRole("button").first();
     await trigger.click();
-    await day(page, /March 18th, 2026/).click();
+    await pick(page, /March 18th, 2026/);
     await expect(trigger).toHaveText("March 18th, 2026");
     await expect(page.getByRole("grid")).toBeHidden();
   });

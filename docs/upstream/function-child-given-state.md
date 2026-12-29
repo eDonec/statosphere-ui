@@ -45,3 +45,5 @@ A function as children that gets only values the build knows works in 0.9.0.
 ## Blocks
 
 `payload` of Base UI: several triggers share one popup, each trigger has a `payload`, and the popup shows the payload of the trigger that opened it. It is the function between the tags of Dialog, Alert Dialog, Popover, Dropdown Menu, Tooltip and Hover Card. shadcn/ui passes it on and has no example of it. Eleven tests of Base UI wait for it.
+
+Built in 0.10.0, seen in the local build 6126b2c2a: `payload` works on every popup, also where no page gives a function. `packages/ui/test/browser/payload.test.ts` holds it.

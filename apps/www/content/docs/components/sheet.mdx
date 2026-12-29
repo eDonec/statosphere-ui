@@ -86,12 +86,13 @@ The root. It renders no element. It opens and closes with the `command` attribut
 
 ### SheetTrigger, SheetClose
 
-A `<button>`, or the element in `render`.
+A `<button>`, or the element in `render`. `payload` is for a popup that several triggers share: a function between the tags of the root gets the payload of the trigger that opened it, as in `{({ payload }) => <SheetContent>…</SheetContent>}`.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `render` | `Render` | - |
 | `handle` | `string` | - |
+| `payload` | `unknown` | - |
 
 ### SheetContent
 

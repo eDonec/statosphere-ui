@@ -223,8 +223,8 @@ function BadgeAsLink() {
     <Example title="asChild">
       <div class="flex flex-wrap gap-2 style-sera:gap-6">
         <Badge
-          render={
-            <a href="#">
+          render={(props) => (
+            <a href="#" {...props}>
               Link{" "}
               <Icon
                 lucide="ArrowUpRightIcon"
@@ -235,12 +235,12 @@ function BadgeAsLink() {
                 data-icon="inline-end"
               />
             </a>
-          }
+          )}
         />
         <Badge
           variant="secondary"
-          render={
-            <a href="#">
+          render={(props) => (
+            <a href="#" {...props}>
               Link{" "}
               <Icon
                 lucide="ArrowUpRightIcon"
@@ -251,12 +251,12 @@ function BadgeAsLink() {
                 data-icon="inline-end"
               />
             </a>
-          }
+          )}
         />
         <Badge
           variant="destructive"
-          render={
-            <a href="#">
+          render={(props) => (
+            <a href="#" {...props}>
               Link{" "}
               <Icon
                 lucide="ArrowUpRightIcon"
@@ -267,12 +267,12 @@ function BadgeAsLink() {
                 data-icon="inline-end"
               />
             </a>
-          }
+          )}
         />
         <Badge
           variant="ghost"
-          render={
-            <a href="#">
+          render={(props) => (
+            <a href="#" {...props}>
               Link{" "}
               <Icon
                 lucide="ArrowUpRightIcon"
@@ -283,7 +283,7 @@ function BadgeAsLink() {
                 data-icon="inline-end"
               />
             </a>
-          }
+          )}
         />
       </div>
     </Example>

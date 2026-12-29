@@ -337,7 +337,7 @@ export default function SidebarIconExample() {
                         {item.items?.map((subItem) => (
                           <SidebarMenuSubItem>
                             <SidebarMenuSubButton
-                              render={<a href={subItem.url} />}
+                              render={(props) => <a href={subItem.url} {...props} />}
                             >
                               {subItem.title}
                             </SidebarMenuSubButton>
@@ -355,7 +355,7 @@ export default function SidebarIconExample() {
             <SidebarMenu>
               {data.projects.map((item) => (
                 <SidebarMenuItem>
-                  <SidebarMenuButton render={<a href={item.url} />}>
+                  <SidebarMenuButton render={(props) => <a href={item.url} {...props} />}>
                     {item.icon}
                     {item.name}
                   </SidebarMenuButton>

@@ -626,13 +626,11 @@ function FormExample() {
                   />
                   <ComboboxContent>
                     <ComboboxEmpty>No frameworks found.</ComboboxEmpty>
-                    <ComboboxList>
-                      {(item) => (
+                    <ComboboxList children={(item) => (
                         <ComboboxItem value={item}>
                           {item}
                         </ComboboxItem>
-                      )}
-                    </ComboboxList>
+                      )} />
                   </ComboboxContent>
                 </Combobox>
               </Field>

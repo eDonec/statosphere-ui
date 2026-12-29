@@ -16,7 +16,7 @@ export function CopyPreset({ class: look }: { class: string }) {
 
   return (
     <Button variant="outline" class={look} title={text} onClick={copy}>
-      <span class="block min-w-0 truncate">{copied ? "Copied" : text}</span>
+      <span dir="ltr" class="block min-w-0 truncate">{copied ? "Copied" : text}</span>
     </Button>
   );
 }

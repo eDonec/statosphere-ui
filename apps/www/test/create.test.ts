@@ -1,3 +1,4 @@
+import { readdirSync } from "node:fs";
 import { expect, type Page, test } from "@playwright/test";
 
 const open = async (page: Page, address: string) => {
@@ -99,6 +100,17 @@ test.describe("create", () => {
     await page.getByRole("button", { name: "Get Code" }).first().click();
     await expect(page.getByRole("dialog").getByText(/init .*--preset b2D0wqNxT/).first()).toBeVisible();
   });
+});
+
+test.describe("previews", () => {
+  for (const name of readdirSync(new URL("../dist/preview/", import.meta.url), { withFileTypes: true }).filter((entry) => entry.isDirectory() && entry.name !== "typeset").map((entry) => entry.name))
+    test(`${name} runs without an error, and no link of it is empty`, async ({ page }) => {
+      const errors: string[] = [];
+      page.on("pageerror", ({ message }) => errors.push(message));
+      await page.goto(`/preview/${name}/`);
+      expect(await page.locator("a:not([aria-label], [data-slot=dialog-overlay]):empty").count()).toBe(0);
+      expect(errors).toEqual([]);
+    });
 });
 
 test.describe("typeset", () => {

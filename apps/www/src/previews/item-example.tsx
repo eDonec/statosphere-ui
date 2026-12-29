@@ -1174,12 +1174,12 @@ function DefaultLinkItems() {
   return (
     <Example title="asChild">
       <ItemGroup>
-        <Item render={<a href="#" />}>
+        <Item render={(props) => <a href="#" {...props} />}>
           <ItemContent>
             <ItemTitle>Title Only (Link)</ItemTitle>
           </ItemContent>
         </Item>
-        <Item render={<a href="#" />}>
+        <Item render={(props) => <a href="#" {...props} />}>
           <ItemContent>
             <ItemTitle>Title + Description (Link)</ItemTitle>
             <ItemDescription>
@@ -1187,7 +1187,7 @@ function DefaultLinkItems() {
             </ItemDescription>
           </ItemContent>
         </Item>
-        <Item render={<a href="#" />}>
+        <Item render={(props) => <a href="#" {...props} />}>
           <ItemMedia variant="icon">
             <Icon
               lucide="InboxIcon"
@@ -1201,7 +1201,7 @@ function DefaultLinkItems() {
             <ItemTitle>Media + Title (Link)</ItemTitle>
           </ItemContent>
         </Item>
-        <Item render={<a href="#" />}>
+        <Item render={(props) => <a href="#" {...props} />}>
           <ItemMedia variant="icon">
             <Icon
               lucide="InboxIcon"
@@ -1218,7 +1218,7 @@ function DefaultLinkItems() {
             </ItemDescription>
           </ItemContent>
         </Item>
-        <Item render={<a href="#" />}>
+        <Item render={(props) => <a href="#" {...props} />}>
           <ItemContent>
             <ItemTitle>With Actions (Link)</ItemTitle>
             <ItemDescription>
@@ -1240,12 +1240,12 @@ function OutlineLinkItems() {
   return (
     <Example title="Outline - asChild">
       <ItemGroup>
-        <Item variant="outline" render={<a href="#" />}>
+        <Item variant="outline" render={(props) => <a href="#" {...props} />}>
           <ItemContent>
             <ItemTitle>Title Only (Link)</ItemTitle>
           </ItemContent>
         </Item>
-        <Item variant="outline" render={<a href="#" />}>
+        <Item variant="outline" render={(props) => <a href="#" {...props} />}>
           <ItemContent>
             <ItemTitle>Title + Description (Link)</ItemTitle>
             <ItemDescription>
@@ -1253,7 +1253,7 @@ function OutlineLinkItems() {
             </ItemDescription>
           </ItemContent>
         </Item>
-        <Item variant="outline" render={<a href="#" />}>
+        <Item variant="outline" render={(props) => <a href="#" {...props} />}>
           <ItemMedia variant="icon">
             <Icon
               lucide="InboxIcon"
@@ -1267,7 +1267,7 @@ function OutlineLinkItems() {
             <ItemTitle>Media + Title (Link)</ItemTitle>
           </ItemContent>
         </Item>
-        <Item variant="outline" render={<a href="#" />}>
+        <Item variant="outline" render={(props) => <a href="#" {...props} />}>
           <ItemMedia variant="icon">
             <Icon
               lucide="InboxIcon"
@@ -1284,7 +1284,7 @@ function OutlineLinkItems() {
             </ItemDescription>
           </ItemContent>
         </Item>
-        <Item variant="outline" render={<a href="#" />}>
+        <Item variant="outline" render={(props) => <a href="#" {...props} />}>
           <ItemContent>
             <ItemTitle>With Actions (Link)</ItemTitle>
             <ItemDescription>
@@ -1306,12 +1306,12 @@ function MutedLinkItems() {
   return (
     <Example title="Muted - asChild">
       <ItemGroup>
-        <Item variant="muted" render={<a href="#" />}>
+        <Item variant="muted" render={(props) => <a href="#" {...props} />}>
           <ItemContent>
             <ItemTitle>Title Only (Link)</ItemTitle>
           </ItemContent>
         </Item>
-        <Item variant="muted" render={<a href="#" />}>
+        <Item variant="muted" render={(props) => <a href="#" {...props} />}>
           <ItemContent>
             <ItemTitle>Title + Description (Link)</ItemTitle>
             <ItemDescription>
@@ -1319,7 +1319,7 @@ function MutedLinkItems() {
             </ItemDescription>
           </ItemContent>
         </Item>
-        <Item variant="muted" render={<a href="#" />}>
+        <Item variant="muted" render={(props) => <a href="#" {...props} />}>
           <ItemMedia variant="icon">
             <Icon
               lucide="InboxIcon"
@@ -1333,7 +1333,7 @@ function MutedLinkItems() {
             <ItemTitle>Media + Title (Link)</ItemTitle>
           </ItemContent>
         </Item>
-        <Item variant="muted" render={<a href="#" />}>
+        <Item variant="muted" render={(props) => <a href="#" {...props} />}>
           <ItemMedia variant="icon">
             <Icon
               lucide="InboxIcon"
@@ -1350,7 +1350,7 @@ function MutedLinkItems() {
             </ItemDescription>
           </ItemContent>
         </Item>
-        <Item variant="muted" render={<a href="#" />}>
+        <Item variant="muted" render={(props) => <a href="#" {...props} />}>
           <ItemContent>
             <ItemTitle>With Actions (Link)</ItemTitle>
             <ItemDescription>

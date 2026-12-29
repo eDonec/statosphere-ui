@@ -1,7 +1,7 @@
 import { meet } from "./meet";
 import { partsOf } from "./parts";
 import { flip, inside, isRtl, type Point, resized } from "./place";
-import { whileOpen } from "./while-open";
+import { seen, whileOpen } from "./while-open";
 
 export interface HoverOptions {
   for?: string;
@@ -133,7 +133,7 @@ export const startHover = (element: HTMLElement, { for: id, group: name, timeout
     clearTimeout(leaving);
     leaving = undefined;
     if (blocked || wait || (isOpen() && source === trigger)) return;
-    const delay = isOpen() || warm() || (fading && popup.checkVisibility()) ? 0 : Number(trigger.dataset.delay);
+    const delay = isOpen() || warm() || (fading && seen(popup)) ? 0 : Number(trigger.dataset.delay);
     const run = (): void => {
       if (!isOpen()) hovered = performance.now();
       if (id && hovered) popup.dataset.hovered = "";

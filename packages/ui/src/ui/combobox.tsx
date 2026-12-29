@@ -494,13 +494,14 @@ export function ComboboxSeparator({ class: look, ...props }: ComboboxSeparatorPr
   return <div role="separator" aria-orientation="horizontal" data-slot="combobox-separator" class={cn("cn-combobox-separator", look)} {...props} />;
 }
 
-export type ComboboxChipsProps = Props<"div">;
+export type ComboboxChipsProps = Props<"div"> & { render?: Render };
 
-export function ComboboxChips({ class: look, style, ...props }: ComboboxChipsProps) {
+export function ComboboxChips({ class: look, style, render, ...props }: ComboboxChipsProps) {
   const { id, parts, picked } = $use(ComboboxContext);
   parts.chips = true;
   return (
-    <div
+    <Box
+      render={render}
       role={picked.length ? "toolbar" : undefined}
       data-slot="combobox-chips"
       data-chips-of={id}
@@ -511,14 +512,15 @@ export function ComboboxChips({ class: look, style, ...props }: ComboboxChipsPro
   );
 }
 
-export type ComboboxChipProps = Props<"div"> & { showRemove?: boolean };
+export type ComboboxChipProps = Props<"div"> & { render?: Render; showRemove?: boolean };
 
-export function ComboboxChip({ class: look, children, showRemove = true, ...props }: ComboboxChipProps) {
+export function ComboboxChip({ class: look, children, showRemove = true, render, ...props }: ComboboxChipProps) {
   const { key } = $use(ComboboxContext);
   const { disabled, readOnly } = $use(ComboboxField);
   const turn = $use(Turn);
   return (
-    <div
+    <Box
+      render={render}
       tabindex={-1}
       data-slot="combobox-chip"
       data-chip={turn ? key(turn.values[turn.next++]) : undefined}
@@ -540,7 +542,7 @@ export function ComboboxChip({ class: look, children, showRemove = true, ...prop
           />
         </Button>
       )}
-    </div>
+    </Box>
   );
 }
 

@@ -11,6 +11,7 @@ Each is finished and moves to `apps/www/src/examples` when what it waits for is 
 | `date-picker-dob`, `date-picker-input`, `date-picker-natural-language`, `date-picker-time` | `open` with `onOpenChange` of `Popover` (0.9.0) |
 | `date-picker.mdx`, for `apps/www/content/docs/components` | The four above. Run `node docs-engine/samples.ts date-picker` in `apps/www` first. It needs its line in `meta.json` |
 | `date-picker.test.ts`, for `apps/www/test` | The page above. In WebKit they need StatoSphere 0.8.2 or later |
+| `button-render`: `render` and `nativeButton` of `Button`, `render` of `Input` | `docs/upstream/spread-object-hides-an-unset-prop.md` |
 
 ## Blocks
 

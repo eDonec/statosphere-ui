@@ -3,18 +3,21 @@ import { describe, test } from "node:test";
 import { render } from "statosphere/test";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@statosphere/ui/accordion";
 import { AlertDialog, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from "@statosphere/ui/alert-dialog";
+import { Avatar, AvatarFallback, AvatarImage } from "@statosphere/ui/avatar";
 import { Collapsible, CollapsibleContent } from "@statosphere/ui/collapsible";
-import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxGroup, ComboboxInput, ComboboxLabel, ComboboxList } from "@statosphere/ui/combobox";
+import { Combobox, ComboboxChip, ComboboxChips, ComboboxContent, ComboboxEmpty, ComboboxGroup, ComboboxInput, ComboboxLabel, ComboboxList, ComboboxTrigger } from "@statosphere/ui/combobox";
 import { ContextMenu, ContextMenuContent, ContextMenuGroup, ContextMenuItem, ContextMenuLabel } from "@statosphere/ui/context-menu";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@statosphere/ui/dialog";
 import { Drawer, DrawerContent, DrawerDescription, DrawerTitle } from "@statosphere/ui/drawer";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from "@statosphere/ui/dropdown-menu";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@statosphere/ui/hover-card";
 import { Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from "@statosphere/ui/popover";
+import { Progress } from "@statosphere/ui/progress";
 import { Select, SelectContent, SelectGroup, SelectLabel, SelectScrollDownButton, SelectScrollUpButton } from "@statosphere/ui/select";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@statosphere/ui/sheet";
 import { Tabs, TabsList } from "@statosphere/ui/tabs";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@statosphere/ui/tooltip";
+import { Toast, ToastContent, ToastDescription, ToastTitle } from "@statosphere/ui/toast";
 import { conformance } from "./conformance";
 
 type Wrap = (part: JSX.Element) => JSX.Element;
@@ -128,6 +131,16 @@ conformance("ComboboxList", ComboboxList, { wrap: inComboboxContent });
 conformance("ComboboxEmpty", ComboboxEmpty, { wrap: inComboboxContent });
 conformance("ComboboxGroup", ComboboxGroup, { wrap: inComboboxList });
 conformance("ComboboxLabel", ComboboxLabel, { wrap: (part) => inComboboxList(<ComboboxGroup>{part}</ComboboxGroup>) });
+conformance("ComboboxChips", ComboboxChips, { wrap: (part) => <Combobox multiple>{part}</Combobox> });
+conformance("ComboboxChip", ComboboxChip, { wrap: (part) => <Combobox multiple><ComboboxChips>{part}</ComboboxChips></Combobox> });
+conformance("AvatarImage", AvatarImage, { wrap: (part) => <Avatar>{part}</Avatar> });
+conformance("AvatarFallback", AvatarFallback, { wrap: (part) => <Avatar>{part}</Avatar> });
+conformance("Progress", Progress, { props: { value: 30 } });
+conformance("Toast", Toast, { props: { toast: { id: "a" } } });
+conformance("ToastContent", ToastContent);
+conformance("ToastTitle", ToastTitle);
+conformance("ToastDescription", ToastDescription);
+conformance("ComboboxTrigger", ComboboxTrigger, { wrap: (part) => <Combobox>{part}</Combobox> });
 
 describe("ComboboxEmpty", () => {
   test("is the element that a render writes, with its role and its text", async () => {

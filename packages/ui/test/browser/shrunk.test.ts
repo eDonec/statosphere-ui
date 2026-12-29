@@ -12,7 +12,9 @@ const open = async (page: Page, name: string): Promise<Locator> => {
   const trigger = page.locator("[data-slot$=-trigger]").first();
   await trigger.click({ button: name === "Pointer" ? "right" : "left" });
   if (name === "Sub") await page.locator("[data-slot=dropdown-menu-sub-trigger]").click();
-  const popup = page.locator(":popover-open").last();
+  const popups = page.locator(":popover-open");
+  await expect(popups).toHaveCount(name === "Sub" ? 2 : 1);
+  const popup = popups.last();
   await expect(popup).toBeVisible();
   await settled(page);
   await frames(page);

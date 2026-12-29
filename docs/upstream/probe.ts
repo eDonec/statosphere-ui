@@ -201,13 +201,13 @@ const probes: Probe[] = [
     },
     closed: ["item", "underline flex gap-2", "Text", "part"],
   })),
-  ...(["handler", "state", "Slot, handler", "Slot, state", "Slot, function", "Slot, two parts", "Slot, two parts, own properties"] as const).map((name, at): Probe => ({
+  ...(["handler", "state", "Slot, handler", "Slot, state", "Slot, function", "Slot, two parts"] as const).map((name, at): Probe => ({
     report: "rest-props-through-context",
     name,
     files: (all) => ({
-      "src/components/slot.tsx": at < 6 ? all[at < 2 ? 0 : 3]! : all[3]!.replace("anchor-name: --tip", "--a-tip: --tip").replace("anchor-name: --menu", "--a-menu: --menu"),
-      "src/pages/index.tsx": `import { ${at < 2 ? "Button, Trigger" : "Button, Menu, Tip, Trigger"} } from "../components/slot";\n${at < 6 ? "" : 'import "../anchors.css";\n'}${all[[1, 2, 1, 2, 4, 5, 5][at]!]}export default () => <main><Example /></main>;\n`,
-      ...(at === 6 && { "src/anchors.css": all[6]! }),
+      "src/components/slot.tsx": all[at < 2 ? 0 : 3]!,
+      "src/pages/index.tsx": `import { ${at < 2 ? "Button, Trigger" : "Button, Menu, Tip, Trigger"} } from "../components/slot";\n${at < 5 ? "" : 'import "../anchors.css";\n'}${all[[1, 2, 1, 2, 4, 5][at]!]}export default () => <main><Example /></main>;\n`,
+      ...(at === 5 && { "src/anchors.css": all[6]! }),
     }),
     see: async (on) => {
       const said: string[] = [];

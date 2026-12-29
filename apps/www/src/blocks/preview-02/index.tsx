@@ -24,6 +24,7 @@ import { SavingsProgress } from "./cards/savings-progress"
 import { SavingsTargets } from "./cards/savings-targets"
 import { SocialLinks } from "./cards/social-links"
 import { SyncingState } from "./cards/syncing-state"
+import { UpcomingPayments } from "./cards/upcoming-payments"
 
 export default function Preview02Example() {
   return (
@@ -69,6 +70,7 @@ export default function Preview02Example() {
             <ReceivingMethod />
             <PowerUsage />
             <EmptyConnectBank />
+            <UpcomingPayments />
             <RollerShades />
           </div>
           <div class="flex flex-col p-1 [contain-intrinsic-size:380px_1200px] [content-visibility:auto]">

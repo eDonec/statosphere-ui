@@ -1,0 +1,83 @@
+import { expect, type Page, test } from "@playwright/test";
+
+const viewer = async (page: Page, name: string) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/blocks/login/");
+  const block = page.locator(`#${name}`);
+  await block.scrollIntoViewIfNeeded();
+  const width = async () => Math.round((await block.locator("iframe").boundingBox())!.width);
+  return { block, width };
+};
+
+test("the frames of far blocks wait", async ({ page }) => {
+  await viewer(page, "login-01");
+  const frames = page.locator("iframe");
+  await expect(frames).toHaveCount(5);
+  for (const frame of await frames.all()) await expect(frame).toHaveAttribute("loading", "lazy");
+});
+
+test("the width of a block follows the buttons, the pointer and the keyboard", async ({ page }) => {
+  const { block, width } = await viewer(page, "login-03");
+  const full = await width();
+  await block.getByRole("button", { name: "Tablet" }).click();
+  await expect.poll(async () => (await width()) / full).toBeCloseTo(0.6, 1);
+  await block.getByRole("button", { name: "Mobile" }).click();
+  await expect.poll(async () => (await width()) / full).toBeCloseTo(0.3, 1);
+  const narrow = await width();
+  const handle = block.getByRole("separator", { name: "Width of the preview" });
+  const box = (await handle.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 300, box.y + box.height / 2, { steps: 8 });
+  await page.mouse.up();
+  expect(await width()).toBeGreaterThan(narrow + 250);
+  await handle.press("End");
+  await expect.poll(width).toBe(full);
+});
+
+test("the code of a block is shown and copied file by file", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  const { block } = await viewer(page, "login-03");
+  const copied = () => page.evaluate(() => navigator.clipboard.readText());
+  await block.getByRole("tab", { name: "Code" }).click();
+  await block.getByRole("button", { name: "login-form.tsx" }).click();
+  await expect(block.locator("figure:visible figcaption")).toContainText("src/components/login-form.tsx");
+  await block.getByRole("button", { name: "Copy the file" }).locator("visible=true").click();
+  await expect.poll(copied).toContain("export function LoginForm");
+  expect(await copied()).toContain("@/components/ui/button");
+  expect(await copied()).not.toContain("@statosphere/ui");
+  await block.getByRole("button", { name: /npx/ }).click();
+  await expect.poll(copied).toMatch(/^npx .*login-03$/);
+});
+
+test("a block alone has no script", async ({ page }) => {
+  await page.goto("/view/vega/login-01/");
+  await expect(page.getByText("Login to your account", { exact: true })).toBeVisible();
+  expect(await page.locator('script[type="module"]').count()).toBe(0);
+});
+
+test("one choice switches every notification", async ({ page }) => {
+  await page.goto("/preview/preview-02/");
+  const all = page.getByLabel("Select all");
+  expect(await all.evaluate((box: HTMLInputElement) => box.indeterminate)).toBe(true);
+  await all.click();
+  for (const name of ["Transaction alerts", "Security alerts", "Goal milestones", "Market updates"]) await expect(page.getByLabel(name)).toBeChecked();
+  await page.getByLabel("Goal milestones").click();
+  expect(await all.evaluate((box: HTMLInputElement) => box.indeterminate)).toBe(true);
+});
+
+test("the shades follow their buttons", async ({ page }) => {
+  await page.goto("/preview/preview-02/");
+  const card = page.locator("[data-slot=card]", { hasText: "Roller Shades" });
+  await card.getByRole("button", { name: "Closed" }).click();
+  await expect(card.getByRole("slider")).toHaveValue("100");
+  await expect(card.getByRole("button", { name: "Closed" })).toHaveAttribute("aria-pressed", "true");
+});
+
+test("a scene sets the four sliders of the light", async ({ page }) => {
+  test.fail(true, "docs/upstream/state-writes-without-semicolon.md");
+  await page.goto("/preview/preview-02/");
+  const card = page.locator("[data-slot=card]", { hasText: "Kitchen Island" });
+  await card.getByRole("button", { name: "Dining" }).click();
+  await expect.poll(() => card.getByRole("slider").evaluateAll((all) => all.map((one) => (one as HTMLInputElement).value))).toEqual(["50", "40", "20", "60"]);
+});

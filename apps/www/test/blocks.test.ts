@@ -273,4 +273,120 @@ test.describe("dashboard-01", () => {
     await page.keyboard.press("Space");
     await expect(rows.first()).toContainText("Cover page");
   });
+
+  test.describe("dragging a row", () => {
+    const names = (page: Page) => rowsOf(page).evaluateAll((rows) => rows.map((row) => (row as HTMLElement).dataset.row));
+    const grip = (page: Page, at: number) => rowsOf(page).nth(at).locator("[data-handle]");
+    const byKeys = async (page: Page, id: string, by: number) => {
+      const handle = page.locator(`[data-row="${id}"] [data-handle]`);
+      await handle.focus();
+      await page.keyboard.press("Space");
+      for (let step = 0; step < Math.abs(by); step++) await page.keyboard.press(by > 0 ? "ArrowDown" : "ArrowUp");
+      await page.keyboard.press("Space");
+      await expect(page.locator(`[data-row="${id}"]`)).not.toHaveAttribute("data-dragging");
+    };
+    const moveBy = async (page: Page, x: number, y: number) => {
+      const box = (await grip(page, 0).boundingBox())!;
+      await page.mouse.move(box.x + 5, box.y + 5);
+      await page.mouse.down();
+      await page.mouse.move(box.x + 5 + x, box.y + 5 + y, { steps: 5 });
+      const now = (await grip(page, 0).boundingBox())!;
+      return [Math.round(now.x - box.x), Math.round(now.y - box.y)];
+    };
+    const index = async (page: Page, id: string) => (await names(page)).indexOf(id);
+
+    test.describe("Sortable Vertical List", () => {
+      test("moves down once, and twice in a row", async ({ page }) => {
+        const [id] = (await names(page)) as [string];
+        await byKeys(page, id, 1);
+        await expect.poll(() => index(page, id)).toBe(1);
+        await byKeys(page, id, 2);
+        await expect.poll(() => index(page, id)).toBe(3);
+      });
+
+      test("does not go past the last index, nor below the first", async ({ page }) => {
+        const all = (await names(page)) as string[];
+        await byKeys(page, all.at(-1)!, all.length);
+        await expect.poll(() => index(page, all.at(-1)!)).toBe(all.length - 1);
+        await byKeys(page, all[0]!, -all.length);
+        await expect.poll(() => index(page, all[0]!)).toBe(0);
+        expect(await names(page)).toEqual(all);
+      });
+
+      test("moves up once", async ({ page }) => {
+        const id = (await names(page))[3] as string;
+        await byKeys(page, id, -1);
+        await expect.poll(() => index(page, id)).toBe(2);
+      });
+
+      test("moves several times in both directions", async ({ page }) => {
+        const id = (await names(page))[0] as string;
+        let at = 0;
+        for (const by of [3, -1, 4, -2, 5, -20, 2]) {
+          await byKeys(page, id, by);
+          at = Math.max(0, Math.min(9, at + by));
+          await expect.poll(() => index(page, id)).toBe(at);
+        }
+      });
+    });
+
+    test("follows the pointer up and down only, by its handle only", async ({ page }) => {
+      const before = await names(page);
+      const cell = (await rowsOf(page).first().locator("td").nth(2).boundingBox())!;
+      await grip(page, 0).scrollIntoViewIfNeeded();
+      expect(await moveBy(page, 100, 60)).toEqual([0, 60]);
+      await page.keyboard.press("Escape");
+      await page.mouse.up();
+      expect(await names(page)).toEqual(before);
+      await page.mouse.move(cell.x + 200, cell.y + cell.height - 4);
+      await page.mouse.down();
+      await page.mouse.move(cell.x + 200, cell.y + 160, { steps: 5 });
+      await expect(page.locator("[data-dragging]")).toHaveCount(0);
+      await page.mouse.up();
+      expect(await names(page)).toEqual(before);
+    });
+
+    test("puts the row back on Escape, and when the focus leaves", async ({ page }) => {
+      const before = await names(page);
+      for (const undo of ["Escape", "Tab"]) {
+        await grip(page, 0).focus();
+        await page.keyboard.press("Enter");
+        await page.keyboard.press("ArrowDown");
+        await expect(page.locator("[data-dragging]")).toHaveCount(1);
+        await page.keyboard.press(undo);
+        await expect(page.locator("[data-dragging]")).toHaveCount(0);
+        expect(await names(page)).toEqual(before);
+      }
+    });
+
+    test("says to a screen reader what happens", async ({ page }) => {
+      const [one, two] = (await names(page)) as [string, string];
+      const said = page.locator("[data-slot=table-container]").locator("xpath=..").locator("[aria-live=assertive]");
+      await expect(grip(page, 0)).toHaveAccessibleDescription(/press the space bar\. While dragging, use the arrow keys/);
+      await grip(page, 0).focus();
+      await page.keyboard.press("Space");
+      await expect(said).toHaveText(`Picked up draggable item ${one}.`);
+      await page.keyboard.press("ArrowDown");
+      await expect(said).toHaveText(`Draggable item ${one} was moved over droppable area ${two}.`);
+      await page.keyboard.press("Space");
+      await expect(said).toHaveText(`Draggable item ${one} was dropped over droppable area ${two}`);
+      await page.keyboard.press("Space");
+      await page.keyboard.press("Escape");
+      await expect(said).toHaveText(`Dragging was cancelled. Draggable item ${one} was dropped.`);
+    });
+
+    test("scrolls the page while the pointer is at its edge", async ({ page }) => {
+      await page.setViewportSize({ width: 1200, height: 420 });
+      await grip(page, 0).evaluate((handle) => handle.scrollIntoView({ block: "center" }));
+      const id = (await names(page))[0] as string;
+      const before = await page.evaluate(() => scrollY);
+      const box = (await grip(page, 0).boundingBox())!;
+      await page.mouse.move(box.x + 5, box.y + 5);
+      await page.mouse.down();
+      await page.mouse.move(box.x + 5, 410, { steps: 5 });
+      await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before + 100);
+      await page.mouse.up();
+      await expect.poll(() => index(page, id)).toBeGreaterThan(4);
+    });
+  });
 });

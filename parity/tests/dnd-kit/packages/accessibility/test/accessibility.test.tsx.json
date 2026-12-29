@@ -1,6 +1,8 @@
 {
   "source": "packages/accessibility/test/accessibility.test.tsx",
   "cases": {
-    "@dnd-kit/accessibility > works": "open"
+    "@dnd-kit/accessibility > works": {
+      "excluded": "A placeholder: it asserts that `true` is `true`."
+    }
   }
 }

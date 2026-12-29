@@ -1,7 +1,11 @@
 {
   "source": "packages/modifiers/test/modifiers.test.tsx",
   "cases": {
-    "@dnd-kit/modifiers > restrictToHorizontalAxis": "open",
-    "@dnd-kit/modifiers > restrictToVerticalAxis": "open"
+    "@dnd-kit/modifiers > restrictToHorizontalAxis": {
+      "excluded": "The table of dashboard-01 is held to the vertical axis, and shadcn drags nothing sideways."
+    },
+    "@dnd-kit/modifiers > restrictToVerticalAxis": {
+      "ported": "apps/www/test/blocks.test.ts > dashboard-01 > dragging a row > follows the pointer up and down only, by its handle only"
+    }
   }
 }

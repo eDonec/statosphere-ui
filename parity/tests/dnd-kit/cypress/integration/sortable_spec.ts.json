@@ -1,30 +1,80 @@
 {
   "source": "cypress/integration/sortable_spec.ts",
   "cases": {
-    "Sortable Grid > Move Right > Once": "open",
-    "Sortable Grid > Move Right > Two consecutive sort actions": "open",
-    "Sortable Grid > Move Right > Does not go past the last index": "open",
-    "Sortable Grid > Move Down > Once": "open",
-    "Sortable Grid > Move Down > Two consecutive sort actions": "open",
-    "Sortable Grid > Move Down > Does not go past the last index": "open",
-    "Sortable Grid > Move Up > Once": "open",
-    "Sortable Grid > Move Up > Two consecutive sort actions": "open",
-    "Sortable Grid > Move Up > Does not go past the first index": "open",
-    "Sortable Grid > Move Left > Once": "open",
-    "Sortable Grid > Move Left > Two consecutive sort actions": "open",
-    "Sortable Grid > Move Left > Does not go below index zero": "open",
-    "Sortable Grid > Stress test > Multiple actions in both directions": "open",
-    "Sortable Vertical List > Move Down > Once": "open",
-    "Sortable Vertical List > Move Down > Two consecutive sort actions": "open",
-    "Sortable Vertical List > Move Down > Does not go past the last index": "open",
-    "Sortable Vertical List > Move Up > Once": "open",
-    "Sortable Vertical List > Move Up > Does not go below index zero": "open",
-    "Sortable Vertical List > Stress test > Multiple actions in both directions": "open",
-    "Sortable Virtualized List > Move Down > Once": "open",
-    "Sortable Virtualized List > Move Down > Two consecutive sort actions": "open",
-    "Sortable Virtualized List > Move Down > Does not go past the last index": "open",
-    "Sortable Virtualized List > Move Up > Once": "open",
-    "Sortable Virtualized List > Move Up > Does not go below index zero": "open",
-    "Sortable Virtualized List > Stress test > Multiple actions in both directions": "open"
+    "Sortable Grid > Move Right > Once": {
+      "excluded": "shadcn uses dnd-kit in one place, the table of dashboard-01, which is one column: it has no grid."
+    },
+    "Sortable Grid > Move Right > Two consecutive sort actions": {
+      "excluded": "shadcn uses dnd-kit in one place, the table of dashboard-01, which is one column: it has no grid."
+    },
+    "Sortable Grid > Move Right > Does not go past the last index": {
+      "excluded": "shadcn uses dnd-kit in one place, the table of dashboard-01, which is one column: it has no grid."
+    },
+    "Sortable Grid > Move Down > Once": {
+      "excluded": "shadcn uses dnd-kit in one place, the table of dashboard-01, which is one column: it has no grid."
+    },
+    "Sortable Grid > Move Down > Two consecutive sort actions": {
+      "excluded": "shadcn uses dnd-kit in one place, the table of dashboard-01, which is one column: it has no grid."
+    },
+    "Sortable Grid > Move Down > Does not go past the last index": {
+      "excluded": "shadcn uses dnd-kit in one place, the table of dashboard-01, which is one column: it has no grid."
+    },
+    "Sortable Grid > Move Up > Once": {
+      "excluded": "shadcn uses dnd-kit in one place, the table of dashboard-01, which is one column: it has no grid."
+    },
+    "Sortable Grid > Move Up > Two consecutive sort actions": {
+      "excluded": "shadcn uses dnd-kit in one place, the table of dashboard-01, which is one column: it has no grid."
+    },
+    "Sortable Grid > Move Up > Does not go past the first index": {
+      "excluded": "shadcn uses dnd-kit in one place, the table of dashboard-01, which is one column: it has no grid."
+    },
+    "Sortable Grid > Move Left > Once": {
+      "excluded": "shadcn uses dnd-kit in one place, the table of dashboard-01, which is one column: it has no grid."
+    },
+    "Sortable Grid > Move Left > Two consecutive sort actions": {
+      "excluded": "shadcn uses dnd-kit in one place, the table of dashboard-01, which is one column: it has no grid."
+    },
+    "Sortable Grid > Move Left > Does not go below index zero": {
+      "excluded": "shadcn uses dnd-kit in one place, the table of dashboard-01, which is one column: it has no grid."
+    },
+    "Sortable Grid > Stress test > Multiple actions in both directions": {
+      "excluded": "shadcn uses dnd-kit in one place, the table of dashboard-01, which is one column: it has no grid."
+    },
+    "Sortable Vertical List > Move Down > Once": {
+      "ported": "apps/www/test/blocks.test.ts > dashboard-01 > dragging a row > Sortable Vertical List > moves down once, and twice in a row"
+    },
+    "Sortable Vertical List > Move Down > Two consecutive sort actions": {
+      "ported": "apps/www/test/blocks.test.ts > dashboard-01 > dragging a row > Sortable Vertical List > moves down once, and twice in a row"
+    },
+    "Sortable Vertical List > Move Down > Does not go past the last index": {
+      "ported": "apps/www/test/blocks.test.ts > dashboard-01 > dragging a row > Sortable Vertical List > does not go past the last index, nor below the first"
+    },
+    "Sortable Vertical List > Move Up > Once": {
+      "ported": "apps/www/test/blocks.test.ts > dashboard-01 > dragging a row > Sortable Vertical List > moves up once"
+    },
+    "Sortable Vertical List > Move Up > Does not go below index zero": {
+      "ported": "apps/www/test/blocks.test.ts > dashboard-01 > dragging a row > Sortable Vertical List > does not go past the last index, nor below the first"
+    },
+    "Sortable Vertical List > Stress test > Multiple actions in both directions": {
+      "ported": "apps/www/test/blocks.test.ts > dashboard-01 > dragging a row > Sortable Vertical List > moves several times in both directions"
+    },
+    "Sortable Virtualized List > Move Down > Once": {
+      "excluded": "shadcn uses dnd-kit in one place, the table of dashboard-01, which has pages and no virtualized list: every row of the page is in the document."
+    },
+    "Sortable Virtualized List > Move Down > Two consecutive sort actions": {
+      "excluded": "shadcn uses dnd-kit in one place, the table of dashboard-01, which has pages and no virtualized list: every row of the page is in the document."
+    },
+    "Sortable Virtualized List > Move Down > Does not go past the last index": {
+      "excluded": "shadcn uses dnd-kit in one place, the table of dashboard-01, which has pages and no virtualized list: every row of the page is in the document."
+    },
+    "Sortable Virtualized List > Move Up > Once": {
+      "excluded": "shadcn uses dnd-kit in one place, the table of dashboard-01, which has pages and no virtualized list: every row of the page is in the document."
+    },
+    "Sortable Virtualized List > Move Up > Does not go below index zero": {
+      "excluded": "shadcn uses dnd-kit in one place, the table of dashboard-01, which has pages and no virtualized list: every row of the page is in the document."
+    },
+    "Sortable Virtualized List > Stress test > Multiple actions in both directions": {
+      "excluded": "shadcn uses dnd-kit in one place, the table of dashboard-01, which has pages and no virtualized list: every row of the page is in the document."
+    }
   }
 }

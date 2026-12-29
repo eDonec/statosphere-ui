@@ -5,6 +5,7 @@ export interface OpenProps {
   defaultOpen?: boolean;
   onOpenChange?: OpenChange;
   onOpenChangeComplete?: (open: boolean) => void;
+  triggerId?: string | null;
 }
 
 const isOpen = (popup: HTMLElement): boolean => popup.matches(":popover-open,[open]");
@@ -16,7 +17,7 @@ function turn(popup: HTMLElement, open: boolean): void {
   else (popup as HTMLDialogElement).close();
 }
 
-export function Opening({ id, open = null, begin = false, onOpenChange, onOpenChangeComplete }: Omit<OpenProps, "open" | "defaultOpen"> & { id: string; open?: boolean | null; begin?: boolean }) {
+export function Opening({ id, open = null, begin = false, triggerId = null, onOpenChange, onOpenChangeComplete }: Omit<OpenProps, "open" | "defaultOpen"> & { id: string; open?: boolean | null; begin?: boolean }) {
   $effect(() => {
     if (begin) turn(document.getElementById(id)!, true);
   });
@@ -25,6 +26,8 @@ export function Opening({ id, open = null, begin = false, onOpenChange, onOpenCh
     const popup = document.getElementById(id)!;
     const stop = new AbortController();
     const options = { signal: stop.signal };
+    if (triggerId === null) delete popup.dataset.trigger;
+    else popup.dataset.trigger = triggerId;
     if (open !== null) turn(popup, open);
     let asked = false;
     let back = false;

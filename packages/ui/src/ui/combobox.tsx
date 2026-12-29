@@ -55,6 +55,7 @@ export interface ComboboxProps<Value, Multiple extends boolean = boolean> {
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: Change<boolean>;
+  onOpenChangeComplete?: (open: boolean) => void;
   multiple?: Multiple;
   modal?: boolean;
   autoHighlight?: boolean | "always";
@@ -91,6 +92,7 @@ export function Combobox<Value, Multiple extends boolean = false>({
   open,
   defaultOpen = false,
   onOpenChange,
+  onOpenChangeComplete,
   multiple: many,
   modal = false,
   autoHighlight = false,
@@ -160,6 +162,7 @@ export function Combobox<Value, Multiple extends boolean = false>({
         input={inputValue}
         onValueChange={onValueChange}
         onOpenChange={onOpenChange}
+        onOpenChangeComplete={onOpenChangeComplete}
         onInputValueChange={onInputValueChange}
         onItemHighlighted={onItemHighlighted}
       />
@@ -274,8 +277,7 @@ export function ComboboxClear({ class: look, ...props }: ComboboxClearProps) {
   );
 }
 
-function useField({ id, parts, text }: Root, inside: boolean, own: string | undefined, disabled: boolean | undefined) {
-  const { disabled: off, readOnly, required } = $use(ComboboxField);
+function fieldOf({ id, parts, text }: Root, { disabled: off, readOnly, required }: Field, inside: boolean, own: string | undefined, disabled: boolean | undefined) {
   if (!inside) {
     parts.outside = true;
     parts.control = own ?? parts.control;
@@ -307,7 +309,8 @@ export type ComboboxInputProps = Omit<Props<"input">, "disabled" | "id"> & { id?
 export function ComboboxInput({ class: look, children, disabled, showTrigger = true, showClear = false, id: own, ...props }: ComboboxInputProps) {
   const root = $use(ComboboxContext);
   const inside = $use(Inside);
-  const field = useField(root, inside, own, disabled);
+  const state = $use(ComboboxField);
+  const field = fieldOf(root, state, inside, own, disabled);
   return (
     <InputGroup class={cn("cn-combobox-input w-auto", look)}>
       <InputGroupInput {...field} {...props} />
@@ -521,6 +524,7 @@ export type ComboboxChipsInputProps = Omit<Props<"input">, "disabled" | "id"> & 
 
 export function ComboboxChipsInput({ class: look, id: own, disabled, ...props }: ComboboxChipsInputProps) {
   const root = $use(ComboboxContext);
-  const field = useField(root, false, own, disabled);
+  const state = $use(ComboboxField);
+  const field = fieldOf(root, state, false, own, disabled);
   return <input data-slot="combobox-chip-input" class={cn("cn-combobox-chip-input min-w-16 flex-1 outline-none", look)} {...field} {...props} />;
 }

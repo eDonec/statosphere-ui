@@ -21,12 +21,12 @@ export interface PopoverProps extends OpenProps {
   children?: Children;
 }
 
-export function Popover({ id, modal = false, open, defaultOpen = false, onOpenChange, onOpenChangeComplete, children }: PopoverProps) {
+export function Popover({ id, modal = false, open, defaultOpen = false, triggerId, onOpenChange, onOpenChangeComplete, children }: PopoverProps) {
   const own = $id();
   return (
     <PopoverContext.Provider value={{ id: id ?? own, modal, open: open === undefined && defaultOpen }}>
       {children}
-      {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id ?? own} open={open} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
+      {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id ?? own} open={open} triggerId={triggerId} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
     </PopoverContext.Provider>
   );
 }

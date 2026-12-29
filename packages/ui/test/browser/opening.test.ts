@@ -158,3 +158,101 @@ for (const [kind, name] of [["Tip", "Tooltip"], ["Card", "Hover Card"]] as const
     await expect(popup(page)).toBeVisible();
   });
 }
+
+test.describe("Popover opened by the page", () => {
+  const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
+  const beside = async (page: Page, name: string): Promise<void> => {
+    await settled(page);
+    await expect.poll(async () => Math.abs((await popup(page).boundingBox())!.x - (await button(page, name).boundingBox())!.x)).toBeLessThanOrEqual(1);
+  };
+
+  test("opens at the trigger that `triggerId` names and gives the focus back to where it was", async ({ page, visit, browserName }) => {
+    await visit("opening/PopSeveral");
+    await button(page, "By the first").click();
+    await expect(popup(page)).toBeVisible();
+    await beside(page, "First");
+    await button(page, "Shut").click();
+    await expect(popup(page)).toBeHidden();
+    await button(page, "By the second").click();
+    await expect(popup(page)).toBeVisible();
+    await beside(page, "Second");
+    await expect(button(page, "First")).toHaveAttribute("aria-expanded", "false");
+    await expect(button(page, "Second")).toHaveAttribute("aria-expanded", "true");
+    await button(page, "Shut").click();
+    await expect(popup(page)).toBeHidden();
+    await expect(button(page, browserName === "webkit" ? "Second" : "By the second")).toBeFocused();
+  });
+
+  test("gives the focus to the trigger it names when nothing had it, not to the one used before", async ({ page, visit }) => {
+    await visit("opening/PopSeveral");
+    await button(page, "First").click();
+    await expect(popup(page)).toBeVisible();
+    await button(page, "Shut").click();
+    await expect(button(page, "First")).toBeFocused();
+    await button(page, "First").blur();
+    await button(page, "Without focus").click();
+    await expect(popup(page)).toBeVisible();
+    await button(page, "Shut").click();
+    await expect(popup(page)).toBeHidden();
+    await expect(button(page, "Second")).toBeFocused();
+  });
+
+  test("open from the start marks the trigger that `triggerId` names", async ({ page, visit }) => {
+    await visit("opening/PopSecond");
+    await expect(popup(page)).toBeVisible();
+    await expect(button(page, "First")).toHaveAttribute("aria-expanded", "false");
+    await expect(button(page, "Second")).toHaveAttribute("aria-expanded", "true");
+  });
+
+  test("stays when the pointer leaves it, also with a trigger that opens on hover", async ({ page, visit }) => {
+    await visit("opening/PopHover");
+    await button(page, "Show").click();
+    await expect(popup(page)).toBeVisible();
+    await settled(page);
+    await popup(page).hover();
+    await away(page);
+    await settled(page);
+    await expect(popup(page)).toBeVisible();
+  });
+
+  test("closes when the pointer leaves it after its trigger opened it on hover", async ({ page, visit }) => {
+    await visit("opening/PopHover");
+    await trigger(page).hover();
+    await expect(popup(page)).toBeVisible();
+    await settled(page);
+    await popup(page).hover();
+    await expect(popup(page)).toBeVisible();
+    await away(page);
+    await expect(popup(page)).toBeHidden();
+  });
+
+  test("a press on the trigger keeps a popup that hover opened", async ({ page, visit }) => {
+    await visit("opening/PopHover");
+    await trigger(page).hover();
+    await expect(popup(page)).toBeVisible();
+    await settled(page);
+    await popup(page).hover();
+    await trigger(page).click();
+    await expect(popup(page)).toBeVisible();
+    await popup(page).hover();
+    await away(page);
+    await settled(page);
+    await expect(popup(page)).toBeVisible();
+  });
+
+  test("nested ones give the focus back in the order they close", async ({ page, visit }) => {
+    await visit("opening/PopNested");
+    await button(page, "Parent").click();
+    await expect(page.getByTestId("parent")).toBeVisible();
+    await button(page, "Open child").focus();
+    await page.keyboard.press("Enter");
+    await expect(popup(page)).toBeVisible();
+    await button(page, "Close child").click();
+    await expect(popup(page)).toBeHidden();
+    await expect(page.getByTestId("parent")).toBeVisible();
+    await expect(button(page, "Open child")).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(page.getByTestId("parent")).toBeHidden();
+    await expect(button(page, "Parent")).toBeFocused();
+  });
+});

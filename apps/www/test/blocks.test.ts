@@ -184,6 +184,20 @@ test.describe("dashboard-01", () => {
     await page.goto("/view/vega/dashboard-01/");
   });
 
+  test("has the rows of the first page in its HTML, and makes the others when they are asked for", async ({ page, request }) => {
+    const html = await (await request.get("/view/vega/dashboard-01/")).text();
+    expect(html.match(/<tr[^>]* data-row=/g)).toHaveLength(10);
+    await page.getByRole("button", { name: /next page/i }).click();
+    const made = rowsOf(page).nth(3);
+    await expect(rowsOf(page)).toHaveCount(10);
+    await expect(made).toContainText("Customer Feedback and Satisfaction Levels");
+    await made.locator('[data-slot="dropdown-menu-trigger"]').click();
+    await expect(page.getByRole("menuitem").filter({ visible: true })).toHaveText(["Edit", "Make a copy", "Favorite", "Delete"]);
+    await page.keyboard.press("Escape");
+    await page.getByRole("button", { name: "Customer Feedback and Satisfaction Levels" }).click();
+    await expect(page.getByRole("dialog").getByLabel("Header")).toHaveValue("Customer Feedback and Satisfaction Levels");
+  });
+
   test("selects rows and turns the pages", async ({ page }) => {
     const rows = rowsOf(page);
     await rows.first().getByRole("checkbox").click();

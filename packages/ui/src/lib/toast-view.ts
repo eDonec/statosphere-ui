@@ -47,6 +47,7 @@ export function runToasts(viewport: HTMLElement, name: string, show: (toasts: To
   let touching = false;
   let swipe: Swipe | undefined;
   let before: HTMLElement | null = null;
+  let raise = (): boolean => false;
 
   const on = <Name extends keyof HTMLElementEventMap>(to: EventTarget, type: Name, run: (event: HTMLElementEventMap[Name]) => void, options: AddEventListenerOptions = {}): void =>
     to.addEventListener(type, run as EventListener, { signal: stop.signal, ...options });
@@ -140,6 +141,10 @@ export function runToasts(viewport: HTMLElement, name: string, show: (toasts: To
   const draw = (next: ToastObject[]): void => {
     toasts = next;
     if (!toasts.length) hovering = focused = false;
+    if (toasts.length && raise()) {
+      requestAnimationFrame(() => stop.signal.aborted || draw(toasts));
+      return;
+    }
     show([...toasts]);
     paint();
     measure();
@@ -411,7 +416,7 @@ export function runToasts(viewport: HTMLElement, name: string, show: (toasts: To
   changes.observe(viewport, { childList: true, characterData: true, subtree: true, attributeFilter: ["data-limit", "data-toast"] });
   const width = new ResizeObserver(measure);
   width.observe(viewport);
-  keepOnTop(viewport, () => toasts.length > 0, paint, stop.signal);
+  raise = keepOnTop(viewport, () => toasts.length > 0, paint, stop.signal);
   const leave = enter(name, room);
 
   return () => {

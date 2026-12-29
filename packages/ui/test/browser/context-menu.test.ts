@@ -51,6 +51,25 @@ const platform = (page: Page, name: string): Promise<void> =>
   page.addInitScript((value) => Object.defineProperty(navigator, "platform", { get: () => value }), name) as Promise<unknown> as Promise<void>;
 
 test.describe("Context Menu", () => {
+  for (const [name, held, moved] of [["a right click of 50 ms leaves it open", 50, 5], ["a right press of 600 ms at one place leaves it open", 600, 0], ["a press of 600 ms that ends elsewhere closes it", 600, 5]] as const)
+    test(`${name}, also when the page is blocked for 600 ms`, async ({ page, visit }) => {
+      await visit("context-menu/Basic");
+      await area(page).evaluate((element, [held, moved]) => {
+        const block = (time: number): void => {
+          const end = performance.now() + time;
+          while (performance.now() < end) {}
+        };
+        const at = { bubbles: true, cancelable: true, button: 2, clientX: 150, clientY: 180 };
+        const press = new MouseEvent("contextmenu", at);
+        block(held);
+        const release = new MouseEvent("mouseup", { ...at, clientX: 150 - moved });
+        element.dispatchEvent(press);
+        block(600);
+        element.dispatchEvent(release);
+      }, [held, moved] as const);
+      await expect(menus(page)).toHaveCount(held > 500 && moved ? 0 : 1);
+    });
+
   test("opens on a right click, at the pointer, and says so", async ({ page, visit }) => {
     await visit("context-menu/Basic");
     await count(page);

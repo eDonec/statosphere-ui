@@ -94,7 +94,11 @@ test.describe("Popover", () => {
     await visit("popover/Modal");
     await button(page, "Open Popover").click();
     await expect(page.locator("html")).toHaveCSS("overflow", "hidden");
-    await expect(page.locator("body")).toHaveCSS("pointer-events", "none");
+    const under = (x: number, y: number) => page.evaluate((at) => document.elementFromPoint(...at)?.hasAttribute("data-shield"), [x, y] as const);
+    const { x, y, width, height } = (await button(page, "Open Popover").boundingBox())!;
+    expect(await under(900, 600)).toBe(true);
+    expect(await under(x - 3, y - 3)).toBe(true);
+    expect(await under(x + width / 2, y + height / 2)).toBe(false);
     await page.mouse.click(900, 600);
     await expect(popup(page)).toHaveCount(0);
     await expect(page.locator("html")).not.toHaveCSS("overflow", "hidden");

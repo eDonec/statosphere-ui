@@ -18,6 +18,9 @@ const framed = (path: string) => (path.startsWith("/preview/typeset/") ? typeset
 const inGeist = /^\/(?!preview\/(?!typeset\/))/;
 const inMono = /^\/(docs|colors)\//;
 const alone = /^\/(view|preview)\//;
+const designer = /^\/(create|typeset)\//;
+const docs = /^\/docs\//;
+const soft = /^\/(blocks|examples)\//;
 const styledByPage = /^\/(|404\/|(colors|examples|blocks|charts|create|typeset)\/.*)$/;
 
 export default function Root({ children, url }: LayoutProps) {
@@ -51,16 +54,16 @@ export default function Root({ children, url }: LayoutProps) {
         <link rel="manifest" href="/site.webmanifest" />
         <link rel="alternate" type="application/rss+xml" title={`${site.name} Changelog`} href={`${site.url}/rss.xml`} />
       </head>
-      <body class="group/body overscroll-none antialiased">
+      <body class="overscroll-none antialiased">
         {alone.test(url.pathname) ? (
           <TooltipProvider>{children}</TooltipProvider>
         ) : (
-          <div data-slot="layout" class="group/layout relative z-10 flex min-h-svh flex-col bg-background has-data-[slot=designer]:h-svh has-data-[slot=designer]:overflow-hidden">
-            <Header path={url.pathname} />
+          <div data-slot="layout" class={["relative z-10 flex min-h-svh flex-col bg-background", designer.test(url.pathname) && "h-svh overflow-hidden"]}>
+            <Header path={url.pathname} designer={designer.test(url.pathname)} />
             <main class={["flex min-h-0 flex-1 flex-col", !styledByPage.test(url.pathname) && "style-nova"]}>
               <TooltipProvider>{children}</TooltipProvider>
             </main>
-            <Footer />
+            {designer.test(url.pathname) || docs.test(url.pathname) ? null : <Footer soft={soft.test(url.pathname)} />}
           </div>
         )}
         {url.pathname.startsWith("/view/") ? null : (

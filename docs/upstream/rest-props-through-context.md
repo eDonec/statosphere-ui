@@ -108,4 +108,12 @@ Two parts on one element, as a tooltip on the button of a menu. Both place their
 const Example = () => <Tip render={<Menu render={<Button>Open</Button>} onClick={() => console.log("open")} />} />;
 ```
 
-Expected: one `<button class="button" aria-haspopup="menu">`, whose `data-tip` turns to `open` under the pointer, whose handler runs, and whose `anchor-name` holds `--menu` and `--tip`. The last is what `merged` in `packages/ui/src/lib/slot.tsx` does today. By the rule of `<Slot>` for `style`, the given element wins and `--tip` is lost, so `Tip` would need another way to be found.
+Expected: one `<button class="button" aria-haspopup="menu">`, whose `data-tip` turns to `open` under the pointer, whose handler runs, and whose `anchor-name` holds `--menu` and `--tip`. The last is what `merged` in `packages/ui/src/lib/slot.tsx` does today. By the rule of `<Slot>` for `style`, the given element wins and `--tip` is lost.
+
+Each part can name its anchor in a property of its own instead, `style="--a-tip: --tip"` and `style="--a-menu: --menu"`, since two properties both stay. One rule joins them, and a child does not inherit them:
+
+```css
+@property --a-tip { syntax: "*"; inherits: false }
+@property --a-menu { syntax: "*"; inherits: false }
+[style*="--a-"] { anchor-name: var(--a-menu, --none), var(--a-tip, --none) }
+```

@@ -1,6 +1,6 @@
 # A text binding replaces its text node, and Safari then loses the click
 
-Severity: high. `statosphere` 0.4.0. Wrong at run time, in WebKit only.
+Severity: high. `statosphere` 0.4.0, still so in 0.8.0 (`0ee408f92`). Wrong at run time, in WebKit only: every day of `Calendar` needs two clicks, on `master` since the Calendar landed.
 
 ## Smallest code
 
@@ -27,6 +27,23 @@ A click counts 1 in every browser.
 Chromium counts 1. WebKit (Playwright's, Safari's engine) counts 0. The binding writes the text of the button again although it is the same, by replacing the text node. WebKit sends no `click` when the node under the pointer at `mousedown` has left the page before `mouseup`.
 
 Two things would each cure it: write only what changed, or write `data` of the text node that is there. The first also spares work: a move of the focus in a calendar writes 6 attributes and a text for each of 42 days, with the values they already have.
+
+## What a person sees
+
+Measured in Playwright's WebKit with a real press of the mouse, on the case `calendar/Single`, with 25 November 2024 as today. Not tried in Safari itself, nor by touch.
+
+| Step | Selected after it |
+| --- | --- |
+| Click 12 | nothing |
+| Click 12 again | 12 |
+| Click 12 a third time | nothing, as it should |
+| Click 14 | nothing |
+| Click 14 again | 14 |
+| Click 25, today | 14 |
+| Click 25 again | 25 |
+| Enter on 6 | 6 |
+
+It is the same with the button held for 90 ms, and in a calendar whose selection is state of the page (`calendar-controlled/SingleControlled`). The 33 tests of `calendar-controlled.test.ts` all pass in WebKit when `click` is dispatched without the press. With the press, 21 of them fail.
 
 ## Blocks
 

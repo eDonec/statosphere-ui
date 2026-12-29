@@ -2,16 +2,16 @@
   "source": "examples/ModifiersToday.test.tsx",
   "cases": {
     "when rendering a month that contains today > it should add the default class name for today": {
-      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+      "ported": "packages/ui/test/browser/calendar-controlled.test.ts > ModifiersToday > when rendering a month that contains today > it should add the default class name for today"
     },
     "when rendering a month that contains today > it should have exactly one \".day_today\" class": {
-      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+      "ported": "packages/ui/test/browser/calendar-controlled.test.ts > ModifiersToday > when rendering a month that contains today > it should have exactly one \".day_today\" class"
     },
     "when the today date is clicked > should update the footer": {
-      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+      "ported": "packages/ui/test/browser/calendar-controlled.test.ts > ModifiersToday > when the today date is clicked > should update the footer"
     },
     "when another date is clicked > should update the footer": {
-      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+      "ported": "packages/ui/test/browser/calendar-controlled.test.ts > ModifiersToday > when another date is clicked > should update the footer"
     }
   }
 }

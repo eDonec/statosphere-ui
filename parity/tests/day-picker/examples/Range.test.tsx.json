@@ -78,7 +78,7 @@
       ]
     },
     "when a day in the range is clicked > when the reset button is clicked > no day should be selected": {
-      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+      "ported": "packages/ui/test/browser/calendar-controlled.test.ts > RangeReset > when a day in the range is clicked > when the reset button is clicked > no day should be selected"
     },
     "when a day in the range is clicked > when the day is clicked again > only one day should be selected": {
       "covered": "packages/ui/test/browser/calendar.test.ts > Range > when a day in the range is clicked > when the day is clicked again > only that day should be selected"

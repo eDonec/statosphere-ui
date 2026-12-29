@@ -13,7 +13,7 @@ See installation instructions for the [Popover](/docs/components/popover#install
 
 ## Usage
 
-```tsx showLineNumbers title="components/example-date-picker.tsx"
+```tsx showLineNumbers title="src/components/example-date-picker.tsx"
 import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
 import {
@@ -21,7 +21,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
-import { CalendarIcon } from "@/icons/lucide"
+import { CalendarIcon } from "@statosphere/ui/icons/lucide"
 import { formatDate } from "@/lib/dates"
 
 export function DatePickerDemo() {
@@ -55,7 +55,7 @@ export function DatePickerDemo() {
 }
 ```
 
-A date is a text such as `"2026-12-29"`. See [Dates](/docs/components/calendar#dates) for what goes with it.
+The calendar follows [React DayPicker](https://react-day-picker.js.org), whose documentation explains the modes and the matchers in depth. A date is a text such as `"2026-12-29"`. See [Dates](/docs/components/calendar#dates) for what goes with it.
 
 ## Composition
 
@@ -100,7 +100,13 @@ A date picker component with a time input field for selecting a time.
 
 ## Natural Language Picker
 
-`parseDate` of `lib/natural-date` reads dates in English words, such as "in 2 days" or "next friday". It takes the place of the `chrono-node` library.
+`parseDate` of `lib/natural-date` reads dates in English words, such as "in 2 days" or "next friday". Add it to your project with the CLI:
+
+```bash
+npx @statosphere/ui-cli@latest add natural-date
+```
+
+It does for this picker what [`chrono-node`](https://github.com/wanasit/chrono) does in shadcn/ui, and no more: the first date in an English text, as a day. For hours, ranges or other languages, use `chrono-node` itself and hand its `Date` to `fromDate` of `lib/dates`.
 
 <ComponentPreview name="date-picker-natural-language" />
 

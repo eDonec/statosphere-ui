@@ -159,3 +159,20 @@ suite("ModifiersToday", "2022-06-10", () => {
     await expect(page.getByTestId("test")).toContainText("This is not the today’s date.");
   });
 });
+
+const october = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, at) => `2023-10-${String(from + at).padStart(2, "0")}`);
+for (const [name, days, asked] of [
+  ["KeptSingle", october(1, 1), "2023-10-09"],
+  ["KeptMultiple", october(1, 2), ["2023-10-01", "2023-10-02", "2023-10-09"]],
+  ["KeptRange", october(1, 5), { from: "2023-10-01", to: "2023-10-09" }],
+] as const) {
+  suite(name, "2023-10-20", () => {
+    test("what the page selected stays when the page does not take the choice", async ({ page, calls }) => {
+      await selected(page, [...days]);
+      await dateButton(page, "2023-10-09").click();
+      await expect.poll(() => calls("select")).toEqual([[asked]]);
+      await selected(page, [...days]);
+      await expect(allSelected(page)).toHaveCount(days.length);
+    });
+  });
+}

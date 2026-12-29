@@ -25,7 +25,6 @@ The frame is one static page per item. A design is attributes on its `<html>`, a
 
 | What | For |
 | --- | --- |
-| In `calendar-example`: With Presets and the three date pickers | A live `selected` or `month` on `Calendar`: `docs/upstream/handler-given-as-fixed-prop.md` (0.8.0). They are finished, in `docs/held/calendar-example.tsx` |
 | In `calendar-example`: Custom Days | Content of one's own in a day of `Calendar` |
 | In `combobox-example`: the toast of Confirm in the dialog | An `onClick` on `DialogClose`: `docs/upstream/root-chosen-by-fixed-prop.md` |
 | `chart-example` | `docs/exclusions/later.md` |

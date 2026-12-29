@@ -21,7 +21,28 @@
       "calendar.test.ts > SingleRequired > when a day is clicked > should appear as selected",
       "calendar.test.ts > Start > when a day is clicked > should appear as selected",
       "calendar.test.ts > TestCase2389 > when moving to the next month > when clicking a day button > should select the day",
-      "calendar.test.ts > TestCase2389 > when moving to the next month > when clicking a day button > should still display the next month"
+      "calendar.test.ts > TestCase2389 > when moving to the next month > when clicking a day button > should still display the next month",
+      "calendar-controlled.test.ts > SingleControlled > when a day is clicked > should appear as selected",
+      "calendar-controlled.test.ts > SingleControlled > when a day is clicked > when the day is clicked again > should not appear as selected",
+      "calendar-controlled.test.ts > ControlledSelection > a range is selected after clicking two dates",
+      "calendar-controlled.test.ts > ControlledSelection > a range is reset after clicking a third date",
+      "calendar-controlled.test.ts > Input > updates the input when a day is picked from the calendar",
+      "calendar-controlled.test.ts > CustomSingle > when a day is clicked > the gridcell should appear as selected",
+      "calendar-controlled.test.ts > CustomSingle > when a day is clicked > should update the footer",
+      "calendar-controlled.test.ts > CustomSingle > when a day is clicked > when clicking the day again > should not appear as selected",
+      "calendar-controlled.test.ts > CustomSingle > when a day is clicked > when clicking the day again > should update the footer",
+      "calendar-controlled.test.ts > CustomMultiple > when a day is clicked > should appear as selected",
+      "calendar-controlled.test.ts > CustomMultiple > when a day is clicked > should update the footer",
+      "calendar-controlled.test.ts > CustomMultiple > when a day is clicked > when a second day is clicked > the first day should appear as selected",
+      "calendar-controlled.test.ts > CustomMultiple > when a day is clicked > when a second day is clicked > the second day should appear as selected",
+      "calendar-controlled.test.ts > CustomWeek > when a day is clicked > the whole week should appear selected",
+      "calendar-controlled.test.ts > CustomWeek > when a day is clicked > when clicking the day again > the whole week should not be selected",
+      "calendar-controlled.test.ts > CustomMultiple > when a day is clicked > when a second day is clicked > should update the footer",
+      "calendar-controlled.test.ts > ModifiersToday > when the today date is clicked > should update the footer",
+      "calendar-controlled.test.ts > KeptSingle > what the page selected stays when the page does not take the choice",
+      "calendar-controlled.test.ts > KeptMultiple > what the page selected stays when the page does not take the choice",
+      "calendar-controlled.test.ts > ModifiersToday > when another date is clicked > should update the footer",
+      "calendar-controlled.test.ts > KeptRange > what the page selected stays when the page does not take the choice"
     ]
   }
 }

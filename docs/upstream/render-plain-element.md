@@ -51,3 +51,5 @@ The page of a site that uses it needs no more script than one that writes the el
 ## What it blocks
 
 No example waits. Every part with `render` stops the build for a plain element and shows the function to write in its place: `render={(props) => <a href="/x" {...props} />}`. With this, that check, the context `Slot` and its `{...slot?.attributes}` in every part go away, and what is pasted from shadcn's documentation works as it is.
+
+Still in 0.7.0: the page holds `<a href="/" class="underline"></a>`, without the attributes and the text of the part.

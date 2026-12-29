@@ -2,7 +2,7 @@
   "source": "src/selection/useMulti.test.tsx",
   "cases": {
     "useMulti > uses the selected value from props when onSelect is provided": {
-      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+      "ported": "packages/ui/test/browser/calendar-controlled.test.ts > KeptMultiple > what the page selected stays when the page does not take the choice"
     },
     "useMulti > uses the internally selected value when onSelect is not provided": {
       "covered": [

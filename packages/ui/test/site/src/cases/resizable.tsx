@@ -1,5 +1,4 @@
-import { groupApi, type Layout, loadLayout, panelApi, type PanelSize, saveLayout } from "@statosphere/ui/lib/resizable";
-import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@statosphere/ui/resizable";
+import { groupApi, type Layout, loadLayout, panelApi, type PanelSize, ResizableHandle, ResizablePanel, ResizablePanelGroup, saveLayout } from "@statosphere/ui/resizable";
 import type { Children } from "statosphere";
 import { record } from "../record";
 

@@ -2,10 +2,10 @@
   "source": "examples/SingleControlled.test.tsx",
   "cases": {
     "when a day is clicked > should appear as selected": {
-      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+      "ported": "packages/ui/test/browser/calendar-controlled.test.ts > SingleControlled > when a day is clicked > should appear as selected"
     },
     "when a day is clicked > when the day is clicked again > should not appear as selected": {
-      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+      "ported": "packages/ui/test/browser/calendar-controlled.test.ts > SingleControlled > when a day is clicked > when the day is clicked again > should not appear as selected"
     }
   }
 }

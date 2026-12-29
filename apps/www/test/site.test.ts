@@ -438,3 +438,32 @@ test("the groups of the search that are out of view are counted, and reached by 
   await expect(rows.nth(90)).toHaveAttribute("aria-selected", "true");
   await expect(chosen).toBeInViewport({ ratio: 1 });
 });
+
+for (const [what, key] of [["typed into", "b"], ["closed", "Escape"]] as const)
+  test(`every option of the search is heard when it is ${what} while its list comes`, async ({ page }) => {
+    let answer = (): void => {};
+    const asked = new Promise<void>((done) => (answer = done));
+    await page.route("**/command.json", async (route) => {
+      await asked;
+      await route.continue();
+    });
+    await page.goto("/docs/");
+    const panel = page.locator("header [data-slot=dialog-content]");
+    const rows = panel.locator("[data-slot=command-item]");
+    await page.keyboard.press("Control+k");
+    await expect(panel).toBeVisible();
+    await page.keyboard.press(key);
+    answer();
+    if (key === "Escape") {
+      await expect(panel).toBeHidden();
+      await expect(rows.first()).toBeAttached();
+      await page.keyboard.press("Control+k");
+    }
+    await expect.poll(() => rows.count()).toBeGreaterThan(key === "Escape" ? 300 : 30);
+    await expect(panel).not.toHaveAttribute("aria-busy");
+    await expect(panel).not.toHaveAttribute("data-opening");
+    const session = await page.context().newCDPSession(page);
+    await expect
+      .poll(async () => (await session.send("Accessibility.getFullAXTree")).nodes.filter(({ ignored, role }) => !ignored && role?.value === "option").length - (await rows.count()))
+      .toBe(0);
+  });

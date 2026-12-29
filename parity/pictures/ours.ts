@@ -9,6 +9,22 @@ export const dist = `${import.meta.dirname}/site/dist`;
 export function buildOurs(names: readonly string[], looks: readonly string[]): void {
   mkdirSync(pages, { recursive: true });
   for (const file of readdirSync(pages)) rmSync(`${pages}/${file}`, { recursive: true });
+  writeFileSync(
+    `${pages}/_layout.tsx`,
+    `import { Head, type LayoutProps } from "statosphere";
+export default ({ children, url }: LayoutProps) => (
+  <html lang="en" class={\`style-\${url.pathname.split("/")[1]}\`}>
+    <head>
+      <meta charset="utf-8" />
+      <Head>
+        <title>Ours</title>
+      </Head>
+    </head>
+    <body>{children}</body>
+  </html>
+);
+`,
+  );
   for (const look of looks) {
     mkdirSync(`${pages}/${look}`);
     writeFileSync(
@@ -21,21 +37,9 @@ export function buildOurs(names: readonly string[], looks: readonly string[]): v
     );
     writeFileSync(
       `${pages}/${look}/_layout.tsx`,
-      `import { Head, type LayoutProps } from "statosphere";
+      `import type { LayoutProps } from "statosphere";
 import "../../styles-${look}.css";
-export default ({ children }: LayoutProps) => (
-  <html lang="en" class="style-${look}">
-    <head>
-      <meta charset="utf-8" />
-      <Head>
-        <title>Ours</title>
-      </Head>
-    </head>
-    <body>
-      <main>{children}</main>
-    </body>
-  </html>
-);
+export default ({ children }: LayoutProps) => <main>{children}</main>;
 `,
     );
     for (const name of names)

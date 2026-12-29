@@ -8,7 +8,11 @@ import { type Placement, offsets, placed } from "../lib/placement";
 import type { Props } from "../lib/props";
 import { styled } from "../lib/style";
 
+type Data = string | number | boolean | null | { [name: string]: string | number | boolean | null };
+
 interface Root {
+  chosen: readonly Data[];
+  text(value: unknown): string;
   id: string;
   labels: { trigger: string };
   picked: readonly unknown[];
@@ -82,10 +86,11 @@ export function Select<Value, Multiple extends boolean = false>({
   const key = (one: unknown): string => (one !== null && itemToStringValue ? itemToStringValue(one as Value) : keyOf(one));
   const label = (one: unknown): Children | undefined => (one !== null && itemToStringLabel ? itemToStringLabel(one as Value) : labelOf(one, items as Items<unknown> | undefined));
   const same = (item: unknown, one: unknown): boolean => (isItemEqualToValue && item !== null ? isItemEqualToValue(item as Value, one as Value) : key(item) === key(one));
-  const root: Root = { id, labels: { trigger: own ?? `${id}-trigger` }, picked, items: items as Items<unknown> | undefined, label, key, same, multiple, modal, plain: !highlightItemOnHover, begin };
+  const names: (readonly [string, string])[] = (Array.isArray(items) ? items.map((item) => [keyOf(item.value), item.label] as const) : Object.entries((items ?? {}) as Record<string, Children>)).filter(([, node]) => isText(node)).map(([one, node]) => [one, String(node)] as const);
+  const text = (one: unknown): string => (one !== null && itemToStringLabel ? itemToStringLabel(one as Value) : (names.find(([own]) => own === keyOf(one))?.[1] ?? textOf(labelOf(one, undefined), key(one))));
   const stored = picked.length || multiple ? picked.map((one) => ({ key: key(one), label: textOf(label(one), key(one)), json: jsonOf(one) })) : [{ key: "", label: "", json: "null" }];
   return (
-    <SelectContext.Provider value={root}>
+    <SelectContext.Provider value={{ id, labels: { trigger: own ?? `${id}-trigger` }, picked, chosen: picked as readonly Data[], items: items as Items<unknown> | undefined, label, text, key, same, multiple, modal, plain: !highlightItemOnHover, begin }}>
       <SelectField.Provider value={{ disabled, readOnly, required }}>{children}</SelectField.Provider>
       <ChoiceStore
         id={`${id}-store`}
@@ -232,12 +237,12 @@ export function SelectLabel({ class: look, ...props }: SelectLabelProps) {
   return <MenuLabel data-slot="select-label" class={cn("cn-select-label", look)} {...props} />;
 }
 
-export type SelectItemProps = Omit<Props<"div">, "disabled"> & { value?: unknown; label?: string; disabled?: boolean };
+export type SelectItemProps = Omit<Props<"div">, "disabled"> & { value?: Data; label?: string; disabled?: boolean };
 
 export function SelectItem({ class: look, value = null, label: name, disabled = false, children, ...props }: SelectItemProps) {
-  const { picked, key, same, label } = $use(SelectContext);
+  const { chosen, key, same, text } = $use(SelectContext);
   const own = key(value);
-  const shown = label(value) ?? own;
+  const shown = text(value);
   return (
     <div
       role="option"
@@ -245,9 +250,9 @@ export function SelectItem({ class: look, value = null, label: name, disabled = 
       data-slot="select-item"
       data-value={own}
       data-json={jsonOf(value)}
-      data-label={isText(shown) && shown !== children ? String(shown) : undefined}
+      data-label={shown}
       data-name={name as string | undefined}
-      aria-selected={picked.some((one) => same(value, one))}
+      aria-selected={chosen.some((one) => same(value, one))}
       class={cn(
         "cn-select-item relative flex w-full cursor-default items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         look,

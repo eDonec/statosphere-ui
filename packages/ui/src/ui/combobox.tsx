@@ -15,7 +15,10 @@ interface Group<Value> {
   items: readonly Value[];
 }
 
+type Data = string | number | boolean | null | { [name: string]: string | number | boolean | null };
+
 interface Root {
+  chosen: readonly Data[];
   id: string;
   parts: { control: string; outside: boolean; chips: boolean };
   items: readonly unknown[];
@@ -122,31 +125,31 @@ export function Combobox<Value, Multiple extends boolean = false>({
   const key = (one: unknown): string => (one !== null && itemToStringValue ? itemToStringValue(one as Value) : keyOf(one));
   const label = (one: unknown): string => (one === null ? "" : itemToStringLabel ? itemToStringLabel(one as Value) : textOf(labelOf(one, undefined), keyOf(one)));
   const same = (item: unknown, one: unknown): boolean => (isItemEqualToValue && item !== null ? isItemEqualToValue(item as Value, one as Value) : key(item) === key(one));
-  const root: Root = {
-    id,
-    parts: { control: own ?? `${id}-input`, outside: false, chips: false },
-    items,
-    picked,
-    text: typed ?? (multiple || !picked.length ? "" : label(picked[0])),
-    key,
-    label,
-    same,
-    multiple,
-    modal,
-    options: {
-      plain: !highlightItemOnHover || undefined,
-      begin: begin || undefined,
-      auto: autoHighlight || undefined,
-      still: !loopFocus || undefined,
-      quiet: !openOnInputClick || undefined,
-      whole: filter === null || undefined,
-      inline: inline || undefined,
-      of: id,
-    },
-  };
   const stored = picked.length || multiple ? picked.map((one) => ({ key: key(one), label: label(one), json: jsonOf(one) })) : [{ key: "", label: "", json: "null" }];
   return (
-    <ComboboxContext.Provider value={root}>
+    <ComboboxContext.Provider value={{
+        id,
+        parts: { control: own ?? `${id}-input`, outside: false, chips: false },
+        items,
+        picked,
+        chosen: picked as readonly Data[],
+        text: typed ?? (multiple || !picked.length ? "" : label(picked[0])),
+        key,
+        label,
+        same,
+        multiple,
+        modal,
+        options: {
+          plain: !highlightItemOnHover || undefined,
+          begin: begin || undefined,
+          auto: autoHighlight || undefined,
+          still: !loopFocus || undefined,
+          quiet: !openOnInputClick || undefined,
+          whole: filter === null || undefined,
+          inline: inline || undefined,
+          of: id,
+        },
+    }}>
       <ComboboxField.Provider value={{ disabled, readOnly, required }}>{children}</ComboboxField.Provider>
       <ChoiceStore
         id={`${id}-store`}
@@ -402,10 +405,10 @@ export function ComboboxList({ class: look, children, ...props }: ComboboxListPr
   return <div {...attributes}>{rows(children, items)}</div>;
 }
 
-export type ComboboxItemProps = Omit<Props<"div">, "disabled"> & { value?: unknown; disabled?: boolean };
+export type ComboboxItemProps = Omit<Props<"div">, "disabled"> & { value?: Data; disabled?: boolean };
 
 export function ComboboxItem({ class: look, value = null, disabled = false, children, ...props }: ComboboxItemProps) {
-  const { picked, key, label, same } = $use(ComboboxContext);
+  const { chosen, key, label, same } = $use(ComboboxContext);
   const shown = label(value);
   return (
     <div
@@ -414,8 +417,8 @@ export function ComboboxItem({ class: look, value = null, disabled = false, chil
       data-slot="combobox-item"
       data-value={key(value)}
       data-json={jsonOf(value)}
-      data-label={String(children) === shown ? undefined : shown}
-      aria-selected={picked.some((one) => same(value, one))}
+      data-label={shown}
+      aria-selected={chosen.some((one) => same(value, one))}
       class={cn(
         "cn-combobox-item relative flex w-full cursor-default items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         look,

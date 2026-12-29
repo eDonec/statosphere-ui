@@ -55,7 +55,8 @@ export async function requireStatosphere(folders: string[], dependencies: string
   const isNeeded = dependencies.some((name) => name === UI_PACKAGE || name.startsWith(`${UI_PACKAGE}@`));
 
   for (const cwd of new Set(folders)) {
-    const old = isNeeded || getPackageInfo(cwd, false)?.dependencies?.[UI_PACKAGE] ? await findOldStatosphere(cwd) : null;
+    const old =
+      isNeeded || getPackageInfo(cwd, false)?.dependencies?.[UI_PACKAGE] ? await findOldStatosphere(cwd) : null;
     if (!old) {
       continue;
     }

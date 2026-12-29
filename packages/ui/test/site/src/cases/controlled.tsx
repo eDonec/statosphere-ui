@@ -1,4 +1,5 @@
-import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList, ComboboxChips, ComboboxChipsInput } from "@statosphere/ui/combobox";
+import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList, ComboboxChip, ComboboxChips, ComboboxChipsInput, ComboboxValue } from "@statosphere/ui/combobox";
+import { Popover, PopoverContent, PopoverTrigger } from "@statosphere/ui/popover";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@statosphere/ui/select";
 import { record } from "../record";
 
@@ -122,8 +123,10 @@ export const ComboboxSeveral = () => {
   let value = $state<string[]>(["Apple"]);
   return (
     <div>
-      <Combobox multiple value={value} onValueChange={(next) => { record("value", next); value = next; }}>
-        <ComboboxChips><ComboboxChipsInput aria-label="Fruits" /></ComboboxChips>
+      <Combobox multiple items={fruits} value={value} onValueChange={(next) => { record("value", next); value = next; }}>
+        <ComboboxChips>
+          <ComboboxValue children={(values: string[]) => <>{values.map((one) => <ComboboxChip>{one}</ComboboxChip>)}<ComboboxChipsInput aria-label="Fruits" /></>} />
+        </ComboboxChips>
         <ComboboxContent><ComboboxList>{fruits.map((fruit) => <ComboboxItem value={fruit}>{fruit}</ComboboxItem>)}</ComboboxList></ComboboxContent>
       </Combobox>
       <output>{value.join(" ")}</output>
@@ -163,6 +166,84 @@ export const ComboboxShut = () => {
     <div>
       <Combobox defaultOpen open={open}><Fruits /></Combobox>
       <button type="button" onClick={() => (open = true)}>Open it</button>
+    </div>
+  );
+};
+
+export const SelectHeld = () => {
+  let open = $state(true);
+  return (
+    <div>
+      <Select open={open} onOpenChange={(next) => record("open", next)}><Fonts /></Select>
+      <button type="button" onClick={() => (open = false)}>Close</button>
+    </div>
+  );
+};
+
+export const SelectComplete = () => <Select onOpenChangeComplete={(open) => record("done", open)}><Fonts /></Select>;
+export const ComboboxComplete = () => <Combobox onOpenChangeComplete={(open) => record("done", open)}><Fruits /></Combobox>;
+
+export const SelectInPopover = () => {
+  let open = $state(false);
+  return (
+    <div>
+      <Popover defaultOpen>
+        <PopoverTrigger>Open popover</PopoverTrigger>
+        <PopoverContent data-testid="popover">
+          <button type="button" onClick={() => (open = true)}>Open select</button>
+          <Select open={open} onOpenChange={(next) => (open = next)}><Fonts /></Select>
+        </PopoverContent>
+      </Popover>
+    </div>
+  );
+};
+
+export const ComboboxBoth = () => {
+  let value = $state<string | null>("Apple");
+  return <div><Combobox value={value} inputValue="x"><Fruits /></Combobox><button type="button" onClick={() => (value = "Banana")}>Banana</button></div>;
+};
+
+const countries = [{ code: "US", label: "United States" }, { code: "CA", label: "Canada" }];
+
+export const ComboboxForms = () => (
+  <div>
+    <form id="one" onSubmit={(event) => { event.preventDefault(); record("submit", [...new FormData(event.currentTarget)]); }}><button type="submit">Send</button></form>
+    <Combobox name="country" form="one" items={countries} itemToStringValue={(one) => one.code} defaultValue={countries[0]}>
+      <ComboboxInput aria-label="Country" />
+      <ComboboxContent><ComboboxList>{countries.map((one) => <ComboboxItem value={one}>{one.label}</ComboboxItem>)}</ComboboxList></ComboboxContent>
+    </Combobox>
+  </div>
+);
+
+export const ComboboxFormsSeveral = () => (
+  <div>
+    <form id="one" onSubmit={(event) => { event.preventDefault(); record("submit", [...new FormData(event.currentTarget)]); }}><button type="submit">Send</button></form>
+    <Combobox multiple name="country" form="one" items={countries} itemToStringValue={(one) => one.code} defaultValue={countries}>
+      <ComboboxInput aria-label="Country" />
+      <ComboboxContent><ComboboxList>{countries.map((one) => <ComboboxItem value={one}>{one.label}</ComboboxItem>)}</ComboboxList></ComboboxContent>
+    </Combobox>
+  </div>
+);
+
+export const ComboboxUnknown = () => {
+  const japan = { country: "Japan", code: "JP" };
+  return (
+    <Combobox items={[{ country: "Canada", code: "CA" }]} value={japan} itemToStringLabel={(one) => one.country} itemToStringValue={(one) => one.code}>
+      <ComboboxInput aria-label="Country" />
+      <ComboboxContent><ComboboxList><ComboboxItem value={{ country: "Canada", code: "CA" }}>Canada</ComboboxItem></ComboboxList></ComboboxContent>
+    </Combobox>
+  );
+};
+
+export const ComboboxLimit = () => {
+  let limit = $state(2);
+  return (
+    <div>
+      <Combobox limit={limit} defaultOpen>
+        <ComboboxInput aria-label="Fruit" />
+        <ComboboxContent><ComboboxList>{["apple", "banana", "cherry", "date"].map((fruit) => <ComboboxItem value={fruit}>{fruit}</ComboboxItem>)}</ComboboxList></ComboboxContent>
+      </Combobox>
+      <button type="button" onClick={() => (limit = 3)}>Three</button>
     </div>
   );
 };

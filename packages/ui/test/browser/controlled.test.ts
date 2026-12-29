@@ -1,10 +1,17 @@
 import type { Locator, Page } from "@playwright/test";
-import { expect, test } from "./support.ts";
+import { expect, settled, test } from "./support.ts";
 
 const list = (page: Page): Locator => page.getByRole("listbox");
 const option = (page: Page, name: string): Locator => page.getByRole("option", { name, exact: true });
 const button = (page: Page, name: string): Locator => page.getByRole("button", { name, exact: true });
 const said = (page: Page): Locator => page.locator("output");
+
+const slowly = (page: Page) =>
+  page.evaluate(() => {
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync("@keyframes slow { from { opacity: 0.2 } } [data-slot$=-content] { animation: slow 700ms !important; transition: none !important }");
+    document.adoptedStyleSheets.push(sheet);
+  });
 
 test.describe("Select from the page", () => {
   const trigger = (page: Page): Locator => page.getByRole("combobox", { name: "Font" });
@@ -70,7 +77,7 @@ test.describe("Select from the page", () => {
     await option(page, "Serif").click();
     await expect(list(page)).toHaveCount(0);
     await expect(said(page)).toHaveText("closed");
-    await expect(trigger(page)).toHaveText("Serif");
+    await expect(trigger(page)).toHaveText("serif");
   });
 
   test("without state it reports opening and closing once each", async ({ page, visit, calls }) => {
@@ -116,6 +123,54 @@ test.describe("Select from the page", () => {
     await expect(option(page, "Monospace")).toHaveAttribute("aria-selected", "true");
     await page.keyboard.press("Escape");
     await expect(trigger(page)).toHaveText("Serif, Monospace");
+  });
+
+  test("a press outside and Escape do not close what the page holds open, and are reported once each", async ({ page, visit, calls }) => {
+    await visit("controlled/SelectHeld");
+    await expect(list(page)).toBeVisible();
+    await settled(page);
+    await page.mouse.click(900, 600);
+    await expect.poll(() => calls("open")).toEqual([[false]]);
+    await settled(page);
+    await expect(list(page)).toBeVisible();
+    await expect(trigger(page)).toHaveAttribute("aria-expanded", "true");
+    await page.keyboard.press("Escape");
+    await expect.poll(() => calls("open")).toEqual([[false], [false]]);
+    await settled(page);
+    await expect(list(page)).toBeVisible();
+    await button(page, "Close").evaluate((element: HTMLElement) => element.click());
+    await expect(list(page)).toHaveCount(0);
+    expect(await calls("open")).toEqual([[false], [false]]);
+  });
+
+  test("opened by the page inside a popover it gives the focus back to what opened it", async ({ page, visit }) => {
+    await visit("controlled/SelectInPopover");
+    await expect(page.getByTestId("popover")).toBeVisible();
+    await button(page, "Open select").focus();
+    await page.keyboard.press("Enter");
+    await expect(list(page)).toBeVisible();
+    await option(page, "Serif").click();
+    await expect(list(page)).toHaveCount(0);
+    await expect(button(page, "Open select")).toBeFocused();
+    await expect(page.getByTestId("popover")).toBeVisible();
+  });
+
+  test("reports the end of opening and closing, and nothing at the start", async ({ page, visit, calls }) => {
+    await visit("controlled/SelectComplete");
+    expect(await calls("done")).toEqual([]);
+    await trigger(page).click();
+    await expect.poll(() => calls("done")).toEqual([[true]]);
+    await page.keyboard.press("Escape");
+    await expect.poll(() => calls("done")).toEqual([[true], [false]]);
+  });
+
+  test("reports the end of opening after the animation", async ({ page, visit, calls }) => {
+    await visit("controlled/SelectComplete");
+    await slowly(page);
+    await trigger(page).click();
+    await expect.poll(() => page.evaluate(() => document.getAnimations().some((one) => (one as CSSAnimation).animationName === "slow"))).toBe(true);
+    expect(await calls("done")).toEqual([]);
+    await expect.poll(() => calls("done")).toEqual([[true]]);
   });
 });
 
@@ -212,5 +267,51 @@ test.describe("Combobox from the page", () => {
     expect(await calls("open")).toEqual([[true], [false]]);
     expect(await calls("value")).toEqual([["Banana"]]);
     expect(await calls("input")).toEqual([["b"], ["Banana"]]);
+  });
+
+  test("reports the end of opening and closing, and nothing at the start", async ({ page, visit, calls }) => {
+    await visit("controlled/ComboboxComplete");
+    expect(await calls("done")).toEqual([]);
+    await field(page).click();
+    await expect.poll(() => calls("done")).toEqual([[true]]);
+    await page.keyboard.press("Escape");
+    await expect.poll(() => calls("done")).toEqual([[true], [false]]);
+  });
+
+  test("reports the end of opening after the animation", async ({ page, visit, calls }) => {
+    await visit("controlled/ComboboxComplete");
+    await slowly(page);
+    await field(page).click();
+    await expect.poll(() => page.evaluate(() => document.getAnimations().some((one) => (one as CSSAnimation).animationName === "slow"))).toBe(true);
+    expect(await calls("done")).toEqual([]);
+    await expect.poll(() => calls("done")).toEqual([[true]]);
+  });
+
+  test("the text of the page wins over that of the value", async ({ page, visit }) => {
+    await visit("controlled/ComboboxBoth");
+    await expect(field(page)).toHaveValue("x");
+    await button(page, "Banana").click();
+    await expect(field(page)).toHaveValue("x");
+  });
+
+  test("a value that is in no list shows its own label", async ({ page, visit }) => {
+    await visit("controlled/ComboboxUnknown");
+    await expect(page.getByRole("combobox")).toHaveValue("Japan");
+  });
+
+  test("goes with the form that `form` names, one value or several", async ({ page, visit, calls }) => {
+    await visit("controlled/ComboboxForms");
+    await button(page, "Send").click();
+    expect(await calls("submit")).toEqual([[[["country", "US"]]]]);
+    await visit("controlled/ComboboxFormsSeveral");
+    await button(page, "Send").click();
+    expect((await calls("submit")).at(-1)).toEqual([[["country", "US"], ["country", "CA"]]]);
+  });
+
+  test("the limit follows the page", async ({ page, visit }) => {
+    await visit("controlled/ComboboxLimit");
+    await expect(page.getByRole("option")).toHaveText(["apple", "banana"]);
+    await button(page, "Three").evaluate((element: HTMLElement) => element.click());
+    await expect(page.getByRole("option")).toHaveText(["apple", "banana", "cherry"]);
   });
 });

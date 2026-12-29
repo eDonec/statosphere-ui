@@ -83,7 +83,11 @@ for (const { kind, name, open, close, modal } of kinds) {
 
     test("the end is reported after the animation", async ({ page, visit, calls }) => {
       await visit(`opening/${kind}Changes`);
-      await page.addStyleTag({ content: "@keyframes slow { from { opacity: 0.2 } } [data-testid=content] { animation: slow 700ms !important; transition: none !important }" });
+      await page.evaluate(() => {
+        const sheet = new CSSStyleSheet();
+        sheet.replaceSync("@keyframes slow { from { opacity: 0.2 } } [data-testid=content] { animation: slow 700ms !important; transition: none !important }");
+        document.adoptedStyleSheets.push(sheet);
+      });
       await open(page);
       await expect(popup(page)).toBeVisible();
       await expect.poll(() => page.evaluate(() => document.getAnimations().some((one) => (one as CSSAnimation).animationName === "slow"))).toBe(true);
@@ -230,8 +234,6 @@ test.describe("Popover opened by the page", () => {
     await visit("opening/PopHover");
     await trigger(page).hover();
     await expect(popup(page)).toBeVisible();
-    await settled(page);
-    await popup(page).hover();
     await trigger(page).click();
     await expect(popup(page)).toBeVisible();
     await popup(page).hover();

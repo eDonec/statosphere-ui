@@ -37,11 +37,12 @@ interface StoreProps extends Pick<Props<"select">, "name" | "form" | "autocomple
   onOpenChange?: Change<boolean>;
   onOpenChangeComplete?: (open: boolean) => void;
   input?: string | null;
+  limit?: number;
   onInputValueChange?: Change<string>;
   onItemHighlighted?: Change<never>;
 }
 
-export function ChoiceStore({ first, value = null, open = null, onValueChange, onOpenChange, onOpenChangeComplete, input = null, onInputValueChange, onItemHighlighted, ...props }: StoreProps) {
+export function ChoiceStore({ first, value = null, open = null, onValueChange, onOpenChange, onOpenChangeComplete, input = null, limit, onInputValueChange, onItemHighlighted, ...props }: StoreProps) {
   return (
     <select
       {...props}
@@ -51,6 +52,7 @@ export function ChoiceStore({ first, value = null, open = null, onValueChange, o
       data-value={value ?? undefined}
       data-open={open === null ? undefined : `${open}`}
       data-input={input ?? undefined}
+      data-limit={limit}
       onChange={(event) => onValueChange?.((event as unknown as CustomEvent<never>).detail, event)}
       onBeforeToggle={(event) => onOpenChange?.((event as unknown as CustomEvent<boolean>).detail, event)}
       onToggle={(event) => onOpenChangeComplete?.((event as unknown as CustomEvent<boolean>).detail)}

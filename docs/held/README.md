@@ -27,15 +27,6 @@ Each is finished and moves to `apps/www/src/examples` when what it waits for is 
 | `sidebar-09` | `docs/upstream/root-chosen-by-fixed-prop.md` |
 | `dashboard-01` | `docs/upstream/projection-through-components.md`, `docs/upstream/root-chosen-by-fixed-prop.md`, and `docs/upstream/handler-on-a-root-of-many.md` for `Select`. Written in full, but never built: its `data-table.tsx`, `section-editor.tsx` and `sortable.client.ts` replace TanStack Table, dnd-kit and one drawer for each row. The two number fields of a row save with a toast of Sonner in shadcn's: add it, `toast` is in `@statosphere/ui/lib/sonner` |
 
-## The open state of seven popups
+## Rows that the page changes
 
-`open-state/` gives `open`, `defaultOpen`, `onOpenChange` and `onOpenChangeComplete` to AlertDialog, Dialog, Sheet, Drawer, Popover, HoverCard and Tooltip. It waits for `docs/upstream/root-without-element.md`: each root is a provider and writes no element, and each case passes state or a handler to it. It has not been compiled as a whole yet, nor have its tests run.
-
-| File | Goes to |
-| --- | --- |
-| `opening.tsx` | `packages/ui/src/lib/opening.tsx` |
-| `roots.patch` | `git apply docs/held/open-state/roots.patch`, at the root of the repository |
-| `opening-cases.tsx` | `packages/ui/test/site/src/cases/opening.tsx` |
-| `opening.test.ts` | `packages/ui/test/browser/opening.test.ts` |
-
-Then `npm run test:browser -- opening`.
+`changing-rows/` has the pages and tests of a `Select` and a `Combobox` whose rows come from state. It waits for `docs/upstream/function-of-the-root-in-a-row.md`. `cases.tsx` goes to `packages/ui/test/site/src/cases/changing-rows.tsx`, with its line in `index.ts` there, and `browser.test.ts` to `packages/ui/test/browser/changing-rows.test.ts`.

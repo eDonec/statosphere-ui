@@ -139,7 +139,6 @@ export function Combobox<Value, Multiple extends boolean = false>({
       still: !loopFocus || undefined,
       quiet: !openOnInputClick || undefined,
       whole: filter === null || undefined,
-      limit: limit < 0 || !items.length ? undefined : limit,
       inline: inline || undefined,
       of: id,
     },
@@ -161,6 +160,7 @@ export function Combobox<Value, Multiple extends boolean = false>({
         open={open}
         input={inputValue}
         onValueChange={onValueChange}
+        limit={limit < 0 || !items.length ? undefined : limit}
         onOpenChange={onOpenChange}
         onOpenChangeComplete={onOpenChangeComplete}
         onInputValueChange={onInputValueChange}

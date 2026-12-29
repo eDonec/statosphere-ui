@@ -42,3 +42,5 @@ Written between tags is how everyone writes it, and `children={code}` is refused
 A part inside the `render` of another part takes the children of the outer one when it has none itself: `<DropdownMenuTrigger render={<SidebarMenuButton tooltip="Team" />}>Team</DropdownMenuTrigger>`. Passed on between tags, "none" becomes an object and the button loses its text, so `ButtonPart` and the parts of the sidebar pass `children={children}`. The other parts with `render` still pass it between tags and lose the text when they are nested twice.
 
 Waiting for it, red: `packages/ui/test/browser/code-block.test.ts`, "splits a text into numbered lines, without the last line break" and "a selection keeps empty lines and leaves the numbers out".
+
+`<ComboboxItem value={item}>{item}</ComboboxItem>` writes the name twice, as its text and in `data-label`, and keeps the old name when a script gives the row a new text.

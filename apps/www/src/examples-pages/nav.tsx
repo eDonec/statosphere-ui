@@ -1,6 +1,7 @@
 import { NativeSelect, NativeSelectOption } from "@statosphere/ui/native-select";
 import { baseColors } from "@statosphere/ui/themes/legacy";
 import palette from "../behaviours/palette.client";
+import { ThemeCode } from "./theme-code";
 
 const themes = baseColors.filter(({ name }) => !["slate", "stone", "gray", "zinc"].includes(name)).toSorted((a, b) => a.name.localeCompare(b.name));
 
@@ -28,14 +29,17 @@ export const ExamplesNav = ({ path }: { path: string }) => (
           </a>
         ))}
       </nav>
-      <div use={palette} class="me-4">
-        <NativeSelect aria-label="Theme" class="w-36 *:[select]:w-full">
-          {themes.map(({ name, label }) => (
-            <NativeSelectOption value={name} selected={name === "neutral"}>
-              {label}
-            </NativeSelectOption>
-          ))}
-        </NativeSelect>
+      <div class="me-4 flex items-center gap-2">
+        <div use={palette}>
+          <NativeSelect aria-label="Theme" class="w-36 *:[select]:w-full">
+            {themes.map(({ name, label }) => (
+              <NativeSelectOption value={name} selected={name === "neutral"}>
+                {label}
+              </NativeSelectOption>
+            ))}
+          </NativeSelect>
+        </div>
+        <ThemeCode />
       </div>
     </div>
   </div>

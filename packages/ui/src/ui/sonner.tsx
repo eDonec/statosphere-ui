@@ -2,7 +2,8 @@ import type { Children } from "statosphere";
 import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
 import type { Props } from "../lib/props";
-import { type SonnerLook, type SonnerPlace, type SonnerSettings, runSonner } from "../lib/sonner";
+import type { SonnerLook, SonnerSettings } from "../lib/sonner";
+import { type SonnerPlace, runSonner } from "../lib/sonner-view";
 import { styleText } from "../lib/style";
 import "../styles/sonner.css";
 

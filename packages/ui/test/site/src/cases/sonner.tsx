@@ -8,6 +8,14 @@ declare global {
   }
 }
 
+export const Late = () => (
+  <>
+    <Expose />
+    <Toaster load="idle" />
+    <Toaster id="second" load="idle" position="top-left" />
+  </>
+);
+
 function Page({ position, dir, start = "light" }: { position?: SonnerPosition; dir?: "ltr" | "rtl"; start?: "light" | "dark" | "system" }) {
   let theme = $state(start);
   let closed = $state(false);

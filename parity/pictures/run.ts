@@ -15,6 +15,7 @@ const { positionals: names, values } = parseArgs({
     dark: { type: "boolean", default: false },
     both: { type: "boolean", default: false },
     open: { type: "boolean", default: false },
+    rtl: { type: "boolean", default: false },
     click: { type: "string", multiple: true, default: [] },
     right: { type: "string", multiple: true, default: [] },
     hover: { type: "string", multiple: true, default: [] },
@@ -26,10 +27,10 @@ const { positionals: names, values } = parseArgs({
 });
 
 if (names.length === 0) {
-  console.log(`npm run pictures -- <example>... [--style nova,luma|all] [--dark|--both] [--open] [--click "Open"] [--right "Area"] [--hover "Item"] [--press ArrowDown] [--width 800] [--height 600] [--skip]
+  console.log(`npm run pictures -- <example>... [--style nova,luma|all] [--dark|--both] [--rtl] [--open] [--click "Open"] [--right "Area"] [--hover "Item"] [--press ArrowDown] [--width 800] [--height 600] [--skip]
 
-Builds examples of apps/www/src/examples and the same ones of the reference, and puts their pictures side by side in .tmp/pictures.
---style takes several styles, or all. --both looks in light and in dark. --open presses the first control that opens something.
+Builds examples of apps/www/src/examples, or of apps/www/src/previews, and the same ones of the reference, and puts their pictures side by side in .tmp/pictures.
+--style takes several styles, or all. --both looks in light and in dark. --rtl turns both pages from right to left. --open presses the first control that opens something.
 --click, --right (the right button), --hover and --press run in both pages first, in this order. --skip leaves out the build of ours.`);
   process.exit(1);
 }
@@ -38,11 +39,11 @@ const folder = resolve(import.meta.dirname, "../../.tmp/pictures");
 mkdirSync(folder, { recursive: true });
 const styles = values.style === "all" ? readdirSync(resolve(import.meta.dirname, "../../packages/ui/src/styles")).flatMap((file) => /^style-(.+)\.css$/.exec(file)?.[1] ?? []) : values.style.split(",");
 const themes = values.both ? [false, true] : [values.dark];
-if (!values.skip) buildOurs(names, styles);
+if (!values.skip) buildOurs(names, styles, values.rtl);
 
 const viewport = { width: Number(values.width), height: Number(values.height) };
 const centred = "display:flex;min-height:100vh;align-items:center;justify-content:center;padding:2.5rem;margin:0";
-const shellOf = (style: string): string => `<!doctype html><html lang="en" class="style-${style}"><head><meta charset="utf-8"><title>Reference</title><!--head--></head><body><main><!--main--></main></body></html>`;
+const shellOf = (style: string): string => `<!doctype html><html lang="en"${values.rtl ? ' dir="rtl"' : ""} class="style-${style}"><head><meta charset="utf-8"><title>Reference</title><!--head--></head><body><main><!--main--></main></body></html>`;
 const types: Record<string, string> = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml" };
 const references = new Map<string, string>();
 
@@ -113,9 +114,9 @@ async function compare(browser: Browser, name: string, style: string, dark: bool
     context.putImageData(a, 0, 0);
     return count;
   });
-  const file = `${folder}/${name}-${style}${dark ? "-dark" : ""}.png`;
+  const file = `${folder}/${name}-${style}${dark ? "-dark" : ""}${values.rtl ? "-rtl" : ""}.png`;
   writeFileSync(file, await sheet.screenshot());
-  console.log(`${name} ${style}${dark ? " dark" : ""}: ${changed} pixels differ, ${file}`);
+  console.log(`${name} ${style}${dark ? " dark" : ""}${values.rtl ? " rtl" : ""}: ${changed} pixels differ, ${file}`);
   if (plain(ours.tree) !== plain(theirs.tree)) console.log(`accessibility tree of ours:\n${plain(ours.tree)}\nof shadcn's:\n${plain(theirs.tree)}`);
   await Promise.all([sheet.close(), ours.page.close(), theirs.page.close()]);
 }

@@ -1,5 +1,5 @@
 import type { Locator, Page } from "@playwright/test";
-import { expect, test } from "./support.ts";
+import { expect, settled, test } from "./support.ts";
 
 const field = (page: Page, name = "Fruit"): Locator => page.getByRole("combobox", { name, exact: true });
 const option = (page: Page, name: string): Locator => page.getByRole("option", { name, exact: true });
@@ -1035,6 +1035,7 @@ test.describe("Combobox", () => {
         await page.locator(button).hover();
         await page.mouse.down();
         await expect(list(page)).toBeVisible();
+        await settled(page);
         const box = (await option(page, "Banana").boundingBox())!;
         await page.mouse.move(box.x + 20, box.y + 5);
         await page.mouse.move(box.x + 24, box.y + 9);
@@ -1115,6 +1116,7 @@ test.describe("Combobox", () => {
   test("the popup is as wide as the field and opens under it", async ({ page, visit }) => {
     await visit("combobox/Multiple");
     await field(page, "Fruits").click();
+    await settled(page);
     const [from, to] = [(await page.locator("[data-slot=combobox-chips]").boundingBox())!, (await page.locator("[data-slot=combobox-content]").boundingBox())!];
     expect(Math.abs(to.width - from.width)).toBeLessThanOrEqual(1);
     expect(Math.abs(to.x - from.x)).toBeLessThanOrEqual(1);

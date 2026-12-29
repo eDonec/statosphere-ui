@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { build, type Plugin } from "esbuild";
 import { app, referenceStyle, root, shadcn, slashes } from "../../bench/src/reference.ts";
@@ -17,7 +18,7 @@ const next: Plugin = {
 };
 
 export async function referencePage(name: string, look: string, body: string): Promise<string> {
-  const file = `${app}/examples/base/${name}.tsx`;
+  const file = [`${app}/examples/base/${name}.tsx`, `${app}/registry/bases/base/examples/${name}.tsx`].find(existsSync)!;
   const toasts = /from "(?:[^"]*\/ui\/(toast)|(sonner))"/.exec(await readFile(file, "utf8"))?.slice(1).find(Boolean);
   const { outputFiles, metafile } = await build({
     stdin: {

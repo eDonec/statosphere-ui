@@ -183,6 +183,7 @@ export default (list: HTMLElement, { plain, begin, last, of: id }: SelectOptions
     if (option && !event.defaultPrevented && (event.detail || sure || option === document.activeElement)) pick(option);
   });
   listen(popup, "keydown", (event) => {
+    if (event.defaultPrevented) return;
     const all = options().filter(seen);
     const at = all.indexOf(optionAt(event.target)!);
     const { key } = event;
@@ -239,7 +240,7 @@ export default (list: HTMLElement, { plain, begin, last, of: id }: SelectOptions
 
   listen(trigger, "pointerdown", (event) => {
     if ("modal" in popup.dataset) popup.dataset.modal = event.pointerType === "touch" ? "touch" : "";
-    if (event.pointerType !== "mouse" || event.button || event.ctrlKey || isOpen() || trigger.disabled) return;
+    if (event.pointerType !== "mouse" || event.button || event.ctrlKey || event.defaultPrevented || isOpen() || trigger.disabled) return;
     pressed = event.timeStamp;
     trigger.focus();
     show();
@@ -255,6 +256,7 @@ export default (list: HTMLElement, { plain, begin, last, of: id }: SelectOptions
   });
   listen(trigger, "keydown", (event) => {
     const { key } = event;
+    if (event.defaultPrevented) return;
     if (key === "ArrowDown" || key === "ArrowUp") show(key === "ArrowDown" ? 0 : -1);
     else if (isLetter(event) && !store.multiple && !fixed() && (key !== " " || typing.active())) {
       const all = options();

@@ -4,7 +4,17 @@ import { clickedOutside, follow, leave, opener, reflect, seen, shield, triggersO
 export default (popup: HTMLElement, { open, first, last }: { open?: boolean; first?: string | false; last?: string | false }) => {
   const stop = new AbortController();
   const { signal } = stop;
-  const triggers = triggersOf(popup);
+  const triggers = (): HTMLElement[] => [...triggersOf(popup)];
+  const isOpen = (): boolean => popup.matches(":popover-open");
+  const mark = (): void => {
+    reflect(popup, isOpen());
+    for (const trigger of triggers()) {
+      const on = trigger.ariaExpanded === "true";
+      trigger.toggleAttribute("data-popup-open", on);
+      trigger.toggleAttribute("data-pressed", on && !("hovered" in popup.dataset));
+    }
+  };
+  const replaced = new MutationObserver(() => triggers().some((trigger) => trigger.ariaExpanded === "true") || mark());
   let touched = false;
   let within = false;
   let pressed: HTMLElement | undefined;
@@ -19,7 +29,7 @@ export default (popup: HTMLElement, { open, first, last }: { open?: boolean; fir
   const lost = new MutationObserver(() =>
     requestAnimationFrame(() => {
       const active = document.activeElement;
-      if (within && (active === document.body || (active !== popup && popup.contains(active) && !seen(active!))) && popup.matches(":popover-open")) popup.focus({ preventScroll: true });
+      if (within && (active === document.body || (active !== popup && popup.contains(active) && !seen(active!))) && isOpen()) popup.focus({ preventScroll: true });
     }),
   );
   const dismiss = (): void => {
@@ -31,7 +41,7 @@ export default (popup: HTMLElement, { open, first, last }: { open?: boolean; fir
     ((first && document.getElementById(first)) || (popup.querySelector<HTMLElement>("[autofocus]") ?? (touched ? popup : (one ?? popup)))).focus({ preventScroll: true });
   };
   shield(popup, signal);
-  clickedOutside(popup, () => triggers, signal, dismiss);
+  clickedOutside(popup, triggers, signal, dismiss);
   popup.addEventListener("focusin", () => (within = true), { signal });
 
   popup.addEventListener(
@@ -39,20 +49,18 @@ export default (popup: HTMLElement, { open, first, last }: { open?: boolean; fir
     (event) => {
       if (event.target !== popup) return;
       const shown = event.newState === "open";
-      reflect(popup, shown);
+      mark();
       const hovered = "hovered" in popup.dataset;
-      for (const trigger of triggers) {
-        const on = trigger.ariaExpanded === "true";
-        trigger.toggleAttribute("data-popup-open", on);
-        trigger.toggleAttribute("data-pressed", on && !hovered);
-      }
       if (!shown) delete popup.dataset.hovered;
       else if (popup.dataset.modal && popup.offsetWidth >= document.documentElement.clientWidth - 20) popup.dataset.modal = "";
       lost.disconnect();
-      if (shown) lost.observe(popup, { attributes: true, childList: true, subtree: true });
-      else {
+      replaced.disconnect();
+      if (shown) {
+        lost.observe(popup, { attributes: true, childList: true, subtree: true });
+        replaced.observe(document.body, { childList: true, subtree: true });
+      } else {
         within = false;
-        if (last !== undefined) leave(last, [...triggers].find((trigger) => trigger === document.activeElement));
+        if (last !== undefined) leave(last, triggers().find((trigger) => trigger === document.activeElement));
       }
       if (shown && !hovered) enter();
     },
@@ -74,44 +82,45 @@ export default (popup: HTMLElement, { open, first, last }: { open?: boolean; fir
       if (!named) return;
       follow(popup, named, false);
       reflect(popup, true);
-      for (const trigger of triggers) trigger.toggleAttribute("data-popup-open", trigger === named);
+      for (const trigger of triggers()) trigger.toggleAttribute("data-popup-open", trigger === named);
     },
     { signal },
   );
   popup.addEventListener("stay", enter, { signal });
-  for (const part of [popup, ...triggers])
-    part.addEventListener(
-      "focusout",
-      ({ relatedTarget }) => {
-        if (part === popup && relatedTarget) within = false;
-        if (relatedTarget instanceof Node && popup.matches(":popover-open") && !("hovered" in popup.dataset) && ![popup, ...triggers].some((area) => area.contains(relatedTarget))) dismiss();
-      },
-      { signal },
-    );
-  for (const trigger of triggers) {
-    trigger.addEventListener(
-      "click",
-      () => {
-        pressed = trigger;
-        setTimeout(() => (pressed = undefined));
-      },
-      { signal },
-    );
-    trigger.addEventListener(
-      "pointerdown",
-      ({ pointerType }) => {
-        touched = pointerType === "touch";
-        if ("modal" in popup.dataset) popup.dataset.modal = touched ? "touch" : "";
-      },
-      { signal },
-    );
-  }
+  document.addEventListener(
+    "focusout",
+    ({ target, relatedTarget }) => {
+      const parts = [popup, ...triggers()];
+      if (!isOpen() || !(relatedTarget instanceof Node) || !parts.some((part) => part.contains(target as Node))) return;
+      if (popup.contains(target as Node)) within = false;
+      if (!("hovered" in popup.dataset) && !parts.some((part) => part.contains(relatedTarget))) dismiss();
+    },
+    { signal },
+  );
+  document.addEventListener(
+    "click",
+    ({ target }) => {
+      pressed = triggers().find((trigger) => trigger.contains(target as Node));
+      setTimeout(() => (pressed = undefined));
+    },
+    { signal, capture: true },
+  );
+  document.addEventListener(
+    "pointerdown",
+    ({ target, pointerType }) => {
+      if (!triggers().some((trigger) => trigger.contains(target as Node))) return;
+      touched = pointerType === "touch";
+      if ("modal" in popup.dataset) popup.dataset.modal = touched ? "touch" : "";
+    },
+    { signal, capture: true },
+  );
   if (open) popup.showPopover();
-  else if (popup.matches(":popover-open")) begin();
-  reflect(popup, popup.matches(":popover-open"));
+  else if (isOpen()) begin();
+  mark();
 
   return () => {
     stop.abort();
     lost.disconnect();
+    replaced.disconnect();
   };
 };

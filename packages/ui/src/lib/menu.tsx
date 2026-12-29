@@ -14,6 +14,7 @@ interface Root {
   atCursor: boolean;
   lying: boolean;
   options: MenuOptions;
+  marks: Attributes;
 }
 
 type Choice = string | number;
@@ -63,7 +64,7 @@ export function MenuRoot({
   const off = $use(MenuDisabled);
   return (
     <MenuContext.Provider
-      value={{ id, modal: bar?.modal ?? modal, atCursor, lying: orientation === "horizontal", options: { open: (open === undefined && defaultOpen) || undefined, still: !loopFocus || undefined, plain: !highlightItemOnHover || undefined, escapeAll: closeParentOnEsc || undefined} }}
+      value={{ id, modal: bar?.modal ?? modal, atCursor, lying: orientation === "horizontal", options: { open: (open === undefined && defaultOpen) || undefined }, marks: { "data-still": loopFocus ? undefined : "", "data-plain": highlightItemOnHover ? undefined : "", "data-escape-all": closeParentOnEsc ? "" : undefined } }}
     >
       <Outside.Provider value={id}>
         <MenuDisabled.Provider value={disabled || off}>{children}</MenuDisabled.Provider>
@@ -117,7 +118,7 @@ export function MenuArea({ render, style, children, ...props }: MenuAreaProps) {
 export type MenuPopupProps = Props<"div"> & Placement & { sub?: boolean; finalFocus?: string | false };
 
 export function MenuPopup({ sub = false, finalFocus, side = "bottom", align = "start", sideOffset = 0, alignOffset = 0, class: look, style, ...props }: MenuPopupProps) {
-  const { id, modal, atCursor, lying, options } = $use(MenuContext);
+  const { id, modal, atCursor, lying, options, marks } = $use(MenuContext);
   const disabled = $use(MenuDisabled);
   const color = $use(MenuColor);
   const attributes = {
@@ -129,6 +130,7 @@ export function MenuPopup({ sub = false, finalFocus, side = "bottom", align = "s
     "data-side": side,
     "data-align": align,
     "data-lying": lying ? "" : undefined,
+    ...marks,
     "aria-disabled": disabled || undefined,
     class: cn(placed(side, align), atCursor ? "at-cursor" : sub && "any-side", "outline-none", look, color.startsWith("inverted") && "dark", color.endsWith("translucent") && "cn-menu-translucent"),
     style: styled(offsets(anchorOf(id), sideOffset, alignOffset), style),

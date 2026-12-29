@@ -1,6 +1,19 @@
 const opposite: Record<string, string> = { top: "bottom", bottom: "top", left: "right", right: "left", "inline-start": "inline-end", "inline-end": "inline-start" };
 
-export const triggersOf = (popup: HTMLElement): NodeListOf<HTMLElement> => document.querySelectorAll(`[popovertarget="${popup.id}"],[aria-controls="${popup.id}"]`);
+const namedBy = (popup: HTMLElement): string => `[popovertarget="${popup.id}"],[aria-controls="${popup.id}"]`;
+
+export const triggersOf = (popup: HTMLElement): NodeListOf<HTMLElement> => document.querySelectorAll(namedBy(popup));
+
+export function meet(popup: HTMLElement, signal: AbortSignal, bind: (trigger: HTMLElement) => void, selector = (): string => namedBy(popup)): void {
+  const met = new WeakSet<Element>();
+  const look = ({ target }: Event): void => {
+    const trigger = (target as Element).closest?.<HTMLElement>(selector());
+    if (!trigger || met.has(trigger)) return;
+    met.add(trigger);
+    bind(trigger);
+  };
+  for (const name of ["pointerover", "pointerdown", "focusin", "keydown", "click"]) document.addEventListener(name, look, { signal, capture: true });
+}
 
 export const seen = (element: Element): boolean => element.checkVisibility({ visibilityProperty: true });
 

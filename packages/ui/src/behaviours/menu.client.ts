@@ -1,5 +1,5 @@
 import { type MenuOptions, type Timer, startMenu } from "./menu";
-import { follow, triggersOf } from "./popup";
+import { follow, meet, triggersOf } from "./popup";
 
 export type { MenuOptions };
 
@@ -10,7 +10,7 @@ const within = (event: MouseEvent, element: Element): boolean => {
 };
 
 export default (menu: HTMLElement, options: MenuOptions) =>
-  startMenu(menu, options, (show, isOpen, itemOf, listen) => {
+  startMenu(menu, options, (show, isOpen, itemOf, listen, signal) => {
     let wait: Timer;
     let leave: Timer;
     let pressed = 0;
@@ -20,16 +20,17 @@ export default (menu: HTMLElement, options: MenuOptions) =>
       show(menu, at);
     };
 
-    for (const trigger of triggersOf(menu)) {
+    meet(menu, signal, (trigger) => {
       listen(trigger, "keydown", (event) => {
         const presses = trigger.localName !== "button" && (event.key === "Enter" || event.key === " ");
-        if (!presses && event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+        if (event.key !== "Enter" && trigger.closest("[role=menubar][aria-orientation=vertical]")) return;
+        if (event.defaultPrevented || (!presses && event.key !== "ArrowDown" && event.key !== "ArrowUp")) return;
         event.preventDefault();
         from(trigger, event.key === "ArrowUp" ? -1 : 0);
       });
       listen(trigger, "pointerdown", (event) => {
         if ("modal" in menu.dataset) menu.dataset.modal = event.pointerType === "touch" ? "touch" : "";
-        if (event.pointerType !== "mouse" || event.button || event.ctrlKey || isOpen(menu) || trigger.matches(":disabled")) return;
+        if (event.pointerType !== "mouse" || event.button || event.ctrlKey || event.defaultPrevented || isOpen(menu) || trigger.matches(":disabled")) return;
         clearTimeout(wait);
         pressed = event.timeStamp;
         trigger.focus();
@@ -46,7 +47,7 @@ export default (menu: HTMLElement, options: MenuOptions) =>
         pressed = 0;
       });
       const { hover, delay = 100, closeDelay = 0 } = trigger.dataset;
-      if (hover === undefined) continue;
+      if (hover === undefined) return;
       listen(trigger, "pointerenter", (event) => {
         if (event.pointerType !== "mouse") return;
         clearTimeout(leave);
@@ -65,7 +66,7 @@ export default (menu: HTMLElement, options: MenuOptions) =>
         });
         listen(area, "pointerenter", () => clearTimeout(leave));
       }
-    }
+    });
     listen(document, "pointerup", (event) => {
       if (!pressed) return;
       const long = event.timeStamp - pressed > 200;

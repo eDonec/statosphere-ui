@@ -13,7 +13,7 @@ export default (list: HTMLElement, { activate, still, vertical }: { activate?: b
   list.addEventListener(
     "keydown",
     (event) => {
-      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
       const all = tabs();
       const at = all.indexOf((event.target as Element).closest<HTMLElement>("[role=tab]")!);
       if (at < 0) return;

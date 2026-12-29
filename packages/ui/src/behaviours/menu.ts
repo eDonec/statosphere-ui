@@ -1,9 +1,6 @@
 import { clickedOutside, follow, inside, isRtl, leave, opener, type Point, reflect, seen, shield, triggersOf } from "./popup";
 
 export interface MenuOptions {
-  still?: boolean;
-  plain?: boolean;
-  escapeAll?: boolean;
   open?: boolean;
   last?: string | false;
 }
@@ -15,11 +12,12 @@ export type Openers = (
   isOpen: (popup: Element | null) => boolean,
   itemOf: (node: EventTarget | null) => HTMLElement | null,
   listen: Listen,
+  signal: AbortSignal,
 ) => void;
 
 export type Timer = ReturnType<typeof setTimeout> | undefined;
 
-export function startMenu(menu: HTMLElement, { still, plain, escapeAll, open, last }: MenuOptions, openers: Openers): () => void {
+export function startMenu(menu: HTMLElement, { open, last }: MenuOptions, openers: Openers): () => void {
   const stop = new AbortController();
   const { signal } = stop;
   let typed = "";
@@ -117,6 +115,7 @@ export function startMenu(menu: HTMLElement, { still, plain, escapeAll, open, la
   listen(menu, "click", (event) => {
     const item = itemOf(event.target);
     const sub = subOf(item);
+    if (sub && event.defaultPrevented) return;
     if (sub) show(sub, event.detail ? undefined : 0);
     else if (item && !event.defaultPrevented && !("keepOpen" in item.dataset)) menu.hidePopover();
   });
@@ -124,11 +123,11 @@ export function startMenu(menu: HTMLElement, { still, plain, escapeAll, open, la
   listen(menu, "keydown", (event) => {
     const popup = popupOf(event.target);
     const item = itemOf(event.target);
-    if (event.target !== popup && !item) return;
+    if (event.defaultPrevented || (event.target !== popup && !item)) return;
     if (off(menu) && event.key !== "Escape" && event.key !== "Tab") return;
     const items = itemsOf(popup);
     const at = item ? items.indexOf(item) : -1;
-    const move = (to: number): void => items[still ? Math.max(0, Math.min(to, items.length - 1)) : (to + items.length) % items.length]?.focus();
+    const move = (to: number): void => items["still" in popup.dataset ? Math.max(0, Math.min(to, items.length - 1)) : (to + items.length) % items.length]?.focus();
     const rtl = isRtl(popup);
     const forward = rtl ? "ArrowLeft" : "ArrowRight";
     const back = rtl ? "ArrowRight" : "ArrowLeft";
@@ -147,7 +146,11 @@ export function startMenu(menu: HTMLElement, { still, plain, escapeAll, open, la
       const others = itemsOf(outer);
       if (!lying && "lying" in outer.dataset) others.at(others.indexOf(document.activeElement as HTMLElement) - 1)?.focus();
     }
-    else if (key === "Escape") close(escapeAll ? menu : popup);
+    else if (key === "Escape") {
+      let outermost = popup;
+      while (outermost !== menu && "escapeAll" in outermost.dataset) outermost = popupOf(outermost.parentElement);
+      close(outermost);
+    }
     else if (key === "Tab" && event.shiftKey && popup !== menu) close(popup);
     else if (key === "Tab") {
       menu.hidePopover();
@@ -179,7 +182,7 @@ export function startMenu(menu: HTMLElement, { still, plain, escapeAll, open, la
   };
 
   listen(menu, "pointermove", (event) => {
-    if (event.pointerType === "touch" || plain || off(menu)) return;
+    if (event.pointerType === "touch" || "plain" in popupOf(event.target).dataset || off(menu)) return;
     const item = itemOf(event.target);
     const from = apex;
     apex = [event.clientX, event.clientY];
@@ -198,7 +201,7 @@ export function startMenu(menu: HTMLElement, { still, plain, escapeAll, open, la
     enter(item);
   });
   listen(menu, "pointerout", (event) => {
-    if (event.pointerType === "touch" || plain) return;
+    if (event.pointerType === "touch" || "plain" in popupOf(event.target).dataset) return;
     const item = itemOf(event.target);
     const to = event.relatedTarget as Element | null;
     if (!item || item !== document.activeElement || (to && item.contains(to)) || isOpen(subOf(item))) return;
@@ -207,7 +210,7 @@ export function startMenu(menu: HTMLElement, { still, plain, escapeAll, open, la
   });
 
   shield(menu, signal);
-  openers(show, isOpen, itemOf, listen);
+  openers(show, isOpen, itemOf, listen, signal);
   if (open) show(menu);
   reflect(menu, isOpen(menu));
 

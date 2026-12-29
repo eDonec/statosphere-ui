@@ -1,4 +1,4 @@
-import { flip, inside, isRtl, type Point } from "./popup";
+import { flip, inside, isRtl, meet, type Point } from "./popup";
 
 export interface HoverOptions {
   for?: string;
@@ -38,10 +38,11 @@ export default (element: HTMLElement, { for: id, card, group: name, timeout = 40
   const stop = new AbortController();
   const { signal } = stop;
   const popup = id ? document.getElementById(id)! : element;
-  const triggers = document.querySelectorAll<HTMLElement>(`[data-popup="${popup.id}"]`);
+  const selector = `[data-popup="${popup.id}"]`;
+  const triggers = (): HTMLElement[] => [...document.querySelectorAll<HTMLElement>(selector)];
   const group = name ? (groups.get(name) ?? { until: 0 }) : undefined;
   if (name) groups.set(name, group!);
-  let source: HTMLElement | undefined = triggers[0];
+  let source: HTMLElement | undefined = triggers()[0];
   let wait: ReturnType<typeof setTimeout> | undefined;
   let leaving: ReturnType<typeof setTimeout> | undefined;
   let focused = false;
@@ -67,9 +68,10 @@ export default (element: HTMLElement, { for: id, card, group: name, timeout = 40
     wait = leaving = undefined;
     if (isOpen() && popup.dispatchEvent(new Event("cancel", { cancelable: true }))) popup.hidePopover();
   };
-  const named = (): HTMLElement | undefined => [...triggers].find((trigger) => trigger.id && trigger.id === popup.dataset.trigger);
+  const named = (): HTMLElement | undefined => triggers().find((trigger) => trigger.id && trigger.id === popup.dataset.trigger);
   const place = (trigger: HTMLElement, at?: Point): void => {
-    if (triggers.length > 1) for (const other of triggers) other.style.setProperty("anchor-name", other === trigger ? `--${popup.id}` : "none");
+    const all = triggers();
+    if (all.length > 1) for (const other of all) other.style.setProperty("anchor-name", other === trigger ? `--${popup.id}` : "none");
     if (source !== trigger) source?.removeAttribute("data-popup-open");
     source = trigger;
     trigger.toggleAttribute("data-popup-open", true);
@@ -180,7 +182,10 @@ export default (element: HTMLElement, { for: id, card, group: name, timeout = 40
   });
   on(document.documentElement, "pointerleave", () => leave());
 
-  for (const trigger of triggers) {
+  const blur = (event: FocusEvent): void => {
+    if (focused && ![popup, ...triggers()].some((area) => area.contains(event.relatedTarget as Node | null))) hide();
+  };
+  const bind = (trigger: HTMLElement): void => {
     on(trigger, "pointerover", (event) => {
       if (event.pointerType === "touch") return;
       if (layer(event) === trigger) return enter(trigger, event);
@@ -210,7 +215,7 @@ export default (element: HTMLElement, { for: id, card, group: name, timeout = 40
         if (stays) popup.dispatchEvent(new Event("stay"));
         trigger.toggleAttribute("data-pressed", isOpen());
       });
-      continue;
+      return;
     }
     if (!card && trigger.dataset.keep === undefined) on(trigger, "click", () => hide());
     on(trigger, "focusin", (event) => {
@@ -218,13 +223,12 @@ export default (element: HTMLElement, { for: id, card, group: name, timeout = 40
       show(trigger);
       focused = isOpen();
     });
-  }
-  if (id) return () => stop.abort();
-
-  const blur = (event: FocusEvent): void => {
-    if (focused && ![popup, ...triggers].some((area) => area.contains(event.relatedTarget as Node | null))) hide();
+    on(trigger, "focusout", blur);
   };
-  for (const area of [popup, ...triggers]) on(area, "focusout", blur);
+  meet(popup, signal, bind, () => selector);
+  if (id) return () => stop.abort();
+  on(popup, "focusout", blur);
+
   on(
     document,
     "keydown",
@@ -239,7 +243,7 @@ export default (element: HTMLElement, { for: id, card, group: name, timeout = 40
   );
   on(document, "pointerdown", (event) => {
     const target = event.target as Node;
-    const trigger = [...triggers].find((other) => other.contains(target));
+    const trigger = triggers().find((other) => other.contains(target));
     if (popup.contains(target) || (trigger && (card || trigger.dataset.keep !== undefined))) return;
     blocked = !!trigger;
     hide();

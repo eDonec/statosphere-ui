@@ -215,6 +215,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
   };
   listen(input, "keydown", (event) => {
     moved = false;
+    if (event.defaultPrevented) return;
     if (input.readOnly && event.key === "Backspace") event.preventDefault();
     if (fixed() || event.isComposing || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
     const { key } = event;
@@ -258,8 +259,8 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
     touched(event);
     pressed = 0;
   });
-  listen(input, "click", () => {
-    if (quiet) return;
+  listen(input, "click", (event) => {
+    if (quiet || event.defaultPrevented) return;
     if (inside || popup.dataset.touch === undefined) show();
     else setTimeout(() => signal.aborted || show(), 100);
   });
@@ -300,7 +301,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
     }
     listen(trigger, "pointerdown", (event) => {
       touched(event);
-      if (event.pointerType !== "mouse" || event.button || event.ctrlKey || isOpen() || trigger.disabled) return;
+      if (event.pointerType !== "mouse" || event.button || event.ctrlKey || event.defaultPrevented || isOpen() || trigger.disabled) return;
       pressed = event.timeStamp;
       show();
     });
@@ -316,6 +317,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
       pressed = 0;
     });
     listen(trigger, "keydown", (event) => {
+      if (event.defaultPrevented) return;
       if (event.key === "ArrowDown" || event.key === "ArrowUp") {
         show(event.key === "ArrowDown" ? 0 : -1);
         input.focus();

@@ -222,6 +222,15 @@
   max-height: calc(100% - var(--side-offset, 0px) - 5px);
 }
 
+@position-try --back {
+  margin-block: var(--back);
+}
+
+@position-try --near {
+  min-height: calc(((100dvh - anchor-size(height)) / 2 - 100%) * 999);
+  margin-block: var(--near);
+}
+
 @position-try --shift-y {
   position-area: var(--area) span-all;
   align-self: var(--shift-y);
@@ -236,43 +245,82 @@
 
 @position-try --to-edge {
   position-area: var(--area) span-all;
-  justify-self: var(--edge, self-end);
+  justify-self: var(--edge, end);
   margin-inline: 5px;
 }
 
 @position-try --beside {
-  position-area: self-x-end var(--beside);
+  position-area: x-end var(--beside);
   justify-self: normal;
   align-self: var(--beside-self, normal);
   margin-block: var(--beside-gap, 5px);
-  margin-inline: var(--side-offset, 0px) 5px;
+  margin-left: var(--beside-left, var(--side-offset, 0px));
+  margin-right: var(--beside-right, 6px);
 }
 
 @position-try --below {
   position-area: bottom var(--beside);
   justify-self: var(--beside-self, normal);
   align-self: normal;
-  margin-block: var(--side-offset, 0px) 5px;
-  margin-inline: var(--beside-gap, 5px);
+  margin-block: var(--side-offset, 0px) 6px;
+  margin-left: var(--below-left, 5px);
+  margin-right: var(--below-right, 5px);
 }
 
 @utility any-side {
+  &:where(:root:dir(rtl) *) {
+    --beside-left: 6px;
+    --beside-right: var(--side-offset, 0px);
+  }
+
+  &.side-top {
+    align-self: unsafe end;
+    margin-top: 6px;
+  }
+
+  &.side-bottom {
+    align-self: unsafe start;
+    margin-bottom: 6px;
+  }
+
+  &.side-left {
+    margin-left: 6px;
+  }
+
+  &.side-right {
+    margin-right: 6px;
+  }
+
+  &.side-inline-start {
+    margin-inline-start: 6px;
+  }
+
+  &.side-inline-end {
+    margin-inline-end: 6px;
+  }
+
   &:where(.side-top, .side-bottom) {
     position-try-fallbacks:
-      flip-block, flip-inline, flip-block flip-inline,
-      --beside, --beside flip-inline, --beside flip-block, --beside flip-block flip-inline,
-      --to-edge, flip-block --to-edge, --fit, flip-block --fit, var(--again, --fit);
+      flip-inline, flip-block --back, flip-block --back flip-inline,
+      --beside, --beside flip-inline, flip-block --near, var(--again, flip-block --near);
+
+    @supports (overlay: auto) {
+      position-try-fallbacks: flip-inline, flip-block --back, flip-block --back flip-inline, --beside, flip-block --near;
+    }
+  }
+
+  &.along-x-center {
+    position-try-fallbacks: flip-block --back, --beside, --beside flip-inline, flip-block --near, var(--again, flip-block --near);
   }
 
   &:where(.side-left, .side-right, .side-inline-start, .side-inline-end) {
     position-try-fallbacks:
-      flip-inline, flip-block, flip-block flip-inline,
-      --below, --below flip-block, --below flip-inline, --below flip-block flip-inline,
-      --fit, flip-inline --fit, var(--again, --fit);
+      flip-block, flip-inline, flip-block flip-inline,
+      --below, --below flip-block, --below flip-inline, --below flip-block flip-inline, var(--again, --below);
   }
 
-  &:where(.along-x-end) {
-    --edge: self-start;
+  &.along-y-center {
+    position-try-fallbacks: flip-inline, --below, --below flip-inline, --below flip-block, --below flip-block flip-inline, var(--again, --below);
   }
 }
 
@@ -283,7 +331,7 @@
   }
 
   &:where(.along-x-end) {
-    --edge: self-start;
+    --edge: start;
   }
 }
 
@@ -347,6 +395,8 @@
 
 @utility side-top {
   --area: top;
+  --back: 7px var(--side-offset, 0px);
+  --near: -200vh var(--side-offset, 0px);
   --transform-origin: bottom var(--origin-x, center);
   margin-bottom: var(--side-offset, 0px);
   margin-top: 5px;
@@ -354,6 +404,8 @@
 
 @utility side-bottom {
   --area: bottom;
+  --back: var(--side-offset, 0px) 7px;
+  --near: var(--side-offset, 0px) -200vh;
   --transform-origin: top var(--origin-x, center);
   margin-top: var(--side-offset, 0px);
   margin-bottom: 5px;
@@ -395,13 +447,16 @@
 
 @utility along-x-start {
   --beside: span-self-y-end;
-  --along: span-self-x-end;
+  --along: span-x-end;
   --origin-x: left;
   --beside-gap: var(--align-offset, 0px) 5px;
-  margin-inline: var(--beside-gap);
+  margin-left: var(--align-offset, 0px);
+  margin-right: 5px;
 
-  &:where([dir="rtl"], [dir="rtl"] *) {
+  &:where(:root:dir(rtl) *) {
     --origin-x: right;
+    margin-right: var(--align-offset, 0px);
+    margin-left: 5px;
   }
 }
 
@@ -415,22 +470,30 @@
 
 @utility along-x-end {
   --beside: span-self-y-start;
-  --along: span-self-x-start;
+  --along: span-x-start;
   --origin-x: right;
   --beside-gap: 5px var(--align-offset, 0px);
-  margin-inline: var(--beside-gap);
+  margin-right: var(--align-offset, 0px);
+  margin-left: 5px;
 
-  &:where([dir="rtl"], [dir="rtl"] *) {
+  &:where(:root:dir(rtl) *) {
     --origin-x: left;
+    margin-left: var(--align-offset, 0px);
+    margin-right: 5px;
   }
 }
 
 @utility along-y-start {
-  --beside: span-self-x-end;
+  --beside: span-x-end;
   --along: span-self-y-end;
   --origin-y: top;
-  --beside-gap: var(--align-offset, 0px) 5px;
-  margin-block: var(--beside-gap);
+  --below-left: var(--align-offset, 0px);
+  margin-block: var(--align-offset, 0px) 5px;
+
+  &:where(:root:dir(rtl) *) {
+    --below-left: 5px;
+    --below-right: var(--align-offset, 0px);
+  }
 }
 
 @utility along-y-center {
@@ -442,9 +505,14 @@
 }
 
 @utility along-y-end {
-  --beside: span-self-x-start;
+  --beside: span-x-start;
   --along: span-self-y-start;
   --origin-y: bottom;
-  --beside-gap: 5px var(--align-offset, 0px);
-  margin-block: var(--beside-gap);
+  --below-right: var(--align-offset, 0px);
+  margin-block: 5px var(--align-offset, 0px);
+
+  &:where(:root:dir(rtl) *) {
+    --below-left: var(--align-offset, 0px);
+    --below-right: 5px;
+  }
 }

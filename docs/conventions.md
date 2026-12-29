@@ -162,6 +162,10 @@ An indicator that shows only when ticked is in the page from the start: `<span c
 
 CSS anchor positioning, no script. `placed(side, align)` gives the classes and `offsets(anchor, sideOffset, alignOffset)` the style, both from `lib/placement.ts`. The trigger has `style={{ "anchor-name": "--" + id }}`. shadcn's variables keep their names: `--anchor-width`, `--available-height`, `--transform-origin`. When the popup had to flip, `reflect()` of `behaviours/popup.ts` corrects `data-side`; it also sets `aria-expanded` and `data-popup-side` on the triggers.
 
+Chromium looks at the first five entries of `position-try-fallbacks` and at no other; Firefox and WebKit look at all. Put what matters among the first five. When none fits, the browser pushes the popup back into the window, over its trigger. An `any-side` popup has `unsafe` in `align-self` and stays at its trigger, on the side with more room (`--near`), as in Base UI. Where one of its sides with `align` start or end has no room above, below or on the right, Chromium does not try the left.
+
+`start` and `end` follow the direction of the page, not `dir` on the content; `side="inline-start"` follows that of the content. Base UI does the same.
+
 Every side keeps 5 pixels to the edge of the window, as in Base UI, and a side with less does not count as room. A menu, a Select and a Combobox stay above or below their trigger. The class `any-side` is for a popup that may also go beside it when neither has room, or below it when it was meant to stand beside: popover, hover card, tooltip and submenu.
 
 The popup stands alone in a `<div class="anchoring">`. Firefox places an anchored element by the direction of its parent and is wrong when the page runs the other way (`docs/upstream/firefox-anchor-in-rtl-parent.md`). The wrapper has the direction of the page and takes no room; `placed()` gives the popup its own direction back. It also keeps the rules of a parent for its children off the popup, which shadcn has in a portal: `*:w-full` of a `Field` made the list of a Select as wide as the window. See `MenuPopup`.

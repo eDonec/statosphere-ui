@@ -4,7 +4,7 @@ import { expect, restyle, settled, test } from "./support.ts";
 const stand = async (page: Page, name: string, left: number, top: number, width: number, height: number) => {
   await restyle(
     page,
-    `[data-under]{position:fixed!important;left:${left}px;top:${top}px;width:100px;height:30px;margin:0} [popover]{animation:none!important;box-sizing:border-box!important;width:${width}px!important;height:${height}px;min-height:0!important}`,
+    `[data-under]{position:fixed!important;left:${left}px;top:${top}px;width:100px;height:30px;margin:0} [popover]{animation:none!important;box-sizing:border-box!important;width:${width}px!important;height:${height}px}`,
   );
   const trigger = page.getByRole("button", { name, exact: true });
   await trigger.evaluate((element) => element.setAttribute("data-under", ""));
@@ -17,16 +17,16 @@ const stand = async (page: Page, name: string, left: number, top: number, width:
 test.describe("placing in a small window", () => {
   test.use({ viewport: { width: 800, height: 600 } });
 
-  test("a side with less than 5 pixels to spare does not count as room", async ({ page, visit }) => {
+  test("a side with less than 6 pixels to spare does not count as room", async ({ page, visit }) => {
     await visit("popover/Basic");
-    const { side, box } = await stand(page, "Open Popover", 300, 400, 200, 163);
+    const { side, box } = await stand(page, "Open Popover", 300, 400, 200, 161);
     expect(side).toBe("top");
     expect(box.y + box.height).toBeCloseTo(396, 0);
   });
 
-  test("a side with 5 pixels to spare does", async ({ page, visit }) => {
+  test("a side with 6 pixels to spare does", async ({ page, visit }) => {
     await visit("popover/Basic");
-    const { side, box } = await stand(page, "Open Popover", 300, 400, 200, 161);
+    const { side, box } = await stand(page, "Open Popover", 300, 400, 200, 160);
     expect(side).toBe("bottom");
     expect(box.y).toBeCloseTo(434, 0);
   });
@@ -38,6 +38,29 @@ test.describe("placing in a small window", () => {
     expect(box.x).toBeCloseTo(404, 0);
     expect(box.y + box.height / 2).toBeCloseTo(300, 0);
   });
+
+  for (const [top, wanted] of [[287, "top"], [286, "right"]] as const)
+    test(`the other side needs 7 pixels to spare: with ${top - 280} it goes to the ${wanted}`, async ({ page, visit }) => {
+      await visit("popover/Basic");
+      expect((await stand(page, "Open Popover", 300, top, 200, 276)).side).toBe(wanted);
+    });
+
+  for (const [top, wanted] of [[300, "top"], [240, "bottom"]] as const)
+    test(`where no side has room it stays at its trigger, at the ${wanted}, which has more`, async ({ page, visit }) => {
+      await visit("popover/Basic");
+      const { side, box } = await stand(page, "Open Popover", 350, top, 500, 400);
+      expect(side).toBe(wanted);
+      if (wanted === "top") expect(box.y + box.height).toBeCloseTo(top - 4, 0);
+      else expect(box.y).toBeCloseTo(top + 34, 0);
+    });
+
+  for (const [align, left] of [["start", 300], ["end", 200]] as const)
+    test(`\`dir\` on the content does not turn its ${align}`, async ({ page, visit }) => {
+      await visit("popover/OtherWay");
+      const { side, box } = await stand(page, `Open ${align}`, 300, 100, 200, 200);
+      expect(side).toBe("bottom");
+      expect(box.x).toBeCloseTo(left, 0);
+    });
 
   test("it goes to the left where the right has none, and stays in the window", async ({ page, visit }) => {
     await visit("popover/Basic");

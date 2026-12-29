@@ -76,5 +76,6 @@ It names neither the use that is refused nor the handler that makes `Trigger` li
 
 Five tests of `shared.test.ts`, in `waiting.json`. In `packages/ui/test/site/src/cases/shared.tsx` these lost their handler, since no page of the site builds with it. Put back:
 
-- `CollapsibleTrigger` in `Toggles` and `DropdownMenuTrigger` in `Openers`: `onClick={(event) => own(event)}`
+- `CollapsibleTrigger` in `Toggles`: `onClick={(event) => own(event)}`
+- `DropdownMenuTrigger` in `Openers`, which opens on the press: `onPointerDown={(event) => own(event)}`
 - `DropdownMenuTrigger` in `Openers` and `MenubarTrigger` in `Keys`: `onKeyDown={(event) => own(event)}`

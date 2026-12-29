@@ -312,7 +312,7 @@ for (const path of ["/", "/docs/", "/colors/", "/examples/tasks/"]) {
     expect(preloaded[0]).toContain("geist-latin-wght-normal");
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(300);
-    expect(await page.evaluate(() => document.fonts.check("16px 'Geist Variable'"))).toBe(true);
+    expect(await page.evaluate(() => [...document.fonts].some(({ family, status }) => family.includes("Geist Variable") && status === "loaded"))).toBe(true);
     for (const font of preloaded) expect(asked.filter((each) => each === font)).toHaveLength(1);
     expect(await page.evaluate(() => (window as unknown as { moved: number }).moved)).toBeLessThan(0.001);
   });

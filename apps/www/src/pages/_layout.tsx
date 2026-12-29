@@ -63,10 +63,12 @@ export default function Root({ children, url }: LayoutProps) {
             <Footer />
           </div>
         )}
-        <div data-slot="toasters" class={plain.class}>
-          <Sonner position={alone.test(url.pathname) ? "bottom-right" : "top-center"} load="idle" />
-          <Toaster load="idle" />
-        </div>
+        {url.pathname.startsWith("/view/") ? null : (
+          <div data-slot="toasters" class={plain.class}>
+            <Sonner position={alone.test(url.pathname) ? "bottom-right" : "top-center"} load="idle" />
+            <Toaster load="idle" />
+          </div>
+        )}
       </body>
     </html>
   );

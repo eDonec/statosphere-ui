@@ -271,6 +271,7 @@ export function AppSidebar({ ...props }: SidebarProps) {
             <SidebarGroupContent>
               {mails.map((mail) => (
                 <a
+                  key={mail.email}
                   href="#"
                   class="flex flex-col items-start gap-2 border-b p-4 text-sm leading-tight whitespace-nowrap last:border-b-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
                 >

@@ -8,16 +8,6 @@ Each is finished and moves to `apps/www/src/examples` when what it waits for is 
 | `progress-rtl` | `docs/upstream/context-value-from-state.md` and `docs/upstream/function-child.md` |
 | `sidebar-group-action` | `docs/upstream/root-chosen-by-fixed-prop.md`: the `onClick` of its button |
 
-## Blocks
-
-`blocks/` holds blocks and preview cards in the same state. A block moves to `apps/www/src/blocks`, and gets its line in `apps/www/src/blocks/index.ts` and its pictures from `apps/www/scripts/block-pictures.ts`. A card moves to the `cards` folder of its preview, and gets its line in the `index.tsx` there, at the place it has in shadcn's.
-
-| Block or card | Waits for |
-| --- | --- |
-| `sidebar-06` | `DropdownMenuItem` with `render` |
-| `sidebar-09` | `docs/upstream/root-chosen-by-fixed-prop.md` |
-| `dashboard-01` | `docs/upstream/root-chosen-by-fixed-prop.md` and `docs/upstream/handler-on-a-root-of-many.md` for `Select`. Written in full, but never built: its `data-table.tsx`, `section-editor.tsx` and `sortable.client.ts` replace TanStack Table, dnd-kit and one drawer for each row. When it moves in, `_layout.tsx` of the site must give its page under `/view/` the toaster that the other blocks go without |
-
 ## Rows that the page changes
 
 `changing-rows/` has the pages and tests of a `Select` and a `Combobox` whose rows come from state. It waits for `docs/upstream/function-of-the-root-in-a-row.md`. `cases.tsx` goes to `packages/ui/test/site/src/cases/changing-rows.tsx`, with its line in `index.ts` there, and `browser.test.ts` to `packages/ui/test/browser/changing-rows.test.ts`.

@@ -57,8 +57,93 @@ const views = [
   { label: "Focus Documents", value: "focus-documents" },
 ]
 
+function AmountField({
+  id,
+  label,
+  value,
+  section,
+}: {
+  id: string
+  label: string
+  value: string
+  section: string
+}) {
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault()
+        toast.promise(new Promise((resolve) => setTimeout(resolve, 1000)), {
+          loading: `Saving ${section}`,
+          success: "Done",
+          error: "Error",
+        })
+      }}
+    >
+      <Label for={id} class="sr-only">
+        {label}
+      </Label>
+      <Input
+        class="h-8 w-16 border-transparent bg-transparent text-end shadow-none hover:bg-input/30 focus-visible:border focus-visible:bg-background dark:bg-transparent dark:hover:bg-input/30 dark:focus-visible:bg-input/30"
+        value={value}
+        id={id}
+      />
+    </form>
+  )
+}
+
+function ReviewerSelect() {
+  return (
+    <Select items={reviewers}>
+      <SelectTrigger
+        class="w-38 **:data-[slot=select-value]:block **:data-[slot=select-value]:truncate"
+        size="sm"
+        aria-label="Reviewer"
+      >
+        <SelectValue placeholder="Assign reviewer" />
+      </SelectTrigger>
+      <SelectContent align="end">
+        <SelectGroup>
+          {reviewers.map((reviewer) => (
+            <SelectItem value={reviewer.value}>
+              {reviewer.label}
+            </SelectItem>
+          ))}
+        </SelectGroup>
+      </SelectContent>
+    </Select>
+  )
+}
+
+function RowMenu() {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        render={
+          <Button
+            variant="ghost"
+            class="flex size-8 text-muted-foreground data-open:bg-muted"
+            size="icon"
+          />
+        }
+      >
+        <Icon lucide="EllipsisVerticalIcon" tabler="IconDotsVertical" hugeicons="MoreVerticalCircle01Icon" phosphor="DotsThreeVerticalIcon" remixicon="RiMore2Line" />
+        <span class="sr-only">Open menu</span>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" class="w-32">
+        <DropdownMenuItem>Edit</DropdownMenuItem>
+        <DropdownMenuItem>Make a copy</DropdownMenuItem>
+        <DropdownMenuItem>Favorite</DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem variant="destructive">
+          Delete
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+
 export function DataTable({ data }: { data: Section[] }) {
-  let order = $state(data.map((item) => item.id))
+  let sections = $state(data)
   let selected = $state<number[]>([])
   let columns = $state({
     type: true,
@@ -71,15 +156,11 @@ export function DataTable({ data }: { data: Section[] }) {
   let pageSize = $state(10)
   let edited = $state(data[0])
 
-  const pages = $derived(Math.ceil(data.length / pageSize))
+  const pages = $derived(Math.ceil(sections.length / pageSize))
   const shown = $derived(
-    data
-      .toSorted((a, b) => order.indexOf(a.id) - order.indexOf(b.id))
-      .slice(page * pageSize, page * pageSize + pageSize)
+    sections.slice(page * pageSize, page * pageSize + pageSize)
   )
-  const shownIds = $derived(
-    order.slice(page * pageSize, page * pageSize + pageSize)
-  )
+  const shownIds = $derived(shown.map((item) => item.id))
   const picked = $derived(shownIds.filter((id) => selected.includes(id)).length)
 
   function select(ids: number[], on: boolean) {
@@ -88,9 +169,10 @@ export function DataTable({ data }: { data: Section[] }) {
   }
 
   function move(from: number, to: number) {
-    const next = order.filter((id) => id !== from)
-    next.splice(order.indexOf(to), 0, from)
-    order = next
+    const target = sections.findIndex((item) => item.id === to)
+    const next = sections.filter((item) => item.id !== from)
+    next.splice(target, 0, ...sections.filter((item) => item.id === from))
+    sections = next
   }
 
   return (
@@ -189,6 +271,7 @@ export function DataTable({ data }: { data: Section[] }) {
           <div
             class="overflow-hidden rounded-lg border"
             use={sortable}
+            load="visible"
             onRowMove={(event) =>
               move(Number(event.detail.from), Number(event.detail.to))
             }
@@ -251,9 +334,9 @@ export function DataTable({ data }: { data: Section[] }) {
                     </TableCell>
                     <TableCell>
                       <DrawerTrigger
-                        onClick={() => (edited = { ...item })}
                         render={
                           <Button
+                            onClick={() => (edited = { ...item })}
                             variant="link"
                             class="w-fit px-0 text-start text-foreground"
                           />
@@ -286,106 +369,32 @@ export function DataTable({ data }: { data: Section[] }) {
                       </Badge>
                     </TableCell>
                     <TableCell hidden={!columns.target}>
-                      <form
-                        onSubmit={(event) => {
-                          event.preventDefault()
-                          toast.promise(
-                            new Promise((resolve) => setTimeout(resolve, 1000)),
-                            {
-                              loading: `Saving ${item.header}`,
-                              success: "Done",
-                              error: "Error",
-                            }
-                          )
-                        }}
-                      >
-                        <Label for={`${item.id}-target`} class="sr-only">
-                          Target
-                        </Label>
-                        <Input
-                          class="h-8 w-16 border-transparent bg-transparent text-end shadow-none hover:bg-input/30 focus-visible:border focus-visible:bg-background dark:bg-transparent dark:hover:bg-input/30 dark:focus-visible:bg-input/30"
-                          value={item.target}
-                          id={`${item.id}-target`}
-                        />
-                      </form>
+                      <AmountField
+                        id={`${item.id}-target`}
+                        label="Target"
+                        value={item.target}
+                        section={item.header}
+                      />
                     </TableCell>
                     <TableCell hidden={!columns.limit}>
-                      <form
-                        onSubmit={(event) => {
-                          event.preventDefault()
-                          toast.promise(
-                            new Promise((resolve) => setTimeout(resolve, 1000)),
-                            {
-                              loading: `Saving ${item.header}`,
-                              success: "Done",
-                              error: "Error",
-                            }
-                          )
-                        }}
-                      >
-                        <Label for={`${item.id}-limit`} class="sr-only">
-                          Limit
-                        </Label>
-                        <Input
-                          class="h-8 w-16 border-transparent bg-transparent text-end shadow-none hover:bg-input/30 focus-visible:border focus-visible:bg-background dark:bg-transparent dark:hover:bg-input/30 dark:focus-visible:bg-input/30"
-                          value={item.limit}
-                          id={`${item.id}-limit`}
-                        />
-                      </form>
+                      <AmountField
+                        id={`${item.id}-limit`}
+                        label="Limit"
+                        value={item.limit}
+                        section={item.header}
+                      />
                     </TableCell>
                     <TableCell hidden={!columns.reviewer}>
-                      {item.reviewer !== "Assign reviewer" ? (
-                        item.reviewer
+                      {item.reviewer === "Assign reviewer" ? (
+                        <div class="contents">
+                          <ReviewerSelect />
+                        </div>
                       ) : (
-                        <>
-                          <Label for={`${item.id}-reviewer`} class="sr-only">
-                            Reviewer
-                          </Label>
-                          <Select items={reviewers}>
-                            <SelectTrigger
-                              class="w-38 **:data-[slot=select-value]:block **:data-[slot=select-value]:truncate"
-                              size="sm"
-                              id={`${item.id}-reviewer`}
-                            >
-                              <SelectValue placeholder="Assign reviewer" />
-                            </SelectTrigger>
-                            <SelectContent align="end">
-                              <SelectGroup>
-                                {reviewers.map((reviewer) => (
-                                  <SelectItem value={reviewer.value}>
-                                    {reviewer.label}
-                                  </SelectItem>
-                                ))}
-                              </SelectGroup>
-                            </SelectContent>
-                          </Select>
-                        </>
+                        <span>{item.reviewer}</span>
                       )}
                     </TableCell>
                     <TableCell>
-                      <DropdownMenu>
-                        <DropdownMenuTrigger
-                          render={
-                            <Button
-                              variant="ghost"
-                              class="flex size-8 text-muted-foreground data-open:bg-muted"
-                              size="icon"
-                            />
-                          }
-                        >
-                          <Icon lucide="EllipsisVerticalIcon" tabler="IconDotsVertical" hugeicons="MoreVerticalCircle01Icon" phosphor="DotsThreeVerticalIcon" remixicon="RiMore2Line" />
-                          <span class="sr-only">Open menu</span>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end" class="w-32">
-                          <DropdownMenuItem>Edit</DropdownMenuItem>
-                          <DropdownMenuItem>Make a copy</DropdownMenuItem>
-                          <DropdownMenuItem>Favorite</DropdownMenuItem>
-                          <DropdownMenuSeparator />
-                          <DropdownMenuItem variant="destructive">
-                            Delete
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
+                      <RowMenu />
                     </TableCell>
                   </TableRow>
                 ))}

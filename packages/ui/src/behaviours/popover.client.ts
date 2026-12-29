@@ -37,7 +37,7 @@ export default (popup: HTMLElement, { open }: { open?: boolean }) => {
   popup.addEventListener(
     "focusout",
     ({ relatedTarget }) => {
-      if (relatedTarget instanceof Node && ![popup, ...triggers].some((area) => area.contains(relatedTarget))) popup.hidePopover();
+      if (relatedTarget instanceof Node && ![popup, ...triggers].some((area) => area.contains(relatedTarget)) && popup.dispatchEvent(new Event("cancel", { cancelable: true }))) popup.hidePopover();
     },
     { signal },
   );

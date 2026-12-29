@@ -2,6 +2,7 @@ import type { Children } from "statosphere";
 import hover, { type HoverOptions } from "../behaviours/hover.client";
 import { cn } from "../lib/cn";
 import { type Placement, offsets, placed } from "../lib/placement";
+import { Opening, type OpenProps } from "../lib/opening";
 import type { Props } from "../lib/props";
 import { ButtonPart, type PartProps } from "../lib/slot";
 
@@ -26,16 +27,15 @@ export function TooltipProvider({ delay = 0, closeDelay = 0, timeout = 400, chil
   return <TooltipGroup.Provider value={{ id: $id(), delay, closeDelay, timeout }}>{children}</TooltipGroup.Provider>;
 }
 
-export interface TooltipProps {
+export interface TooltipProps extends OpenProps {
   id?: string;
   disabled?: boolean;
-  defaultOpen?: boolean;
   disableHoverablePopup?: boolean;
   trackCursorAxis?: "none" | "x" | "y" | "both";
   children?: Children;
 }
 
-export function Tooltip({ id, disabled = false, defaultOpen = false, disableHoverablePopup = false, trackCursorAxis = "none", children }: TooltipProps) {
+export function Tooltip({ id, disabled = false, open, defaultOpen = false, onOpenChange, onOpenChangeComplete, disableHoverablePopup = false, trackCursorAxis = "none", children }: TooltipProps) {
   const own = $id();
   const group = $use(TooltipGroup);
   return (
@@ -48,11 +48,12 @@ export function Tooltip({ id, disabled = false, defaultOpen = false, disableHove
           timeout: group && group.timeout !== 400 ? group.timeout : undefined,
           still: disableHoverablePopup || undefined,
           track: trackCursorAxis === "none" ? undefined : trackCursorAxis,
-          open: (defaultOpen && !disabled) || undefined,
+          open: (open === undefined && defaultOpen && !disabled) || undefined,
         },
       }}
     >
       {children}
+      {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id ?? own} open={open === undefined ? undefined : open && !disabled} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
     </TooltipContext.Provider>
   );
 }

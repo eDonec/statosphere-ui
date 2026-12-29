@@ -3,6 +3,7 @@ import popover from "../behaviours/popover.client";
 import type { Children } from "statosphere";
 import { cn } from "../lib/cn";
 import { type Placement, offsets, placed } from "../lib/placement";
+import { Opening, type OpenProps } from "../lib/opening";
 import type { Props } from "../lib/props";
 import { ButtonPart, type PartProps } from "../lib/slot";
 
@@ -14,16 +15,20 @@ interface Root {
 
 const PopoverContext = $context<Root>();
 
-export interface PopoverProps {
+export interface PopoverProps extends OpenProps {
   id?: string;
   modal?: boolean;
-  defaultOpen?: boolean;
   children?: Children;
 }
 
-export function Popover({ id, modal = false, defaultOpen = false, children }: PopoverProps) {
+export function Popover({ id, modal = false, open, defaultOpen = false, onOpenChange, onOpenChangeComplete, children }: PopoverProps) {
   const own = $id();
-  return <PopoverContext.Provider value={{ id: id ?? own, modal, open: defaultOpen }}>{children}</PopoverContext.Provider>;
+  return (
+    <PopoverContext.Provider value={{ id: id ?? own, modal, open: open === undefined && defaultOpen }}>
+      {children}
+      {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id ?? own} open={open} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
+    </PopoverContext.Provider>
+  );
 }
 
 export type PopoverTriggerProps = PartProps & { openOnHover?: boolean; delay?: number; closeDelay?: number };

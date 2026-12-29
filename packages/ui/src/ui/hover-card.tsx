@@ -2,20 +2,25 @@ import type { Children } from "statosphere";
 import hover from "../behaviours/hover.client";
 import { cn } from "../lib/cn";
 import { type Placement, offsets, placed } from "../lib/placement";
+import { Opening, type OpenProps } from "../lib/opening";
 import type { Props } from "../lib/props";
 import { type Attributes, Part, type Render } from "../lib/slot";
 
 const HoverCardContext = $context<{ id: string; open: boolean }>();
 
-export interface HoverCardProps {
+export interface HoverCardProps extends OpenProps {
   id?: string;
-  defaultOpen?: boolean;
   children?: Children;
 }
 
-export function HoverCard({ id, defaultOpen = false, children }: HoverCardProps) {
+export function HoverCard({ id, open, defaultOpen = false, onOpenChange, onOpenChangeComplete, children }: HoverCardProps) {
   const own = $id();
-  return <HoverCardContext.Provider value={{ id: id ?? own, open: defaultOpen }}>{children}</HoverCardContext.Provider>;
+  return (
+    <HoverCardContext.Provider value={{ id: id ?? own, open: open === undefined && defaultOpen }}>
+      {children}
+      {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id ?? own} open={open} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
+    </HoverCardContext.Provider>
+  );
 }
 
 export type HoverCardTriggerProps = Props<"a"> & { render?: Render; delay?: number; closeDelay?: number };

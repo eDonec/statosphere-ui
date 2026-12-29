@@ -1,15 +1,7 @@
-import { expect, type Locator, type Page, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
+import { choose } from "./choose";
 
 const classes = (page: Page) => page.locator("html").getAttribute("class");
-
-const choose = async (item: Locator) => {
-  await expect(item).toBeVisible();
-  await item.evaluate(async (element) => {
-    const popup = element.closest("[popover]") ?? element;
-    await Promise.allSettled(popup.getAnimations({ subtree: true }).map(({ finished }) => finished));
-  });
-  await item.click();
-};
 
 test("the mode is switched by the button and by the key, and is kept", async ({ page }) => {
   await page.goto("/");

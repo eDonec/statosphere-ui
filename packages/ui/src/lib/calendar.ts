@@ -350,6 +350,7 @@ export interface Day {
   start?: string;
   end?: string;
   middle?: string;
+  modifiers: Record<string, boolean>;
 }
 
 export interface Head {
@@ -451,6 +452,7 @@ export const daysOf = (
       start: ranged ? `${start}` : undefined,
       end: ranged ? `${end}` : undefined,
       middle: ranged ? `${middle}` : undefined,
+      modifiers,
     };
   });
 };

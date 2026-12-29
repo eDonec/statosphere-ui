@@ -222,14 +222,30 @@
   max-height: calc(100% - var(--side-offset, 0px) - 5px);
 }
 
-@position-try --shift-y {
+@position-try --shift-up {
   position-area: var(--area) span-all;
-  align-self: anchor-center;
+  align-self: end;
+  top: max(0px, (anchor(top) - 50%) * 999);
+  margin-block: 5px;
 }
 
-@position-try --shift-x {
+@position-try --shift-down {
   position-area: var(--area) span-all;
-  justify-self: anchor-center;
+  align-self: start;
+  margin-block: 5px;
+}
+
+@position-try --shift-left {
+  position-area: var(--area) span-all;
+  justify-self: right;
+  left: max(0px, (anchor(left) - 50%) * 999);
+  margin-inline: 5px;
+}
+
+@position-try --shift-right {
+  position-area: var(--area) span-all;
+  justify-self: left;
+  margin-inline: 5px;
 }
 
 @position-try --to-edge {
@@ -251,11 +267,11 @@
 
 @utility at-cursor {
   position-try-fallbacks:
-    flip-block, flip-inline, flip-block flip-inline, --shift-y, flip-inline --shift-y, --fit, flip-block --fit, var(--again, --fit);
+    flip-block, flip-inline, flip-block flip-inline, --shift-up, --shift-down, flip-inline --shift-up, flip-inline --shift-down, --fit, flip-block --fit, var(--again, --fit);
 
   &:where(.side-top, .side-bottom) {
     position-try-fallbacks:
-      flip-block, flip-inline, flip-block flip-inline, --shift-x, flip-block --shift-x, --fit, flip-block --fit, var(--again, --fit);
+      flip-block, flip-inline, flip-block flip-inline, --shift-left, --shift-right, flip-block --shift-left, flip-block --shift-right, --fit, flip-block --fit, var(--again, --fit);
   }
 }
 

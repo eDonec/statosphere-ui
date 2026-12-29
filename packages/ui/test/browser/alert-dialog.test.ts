@@ -109,7 +109,7 @@ test.describe("Alert Dialog animation", () => {
     await visit("alert-dialog/Basic");
     await button(page, "Open").click();
     await settled(page);
-    await restyle(page, "[data-slot^=alert-dialog]{--tw-duration:5s!important;animation-duration:5s!important} dialog{--tw-duration:5s}");
+    await restyle(page, "[data-slot^=alert-dialog]{--tw-duration:5s!important;animation-duration:5s!important} dialog{--tw-duration:5s;transition-duration:5s!important}");
     await page.keyboard.press("Escape");
     const dialog = page.locator("dialog");
     expect(await dialog.evaluate((element: HTMLDialogElement) => [element.open, element.checkVisibility({ visibilityProperty: true })])).toEqual([false, browserName !== "webkit"]);

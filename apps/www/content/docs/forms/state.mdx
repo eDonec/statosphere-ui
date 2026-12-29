@@ -310,14 +310,17 @@ function reset() {
 
 A list of fields is an array in `$state`, with an `id` for each row, so that a row keeps its text and its focus when another one goes.
 
-```tsx title="src/components/emails-form.tsx" showLineNumbers {11-12,15-24}
+```tsx title="src/components/emails-form.tsx" showLineNumbers {13-14,17-26}
 import { Button } from "@/components/ui/button"
 import {
+  Field,
   FieldDescription,
   FieldError,
+  FieldGroup,
   FieldLegend,
   FieldSet,
 } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
 
 export function EmailsForm() {
   let emails = $state([{ id: 1, address: "" }])
@@ -341,28 +344,27 @@ export function EmailsForm() {
       <FieldDescription>
         Add up to 5 email addresses where we can contact you.
       </FieldDescription>
-      <div class="flex flex-col gap-4">
+      <FieldGroup class="gap-4">
         {emails.map((email) => (
-          <div key={email.id} class="flex gap-2">
-            <input
-              class="cn-input w-full"
+          <Field key={email.id} orientation="horizontal">
+            <Input
               type="email"
               aria-label="Email address"
               value={email.address}
               onInput={(event) => change(email.id, event.currentTarget.value)}
             />
-            <button
-              type="button"
+            <Button
+              variant="outline"
               hidden={emails.length === 1}
               onClick={() =>
                 (emails = emails.filter((other) => other.id !== email.id))
               }
             >
               Remove
-            </button>
-          </div>
+            </Button>
+          </Field>
         ))}
-      </div>
+      </FieldGroup>
       <Button variant="outline" size="sm" disabled={full} onClick={add}>
         Add Email Address
       </Button>

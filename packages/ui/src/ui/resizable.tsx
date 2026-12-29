@@ -2,7 +2,7 @@ import { cn } from "../lib/cn";
 import type { Props } from "../lib/props";
 import { type Layout, openGroup, type Orientation, type PanelSize } from "../lib/resizable";
 
-export type { GroupApi, Layout, LayoutStorage, PanelApi, PanelSize } from "../lib/resizable";
+export { type GroupApi, groupApi, type Layout, type LayoutStorage, loadLayout, type PanelApi, panelApi, type PanelSize, saveLayout } from "../lib/resizable";
 
 declare global {
   namespace JSX {

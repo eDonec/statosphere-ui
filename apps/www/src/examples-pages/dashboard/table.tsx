@@ -170,7 +170,7 @@ function Sections() {
                 <TableCell data-column="limit">
                   <Amount id={`${item.id}-limit`} label="Limit" value={item.limit} />
                 </TableCell>
-                <TableCell data-column="reviewer">{item.reviewer === "Assign reviewer" ? <Reviewer /> : <span>{item.reviewer}</span>}</TableCell>
+                <TableCell data-column="reviewer">{item.reviewer === "Assign reviewer" ? <div class="contents"><Reviewer /></div> : <span>{item.reviewer}</span>}</TableCell>
                 <TableCell>
                   <RowMenu />
                 </TableCell>

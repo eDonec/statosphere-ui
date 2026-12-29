@@ -152,7 +152,6 @@ export function Tasks() {
             <TableRow>
               <TableHead>
                 <Checkbox
-                  class="translate-y-[2px]"
                   aria-label="Select all"
                   checked={ids.length > 0 && chosenHere === ids.length}
                   indeterminate={chosenHere > 0 && chosenHere < ids.length}
@@ -177,7 +176,7 @@ export function Tasks() {
             {rows.map((task) => (
               <TableRow key={task.id} data-state={selected.includes(task.id) ? "selected" : undefined}>
                 <TableCell>
-                  <Checkbox class="translate-y-[2px]" aria-label="Select row" checked={selected.includes(task.id)} onCheckedChange={(on) => (selected = toggled(selected, task.id, on))} />
+                  <Checkbox aria-label="Select row" checked={selected.includes(task.id)} onCheckedChange={(on) => (selected = toggled(selected, task.id, on))} />
                 </TableCell>
                 <TableCell>
                   <div class="w-[80px]">{task.id}</div>

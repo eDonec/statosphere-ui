@@ -106,9 +106,15 @@ export function ProgressValue({
   ...props
 }: Omit<Props<"span">, "children"> & { children?: (text: string, value: number | null) => Children }) {
   const bar = $use(Bar);
-  return (
-    <span data-slot="progress-value" aria-hidden="true" class={cn("cn-progress-value", look)} {...props}>
-      {children ? children(bar.value == null ? "indeterminate" : bar.text, bar.value) : bar.text}
+  const classes = cn("cn-progress-value", look);
+  const own = children ? children(bar.value == null ? "indeterminate" : bar.text, bar.value) : null;
+  return children ? (
+    <span data-slot="progress-value" aria-hidden="true" class={classes} {...props}>
+      {own}
+    </span>
+  ) : (
+    <span data-slot="progress-value" aria-hidden="true" class={classes} {...props}>
+      {bar.text}
     </span>
   );
 }

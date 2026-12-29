@@ -185,37 +185,39 @@ export type SelectContentProps = Props<"div"> & Placement & { alignItemWithTrigg
 export function SelectContent({ class: look, side = "bottom", sideOffset = 4, align = "center", alignOffset = 0, alignItemWithTrigger = true, style, children, ...props }: SelectContentProps) {
   const { id, labels, multiple, modal, plain, begin } = $use(SelectContext);
   return (
-    <div
-      id={id}
-      popover="auto"
-      role="presentation"
-      data-slot="select-content"
-      data-side={side}
-      data-align={align}
-      data-modal={modal || undefined}
-      class={cn(
-        placed(side, align),
-        "over-trigger outline-none",
-        "cn-select-content cn-select-content-logical cn-menu-target cn-menu-translucent isolate z-50 max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto data-[align-trigger=true]:animate-none",
-        look,
-      )}
-      style={{ ...offsets(`--${id}`, sideOffset, alignOffset), ...(style as object | undefined) }}
-      {...props}
-      data-align-trigger={alignItemWithTrigger ? "true" : "false"}
-    >
-      <SelectScrollUpButton />
+    <div class="anchoring">
       <div
-        role="listbox"
-        id={`${id}-list`}
-        tabindex={-1}
-        aria-labelledby={labels.trigger}
-        aria-multiselectable={multiple || undefined}
-        class="outline-none"
-        use={select.with({ of: id, plain: plain || undefined, begin: begin || undefined })}
+        id={id}
+        popover="auto"
+        role="presentation"
+        data-slot="select-content"
+        data-side={side}
+        data-align={align}
+        data-modal={modal || undefined}
+        class={cn(
+          placed(side, align),
+          "over-trigger outline-none",
+          "cn-select-content cn-select-content-logical cn-menu-target cn-menu-translucent isolate z-50 max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto data-[align-trigger=true]:animate-none",
+          look,
+        )}
+        style={{ ...offsets(`--${id}`, sideOffset, alignOffset), ...(style as object | undefined) }}
+        {...props}
+        data-align-trigger={alignItemWithTrigger ? "true" : "false"}
       >
-        {children}
+        <SelectScrollUpButton />
+        <div
+          role="listbox"
+          id={`${id}-list`}
+          tabindex={-1}
+          aria-labelledby={labels.trigger}
+          aria-multiselectable={multiple || undefined}
+          class="outline-none"
+          use={select.with({ of: id, plain: plain || undefined, begin: begin || undefined })}
+        >
+          {children}
+        </div>
+        <SelectScrollDownButton />
       </div>
-      <SelectScrollDownButton />
     </div>
   );
 }

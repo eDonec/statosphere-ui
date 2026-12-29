@@ -162,7 +162,7 @@ An indicator that shows only when ticked is in the page from the start: `<span c
 
 CSS anchor positioning, no script. `placed(side, align)` gives the classes and `offsets(anchor, sideOffset, alignOffset)` the style, both from `lib/placement.ts`. The trigger has `style={{ "anchor-name": "--" + id }}`. shadcn's variables keep their names: `--anchor-width`, `--available-height`, `--transform-origin`. When the popup had to flip, `reflect()` of `behaviours/popup.ts` corrects `data-side`; it also sets `aria-expanded` and `data-popup-side` on the triggers.
 
-The popup stands alone in a `<div class="anchoring">`. Firefox places an anchored element by the direction of its parent and is wrong when the page runs the other way (`docs/upstream/firefox-anchor-in-rtl-parent.md`). The wrapper has the direction of the page and takes no room; `placed()` gives the popup its own direction back. See `MenuPopup`.
+The popup stands alone in a `<div class="anchoring">`. Firefox places an anchored element by the direction of its parent and is wrong when the page runs the other way (`docs/upstream/firefox-anchor-in-rtl-parent.md`). The wrapper has the direction of the page and takes no room; `placed()` gives the popup its own direction back. It also keeps the rules of a parent for its children off the popup, which shadcn has in a portal: `*:w-full` of a `Field` made the list of a Select as wide as the window. See `MenuPopup`.
 
 ## Exit animation
 
@@ -235,6 +235,8 @@ npm run pictures -- select-demo select-rtl --open --style all --both
 ```
 
 Builds the example of ours and the same file of the reference with React, opens both, and writes `.tmp/pictures/<name>-<style>.png`: ours, shadcn's and the difference in red. The number of pixels that differ is 0 for most, or some hundreds where text stands on a fraction of a pixel. When the accessibility trees differ, both are printed. Look at every example this way, in each style, in light and dark.
+
+Two differences of an open list are on purpose, both seen when the list has little room below its trigger. A Select over its trigger shows all rows that fit in the window; Base UI measures the list while it still hangs below the trigger, and hides rows that would fit until the visitor scrolls. A Combobox fills the room down to 5 pixels from the edge; shadcn takes 36 pixels off for a search field in the popup, also when there is none. The text of an open menu or list can differ on every letter with the shapes the same: Chromium smooths ours in colour and shadcn's in grey.
 
 `node scripts/port-example.ts dialog-demo` writes a first draft of an example from the reference: imports, attribute names, `useState`, translations. Read it before you keep it.
 

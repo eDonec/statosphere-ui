@@ -1,5 +1,5 @@
 import { choice, isOff as off, labelled, nameOf, optionAt } from "./choice";
-import { isRtl, reflect } from "./popup";
+import { isRtl, reflect, shield } from "./popup";
 import { isLetter, typeahead } from "./typeahead";
 
 export interface SelectOptions {
@@ -27,6 +27,7 @@ export default (list: HTMLElement, { plain, begin, of: id }: SelectOptions) => {
   let dragged = 0;
   let own = false;
   let scrolling: Timer;
+  shield(popup, signal);
 
   const isOpen = (): boolean => popup.matches(":popover-open");
   const fixed = (): boolean => trigger.matches(":disabled, [aria-readonly=true]");
@@ -62,7 +63,11 @@ export default (list: HTMLElement, { plain, begin, of: id }: SelectOptions) => {
     const bottom = list.scrollTop < list.scrollHeight - list.clientHeight - 1;
     for (const arrow of arrows) arrow.hidden = popup.dataset.modal === "touch" || !("over" in popup.dataset) || !(arrow.dataset.scroll === "-1" ? top : bottom);
   };
-  const zoomOf = (): number => popup.currentCSSZoom ?? 1;
+  const zoomOf = (): number => {
+    let zoom = 1;
+    for (let at: Element | null = popup; at; at = at.parentElement) zoom *= +getComputedStyle(at).zoom || 1;
+    return zoom;
+  };
   const screenOf = (zoom: number): [number, number] => [document.documentElement.clientWidth / zoom, document.documentElement.clientHeight / zoom];
   const settle = (): void => {
     delete popup.dataset.over;

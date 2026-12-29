@@ -57,22 +57,24 @@ export type PopoverContentProps = Omit<Props<"div">, "id"> & Placement;
 export function PopoverContent({ side = "bottom", align = "center", sideOffset = 4, alignOffset = 0, class: look, style, ...props }: PopoverContentProps) {
   const { id, modal, open } = $use(PopoverContext);
   return (
-    <div
-      id={id}
-      popover="auto"
-      role="dialog"
-      tabindex={-1}
-      aria-labelledby={`${id}-title`}
-      aria-describedby={`${id}-description`}
-      data-slot="popover-content"
-      data-side={side}
-      data-align={align}
-      data-modal={modal ? "" : undefined}
-      class={cn(placed(side, align), "cn-popover-content cn-popover-content-logical z-50 w-72 origin-(--transform-origin) outline-hidden", look)}
-      style={{ ...offsets(`--${id}`, sideOffset, alignOffset), ...(style as object | undefined) }}
-      {...props}
-      use={popover.with({ open: open || undefined })}
-    />
+    <div class="anchoring">
+      <div
+        id={id}
+        popover="auto"
+        role="dialog"
+        tabindex={-1}
+        aria-labelledby={`${id}-title`}
+        aria-describedby={`${id}-description`}
+        data-slot="popover-content"
+        data-side={side}
+        data-align={align}
+        data-modal={modal ? "" : undefined}
+        class={cn(placed(side, align), "cn-popover-content cn-popover-content-logical z-50 w-72 origin-(--transform-origin) outline-hidden", look)}
+        style={{ ...offsets(`--${id}`, sideOffset, alignOffset), ...(style as object | undefined) }}
+        {...props}
+        use={popover.with({ open: open || undefined })}
+      />
+    </div>
   );
 }
 

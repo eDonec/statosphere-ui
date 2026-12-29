@@ -334,28 +334,30 @@ export type ComboboxContentProps = Props<"div"> & Placement & { anchor?: string 
 export function ComboboxContent({ class: look, side = "bottom", sideOffset = 6, align = "start", alignOffset = 0, anchor, style, children, ...props }: ComboboxContentProps) {
   const { id, parts, modal, options } = $use(ComboboxContext);
   return (
-    <div
-      id={id}
-      popover="manual"
-      role={parts.outside ? "presentation" : "dialog"}
-      tabindex={-1}
-      aria-labelledby={parts.outside ? undefined : parts.control}
-      data-slot="combobox-content"
-      data-side={side}
-      data-align={align}
-      data-chips={anchor !== undefined || parts.chips ? "true" : "false"}
-      data-modal={modal || undefined}
-      class={cn(
-        placed(side, align),
-        "outline-none",
-        "cn-combobox-content cn-combobox-content-logical cn-menu-target cn-menu-translucent group/combobox-content max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] origin-(--transform-origin) data-[chips=true]:min-w-(--anchor-width)",
-        look,
-      )}
-      style={{ ...offsets(anchor ?? `--${id}`, sideOffset, alignOffset), ...(style as object | undefined) }}
-      {...props}
-      use={combobox.with(options)}
-    >
-      <Inside.Provider value={true}>{children}</Inside.Provider>
+    <div class="anchoring">
+      <div
+        id={id}
+        popover="manual"
+        role={parts.outside ? "presentation" : "dialog"}
+        tabindex={-1}
+        aria-labelledby={parts.outside ? undefined : parts.control}
+        data-slot="combobox-content"
+        data-side={side}
+        data-align={align}
+        data-chips={anchor !== undefined || parts.chips ? "true" : "false"}
+        data-modal={modal || undefined}
+        class={cn(
+          placed(side, align),
+          "outline-none",
+          "cn-combobox-content cn-combobox-content-logical cn-menu-target cn-menu-translucent group/combobox-content max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] origin-(--transform-origin) data-[chips=true]:min-w-(--anchor-width)",
+          look,
+        )}
+        style={{ ...offsets(anchor ?? `--${id}`, sideOffset, alignOffset), ...(style as object | undefined) }}
+        {...props}
+        use={combobox.with(options)}
+      >
+        <Inside.Provider value={true}>{children}</Inside.Provider>
+      </div>
     </div>
   );
 }

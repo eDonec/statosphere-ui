@@ -1,4 +1,4 @@
-import { inside, isRtl, leave, opener, type Point, reflect, triggersOf } from "./popup";
+import { inside, isRtl, leave, opener, type Point, reflect, shield, triggersOf } from "./popup";
 
 export interface MenuOptions {
   still?: boolean;
@@ -179,6 +179,7 @@ export function startMenu(menu: HTMLElement, { still, plain, escapeAll, open, la
     if (isOpen(popupOf(item))) popupOf(item).focus({ preventScroll: true });
   });
 
+  shield(menu, signal);
   openers(show, isOpen, itemOf, listen);
   if (open) show(menu);
   reflect(menu, isOpen(menu));

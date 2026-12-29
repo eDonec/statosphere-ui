@@ -1,4 +1,4 @@
-import { reflect, tabbables, triggersOf } from "./popup";
+import { reflect, shield, tabbables, triggersOf } from "./popup";
 
 export default (popup: HTMLElement, { open }: { open?: boolean }) => {
   const stop = new AbortController();
@@ -6,6 +6,7 @@ export default (popup: HTMLElement, { open }: { open?: boolean }) => {
   const triggers = triggersOf(popup);
   let touched = false;
   let source: HTMLElement | undefined;
+  shield(popup, signal);
 
   popup.addEventListener(
     "toggle",

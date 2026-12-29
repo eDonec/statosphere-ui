@@ -82,8 +82,10 @@ export type TooltipContentProps = Omit<Props<"div">, "id"> & Placement;
 
 function TooltipPopup({ children, options, ...props }: Props<"div"> & { options: HoverOptions; children?: Children }) {
   return (
-    <div popover="manual" data-slot="tooltip-content" {...props} use={hover.with(options)}>
-      {children}
+    <div class="anchoring">
+      <div popover="manual" data-slot="tooltip-content" {...props} use={hover.with(options)}>
+        {children}
+      </div>
     </div>
   );
 }

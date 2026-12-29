@@ -1,4 +1,5 @@
 import { Slot } from "statosphere";
+import asButton from "../behaviours/as-button.client";
 import refusePress from "../behaviours/refuse-press.client";
 import type { Props } from "../lib/props";
 import { cn } from "../lib/cn";
@@ -38,22 +39,24 @@ export function Button({
   variant = "default",
   size = "default",
   focusableWhenDisabled = false,
+  nativeButton = true,
   disabled,
   render,
   children,
   ...props
-}: ButtonProps & { focusableWhenDisabled?: boolean }) {
+}: ButtonProps & { focusableWhenDisabled?: boolean; nativeButton?: boolean }) {
   const own = cn(base, look);
   return (
     <Slot
       of={render ?? <button type="button" />}
       data-slot="button"
-      aria-disabled={focusableWhenDisabled && disabled ? "true" : undefined}
-      data-disabled={focusableWhenDisabled && disabled ? "" : undefined}
-      use={focusableWhenDisabled ? refusePress : undefined}
-      tabindex={focusableWhenDisabled ? 0 : undefined}
+      role={nativeButton ? undefined : "button"}
+      aria-disabled={(focusableWhenDisabled || !nativeButton) && disabled ? "true" : undefined}
+      data-disabled={(focusableWhenDisabled || !nativeButton) && disabled ? "" : undefined}
+      use={nativeButton ? (focusableWhenDisabled ? refusePress : undefined) : asButton}
+      tabindex={focusableWhenDisabled ? 0 : nativeButton ? undefined : disabled ? -1 : 0}
       {...props}
-      disabled={!focusableWhenDisabled && disabled}
+      disabled={nativeButton && !focusableWhenDisabled && disabled}
       class={`${own} ${looks.variant[variant]} ${looks.size[size]}`}
     >
       {children}

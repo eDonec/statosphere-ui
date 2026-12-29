@@ -1,19 +1,21 @@
 import { Slot } from "statosphere";
+import asButton from "../behaviours/as-button.client";
 import { cn } from "../lib/cn";
 import { show } from "../lib/collapsible";
 import type { Props } from "../lib/props";
-import type { PartProps } from "../lib/slot";
+import type { ButtonPartProps, Render } from "../lib/slot";
 
 const CollapsibleRoot = $context<{ id: string; open: boolean; disabled: boolean }>();
 
 export type CollapsibleProps = Props<"div"> & {
+  render?: Render;
   defaultOpen?: boolean;
   disabled?: boolean;
   onOpenChange?: (open: boolean, event: Event) => void;
   open?: boolean | null;
 };
 
-export function Collapsible({ open = null, defaultOpen = false, disabled = false, onClick, onOpenChange, children, ...props }: CollapsibleProps) {
+export function Collapsible({ open = null, defaultOpen = false, disabled = false, onClick, onOpenChange, render, children, ...props }: CollapsibleProps) {
   const id = $id();
   let first = $state(open ?? defaultOpen);
   let own = $state(defaultOpen);
@@ -43,7 +45,8 @@ export function Collapsible({ open = null, defaultOpen = false, disabled = false
     return () => root.removeEventListener("beforematch", match);
   });
   return (
-    <div
+    <Slot
+      of={render ?? <div />}
       ref={root}
       data-slot="collapsible"
       data-collapsible
@@ -57,11 +60,11 @@ export function Collapsible({ open = null, defaultOpen = false, disabled = false
       }}
     >
       <CollapsibleRoot.Provider value={{ id, open: first, disabled }}>{children}</CollapsibleRoot.Provider>
-    </div>
+    </Slot>
   );
 }
 
-export function CollapsibleTrigger({ disabled: own = false, render, children, ...props }: PartProps) {
+export function CollapsibleTrigger({ disabled: own = false, nativeButton = true, render, children, ...props }: ButtonPartProps) {
   const { id, open, disabled: off } = $use(CollapsibleRoot);
   const disabled = own || off;
   return (
@@ -71,6 +74,9 @@ export function CollapsibleTrigger({ disabled: own = false, render, children, ..
       data-collapsible-trigger=""
       data-panel-open={open ? "" : undefined}
       data-disabled={disabled ? "" : undefined}
+      role={nativeButton ? undefined : "button"}
+      tabindex={nativeButton ? undefined : disabled ? -1 : 0}
+      use={nativeButton ? undefined : asButton}
       aria-disabled={disabled || undefined}
       aria-expanded={open}
       aria-controls={open ? id : undefined}

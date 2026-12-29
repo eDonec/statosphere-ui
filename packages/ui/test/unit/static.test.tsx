@@ -7,6 +7,7 @@ import { Badge } from "@statosphere/ui/badge";
 import { BreadcrumbLink } from "@statosphere/ui/breadcrumb";
 import { Button } from "@statosphere/ui/button";
 import { ButtonGroup, ButtonGroupText } from "@statosphere/ui/button-group";
+import { Collapsible } from "@statosphere/ui/collapsible";
 import { Direction, DirectionProvider } from "@statosphere/ui/direction";
 import { Field, FieldError, FieldSeparator } from "@statosphere/ui/field";
 import { Input } from "@statosphere/ui/input";

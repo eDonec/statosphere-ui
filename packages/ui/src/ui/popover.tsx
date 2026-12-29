@@ -1,3 +1,4 @@
+import asButton from "../behaviours/as-button.client";
 import hover from "../behaviours/hover.client";
 import popover from "../behaviours/popover.client";
 import popoverFocus from "../behaviours/popover-focus.client";
@@ -10,7 +11,7 @@ import { type Placement, offsets, placed } from "../lib/placement";
 import { FirstTrigger, Opening, type OpenProps } from "../lib/opening";
 import type { Props } from "../lib/props";
 import { styled } from "../lib/style";
-import type { PartProps } from "../lib/slot";
+import type { ButtonPartProps } from "../lib/slot";
 
 interface Root {
   id: string;
@@ -63,9 +64,9 @@ export function Popover({ id: given, handle, modal = false, open, defaultOpen = 
   );
 }
 
-export type PopoverTriggerProps = PartProps & { handle?: string; openOnHover?: boolean; delay?: number; closeDelay?: number };
+export type PopoverTriggerProps = ButtonPartProps & { handle?: string; openOnHover?: boolean; delay?: number; closeDelay?: number };
 
-export function PopoverTrigger({ handle, openOnHover = false, delay = 300, closeDelay = 0, disabled, render, style, children, ...props }: PopoverTriggerProps) {
+export function PopoverTrigger({ handle, openOnHover = false, delay = 300, closeDelay = 0, nativeButton = true, disabled, "data-off": refused, render, style, children, ...props }: PopoverTriggerProps & { "data-off"?: string }) {
   const root = $use(PopoverContext);
   const id = handle ?? root.id;
   if (!id) throw new Error("A trigger that stands outside its popover needs `handle`, the `handle` or `id` of the popover.");
@@ -78,13 +79,17 @@ export function PopoverTrigger({ handle, openOnHover = false, delay = 300, close
       aria-haspopup="dialog"
       aria-expanded="false"
       popovertarget={id}
-      disabled={!!disabled}
+      role={nativeButton ? undefined : "button"}
+      tabindex={nativeButton ? undefined : disabled ? -1 : 0}
+      aria-disabled={!nativeButton && disabled ? "true" : undefined}
+      use={nativeButton ? undefined : asButton}
+      disabled={nativeButton && !!disabled}
       style={styled({ "--a-open": `--${id}` }, style)}
       data-popup={openOnHover ? id : undefined}
       data-delay={openOnHover ? delay : undefined}
       data-close-delay={openOnHover ? closeDelay : undefined}
-      data-off={openOnHover && disabled ? "" : undefined}
       {...props}
+      data-off={openOnHover ? (disabled ? "" : undefined) : refused}
     >
       {children}
     </Slot>

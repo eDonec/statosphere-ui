@@ -78,9 +78,9 @@ export function TooltipTrigger({ handle, delay, closeDelay, closeOnClick = true,
       data-delay={delay ?? group?.delay ?? 600}
       data-close-delay={closeDelay ?? group?.closeDelay ?? 0}
       data-keep={closeOnClick ? undefined : ""}
-      data-off={off || disabled ? "" : undefined}
       style={styled({ "--a-over": `--${id},` }, style)}
       {...props}
+      data-off={off || disabled ? "" : undefined}
     >
       {children}
     </Slot>

@@ -1,7 +1,7 @@
 import { cn } from "../lib/cn";
 import { lasting, Modal, ModalClose, ModalDescription, type ModalFocus, ModalPortal, ModalRoot, type ModalRootProps, ModalTitle, ModalTrigger, type ModalTriggerProps, naming } from "../lib/modal";
 import type { Props } from "../lib/props";
-import type { PartProps } from "../lib/slot";
+import type { ButtonPartProps } from "../lib/slot";
 import { Button, type ButtonProps, buttonVariants } from "./button";
 
 export type AlertDialogProps = Omit<ModalRootProps, "modal" | "disablePointerDismissal">;
@@ -92,6 +92,6 @@ export function AlertDialogAction({ class: look, ...props }: ButtonProps) {
   return <Button data-slot="alert-dialog-action" class={cn("cn-alert-dialog-action", look)} {...props} />;
 }
 
-export function AlertDialogCancel({ class: look, variant = "outline", size = "default", render, ...props }: PartProps & Pick<ButtonProps, "variant" | "size">) {
+export function AlertDialogCancel({ class: look, variant = "outline", size = "default", render, ...props }: ButtonPartProps & Pick<ButtonProps, "variant" | "size">) {
   return <ModalClose data-slot="alert-dialog-cancel" class={cn(!render && buttonVariants({ variant, size }), "cn-alert-dialog-cancel", look)} render={render} {...props} />;
 }

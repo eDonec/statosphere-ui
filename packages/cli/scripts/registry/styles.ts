@@ -3,6 +3,13 @@ import type { StyleMap } from "../../src/styles/create-style-map.ts";
 
 const STYLE_SCOPE = /^&:where\(\.style-[\w-]+ \*\)$/;
 
+const starred = (params: string): string =>
+  params
+    .replaceAll(/\[&([>_])\*\[data-([\w-]+)([^\]]*)\]\]:/g, (_, by: string, name: string, state: string) => `[&${by}*]:data-${state ? `[${name}${state}]` : name}:`)
+    .replaceAll(/\[&([>_]):is\(((?:[^()]|\([^()]*\))*)\)\]:/g, "[&$1*]:[$2]:")
+    .replaceAll("[&_*]:", "**:")
+    .replaceAll("[&>*]:", "*:");
+
 export function readStyleMap(css: string): StyleMap {
   const styles: StyleMap = {};
   postcss.parse(css).walkAtRules("utility", (utility) => {
@@ -11,7 +18,7 @@ export function readStyleMap(css: string): StyleMap {
       const variants = getSelectors(apply, utility)
         .map((selector) => `[${selector.replace(/\s+/g, "_")}]:`)
         .join("");
-      const names = apply.params.replaceAll("[&_*]:", "**:").replaceAll("[&>*]:", "*:").split(/\s+/);
+      const names = starred(apply.params).split(/\s+/);
       classes.push(...names.map((name) => `${variants}${name}`));
     });
     if (classes.length > 0) {

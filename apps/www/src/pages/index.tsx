@@ -24,7 +24,7 @@ export default function Home() {
       <script type="application/ld+json">{JSON.stringify(data).replaceAll("<", "\\u003c")}</script>
       <Hero
         wide
-        class="md:**:[.container]:pb-8 lg:**:[.container]:pb-12"
+        class="md:[&_*]:[.container]:pb-8 lg:[&_*]:[.container]:pb-12"
         title={title}
         description={description}
         first={{ href: "/docs/installation/", label: "Get Started" }}

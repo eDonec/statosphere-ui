@@ -1,5 +1,6 @@
 import { choice, isOff as off, labelled, nameOf, optionAt } from "./choice";
-import { clickedOutside, isRtl, reflect, resized, seen, shield } from "./popup";
+import { clickedOutside, isRtl, reflect, resized, seen } from "./popup";
+import { shield } from "./shield";
 import { isLetter, typeahead } from "./typeahead";
 
 export interface ComboboxOptions {

@@ -127,6 +127,12 @@ test("the code of the chosen theme opens and is copied", async ({ page, context 
   expect(copied).toContain("\n.dark {\n");
 });
 
+test("a star variant on a component wins over the one that the component writes", async ({ page }) => {
+  await page.goto("/examples/dashboard/");
+  const value = page.locator("[data-slot=select-trigger][aria-label=Reviewer] > [data-slot=select-value]").first();
+  await expect(value).toHaveCSS("display", "block");
+});
+
 test("the dashboard hides a column, turns a tab and opens a section", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/examples/dashboard/");

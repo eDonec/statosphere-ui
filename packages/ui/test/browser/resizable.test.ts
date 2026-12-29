@@ -32,7 +32,7 @@ const drag = async (page: Page, panels: [string, string], x: number, y = 0) => {
   await page.mouse.up();
 };
 
-const cursor = (page: Page) => page.evaluate(() => getComputedStyle(document.body).cursor);
+const cursor = (page: Page) => page.evaluate(() => getComputedStyle([...document.querySelectorAll(":hover")].at(-1)!).cursor);
 
 test.describe("default panel sizes", () => {
   for (const [name, file, left, right] of [

@@ -28,7 +28,7 @@ export const PageHeaderDescription = ({ class: look, ...props }: Props<"p">) => 
 );
 
 export const PageActions = ({ class: look, ...props }: Props<"div">) => (
-  <div class={cn("flex w-full items-center justify-center gap-2 pt-2 **:data-[slot=button]:shadow-none", look)} {...props} />
+  <div class={cn("flex w-full items-center justify-center gap-2 pt-2 [&_[data-slot=button]]:shadow-none", look)} {...props} />
 );
 
 interface Action {

@@ -24,7 +24,7 @@ const arrow = (event: KeyboardEvent & { currentTarget: HTMLElement }) => {
 
 export function CodeTabs({ children }: { children: Children }) {
   return (
-    <div data-slot="tabs" data-not-typeset-root class="relative mt-6 flex w-full flex-col gap-2 *:[[role=tablist]]:gap-6">
+    <div data-slot="tabs" data-not-typeset-root class="relative mt-6 flex w-full flex-col gap-2 [&>[role=tablist]]:gap-6">
       <Kind.Provider value={{ id: $id(), installation: true }}>{children}</Kind.Provider>
     </div>
   );
@@ -97,7 +97,7 @@ export function TabsTrigger({ value, children }: { value: string; children: Chil
   );
 }
 
-const panel = "relative flex-1 outline-none [&_h3]:text-base [&_h3]:font-medium *:[figure]:first:mt-0 [&>.steps]:mt-6";
+const panel = "relative flex-1 outline-none [&_h3]:text-base [&_h3]:font-medium [&>figure]:first:mt-0 [&>.steps]:mt-6";
 
 function ChosenPanel({ id, value, children }: { id: string; value: string; children: Children }) {
   const chosen = $use(Chosen);

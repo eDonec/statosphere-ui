@@ -231,6 +231,32 @@ test("the tasks sort, filter, hide a column, select and turn the page", async ({
   await expect(rows).toHaveCount(50);
 });
 
+test("the sections of the dashboard turn the page, are selected and change places", async ({ page }) => {
+  test.slow();
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/examples/dashboard/");
+  const rows = page.getByRole("tabpanel", { name: "Outline" }).locator("tbody tr");
+  await expect(rows).toHaveCount(10);
+  await expect(rows.first()).toContainText("Cover page");
+  await rows.first().getByRole("button", { name: "Drag to reorder" }).focus();
+  await page.keyboard.press("Space");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Space");
+  await expect(rows.nth(1)).toContainText("Cover page");
+  const handle = await rows.nth(1).getByRole("button", { name: "Drag to reorder" }).boundingBox();
+  const goal = await rows.nth(3).boundingBox();
+  await page.mouse.move(handle!.x + 5, handle!.y + 5);
+  await page.mouse.down();
+  await page.mouse.move(handle!.x + 5, goal!.y + goal!.height / 2, { steps: 5 });
+  await page.mouse.up();
+  await expect(rows.nth(3)).toContainText("Cover page");
+  await rows.nth(3).getByRole("checkbox").check();
+  await expect(page.getByText("1 of 68 row(s) selected.")).toBeVisible();
+  await page.getByRole("button", { name: "Go to last page" }).click();
+  await expect(rows).toHaveCount(8);
+  await expect(page.getByRole("button", { name: "Go to next page" })).toBeDisabled();
+});
+
 for (const path of ["/", "/colors/", "/examples/authentication/", "/examples/dashboard/", "/examples/tasks/", "/examples/playground/", "/examples/rtl/", "/404.html"]) {
   for (const width of [360, 768, 1440]) {
     test(`${path} at ${width} has no error and fits the window`, async ({ page }) => {

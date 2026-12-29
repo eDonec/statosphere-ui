@@ -17,8 +17,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@statosphere/ui/select"
-import { Separator } from "@statosphere/ui/separator"
-import { Icon } from "@statosphere/ui/icons"
 
 export interface Section {
   id: number
@@ -89,22 +87,6 @@ export function SectionEditor({ item }: { item: Section }) {
         </DrawerDescription>
       </DrawerHeader>
       <div class="flex flex-col gap-4 overflow-y-auto px-4 text-sm">
-        <div class="contents max-md:hidden">
-          <div data-later="chart" class="aspect-video w-full" />
-          <Separator />
-          <div class="grid gap-2">
-            <div class="flex gap-2 leading-none font-medium">
-              Trending up by 5.2% this month{" "}
-              <Icon lucide="TrendingUpIcon" tabler="IconTrendingUp" hugeicons="ChartUpIcon" phosphor="TrendUpIcon" remixicon="RiArrowUpLine" class="size-4" />
-            </div>
-            <div class="text-muted-foreground">
-              Showing total visitors for the last 6 months. This is just some
-              random text to test the layout. It spans multiple lines and should
-              wrap around.
-            </div>
-          </div>
-          <Separator />
-        </div>
         <form
           class="flex flex-col gap-4"
           onSubmit={(event) => event.preventDefault()}

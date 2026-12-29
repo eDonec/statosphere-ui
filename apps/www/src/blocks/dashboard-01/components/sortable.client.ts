@@ -45,6 +45,7 @@ export default (root: HTMLElement) => {
     if (!drop || from === to) return
     root.dispatchEvent(
       new CustomEvent("rowmove", {
+        bubbles: true,
         detail: { from: row.dataset.row, to: target.dataset.row },
       })
     )

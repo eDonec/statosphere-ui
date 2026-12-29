@@ -251,9 +251,9 @@ export function DataTable({ data }: { data: Section[] }) {
                     </TableCell>
                     <TableCell>
                       <DrawerTrigger
-                        onClick={() => (edited = { ...item })}
                         render={
                           <Button
+                            onClick={() => (edited = { ...item })}
                             variant="link"
                             class="w-fit px-0 text-start text-foreground"
                           />

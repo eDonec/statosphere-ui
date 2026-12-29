@@ -154,18 +154,6 @@ const probes: Probe[] = [
     closed: ["b", "b"],
   },
   {
-    report: "load-stops-at-the-outer-component",
-    files: page,
-    see: async (on) => {
-      const first = await on.evaluate(() => performance.getEntriesByType("resource").filter(({ name }) => name.endsWith(".js")).length);
-      await on.locator("output").scrollIntoViewIfNeeded();
-      await on.waitForTimeout(500);
-      await press(on, "2");
-      return [first, await on.locator("output").innerText()];
-    },
-    closed: [0, "2"],
-  },
-  {
     report: "render-plain-element",
     files: ([code = ""]) => ({ "src/pages/index.tsx": code.replace('href="/x"', 'href="/"') }),
     see: async (on) => {

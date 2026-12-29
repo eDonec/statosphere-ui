@@ -50,7 +50,7 @@
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > a press beside the input closes"
     },
     "<Combobox.Root /> > does not cause infinite re-renders when items becomes undefined": {
-      "open": "docs/upstream/function-of-the-root-in-a-row.md"
+      "ported": "packages/ui/test/browser/changing-rows.test.ts > rows that the page changes > an open Combobox whose rows all go says that there are none"
     },
     "<Combobox.Root /> > hides the trigger when popup is open with input outside the popup": {
       "excluded": "Base UI hides the rest of the page from assistive technology while the list is open, so it adds hidden buttons to get out. The page stays in reach here, and nothing has to be added."
@@ -372,10 +372,10 @@
       "open": "docs/upstream/function-of-the-root-in-a-row.md"
     },
     "<Combobox.Root /> > prop: filteredItems > uses filteredItems when items prop is omitted": {
-      "open": "docs/upstream/function-of-the-root-in-a-row.md"
+      "ported": "packages/ui/test/browser/changing-rows.test.ts > rows that the page changes > a Combobox with rows and no items shows them all again after a choice"
     },
     "<Combobox.Root /> > prop: filteredItems > highlights the externally filtered item order when filtering reorders items": {
-      "open": "docs/upstream/function-of-the-root-in-a-row.md"
+      "ported": "packages/ui/test/browser/changing-rows.test.ts > rows that the page changes > the first row of the new order is highlighted"
     },
     "<Combobox.Root /> > prop: openOnInputClick > opens on input click by default": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > opening > a click on the input or the button opens, the button closes"
@@ -647,10 +647,10 @@
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > values that are objects > are compared, named and sent by the functions of the page"
     },
     "<Combobox.Root /> > prop: isItemEqualToValue > does not call comparator with undefined when items load asynchronously after opening": {
-      "open": "docs/upstream/function-of-the-root-in-a-row.md"
+      "ported": "packages/ui/test/browser/changing-rows.test.ts > rows that the page changes > a Combobox whose rows come after it opened compares only items that are there"
     },
     "<Combobox.Root /> > prop: isItemEqualToValue > keeps showing items after selecting in controlled input-inside-popup async load flow": {
-      "open": "docs/upstream/function-of-the-root-in-a-row.md"
+      "ported": "packages/ui/test/browser/changing-rows.test.ts > rows that the page changes > a Combobox with its field inside keeps rows that came late after a choice"
     },
     "<Combobox.Root /> > prop: highlightItemOnHover > highlights an item on mouse move by default": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > choosing > the mouse highlights, unless told not to"

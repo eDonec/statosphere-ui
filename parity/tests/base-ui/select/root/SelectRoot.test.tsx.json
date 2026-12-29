@@ -353,22 +353,22 @@
       "ported": "packages/ui/test/browser/select.test.ts > Select > rows that change > a value whose row goes away falls back to the first value, then to none"
     },
     "<Select.Root /> > dynamic items > resets via onValueChange and does not break in controlled mode when the selected item is removed": {
-      "open": "docs/upstream/function-of-the-root-in-a-row.md"
+      "ported": "packages/ui/test/browser/changing-rows.test.ts > rows that the page changes > a controlled Select whose value leaves the list asks for null and has nothing selected"
     },
     "<Select.Root /> > dynamic items > resets aligned positioning after controlled value reset and option replacement": {
-      "open": "docs/upstream/function-of-the-root-in-a-row.md"
+      "ported": "packages/ui/test/browser/changing-rows.test.ts > rows that the page changes > a Select over its trigger starts at the top after the value is reset and the rows are replaced"
     },
     "<Select.Root /> > dynamic items > resets aligned positioning when value reset, option replacement, and controlled open happen together": {
-      "open": "docs/upstream/function-of-the-root-in-a-row.md"
+      "ported": "packages/ui/test/browser/changing-rows.test.ts > rows that the page changes > a Select over its trigger starts at the top when it is reset, replaced and opened together"
     },
     "<Select.Root /> > dynamic items > resets aligned positioning when a stale controlled value, option replacement, and controlled open happen together": {
-      "open": "docs/upstream/function-of-the-root-in-a-row.md"
+      "ported": "packages/ui/test/browser/changing-rows.test.ts > rows that the page changes > a Select over its trigger starts at the top when a value that is gone stays and it is opened"
     },
     "<Select.Root /> > dynamic items > falls back to null when both selected and initial default are removed (uncontrolled)": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > rows that change > a value whose row goes away falls back to the first value, then to none"
     },
     "<Select.Root /> > dynamic items > falls back to null when both selected and initial default are removed (controlled)": {
-      "open": "docs/upstream/function-of-the-root-in-a-row.md"
+      "ported": "packages/ui/test/browser/changing-rows.test.ts > rows that the page changes > a controlled Select falls back to null when both the choice and the first value leave"
     },
     "<Select.Root /> > typeahead > does not trigger selection when Space is pressed during text navigation": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > Space while typing belongs to the text"

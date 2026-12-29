@@ -482,6 +482,8 @@ test("the boards of Sera have its look and answer", async ({ page }) => {
   await page.getByRole("button", { name: "Last 30 days" }).click();
   await page.getByRole("menuitemradio", { name: "This month" }).click();
   await expect(page.getByRole("button", { name: "This month" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("menuitemradio", { name: "This month" })).toBeHidden();
 
   const asset = page.locator("button[aria-pressed]", { has: page.locator("p") }).nth(2);
   const name = (await asset.locator("p").first().textContent())!;

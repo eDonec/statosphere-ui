@@ -89,7 +89,7 @@ for (const [name, trigger, how] of popups)
 for (const name of ["dialog", "alert-dialog", "sheet", "drawer"])
   test(`a ${name} restyles the page once when it opens and once when it closes`, async ({ page }) => {
     await visit(page, name);
-    const at = page.locator(`main [data-slot="${name}-trigger"]`).first();
+    const at = page.locator(`main [data-slot="${name}-trigger"]`).locator("visible=true").first();
     const open = page.locator("dialog[open]");
     await at.scrollIntoViewIfNeeded();
     for (let round = 0; round < 2; round += 1) {

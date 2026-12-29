@@ -36,6 +36,22 @@ Options of `site.ts`: `--loads 10`, `--cpu 1`, `--folder`, `--as`, `--part nav` 
 
 Milliseconds are only worth reading from a machine that does nothing else. Elements restyled, layouts and forced layouts do not depend on the load of the machine.
 
+## One style file a site
+
+A site loads one style file of the library, not several. Each style adds about 1,400 rules, about 230 KB unpacked, and the browser matches all of them whenever it restyles a page. Our own website loaded four and showed one. Since commit 9bb768af every page gets one stylesheet that all pages share and a small one with only the styles it shows; `docs/conventions.md`, "Styles of the website", says how.
+
+These figures come from that change, not from this harness. All stylesheets of a first visit, gzip:
+
+| Page | Before | After |
+| --- | --- | --- |
+| Docs | 107.2 KB | 77.3 KB |
+| Home | 105.5 KB | 77.0 KB |
+| Examples | 105.5 KB | 77.1 KB |
+| Blocks | 107.0 KB | 78.8 KB |
+| Create | 115.1 KB | 85.8 KB |
+
+The number of elements restyled when a dialog opens is the same before and after, 1,039. What one restyle costs in time with fewer rules is not measured yet on a quiet machine.
+
 ## Results of 29 December 2026
 
 Ours is the production build of commit 4f6982cc, served from localhost. shadcn's is its live site, ui.shadcn.com under `docs/components/base/`, over the network. A press on a loaded page needs no network on ours; on shadcn's a first use may fetch code. Chromium of Playwright without a window, 1400 by 1000, Windows 11 with 24 processors, processor at normal speed. All times are medians in milliseconds from the input event to after the frame that first shows the result.

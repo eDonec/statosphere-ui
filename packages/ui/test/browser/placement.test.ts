@@ -70,7 +70,7 @@ test.describe("placing in a small window", () => {
       expect(box.y).toBeCloseTo(wanted, 0);
     });
 
-  test("the window can get narrower while it is open", async ({ page, visit }) => {
+  test("it stays open when the window changes its size", async ({ page, visit }) => {
     for (const align of ["start", "end"]) {
       await page.setViewportSize({ width: 1280, height: 420 });
       await visit("popover/OtherWay");

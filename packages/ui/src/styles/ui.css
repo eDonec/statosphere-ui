@@ -51,6 +51,11 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+@property --cmdk-list-height {
+  syntax: "*";
+  inherits: false;
+}
+
 @property --scroll-area-overflow-x-start {
   syntax: "<length>";
   inherits: false;

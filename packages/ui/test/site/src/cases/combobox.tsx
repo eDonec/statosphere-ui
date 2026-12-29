@@ -509,3 +509,12 @@ export const Parts = () => (
     </Combobox>
   </div>
 );
+
+export const ListHandler = () => (
+  <Combobox items={["Apple", "Banana"]}>
+    <ComboboxInput aria-label="Fruit" />
+    <ComboboxContent>
+      <ComboboxList onPointerMove={() => record("move", true)}>{(name: string) => <ComboboxItem value={name}>{name}</ComboboxItem>}</ComboboxList>
+    </ComboboxContent>
+  </Combobox>
+);

@@ -391,15 +391,18 @@ export function ComboboxList({ class: look, children, ...props }: ComboboxListPr
     "aria-multiselectable": multiple || undefined,
     "data-slot": "combobox-list",
     class: cn("cn-combobox-list overflow-y-auto overscroll-contain", look),
-    ...props,
   } as const;
   if (options.inline && !inside)
     return (
-      <div {...attributes} use={combobox.with(options)}>
+      <div {...attributes} {...props} use={combobox.with(options)}>
         {rows(children, items)}
       </div>
     );
-  return <div {...attributes}>{rows(children, items)}</div>;
+  return (
+    <div {...attributes} {...props}>
+      {rows(children, items)}
+    </div>
+  );
 }
 
 export type ComboboxItemProps = Omit<Props<"div">, "disabled"> & { value?: unknown; disabled?: boolean };

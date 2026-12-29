@@ -33,3 +33,99 @@ Options of `run.ts`: `--only dialog,select`, `--loads 8`, `--later 2`, `--cpu 1,
 ## Times and counts
 
 Milliseconds are only worth reading from a machine that does nothing else. Elements restyled, layouts and forced layouts do not depend on the load of the machine.
+
+## Results of 29 December 2026
+
+Ours is the production build of commit 4f6982cc, served from localhost. shadcn's is its live site, ui.shadcn.com under `docs/components/base/`, over the network. A press on a loaded page needs no network on ours; on shadcn's a first use may fetch code. Chromium of Playwright without a window, 1400 by 1000, Windows 11 with 24 processors, processor at normal speed. All times are medians in milliseconds from the input event to after the frame that first shows the result.
+
+Both pages are pressed with the same selector, which takes the first visible match inside a preview. The pages differ in size: the elements restyled show how much of the page a press touches.
+
+### Every row
+
+One load a row: the first use, then six later uses. Closing is not in the table, because it was mended after this build.
+
+| Row | Ours, first | Ours, later | shadcn, first | shadcn, later | Ours to shadcn, later | Elements restyled, ours | shadcn | Script ms, ours | shadcn |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| theme | 53 | 45 | 35 | 32 | 1.42 | 3094 | 2170 | 0.5 | 1.1 |
+| search | 56 | 116 | 99 | 83 | 1.40 | 11078 | 12318 | 3.2 | 12 |
+| dialog | 33 | 26 | 36 | 23 | 1.12 | 1617 | 1650 | 0.8 | 3.6 |
+| sheet | 28 | 26 | 32 | 24 | 1.09 | 1552 | 1590 | 0.9 | 4.1 |
+| alert-dialog | 27 | 26 | 31 | 25 | 1.03 | 1574 | 1781 | 0.7 | 4.2 |
+| input | 4.8 | 11 | 12 | 13 | 0.85 | 1.0 | 1.0 | 0.5 | 0.6 |
+| hover-card | 32 | 33 | 49 | 47 | 0.70 | 31 | 1655 | 0.6 | 3.2 |
+| command | 9.6 | 14 | 26 | 25 | 0.56 | 109 | 2031 | 0.8 | 1.3 |
+| tooltip | 12 | 20 | 40 | 38 | 0.54 | 29 | 1682 | 0.5 | 3.4 |
+| collapsible | 17 | 17 | 25 | 32 | 0.53 | 41 | 2798 | 0.5 | 1.7 |
+| combobox | 16 | 24 | 53 | 50 | 0.49 | 151 | 3283 | 1.4 | 7.1 |
+| drawer | 39 | 29 | 102 | 61 | 0.47 | 1777 | 4961 | 0.7 | 6.2 |
+| navigation-menu | none | 13 | none | 27 | 0.47 | 62 | 1929 | 0.7 | 4.7 |
+| accordion | 12 | 11 | 27 | 25 | 0.45 | 19 | 1801 | 0.4 | 1.8 |
+| context-menu | 16 | 20 | 64 | 48 | 0.42 | 106 | 4276 | 1.8 | 5.9 |
+| select | 16 | 21 | 82 | 51 | 0.41 | 157 | 3986 | 2.1 | 4.9 |
+| switch | 8.6 | 10 | 23 | 25 | 0.41 | 10 | 1592 | 0.3 | 1.2 |
+| popover | 17 | 9.9 | 33 | 24 | 0.41 | 58 | 1658 | 0.9 | 4.3 |
+| tabs | 6.6 | 15 | 47 | 44 | 0.33 | 44 | 3431 | 0.4 | 3.0 |
+| carousel | 17 | 13 | 63 | 44 | 0.29 | 30 | 3710 | 0.4 | 1.7 |
+| menubar | 25 | 19 | 86 | 69 | 0.27 | 80 | 5451 | 1.9 | 7.7 |
+| checkbox | 8.5 | 10 | 28 | 38 | 0.26 | 13 | 2798 | 0.3 | 1.8 |
+| dropdown-menu | 26 | 21 | 89 | 82 | 0.26 | 104 | 6376 | 1.4 | 6.7 |
+| table-sort | 23 | 16 | 85 | 60 | 0.26 | 139 | 6982 | 1.1 | 3.3 |
+| calendar-day | 12 | 20 | 104 | 81 | 0.24 | 32 | 5979 | 8.9 | 6.7 |
+| toast | 15 | none | 29 | none | none | none | none | none | none |
+| table-filter | none | none | 57 | 67 | none | none | 6933 | none | 3.9 |
+
+- navigation-menu gave no time for the first use on either site, and toast none for later uses, because the first toast is still there.
+- table-filter gave no time on ours: the row counted the rows of the table, and ours hides them. The row is mended since.
+- calendar-month was left out: its row found no change on either site.
+- search restyles 1,694 elements at its first opening on ours and about 11,000 at each later one.
+
+### The first opening of the dialog
+
+Fifteen loads on each site.
+
+| | Median | 10th to 90th | Script | Style | Elements restyled |
+| --- | --- | --- | --- | --- | --- |
+| Ours | 29 | 28 to 31 | 1.2 | 24 | 1,656 |
+| shadcn | 32 | 30 to 33 | 8.3 | 17 | 1,658 |
+
+### Changing page and scrolling
+
+Ten loads on each site, ours over HTTP/2 with gzip. Ours loads a new document; shadcn's changes the page in the same document. Scrolling is 2 s of wheel input on the combobox page.
+
+| | Ours | 10th to 90th | shadcn | 10th to 90th |
+| --- | --- | --- | --- | --- |
+| A link of the sidebar until the next page shows | 72 | 69 to 78 | 63 | 59 to 72 |
+| The same to first contentful paint | 84 | 78 to 90 | none, same document | |
+| Back | 71 | 69 to 74 | 59 | 36 to 60 |
+| Frames over 25 ms while scrolling | 0 | | 0 | |
+| Longest frame while scrolling | 17 | | 17 | |
+
+### Before and after
+
+Before is commit 9a465259. Six later uses and five loads for the link.
+
+| | Before | After |
+| --- | --- | --- |
+| Dialog, first opening | 236 | 29 |
+| Dialog, later openings | 225 | 26 |
+| Elements restyled by a dialog | 4,638 | 1,617 |
+| Accordion, later uses | 42 | 11 |
+| Elements restyled by an accordion | 698 | 19 |
+| A link of the sidebar | 347 | 72 |
+| Back | 349 | 71 |
+
+### Processor four times slower
+
+From the first run of that day, during which other programs were building, so these are less certain. One load, five later uses.
+
+| Row | Ours, later | shadcn, later |
+| --- | --- | --- |
+| dialog | 192 | 130 |
+| input | 16 | 15 |
+| dropdown-menu | 151 | 363 |
+| tooltip | 55 | 140 |
+| select | 67 | 310 |
+
+### What else ran
+
+A sampler wrote the load of other programs every 2 s. It was a median of 2.3 of the 24 processors during the rows and 1.4 during the first openings and the page changes, of which about 1 is the virus scanner and the sampler itself. A build ran beside one block of shadcn's rows (accordion to carousel), a type check beside one of ours (input to search), and a Firefox beside the first openings on shadcn's site and both page-change parts.

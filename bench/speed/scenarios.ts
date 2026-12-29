@@ -78,7 +78,7 @@ export const scenarios: Scenario[] = [
   change("input", { kind: "type", target: `${slot("input")}`, text: "a" }, `() => ${scope}.querySelector("[data-slot=input]")?.value ?? ""`, "input", "key"),
   change("command", { kind: "type", target: slot("command-input"), text: "c" }, `() => String([...${scope}.querySelectorAll("[data-slot=command-item]")].filter((e) => e.checkVisibility()).length)`, "command", "key", { kind: "type", target: slot("command-input"), text: "Backspace" }),
   { ...change("table-sort", { kind: "click", target: "thead button" }, `() => (${scope}.querySelector("tbody tr")?.textContent ?? "").slice(0, 80)`, "data-table", "sort"), pair: false },
-  { ...change("table-filter", { kind: "type", target: "input[placeholder*=ilter]", text: "k" }, `() => String(${scope}.querySelectorAll("tbody tr").length)`, "data-table", "key", { kind: "type", target: "input[placeholder*=ilter]", text: "Backspace" }), pair: false },
+  { ...change("table-filter", { kind: "type", target: "input[placeholder*=ilter]", text: "k" }, `() => String([...${scope}.querySelectorAll("tbody tr")].filter((e) => e.checkVisibility()).length)`, "data-table", "key", { kind: "type", target: "input[placeholder*=ilter]", text: "Backspace" }), pair: false },
   { ...change("theme", { kind: "click", target: "header button[title*=theme i], header button[data-switch=mode], header button:has(> span.sr-only)" }, `() => document.documentElement.className + document.documentElement.style.colorScheme`, "button", "toggle"), pair: false },
   {
     name: "search",

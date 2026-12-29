@@ -92,6 +92,51 @@ test.describe("placing in a small window", () => {
       expect(box.x).toBeCloseTo(left, 0);
     });
 
+  test("every list of other places in the built CSS has five entries or more, or is none", async ({ page, visit }) => {
+    await visit("popover/Places");
+    const lists = await page.evaluate(() => {
+      const found: string[] = [];
+      const read = (rules: CSSRuleList): void => {
+        for (const rule of rules as Iterable<CSSRule & { style?: CSSStyleDeclaration; cssRules?: CSSRuleList }>) {
+          const list = rule.style?.getPropertyValue("position-try-fallbacks");
+          if (list) found.push(list);
+          if (rule.cssRules) read(rule.cssRules);
+        }
+      };
+      for (const { cssRules } of document.styleSheets) read(cssRules);
+      return found;
+    });
+    expect(lists.length).toBeGreaterThan(10);
+    expect(lists.filter((list) => list !== "none" && list.split(/,(?![^(]*\))/).length < 5)).toEqual([]);
+  });
+
+  for (const align of ["start", "end"] as const) {
+    test(`aligned to the ${align} it finds its place again when the page scrolls`, async ({ page, visit }) => {
+      await visit("popover/OtherWay");
+      await restyle(page, "body{height:3000px!important} html body [data-under]{position:absolute!important}");
+      await page.evaluate(() => scrollTo(0, 500));
+      const { box } = await stand(page, `Open ${align}`, 300, 600, 200, 300);
+      expect(box.y).toBeCloseTo(134, 0);
+      await page.evaluate(() => scrollTo(0, 100));
+      await settled(page);
+      const now = (await page.locator("[popover]:popover-open").boundingBox())!;
+      expect(now.y + now.height).toBeCloseTo(496, 0);
+      expect(now.x).toBeCloseTo(box.x, 0);
+    });
+
+    test(`aligned to the ${align} it stays whole when the window gets lower`, async ({ page, visit }) => {
+      await visit("popover/OtherWay");
+      const { side } = await stand(page, `Open ${align}`, 300, 200, 200, 300);
+      expect(side).toBe("bottom");
+      await page.setViewportSize({ width: 800, height: 420 });
+      await settled(page);
+      const now = (await page.locator("[popover]:popover-open").boundingBox())!;
+      expect(now.x).toBeCloseTo(404, 0);
+      expect(now.y).toBeGreaterThanOrEqual(5);
+      expect(now.y + now.height).toBeLessThanOrEqual(415);
+    });
+  }
+
   test("the browser reads the other places of every side", async ({ page, visit }) => {
     for (const name of ["popover/Places", "popover/Basic", "dropdown-menu/Basic"]) {
       await visit(name);

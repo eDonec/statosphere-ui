@@ -443,7 +443,7 @@
 @utility within-window {
   &:where(.side-top, .side-bottom) {
     position-try-fallbacks:
-      --to-edge, flip-block, flip-block --to-edge, var(--again, --to-edge);
+      --to-edge, flip-block, flip-block --to-edge, flip-block --to-edge, var(--again, --to-edge);
   }
 
   &:where(.along-x-end) {

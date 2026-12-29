@@ -2,8 +2,9 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
-const from = `${root}/.reference/ui/apps/v4/examples/base`;
-const to = `${root}/apps/www/src/examples`;
+const preview = process.argv.includes("--preview");
+const from = `${root}/.reference/ui/apps/v4/${preview ? "registry/bases/base/examples" : "examples/base"}`;
+const to = `${root}/apps/www/src/${preview ? "create/examples" : "examples"}`;
 
 const attributes: Record<string, string> = {
   className: "class",
@@ -29,6 +30,12 @@ function port(source: string): string {
     .replace(/^import \{[^}]*\} from "react"\n/m, "")
     .replace(/import \{\s*useTranslation,\s*type Translations,\s*\} from "@\/components\/language-selector"\n/, "")
     .replace(/"@\/styles\/base-\w+\/ui(-rtl)?\//g, '"@statosphere/ui/')
+    .replace(/"@\/registry\/bases\/base\/ui\//g, '"@statosphere/ui/')
+    .replace(/"@\/registry\/bases\/base\/components\/example"/g, '"./example"')
+    .replace(/import \{ IconPlaceholder \} from "[^"]*"/, 'import { Icon } from "@statosphere/ui/icons"')
+    .replace(/\bIconPlaceholder\b/g, "Icon")
+    .replace(/\bReact\.Fragment\b/g, "Fragment")
+    .replace(/\bReact\.useId\(\)/g, "$id()")
     .replace(/"lucide-react"/g, '"@statosphere/ui/icons/lucide"')
     .replace(/"@tabler\/icons-react"/g, '"@statosphere/ui/icons/tabler"')
     .replace(/ key=\{[^}]*\}/g, "")
@@ -65,7 +72,7 @@ function port(source: string): string {
 }
 
 const force = process.argv.includes("--force");
-for (const name of process.argv.slice(2).filter((argument) => argument !== "--force")) {
+for (const name of process.argv.slice(2).filter((argument) => !argument.startsWith("--"))) {
   const target = `${to}/${name}.tsx`;
   if (existsSync(target) && !force) {
     console.log(`${name} is there already`);

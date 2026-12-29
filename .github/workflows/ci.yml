@@ -28,6 +28,13 @@ jobs:
 
   pages:
     runs-on: ubuntu-latest
+    # The browsers and their system packages, so that no job waits for an apt mirror. The user is the owner of the workspace.
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
+      options: --user 1001 --ipc=host --init
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -35,7 +42,6 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
       - run: npm run build
       - run: npm run test:www -- --trace retain-on-failure
       - uses: actions/upload-artifact@v5
@@ -46,6 +52,12 @@ jobs:
 
   browser:
     runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
+      options: --user 1001 --ipc=host --init
+    defaults:
+      run:
+        shell: bash
     strategy:
       fail-fast: false
       matrix:
@@ -62,7 +74,6 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps ${{ matrix.engine }}
       - run: npm run test:browser -- ${{ matrix.options }}
         env:
           ENGINES: ${{ matrix.engine }}

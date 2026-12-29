@@ -54,6 +54,30 @@ describe("a StatoSphere site", () => {
     expect(login).not.toContain("cn-")
   }, 600000)
 
+  it("is created with pnpm, takes a component, and builds", async () => {
+    process.env.npm_config_user_agent = "pnpm/10.0.0"
+    const created = await npxStatoUi(
+      folder,
+      ["init", "--name", "site-pnpm", "--preset", "nova", "--no-monorepo", "-y"],
+      { timeout: 300000 }
+    ).finally(() => delete process.env.npm_config_user_agent)
+    expect(created.exitCode, created.stderr).toBe(0)
+
+    const site = path.join(folder, "site-pnpm")
+    expect(await fs.pathExists(path.join(site, "pnpm-lock.yaml"))).toBe(true)
+    const added = await npxStatoUi(site, ["add", "card", "-y"], { timeout: 300000 })
+    expect(added.exitCode, added.stderr).toBe(0)
+    await fs.writeFile(
+      path.join(site, "src/pages/card.tsx"),
+      'import { Card } from "@/components/ui/card";\n\nexport default () => <Card>In a card</Card>;\n'
+    )
+
+    const stato = path.join(site, "node_modules/statosphere/dist/cli/main.js")
+    run(site, stato, "check")
+    run(site, stato, "build")
+    expect(await fs.readFile(path.join(site, "dist/card/index.html"), "utf8")).toContain('data-slot="card"')
+  }, 600000)
+
   for (const manager of ["npm", "pnpm"]) {
     itOrWaits(`site.test.ts > a StatoSphere site > is created as a monorepo with ${manager}, and builds`, async () => {
       const name = `mono-${manager}`
@@ -79,6 +103,10 @@ describe("a StatoSphere site", () => {
       ).toBe(true)
 
       const web = path.join(root, "apps/web")
+      await fs.writeFile(
+        path.join(web, "src/pages/card.tsx"),
+        'import { Card } from "@workspace/ui/components/card";\n\nexport default () => <Card>In a card</Card>;\n'
+      )
       const stato = path.join(
         await fs.realpath(path.join(web, "node_modules/statosphere")).catch(() =>
           path.join(root, "node_modules/statosphere")
@@ -88,6 +116,7 @@ describe("a StatoSphere site", () => {
       run(web, stato, "check")
       run(web, stato, "build")
       expect(await fs.pathExists(path.join(web, "dist/index.html"))).toBe(true)
+      expect(await fs.readFile(path.join(web, "dist/card/index.html"), "utf8")).toContain('data-slot="card"')
     }, 600000)
   }
 })

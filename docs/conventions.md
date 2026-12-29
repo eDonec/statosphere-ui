@@ -58,6 +58,8 @@ return <button {...props} class={`${own} ${looks.variant[variant]} ${looks.size[
 - `npm run styles` writes the `cn-*` classes in their logical form, as shadcn's own RTL build does: `pl-2` is `ps-2`, and `translate-x-*` gets its `rtl:` mirror. Write the utilities in a component the same way: `ps-2`, `start-1/2`, `-translate-x-1/2 rtl:translate-x-1/2`. Then one component serves both directions.
 - A checkbox, a radio and a switch are one native `<input>`, and their mark is its `::before`. The styles script moves `cn-checkbox-indicator`, `cn-radio-group-indicator-icon` and `cn-switch-thumb` there. Where a page of shadcn styles `[data-slot=switch-thumb]`, write `before:`.
 - `data-checked:`, `data-unchecked:`, `data-indeterminate:`, `data-disabled:` and `aria-checked:` also match the native states, on the element and in `has-*`, `group-*` and `peer-*`. Never write such an attribute on an input yourself.
+- `peer-disabled:` on a label works beside a disabled checkbox, radio or switch, because each is a real input. In shadcn's Base UI version the peer is a `<span>`, so its label stays dark there. That difference is wanted.
+- The styles of shadcn's side, in the bench and in the pictures, come from its own files through `utilities(…, "shadcn")` in `packages/ui/scripts/look.ts`: logical sides, and nothing that fits only our markup.
 
 ## `render`: another element in place of ours
 

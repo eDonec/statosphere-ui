@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { build, type Plugin } from "esbuild";
+import { utilities } from "../../packages/ui/scripts/look.ts";
 import { stylesheet } from "./css.ts";
 
 export const root = resolve(import.meta.dirname, "../..");
@@ -71,8 +72,8 @@ export const referenceStyle = async (sources: readonly string[], look = "nova"):
 @import "../../packages/ui/src/styles/theme.css";
 @custom-variant dark (&:is(.dark *));
 @import "./reference-theme.css";
-@import "../../packages/ui/src/styles/style-${look}.css";
-${sources.map((path) => `@source "../../${slashes(path)}";`).join("\n")}`,
+${sources.map((path) => `@source "../../${slashes(path)}";`).join("\n")}
+${utilities(await readFile(`${app}/registry/styles/style-${look}.css`, "utf8"), `style-${look}`, "shadcn")}`,
     slashes(`${import.meta.dirname}/reference.css`),
   );
 

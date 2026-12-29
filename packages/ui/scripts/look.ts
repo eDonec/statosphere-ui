@@ -1,0 +1,45 @@
+import postcss, { type AtRule, type Rule } from "postcss";
+import { directed, split } from "./utilities.ts";
+
+const drawn = new Map([
+  ["cn-switch-thumb", "switch"],
+  ["cn-checkbox-indicator", "checkbox"],
+  ["cn-radio-group-indicator-icon", "radio-group-item"],
+]);
+const stoodOn = /^cn-(?:(?:button|toggle)(?:-(?:variant|size)-.+)?|input|textarea|label|separator|badge|dropdown-menu-.+)$/;
+const fitted = (name: string, params: string): string => {
+  if (name === "cn-drawer-swipe-handle") params = params.replaceAll(/group-data-(\[[^\]]*\])\/drawer-popup:/g, (_, state: string) => `[[data-${state.slice(1)}>&]:`);
+  const group = drawn.get(name);
+  return params
+    .split(/\s+/)
+    .map((utility) => {
+      if (!group) return name === "cn-slider-thumb" ? utility.replace("focus-visible:", "has-focus-visible:") : utility;
+      const [variants, look] = split(utility);
+      const own = variants.replaceAll(/group-(data-\[[^\]]*\])\/([\w-]+):/g, (all, state: string, of: string) => (of === group ? `${state}:` : all));
+      return `${own.replace("[&>svg]:", "")}before:${look}`;
+    })
+    .join(" ");
+};
+
+const logical = (params: string): string => params.split(/\s+/).flatMap(directed).join(" ");
+
+export function utilities(css: string, style: string, whose: "ours" | "shadcn"): string {
+  const parts = new Map<string, string[]>();
+  postcss.parse(css).walkRules((rule: Rule) => {
+    if (rule.selector === `.${style}`) return;
+    const [, name, rest = ""] = /^\.(cn-[\w-]+)(.*)$/.exec(rule.selector) ?? [];
+    if (!name) throw new Error(`${style}: ${rule.selector}`);
+    const lines = rule.nodes
+      .filter((node): node is AtRule => node.type === "atrule")
+      .map(({ params }) => `@apply ${logical(whose === "ours" ? fitted(name, params) : params)};`);
+    const block = rest ? [`&${rest} {`, ...lines.map((line) => `  ${line}`), "}"] : lines;
+    parts.set(name, [...(parts.get(name) ?? []), ...block]);
+    if (whose === "ours" && name === "cn-sheet-overlay") parts.set("cn-sheet-backdrop", ["&::backdrop {", ...lines.map((line) => `  ${line}`), "}"]);
+  });
+  return [...parts]
+    .map(
+      ([name, lines]) =>
+        `@utility ${name} {\n  @layer ${stoodOn.test(name) ? "components.base" : "components"} {\n    &:where(.${style} *) {\n${lines.map((line) => `      ${line}`).join("\n")}\n    }\n  }\n}\n`,
+    )
+    .join("\n");
+}

@@ -1,49 +1,11 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
-import postcss, { type AtRule, type Rule } from "postcss";
-import { directed, split } from "./utilities.ts";
+import { utilities } from "./look.ts";
 
 const from = new URL("../../../.reference/ui/apps/v4/registry/styles/", import.meta.url);
 const to = new URL("../src/styles/", import.meta.url);
 
-const drawn = new Map([
-  ["cn-switch-thumb", "switch"],
-  ["cn-checkbox-indicator", "checkbox"],
-  ["cn-radio-group-indicator-icon", "radio-group-item"],
-]);
-const stoodOn = /^cn-(?:(?:button|toggle)(?:-(?:variant|size)-.+)?|input|textarea|label|separator|badge|dropdown-menu-.+)$/;
-const applied = (name: string, params: string): string => {
-  if (name === "cn-drawer-swipe-handle") params = params.replaceAll(/group-data-(\[[^\]]*\])\/drawer-popup:/g, (_, state: string) => `[[data-${state.slice(1)}>&]:`);
-  const group = drawn.get(name);
-  return params
-    .split(/\s+/)
-    .map((utility) => {
-      if (!group) return name === "cn-slider-thumb" ? utility.replace("focus-visible:", "has-focus-visible:") : utility;
-      const [variants, look] = split(utility);
-      const own = variants.replaceAll(/group-(data-\[[^\]]*\])\/([\w-]+):/g, (all, state: string, of: string) => (of === group ? `${state}:` : all));
-      return `${own.replace("[&>svg]:", "")}before:${look}`;
-    })
-    .flatMap(directed)
-    .join(" ");
-};
-
-for (const file of readdirSync(from).filter((name) => /^style-\w+\.css$/.test(name))) {
-  const style = file.slice(0, -4);
-  const parts = new Map<string, string[]>();
-  postcss.parse(readFileSync(new URL(file, from), "utf8")).walkRules((rule: Rule) => {
-    if (rule.selector === `.${style}`) return;
-    const [, name, rest = ""] = /^\.(cn-[\w-]+)(.*)$/.exec(rule.selector) ?? [];
-    if (!name) throw new Error(`${file}: ${rule.selector}`);
-    const lines = rule.nodes.filter((node): node is AtRule => node.type === "atrule").map((node) => `@apply ${applied(name, node.params)};`);
-    const block = rest ? [`&${rest} {`, ...lines.map((line) => `  ${line}`), "}"] : lines;
-    parts.set(name, [...(parts.get(name) ?? []), ...block]);
-    if (name === "cn-sheet-overlay") parts.set("cn-sheet-backdrop", ["&::backdrop {", ...lines.map((line) => `  ${line}`), "}"]);
-  });
-  const utilities = [...parts].map(
-    ([name, lines]) =>
-      `@utility ${name} {\n  @layer ${stoodOn.test(name) ? "components.base" : "components"} {\n    &:where(.${style} *) {\n${lines.map((line) => `      ${line}`).join("\n")}\n    }\n  }\n}\n`,
-  );
-  writeFileSync(new URL(file, to), utilities.join("\n"));
-}
+for (const file of readdirSync(from).filter((name) => /^style-\w+\.css$/.test(name)))
+  writeFileSync(new URL(file, to), utilities(readFileSync(new URL(file, from), "utf8"), file.slice(0, -4), "ours"));
 
 const source = readFileSync(new URL("../themes.ts", from), "utf8");
 const neutral = /cssVars: (\{[\s\S]*?\n    \}),/.exec(source)?.[1];

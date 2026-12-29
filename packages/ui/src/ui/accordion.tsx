@@ -160,7 +160,7 @@ export function AccordionContent({ class: look, children, ...props }: Props<"div
   const { id, disabled } = $use(AccordionPart);
   return (
     <div role="region" aria-labelledby={`${id}-heading`} data-slot="accordion-content" data-disabled={disabled || undefined} class="cn-accordion-content min-h-0 overflow-hidden" {...props}>
-      <div class={cn("cn-accordion-content-inner [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4", look)}>{children}</div>
+      <div class={cn("cn-accordion-content-inner [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p]:not-last:mb-4", look)}>{children}</div>
     </div>
   );
 }

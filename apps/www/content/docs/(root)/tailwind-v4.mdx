@@ -31,6 +31,27 @@ If you import the components from the package, name it as a source too, so that 
 @source "../node_modules/@statosphere/ui/src";
 ```
 
+## First and Last Children
+
+A condition that is off keeps its place in the page with a `<template>`, and so may a list. CSS counts it as a child. `@statosphere/ui` defines `first:`, `last:`, `only:`, `odd:` and `even:` so that they skip it, also inside `group-last:` and `not-last:`. Write them as you would anywhere:
+
+```tsx showLineNumbers
+<ul>
+  {names.map((name) => (
+    <li key={name} class="border-b last:border-b-0">
+      {name}
+    </li>
+  ))}
+  {names.length === 0 && <li>No names yet.</li>}
+</ul>
+```
+
+Three things still count the `<template>`:
+
+- `space-x-*`, `space-y-*`, `divide-x-*` and `divide-y-*` give the element before it a margin or a line. Use `gap-*` in a flex or grid container instead.
+- `:first-child`, `:last-child`, `:empty` and `+` in your own CSS or in brackets, such as `[&>p:last-child]:mb-0`. Write `[&>p]:last:mb-0`.
+- The text styles of [Typeset](/docs/typeset), which are for written text without conditions.
+
 ## Upgrade Your Project
 
 A theme from a shadcn/ui project on Tailwind v3 needs a few changes.

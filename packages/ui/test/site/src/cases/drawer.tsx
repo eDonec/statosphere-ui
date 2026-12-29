@@ -208,7 +208,7 @@ export const SnapsHeld = () => {
 
 export const Redirect = () => (
   <Drawer showSwipeHandle>
-    <DrawerTrigger>Open</DrawerTrigger>
+    <DrawerTrigger>Open Drawer</DrawerTrigger>
     <DrawerContent>
       <DrawerTitle>Drawer</DrawerTitle>
       <a href="/drawer/LongPage/">another route</a>

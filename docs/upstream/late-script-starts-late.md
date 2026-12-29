@@ -55,3 +55,5 @@ What stands in the way:
 ## Blocks
 
 `/create/` and `/typeset/` stay over the budget `pageJs`.
+
+Still in 0.7.0: the dialog opens after 725 ms with no added latency and 3064 ms with 400 ms, against about 45 ms without `load="idle"`.

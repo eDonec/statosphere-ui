@@ -59,7 +59,7 @@ export const Tips = () => (
     <TooltipTrigger handle="far" disabled>
       Off
     </TooltipTrigger>
-    <TooltipTrigger handle="far" delay={0} render={<button type="button" disabled />}>
+    <TooltipTrigger handle="far" delay={0} render={(props) => <button {...props} disabled />}>
       Disabled button
     </TooltipTrigger>
     <Tooltip handle="far">

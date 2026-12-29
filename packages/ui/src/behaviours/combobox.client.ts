@@ -1,5 +1,5 @@
 import { choice, isOff as off, labelled, nameOf, optionAt } from "./choice";
-import { clickedOutside, isRtl, reflect, seen, shield } from "./popup";
+import { clickedOutside, isRtl, reflect, resized, seen, shield } from "./popup";
 import { isLetter, typeahead } from "./typeahead";
 
 export interface ComboboxOptions {
@@ -114,14 +114,17 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
     else chips.removeAttribute("role");
   };
 
+  const turn = (): void => {
+    reflect(popup, true);
+    input.dataset.popupSide = popup.dataset.side;
+  };
   const show = (at?: number, told = false): void => {
     if (isOpen() || fixed() || !(told || ask(true))) return;
     sift();
     popup.showPopover();
     if (!isOpen()) return;
     if (popup.dataset.modal && popup.offsetWidth >= innerWidth - 20) popup.dataset.modal = "";
-    reflect(popup, true);
-    input.dataset.popupSide = popup.dataset.side;
+    turn();
     input.ariaExpanded = "true";
     if (inside) (popup.dataset.touch === undefined ? input : popup).focus({ preventScroll: true });
     const start = picked();
@@ -415,8 +418,17 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
   sift();
   if (inline) input.ariaExpanded = "true";
   else reflect(popup, false);
-  if (begin) show(undefined, true);
-  if (begin) point();
+  if (begin) {
+    show(undefined, true);
+    point();
+    const settle = (): void => {
+      if (!isOpen() || inline || typed) return;
+      turn();
+      (active ?? picked())?.scrollIntoView({ block: "nearest" });
+    };
+    resized(input, settle, signal);
+    resized(popup, settle, signal);
+  }
 
   return () => stop.abort();
 };

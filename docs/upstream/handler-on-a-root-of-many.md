@@ -54,4 +54,4 @@ One `<div>` inside the provider, around the children and `Store`, gives the same
 
 `value`, `open`, `onValueChange` and `onOpenChange` of `Select`, which no example or test of ours uses yet, and `Combobox`, which is built the same way. `docs/held/blocks/dashboard-01` needs it twice: for the rows of a page, and for the range of the chart.
 
-Still in 0.7.0: `SS1001` for `Choice`: it "must return one HTML element".
+Still in 0.8.1: `SS1001` for `Choice`: it "must return one HTML element".

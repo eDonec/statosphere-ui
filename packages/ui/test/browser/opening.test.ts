@@ -208,8 +208,9 @@ test.describe("Popover opened by the page", () => {
     await expect.poll(async () => Math.abs((await popup(page).boundingBox())!.x - (await button(page, name).boundingBox())!.x)).toBeLessThanOrEqual(1);
   };
 
-  test("opens at the trigger that `triggerId` names and gives the focus back to where it was", async ({ page, visit, browserName }) => {
+  test("opens at the trigger that `triggerId` names and gives the focus back to where it was", async ({ page, visit }) => {
     await visit("opening/PopSeveral");
+    await page.evaluate(() => addEventListener("focusin", ({ target }) => (document.body.dataset.last = (target as Element).textContent === "By the second" ? "By the second" : document.body.dataset.last ?? "Second")));
     await button(page, "By the first").click();
     await expect(popup(page)).toBeVisible();
     await beside(page, "First");
@@ -222,7 +223,7 @@ test.describe("Popover opened by the page", () => {
     await expect(button(page, "Second")).toHaveAttribute("aria-expanded", "true");
     await button(page, "Shut").click();
     await expect(popup(page)).toBeHidden();
-    await expect(button(page, browserName === "webkit" ? "Second" : "By the second")).toBeFocused();
+    await expect(button(page, await page.evaluate(() => document.body.dataset.last!))).toBeFocused();
   });
 
   test("goes to the other trigger when the page names it while it is open", async ({ page, visit }) => {

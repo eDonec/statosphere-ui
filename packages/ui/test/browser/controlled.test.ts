@@ -6,6 +6,8 @@ const option = (page: Page, name: string): Locator => page.getByRole("option", {
 const button = (page: Page, name: string): Locator => page.getByRole("button", { name, exact: true });
 const said = (page: Page): Locator => page.locator("output");
 
+const change = (element: Element): boolean => element.dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 1 }));
+
 const slowly = (page: Page) =>
   page.evaluate(() => {
     const sheet = new CSSStyleSheet();
@@ -118,7 +120,7 @@ test.describe("Select from the page", () => {
     await option(page, "Serif").click();
     await expect(said(page)).toHaveText("sans serif");
     expect(await calls("value")).toEqual([[["sans", "serif"]]]);
-    await button(page, "Two").evaluate((element: HTMLElement) => element.click());
+    await button(page, "Two").evaluate(change);
     await expect(option(page, "Sans-serif")).toHaveAttribute("aria-selected", "false");
     await expect(option(page, "Serif")).toHaveAttribute("aria-selected", "true");
     await expect(option(page, "Monospace")).toHaveAttribute("aria-selected", "true");
@@ -139,7 +141,7 @@ test.describe("Select from the page", () => {
     await expect.poll(() => calls("open")).toEqual([[false], [false]]);
     await settled(page);
     await expect(list(page)).toBeVisible();
-    await button(page, "Close").evaluate((element: HTMLElement) => element.click());
+    await button(page, "Close").evaluate(change);
     await expect(list(page)).toHaveCount(0);
     expect(await calls("open")).toEqual([[false], [false]]);
   });
@@ -235,7 +237,7 @@ test.describe("Combobox from the page", () => {
     expect(await calls("value")).toEqual([["Apple"]]);
     expect(await calls("open")).toEqual([[false]]);
     await expect(list(page)).toBeVisible();
-    await button(page, "Close").evaluate((element: HTMLElement) => element.click());
+    await button(page, "Close").evaluate(change);
     await expect(list(page)).toHaveCount(0);
   });
 
@@ -254,7 +256,7 @@ test.describe("Combobox from the page", () => {
     await option(page, "Banana").click();
     await expect(chips).toHaveText(["Apple", "Banana"]);
     expect(await calls("value")).toEqual([[["Apple", "Banana"]]]);
-    await button(page, "None").evaluate((element: HTMLElement) => element.click());
+    await button(page, "None").evaluate(change);
     await expect(chips).toHaveCount(0);
     await expect(page.locator("[role=option][aria-selected=true]")).toHaveCount(0);
   });
@@ -314,7 +316,7 @@ test.describe("Combobox from the page", () => {
   test("the limit follows the page", async ({ page, visit }) => {
     await visit("controlled/ComboboxLimit");
     await expect(page.getByRole("option")).toHaveText(["apple", "banana"]);
-    await button(page, "Three").evaluate((element: HTMLElement) => element.click());
+    await button(page, "Three").evaluate(change);
     await expect(page.getByRole("option")).toHaveText(["apple", "banana", "cherry"]);
   });
 });

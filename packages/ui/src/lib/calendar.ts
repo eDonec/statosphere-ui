@@ -338,7 +338,7 @@ export interface Day {
   note: string;
   label: string;
   look: string;
-  css: string;
+  css: string | undefined;
   tab: boolean;
   focused: boolean;
   disabled: boolean;
@@ -439,7 +439,7 @@ export const daysOf = (
       note: (!modifiers.outside && Object.keys(notes).find((name) => matches(date, notes[name], now))) || "",
       label: dayLabel(date, modifiers, system, labels),
       look: joined(["day", ...names], looks, " "),
-      css: joined(["day", ...names], styles, "; "),
+      css: joined(["day", ...names], styles, "; ") || undefined,
       tab: index === target,
       focused: modifiers.focused === true,
       disabled: modifiers.disabled === true,

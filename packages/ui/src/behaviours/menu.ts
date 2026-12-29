@@ -1,4 +1,4 @@
-import { clickedOutside, follow, inside, isRtl, leave, opener, type Point, reflect, seen, shield, triggersOf } from "./popup";
+import { clickedOutside, inside, isRtl, leave, opener, type Point, reflect, resized, seen, shield, triggersOf } from "./popup";
 
 export interface MenuOptions {
   open?: boolean;
@@ -26,6 +26,7 @@ export function startMenu(menu: HTMLElement, { open, last }: MenuOptions, opener
   let apex: Point = [0, 0];
   let own = false;
   let over: HTMLElement | null = null;
+  let kind = "";
   let before: Element | null = null;
 
   const popupOf = (node: EventTarget | null): HTMLElement => (node as Element).closest<HTMLElement>("[role=menu]")!;
@@ -81,25 +82,12 @@ export function startMenu(menu: HTMLElement, { open, last }: MenuOptions, opener
         if (menu.contains(document.activeElement) || (document.activeElement === document.body && !("hovered" in menu.dataset))) ((before as HTMLElement | null) ?? opener(menu))?.focus({ preventScroll: true });
         return;
       }
-      const named = document.getElementById(menu.dataset.trigger ?? "");
       before = own || document.activeElement === document.body ? null : document.activeElement;
-      if (!own && named) follow(menu, named);
     },
     true,
   );
 
   clickedOutside(menu, () => triggersOf(menu), signal, () => menu.hidePopover());
-
-  menu.addEventListener(
-    "follow",
-    () => {
-      const named = document.getElementById(menu.dataset.trigger ?? "");
-      if (!named) return;
-      follow(menu, named);
-      reflect(menu, true);
-    },
-    { signal },
-  );
 
   for (const name of ["click", "keydown", "keyup"] as const)
     listen(
@@ -113,12 +101,13 @@ export function startMenu(menu: HTMLElement, { open, last }: MenuOptions, opener
       },
       true,
     );
+  listen(menu, "pointerdown", ({ pointerType }) => (kind = pointerType));
   listen(menu, "click", (event) => {
     const item = itemOf(event.target);
     const sub = subOf(item);
     if (sub) {
       const hovers = item!.dataset.hover !== "false";
-      if (event.defaultPrevented || (hovers && (event as PointerEvent).pointerType === "mouse")) return;
+      if (event.defaultPrevented || (hovers && event.detail && kind === "mouse")) return;
       if (!hovers && isOpen(sub)) close(sub);
       else show(sub, event.detail ? undefined : 0);
     }
@@ -221,8 +210,12 @@ export function startMenu(menu: HTMLElement, { open, last }: MenuOptions, opener
 
   shield(menu, signal);
   openers(show, isOpen, itemOf, listen, signal);
-  if (open) show(menu);
-  reflect(menu, isOpen(menu));
+  const settle = (): void => reflect(menu, isOpen(menu));
+  if (open) {
+    show(menu);
+    resized(menu, settle, signal);
+  }
+  settle();
 
   return () => stop.abort();
 }

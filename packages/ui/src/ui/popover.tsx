@@ -1,5 +1,7 @@
 import hover from "../behaviours/hover.client";
 import popover from "../behaviours/popover.client";
+import popoverFocus from "../behaviours/popover-focus.client";
+import severalTriggers from "../behaviours/several-triggers.client";
 import type { Children } from "statosphere";
 import { cn } from "../lib/cn";
 import { type Placement, offsets, placed } from "../lib/placement";
@@ -22,27 +24,35 @@ export interface PopoverProps extends OpenProps {
   children?: Children;
 }
 
-interface Hovers {
-  on: boolean;
+interface Triggers {
+  hover: boolean;
+  count: number;
 }
 
-const PopoverHovers = $context<Hovers | null>(null);
+const PopoverTriggers = $context<Triggers | null>(null);
 
-const hovers = (all: Hovers | null, on: boolean): void => {
-  if (all && on) all.on = true;
+const count = (all: Triggers | null, hover: boolean): void => {
+  if (!all) return;
+  all.count += 1;
+  if (hover) all.hover = true;
 };
 
-function PopoverHover({ id, all }: { id: string; all: Hovers }) {
-  return all.on ? <span hidden use={hover.with({ for: id })} /> : null;
+function PopoverParts({ id, all }: { id: string; all: Triggers }) {
+  return (
+    <>
+      {all.hover && <span hidden use={hover.with({ for: id })} />}
+      {all.count !== 1 && <span hidden use={severalTriggers.with({ of: id })} />}
+    </>
+  );
 }
 
 export function Popover({ id, modal = false, open, defaultOpen = false, triggerId, onOpenChange, onOpenChangeComplete, children }: PopoverProps) {
   const own = $id();
-  const all: Hovers = { on: false };
+  const all: Triggers = { hover: false, count: 0 };
   return (
     <PopoverContext.Provider value={{ id: id ?? own, modal, open: open === undefined && defaultOpen }}>
-      <PopoverHovers.Provider value={all}>{children}</PopoverHovers.Provider>
-      <PopoverHover id={id ?? own} all={all} />
+      <PopoverTriggers.Provider value={all}>{children}</PopoverTriggers.Provider>
+      <PopoverParts id={id ?? own} all={all} />
       {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id ?? own} open={open} triggerId={triggerId} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
     </PopoverContext.Provider>
   );
@@ -52,8 +62,8 @@ export type PopoverTriggerProps = PartProps & { openOnHover?: boolean; delay?: n
 
 export function PopoverTrigger({ openOnHover = false, delay = 300, closeDelay = 0, disabled, style, ...props }: PopoverTriggerProps) {
   const { id } = $use(PopoverContext);
-  const all = $use(PopoverHovers);
-  hovers(all, openOnHover);
+  const all = $use(PopoverTriggers);
+  count(all, openOnHover);
   return (
     <ButtonPart
       data-slot="popover-trigger"
@@ -86,11 +96,13 @@ export function PopoverContent({ side = "bottom", align = "center", sideOffset =
         data-side={side}
         data-align={align}
         data-modal={modal ? "" : undefined}
+        data-unfocused={initialFocus === false ? "" : undefined}
         class={cn(placed(side, align), "any-side cn-popover-content cn-popover-content-logical z-50 w-72 origin-(--transform-origin) outline-hidden", look)}
         style={styled(offsets(`--${id}`, sideOffset, alignOffset), style)}
         {...props}
-        use={popover.with({ open: open || undefined, first: initialFocus, last: finalFocus })}
+        use={popover.with({ open: open || undefined })}
       />
+      {(initialFocus || finalFocus !== undefined) && <span hidden use={popoverFocus.with({ of: id, first: initialFocus, last: finalFocus })} />}
     </div>
   );
 }

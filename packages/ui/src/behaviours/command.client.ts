@@ -24,6 +24,8 @@ export default (label: HTMLElement, { id, filter, loop, still, vim }: CommandOpt
   let sizer: Element | null | undefined;
   let named = 0;
   let last: string | undefined;
+  let begun: string | undefined;
+  let top = 0;
 
   const find = <Found extends HTMLElement>(name: string): Found | null => root.querySelector<Found>(slot(name));
   const all = (name: string): HTMLElement[] => [...root.querySelectorAll<HTMLElement>(slot(name))];
@@ -67,6 +69,7 @@ export default (label: HTMLElement, { id, filter, loop, still, vim }: CommandOpt
     if (!list || !current) return;
     const [inner, outer] = [current.getBoundingClientRect(), list.getBoundingClientRect()];
     if (inner.top < outer.top || inner.bottom > outer.bottom) list.scrollTop += inner.top - outer.top - (outer.height - inner.height) / 2;
+    top = list.scrollTop;
   };
   const follow = (): void => {
     const value = root.dataset.value;
@@ -148,6 +151,8 @@ export default (label: HTMLElement, { id, filter, loop, still, vim }: CommandOpt
   const sizes = new ResizeObserver(([entry]) => {
     const inner = entry!.target as HTMLElement;
     inner.parentElement!.style.setProperty("--cmdk-list-height", `${inner.offsetHeight.toFixed(1)}px`);
+    if (begun && last === begun) refresh();
+    if (inner.parentElement!.scrollTop === top) center();
   });
   const changes = new MutationObserver((records) => {
     if (records.some(({ target }) => target !== root)) refresh();
@@ -224,6 +229,7 @@ export default (label: HTMLElement, { id, filter, loop, still, vim }: CommandOpt
   }
 
   refresh();
+  begun = last;
   center();
   changes.observe(root, {
     subtree: true,

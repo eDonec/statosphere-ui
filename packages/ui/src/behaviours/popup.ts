@@ -1,19 +1,8 @@
 const opposite: Record<string, string> = { top: "bottom", bottom: "top", left: "right", right: "left", "inline-start": "inline-end", "inline-end": "inline-start" };
 
-const namedBy = (popup: HTMLElement): string => `[popovertarget="${popup.id}"],[aria-controls="${popup.id}"]`;
+export const namedBy = (popup: HTMLElement): string => `[popovertarget="${popup.id}"],[aria-controls="${popup.id}"]`;
 
 export const triggersOf = (popup: HTMLElement): NodeListOf<HTMLElement> => document.querySelectorAll(namedBy(popup));
-
-export function meet(popup: HTMLElement, signal: AbortSignal, bind: (trigger: HTMLElement) => void, selector = (): string => namedBy(popup)): void {
-  const met = new WeakSet<Element>();
-  const look = ({ target }: Event): void => {
-    const trigger = (target as Element).closest?.<HTMLElement>(selector());
-    if (!trigger || met.has(trigger)) return;
-    met.add(trigger);
-    bind(trigger);
-  };
-  for (const name of ["pointerover", "pointerdown", "focusin", "keydown", "click"]) document.addEventListener(name, look, { signal, capture: true });
-}
 
 export const seen = (element: Element): boolean => element.checkVisibility({ visibilityProperty: true });
 
@@ -62,25 +51,13 @@ export function shield(popup: HTMLElement, signal: AbortSignal): void {
   );
 }
 
-const nameOf = (popup: HTMLElement): string => `--${popup.id}-now`;
+export const nameOf = (popup: HTMLElement): string => `--${popup.id}-now`;
 const follows = (popup: HTMLElement, trigger: HTMLElement): boolean => trigger.style.getPropertyValue("anchor-name").includes(nameOf(popup));
 
 export const opener = (popup: HTMLElement): HTMLElement | undefined => {
   const triggers = [...triggersOf(popup)];
   return triggers.find((trigger) => follows(popup, trigger)) ?? triggers[0];
 };
-
-export function follow(popup: HTMLElement, trigger: HTMLElement, names = true): void {
-  const name = nameOf(popup);
-  const triggers = triggersOf(popup);
-  if (triggers.length < 2 && (trigger.id || !names)) return;
-  for (const { style } of triggers) style.setProperty("anchor-name", style.getPropertyValue("anchor-name").replace(`, ${name}`, ""));
-  trigger.style.setProperty("anchor-name", `${trigger.style.getPropertyValue("anchor-name")}, ${name}`);
-  popup.style.setProperty("position-anchor", name);
-  if (!names) return;
-  if (document.getElementById(trigger.id) !== trigger) trigger.id = `${popup.id}-trigger-${[...triggers].indexOf(trigger)}`;
-  popup.setAttribute("aria-labelledby", trigger.id);
-}
 
 export function reflect(popup: HTMLElement, open: boolean, first?: Element): void {
   const triggers = [...triggersOf(popup)];
@@ -114,11 +91,11 @@ export function flip(popup: HTMLElement, open: boolean, first: Element | undefin
   if (after !== wanted) popup.dataset.side = opposite[side]!;
 }
 
-export async function ended(popup: HTMLElement, lasts: () => boolean): Promise<boolean> {
-  while (lasts()) {
-    const running = popup.getAnimations({ subtree: true }).filter(({ playState, effect }) => playState !== "finished" && effect?.getComputedTiming().endTime !== Infinity);
-    if (!running.length) return true;
-    await Promise.allSettled(running.map(({ finished }) => finished));
-  }
-  return false;
+export function resized(element: Element, run: () => void, signal: AbortSignal): void {
+  const sizes = new ResizeObserver(() => {
+    run();
+    requestAnimationFrame(() => signal.aborted || run());
+  });
+  sizes.observe(element);
+  signal.addEventListener("abort", () => sizes.disconnect());
 }

@@ -744,10 +744,11 @@ const engineOf = (root: HTMLElement, container: HTMLElement, slides: HTMLElement
       }
 
       if (watchResize) {
-        const sizes = new Map([container, ...slides].map((node) => [node as Element, sizeOf(node)]));
+        const spanOf = (node: HTMLElement) => sizeOf(node) + (node === container ? 0 : start(measure(node)) - start(measure(container)));
+        const sizes = new Map([container, ...slides].map((node) => [node, spanOf(node)]));
         const sizing = new ResizeObserver((entries) => {
           if (watchResize !== true && !watchResize(api, entries)) return;
-          if (entries.some(({ target: node }) => abs(sizeOf(node as HTMLElement) - (sizes.get(node) as number)) >= 0.5)) {
+          if ([...sizes].some(([node, span]) => abs(spanOf(node) - span) >= 0.5)) {
             api.reInit();
             emit("resize");
           }

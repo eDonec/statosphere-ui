@@ -1,4 +1,4 @@
-import { follow, inside, isRtl, leave, opener, type Point, reflect, shield, triggersOf } from "./popup";
+import { follow, inside, isRtl, leave, opener, type Point, reflect, seen, shield, triggersOf } from "./popup";
 
 export interface MenuOptions {
   still?: boolean;
@@ -32,7 +32,7 @@ export function startMenu(menu: HTMLElement, { still, plain, escapeAll, open, la
   const popupOf = (node: EventTarget | null): HTMLElement => (node as Element).closest<HTMLElement>("[role=menu]")!;
   const itemOf = (node: EventTarget | null): HTMLElement | null => (node as Element).closest<HTMLElement>("[role^=menuitem]");
   const itemsOf = (popup: HTMLElement): HTMLElement[] =>
-    [...popup.querySelectorAll<HTMLElement>("[role^=menuitem]")].filter((item) => popupOf(item) === popup && item.checkVisibility());
+    [...popup.querySelectorAll<HTMLElement>("[role^=menuitem]")].filter((item) => popupOf(item) === popup && seen(item));
   const subOf = (item: Element | null): HTMLElement | null => (item?.ariaHasPopup === "menu" ? document.getElementById(item.getAttribute("aria-controls")!) : null);
   const isOpen = (popup: Element | null): boolean => !!popup?.matches(":popover-open");
   const off = (item: Element): boolean => !!item.closest("[aria-disabled=true]");

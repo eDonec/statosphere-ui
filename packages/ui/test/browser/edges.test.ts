@@ -521,3 +521,45 @@ test.describe("what Tab reaches in a popup", () => {
     expect(reached).toEqual(["slot"]);
   });
 });
+
+test.describe("rows that the page hides with CSS are skipped by the arrows and by letters", () => {
+  test("Select", async ({ page, visit }) => {
+    await visit("edges/Gaps");
+    await page.getByRole("combobox", { name: "Select" }).focus();
+    await page.keyboard.press("Enter");
+    const option = (name: string) => page.getByRole("option", { name, exact: true });
+    await page.keyboard.press("Home");
+    await expect(option("First")).toBeFocused();
+    for (const name of ["Second", "Third"]) {
+      await page.keyboard.press("ArrowDown");
+      await expect(option(name)).toBeFocused();
+    }
+    await page.keyboard.press("Home");
+    await page.keyboard.press("s");
+    await expect(option("Second")).toBeFocused();
+  });
+
+  test("Combobox", async ({ page, visit }) => {
+    await visit("edges/Gaps");
+    await page.getByRole("combobox", { name: "Combobox" }).click();
+    for (const name of ["First", "Second", "Third"]) {
+      await page.keyboard.press("ArrowDown");
+      await expect(page.getByRole("option", { name, exact: true })).toHaveAttribute("data-highlighted", "");
+    }
+  });
+
+  test("Dropdown Menu", async ({ page, visit }) => {
+    await visit("edges/Gaps");
+    await button(page, "Menu").focus();
+    await page.keyboard.press("Enter");
+    const item = (name: string) => page.getByRole("menuitem", { name, exact: true });
+    await expect(item("First")).toBeFocused();
+    for (const name of ["Second", "Third"]) {
+      await page.keyboard.press("ArrowDown");
+      await expect(item(name)).toBeFocused();
+    }
+    await page.keyboard.press("Home");
+    await page.keyboard.press("s");
+    await expect(item("Second")).toBeFocused();
+  });
+});

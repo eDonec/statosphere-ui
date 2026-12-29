@@ -1,5 +1,5 @@
 import { choice, isOff as off, labelled, nameOf, optionAt } from "./choice";
-import { isRtl, reflect, shield } from "./popup";
+import { isRtl, reflect, seen, shield } from "./popup";
 import { isLetter, typeahead } from "./typeahead";
 
 export interface ComboboxOptions {
@@ -60,7 +60,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
       if (isOpen()) sift();
     },
   });
-  const visible = (): HTMLElement[] => options().filter((option) => !option.hidden);
+  const visible = (): HTMLElement[] => options().filter((option) => !option.hidden && (!isOpen() || seen(option)));
   const picked = (): HTMLElement | undefined => visible().find((option) => option.dataset.value === keys().at(-1));
   const chipsNow = (): HTMLElement[] => [...(chips?.querySelectorAll<HTMLElement>("[data-chip]") ?? [])];
 

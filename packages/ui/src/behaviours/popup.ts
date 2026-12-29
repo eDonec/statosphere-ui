@@ -2,6 +2,8 @@ const opposite: Record<string, string> = { top: "bottom", bottom: "top", left: "
 
 export const triggersOf = (popup: HTMLElement): NodeListOf<HTMLElement> => document.querySelectorAll(`[popovertarget="${popup.id}"],[aria-controls="${popup.id}"]`);
 
+export const seen = (element: Element): boolean => element.checkVisibility({ visibilityProperty: true });
+
 export const isRtl = (element: Element): boolean => getComputedStyle(element).direction === "rtl";
 
 export type Point = readonly [number, number];

@@ -457,3 +457,22 @@ export const RadioFirst = () => (
     </Dialog>
   </div>
 );
+
+const gaps = ["none", "First", "invisible", "Second", "none", "Third"] as const;
+const gap = (name: string) => (name === "none" ? { display: "none" } : name === "invisible" ? { visibility: "hidden" } : {}) as { display?: "none"; visibility?: "hidden" };
+export const Gaps = () => (
+  <div style="display: flex; gap: 40px">
+    <Select>
+      <SelectTrigger aria-label="Select"><SelectValue placeholder="Pick one" /></SelectTrigger>
+      <SelectContent>{gaps.map((name, at) => <SelectItem value={`${at}`} style={gap(name)}>{name === "none" ? "Fake" : name === "invisible" ? "Sham" : name}</SelectItem>)}</SelectContent>
+    </Select>
+    <Combobox>
+      <ComboboxInput aria-label="Combobox" />
+      <ComboboxContent><ComboboxList>{gaps.map((name, at) => <ComboboxItem value={`${at}`} style={gap(name)}>{name === "none" ? "Fake" : name === "invisible" ? "Sham" : name}</ComboboxItem>)}</ComboboxList></ComboboxContent>
+    </Combobox>
+    <DropdownMenu>
+      <DropdownMenuTrigger>Menu</DropdownMenuTrigger>
+      <DropdownMenuContent>{gaps.map((name) => <DropdownMenuItem style={gap(name)}>{name === "none" ? "Fake" : name === "invisible" ? "Sham" : name}</DropdownMenuItem>)}</DropdownMenuContent>
+    </DropdownMenu>
+  </div>
+);

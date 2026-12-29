@@ -1,5 +1,5 @@
 import { choice, isOff as off, labelled, nameOf, optionAt } from "./choice";
-import { isRtl, leave, reflect, shield } from "./popup";
+import { isRtl, leave, reflect, seen, shield } from "./popup";
 import { isLetter, typeahead } from "./typeahead";
 
 export interface SelectOptions {
@@ -140,7 +140,7 @@ export default (list: HTMLElement, { plain, begin, last, of: id }: SelectOptions
     reflect(popup, true);
     arrange();
     const first = "over" in popup.dataset && !plain ? 0 : at;
-    const target = picked() ?? (first === undefined ? undefined : options().at(first));
+    const target = picked() ?? (first === undefined ? undefined : options().filter(seen).at(first));
     (target ?? list).focus({ preventScroll: "over" in popup.dataset });
   };
   const hide = (): void => {
@@ -182,7 +182,7 @@ export default (list: HTMLElement, { plain, begin, last, of: id }: SelectOptions
     if (option && !event.defaultPrevented && (event.detail || sure || option === document.activeElement)) pick(option);
   });
   listen(popup, "keydown", (event) => {
-    const all = options();
+    const all = options().filter(seen);
     const at = all.indexOf(optionAt(event.target)!);
     const { key } = event;
     const move = (to: number): void => all[clamp(to, 0, all.length - 1)]?.focus();

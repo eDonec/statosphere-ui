@@ -1,15 +1,39 @@
 {
   "source": "test/basic.test.ts",
   "cases": {
-    "basic behavior > input props are forwarded": "open",
-    "basic behavior > item value is derived from textContent": "open",
-    "basic behavior > item value prop is preferred over textContent": "open",
-    "basic behavior > item onSelect is called on click": "open",
-    "basic behavior > first item is selected by default": "open",
-    "basic behavior > first item is selected when search changes": "open",
-    "basic behavior > items filter when searching": "open",
-    "basic behavior > items filter when searching by keywords": "open",
-    "basic behavior > empty component renders when there are no results": "open",
-    "basic behavior > className is applied to each part": "open"
+    "basic behavior > input props are forwarded": {
+      "ported": "packages/ui/test/browser/command.test.ts > Command > basic behavior > input props are forwarded"
+    },
+    "basic behavior > item value is derived from textContent": {
+      "ported": "packages/ui/test/browser/command.test.ts > Command > basic behavior > item value is derived from textContent"
+    },
+    "basic behavior > item value prop is preferred over textContent": {
+      "ported": "packages/ui/test/browser/command.test.ts > Command > basic behavior > item value prop is preferred over textContent"
+    },
+    "basic behavior > item onSelect is called on click": {
+      "ported": "packages/ui/test/browser/command.test.ts > Command > basic behavior > item onSelect is called on click"
+    },
+    "basic behavior > first item is selected by default": {
+      "ported": "packages/ui/test/browser/command.test.ts > Command > basic behavior > first item is selected by default"
+    },
+    "basic behavior > first item is selected when search changes": {
+      "ported": "packages/ui/test/browser/command.test.ts > Command > basic behavior > first item is selected when search changes"
+    },
+    "basic behavior > items filter when searching": {
+      "ported": "packages/ui/test/browser/command.test.ts > Command > basic behavior > items filter when searching",
+      "difference": "An item that does not match stays in the page, hidden, where cmdk takes it out."
+    },
+    "basic behavior > items filter when searching by keywords": {
+      "ported": "packages/ui/test/browser/command.test.ts > Command > basic behavior > items filter when searching by keywords",
+      "difference": "An item that does not match stays in the page, hidden, where cmdk takes it out."
+    },
+    "basic behavior > empty component renders when there are no results": {
+      "ported": "packages/ui/test/browser/command.test.ts > Command > basic behavior > empty component renders when there are no results",
+      "difference": "An item that does not match stays in the page, hidden, where cmdk takes it out."
+    },
+    "basic behavior > className is applied to each part": {
+      "ported": "packages/ui/test/browser/command.test.ts > Command > basic behavior > className is applied to each part",
+      "difference": "An item that does not match stays in the page, hidden, where cmdk takes it out."
+    }
   }
 }

@@ -1,13 +1,29 @@
 {
   "source": "test/item.test.ts",
   "cases": {
-    "item > mounted item matches search": "open",
-    "item > mounted item does not match search": "open",
-    "item > unmount item that is selected": "open",
-    "item > unmount item that is the only result": "open",
-    "item > mount item that is the only result": "open",
-    "item > selected does not change when mounting new items": "open",
-    "item > mounted item still rendered with filter usingForceMount": "open",
-    "item advanced > re-rendering re-matches implicit textContent value": "open"
+    "item > mounted item matches search": {
+      "ported": "packages/ui/test/browser/command.test.ts > Command > item > mounted item matches search"
+    },
+    "item > mounted item does not match search": {
+      "ported": "packages/ui/test/browser/command.test.ts > Command > item > mounted item does not match search"
+    },
+    "item > unmount item that is selected": {
+      "ported": "packages/ui/test/browser/command.test.ts > Command > item > unmount item that is selected"
+    },
+    "item > unmount item that is the only result": {
+      "ported": "packages/ui/test/browser/command.test.ts > Command > item > unmount item that is the only result"
+    },
+    "item > mount item that is the only result": {
+      "ported": "packages/ui/test/browser/command.test.ts > Command > item > mount item that is the only result"
+    },
+    "item > selected does not change when mounting new items": {
+      "ported": "packages/ui/test/browser/command.test.ts > Command > item > selected does not change when mounting new items"
+    },
+    "item > mounted item still rendered with filter usingForceMount": {
+      "ported": "packages/ui/test/browser/command.test.ts > Command > item > mounted item still rendered with filter usingForceMount"
+    },
+    "item advanced > re-rendering re-matches implicit textContent value": {
+      "ported": "packages/ui/test/browser/command.test.ts > Command > re-rendering re-matches implicit textContent value"
+    }
   }
 }

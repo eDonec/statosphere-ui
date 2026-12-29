@@ -1,6 +1,9 @@
 {
   "source": "test/dialog.test.ts",
   "cases": {
-    "dialog > dialog renders in portal": "open"
+    "dialog > dialog renders in portal": {
+      "covered": "packages/ui/test/browser/command.test.ts > Command > dialog > opens over the page with the focus in the input, and closes",
+      "difference": "The dialog is in the top layer of the browser and needs no portal."
+    }
   }
 }

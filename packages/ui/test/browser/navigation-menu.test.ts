@@ -368,7 +368,11 @@ test.describe("Navigation Menu", () => {
       expect(await calls("value")).toEqual([["one"], ["two"]]);
     });
 
-    for (const [name, value] of [["Zero", 0], ["Empty", ""], ["False", false]] as const)
+    for (const [name, value] of [
+      ["Zero", 0],
+      ["Empty", ""],
+      ["False", false],
+    ] as const)
       test(`${JSON.stringify(value)} is a value`, async ({ page, visit, calls }) => {
         await visit(`navigation-menu/${name}`);
         await trigger(page, "Zero").click();
@@ -395,7 +399,12 @@ test.describe("Navigation Menu", () => {
           const content = element.querySelector<HTMLElement>("[data-slot=navigation-menu-content]:not([hidden])")!;
           requestAnimationFrame(() => {
             const { width, height } = element.getBoundingClientRect();
-            element.dataset.seen = JSON.stringify([element.offsetWidth, element.offsetHeight, width > 0 && height > 0, content.dataset.activationDirection ?? null]);
+            element.dataset.seen = JSON.stringify([
+              element.offsetWidth,
+              element.offsetHeight,
+              width > 0 && height > 0,
+              content.dataset.activationDirection ?? null,
+            ]);
           });
         }).observe(element, { attributeFilter: ["data-ending-style"] });
         return [element.offsetWidth, element.offsetHeight];
@@ -487,7 +496,10 @@ test.describe("Navigation Menu", () => {
     });
 
     test("a vertical menu opens with the key that points at the popup", async ({ page, visit }) => {
-      for (const [name, key] of [["Vertical", "ArrowRight"], ["VerticalRtl", "ArrowLeft"]] as const) {
+      for (const [name, key] of [
+        ["Vertical", "ArrowRight"],
+        ["VerticalRtl", "ArrowLeft"],
+      ] as const) {
         await visit(`navigation-menu/${name}`);
         await trigger(page, "Item 1").focus();
         await page.keyboard.press("ArrowDown");
@@ -630,7 +642,12 @@ test.describe("Navigation Menu", () => {
       await visit("navigation-menu/Nested");
       await trigger(page, "Item 1").click();
       await link(page, "Link 1").focus();
-      for (const [key, name] of [["ArrowDown", "Nested 1"], ["ArrowDown", "Nested 2"], ["ArrowUp", "Nested 1"], ["ArrowUp", "Link 1"]] as const) {
+      for (const [key, name] of [
+        ["ArrowDown", "Nested 1"],
+        ["ArrowDown", "Nested 2"],
+        ["ArrowUp", "Nested 1"],
+        ["ArrowUp", "Link 1"],
+      ] as const) {
         await page.keyboard.press(key);
         await expect(page.locator(":focus")).toHaveAccessibleName(name);
       }
@@ -641,7 +658,12 @@ test.describe("Navigation Menu", () => {
       await trigger(page, "Level 1").click();
       await trigger(page, "Level 2").click();
       await link(page, "Level 2 link").focus();
-      for (const [key, name] of [["ArrowDown", "Level 3"], ["ArrowDown", "Level 3 other"], ["ArrowUp", "Level 3"], ["ArrowUp", "Level 2 link"]] as const) {
+      for (const [key, name] of [
+        ["ArrowDown", "Level 3"],
+        ["ArrowDown", "Level 3 other"],
+        ["ArrowUp", "Level 3"],
+        ["ArrowUp", "Level 2 link"],
+      ] as const) {
         await page.keyboard.press(key);
         await expect(page.locator(":focus")).toHaveAccessibleName(name);
       }
@@ -668,7 +690,11 @@ test.describe("Navigation Menu", () => {
 
   test.describe("size and place", () => {
     test("stands under its trigger, at the start or the end", async ({ page, visit }) => {
-      for (const [name, edge] of [["Basic", "start"], ["Rtl", "end"], ["End", "end"]] as const) {
+      for (const [name, edge] of [
+        ["Basic", "start"],
+        ["Rtl", "end"],
+        ["End", "end"],
+      ] as const) {
         await visit(`navigation-menu/${name}`);
         await trigger(page, "Item 2").click();
         await settled(page);
@@ -700,7 +726,12 @@ test.describe("Navigation Menu", () => {
         const content = popup.querySelectorAll<HTMLElement>("[data-slot=navigation-menu-content]")[1]!;
         for (let index = 0; index < 60 && (index < 3 || popup.getAnimations().length > 0); index += 1) {
           await new Promise(requestAnimationFrame);
-          seen.push({ x: popup.getBoundingClientRect().x, width: popup.offsetWidth, height: popup.offsetHeight, direction: content.dataset.activationDirection });
+          seen.push({
+            x: popup.getBoundingClientRect().x,
+            width: popup.offsetWidth,
+            height: popup.offsetHeight,
+            direction: content.dataset.activationDirection,
+          });
         }
         return seen;
       });
@@ -806,7 +837,12 @@ test.describe("Navigation Menu", () => {
       await trigger(page, "Item 1").click();
       await trigger(page, "Item 2").click();
       await settled(page);
-      await page.evaluate(() => document.styleSheets[0]!.insertRule(".cn-navigation-menu-popup[data-ending-style] { transition-duration: 150ms !important; }", document.styleSheets[0]!.cssRules.length));
+      await page.evaluate(() =>
+        document.styleSheets[0]!.insertRule(
+          ".cn-navigation-menu-popup[data-ending-style] { transition-duration: 150ms !important; }",
+          document.styleSheets[0]!.cssRules.length,
+        ),
+      );
       const time = await page.evaluate(async () => {
         const popup = document.querySelector<HTMLElement>(".cn-navigation-menu-popup")!;
         document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));

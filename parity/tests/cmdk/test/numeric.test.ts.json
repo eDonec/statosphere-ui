@@ -1,7 +1,11 @@
 {
   "source": "test/numeric.test.ts",
   "cases": {
-    "behavior for numeric values > items filter correctly on numeric inputs": "open",
-    "behavior for numeric values > items filter correctly on non-numeric inputs": "open"
+    "behavior for numeric values > items filter correctly on numeric inputs": {
+      "ported": "packages/ui/test/browser/command.test.ts > Command > numeric values > items filter correctly on numeric inputs"
+    },
+    "behavior for numeric values > items filter correctly on non-numeric inputs": {
+      "ported": "packages/ui/test/browser/command.test.ts > Command > numeric values > items filter correctly on non-numeric inputs"
+    }
   }
 }

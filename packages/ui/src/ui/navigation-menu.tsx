@@ -48,7 +48,13 @@ export function NavigationMenu({
       }}
       data-controlled={value !== undefined || undefined}
     >
-      <Root.Provider value={{ id, first: written(defaultValue), options: { delay, closeDelay, vertical: orientation === "vertical" || undefined, nested: outer ? true : undefined } }}>
+      <Root.Provider
+        value={{
+          id,
+          first: written(defaultValue),
+          options: { delay, closeDelay, vertical: orientation === "vertical" || undefined, nested: outer ? true : undefined },
+        }}
+      >
         {children}
         <NavigationMenuPositioner align={align} />
       </Root.Provider>
@@ -146,7 +152,15 @@ export function NavigationMenuContent({ class: look, render, children, ...props 
 
 export type NavigationMenuPositionerProps = Props<"div"> & Placement;
 
-export function NavigationMenuPositioner({ class: look, side = "bottom", sideOffset = 8, align = "start", alignOffset = 0, style, ...props }: NavigationMenuPositionerProps) {
+export function NavigationMenuPositioner({
+  class: look,
+  side = "bottom",
+  sideOffset = 8,
+  align = "start",
+  alignOffset = 0,
+  style,
+  ...props
+}: NavigationMenuPositionerProps) {
   const root = $use(Root);
   return (
     <div class="anchoring" use={navigation.with(root?.options ?? { delay: 50, closeDelay: 50 })}>

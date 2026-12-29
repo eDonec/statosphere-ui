@@ -1,8 +1,14 @@
 {
   "source": "test/group.test.ts",
   "cases": {
-    "group > groups are shown/hidden based on item matches": "open",
-    "group > group can be progressively rendered": "open",
-    "group > mounted group still rendered with filter using forceMount": "open"
+    "group > groups are shown/hidden based on item matches": {
+      "ported": "packages/ui/test/browser/command.test.ts > Command > group > groups are shown/hidden based on item matches"
+    },
+    "group > group can be progressively rendered": {
+      "ported": "packages/ui/test/browser/command.test.ts > Command > group > group can be progressively rendered"
+    },
+    "group > mounted group still rendered with filter using forceMount": {
+      "ported": "packages/ui/test/browser/command.test.ts > Command > group > mounted group still rendered with filter using forceMount"
+    }
   }
 }

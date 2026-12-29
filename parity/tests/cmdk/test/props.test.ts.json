@@ -1,11 +1,23 @@
 {
   "source": "test/props.test.ts",
   "cases": {
-    "props > results do not change when filtering is disabled": "open",
-    "props > results match against custom filter": "open",
-    "props > controlled value": "open",
-    "props > keep controlled value if empty results": "open",
-    "props > controlled search": "open",
-    "props > keep focus on the provided initial value": "open"
+    "props > results do not change when filtering is disabled": {
+      "ported": "packages/ui/test/browser/command.test.ts > Command > props > results do not change when filtering is disabled"
+    },
+    "props > results match against custom filter": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "props > controlled value": {
+      "ported": "packages/ui/test/browser/command.test.ts > Command > props > controlled value"
+    },
+    "props > keep controlled value if empty results": {
+      "ported": "packages/ui/test/browser/command.test.ts > Command > props > keep controlled value if empty results"
+    },
+    "props > controlled search": {
+      "ported": "packages/ui/test/browser/command.test.ts > Command > props > controlled search"
+    },
+    "props > keep focus on the provided initial value": {
+      "ported": "packages/ui/test/browser/command.test.ts > Command > props > keep focus on the provided initial value"
+    }
   }
 }

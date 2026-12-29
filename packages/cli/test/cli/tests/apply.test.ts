@@ -598,7 +598,7 @@ describe("shadcn apply", () => {
         expect(result.stdout).toContain(
           "We could not detect a supported framework"
         )
-        expect(result.stdout).toContain("packages/ui")
+        expect(result.stdout.replaceAll("\\", "/")).toContain("packages/ui")
       } finally {
         await fs.remove(rootDir)
       }

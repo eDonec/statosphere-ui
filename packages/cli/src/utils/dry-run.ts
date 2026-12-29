@@ -11,7 +11,7 @@ import { resolveRegistryTree } from "../registry/resolver.ts";
 import { relativePath as toRelativePath } from "../relative-path.ts";
 import type { registryResolvedItemsTreeSchema } from "../schema/schema.ts";
 import type { z } from "../schema/z.ts";
-import { getFilesUsedByUi, isOwnUtils } from "../shared-files.ts";
+import { getFilesUsedByUi, importFromUiPackage, isOwnUtils } from "../shared-files.ts";
 import { transform } from "../transformers/index.ts";
 import { transformCleanup } from "../transformers/transform-cleanup.ts";
 import { transformCssVars as transformCssVarsTransformer } from "../transformers/transform-css-vars.ts";
@@ -163,12 +163,14 @@ async function processFiles(
     : config;
 
   for (let index = 0; index < files.length; index++) {
-    const file = files[index];
+    const original = files[index];
+    const isElsewhere = uiConfig !== config && original.type !== "registry:ui" && !usedByUi.has(original);
+    const file = isElsewhere ? await importFromUiPackage(original, usedByUi, config) : original;
     if (!file.content) {
       continue;
     }
 
-    const filePath = resolveFilePath(file, usedByUi.has(file) ? uiConfig : config, {
+    const filePath = resolveFilePath(file, usedByUi.has(original) ? uiConfig : config, {
       isSrcDir: projectInfo?.isSrcDir,
       framework: projectInfo?.framework.name,
       commonRoot: findCommonRoot(

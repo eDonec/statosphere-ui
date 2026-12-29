@@ -352,3 +352,28 @@ for (const path of ["/", "/colors/", "/examples/authentication/", "/examples/das
     });
   }
 }
+
+test("the code of an example comes whole when it is opened, and is copied whole", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/docs/components/badge/");
+  const code = page.locator("[data-slot=code]").first();
+  const lines = code.locator("[data-line]");
+  await expect(lines).toHaveCount(5);
+  await code.getByRole("button", { name: "View Code" }).click();
+  await expect(lines.last()).toHaveText("}");
+  await code.getByRole("button", { name: "Copy" }).click();
+  const copied = () => page.evaluate(() => navigator.clipboard.readText());
+  await expect.poll(copied).toMatch(/^import [\s\S]*export default function BadgeDemo[\s\S]*\n}\s*$/);
+});
+
+test("the sidebar of the documentation keeps its place from page to page", async ({ page }) => {
+  await page.goto("/docs/components/button/");
+  const place = () => page.locator("nav[aria-label=Documentation]").evaluate((nav) => nav.scrollTop);
+  const link = page.locator("nav[aria-label=Documentation]").getByRole("link", { name: "Popover", exact: true });
+  await link.scrollIntoViewIfNeeded();
+  const before = await place();
+  expect(before).toBeGreaterThan(0);
+  await link.click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Popover");
+  expect(Math.abs((await place()) - before)).toBeLessThan(2);
+});

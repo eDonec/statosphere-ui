@@ -110,10 +110,15 @@ export async function highlight({ code, language, palette = "prose", lines = new
           themes: palette === "prose" ? { light: themes.light, dark: themes.dark } : { light: themes["source-light"], dark: themes["source-dark"] },
         })
         .tokens.map((row) => row.map((token) => ({ text: token.content, tag: tag(token) })));
+  const { fg = "" } = of.getTheme(palette === "prose" ? themes.light : themes["source-light"]);
+  const { fg: dim = "" } = of.getTheme(palette === "prose" ? themes.dark : themes["source-dark"]);
+  const usual = [light.get(fg.toLowerCase()), dark.get(dim.toLowerCase())].join(" ");
   return rows
     .map((row, index) => {
+      const shared = row.some((piece) => piece.tag === usual && piece.text.trim()) && row.every((piece) => piece.tag || !piece.text.trim());
+      const pieces = shared ? row.map((piece) => (piece.tag === usual ? { ...piece, tag: "" } : piece)) : row;
       const marks = ranges(row.map(({ text }) => text).join(""), words);
-      return `<span data-line${lines.has(index + 1) ? " data-highlighted-line" : ""}>${mark(row, marks)}</span>`;
+      return `<span data-line${shared ? ` class="${usual}"` : ""}${lines.has(index + 1) ? " data-highlighted-line" : ""}>${mark(pieces, marks)}</span>`;
     })
     .join("\n");
 }

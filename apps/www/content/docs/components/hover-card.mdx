@@ -83,19 +83,22 @@ To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
 
 ### HoverCard
 
-The root. It renders no element.
+The root. It renders no element. `handle` is a name that triggers elsewhere on the page open it by. With `defaultOpen`, `defaultTriggerId` is the `id` of the trigger that counts as the one that opened it.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `defaultOpen` | `boolean` | `false` |
+| `handle` | `string` | - |
+| `defaultTriggerId` | `string \| null` | - |
 
 ### HoverCardTrigger
 
-An `<a>`, or the element in `render`. The delays are in milliseconds.
+An `<a>`, or the element in `render`. The delays are in milliseconds. One outside of its `HoverCard` takes the same `handle`.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `render` | `Render` | - |
+| `handle` | `string` | - |
 | `delay` | `number` | `600` |
 | `closeDelay` | `number` | `300` |
 

@@ -1,6 +1,6 @@
 import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
-import { lasting, Modal, ModalClose, ModalDescription, type ModalFocus, ModalOverlay, ModalPortal, ModalRoot, type ModalRootProps, ModalTitle, ModalTrigger, type ModalTriggerProps, naming } from "../lib/modal";
+import { lasting, Modal, ModalClose, ModalDescription, type ModalFocus, ModalOverlay, ModalPortal, ModalRoot, type ModalRootProps, ModalTitle, ModalTrigger, type ModalTriggerProps, naming, type OverlayProps } from "../lib/modal";
 import type { Props } from "../lib/props";
 import type { PartProps } from "../lib/slot";
 import { Button } from "./button";
@@ -23,7 +23,7 @@ export function DialogPortal(props: Props<"dialog"> & ModalFocus) {
   return <ModalPortal data-slot="dialog-portal" {...props} />;
 }
 
-export function DialogOverlay({ class: look, ...props }: Props<"button">) {
+export function DialogOverlay({ class: look, ...props }: OverlayProps) {
   return <ModalOverlay data-slot="dialog-overlay" class={cn("cn-dialog-overlay fixed inset-0 isolate z-40", look)} {...props} />;
 }
 

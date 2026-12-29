@@ -72,7 +72,7 @@ To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
 
 ### Progress
 
-Has the role `progressbar`. With `value={null}` it shows that work goes on, without how far it is.
+Has the role `progressbar`. With `value={null}` it shows that work goes on, without how far it is. `aria-valuetext` says the value in words of your own.
 
 | Prop | Type | Default |
 | --- | --- | --- |
@@ -81,6 +81,7 @@ Has the role `progressbar`. With `value={null}` it shows that work goes on, with
 | `max` | `number` | `100` |
 | `format` | `Intl.NumberFormatOptions` | - |
 | `locale` | `string` | `"en-US"` |
+| `aria-valuetext` | `string` | - |
 
 ### ProgressLabel
 

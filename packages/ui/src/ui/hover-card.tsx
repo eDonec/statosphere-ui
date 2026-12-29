@@ -3,32 +3,37 @@ import hover from "../behaviours/hover-card.client";
 import quarter from "../behaviours/quarter.client";
 import { cn } from "../lib/cn";
 import { type Placement, offsets, placed } from "../lib/placement";
-import { Opening, type OpenProps } from "../lib/opening";
+import { FirstTrigger, Opening, type OpenProps } from "../lib/opening";
 import type { Props } from "../lib/props";
 import { type Attributes, Part, type Render } from "../lib/slot";
 import { styled } from "../lib/style";
 
-const HoverCardContext = $context<{ id: string; open: boolean }>();
+const HoverCardContext = $context<{ id: string; open: boolean }>({ id: "", open: false });
 
 export interface HoverCardProps extends OpenProps {
   id?: string;
+  handle?: string;
   children?: Children;
 }
 
-export function HoverCard({ id, open, defaultOpen = false, triggerId, onOpenChange, onOpenChangeComplete, children }: HoverCardProps) {
+export function HoverCard({ id: given, handle, open, defaultOpen = false, triggerId, defaultTriggerId, onOpenChange, onOpenChangeComplete, children }: HoverCardProps) {
   const own = $id();
+  const id = given ?? handle ?? own;
   return (
-    <HoverCardContext.Provider value={{ id: id ?? own, open: open === undefined && defaultOpen }}>
+    <HoverCardContext.Provider value={{ id, open: open === undefined && defaultOpen }}>
       {children}
-      {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id ?? own} open={open} triggerId={triggerId} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
+      {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id} open={open} triggerId={triggerId} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
+      {open === undefined && defaultOpen && defaultTriggerId && <FirstTrigger id={id} triggerId={defaultTriggerId} />}
     </HoverCardContext.Provider>
   );
 }
 
-export type HoverCardTriggerProps = Props<"a"> & { render?: Render; delay?: number; closeDelay?: number };
+export type HoverCardTriggerProps = Props<"a"> & { render?: Render; handle?: string; delay?: number; closeDelay?: number };
 
-export function HoverCardTrigger({ render, delay = 600, closeDelay = 300, style, children, ...props }: HoverCardTriggerProps) {
-  const { id } = $use(HoverCardContext);
+export function HoverCardTrigger({ render, handle, delay = 600, closeDelay = 300, style, children, ...props }: HoverCardTriggerProps) {
+  const root = $use(HoverCardContext);
+  const id = handle ?? root.id;
+  if (!id) throw new Error("A trigger that stands outside its hover card needs `handle`, the `handle` or `id` of the hover card.");
   const attributes = {
     "data-slot": "hover-card-trigger",
     "data-popup": id,

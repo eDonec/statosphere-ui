@@ -78,6 +78,11 @@ The root. It renders no element. It opens and closes with the `command` attribut
 | --- | --- | --- |
 | `modal` | `boolean` | `true` |
 | `disablePointerDismissal` | `boolean` | `false` |
+| `defaultOpen` | `boolean` | `false` |
+| `handle` | `string` | - |
+| `defaultTriggerId` | `string \| null` | - |
+
+`handle` is a name that triggers elsewhere on the page open it by: a `SheetTrigger` outside of its `Sheet` takes the same `handle`. With `defaultOpen`, `defaultTriggerId` is the `id` of the trigger that counts as the one that opened it.
 
 ### SheetTrigger, SheetClose
 
@@ -86,6 +91,7 @@ A `<button>`, or the element in `render`.
 | Prop | Type | Default |
 | --- | --- | --- |
 | `render` | `Render` | - |
+| `handle` | `string` | - |
 
 ### SheetContent
 

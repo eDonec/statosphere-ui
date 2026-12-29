@@ -31,11 +31,12 @@ export default (viewport: HTMLElement) => {
 
   const place = () => {
     const [top = 0, right = 0, bottom = 0, left = 0] = (viewport.dataset.edges ?? "").split(" ").map(Number);
-    for (const axis of axes) {
+    const now = axes.map((axis) => {
       const max = range(axis);
-      const raw = viewport[axis.position];
-      const sign = axis.axis === horizontal && isRtl() ? -1 : 1;
-      const passed = clamp(raw * sign, 0, max);
+      const sign = max && axis.axis === horizontal && isRtl() ? -1 : 1;
+      return { axis, max, sign, passed: clamp(viewport[axis.position] * sign, 0, max) };
+    });
+    for (const { axis, max, sign, passed } of now) {
       const from = axis.hidden || passed <= 1 ? 0 : max - passed <= 1 ? max : passed;
       const to = axis.hidden ? 0 : max - from;
       const edges = axis.axis === vertical ? [top, bottom] : [left, right];

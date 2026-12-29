@@ -222,6 +222,7 @@ const groups = new Map<HTMLElement, Group>();
 let coarse: boolean | undefined;
 let sheet: CSSStyleSheet | undefined;
 let cursor: string | null = null;
+let pointed: Element[] = [];
 let flags = 0;
 let state: State = "inactive";
 let regions: HitRegion[] = [];
@@ -271,11 +272,12 @@ function measure(group: Group) {
 }
 
 function show(group: Group, sizes: number[]) {
+  const links = calculateHitRegions(group);
   group.sizes = sizes;
   group.panels.forEach((panel, index) => {
     panel.style.flex = `${sizes[index]} 1 0px`;
   });
-  for (const { separator, index } of calculateHitRegions(group)) {
+  for (const { separator, index } of links) {
     if (!separator) continue;
     const { valueMax, valueMin, valueNow } = calculateSeparatorAriaValues(sizes, group.constraints, index);
     set(separator, "aria-controls", group.panels[index]!.id);
@@ -330,7 +332,7 @@ function read(group: Group, defaultLayout: Layout | null) {
   show(group, sizes);
 }
 
-function paint() {
+function paint(target?: EventTarget | null) {
   for (const group of groups.values()) {
     const own = regions.filter((region) => region.group === group);
     group.element.toggleAttribute("data-resizing", own.length > 0);
@@ -341,10 +343,13 @@ function paint() {
     regions.flatMap(({ group }) => (group.element.hasAttribute("data-no-cursor") ? [] : [orientationOf(group)])),
     flags,
   );
+  const under = next ? [target, ...regions.map(({ group }) => group.element)].filter((element) => element instanceof Element) : [];
+  for (const element of [...pointed, ...under]) element.toggleAttribute("data-resize-cursor", under.includes(element));
+  pointed = under;
   if (next === cursor) return;
   cursor = next;
   if (!sheet) document.adoptedStyleSheets.push((sheet = new CSSStyleSheet()));
-  sheet.replaceSync(next ? `*{cursor:${next}!important}` : "");
+  sheet.replaceSync(next ? `[data-resize-cursor]{cursor:${next}!important}` : "");
 }
 
 const find = (event: PointerEvent) =>
@@ -364,7 +369,7 @@ function onPointerDown(event: PointerEvent) {
   start = { x: event.clientX, y: event.clientY };
   initial = new Map(regions.map(({ group }) => [group, group.sizes]));
   if (regions.length > 0) event.preventDefault();
-  paint();
+  paint(event.target);
 }
 
 function onPointerMove(event: PointerEvent) {
@@ -372,7 +377,7 @@ function onPointerMove(event: PointerEvent) {
   if (state !== "active") {
     regions = find(event);
     state = regions.length > 0 ? "hover" : "inactive";
-    return paint();
+    return paint(event.target);
   }
   if (event.type !== "pointerleave" && event.buttons === 0) return rest();
   flags = 0;
@@ -384,7 +389,7 @@ function onPointerMove(event: PointerEvent) {
     const next = adjustLayoutByDelta(delta, sizes, group.constraints, [index, index + 1], group.sizes, "mouse-or-touch");
     if (!change(group, next) && delta) flags |= across ? (delta < 0 ? HORIZONTAL_MIN : HORIZONTAL_MAX) : delta < 0 ? VERTICAL_MIN : VERTICAL_MAX;
   }
-  paint();
+  paint(event.target);
 }
 
 function onPointerUp(event: PointerEvent) {

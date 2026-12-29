@@ -30,27 +30,6 @@ export function clickedOutside(popup: HTMLElement, parts: () => Iterable<Element
   );
 }
 
-export function shield(popup: HTMLElement, signal: AbortSignal): void {
-  let held = false;
-  document.addEventListener(
-    "pointerdown",
-    ({ target }) => {
-      held = "modal" in popup.dataset && !("hovered" in popup.dataset) && popup.matches(":popover-open") && !popup.contains(target as Node) && !(target as Element).closest("[popovertarget],input");
-    },
-    { signal, capture: true },
-  );
-  document.addEventListener(
-    "click",
-    (event) => {
-      if (!held || !event.detail) return;
-      held = false;
-      event.preventDefault();
-      event.stopImmediatePropagation();
-    },
-    { signal, capture: true },
-  );
-}
-
 export const nameOf = (popup: HTMLElement): string => `--${popup.id}-now`;
 const follows = (popup: HTMLElement, trigger: HTMLElement): boolean => trigger.style.getPropertyValue("anchor-name").includes(nameOf(popup));
 

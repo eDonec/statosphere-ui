@@ -29,6 +29,8 @@ Chromium counts 1. WebKit (Playwright's, Safari's engine) counts 0. The binding 
 
 Two things would each cure it: write only what changed, or write `data` of the text node that is there. The first also spares work: a move of the focus in a calendar writes 6 attributes and a text for each of 42 days, with the values they already have.
 
+Replacing the node also wakes `:has()`, which a change of `data` does not: Chromium restyles each ancestor that a rule `X:has(…) Y` was tried on, with all of its Y. A counter beside a field, written at each key, restyled 953 elements of `/docs/forms/state/` and took 0.1 s. Our styles now keep such ancestors small, so it is 11 elements, but a site with `group-has-*` on its body meets it again. Seen with 0.7.0.
+
 ## What a person sees
 
 Measured in Playwright's WebKit with a real press of the mouse, on the case `calendar/Single`, with 25 November 2024 as today. Not tried in Safari itself, nor by touch.

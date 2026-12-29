@@ -94,7 +94,11 @@ test.describe("Popover", () => {
     await visit("popover/Modal");
     await button(page, "Open Popover").click();
     await expect(page.locator("html")).toHaveCSS("overflow", "hidden");
-    await expect(page.locator("body")).toHaveCSS("pointer-events", "none");
+    const under = (x: number, y: number) => page.evaluate((at) => document.elementFromPoint(...at)?.hasAttribute("data-shield"), [x, y] as const);
+    const { x, y, width, height } = (await button(page, "Open Popover").boundingBox())!;
+    expect(await under(900, 600)).toBe(true);
+    expect(await under(x - 3, y - 3)).toBe(true);
+    expect(await under(x + width / 2, y + height / 2)).toBe(false);
     await page.mouse.click(900, 600);
     await expect(popup(page)).toHaveCount(0);
     await expect(page.locator("html")).not.toHaveCSS("overflow", "hidden");
@@ -348,4 +352,19 @@ test("forwards props, class and style to every part", async ({ page, visit }) =>
   await expect(page.getByTestId("content")).toHaveAttribute("id", "own");
   await page.getByTestId("trigger").click();
   await expect(page.getByTestId("content")).toBeVisible();
+});
+
+test("Popover follows a second trigger that the page brings later", async ({ page, visit }) => {
+  await visit("popover/Later");
+  await page.getByRole("button", { name: "More", exact: true }).click();
+  for (const name of ["One", "Two", "One"]) {
+    const trigger = page.getByRole("button", { name, exact: true });
+    await trigger.click();
+    await settled(page);
+    const [at, box] = [(await trigger.boundingBox())!, (await page.getByRole("dialog").boundingBox())!];
+    expect(Math.abs(at.x + at.width / 2 - box.x - box.width / 2)).toBeLessThan(2);
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    await page.keyboard.press("Escape");
+    await expect(trigger).toBeFocused();
+  }
 });

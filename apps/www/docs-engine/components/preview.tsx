@@ -70,14 +70,14 @@ const Code = ({ html }: { html: string }) => (
     data-slot="code"
     data-code
     data-state="closed"
-    class="group/code relative overflow-hidden **:data-[slot=copy-button]:right-4 data-[state=closed]:**:data-[slot=copy-button]:hidden"
+    class="group/code relative overflow-hidden [&_[data-slot=copy-button]]:right-4 data-[state=closed]:[&_[data-slot=copy-button]]:hidden"
   >
     <figure data-rehype-pretty-code-figure data-not-typeset class="m-0! rounded-t-none! border-t!">
       <CopyButton />
       <pre
         tabindex={0}
         data-language="tsx"
-        class="no-scrollbar max-h-72 min-w-0 overflow-auto overscroll-contain py-3.5 outline-none group-data-[state=closed]/code:max-h-24 group-data-[state=closed]/code:overflow-hidden"
+        class="no-scrollbar max-h-72 min-w-0 overflow-auto overscroll-contain py-3.5 outline-none group-data-[state=closed]/code:max-h-24 group-data-[state=closed]/code:overflow-hidden group-data-[state=closed]/code:[contain-intrinsic-block-size:auto_6rem] group-data-[state=closed]/code:[content-visibility:auto]"
       >
         <code data-line-numbers>{raw(html)}</code>
       </pre>

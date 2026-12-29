@@ -17,7 +17,7 @@ export default function ItemDemo() {
           </Button>
         </ItemActions>
       </Item>
-      <Item variant="outline" size="sm" render={(props) => <a href="#" {...props} />}>
+      <Item variant="outline" size="sm" render={<a href="#" />}>
         <ItemMedia>
           <BadgeCheckIcon class="size-5" />
         </ItemMedia>

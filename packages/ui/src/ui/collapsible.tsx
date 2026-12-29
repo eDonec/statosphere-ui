@@ -1,7 +1,8 @@
+import { Slot } from "statosphere";
 import { cn } from "../lib/cn";
 import { show } from "../lib/collapsible";
 import type { Props } from "../lib/props";
-import { ButtonPart, type PartProps } from "../lib/slot";
+import type { PartProps } from "../lib/slot";
 
 const CollapsibleRoot = $context<{ id: string; open: boolean; disabled: boolean }>();
 
@@ -60,22 +61,23 @@ export function Collapsible({ open = null, defaultOpen = false, disabled = false
   );
 }
 
-export function CollapsibleTrigger({ disabled: own = false, ...props }: PartProps) {
+export function CollapsibleTrigger({ disabled: own = false, render, children, ...props }: PartProps) {
   const { id, open, disabled: off } = $use(CollapsibleRoot);
   const disabled = own || off;
   return (
-    <ButtonPart
-      attributes={{
-        "data-slot": "collapsible-trigger",
-        "data-collapsible-trigger": "",
-        "data-panel-open": open ? "" : undefined,
-        "data-disabled": disabled ? "" : undefined,
-        "aria-disabled": disabled || undefined,
-        "aria-expanded": open,
-        "aria-controls": open ? id : undefined,
-      }}
+    <Slot
+      of={render ?? <button type="button" />}
+      data-slot="collapsible-trigger"
+      data-collapsible-trigger=""
+      data-panel-open={open ? "" : undefined}
+      data-disabled={disabled ? "" : undefined}
+      aria-disabled={disabled || undefined}
+      aria-expanded={open}
+      aria-controls={open ? id : undefined}
       {...props}
-    />
+    >
+      {children}
+    </Slot>
   );
 }
 

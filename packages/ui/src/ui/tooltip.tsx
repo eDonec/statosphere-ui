@@ -1,11 +1,11 @@
-import type { Children } from "statosphere";
+import { type Children, Slot } from "statosphere";
 import hover, { type HoverOptions } from "../behaviours/hover.client";
 import { cn } from "../lib/cn";
 import { type Placement, offsets, placed } from "../lib/placement";
 import { FirstTrigger, Opening, type OpenProps } from "../lib/opening";
 import type { Props } from "../lib/props";
-import { ButtonPart, type PartProps } from "../lib/slot";
 import { styled } from "../lib/style";
+import type { PartProps } from "../lib/slot";
 
 interface Group {
   id: string;
@@ -64,24 +64,25 @@ export function Tooltip({ id: given, handle, disabled = false, open, defaultOpen
 
 export type TooltipTriggerProps = PartProps & { handle?: string; delay?: number; closeDelay?: number; closeOnClick?: boolean };
 
-export function TooltipTrigger({ handle, delay, closeDelay, closeOnClick = true, disabled = false, style, ...props }: TooltipTriggerProps) {
+export function TooltipTrigger({ handle, delay, closeDelay, closeOnClick = true, disabled = false, render, style, children, ...props }: TooltipTriggerProps) {
   const { id: around, disabled: off } = $use(TooltipContext);
   const id = handle ?? around;
   if (!id) throw new Error("A trigger that stands outside its tooltip needs `handle`, the `handle` or `id` of the tooltip.");
   const group = $use(TooltipGroup);
   return (
-    <ButtonPart
+    <Slot
+      of={render ?? <button type="button" />}
       data-slot="tooltip-trigger"
-      attributes={{
-        "data-popup": id,
-        "data-delay": delay ?? group?.delay ?? 600,
-        "data-close-delay": closeDelay ?? group?.closeDelay ?? 0,
-        "data-keep": closeOnClick ? undefined : "",
-        "data-off": off || disabled ? "" : undefined,
-        style: styled({ "anchor-name": `--${id}` }, style),
-      }}
+      data-popup={id}
+      data-delay={delay ?? group?.delay ?? 600}
+      data-close-delay={closeDelay ?? group?.closeDelay ?? 0}
+      data-keep={closeOnClick ? undefined : ""}
+      data-off={off || disabled ? "" : undefined}
+      style={styled({ "--a-over": `--${id},` }, style)}
       {...props}
-    />
+    >
+      {children}
+    </Slot>
   );
 }
 

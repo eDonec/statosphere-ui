@@ -170,7 +170,7 @@ export function SelectTrigger({ class: look, size = "default", id: own, style, c
         "cn-select-trigger flex w-fit items-center justify-between whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center [&_svg]:pointer-events-none [&_svg]:shrink-0",
         look,
       )}
-      style={styled({ "anchor-name": `--${id}` }, style)}
+      style={styled({ "--a-open": `--${id}` }, style)}
       {...props}
     >
       {children}

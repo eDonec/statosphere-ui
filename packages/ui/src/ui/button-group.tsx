@@ -1,8 +1,9 @@
+import { Slot } from "statosphere";
 import { cn } from "../lib/cn";
 import type { Props } from "../lib/props";
-import { type Attributes, Part, type Render } from "../lib/slot";
 import { variants, type VariantProps } from "../lib/variants";
 import { Separator, type SeparatorProps } from "./separator";
+import type { Render } from "../lib/slot";
 
 const base =
   "cn-button-group flex w-fit items-stretch *:focus-visible:relative *:focus-visible:z-10 [&>[data-slot=select-trigger]:not([class*='w-'])]:w-fit [&>input]:flex-1";
@@ -28,14 +29,10 @@ export function ButtonGroup({ class: look, orientation, ...props }: Props<"div">
 
 export function ButtonGroupText({ class: look, render, children, ...props }: Props<"div"> & { render?: Render }) {
   const own = cn("cn-button-group-text flex items-center [&_svg]:pointer-events-none", look);
-  return render ? (
-    <Part render={render} attributes={{ "data-slot": "button-group-text", ...(props as Attributes), class: own }}>
+  return (
+    <Slot of={render ?? <div />} data-slot="button-group-text" {...props} class={own}>
       {children}
-    </Part>
-  ) : (
-    <div data-slot="button-group-text" class={own} {...props}>
-      {children}
-    </div>
+    </Slot>
   );
 }
 

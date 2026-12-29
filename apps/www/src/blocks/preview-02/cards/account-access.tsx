@@ -68,7 +68,7 @@ export function AccountAccess() {
           />
           Update Security
         </Button>
-        <Item variant="muted" render={(props) => <a href="#" {...props} />}>
+        <Item variant="muted" render={<a href="#" />}>
           <ItemMedia variant="icon">
             <Icon
               lucide="AlertCircleIcon"

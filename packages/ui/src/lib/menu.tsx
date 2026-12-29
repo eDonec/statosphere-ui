@@ -1,4 +1,4 @@
-import type { Children } from "statosphere";
+import { type Children, Slot } from "statosphere";
 import contextMenu from "../behaviours/context-menu.client";
 import menu, { type MenuOptions } from "../behaviours/menu.client";
 import menuHover from "../behaviours/menu-hover.client";
@@ -6,8 +6,8 @@ import { cn } from "./cn";
 import { type Placement, offsets, placed } from "./placement";
 import { FirstTrigger, Opening, type OpenProps } from "./opening";
 import type { Props } from "./props";
-import { type Attributes, ButtonPart, Part, type PartProps, type Render } from "./slot";
 import { styled } from "./style";
+import type { PartProps, Render } from "./slot";
 
 interface Root {
   id: string;
@@ -15,7 +15,7 @@ interface Root {
   atCursor: boolean;
   lying: boolean;
   options: MenuOptions;
-  marks: Attributes;
+  marks: { [name: `data-${string}` | `aria-${string}`]: string | number | boolean | undefined };
   apart: boolean;
 }
 
@@ -89,7 +89,7 @@ export function MenuRoot({
 
 export type MenuTriggerProps = PartProps & { handle?: string; openOnHover?: boolean; delay?: number; closeDelay?: number };
 
-export function MenuTrigger({ handle, openOnHover = false, delay, closeDelay, disabled = false, style, ...props }: MenuTriggerProps) {
+export function MenuTrigger({ handle, openOnHover = false, delay, closeDelay, disabled = false, render, style, children, ...props }: MenuTriggerProps) {
   const around = $use(Outside);
   const id = handle ?? around;
   if (!id) throw new Error("A trigger that stands outside its menu needs `handle`, the `handle` or `id` of the menu.");
@@ -98,19 +98,20 @@ export function MenuTrigger({ handle, openOnHover = false, delay, closeDelay, di
   const named = $use(MenuTriggerId);
   if (named && !handle) named.id = (props.id as string | undefined) ?? `${id}-trigger`;
   return (
-    <ButtonPart
-      attributes={{
-        ...(handle ? {} : { id: `${id}-trigger` }),
-        ...(bar ? { role: "menuitem" } : {}),
-        ...(disabled || off ? { disabled: true } : {}),
-        "aria-haspopup": "menu",
-        "aria-expanded": "false",
-        popovertarget: id,
-        style: styled({ "anchor-name": anchorOf(id) }, style),
-        ...(openOnHover ? { use: menuHover.with({ of: id, delay, closeDelay }) } : {}),
-      } as Attributes}
+    <Slot
+      of={render ?? <button type="button" />}
+      id={handle ? undefined : `${id}-trigger`}
+      role={bar ? "menuitem" : undefined}
+      disabled={disabled || off || undefined}
+      aria-haspopup="menu"
+      aria-expanded="false"
+      popovertarget={id}
+      style={styled({ "--a-open": anchorOf(id) }, style)}
+      use={openOnHover ? menuHover.with({ of: id, delay, closeDelay }) : undefined}
       {...props}
-    />
+    >
+      {children}
+    </Slot>
   );
 }
 
@@ -118,15 +119,10 @@ export type MenuAreaProps = Props<"div"> & { render?: Render };
 
 export function MenuArea({ render, style, children, ...props }: MenuAreaProps) {
   const { id } = $use(MenuContext);
-  const attributes = { id: `${id}-trigger`, style: styled({ "-webkit-touch-callout": "none" }, style) };
-  return render ? (
-    <Part render={render} attributes={{ ...attributes, ...(props as Attributes) }}>
+  return (
+    <Slot of={render ?? <div />} id={`${id}-trigger`} style={styled({ "-webkit-touch-callout": "none" }, style)} {...props}>
       {children}
-    </Part>
-  ) : (
-    <div {...attributes} {...props}>
-      {children}
-    </div>
+    </Slot>
   );
 }
 
@@ -166,7 +162,7 @@ export function MenuPopup({ sub = false, finalFocus, side = "bottom", align = "s
 export type MenuItemProps = Omit<Props<"div">, "disabled"> & { disabled?: boolean; closeOnClick?: boolean; label?: string };
 export type MenuActionProps = MenuItemProps & { render?: Render };
 
-const itemAttributes = (role: string, disabled: boolean, closeOnClick: boolean, label: string | undefined): Attributes => ({
+const itemAttributes = (role: string, disabled: boolean, closeOnClick: boolean, label: string | undefined) => ({
   role,
   tabindex: -1,
   "aria-disabled": disabled || undefined,
@@ -176,13 +172,18 @@ const itemAttributes = (role: string, disabled: boolean, closeOnClick: boolean, 
 
 export function MenuItem({ disabled = false, closeOnClick = true, label, render, children, ...props }: MenuActionProps) {
   const off = $use(MenuDisabled);
-  const attributes = itemAttributes("menuitem", disabled || off, closeOnClick, label);
-  return render ? (
-    <Part render={render} attributes={{ ...attributes, ...(props as Attributes) }} children={children} />
-  ) : (
-    <div {...attributes} {...props}>
+  return (
+    <Slot
+      of={render ?? <div />}
+      role="menuitem"
+      tabindex={-1}
+      aria-disabled={disabled || off || undefined}
+      data-keep-open={closeOnClick ? undefined : ""}
+      data-label={label}
+      {...props}
+    >
       {children}
-    </div>
+    </Slot>
   );
 }
 
@@ -203,7 +204,7 @@ export function MenuSubTrigger({ disabled = false, label, openOnHover = true, de
       data-hover={openOnHover ? undefined : "false"}
       data-delay={delay}
       data-close-delay={closeDelay}
-      style={styled({ "anchor-name": anchorOf(id) }, style)}
+      style={styled({ "--a-open": anchorOf(id) }, style)}
       {...props}
     />
   );

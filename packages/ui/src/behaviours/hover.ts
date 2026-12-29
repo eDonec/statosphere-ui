@@ -59,7 +59,7 @@ export const startHover = (element: HTMLElement, { for: id, group: name, timeout
   const attach = (trigger: HTMLElement, at?: Point): void => {
     const all = triggers();
     if (id) popup.dispatchEvent(new CustomEvent("move", { detail: trigger }));
-    else if (all.length > 1) for (const other of all) other.style.setProperty("anchor-name", other === trigger ? `--${popup.id}` : "none");
+    else if (all.length > 1) for (const other of all) other.style.setProperty("--a-over", other === trigger ? `--${popup.id},` : "");
     if (source !== trigger) source?.removeAttribute("data-popup-open");
     source = trigger;
     trigger.toggleAttribute("data-popup-open", true);

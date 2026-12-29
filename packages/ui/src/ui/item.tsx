@@ -1,8 +1,9 @@
+import { Slot } from "statosphere";
 import { cn } from "../lib/cn";
 import type { Props } from "../lib/props";
-import { type Attributes, Part, type Render } from "../lib/slot";
 import { variants, type VariantProps } from "../lib/variants";
 import { Separator, type SeparatorProps } from "./separator";
+import type { Render } from "../lib/slot";
 
 export function ItemGroup({ class: look, ...props }: Props<"div">) {
   return <div role="list" data-slot="item-group" class={cn("cn-item-group group/item-group flex w-full flex-col", look)} {...props} />;
@@ -39,23 +40,10 @@ export function Item({
   ...props
 }: Props<"div"> & VariantProps<typeof itemVariants> & { render?: Render }) {
   const own = cn(base, look);
-  return render ? (
-    <Part
-      render={render}
-      attributes={{
-        "data-slot": "item",
-        "data-variant": variant,
-        "data-size": size,
-        ...(props as Attributes),
-        class: `${own} ${looks.variant[variant]} ${looks.size[size]}`,
-      }}
-    >
+  return (
+    <Slot of={render ?? <div />} data-slot="item" {...props} data-variant={variant} data-size={size} class={`${own} ${looks.variant[variant]} ${looks.size[size]}`}>
       {children}
-    </Part>
-  ) : (
-    <div data-slot="item" {...props} data-variant={variant} data-size={size} class={`${own} ${looks.variant[variant]} ${looks.size[size]}`}>
-      {children}
-    </div>
+    </Slot>
   );
 }
 

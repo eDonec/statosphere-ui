@@ -12,7 +12,7 @@ import {
   MenubarSubTrigger,
   MenubarTrigger,
 } from "@statosphere/ui/menubar";
-import { Slot } from "@statosphere/ui/slot";
+import type { RenderProps } from "@statosphere/ui/slot";
 import { record } from "../record";
 
 function Recorded({ name }: { name: string }) {
@@ -93,12 +93,11 @@ export const Rtl = () => (
   </div>
 );
 
-function Stand({ own }: { own?: boolean }) {
-  const slot = $use(Slot);
+function Stand({ own, class: look, children, ...props }: RenderProps & { own?: boolean }) {
   return (
     <div data-wrapper="yes">
-      <nav data-own="yes" {...slot?.attributes} class={["mt-3", slot?.attributes.class]} {...(own ? { style: { "text-indent": "3px" } } : {})}>
-        <Slot.Provider value={null}>{slot?.children}</Slot.Provider>
+      <nav data-own="yes" {...props} class={["mt-3", look]} {...(own ? { style: { "text-indent": "3px" } } : {})}>
+        {children}
       </nav>
     </div>
   );

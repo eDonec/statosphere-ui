@@ -88,7 +88,7 @@ function NavProjects() {
           {projects.map((project) => (
             <SidebarMenuItem>
               <SidebarMenuButton
-                render={(props) => <a href={project.url} {...props} />}
+                render={<a href={project.url} />}
               >
                 <project.icon />
                 <span>{project.name}</span>

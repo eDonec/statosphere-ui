@@ -14,13 +14,13 @@ export default function BreadcrumbSeparatorDemo() {
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink render={(props) => <a href="/" {...props} />}>Home</BreadcrumbLink>
+          <BreadcrumbLink render={<a href="/" />}>Home</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator>
           <DotIcon />
         </BreadcrumbSeparator>
         <BreadcrumbItem>
-          <BreadcrumbLink render={(props) => <a href="/docs/components/" {...props} />}>Components</BreadcrumbLink>
+          <BreadcrumbLink render={<a href="/docs/components/" />}>Components</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator>
           <DotIcon />

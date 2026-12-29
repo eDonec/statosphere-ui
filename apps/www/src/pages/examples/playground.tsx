@@ -27,7 +27,7 @@ const Settings = () => (
   <div class="hidden flex-col gap-6 sm:flex md:order-2">
     <div class="grid gap-3">
       <HoverCard>
-        <HoverCardTrigger delay={200} render={(props) => <span {...props} />} class="text-sm leading-none font-medium">
+        <HoverCardTrigger delay={200} render={<span />} class="text-sm leading-none font-medium">
           Mode
         </HoverCardTrigger>
         <HoverCardContent class="w-[320px] text-sm" side="left">

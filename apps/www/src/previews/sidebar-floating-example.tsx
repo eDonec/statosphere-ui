@@ -174,7 +174,7 @@ export default function SidebarFloatingExample() {
         <SidebarHeader>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton size="lg" render={(props) => <a href="#" {...props} />}>
+              <SidebarMenuButton size="lg" render={<a href="#" />}>
                 <Item class="p-0" size="xs">
                   <ItemContent>
                     <ItemTitle class="text-sm">Documentation</ItemTitle>

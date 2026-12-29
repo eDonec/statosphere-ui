@@ -63,7 +63,7 @@ export default function AppSidebar() {
                 {projects.map((project) => (
                   <SidebarMenuItem>
                     <SidebarMenuButton
-                      render={(props) => <a href={project.url} {...props} />}
+                      render={<a href={project.url} />}
                       class="group-has-data-popup-open/menu-item:bg-sidebar-accent"
                     >
                       <project.icon />

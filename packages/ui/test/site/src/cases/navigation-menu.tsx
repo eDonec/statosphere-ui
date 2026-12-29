@@ -10,7 +10,7 @@ import {
   type NavigationMenuProps,
   NavigationMenuTrigger,
 } from "@statosphere/ui/navigation-menu";
-import { Slot } from "@statosphere/ui/slot";
+import type { RenderProps } from "@statosphere/ui/slot";
 import type { Children } from "statosphere";
 import { record } from "../record";
 
@@ -323,11 +323,10 @@ export const AtTheEdge = () => (
   </div>
 );
 
-function Stand({ own }: { own?: boolean }) {
-  const slot = $use(Slot);
+function Stand({ own, class: look, children, ...props }: RenderProps & { own?: boolean }) {
   return (
-    <section data-own="yes" {...slot?.attributes} class={["mt-3", slot?.attributes.class]} {...(own ? { style: { "text-indent": "3px" } } : {})}>
-      <Slot.Provider value={null}>{slot?.children}</Slot.Provider>
+    <section data-own="yes" {...props} class={["mt-3", look]} {...(own ? { style: { "text-indent": "3px" } } : {})}>
+      {children}
     </section>
   );
 }

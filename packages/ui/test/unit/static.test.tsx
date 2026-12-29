@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
+import { Slot } from "statosphere";
 import { render } from "statosphere/test";
 import { Avatar, AvatarFallback, AvatarImage } from "@statosphere/ui/avatar";
 import { Badge } from "@statosphere/ui/badge";
@@ -14,27 +15,27 @@ import { Label } from "@statosphere/ui/label";
 import { PaginationLink } from "@statosphere/ui/pagination";
 import { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from "@statosphere/ui/progress";
 import { Separator } from "@statosphere/ui/separator";
-import { Slot } from "@statosphere/ui/slot";
-import { conformance } from "./conformance";
+import type { PartProps } from "@statosphere/ui/slot";
+import { Box, conformance, Wrapper } from "./conformance";
 
 const inProgress = (part: JSX.Element) => <Progress value={40}>{part}</Progress>;
 const inAvatar = (part: JSX.Element) => <Avatar>{part}</Avatar>;
 
-conformance("Separator", Separator);
-conformance("Avatar", Avatar);
-conformance("AvatarImage", AvatarImage, { props: { src: "/test.png" }, wrap: inAvatar, render: false });
-conformance("AvatarFallback", AvatarFallback, { wrap: inAvatar, render: false });
+conformance("Separator", Separator, { render: { box: (props, given) => <Separator {...props} render={<Box {...given} />} />, wrapper: (props, given) => <Separator {...props} render={<Wrapper {...given} />} />, call: (props, render) => <Separator {...props} render={render} /> } });
+conformance("Avatar", Avatar, { render: { box: (props, given) => <Avatar {...props} render={<Box {...given} />} />, wrapper: (props, given) => <Avatar {...props} render={<Wrapper {...given} />} />, call: (props, render) => <Avatar {...props} render={render} /> } });
+conformance("AvatarImage", AvatarImage, { props: { src: "/test.png" }, wrap: inAvatar });
+conformance("AvatarFallback", AvatarFallback, { wrap: inAvatar });
 conformance("Input", Input, { render: false });
 conformance("Button", Button, { render: false });
-conformance("Badge", Badge);
-conformance("BreadcrumbLink", BreadcrumbLink);
-conformance("ButtonGroupText", ButtonGroupText);
-conformance("Item", Item);
-conformance("Progress", Progress, { props: { value: 50 }, render: false });
-conformance("ProgressTrack", ProgressTrack, { wrap: inProgress });
-conformance("ProgressIndicator", ProgressIndicator, { wrap: inProgress, render: false });
-conformance("ProgressLabel", ProgressLabel, { wrap: inProgress });
-conformance("ProgressValue", ProgressValue, { wrap: inProgress, render: false });
+conformance("Badge", Badge, { render: { box: (props, given) => <Badge {...props} render={<Box {...given} />} />, wrapper: (props, given) => <Badge {...props} render={<Wrapper {...given} />} />, call: (props, render) => <Badge {...props} render={render} /> } });
+conformance("BreadcrumbLink", BreadcrumbLink, { render: { box: (props, given) => <BreadcrumbLink {...props} render={<Box {...given} />} />, wrapper: (props, given) => <BreadcrumbLink {...props} render={<Wrapper {...given} />} />, call: (props, render) => <BreadcrumbLink {...props} render={render} /> } });
+conformance("ButtonGroupText", ButtonGroupText, { render: { box: (props, given) => <ButtonGroupText {...props} render={<Box {...given} />} />, wrapper: (props, given) => <ButtonGroupText {...props} render={<Wrapper {...given} />} />, call: (props, render) => <ButtonGroupText {...props} render={render} /> } });
+conformance("Item", Item, { render: { box: (props, given) => <Item {...props} render={<Box {...given} />} />, wrapper: (props, given) => <Item {...props} render={<Wrapper {...given} />} />, call: (props, render) => <Item {...props} render={render} /> } });
+conformance("Progress", Progress, { props: { value: 50 } });
+conformance("ProgressTrack", ProgressTrack, { wrap: inProgress, render: { box: (props, given) => <ProgressTrack {...props} render={<Box {...given} />} />, wrapper: (props, given) => <ProgressTrack {...props} render={<Wrapper {...given} />} />, call: (props, render) => <ProgressTrack {...props} render={render} /> } });
+conformance("ProgressIndicator", ProgressIndicator, { wrap: inProgress });
+conformance("ProgressLabel", ProgressLabel, { wrap: inProgress, render: { box: (props, given) => <ProgressLabel {...props} render={<Box {...given} />} />, wrapper: (props, given) => <ProgressLabel {...props} render={<Wrapper {...given} />} />, call: (props, render) => <ProgressLabel {...props} render={render} /> } });
+conformance("ProgressValue", ProgressValue, { wrap: inProgress });
 
 const show = async (element: JSX.Element) => (await render(element)).html;
 const attribute = (html: string, slot: string, name: string): string | undefined => {
@@ -44,13 +45,13 @@ const attribute = (html: string, slot: string, name: string): string | undefined
 const textOf = (html: string, slot: string): string => new RegExp(`data-slot="${slot}"[^>]*>(.*?)</`).exec(html)?.[1]?.replace(/<[^>]*>/g, "") ?? "";
 
 describe("render", () => {
-  test("an element that a function returns takes the look of the part", async () => {
+  test("an element in render takes the look of the part", async () => {
     const { html, live } = await render(
-      <Badge variant="outline" render={(props) => <a href="#link" {...props} />}>
+      <Badge variant="outline" render={<a href="#link" />}>
         Open
       </Badge>,
     );
-    assert.match(html, /^<a href="#link" data-slot="badge" data-variant="outline" class="[^"]*cn-badge-variant-outline[^"]*">Open<\/a>$/);
+    assert.match(html, /^<a(?=[^>]* href="#link")(?=[^>]* data-slot="badge")(?=[^>]* data-variant="outline")(?=[^>]* class="[^"]*cn-badge-variant-outline)[^>]*>Open<\/a>$/);
     assert.deepEqual(live, []);
   });
 
@@ -227,6 +228,12 @@ describe("classes", () => {
   });
 });
 
+const Trigger = ({ render, children, ...props }: PartProps) => (
+  <Slot of={render ?? <button type="button" />} aria-disabled="true" data-disabled="" disabled {...props}>
+    {children}
+  </Slot>
+);
+
 describe("Button", () => {
   const tag = async (element: JSX.Element) => (await show(element)).match(/<button[^>]*>/)?.[0].replace(/ class="[^"]*"/, "") ?? "";
 
@@ -248,9 +255,7 @@ describe("Button", () => {
 
   test("takes them from a trigger", async () => {
     const button = await tag(
-      <Slot.Provider value={{ attributes: { "aria-disabled": "true", "data-disabled": "", disabled: true } }}>
-        <Button>Save</Button>
-      </Slot.Provider>,
+      <Trigger render={<Button />}>Save</Trigger>,
     );
     assert.match(button, / aria-disabled="true"/);
     assert.match(button, / data-disabled(=""|[ >])/);

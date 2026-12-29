@@ -205,7 +205,7 @@ export default function SidebarInsetExample() {
                 <SidebarMenuItem>
                   <Collapsible defaultOpen={item.isActive}>
                   <SidebarMenuButton
-                    render={(props) => <a href={item.url} {...props} />}
+                    render={<a href={item.url} />}
                     isActive={item.isActive}
                   >
                     {item.icon}
@@ -232,7 +232,7 @@ export default function SidebarInsetExample() {
                           {item.items.map((subItem) => (
                             <SidebarMenuSubItem>
                               <SidebarMenuSubButton
-                                render={(props) => <a href={subItem.url} {...props} />}
+                                render={<a href={subItem.url} />}
                               >
                                 {subItem.title}
                               </SidebarMenuSubButton>
@@ -252,7 +252,7 @@ export default function SidebarInsetExample() {
               <SidebarMenu>
                 {data.navSecondary.map((item) => (
                   <SidebarMenuItem>
-                    <SidebarMenuButton render={(props) => <a href={item.url} {...props} />} size="sm">
+                    <SidebarMenuButton render={<a href={item.url} />} size="sm">
                       {item.icon}
                       <span>{item.title}</span>
                     </SidebarMenuButton>

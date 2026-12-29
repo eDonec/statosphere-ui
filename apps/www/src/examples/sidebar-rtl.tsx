@@ -237,7 +237,7 @@ export default function SidebarRtl() {
         <SidebarHeader>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton size="lg" render={(props) => <a href="#" {...props} />}>
+              <SidebarMenuButton size="lg" render={<a href="#" />}>
                 <div class="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
                   <GalleryVerticalEndIcon class="size-4" />
                 </div>
@@ -271,7 +271,7 @@ export default function SidebarRtl() {
                         {item.items?.map((subItem) => (
                           <SidebarMenuSubItem>
                             <SidebarMenuSubButton
-                              render={(props) => <a href={subItem.url} {...props} />}
+                              render={<a href={subItem.url} />}
                             >
                               <span>{subItem.title}</span>
                             </SidebarMenuSubButton>
@@ -289,7 +289,7 @@ export default function SidebarRtl() {
             <SidebarMenu>
               {projects.map((item) => (
                 <SidebarMenuItem>
-                  <SidebarMenuButton render={(props) => <a href={item.url} {...props} />}>
+                  <SidebarMenuButton render={<a href={item.url} />}>
                     <item.icon />
                     <span>{item.name}</span>
                   </SidebarMenuButton>

@@ -1,4 +1,4 @@
-import { Slot } from "@statosphere/ui/slot";
+import type { RenderProps } from "@statosphere/ui/slot";
 import { ScrollArea, type ScrollAreaProps, ScrollBar } from "@statosphere/ui/scroll-area";
 
 const size = "width:200px;height:200px";
@@ -126,11 +126,10 @@ export const RenderFunction = () => (
   </ScrollArea>
 );
 
-function Box({ class: look }: { class?: string }) {
-  const slot = $use(Slot);
+function Box({ class: look, children, ...props }: RenderProps) {
   return (
-    <section data-custom {...slot?.attributes} class={[slot?.attributes.class, look]}>
-      <Slot.Provider value={null}>{slot?.children}</Slot.Provider>
+    <section data-custom {...props} class={look}>
+      {children}
     </section>
   );
 }

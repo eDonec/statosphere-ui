@@ -18,7 +18,7 @@ function Dial({ id, label, start, max, step }: { id: string; label: string; star
 export const Knob = ({ text, ...dial }: { id: string; label: string; start: number; max: number; step: number; text: string }) => (
   <div class="grid gap-2 pt-2">
     <HoverCard>
-      <HoverCardTrigger delay={200} render={(props) => <div {...props} />}>
+      <HoverCardTrigger delay={200} render={<div />}>
         <Dial {...dial} />
       </HoverCardTrigger>
       <HoverCardContent align="start" side="left" class="w-[260px] text-sm">

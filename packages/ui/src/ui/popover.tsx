@@ -4,13 +4,13 @@ import popoverFocus from "../behaviours/popover-focus.client";
 import quarter from "../behaviours/quarter.client";
 import severalTriggers from "../behaviours/several-triggers.client";
 import shield from "../behaviours/shield.client";
-import type { Children } from "statosphere";
+import { type Children, Slot } from "statosphere";
 import { cn } from "../lib/cn";
 import { type Placement, offsets, placed } from "../lib/placement";
 import { FirstTrigger, Opening, type OpenProps } from "../lib/opening";
 import type { Props } from "../lib/props";
-import { ButtonPart, type PartProps } from "../lib/slot";
 import { styled } from "../lib/style";
+import type { PartProps } from "../lib/slot";
 
 interface Root {
   id: string;
@@ -65,25 +65,29 @@ export function Popover({ id: given, handle, modal = false, open, defaultOpen = 
 
 export type PopoverTriggerProps = PartProps & { handle?: string; openOnHover?: boolean; delay?: number; closeDelay?: number };
 
-export function PopoverTrigger({ handle, openOnHover = false, delay = 300, closeDelay = 0, disabled, style, ...props }: PopoverTriggerProps) {
+export function PopoverTrigger({ handle, openOnHover = false, delay = 300, closeDelay = 0, disabled, render, style, children, ...props }: PopoverTriggerProps) {
   const root = $use(PopoverContext);
   const id = handle ?? root.id;
   if (!id) throw new Error("A trigger that stands outside its popover needs `handle`, the `handle` or `id` of the popover.");
   const all = $use(PopoverTriggers);
   if (!handle) count(all, openOnHover);
   return (
-    <ButtonPart
+    <Slot
+      of={render ?? <button type="button" />}
       data-slot="popover-trigger"
-      attributes={{
-        "aria-haspopup": "dialog",
-        "aria-expanded": "false",
-        popovertarget: id,
-        disabled: !!disabled,
-        style: styled({ "anchor-name": `--${id}` }, style),
-        ...(openOnHover ? { "data-popup": id, "data-delay": delay, "data-close-delay": closeDelay, "data-off": disabled ? "" : undefined } : {}),
-      }}
+      aria-haspopup="dialog"
+      aria-expanded="false"
+      popovertarget={id}
+      disabled={!!disabled}
+      style={styled({ "--a-open": `--${id}` }, style)}
+      data-popup={openOnHover ? id : undefined}
+      data-delay={openOnHover ? delay : undefined}
+      data-close-delay={openOnHover ? closeDelay : undefined}
+      data-off={openOnHover && disabled ? "" : undefined}
       {...props}
-    />
+    >
+      {children}
+    </Slot>
   );
 }
 

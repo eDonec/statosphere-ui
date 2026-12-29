@@ -107,7 +107,7 @@ export function UsageCard() {
             <Item
               size="xs"
               class="px-0 group-hover/item-group:bg-transparent"
-              render={(props) => <a href="#" {...props} />}
+              render={<a href="#" />}
             >
               <ItemMedia variant="icon" class="text-primary">
                 <CircularGauge percentage={item.percentage} />

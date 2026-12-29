@@ -30,7 +30,7 @@ export function NavFavorites({
       <SidebarMenu>
         {favorites.map((item) => (
           <SidebarMenuItem>
-            <SidebarMenuButton render={(props) => <a href={item.url} title={item.name} {...props} />}>
+            <SidebarMenuButton render={<a href={item.url} title={item.name} />}>
               <span>{item.emoji}</span>
               <span>{item.name}</span>
             </SidebarMenuButton>

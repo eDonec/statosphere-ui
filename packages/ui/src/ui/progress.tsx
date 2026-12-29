@@ -1,8 +1,8 @@
-import type { Children } from "statosphere";
+import { type Children, Slot } from "statosphere";
 import { cn } from "../lib/cn";
 import type { Props } from "../lib/props";
 import { styleText } from "../lib/style";
-import { type Attributes, Part, type Render } from "../lib/slot";
+import type { Render } from "../lib/slot";
 
 interface Shown {
   value: number | null;
@@ -62,14 +62,10 @@ export function Progress({ class: look, children, value, min = 0, max = 100, for
 
 export function ProgressTrack({ class: look, render, children, ...props }: Props<"div"> & { render?: Render }) {
   const own = cn("cn-progress-track relative flex w-full items-center overflow-x-hidden", look);
-  return render ? (
-    <Part render={render} attributes={{ "data-slot": "progress-track", ...(props as Attributes), class: own }}>
+  return (
+    <Slot of={render ?? <div />} data-slot="progress-track" {...props} class={own}>
       {children}
-    </Part>
-  ) : (
-    <div data-slot="progress-track" class={own} {...props}>
-      {children}
-    </div>
+    </Slot>
   );
 }
 
@@ -89,14 +85,10 @@ export function ProgressIndicator({ class: look, style, ...props }: Props<"div">
 export function ProgressLabel({ class: look, render, children, ...props }: Props<"span"> & { render?: Render }) {
   const bar = $use(Bar);
   const own = cn("cn-progress-label", look);
-  return render ? (
-    <Part render={render} attributes={{ "data-slot": "progress-label", id: bar.label, role: "presentation", ...(props as Attributes), class: own }}>
+  return (
+    <Slot of={render ?? <span />} data-slot="progress-label" id={bar.label} role="presentation" {...props} class={own}>
       {children}
-    </Part>
-  ) : (
-    <span data-slot="progress-label" id={bar.label} role="presentation" class={own} {...props}>
-      {children}
-    </span>
+    </Slot>
   );
 }
 

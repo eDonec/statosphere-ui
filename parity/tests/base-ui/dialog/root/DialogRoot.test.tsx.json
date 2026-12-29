@@ -1,142 +1,424 @@
 {
   "source": "packages/react/src/dialog/root/DialogRoot.test.tsx",
   "cases": {
-    "<Dialog.Root /> > Popup conformance > controlled mode > opens the popup with the `open` prop": "open",
-    "<Dialog.Root /> > Popup conformance > uncontrolled mode > opens the popup when clicking on the trigger": "open",
-    "<Dialog.Root /> > Popup conformance > ARIA attributes > has the dialog role on the popup": "open",
-    "<Dialog.Root /> > Popup conformance > ARIA attributes > has the `aria-controls` attribute on the trigger": "open",
-    "<Dialog.Root /> > Popup conformance > ARIA attributes > has the `aria-expanded` attribute on the trigger when open": "open",
-    "<Dialog.Root /> > Popup conformance > ARIA attributes > has the `aria-haspopup` attribute on the trigger": "open",
-    "<Dialog.Root /> > Popup conformance > ARIA attributes > allows a custom `id` prop": "open",
-    "<Dialog.Root /> > Popup conformance > animations > removes the popup when there is no exit animation defined": "open",
-    "<Dialog.Root /> > Popup conformance > animations > removes the popup when the animation finishes": "open",
-    "<Dialog.Root /> > keeps trigger ownership when another trigger mounts while open": "open",
-    "<Dialog.Root /> > when using contained triggers > rewires dismiss interactions after closing and reopening": "open",
-    "<Dialog.Root /> > when using contained triggers > ARIA attributes": "open",
-    "<Dialog.Root /> > when using contained triggers > prop: onOpenChange > calls onOpenChange with the new open state": "open",
-    "<Dialog.Root /> > when using contained triggers > prop: onOpenChange > calls onOpenChange with the reason for change when clicked on trigger and close button": "open",
-    "<Dialog.Root /> > when using contained triggers > prop: onOpenChange > calls onOpenChange with the reason for change when pressed Esc while the dialog is open": "open",
-    "<Dialog.Root /> > when using contained triggers > prop: onOpenChange > calls onOpenChange with the reason for change when user clicks backdrop while the modal dialog is open": "open",
-    "<Dialog.Root /> > when using contained triggers > prop: onOpenChange > calls onOpenChange with the reason for change when user clicks outside while the non-modal dialog is open": "open",
-    "<Dialog.Root /> > when using contained triggers > prop: onOpenChange > clicks on user backdrop > detects clicks on user backdrop": "open",
-    "<Dialog.Root /> > when using contained triggers > prop: onOpenChange > clicks on user backdrop > does not change open state on non-main button clicks": "open",
-    "<Dialog.Root /> > when using contained triggers > prop: onOpenChange > cancel() prevents opening while uncontrolled": "open",
-    "<Dialog.Root /> > when using contained triggers > prop: onOpenChange > emits a single internal openchange when closing on Escape": "open",
-    "<Dialog.Root /> > when using contained triggers > prop: onOpenChange > does not emit internal openchange when an Escape close is canceled": "open",
-    "<Dialog.Root /> > when using contained triggers > prop: modal > makes other interactive elements on the page inert when a modal dialog is open": "open",
-    "<Dialog.Root /> > when using contained triggers > prop: modal > does not make other interactive elements on the page inert when a non-modal dialog is open": "open",
-    "<Dialog.Root /> > when using contained triggers > prop: disablePointerDismissal > does not close the dialog when clicking outside if disablePointerDismissal=true": "open",
-    "<Dialog.Root /> > when using contained triggers > prop: disablePointerDismissal > closes the dialog when clicking outside if disablePointerDismissal=false": "open",
-    "<Dialog.Root /> > when using contained triggers > prop: disablePointerDismissal > closes the dialog when clicking outside if disablePointerDismissal=undefined": "open",
-    "<Dialog.Root /> > when using contained triggers > outside press event with backdrops > uses intentional outside press with user backdrop (mouse): closes on click, not on mousedown": "open",
-    "<Dialog.Root /> > when using contained triggers > outside press event with backdrops > uses intentional outside press with internal backdrop (modal=true): closes on click, not on mousedown": "open",
-    "<Dialog.Root /> > when using contained triggers > outside press event with backdrops > closing via intentional outside press with user backdrop (modal=true): works when portaled into a shadow DOM": "open",
-    "<Dialog.Root /> > when using contained triggers > outside press event with backdrops > closing via outside press: works when clicking another element inside the same shadow root": "open",
-    "<Dialog.Root /> > when using contained triggers > outside press event with backdrops > closing via outside press: works when clicking outside the shadow root": "open",
-    "<Dialog.Root /> > when using contained triggers > outside press event with backdrops > closing via outside press: works for a modal dialog when clicking outside the shadow root": "open",
-    "<Dialog.Root /> > when using contained triggers > waits for the exit transition to finish before unmounting": "open",
-    "<Dialog.Root /> > when using contained triggers > prop: modal > should render an internal backdrop when `true`": "open",
-    "<Dialog.Root /> > when using contained triggers > prop: modal > should not render an internal backdrop when `false`": "open",
-    "<Dialog.Root /> > when using contained triggers > does not dismiss previous modal dialog when clicking new modal dialog": "open",
-    "<Dialog.Root /> > when using contained triggers > dismisses non-nested dialogs one by one": "open",
-    "<Dialog.Root /> > when using contained triggers > nested popups > should not dismiss the dialog when dismissing outside a nested modal menu": "open",
-    "<Dialog.Root /> > when using contained triggers > nested popups > should not dismiss the dialog when dismissing outside a nested select popup": "open",
-    "<Dialog.Root /> > when using contained triggers > nested popups > should not close the parent menu when Escape is pressed in a nested dialog": "open",
-    "<Dialog.Root /> > when using contained triggers > prop: actionsRef > unmounts the dialog when the `unmount` method is called": "open",
-    "<Dialog.Root /> > when using contained triggers > pointerdown removal > moves focus to the popup when a focused child is removed on pointerdown and outside press still dismisses": "open",
-    "<Dialog.Root /> > when using contained triggers > pointerdown removal > dismisses on first outside click after NumberField scrub interaction (pointer lock path)": "open",
-    "<Dialog.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": "open",
-    "<Dialog.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on close when the exit animation finishes": "open",
-    "<Dialog.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": "open",
-    "<Dialog.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on open when the enter animation finishes": "open",
-    "<Dialog.Root /> > when using contained triggers > prop: onOpenChangeComplete > waits for a restarted enter animation to finish": "open",
-    "<Dialog.Root /> > when using contained triggers > prop: onOpenChangeComplete > does not get called on open when dismissed during the enter animation": "open",
-    "<Dialog.Root /> > when using contained triggers > prop: onOpenChangeComplete > does not get called on mount when not open": "open",
-    "<Dialog.Root /> > when using detached triggers > rewires dismiss interactions after closing and reopening": "open",
-    "<Dialog.Root /> > when using detached triggers > ARIA attributes": "open",
-    "<Dialog.Root /> > when using detached triggers > prop: onOpenChange > calls onOpenChange with the new open state": "open",
-    "<Dialog.Root /> > when using detached triggers > prop: onOpenChange > calls onOpenChange with the reason for change when clicked on trigger and close button": "open",
-    "<Dialog.Root /> > when using detached triggers > prop: onOpenChange > calls onOpenChange with the reason for change when pressed Esc while the dialog is open": "open",
-    "<Dialog.Root /> > when using detached triggers > prop: onOpenChange > calls onOpenChange with the reason for change when user clicks backdrop while the modal dialog is open": "open",
-    "<Dialog.Root /> > when using detached triggers > prop: onOpenChange > calls onOpenChange with the reason for change when user clicks outside while the non-modal dialog is open": "open",
-    "<Dialog.Root /> > when using detached triggers > prop: onOpenChange > clicks on user backdrop > detects clicks on user backdrop": "open",
-    "<Dialog.Root /> > when using detached triggers > prop: onOpenChange > clicks on user backdrop > does not change open state on non-main button clicks": "open",
-    "<Dialog.Root /> > when using detached triggers > prop: onOpenChange > cancel() prevents opening while uncontrolled": "open",
-    "<Dialog.Root /> > when using detached triggers > prop: onOpenChange > emits a single internal openchange when closing on Escape": "open",
-    "<Dialog.Root /> > when using detached triggers > prop: onOpenChange > does not emit internal openchange when an Escape close is canceled": "open",
-    "<Dialog.Root /> > when using detached triggers > prop: modal > makes other interactive elements on the page inert when a modal dialog is open": "open",
-    "<Dialog.Root /> > when using detached triggers > prop: modal > does not make other interactive elements on the page inert when a non-modal dialog is open": "open",
-    "<Dialog.Root /> > when using detached triggers > prop: disablePointerDismissal > does not close the dialog when clicking outside if disablePointerDismissal=true": "open",
-    "<Dialog.Root /> > when using detached triggers > prop: disablePointerDismissal > closes the dialog when clicking outside if disablePointerDismissal=false": "open",
-    "<Dialog.Root /> > when using detached triggers > prop: disablePointerDismissal > closes the dialog when clicking outside if disablePointerDismissal=undefined": "open",
-    "<Dialog.Root /> > when using detached triggers > outside press event with backdrops > uses intentional outside press with user backdrop (mouse): closes on click, not on mousedown": "open",
-    "<Dialog.Root /> > when using detached triggers > outside press event with backdrops > uses intentional outside press with internal backdrop (modal=true): closes on click, not on mousedown": "open",
-    "<Dialog.Root /> > when using detached triggers > outside press event with backdrops > closing via intentional outside press with user backdrop (modal=true): works when portaled into a shadow DOM": "open",
-    "<Dialog.Root /> > when using detached triggers > outside press event with backdrops > closing via outside press: works when clicking another element inside the same shadow root": "open",
-    "<Dialog.Root /> > when using detached triggers > outside press event with backdrops > closing via outside press: works when clicking outside the shadow root": "open",
-    "<Dialog.Root /> > when using detached triggers > outside press event with backdrops > closing via outside press: works for a modal dialog when clicking outside the shadow root": "open",
-    "<Dialog.Root /> > when using detached triggers > waits for the exit transition to finish before unmounting": "open",
-    "<Dialog.Root /> > when using detached triggers > prop: modal > should render an internal backdrop when `true`": "open",
-    "<Dialog.Root /> > when using detached triggers > prop: modal > should not render an internal backdrop when `false`": "open",
-    "<Dialog.Root /> > when using detached triggers > does not dismiss previous modal dialog when clicking new modal dialog": "open",
-    "<Dialog.Root /> > when using detached triggers > dismisses non-nested dialogs one by one": "open",
-    "<Dialog.Root /> > when using detached triggers > nested popups > should not dismiss the dialog when dismissing outside a nested modal menu": "open",
-    "<Dialog.Root /> > when using detached triggers > nested popups > should not dismiss the dialog when dismissing outside a nested select popup": "open",
-    "<Dialog.Root /> > when using detached triggers > nested popups > should not close the parent menu when Escape is pressed in a nested dialog": "open",
-    "<Dialog.Root /> > when using detached triggers > prop: actionsRef > unmounts the dialog when the `unmount` method is called": "open",
-    "<Dialog.Root /> > when using detached triggers > pointerdown removal > moves focus to the popup when a focused child is removed on pointerdown and outside press still dismisses": "open",
-    "<Dialog.Root /> > when using detached triggers > pointerdown removal > dismisses on first outside click after NumberField scrub interaction (pointer lock path)": "open",
-    "<Dialog.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": "open",
-    "<Dialog.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on close when the exit animation finishes": "open",
-    "<Dialog.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": "open",
-    "<Dialog.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on open when the enter animation finishes": "open",
-    "<Dialog.Root /> > when using detached triggers > prop: onOpenChangeComplete > waits for a restarted enter animation to finish": "open",
-    "<Dialog.Root /> > when using detached triggers > prop: onOpenChangeComplete > does not get called on open when dismissed during the enter animation": "open",
-    "<Dialog.Root /> > when using detached triggers > prop: onOpenChangeComplete > does not get called on mount when not open": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > rewires dismiss interactions after closing and reopening": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > ARIA attributes": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChange > calls onOpenChange with the new open state": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChange > calls onOpenChange with the reason for change when clicked on trigger and close button": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChange > calls onOpenChange with the reason for change when pressed Esc while the dialog is open": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChange > calls onOpenChange with the reason for change when user clicks backdrop while the modal dialog is open": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChange > calls onOpenChange with the reason for change when user clicks outside while the non-modal dialog is open": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChange > clicks on user backdrop > detects clicks on user backdrop": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChange > clicks on user backdrop > does not change open state on non-main button clicks": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChange > cancel() prevents opening while uncontrolled": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChange > emits a single internal openchange when closing on Escape": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChange > does not emit internal openchange when an Escape close is canceled": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > prop: modal > makes other interactive elements on the page inert when a modal dialog is open": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > prop: modal > does not make other interactive elements on the page inert when a non-modal dialog is open": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > prop: disablePointerDismissal > does not close the dialog when clicking outside if disablePointerDismissal=true": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > prop: disablePointerDismissal > closes the dialog when clicking outside if disablePointerDismissal=false": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > prop: disablePointerDismissal > closes the dialog when clicking outside if disablePointerDismissal=undefined": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > outside press event with backdrops > uses intentional outside press with user backdrop (mouse): closes on click, not on mousedown": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > outside press event with backdrops > uses intentional outside press with internal backdrop (modal=true): closes on click, not on mousedown": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > outside press event with backdrops > closing via intentional outside press with user backdrop (modal=true): works when portaled into a shadow DOM": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > outside press event with backdrops > closing via outside press: works when clicking another element inside the same shadow root": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > outside press event with backdrops > closing via outside press: works when clicking outside the shadow root": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > outside press event with backdrops > closing via outside press: works for a modal dialog when clicking outside the shadow root": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > waits for the exit transition to finish before unmounting": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > prop: modal > should render an internal backdrop when `true`": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > prop: modal > should not render an internal backdrop when `false`": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > does not dismiss previous modal dialog when clicking new modal dialog": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > dismisses non-nested dialogs one by one": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > nested popups > should not dismiss the dialog when dismissing outside a nested modal menu": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > nested popups > should not dismiss the dialog when dismissing outside a nested select popup": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > nested popups > should not close the parent menu when Escape is pressed in a nested dialog": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > prop: actionsRef > unmounts the dialog when the `unmount` method is called": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > pointerdown removal > moves focus to the popup when a focused child is removed on pointerdown and outside press still dismisses": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > pointerdown removal > dismisses on first outside click after NumberField scrub interaction (pointer lock path)": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > is called on close when the exit animation finishes": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > is called on open when the enter animation finishes": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > waits for a restarted enter animation to finish": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > does not get called on open when dismissed during the enter animation": "open",
-    "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > does not get called on mount when not open": "open",
-    "<Dialog.Root /> > returns focus to the menu trigger when a detached dialog trigger unmounts": "open",
-    "<Dialog.Root /> > keeps focus trapped when dialog content contains a non-scrollable scroll area": "open",
-    "<Dialog.Root /> > returns focus into the dialog when a close confirmation opened by an outside press closes": "open",
-    "<Dialog.Root /> > does not leak a non-modal popup field into an unrelated dialog return focus": "open"
+    "<Dialog.Root /> > Popup conformance > controlled mode > opens the popup with the `open` prop": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > Popup conformance > uncontrolled mode > opens the popup when clicking on the trigger": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > Popup conformance > ARIA attributes > has the dialog role on the popup": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > opens from its trigger, focuses inside and is named by its title and description"
+    },
+    "<Dialog.Root /> > Popup conformance > ARIA attributes > has the `aria-controls` attribute on the trigger": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger inside > says what the trigger opens and whether it is open"
+    },
+    "<Dialog.Root /> > Popup conformance > ARIA attributes > has the `aria-expanded` attribute on the trigger when open": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger inside > says what the trigger opens and whether it is open"
+    },
+    "<Dialog.Root /> > Popup conformance > ARIA attributes > has the `aria-haspopup` attribute on the trigger": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger inside > says what the trigger opens and whether it is open"
+    },
+    "<Dialog.Root /> > Popup conformance > ARIA attributes > allows a custom `id` prop": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > forwards props, class and style to every part"
+    },
+    "<Dialog.Root /> > Popup conformance > animations > removes the popup when there is no exit animation defined": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger inside > closes at once without an exit animation",
+      "difference": "The closed dialog stays in the page and is hidden, so the test asks whether it can be seen."
+    },
+    "<Dialog.Root /> > Popup conformance > animations > removes the popup when the animation finishes": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > exit animation > stays on the screen until its exit animation ends, except in WebKit (Contained)",
+      "difference": "The closed dialog stays in the page and is hidden, so the test asks whether it can be seen. WebKit closes a dialog at once, because it does not focus what is still hidden when a dialog opens."
+    },
+    "<Dialog.Root /> > keeps trigger ownership when another trigger mounts while open": {
+      "excluded": "Tests that React mounts, moves or replaces the trigger of a handle again. A trigger here is HTML that names its dialog, and nothing registers it."
+    },
+    "<Dialog.Root /> > when using contained triggers > rewires dismiss interactions after closing and reopening": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger inside > closes and opens again, each time by Escape, a press outside and the button"
+    },
+    "<Dialog.Root /> > when using contained triggers > ARIA attributes": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger inside > says what the trigger opens and whether it is open"
+    },
+    "<Dialog.Root /> > when using contained triggers > prop: onOpenChange > calls onOpenChange with the new open state": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using contained triggers > prop: onOpenChange > calls onOpenChange with the reason for change when clicked on trigger and close button": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using contained triggers > prop: onOpenChange > calls onOpenChange with the reason for change when pressed Esc while the dialog is open": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using contained triggers > prop: onOpenChange > calls onOpenChange with the reason for change when user clicks backdrop while the modal dialog is open": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using contained triggers > prop: onOpenChange > calls onOpenChange with the reason for change when user clicks outside while the non-modal dialog is open": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using contained triggers > prop: onOpenChange > clicks on user backdrop > detects clicks on user backdrop": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using contained triggers > prop: onOpenChange > clicks on user backdrop > does not change open state on non-main button clicks": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using contained triggers > prop: onOpenChange > cancel() prevents opening while uncontrolled": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using contained triggers > prop: onOpenChange > emits a single internal openchange when closing on Escape": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using contained triggers > prop: onOpenChange > does not emit internal openchange when an Escape close is canceled": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using contained triggers > prop: modal > makes other interactive elements on the page inert when a modal dialog is open": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger inside > modal: the rest of the page is out of reach"
+    },
+    "<Dialog.Root /> > when using contained triggers > prop: modal > does not make other interactive elements on the page inert when a non-modal dialog is open": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger inside > modal={false}: the rest of the page stays in reach, and has no layer over it"
+    },
+    "<Dialog.Root /> > when using contained triggers > prop: disablePointerDismissal > does not close the dialog when clicking outside if disablePointerDismissal=true": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger inside > a press outside does not close with disablePointerDismissal={true}"
+    },
+    "<Dialog.Root /> > when using contained triggers > prop: disablePointerDismissal > closes the dialog when clicking outside if disablePointerDismissal=false": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger inside > a press outside closes with disablePointerDismissal={false}"
+    },
+    "<Dialog.Root /> > when using contained triggers > prop: disablePointerDismissal > closes the dialog when clicking outside if disablePointerDismissal=undefined": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger inside > a press outside closes with disablePointerDismissal={undefined}"
+    },
+    "<Dialog.Root /> > when using contained triggers > outside press event with backdrops > uses intentional outside press with user backdrop (mouse): closes on click, not on mousedown": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger inside > modal={false}: closes when the press ends"
+    },
+    "<Dialog.Root /> > when using contained triggers > outside press event with backdrops > uses intentional outside press with internal backdrop (modal=true): closes on click, not on mousedown": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger inside > modal: closes when the press ends, by the main button only"
+    },
+    "<Dialog.Root /> > when using contained triggers > outside press event with backdrops > closing via intentional outside press with user backdrop (modal=true): works when portaled into a shadow DOM": {
+      "excluded": "Renders the popup into a shadow root through the `container` of the portal, which shadcn's DialogContent sets itself and does not expose."
+    },
+    "<Dialog.Root /> > when using contained triggers > outside press event with backdrops > closing via outside press: works when clicking another element inside the same shadow root": {
+      "excluded": "Renders the popup into a shadow root through the `container` of the portal, which shadcn's DialogContent sets itself and does not expose."
+    },
+    "<Dialog.Root /> > when using contained triggers > outside press event with backdrops > closing via outside press: works when clicking outside the shadow root": {
+      "excluded": "Renders the popup into a shadow root through the `container` of the portal, which shadcn's DialogContent sets itself and does not expose."
+    },
+    "<Dialog.Root /> > when using contained triggers > outside press event with backdrops > closing via outside press: works for a modal dialog when clicking outside the shadow root": {
+      "excluded": "Renders the popup into a shadow root through the `container` of the portal, which shadcn's DialogContent sets itself and does not expose."
+    },
+    "<Dialog.Root /> > when using contained triggers > waits for the exit transition to finish before unmounting": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > exit animation > stays on the screen until its exit animation ends, except in WebKit (Contained)",
+      "difference": "The closed dialog stays in the page and is hidden, so the test asks whether it can be seen. WebKit closes a dialog at once, because it does not focus what is still hidden when a dialog opens."
+    },
+    "<Dialog.Root /> > when using contained triggers > prop: modal > should render an internal backdrop when `true`": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger inside > modal: the rest of the page is out of reach"
+    },
+    "<Dialog.Root /> > when using contained triggers > prop: modal > should not render an internal backdrop when `false`": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger inside > modal={false}: the rest of the page stays in reach, and has no layer over it"
+    },
+    "<Dialog.Root /> > when using contained triggers > does not dismiss previous modal dialog when clicking new modal dialog": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > a dialog in a dialog > a press outside closes one at a time (OneByOne)"
+    },
+    "<Dialog.Root /> > when using contained triggers > dismisses non-nested dialogs one by one": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > a dialog in a dialog > a press outside closes one at a time (OneByOne)"
+    },
+    "<Dialog.Root /> > when using contained triggers > nested popups > should not dismiss the dialog when dismissing outside a nested modal menu": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger inside > a press outside a menu in it closes that alone"
+    },
+    "<Dialog.Root /> > when using contained triggers > nested popups > should not dismiss the dialog when dismissing outside a nested select popup": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger inside > a press outside a select in it closes that alone"
+    },
+    "<Dialog.Root /> > when using contained triggers > nested popups > should not close the parent menu when Escape is pressed in a nested dialog": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger inside > Escape in a dialog of a menu leaves the menu open"
+    },
+    "<Dialog.Root /> > when using contained triggers > prop: actionsRef > unmounts the dialog when the `unmount` method is called": {
+      "excluded": "Tests `actionsRef`, a React ref to unmount the popup by hand. The popup stays in the page here."
+    },
+    "<Dialog.Root /> > when using contained triggers > pointerdown removal > moves focus to the popup when a focused child is removed on pointerdown and outside press still dismisses": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger inside > goes on when what had the focus goes away under the pointer",
+      "difference": "The browser keeps the place of what was removed, so the next Tab goes on in the dialog. The focus need not go to the popup for that."
+    },
+    "<Dialog.Root /> > when using contained triggers > pointerdown removal > dismisses on first outside click after NumberField scrub interaction (pointer lock path)": {
+      "excluded": "Tests Base UI's NumberField in the dialog. shadcn/ui has no such component."
+    },
+    "<Dialog.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on close when the exit animation finishes": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on open when the enter animation finishes": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using contained triggers > prop: onOpenChangeComplete > waits for a restarted enter animation to finish": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using contained triggers > prop: onOpenChangeComplete > does not get called on open when dismissed during the enter animation": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using contained triggers > prop: onOpenChangeComplete > does not get called on mount when not open": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using detached triggers > rewires dismiss interactions after closing and reopening": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger elsewhere > closes and opens again, each time by Escape, a press outside and the button"
+    },
+    "<Dialog.Root /> > when using detached triggers > ARIA attributes": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger elsewhere > says what the trigger opens and whether it is open"
+    },
+    "<Dialog.Root /> > when using detached triggers > prop: onOpenChange > calls onOpenChange with the new open state": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using detached triggers > prop: onOpenChange > calls onOpenChange with the reason for change when clicked on trigger and close button": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using detached triggers > prop: onOpenChange > calls onOpenChange with the reason for change when pressed Esc while the dialog is open": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using detached triggers > prop: onOpenChange > calls onOpenChange with the reason for change when user clicks backdrop while the modal dialog is open": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using detached triggers > prop: onOpenChange > calls onOpenChange with the reason for change when user clicks outside while the non-modal dialog is open": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using detached triggers > prop: onOpenChange > clicks on user backdrop > detects clicks on user backdrop": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using detached triggers > prop: onOpenChange > clicks on user backdrop > does not change open state on non-main button clicks": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using detached triggers > prop: onOpenChange > cancel() prevents opening while uncontrolled": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using detached triggers > prop: onOpenChange > emits a single internal openchange when closing on Escape": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using detached triggers > prop: onOpenChange > does not emit internal openchange when an Escape close is canceled": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using detached triggers > prop: modal > makes other interactive elements on the page inert when a modal dialog is open": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger elsewhere > modal: the rest of the page is out of reach"
+    },
+    "<Dialog.Root /> > when using detached triggers > prop: modal > does not make other interactive elements on the page inert when a non-modal dialog is open": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger elsewhere > modal={false}: the rest of the page stays in reach, and has no layer over it"
+    },
+    "<Dialog.Root /> > when using detached triggers > prop: disablePointerDismissal > does not close the dialog when clicking outside if disablePointerDismissal=true": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger elsewhere > a press outside does not close with disablePointerDismissal={true}"
+    },
+    "<Dialog.Root /> > when using detached triggers > prop: disablePointerDismissal > closes the dialog when clicking outside if disablePointerDismissal=false": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger elsewhere > a press outside closes with disablePointerDismissal={false}"
+    },
+    "<Dialog.Root /> > when using detached triggers > prop: disablePointerDismissal > closes the dialog when clicking outside if disablePointerDismissal=undefined": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger elsewhere > a press outside closes with disablePointerDismissal={undefined}"
+    },
+    "<Dialog.Root /> > when using detached triggers > outside press event with backdrops > uses intentional outside press with user backdrop (mouse): closes on click, not on mousedown": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger elsewhere > modal={false}: closes when the press ends"
+    },
+    "<Dialog.Root /> > when using detached triggers > outside press event with backdrops > uses intentional outside press with internal backdrop (modal=true): closes on click, not on mousedown": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger elsewhere > modal: closes when the press ends, by the main button only"
+    },
+    "<Dialog.Root /> > when using detached triggers > outside press event with backdrops > closing via intentional outside press with user backdrop (modal=true): works when portaled into a shadow DOM": {
+      "excluded": "Renders the popup into a shadow root through the `container` of the portal, which shadcn's DialogContent sets itself and does not expose."
+    },
+    "<Dialog.Root /> > when using detached triggers > outside press event with backdrops > closing via outside press: works when clicking another element inside the same shadow root": {
+      "excluded": "Renders the popup into a shadow root through the `container` of the portal, which shadcn's DialogContent sets itself and does not expose."
+    },
+    "<Dialog.Root /> > when using detached triggers > outside press event with backdrops > closing via outside press: works when clicking outside the shadow root": {
+      "excluded": "Renders the popup into a shadow root through the `container` of the portal, which shadcn's DialogContent sets itself and does not expose."
+    },
+    "<Dialog.Root /> > when using detached triggers > outside press event with backdrops > closing via outside press: works for a modal dialog when clicking outside the shadow root": {
+      "excluded": "Renders the popup into a shadow root through the `container` of the portal, which shadcn's DialogContent sets itself and does not expose."
+    },
+    "<Dialog.Root /> > when using detached triggers > waits for the exit transition to finish before unmounting": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > exit animation > stays on the screen until its exit animation ends, except in WebKit (Detached)",
+      "difference": "The closed dialog stays in the page and is hidden, so the test asks whether it can be seen. WebKit closes a dialog at once, because it does not focus what is still hidden when a dialog opens."
+    },
+    "<Dialog.Root /> > when using detached triggers > prop: modal > should render an internal backdrop when `true`": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger elsewhere > modal: the rest of the page is out of reach"
+    },
+    "<Dialog.Root /> > when using detached triggers > prop: modal > should not render an internal backdrop when `false`": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger elsewhere > modal={false}: the rest of the page stays in reach, and has no layer over it"
+    },
+    "<Dialog.Root /> > when using detached triggers > does not dismiss previous modal dialog when clicking new modal dialog": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > a dialog in a dialog > a press outside closes one at a time (OneByOne)"
+    },
+    "<Dialog.Root /> > when using detached triggers > dismisses non-nested dialogs one by one": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > a dialog in a dialog > a press outside closes one at a time (OneByOne)"
+    },
+    "<Dialog.Root /> > when using detached triggers > nested popups > should not dismiss the dialog when dismissing outside a nested modal menu": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger elsewhere > a press outside a menu in it closes that alone"
+    },
+    "<Dialog.Root /> > when using detached triggers > nested popups > should not dismiss the dialog when dismissing outside a nested select popup": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger elsewhere > a press outside a select in it closes that alone"
+    },
+    "<Dialog.Root /> > when using detached triggers > nested popups > should not close the parent menu when Escape is pressed in a nested dialog": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger elsewhere > Escape in a dialog of a menu leaves the menu open"
+    },
+    "<Dialog.Root /> > when using detached triggers > prop: actionsRef > unmounts the dialog when the `unmount` method is called": {
+      "excluded": "Tests `actionsRef`, a React ref to unmount the popup by hand. The popup stays in the page here."
+    },
+    "<Dialog.Root /> > when using detached triggers > pointerdown removal > moves focus to the popup when a focused child is removed on pointerdown and outside press still dismisses": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger elsewhere > goes on when what had the focus goes away under the pointer",
+      "difference": "The browser keeps the place of what was removed, so the next Tab goes on in the dialog. The focus need not go to the popup for that."
+    },
+    "<Dialog.Root /> > when using detached triggers > pointerdown removal > dismisses on first outside click after NumberField scrub interaction (pointer lock path)": {
+      "excluded": "Tests Base UI's NumberField in the dialog. shadcn/ui has no such component."
+    },
+    "<Dialog.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on close when the exit animation finishes": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on open when the enter animation finishes": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using detached triggers > prop: onOpenChangeComplete > waits for a restarted enter animation to finish": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using detached triggers > prop: onOpenChangeComplete > does not get called on open when dismissed during the enter animation": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using detached triggers > prop: onOpenChangeComplete > does not get called on mount when not open": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > rewires dismiss interactions after closing and reopening": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with several triggers elsewhere > closes and opens again, each time by Escape, a press outside and the button"
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > ARIA attributes": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with several triggers elsewhere > says what the trigger opens and whether it is open"
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChange > calls onOpenChange with the new open state": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChange > calls onOpenChange with the reason for change when clicked on trigger and close button": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChange > calls onOpenChange with the reason for change when pressed Esc while the dialog is open": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChange > calls onOpenChange with the reason for change when user clicks backdrop while the modal dialog is open": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChange > calls onOpenChange with the reason for change when user clicks outside while the non-modal dialog is open": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChange > clicks on user backdrop > detects clicks on user backdrop": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChange > clicks on user backdrop > does not change open state on non-main button clicks": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChange > cancel() prevents opening while uncontrolled": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChange > emits a single internal openchange when closing on Escape": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChange > does not emit internal openchange when an Escape close is canceled": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > prop: modal > makes other interactive elements on the page inert when a modal dialog is open": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with several triggers elsewhere > modal: the rest of the page is out of reach"
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > prop: modal > does not make other interactive elements on the page inert when a non-modal dialog is open": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with several triggers elsewhere > modal={false}: the rest of the page stays in reach, and has no layer over it"
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > prop: disablePointerDismissal > does not close the dialog when clicking outside if disablePointerDismissal=true": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with several triggers elsewhere > a press outside does not close with disablePointerDismissal={true}"
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > prop: disablePointerDismissal > closes the dialog when clicking outside if disablePointerDismissal=false": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with several triggers elsewhere > a press outside closes with disablePointerDismissal={false}"
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > prop: disablePointerDismissal > closes the dialog when clicking outside if disablePointerDismissal=undefined": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with several triggers elsewhere > a press outside closes with disablePointerDismissal={undefined}"
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > outside press event with backdrops > uses intentional outside press with user backdrop (mouse): closes on click, not on mousedown": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with several triggers elsewhere > modal={false}: closes when the press ends"
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > outside press event with backdrops > uses intentional outside press with internal backdrop (modal=true): closes on click, not on mousedown": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with several triggers elsewhere > modal: closes when the press ends, by the main button only"
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > outside press event with backdrops > closing via intentional outside press with user backdrop (modal=true): works when portaled into a shadow DOM": {
+      "excluded": "Renders the popup into a shadow root through the `container` of the portal, which shadcn's DialogContent sets itself and does not expose."
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > outside press event with backdrops > closing via outside press: works when clicking another element inside the same shadow root": {
+      "excluded": "Renders the popup into a shadow root through the `container` of the portal, which shadcn's DialogContent sets itself and does not expose."
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > outside press event with backdrops > closing via outside press: works when clicking outside the shadow root": {
+      "excluded": "Renders the popup into a shadow root through the `container` of the portal, which shadcn's DialogContent sets itself and does not expose."
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > outside press event with backdrops > closing via outside press: works for a modal dialog when clicking outside the shadow root": {
+      "excluded": "Renders the popup into a shadow root through the `container` of the portal, which shadcn's DialogContent sets itself and does not expose."
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > waits for the exit transition to finish before unmounting": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > exit animation > stays on the screen until its exit animation ends, except in WebKit (Several)",
+      "difference": "The closed dialog stays in the page and is hidden, so the test asks whether it can be seen. WebKit closes a dialog at once, because it does not focus what is still hidden when a dialog opens."
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > prop: modal > should render an internal backdrop when `true`": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with several triggers elsewhere > modal: the rest of the page is out of reach"
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > prop: modal > should not render an internal backdrop when `false`": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with several triggers elsewhere > modal={false}: the rest of the page stays in reach, and has no layer over it"
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > does not dismiss previous modal dialog when clicking new modal dialog": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > a dialog in a dialog > a press outside closes one at a time (OneByOne)"
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > dismisses non-nested dialogs one by one": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > a dialog in a dialog > a press outside closes one at a time (OneByOne)"
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > nested popups > should not dismiss the dialog when dismissing outside a nested modal menu": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with several triggers elsewhere > a press outside a menu in it closes that alone"
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > nested popups > should not dismiss the dialog when dismissing outside a nested select popup": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with several triggers elsewhere > a press outside a select in it closes that alone"
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > nested popups > should not close the parent menu when Escape is pressed in a nested dialog": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with several triggers elsewhere > Escape in a dialog of a menu leaves the menu open"
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > prop: actionsRef > unmounts the dialog when the `unmount` method is called": {
+      "excluded": "Tests `actionsRef`, a React ref to unmount the popup by hand. The popup stays in the page here."
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > pointerdown removal > moves focus to the popup when a focused child is removed on pointerdown and outside press still dismisses": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with several triggers elsewhere > goes on when what had the focus goes away under the pointer",
+      "difference": "The browser keeps the place of what was removed, so the next Tab goes on in the dialog. The focus need not go to the popup for that."
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > pointerdown removal > dismisses on first outside click after NumberField scrub interaction (pointer lock path)": {
+      "excluded": "Tests Base UI's NumberField in the dialog. shadcn/ui has no such component."
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > is called on close when the exit animation finishes": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > is called on open when the enter animation finishes": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > waits for a restarted enter animation to finish": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > does not get called on open when dismissed during the enter animation": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > does not get called on mount when not open": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > returns focus to the menu trigger when a detached dialog trigger unmounts": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > the focus on closing > goes to the trigger of the menu that held the trigger"
+    },
+    "<Dialog.Root /> > keeps focus trapped when dialog content contains a non-scrollable scroll area": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > the focus on opening > trap-focus holds with nothing to focus but an area that does not scroll"
+    },
+    "<Dialog.Root /> > returns focus into the dialog when a close confirmation opened by an outside press closes": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Dialog.Root /> > does not leak a non-modal popup field into an unrelated dialog return focus": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > the focus on closing > does not go into another dialog that is not modal"
+    }
   }
 }

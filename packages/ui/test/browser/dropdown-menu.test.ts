@@ -248,6 +248,10 @@ for (const [title, at] of [
       for (const key of ["ArrowRight", "Enter", "Space"]) await page.keyboard.press(key);
       await expect(menus(page)).toHaveCount(1);
       await expect(item(page, "Four")).toHaveAttribute("aria-disabled", "true");
+      await item(page, "One").hover();
+      await item(page, "Four").hover();
+      await page.waitForTimeout(200);
+      await expect(menus(page)).toHaveCount(1);
     });
 
     test("a press outside closes the whole tree", async ({ page, visit }) => {
@@ -721,6 +725,49 @@ for (const [title, at] of [
     });
   });
 
+  for (const [name, role] of [["CheckNumbers", "menuitemcheckbox"], ["RadioNumbers", "menuitemradio"]] as const)
+    test(`Space while typing does not pick (${name})`, async ({ page, visit, calls }) => {
+      await visit(`${at}/${name}`);
+      await byKey(page);
+      await page.keyboard.type("Item 2");
+      await expect(page.getByRole(role, { name: "Item 2" })).toBeFocused();
+      await page.keyboard.press("Space");
+      await expect(page.getByRole(role, { checked: true })).toHaveCount(0);
+      expect(await calls("change")).toEqual([]);
+    });
+
+  test.describe("finalFocus", () => {
+    test("names what gets the focus after closing", async ({ page, visit }) => {
+      await visit(`${at}/FinalElsewhere`);
+      for (const close of [() => page.keyboard.press("Escape"), () => item(page, "One").click()]) {
+        await trigger(page).click();
+        await expect(menus(page)).toHaveCount(1);
+        await close();
+        await expect(page.getByLabel("Elsewhere")).toBeFocused();
+      }
+    });
+
+    test("false: the trigger does not get it", async ({ page, visit }) => {
+      await visit(`${at}/FinalNone`);
+      await trigger(page).click();
+      await item(page, "One").click();
+      await expect(menus(page)).toHaveCount(0);
+      await expect(trigger(page)).not.toBeFocused();
+      await page.waitForTimeout(100);
+      await expect(trigger(page)).not.toBeFocused();
+    });
+  });
+
+  test("the keys go over the items that are left when some go away", async ({ page, visit }) => {
+    await visit(`${at}/Dynamic`);
+    await byKey(page, "ArrowDown");
+    await expect(page.getByRole("menuitem")).toHaveCount(3);
+    for (const name of ["Favorite", "Share", "Add to Library"]) {
+      await page.keyboard.press("ArrowDown");
+      await expect(item(page, name)).toBeFocused();
+    }
+  });
+
   test.describe("openOnHover and clicks", () => {
     test("a click before the delay is over keeps it open when the pointer leaves", async ({ page, visit }) => {
       await visit(`${at}/HoverLate`);
@@ -903,5 +950,21 @@ test.describe("Dropdown Menu parts", () => {
       await expect(menus(page)).toHaveCount(0);
       await expect(native).toBeFocused();
     }
+  });
+
+  test("a trigger that is no button opens by pointer and by each key", async ({ page, visit }) => {
+    await visit("dropdown-menu/NotAButton");
+    const drawn = page.getByRole("button", { name: "Drawn" });
+    await expect(drawn).toHaveJSProperty("tagName", "DIV");
+    for (const [key, name] of [["ArrowUp", "Two"], ["ArrowDown", "One"], ["Enter", "One"], ["Space", "One"]] as const) {
+      await drawn.focus();
+      await page.keyboard.press(key);
+      await expect(item(page, name)).toBeFocused();
+      await page.keyboard.press("Escape");
+      await expect(menus(page)).toHaveCount(0);
+      await expect(drawn).toBeFocused();
+    }
+    await drawn.click();
+    await expect(menus(page)).toHaveCount(1);
   });
 });

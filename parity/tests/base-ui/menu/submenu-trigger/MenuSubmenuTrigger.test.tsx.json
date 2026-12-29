@@ -1,29 +1,72 @@
 {
   "source": "packages/react/src/menu/submenu-trigger/MenuSubmenuTrigger.test.tsx",
   "cases": {
-    "<Menu.SubmenuTrigger /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Menu.SubmenuTrigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Menu.SubmenuTrigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<Menu.SubmenuTrigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Menu.SubmenuTrigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Menu.SubmenuTrigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Menu.SubmenuTrigger /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > forwards props, class and style to every part"
+    },
+    "<Menu.SubmenuTrigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Menu.SubmenuTrigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Menu.SubmenuTrigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > forwards props, class and style to every part"
+    },
+    "<Menu.SubmenuTrigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Menu.SubmenuTrigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
     "<Menu.SubmenuTrigger /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Menu.SubmenuTrigger /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Menu.SubmenuTrigger /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Menu.SubmenuTrigger /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Menu.SubmenuTrigger /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Menu.SubmenuTrigger /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Menu.SubmenuTrigger /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Menu.SubmenuTrigger /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<Menu.SubmenuTrigger /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Menu.SubmenuTrigger /> > opens the submenu with ArrowRight and highlights a single item in LTR direction": "open",
-    "<Menu.SubmenuTrigger /> > opens the submenu with ArrowLeft and highlights a single item in RTL direction": "open",
-    "<Menu.SubmenuTrigger /> > sets tabIndex to 0 on the submenu trigger after opening the submenu with a keydown event": "open",
-    "<Menu.SubmenuTrigger /> > uses the label prop for text navigation": "open",
-    "<Menu.SubmenuTrigger /> > prop: disabled > should render with disabled attributes when disabled prop is set": "open",
-    "<Menu.SubmenuTrigger /> > prop: disabled > does not open on hover when disabled": "open",
-    "<Menu.SubmenuTrigger /> > prop: disabled > should warn when a disabled element is detected via render prop with JSX element": "open"
+    "<Menu.SubmenuTrigger /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Menu.SubmenuTrigger /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Menu.SubmenuTrigger /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Menu.SubmenuTrigger /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Menu.SubmenuTrigger /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Menu.SubmenuTrigger /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Menu.SubmenuTrigger /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
+    },
+    "<Menu.SubmenuTrigger /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > forwards props, class and style to every part"
+    },
+    "<Menu.SubmenuTrigger /> > opens the submenu with ArrowRight and highlights a single item in LTR direction": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > submenus > opens with ArrowRight and closes with ArrowLeft in Basic"
+    },
+    "<Menu.SubmenuTrigger /> > opens the submenu with ArrowLeft and highlights a single item in RTL direction": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > submenus > opens with ArrowLeft and closes with ArrowRight in Rtl"
+    },
+    "<Menu.SubmenuTrigger /> > sets tabIndex to 0 on the submenu trigger after opening the submenu with a keydown event": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > Tab closes and goes to the next element",
+      "difference": "No item is a tab stop: all have `tabindex=\"-1\"`, and Tab leaves the menu from any of them."
+    },
+    "<Menu.SubmenuTrigger /> > uses the label prop for text navigation": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > text navigation > uses the label"
+    },
+    "<Menu.SubmenuTrigger /> > prop: disabled > should render with disabled attributes when disabled prop is set": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > submenus > a disabled one does not open"
+    },
+    "<Menu.SubmenuTrigger /> > prop: disabled > does not open on hover when disabled": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > submenus > a disabled one does not open"
+    },
+    "<Menu.SubmenuTrigger /> > prop: disabled > should warn when a disabled element is detected via render prop with JSX element": {
+      "excluded": "Tests a warning in the console of React."
+    }
   }
 }

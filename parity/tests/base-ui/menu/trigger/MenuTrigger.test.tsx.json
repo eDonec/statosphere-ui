@@ -1,48 +1,153 @@
 {
   "source": "packages/react/src/menu/trigger/MenuTrigger.test.tsx",
   "cases": {
-    "<Menu.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Menu.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Menu.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<Menu.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Menu.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Menu.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Menu.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > forwards props, class and style to every part"
+    },
+    "<Menu.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Menu.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Menu.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > forwards props, class and style to every part"
+    },
+    "<Menu.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Menu.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
     "<Menu.Trigger /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Menu.Trigger /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Menu.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Menu.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Menu.Trigger /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Menu.Trigger /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Menu.Trigger /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Menu.Trigger /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<Menu.Trigger /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Menu.Trigger /> > prop: disabled > should render a disabled button": "open",
-    "<Menu.Trigger /> > prop: disabled > should not open the menu when clicked": "open",
-    "<Menu.Trigger /> > toggles the menu state when clicked": "open",
-    "<Menu.Trigger /> > keyboard navigation > opens the menu when pressing \"ArrowUp\" on a ${buttonComponent.props.slots?.root ? 'non-native' : 'native'} button": "open",
-    "<Menu.Trigger /> > keyboard navigation > opens the menu when pressing \"ArrowDown\" on a ${buttonComponent.props.slots?.root ? 'non-native' : 'native'} button": "open",
-    "<Menu.Trigger /> > keyboard navigation > opens the menu when pressing \"Enter\" on a ${buttonComponent.props.slots?.root ? 'non-native' : 'native'} button": "open",
-    "<Menu.Trigger /> > keyboard navigation > opens the menu when pressing \" \" on a ${buttonComponent.props.slots?.root ? 'non-native' : 'native'} button": "open",
-    "<Menu.Trigger /> > keyboard navigation > opens the menu when pressing \"ArrowUp\" on a ${buttonComponent.props.slots?.root ? 'non-native' : 'native'} button (2)": "open",
-    "<Menu.Trigger /> > keyboard navigation > opens the menu when pressing \"ArrowDown\" on a ${buttonComponent.props.slots?.root ? 'non-native' : 'native'} button (2)": "open",
-    "<Menu.Trigger /> > keyboard navigation > opens the menu when pressing \"Enter\" on a ${buttonComponent.props.slots?.root ? 'non-native' : 'native'} button (2)": "open",
-    "<Menu.Trigger /> > keyboard navigation > opens the menu when pressing \" \" on a ${buttonComponent.props.slots?.root ? 'non-native' : 'native'} button (2)": "open",
-    "<Menu.Trigger /> > accessibility attributes > has the aria-haspopup attribute": "open",
-    "<Menu.Trigger /> > accessibility attributes > has the aria-expanded=false attribute when closed": "open",
-    "<Menu.Trigger /> > accessibility attributes > has aria-expanded=true when the menu is opened": "open",
-    "<Menu.Trigger /> > style hooks > should have the data-popup-open and data-pressed attributes when open": "open",
-    "<Menu.Trigger /> > style hooks > keeps the data-popup-open attribute and handle.isOpen when a controlled close is vetoed": "open",
-    "<Menu.Trigger /> > impatient clicks with `openOnHover=true` > does not close the menu if the user clicks too quickly": "open",
-    "<Menu.Trigger /> > impatient clicks with `openOnHover=true` > closes the menu if the user clicks patiently": "open",
-    "<Menu.Trigger /> > impatient clicks with `openOnHover=true` > sticks if the user clicks impatiently": "open",
-    "<Menu.Trigger /> > impatient clicks with `openOnHover=true` > does not stick if the user clicks patiently": "open",
-    "<Menu.Trigger /> > impatient clicks with `openOnHover=true` > sticks when clicked before the hover delay completes": "open",
-    "<Menu.Trigger /> > impatient clicks with `openOnHover=true` > should keep the menu open when re-hovered and clicked within the patient threshold": "open",
-    "<Menu.Trigger /> > preventBaseUIHandler > prevents opening the menu with a mouse when `preventBaseUIHandler` is called in onMouseDown": "open",
-    "<Menu.Trigger /> > preventBaseUIHandler > prevents opening the menu with keyboard when `preventBaseUIHandler` is called in onClick": "open",
-    "<Menu.Trigger /> > does not have role prop inside a Popover": "open",
-    "<Menu.Trigger /> > has a role prop inside a Popover when not a native button": "open"
+    "<Menu.Trigger /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Menu.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Menu.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Menu.Trigger /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Menu.Trigger /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Menu.Trigger /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Menu.Trigger /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
+    },
+    "<Menu.Trigger /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > forwards props, class and style to every part"
+    },
+    "<Menu.Trigger /> > prop: disabled > should render a disabled button": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > a disabled native trigger is a disabled button"
+    },
+    "<Menu.Trigger /> > prop: disabled > should not open the menu when clicked": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > a disabled native trigger is a disabled button"
+    },
+    "<Menu.Trigger /> > toggles the menu state when clicked": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > mouse > the trigger opens and closes, with aria-expanded"
+    },
+    "<Menu.Trigger /> > keyboard navigation > opens the menu when pressing \"ArrowUp\" on a ${buttonComponent.props.slots?.root ? 'non-native' : 'native'} button": {
+      "ported": [
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > a trigger that is no button opens by pointer and by each key",
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > opens with ArrowUp and focuses the last item"
+      ]
+    },
+    "<Menu.Trigger /> > keyboard navigation > opens the menu when pressing \"ArrowDown\" on a ${buttonComponent.props.slots?.root ? 'non-native' : 'native'} button": {
+      "ported": [
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > a trigger that is no button opens by pointer and by each key",
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > opens with ArrowDown and focuses the first item"
+      ]
+    },
+    "<Menu.Trigger /> > keyboard navigation > opens the menu when pressing \"Enter\" on a ${buttonComponent.props.slots?.root ? 'non-native' : 'native'} button": {
+      "ported": [
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > a trigger that is no button opens by pointer and by each key",
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > opens with Enter and focuses the first item"
+      ]
+    },
+    "<Menu.Trigger /> > keyboard navigation > opens the menu when pressing \" \" on a ${buttonComponent.props.slots?.root ? 'non-native' : 'native'} button": {
+      "ported": [
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > a trigger that is no button opens by pointer and by each key",
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > opens with Space and focuses the first item"
+      ]
+    },
+    "<Menu.Trigger /> > keyboard navigation > opens the menu when pressing \"ArrowUp\" on a ${buttonComponent.props.slots?.root ? 'non-native' : 'native'} button (2)": {
+      "ported": [
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > a native trigger opens by each key, and has no role in a popover",
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > opens with ArrowUp and focuses the last item"
+      ]
+    },
+    "<Menu.Trigger /> > keyboard navigation > opens the menu when pressing \"ArrowDown\" on a ${buttonComponent.props.slots?.root ? 'non-native' : 'native'} button (2)": {
+      "ported": [
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > a native trigger opens by each key, and has no role in a popover",
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > opens with ArrowDown and focuses the first item"
+      ]
+    },
+    "<Menu.Trigger /> > keyboard navigation > opens the menu when pressing \"Enter\" on a ${buttonComponent.props.slots?.root ? 'non-native' : 'native'} button (2)": {
+      "ported": [
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > a native trigger opens by each key, and has no role in a popover",
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > opens with Enter and focuses the first item"
+      ]
+    },
+    "<Menu.Trigger /> > keyboard navigation > opens the menu when pressing \" \" on a ${buttonComponent.props.slots?.root ? 'non-native' : 'native'} button (2)": {
+      "ported": [
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > a native trigger opens by each key, and has no role in a popover",
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > opens with Space and focuses the first item"
+      ]
+    },
+    "<Menu.Trigger /> > accessibility attributes > has the aria-haspopup attribute": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > forwards props, class and style to every part"
+    },
+    "<Menu.Trigger /> > accessibility attributes > has the aria-expanded=false attribute when closed": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > mouse > the trigger opens and closes, with aria-expanded"
+    },
+    "<Menu.Trigger /> > accessibility attributes > has aria-expanded=true when the menu is opened": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > mouse > the trigger opens and closes, with aria-expanded"
+    },
+    "<Menu.Trigger /> > style hooks > should have the data-popup-open and data-pressed attributes when open": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > mouse > the trigger opens and closes, with aria-expanded",
+      "difference": "`aria-expanded` tells it. The variant `data-popup-open:` of shadcn's classes matches it."
+    },
+    "<Menu.Trigger /> > style hooks > keeps the data-popup-open attribute and handle.isOpen when a controlled close is vetoed": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Menu.Trigger /> > impatient clicks with `openOnHover=true` > does not close the menu if the user clicks too quickly": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > openOnHover and clicks > a quick click keeps it open when the pointer leaves"
+    },
+    "<Menu.Trigger /> > impatient clicks with `openOnHover=true` > closes the menu if the user clicks patiently": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > openOnHover > a quick click keeps it open, a patient click closes it"
+    },
+    "<Menu.Trigger /> > impatient clicks with `openOnHover=true` > sticks if the user clicks impatiently": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > openOnHover and clicks > a quick click keeps it open when the pointer leaves"
+    },
+    "<Menu.Trigger /> > impatient clicks with `openOnHover=true` > does not stick if the user clicks patiently": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > openOnHover > a quick click keeps it open, a patient click closes it"
+    },
+    "<Menu.Trigger /> > impatient clicks with `openOnHover=true` > sticks when clicked before the hover delay completes": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > openOnHover and clicks > a click before the delay is over keeps it open when the pointer leaves"
+    },
+    "<Menu.Trigger /> > impatient clicks with `openOnHover=true` > should keep the menu open when re-hovered and clicked within the patient threshold": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > openOnHover and clicks > a click after the pointer left and came back keeps it open"
+    },
+    "<Menu.Trigger /> > preventBaseUIHandler > prevents opening the menu with a mouse when `preventBaseUIHandler` is called in onMouseDown": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Menu.Trigger /> > preventBaseUIHandler > prevents opening the menu with keyboard when `preventBaseUIHandler` is called in onClick": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Menu.Trigger /> > does not have role prop inside a Popover": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > a native trigger opens by each key, and has no role in a popover"
+    },
+    "<Menu.Trigger /> > has a role prop inside a Popover when not a native button": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > a trigger that is no button opens by pointer and by each key"
+    }
   }
 }

@@ -106,9 +106,9 @@ export function MenuArea({ render, style, children, ...props }: MenuAreaProps) {
   );
 }
 
-export type MenuPopupProps = Props<"div"> & Placement & { sub?: boolean };
+export type MenuPopupProps = Props<"div"> & Placement & { sub?: boolean; finalFocus?: string | false };
 
-export function MenuPopup({ sub = false, side = "bottom", align = "start", sideOffset = 0, alignOffset = 0, class: look, style, ...props }: MenuPopupProps) {
+export function MenuPopup({ sub = false, finalFocus, side = "bottom", align = "start", sideOffset = 0, alignOffset = 0, class: look, style, ...props }: MenuPopupProps) {
   const { id, modal, atCursor, options } = $use(MenuContext);
   const disabled = $use(MenuDisabled);
   const color = $use(MenuColor);
@@ -128,9 +128,9 @@ export function MenuPopup({ sub = false, side = "bottom", align = "start", sideO
       {sub || (atCursor && disabled) ? (
         <div {...attributes} {...props} />
       ) : atCursor ? (
-        <div {...attributes} data-modal="" {...props} use={contextMenu.with(options)} />
+        <div {...attributes} data-modal="" {...props} use={contextMenu.with({ ...options, last: finalFocus })} />
       ) : (
-        <div {...attributes} data-modal={modal || undefined} {...props} use={menu.with(options)} />
+        <div {...attributes} data-modal={modal || undefined} {...props} use={menu.with({ ...options, last: finalFocus })} />
       )}
     </div>
   );

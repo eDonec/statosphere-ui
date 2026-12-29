@@ -1,33 +1,83 @@
 {
   "source": "packages/react/src/menu/viewport/MenuViewport.test.tsx",
   "cases": {
-    "<Menu.Viewport /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Menu.Viewport /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Menu.Viewport /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<Menu.Viewport /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Menu.Viewport /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Menu.Viewport /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Menu.Viewport /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Viewport /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Viewport /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Viewport /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Viewport /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Viewport /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
     "<Menu.Viewport /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Menu.Viewport /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Menu.Viewport /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Menu.Viewport /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Menu.Viewport /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Menu.Viewport /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Menu.Viewport /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Menu.Viewport /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<Menu.Viewport /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Menu.Viewport /> > should render children in the `current` container by default": "open",
-    "<Menu.Viewport /> > should remount the `current` container when the active trigger changes": "open",
-    "<Menu.Viewport /> > morphing containers with multiple triggers and payloads > should create morphing containers during transitions": "open",
-    "<Menu.Viewport /> > morphing containers with multiple triggers and payloads > should handle rapid trigger changes": "open",
-    "<Menu.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"right down\" direction": "open",
-    "<Menu.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"left up\" direction": "open",
-    "<Menu.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"right\" direction (horizontal only)": "open",
-    "<Menu.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"down\" direction (vertical only)": "open",
-    "<Menu.Viewport /> > morphing containers with multiple triggers and payloads > should handle tolerance for small differences": "open",
-    "<Menu.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"left down\" direction": "open",
-    "<Menu.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"right up\" direction": "open"
+    "<Menu.Viewport /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Viewport /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Viewport /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Viewport /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Viewport /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Viewport /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Viewport /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Viewport /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Viewport /> > should render children in the `current` container by default": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Viewport /> > should remount the `current` container when the active trigger changes": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Viewport /> > morphing containers with multiple triggers and payloads > should create morphing containers during transitions": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Viewport /> > morphing containers with multiple triggers and payloads > should handle rapid trigger changes": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"right down\" direction": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"left up\" direction": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"right\" direction (horizontal only)": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"down\" direction (vertical only)": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Viewport /> > morphing containers with multiple triggers and payloads > should handle tolerance for small differences": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"left down\" direction": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Viewport /> > morphing containers with multiple triggers and payloads > should calculate \"right up\" direction": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    }
   }
 }

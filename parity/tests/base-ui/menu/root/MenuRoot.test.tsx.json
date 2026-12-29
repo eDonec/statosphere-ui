@@ -1,160 +1,485 @@
 {
   "source": "packages/react/src/menu/root/MenuRoot.test.tsx",
   "cases": {
-    "<Menu.Root /> > Popup conformance > controlled mode > opens the popup with the `open` prop": "open",
-    "<Menu.Root /> > Popup conformance > uncontrolled mode > opens the popup when clicking on the trigger": "open",
-    "<Menu.Root /> > Popup conformance > ARIA attributes > has the menu role on the popup": "open",
-    "<Menu.Root /> > Popup conformance > ARIA attributes > has the `aria-controls` attribute on the trigger": "open",
-    "<Menu.Root /> > Popup conformance > ARIA attributes > has the `aria-expanded` attribute on the trigger when open": "open",
-    "<Menu.Root /> > Popup conformance > ARIA attributes > has the `aria-haspopup` attribute on the trigger": "open",
-    "<Menu.Root /> > Popup conformance > ARIA attributes > allows a custom `id` prop": "open",
-    "<Menu.Root /> > Popup conformance > animations > removes the popup when there is no exit animation defined": "open",
-    "<Menu.Root /> > Popup conformance > animations > removes the popup when the animation finishes": "open",
-    "<Menu.Root /> > when using contained triggers > keyboard navigation > changes the highlighted item using the arrow keys": "open",
-    "<Menu.Root /> > when using contained triggers > keyboard navigation > changes the highlighted item using the Home and End keys": "open",
-    "<Menu.Root /> > when using contained triggers > keyboard navigation > includes disabled items during keyboard navigation": "open",
-    "<Menu.Root /> > when using contained triggers > keyboard navigation > skips items hidden with CSS during keyboard navigation": "open",
-    "<Menu.Root /> > when using contained triggers > keyboard navigation > text navigation > changes the highlighted item": "open",
-    "<Menu.Root /> > when using contained triggers > keyboard navigation > text navigation > skips items hidden with CSS in text navigation": "open",
-    "<Menu.Root /> > when using contained triggers > keyboard navigation > text navigation > changes the highlighted item using text navigation on label prop": "open",
-    "<Menu.Root /> > when using contained triggers > keyboard navigation > text navigation > skips the non-stringifiable items": "open",
-    "<Menu.Root /> > when using contained triggers > keyboard navigation > text navigation > navigate to options with diacritic characters": "open",
-    "<Menu.Root /> > when using contained triggers > keyboard navigation > text navigation > navigate to next options that begin with diacritic characters": "open",
-    "<Menu.Root /> > when using contained triggers > keyboard navigation > text navigation > does not trigger the onClick event when Space is pressed during text navigation": "open",
-    "<Menu.Root /> > when using contained triggers > keyboard navigation > text navigation > does not open a submenu when pressing Space during a typeahead session": "open",
-    "<Menu.Root /> > when using contained triggers > keyboard navigation > text navigation > opens a focused submenu trigger with Space when not typing": "open",
-    "<Menu.Root /> > when using contained triggers > keyboard navigation > text navigation > matches \"Item 2\" after \"Item \" currently matches \"Item 1\"": "open",
-    "<Menu.Root /> > when using contained triggers > keyboard navigation > text navigation > matches a submenu trigger label after a space + numeric suffix": "open",
-    "<Menu.Root /> > when using contained triggers > nested menus > opens a nested menu of a vertical LTR menu with ArrowRight key and closes it with ArrowLeft": "open",
-    "<Menu.Root /> > when using contained triggers > nested menus > opens a nested menu of a vertical RTL menu with ArrowLeft key and closes it with ArrowRight": "open",
-    "<Menu.Root /> > when using contained triggers > nested menus > opens a nested menu of a horizontal LTR menu with ArrowDown key and closes it with ArrowUp": "open",
-    "<Menu.Root /> > when using contained triggers > nested menus > opens a nested menu of a horizontal RTL menu with ArrowDown key and closes it with ArrowUp": "open",
-    "<Menu.Root /> > when using contained triggers > nested menus > opens submenu on click when openOnHover is false": "open",
-    "<Menu.Root /> > when using contained triggers > nested menus > closes submenus when focus is lost by shift-tabbing from a nested menu": "open",
-    "<Menu.Root /> > when using contained triggers > nested menus > closes the entire tree when clicking outside the deepest submenu": "open",
-    "<Menu.Root /> > when using contained triggers > nested menus > returns focus to submenu triggers when closing nested menus": "open",
-    "<Menu.Root /> > when using contained triggers > controlled open > returns focus to the opener when a menu is opened programmatically": "open",
-    "<Menu.Root /> > when using contained triggers > nested popups > keeps the menu and dialog open when pressing Shift+Tab inside a nested dialog": "open",
-    "<Menu.Root /> > when using contained triggers > nested popups > keeps focus in a nested alert dialog popup when the pointer leaves the triggering menu item": "open",
-    "<Menu.Root /> > when using contained triggers > nested popups > keeps pending focus in a nested dialog when the pointer leaves the triggering menu item": "open",
-    "<Menu.Root /> > when using contained triggers > focus management > focuses the first item after the menu is opened by keyboard": "open",
-    "<Menu.Root /> > when using contained triggers > focus management > focuses the first item when down arrow key opens the menu": "open",
-    "<Menu.Root /> > when using contained triggers > focus management > focuses the last item when up arrow key opens the menu": "open",
-    "<Menu.Root /> > when using contained triggers > focus management > focuses the trigger after the menu is closed": "open",
-    "<Menu.Root /> > when using contained triggers > focus management > focuses the trigger after Escape when the closing menu receives mouseleave": "open",
-    "<Menu.Root /> > when using contained triggers > focus management > focuses the trigger after the menu is closed but not unmounted": "open",
-    "<Menu.Root /> > when using contained triggers > focus guards > closes the menu and moves focus to the next element when tabbing forward from the open menu": "open",
-    "<Menu.Root /> > when using contained triggers > focus guards > closes the menu and moves focus to the trigger when shift-tabbing from the open menu": "open",
-    "<Menu.Root /> > when using contained triggers > prop: closeParentOnEsc > does not close the parent menu when the Escape key is pressed by default": "open",
-    "<Menu.Root /> > when using contained triggers > prop: closeParentOnEsc > closes the parent menu when the Escape key is pressed if `closeParentOnEsc=true`": "open",
-    "<Menu.Root /> > when using contained triggers > prop: modal > should render an internal backdrop when `true`": "open",
-    "<Menu.Root /> > when using contained triggers > prop: modal > should not render an internal backdrop when `false`": "open",
-    "<Menu.Root /> > when using contained triggers > hover close > does not close after hovering out of a popup opened without trigger hover": "open",
-    "<Menu.Root /> > when using contained triggers > controlled open > does not close after hovering out of a popup opened externally": "open",
-    "<Menu.Root /> > when using contained triggers > controlled open > closes after hovering out of a popup opened by its trigger": "open",
-    "<Menu.Root /> > when using contained triggers > scroll locking > interaction type tracking (openMethod) > should not apply scroll lock when opened via touch": "open",
-    "<Menu.Root /> > when using contained triggers > scroll locking > interaction type tracking (openMethod) > should apply scroll lock when opened via mouse": "open",
-    "<Menu.Root /> > when using contained triggers > scroll locking > touch scroll lock > should apply scroll lock when a touch-opened popup covers the viewport width": "open",
-    "<Menu.Root /> > when using contained triggers > scroll locking > touch scroll lock > should not apply scroll lock when a touch-opened popup is narrower than the viewport": "open",
-    "<Menu.Root /> > when using contained triggers > prop: actionsRef > unmounts the menu when the `unmount` method is called": "open",
-    "<Menu.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": "open",
-    "<Menu.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on close when the exit animation finishes": "open",
-    "<Menu.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": "open",
-    "<Menu.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on open when the enter animation finishes": "open",
-    "<Menu.Root /> > when using contained triggers > prop: onOpenChangeComplete > does not get called on mount when not open": "open",
-    "<Menu.Root /> > when using contained triggers > prop: openOnHover > should open the menu when the trigger is hovered": "open",
-    "<Menu.Root /> > when using contained triggers > prop: openOnHover > should close the menu when the trigger is no longer hovered": "open",
-    "<Menu.Root /> > when using contained triggers > prop: openOnHover > opens the submenu on hover with zero delay": "open",
-    "<Menu.Root /> > when using contained triggers > prop: openOnHover > does not clear body pointer-events styles when closing a scoped submenu": "open",
-    "<Menu.Root /> > when using contained triggers > prop: openOnHover > scopes submenu safePolygon pointer events to the parent menu with keepMounted portal": "open",
-    "<Menu.Root /> > when using contained triggers > prop: openOnHover > should not close when submenu is hovered after root menu is hovered": "open",
-    "<Menu.Root /> > when using contained triggers > prop: openOnHover > keeps the parent submenu open after a third-level submenu closes due to sibling hover": "open",
-    "<Menu.Root /> > when using contained triggers > prop: openOnHover > modal behavior > reopens on hover after an impatient click closes via item press": "open",
-    "<Menu.Root /> > when using contained triggers > prop: openOnHover > modal behavior > treats hover-opened menus as modal after a click": "open",
-    "<Menu.Root /> > when using contained triggers > prop: closeDelay > should close after delay": "open",
-    "<Menu.Root /> > when using contained triggers > prop: closeDelay > should close submenu after delay when hovering a sibling item": "open",
-    "<Menu.Root /> > when using contained triggers > prop: closeDelay > should not restart closeDelay on repeated mousemove over sibling items": "open",
-    "<Menu.Root /> > when using contained triggers > submenu hover open > opens a submenu after a plain delay without waiting for the pointer to rest": "open",
-    "<Menu.Root /> > when using contained triggers > mouse interaction > triggers a menu item and closes the menu on click, drag, release": "open",
-    "<Menu.Root /> > when using contained triggers > mouse interaction > closes the menu on click, drag outside, release": "open",
-    "<Menu.Root /> > when using contained triggers > BaseUIChangeEventDetails > onOpenChange cancel() prevents opening while uncontrolled": "open",
-    "<Menu.Root /> > when using contained triggers > BaseUIChangeEventDetails > unmounts on a later normal close after a preventUnmountOnClose cycle and reopen": "open",
-    "<Menu.Root /> > when using detached triggers > keyboard navigation > changes the highlighted item using the arrow keys": "open",
-    "<Menu.Root /> > when using detached triggers > keyboard navigation > changes the highlighted item using the Home and End keys": "open",
-    "<Menu.Root /> > when using detached triggers > keyboard navigation > includes disabled items during keyboard navigation": "open",
-    "<Menu.Root /> > when using detached triggers > keyboard navigation > skips items hidden with CSS during keyboard navigation": "open",
-    "<Menu.Root /> > when using detached triggers > keyboard navigation > text navigation > changes the highlighted item": "open",
-    "<Menu.Root /> > when using detached triggers > keyboard navigation > text navigation > skips items hidden with CSS in text navigation": "open",
-    "<Menu.Root /> > when using detached triggers > keyboard navigation > text navigation > changes the highlighted item using text navigation on label prop": "open",
-    "<Menu.Root /> > when using detached triggers > keyboard navigation > text navigation > skips the non-stringifiable items": "open",
-    "<Menu.Root /> > when using detached triggers > keyboard navigation > text navigation > navigate to options with diacritic characters": "open",
-    "<Menu.Root /> > when using detached triggers > keyboard navigation > text navigation > navigate to next options that begin with diacritic characters": "open",
-    "<Menu.Root /> > when using detached triggers > keyboard navigation > text navigation > does not trigger the onClick event when Space is pressed during text navigation": "open",
-    "<Menu.Root /> > when using detached triggers > keyboard navigation > text navigation > does not open a submenu when pressing Space during a typeahead session": "open",
-    "<Menu.Root /> > when using detached triggers > keyboard navigation > text navigation > opens a focused submenu trigger with Space when not typing": "open",
-    "<Menu.Root /> > when using detached triggers > keyboard navigation > text navigation > matches \"Item 2\" after \"Item \" currently matches \"Item 1\"": "open",
-    "<Menu.Root /> > when using detached triggers > keyboard navigation > text navigation > matches a submenu trigger label after a space + numeric suffix": "open",
-    "<Menu.Root /> > when using detached triggers > nested menus > opens a nested menu of a vertical LTR menu with ArrowRight key and closes it with ArrowLeft": "open",
-    "<Menu.Root /> > when using detached triggers > nested menus > opens a nested menu of a vertical RTL menu with ArrowLeft key and closes it with ArrowRight": "open",
-    "<Menu.Root /> > when using detached triggers > nested menus > opens a nested menu of a horizontal LTR menu with ArrowDown key and closes it with ArrowUp": "open",
-    "<Menu.Root /> > when using detached triggers > nested menus > opens a nested menu of a horizontal RTL menu with ArrowDown key and closes it with ArrowUp": "open",
-    "<Menu.Root /> > when using detached triggers > nested menus > opens submenu on click when openOnHover is false": "open",
-    "<Menu.Root /> > when using detached triggers > nested menus > closes submenus when focus is lost by shift-tabbing from a nested menu": "open",
-    "<Menu.Root /> > when using detached triggers > nested menus > closes the entire tree when clicking outside the deepest submenu": "open",
-    "<Menu.Root /> > when using detached triggers > nested menus > returns focus to submenu triggers when closing nested menus": "open",
-    "<Menu.Root /> > when using detached triggers > controlled open > returns focus to the opener when a menu is opened programmatically": "open",
-    "<Menu.Root /> > when using detached triggers > nested popups > keeps the menu and dialog open when pressing Shift+Tab inside a nested dialog": "open",
-    "<Menu.Root /> > when using detached triggers > nested popups > keeps focus in a nested alert dialog popup when the pointer leaves the triggering menu item": "open",
-    "<Menu.Root /> > when using detached triggers > nested popups > keeps pending focus in a nested dialog when the pointer leaves the triggering menu item": "open",
-    "<Menu.Root /> > when using detached triggers > focus management > focuses the first item after the menu is opened by keyboard": "open",
-    "<Menu.Root /> > when using detached triggers > focus management > focuses the first item when down arrow key opens the menu": "open",
-    "<Menu.Root /> > when using detached triggers > focus management > focuses the last item when up arrow key opens the menu": "open",
-    "<Menu.Root /> > when using detached triggers > focus management > focuses the trigger after the menu is closed": "open",
-    "<Menu.Root /> > when using detached triggers > focus management > focuses the trigger after Escape when the closing menu receives mouseleave": "open",
-    "<Menu.Root /> > when using detached triggers > focus management > focuses the trigger after the menu is closed but not unmounted": "open",
-    "<Menu.Root /> > when using detached triggers > focus guards > closes the menu and moves focus to the next element when tabbing forward from the open menu": "open",
-    "<Menu.Root /> > when using detached triggers > focus guards > closes the menu and moves focus to the trigger when shift-tabbing from the open menu": "open",
-    "<Menu.Root /> > when using detached triggers > prop: closeParentOnEsc > does not close the parent menu when the Escape key is pressed by default": "open",
-    "<Menu.Root /> > when using detached triggers > prop: closeParentOnEsc > closes the parent menu when the Escape key is pressed if `closeParentOnEsc=true`": "open",
-    "<Menu.Root /> > when using detached triggers > prop: modal > should render an internal backdrop when `true`": "open",
-    "<Menu.Root /> > when using detached triggers > prop: modal > should not render an internal backdrop when `false`": "open",
-    "<Menu.Root /> > when using detached triggers > hover close > does not close after hovering out of a popup opened without trigger hover": "open",
-    "<Menu.Root /> > when using detached triggers > controlled open > does not close after hovering out of a popup opened externally": "open",
-    "<Menu.Root /> > when using detached triggers > controlled open > closes after hovering out of a popup opened by its trigger": "open",
-    "<Menu.Root /> > when using detached triggers > scroll locking > interaction type tracking (openMethod) > should not apply scroll lock when opened via touch": "open",
-    "<Menu.Root /> > when using detached triggers > scroll locking > interaction type tracking (openMethod) > should apply scroll lock when opened via mouse": "open",
-    "<Menu.Root /> > when using detached triggers > scroll locking > touch scroll lock > should apply scroll lock when a touch-opened popup covers the viewport width": "open",
-    "<Menu.Root /> > when using detached triggers > scroll locking > touch scroll lock > should not apply scroll lock when a touch-opened popup is narrower than the viewport": "open",
-    "<Menu.Root /> > when using detached triggers > prop: actionsRef > unmounts the menu when the `unmount` method is called": "open",
-    "<Menu.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": "open",
-    "<Menu.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on close when the exit animation finishes": "open",
-    "<Menu.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": "open",
-    "<Menu.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on open when the enter animation finishes": "open",
-    "<Menu.Root /> > when using detached triggers > prop: onOpenChangeComplete > does not get called on mount when not open": "open",
-    "<Menu.Root /> > when using detached triggers > prop: openOnHover > should open the menu when the trigger is hovered": "open",
-    "<Menu.Root /> > when using detached triggers > prop: openOnHover > should close the menu when the trigger is no longer hovered": "open",
-    "<Menu.Root /> > when using detached triggers > prop: openOnHover > opens the submenu on hover with zero delay": "open",
-    "<Menu.Root /> > when using detached triggers > prop: openOnHover > does not clear body pointer-events styles when closing a scoped submenu": "open",
-    "<Menu.Root /> > when using detached triggers > prop: openOnHover > scopes submenu safePolygon pointer events to the parent menu with keepMounted portal": "open",
-    "<Menu.Root /> > when using detached triggers > prop: openOnHover > should not close when submenu is hovered after root menu is hovered": "open",
-    "<Menu.Root /> > when using detached triggers > prop: openOnHover > keeps the parent submenu open after a third-level submenu closes due to sibling hover": "open",
-    "<Menu.Root /> > when using detached triggers > prop: openOnHover > modal behavior > reopens on hover after an impatient click closes via item press": "open",
-    "<Menu.Root /> > when using detached triggers > prop: openOnHover > modal behavior > treats hover-opened menus as modal after a click": "open",
-    "<Menu.Root /> > when using detached triggers > prop: closeDelay > should close after delay": "open",
-    "<Menu.Root /> > when using detached triggers > prop: closeDelay > should close submenu after delay when hovering a sibling item": "open",
-    "<Menu.Root /> > when using detached triggers > prop: closeDelay > should not restart closeDelay on repeated mousemove over sibling items": "open",
-    "<Menu.Root /> > when using detached triggers > submenu hover open > opens a submenu after a plain delay without waiting for the pointer to rest": "open",
-    "<Menu.Root /> > when using detached triggers > mouse interaction > triggers a menu item and closes the menu on click, drag, release": "open",
-    "<Menu.Root /> > when using detached triggers > mouse interaction > closes the menu on click, drag outside, release": "open",
-    "<Menu.Root /> > when using detached triggers > BaseUIChangeEventDetails > onOpenChange cancel() prevents opening while uncontrolled": "open",
-    "<Menu.Root /> > when using detached triggers > BaseUIChangeEventDetails > unmounts on a later normal close after a preventUnmountOnClose cycle and reopen": "open",
-    "<Menu.Root /> > does not leave a tabbable item after tabbing out of a keepMounted menu before close": "open",
-    "<Menu.Root /> > prop: highlightItemOnHover > highlights an item on mouse move by default": "open",
-    "<Menu.Root /> > prop: highlightItemOnHover > does not highlight items from mouse movement when disabled": "open",
-    "<Menu.Root /> > prop: highlightItemOnHover > does not highlight submenu triggers from mouse enter when disabled": "open",
-    "<Menu.Root /> > prop: disabled > does not highlight items with text navigation when controlled open": "open",
-    "<Menu.Root /> > prop: disabled > does not close or activate items when controlled open": "open",
-    "<Menu.Root /> > prop: disabled > disables submenu triggers when controlled open": "open",
-    "<Menu.Root /> > dynamic items > skips null items when navigating": "open"
+    "<Menu.Root /> > Popup conformance > controlled mode > opens the popup with the `open` prop": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Menu.Root /> > Popup conformance > uncontrolled mode > opens the popup when clicking on the trigger": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Menu.Root /> > Popup conformance > ARIA attributes > has the menu role on the popup": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > forwards props, class and style to every part"
+    },
+    "<Menu.Root /> > Popup conformance > ARIA attributes > has the `aria-controls` attribute on the trigger": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > forwards props, class and style to every part",
+      "difference": "`popovertarget` names the menu. The browser tells assistive technology of it as `aria-controls` does."
+    },
+    "<Menu.Root /> > Popup conformance > ARIA attributes > has the `aria-expanded` attribute on the trigger when open": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > mouse > the trigger opens and closes, with aria-expanded"
+    },
+    "<Menu.Root /> > Popup conformance > ARIA attributes > has the `aria-haspopup` attribute on the trigger": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > forwards props, class and style to every part"
+    },
+    "<Menu.Root /> > Popup conformance > ARIA attributes > allows a custom `id` prop": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > forwards props, class and style to every part"
+    },
+    "<Menu.Root /> > Popup conformance > animations > removes the popup when there is no exit animation defined": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > mouse > the trigger opens and closes, with aria-expanded",
+      "difference": "The closed menu stays in the page and is hidden, so the test asks whether it can be seen."
+    },
+    "<Menu.Root /> > Popup conformance > animations > removes the popup when the animation finishes": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > mouse > the trigger opens and closes, with aria-expanded",
+      "difference": "The closed menu stays in the page and is hidden, so the test asks whether it can be seen."
+    },
+    "<Menu.Root /> > when using contained triggers > keyboard navigation > changes the highlighted item using the arrow keys": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > moves with the arrow keys"
+    },
+    "<Menu.Root /> > when using contained triggers > keyboard navigation > changes the highlighted item using the Home and End keys": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > moves with Home and End, and round the ends"
+    },
+    "<Menu.Root /> > when using contained triggers > keyboard navigation > includes disabled items during keyboard navigation": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > moves with the arrow keys"
+    },
+    "<Menu.Root /> > when using contained triggers > keyboard navigation > skips items hidden with CSS during keyboard navigation": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > skips items hidden with CSS"
+    },
+    "<Menu.Root /> > when using contained triggers > keyboard navigation > text navigation > changes the highlighted item": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > text navigation > goes to the item that begins with what is typed"
+    },
+    "<Menu.Root /> > when using contained triggers > keyboard navigation > text navigation > skips items hidden with CSS in text navigation": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > text navigation > skips items hidden with CSS"
+    },
+    "<Menu.Root /> > when using contained triggers > keyboard navigation > text navigation > changes the highlighted item using text navigation on label prop": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > text navigation > uses the label"
+    },
+    "<Menu.Root /> > when using contained triggers > keyboard navigation > text navigation > skips the non-stringifiable items": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > letters pass over what has no text, and find text in parts"
+    },
+    "<Menu.Root /> > when using contained triggers > keyboard navigation > text navigation > navigate to options with diacritic characters": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > text navigation > finds diacritic characters"
+    },
+    "<Menu.Root /> > when using contained triggers > keyboard navigation > text navigation > navigate to next options that begin with diacritic characters": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > text navigation > finds diacritic characters"
+    },
+    "<Menu.Root /> > when using contained triggers > keyboard navigation > text navigation > does not trigger the onClick event when Space is pressed during text navigation": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > text navigation > Space while typing neither clicks nor opens a submenu"
+    },
+    "<Menu.Root /> > when using contained triggers > keyboard navigation > text navigation > does not open a submenu when pressing Space during a typeahead session": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > text navigation > Space while typing neither clicks nor opens a submenu"
+    },
+    "<Menu.Root /> > when using contained triggers > keyboard navigation > text navigation > opens a focused submenu trigger with Space when not typing": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > text navigation > Space opens a submenu when nothing is typed"
+    },
+    "<Menu.Root /> > when using contained triggers > keyboard navigation > text navigation > matches \"Item 2\" after \"Item \" currently matches \"Item 1\"": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > text navigation > Space while typing neither clicks nor opens a submenu"
+    },
+    "<Menu.Root /> > when using contained triggers > keyboard navigation > text navigation > matches a submenu trigger label after a space + numeric suffix": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > letters find a submenu by the number after a space"
+    },
+    "<Menu.Root /> > when using contained triggers > nested menus > opens a nested menu of a vertical LTR menu with ArrowRight key and closes it with ArrowLeft": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > submenus > opens with ArrowRight and closes with ArrowLeft in Basic"
+    },
+    "<Menu.Root /> > when using contained triggers > nested menus > opens a nested menu of a vertical RTL menu with ArrowLeft key and closes it with ArrowRight": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > submenus > opens with ArrowLeft and closes with ArrowRight in Rtl"
+    },
+    "<Menu.Root /> > when using contained triggers > nested menus > opens a nested menu of a horizontal LTR menu with ArrowDown key and closes it with ArrowUp": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > a menu that lies > goes on with ArrowRight, opens a submenu with ArrowDown and closes it with ArrowUp (Lying)"
+    },
+    "<Menu.Root /> > when using contained triggers > nested menus > opens a nested menu of a horizontal RTL menu with ArrowDown key and closes it with ArrowUp": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > a menu that lies > goes on with ArrowLeft, opens a submenu with ArrowDown and closes it with ArrowUp (LyingRtl)"
+    },
+    "<Menu.Root /> > when using contained triggers > nested menus > opens submenu on click when openOnHover is false": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > submenus > opens on click only with openOnHover={false}"
+    },
+    "<Menu.Root /> > when using contained triggers > nested menus > closes submenus when focus is lost by shift-tabbing from a nested menu": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > Shift+Tab in a submenu goes back to what opened it"
+    },
+    "<Menu.Root /> > when using contained triggers > nested menus > closes the entire tree when clicking outside the deepest submenu": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > submenus > a press outside closes the whole tree"
+    },
+    "<Menu.Root /> > when using contained triggers > nested menus > returns focus to submenu triggers when closing nested menus": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > submenus > Escape closes the submenu only"
+    },
+    "<Menu.Root /> > when using contained triggers > controlled open > returns focus to the opener when a menu is opened programmatically": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Menu.Root /> > when using contained triggers > nested popups > keeps the menu and dialog open when pressing Shift+Tab inside a nested dialog": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > a dialog in a menu > Shift+Tab in it leaves both open"
+    },
+    "<Menu.Root /> > when using contained triggers > nested popups > keeps focus in a nested alert dialog popup when the pointer leaves the triggering menu item": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > a dialog in a menu > keeps the focus when the pointer leaves the item (Open alert)"
+    },
+    "<Menu.Root /> > when using contained triggers > nested popups > keeps pending focus in a nested dialog when the pointer leaves the triggering menu item": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > a dialog in a menu > keeps the focus when the pointer leaves the item (Open dialog)"
+    },
+    "<Menu.Root /> > when using contained triggers > focus management > focuses the first item after the menu is opened by keyboard": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > opens with Enter and focuses the first item"
+    },
+    "<Menu.Root /> > when using contained triggers > focus management > focuses the first item when down arrow key opens the menu": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > opens with ArrowDown and focuses the first item"
+    },
+    "<Menu.Root /> > when using contained triggers > focus management > focuses the last item when up arrow key opens the menu": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > opens with ArrowUp and focuses the last item"
+    },
+    "<Menu.Root /> > when using contained triggers > focus management > focuses the trigger after the menu is closed": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > items > a click calls onClick and closes, by mouse and by key"
+    },
+    "<Menu.Root /> > when using contained triggers > focus management > focuses the trigger after Escape when the closing menu receives mouseleave": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > focus after closing > Escape while the pointer is over an item, and the pointer leaves"
+    },
+    "<Menu.Root /> > when using contained triggers > focus management > focuses the trigger after the menu is closed but not unmounted": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > items > a click calls onClick and closes, by mouse and by key"
+    },
+    "<Menu.Root /> > when using contained triggers > focus guards > closes the menu and moves focus to the next element when tabbing forward from the open menu": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > Tab closes and goes to the next element"
+    },
+    "<Menu.Root /> > when using contained triggers > focus guards > closes the menu and moves focus to the trigger when shift-tabbing from the open menu": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > keyboard > Shift+Tab closes and goes to the trigger"
+    },
+    "<Menu.Root /> > when using contained triggers > prop: closeParentOnEsc > does not close the parent menu when the Escape key is pressed by default": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > submenus > Escape closes the submenu only"
+    },
+    "<Menu.Root /> > when using contained triggers > prop: closeParentOnEsc > closes the parent menu when the Escape key is pressed if `closeParentOnEsc=true`": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > submenus > Escape closes all with closeParentOnEsc"
+    },
+    "<Menu.Root /> > when using contained triggers > prop: modal > should render an internal backdrop when `true`": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > modal > locks scrolling and the page"
+    },
+    "<Menu.Root /> > when using contained triggers > prop: modal > should not render an internal backdrop when `false`": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > modal > not with modal={false}"
+    },
+    "<Menu.Root /> > when using contained triggers > hover close > does not close after hovering out of a popup opened without trigger hover": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > opened from the start > stays when the pointer goes over it and away (Opened)"
+    },
+    "<Menu.Root /> > when using contained triggers > controlled open > does not close after hovering out of a popup opened externally": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Menu.Root /> > when using contained triggers > controlled open > closes after hovering out of a popup opened by its trigger": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Menu.Root /> > when using contained triggers > scroll locking > interaction type tracking (openMethod) > should not apply scroll lock when opened via touch": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > modal > by touch > scrolling stays free under a narrow menu"
+    },
+    "<Menu.Root /> > when using contained triggers > scroll locking > interaction type tracking (openMethod) > should apply scroll lock when opened via mouse": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > modal > locks scrolling and the page"
+    },
+    "<Menu.Root /> > when using contained triggers > scroll locking > touch scroll lock > should apply scroll lock when a touch-opened popup covers the viewport width": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > modal > by touch > scrolling is locked under a menu as wide as the screen"
+    },
+    "<Menu.Root /> > when using contained triggers > scroll locking > touch scroll lock > should not apply scroll lock when a touch-opened popup is narrower than the viewport": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > modal > by touch > scrolling stays free under a narrow menu"
+    },
+    "<Menu.Root /> > when using contained triggers > prop: actionsRef > unmounts the menu when the `unmount` method is called": {
+      "excluded": "Tests `actionsRef`, a React ref to unmount the popup by hand. The popup stays in the page here."
+    },
+    "<Menu.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Menu.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on close when the exit animation finishes": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Menu.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Menu.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on open when the enter animation finishes": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Menu.Root /> > when using contained triggers > prop: onOpenChangeComplete > does not get called on mount when not open": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Menu.Root /> > when using contained triggers > prop: openOnHover > should open the menu when the trigger is hovered": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > openOnHover > opens on hover and closes when the mouse leaves"
+    },
+    "<Menu.Root /> > when using contained triggers > prop: openOnHover > should close the menu when the trigger is no longer hovered": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > openOnHover > opens on hover and closes when the mouse leaves"
+    },
+    "<Menu.Root /> > when using contained triggers > prop: openOnHover > opens the submenu on hover with zero delay": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > submenus > waits closeDelay once before it closes for a sibling"
+    },
+    "<Menu.Root /> > when using contained triggers > prop: openOnHover > does not clear body pointer-events styles when closing a scoped submenu": {
+      "excluded": "Tests the `pointer-events` that Base UI writes on the page while the pointer is on its way to a submenu. Nothing is written here: the way is measured as the pointer moves."
+    },
+    "<Menu.Root /> > when using contained triggers > prop: openOnHover > scopes submenu safePolygon pointer events to the parent menu with keepMounted portal": {
+      "excluded": "Tests the `pointer-events` that Base UI writes on the page while the pointer is on its way to a submenu. Nothing is written here: the way is measured as the pointer moves."
+    },
+    "<Menu.Root /> > when using contained triggers > prop: openOnHover > should not close when submenu is hovered after root menu is hovered": {
+      "ported": [
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > openOnHover > opens on hover and closes when the mouse leaves",
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > submenus > opens on hover, stays while inside and closes on a sibling"
+      ]
+    },
+    "<Menu.Root /> > when using contained triggers > prop: openOnHover > keeps the parent submenu open after a third-level submenu closes due to sibling hover": {
+      "ported": [
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > openOnHover > opens on hover and closes when the mouse leaves",
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > submenus > opens on hover, stays while inside and closes on a sibling"
+      ]
+    },
+    "<Menu.Root /> > when using contained triggers > prop: openOnHover > modal behavior > reopens on hover after an impatient click closes via item press": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > openOnHover and clicks > opens again on hover after an item was clicked"
+    },
+    "<Menu.Root /> > when using contained triggers > prop: openOnHover > modal behavior > treats hover-opened menus as modal after a click": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > openOnHover > a quick click keeps it open, a patient click closes it"
+    },
+    "<Menu.Root /> > when using contained triggers > prop: closeDelay > should close after delay": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > openOnHover > waits closeDelay"
+    },
+    "<Menu.Root /> > when using contained triggers > prop: closeDelay > should close submenu after delay when hovering a sibling item": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > submenus > waits closeDelay once before it closes for a sibling"
+    },
+    "<Menu.Root /> > when using contained triggers > prop: closeDelay > should not restart closeDelay on repeated mousemove over sibling items": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > submenus > waits closeDelay once before it closes for a sibling"
+    },
+    "<Menu.Root /> > when using contained triggers > submenu hover open > opens a submenu after a plain delay without waiting for the pointer to rest": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > openOnHover and clicks > a submenu opens while the pointer goes on moving"
+    },
+    "<Menu.Root /> > when using contained triggers > mouse interaction > triggers a menu item and closes the menu on click, drag, release": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > mouse > press, drag to an item and release clicks it"
+    },
+    "<Menu.Root /> > when using contained triggers > mouse interaction > closes the menu on click, drag outside, release": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > mouse > press, drag outside and release closes"
+    },
+    "<Menu.Root /> > when using contained triggers > BaseUIChangeEventDetails > onOpenChange cancel() prevents opening while uncontrolled": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Menu.Root /> > when using contained triggers > BaseUIChangeEventDetails > unmounts on a later normal close after a preventUnmountOnClose cycle and reopen": {
+      "excluded": "Tests `actionsRef`, a React ref to unmount the popup by hand. The popup stays in the page here."
+    },
+    "<Menu.Root /> > when using detached triggers > keyboard navigation > changes the highlighted item using the arrow keys": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > keyboard > moves with the arrow keys"
+    },
+    "<Menu.Root /> > when using detached triggers > keyboard navigation > changes the highlighted item using the Home and End keys": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > keyboard > moves with Home and End, and round the ends"
+    },
+    "<Menu.Root /> > when using detached triggers > keyboard navigation > includes disabled items during keyboard navigation": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > keyboard > moves with the arrow keys"
+    },
+    "<Menu.Root /> > when using detached triggers > keyboard navigation > skips items hidden with CSS during keyboard navigation": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > keyboard > skips items hidden with CSS"
+    },
+    "<Menu.Root /> > when using detached triggers > keyboard navigation > text navigation > changes the highlighted item": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > text navigation > goes to the item that begins with what is typed"
+    },
+    "<Menu.Root /> > when using detached triggers > keyboard navigation > text navigation > skips items hidden with CSS in text navigation": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > text navigation > skips items hidden with CSS"
+    },
+    "<Menu.Root /> > when using detached triggers > keyboard navigation > text navigation > changes the highlighted item using text navigation on label prop": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > text navigation > uses the label"
+    },
+    "<Menu.Root /> > when using detached triggers > keyboard navigation > text navigation > skips the non-stringifiable items": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > letters pass over what has no text, and find text in parts"
+    },
+    "<Menu.Root /> > when using detached triggers > keyboard navigation > text navigation > navigate to options with diacritic characters": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > text navigation > finds diacritic characters"
+    },
+    "<Menu.Root /> > when using detached triggers > keyboard navigation > text navigation > navigate to next options that begin with diacritic characters": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > text navigation > finds diacritic characters"
+    },
+    "<Menu.Root /> > when using detached triggers > keyboard navigation > text navigation > does not trigger the onClick event when Space is pressed during text navigation": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > text navigation > Space while typing neither clicks nor opens a submenu"
+    },
+    "<Menu.Root /> > when using detached triggers > keyboard navigation > text navigation > does not open a submenu when pressing Space during a typeahead session": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > text navigation > Space while typing neither clicks nor opens a submenu"
+    },
+    "<Menu.Root /> > when using detached triggers > keyboard navigation > text navigation > opens a focused submenu trigger with Space when not typing": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > text navigation > Space opens a submenu when nothing is typed"
+    },
+    "<Menu.Root /> > when using detached triggers > keyboard navigation > text navigation > matches \"Item 2\" after \"Item \" currently matches \"Item 1\"": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > text navigation > Space while typing neither clicks nor opens a submenu"
+    },
+    "<Menu.Root /> > when using detached triggers > keyboard navigation > text navigation > matches a submenu trigger label after a space + numeric suffix": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > letters find a submenu by the number after a space"
+    },
+    "<Menu.Root /> > when using detached triggers > nested menus > opens a nested menu of a vertical LTR menu with ArrowRight key and closes it with ArrowLeft": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > submenus > opens with ArrowRight and closes with ArrowLeft in Basic"
+    },
+    "<Menu.Root /> > when using detached triggers > nested menus > opens a nested menu of a vertical RTL menu with ArrowLeft key and closes it with ArrowRight": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > submenus > opens with ArrowLeft and closes with ArrowRight in Rtl"
+    },
+    "<Menu.Root /> > when using detached triggers > nested menus > opens a nested menu of a horizontal LTR menu with ArrowDown key and closes it with ArrowUp": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > a menu that lies > goes on with ArrowRight, opens a submenu with ArrowDown and closes it with ArrowUp (Lying)"
+    },
+    "<Menu.Root /> > when using detached triggers > nested menus > opens a nested menu of a horizontal RTL menu with ArrowDown key and closes it with ArrowUp": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > a menu that lies > goes on with ArrowLeft, opens a submenu with ArrowDown and closes it with ArrowUp (LyingRtl)"
+    },
+    "<Menu.Root /> > when using detached triggers > nested menus > opens submenu on click when openOnHover is false": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > submenus > opens on click only with openOnHover={false}"
+    },
+    "<Menu.Root /> > when using detached triggers > nested menus > closes submenus when focus is lost by shift-tabbing from a nested menu": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > Shift+Tab in a submenu goes back to what opened it"
+    },
+    "<Menu.Root /> > when using detached triggers > nested menus > closes the entire tree when clicking outside the deepest submenu": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > submenus > a press outside closes the whole tree"
+    },
+    "<Menu.Root /> > when using detached triggers > nested menus > returns focus to submenu triggers when closing nested menus": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > submenus > Escape closes the submenu only"
+    },
+    "<Menu.Root /> > when using detached triggers > controlled open > returns focus to the opener when a menu is opened programmatically": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Menu.Root /> > when using detached triggers > nested popups > keeps the menu and dialog open when pressing Shift+Tab inside a nested dialog": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > a dialog in a menu > Shift+Tab in it leaves both open"
+    },
+    "<Menu.Root /> > when using detached triggers > nested popups > keeps focus in a nested alert dialog popup when the pointer leaves the triggering menu item": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > a dialog in a menu > keeps the focus when the pointer leaves the item (Open alert)"
+    },
+    "<Menu.Root /> > when using detached triggers > nested popups > keeps pending focus in a nested dialog when the pointer leaves the triggering menu item": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > a dialog in a menu > keeps the focus when the pointer leaves the item (Open dialog)"
+    },
+    "<Menu.Root /> > when using detached triggers > focus management > focuses the first item after the menu is opened by keyboard": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > keyboard > opens with Enter and focuses the first item"
+    },
+    "<Menu.Root /> > when using detached triggers > focus management > focuses the first item when down arrow key opens the menu": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > keyboard > opens with ArrowDown and focuses the first item"
+    },
+    "<Menu.Root /> > when using detached triggers > focus management > focuses the last item when up arrow key opens the menu": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > keyboard > opens with ArrowUp and focuses the last item"
+    },
+    "<Menu.Root /> > when using detached triggers > focus management > focuses the trigger after the menu is closed": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > items > a click calls onClick and closes, by mouse and by key"
+    },
+    "<Menu.Root /> > when using detached triggers > focus management > focuses the trigger after Escape when the closing menu receives mouseleave": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > focus after closing > Escape while the pointer is over an item, and the pointer leaves"
+    },
+    "<Menu.Root /> > when using detached triggers > focus management > focuses the trigger after the menu is closed but not unmounted": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > items > a click calls onClick and closes, by mouse and by key"
+    },
+    "<Menu.Root /> > when using detached triggers > focus guards > closes the menu and moves focus to the next element when tabbing forward from the open menu": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > keyboard > Tab closes and goes to the next element"
+    },
+    "<Menu.Root /> > when using detached triggers > focus guards > closes the menu and moves focus to the trigger when shift-tabbing from the open menu": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > keyboard > Shift+Tab closes and goes to the trigger"
+    },
+    "<Menu.Root /> > when using detached triggers > prop: closeParentOnEsc > does not close the parent menu when the Escape key is pressed by default": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > submenus > Escape closes the submenu only"
+    },
+    "<Menu.Root /> > when using detached triggers > prop: closeParentOnEsc > closes the parent menu when the Escape key is pressed if `closeParentOnEsc=true`": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > submenus > Escape closes all with closeParentOnEsc"
+    },
+    "<Menu.Root /> > when using detached triggers > prop: modal > should render an internal backdrop when `true`": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > modal > locks scrolling and the page"
+    },
+    "<Menu.Root /> > when using detached triggers > prop: modal > should not render an internal backdrop when `false`": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > modal > not with modal={false}"
+    },
+    "<Menu.Root /> > when using detached triggers > hover close > does not close after hovering out of a popup opened without trigger hover": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > opened from the start > stays when the pointer goes over it and away (Opened)"
+    },
+    "<Menu.Root /> > when using detached triggers > controlled open > does not close after hovering out of a popup opened externally": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Menu.Root /> > when using detached triggers > controlled open > closes after hovering out of a popup opened by its trigger": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Menu.Root /> > when using detached triggers > scroll locking > interaction type tracking (openMethod) > should not apply scroll lock when opened via touch": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > modal > by touch > scrolling stays free under a narrow menu"
+    },
+    "<Menu.Root /> > when using detached triggers > scroll locking > interaction type tracking (openMethod) > should apply scroll lock when opened via mouse": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > modal > locks scrolling and the page"
+    },
+    "<Menu.Root /> > when using detached triggers > scroll locking > touch scroll lock > should apply scroll lock when a touch-opened popup covers the viewport width": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > modal > by touch > scrolling is locked under a menu as wide as the screen"
+    },
+    "<Menu.Root /> > when using detached triggers > scroll locking > touch scroll lock > should not apply scroll lock when a touch-opened popup is narrower than the viewport": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > modal > by touch > scrolling stays free under a narrow menu"
+    },
+    "<Menu.Root /> > when using detached triggers > prop: actionsRef > unmounts the menu when the `unmount` method is called": {
+      "excluded": "Tests `actionsRef`, a React ref to unmount the popup by hand. The popup stays in the page here."
+    },
+    "<Menu.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Menu.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on close when the exit animation finishes": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Menu.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Menu.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on open when the enter animation finishes": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Menu.Root /> > when using detached triggers > prop: onOpenChangeComplete > does not get called on mount when not open": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Menu.Root /> > when using detached triggers > prop: openOnHover > should open the menu when the trigger is hovered": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > openOnHover > opens on hover and closes when the mouse leaves"
+    },
+    "<Menu.Root /> > when using detached triggers > prop: openOnHover > should close the menu when the trigger is no longer hovered": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > openOnHover > opens on hover and closes when the mouse leaves"
+    },
+    "<Menu.Root /> > when using detached triggers > prop: openOnHover > opens the submenu on hover with zero delay": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > submenus > waits closeDelay once before it closes for a sibling"
+    },
+    "<Menu.Root /> > when using detached triggers > prop: openOnHover > does not clear body pointer-events styles when closing a scoped submenu": {
+      "excluded": "Tests the `pointer-events` that Base UI writes on the page while the pointer is on its way to a submenu. Nothing is written here: the way is measured as the pointer moves."
+    },
+    "<Menu.Root /> > when using detached triggers > prop: openOnHover > scopes submenu safePolygon pointer events to the parent menu with keepMounted portal": {
+      "excluded": "Tests the `pointer-events` that Base UI writes on the page while the pointer is on its way to a submenu. Nothing is written here: the way is measured as the pointer moves."
+    },
+    "<Menu.Root /> > when using detached triggers > prop: openOnHover > should not close when submenu is hovered after root menu is hovered": {
+      "ported": [
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > openOnHover > opens on hover and closes when the mouse leaves",
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > submenus > opens on hover, stays while inside and closes on a sibling"
+      ]
+    },
+    "<Menu.Root /> > when using detached triggers > prop: openOnHover > keeps the parent submenu open after a third-level submenu closes due to sibling hover": {
+      "ported": [
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > openOnHover > opens on hover and closes when the mouse leaves",
+        "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > submenus > opens on hover, stays while inside and closes on a sibling"
+      ]
+    },
+    "<Menu.Root /> > when using detached triggers > prop: openOnHover > modal behavior > reopens on hover after an impatient click closes via item press": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > openOnHover and clicks > opens again on hover after an item was clicked"
+    },
+    "<Menu.Root /> > when using detached triggers > prop: openOnHover > modal behavior > treats hover-opened menus as modal after a click": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > openOnHover > a quick click keeps it open, a patient click closes it"
+    },
+    "<Menu.Root /> > when using detached triggers > prop: closeDelay > should close after delay": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > openOnHover > waits closeDelay"
+    },
+    "<Menu.Root /> > when using detached triggers > prop: closeDelay > should close submenu after delay when hovering a sibling item": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > submenus > waits closeDelay once before it closes for a sibling"
+    },
+    "<Menu.Root /> > when using detached triggers > prop: closeDelay > should not restart closeDelay on repeated mousemove over sibling items": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > submenus > waits closeDelay once before it closes for a sibling"
+    },
+    "<Menu.Root /> > when using detached triggers > submenu hover open > opens a submenu after a plain delay without waiting for the pointer to rest": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > openOnHover and clicks > a submenu opens while the pointer goes on moving"
+    },
+    "<Menu.Root /> > when using detached triggers > mouse interaction > triggers a menu item and closes the menu on click, drag, release": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > mouse > press, drag to an item and release clicks it"
+    },
+    "<Menu.Root /> > when using detached triggers > mouse interaction > closes the menu on click, drag outside, release": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > mouse > press, drag outside and release closes"
+    },
+    "<Menu.Root /> > when using detached triggers > BaseUIChangeEventDetails > onOpenChange cancel() prevents opening while uncontrolled": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Menu.Root /> > when using detached triggers > BaseUIChangeEventDetails > unmounts on a later normal close after a preventUnmountOnClose cycle and reopen": {
+      "excluded": "Tests `actionsRef`, a React ref to unmount the popup by hand. The popup stays in the page here."
+    },
+    "<Menu.Root /> > does not leave a tabbable item after tabbing out of a keepMounted menu before close": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > focus after closing > nothing in the closed menu takes a tab stop"
+    },
+    "<Menu.Root /> > prop: highlightItemOnHover > highlights an item on mouse move by default": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > mouse > highlights the item under the mouse"
+    },
+    "<Menu.Root /> > prop: highlightItemOnHover > does not highlight items from mouse movement when disabled": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > mouse > does not with highlightItemOnHover={false}"
+    },
+    "<Menu.Root /> > prop: highlightItemOnHover > does not highlight submenu triggers from mouse enter when disabled": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > mouse > does not with highlightItemOnHover={false}"
+    },
+    "<Menu.Root /> > prop: disabled > does not highlight items with text navigation when controlled open": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > opened from the start > a disabled menu neither moves, runs, closes nor opens a submenu"
+    },
+    "<Menu.Root /> > prop: disabled > does not close or activate items when controlled open": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > opened from the start > a disabled menu neither moves, runs, closes nor opens a submenu"
+    },
+    "<Menu.Root /> > prop: disabled > disables submenu triggers when controlled open": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > opened from the start > a disabled menu neither moves, runs, closes nor opens a submenu"
+    },
+    "<Menu.Root /> > dynamic items > skips null items when navigating": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > the keys go over the items that are left when some go away"
+    }
   }
 }

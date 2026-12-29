@@ -1,52 +1,142 @@
 {
   "source": "packages/react/src/dialog/popup/DialogPopup.test.tsx",
   "cases": {
-    "<Dialog.Popup /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Dialog.Popup /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Dialog.Popup /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<Dialog.Popup /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Dialog.Popup /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Dialog.Popup /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Dialog.Popup /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > forwards props, class and style to every part"
+    },
+    "<Dialog.Popup /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Dialog.Popup /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Dialog.Popup /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > forwards props, class and style to every part"
+    },
+    "<Dialog.Popup /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Dialog.Popup /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
     "<Dialog.Popup /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Dialog.Popup /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Dialog.Popup /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Dialog.Popup /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Dialog.Popup /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Dialog.Popup /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Dialog.Popup /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Dialog.Popup /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<Dialog.Popup /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Dialog.Popup /> > prop: keepMounted > should keep the dialog mounted when keepMounted=true": "open",
-    "<Dialog.Popup /> > prop: keepMounted > should not keep the dialog mounted when keepMounted=false": "open",
-    "<Dialog.Popup /> > prop: keepMounted > should not keep the dialog mounted when keepMounted=undefined": "open",
-    "<Dialog.Popup /> > prop: initialFocus > should focus the first focusable element within the popup": "open",
-    "<Dialog.Popup /> > prop: initialFocus > should focus the element provided to `initialFocus` as a ref when open": "open",
-    "<Dialog.Popup /> > prop: initialFocus > should focus the element provided to `initialFocus` as a function when open": "open",
-    "<Dialog.Popup /> > prop: initialFocus > should support element-returning function and no-op via false/void for initialFocus": "open",
-    "<Dialog.Popup /> > prop: initialFocus > passes the latest interaction type to initialFocus after reopening": "open",
-    "<Dialog.Popup /> > prop: initialFocus > focuses the popup itself rather than inner content when opened by touch": "open",
-    "<Dialog.Popup /> > prop: initialFocus > should not move focus when initialFocus is false": "open",
-    "<Dialog.Popup /> > prop: initialFocus > should default focus when initialFocus returns true": "open",
-    "<Dialog.Popup /> > prop: initialFocus > uses default behavior when initialFocus returns null": "open",
-    "<Dialog.Popup /> > prop: initialFocus > should not call initialFocus function when closing the dialog": "open",
-    "<Dialog.Popup /> > display: contents ancestors > keeps initial focus working when the popup is wrapped by a display: contents ancestor": "open",
-    "<Dialog.Popup /> > display: contents ancestors > keeps trap-focus tab cycling inside the popup when wrapped by a display: contents ancestor": "open",
-    "<Dialog.Popup /> > prop: finalFocus > should focus the trigger by default when closed": "open",
-    "<Dialog.Popup /> > prop: finalFocus > should focus the element provided to the prop when closed": "open",
-    "<Dialog.Popup /> > prop: finalFocus > should support function returning element for finalFocus when closed": "open",
-    "<Dialog.Popup /> > prop: finalFocus > should not move focus when finalFocus is false": "open",
-    "<Dialog.Popup /> > prop: finalFocus > should move focus to the trigger when finalFocus returns true": "open",
-    "<Dialog.Popup /> > prop: finalFocus > should support element-returning function and default via true + no-op via void for finalFocus based on closeType": "open",
-    "<Dialog.Popup /> > prop: finalFocus > respects finalFocus when initialFocus points outside the popup": "open",
-    "<Dialog.Popup /> > prop: finalFocus > moves final focus to trigger if initialFocus points outside the popup and finalFocus is not specified": "open",
-    "<Dialog.Popup /> > prop: finalFocus > uses default behavior when finalFocus returns null": "open",
-    "<Dialog.Popup /> > nested dialog count > provides the number of open nested dialogs as a CSS variable": "open",
-    "<Dialog.Popup /> > nested dialog count > decrements the count when an open nested dialog is unmounted": "open",
-    "<Dialog.Popup /> > nested dialog count > does not change the count when a closed nested dialog is unmounted": "open",
-    "<Dialog.Popup /> > nested dialog count > increments for nested alert dialog and decrements on close (cross-type)": "open",
-    "<Dialog.Popup /> > style hooks > adds the `nested` and `nested-dialog-open` style hooks if a dialog has a parent dialog": "open",
-    "<Dialog.Popup /> > style hooks > adds the `nested` and `nested-dialog-open` style hooks if a dialog has a parent alert dialog": "open"
+    "<Dialog.Popup /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Dialog.Popup /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Dialog.Popup /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Dialog.Popup /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Dialog.Popup /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Dialog.Popup /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Dialog.Popup /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
+    },
+    "<Dialog.Popup /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > forwards props, class and style to every part"
+    },
+    "<Dialog.Popup /> > prop: keepMounted > should keep the dialog mounted when keepMounted=true": {
+      "excluded": "shadcn's component renders the portal itself and gives the page no way to set `keepMounted`. The popup stays in the page here."
+    },
+    "<Dialog.Popup /> > prop: keepMounted > should not keep the dialog mounted when keepMounted=false": {
+      "excluded": "shadcn's component renders the portal itself and gives the page no way to set `keepMounted`. The popup stays in the page here."
+    },
+    "<Dialog.Popup /> > prop: keepMounted > should not keep the dialog mounted when keepMounted=undefined": {
+      "excluded": "shadcn's component renders the portal itself and gives the page no way to set `keepMounted`. The popup stays in the page here."
+    },
+    "<Dialog.Popup /> > prop: initialFocus > should focus the first focusable element within the popup": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > the focus on opening > goes to First in Focus, each time"
+    },
+    "<Dialog.Popup /> > prop: initialFocus > should focus the element provided to `initialFocus` as a ref when open": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > the focus on opening > goes to Second in FocusSecond, each time",
+      "difference": "`initialFocus` takes the `id` of the element in place of a ref."
+    },
+    "<Dialog.Popup /> > prop: initialFocus > should focus the element provided to `initialFocus` as a function when open": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<Dialog.Popup /> > prop: initialFocus > should support element-returning function and no-op via false/void for initialFocus": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<Dialog.Popup /> > prop: initialFocus > passes the latest interaction type to initialFocus after reopening": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<Dialog.Popup /> > prop: initialFocus > focuses the popup itself rather than inner content when opened by touch": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > the focus on opening > by touch > goes to the dialog, so that no keyboard comes up, and to the field by key (Focus)"
+    },
+    "<Dialog.Popup /> > prop: initialFocus > should not move focus when initialFocus is false": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > the focus on opening > stays on the trigger with initialFocus={false}, by mouse and by key"
+    },
+    "<Dialog.Popup /> > prop: initialFocus > should default focus when initialFocus returns true": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<Dialog.Popup /> > prop: initialFocus > uses default behavior when initialFocus returns null": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<Dialog.Popup /> > prop: initialFocus > should not call initialFocus function when closing the dialog": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<Dialog.Popup /> > display: contents ancestors > keeps initial focus working when the popup is wrapped by a display: contents ancestor": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > the focus on opening > goes to First in FocusInForm, each time"
+    },
+    "<Dialog.Popup /> > display: contents ancestors > keeps trap-focus tab cycling inside the popup when wrapped by a display: contents ancestor": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > the focus on opening > trap-focus goes round, with the page in reach of the pointer"
+    },
+    "<Dialog.Popup /> > prop: finalFocus > should focus the trigger by default when closed": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > the focus on closing > goes back to the trigger"
+    },
+    "<Dialog.Popup /> > prop: finalFocus > should focus the element provided to the prop when closed": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > the focus on closing > goes to the element of finalFocus (FinalElsewhere)",
+      "difference": "`finalFocus` takes the `id` of the element in place of a ref."
+    },
+    "<Dialog.Popup /> > prop: finalFocus > should support function returning element for finalFocus when closed": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<Dialog.Popup /> > prop: finalFocus > should not move focus when finalFocus is false": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > the focus on closing > does not go to the trigger with finalFocus={false}"
+    },
+    "<Dialog.Popup /> > prop: finalFocus > should move focus to the trigger when finalFocus returns true": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<Dialog.Popup /> > prop: finalFocus > should support element-returning function and default via true + no-op via void for finalFocus based on closeType": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<Dialog.Popup /> > prop: finalFocus > respects finalFocus when initialFocus points outside the popup": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > the focus on closing > goes to the element of finalFocus (FinalBoth)"
+    },
+    "<Dialog.Popup /> > prop: finalFocus > moves final focus to trigger if initialFocus points outside the popup and finalFocus is not specified": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > the focus on closing > goes to the trigger when initialFocus was outside the dialog"
+    },
+    "<Dialog.Popup /> > prop: finalFocus > uses default behavior when finalFocus returns null": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<Dialog.Popup /> > nested dialog count > provides the number of open nested dialogs as a CSS variable": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > a dialog in a dialog > counts what is open inside, and marks it"
+    },
+    "<Dialog.Popup /> > nested dialog count > decrements the count when an open nested dialog is unmounted": {
+      "excluded": "Tests what happens when React unmounts the nested dialog. The dialogs of a page stay in it here."
+    },
+    "<Dialog.Popup /> > nested dialog count > does not change the count when a closed nested dialog is unmounted": {
+      "excluded": "Tests what happens when React unmounts the nested dialog. The dialogs of a page stay in it here."
+    },
+    "<Dialog.Popup /> > nested dialog count > increments for nested alert dialog and decrements on close (cross-type)": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > a dialog in a dialog > counts across kinds (NestedAlert)"
+    },
+    "<Dialog.Popup /> > style hooks > adds the `nested` and `nested-dialog-open` style hooks if a dialog has a parent dialog": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > a dialog in a dialog > counts what is open inside, and marks it"
+    },
+    "<Dialog.Popup /> > style hooks > adds the `nested` and `nested-dialog-open` style hooks if a dialog has a parent alert dialog": {
+      "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > a dialog in a dialog > counts across kinds (InAlert)"
+    }
   }
 }

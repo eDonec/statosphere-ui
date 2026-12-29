@@ -1,4 +1,4 @@
-import { inside, isRtl, type Point, reflect, triggersOf } from "./popup";
+import { inside, isRtl, leave, type Point, reflect, triggersOf } from "./popup";
 
 export interface MenuOptions {
   still?: boolean;
@@ -6,6 +6,7 @@ export interface MenuOptions {
   escapeAll?: boolean;
   horizontal?: boolean;
   open?: boolean;
+  last?: string | false;
 }
 
 export type Listen = <Name extends keyof HTMLElementEventMap>(to: EventTarget, name: Name, run: (event: HTMLElementEventMap[Name]) => void, capture?: boolean) => void;
@@ -19,7 +20,7 @@ export type Openers = (
 
 export type Timer = ReturnType<typeof setTimeout> | undefined;
 
-export function startMenu(menu: HTMLElement, { still, plain, escapeAll, horizontal, open }: MenuOptions, openers: Openers): () => void {
+export function startMenu(menu: HTMLElement, { still, plain, escapeAll, horizontal, open, last }: MenuOptions, openers: Openers): () => void {
   const stop = new AbortController();
   const { signal } = stop;
   let typed = "";
@@ -59,7 +60,9 @@ export function startMenu(menu: HTMLElement, { still, plain, escapeAll, horizont
       const open = (event as ToggleEvent).newState === "open";
       if (popup.role !== "menu") return;
       reflect(popup, open);
-      if (!open) delete popup.dataset.hovered;
+      if (open) return;
+      delete popup.dataset.hovered;
+      if (popup === menu && last !== undefined) leave(last, [...triggersOf(menu)].find((trigger) => trigger === document.activeElement));
     },
     true,
   );

@@ -362,6 +362,73 @@ export const InPopover = () => (
   </Popover>
 );
 
+export const CheckNumbers = () => (
+  <Menu>
+    <DropdownMenuCheckboxItem onCheckedChange={(on) => record("change", on)}>Item 1</DropdownMenuCheckboxItem>
+    <DropdownMenuCheckboxItem onCheckedChange={(on) => record("change", on)}>Item 2</DropdownMenuCheckboxItem>
+  </Menu>
+);
+export const RadioNumbers = () => (
+  <Menu>
+    <DropdownMenuRadioGroup onValueChange={(value) => record("change", value)}>
+      <DropdownMenuRadioItem value="1">Item 1</DropdownMenuRadioItem>
+      <DropdownMenuRadioItem value="2">Item 2</DropdownMenuRadioItem>
+    </DropdownMenuRadioGroup>
+  </Menu>
+);
+const final = (finalFocus: string | false) => (
+  <div>
+    <Menu content={{ finalFocus }}>
+      <DropdownMenuItem>One</DropdownMenuItem>
+    </Menu>
+    <input aria-label="Elsewhere" id="elsewhere" />
+  </div>
+);
+export const FinalElsewhere = () => final("elsewhere");
+export const FinalNone = () => final(false);
+
+function Changing() {
+  let few = $state(false);
+  $effect(() => {
+    const opened = (event: Event): void => {
+      if ((event as ToggleEvent).newState === "open") few = true;
+    };
+    document.addEventListener("toggle", opened, true);
+    return () => document.removeEventListener("toggle", opened, true);
+  });
+  return (
+    <div>
+      <DropdownMenuItem>Add to Library</DropdownMenuItem>
+      {!few && <DropdownMenuItem>Add to Playlist</DropdownMenuItem>}
+      {!few && <DropdownMenuItem>Play Next</DropdownMenuItem>}
+      {!few && <DropdownMenuItem>Play Last</DropdownMenuItem>}
+      <DropdownMenuItem>Favorite</DropdownMenuItem>
+      <DropdownMenuItem>Share</DropdownMenuItem>
+    </div>
+  );
+}
+export const Dynamic = () => (
+  <Menu>
+    <Changing />
+  </Menu>
+);
+
+export const NotAButton = () => (
+  <DropdownMenu>
+    <DropdownMenuTrigger
+      render={(props) => (
+        <div {...props} role="button" tabindex={0}>
+          Drawn
+        </div>
+      )}
+    />
+    <DropdownMenuContent>
+      <DropdownMenuItem>One</DropdownMenuItem>
+      <DropdownMenuItem>Two</DropdownMenuItem>
+    </DropdownMenuContent>
+  </DropdownMenu>
+);
+
 function Triggers({ handle }: { handle?: string }) {
   return (
     <div class="flex flex-col items-start gap-40">

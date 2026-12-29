@@ -1,35 +1,89 @@
 {
   "source": "packages/react/src/menu/checkbox-item/MenuCheckboxItem.test.tsx",
   "cases": {
-    "<Menu.CheckboxItem /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Menu.CheckboxItem /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Menu.CheckboxItem /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<Menu.CheckboxItem /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Menu.CheckboxItem /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Menu.CheckboxItem /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Menu.CheckboxItem /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > forwards props, class and style to every part"
+    },
+    "<Menu.CheckboxItem /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Menu.CheckboxItem /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Menu.CheckboxItem /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > forwards props, class and style to every part"
+    },
+    "<Menu.CheckboxItem /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Menu.CheckboxItem /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
     "<Menu.CheckboxItem /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Menu.CheckboxItem /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Menu.CheckboxItem /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Menu.CheckboxItem /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Menu.CheckboxItem /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Menu.CheckboxItem /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Menu.CheckboxItem /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Menu.CheckboxItem /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<Menu.CheckboxItem /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Menu.CheckboxItem /> > perf: does not rerender menu items unnecessarily": "open",
-    "<Menu.CheckboxItem /> > state management > adds the state and ARIA attributes when checked": "open",
-    "<Menu.CheckboxItem /> > state management > adds the state and ARIA attributes when checked (2)": "open",
-    "<Menu.CheckboxItem /> > state management > toggles the checked state when clicked": "open",
-    "<Menu.CheckboxItem /> > state management > toggles the checked state when Space is pressed": "open",
-    "<Menu.CheckboxItem /> > state management > does not toggle when Space is pressed during an active typeahead session": "open",
-    "<Menu.CheckboxItem /> > state management > toggles the checked state when Enter is pressed": "open",
-    "<Menu.CheckboxItem /> > state management > calls `onCheckedChange` when the item is clicked": "open",
-    "<Menu.CheckboxItem /> > state management > does not toggle when `onCheckedChange` cancels the event": "open",
-    "<Menu.CheckboxItem /> > state management > keeps the state when closed and reopened": "open",
-    "<Menu.CheckboxItem /> > prop: closeOnClick > when `closeOnClick=true`, closes the menu when the item is clicked": "open",
-    "<Menu.CheckboxItem /> > prop: closeOnClick > does not close the menu when the item is clicked by default": "open",
-    "<Menu.CheckboxItem /> > prop: focusableWhenDisabled > can be focused but not interacted with when disabled": "open"
+    "<Menu.CheckboxItem /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Menu.CheckboxItem /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Menu.CheckboxItem /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Menu.CheckboxItem /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Menu.CheckboxItem /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Menu.CheckboxItem /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Menu.CheckboxItem /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
+    },
+    "<Menu.CheckboxItem /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > forwards props, class and style to every part"
+    },
+    "<Menu.CheckboxItem /> > perf: does not rerender menu items unnecessarily": {
+      "excluded": "Tests re-render counts, which exist in React only."
+    },
+    "<Menu.CheckboxItem /> > state management > adds the state and ARIA attributes when checked": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > checkbox items > tick and untick, report it and stay open"
+    },
+    "<Menu.CheckboxItem /> > state management > adds the state and ARIA attributes when checked (2)": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > checkbox items > tick and untick, report it and stay open"
+    },
+    "<Menu.CheckboxItem /> > state management > toggles the checked state when clicked": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > checkbox items > tick and untick, report it and stay open"
+    },
+    "<Menu.CheckboxItem /> > state management > toggles the checked state when Space is pressed": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > checkbox items > tick and untick, report it and stay open"
+    },
+    "<Menu.CheckboxItem /> > state management > does not toggle when Space is pressed during an active typeahead session": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > Space while typing does not pick (CheckNumbers)"
+    },
+    "<Menu.CheckboxItem /> > state management > toggles the checked state when Enter is pressed": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > checkbox items > tick and untick, report it and stay open"
+    },
+    "<Menu.CheckboxItem /> > state management > calls `onCheckedChange` when the item is clicked": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > checkbox items > tick and untick, report it and stay open"
+    },
+    "<Menu.CheckboxItem /> > state management > does not toggle when `onCheckedChange` cancels the event": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > checkbox items > disabled ones do nothing, a prevented change is not made, closeOnClick closes"
+    },
+    "<Menu.CheckboxItem /> > state management > keeps the state when closed and reopened": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > checkbox items > keep their state when the menu opens again"
+    },
+    "<Menu.CheckboxItem /> > prop: closeOnClick > when `closeOnClick=true`, closes the menu when the item is clicked": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > checkbox items > disabled ones do nothing, a prevented change is not made, closeOnClick closes"
+    },
+    "<Menu.CheckboxItem /> > prop: closeOnClick > does not close the menu when the item is clicked by default": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > checkbox items > tick and untick, report it and stay open"
+    },
+    "<Menu.CheckboxItem /> > prop: focusableWhenDisabled > can be focused but not interacted with when disabled": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > checkbox items > disabled ones do nothing, a prevented change is not made, closeOnClick closes"
+    }
   }
 }

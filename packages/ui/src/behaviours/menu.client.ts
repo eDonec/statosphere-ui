@@ -21,9 +21,10 @@ export default (menu: HTMLElement, options: MenuOptions) =>
 
     for (const trigger of triggersOf(menu)) {
       listen(trigger, "keydown", (event) => {
-        if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+        const presses = trigger.localName !== "button" && (event.key === "Enter" || event.key === " ");
+        if (!presses && event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
         event.preventDefault();
-        from(trigger, event.key === "ArrowDown" ? 0 : -1);
+        from(trigger, event.key === "ArrowUp" ? -1 : 0);
       });
       listen(trigger, "pointerdown", (event) => {
         if ("modal" in menu.dataset) menu.dataset.modal = event.pointerType === "touch" ? "touch" : "";

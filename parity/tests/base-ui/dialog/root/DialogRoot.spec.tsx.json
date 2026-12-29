@@ -1,6 +1,9 @@
 {
   "source": "packages/react/src/dialog/root/DialogRoot.spec.tsx",
   "cases": {
-    "types": "open"
+    "types": {
+      "covered": "packages/ui/test/browser/dialog.test.ts > Dialog > forwards props, class and style to every part",
+      "difference": "The original asks the type checker whether the payload of a handle is typed. The types here are checked by `npm run check` over the pages of the test."
+    }
   }
 }

@@ -1,26 +1,68 @@
 {
   "source": "packages/react/src/menu/root/MenuRoot.detached-triggers.test.tsx",
   "cases": {
-    "<MenuRoot /> > multiple triggers within Root > should open the menu with any trigger": "open",
-    "<MenuRoot /> > multiple triggers within Root > should set the payload and render content based on its value": "open",
-    "<MenuRoot /> > multiple triggers within Root > should reuse the popup and positioner DOM nodes when switching triggers": "open",
-    "<MenuRoot /> > multiple triggers within Root > should allow controlling the menu state programmatically": "open",
-    "<MenuRoot /> > multiple triggers within Root > allows setting an initially open menu": "open",
-    "<MenuRoot /> > multiple triggers within Root > nested menus > supports keyboard navigation from any trigger": "open",
-    "<MenuRoot /> > multiple triggers within Root > nested menus > opens a submenu with the mouse when hover is disabled": "open",
-    "<MenuRoot /> > multiple triggers within Root > nested menus > closes every level when clicking outside the deepest submenu": "open",
-    "<MenuRoot /> > multiple triggers within Root > nested menus > allows selecting nested items via click, drag, release": "open",
-    "<MenuRoot /> > multiple detached triggers > should open the menu with any trigger": "open",
-    "<MenuRoot /> > multiple detached triggers > should set the payload and render content based on its value": "open",
-    "<MenuRoot /> > multiple detached triggers > should reuse the popup and positioner DOM nodes when switching triggers": "open",
-    "<MenuRoot /> > multiple detached triggers > should allow controlling the menu state programmatically": "open",
-    "<MenuRoot /> > multiple detached triggers > allows setting an initially open menu": "open",
-    "<MenuRoot /> > multiple detached triggers > should not have inline scale style after switching triggers": "open",
-    "<MenuRoot /> > multiple detached triggers > nested menus > supports keyboard navigation regardless of which trigger opened the menu": "open",
-    "<MenuRoot /> > multiple detached triggers > nested menus > opens submenus on click when hover is disabled": "open",
-    "<MenuRoot /> > multiple detached triggers > nested menus > closes the nested tree on outside click": "open",
-    "<MenuRoot /> > multiple detached triggers > nested menus > selects nested items with click, drag, release": "open",
-    "<MenuRoot /> > imperative actions on the handle > opens and closes the menu": "open",
-    "<MenuRoot /> > imperative actions on the handle > sets the payload associated with the trigger": "open"
+    "<MenuRoot /> > multiple triggers within Root > should open the menu with any trigger": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with several triggers > each opens the one menu, under itself, named by itself, and gets the focus back"
+    },
+    "<MenuRoot /> > multiple triggers within Root > should set the payload and render content based on its value": {
+      "open": "docs/upstream/function-child.md"
+    },
+    "<MenuRoot /> > multiple triggers within Root > should reuse the popup and positioner DOM nodes when switching triggers": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with several triggers > each opens the one menu, under itself, named by itself, and gets the focus back"
+    },
+    "<MenuRoot /> > multiple triggers within Root > should allow controlling the menu state programmatically": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<MenuRoot /> > multiple triggers within Root > allows setting an initially open menu": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > opened from the start > defaultOpen"
+    },
+    "<MenuRoot /> > multiple triggers within Root > nested menus > supports keyboard navigation from any trigger": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with several triggers > each opens the one menu, under itself, named by itself, and gets the focus back"
+    },
+    "<MenuRoot /> > multiple triggers within Root > nested menus > opens a submenu with the mouse when hover is disabled": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with several triggers > a submenu opens by click where hover is off"
+    },
+    "<MenuRoot /> > multiple triggers within Root > nested menus > closes every level when clicking outside the deepest submenu": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with several triggers > a press outside closes every level"
+    },
+    "<MenuRoot /> > multiple triggers within Root > nested menus > allows selecting nested items via click, drag, release": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with several triggers > press, drag to an item of a submenu and release clicks it"
+    },
+    "<MenuRoot /> > multiple detached triggers > should open the menu with any trigger": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with several triggers elsewhere > each opens the one menu, under itself, named by itself, and gets the focus back"
+    },
+    "<MenuRoot /> > multiple detached triggers > should set the payload and render content based on its value": {
+      "open": "docs/upstream/function-child.md"
+    },
+    "<MenuRoot /> > multiple detached triggers > should reuse the popup and positioner DOM nodes when switching triggers": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with several triggers elsewhere > each opens the one menu, under itself, named by itself, and gets the focus back"
+    },
+    "<MenuRoot /> > multiple detached triggers > should allow controlling the menu state programmatically": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<MenuRoot /> > multiple detached triggers > allows setting an initially open menu": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > opened from the start > defaultOpen"
+    },
+    "<MenuRoot /> > multiple detached triggers > should not have inline scale style after switching triggers": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with several triggers elsewhere > each opens the one menu, under itself, named by itself, and gets the focus back"
+    },
+    "<MenuRoot /> > multiple detached triggers > nested menus > supports keyboard navigation regardless of which trigger opened the menu": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with several triggers elsewhere > the keys go through a submenu from any of them"
+    },
+    "<MenuRoot /> > multiple detached triggers > nested menus > opens submenus on click when hover is disabled": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with several triggers elsewhere > a submenu opens by click where hover is off"
+    },
+    "<MenuRoot /> > multiple detached triggers > nested menus > closes the nested tree on outside click": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with several triggers elsewhere > a press outside closes every level"
+    },
+    "<MenuRoot /> > multiple detached triggers > nested menus > selects nested items with click, drag, release": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with several triggers elsewhere > press, drag to an item of a submenu and release clicks it"
+    },
+    "<MenuRoot /> > imperative actions on the handle > opens and closes the menu": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<MenuRoot /> > imperative actions on the handle > sets the payload associated with the trigger": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    }
   }
 }

@@ -16,6 +16,11 @@ export const inside = ([x, y]: Point, a: Point, b: Point, c: Point): boolean => 
   return side(a, b) === side(b, c) && side(b, c) === side(c, a);
 };
 
+export function leave(last: string | false, source: Element | null | undefined): void {
+  if (last) document.getElementById(last)?.focus();
+  else if (source && document.activeElement === source) (source as HTMLElement).blur();
+}
+
 const nameOf = (popup: HTMLElement): string => `--${popup.id}-now`;
 const follows = (popup: HTMLElement, trigger: HTMLElement): boolean => trigger.style.getPropertyValue("anchor-name").includes(nameOf(popup));
 

@@ -1,24 +1,56 @@
 {
   "source": "packages/react/src/menu/backdrop/MenuBackdrop.test.tsx",
   "cases": {
-    "<Menu.Backdrop /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Menu.Backdrop /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Menu.Backdrop /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<Menu.Backdrop /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Menu.Backdrop /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Menu.Backdrop /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Menu.Backdrop /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Backdrop /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Backdrop /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Backdrop /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Backdrop /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Backdrop /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
     "<Menu.Backdrop /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Menu.Backdrop /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Menu.Backdrop /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Menu.Backdrop /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Menu.Backdrop /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Menu.Backdrop /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Menu.Backdrop /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Menu.Backdrop /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<Menu.Backdrop /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Menu.Backdrop /> > sets `pointer-events: none` style on backdrop if opened by hover": "open",
-    "<Menu.Backdrop /> > does not set `pointer-events: none` style on backdrop if opened by click": "open"
+    "<Menu.Backdrop /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Backdrop /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Backdrop /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Backdrop /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Backdrop /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Backdrop /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Backdrop /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Backdrop /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Backdrop /> > sets `pointer-events: none` style on backdrop if opened by hover": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    },
+    "<Menu.Backdrop /> > does not set `pointer-events: none` style on backdrop if opened by click": {
+      "excluded": "Tests a part of its own. shadcn's component does not expose this part or its options."
+    }
   }
 }

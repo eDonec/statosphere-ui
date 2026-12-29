@@ -1,4 +1,4 @@
-import { tabbables, triggersOf } from "./popup";
+import { leave, tabbables, triggersOf } from "./popup";
 
 export interface ModalOptions {
   open?: boolean;
@@ -50,9 +50,7 @@ export default (dialog: HTMLDialogElement, { open, trap, first, last }: ModalOpt
       if (shown) {
         if (loose && first === false) source?.focus({ preventScroll: true });
         else if (loose) start?.focus();
-      } else if (last === false) {
-        if (active === source) active.blur();
-      } else if (last) document.getElementById(last)?.focus();
+      } else if (last !== undefined) leave(last, source);
       else if (start && active === start) source?.focus();
       else if (active === document.body && !source?.checkVisibility()) {
         const around = source?.closest<HTMLElement>("[popover]");

@@ -161,3 +161,28 @@ export const Offsets = () => (
     <menu.Offsets />
   </Away.Provider>
 );
+export const CheckNumbers = () => (
+  <Away.Provider value={true}>
+    <menu.CheckNumbers />
+  </Away.Provider>
+);
+export const RadioNumbers = () => (
+  <Away.Provider value={true}>
+    <menu.RadioNumbers />
+  </Away.Provider>
+);
+export const FinalElsewhere = () => (
+  <Away.Provider value={true}>
+    <menu.FinalElsewhere />
+  </Away.Provider>
+);
+export const FinalNone = () => (
+  <Away.Provider value={true}>
+    <menu.FinalNone />
+  </Away.Provider>
+);
+export const Dynamic = () => (
+  <Away.Provider value={true}>
+    <menu.Dynamic />
+  </Away.Provider>
+);

@@ -1,29 +1,71 @@
 {
   "source": "packages/react/src/menu/item/MenuItem.test.tsx",
   "cases": {
-    "<Menu.Item /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Menu.Item /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Menu.Item /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<Menu.Item /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Menu.Item /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Menu.Item /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Menu.Item /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > forwards props, class and style to every part"
+    },
+    "<Menu.Item /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Menu.Item /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Menu.Item /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > forwards props, class and style to every part"
+    },
+    "<Menu.Item /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Menu.Item /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
     "<Menu.Item /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Menu.Item /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Menu.Item /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Menu.Item /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Menu.Item /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Menu.Item /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Menu.Item /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Menu.Item /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<Menu.Item /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Menu.Item /> > calls the onClick handler when clicked": "open",
-    "<Menu.Item /> > does not close the menu when onClick prevents Base UI handler": "open",
-    "<Menu.Item /> > allows onMouseDown to call preventBaseUIHandler": "open",
-    "<Menu.Item /> > perf: does not rerender menu items unnecessarily": "open",
-    "<Menu.Item /> > prop: closeOnClick > closes the menu when the item is clicked by default": "open",
-    "<Menu.Item /> > prop: closeOnClick > when `closeOnClick=false` does not close the menu when the item is clicked": "open",
-    "<Menu.Item /> > disabled state > can be focused but not interacted with when disabled": "open"
+    "<Menu.Item /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Menu.Item /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Menu.Item /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Menu.Item /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Menu.Item /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Menu.Item /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Menu.Item /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
+    },
+    "<Menu.Item /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > forwards props, class and style to every part"
+    },
+    "<Menu.Item /> > calls the onClick handler when clicked": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > items > a click calls onClick and closes, by mouse and by key"
+    },
+    "<Menu.Item /> > does not close the menu when onClick prevents Base UI handler": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > items > closeOnClick={false} and preventDefault() keep it open"
+    },
+    "<Menu.Item /> > allows onMouseDown to call preventBaseUIHandler": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > items > closeOnClick={false} and preventDefault() keep it open"
+    },
+    "<Menu.Item /> > perf: does not rerender menu items unnecessarily": {
+      "excluded": "Tests re-render counts, which exist in React only."
+    },
+    "<Menu.Item /> > prop: closeOnClick > closes the menu when the item is clicked by default": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > items > a click calls onClick and closes, by mouse and by key"
+    },
+    "<Menu.Item /> > prop: closeOnClick > when `closeOnClick=false` does not close the menu when the item is clicked": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > items > closeOnClick={false} and preventDefault() keep it open"
+    },
+    "<Menu.Item /> > disabled state > can be focused but not interacted with when disabled": {
+      "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > items > a disabled item takes focus and nothing else"
+    }
   }
 }

@@ -8,6 +8,7 @@ import { MediaLibrary } from "../sera/media-library";
 import { MediaLibraryTable } from "../sera/media-library-table";
 import { Meta } from "../shell/meta";
 import { PageActions, PageHeader, PageHeaderDescription, PageHeaderHeading } from "../shell/page-header";
+import { Sera } from "../styles/sera";
 import "../sera/sera.css";
 
 const title = "Introducing Sera";
@@ -23,6 +24,7 @@ const Picture = ({ name }: { name: string }) => (
 export default () => (
   <div class="sera-page">
     <Meta title={title} description={description} picture="site" />
+    <Sera />
     <PageHeader>
       <PageHeaderHeading class="font-(family-name:--font-playfair-display) text-[2.875rem] tracking-tight!">{title}</PageHeaderHeading>
       <PageHeaderDescription class="max-w-2xl text-pretty md:text-balance">{description}</PageHeaderDescription>

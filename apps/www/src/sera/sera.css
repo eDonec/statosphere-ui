@@ -1,15 +1,5 @@
 @import "@fontsource-variable/noto-sans";
 @import "@fontsource-variable/playfair-display";
-@reference "tailwindcss";
-@reference "@statosphere/ui/styles/ui.css";
-@reference "../site.css";
-@import "@statosphere/ui/styles/style-sera.css";
-@import "tailwindcss/utilities" source("./");
-@source "../pages/_layout.tsx";
-@source "../pages/sera.tsx";
-@source "../command";
-@source "../shell";
-@source "../../../../packages/ui/src";
 
 .sera-page {
   --font-noto-sans: "Noto Sans Variable", sans-serif;

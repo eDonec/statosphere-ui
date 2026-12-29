@@ -294,7 +294,7 @@ Chromium and WebKit cut the scroll of a list while they try the fallbacks of its
 A site that uses the library imports one of the eight style files and is done. Ours shows several, so each page gets two stylesheets: `apps/www/src/styles/shared.css`, which is the same file on every page, and a small one with the rules of the styles that the page shows.
 
 - `apps/www/sheets.ts` compiles `src/styles.css` once and cuts it by the line `@styles` of each file in `src/styles/`. `@styles vega, luma(button badge);` keeps all of Vega, and of Luma only `cn-button…` and `cn-badge…`; `@styles none;` keeps all that belongs to no style. The rules of a style stand alone in their own cascade layer, so the cut changes nothing in the order.
-- A page asks for its styles with a component, `<Nova />`, `<Vega />`, `<Rhea />` or `<All />`. It stands in the page and not in a layout: the build joins the stylesheets of nested layouts into one file, and the shared part would come once more for each section.
+- A page asks for its styles with a component, `<Nova />`, `<Vega />`, `<Rhea />`, `<Sera />` or `<All />`. It stands in the page and not in a layout: the build joins the stylesheets of nested layouts into one file, and the shared part would come once more for each section.
 - `apps/www/test/sheets.test.ts` names the styles of each kind of page, and fails for an element whose style is missing.
 
 ## Blocks

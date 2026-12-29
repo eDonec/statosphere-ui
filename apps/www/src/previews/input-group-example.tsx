@@ -429,8 +429,12 @@ function InputGroupWithTooltip() {
           <FieldLabel for="input-secure-19">Popover</FieldLabel>
           <InputGroup>
             <Popover>
-              <PopoverTrigger render={<InputGroupAddon />}>
-                <InputGroupButton variant="secondary" size="icon-xs">
+              <InputGroupAddon>
+                <PopoverTrigger
+                  render={
+                    <InputGroupButton variant="secondary" size="icon-xs" />
+                  }
+                >
                   <Icon
                     lucide="InfoIcon"
                     tabler="IconInfoCircle"
@@ -438,8 +442,8 @@ function InputGroupWithTooltip() {
                     phosphor="InfoIcon"
                     remixicon="RiInformationLine"
                   />
-                </InputGroupButton>
-              </PopoverTrigger>
+                </PopoverTrigger>
+              </InputGroupAddon>
               <PopoverContent align="start">
                 <PopoverHeader>
                   <PopoverTitle>Your connection is not secure.</PopoverTitle>

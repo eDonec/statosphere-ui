@@ -2,7 +2,7 @@
 
 What the components need from a browser today, and what a visitor gets without it. This records facts. It is not a promise: which versions we support is still to be decided.
 
-Versions are from `@mdn/browser-compat-data` 8.1.14. What happens below them was tried on 29 December 2026 on the docs site, in the browsers of older Playwright releases (run 52538603680 on CI, and Chromium 139 and WebKit 26.0 by hand). Playwright's WebKit is a snapshot near the Safari of that number, not Safari itself.
+Versions are from `@mdn/browser-compat-data` 8.1.14. What happens below them was tried on 29 December 2026 on the docs site, in the browsers of older Playwright releases (run 52538603680 on CI, and Chromium 139 and WebKit 26.0 by hand). Playwright's WebKit is a snapshot near the Safari of that number, not Safari itself, and can have newer code than the release: its 18.4 places popups by anchor, which Safari has from 26 on. Nothing here was checked on a real Safari.
 
 ## Today
 
@@ -48,7 +48,7 @@ Not used by the components: `popover="hint"`, `closedby`, `interestfor`, `intera
 | WebKit 18.4, 26.0 | A click does nothing | In order | See below |
 
 - Escape closed every menu that opened. In WebKit 17.4, 18.2 and in one of the snapshots called 26.0 it left the Popover open.
-- WebKit 18.4 and the snapshot of 26.0 in Playwright 1.54 do not finish loading the pages of Dropdown Menu and Menubar: the whole page freezes. The cause is `anchor-size()` beside `position-try-fallbacks`; without either the page loads. The later snapshots of 26.0, in Playwright 1.57 and 1.58, load both and place them right. Combobox and Navigation Menu are right there too; in 18.4 and the earlier snapshot of 26.0 they open over or beside their trigger. The Context Menu was right in all of them. Whether a released Safari freezes is not known.
+- WebKit 18.4 and the snapshot of 26.0 in Playwright 1.54 do not finish loading the pages of Dropdown Menu and Menubar: the whole page freezes. It takes three things together: `anchor-size()`, `position-try` and a running animation. Without any one of them 0 of 12 loads froze, otherwise about half. It is a fault of that WebKit and happens with script switched off too. The later snapshots of 26.0, in Playwright 1.57 and 1.58, load both and place them right. Combobox and Navigation Menu are right there too; in 18.4 and the earlier snapshot of 26.0 they open over or beside their trigger. The Context Menu was right in all of them. Safari 18 has no anchor positioning, so it should not freeze. Whether the released 26.0 and 26.1 do is not known.
 - Select opens over its trigger by design. It was in place everywhere, but in Firefox up to 146 and WebKit up to 18.2 its list was narrower than the trigger.
 - Accordion, Collapsible and Tabs worked everywhere. Command, Calendar, Carousel and Slider loaded without an error everywhere; they were not operated. Toasts appeared in every engine up to WebKit 18.2 within 0.6 seconds. In WebKit 18.4 to 26.4 none had appeared by then; by hand in 26.0 they came between 0.4 and 1 second.
 

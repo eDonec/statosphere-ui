@@ -6,9 +6,9 @@ import type { Props } from "../lib/props";
 import type { ButtonPartProps, Render } from "../lib/slot";
 import { Button } from "./button";
 
-export type DialogProps = ModalRootProps;
+export type DialogProps<Payload = unknown> = ModalRootProps<Payload>;
 
-export function Dialog(props: DialogProps) {
+export function Dialog<Payload>(props: DialogProps<Payload>) {
   return <ModalRoot {...props} />;
 }
 

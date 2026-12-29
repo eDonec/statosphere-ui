@@ -4,6 +4,7 @@ import { cn } from "../lib/cn";
 import { type Placement, offsets, placed } from "../lib/placement";
 import { FirstTrigger, Opening, type OpenProps } from "../lib/opening";
 import { OffsetBy } from "../lib/offset-by";
+import { Payload, type PayloadChildren, written } from "../lib/payload";
 import type { Props } from "../lib/props";
 import { styled } from "../lib/style";
 import type { PartProps, Render } from "../lib/slot";
@@ -29,16 +30,16 @@ export function TooltipProvider({ delay = 0, closeDelay = 0, timeout = 400, chil
   return <TooltipGroup.Provider value={{ id: $id(), delay, closeDelay, timeout }}>{children}</TooltipGroup.Provider>;
 }
 
-export interface TooltipProps extends OpenProps {
+export interface TooltipProps<Payload = unknown> extends OpenProps {
   id?: string;
   handle?: string;
   disabled?: boolean;
   disableHoverablePopup?: boolean;
   trackCursorAxis?: "none" | "x" | "y" | "both";
-  children?: Children;
+  children?: PayloadChildren<Payload>;
 }
 
-export function Tooltip({ id: given, handle, disabled = false, open, defaultOpen = false, triggerId, defaultTriggerId, onOpenChange, onOpenChangeComplete, disableHoverablePopup = false, trackCursorAxis = "none", children }: TooltipProps) {
+export function Tooltip<Given>({ id: given, handle, disabled = false, open, defaultOpen = false, triggerId, defaultTriggerId, onOpenChange, onOpenChangeComplete, disableHoverablePopup = false, trackCursorAxis = "none", children }: TooltipProps<Given>) {
   const own = $id();
   const id = given ?? handle ?? own;
   const group = $use(TooltipGroup);
@@ -57,16 +58,16 @@ export function Tooltip({ id: given, handle, disabled = false, open, defaultOpen
         },
       }}
     >
-      {children}
+      {typeof children === "function" ? <Payload id={id}>{children}</Payload> : children}
       {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id} open={open === undefined ? undefined : open && !disabled} triggerId={triggerId} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
       {open === undefined && defaultOpen && defaultTriggerId && <FirstTrigger id={id} triggerId={defaultTriggerId} />}
     </TooltipContext.Provider>
   );
 }
 
-export type TooltipTriggerProps = PartProps & { handle?: string; delay?: number; closeDelay?: number; closeOnClick?: boolean };
+export type TooltipTriggerProps = PartProps & { payload?: unknown; handle?: string; delay?: number; closeDelay?: number; closeOnClick?: boolean };
 
-export function TooltipTrigger({ handle, delay, closeDelay, closeOnClick = true, disabled = false, render, style, children, ...props }: TooltipTriggerProps) {
+export function TooltipTrigger({ handle, delay, closeDelay, closeOnClick = true, disabled = false, payload, render, style, children, ...props }: TooltipTriggerProps) {
   const { id: around, disabled: off } = $use(TooltipContext);
   const id = handle ?? around;
   if (!id) throw new Error("A trigger that stands outside its tooltip needs `handle`, the `handle` or `id` of the tooltip.");
@@ -75,6 +76,7 @@ export function TooltipTrigger({ handle, delay, closeDelay, closeOnClick = true,
     <Slot
       of={render ?? <button type="button" />}
       data-slot="tooltip-trigger"
+      data-payload={written(payload)}
       data-popup={id}
       data-delay={delay ?? group?.delay ?? 600}
       data-close-delay={closeDelay ?? group?.closeDelay ?? 0}

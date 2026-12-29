@@ -40,7 +40,7 @@ function Snapping({ id, point, onChange }: { id: string; point?: string | undefi
   return <span hidden />;
 }
 
-export interface DrawerProps extends ModalRootProps {
+export interface DrawerProps<Payload = unknown> extends ModalRootProps<Payload> {
   showSwipeHandle?: boolean;
   swipeDirection?: DrawerDirection;
   snapPoints?: readonly DrawerSnapPoint[];
@@ -51,7 +51,7 @@ export interface DrawerProps extends ModalRootProps {
   shouldScaleBackground?: boolean;
 }
 
-export function Drawer({
+export function Drawer<Payload>({
   id,
   handle,
   showSwipeHandle = false,
@@ -63,7 +63,7 @@ export function Drawer({
   snapToSequentialPoints = false,
   shouldScaleBackground = false,
   ...props
-}: DrawerProps) {
+}: DrawerProps<Payload>) {
   const own = $id();
   return (
     <Swiping.Provider

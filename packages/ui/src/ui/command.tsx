@@ -64,7 +64,7 @@ export function Command({
   );
 }
 
-export type CommandDialogProps = DialogProps & { title?: string; description?: string; class?: string; showCloseButton?: boolean };
+export type CommandDialogProps = Omit<DialogProps, "children"> & { children?: Children; title?: string; description?: string; class?: string; showCloseButton?: boolean };
 
 export function CommandDialog({
   title = "Command Palette",

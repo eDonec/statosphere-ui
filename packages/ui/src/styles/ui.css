@@ -276,7 +276,7 @@
 }
 
 @position-try --beside {
-  position-area: self-x-end var(--beside);
+  position-area: var(--at-end) var(--beside);
   justify-self: normal;
   align-self: var(--beside-self, normal);
   margin-block: var(--beside-gap, 5px);
@@ -352,10 +352,18 @@
     flip-block, flip-inline, flip-block flip-inline, --fit, flip-block --fit, var(--again, --fit);
 
   &:dir(ltr) {
+    --at-start: left;
+    --at-end: right;
+    --to-start: span-left;
+    --to-end: span-right;
     direction: ltr;
   }
 
   &:dir(rtl) {
+    --at-start: right;
+    --at-end: left;
+    --to-start: span-right;
+    --to-end: span-left;
     direction: rtl;
   }
 }
@@ -409,7 +417,7 @@
 }
 
 @utility side-inline-start {
-  --area: self-x-start;
+  --area: var(--at-start);
   --transform-origin: right var(--origin-y, center);
   margin-inline: 5px var(--side-offset, 0px);
 
@@ -419,7 +427,7 @@
 }
 
 @utility side-inline-end {
-  --area: self-x-end;
+  --area: var(--at-end);
   --transform-origin: left var(--origin-y, center);
   margin-inline: var(--side-offset, 0px) 5px;
 
@@ -429,8 +437,8 @@
 }
 
 @utility along-x-start {
-  --beside: span-self-y-end;
-  --along: span-self-x-end;
+  --beside: span-bottom;
+  --along: var(--to-end);
   --origin-x: left;
   --beside-gap: var(--align-offset, 0px) 5px;
   margin-inline: var(--beside-gap);
@@ -449,8 +457,8 @@
 }
 
 @utility along-x-end {
-  --beside: span-self-y-start;
-  --along: span-self-x-start;
+  --beside: span-top;
+  --along: var(--to-start);
   --origin-x: right;
   --beside-gap: 5px var(--align-offset, 0px);
   margin-inline: var(--beside-gap);
@@ -461,8 +469,8 @@
 }
 
 @utility along-y-start {
-  --beside: span-self-x-end;
-  --along: span-self-y-end;
+  --beside: var(--to-end);
+  --along: span-bottom;
   --origin-y: top;
   --beside-gap: var(--align-offset, 0px) 5px;
   margin-block: var(--beside-gap);
@@ -477,8 +485,8 @@
 }
 
 @utility along-y-end {
-  --beside: span-self-x-start;
-  --along: span-self-y-start;
+  --beside: var(--to-start);
+  --along: span-top;
   --origin-y: bottom;
   --beside-gap: 5px var(--align-offset, 0px);
   margin-block: var(--beside-gap);

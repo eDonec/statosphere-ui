@@ -72,6 +72,7 @@ export function UIElements() {
           </Item>
         </div>
         <Slider
+          load="visible"
           defaultValue={[500]}
           max={1000}
           min={0}
@@ -111,8 +112,8 @@ export function UIElements() {
             <RadioGroupItem value="banana" />
           </RadioGroup>
           <div class="flex gap-3">
-            <Checkbox defaultChecked />
-            <Checkbox />
+            <Checkbox load="visible" defaultChecked />
+            <Checkbox load="visible" />
           </div>
         </div>
         <div class="flex items-center gap-4">
@@ -177,7 +178,7 @@ export function UIElements() {
               </DropdownMenuContent>
             </DropdownMenu>
           </ButtonGroup>
-          <Switch defaultChecked class="ms-auto" />
+          <Switch load="visible" defaultChecked class="ms-auto" />
         </div>
       </CardContent>
     </Card>

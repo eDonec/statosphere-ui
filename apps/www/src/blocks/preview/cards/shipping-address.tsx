@@ -93,7 +93,7 @@ export function ShippingAddress() {
             </Field>
           </FieldGroup>
           <Field orientation="horizontal">
-            <Checkbox id="shipping-save" checked />
+            <Checkbox load="visible" id="shipping-save" checked />
             <FieldLabel for="shipping-save" class="font-normal">
               Save as default address
             </FieldLabel>

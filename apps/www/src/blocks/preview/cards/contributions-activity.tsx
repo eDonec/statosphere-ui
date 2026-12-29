@@ -36,7 +36,7 @@ export function ContributionsActivity() {
               </FieldLegend>
               <FieldGroup>
                 <Field orientation="horizontal">
-                  <Checkbox id="activity-private-profile" />
+                  <Checkbox load="visible" id="activity-private-profile" />
                   <FieldContent>
                     <FieldLabel for="activity-private-profile">
                       Make profile private and hide activity

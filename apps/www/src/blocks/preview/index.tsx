@@ -83,7 +83,7 @@ export default function PreviewExample() {
           </div>
           <div class="flex flex-col p-px [contain-intrinsic-size:380px_1200px] [content-visibility:auto]">
             <AnomalyAlert />
-            <LiveWaveformCard />
+            <LiveWaveformCard load="visible" />
             <Visitors />
             <ContributionsActivity />
             <NotFound />

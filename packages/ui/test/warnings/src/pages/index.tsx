@@ -11,6 +11,12 @@ export default function Page() {
         <ToggleGroupItem>One</ToggleGroupItem>
         <ToggleGroupItem value="two">Two</ToggleGroupItem>
       </ToggleGroup>
+      <ToggleGroup value={["one"]}>
+        <ToggleGroupItem>One</ToggleGroupItem>
+      </ToggleGroup>
+      <ToggleGroup defaultValue={[]}>
+        <ToggleGroupItem>One</ToggleGroupItem>
+      </ToggleGroup>
       <ToggleGroup>
         <ToggleGroupItem>One</ToggleGroupItem>
       </ToggleGroup>

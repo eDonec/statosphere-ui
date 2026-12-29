@@ -6,7 +6,12 @@ import { toggleVariants } from "./toggle";
 
 type Look = VariantProps<typeof toggleVariants>;
 
-const Group = $context<Look & { spacing: number; value: readonly string[]; disabled: boolean }>({ spacing: 2, value: [], disabled: false });
+const Group = $context<Look & { spacing: number; value: readonly string[]; valued: boolean; disabled: boolean }>({ spacing: 2, value: [], valued: false, disabled: false });
+
+const unnamed = (id: string, valued: boolean) => {
+  if (valued) console.error("ToggleGroupItem needs a value when its ToggleGroup has one.");
+  return id;
+};
 
 const itemsOf = (group: HTMLElement) => [...group.querySelectorAll<HTMLButtonElement>("[data-slot=toggle-group-item]")];
 
@@ -34,7 +39,7 @@ export function ToggleGroup({
   disabled = false,
   loopFocus = true,
   value = null,
-  defaultValue = [],
+  defaultValue,
   onClick,
   onKeyDown,
   onValueChange,
@@ -42,7 +47,7 @@ export function ToggleGroup({
   ...props
 }: ToggleGroupProps) {
   const group = $ref<HTMLDivElement>();
-  let own = $state<readonly string[]>(defaultValue);
+  let own = $state<readonly string[]>(defaultValue ?? []);
   const pressed = $derived(value ?? own);
 
   const stop = (at?: HTMLElement) => {
@@ -93,7 +98,7 @@ export function ToggleGroup({
         if (!event.defaultPrevented) rove(event, itemsOf(group).filter((item) => !item.disabled), { vertical: orientation === "vertical", loop: loopFocus });
       }}
     >
-      <Group.Provider value={{ variant, size, spacing, disabled, value: value ?? defaultValue }}>{children}</Group.Provider>
+      <Group.Provider value={{ variant, size, spacing, disabled, value: value ?? defaultValue ?? [], valued: value !== null || defaultValue !== undefined }}>{children}</Group.Provider>
     </div>
   );
 }
@@ -118,7 +123,6 @@ export function ToggleGroupItem({
   const group = $use(Group);
   const id = $id();
   const own = value || id;
-  if (!value && group.value.length > 0) console.error("ToggleGroupItem needs a value when its ToggleGroup has one.");
   const drawn = { variant: group.variant ?? variant, size: group.size ?? size };
   return (
     <button
@@ -128,7 +132,7 @@ export function ToggleGroupItem({
       data-size={drawn.size}
       data-spacing={group.spacing}
       {...props}
-      value={own}
+      value={value || unnamed(id, group.valued)}
       aria-pressed={group.value.includes(own)}
       disabled={disabled || group.disabled}
       data-disabled={disabled || undefined}

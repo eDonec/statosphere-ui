@@ -222,7 +222,7 @@ const groups = new Map<HTMLElement, Group>();
 let coarse: boolean | undefined;
 let sheet: CSSStyleSheet | undefined;
 let cursor: string | null = null;
-let pointed: Element | undefined;
+let pointed: Element[] = [];
 let flags = 0;
 let state: State = "inactive";
 let regions: HitRegion[] = [];
@@ -343,12 +343,9 @@ function paint(target?: EventTarget | null) {
     regions.flatMap(({ group }) => (group.element.hasAttribute("data-no-cursor") ? [] : [orientationOf(group)])),
     flags,
   );
-  const under = next && target instanceof Element ? target : undefined;
-  if (under !== pointed) {
-    pointed?.removeAttribute("data-resize-cursor");
-    under?.setAttribute("data-resize-cursor", "");
-    pointed = under;
-  }
+  const under = next ? [target, ...regions.map(({ group }) => group.element)].filter((element) => element instanceof Element) : [];
+  for (const element of [...pointed, ...under]) element.toggleAttribute("data-resize-cursor", under.includes(element));
+  pointed = under;
   if (next === cursor) return;
   cursor = next;
   if (!sheet) document.adoptedStyleSheets.push((sheet = new CSSStyleSheet()));

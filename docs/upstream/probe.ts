@@ -59,6 +59,12 @@ const early = async (on: Page, address: string) => {
   await on.waitForTimeout(1000);
 };
 
+const slow = async (on: Page, address: string) => {
+  await on.route("**/*.js", (route) => new Promise((done) => setTimeout(done, 150)).then(() => route.continue()));
+  await on.goto(address);
+  await on.waitForTimeout(1000);
+};
+
 const probes: Probe[] = [
   {
     report: "behaviour-in-a-condition",
@@ -75,6 +81,34 @@ const probes: Probe[] = [
       return [await on.locator("input").isChecked(), await on.locator("output").innerText()];
     },
     closed: [true, "on"],
+  },
+  {
+    report: "first-press-on-a-late-part",
+    name: "click",
+    files: ([press = "", index = ""]) => ({ "src/components/press.tsx": press, "src/pages/index.tsx": index }),
+    opens: false,
+    see: async (on, address) => {
+      await slow(on, address);
+      await on.locator("button").evaluate((button) => button.scrollIntoView({ block: "center" }));
+      await on.locator("button").click();
+      await on.waitForTimeout(1000);
+      return on.locator("button").innerText();
+    },
+    closed: "1",
+  },
+  {
+    report: "first-press-on-a-late-part",
+    name: "key",
+    files: ([, , menu = "", script = ""]) => ({ "src/components/menu.tsx": menu, "src/components/menu.client.ts": script, "src/pages/index.tsx": `import { Menu } from "../components/menu";\nexport default () => <main><Menu /></main>;\n` }),
+    opens: false,
+    see: async (on, address) => {
+      await slow(on, address);
+      await on.locator("#open").focus();
+      await on.keyboard.press("ArrowDown");
+      await on.waitForTimeout(1000);
+      return on.evaluate(() => document.activeElement!.textContent);
+    },
+    closed: "Copy",
   },
   {
     report: "function-child-given-state",

@@ -1,6 +1,8 @@
 {
   "source": "test/tests/with-handle.spec.ts",
   "cases": {
-    "With handle > click should cycle to the next snap point": "open"
+    "With handle > click should cycle to the next snap point": {
+      "excluded": "`Drawer.Handle` of vaul is a part that shadcn uses in none of its drawers: the one of Radix draws a plain div, and the one of Base UI a swipe handle that is hidden from assistive technology and has no click."
+    }
   }
 }

@@ -773,3 +773,15 @@ test.describe("held by the page", () => {
     await expect.poll(async () => page.viewportSize()!.height - (await top(popup(page)))).toBe(148);
   });
 });
+
+test("a page that a link in an open drawer leads to scrolls", async ({ page, visit }) => {
+  await visit("drawer/Redirect");
+  await open(page);
+  await page.getByRole("link", { name: "another route" }).click();
+  await page.waitForURL("**/drawer/LongPage/");
+  const far = page.getByTestId("far");
+  await expect(far).not.toBeInViewport();
+  await far.scrollIntoViewIfNeeded();
+  await expect(far).toBeInViewport();
+  expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflowY)).not.toBe("hidden");
+});

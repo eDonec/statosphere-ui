@@ -410,9 +410,11 @@ describe("shadcn add", () => {
       path.join(fixturePath, "packages/ui/src/components/button.tsx"),
       "utf-8"
     )
-    expect(buttonContent).toContain(
-      'import { cn } from "@workspace/ui/lib/utils"'
-    )
+    expect(buttonContent).toContain('import { cn } from "#lib/utils.ts"')
+    expect(buttonContent).toContain('import { Slot } from "#lib/slot.tsx"')
+    expect(
+      await fs.pathExists(path.join(fixturePath, "packages/ui/src/lib/slot.tsx"))
+    ).toBe(true)
   }, 300000)
 
   it("should add monorepo item with registry target aliases and package imports", async () => {

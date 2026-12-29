@@ -1,0 +1,5 @@
+interface:
+  display_name: "StatoSphere UI"
+  short_description: "Manages StatoSphere UI components: adding, searching, fixing, debugging, styling, and composing UI."
+  icon_small: "./assets/statosphere-ui-small.png"
+  icon_large: "./assets/statosphere-ui.png"

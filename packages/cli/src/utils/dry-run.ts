@@ -4,13 +4,14 @@ import path from "node:path";
 import { isContentSame } from "../compare.ts";
 import { isEnvFile } from "../env-helpers.ts";
 import { getSupportedFontMarkers } from "../font-markers.ts";
-import type { Config } from "../get-config.ts";
+import { type Config, getWorkspaceConfig } from "../get-config.ts";
 import { getProjectInfo } from "../get-project-info.ts";
 import { getRegistryBaseColor } from "../registry/api.ts";
 import { configWithDefaults } from "../registry/config.ts";
 import { resolveRegistryTree } from "../registry/resolver.ts";
 import type { registryResolvedItemsTreeSchema } from "../schema/schema.ts";
 import type { z } from "../schema/z.ts";
+import { getFilesUsedByUi, isOwnUtils } from "../shared-files.ts";
 import { transform } from "../transformers/index.ts";
 import { transformCleanup } from "../transformers/transform-cleanup.ts";
 import { transformCssVars as transformCssVarsTransformer } from "../transformers/transform-css-vars.ts";
@@ -148,13 +149,26 @@ async function processFiles(
     framework: projectInfo?.framework.name,
   });
 
+  const usedByUi = getFilesUsedByUi(files);
+  const workspace = usedByUi.size ? await getWorkspaceConfig(config) : null;
+  const uiConfig = workspace?.ui
+    ? {
+        ...config,
+        resolvedPaths: {
+          ...config.resolvedPaths,
+          lib: workspace.ui.resolvedPaths.lib,
+          hooks: workspace.ui.resolvedPaths.hooks,
+        },
+      }
+    : config;
+
   for (let index = 0; index < files.length; index++) {
     const file = files[index];
     if (!file.content) {
       continue;
     }
 
-    const filePath = resolveFilePath(file, config, {
+    const filePath = resolveFilePath(file, usedByUi.has(file) ? uiConfig : config, {
       isSrcDir: projectInfo?.isSrcDir,
       framework: projectInfo?.framework.name,
       commonRoot: findCommonRoot(
@@ -212,7 +226,10 @@ async function processFiles(
     let oldContent: string | undefined;
     if (existingFile) {
       oldContent = await fs.readFile(filePath, "utf-8");
-      if (isContentSame(oldContent, finalContent)) {
+      if (
+        isContentSame(oldContent, finalContent) ||
+        (!options.overwrite && isOwnUtils(filePath, oldContent, config))
+      ) {
         action = "skip";
       } else {
         action = "overwrite";

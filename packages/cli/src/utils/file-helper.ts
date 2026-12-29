@@ -29,7 +29,7 @@ export function createFileBackup(filePath: string): string | null {
 export function restoreFileBackup(filePath: string): boolean {
   const backupPath = `${filePath}${FILE_BACKUP_SUFFIX}`;
 
-  if (!fsExtra.existsSync(backupPath)) {
+  if (!fsExtra.statSync(backupPath, { throwIfNoEntry: false })?.isFile()) {
     return false;
   }
 

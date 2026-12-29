@@ -306,20 +306,6 @@ const interSans = {
   },
 }
 
-const playfairHeading = {
-  name: "font-playfair-display",
-  type: "registry:font" as const,
-  font: {
-    family: "'Playfair Display Variable', serif",
-    provider: "google" as const,
-    import: "Playfair_Display",
-    variable: "--font-heading",
-    subsets: ["latin"],
-    selector: "h1, h2, h3, h4, h5, h6",
-  },
-}
-
-
 const VITE_PROJECT_INFO = {
   framework: { name: "vite" },
   isTsx: true,

@@ -72,7 +72,10 @@ export async function getProjectInfo(cwd: string, opts?: { configCssFile?: strin
     aliasPrefix: aliasPrefixInfo.prefix,
   };
 
-  if (configFiles.some((file) => file.startsWith("stato.config.")) || getStatosphereRange(packageJson)) {
+  const hasConfigFile = configFiles.some((file) => file.startsWith("stato.config."));
+  const isLibrary = (packageJson as { statosphere?: boolean } | null)?.statosphere === true;
+
+  if (hasConfigFile || (getStatosphereRange(packageJson) && !isLibrary)) {
     type.framework = FRAMEWORKS.statosphere;
     type.frameworkVersion = await getFrameworkVersion(type.framework, packageJson);
   }

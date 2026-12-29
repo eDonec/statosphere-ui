@@ -10,7 +10,7 @@ import { resolveProjectPreset } from "../preset/resolve.ts";
 import { SITE_URL } from "../registry/constants.ts";
 import { handleError } from "../utils/handle-error.ts";
 
-const CODE_BASE = "https://raw.githubusercontent.com/eDonec/statosphere-ui/master/packages/ui/src";
+const CODE_BASE = "https://raw.githubusercontent.com/eDonec/statosphere-ui/master";
 
 export const info = new Command()
   .name("info")
@@ -123,8 +123,8 @@ export async function collectInfo(
     links: {
       docs: `${SITE_URL}/docs`,
       components: `${SITE_URL}/docs/components/[component].md`,
-      ui: `${CODE_BASE}/components/[component].tsx`,
-      examples: `${CODE_BASE}/examples/[component]-example.tsx`,
+      ui: `${CODE_BASE}/packages/ui/src/ui/[component].tsx`,
+      examples: `${CODE_BASE}/apps/www/src/examples/[component]-demo.tsx`,
       schema: `${SITE_URL}/schema.json`,
     },
   };

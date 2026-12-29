@@ -14,6 +14,7 @@ import {
   type workspaceConfigSchema,
 } from "./schema/schema.ts";
 import { z } from "./schema/z.ts";
+import { getFilesUsedByUi, importFromUiPackage } from "./shared-files.ts";
 import { spinner } from "./spinner.ts";
 import { getTargetAliasKey, type TargetAliasKey } from "./target-aliases.ts";
 import { updateCss } from "./updaters/update-css.ts";
@@ -172,7 +173,11 @@ async function addWorkspaceComponents(
     "registry:hook": "hooks",
     "registry:lib": "lib",
   };
+  const usedByUi = getFilesUsedByUi(tree.files ?? []);
   const getTargetConfigKeyForFile = (file: z.infer<typeof registryItemFileSchema>) => {
+    if (usedByUi.has(file)) {
+      return "ui";
+    }
     return getTargetAliasKey(file.target) ?? FILE_TYPE_TO_CONFIG_KEY[file.type || "registry:ui"] ?? "components";
   };
   const getTargetConfigForKey = (configKey: TargetAliasKey) => {
@@ -188,8 +193,12 @@ async function addWorkspaceComponents(
   }
 
   for (const targetKey of Array.from(filesByTarget.keys())) {
-    const targetFiles = filesByTarget.get(targetKey)!;
     const targetConfig = getTargetConfigForKey(targetKey);
+    const ownFiles = filesByTarget.get(targetKey)!;
+    const targetFiles =
+      targetConfig.resolvedPaths.cwd === mainTargetConfig.resolvedPaths.cwd
+        ? ownFiles
+        : await Promise.all(ownFiles.map((file) => importFromUiPackage(file, usedByUi, config)));
     const plannedFiles = (tree.files ?? []).filter((file) => {
       const fileTargetConfig = getTargetConfigForKey(getTargetConfigKeyForFile(file));
 

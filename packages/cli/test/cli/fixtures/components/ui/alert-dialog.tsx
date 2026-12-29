@@ -6,17 +6,20 @@ import { Button, type ButtonProps } from "./button";
 const Root = $context<string>();
 
 export function AlertDialog({ children }: { children?: Children }) {
-  return <Root.Provider value={$id()}>{children}</Root.Provider>;
+  const id = $id();
+  return <Root.Provider value={id}>{children}</Root.Provider>;
 }
 
 export function AlertDialogTrigger(props: ButtonProps) {
-  return <Button data-slot="alert-dialog-trigger" commandfor={$use(Root)} command="show-modal" {...props} />;
+  const id = $use(Root);
+  return <Button data-slot="alert-dialog-trigger" commandfor={id} command="show-modal" {...props} />;
 }
 
 export function AlertDialogContent({ class: look, size = "default", ...props }: Props<"dialog"> & { size?: "default" | "sm" }) {
+  const id = $use(Root);
   return (
     <dialog
-      id={$use(Root)}
+      id={id}
       role="alertdialog"
       data-slot="alert-dialog-content"
       data-size={size}
@@ -31,5 +34,6 @@ export function AlertDialogTitle({ class: look, ...props }: Props<"h2">) {
 }
 
 export function AlertDialogCancel({ class: look, variant = "outline", ...props }: ButtonProps) {
-  return <Button data-slot="alert-dialog-cancel" commandfor={$use(Root)} command="close" variant={variant} class={cn("cn-alert-dialog-cancel", look)} {...props} />;
+  const id = $use(Root);
+  return <Button data-slot="alert-dialog-cancel" commandfor={id} command="close" variant={variant} class={cn("cn-alert-dialog-cancel", look)} {...props} />;
 }

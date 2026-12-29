@@ -23,6 +23,7 @@ import { transformIcons } from "../transformers/transform-icons.ts";
 import { transformImport } from "../transformers/transform-import.ts";
 import { transformMenu } from "../transformers/transform-menu.ts";
 import { transformRsc } from "../transformers/transform-rsc.ts";
+import { getPlacement, isOwnUtils } from "../shared-files.ts";
 import { transformRtl } from "../transformers/transform-rtl.ts";
 import { transformTwPrefixes } from "../transformers/transform-tw-prefix.ts";
 import { type ConfigLoaderSuccessResult, loadConfig } from "../tsconfig.ts";
@@ -84,14 +85,15 @@ export async function updateFiles(
     path: options.path,
   });
 
+  const getOptions = getPlacement(files, options.path);
+
   let filesCreated: string[] = [];
   let filesUpdated: string[] = [];
   let filesSkipped: string[] = [];
   let envVarsAdded: string[] = [];
   let envFile: string | null = null;
 
-  for (let index = 0; index < files.length; index++) {
-    const file = files[index];
+  for (const file of files) {
     if (!file.content) {
       continue;
     }
@@ -103,8 +105,7 @@ export async function updateFiles(
         files.map((f) => f.path),
         file.path,
       ),
-      path: options.path,
-      fileIndex: index,
+      ...getOptions(file),
     });
 
     if (!filePath) {
@@ -169,7 +170,8 @@ export async function updateFiles(
       if (
         isContentSame(existingFileContent, resolvedContent, {
           ignoreImports: options.isWorkspace,
-        })
+        }) ||
+        (!options.overwrite && isOwnUtils(filePath, existingFileContent, config))
       ) {
         filesSkipped.push(relativePath(config.resolvedPaths.cwd, filePath));
         continue;
@@ -360,9 +362,11 @@ export function getPlannedFilePaths(
     path?: string;
   },
 ) {
-  return (files ?? [])
-    .filter((file): file is NonNullable<typeof file> => !!file?.content)
-    .map((file, index) => {
+  const plannedFiles = (files ?? []).filter((file): file is NonNullable<typeof file> => !!file?.content);
+  const getOptions = getPlacement(plannedFiles, options.path);
+
+  return plannedFiles
+    .map((file) => {
       const filePath = resolveFilePath(file, config, {
         isSrcDir: options.isSrcDir,
         framework: options.framework,
@@ -370,8 +374,7 @@ export function getPlannedFilePaths(
           (files ?? []).map((entry) => entry.path),
           file.path,
         ),
-        path: options.path,
-        fileIndex: index,
+        ...getOptions(file),
       });
 
       if (!filePath) {

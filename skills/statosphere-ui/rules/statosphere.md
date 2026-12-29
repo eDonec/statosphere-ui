@@ -1,0 +1,212 @@
+# StatoSphere, Not React
+
+StatoSphere compiles JSX to HTML at build time, and ships a script only for a component that needs one. The look and the parts are those of shadcn/ui, so most examples carry over once these points are changed.
+
+`npx statosphere guide` is the full documentation. Read it before you write a component, and `npx statosphere guide <code>` for an error.
+
+## Contents
+
+- Names
+- State, not hooks
+- Composition: render, not asChild
+- A link that looks like a button
+- Your own component as a trigger
+- Classes that follow state
+- Tabs, ToggleGroup, Slider and RadioGroup values
+- Change handlers
+- Dark mode and providers
+- Porting a React item
+
+---
+
+## Names
+
+| React | StatoSphere |
+| --- | --- |
+| `className` | `class` |
+| `htmlFor` | `for` |
+| `tabIndex`, `readOnly`, `maxLength` on a plain element | `tabindex`, `readonly`, `maxlength` |
+| `style={{ fontSize: 12 }}` | `style={{ "font-size": "12px" }}` |
+| `onChange` on a text field | `onInput` |
+| `React.ReactNode` | `Children`, imported as a type from `statosphere` |
+| `React.ComponentProps<"div">` | `Props<"div">`, from `lib/props` of the project |
+| `lucide-react` | `@statosphere/ui/icons/lucide` |
+| `next/link`, `<Link>` | `<a href="/about/">` |
+
+---
+
+## State, not hooks
+
+**Incorrect:**
+
+```tsx
+import { useState } from "react"
+
+export function Counter() {
+  const [count, setCount] = useState(0)
+  const double = count * 2
+  return <Button onClick={() => setCount(count + 1)}>{double}</Button>
+}
+```
+
+**Correct:**
+
+```tsx
+import { Button } from "@/components/ui/button"
+
+export function Counter() {
+  let count = $state(0)
+  const double = $derived(count * 2)
+  return <Button onClick={() => (count += 1)}>{double}</Button>
+}
+```
+
+- Runes such as `$state` are globals. Do not import them.
+- Replace arrays and objects: `rows = [...rows, row]`. `rows.push(row)` is an error.
+- `$effect` is for work beside the page, such as a timer. Never to set a state from another: that is `$derived`.
+- There is no `"use client"`. A component without state, handler or effect ships no script.
+
+---
+
+## Composition: render, not asChild
+
+A trigger renders a `<button>`. To give it the look of another component, pass that in `render`. The children stay on the trigger.
+
+**Incorrect:**
+
+```tsx
+<DialogTrigger asChild>
+  <Button variant="outline">Open</Button>
+</DialogTrigger>
+<DialogTrigger><Button variant="outline">Open</Button></DialogTrigger>
+```
+
+**Correct:**
+
+```tsx
+<DialogTrigger render={<Button variant="outline" />}>Open</DialogTrigger>
+```
+
+A plain element is a function, because an element cannot read what the trigger hands down:
+
+```tsx
+<BreadcrumbLink render={(props) => <a href="/docs/" {...props} />}>Docs</BreadcrumbLink>
+```
+
+---
+
+## A link that looks like a button
+
+`Button` is always a `<button>`. A link stays an `<a>`, so that it keeps its role, its menu and its middle click.
+
+**Incorrect:**
+
+```tsx
+<Button asChild><a href="/docs/">Docs</a></Button>
+<Button render={<a href="/docs/" />} nativeButton={false}>Docs</Button>
+<Button onClick={() => (location.href = "/docs/")}>Docs</Button>
+```
+
+**Correct:**
+
+```tsx
+import { buttonVariants } from "@/components/ui/button"
+
+<a href="/docs/" class={buttonVariants({ variant: "outline" })}>Docs</a>
+```
+
+---
+
+## Your own component as a trigger
+
+A component that stands in a `render` spreads its props on its element. Use `Button` when you can: it does this already.
+
+---
+
+## Classes that follow state
+
+`cn()` runs in the build. On a class that follows state it would send the class merger to every visitor.
+
+**Incorrect:**
+
+```tsx
+<div class={cn("rounded-md border", busy && "opacity-50")}>
+```
+
+**Correct:**
+
+```tsx
+<div class={["rounded-md border", busy && "opacity-50"]}>
+<Card data-busy={busy} class="data-busy:opacity-50">
+```
+
+An array works on a plain element. A component takes one fixed string and an attribute.
+
+---
+
+## Tabs, ToggleGroup, Slider and RadioGroup values
+
+`ToggleGroup` always holds an array. `multiple` allows more than one.
+
+```tsx
+<ToggleGroup defaultValue={["daily"]} spacing={2}>
+  <ToggleGroupItem value="daily">Daily</ToggleGroupItem>
+  <ToggleGroupItem value="weekly">Weekly</ToggleGroupItem>
+</ToggleGroup>
+
+<ToggleGroup multiple defaultValue={["bold"]}>
+  <ToggleGroupItem value="bold">Bold</ToggleGroupItem>
+  <ToggleGroupItem value="italic">Italic</ToggleGroupItem>
+</ToggleGroup>
+```
+
+There is no `type="single"`. `Slider` takes a number for one thumb and an array for several:
+
+```tsx
+<Slider defaultValue={50} max={100} step={1} />
+<Slider defaultValue={[25, 75]} />
+```
+
+`RadioGroup` and `Tabs` take one value:
+
+```tsx
+<RadioGroup defaultValue="card">…</RadioGroup>
+<Tabs defaultValue="account">…</Tabs>
+```
+
+---
+
+## Change handlers
+
+`onValueChange` and `onCheckedChange` give the new value first. A controlled component gets its state and changes it in the handler:
+
+```tsx
+export function Notify() {
+  let on = $state(true)
+  return (
+    <Field orientation="horizontal">
+      <FieldLabel for="notify">Notify me</FieldLabel>
+      <Switch id="notify" checked={on} onCheckedChange={(next) => (on = next)} />
+    </Field>
+  )
+}
+```
+
+Leave state away when nobody reads it: `<Switch name="notify" defaultChecked />` sends its value with the form and is smaller.
+
+---
+
+## Dark mode and providers
+
+There is no `ThemeProvider` and no `TooltipProvider` to wrap the app in for its own sake. A theme is the class `dark` on `<html>`, set by a script in `<head>` that the template of `init` has. See [customization.md](../customization.md#dark-mode).
+
+---
+
+## Porting a React item
+
+1. Change the names in the table above.
+2. Turn hooks into runes. `npx statosphere guide react` has the pairs.
+3. `asChild` and `render={<a />}` become the forms on this page.
+4. Replace React libraries. `next-themes`, `react-hook-form`, `cmdk`, `vaul`, `recharts` and `embla-carousel-react` do not run here. See `npx @statosphere/ui-cli@latest docs <component>` for what stands in their place.
+5. Give a live component one root element, one `return`, and a name at the top level of its module.
+6. Run `npx statosphere check` and fix what it reports. Each error names the form to use.

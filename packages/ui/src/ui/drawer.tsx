@@ -1,7 +1,7 @@
 import type { Children } from "statosphere";
 import drawer from "../behaviours/drawer.client";
 import { cn } from "../lib/cn";
-import { Modal, ModalClose, ModalDescription, ModalOverlay, ModalPortal, ModalRoot, type ModalRootProps, ModalTitle, ModalTrigger, naming } from "../lib/modal";
+import { Modal, ModalClose, ModalDescription, ModalOverlay, ModalPortal, ModalRoot, type ModalRootProps, ModalTitle, ModalTrigger, type ModalTriggerProps, naming } from "../lib/modal";
 import type { Props } from "../lib/props";
 import type { PartProps } from "../lib/slot";
 
@@ -46,7 +46,7 @@ export function Drawer({
   );
 }
 
-export function DrawerTrigger(props: PartProps) {
+export function DrawerTrigger(props: ModalTriggerProps) {
   return <ModalTrigger data-slot="drawer-trigger" {...props} />;
 }
 

@@ -1,5 +1,5 @@
 import { type MenuOptions, type Timer, startMenu } from "./menu";
-import { triggersOf } from "./popup";
+import { follow, triggersOf } from "./popup";
 
 export type { MenuOptions };
 
@@ -14,12 +14,16 @@ export default (menu: HTMLElement, options: MenuOptions) =>
     let leave: Timer;
     let pressed = 0;
     let hovered = 0;
+    const from = (trigger: HTMLElement, at?: number): void => {
+      follow(menu, trigger);
+      show(menu, at);
+    };
 
     for (const trigger of triggersOf(menu)) {
       listen(trigger, "keydown", (event) => {
         if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
         event.preventDefault();
-        show(menu, event.key === "ArrowDown" ? 0 : -1);
+        from(trigger, event.key === "ArrowDown" ? 0 : -1);
       });
       listen(trigger, "pointerdown", (event) => {
         if ("modal" in menu.dataset) menu.dataset.modal = event.pointerType === "touch" ? "touch" : "";
@@ -27,13 +31,13 @@ export default (menu: HTMLElement, options: MenuOptions) =>
         clearTimeout(wait);
         pressed = event.timeStamp;
         trigger.focus();
-        show(menu);
+        from(trigger);
       });
       listen(trigger, "mousedown", (event) => pressed && event.preventDefault());
       listen(trigger, "click", (event) => {
         if (event.defaultPrevented) return;
         event.preventDefault();
-        if (!isOpen(menu)) show(menu, event.detail ? undefined : 0);
+        if (!isOpen(menu)) from(trigger, event.detail ? undefined : 0);
         else if (!pressed && !("hovered" in menu.dataset && performance.now() - hovered < 500)) menu.hidePopover();
         if (menu.dataset.modal && menu.offsetWidth >= innerWidth - 20) menu.dataset.modal = "";
         delete menu.dataset.hovered;
@@ -48,7 +52,7 @@ export default (menu: HTMLElement, options: MenuOptions) =>
           if (isOpen(menu)) return;
           hovered = performance.now();
           menu.dataset.hovered = "";
-          show(menu);
+          from(trigger);
         }, +delay);
       });
       for (const area of [trigger, menu]) {

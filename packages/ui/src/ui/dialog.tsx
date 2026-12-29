@@ -1,6 +1,6 @@
 import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
-import { Modal, ModalClose, ModalDescription, ModalOverlay, ModalPortal, ModalRoot, type ModalRootProps, ModalTitle, ModalTrigger, naming } from "../lib/modal";
+import { Modal, ModalClose, ModalDescription, type ModalFocus, ModalOverlay, ModalPortal, ModalRoot, type ModalRootProps, ModalTitle, ModalTrigger, type ModalTriggerProps, naming } from "../lib/modal";
 import type { Props } from "../lib/props";
 import type { PartProps } from "../lib/slot";
 import { Button } from "./button";
@@ -11,7 +11,7 @@ export function Dialog(props: DialogProps) {
   return <ModalRoot {...props} />;
 }
 
-export function DialogTrigger(props: PartProps) {
+export function DialogTrigger(props: ModalTriggerProps) {
   return <ModalTrigger data-slot="dialog-trigger" {...props} />;
 }
 
@@ -19,7 +19,7 @@ export function DialogClose(props: PartProps) {
   return <ModalClose data-slot="dialog-close" {...props} />;
 }
 
-export function DialogPortal(props: Props<"dialog">) {
+export function DialogPortal(props: Props<"dialog"> & ModalFocus) {
   return <ModalPortal data-slot="dialog-portal" {...props} />;
 }
 
@@ -35,13 +35,16 @@ export function DialogContent({
   "aria-label": label,
   "aria-labelledby": labelledby,
   "aria-describedby": describedby,
+  initialFocus,
+  finalFocus,
   ...props
-}: Props<"div"> & { showCloseButton?: boolean }) {
-  const { id } = $use(Modal);
+}: Props<"div"> & ModalFocus & { showCloseButton?: boolean }) {
+  const { id, nested } = $use(Modal);
   return (
-    <DialogPortal {...naming({ role, "aria-label": label, "aria-labelledby": labelledby, "aria-describedby": describedby }, id)}>
+    <DialogPortal initialFocus={initialFocus} finalFocus={finalFocus} {...naming({ role, "aria-label": label, "aria-labelledby": labelledby, "aria-describedby": describedby }, id)}>
       <div
         data-slot="dialog-content"
+        data-nested={nested || undefined}
         class={cn("cn-dialog-content fixed top-1/2 start-1/2 z-50 w-full -translate-x-1/2 rtl:translate-x-1/2 -translate-y-1/2 outline-none", look)}
         {...props}
       >

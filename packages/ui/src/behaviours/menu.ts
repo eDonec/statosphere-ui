@@ -5,6 +5,7 @@ export interface MenuOptions {
   plain?: boolean;
   escapeAll?: boolean;
   horizontal?: boolean;
+  open?: boolean;
 }
 
 export type Listen = <Name extends keyof HTMLElementEventMap>(to: EventTarget, name: Name, run: (event: HTMLElementEventMap[Name]) => void, capture?: boolean) => void;
@@ -18,7 +19,7 @@ export type Openers = (
 
 export type Timer = ReturnType<typeof setTimeout> | undefined;
 
-export function startMenu(menu: HTMLElement, { still, plain, escapeAll, horizontal }: MenuOptions, openers: Openers): () => void {
+export function startMenu(menu: HTMLElement, { still, plain, escapeAll, horizontal, open }: MenuOptions, openers: Openers): () => void {
   const stop = new AbortController();
   const { signal } = stop;
   let typed = "";
@@ -30,7 +31,7 @@ export function startMenu(menu: HTMLElement, { still, plain, escapeAll, horizont
   const itemOf = (node: EventTarget | null): HTMLElement | null => (node as Element).closest<HTMLElement>("[role^=menuitem]");
   const itemsOf = (popup: HTMLElement): HTMLElement[] =>
     [...popup.querySelectorAll<HTMLElement>("[role^=menuitem]")].filter((item) => popupOf(item) === popup && item.checkVisibility());
-  const subOf = (item: Element | null): HTMLElement | null => (item?.ariaHasPopup ? document.getElementById(item.getAttribute("aria-controls")!) : null);
+  const subOf = (item: Element | null): HTMLElement | null => (item?.ariaHasPopup === "menu" ? document.getElementById(item.getAttribute("aria-controls")!) : null);
   const isOpen = (popup: Element | null): boolean => !!popup?.matches(":popover-open");
   const off = (item: Element): boolean => !!item.closest("[aria-disabled=true]");
 
@@ -112,6 +113,7 @@ export function startMenu(menu: HTMLElement, { still, plain, escapeAll, horizont
     else if (key === (lying ? "ArrowDown" : forward) && subOf(item) && !off(item!)) show(subOf(item)!, 0);
     else if (key === back && popup !== menu) close(popup);
     else if (key === "Escape") close(escapeAll ? menu : popup);
+    else if (key === "Tab" && event.shiftKey && popup !== menu) close(popup);
     else if (key === "Tab") {
       menu.hidePopover();
       if (!event.shiftKey) return;
@@ -170,6 +172,7 @@ export function startMenu(menu: HTMLElement, { still, plain, escapeAll, horizont
   });
 
   openers(show, isOpen, itemOf, listen);
+  if (open) show(menu);
   reflect(menu, isOpen(menu));
 
   return () => stop.abort();

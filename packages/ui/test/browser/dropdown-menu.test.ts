@@ -27,10 +27,14 @@ async function byKey(page: Page, key = "Enter"): Promise<void> {
   await page.keyboard.press(key);
 }
 
-test.describe("Dropdown Menu", () => {
+for (const [title, at] of [
+  ["Dropdown Menu", "dropdown-menu"],
+  ["Dropdown Menu with a trigger elsewhere", "dropdown-menu-away"],
+] as const)
+  test.describe(title, () => {
   test.describe("keyboard", () => {
     test("moves with the arrow keys", async ({ page, visit }) => {
-      await visit("dropdown-menu/Basic");
+      await visit(`${at}/Basic`);
       await byKey(page);
       await expect(item(page, "One")).toBeFocused();
       await page.keyboard.press("ArrowDown");
@@ -43,7 +47,7 @@ test.describe("Dropdown Menu", () => {
     });
 
     test("moves with Home and End, and round the ends", async ({ page, visit }) => {
-      await visit("dropdown-menu/Basic");
+      await visit(`${at}/Basic`);
       await byKey(page);
       await page.keyboard.press("End");
       await expect(item(page, "Five")).toBeFocused();
@@ -56,7 +60,7 @@ test.describe("Dropdown Menu", () => {
     });
 
     test("stops at the ends without loopFocus", async ({ page, visit }) => {
-      await visit("dropdown-menu/NoLoop");
+      await visit(`${at}/NoLoop`);
       await byKey(page);
       await page.keyboard.press("ArrowUp");
       await expect(item(page, "One")).toBeFocused();
@@ -66,7 +70,7 @@ test.describe("Dropdown Menu", () => {
     });
 
     test("skips items hidden with CSS", async ({ page, visit }) => {
-      await visit("dropdown-menu/Hidden");
+      await visit(`${at}/Hidden`);
       await byKey(page);
       await expect(item(page, "Two")).toBeFocused();
       await page.keyboard.press("ArrowDown");
@@ -77,20 +81,20 @@ test.describe("Dropdown Menu", () => {
 
     for (const key of ["Enter", "Space", "ArrowDown"]) {
       test(`opens with ${key} and focuses the first item`, async ({ page, visit }) => {
-        await visit("dropdown-menu/Basic");
+        await visit(`${at}/Basic`);
         await byKey(page, key);
         await expect(item(page, "One")).toBeFocused();
       });
     }
 
     test("opens with ArrowUp and focuses the last item", async ({ page, visit }) => {
-      await visit("dropdown-menu/Basic");
+      await visit(`${at}/Basic`);
       await byKey(page, "ArrowUp");
       await expect(item(page, "Five")).toBeFocused();
     });
 
     test("Tab closes and goes to the next element", async ({ page, visit, browserName }) => {
-      await visit("dropdown-menu/Basic");
+      await visit(`${at}/Basic`);
       await byKey(page);
       await expect(item(page, "One")).toBeFocused();
       await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
@@ -99,7 +103,7 @@ test.describe("Dropdown Menu", () => {
     });
 
     test("Shift+Tab closes and goes to the trigger", async ({ page, visit }) => {
-      await visit("dropdown-menu/Basic");
+      await visit(`${at}/Basic`);
       await byKey(page);
       await expect(item(page, "One")).toBeFocused();
       await page.keyboard.press("Shift+Tab");
@@ -110,7 +114,7 @@ test.describe("Dropdown Menu", () => {
 
   test.describe("text navigation", () => {
     test("goes to the item that begins with what is typed", async ({ page, visit }) => {
-      await visit("dropdown-menu/Letters");
+      await visit(`${at}/Letters`);
       await byKey(page);
       await page.keyboard.press("c");
       await expect(item(page, "Ca")).toBeFocused();
@@ -119,7 +123,7 @@ test.describe("Dropdown Menu", () => {
     });
 
     test("goes round the items of one letter", async ({ page, visit }) => {
-      await visit("dropdown-menu/Letters");
+      await visit(`${at}/Letters`);
       await byKey(page);
       for (const name of ["Ba", "Bb", "Ba"]) {
         await page.keyboard.press("b");
@@ -128,21 +132,21 @@ test.describe("Dropdown Menu", () => {
     });
 
     test("skips items hidden with CSS", async ({ page, visit }) => {
-      await visit("dropdown-menu/HiddenLetters");
+      await visit(`${at}/HiddenLetters`);
       await byKey(page);
       await page.keyboard.press("b");
       await expect(item(page, "Bb")).toBeFocused();
     });
 
     test("finds diacritic characters", async ({ page, visit }) => {
-      await visit("dropdown-menu/Diacritics");
+      await visit(`${at}/Diacritics`);
       await byKey(page);
       await item(page, "Aa").dispatchEvent("keydown", { key: "ą", bubbles: true });
       await expect(item(page, "ąa")).toBeFocused();
     });
 
     test("Space while typing neither clicks nor opens a submenu", async ({ page, visit, calls }) => {
-      await visit("dropdown-menu/Numbers");
+      await visit(`${at}/Numbers`);
       await byKey(page);
       await page.keyboard.type("Item 2");
       await expect(item(page, "Item 2")).toBeFocused();
@@ -153,7 +157,7 @@ test.describe("Dropdown Menu", () => {
     });
 
     test("Space opens a submenu when nothing is typed", async ({ page, visit }) => {
-      await visit("dropdown-menu/Basic");
+      await visit(`${at}/Basic`);
       await byKey(page);
       await item(page, "Four").focus();
       await page.keyboard.press("Space");
@@ -161,7 +165,7 @@ test.describe("Dropdown Menu", () => {
     });
 
     test("uses the label", async ({ page, visit }) => {
-      await visit("dropdown-menu/Labels");
+      await visit(`${at}/Labels`);
       await byKey(page);
       await page.keyboard.press("z");
       await expect(item(page, "Bb")).toBeFocused();
@@ -177,7 +181,7 @@ test.describe("Dropdown Menu", () => {
       ["Rtl", "ArrowLeft", "ArrowRight"],
     ] as const) {
       test(`opens with ${forward} and closes with ${back} in ${name}`, async ({ page, visit }) => {
-        await visit(`dropdown-menu/${name}`);
+        await visit(`${at}/${name}`);
         await byKey(page);
         await item(page, "Four").focus();
         await page.keyboard.press(forward);
@@ -191,7 +195,7 @@ test.describe("Dropdown Menu", () => {
     }
 
     test("Escape closes the submenu only", async ({ page, visit }) => {
-      await visit("dropdown-menu/Basic");
+      await visit(`${at}/Basic`);
       await byKey(page);
       await item(page, "Four").focus();
       await page.keyboard.press("ArrowRight");
@@ -204,7 +208,7 @@ test.describe("Dropdown Menu", () => {
     });
 
     test("Escape closes all with closeParentOnEsc", async ({ page, visit }) => {
-      await visit("dropdown-menu/EscapeAll");
+      await visit(`${at}/EscapeAll`);
       await byKey(page);
       await item(page, "Four").focus();
       await page.keyboard.press("ArrowRight");
@@ -215,7 +219,7 @@ test.describe("Dropdown Menu", () => {
     });
 
     test("opens on hover, stays while inside and closes on a sibling", async ({ page, visit }) => {
-      await visit("dropdown-menu/Basic");
+      await visit(`${at}/Basic`);
       await trigger(page).click();
       await item(page, "Four").hover();
       await expect(menus(page)).toHaveCount(2);
@@ -228,7 +232,7 @@ test.describe("Dropdown Menu", () => {
     });
 
     test("opens on click only with openOnHover={false}", async ({ page, visit }) => {
-      await visit("dropdown-menu/ClickSub");
+      await visit(`${at}/ClickSub`);
       await trigger(page).click();
       await item(page, "Four").hover();
       await page.waitForTimeout(300);
@@ -238,7 +242,7 @@ test.describe("Dropdown Menu", () => {
     });
 
     test("a disabled one does not open", async ({ page, visit }) => {
-      await visit("dropdown-menu/DisabledSub");
+      await visit(`${at}/DisabledSub`);
       await byKey(page);
       await item(page, "Four").focus();
       for (const key of ["ArrowRight", "Enter", "Space"]) await page.keyboard.press(key);
@@ -247,7 +251,7 @@ test.describe("Dropdown Menu", () => {
     });
 
     test("a press outside closes the whole tree", async ({ page, visit }) => {
-      await visit("dropdown-menu/Basic");
+      await visit(`${at}/Basic`);
       await byKey(page);
       await item(page, "Four").focus();
       await page.keyboard.press("ArrowRight");
@@ -259,7 +263,7 @@ test.describe("Dropdown Menu", () => {
     });
 
     test("an item inside closes the whole tree", async ({ page, visit }) => {
-      await visit("dropdown-menu/Basic");
+      await visit(`${at}/Basic`);
       await byKey(page);
       await item(page, "Four").focus();
       await page.keyboard.press("ArrowRight");
@@ -269,7 +273,7 @@ test.describe("Dropdown Menu", () => {
     });
 
     test("waits closeDelay once before it closes for a sibling", async ({ page, visit }) => {
-      await visit("dropdown-menu/HoverDelays");
+      await visit(`${at}/HoverDelays`);
       await trigger(page).hover();
       await item(page, "Four").hover();
       await expect(menus(page)).toHaveCount(2);
@@ -287,7 +291,7 @@ test.describe("Dropdown Menu", () => {
 
   test.describe("mouse", () => {
     test("the trigger opens and closes, with aria-expanded", async ({ page, visit }) => {
-      await visit("dropdown-menu/NonModal");
+      await visit(`${at}/NonModal`);
       await expect(trigger(page)).toHaveAttribute("aria-haspopup", "menu");
       await expect(trigger(page)).toHaveAttribute("aria-expanded", "false");
       await trigger(page).click();
@@ -299,14 +303,14 @@ test.describe("Dropdown Menu", () => {
     });
 
     test("a disabled trigger does not open", async ({ page, visit }) => {
-      await visit("dropdown-menu/DisabledTrigger");
+      await visit(`${at}/DisabledTrigger`);
       await expect(trigger(page)).toBeDisabled();
       await trigger(page).click({ force: true });
       await expect(menus(page)).toHaveCount(0);
     });
 
     test("press, drag to an item and release clicks it", async ({ page, visit, calls }) => {
-      await visit("dropdown-menu/Clicks");
+      await visit(`${at}/Clicks`);
       await trigger(page).hover();
       await page.mouse.down();
       await expect(menus(page)).toHaveCount(1);
@@ -318,7 +322,7 @@ test.describe("Dropdown Menu", () => {
     });
 
     test("press, drag outside and release closes", async ({ page, visit }) => {
-      await visit("dropdown-menu/Basic");
+      await visit(`${at}/Basic`);
       await trigger(page).hover();
       await page.mouse.down();
       await expect(menus(page)).toHaveCount(1);
@@ -329,7 +333,7 @@ test.describe("Dropdown Menu", () => {
     });
 
     test("highlights the item under the mouse", async ({ page, visit }) => {
-      await visit("dropdown-menu/Basic");
+      await visit(`${at}/Basic`);
       await trigger(page).click();
       await item(page, "Two").hover();
       await expect(item(page, "Two")).toBeFocused();
@@ -339,7 +343,7 @@ test.describe("Dropdown Menu", () => {
     });
 
     test("does not with highlightItemOnHover={false}", async ({ page, visit }) => {
-      await visit("dropdown-menu/NoHighlight");
+      await visit(`${at}/NoHighlight`);
       await trigger(page).click();
       await item(page, "Two").hover();
       await item(page, "Four").hover();
@@ -349,7 +353,7 @@ test.describe("Dropdown Menu", () => {
 
   test.describe("openOnHover", () => {
     test("opens on hover and closes when the mouse leaves", async ({ page, visit }) => {
-      await visit("dropdown-menu/Hover");
+      await visit(`${at}/Hover`);
       await trigger(page).hover();
       await expect(menus(page)).toHaveCount(1);
       await item(page, "One").hover();
@@ -365,7 +369,7 @@ test.describe("Dropdown Menu", () => {
     });
 
     test("waits closeDelay", async ({ page, visit }) => {
-      await visit("dropdown-menu/HoverDelays");
+      await visit(`${at}/HoverDelays`);
       await trigger(page).hover();
       await expect(menus(page)).toHaveCount(1);
       const took = await timed(page, menus(page), "Open", "pointerleave");
@@ -376,7 +380,7 @@ test.describe("Dropdown Menu", () => {
 
     test("a quick click keeps it open, a patient click closes it", async ({ page, visit }) => {
       await page.clock.install({ time: 0 });
-      await visit("dropdown-menu/Hover");
+      await visit(`${at}/Hover`);
       await page.clock.pauseAt(60_000);
       await trigger(page).hover();
       await page.clock.runFor(100);
@@ -401,7 +405,7 @@ test.describe("Dropdown Menu", () => {
     });
 
     test("a menu opened by click stays when the mouse leaves", async ({ page, visit }) => {
-      await visit("dropdown-menu/Hover");
+      await visit(`${at}/Hover`);
       await byKey(page);
       await item(page, "One").hover();
       await page.mouse.move(900, 600);
@@ -412,7 +416,7 @@ test.describe("Dropdown Menu", () => {
 
   test.describe("items", () => {
     test("a click calls onClick and closes, by mouse and by key", async ({ page, visit, calls }) => {
-      await visit("dropdown-menu/Clicks");
+      await visit(`${at}/Clicks`);
       await trigger(page).click();
       await item(page, "Closes").click();
       await expect(menus(page)).toHaveCount(0);
@@ -424,7 +428,7 @@ test.describe("Dropdown Menu", () => {
     });
 
     test("closeOnClick={false} and preventDefault() keep it open", async ({ page, visit, calls }) => {
-      await visit("dropdown-menu/Clicks");
+      await visit(`${at}/Clicks`);
       await trigger(page).click();
       await item(page, "Stays").click();
       await item(page, "Prevents").click();
@@ -433,7 +437,7 @@ test.describe("Dropdown Menu", () => {
     });
 
     test("a disabled item takes focus and nothing else", async ({ page, visit, calls }) => {
-      await visit("dropdown-menu/Clicks");
+      await visit(`${at}/Clicks`);
       await byKey(page);
       await item(page, "Disabled").focus();
       await expect(item(page, "Disabled")).toBeFocused();
@@ -445,7 +449,7 @@ test.describe("Dropdown Menu", () => {
     });
 
     test("a group is named by its label", async ({ page, visit }) => {
-      await visit("dropdown-menu/Basic");
+      await visit(`${at}/Basic`);
       await trigger(page).click();
       await expect(page.getByRole("group", { name: "Account" })).toBeVisible();
       await expect(menus(page)).toHaveAccessibleName("Open");
@@ -456,7 +460,7 @@ test.describe("Dropdown Menu", () => {
     const check = (page: Page, name: string): Locator => page.getByRole("menuitemcheckbox", { name });
 
     test("tick and untick, report it and stay open", async ({ page, visit, calls }) => {
-      await visit("dropdown-menu/Checks");
+      await visit(`${at}/Checks`);
       await trigger(page).click();
       await expect(check(page, "On")).toBeChecked();
       await expect(check(page, "Off")).not.toBeChecked();
@@ -472,7 +476,7 @@ test.describe("Dropdown Menu", () => {
     });
 
     test("keep their state when the menu opens again", async ({ page, visit }) => {
-      await visit("dropdown-menu/Checks");
+      await visit(`${at}/Checks`);
       await trigger(page).click();
       await check(page, "Off").click();
       await page.keyboard.press("Escape");
@@ -482,7 +486,7 @@ test.describe("Dropdown Menu", () => {
     });
 
     test("disabled ones do nothing, a prevented change is not made, closeOnClick closes", async ({ page, visit, calls }) => {
-      await visit("dropdown-menu/Checks");
+      await visit(`${at}/Checks`);
       await byKey(page);
       await check(page, "Disabled").focus();
       await page.keyboard.press("Enter");
@@ -499,7 +503,7 @@ test.describe("Dropdown Menu", () => {
     const radio = (page: Page, name: string): Locator => page.getByRole("menuitemradio", { name });
 
     test("one is picked at a time, reported and kept", async ({ page, visit, calls }) => {
-      await visit("dropdown-menu/Radios");
+      await visit(`${at}/Radios`);
       await trigger(page).click();
       await expect(page.getByRole("group", { name: "Numbers" })).toBeVisible();
       await expect(radio(page, "Two")).toBeChecked();
@@ -517,7 +521,7 @@ test.describe("Dropdown Menu", () => {
 
     for (const key of ["Enter", "Space"]) {
       test(`${key} picks`, async ({ page, visit }) => {
-        await visit("dropdown-menu/Radios");
+        await visit(`${at}/Radios`);
         await byKey(page);
         await expect(radio(page, "One")).toBeFocused();
         await page.keyboard.press(key);
@@ -526,7 +530,7 @@ test.describe("Dropdown Menu", () => {
     }
 
     test("a disabled one is not picked, a prevented change is not made, closeOnClick closes", async ({ page, visit, calls }) => {
-      await visit("dropdown-menu/Radios");
+      await visit(`${at}/Radios`);
       await byKey(page);
       await radio(page, "Three").focus();
       await page.keyboard.press("Enter");
@@ -543,7 +547,7 @@ test.describe("Dropdown Menu", () => {
 
   test.describe("modal", () => {
     test("locks scrolling and the page", async ({ page, visit, calls }) => {
-      await visit("dropdown-menu/Tall");
+      await visit(`${at}/Tall`);
       await trigger(page).click();
       expect(await locked(page)).toBe(true);
       await page.getByRole("button", { name: "After" }).click({ force: true });
@@ -554,7 +558,7 @@ test.describe("Dropdown Menu", () => {
     });
 
     test("not with modal={false}", async ({ page, visit }) => {
-      await visit("dropdown-menu/NonModal");
+      await visit(`${at}/NonModal`);
       await trigger(page).click();
       expect(await locked(page)).toBe(false);
     });
@@ -563,14 +567,14 @@ test.describe("Dropdown Menu", () => {
       test.use({ hasTouch: true });
 
       test("scrolling stays free under a narrow menu", async ({ page, visit }) => {
-        await visit("dropdown-menu/Tall");
+        await visit(`${at}/Tall`);
         await trigger(page).tap();
         await expect(menus(page)).toHaveCount(1);
         expect(await locked(page)).toBe(false);
       });
 
       test("scrolling is locked under a menu as wide as the screen", async ({ page, visit }) => {
-        await visit("dropdown-menu/Wide");
+        await visit(`${at}/Wide`);
         await trigger(page).tap();
         await expect(menus(page)).toHaveCount(1);
         expect(await locked(page)).toBe(true);
@@ -579,7 +583,7 @@ test.describe("Dropdown Menu", () => {
   });
 
   test("side, sideOffset and alignOffset place it", async ({ page, visit }) => {
-    await visit("dropdown-menu/Offsets");
+    await visit(`${at}/Offsets`);
     await trigger(page).click();
     await settled(page);
     const from = (await trigger(page).boundingBox())!;
@@ -587,5 +591,317 @@ test.describe("Dropdown Menu", () => {
     expect(to.x).toBeCloseTo(from.x + from.width + 7, 0);
     expect(to.y).toBeCloseTo(from.y + 5, 0);
     await expect(menus(page)).toHaveAttribute("data-side", "right");
+  });
+
+  test.describe("opened from the start", () => {
+    test("defaultOpen", async ({ page, visit }) => {
+      await visit(`${at}/Opened`);
+      await expect(menus(page)).toHaveCount(1);
+      await expect(trigger(page)).toHaveAttribute("aria-expanded", "true");
+      await page.keyboard.press("Escape");
+      await expect(menus(page)).toHaveCount(0);
+      await expect(trigger(page)).toHaveAttribute("aria-expanded", "false");
+    });
+
+    for (const name of ["Opened", "OpenedOnHover"])
+      test(`stays when the pointer goes over it and away (${name})`, async ({ page, visit }) => {
+        await visit(`${at}/${name}`);
+        await item(page, "One").hover();
+        await page.mouse.move(900, 600);
+        await page.waitForTimeout(200);
+        await expect(menus(page)).toHaveCount(1);
+      });
+
+    test("a disabled menu neither moves, runs, closes nor opens a submenu", async ({ page, visit, calls }) => {
+      await visit(`${at}/OpenedOff`);
+      await item(page, "Alpha").focus();
+      await page.keyboard.press("b");
+      await expect(item(page, "Beta")).not.toBeFocused();
+      await item(page, "Alpha").click({ force: true });
+      await expect(item(page, "Submenu")).toHaveAttribute("aria-disabled", "true");
+      await item(page, "Submenu").click({ force: true });
+      await page.waitForTimeout(100);
+      await expect(menus(page)).toHaveCount(1);
+      expect(await calls("click")).toEqual([]);
+    });
+  });
+
+  test.describe("a menu that lies", () => {
+    for (const [name, forward] of [["Lying", "ArrowRight"], ["LyingRtl", "ArrowLeft"]] as const)
+      test(`goes on with ${forward}, opens a submenu with ArrowDown and closes it with ArrowUp (${name})`, async ({ page, visit }) => {
+        await visit(`${at}/${name}`);
+        await byKey(page);
+        for (const next of ["Two", "Three", "Four"]) {
+          await page.keyboard.press(forward);
+          await expect(item(page, next)).toBeFocused();
+        }
+        await page.keyboard.press("ArrowDown");
+        await expect(menus(page)).toHaveCount(2);
+        await expect(item(page, "Four a")).toBeFocused();
+        await page.keyboard.press("ArrowUp");
+        await expect(menus(page)).toHaveCount(1);
+        await expect(item(page, "Four")).toBeFocused();
+      });
+  });
+
+  test("Shift+Tab in a submenu goes back to what opened it", async ({ page, visit, browserName }) => {
+    await visit(`${at}/Basic`);
+    await trigger(page).click();
+    await item(page, "Four").hover();
+    await expect(menus(page)).toHaveCount(2);
+    await item(page, "Four a").focus();
+    await page.keyboard.press(browserName === "webkit" ? "Alt+Shift+Tab" : "Shift+Tab");
+    await expect(menus(page)).toHaveCount(1);
+    await expect(item(page, "Four")).toBeFocused();
+  });
+
+  test("letters pass over what has no text, and find text in parts", async ({ page, visit }) => {
+    await visit(`${at}/Drawn`);
+    await byKey(page);
+    await page.keyboard.press("b");
+    await expect(page.getByRole("menuitem").nth(3)).toBeFocused();
+    await page.keyboard.type("c");
+    await expect(page.getByRole("menuitem").nth(3)).toBeFocused();
+  });
+
+  test("letters find a submenu by the number after a space", async ({ page, visit }) => {
+    await visit(`${at}/SubNumbers`);
+    await byKey(page);
+    await page.keyboard.type("Item 2");
+    await expect(item(page, "Item 2")).toBeFocused();
+    await expect(menus(page)).toHaveCount(1);
+  });
+
+  test.describe("a dialog in a menu", () => {
+    test("Shift+Tab in it leaves both open", async ({ page, visit, browserName }) => {
+      await visit(`${at}/WithDialogs`);
+      await trigger(page).click();
+      await item(page, "Open dialog").click();
+      await page.getByRole("button", { name: "Inside the dialog" }).focus();
+      await page.keyboard.press(browserName === "webkit" ? "Alt+Shift+Tab" : "Shift+Tab");
+      await page.waitForTimeout(100);
+      await expect(page.getByRole("dialog")).toBeVisible();
+      await expect(page.locator("[data-slot=dropdown-menu-content]")).toBeVisible();
+    });
+
+    for (const [name, role] of [["Open dialog", "dialog"], ["Open alert", "alertdialog"]] as const)
+      test(`keeps the focus when the pointer leaves the item (${name})`, async ({ page, visit }) => {
+        await visit(`${at}/WithDialogs`);
+        await trigger(page).click();
+        await item(page, name).click();
+        await expect(page.getByRole(role)).toBeVisible();
+        await page.mouse.move(900, 600);
+        await page.locator("[role=menuitem]", { hasText: name }).dispatchEvent("pointerout", { pointerType: "mouse", bubbles: true });
+        await page.waitForTimeout(100);
+        await expect(page.getByRole(role).getByRole("button")).toBeFocused();
+      });
+  });
+
+  test.describe("focus after closing", () => {
+    test("Escape while the pointer is over an item, and the pointer leaves", async ({ page, visit }) => {
+      await visit(`${at}/Basic`);
+      await trigger(page).click();
+      await item(page, "One").hover();
+      await expect(item(page, "One")).toBeFocused();
+      await page.keyboard.press("Escape");
+      await page.mouse.move(900, 600);
+      await expect(menus(page)).toHaveCount(0);
+      await page.waitForTimeout(100);
+      await expect(trigger(page)).toBeFocused();
+    });
+
+    test("nothing in the closed menu takes a tab stop", async ({ page, visit, browserName }) => {
+      const tab = browserName === "webkit" ? "Alt+Tab" : "Tab";
+      await visit(`${at}/Basic`);
+      await byKey(page);
+      await page.keyboard.press(tab);
+      await expect(page.getByRole("button", { name: "After" })).toBeFocused();
+      await page.keyboard.press(browserName === "webkit" ? "Alt+Shift+Tab" : "Shift+Tab");
+      await expect(trigger(page)).toBeFocused();
+    });
+  });
+
+  test.describe("openOnHover and clicks", () => {
+    test("a click before the delay is over keeps it open when the pointer leaves", async ({ page, visit }) => {
+      await visit(`${at}/HoverLate`);
+      await trigger(page).hover();
+      await page.waitForTimeout(100);
+      await page.mouse.down();
+      await page.mouse.up();
+      await expect(menus(page)).toHaveCount(1);
+      await page.mouse.move(900, 600);
+      await page.waitForTimeout(400);
+      await expect(menus(page)).toHaveCount(1);
+    });
+
+    test("a quick click keeps it open when the pointer leaves", async ({ page, visit }) => {
+      await visit(`${at}/Hover`);
+      await trigger(page).hover();
+      await expect(menus(page)).toHaveCount(1);
+      await page.mouse.down();
+      await page.mouse.up();
+      await page.mouse.move(900, 600);
+      await page.waitForTimeout(200);
+      await expect(menus(page)).toHaveCount(1);
+    });
+
+    test("opens again on hover after an item was clicked", async ({ page, visit }) => {
+      await visit(`${at}/Hover`);
+      await trigger(page).hover();
+      await expect(menus(page)).toHaveCount(1);
+      await page.mouse.down();
+      await page.mouse.up();
+      await item(page, "One").click();
+      await expect(menus(page)).toHaveCount(0);
+      await page.mouse.move(900, 600);
+      await trigger(page).hover();
+      await expect(menus(page)).toHaveCount(1);
+    });
+
+    test("a click after the pointer left and came back keeps it open", async ({ page, visit }) => {
+      await visit(`${at}/HoverDelays`);
+      await trigger(page).hover();
+      await expect(menus(page)).toHaveCount(1);
+      await page.waitForTimeout(550);
+      await page.mouse.move(900, 600);
+      await page.waitForTimeout(50);
+      await trigger(page).hover();
+      await expect(menus(page)).toHaveCount(1);
+    });
+
+    test("a submenu opens while the pointer goes on moving", async ({ page, visit }) => {
+      await visit(`${at}/Opened`);
+      const box = (await item(page, "Four").boundingBox())!;
+      for (let at = 0; at < 8; at += 1) {
+        await page.mouse.move(box.x + 5 + at * 4, box.y + 5);
+        await page.waitForTimeout(25);
+      }
+      await expect(menus(page)).toHaveCount(2);
+    });
+  });
+});
+
+for (const [title, name] of [
+  ["Dropdown Menu with several triggers", "Several"],
+  ["Dropdown Menu with several triggers elsewhere", "SeveralAway"],
+] as const)
+  test.describe(title, () => {
+    const names = ["First", "Second", "Third"];
+    const opener = (page: Page, text: string): Locator => page.getByRole("button", { name: text });
+
+    test("each opens the one menu, under itself, named by itself, and gets the focus back", async ({ page, visit }) => {
+      await visit(`dropdown-menu/${name}`);
+      await menus(page).evaluateAll(() => 0);
+      await expect(page.locator("[data-slot=dropdown-menu-content]")).toHaveCount(1);
+      for (const text of [...names, ...names]) {
+        await opener(page, text).click();
+        await expect(menus(page)).toHaveCount(1);
+        await settled(page);
+        await expect(menus(page)).toHaveAccessibleName(text);
+        for (const other of names) await expect(opener(page, other)).toHaveAttribute("aria-expanded", `${other === text}`);
+        const from = (await opener(page, text).boundingBox())!;
+        const to = (await menus(page).boundingBox())!;
+        expect(to.x).toBeCloseTo(from.x, 0);
+        expect(Math.min(Math.abs(to.y - from.y - from.height), Math.abs(from.y - to.y - to.height))).toBeLessThan(6);
+        await expect(menus(page)).toHaveCSS("scale", "none");
+        await page.keyboard.press("Escape");
+        await expect(menus(page)).toHaveCount(0);
+        await expect(opener(page, text)).toBeFocused();
+      }
+    });
+
+    test("the keys go through a submenu from any of them", async ({ page, visit }) => {
+      await visit(`dropdown-menu/${name}`);
+      for (const text of names) {
+        await opener(page, text).focus();
+        await page.keyboard.press("Enter");
+        await expect(item(page, "One")).toBeFocused();
+        await item(page, "Four").focus();
+        await page.keyboard.press("ArrowRight");
+        await expect(item(page, "Four a")).toBeFocused();
+        await page.keyboard.press("ArrowLeft");
+        await expect(item(page, "Four")).toBeFocused();
+        await page.keyboard.press("Escape");
+        await expect(menus(page)).toHaveCount(0);
+        await expect(opener(page, text)).toBeFocused();
+      }
+    });
+
+    test("a submenu opens by click where hover is off", async ({ page, visit }) => {
+      await visit(`dropdown-menu/${name}ClickSub`);
+      await opener(page, "Second").click();
+      await item(page, "Four").hover();
+      await page.waitForTimeout(200);
+      await expect(menus(page)).toHaveCount(1);
+      await item(page, "Four").click();
+      await expect(menus(page)).toHaveCount(2);
+    });
+
+    test("a press outside closes every level", async ({ page, visit }) => {
+      await visit(`dropdown-menu/${name}`);
+      await opener(page, "Second").focus();
+      await page.keyboard.press("Enter");
+      await item(page, "Four").focus();
+      await page.keyboard.press("ArrowRight");
+      await page.keyboard.press("ArrowDown");
+      await page.keyboard.press("ArrowRight");
+      await expect(menus(page)).toHaveCount(3);
+      await page.mouse.click(1200, 700);
+      await expect(menus(page)).toHaveCount(0);
+    });
+
+    test("press, drag to an item of a submenu and release clicks it", async ({ page, visit }) => {
+      await visit(`dropdown-menu/${name}`);
+      await opener(page, "Second").hover();
+      await page.mouse.down();
+      await expect(menus(page)).toHaveCount(1);
+      await item(page, "Four").hover();
+      await expect(menus(page)).toHaveCount(2);
+      await page.waitForTimeout(250);
+      await item(page, "Four a").hover();
+      await page.mouse.up();
+      await expect(menus(page)).toHaveCount(0);
+    });
+  });
+
+test.describe("Dropdown Menu parts", () => {
+  test("forwards props, class and style to every part", async ({ page, visit }) => {
+    await visit("dropdown-menu/Parts");
+    await expect(page.locator("[data-slot=dropdown-menu-content]")).toHaveId("parts");
+    for (const part of ["trigger", "popup", "group", "label", "item", "separator", "checkbox-item", "radio-group", "radio-item", "sub-trigger", "sub-content"]) {
+      const one = page.getByTestId(part);
+      await expect(one).toHaveAttribute("lang", "fr");
+      await expect(one).toHaveClass(/(^| )custom( |$)/);
+      await expect(one).toHaveCSS("color", "rgb(0, 128, 0)");
+    }
+    const roles = { popup: "menu", group: "group", label: "presentation", item: "menuitem", separator: "separator", "checkbox-item": "menuitemcheckbox", "radio-group": "group", "radio-item": "menuitemradio", "sub-trigger": "menuitem", "sub-content": "menu" };
+    for (const [part, role] of Object.entries(roles)) await expect(page.getByTestId(part)).toHaveAttribute("role", role);
+    const trigger = page.getByTestId("trigger");
+    await expect(trigger).toHaveAttribute("aria-haspopup", "menu");
+    await expect(trigger).toHaveAttribute("popovertarget", "parts");
+    await expect(page.getByTestId("sub-trigger")).toHaveAttribute("aria-haspopup", "menu");
+  });
+
+  test("a disabled native trigger is a disabled button", async ({ page, visit }) => {
+    await visit("dropdown-menu/DisabledRendered");
+    await expect(page.getByRole("button", { name: "Native" })).toBeDisabled();
+    await page.getByRole("button", { name: "Native" }).click({ force: true });
+    await page.waitForTimeout(50);
+    await expect(menus(page)).toHaveCount(0);
+  });
+
+  test("a native trigger opens by each key, and has no role in a popover", async ({ page, visit }) => {
+    await visit("dropdown-menu/InPopover");
+    await page.getByRole("button", { name: "Open popover" }).click();
+    const native = page.getByRole("button", { name: "Native" });
+    await expect(native).not.toHaveAttribute("role");
+    for (const key of ["ArrowUp", "ArrowDown", "Enter", "Space"]) {
+      await native.focus();
+      await page.keyboard.press(key);
+      await expect(item(page, "One")).toBeFocused();
+      await page.keyboard.press("Escape");
+      await expect(menus(page)).toHaveCount(0);
+      await expect(native).toBeFocused();
+    }
   });
 });

@@ -1,4 +1,6 @@
+import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogTrigger } from "@statosphere/ui/alert-dialog";
 import { Button } from "@statosphere/ui/button";
+import { Dialog, DialogContent, DialogTrigger } from "@statosphere/ui/dialog";
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -14,19 +16,28 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@statosphere/ui/dropdown-menu";
+import { Popover, PopoverContent, PopoverTrigger } from "@statosphere/ui/popover";
 import type { MenuRootProps, MenuSubTriggerProps, MenuTriggerProps } from "@statosphere/ui/lib/menu";
 import type { Children } from "statosphere";
+import { Away } from "../away";
 import { record } from "../record";
 
-function Menu({ root, trigger, children }: { root?: MenuRootProps; trigger?: MenuTriggerProps; children: Children }) {
+function Menu({ root, trigger, content, children }: { root?: MenuRootProps; trigger?: MenuTriggerProps; content?: Parameters<typeof DropdownMenuContent>[0]; children: Children }) {
+  const away = $use(Away);
+  const opener = (
+    <DropdownMenuTrigger {...(away ? { handle: "test-menu" } : {})} render={<Button variant="outline" />} {...trigger}>
+      Open
+    </DropdownMenuTrigger>
+  );
   return (
     <div>
       <button type="button">Before</button>
-      <DropdownMenu {...root}>
-        <DropdownMenuTrigger render={<Button variant="outline" />} {...trigger}>
-          Open
-        </DropdownMenuTrigger>
-        <DropdownMenuContent class="w-40">{children}</DropdownMenuContent>
+      {away && opener}
+      <DropdownMenu {...root} {...(away ? { id: "test-menu" } : {})}>
+        {!away && opener}
+        <DropdownMenuContent class="w-40" {...content}>
+          {children}
+        </DropdownMenuContent>
       </DropdownMenu>
       <button type="button">After</button>
     </div>
@@ -214,22 +225,16 @@ export const Tall = () => (
 );
 export const Wide = () => (
   <div class="h-[300vh]">
-    <DropdownMenu>
-      <DropdownMenuTrigger>Open</DropdownMenuTrigger>
-      <DropdownMenuContent class="w-[calc(100vw-10px)]">
-        <DropdownMenuItem>One</DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <Menu content={{ class: "w-[calc(100vw-10px)]" }}>
+      <DropdownMenuItem>One</DropdownMenuItem>
+    </Menu>
   </div>
 );
 export const Offsets = () => (
   <div class="flex h-screen items-center justify-center">
-    <DropdownMenu>
-      <DropdownMenuTrigger>Open the menu</DropdownMenuTrigger>
-      <DropdownMenuContent class="w-40" side="right" sideOffset={7} alignOffset={5}>
-        <DropdownMenuItem>One</DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <Menu content={{ side: "right", sideOffset: 7, alignOffset: 5 }}>
+      <DropdownMenuItem>One</DropdownMenuItem>
+    </Menu>
   </div>
 );
 export const Radios = () => (
@@ -253,4 +258,197 @@ export const Radios = () => (
       </DropdownMenuRadioItem>
     </DropdownMenuRadioGroup>
   </Menu>
+);
+
+export const Lying = () => (
+  <Menu root={{ orientation: "horizontal" }}>
+    <Full />
+  </Menu>
+);
+export const LyingRtl = () => (
+  <div dir="rtl">
+    <Menu root={{ orientation: "horizontal" }}>
+      <Full />
+    </Menu>
+  </div>
+);
+export const Opened = () => (
+  <Menu root={{ defaultOpen: true }}>
+    <Full />
+  </Menu>
+);
+export const OpenedOnHover = () => (
+  <Menu root={{ defaultOpen: true }} trigger={{ openOnHover: true, delay: 100 }}>
+    <Full />
+  </Menu>
+);
+export const OpenedOff = () => (
+  <Menu root={{ defaultOpen: true, disabled: true }}>
+    <DropdownMenuItem onClick={() => record("click", "alpha")}>Alpha</DropdownMenuItem>
+    <DropdownMenuItem>Beta</DropdownMenuItem>
+    <DropdownMenuSub>
+      <DropdownMenuSubTrigger openOnHover={false}>Submenu</DropdownMenuSubTrigger>
+      <DropdownMenuSubContent>
+        <DropdownMenuItem>Nested</DropdownMenuItem>
+      </DropdownMenuSubContent>
+    </DropdownMenuSub>
+  </Menu>
+);
+export const HoverLate = () => (
+  <Menu trigger={{ openOnHover: true, delay: 300 }}>
+    <Full />
+  </Menu>
+);
+export const Drawn = () => (
+  <Menu>
+    <DropdownMenuItem>Aa</DropdownMenuItem>
+    <DropdownMenuItem>
+      <svg width="10" height="10" aria-label="Drawn">
+        <circle r="5" />
+      </svg>
+    </DropdownMenuItem>
+    <DropdownMenuItem>{null}</DropdownMenuItem>
+    <DropdownMenuItem>
+      <span>B</span>
+      <b>c</b>
+    </DropdownMenuItem>
+  </Menu>
+);
+export const SubNumbers = () => (
+  <Menu>
+    <DropdownMenuItem>Item 1</DropdownMenuItem>
+    <DropdownMenuSub>
+      <DropdownMenuSubTrigger>Item 2</DropdownMenuSubTrigger>
+      <DropdownMenuSubContent>
+        <DropdownMenuItem>Inside</DropdownMenuItem>
+      </DropdownMenuSubContent>
+    </DropdownMenuSub>
+  </Menu>
+);
+export const WithDialogs = () => (
+  <Menu>
+    <DropdownMenuItem>One</DropdownMenuItem>
+    <Dialog>
+      <DialogTrigger role="menuitem" data-keep-open="">
+        Open dialog
+      </DialogTrigger>
+      <DialogContent showCloseButton={false}>
+        <button type="button">Inside the dialog</button>
+      </DialogContent>
+    </Dialog>
+    <AlertDialog>
+      <AlertDialogTrigger role="menuitem" data-keep-open="">
+        Open alert
+      </AlertDialogTrigger>
+      <AlertDialogContent>
+        <AlertDialogCancel>Cancel</AlertDialogCancel>
+      </AlertDialogContent>
+    </AlertDialog>
+    <DropdownMenuItem>Two</DropdownMenuItem>
+  </Menu>
+);
+
+export const InPopover = () => (
+  <Popover>
+    <PopoverTrigger>Open popover</PopoverTrigger>
+    <PopoverContent>
+      <DropdownMenu>
+        <DropdownMenuTrigger>Native</DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem>One</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </PopoverContent>
+  </Popover>
+);
+
+function Triggers({ handle }: { handle?: string }) {
+  return (
+    <div class="flex flex-col items-start gap-40">
+      {["First", "Second", "Third"].map((name) => (
+        <DropdownMenuTrigger {...(handle ? { handle } : { id: name.toLowerCase() })}>{name}</DropdownMenuTrigger>
+      ))}
+    </div>
+  );
+}
+export const Several = () => (
+  <DropdownMenu>
+    <Triggers />
+    <DropdownMenuContent>
+      <Full />
+    </DropdownMenuContent>
+  </DropdownMenu>
+);
+export const SeveralAway = () => (
+  <div>
+    <Triggers handle="several" />
+    <DropdownMenu id="several">
+      <DropdownMenuContent>
+        <Full />
+      </DropdownMenuContent>
+    </DropdownMenu>
+  </div>
+);
+export const SeveralClickSub = () => (
+  <DropdownMenu>
+    <Triggers />
+    <DropdownMenuContent>
+      <Full sub={{ openOnHover: false }} />
+    </DropdownMenuContent>
+  </DropdownMenu>
+);
+export const SeveralAwayClickSub = () => (
+  <div>
+    <Triggers handle="several" />
+    <DropdownMenu id="several">
+      <DropdownMenuContent>
+        <Full sub={{ openOnHover: false }} />
+      </DropdownMenuContent>
+    </DropdownMenu>
+  </div>
+);
+
+export const DisabledRendered = () => (
+  <DropdownMenu>
+    <DropdownMenuTrigger disabled>Native</DropdownMenuTrigger>
+    <DropdownMenuContent>
+      <DropdownMenuItem>One</DropdownMenuItem>
+    </DropdownMenuContent>
+  </DropdownMenu>
+);
+
+const look = { lang: "fr", class: "custom", style: { color: "green" } } as const;
+export const Parts = () => (
+  <DropdownMenu id="parts" defaultOpen>
+    <DropdownMenuTrigger data-testid="trigger" {...look}>
+      Open
+    </DropdownMenuTrigger>
+    <DropdownMenuContent data-testid="popup" {...look}>
+      <DropdownMenuGroup data-testid="group" {...look}>
+        <DropdownMenuLabel data-testid="label" {...look}>
+          Label
+        </DropdownMenuLabel>
+        <DropdownMenuItem data-testid="item" {...look}>
+          Item
+        </DropdownMenuItem>
+      </DropdownMenuGroup>
+      <DropdownMenuSeparator data-testid="separator" {...look} />
+      <DropdownMenuCheckboxItem data-testid="checkbox-item" {...look}>
+        Check
+      </DropdownMenuCheckboxItem>
+      <DropdownMenuRadioGroup data-testid="radio-group" {...look}>
+        <DropdownMenuRadioItem data-testid="radio-item" value="a" {...look}>
+          Radio
+        </DropdownMenuRadioItem>
+      </DropdownMenuRadioGroup>
+      <DropdownMenuSub>
+        <DropdownMenuSubTrigger data-testid="sub-trigger" {...look}>
+          More
+        </DropdownMenuSubTrigger>
+        <DropdownMenuSubContent data-testid="sub-content" {...look}>
+          <DropdownMenuItem>Inside</DropdownMenuItem>
+        </DropdownMenuSubContent>
+      </DropdownMenuSub>
+    </DropdownMenuContent>
+  </DropdownMenu>
 );

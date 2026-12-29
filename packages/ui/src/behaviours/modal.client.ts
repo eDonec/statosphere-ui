@@ -1,0 +1,81 @@
+import { tabbables, triggersOf } from "./popup";
+
+export interface ModalOptions {
+  open?: boolean;
+  trap?: boolean;
+  first?: string | false;
+  last?: string | false;
+}
+
+export default (dialog: HTMLDialogElement, { open, trap, first, last }: ModalOptions) => {
+  const stop = new AbortController();
+  const { signal } = stop;
+  const loose = !!dialog.popover;
+  let source: HTMLElement | null = null;
+  const start = first ? document.getElementById(first) : null;
+
+  dialog.tabIndex = -1;
+  if (start) start.autofocus = true;
+
+  for (const name of ["pointerdown", "keydown"] as const)
+    document.addEventListener(
+      name,
+      (event) => {
+        dialog.autofocus = first === false || ("pointerType" in event && event.pointerType === "touch" && !dialog.querySelector("[autofocus]"));
+      },
+      { signal, capture: true },
+    );
+  dialog.addEventListener(
+    "command",
+    (event) => {
+      if (event.target === dialog && !dialog.matches(":is([open],:popover-open)")) source = (event as Event & { source: HTMLElement | null }).source;
+    },
+    { signal },
+  );
+  dialog.addEventListener(
+    "toggle",
+    (event) => {
+      const inner = dialog.querySelectorAll("dialog:is([open],:popover-open)").length;
+      const content = dialog.querySelector<HTMLElement>(":scope > [data-slot$=content]");
+      content?.style.setProperty("--nested-dialogs", `${inner}`);
+      content?.toggleAttribute("data-nested-dialog-open", inner > 0);
+      if (event.target !== dialog) return;
+      const shown = event.newState === "open";
+      for (const trigger of document.querySelectorAll<HTMLElement>(`[aria-haspopup][commandfor="${dialog.id}"]`)) {
+        const on = shown && trigger === source;
+        trigger.ariaExpanded = `${on}`;
+        trigger.toggleAttribute("data-popup-open", on);
+      }
+      const active = document.activeElement as HTMLElement;
+      if (shown) {
+        if (loose && first === false) source?.focus({ preventScroll: true });
+        else if (loose) start?.focus();
+      } else if (last === false) {
+        if (active === source) active.blur();
+      } else if (last) document.getElementById(last)?.focus();
+      else if (start && active === start) source?.focus();
+      else if (active === document.body && !source?.checkVisibility()) {
+        const around = source?.closest<HTMLElement>("[popover]");
+        if (around) triggersOf(around)[0]?.focus();
+      }
+    },
+    { signal, capture: true },
+  );
+  if (trap)
+    dialog.addEventListener(
+      "keydown",
+      (event) => {
+        if (event.key !== "Tab") return;
+        const all = tabbables(dialog);
+        const at = all.indexOf(document.activeElement as HTMLElement);
+        const next = event.shiftKey ? (at < 1 ? all.at(-1) : undefined) : at === all.length - 1 ? all[0] : undefined;
+        if (!next && all.length) return;
+        event.preventDefault();
+        next?.focus();
+      },
+      { signal },
+    );
+  if (open) loose ? dialog.showPopover() : dialog.showModal();
+
+  return () => stop.abort();
+};

@@ -1,6 +1,4 @@
-import { reflect, triggersOf } from "./popup";
-
-const tabbable = "a[href],button,input,select,textarea,summary,[contenteditable],[tabindex]";
+import { reflect, tabbables, triggersOf } from "./popup";
 
 export default (popup: HTMLElement, { open }: { open?: boolean }) => {
   const stop = new AbortController();
@@ -23,8 +21,8 @@ export default (popup: HTMLElement, { open }: { open?: boolean }) => {
       if (!shown) delete popup.dataset.hovered;
       else if (popup.dataset.modal && popup.offsetWidth >= document.documentElement.clientWidth - 20) popup.dataset.modal = "";
       if (!shown || hovered || popup.contains(document.activeElement)) return;
-      const first = [...popup.querySelectorAll<HTMLElement>(tabbable)].filter((element) => element.tabIndex >= 0 && !element.matches(":disabled") && element.checkVisibility({ visibilityProperty: true }));
-      (popup.querySelector<HTMLElement>("[autofocus]") ?? (touched ? popup : (first[0] ?? popup))).focus({ preventScroll: true });
+      const [first] = tabbables(popup);
+      (popup.querySelector<HTMLElement>("[autofocus]") ?? (touched ? popup : (first ?? popup))).focus({ preventScroll: true });
     },
     { signal },
   );

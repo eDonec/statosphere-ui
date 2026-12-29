@@ -1,6 +1,6 @@
 import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
-import { Modal, ModalClose, ModalDescription, ModalOverlay, ModalPortal, ModalRoot, type ModalRootProps, ModalTitle, ModalTrigger, naming } from "../lib/modal";
+import { Modal, ModalClose, ModalDescription, type ModalFocus, ModalOverlay, ModalPortal, ModalRoot, type ModalRootProps, ModalTitle, ModalTrigger, type ModalTriggerProps, naming } from "../lib/modal";
 import type { Props } from "../lib/props";
 import type { PartProps } from "../lib/slot";
 import { Button } from "./button";
@@ -11,7 +11,7 @@ export function Sheet(props: SheetProps) {
   return <ModalRoot {...props} />;
 }
 
-export function SheetTrigger(props: PartProps) {
+export function SheetTrigger(props: ModalTriggerProps) {
   return <ModalTrigger data-slot="sheet-trigger" {...props} />;
 }
 
@@ -41,13 +41,16 @@ export function SheetContent({
   "aria-label": label,
   "aria-labelledby": labelledby,
   "aria-describedby": describedby,
+  initialFocus,
+  finalFocus,
   ...props
-}: Props<"div"> & { side?: "top" | "right" | "bottom" | "left"; showCloseButton?: boolean }) {
-  const { id } = $use(Modal);
+}: Props<"div"> & ModalFocus & { side?: "top" | "right" | "bottom" | "left"; showCloseButton?: boolean }) {
+  const { id, nested } = $use(Modal);
   return (
-    <ModalPortal data-slot="sheet-portal" {...naming({ role, "aria-label": label, "aria-labelledby": labelledby, "aria-describedby": describedby }, id)}>
+    <ModalPortal data-slot="sheet-portal" initialFocus={initialFocus} finalFocus={finalFocus} {...naming({ role, "aria-label": label, "aria-labelledby": labelledby, "aria-describedby": describedby }, id)}>
       <div
         data-slot="sheet-content"
+        data-nested={nested || undefined}
         data-side={side}
         class={cn(
           "cn-sheet-content data-ending-style:opacity-0 data-starting-style:opacity-0 data-[side=bottom]:data-ending-style:translate-y-[2.5rem] data-[side=bottom]:data-starting-style:translate-y-[2.5rem] data-[side=left]:data-ending-style:translate-x-[-2.5rem] data-[side=left]:data-starting-style:translate-x-[-2.5rem] data-[side=right]:data-ending-style:translate-x-[2.5rem] data-[side=right]:data-starting-style:translate-x-[2.5rem] data-[side=top]:data-ending-style:translate-y-[-2.5rem] data-[side=top]:data-starting-style:translate-y-[-2.5rem]",

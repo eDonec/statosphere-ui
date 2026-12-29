@@ -1,4 +1,5 @@
 import type { Children } from "statosphere";
+import behaviour, { type ModalOptions } from "../behaviours/modal.client";
 import { cn } from "./cn";
 import type { Props } from "./props";
 import { ButtonPart, type PartProps } from "./slot";
@@ -8,32 +9,49 @@ interface Root {
   modal: boolean;
   dismissable: boolean;
   nested: boolean;
+  options: ModalOptions;
 }
 
 export const Modal = $context<Root>();
+const Outside = $context<Root | null>(null);
 const Inside = $context<boolean>(false);
 
 export interface ModalRootProps {
   id?: string;
-  modal?: boolean;
+  defaultOpen?: boolean;
+  modal?: boolean | "trap-focus";
   disablePointerDismissal?: boolean;
   children?: Children;
 }
 
-export function ModalRoot({ id: given, modal = true, disablePointerDismissal = false, children }: ModalRootProps) {
+export function ModalRoot({ id: given, defaultOpen, modal = true, disablePointerDismissal = false, children }: ModalRootProps) {
   const own = $id();
   const id = given ?? own;
   const nested = $use(Inside);
+  const root = {
+    id,
+    modal: modal === true,
+    dismissable: !disablePointerDismissal,
+    nested,
+    options: { open: defaultOpen || undefined, trap: modal === "trap-focus" || undefined },
+  };
   return (
-    <Modal.Provider value={{ id, modal, dismissable: !disablePointerDismissal, nested }}>
-      <Inside.Provider value={true}>{children}</Inside.Provider>
+    <Modal.Provider value={root}>
+      <Outside.Provider value={root}>
+        <Inside.Provider value={true}>{children}</Inside.Provider>
+      </Outside.Provider>
     </Modal.Provider>
   );
 }
 
-export function ModalTrigger(props: PartProps) {
-  const { id, modal } = $use(Modal);
-  return <ButtonPart attributes={{ "aria-haspopup": "dialog", tabindex: 0, commandfor: id, command: modal ? "show-modal" : "toggle-popover" }} {...props} />;
+export type ModalTriggerProps = PartProps & { handle?: string; modal?: boolean };
+
+export function ModalTrigger({ handle, modal, ...props }: ModalTriggerProps) {
+  const root = $use(Outside);
+  const id = handle ?? root?.id;
+  if (!id) throw new Error("A trigger that stands outside its dialog needs `handle`, the `id` of the dialog.");
+  const command = (modal ?? (handle ? true : root!.modal)) ? "show-modal" : "toggle-popover";
+  return <ButtonPart attributes={{ "aria-haspopup": "dialog", "aria-expanded": "false", "aria-controls": id, tabindex: 0, commandfor: id, command }} {...props} />;
 }
 
 export function ModalClose(props: PartProps) {
@@ -41,8 +59,13 @@ export function ModalClose(props: PartProps) {
   return <ButtonPart attributes={{ commandfor: id, command: modal ? "close" : "hide-popover" }} {...props} />;
 }
 
-export function ModalPortal({ children, ...props }: Props<"dialog">) {
-  const { id, modal, dismissable, nested } = $use(Modal);
+export interface ModalFocus {
+  initialFocus?: string | false;
+  finalFocus?: string | false;
+}
+
+export function ModalPortal({ initialFocus, finalFocus, children, ...props }: Props<"dialog"> & ModalFocus) {
+  const { id, modal, dismissable, nested, options } = $use(Modal);
   return (
     <dialog
       id={id}
@@ -50,7 +73,9 @@ export function ModalPortal({ children, ...props }: Props<"dialog">) {
       aria-labelledby={`${id}-title`}
       aria-describedby={`${id}-description`}
       {...(modal ? {} : { popover: dismissable ? "auto" : "manual" })}
+      {...(initialFocus === false ? { autofocus: true } : {})}
       {...props}
+      use={behaviour.with({ ...options, first: initialFocus, last: finalFocus })}
     >
       {children}
     </dialog>

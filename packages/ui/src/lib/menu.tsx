@@ -17,6 +17,7 @@ type Choice = string | number;
 type Change<Value> = (value: Value, event: MouseEvent) => void;
 
 const MenuContext = $context<Root>();
+const Outside = $context<string | null>(null);
 export const MenuDisabled = $context<boolean>(false);
 export const MenuBar = $context<{ modal: boolean } | null>(null);
 const GroupContext = $context<string | null>(null);
@@ -26,6 +27,8 @@ export const MenuColor = $context<"default" | "inverted" | "default-translucent"
 const anchorOf = (id: string): string => `--${id}`;
 
 export interface MenuRootProps {
+  id?: string;
+  defaultOpen?: boolean;
   disabled?: boolean;
   modal?: boolean;
   loopFocus?: boolean;
@@ -36,6 +39,8 @@ export interface MenuRootProps {
 }
 
 export function MenuRoot({
+  id: given,
+  defaultOpen,
   disabled = false,
   modal = true,
   loopFocus = true,
@@ -45,31 +50,37 @@ export function MenuRoot({
   atCursor = false,
   children,
 }: MenuRootProps & { atCursor?: boolean }) {
-  const id = $id();
+  const own = $id();
+  const id = given ?? own;
   const bar = $use(MenuBar);
   const off = $use(MenuDisabled);
   return (
     <MenuContext.Provider
-      value={{ id, modal: bar?.modal ?? modal, atCursor, options: { still: !loopFocus || undefined, plain: !highlightItemOnHover || undefined, escapeAll: closeParentOnEsc || undefined, horizontal: orientation === "horizontal" || undefined } }}
+      value={{ id, modal: bar?.modal ?? modal, atCursor, options: { open: defaultOpen || undefined, still: !loopFocus || undefined, plain: !highlightItemOnHover || undefined, escapeAll: closeParentOnEsc || undefined, horizontal: orientation === "horizontal" || undefined } }}
     >
-      <MenuDisabled.Provider value={disabled || off}>{children}</MenuDisabled.Provider>
+      <Outside.Provider value={id}>
+        <MenuDisabled.Provider value={disabled || off}>{children}</MenuDisabled.Provider>
+      </Outside.Provider>
     </MenuContext.Provider>
   );
 }
 
-export type MenuTriggerProps = PartProps & { openOnHover?: boolean; delay?: number; closeDelay?: number };
+export type MenuTriggerProps = PartProps & { handle?: string; openOnHover?: boolean; delay?: number; closeDelay?: number };
 
-export function MenuTrigger({ openOnHover = false, delay, closeDelay, disabled = false, ...props }: MenuTriggerProps) {
-  const { id } = $use(MenuContext);
+export function MenuTrigger({ handle, openOnHover = false, delay, closeDelay, disabled = false, ...props }: MenuTriggerProps) {
+  const around = $use(Outside);
+  const id = handle ?? around;
+  if (!id) throw new Error("A trigger that stands outside its menu needs `handle`, the `id` of the menu.");
   const off = $use(MenuDisabled);
   const bar = $use(MenuBar);
   return (
     <ButtonPart
       attributes={{
-        id: `${id}-trigger`,
+        ...(handle ? {} : { id: `${id}-trigger` }),
         ...(bar ? { role: "menuitem" } : {}),
         ...(disabled || off ? { disabled: true } : {}),
         "aria-haspopup": "menu",
+        "aria-expanded": "false",
         popovertarget: id,
         style: { "anchor-name": anchorOf(id) },
         ...(openOnHover ? { "data-hover": "", "data-delay": delay, "data-close-delay": closeDelay } : {}),

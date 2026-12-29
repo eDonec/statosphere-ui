@@ -2,6 +2,11 @@ const opposite: Record<string, string> = { top: "bottom", bottom: "top", left: "
 
 export const triggersOf = (popup: HTMLElement): NodeListOf<HTMLElement> => document.querySelectorAll(`[popovertarget="${popup.id}"],[aria-controls="${popup.id}"]`);
 
+export const tabbables = (popup: HTMLElement): HTMLElement[] =>
+  [...popup.querySelectorAll<HTMLElement>("a[href],button,input,select,textarea,summary,[contenteditable],[tabindex]")].filter(
+    (element) => element.tabIndex >= 0 && !element.matches(":disabled") && element.checkVisibility({ visibilityProperty: true }),
+  );
+
 export const isRtl = (element: Element): boolean => getComputedStyle(element).direction === "rtl";
 
 export type Point = readonly [number, number];
@@ -11,9 +16,24 @@ export const inside = ([x, y]: Point, a: Point, b: Point, c: Point): boolean => 
   return side(a, b) === side(b, c) && side(b, c) === side(c, a);
 };
 
-export function reflect(popup: HTMLElement, open: boolean, first: Element | undefined = triggersOf(popup)[0]): void {
-  for (const trigger of triggersOf(popup)) trigger.ariaExpanded = `${open}`;
-  flip(popup, open, first);
+const nameOf = (popup: HTMLElement): string => `--${popup.id}-now`;
+const follows = (popup: HTMLElement, trigger: HTMLElement): boolean => trigger.style.getPropertyValue("anchor-name").includes(nameOf(popup));
+
+export function follow(popup: HTMLElement, trigger: HTMLElement): void {
+  const name = nameOf(popup);
+  const triggers = triggersOf(popup);
+  if (triggers.length < 2 && trigger.id) return;
+  for (const { style } of triggers) style.setProperty("anchor-name", style.getPropertyValue("anchor-name").replace(`, ${name}`, ""));
+  trigger.style.setProperty("anchor-name", `${trigger.style.getPropertyValue("anchor-name")}, ${name}`);
+  popup.style.setProperty("position-anchor", name);
+  popup.setAttribute("aria-labelledby", (trigger.id ||= `${popup.id}-trigger`));
+}
+
+export function reflect(popup: HTMLElement, open: boolean, first?: Element): void {
+  const triggers = [...triggersOf(popup)];
+  const now = triggers.find((trigger) => follows(popup, trigger));
+  for (const trigger of triggers) trigger.ariaExpanded = `${open && (!now || trigger === now)}`;
+  flip(popup, open, first ?? now ?? triggers[0]);
 }
 
 export function flip(popup: HTMLElement, open: boolean, first: Element | undefined): void {

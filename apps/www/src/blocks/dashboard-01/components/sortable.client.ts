@@ -6,6 +6,20 @@ export default (root: HTMLElement) => {
   let to = 0
   let start = 0
   let byKeys = false
+  let pointer = 0
+  let first = 0
+  let frame = 0
+
+  const say = (text: string) => {
+    root.querySelector("[aria-live]")!.textContent = text
+  }
+  const aim = (next: number) => {
+    if (next === to) return
+    to = next
+    say(
+      `Draggable item ${dragged!.dataset.row} was moved over droppable area ${rows[to].dataset.row}.`
+    )
+  }
 
   const shift = (offset: number) => {
     const height = boxes[from].height
@@ -27,9 +41,33 @@ export default (root: HTMLElement) => {
     rows = [...root.querySelectorAll<HTMLElement>("[data-row]")].filter(
       (row) => row.offsetParent
     )
-    boxes = rows.map((row) => row.getBoundingClientRect())
+    boxes = rows.map((row) => {
+      const { left, top, width, height } = row.getBoundingClientRect()
+      return new DOMRect(left, top + scrollY, width, height)
+    })
     from = to = rows.indexOf(dragged)
     dragged.dataset.dragging = "true"
+    say(`Picked up draggable item ${dragged.dataset.row}.`)
+  }
+
+  const drag = () => {
+    const offset = pointer + scrollY - start
+    const middle = boxes[from].top + boxes[from].height / 2 + offset
+    const distances = boxes.map((box) =>
+      Math.abs(box.top + box.height / 2 - middle)
+    )
+    aim(distances.indexOf(Math.min(...distances)))
+    shift(offset)
+  }
+
+  const scroll = () => {
+    const edge = innerHeight / 5
+    const past = Math.max(0, pointer - (innerHeight - edge)) + Math.min(0, pointer - edge)
+    const before = scrollY
+    if (past * (pointer - first) > 0)
+      scrollBy({ top: (past / edge) * 30, behavior: "instant" })
+    if (scrollY !== before) drag()
+    frame = requestAnimationFrame(scroll)
   }
 
   const end = (drop: boolean) => {
@@ -37,6 +75,12 @@ export default (root: HTMLElement) => {
     const row = dragged
     const target = rows[to]
     dragged = undefined
+    cancelAnimationFrame(frame)
+    say(
+      drop
+        ? `Draggable item ${row.dataset.row} was dropped over droppable area ${target.dataset.row}`
+        : `Dragging was cancelled. Draggable item ${row.dataset.row} was dropped.`
+    )
     delete row.dataset.dragging
     for (const one of rows) {
       one.style.transition = ""
@@ -67,18 +111,15 @@ export default (root: HTMLElement) => {
     end(false)
     byKeys = false
     begin(handle)
-    start = event.clientY
+    pointer = first = event.clientY
+    start = pointer + scrollY
     handle.setPointerCapture(event.pointerId)
+    frame = requestAnimationFrame(scroll)
   })
   on("pointermove", (event) => {
     if (!dragged || byKeys) return
-    const offset = event.clientY - start
-    const middle = boxes[from].top + boxes[from].height / 2 + offset
-    const distances = boxes.map((box) =>
-      Math.abs(box.top + box.height / 2 - middle)
-    )
-    to = distances.indexOf(Math.min(...distances))
-    shift(offset)
+    pointer = event.clientY
+    drag()
   })
   on("pointerup", () => !byKeys && end(true))
   on("pointercancel", () => !byKeys && end(false))
@@ -100,13 +141,26 @@ export default (root: HTMLElement) => {
       (event.key === "ArrowDown" || event.key === "ArrowUp")
     ) {
       event.preventDefault()
-      to = Math.max(
-        0,
-        Math.min(rows.length - 1, to + (event.key === "ArrowDown" ? 1 : -1))
+      aim(
+        Math.max(
+          0,
+          Math.min(rows.length - 1, to + (event.key === "ArrowDown" ? 1 : -1))
+        )
       )
+      rows[to].scrollIntoView({ block: "nearest" })
       shift(place())
     }
   })
+
+  document.addEventListener(
+    "keydown",
+    (event) => {
+      if (event.key !== "Escape" || !dragged || byKeys) return
+      event.preventDefault()
+      end(false)
+    },
+    { signal: stop.signal }
+  )
 
   return () => {
     end(false)

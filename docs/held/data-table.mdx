@@ -41,11 +41,17 @@ Add the `<Table />` component and the functions of the data table to your projec
 npx @statosphere/ui-cli@latest add table data-table
 ```
 
+The later sections also use these:
+
+```bash
+npx @statosphere/ui-cli@latest add button checkbox dropdown-menu input
+```
+
 ## Prerequisites
 
 We are going to build a table to show recent payments. Here's what our data looks like:
 
-```tsx showLineNumbers title="payments/data.ts"
+```tsx showLineNumbers title="src/payments/data.ts"
 export type Payment = {
   id: string
   amount: number
@@ -69,11 +75,28 @@ export const payments: Payment[] = [
 ]
 ```
 
+## Project Structure
+
+```txt
+src
+├── pages
+│   └── payments.tsx
+└── payments
+    ├── data-table.tsx
+    └── data.ts
+```
+
+- `data.ts` holds the rows, or reads them when the site is built.
+- `data-table.tsx` holds the `<DataTable />` component.
+- `payments.tsx` is the page.
+
 ## Basic Table
+
+### `<DataTable />` component
 
 A column is a `<TableHead>` and the `<TableCell>` below it. There are no column definitions to write.
 
-```tsx showLineNumbers title="payments/data-table.tsx"
+```tsx showLineNumbers title="src/payments/data-table.tsx"
 import {
   Table,
   TableBody,
@@ -110,7 +133,22 @@ export function DataTable({ payments }: { payments: Payment[] }) {
 }
 ```
 
-This table has no state, so the page has no script for it. Render it with `<DataTable payments={payments} />`.
+### Render the table
+
+```tsx showLineNumbers title="src/pages/payments.tsx"
+import { DataTable } from "@/payments/data-table"
+import { payments } from "@/payments/data"
+
+export default function PaymentsPage() {
+  return (
+    <main class="container mx-auto py-10">
+      <DataTable payments={payments} />
+    </main>
+  )
+}
+```
+
+This table has no state, so the page has no script for it.
 
 <Callout className="mt-4">
 
@@ -122,7 +160,7 @@ This table has no state, so the page has no script for it. Render it with `<Data
 
 Format a value where you write it. We'll also align the cell to the right.
 
-```tsx showLineNumbers title="payments/data-table.tsx"
+```tsx showLineNumbers title="src/payments/data-table.tsx"
 const money = new Intl.NumberFormat("en-US", {
   style: "currency",
   currency: "USD",
@@ -145,7 +183,7 @@ const money = new Intl.NumberFormat("en-US", {
 
 Let's add row actions to our table. We'll use a `<DropdownMenu />` component for this.
 
-```tsx showLineNumbers title="payments/data-table.tsx"
+```tsx showLineNumbers title="src/payments/data-table.tsx"
 <TableCell>
   <DropdownMenu>
     <DropdownMenuTrigger render={<Button variant="ghost" size="icon-xs" />}>
@@ -177,13 +215,15 @@ The handler reads the payment of its row. Use its `id`, for example, to make a D
 
 Next, we'll add pagination to our table. The number of the page is state, and the rows follow from it.
 
-```tsx showLineNumbers title="payments/data-table.tsx"
+```tsx showLineNumbers fragment title="src/payments/data-table.tsx"
 const size = 10
 
 export function DataTable({ payments }: { payments: Payment[] }) {
   let page = $state(0)
   const shown = $derived(payments.slice(page * size, page * size + size))
 ```
+
+### Add pagination controls
 
 Write `{shown.map((payment) => …)}` in the body, and the controls under the table:
 
@@ -214,7 +254,7 @@ See the [Reusable Components](#reusable-components) section for a more advanced 
 
 Let's make the email column sortable. `compare` orders numbers by value, and texts the way people expect: `item 2` before `item 10`, whatever the case of the letters.
 
-```tsx showLineNumbers title="payments/data-table.tsx"
+```tsx showLineNumbers fragment title="src/payments/data-table.tsx"
 import { compare } from "@/lib/data-table"
 ```
 
@@ -227,6 +267,8 @@ const sorted = $derived(
 )
 const shown = $derived(sorted.slice(page * size, page * size + size))
 ```
+
+### Make header cell sortable
 
 The header sorts in ascending order first, and turns the order on each click after that:
 
@@ -246,7 +288,7 @@ The header sorts in ascending order first, and turns the order on each click aft
 
 Let's add a search input to filter emails in our table. A filter changes how many pages there are, so it goes back to the first one.
 
-```tsx showLineNumbers title="payments/data-table.tsx"
+```tsx showLineNumbers fragment title="src/payments/data-table.tsx"
 import { compare, includes } from "@/lib/data-table"
 ```
 
@@ -278,7 +320,7 @@ The pager now counts `found.length`. Say so when nothing is left, in a row of it
 
 ```tsx showLineNumbers
 <TableRow hidden={found.length > 0}>
-  <TableCell colspan={5} class="h-24 text-center">
+  <TableCell colspan={4} class="h-24 text-center">
     No results.
   </TableCell>
 </TableRow>
@@ -288,7 +330,7 @@ The pager now counts `found.length`. Say so when nothing is left, in a row of it
 
 The names of the hidden columns are a list in state. `toggled` adds a name to a list or takes it out.
 
-```tsx showLineNumbers title="payments/data-table.tsx"
+```tsx showLineNumbers fragment title="src/payments/data-table.tsx"
 import { compare, includes, toggled } from "@/lib/data-table"
 
 const columns = ["status", "email", "amount"]
@@ -333,7 +375,7 @@ Give the head and the cell of each column its `hidden`:
 
 The selection is a list of ids. It holds when the table is sorted, filtered or turned to another page.
 
-```tsx showLineNumbers title="payments/data-table.tsx"
+```tsx showLineNumbers fragment title="src/payments/data-table.tsx"
 import { allToggled, compare, includes, toggled } from "@/lib/data-table"
 ```
 
@@ -366,7 +408,7 @@ The checkbox in the header selects the rows of the page:
 </TableHead>
 ```
 
-The one in a row selects that row:
+The one in a row selects that row. The table has a column more now, so the row of "No results." gets `colspan={5}`.
 
 ```tsx showLineNumbers
 <TableRow
@@ -401,12 +443,19 @@ Make any column header sortable and hideable.
 
 <ComponentSource src="/src/examples-pages/tasks/data-table-column-header.tsx" title="components/data-table-column-header.tsx" />
 
+It knows both orders by name, so hold the order as a text in place of `let direction`, and turn it into the number that sorts:
+
+```tsx showLineNumbers
+let way = $state<"asc" | "desc" | "">("")
+const direction = $derived(way === "asc" ? 1 : way === "desc" ? -1 : 0)
+```
+
 ```tsx showLineNumbers
 <TableHead hidden={away.includes("email")}>
   <DataTableColumnHeader
     title="Email"
-    sorted={sorted}
-    onSort={(way) => (sorted = way)}
+    sorted={way}
+    onSort={(to) => (way = to)}
     onHide={() => (away = toggled(away, "email", true))}
   />
 </TableHead>
@@ -418,12 +467,23 @@ Add pagination controls to your table including page size and selection count.
 
 <ComponentSource src="/src/examples-pages/tasks/data-table-pagination.tsx" title="components/data-table-pagination.tsx" />
 
+The size of a page changes now, so `const size = 10` becomes state:
+
+```tsx showLineNumbers fragment
+import { pagesOf } from "@/lib/data-table"
+```
+
+```tsx showLineNumbers
+let size = $state(10)
+```
+
 ```tsx
 <DataTablePagination
   selected={chosen}
   count={found.length}
   page={page}
   pages={pagesOf(found.length, size)}
+  size={10}
   onPage={(to) => (page = to)}
   onSize={(to) => {
     size = to
@@ -448,9 +508,24 @@ A component to toggle column visibility.
 
 ### Faceted filter
 
-Filter a column by some of its values. Each value shows how many rows have it.
+Filter a column by some of its values. Each value shows how many rows have it. `Mark` draws the icon of a value in the Tasks demo: write your own, or leave it out.
 
 <ComponentSource src="/src/examples-pages/tasks/data-table-faceted-filter.tsx" title="components/data-table-faceted-filter.tsx" />
+
+```tsx showLineNumbers fragment
+import { facetsOf, isOneOf } from "@/lib/data-table"
+
+const statuses = [
+  { value: "pending", label: "Pending" },
+  { value: "processing", label: "Processing" },
+  { value: "success", label: "Success" },
+  { value: "failed", label: "Failed" },
+]
+```
+
+```tsx showLineNumbers
+let status = $state<string[]>([])
+```
 
 ```tsx
 <DataTableFacetedFilter
@@ -458,9 +533,14 @@ Filter a column by some of its values. Each value shows how many rows have it.
   options={statuses}
   chosen={status}
   counts={facetsOf(payments.map((payment) => payment.status))}
-  onChange={(to) => (status = to)}
+  onChange={(to) => {
+    status = to
+    page = 0
+  }}
 />
 ```
+
+The rows follow with `.filter((payment) => isOneOf(payment.status, status))`. An empty list lets every row through.
 
 ## RTL
 

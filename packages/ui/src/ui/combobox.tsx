@@ -7,6 +7,7 @@ import { type Change, ChoiceStore, isText, jsonOf, keyOf, labelOf, textOf } from
 import { MenuGroup, MenuLabel } from "../lib/menu";
 import { colored, MenuColor } from "../lib/menu-color";
 import { type Placement, offsets, placed } from "../lib/placement";
+import { FilterItems, type ItemFilter } from "../lib/filter-by";
 import { OffsetBy } from "../lib/offset-by";
 import type { Props } from "../lib/props";
 import { Button } from "./button";
@@ -65,7 +66,7 @@ export interface ComboboxProps<Value, Multiple extends boolean = boolean> {
   highlightItemOnHover?: boolean;
   loopFocus?: boolean;
   openOnInputClick?: boolean;
-  filter?: null;
+  filter?: ItemFilter<Value> | null;
   limit?: number;
   locale?: string;
   itemToStringLabel?: (value: Value) => string;
@@ -171,6 +172,7 @@ export function Combobox<Value, Multiple extends boolean = false>({
         onInputValueChange={onInputValueChange}
         onItemHighlighted={onItemHighlighted}
       />
+      {filter && <FilterItems id={`${id}-store`} filter={filter as ItemFilter<unknown>} itemToString={itemToStringLabel as ((item: unknown) => string) | undefined} />}
     </ComboboxContext.Provider>
   );
 }

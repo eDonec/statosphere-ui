@@ -143,3 +143,35 @@ test.describe("a focus that the page works out", () => {
       });
   }
 });
+
+test.describe("a filter that the page gives", () => {
+  const shown = (page: Page) => page.getByRole("option").filter({ visible: true });
+
+  test("Combobox: shows only what the filter keeps", async ({ page, visit }) => {
+    await visit("given-functions/ComboboxFilter");
+    await page.getByTestId("input").pressSequentially("alp");
+    await expect(shown(page)).toHaveText(["alpha", "alphabet", "alpine"]);
+  });
+
+  test("Combobox: a filter that reads more than the label, and all items again after a choice", async ({ page, visit }) => {
+    await visit("given-functions/ComboboxFilterMovies");
+    const input = page.getByTestId("input");
+    await input.click();
+    await input.pressSequentially("tonari");
+    await expect(shown(page)).toHaveText(["My Neighbor Totoro"]);
+    await shown(page).click();
+    await expect(page.getByRole("listbox")).toBeHidden();
+    await expect(input).toHaveValue("My Neighbor Totoro");
+    await input.click();
+    await expect(shown(page)).toHaveText(["Spirited Away", "My Neighbor Totoro", "Princess Mononoke"]);
+  });
+
+  test("Command: shows only what the filter ranks above nothing, and gives it the keywords", async ({ page, visit, calls }) => {
+    await visit("given-functions/CommandFilter");
+    await page.getByPlaceholder("Search").pressSequentially("ant");
+    await expect(shown(page)).toHaveCount(2);
+    await expect(shown(page).and(page.locator('[data-value="ant"]'))).toHaveCount(1);
+    await expect(shown(page).and(page.locator('[data-value="lion"]'))).toHaveCount(1);
+    expect(await calls("filter")).toContainEqual(["lion", "ant", ["big cat", "elephant"]]);
+  });
+});

@@ -1,3 +1,5 @@
+import { Combobox, ComboboxContent, ComboboxInput, ComboboxItem, ComboboxList } from "@statosphere/ui/combobox";
+import { Command, CommandInput, CommandItem, CommandList } from "@statosphere/ui/command";
 import { Popover, PopoverContent, PopoverTrigger } from "@statosphere/ui/popover";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@statosphere/ui/dropdown-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@statosphere/ui/tooltip";
@@ -625,4 +627,53 @@ export const SelectFocusLastNothing = () => (
     </Select>
     <input id="outside" />
   </div>
+);
+
+const starts = (item: string, query: string) => item.toLowerCase().startsWith(query);
+
+export const ComboboxFilter = () => (
+  <Combobox items={["alpha", "beta", "alphabet", "alpine", "Kalp"]} filter={starts}>
+    <ComboboxInput data-testid="input" />
+    <ComboboxContent>
+      <ComboboxList>{(item: string) => <ComboboxItem value={item}>{item}</ComboboxItem>}</ComboboxList>
+    </ComboboxContent>
+  </Combobox>
+);
+
+interface Movie {
+  id: number;
+  english: string;
+  romaji: string;
+}
+
+const movies: Movie[] = [
+  { id: 1, english: "Spirited Away", romaji: "Sen to Chihiro no Kamikakushi" },
+  { id: 2, english: "My Neighbor Totoro", romaji: "Tonari no Totoro" },
+  { id: 3, english: "Princess Mononoke", romaji: "Mononoke Hime" },
+];
+const inBoth = (movie: Movie, query: string) => `${movie.english} ${movie.romaji}`.toLowerCase().includes(query.toLowerCase());
+
+export const ComboboxFilterMovies = () => (
+  <Combobox items={movies} filter={inBoth} itemToStringLabel={(movie) => movie.english}>
+    <ComboboxInput data-testid="input" />
+    <ComboboxContent>
+      <ComboboxList>{(movie: Movie) => <ComboboxItem value={movie}>{movie.english}</ComboboxItem>}</ComboboxList>
+    </ComboboxContent>
+  </Combobox>
+);
+
+const ends = (value: string, search: string, keywords: string[] = []) => {
+  record("filter", value, search, keywords);
+  return [value, ...keywords].some((word) => word.endsWith(search)) ? 1 : 0;
+};
+
+export const CommandFilter = () => (
+  <Command filter={ends}>
+    <CommandInput placeholder="Search" />
+    <CommandList>
+      <CommandItem>ant</CommandItem>
+      <CommandItem>anteater</CommandItem>
+      <CommandItem keywords={["big cat", "elephant"]}>lion</CommandItem>
+    </CommandList>
+  </Command>
 );

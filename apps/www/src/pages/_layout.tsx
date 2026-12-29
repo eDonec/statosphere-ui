@@ -67,9 +67,11 @@ export default function Root({ children, url }: LayoutProps) {
         {withoutToasts.test(url.pathname) ? null : (
           <div data-slot="toasters">
             <Sonner position="top-center" load="idle" />
-            <div class={!url.pathname.startsWith("/preview/") && plain.class}>
-              <Toaster load="idle" />
-            </div>
+            {url.pathname.startsWith("/view/") ? null : (
+              <div class={!url.pathname.startsWith("/preview/") && plain.class}>
+                <Toaster load="idle" />
+              </div>
+            )}
           </div>
         )}
       </body>

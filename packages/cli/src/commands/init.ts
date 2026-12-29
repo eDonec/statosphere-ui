@@ -36,6 +36,7 @@ import { isUrl } from "../registry/utils.ts";
 import { rawConfigSchema, registryBaseConfigSchema, type registryConfigSchema } from "../schema/schema.ts";
 import { z } from "../schema/z.ts";
 import { spinner } from "../spinner.ts";
+import { requireStatosphere } from "../statosphere-version.ts";
 import { getTemplateForFramework, resolveTemplate, templates } from "../templates/index.ts";
 import { getInitAliasDefaults } from "../utils/alias.ts";
 import { createProject } from "../utils/create-project.ts";
@@ -436,6 +437,8 @@ export async function runInit(
   } else {
     projectInfo = await getProjectInfo(options.cwd);
   }
+
+  await requireStatosphere([options.cwd]);
 
   projectConfig = await getProjectConfig(options.cwd, projectInfo);
 

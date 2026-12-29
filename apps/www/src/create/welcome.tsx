@@ -19,7 +19,7 @@ export const Welcome = () => (
         <Mark />
       </div>
       <DialogHeader class="gap-1 p-4">
-        <DialogTitle class="text-left text-base">Build your own StatoSphere UI</DialogTitle>
+        <DialogTitle class="text-left text-base leading-6">Build your own StatoSphere UI</DialogTitle>
         <DialogDescription class="text-left leading-relaxed text-foreground">
           Customize everything from the ground up. Pick your style, font, color scheme, and more.
         </DialogDescription>

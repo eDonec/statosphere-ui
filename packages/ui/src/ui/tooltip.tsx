@@ -3,6 +3,7 @@ import hover, { type HoverOptions } from "../behaviours/hover.client";
 import { cn } from "../lib/cn";
 import { type Placement, offsets, placed } from "../lib/placement";
 import { FirstTrigger, Opening, type OpenProps } from "../lib/opening";
+import { OffsetBy } from "../lib/offset-by";
 import type { Props } from "../lib/props";
 import { styled } from "../lib/style";
 import type { PartProps, Render } from "../lib/slot";
@@ -99,7 +100,7 @@ function TooltipPopup({ children, options, render, ...props }: Props<"div"> & { 
   );
 }
 
-export function TooltipContent({ side = "top", align = "center", sideOffset = 4, alignOffset = 0, class: look, style, children, ...props }: TooltipContentProps) {
+export function TooltipContent({ side = "top", align = "center", sideOffset, alignOffset, class: look, style, children, ...props }: TooltipContentProps) {
   const { id, options } = $use(TooltipContext);
   return (
     <TooltipPopup
@@ -113,7 +114,7 @@ export function TooltipContent({ side = "top", align = "center", sideOffset = 4,
         options.still && "pointer-events-none",
         look,
       )}
-      style={styled(offsets(`--${id}`, sideOffset, alignOffset), style)}
+      style={styled(offsets(`--${id}`, sideOffset ?? 4, alignOffset ?? 0), style)}
       {...props}
     >
       {children}
@@ -123,6 +124,7 @@ export function TooltipContent({ side = "top", align = "center", sideOffset = 4,
         data-side={side}
         class="absolute left-[calc(var(--arrow-x,50%)-0.3125rem)] cn-tooltip-arrow cn-tooltip-arrow-logical z-50 bg-foreground fill-foreground data-[side=bottom]:top-1 data-[side=left]:left-auto data-[side=left]:top-1/2! data-[side=left]:-right-1 data-[side=left]:-translate-y-1/2 data-[side=right]:top-1/2! data-[side=right]:-left-1 data-[side=right]:-translate-y-1/2 data-[side=top]:-bottom-2.5 data-[side=inline-end]:left-auto data-[side=inline-start]:left-auto"
       />
+      {(typeof sideOffset === "function" || typeof alignOffset === "function") && <OffsetBy id={id} side={typeof sideOffset === "function" ? sideOffset : undefined} align={typeof alignOffset === "function" ? alignOffset : undefined} />}
     </TooltipPopup>
   );
 }

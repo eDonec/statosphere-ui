@@ -4,6 +4,7 @@ import quarter from "../behaviours/quarter.client";
 import { cn } from "../lib/cn";
 import { type Placement, offsets, placed } from "../lib/placement";
 import { FirstTrigger, Opening, type OpenProps } from "../lib/opening";
+import { OffsetBy } from "../lib/offset-by";
 import type { Props } from "../lib/props";
 import { styled } from "../lib/style";
 import type { Render } from "../lib/slot";
@@ -51,7 +52,7 @@ export function HoverCardTrigger({ render, handle, delay = 600, closeDelay = 300
 
 export type HoverCardContentProps = { render?: Render } & Omit<Props<"div">, "id"> & Placement;
 
-export function HoverCardContent({ side = "bottom", align = "center", sideOffset = 4, alignOffset = 4, class: look, style, children, render, ...props }: HoverCardContentProps) {
+export function HoverCardContent({ side = "bottom", align = "center", sideOffset, alignOffset, class: look, style, children, render, ...props }: HoverCardContentProps) {
   const { id, open } = $use(HoverCardContext);
   return (
     <div class="anchoring">
@@ -62,13 +63,14 @@ export function HoverCardContent({ side = "bottom", align = "center", sideOffset
         data-slot="hover-card-content"
         data-side={side}
         data-align={align}
-        style={styled(offsets(`--${id}`, sideOffset, alignOffset), style)}
+        style={styled(offsets(`--${id}`, sideOffset ?? 4, alignOffset ?? 4), style)}
         {...props}
         class={cn(placed(side, align), "any-side cn-hover-card-content cn-hover-card-content-logical z-50 origin-(--transform-origin) outline-hidden", look)}
         use={hover.with({ open: open || undefined })}
       >
         {children}
       </Slot>
+      {(typeof sideOffset === "function" || typeof alignOffset === "function") && <OffsetBy id={id} side={typeof sideOffset === "function" ? sideOffset : undefined} align={typeof alignOffset === "function" ? alignOffset : undefined} />}
       {align !== "center" && <span hidden use={quarter.with({ of: id })} />}
     </div>
   );

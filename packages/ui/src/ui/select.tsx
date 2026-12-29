@@ -6,6 +6,8 @@ import { type Change, ChoiceStore, flat, type Groups, type Items, isText, jsonOf
 import { MenuGroup, MenuLabel } from "../lib/menu";
 import { colored, MenuColor } from "../lib/menu-color";
 import { type Placement, offsets, placed } from "../lib/placement";
+import { FocusBy, type FocusWish } from "../lib/focus-by";
+import { OffsetBy } from "../lib/offset-by";
 import type { Props } from "../lib/props";
 import { styled } from "../lib/style";
 import type { Render } from "../lib/slot";
@@ -192,9 +194,9 @@ export function SelectTrigger({ class: look, size = "default", id: own, style, c
   );
 }
 
-export type SelectContentProps = { render?: Render } & Props<"div"> & Placement & { alignItemWithTrigger?: boolean; finalFocus?: string | false };
+export type SelectContentProps = { render?: Render } & Props<"div"> & Placement & { alignItemWithTrigger?: boolean; finalFocus?: FocusWish };
 
-export function SelectContent({ class: look, side = "bottom", sideOffset = 4, align = "center", alignOffset = 0, alignItemWithTrigger = true, finalFocus, style, children, render, ...props }: SelectContentProps) {
+export function SelectContent({ class: look, side = "bottom", sideOffset, align = "center", alignOffset, alignItemWithTrigger = true, finalFocus, style, children, render, ...props }: SelectContentProps) {
   const { id, labels, multiple, modal, plain, begin } = $use(SelectContext);
   const color = $use(MenuColor);
   return (
@@ -208,7 +210,7 @@ export function SelectContent({ class: look, side = "bottom", sideOffset = 4, al
         data-side={side}
         data-align={align}
         data-modal={modal || undefined}
-        style={styled(offsets(`--${id}`, sideOffset, alignOffset), style)}
+        style={styled(offsets(`--${id}`, sideOffset ?? 4, alignOffset ?? 0), style)}
         {...props}
         class={colored(
           color,
@@ -227,12 +229,14 @@ export function SelectContent({ class: look, side = "bottom", sideOffset = 4, al
           aria-labelledby={labels.trigger}
           aria-multiselectable={multiple || undefined}
           class="outline-none"
-          use={select.with({ of: id, plain: plain || undefined, begin: begin || undefined, last: finalFocus })}
+          use={select.with({ of: id, plain: plain || undefined, begin: begin || undefined, last: typeof finalFocus === "function" ? undefined : finalFocus })}
         >
           {children}
         </div>
         <SelectScrollDownButton />
       </Slot>
+      {(typeof sideOffset === "function" || typeof alignOffset === "function") && <OffsetBy id={id} side={typeof sideOffset === "function" ? sideOffset : undefined} align={typeof alignOffset === "function" ? alignOffset : undefined} />}
+      {(typeof finalFocus === "function") && <FocusBy id={id} last={typeof finalFocus === "function" ? finalFocus : undefined} />}
     </div>
   );
 }

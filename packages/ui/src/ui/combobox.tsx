@@ -7,6 +7,7 @@ import { type Change, ChoiceStore, isText, jsonOf, keyOf, labelOf, textOf } from
 import { MenuGroup, MenuLabel } from "../lib/menu";
 import { colored, MenuColor } from "../lib/menu-color";
 import { type Placement, offsets, placed } from "../lib/placement";
+import { OffsetBy } from "../lib/offset-by";
 import type { Props } from "../lib/props";
 import { Button } from "./button";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "./input-group";
@@ -346,7 +347,7 @@ export function ComboboxInput({ class: look, children, disabled, showTrigger = t
 
 export type ComboboxContentProps = { render?: Render } & Props<"div"> & Placement & { anchor?: string; initialFocus?: string | false; finalFocus?: string | false };
 
-export function ComboboxContent({ class: look, side = "bottom", sideOffset = 6, align = "start", alignOffset = 0, anchor, initialFocus, finalFocus, style, children, render, ...props }: ComboboxContentProps) {
+export function ComboboxContent({ class: look, side = "bottom", sideOffset, align = "start", alignOffset, anchor, initialFocus, finalFocus, style, children, render, ...props }: ComboboxContentProps) {
   const { id, parts, modal, options } = $use(ComboboxContext);
   const color = $use(MenuColor);
   return (
@@ -363,7 +364,7 @@ export function ComboboxContent({ class: look, side = "bottom", sideOffset = 6, 
         data-align={align}
         data-chips={anchor !== undefined || parts.chips ? "true" : "false"}
         data-modal={modal || undefined}
-        style={styled(offsets(anchor ?? `--${id}`, sideOffset, alignOffset), style)}
+        style={styled(offsets(anchor ?? `--${id}`, sideOffset ?? 6, alignOffset ?? 0), style)}
         {...props}
         class={colored(
           color,
@@ -376,6 +377,7 @@ export function ComboboxContent({ class: look, side = "bottom", sideOffset = 6, 
       >
         <Inside.Provider value={true}>{children}</Inside.Provider>
       </Slot>
+      {(typeof sideOffset === "function" || typeof alignOffset === "function") && <OffsetBy id={id} side={typeof sideOffset === "function" ? sideOffset : undefined} align={typeof alignOffset === "function" ? alignOffset : undefined} />}
       {modal && <span hidden use={shield.with({ of: id })} />}
     </div>
   );

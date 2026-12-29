@@ -44,9 +44,9 @@ export function ContextMenuTrigger({ class: look, ...props }: MenuAreaProps) {
 const content =
   "cn-context-menu-content cn-context-menu-content-logical isolate z-50 max-h-(--available-height) origin-(--transform-origin) overflow-x-hidden overflow-y-auto outline-none";
 
-export function ContextMenuContent({ class: look, side = "right", alignOffset = 4, ...props }: Omit<MenuPopupProps, "sub">) {
+export function ContextMenuContent({ class: look, side = "right", ...props }: Omit<MenuPopupProps, "sub">) {
   const color = $use(MenuColor);
-  return <MenuPopup data-slot="context-menu-content" side={side} alignOffset={alignOffset} class={colored(color, content, "cn-menu-target cn-menu-translucent", look)} {...props} />;
+  return <MenuPopup data-slot="context-menu-content" side={side} shift={4} class={colored(color, content, "cn-menu-target cn-menu-translucent", look)} {...props} />;
 }
 
 export function ContextMenuGroup(props: Props<"div"> & { render?: Render }) {
@@ -100,14 +100,14 @@ export function ContextMenuSubTrigger({ class: look, inset, children, ...props }
   );
 }
 
-export function ContextMenuSubContent({ class: look, side = "right", alignOffset = 4, ...props }: Omit<MenuPopupProps, "sub">) {
+export function ContextMenuSubContent({ class: look, side = "right", ...props }: Omit<MenuPopupProps, "sub">) {
   const color = $use(MenuColor);
   return (
     <MenuPopup
       sub
       data-slot="context-menu-sub-content"
       side={side}
-      alignOffset={alignOffset}
+      shift={4}
       class={colored(color, content, "cn-context-menu-subcontent cn-menu-target cn-menu-translucent", look)}
       {...props}
     />

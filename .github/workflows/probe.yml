@@ -1,0 +1,68 @@
+name: probe
+on:
+  push:
+    branches: ["probe/close-136"]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          repository: eDonec/statosphere
+          ref: release/0.9.0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm ci && npm run build && npm pack
+      - uses: actions/upload-artifact@v5
+        with:
+          name: package
+          path: "*.tgz"
+  build:
+    needs: package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/download-artifact@v5
+        with:
+          name: package
+          path: package-9
+      - run: npm ci && rm -rf node_modules/statosphere/dist && tar xzf package-9/*.tgz -C node_modules/statosphere --strip-components=1 && npm rebuild statosphere && chmod +x node_modules/.bin/stato node_modules/.bin/statosphere
+      - run: mkdir sites && npm run build:cases && mv packages/ui/test/site/dist sites/new
+      - run: git checkout -q 5b9f01579818088421ad90343fbdf187d7425343 -- packages/ui/src && npm run build:cases && mv packages/ui/test/site/dist sites/old
+      - uses: actions/upload-artifact@v5
+        with:
+          name: sites
+          path: sites
+          include-hidden-files: true
+  old:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ["1.52.0-noble", "1.53.2-noble", "1.54.2-noble"]
+    container:
+      image: mcr.microsoft.com/playwright:v${{ matrix.version }}
+      options: --ipc=host --user 1001
+    env:
+      HOME: /tmp
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v5
+        with:
+          name: sites
+          path: sites
+      - run: mkdir -p old && cd old && npm init -y > /dev/null && V=${{ matrix.version }} && npm i playwright@${V%%-*}
+      - run: node probe/close.mjs $PWD/old

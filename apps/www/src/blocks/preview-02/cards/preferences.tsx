@@ -102,7 +102,7 @@ export function Preferences() {
       </CardContent>
       <CardFooter>
         <Button variant="outline">Reset</Button>
-        <Button class="ml-auto">Save Preferences</Button>
+        <Button class="ms-auto">Save Preferences</Button>
       </CardFooter>
     </Card>
   )

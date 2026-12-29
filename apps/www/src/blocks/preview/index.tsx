@@ -25,6 +25,10 @@ import { Visitors } from "./cards/visitors"
 import { WeeklyFitnessSummary } from "./cards/weekly-fitness-summary"
 import { CodespacesCard } from "./cards/codespaces-card"
 import { UIElements } from "./cards/ui-elements"
+import { TypographySpecimen } from "./cards/typography-specimen"
+import { ShippingAddress } from "./cards/shipping-address"
+import { InviteTeam } from "./cards/invite-team"
+import { ReportBug } from "./cards/report-bug"
 
 export default function PreviewExample() {
   return (
@@ -36,6 +40,7 @@ export default function PreviewExample() {
         >
           <div class="flex flex-col p-px [contain-intrinsic-size:380px_1200px] [content-visibility:auto]">
             <StyleOverview />
+            <TypographySpecimen />
             <div class="md:hidden">
               <UIElements />
             </div>
@@ -48,16 +53,19 @@ export default function PreviewExample() {
               <UIElements />
             </div>
             <ObservabilityCard />
+            <ShippingAddress />
           </div>
           <div class="flex flex-col p-px [contain-intrinsic-size:380px_1200px] [content-visibility:auto]">
             <EnvironmentVariables />
             <BarChartCard />
+            <InviteTeam />
             <ActivateAgentDialog />
           </div>
           <div class="flex flex-col p-px [contain-intrinsic-size:380px_1200px] [content-visibility:auto]">
             <SkeletonLoading />
             <PieChartCard />
             <NoTeamMembers />
+            <ReportBug />
             <Contributors />
           </div>
           <div class="flex flex-col p-px [contain-intrinsic-size:380px_1200px] [content-visibility:auto]">

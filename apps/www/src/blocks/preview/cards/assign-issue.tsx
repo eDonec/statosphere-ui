@@ -22,7 +22,6 @@ import {
   ComboboxItem,
   ComboboxList,
   ComboboxValue,
-  useComboboxAnchor,
 } from "@statosphere/ui/combobox"
 import {
   Tooltip,
@@ -42,7 +41,6 @@ const users = [
 ]
 
 export function AssignIssue() {
-  const anchor = useComboboxAnchor()
   return (
     <Card class="w-full max-w-sm" size="sm">
       <CardHeader class="border-b">
@@ -74,12 +72,12 @@ export function AssignIssue() {
           items={users}
           defaultValue={[users[0]]}
         >
-          <ComboboxChips ref={anchor}>
+          <ComboboxChips>
             <ComboboxValue>
               {(values) => (
-                <React.Fragment>
+                <>
                   {values.map((username: string) => (
-                    <ComboboxChip key={username}>
+                    <ComboboxChip>
                       <Avatar class="size-4">
                         <AvatarImage
                           src={`https://github.com/${username}.png`}
@@ -95,15 +93,15 @@ export function AssignIssue() {
                       values.length > 0 ? undefined : "Select a item..."
                     }
                   />
-                </React.Fragment>
+                </>
               )}
             </ComboboxValue>
           </ComboboxChips>
-          <ComboboxContent anchor={anchor}>
+          <ComboboxContent>
             <ComboboxEmpty>No users found.</ComboboxEmpty>
             <ComboboxList>
               {(username: string) => (
-                <ComboboxItem key={username} value={username}>
+                <ComboboxItem value={username}>
                   <Avatar class="size-5">
                     <AvatarImage
                       src={`https://github.com/${username}.png`}

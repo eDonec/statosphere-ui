@@ -20,8 +20,4 @@ Each is finished and moves to `apps/www/src/examples` when what it waits for is 
 | `sidebar-06` | `DropdownMenuItem` with `render` |
 | `sidebar-09` | `docs/upstream/root-chosen-by-fixed-prop.md` |
 | `sidebar-13` | `Dialog` with `defaultOpen` |
-| `dashboard-01` | `Select` and the toast. Its `data-table.tsx` is not written yet: in shadcn's it stands on TanStack Table and dnd-kit, so it is to be written with state of its own (selection, columns, pages, order of the rows, a drawer for each row) |
-| `preview/invite-team`, `report-bug`, `shipping-address`, `typography-specimen` | `Select` |
-| `preview/assign-issue` | `Combobox`; still has the React fragment of the original |
-| `preview-02/payout-threshold`, `preferences`, `transfer-funds` | `Select` |
-| `preview-02/stock-performance` | `Combobox` |
+| `dashboard-01` | The toast. Its `data-table.tsx` is not written yet: in shadcn's it stands on TanStack Table and dnd-kit, so it is to be written with state of its own (selection, columns, pages, order of the rows, a drawer for each row) |

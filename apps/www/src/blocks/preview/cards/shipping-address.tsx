@@ -104,7 +104,7 @@ export function ShippingAddress() {
         <Button variant="outline" size="sm">
           Cancel
         </Button>
-        <Button size="sm" class="ml-auto">
+        <Button size="sm" class="ms-auto">
           Save Address
         </Button>
       </CardFooter>

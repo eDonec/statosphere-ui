@@ -27,6 +27,10 @@ import { SyncingState } from "./cards/syncing-state"
 import { UpcomingPayments } from "./cards/upcoming-payments"
 import { Faq } from "./cards/faq"
 import { SidebarNav } from "./cards/sidebar-nav"
+import { PayoutThreshold } from "./cards/payout-threshold"
+import { Preferences } from "./cards/preferences"
+import { TransferFunds } from "./cards/transfer-funds"
+import { StockPerformance } from "./cards/stock-performance"
 
 export default function Preview02Example() {
   return (
@@ -45,7 +49,9 @@ export default function Preview02Example() {
             <SyncingState />
           </div>
           <div class="flex flex-col p-1 [contain-intrinsic-size:380px_1200px] [content-visibility:auto]">
+            <PayoutThreshold />
             <ClaimableBalance />
+            <Preferences />
             <SavingsProgress />
             <KitchenIsland />
           </div>
@@ -67,6 +73,7 @@ export default function Preview02Example() {
           <div class="flex flex-col p-1 [contain-intrinsic-size:380px_1200px] [content-visibility:auto]">
             <AccountAccess />
             <CardOverview />
+            <TransferFunds />
             <CoverArt />
             <LoadingCard />
           </div>
@@ -78,6 +85,7 @@ export default function Preview02Example() {
             <RollerShades />
           </div>
           <div class="flex flex-col p-1 [contain-intrinsic-size:380px_1200px] [content-visibility:auto]">
+            <StockPerformance />
             <EmptyExploreCatalog />
             <NewMilestone />
             <SocialLinks />

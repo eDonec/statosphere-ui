@@ -67,7 +67,7 @@ export function TransferFunds() {
               <InputGroupAddon>
                 <InputGroupText>$</InputGroupText>
               </InputGroupAddon>
-              <InputGroupInput id="transfer-amount" defaultValue="1,200.00" />
+              <InputGroupInput id="transfer-amount" value="1,200.00" />
             </InputGroup>
           </Field>
           <Field>

@@ -40,7 +40,7 @@ export function InviteTeam() {
             { email: "sam@example.com", role: "Viewer" },
           ].map((invite) => (
             <div class="flex items-center gap-2">
-              <Input defaultValue={invite.email} class="flex-1" />
+              <Input value={invite.email} class="flex-1" />
               <Select
                 items={[
                   { label: "Admin", value: "admin" },
@@ -80,7 +80,7 @@ export function InviteTeam() {
           <InputGroup>
             <InputGroupInput
               id="invite-link"
-              defaultValue="https://app.co/invite/x8f2k"
+              value="https://app.co/invite/x8f2k"
               readonly
             />
             <InputGroupAddon align="inline-end">

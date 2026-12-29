@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, resolve } from "node:path";
@@ -13,6 +13,8 @@ const { positionals: names, values } = parseArgs({
   options: {
     style: { type: "string", default: "nova" },
     dark: { type: "boolean", default: false },
+    both: { type: "boolean", default: false },
+    open: { type: "boolean", default: false },
     click: { type: "string", multiple: true, default: [] },
     right: { type: "string", multiple: true, default: [] },
     hover: { type: "string", multiple: true, default: [] },
@@ -24,20 +26,23 @@ const { positionals: names, values } = parseArgs({
 });
 
 if (names.length === 0) {
-  console.log(`npm run pictures -- <example>... [--style nova] [--dark] [--click "Open"] [--right "Area"] [--hover "Item"] [--press ArrowDown] [--width 800] [--height 600] [--skip]
+  console.log(`npm run pictures -- <example>... [--style nova,luma|all] [--dark|--both] [--open] [--click "Open"] [--right "Area"] [--hover "Item"] [--press ArrowDown] [--width 800] [--height 600] [--skip]
 
 Builds examples of apps/www/src/examples and the same ones of the reference, and puts their pictures side by side in .tmp/pictures.
+--style takes several styles, or all. --both looks in light and in dark. --open presses the first control that opens something.
 --click, --right (the right button), --hover and --press run in both pages first, in this order. --skip leaves out the build of ours.`);
   process.exit(1);
 }
 
 const folder = resolve(import.meta.dirname, "../../.tmp/pictures");
 mkdirSync(folder, { recursive: true });
-if (!values.skip) buildOurs(names, values.style);
+const styles = values.style === "all" ? readdirSync(resolve(import.meta.dirname, "../../packages/ui/src/styles")).flatMap((file) => /^style-(.+)\.css$/.exec(file)?.[1] ?? []) : values.style.split(",");
+const themes = values.both ? [false, true] : [values.dark];
+if (!values.skip) buildOurs(names, styles);
 
 const viewport = { width: Number(values.width), height: Number(values.height) };
 const centred = "display:flex;min-height:100vh;align-items:center;justify-content:center;padding:2.5rem;margin:0";
-const shell = `<!doctype html><html lang="en" class="style-${values.style}"><head><meta charset="utf-8"><title>Reference</title><!--head--></head><body><main><!--main--></main></body></html>`;
+const shellOf = (style: string): string => `<!doctype html><html lang="en" class="style-${style}"><head><meta charset="utf-8"><title>Reference</title><!--head--></head><body><main><!--main--></main></body></html>`;
 const types: Record<string, string> = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml" };
 const references = new Map<string, string>();
 
@@ -53,13 +58,15 @@ const server = createServer(async (request, response) => {
 }).listen(0);
 const origin = `http://localhost:${(server.address() as AddressInfo).port}`;
 
-async function prepare(browser: Browser, path: string): Promise<{ page: Page; picture: Buffer; tree: string }> {
-  const page = await browser.newPage({ bypassCSP: true, viewport, colorScheme: values.dark ? "dark" : "light" });
+async function prepare(browser: Browser, path: string, dark: boolean): Promise<{ page: Page; picture: Buffer; tree: string }> {
+  const page = await browser.newPage({ bypassCSP: true, viewport, colorScheme: dark ? "dark" : "light" });
   page.on("pageerror", (error) => console.error(`${path}: ${error}`));
   await page.goto(`${origin}${path}`, { waitUntil: "networkidle" });
   await page.addStyleTag({ content: `main{${centred}}*{caret-color:transparent!important}` });
-  if (values.dark) await page.evaluate(() => document.documentElement.classList.add("dark"));
-  const at = (name: string) => page.locator("button,a,input,[role]").filter({ visible: true }).and(page.getByText(name).or(page.getByLabel(name)).or(page.getByRole("button", { name }))).first();
+  if (dark) await page.evaluate(() => document.documentElement.classList.add("dark"));
+  const at = (name: string) => page.locator("button,a,input,[role]").filter({ visible: true }).and(page.getByText(name).or(page.getByLabel(name)).or(page.getByPlaceholder(name)).or(page.getByRole("button", { name })).or(page.getByRole("combobox", { name })).or(page.locator("button,[role]").filter({ hasText: name }))).first();
+  const opener = page.locator("[aria-haspopup],[role=combobox]").filter({ visible: true }).first();
+  if (values.open && (await opener.count()) > 0) await opener.click();
   for (const name of values.click) await at(name).click();
   for (const name of values.right) await page.getByText(name).filter({ visible: true }).first().click({ button: "right" });
   for (const name of values.hover) await at(name).hover();
@@ -82,9 +89,11 @@ function plain(tree: string): string {
 
 const browser = await chromium.launch();
 try {
-  for (const name of names) {
-    references.set(`/reference/${name}`, await referencePage(name, values.style, shell));
-    const [ours, theirs] = [await prepare(browser, `/${name}/`), await prepare(browser, `/reference/${name}`)];
+  for (const style of styles)
+    for (const name of names) {
+    references.set(`/reference/${style}/${name}`, await referencePage(name, style, shellOf(style)));
+      for (const dark of themes) {
+    const [ours, theirs] = [await prepare(browser, `/${style}/${name}/`, dark), await prepare(browser, `/reference/${style}/${name}`, dark)];
     const sheet = await browser.newPage({ viewport: { width: viewport.width * 3 + 40, height: viewport.height + 40 } });
     const image = (picture: Buffer): string => `data:image/png;base64,${picture.toString("base64")}`;
     await sheet.setContent(
@@ -108,12 +117,13 @@ try {
       context.putImageData(a, 0, 0);
       return count;
     });
-    const file = `${folder}/${name}-${values.style}${values.dark ? "-dark" : ""}.png`;
+    const file = `${folder}/${name}-${style}${dark ? "-dark" : ""}.png`;
     writeFileSync(file, await sheet.screenshot());
-    console.log(`${name}: ${changed} pixels differ, ${file}`);
+    console.log(`${name} ${style}${dark ? " dark" : ""}: ${changed} pixels differ, ${file}`);
     if (plain(ours.tree) !== plain(theirs.tree)) console.log(`accessibility tree of ours:\n${plain(ours.tree)}\nof shadcn's:\n${plain(theirs.tree)}`);
     await Promise.all([sheet.close(), ours.page.close(), theirs.page.close()]);
-  }
+      }
+    }
 } finally {
   await browser.close();
   server.close();

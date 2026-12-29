@@ -231,6 +231,7 @@ The build warns above 2048 B of script for one component. One is over it on purp
 ```sh
 npm run pictures -- dialog-demo --click "Open Dialog"
 npm run pictures -- dropdown-menu-demo --click Open --press ArrowDown --style luma --dark
+npm run pictures -- select-demo select-rtl --open --style all --both
 ```
 
 Builds the example of ours and the same file of the reference with React, opens both, and writes `.tmp/pictures/<name>-<style>.png`: ours, shadcn's and the difference in red. The number of pixels that differ is 0 for most, or some hundreds where text stands on a fraction of a pixel. When the accessibility trees differ, both are printed. Look at every example this way, in each style, in light and dark.

@@ -45,3 +45,78 @@ test("a field that turns invalid restyles itself, not the page", async ({ page }
   await still(page);
   for (const state of ["true", "false"]) expect(await restyled(page, () => field.evaluate((input, value) => input.setAttribute("aria-invalid", value), state))).toBeLessThan(50);
 });
+
+const popups = [
+  ["popover", '[data-slot="popover-trigger"]', "click"],
+  ["select", '[data-slot="select-trigger"]', "click"],
+  ["dropdown-menu", '[data-slot="dropdown-menu-trigger"]', "click"],
+  ["combobox", "input[role=combobox]", "click"],
+  ["menubar", '[data-slot="menubar-trigger"]', "click"],
+  ["navigation-menu", '[data-slot="navigation-menu-trigger"]', "click"],
+  ["context-menu", '[data-slot="context-menu-trigger"]', "right"],
+  ["tooltip", '[data-slot="tooltip-trigger"]', "hover"],
+  ["hover-card", '[data-slot="hover-card-trigger"]', "hover"],
+] as const;
+
+const wide = 500;
+const visit = async (page: Page, name: string): Promise<void> => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(`/docs/components/${name}/`);
+  expect(await page.locator("*").count()).toBeGreaterThan(2 * wide);
+};
+
+for (const [name, trigger, how] of popups)
+  test(`a ${name} opens and closes without a restyle of the page`, async ({ page }) => {
+    await visit(page, name);
+    const at = page.locator(`main ${trigger}`).first();
+    const open = page.locator(`[data-slot="${name === "navigation-menu" ? "navigation-menu-positioner" : `${name}-content`}"]:popover-open`);
+    await at.scrollIntoViewIfNeeded();
+    for (let round = 0; round < 2; round += 1) {
+      await still(page);
+      const opening = await restyled(page, async () => {
+        await (how === "hover" ? at.hover() : at.click({ button: how === "right" ? "right" : "left" }));
+        await expect(open).toHaveCount(1);
+      });
+      await still(page);
+      const closing = await restyled(page, async () => {
+        await (how === "hover" ? page.mouse.move(0, 0) : page.keyboard.press("Escape"));
+        await expect(open).toHaveCount(0);
+      });
+      expect(Math.max(opening, closing)).toBeLessThan(200);
+    }
+  });
+
+for (const name of ["dialog", "alert-dialog", "sheet", "drawer"])
+  test(`a ${name} restyles the page once when it opens and once when it closes`, async ({ page }) => {
+    await visit(page, name);
+    const at = page.locator(`main [data-slot="${name}-trigger"]`).first();
+    const open = page.locator("dialog[open]");
+    await at.scrollIntoViewIfNeeded();
+    for (let round = 0; round < 2; round += 1) {
+      await still(page);
+      const opening = await recalculations(page, async () => {
+        await at.click();
+        await expect(open).toHaveCount(1);
+      });
+      await still(page);
+      const closing = await recalculations(page, async () => {
+        await page.keyboard.press("Escape");
+        await expect(open).toHaveCount(0);
+      });
+      for (const counts of [opening, closing]) expect(counts.filter((count) => count > wide).length).toBeLessThanOrEqual(1);
+    }
+  });
+
+test("the search styles its rows once when it opens for the first time", async ({ page }) => {
+  await visit(page, "dialog");
+  const rows = page.locator("header [data-slot=command-item]");
+  await still(page);
+  const counts = await recalculations(page, async () => {
+    await page.keyboard.press("Control+k");
+    await expect.poll(() => rows.count()).toBeGreaterThan(300);
+    await expect(page.locator("header [data-slot=dialog-content]")).not.toHaveAttribute("data-opening");
+    await page.waitForTimeout(500);
+  });
+  expect(Math.max(...counts)).toBeGreaterThan(wide);
+  expect(counts.filter((count) => count > 2000).length).toBeLessThanOrEqual(1);
+});

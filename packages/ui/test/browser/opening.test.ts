@@ -164,6 +164,26 @@ for (const { kind, name, open, close, modal } of kinds) {
 
     if (!modal) return;
 
+    test("a button closes it in a browser that does not know `request-close`", async ({ page, visit, calls }) => {
+      await page.addInitScript(() =>
+        addEventListener(
+          "command",
+          (event) => {
+            if ((event as Event & { command: string }).command !== "request-close") return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          },
+          true,
+        ),
+      );
+      await visit(`opening/${kind}Changes`);
+      await open(page);
+      await expect(popup(page)).toBeVisible();
+      await popup(page).locator("[data-slot$=-close],[data-slot$=-cancel]", { hasText: /Shut|Close/ }).last().click();
+      await expect(popup(page)).toBeHidden();
+      expect(await states(calls)).toEqual([true, false]);
+    });
+
     test("a button that closes it asks first", async ({ page, visit, calls }) => {
       await visit(`opening/${kind}Stays`);
       await expect(popup(page)).toBeVisible();

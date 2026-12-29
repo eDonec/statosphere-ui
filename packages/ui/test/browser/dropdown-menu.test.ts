@@ -1006,3 +1006,35 @@ test("the radio group follows a value of the page, and keeps it when the page do
   await expect(radio("One")).toBeChecked();
   expect(await calls("change")).toEqual([["four"], ["one"], ["two"]]);
 });
+
+test("closed menus do not search the page for their triggers when they start", async ({ page, visit }) => {
+  await page.addInitScript(() => {
+    const seen = { menus: new Set<EventTarget>(), searches: 0 };
+    Object.assign(window, { seen });
+    const listen = EventTarget.prototype.addEventListener;
+    EventTarget.prototype.addEventListener = function (this: EventTarget, ...given: Parameters<typeof listen>) {
+      if (given[0] === "toggle" && this instanceof Element && this.role === "menu") seen.menus.add(this);
+      return listen.apply(this, given);
+    };
+    const search = Document.prototype.querySelectorAll;
+    Document.prototype.querySelectorAll = function (this: Document, selector: string) {
+      if (selector.includes("popovertarget")) seen.searches++;
+      return search.call(this, selector);
+    } as typeof search;
+  });
+  await visit("dropdown-menu/ManyMenus");
+  const seen = (): Promise<[number, number]> =>
+    page.evaluate(() => {
+      const { menus, searches } = (window as unknown as { seen: { menus: Set<EventTarget>; searches: number } }).seen;
+      return [menus.size, searches];
+    });
+  await expect.poll(async () => (await seen())[0]).toBe(20);
+  expect((await seen())[1]).toBe(0);
+  const last = page.getByRole("button", { name: "Row 20", exact: true });
+  await last.click();
+  await expect(page.getByRole("menu", { name: "Row 20", exact: true })).toBeVisible();
+  await expect(last).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Escape");
+  await expect(last).toHaveAttribute("aria-expanded", "false");
+  expect((await seen())[1]).toBeGreaterThan(0);
+});

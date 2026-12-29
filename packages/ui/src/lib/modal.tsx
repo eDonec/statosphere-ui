@@ -62,7 +62,7 @@ export function ModalTrigger({ handle, modal, ...props }: ModalTriggerProps) {
 
 export function ModalClose(props: PartProps) {
   const { id, modal } = $use(Modal);
-  return <ButtonPart attributes={{ commandfor: id, command: modal ? "request-close" : "hide-popover" }} {...props} />;
+  return <ButtonPart attributes={{ commandfor: id, command: modal ? "close" : "hide-popover" }} {...props} />;
 }
 
 export interface ModalFocus {
@@ -96,7 +96,7 @@ export function ModalOverlay({ class: look, ...props }: Props<"button">) {
       tabindex={-1}
       aria-hidden="true"
       hidden={!modal}
-      {...(dismissable ? { commandfor: id, command: "request-close" } : {})}
+      {...(dismissable ? { commandfor: id, command: "close" } : {})}
       class={cn("cursor-auto outline-none", look, nested && "opacity-0")}
       {...props}
     />

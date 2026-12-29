@@ -181,7 +181,7 @@ export default (popup: HTMLElement, { points = [], start = points[0], step }: Dr
     if (velocity > 0.2 && left > 0) put(popup, "swipe-strength", 0.1 + ((clamp(left / Math.min(velocity, 4), 80, 360) - 80) / 280) * 0.9);
     flag([popup, overlay], "swipe-dismiss", true);
     if (dialog.popover) dialog.hidePopover();
-    else dialog.requestClose();
+    else if (dialog.dispatchEvent(new Event("cancel", { cancelable: true }))) dialog.close();
     requestAnimationFrame(() => {
       if (!open) return;
       active = kept;

@@ -16,7 +16,7 @@ export const list = (path: string): string[] => (exists(path) ? readdirSync(join
 export const walk = (path: string): string[] =>
   list(path).flatMap((name) => (statSync(join(root, path, name)).isDirectory() ? walk(`${path}/${name}`) : [`${path}/${name}`]));
 
-interface Node {
+export interface Node {
   type: string;
   start: number;
   end: number;
@@ -35,28 +35,31 @@ const visit = (node: unknown, see: (node: Node) => void): void => {
 
 export interface Part {
   text: string;
-  annotation: string;
+  annotation: Node | null;
+  alias?: string;
   props: Record<string, string>;
   slots: string[];
   classes: string[];
 }
 
 export interface Module {
+  path: string;
+  imports: Record<string, { from: string; name: string }>;
   exports: string[];
   parts: Record<string, Part>;
-  types: Record<string, string>;
+  types: Record<string, Node>;
   variants: Record<string, Record<string, string[]>>;
   text: string;
 }
 
-const nameOf = (node: Node): string => String(node.name ?? node.value ?? "");
+export const nameOf = (node: Node): string => String(node.name ?? node.value ?? "");
 const matches = (text: string, pattern: RegExp): string[] => [...new Set([...text.matchAll(pattern)].map((match) => match[1]!))].sort();
 
 export function parse(path: string): Module {
   const text = read(path);
   const { program } = parseSync(path, text);
   const slice = (node: unknown): string => (isNode(node) ? text.slice(node.start, node.end) : "");
-  const found: Module = { exports: [], parts: {}, types: {}, variants: {}, text };
+  const found: Module = { path, imports: {}, exports: [], parts: {}, types: {}, variants: {}, text };
 
   const part = (name: string, declared: Node, params: Node[]): void => {
     const first = params[0];
@@ -70,7 +73,8 @@ export function parse(path: string): Module {
     const body = slice(declared);
     found.parts[name] = {
       text: body,
-      annotation: slice(first?.typeAnnotation),
+      annotation: isNode(first?.typeAnnotation) ? first.typeAnnotation : null,
+      ...(declared.type === "Identifier" ? { alias: nameOf(declared) } : {}),
       props,
       slots: matches(body, /data-slot"?[=:]\s*"([\w-]+)"/g),
       classes: matches(body, /\b(cn-[a-z0-9-]+)/g),
@@ -78,7 +82,9 @@ export function parse(path: string): Module {
   };
 
   visit(program, (node) => {
-    if (node.type === "TSInterfaceDeclaration" || node.type === "TSTypeAliasDeclaration") found.types[nameOf(node.id as Node)] = slice(node);
+    if (node.type === "TSInterfaceDeclaration" || node.type === "TSTypeAliasDeclaration") found.types[nameOf(node.id as Node)] = node;
+    if (node.type === "ImportDeclaration")
+      for (const item of node.specifiers as Node[]) if (item.type === "ImportSpecifier") found.imports[nameOf(item.local as Node)] = { from: nameOf(node.source as Node), name: nameOf(item.imported as Node) };
     if (node.type === "ExportNamedDeclaration") {
       for (const item of node.specifiers as Node[]) found.exports.push(nameOf(item.exported as Node));
       const declaration = node.declaration as Node | null;
@@ -93,7 +99,8 @@ export function parse(path: string): Module {
     if (node?.type === "FunctionDeclaration") part(nameOf((node.id as Node | null) ?? { type: "", start: 0, end: 0, name: "default" }), node, node.params as Node[]);
     if (node?.type === "VariableDeclaration")
       for (const item of node.declarations as Node[]) {
-        const init = item.init as Node | null;
+        const given = item.init as Node | null;
+        const init = given?.type === "TSAsExpression" ? (given.expression as Node) : given;
         const name = nameOf(item.id as Node);
         if (init?.type === "ArrowFunctionExpression" || init?.type === "FunctionExpression") part(name, init, init.params as Node[]);
         else if (init?.type === "CallExpression" && /^(cva|variants)$/.test(slice(init.callee))) {
@@ -101,7 +108,8 @@ export function parse(path: string): Module {
           const named = /variants: (\w+)[,}\s]/.exec(groups)?.[1];
           const source = named ? (new RegExp(`const ${named} = ({[\\s\\S]*?\\n})`).exec(text)?.[1] ?? "") : groups;
           found.variants[name] = groupsOf(source);
-        } else part(name, item, []);
+        } else if (init?.type === "ObjectExpression" && /^{\s*(variant|size): {/.test(slice(init))) found.variants[name] = groupsOf(slice(init));
+        else part(name, init?.type === "Identifier" ? init : item, []);
       }
   }
   found.exports = [...new Set(found.exports)].sort();

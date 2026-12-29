@@ -212,6 +212,12 @@ Use `variant="destructive"` for errors and failed output.
 
 <ComponentPreview name="code-block-destructive" previewClassName="h-auto" />
 
+## Tabs
+
+Show several files with [Tabs](/docs/components/tabs), one `CodeBlock` in each `TabsContent`.
+
+<ComponentPreview name="code-block-tabs" previewClassName="h-auto" />
+
 ## Typeset
 
 A `CodeBlock` inside a `typeset` container keeps its own styles and gets the same space above as a paragraph.
@@ -281,6 +287,36 @@ export async function ServerCode({ code }: { code: string }) {
       </CodeBlockContent>
     </CodeBlock>
   )
+}
+```
+
+### Streaming
+
+For code that arrives in the browser, call [`useHighlightedCode`](#usehighlightedcode) in a `.client.ts` file. While the code streams, it tokenizes only the new lines, starting where the last line left off. Lines that did not change are the same arrays, so your script can skip them.
+
+<ComponentPreview name="code-block-streaming" previewClassName="h-auto" />
+
+```ts title="src/behaviours/stream.client.ts" showLineNumbers
+import { useHighlightedCode } from "@statosphere/ui/hooks/use-highlighted-code"
+
+export default (code: HTMLElement) => {
+  const highlight = useHighlightedCode("ts")
+  let text = ""
+  let shown: Awaited<ReturnType<typeof highlight>> = []
+
+  const add = async (event: Event) => {
+    text += (event as CustomEvent<string>).detail
+    const lines = await highlight(text)
+    for (const [index, tokens] of (lines ?? []).entries()) {
+      if (tokens === shown?.[index]) continue
+      const line = code.children[index] ?? code.appendChild(document.createElement("div"))
+      line.textContent = tokens.map((token) => token.content).join("")
+    }
+    shown = lines
+  }
+
+  code.addEventListener("chunk", add)
+  return () => code.removeEventListener("chunk", add)
 }
 ```
 

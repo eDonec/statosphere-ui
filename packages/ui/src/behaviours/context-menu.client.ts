@@ -26,6 +26,8 @@ export default (menu: HTMLElement, options: MenuOptions) => {
       const from = spot.getBoundingClientRect();
       spot.style.left = `${x - from.left}px`;
       spot.style.top = `${y - from.top}px`;
+      menu.style.setProperty("--shift-x", x > innerWidth / 2 ? "left" : "right");
+      menu.style.setProperty("--shift-y", y > innerHeight / 2 ? "start" : "end");
       show(menu);
       reflect(menu, true, spot);
       if (menu.offsetWidth >= innerWidth - 20) menu.dataset.modal = "";

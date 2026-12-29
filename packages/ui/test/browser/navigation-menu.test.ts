@@ -556,16 +556,19 @@ test.describe("Navigation Menu", () => {
 
   test.describe("nested popups", () => {
     test("a press on the button of a dialog keeps a hovered menu open", async ({ page, visit }) => {
+      await page.clock.install({ time: 0 });
       await visit("navigation-menu/WithPopups");
       await trigger(page, "Item 1").hover();
       await isOpen(page, "Item 1");
       await settled(page);
+      await page.clock.pauseAt(60_000);
       await middle(page, trigger(page, "Open dialog"), 5);
       await page.mouse.down();
       await away(page);
-      await page.waitForTimeout(150);
+      await page.clock.runFor(150);
       await isOpen(page, "Item 1");
       await page.mouse.up();
+      await page.clock.resume();
       await trigger(page, "Open dialog").click();
       await expect(page.getByRole("dialog")).toBeVisible();
       await expect(page.locator("[data-slot=navigation-menu-trigger]")).toHaveAttribute("aria-expanded", "true");
@@ -597,15 +600,20 @@ test.describe("Navigation Menu", () => {
 
   test.describe("nested menus", () => {
     test("open on hover inside the open one, and all close when the pointer leaves", async ({ page, visit }) => {
+      await page.clock.install({ time: 0 });
       await visit("navigation-menu/Nested");
       await trigger(page, "Item 1").hover();
       await isOpen(page, "Item 1");
       await settled(page);
+      await page.clock.pauseAt(60_000);
       await middle(page, trigger(page, "Nested 1"), 6);
+      await page.clock.runFor(100);
       await isOpen(page, "Nested 1");
+      await page.clock.resume();
       await settled(page);
+      await page.clock.pauseAt(120_000);
       await middle(page, link(page, "Nested link 1"), 6);
-      await page.waitForTimeout(150);
+      await page.clock.runFor(150);
       await isOpen(page, "Item 1");
       await isOpen(page, "Nested 1");
       await middle(page, trigger(page, "Nested 1"), 3);
@@ -614,6 +622,7 @@ test.describe("Navigation Menu", () => {
       await isClosed(page, "Nested 1");
       await isOpen(page, "Item 1");
       await away(page);
+      await page.clock.resume();
       await isClosed(page, "Item 1");
       await expect(link(page, "Nested link 3")).toBeHidden();
       await expect(trigger(page, "Nested 2")).toBeHidden();

@@ -229,7 +229,7 @@ export function CommandItem({ class: look, value, keywords, disabled = false, fo
         hugeicons="Tick02Icon"
         phosphor="CheckIcon"
         remixicon="RiCheckLine"
-        class="cn-command-item-indicator ms-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100"
+        class="cn-command-item-indicator ms-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-checked/command-item:opacity-100"
       />
     </div>
   );

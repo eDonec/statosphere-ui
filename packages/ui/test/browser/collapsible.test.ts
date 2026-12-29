@@ -340,3 +340,11 @@ test.describe("API", () => {
     await expect(page.getByText("This is panel content")).toBeVisible();
   });
 });
+
+test("the trigger takes the look and the content of the part it stands in", async ({ page, visit }) => {
+  await visit("collapsible/InsideAnother");
+  await expect(button(page)).toHaveClass(/cn-sidebar-menu-button/);
+  await expectClosed(page);
+  await button(page).click();
+  await expectOpen(page);
+});

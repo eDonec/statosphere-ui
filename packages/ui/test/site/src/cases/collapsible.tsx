@@ -1,5 +1,6 @@
 import { Button } from "@statosphere/ui/button";
 import { Collapsible, CollapsibleContent, type CollapsibleContentProps, type CollapsibleProps, CollapsibleTrigger } from "@statosphere/ui/collapsible";
+import { SidebarMenuButton } from "@statosphere/ui/sidebar";
 import { record } from "../record";
 
 const styles = `
@@ -168,3 +169,12 @@ export function ControlledStill() {
     </div>
   );
 }
+
+export const InsideAnother = () => (
+  <Collapsible data-testid="root">
+    <SidebarMenuButton class="w-fit" render={<CollapsibleTrigger />}>
+      Trigger
+    </SidebarMenuButton>
+    <CollapsibleContent data-testid="panel">This is panel content</CollapsibleContent>
+  </Collapsible>
+);

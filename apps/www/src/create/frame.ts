@@ -14,7 +14,7 @@ const dress = (): void => {
     popup.classList.toggle("cn-menu-translucent", menu.endsWith("translucent"));
   }
   const { style = "", font = "", heading = "" } = root.dataset;
-  const names: Record<string, string> = { style, font, body: font, heading: heading === "inherit" ? font : heading };
+  const names: Record<string, string> = { style, font, body: font, heading };
   for (const place of document.querySelectorAll<HTMLElement>("[data-design]")) place.textContent = titleOf(names[place.dataset.design!]!);
 };
 

@@ -132,7 +132,7 @@ export default function MenubarRtl() {
     <Menubar class="w-72" dir={dir}>
       <MenubarMenu>
         <MenubarTrigger>{t.file}</MenubarTrigger>
-        <MenubarContent dir={dir} align={dir === "rtl" ? "end" : "start"}>
+        <MenubarContent dir={dir}>
           <MenubarGroup>
             <MenubarItem>
               {t.newTab} <MenubarShortcut>⌘T</MenubarShortcut>
@@ -165,7 +165,7 @@ export default function MenubarRtl() {
       </MenubarMenu>
       <MenubarMenu>
         <MenubarTrigger>{t.edit}</MenubarTrigger>
-        <MenubarContent dir={dir} align={dir === "rtl" ? "end" : "start"} data-lang={dir === "rtl" ? language : undefined}>
+        <MenubarContent dir={dir} data-lang={dir === "rtl" ? language : undefined}>
           <MenubarGroup>
             <MenubarItem>
               {t.undo} <MenubarShortcut>⌘Z</MenubarShortcut>
@@ -201,7 +201,7 @@ export default function MenubarRtl() {
       </MenubarMenu>
       <MenubarMenu>
         <MenubarTrigger>{t.view}</MenubarTrigger>
-        <MenubarContent class="w-44" dir={dir} align={dir === "rtl" ? "end" : "start"} data-lang={dir === "rtl" ? language : undefined}>
+        <MenubarContent class="w-44" dir={dir} data-lang={dir === "rtl" ? language : undefined}>
           <MenubarGroup>
             <MenubarCheckboxItem>{t.bookmarksBar}</MenubarCheckboxItem>
             <MenubarCheckboxItem checked>{t.fullUrls}</MenubarCheckboxItem>
@@ -227,7 +227,7 @@ export default function MenubarRtl() {
       </MenubarMenu>
       <MenubarMenu>
         <MenubarTrigger>{t.profiles}</MenubarTrigger>
-        <MenubarContent dir={dir} align={dir === "rtl" ? "end" : "start"} data-lang={dir === "rtl" ? language : undefined}>
+        <MenubarContent dir={dir} data-lang={dir === "rtl" ? language : undefined}>
           <MenubarRadioGroup defaultValue="benoit">
             <MenubarRadioItem value="andy">{t.andy}</MenubarRadioItem>
             <MenubarRadioItem value="benoit">{t.benoit}</MenubarRadioItem>

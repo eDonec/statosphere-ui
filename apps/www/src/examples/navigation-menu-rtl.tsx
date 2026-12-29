@@ -133,7 +133,7 @@ export default function NavigationMenuRtl() {
   const t = texts[language];
 
   return (
-    <NavigationMenu dir={dir} align={dir === "rtl" ? "end" : "start"}>
+    <NavigationMenu dir={dir}>
       <NavigationMenuList>
         <NavigationMenuItem>
           <NavigationMenuTrigger>{t.gettingStarted}</NavigationMenuTrigger>

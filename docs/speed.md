@@ -26,9 +26,11 @@ Run them from the root of the repository.
 
 Options of `run.ts`: `--only dialog,select`, `--loads 8`, `--later 2`, `--cpu 1,4`, `--folder <built site>`, `--as <name of the result>`, `--seconds 190`. A run stops starting scenarios after `--seconds` and the next run goes on where it stopped, because a result that holds a scenario is not measured again.
 
+Options of `site.ts`: `--loads 10`, `--cpu 1`, `--folder`, `--as`, `--part nav` to leave the scrolling out, and `--channel chromium`. Without a channel the script runs Playwright's headless shell, which cannot restore a page from the back-forward cache, so there "back" loads the page again. With `--channel chromium` it runs the full Chromium without a window and leaves that cache on, as a visitor's browser has it; at normal speed it opens no DevTools session of its own. The result holds for every back whether the page came from the cache.
+
 ## A new scenario
 
-`bench/speed/scenarios.ts` holds the list. A popup is `popup("dialog")`, which presses the first visible `[data-slot=dialog-trigger]` in a preview and closes with Escape. Anything else is `change(name, act, signature)`: the act, and a function as text that returns a string which differs once the result is there. `odd` gives a step another act for every second use, for a control that would not change on the same act twice.
+`bench/speed/scenarios.ts` holds the list. A popup is `popup("dialog")`, which presses the first visible `[data-slot=dialog-trigger]` in a preview and closes with Escape. Where the two docs sites mark the trigger differently, `label` names the button by its text, as in `popup("dialog", { label: "Open Dialog" })`; the pages of `bench/site` keep the selector. Anything else is `change(name, act, signature)`: the act, and a function as text that returns a string which differs once the result is there. `odd` gives a step another act for every second use, for a control that would not change on the same act twice.
 
 ## Times and counts
 
@@ -38,7 +40,7 @@ Milliseconds are only worth reading from a machine that does nothing else. Eleme
 
 Ours is the production build of commit 4f6982cc, served from localhost. shadcn's is its live site, ui.shadcn.com under `docs/components/base/`, over the network. A press on a loaded page needs no network on ours; on shadcn's a first use may fetch code. Chromium of Playwright without a window, 1400 by 1000, Windows 11 with 24 processors, processor at normal speed. All times are medians in milliseconds from the input event to after the frame that first shows the result.
 
-Both pages are pressed with the same selector, which takes the first visible match inside a preview. The pages differ in size: the elements restyled show how much of the page a press touches.
+Both pages are pressed with the same selector, which takes the first visible match inside a preview. In seven rows of this run that was not the same example. shadcn's first examples render the trigger as its `Button`, which carries `data-slot="button"`, so on its pages the selector first matched the last example, the right-to-left one: dialog, alert dialog, sheet, popover, hover card and tooltip compare our first example with shadcn's right-to-left example of the same component on the same page. The drawer row compares two different drawers and is not to be quoted: ours pressed "Open Left Drawer", because the first drawer example is not ported, and shadcn's pressed "Open Drawer". Every other row presses the same example. Runs after this one name the button of these seven rows by its label, so both sites press the same example. The pages differ in size: the elements restyled show how much of the page a press touches.
 
 ### Every row
 

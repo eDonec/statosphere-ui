@@ -1,7 +1,7 @@
 export type Act =
-  | { kind: "click"; target: string; button?: "right"; nth?: number }
+  | { kind: "click"; target: string; button?: "right"; nth?: number; label?: string }
   | { kind: "key"; key: string }
-  | { kind: "hover"; target: string }
+  | { kind: "hover"; target: string; label?: string }
   | { kind: "leave" }
   | { kind: "type"; target: string; text: string };
 
@@ -24,17 +24,25 @@ export interface Scenario {
 
 const slot = (name: string): string => `[data-slot=${name}]`;
 
-const popup = (name: string, options: { trigger?: string; content?: string; open?: Act; page?: string; close?: Act } = {}): Scenario => {
+const popup = (name: string, options: { trigger?: string; content?: string; open?: Act; page?: string; close?: Act; label?: string } = {}): Scenario => {
   const content = options.content ?? slot(`${name}-content`);
   return {
     name,
     page: options.page ?? name,
     steps: [
-      { name: "open", act: options.open ?? { kind: "click", target: options.trigger ?? slot(`${name}-trigger`) }, mode: "visible", selector: content },
+      { name: "open", act: options.open ?? { kind: "click", target: options.trigger ?? slot(`${name}-trigger`), label: options.label }, mode: "visible", selector: content },
       { name: "close", act: options.close ?? { kind: "key", key: "Escape" }, mode: "hidden", selector: content },
     ],
   };
 };
+
+export const pressed = (act: Extract<Act, { target: string }>, scope: string): string =>
+  scope && "label" in act && act.label
+    ? `${scope}button:text-is(${JSON.stringify(act.label)})`
+    : act.target
+        .split(", ")
+        .map((part) => (part.startsWith("header") ? part : `${scope}${part}`))
+        .join(", ");
 
 const change = (name: string, act: Act, signature: string, page = name, step = "use", odd?: Act): Scenario => ({ name, page, steps: [{ name: step, act, mode: "change", odd }], signature });
 
@@ -43,19 +51,19 @@ const states = (selector: string): string =>
   `() => [...${scope}.querySelectorAll(${JSON.stringify(selector)})].map((e) => [e.getAttribute("aria-expanded"), e.getAttribute("aria-checked"), e.getAttribute("aria-selected"), e.checked, e.hasAttribute("data-checked"), e.hasAttribute("data-open"), e.closest("details")?.open, e.checkVisibility()].join()).join("|")`;
 
 export const scenarios: Scenario[] = [
-  popup("dialog"),
-  popup("alert-dialog"),
-  popup("sheet"),
-  popup("drawer"),
-  popup("popover"),
+  popup("dialog", { label: "Open Dialog" }),
+  popup("alert-dialog", { label: "Show Dialog" }),
+  popup("sheet", { label: "Open" }),
+  popup("drawer", { label: "Open Left Drawer" }),
+  popup("popover", { label: "Open popover" }),
   popup("select"),
   popup("dropdown-menu"),
   popup("context-menu", { open: { kind: "click", target: slot("context-menu-trigger"), button: "right" } }),
   popup("menubar"),
   popup("navigation-menu"),
   popup("combobox", { trigger: `${slot("combobox")} input, ${slot("combobox-input")} input, input${slot("combobox-input")}, ${slot("combobox-trigger")}` }),
-  popup("tooltip", { open: { kind: "hover", target: slot("tooltip-trigger") }, close: { kind: "leave" } }),
-  popup("hover-card", { open: { kind: "hover", target: slot("hover-card-trigger") }, close: { kind: "leave" } }),
+  popup("tooltip", { open: { kind: "hover", target: slot("tooltip-trigger"), label: "Hover" }, close: { kind: "leave" } }),
+  popup("hover-card", { open: { kind: "hover", target: slot("hover-card-trigger"), label: "Hover Here" }, close: { kind: "leave" } }),
   {
     name: "toast",
     page: "sonner",

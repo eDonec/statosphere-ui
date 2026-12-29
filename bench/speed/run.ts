@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { setTimeout as wait } from "node:timers/promises";
 import { type Browser, type BrowserContext, chromium, type Page } from "@playwright/test";
 import { probe, type Seen, type Watch } from "./probe.ts";
-import { type Scenario, scenarios, type Step } from "./scenarios.ts";
+import { pressed, type Scenario, scenarios, type Step } from "./scenarios.ts";
 import { marks, type Split, split, type TraceEvent } from "./trace.ts";
 
 export interface Sample {
@@ -44,11 +44,7 @@ const input = { click: "pointerdown", key: "keydown", hover: "pointermove", leav
 async function act(page: Page, act: Step["act"], scope: string): Promise<() => Promise<void>> {
   if (act.kind === "key") return () => page.keyboard.press(act.key);
   if (act.kind === "leave") return () => page.mouse.move(3, 500);
-  const selector = act.target
-    .split(", ")
-    .map((part) => (part.startsWith("header") ? part : `${scope}${part}`))
-    .join(", ");
-  const found = page.locator(selector).filter({ visible: true }).nth("nth" in act ? (act.nth ?? 0) : 0);
+  const found = page.locator(pressed(act, scope)).filter({ visible: true }).nth("nth" in act ? (act.nth ?? 0) : 0);
   await found.scrollIntoViewIfNeeded({ timeout: 5000 });
   const box = (await found.boundingBox())!;
   const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];

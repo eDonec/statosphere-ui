@@ -160,6 +160,7 @@ for (const { kind, name, open, close, modal } of kinds) {
       await expect.poll(() => states(calls)).toEqual([false]);
       await settled(page);
       await expect(popup(page)).toBeVisible();
+      expect(await states(calls)).toEqual([false]);
     });
 
     if (!modal) return;

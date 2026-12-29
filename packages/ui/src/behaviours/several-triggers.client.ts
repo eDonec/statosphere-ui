@@ -1,5 +1,5 @@
 import { follow } from "./follow";
-import { triggersOf } from "./popup";
+import { meet } from "./meet";
 
 export default (_: HTMLElement, { of: id }: { of: string }) => {
   const popup = document.getElementById(id)!;
@@ -10,13 +10,15 @@ export default (_: HTMLElement, { of: id }: { of: string }) => {
     const trigger = pressed ?? document.getElementById(popup.dataset.trigger ?? "");
     if (trigger) follow(popup, trigger, false);
   };
-  document.addEventListener(
-    "click",
-    ({ target }) => {
-      pressed = [...triggersOf(popup)].find((trigger) => trigger.contains(target as Node));
-      setTimeout(() => (pressed = undefined));
-    },
-    options,
+  meet(popup, stop.signal, (trigger) =>
+    trigger.addEventListener(
+      "click",
+      () => {
+        pressed = trigger;
+        setTimeout(() => (pressed = undefined));
+      },
+      options,
+    ),
   );
   popup.addEventListener("beforetoggle", ({ target, newState }) => target === popup && newState === "open" && turn(), options);
   if (popup.matches(":popover-open")) turn();

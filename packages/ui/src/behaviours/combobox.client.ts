@@ -2,6 +2,7 @@ import { choice, isOff as off, labelled, nameOf, optionAt } from "./choice";
 import { partsOf } from "./parts";
 import { clickedOutside, isRtl, reflect, resized, seen } from "./popup";
 import { isLetter, typeahead } from "./typeahead";
+import { whileOpen } from "./while-open";
 
 export interface ComboboxOptions {
   plain?: boolean;
@@ -297,6 +298,19 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
   });
   listen(list, "pointerleave", (event) => event.pointerType !== "touch" && moved && point());
 
+  const release = (event: PointerEvent): void => {
+    if (!pressed) return;
+    const { target, clientX: x, clientY: y } = event;
+    const near = triggers.some((trigger) => {
+      const box = trigger.getBoundingClientRect();
+      return trigger.contains(target as Node) || (x >= box.left - 2 && x <= box.right + 2 && y >= box.top - 2 && y <= box.bottom + 2);
+    });
+    const option = popup.contains(target as Node) ? optionAt(target) : null;
+    if (option && option === active) option.click();
+    if (inside && !near && !popup.contains(target as Node)) hide();
+    const ended = pressed;
+    setTimeout(() => pressed === ended && (pressed = 0));
+  };
   for (const trigger of triggers) {
     if (!inside) {
       trigger.tabIndex = -1;
@@ -307,6 +321,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
       touched(event);
       if (event.pointerType !== "mouse" || event.button || event.ctrlKey || event.defaultPrevented || isOpen() || trigger.disabled) return;
       pressed = event.timeStamp;
+      document.addEventListener("pointerup", release, { signal, once: true });
       show();
     });
     listen(trigger, "mousedown", (event) => {
@@ -334,26 +349,16 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
       event.stopPropagation();
     });
   }
-  listen(document, "pointerup", (event) => {
-    if (!pressed) return;
-    const { target, clientX: x, clientY: y } = event;
-    const near = triggers.some((trigger) => {
-      const box = trigger.getBoundingClientRect();
-      return trigger.contains(target as Node) || (x >= box.left - 2 && x <= box.right + 2 && y >= box.top - 2 && y <= box.bottom + 2);
-    });
-    const option = popup.contains(target as Node) ? optionAt(target) : null;
-    if (option && option === active) option.click();
-    if (inside && !near && !popup.contains(target as Node)) hide();
-    const ended = pressed;
-    setTimeout(() => pressed === ended && (pressed = 0));
-  });
   const parts = (): (Element | null | undefined)[] => [input, chips, ...triggers, ...clears];
-  listen(document, "pointerdown", ({ target }) => {
-    if (inline || !isOpen() || [popup, ...parts()].some((part) => part?.contains(target as Node))) return;
+  const away = ({ target }: Event): void => {
+    if ([popup, ...parts()].some((part) => part?.contains(target as Node))) return;
     hide();
     if (inside && !isOpen()) document.addEventListener("pointerup", () => document.activeElement === document.body && button?.focus({ preventScroll: true }), { signal, once: true });
-  }, true);
-  if (!inline) clickedOutside(popup, parts, signal, hide);
+  };
+  if (!inline) {
+    whileOpen(popup, signal, (signal) => document.addEventListener("pointerdown", away, { signal, capture: true }));
+    clickedOutside(popup, parts, signal, hide);
+  }
 
   for (const part of clears) {
     listen(part, "mousedown", (event) => event.preventDefault());

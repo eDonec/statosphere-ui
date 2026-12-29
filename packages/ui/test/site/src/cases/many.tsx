@@ -10,6 +10,8 @@ import { Field, FieldLabel } from "@statosphere/ui/field";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@statosphere/ui/hover-card";
 import { Input } from "@statosphere/ui/input";
 import { Label } from "@statosphere/ui/label";
+import { Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarTrigger } from "@statosphere/ui/menubar";
+import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from "@statosphere/ui/navigation-menu";
 import { Popover, PopoverContent, PopoverTrigger } from "@statosphere/ui/popover";
 import { RadioGroup, RadioGroupItem } from "@statosphere/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@statosphere/ui/select";
@@ -24,6 +26,9 @@ const choices = fruits.map((fruit) => ({ label: fruit, value: fruit }));
 function Sizes({ onSize }: { onSize: (size: number) => void }) {
   return (
     <p>
+      <button type="button" onClick={() => onSize(1)}>
+        One
+      </button>
       <button type="button" onClick={() => onSize(50)}>
         Fifty
       </button>
@@ -98,6 +103,40 @@ export function Menus() {
         {rows.map((row) => (
           <li key={row}>
             <DropdownMenu><DropdownMenuTrigger>Open</DropdownMenuTrigger><DropdownMenuContent><DropdownMenuItem>One</DropdownMenuItem></DropdownMenuContent></DropdownMenu>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export function Menubars() {
+  let count = $state(0);
+  const rows = $derived(Array.from({ length: count }, (_, row) => row));
+  return (
+    <div>
+      <Sizes onSize={(size) => (count = size)} />
+      <ul>
+        {rows.map((row) => (
+          <li key={row}>
+            <Menubar><MenubarMenu><MenubarTrigger>File</MenubarTrigger><MenubarContent><MenubarItem>New</MenubarItem></MenubarContent></MenubarMenu></Menubar>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export function NavigationMenus() {
+  let count = $state(0);
+  const rows = $derived(Array.from({ length: count }, (_, row) => row));
+  return (
+    <div>
+      <Sizes onSize={(size) => (count = size)} />
+      <ul>
+        {rows.map((row) => (
+          <li key={row}>
+            <NavigationMenu><NavigationMenuList><NavigationMenuItem><NavigationMenuTrigger>More</NavigationMenuTrigger><NavigationMenuContent><NavigationMenuLink href="#there">There</NavigationMenuLink></NavigationMenuContent></NavigationMenuItem></NavigationMenuList></NavigationMenu>
           </li>
         ))}
       </ul>

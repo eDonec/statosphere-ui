@@ -1,4 +1,5 @@
 import { opener } from "./popup";
+import { whileOpen } from "./while-open";
 
 function reach(element: Element): { x: number; y: number; width: number; height: number } {
   const box = element.getBoundingClientRect();
@@ -8,8 +9,23 @@ function reach(element: Element): { x: number; y: number; width: number; height:
   return { x: box.x - (width - box.width) / 2, y: box.y - (height - box.height) / 2, width, height };
 }
 
+function swallow(): void {
+  const stop = new AbortController();
+  const options = { signal: stop.signal, capture: true };
+  document.addEventListener(
+    "click",
+    (event) => {
+      if (!event.detail) return;
+      stop.abort();
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    },
+    options,
+  );
+  setTimeout(() => stop.signal.aborted || document.addEventListener("pointerdown", () => stop.abort(), options));
+}
+
 export function shield(popup: HTMLElement, signal: AbortSignal): (event: Pick<ToggleEvent, "target" | "newState">) => void {
-  let held = false;
   const layers: HTMLElement[] = [];
   let watched: Element | undefined;
   let last: DOMRect | undefined;
@@ -80,25 +96,11 @@ export function shield(popup: HTMLElement, signal: AbortSignal): (event: Pick<To
   };
   popup.addEventListener("beforetoggle", turn, { signal });
   popup.addEventListener("toggle", turn, { signal });
-  addEventListener("resize", cover, { signal });
   new MutationObserver(cover).observe(popup, { attributeFilter: ["data-hovered"] });
   signal.addEventListener("abort", uncover);
-  document.addEventListener(
-    "pointerdown",
-    ({ target }) => {
-      held = blocks() && popup.matches(":popover-open") && !popup.contains(target as Node) && !(target as Element).closest("[popovertarget],input");
-    },
-    { signal, capture: true },
-  );
-  document.addEventListener(
-    "click",
-    (event) => {
-      if (!held || !event.detail) return;
-      held = false;
-      event.preventDefault();
-      event.stopImmediatePropagation();
-    },
-    { signal, capture: true },
-  );
+  whileOpen(popup, signal, (signal) => {
+    addEventListener("resize", cover, { signal });
+    document.addEventListener("pointerdown", ({ target }) => blocks() && !popup.contains(target as Node) && !(target as Element).closest("[popovertarget],input") && swallow(), { signal, capture: true });
+  });
   return turn;
 }

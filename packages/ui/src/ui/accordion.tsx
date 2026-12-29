@@ -2,6 +2,7 @@ import refuseClick from "../behaviours/refuse-click.client";
 import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
 import type { Props } from "../lib/props";
+import { Box, type Render } from "../lib/slot";
 
 export type AccordionValue = string | number;
 
@@ -141,11 +142,11 @@ export function AccordionTrigger({ class: look, children, disabled: own = false,
   );
 }
 
-export function AccordionContent({ class: look, children, ...props }: Props<"div">) {
+export function AccordionContent({ class: look, render, children, ...props }: Props<"div"> & { render?: Render }) {
   const { id, disabled } = $use(AccordionPart);
   return (
-    <div role="region" aria-labelledby={`${id}-heading`} data-slot="accordion-content" data-disabled={disabled || undefined} class="cn-accordion-content min-h-0 overflow-hidden" {...props}>
+    <Box render={render} role="region" aria-labelledby={`${id}-heading`} data-slot="accordion-content" data-disabled={disabled || undefined} class="cn-accordion-content min-h-0 overflow-hidden" {...props}>
       <div class={cn("cn-accordion-content-inner [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4", look)}>{children}</div>
-    </div>
+    </Box>
   );
 }

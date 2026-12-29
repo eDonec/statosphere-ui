@@ -1,6 +1,7 @@
 import keys from "../behaviours/tabs.client";
 import { cn } from "../lib/cn";
 import type { Props } from "../lib/props";
+import { type Attributes, Part, type Render } from "../lib/slot";
 import { type VariantProps, variants } from "../lib/variants";
 
 type Value = string | number;
@@ -73,22 +74,21 @@ export const tabsListVariants = variants(
   { variants: looks, defaults: { variant: "default" } },
 );
 
-export type TabsListProps = Props<"div"> & VariantProps<typeof tabsListVariants> & { activateOnFocus?: boolean; loopFocus?: boolean };
+export type TabsListProps = Props<"div"> & { render?: Render } & VariantProps<typeof tabsListVariants> & { activateOnFocus?: boolean; loopFocus?: boolean };
 
-export function TabsList({ class: look, variant = "default", activateOnFocus = false, loopFocus = true, ...props }: TabsListProps) {
+export function TabsList({ class: look, variant = "default", activateOnFocus = false, loopFocus = true, render, children, ...props }: TabsListProps) {
   const { orientation } = $use(TabsRoot);
   const vertical = orientation === "vertical" || undefined;
-  return (
-    <div
-      role="tablist"
-      data-slot="tabs-list"
-      data-variant={variant}
-      data-orientation={orientation}
-      aria-orientation={vertical && "vertical"}
-      class={cn(tabsListVariants({ variant }), look)}
-      {...props}
-      use={keys.with({ activate: activateOnFocus || undefined, still: !loopFocus || undefined, vertical })}
-    />
+  const attributes = { role: "tablist", "data-slot": "tabs-list", "data-variant": variant, "data-orientation": orientation, "aria-orientation": vertical && "vertical", class: cn(tabsListVariants({ variant }), look) } as const;
+  const options = { activate: activateOnFocus || undefined, still: !loopFocus || undefined, vertical } as const;
+  return render ? (
+    <Part render={render} attributes={{ ...attributes, ...props, use: keys.with(options) } as Attributes}>
+      {children}
+    </Part>
+  ) : (
+    <div {...attributes} {...props} use={keys.with(options)}>
+      {children}
+    </div>
   );
 }
 

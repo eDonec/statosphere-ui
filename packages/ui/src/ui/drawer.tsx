@@ -3,7 +3,7 @@ import drawer from "../behaviours/drawer.client";
 import { cn } from "../lib/cn";
 import { Modal, ModalClose, ModalDescription, ModalOverlay, ModalPortal, ModalRoot, type ModalRootProps, ModalTitle, ModalTrigger, type ModalTriggerProps, naming } from "../lib/modal";
 import type { Props } from "../lib/props";
-import type { PartProps, Render } from "../lib/slot";
+import { type Attributes, Part, type PartProps, type Render } from "../lib/slot";
 
 export type DrawerDirection = "up" | "down" | "left" | "right";
 export type DrawerSnapPoint = number | string;
@@ -114,8 +114,12 @@ export function DrawerSwipeHandle({ class: look, ...props }: Props<"div">) {
   );
 }
 
-function DrawerPopup({ children, points, start, step, ...props }: Props<"div"> & Pick<Swiping, "points" | "start" | "step"> & { children?: Children }) {
-  return (
+function DrawerPopup({ render, children, points, start, step, ...props }: Props<"div"> & Pick<Swiping, "points" | "start" | "step"> & { render?: Render | undefined; children?: Children }) {
+  return render ? (
+    <Part render={render} attributes={{ "data-slot": "drawer-popup", tabindex: -1, autofocus: true, ...props, use: drawer.with({ points, start, step }) } as Attributes}>
+      {children}
+    </Part>
+  ) : (
     <div data-slot="drawer-popup" tabindex={-1} autofocus {...props} use={drawer.with({ points, start, step })}>
       {children}
     </div>
@@ -129,8 +133,9 @@ export function DrawerContent({
   "aria-label": label,
   "aria-labelledby": labelledby,
   "aria-describedby": describedby,
+  render,
   ...props
-}: Props<"div">) {
+}: Props<"div"> & { render?: Render }) {
   const { id, modal } = $use(Modal);
   const { direction, handle, points, start, step } = $use(Swiping);
   const snaps = points.length > 0 || undefined;
@@ -138,6 +143,7 @@ export function DrawerContent({
     <DrawerPortal {...naming({ role, "aria-label": label, "aria-labelledby": labelledby, "aria-describedby": describedby }, id)}>
       <div data-slot="drawer-viewport" data-modal={`${modal}`} class="pointer-events-none fixed inset-0 z-50 select-none">
         <DrawerPopup
+          render={render}
           points={points}
           start={start}
           step={step}

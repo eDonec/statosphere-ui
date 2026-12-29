@@ -44,13 +44,27 @@ export function HoverCardTrigger({ render, delay = 600, closeDelay = 300, style,
   );
 }
 
-export type HoverCardContentProps = Omit<Props<"div">, "id"> & Placement;
+export type HoverCardContentProps = Omit<Props<"div">, "id"> & Placement & { render?: Render };
 
-export function HoverCardContent({ side = "bottom", align = "center", sideOffset = 4, alignOffset = 4, class: look, style, ...props }: HoverCardContentProps) {
+function HoverCardPopup({ render, options, children, ...props }: Props<"div"> & { render?: Render | undefined; options: { open?: true | undefined } }) {
+  return render ? (
+    <Part render={render} attributes={{ ...props, use: hover.with(options) } as Attributes}>
+      {children}
+    </Part>
+  ) : (
+    <div {...props} use={hover.with(options)}>
+      {children}
+    </div>
+  );
+}
+
+export function HoverCardContent({ side = "bottom", align = "center", sideOffset = 4, alignOffset = 4, class: look, style, render, children, ...props }: HoverCardContentProps) {
   const { id, open } = $use(HoverCardContext);
   return (
     <div class="anchoring">
-      <div
+      <HoverCardPopup
+        render={render}
+        options={{ open: open || undefined }}
         id={id}
         popover="manual"
         data-slot="hover-card-content"
@@ -59,8 +73,9 @@ export function HoverCardContent({ side = "bottom", align = "center", sideOffset
         class={cn(placed(side, align), "any-side cn-hover-card-content cn-hover-card-content-logical z-50 origin-(--transform-origin) outline-hidden", look)}
         style={styled(offsets(`--${id}`, sideOffset, alignOffset), style)}
         {...props}
-        use={hover.with({ open: open || undefined })}
-      />
+      >
+        {children}
+      </HoverCardPopup>
     </div>
   );
 }

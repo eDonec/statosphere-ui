@@ -1,13 +1,20 @@
+import assert from "node:assert/strict";
+import { describe, test } from "node:test";
+import { render } from "statosphere/test";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@statosphere/ui/accordion";
 import { AlertDialog, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from "@statosphere/ui/alert-dialog";
+import { Collapsible, CollapsibleContent } from "@statosphere/ui/collapsible";
+import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxGroup, ComboboxInput, ComboboxLabel, ComboboxList } from "@statosphere/ui/combobox";
 import { ContextMenu, ContextMenuContent, ContextMenuGroup, ContextMenuItem, ContextMenuLabel } from "@statosphere/ui/context-menu";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@statosphere/ui/dialog";
 import { Drawer, DrawerContent, DrawerDescription, DrawerTitle } from "@statosphere/ui/drawer";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "@statosphere/ui/dropdown-menu";
-import { HoverCard, HoverCardTrigger } from "@statosphere/ui/hover-card";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from "@statosphere/ui/dropdown-menu";
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@statosphere/ui/hover-card";
 import { Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from "@statosphere/ui/popover";
 import { Select, SelectContent, SelectGroup, SelectLabel, SelectScrollDownButton, SelectScrollUpButton } from "@statosphere/ui/select";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@statosphere/ui/sheet";
-import { Tooltip, TooltipTrigger } from "@statosphere/ui/tooltip";
+import { Tabs, TabsList } from "@statosphere/ui/tabs";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@statosphere/ui/tooltip";
 import { conformance } from "./conformance";
 
 type Wrap = (part: JSX.Element) => JSX.Element;
@@ -58,6 +65,23 @@ const inSelectContent: Wrap = (part) => (
     <SelectContent>{part}</SelectContent>
   </Select>
 );
+const inSub: Wrap = (part) => inMenuContent(<DropdownMenuSub>{part}</DropdownMenuSub>);
+const inCombobox: Wrap = (part) => (
+  <Combobox>
+    <ComboboxInput />
+    {part}
+  </Combobox>
+);
+const inComboboxContent: Wrap = (part) => inCombobox(<ComboboxContent>{part}</ComboboxContent>);
+const inComboboxList: Wrap = (part) => inComboboxContent(<ComboboxList>{part}</ComboboxList>);
+const inAccordion: Wrap = (part) => (
+  <Accordion>
+    <AccordionItem value="a">
+      <AccordionTrigger>A</AccordionTrigger>
+      {part}
+    </AccordionItem>
+  </Accordion>
+);
 const inSelectGroup: Wrap = (part) => inSelectContent(<SelectGroup>{part}</SelectGroup>);
 
 conformance("DialogTrigger", DialogTrigger, { wrap: inDialog });
@@ -69,6 +93,7 @@ conformance("AlertDialogTitle", AlertDialogTitle, { wrap: inAlert });
 conformance("AlertDialogDescription", AlertDialogDescription, { wrap: inAlert });
 conformance("SheetTitle", SheetTitle, { wrap: inSheet });
 conformance("SheetDescription", SheetDescription, { wrap: inSheet });
+conformance("DrawerContent", DrawerContent, { wrap: inDrawer });
 conformance("DrawerTitle", DrawerTitle, { wrap: inDrawer });
 conformance("DrawerDescription", DrawerDescription, { wrap: inDrawer });
 conformance("PopoverTrigger", PopoverTrigger, { wrap: inPopover });
@@ -89,3 +114,25 @@ conformance("SelectGroup", SelectGroup, { wrap: inSelectContent });
 conformance("SelectLabel", SelectLabel, { wrap: inSelectGroup });
 conformance("SelectScrollUpButton", SelectScrollUpButton, { wrap: inSelectContent });
 conformance("SelectScrollDownButton", SelectScrollDownButton, { wrap: inSelectContent });
+conformance("HoverCardContent", HoverCardContent, { wrap: (part) => <HoverCard>{part}</HoverCard> });
+conformance("TooltipContent", TooltipContent, { wrap: (part) => <Tooltip>{part}</Tooltip> });
+conformance("DropdownMenuContent", DropdownMenuContent, { wrap: inMenu });
+conformance("DropdownMenuSubTrigger", DropdownMenuSubTrigger, { wrap: inSub });
+conformance("DropdownMenuSubContent", DropdownMenuSubContent, { wrap: inSub });
+conformance("ContextMenuContent", ContextMenuContent, { wrap: (part) => <ContextMenu>{part}</ContextMenu> });
+conformance("AccordionContent", AccordionContent, { wrap: inAccordion, inner: "cn-accordion-content-inner" });
+conformance("CollapsibleContent", CollapsibleContent, { wrap: (part) => <Collapsible>{part}</Collapsible> });
+conformance("TabsList", TabsList, { wrap: (part) => <Tabs>{part}</Tabs> });
+conformance("ComboboxContent", ComboboxContent, { wrap: inCombobox });
+conformance("ComboboxList", ComboboxList, { wrap: inComboboxContent });
+conformance("ComboboxEmpty", ComboboxEmpty, { wrap: inComboboxContent });
+conformance("ComboboxGroup", ComboboxGroup, { wrap: inComboboxList });
+conformance("ComboboxLabel", ComboboxLabel, { wrap: (part) => inComboboxList(<ComboboxGroup>{part}</ComboboxGroup>) });
+
+describe("ComboboxEmpty", () => {
+  test("is the element that a render writes, with its role and its text", async () => {
+    const { html } = await render(inComboboxContent(<ComboboxEmpty render={(props) => <p {...props} data-testid="custom-empty" />}>No results</ComboboxEmpty>));
+    assert.match(html, /<p (?=[^>]*role="status")(?=[^>]*data-testid="custom-empty")[^>]*>No results<\/p>/);
+    assert.equal(html.match(/role="status"/g)?.length, 1);
+  });
+});

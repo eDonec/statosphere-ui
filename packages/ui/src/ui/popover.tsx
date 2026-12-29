@@ -79,37 +79,44 @@ export function PopoverTrigger({ openOnHover = false, delay = 300, closeDelay = 
   );
 }
 
-const content = "any-side cn-popover-content cn-popover-content-logical z-50 w-72 origin-(--transform-origin) outline-hidden";
-
 export type PopoverContentProps = Omit<Props<"div">, "id"> & Placement & { render?: Render; initialFocus?: string | false; finalFocus?: string | false };
+
+function PopoverPopup({ render, options, children, ...props }: Props<"div"> & { render?: Render | undefined; options: { open?: true | undefined } }) {
+  return render ? (
+    <Part render={render} attributes={{ ...props, use: popover.with(options) } as Attributes}>
+      {children}
+    </Part>
+  ) : (
+    <div {...props} use={popover.with(options)}>
+      {children}
+    </div>
+  );
+}
 
 export function PopoverContent({ side = "bottom", align = "center", sideOffset = 4, alignOffset = 0, initialFocus, finalFocus, render, class: look, style, children, ...props }: PopoverContentProps) {
   const { id, modal, open } = $use(PopoverContext);
-  const attributes = {
-    id,
-    popover: "auto",
-    role: "dialog",
-    tabindex: -1,
-    "aria-labelledby": `${id}-title`,
-    "aria-describedby": `${id}-description`,
-    "data-slot": "popover-content",
-    "data-side": side,
-    "data-align": align,
-    "data-modal": modal ? "" : undefined,
-    "data-unfocused": initialFocus === false ? "" : undefined,
-    style: styled(offsets(`--${id}`, sideOffset, alignOffset), style),
-  } as const;
   return (
     <div class="anchoring">
-      {render ? (
-        <Part render={render} attributes={{ ...attributes, class: cn(placed(side, align), content, look), ...(props as Attributes), use: popover.with({ open: open || undefined }) } as Attributes}>
-          {children}
-        </Part>
-      ) : (
-        <div {...attributes} class={cn(placed(side, align), content, look)} {...props} use={popover.with({ open: open || undefined })}>
-          {children}
-        </div>
-      )}
+      <PopoverPopup
+        render={render}
+        options={{ open: open || undefined }}
+        id={id}
+        popover="auto"
+        role="dialog"
+        tabindex={-1}
+        aria-labelledby={`${id}-title`}
+        aria-describedby={`${id}-description`}
+        data-slot="popover-content"
+        data-side={side}
+        data-align={align}
+        data-modal={modal ? "" : undefined}
+        data-unfocused={initialFocus === false ? "" : undefined}
+        class={cn(placed(side, align), "any-side cn-popover-content cn-popover-content-logical z-50 w-72 origin-(--transform-origin) outline-hidden", look)}
+        style={styled(offsets(`--${id}`, sideOffset, alignOffset), style)}
+        {...props}
+      >
+        {children}
+      </PopoverPopup>
       {(initialFocus || finalFocus !== undefined) && <span hidden use={popoverFocus.with({ of: id, first: initialFocus, last: finalFocus })} />}
     </div>
   );

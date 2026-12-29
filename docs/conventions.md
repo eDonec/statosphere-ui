@@ -240,7 +240,7 @@ npm run pictures -- dropdown-menu-demo --click Open --press ArrowDown --style lu
 npm run pictures -- select-demo select-rtl --open --style all --both
 ```
 
-An open popover or hover card differs by 500 to 2700 pixels, and that is the smoothing of its text: the browser places ours, and Base UI moves its own with a transform to whole pixels. Measured on `popover-basic`, `popover-demo`, `popover-form`, `popover-rtl` and `hover-card-demo` in the eight styles, in light and in dark: every element and every line of text has the same size and stands within half a pixel, and only properties that place, move or hide the popup itself have other values. The exception is `popover-rtl` in lyra, where Base UI keeps 5 px to the edge of the window and turns to the other side.
+An open popover or hover card differs by 500 to 2700 pixels, and that is the smoothing of its text: the browser places ours, and Base UI moves its own with a transform to whole pixels. Measured on `popover-basic`, `popover-demo`, `popover-form`, `popover-rtl` and `hover-card-demo` in the eight styles, in light and in dark: every element and every line of text has the same size and stands within half a pixel, and only properties that place, move or hide the popup itself have other values.
 
 Builds the example of ours and the same file of the reference with React, opens both, and writes `.tmp/pictures/<name>-<style>.png`: ours, shadcn's and the difference in red. The number of pixels that differ is 0 for most, or some hundreds where text stands on a fraction of a pixel. When the accessibility trees differ, both are printed. Look at every example this way, in each style, in light and dark.
 

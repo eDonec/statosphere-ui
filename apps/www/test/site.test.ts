@@ -480,7 +480,7 @@ test("the boards of Sera have its look and answer", async ({ page }) => {
   await page.getByRole("menuitemradio", { name: "This month" }).click();
   await expect(page.getByRole("button", { name: "This month" })).toBeVisible();
 
-  const asset = page.locator("button[aria-pressed]").nth(2);
+  const asset = page.locator("button[aria-pressed]", { has: page.locator("p") }).nth(2);
   const name = await asset.locator("p").first().innerText();
   await asset.click();
   await expect(asset).toHaveAttribute("aria-pressed", "true");

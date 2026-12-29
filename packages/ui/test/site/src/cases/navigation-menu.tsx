@@ -293,7 +293,7 @@ export const Growing = () => (
 );
 
 export const Elsewhere = () => (
-  <div>
+  <div data-slot="navigation-menu">
     <NavigationMenuPositioner anchor="--spot" />
     <div style={{ position: "fixed", left: "400px", top: "300px", width: "100px", height: "20px", "anchor-name": "--spot" }}>Spot</div>
   </div>

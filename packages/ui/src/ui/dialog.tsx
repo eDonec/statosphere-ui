@@ -3,7 +3,7 @@ import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
 import { lasting, Modal, ModalClose, ModalDescription, type ModalFocus, ModalOverlay, ModalPortal, ModalRoot, type ModalRootProps, ModalTitle, ModalTrigger, type ModalTriggerProps, naming, type OverlayProps } from "../lib/modal";
 import type { Props } from "../lib/props";
-import type { PartProps, Render } from "../lib/slot";
+import type { ButtonPartProps, Render } from "../lib/slot";
 import { Button } from "./button";
 
 export type DialogProps = ModalRootProps;
@@ -16,7 +16,7 @@ export function DialogTrigger(props: ModalTriggerProps) {
   return <ModalTrigger data-slot="dialog-trigger" {...props} />;
 }
 
-export function DialogClose(props: PartProps) {
+export function DialogClose(props: ButtonPartProps) {
   return <ModalClose data-slot="dialog-close" {...props} />;
 }
 

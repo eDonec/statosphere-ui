@@ -3,7 +3,7 @@ import drawer from "../behaviours/drawer.client";
 import { cn } from "../lib/cn";
 import { Modal, ModalClose, ModalDescription, ModalOverlay, ModalPortal, ModalRoot, type ModalFocus, type ModalRootProps, ModalTitle, ModalTrigger, type ModalTriggerProps, naming, type OverlayProps } from "../lib/modal";
 import type { Props } from "../lib/props";
-import type { PartProps, Render } from "../lib/slot";
+import type { ButtonPartProps, Render } from "../lib/slot";
 
 export type DrawerDirection = "up" | "down" | "left" | "right";
 export type DrawerSnapPoint = number | string;
@@ -79,7 +79,7 @@ export function DrawerTrigger(props: ModalTriggerProps) {
   return <ModalTrigger data-slot="drawer-trigger" {...props} />;
 }
 
-export function DrawerClose(props: PartProps) {
+export function DrawerClose(props: ButtonPartProps) {
   return <ModalClose data-slot="drawer-close" {...props} />;
 }
 

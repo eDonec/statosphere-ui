@@ -1,19 +1,21 @@
 import { Slot } from "statosphere";
+import asButton from "../behaviours/as-button.client";
 import { cn } from "../lib/cn";
 import { show } from "../lib/collapsible";
 import type { Props } from "../lib/props";
-import type { PartProps, Render } from "../lib/slot";
+import type { ButtonPartProps, Render } from "../lib/slot";
 
 const CollapsibleRoot = $context<{ id: string; open: boolean; disabled: boolean }>();
 
-export type CollapsibleProps = { render?: Render } & Props<"div"> & {
+export type CollapsibleProps = Props<"div"> & {
+  render?: Render;
   defaultOpen?: boolean;
   disabled?: boolean;
   onOpenChange?: (open: boolean, event: Event) => void;
   open?: boolean | null;
 };
 
-export function Collapsible({ open = null, defaultOpen = false, disabled = false, onClick, onOpenChange, children, render, ...props }: CollapsibleProps) {
+export function Collapsible({ open = null, defaultOpen = false, disabled = false, onClick, onOpenChange, render, children, ...props }: CollapsibleProps) {
   const id = $id();
   let first = $state(open ?? defaultOpen);
   let own = $state(defaultOpen);
@@ -62,7 +64,7 @@ export function Collapsible({ open = null, defaultOpen = false, disabled = false
   );
 }
 
-export function CollapsibleTrigger({ disabled: own = false, render, children, ...props }: PartProps) {
+export function CollapsibleTrigger({ disabled: own = false, nativeButton = true, render, children, "aria-disabled": told, tabindex: stop, ...props }: ButtonPartProps) {
   const { id, open, disabled: off } = $use(CollapsibleRoot);
   const disabled = own || off;
   return (
@@ -72,10 +74,13 @@ export function CollapsibleTrigger({ disabled: own = false, render, children, ..
       data-collapsible-trigger=""
       data-panel-open={open ? "" : undefined}
       data-disabled={disabled ? "" : undefined}
-      aria-disabled={disabled || undefined}
+      role={nativeButton ? undefined : "button"}
+      use={nativeButton ? undefined : asButton}
       aria-expanded={open}
       aria-controls={open ? id : undefined}
       {...props}
+      aria-disabled={disabled || told}
+      tabindex={stop ?? (nativeButton ? undefined : disabled ? -1 : 0)}
     >
       {children}
     </Slot>

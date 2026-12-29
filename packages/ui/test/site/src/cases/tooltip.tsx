@@ -72,10 +72,14 @@ export const Opened = () => (
 export const Nested = () => (
   <TooltipProvider>
     <Room>
-      <Sample name="Outer" trigger={{ render: (props) => <div {...props} style={{ ...(props.style as object), padding: "40px", border: "1px solid" }} /> }}>
-        <Sample name="Inner" />
-        <Sample name="Quiet" root={{ disabled: true }} />
-      </Sample>
+      <Tooltip>
+        <TooltipTrigger render={<Area room="40px" />}>
+          Outer
+          <Sample name="Inner" />
+          <Sample name="Quiet" root={{ disabled: true }} />
+        </TooltipTrigger>
+        <TooltipContent>About Outer</TooltipContent>
+      </Tooltip>
     </Room>
   </TooltipProvider>
 );
@@ -157,14 +161,14 @@ export const Both = () => (
   </Room>
 );
 
-const area = (padding: string) => (props: RenderProps) => <div tabindex={0} {...props} style={{ ...(props.style as object), padding, border: "1px solid" }} />;
+const Area = ({ room, ...props }: RenderProps & { room: string }) => <div {...props} style={{ ...(props.style as object), padding: room, border: "1px solid" }} />;
 
 export const Deep = () => (
   <div style="padding: 200px">
     <Tooltip>
-      <TooltipTrigger delay={200} data-testid="outer" render={area("50px")}>
+      <TooltipTrigger delay={200} data-testid="outer" render={<Area room="50px" tabindex={0} />}>
         <Tooltip>
-          <TooltipTrigger delay={200} data-testid="middle" render={area("40px")}>
+          <TooltipTrigger delay={200} data-testid="middle" render={<Area room="40px" tabindex={0} />}>
             <Tooltip>
               <TooltipTrigger delay={200} data-testid="inner">
                 Inner

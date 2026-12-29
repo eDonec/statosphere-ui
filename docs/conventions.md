@@ -67,12 +67,24 @@ return <button {...props} class={`${own} ${looks.variant[variant]} ${looks.size[
 
 ## `render`: another element in place of ours
 
-Base UI's `render={<Button variant="outline" />}` stays. The outer part hands its attributes and children down in the context `Slot`, and the component in `render` takes them.
+A part that has `render` in shadcn or Base UI takes the same three things here: an element (`render={<a href="/docs/" />}`), a component (`render={<Button variant="outline" />}`) and a function (`render={(props) => <a {...props} />}`). `<Slot>` of StatoSphere does all three (`npx stato guide slot`):
 
-- A part that has `render` in shadcn returns `<Part render={render} attributes={…}>{children}</Part>` when `render` is given.
-- A component that may stand in a `render`, such as `Button`, reads `const slot = $use(Slot)`, spreads `{...slot?.attributes}` before `{...props}`, merges `slot?.attributes.class`, shows `children ?? slot?.children` and wraps its children in `<Slot.Provider value={null}>`.
-- A plain element cannot read a context, so it is a function: `render={(props) => <a href="/docs/" {...props} />}`. With a class of its own: `<span {...props} class={["inline-block", props.class]} />`. A plain element without a function (`render={<a href="/docs/" />}`) stops the build with an error that names the part: `Part` sees that nothing has read the slot. `docs/upstream/render-plain-element.md` asks for the form of Base UI.
-- In a function given to `render`, nothing may read state and no element may have a handler. Make it a component.
+```tsx
+export function ItemTitle({ class: look, render, children, ...props }: PartProps) {
+  return (
+    <Slot of={render ?? <div />} data-slot="item-title" {...props} class={cn("cn-item-title", look)}>
+      {children}
+    </Slot>
+  );
+}
+```
+
+- Let `{...props}` be the only spread. In a component that some page runs in the browser, a second one beside a live prop stops the build (SS1900). Write everything else out, with the condition inside the value: `tabindex={still ? 0 : undefined}`, `use={still ? refusePress : undefined}`.
+- What stands before `{...props}` is a default that the page can replace. What stands after it is ours, and has to join what the page gave: `class={cn("…", look)}`, `style={styled({ … }, style)}`, `onClick?.(event)` in the handler.
+- Classes and styles of the given element are joined with ours, its class first, as in Base UI. Both handlers run, the element's first. Its other attributes win.
+- Two parts may meet on one element, such as a tooltip around the trigger of a dialog. So a part never writes an attribute or a style that another part may need as well; see the anchors under "Positioning".
+- A function gets everything in `props`, and nothing is joined for it: `<a {...props} class={`mine ${props.class ?? ""}`} />`.
+- `ItemTitle` without `render` costs no byte more than a plain `<div>`.
 
 ## Icons
 
@@ -177,7 +189,7 @@ An indicator that shows only when ticked is in the page from the start: `<span c
 
 ## Positioning
 
-CSS anchor positioning, no script. `placed(side, align)` gives the classes and `offsets(anchor, sideOffset, alignOffset)` the style, both from `lib/placement.ts`. The trigger has `style={{ "anchor-name": "--" + id }}`. shadcn's variables keep their names: `--anchor-width`, `--available-height`, `--transform-origin`. When the popup had to flip, `reflect()` of `behaviours/popup.ts` corrects `data-side`; it also sets `aria-expanded` and `data-popup-side` on the triggers.
+CSS anchor positioning, no script. `placed(side, align)` gives the classes and `offsets(anchor, sideOffset, alignOffset)` the style, both from `lib/placement.ts`. A trigger never writes `anchor-name` itself, because two parts on one element would take it from each other. Each kind has a property of its own, and one rule in `ui.css` joins them: `--a-open` for what opens on a press (`--${id}`), `--a-over` for Tooltip and Hover Card (`--${id},`, with the comma), and `--a-now`, which `follow()` sets on the trigger that opened the popup last (`--${id}-now,`). shadcn's variables keep their names: `--anchor-width`, `--available-height`, `--transform-origin`. When the popup had to flip, `reflect()` of `behaviours/popup.ts` corrects `data-side`; it also sets `aria-expanded` and `data-popup-side` on the triggers.
 
 Chromium looks at the first five entries of `position-try-fallbacks` and at no other; Firefox and WebKit look at all. Put what matters among the first five. When none fits, the browser pushes the popup back into the window, over its trigger. An `any-side` popup has `unsafe` in `align-self` and stays at its trigger, on the side with more room (`--near`), as in Base UI. With the same room on both it keeps the side that was asked for (`--nearer` is the strict form, for the far side). Beside its trigger a popup with `align` start or end moves along until all of it is in the window (`--beside-top`, `--beside-bottom`). For `align` start and end five entries are not enough, so `behaviours/quarter.client.ts` writes before each opening in which quarter of the window the trigger stands (`data-quarter`), and Chromium gets the five that can apply there; from 48rem on they include the places beside the trigger. The script notes it again when the page scrolls or the window changes its size while the popup is open. Every list of `position-try-fallbacks` has five entries or more, filled up with a repeat where need be, or is `none`; a test in `placement.test.ts` reads the built CSS for it.
 

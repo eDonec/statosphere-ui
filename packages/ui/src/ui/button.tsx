@@ -1,9 +1,10 @@
 import { Slot } from "statosphere";
+import asButton from "../behaviours/as-button.client";
 import refusePress from "../behaviours/refuse-press.client";
 import type { Props } from "../lib/props";
 import { cn } from "../lib/cn";
 import { variants, type VariantProps } from "../lib/variants";
-import type { PartProps } from "../lib/slot";
+import type { ButtonPartProps } from "../lib/slot";
 
 const base =
   "cn-button group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-all outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0";
@@ -31,16 +32,19 @@ const looks = {
 
 export const buttonVariants = variants(base, { variants: looks, defaults: { variant: "default", size: "default" } });
 
-export type ButtonProps = PartProps & VariantProps<typeof buttonVariants>;
+export type ButtonProps = ButtonPartProps & VariantProps<typeof buttonVariants>;
 
 export function Button({
   class: look,
   variant = "default",
   size = "default",
   focusableWhenDisabled = false,
+  nativeButton = true,
   disabled,
   render,
   children,
+  "aria-disabled": told,
+  tabindex: stop,
   ...props
 }: ButtonProps & { focusableWhenDisabled?: boolean }) {
   const own = cn(base, look);
@@ -48,12 +52,13 @@ export function Button({
     <Slot
       of={render ?? <button type="button" />}
       data-slot="button"
-      aria-disabled={focusableWhenDisabled && disabled ? "true" : undefined}
-      data-disabled={focusableWhenDisabled && disabled ? "" : undefined}
-      use={focusableWhenDisabled ? refusePress : undefined}
-      tabindex={focusableWhenDisabled ? 0 : undefined}
+      role={nativeButton ? undefined : "button"}
+      data-disabled={(focusableWhenDisabled || !nativeButton) && disabled ? "" : undefined}
+      use={nativeButton ? (focusableWhenDisabled ? refusePress : undefined) : asButton}
       {...props}
-      disabled={!focusableWhenDisabled && disabled}
+      aria-disabled={(focusableWhenDisabled || !nativeButton) && disabled ? "true" : told}
+      tabindex={stop ?? (focusableWhenDisabled ? 0 : nativeButton ? undefined : disabled ? -1 : 0)}
+      disabled={nativeButton && !focusableWhenDisabled && disabled}
       class={`${own} ${looks.variant[variant]} ${looks.size[size]}`}
     >
       {children}

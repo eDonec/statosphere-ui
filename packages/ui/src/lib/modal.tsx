@@ -1,4 +1,5 @@
 import { type Children, Slot } from "statosphere";
+import asButton from "../behaviours/as-button.client";
 import closeOnLeave from "../behaviours/close-on-leave.client";
 import behaviour, { type ModalOptions } from "../behaviours/modal.client";
 import trapFocus from "../behaviours/trap-focus.client";
@@ -6,7 +7,7 @@ import { type ClassValue, cn } from "./cn";
 import { FirstTrigger, Opening, type OpenProps } from "./opening";
 import { FocusBy, type FocusWish } from "./focus-by";
 import type { Props } from "./props";
-import type { PartProps, Render } from "./slot";
+import type { ButtonPartProps, Render } from "./slot";
 
 interface Root {
   id: string;
@@ -53,24 +54,47 @@ export function ModalRoot({ id: given, handle, modal = true, disablePointerDismi
   );
 }
 
-export type ModalTriggerProps = PartProps & { handle?: string; modal?: boolean };
+export type ModalTriggerProps = ButtonPartProps & { handle?: string; modal?: boolean };
 
-export function ModalTrigger({ handle, modal, render, children, ...props }: ModalTriggerProps) {
+export function ModalTrigger({ handle, modal, nativeButton = true, disabled, render, children, "aria-disabled": told, tabindex: stop, ...props }: ModalTriggerProps) {
   const root = $use(Outside);
   const id = handle ?? root?.id;
   if (!id) throw new Error("A trigger that stands outside its dialog needs `handle`, the `handle` or `id` of the dialog.");
   const command = (modal ?? (handle ? true : root!.modal)) ? "show-modal" : "toggle-popover";
   return (
-    <Slot of={render ?? <button type="button" />} aria-haspopup="dialog" aria-expanded="false" aria-controls={id} tabindex={0} commandfor={id} command={command} {...props}>
+    <Slot
+      of={render ?? <button type="button" />}
+      aria-haspopup="dialog"
+      aria-expanded="false"
+      aria-controls={id}
+      role={nativeButton ? undefined : "button"}
+      use={nativeButton ? undefined : asButton}
+      disabled={nativeButton && disabled}
+      commandfor={id}
+      command={command}
+      {...props}
+      aria-disabled={!nativeButton && disabled ? "true" : told}
+      tabindex={stop ?? (!nativeButton && disabled ? -1 : 0)}
+    >
       {children}
     </Slot>
   );
 }
 
-export function ModalClose({ render, children, ...props }: PartProps) {
+export function ModalClose({ nativeButton = true, disabled, render, children, "aria-disabled": told, tabindex: stop, ...props }: ButtonPartProps) {
   const { id, modal } = $use(Modal);
   return (
-    <Slot of={render ?? <button type="button" />} commandfor={id} command={modal ? "close" : "hide-popover"} {...props}>
+    <Slot
+      of={render ?? <button type="button" />}
+      role={nativeButton ? undefined : "button"}
+      use={nativeButton ? undefined : asButton}
+      disabled={nativeButton && disabled}
+      commandfor={id}
+      command={modal ? "close" : "hide-popover"}
+      {...props}
+      aria-disabled={!nativeButton && disabled ? "true" : told}
+      tabindex={stop ?? (nativeButton ? undefined : disabled ? -1 : 0)}
+    >
       {children}
     </Slot>
   );

@@ -1,9 +1,7 @@
 {
   "waits": {
-    "button/Button.nativeButton": "docs/upstream/spread-object-hides-an-unset-prop.md",
     "calendar/CalendarDayButton": "docs/upstream/function-props.md",
-    "calendar/Calendar.components": "docs/upstream/function-props.md",
-    "popover/PopoverTrigger.nativeButton": "After Button, with Enter and Space: docs/upstream/spread-object-hides-an-unset-prop.md"
+    "calendar/Calendar.components": "docs/upstream/function-props.md"
   },
   "never": {
     "button/Button.asChild": "An old name, in the page's text on moving from the Vaul or Radix version",

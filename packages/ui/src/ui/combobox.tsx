@@ -1,3 +1,4 @@
+import asButton from "../behaviours/as-button.client";
 import { type Children, Slot } from "statosphere";
 import combobox, { type ComboboxOptions } from "../behaviours/combobox.client";
 import shield from "../behaviours/shield.client";
@@ -13,7 +14,7 @@ import type { Props } from "../lib/props";
 import { Button } from "./button";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "./input-group";
 import { styled } from "../lib/style";
-import type { PartProps, Render } from "../lib/slot";
+import type { ButtonPartProps, Render } from "../lib/slot";
 
 interface Group<Value> {
   items: readonly Value[];
@@ -220,9 +221,9 @@ export function ComboboxValue({ placeholder, children }: ComboboxValueProps) {
   );
 }
 
-export type ComboboxTriggerProps = PartProps;
+export type ComboboxTriggerProps = ButtonPartProps;
 
-export function ComboboxTrigger({ class: look, id: own, disabled, render, children, ...props }: ComboboxTriggerProps) {
+export function ComboboxTrigger({ class: look, id: own, disabled, nativeButton = true, render, children, "aria-disabled": told, tabindex: stop, ...props }: ComboboxTriggerProps) {
   const { id, parts, picked } = $use(ComboboxContext);
   const { key } = $use(ComboboxText);
   const { disabled: off, readOnly, required } = $use(ComboboxField);
@@ -231,8 +232,7 @@ export function ComboboxTrigger({ class: look, id: own, disabled, render, childr
     <Slot
       of={render ?? <button type="button" />}
       id={(own as string | undefined) ?? (parts.outside ? undefined : parts.control)}
-      role={parts.outside ? undefined : "combobox"}
-      tabindex={parts.outside ? -1 : undefined}
+      role={parts.outside ? (nativeButton ? undefined : "button") : "combobox"}
       aria-expanded="false"
       aria-haspopup={parts.outside ? "listbox" : "dialog"}
       aria-controls={id}
@@ -241,9 +241,12 @@ export function ComboboxTrigger({ class: look, id: own, disabled, render, childr
       data-placeholder={picked.map(key).join("") ? undefined : ""}
       data-slot="combobox-trigger"
       popovertarget={id}
-      disabled={(disabled ?? off) as boolean}
+      use={nativeButton ? undefined : asButton}
+      disabled={nativeButton && !!(disabled ?? off)}
       style={parts.outside ? undefined : { "--a-open": `--${id}` }}
       {...props}
+      aria-disabled={!nativeButton && (disabled ?? off) ? "true" : told}
+      tabindex={stop ?? (parts.outside ? -1 : nativeButton ? undefined : (disabled ?? off) ? -1 : 0)}
       class={cn("cn-combobox-trigger", look)}
     >
       {children}
@@ -265,65 +268,69 @@ const ComboboxTriggerIcon = () => (
 
 export type ComboboxClearProps = Omit<Props<"button">, "type">;
 
-export function ComboboxClear({ class: look, ...props }: ComboboxClearProps) {
+export function ComboboxClear({ class: look, disabled, tabindex = -1, ...props }: ComboboxClearProps) {
   const { id, picked } = $use(ComboboxContext);
-  const { disabled } = $use(ComboboxField);
+  const { disabled: off } = $use(ComboboxField);
   return (
     <InputGroupButton
       variant="ghost"
       size="icon-xs"
       data-slot="combobox-clear"
       data-clear-of={id}
-      tabindex={-1}
       hidden={!picked.length}
-      disabled={disabled}
       class={cn("cn-combobox-clear", look)}
       {...props}
+      tabindex={tabindex}
+      disabled={disabled ?? off}
     >
       <Icon lucide="XIcon" tabler="IconX" hugeicons="Cancel01Icon" phosphor="XIcon" remixicon="RiCloseLine" class="cn-combobox-clear-icon pointer-events-none" />
     </InputGroupButton>
   );
 }
 
-function fieldOf({ id, parts, text }: Root, { disabled: off, readOnly, required }: Field, inside: boolean, own: string | undefined, disabled: boolean | undefined) {
+function Control({ render, inside = false, id: own, disabled, ...props }: Omit<Props<"input">, "disabled" | "id"> & { render?: Render; inside?: boolean; id?: string; disabled?: boolean }) {
+  const { id, parts, text } = $use(ComboboxContext);
+  const { disabled: off, readOnly, required } = $use(ComboboxField);
   if (!inside) {
     parts.outside = true;
     parts.control = own ?? parts.control;
   }
-  return {
-    type: "text",
-    id: own ?? (inside ? `${id}-search` : parts.control),
-    role: "combobox",
-    value: inside ? "" : text,
-    autocomplete: "off",
-    autocorrect: "off",
-    autocapitalize: "none",
-    spellcheck: false,
-    "aria-expanded": "false",
-    "aria-haspopup": "listbox",
-    "aria-controls": `${id}-list`,
-    "aria-autocomplete": "list",
-    "aria-required": (!inside && required) || undefined,
-    "aria-readonly": readOnly || undefined,
-    "data-input-of": id,
-    readonly: readOnly,
-    disabled: disabled ?? off,
-    style: inside || parts.chips ? undefined : { "--a-open": `--${id}` },
-  } as const;
+  return (
+    <Slot
+      of={render ?? <input />}
+      type="text"
+      id={own ?? (inside ? `${id}-search` : parts.control)}
+      role="combobox"
+      value={inside ? "" : text}
+      autocomplete="off"
+      autocorrect="off"
+      autocapitalize="none"
+      spellcheck={false}
+      aria-expanded="false"
+      aria-haspopup="listbox"
+      aria-controls={`${id}-list`}
+      aria-autocomplete="list"
+      aria-required={(!inside && required) || undefined}
+      aria-readonly={readOnly || undefined}
+      data-input-of={id}
+      readonly={readOnly}
+      style={inside || parts.chips ? undefined : { "--a-open": `--${id}` }}
+      {...props}
+      disabled={disabled ?? off}
+    />
+  );
 }
 
 export type ComboboxInputProps = { render?: Render } & Omit<Props<"input">, "disabled" | "id"> & { id?: string; disabled?: boolean; showTrigger?: boolean; showClear?: boolean };
 
-export function ComboboxInput({ class: look, children, disabled, showTrigger = true, showClear = false, id: own, ...props }: ComboboxInputProps) {
-  const root = $use(ComboboxContext);
+export function ComboboxInput({ class: look, children, disabled, render, showTrigger = true, showClear = false, id: own, ...props }: ComboboxInputProps) {
+  const { id } = $use(ComboboxContext);
+  const { disabled: off } = $use(ComboboxField);
   const inside = $use(Inside);
-  const state = $use(ComboboxField);
-  const field = fieldOf(root, state, inside, own, disabled);
   return (
     <InputGroup class={cn("cn-combobox-input w-auto", look)}>
-      <InputGroupInput {...field} {...props} />
-      <InputGroupAddon align="inline-end"
-    >
+      <Control render={<InputGroupInput render={render} />} inside={inside} id={own} {...props} disabled={disabled} />
+      <InputGroupAddon align="inline-end">
         {showTrigger && (
           <InputGroupButton
             size="icon-xs"
@@ -332,15 +339,15 @@ export function ComboboxInput({ class: look, children, disabled, showTrigger = t
             tabindex={-1}
             aria-expanded="false"
             aria-haspopup="listbox"
-            aria-controls={root.id}
-            popovertarget={root.id}
-            disabled={field.disabled}
+            aria-controls={id}
+            popovertarget={id}
+            disabled={disabled ?? off}
             class="cn-combobox-trigger group-has-[[data-slot=combobox-clear]:not([hidden])]/input-group:hidden data-pressed:bg-transparent"
           >
             <ComboboxTriggerIcon />
           </InputGroupButton>
         )}
-        {showClear && <ComboboxClear disabled={field.disabled} />}
+        {showClear && <ComboboxClear disabled={disabled ?? off} />}
       </InputGroupAddon>
       {children}
     </InputGroup>
@@ -554,9 +561,6 @@ export function ComboboxChip({ class: look, children, showRemove = true, render,
 
 export type ComboboxChipsInputProps = { render?: Render } & Omit<Props<"input">, "disabled" | "id"> & { id?: string; disabled?: boolean };
 
-export function ComboboxChipsInput({ class: look, id: own, disabled, render, ...props }: ComboboxChipsInputProps) {
-  const root = $use(ComboboxContext);
-  const state = $use(ComboboxField);
-  const field = fieldOf(root, state, false, own, disabled);
-  return <Slot of={render ?? <input />} data-slot="combobox-chip-input" {...field} {...props} class={cn("cn-combobox-chip-input min-w-16 flex-1 outline-none", look)} />;
+export function ComboboxChipsInput({ class: look, render, ...props }: ComboboxChipsInputProps) {
+  return <Control render={render} data-slot="combobox-chip-input" class={cn("cn-combobox-chip-input min-w-16 flex-1 outline-none", look)} {...props} />;
 }

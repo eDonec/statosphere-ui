@@ -150,6 +150,7 @@ export default (viewport: HTMLElement) => {
           if (!from) return;
           event.preventDefault();
           viewport[axis.position] = from.position + ((event[axis.at] - from.at) / axis.travel) * range(axis);
+          axis.before = viewport[axis.position];
           scrolling(axis, true);
         },
         { signal },

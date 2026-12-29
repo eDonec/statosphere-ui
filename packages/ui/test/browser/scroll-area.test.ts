@@ -280,6 +280,28 @@ test.describe("the pointer", () => {
     await page.mouse.up();
   });
 
+  test("the scroll event of a cancelled drag does not mark the area again", async ({ page, visit }) => {
+    await visit("scroll-area/Both");
+    const { x, y } = await middle(viewport(page));
+    await page.mouse.move(x, y);
+    const at = await middle(thumb(page, "vertical"));
+    await page.mouse.move(at.x, at.y);
+    await page.mouse.down();
+    const marks = await thumb(page, "vertical").evaluate(async (element, { x, y }) => {
+      const area = element.closest("[data-testid=root]")!;
+      const view = area.querySelector("[data-slot=scroll-area-viewport]")!;
+      const scrolled = new Promise((done) => view.addEventListener("scroll", done, { once: true }));
+      element.dispatchEvent(new PointerEvent("pointermove", { bubbles: true, cancelable: true, clientX: x, clientY: y + 20 }));
+      const during = area.hasAttribute("data-scrolling");
+      element.dispatchEvent(new PointerEvent("pointercancel", { bubbles: true }));
+      const cancelled = area.hasAttribute("data-scrolling");
+      await scrolled;
+      return [during, cancelled, area.hasAttribute("data-scrolling")];
+    }, at);
+    expect(marks).toEqual([true, false, false]);
+    await page.mouse.up();
+  });
+
   for (const orientation of ["vertical", "horizontal"] as const) {
     test(`clears ${orientation} scrolling state on pointer cancel`, async ({ page, visit }) => {
       await visit("scroll-area/Both");

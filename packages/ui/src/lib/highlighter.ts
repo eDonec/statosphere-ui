@@ -75,6 +75,7 @@ export async function loadHighlighter(language: string): Promise<Highlighter | n
           themes: { light: "github-light", dark: "github-dark" },
           defaultColor: false,
           grammarState: state,
+          tokenizeTimeLimit: 0,
         }).tokens;
       const tokens = lang === "ansi" ? code.split("\n").flatMap(tokenize) : tokenize(code);
 

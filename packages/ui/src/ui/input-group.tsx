@@ -1,5 +1,6 @@
 import { cn } from "../lib/cn";
 import type { Props } from "../lib/props";
+import type { Render } from "../lib/slot";
 import { variants, type VariantProps } from "../lib/variants";
 import focusControl from "../behaviours/focus-control.client";
 import { Button, type ButtonProps } from "./button";
@@ -64,7 +65,7 @@ export function InputGroupText({ class: look, ...props }: Props<"span">) {
   return <span class={cn("cn-input-group-text flex items-center [&_svg]:pointer-events-none", look)} {...props} />;
 }
 
-export function InputGroupInput({ class: look, ...props }: Props<"input">) {
+export function InputGroupInput({ class: look, ...props }: Props<"input"> & { render?: Render }) {
   return <Input data-slot="input-group-control" class={cn("cn-input-group-input flex-1", look)} {...props} />;
 }
 

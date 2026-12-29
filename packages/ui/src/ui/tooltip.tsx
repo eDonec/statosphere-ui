@@ -5,7 +5,7 @@ import { type Placement, offsets, placed } from "../lib/placement";
 import { FirstTrigger, Opening, type OpenProps } from "../lib/opening";
 import type { Props } from "../lib/props";
 import { styled } from "../lib/style";
-import type { PartProps } from "../lib/slot";
+import type { PartProps, Render } from "../lib/slot";
 
 interface Group {
   id: string;
@@ -86,14 +86,15 @@ export function TooltipTrigger({ handle, delay, closeDelay, closeOnClick = true,
   );
 }
 
-export type TooltipContentProps = Omit<Props<"div">, "id"> & Placement;
+export type TooltipContentProps = { render?: Render } & Omit<Props<"div">, "id"> & Placement;
 
-function TooltipPopup({ children, options, ...props }: Props<"div"> & { options: HoverOptions; children?: Children }) {
+function TooltipPopup({ children, options, render, ...props }: Props<"div"> & { options: HoverOptions; children?: Children } & { render?: Render }) {
   return (
     <div class="anchoring">
-      <div popover="manual" data-slot="tooltip-content" {...props} use={hover.with(options)}>
+      <Slot of={render ?? <div />} popover="manual" data-slot="tooltip-content" {...props} use={hover.with(options)}
+    >
         {children}
-      </div>
+      </Slot>
     </div>
   );
 }

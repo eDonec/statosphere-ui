@@ -14,7 +14,7 @@ const Item = $context<string>();
 
 const written = (value: NavigationMenuValue | null | undefined): string | undefined => JSON.stringify(value ?? undefined);
 
-export type NavigationMenuProps = Props<"nav"> & {
+export type NavigationMenuProps = { render?: Render } & Props<"nav"> & {
   align?: Align;
   defaultValue?: NavigationMenuValue | null;
   value?: NavigationMenuValue | null;
@@ -36,16 +36,18 @@ export function NavigationMenu({
   closeDelay = 50,
   orientation = "horizontal",
   children,
+  render,
   ...props
 }: NavigationMenuProps) {
   const id = $id();
   const outer = $use(Root);
   return (
-    <nav
+    <Slot
+      of={render ?? <nav />}
       data-slot="navigation-menu"
       role={outer ? "presentation" : undefined}
-      class={cn("cn-navigation-menu group/navigation-menu relative flex max-w-max flex-1 items-center justify-center", look)}
       {...props}
+      class={cn("cn-navigation-menu group/navigation-menu relative flex max-w-max flex-1 items-center justify-center", look)}
       data-value={JSON.stringify((value === undefined ? defaultValue : value) ?? undefined)}
       onNavigationMenuChange={(event) => {
         onValueChange?.(event.detail.value, event);
@@ -63,7 +65,7 @@ export function NavigationMenu({
         {children}
         <NavigationMenuPositioner align={align} />
       </Root.Provider>
-    </nav>
+    </Slot>
   );
 }
 
@@ -138,7 +140,7 @@ export function NavigationMenuContent({ class: look, render, children, ...props 
   );
 }
 
-export type NavigationMenuPositionerProps = Props<"div"> & Placement & { anchor?: string };
+export type NavigationMenuPositionerProps = { render?: Render } & Props<"div"> & Placement & { anchor?: string };
 
 export function NavigationMenuPositioner({
   class: look,
@@ -148,25 +150,28 @@ export function NavigationMenuPositioner({
   alignOffset = 0,
   anchor,
   style,
+  children,
+  render,
   ...props
 }: NavigationMenuPositionerProps) {
   const root = $use(Root);
   return (
     <div class="anchoring" use={navigation.with(root?.options ?? { delay: 50, closeDelay: 50 })}>
-      <div
+      <Slot
+        of={render ?? <div />}
         popover="manual"
         inert
         data-slot="navigation-menu-positioner"
         data-side={side}
         data-align={align}
+        style={styled(offsets(anchor ?? `--${root?.id}-popup`, sideOffset, alignOffset), style)}
+        {...props}
         class={cn(
           "cn-navigation-menu-positioner isolate z-50 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width) transition-[top,left,right,bottom] duration-[0.35s] data-instant:transition-none",
           placed(side, align),
           "within-window",
           look,
         )}
-        style={styled(offsets(anchor ?? `--${root?.id}-popup`, sideOffset, alignOffset), style)}
-        {...props}
       >
         <div
           id={`${root?.id}-popup`}
@@ -175,7 +180,7 @@ export function NavigationMenuPositioner({
         >
           <div class="relative size-full overflow-hidden" />
         </div>
-      </div>
+      </Slot>
     </div>
   );
 }

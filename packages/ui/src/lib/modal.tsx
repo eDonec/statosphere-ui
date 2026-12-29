@@ -5,7 +5,7 @@ import trapFocus from "../behaviours/trap-focus.client";
 import { type ClassValue, cn } from "./cn";
 import { FirstTrigger, Opening, type OpenProps } from "./opening";
 import type { Props } from "./props";
-import type { PartProps } from "./slot";
+import type { PartProps, Render } from "./slot";
 
 interface Root {
   id: string;
@@ -98,20 +98,23 @@ export function ModalPortal({ initialFocus, finalFocus, children, ...props }: Pr
   );
 }
 
-export type OverlayProps = Props<"button"> & { forceRender?: boolean };
+export type OverlayProps = Props<"button"> & { forceRender?: boolean; render?: Render };
 
-export function ModalOverlay({ class: look, forceRender = false, ...props }: OverlayProps) {
+export function ModalOverlay({ class: look, forceRender = false, render, children, ...props }: OverlayProps) {
   const { id, modal, dismissable, nested } = $use(Modal);
   return (
-    <button
-      type="button"
+    <Slot
+      of={render ?? <button type="button" />}
       tabindex={-1}
       aria-hidden="true"
       hidden={!modal}
-      {...(dismissable ? { commandfor: id, command: "close" } : {})}
-      class={cn("cursor-auto outline-none", look, nested && !forceRender && "opacity-0")}
+      commandfor={dismissable ? id : undefined}
+      command={dismissable ? "close" : undefined}
       {...props}
-    />
+      class={cn("cursor-auto outline-none", look, nested && !forceRender && "opacity-0")}
+    >
+      {children}
+    </Slot>
   );
 }
 
@@ -128,12 +131,20 @@ export function naming({ role, "aria-label": label, "aria-labelledby": labelledb
   };
 }
 
-export function ModalTitle(props: Props<"h2">) {
+export function ModalTitle({ render, children, ...props }: Props<"h2"> & { render?: Render }) {
   const { id } = $use(Modal);
-  return <h2 id={`${id}-title`} {...props} />;
+  return (
+    <Slot of={render ?? <h2 />} id={`${id}-title`} {...props}>
+      {children}
+    </Slot>
+  );
 }
 
-export function ModalDescription(props: Props<"p">) {
+export function ModalDescription({ render, children, ...props }: Props<"p"> & { render?: Render }) {
   const { id } = $use(Modal);
-  return <p id={`${id}-description`} {...props} />;
+  return (
+    <Slot of={render ?? <p />} id={`${id}-description`} {...props}>
+      {children}
+    </Slot>
+  );
 }

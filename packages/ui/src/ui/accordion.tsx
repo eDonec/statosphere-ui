@@ -1,7 +1,9 @@
+import { Slot } from "statosphere";
 import refuseClick from "../behaviours/refuse-click.client";
 import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
 import type { Props } from "../lib/props";
+import type { Render } from "../lib/slot";
 
 export type AccordionValue = string | number;
 
@@ -21,7 +23,7 @@ function Follow({ id, value }: { id: string; value: AccordionValue[] }) {
   return <span hidden id={id} />;
 }
 
-export type AccordionProps = Props<"div"> & {
+export type AccordionProps = { render?: Render } & Props<"div"> & {
   value?: AccordionValue[];
   defaultValue?: AccordionValue[];
   disabled?: boolean;
@@ -29,7 +31,7 @@ export type AccordionProps = Props<"div"> & {
   onValueChange?: (value: AccordionValue[], event: Event) => void;
 };
 
-export function Accordion({ class: look, value, defaultValue = [], disabled = false, multiple = false, onClick, onValueChange, children, ...props }: AccordionProps) {
+export function Accordion({ class: look, value, defaultValue = [], disabled = false, multiple = false, onClick, onValueChange, children, render, ...props }: AccordionProps) {
   const id = $id();
   let first = $state(value ?? defaultValue);
   let own = $state(defaultValue);
@@ -47,12 +49,13 @@ export function Accordion({ class: look, value, defaultValue = [], disabled = fa
     else if (found) item.open = open.includes(its);
   };
   return (
-    <div
+    <Slot
+      of={render ?? <div />}
       data-slot="accordion"
       data-accordion
       data-disabled={disabled || undefined}
-      class={cn("cn-accordion flex w-full flex-col", look)}
       {...props}
+      class={cn("cn-accordion flex w-full flex-col", look)}
       onClick={(event) => {
         onClick?.(event);
         if (!event.defaultPrevented) change((event.target as Element).closest("a,button,summary")?.parentElement, event, false);
@@ -61,27 +64,28 @@ export function Accordion({ class: look, value, defaultValue = [], disabled = fa
     >
       {value && <Follow id={`${id}-value`} value={value} />}
       <AccordionRoot.Provider value={{ name: multiple ? undefined : id, disabled, open: first }}>{children}</AccordionRoot.Provider>
-    </div>
+    </Slot>
   );
 }
 
-export type AccordionItemProps = Props<"details"> & { disabled?: boolean; onOpenChange?: (open: boolean, event: Event) => void; value?: AccordionValue };
+export type AccordionItemProps = { render?: Render } & Props<"details"> & { disabled?: boolean; onOpenChange?: (open: boolean, event: Event) => void; value?: AccordionValue };
 
-export function AccordionItem({ class: look, children, disabled: own = false, onClick, onToggle, onOpenChange, value: given, ...props }: AccordionItemProps) {
+export function AccordionItem({ class: look, children, disabled: own = false, onClick, onToggle, onOpenChange, value: given, render, ...props }: AccordionItemProps) {
   const id = $id();
   const root = $use(AccordionRoot);
   const value = given ?? id;
   const disabled = own || root.disabled;
   let told = $state(root.open.includes(value));
   return (
-    <details
+    <Slot
+      of={render ?? <details />}
       name={root.name}
       open={root.open.includes(value)}
       data-slot="accordion-item"
       data-value={JSON.stringify(value)}
       data-disabled={disabled || undefined}
-      class={cn("cn-accordion-item", unfold, look)}
       {...props}
+      class={cn("cn-accordion-item", unfold, look)}
       onClick={(event) => {
         onClick?.(event);
         const { currentTarget: item } = event;
@@ -100,7 +104,7 @@ export function AccordionItem({ class: look, children, disabled: own = false, on
       }}
     >
       <AccordionPart.Provider value={{ id, disabled }}>{children}</AccordionPart.Provider>
-    </details>
+    </Slot>
   );
 }
 
@@ -108,7 +112,7 @@ const unfold =
   "[&::details-content]:grid [&::details-content]:grid-rows-[0fr] [&::details-content]:transition-[grid-template-rows,content-visibility] [&::details-content]:duration-200 [&::details-content]:ease-out [&::details-content]:transition-discrete open:[&::details-content]:grid-rows-[1fr]";
 const icon = "cn-accordion-trigger-icon pointer-events-none shrink-0";
 
-export function AccordionTrigger({ class: look, children, disabled: own = false, ...props }: Props<"summary"> & { disabled?: boolean }) {
+export function AccordionTrigger({ class: look, children, disabled: own = false, render, ...props }: Props<"summary"> & { disabled?: boolean; render?: Render }) {
   const { id, disabled: off } = $use(AccordionPart);
   const disabled = own || off;
   const attributes = {
@@ -146,21 +150,21 @@ export function AccordionTrigger({ class: look, children, disabled: own = false,
     </>
   );
   return disabled ? (
-    <summary {...attributes} {...props} use={refuseClick}>
+    <Slot of={render ?? <summary />} {...attributes} {...props} use={refuseClick}>
       {content}
-    </summary>
+    </Slot>
   ) : (
-    <summary {...attributes} {...props}>
+    <Slot of={render ?? <summary />} {...attributes} {...props}>
       {content}
-    </summary>
+    </Slot>
   );
 }
 
-export function AccordionContent({ class: look, children, ...props }: Props<"div">) {
+export function AccordionContent({ class: look, children, render, ...props }: Props<"div"> & { render?: Render }) {
   const { id, disabled } = $use(AccordionPart);
   return (
-    <div role="region" aria-labelledby={`${id}-heading`} data-slot="accordion-content" data-disabled={disabled || undefined} class="cn-accordion-content min-h-0 overflow-hidden" {...props}>
+    <Slot of={render ?? <div />} role="region" aria-labelledby={`${id}-heading`} data-slot="accordion-content" data-disabled={disabled || undefined} class="cn-accordion-content min-h-0 overflow-hidden" {...props}>
       <div class={cn("cn-accordion-content-inner [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p]:not-last:mb-4", look)}>{children}</div>
-    </div>
+    </Slot>
   );
 }

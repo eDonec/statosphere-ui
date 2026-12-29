@@ -1,4 +1,4 @@
-import type { Children } from "statosphere";
+import { type Children, Slot } from "statosphere";
 import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
 import {
@@ -23,6 +23,7 @@ import {
 } from "../lib/menu";
 import { colored, MenuColor } from "../lib/menu-color";
 import type { Props } from "../lib/props";
+import type { Render } from "../lib/slot";
 
 type Inset = { inset?: boolean };
 
@@ -46,11 +47,11 @@ export function DropdownMenuContent({ class: look, sideOffset = 4, ...props }: M
   return <MenuPopup data-slot="dropdown-menu-content" sideOffset={sideOffset} class={colored(color, content, "cn-menu-target cn-menu-translucent", look)} {...props} />;
 }
 
-export function DropdownMenuGroup(props: Props<"div">) {
+export function DropdownMenuGroup(props: Props<"div"> & { render?: Render }) {
   return <MenuGroup data-slot="dropdown-menu-group" {...props} />;
 }
 
-export function DropdownMenuLabel({ class: look, inset, ...props }: Props<"div"> & Inset) {
+export function DropdownMenuLabel({ class: look, inset, ...props }: Props<"div"> & Inset & { render?: Render }) {
   return <MenuLabel data-slot="dropdown-menu-label" data-inset={inset} class={cn("cn-dropdown-menu-label", look)} {...props} />;
 }
 
@@ -146,8 +147,12 @@ export function DropdownMenuRadioItem({ class: look, inset, children, ...props }
   );
 }
 
-export function DropdownMenuSeparator({ class: look, ...props }: Props<"div">) {
-  return <div role="separator" aria-orientation="horizontal" data-slot="dropdown-menu-separator" class={cn("cn-dropdown-menu-separator", look)} {...props} />;
+export function DropdownMenuSeparator({ class: look, children, render, ...props }: Props<"div"> & { render?: Render }) {
+  return (
+    <Slot of={render ?? <div />} role="separator" aria-orientation="horizontal" data-slot="dropdown-menu-separator" {...props} class={cn("cn-dropdown-menu-separator", look)}>
+      {children}
+    </Slot>
+  );
 }
 
 export function DropdownMenuShortcut({ class: look, ...props }: Props<"span">) {

@@ -1,4 +1,4 @@
-import type { Children } from "statosphere";
+import { type Children, Slot } from "statosphere";
 import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
 import {
@@ -23,6 +23,7 @@ import {
 } from "../lib/menu";
 import { colored, MenuColor } from "../lib/menu-color";
 import type { Props } from "../lib/props";
+import type { Render } from "../lib/slot";
 
 type Inset = { inset?: boolean };
 
@@ -48,11 +49,11 @@ export function ContextMenuContent({ class: look, side = "right", alignOffset = 
   return <MenuPopup data-slot="context-menu-content" side={side} alignOffset={alignOffset} class={colored(color, content, "cn-menu-target cn-menu-translucent", look)} {...props} />;
 }
 
-export function ContextMenuGroup(props: Props<"div">) {
+export function ContextMenuGroup(props: Props<"div"> & { render?: Render }) {
   return <MenuGroup data-slot="context-menu-group" {...props} />;
 }
 
-export function ContextMenuLabel({ class: look, inset, ...props }: Props<"div"> & Inset) {
+export function ContextMenuLabel({ class: look, inset, ...props }: Props<"div"> & Inset & { render?: Render }) {
   return <MenuLabel data-slot="context-menu-label" data-inset={inset} class={cn("cn-context-menu-label", look)} {...props} />;
 }
 
@@ -148,8 +149,12 @@ export function ContextMenuRadioItem({ class: look, inset, children, ...props }:
   );
 }
 
-export function ContextMenuSeparator({ class: look, ...props }: Props<"div">) {
-  return <div role="separator" aria-orientation="horizontal" data-slot="context-menu-separator" class={cn("cn-context-menu-separator", look)} {...props} />;
+export function ContextMenuSeparator({ class: look, children, render, ...props }: Props<"div"> & { render?: Render }) {
+  return (
+    <Slot of={render ?? <div />} role="separator" aria-orientation="horizontal" data-slot="context-menu-separator" {...props} class={cn("cn-context-menu-separator", look)}>
+      {children}
+    </Slot>
+  );
 }
 
 export function ContextMenuShortcut({ class: look, ...props }: Props<"span">) {

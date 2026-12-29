@@ -27,36 +27,40 @@ export function Avatar({ class: look, size = "default", render, children, ...pro
   );
 }
 
-export type AvatarImageProps = Props<"img"> & {
+export type AvatarImageProps = { render?: Render } & Props<"img"> & {
   onLoadingStatusChange?: JSX.Handler<CustomEvent<ImageLoadingStatus>, HTMLImageElement>;
 };
 
-export function AvatarImage({ class: look, ...props }: AvatarImageProps) {
+export function AvatarImage({ class: look, render, ...props }: AvatarImageProps) {
   return (
-    <img
+    <Slot
+      of={render ?? <img />}
       data-slot="avatar-image"
+      {...props}
       class={cn(
         "cn-avatar-image absolute inset-0 aspect-square size-full object-cover text-transparent data-[status=error]:invisible data-[status=loading]:invisible",
         look,
       )}
-      {...props}
     />
   );
 }
 
-export function AvatarFallback({ class: look, delay = null, style, ...props }: Props<"span"> & { delay?: number | null }) {
+export function AvatarFallback({ class: look, delay = null, style, children, render, ...props }: Props<"span"> & { delay?: number | null } & { render?: Render }) {
   const own = styleText(style);
   return (
-    <span
+    <Slot
+      of={render ?? <span />}
       data-slot="avatar-fallback"
+      {...props}
       class={cn(
         "cn-avatar-fallback flex size-full items-center justify-center text-sm group-data-[size=sm]/avatar:text-xs group-has-data-[status=loaded]/avatar:hidden data-delay:not-data-ready:[animation:appear_var(--delay)_steps(1)]",
         look,
       )}
-      {...props}
       data-delay={delay}
       style={`${own}${delay === null ? "" : `--delay:${delay}ms`}`}
-    />
+    >
+      {children}
+    </Slot>
   );
 }
 

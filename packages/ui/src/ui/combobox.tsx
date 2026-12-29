@@ -11,7 +11,7 @@ import type { Props } from "../lib/props";
 import { Button } from "./button";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "./input-group";
 import { styled } from "../lib/style";
-import type { PartProps } from "../lib/slot";
+import type { PartProps, Render } from "../lib/slot";
 
 interface Group<Value> {
   items: readonly Value[];
@@ -309,7 +309,7 @@ function fieldOf({ id, parts, text }: Root, { disabled: off, readOnly, required 
   } as const;
 }
 
-export type ComboboxInputProps = Omit<Props<"input">, "disabled" | "id"> & { id?: string; disabled?: boolean; showTrigger?: boolean; showClear?: boolean };
+export type ComboboxInputProps = { render?: Render } & Omit<Props<"input">, "disabled" | "id"> & { id?: string; disabled?: boolean; showTrigger?: boolean; showClear?: boolean };
 
 export function ComboboxInput({ class: look, children, disabled, showTrigger = true, showClear = false, id: own, ...props }: ComboboxInputProps) {
   const root = $use(ComboboxContext);
@@ -319,7 +319,8 @@ export function ComboboxInput({ class: look, children, disabled, showTrigger = t
   return (
     <InputGroup class={cn("cn-combobox-input w-auto", look)}>
       <InputGroupInput {...field} {...props} />
-      <InputGroupAddon align="inline-end">
+      <InputGroupAddon align="inline-end"
+    >
         {showTrigger && (
           <InputGroupButton
             size="icon-xs"
@@ -343,14 +344,15 @@ export function ComboboxInput({ class: look, children, disabled, showTrigger = t
   );
 }
 
-export type ComboboxContentProps = Props<"div"> & Placement & { anchor?: string; initialFocus?: string | false; finalFocus?: string | false };
+export type ComboboxContentProps = { render?: Render } & Props<"div"> & Placement & { anchor?: string; initialFocus?: string | false; finalFocus?: string | false };
 
-export function ComboboxContent({ class: look, side = "bottom", sideOffset = 6, align = "start", alignOffset = 0, anchor, initialFocus, finalFocus, style, children, ...props }: ComboboxContentProps) {
+export function ComboboxContent({ class: look, side = "bottom", sideOffset = 6, align = "start", alignOffset = 0, anchor, initialFocus, finalFocus, style, children, render, ...props }: ComboboxContentProps) {
   const { id, parts, modal, options } = $use(ComboboxContext);
   const color = $use(MenuColor);
   return (
     <div class="anchoring">
-      <div
+      <Slot
+        of={render ?? <div />}
         id={id}
         popover="manual"
         role={parts.outside ? "presentation" : "dialog"}
@@ -361,6 +363,8 @@ export function ComboboxContent({ class: look, side = "bottom", sideOffset = 6, 
         data-align={align}
         data-chips={anchor !== undefined || parts.chips ? "true" : "false"}
         data-modal={modal || undefined}
+        style={styled(offsets(anchor ?? `--${id}`, sideOffset, alignOffset), style)}
+        {...props}
         class={colored(
           color,
           placed(side, align),
@@ -368,12 +372,10 @@ export function ComboboxContent({ class: look, side = "bottom", sideOffset = 6, 
           "cn-combobox-content cn-combobox-content-logical cn-menu-target cn-menu-translucent group/combobox-content max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] origin-(--transform-origin) data-[chips=true]:min-w-(--anchor-width)",
           look,
         )}
-        style={styled(offsets(anchor ?? `--${id}`, sideOffset, alignOffset), style)}
-        {...props}
         use={combobox.with({ ...options, first: initialFocus, final: finalFocus })}
       >
         <Inside.Provider value={true}>{children}</Inside.Provider>
-      </div>
+      </Slot>
       {modal && <span hidden use={shield.with({ of: id })} />}
     </div>
   );
@@ -385,9 +387,9 @@ type Rows = Children | ((item: Item, index: number) => Children);
 const rows = (children: Rows | undefined, items: readonly unknown[]): Children =>
   typeof children === "function" ? items.map((item, index) => (children as (item: Item, index: number) => Children)(item, index)) : children;
 
-export type ComboboxListProps = Omit<Props<"div">, "children"> & { children?: Rows };
+export type ComboboxListProps = Omit<Props<"div">, "children"> & { children?: Rows; render?: Render };
 
-export function ComboboxList({ class: look, children, ...props }: ComboboxListProps) {
+export function ComboboxList({ class: look, render, children, ...props }: ComboboxListProps) {
   const { id, items, multiple, parts, options } = $use(ComboboxContext);
   const inside = $use(Inside);
   const attributes = {
@@ -401,24 +403,25 @@ export function ComboboxList({ class: look, children, ...props }: ComboboxListPr
   } as const;
   if (options.inline && !inside)
     return (
-      <div {...attributes} {...props} use={combobox.with(options)}>
+      <Slot of={render ?? <div />} {...attributes} {...props} use={combobox.with(options)}>
         {rows(children, items)}
-      </div>
+      </Slot>
     );
   return (
-    <div {...attributes} {...props}>
+    <Slot of={render ?? <div />} {...attributes} {...props}>
       {rows(children, items)}
-    </div>
+    </Slot>
   );
 }
 
-export type ComboboxItemProps = Omit<Props<"div">, "disabled"> & { value?: unknown; disabled?: boolean };
+export type ComboboxItemProps = { render?: Render } & Omit<Props<"div">, "disabled"> & { value?: unknown; disabled?: boolean };
 
-export function ComboboxItem({ class: look, value = null, disabled = false, children, ...props }: ComboboxItemProps) {
+export function ComboboxItem({ class: look, value = null, disabled = false, children, render, ...props }: ComboboxItemProps) {
   const { picked, key, label, same } = $use(ComboboxContext);
   const shown = label(value);
   return (
-    <div
+    <Slot
+      of={render ?? <div />}
       role="option"
       tabindex={-1}
       data-slot="combobox-item"
@@ -426,11 +429,11 @@ export function ComboboxItem({ class: look, value = null, disabled = false, chil
       data-json={jsonOf(value)}
       data-label={String(children) === shown ? undefined : shown}
       aria-selected={picked.some((one) => same(value, one))}
+      {...props}
       class={cn(
         "cn-combobox-item relative flex w-full cursor-default items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         look,
       )}
-      {...props}
       aria-disabled={disabled || undefined}
     >
       {children}
@@ -444,11 +447,11 @@ export function ComboboxItem({ class: look, value = null, disabled = false, chil
           class="cn-combobox-item-indicator-icon pointer-events-none"
         />
       </span>
-    </div>
+    </Slot>
   );
 }
 
-export type ComboboxGroupProps = Props<"div"> & { items?: readonly unknown[] };
+export type ComboboxGroupProps = { render?: Render } & Props<"div"> & { items?: readonly unknown[] };
 
 export function ComboboxGroup({ class: look, items = [], children, ...props }: ComboboxGroupProps) {
   return (
@@ -458,7 +461,7 @@ export function ComboboxGroup({ class: look, items = [], children, ...props }: C
   );
 }
 
-export type ComboboxLabelProps = Props<"div">;
+export type ComboboxLabelProps = { render?: Render } & Props<"div">;
 
 export function ComboboxLabel({ class: look, ...props }: ComboboxLabelProps) {
   return <MenuLabel data-slot="combobox-label" class={cn("cn-combobox-label", look)} {...props} />;
@@ -469,50 +472,62 @@ export function ComboboxCollection({ children }: { children?: Rows }) {
   return <>{rows(children, items)}</>;
 }
 
-export type ComboboxEmptyProps = Props<"div">;
+export type ComboboxEmptyProps = { render?: Render } & Props<"div">;
 
-export function ComboboxEmpty({ class: look, ...props }: ComboboxEmptyProps) {
-  return <div role="status" aria-live="polite" aria-atomic="true" data-slot="combobox-empty" class={cn("cn-combobox-empty", look)} {...props} />;
-}
-
-export type ComboboxSeparatorProps = Props<"div">;
-
-export function ComboboxSeparator({ class: look, ...props }: ComboboxSeparatorProps) {
-  return <div role="separator" aria-orientation="horizontal" data-slot="combobox-separator" class={cn("cn-combobox-separator", look)} {...props} />;
-}
-
-export type ComboboxChipsProps = Props<"div">;
-
-export function ComboboxChips({ class: look, style, ...props }: ComboboxChipsProps) {
-  const { id, parts, picked } = $use(ComboboxContext);
-  parts.chips = true;
+export function ComboboxEmpty({ class: look, children, render, ...props }: ComboboxEmptyProps) {
   return (
-    <div
-      role={picked.length ? "toolbar" : undefined}
-      data-slot="combobox-chips"
-      data-chips-of={id}
-      class={cn("cn-combobox-chips", look)}
-      style={styled({ "--a-open": `--${id}` }, style)}
-      {...props}
-    />
+    <Slot of={render ?? <div />} role="status" aria-live="polite" aria-atomic="true" data-slot="combobox-empty" {...props} class={cn("cn-combobox-empty", look)}>
+      {children}
+    </Slot>
   );
 }
 
-export type ComboboxChipProps = Props<"div"> & { showRemove?: boolean };
+export type ComboboxSeparatorProps = { render?: Render } & Props<"div">;
 
-export function ComboboxChip({ class: look, children, showRemove = true, ...props }: ComboboxChipProps) {
+export function ComboboxSeparator({ class: look, children, render, ...props }: ComboboxSeparatorProps) {
+  return (
+    <Slot of={render ?? <div />} role="separator" aria-orientation="horizontal" data-slot="combobox-separator" {...props} class={cn("cn-combobox-separator", look)}>
+      {children}
+    </Slot>
+  );
+}
+
+export type ComboboxChipsProps = { render?: Render } & Props<"div">;
+
+export function ComboboxChips({ class: look, style, children, render, ...props }: ComboboxChipsProps) {
+  const { id, parts, picked } = $use(ComboboxContext);
+  parts.chips = true;
+  return (
+    <Slot
+      of={render ?? <div />}
+      role={picked.length ? "toolbar" : undefined}
+      data-slot="combobox-chips"
+      data-chips-of={id}
+      style={styled({ "--a-open": `--${id}` }, style)}
+      {...props}
+      class={cn("cn-combobox-chips", look)}
+    >
+      {children}
+    </Slot>
+  );
+}
+
+export type ComboboxChipProps = { render?: Render } & Props<"div"> & { showRemove?: boolean };
+
+export function ComboboxChip({ class: look, children, showRemove = true, render, ...props }: ComboboxChipProps) {
   const { key } = $use(ComboboxContext);
   const { disabled, readOnly } = $use(ComboboxField);
   const turn = $use(Turn);
   return (
-    <div
+    <Slot
+      of={render ?? <div />}
       tabindex={-1}
       data-slot="combobox-chip"
       data-chip={turn ? key(turn.values[turn.next++]) : undefined}
       aria-disabled={disabled || undefined}
       aria-readonly={readOnly || undefined}
-      class={cn("cn-combobox-chip has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50", look)}
       {...props}
+      class={cn("cn-combobox-chip has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50", look)}
     >
       {children}
       {showRemove && (
@@ -527,15 +542,15 @@ export function ComboboxChip({ class: look, children, showRemove = true, ...prop
           />
         </Button>
       )}
-    </div>
+    </Slot>
   );
 }
 
-export type ComboboxChipsInputProps = Omit<Props<"input">, "disabled" | "id"> & { id?: string; disabled?: boolean };
+export type ComboboxChipsInputProps = { render?: Render } & Omit<Props<"input">, "disabled" | "id"> & { id?: string; disabled?: boolean };
 
-export function ComboboxChipsInput({ class: look, id: own, disabled, ...props }: ComboboxChipsInputProps) {
+export function ComboboxChipsInput({ class: look, id: own, disabled, render, ...props }: ComboboxChipsInputProps) {
   const root = $use(ComboboxContext);
   const state = $use(ComboboxField);
   const field = fieldOf(root, state, false, own, disabled);
-  return <input data-slot="combobox-chip-input" class={cn("cn-combobox-chip-input min-w-16 flex-1 outline-none", look)} {...field} {...props} />;
+  return <Slot of={render ?? <input />} data-slot="combobox-chip-input" {...field} {...props} class={cn("cn-combobox-chip-input min-w-16 flex-1 outline-none", look)} />;
 }

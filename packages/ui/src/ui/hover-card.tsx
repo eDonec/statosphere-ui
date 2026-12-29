@@ -49,23 +49,26 @@ export function HoverCardTrigger({ render, handle, delay = 600, closeDelay = 300
   );
 }
 
-export type HoverCardContentProps = Omit<Props<"div">, "id"> & Placement;
+export type HoverCardContentProps = { render?: Render } & Omit<Props<"div">, "id"> & Placement;
 
-export function HoverCardContent({ side = "bottom", align = "center", sideOffset = 4, alignOffset = 4, class: look, style, ...props }: HoverCardContentProps) {
+export function HoverCardContent({ side = "bottom", align = "center", sideOffset = 4, alignOffset = 4, class: look, style, children, render, ...props }: HoverCardContentProps) {
   const { id, open } = $use(HoverCardContext);
   return (
     <div class="anchoring">
-      <div
+      <Slot
+        of={render ?? <div />}
         id={id}
         popover="manual"
         data-slot="hover-card-content"
         data-side={side}
         data-align={align}
-        class={cn(placed(side, align), "any-side cn-hover-card-content cn-hover-card-content-logical z-50 origin-(--transform-origin) outline-hidden", look)}
         style={styled(offsets(`--${id}`, sideOffset, alignOffset), style)}
         {...props}
+        class={cn(placed(side, align), "any-side cn-hover-card-content cn-hover-card-content-logical z-50 origin-(--transform-origin) outline-hidden", look)}
         use={hover.with({ open: open || undefined })}
-      />
+      >
+        {children}
+      </Slot>
       {align !== "center" && <span hidden use={quarter.with({ of: id })} />}
     </div>
   );

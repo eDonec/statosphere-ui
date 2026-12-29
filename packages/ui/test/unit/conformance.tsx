@@ -10,13 +10,16 @@ interface Options {
   props?: Record<string, unknown>;
   wrap?: (element: JSX.Element) => JSX.Element;
   render?: Drawn;
+  inner?: string;
 }
 
 type Given = Record<string, unknown>;
 export interface Drawn {
   box: (props: Given, given: Given) => JSX.Element;
   wrapper: (props: Given, given: Given) => JSX.Element;
-  call: (props: Given, render: (props: RenderProps) => JSX.Element) => JSX.Element;
+  call: (props: Given) => JSX.Element;
+  styled: (props: Given) => JSX.Element;
+  wrapped: (props: Given) => JSX.Element;
 }
 
 export function Box({ children, ...props }: RenderProps) {
@@ -33,13 +36,27 @@ export function Wrapper({ children, ...props }: RenderProps) {
   );
 }
 
+export const Root = (given: RenderProps) => <div {...given} data-testid="custom-root" />;
+export const StyledRoot = (given: RenderProps) => <div {...given} style={{ color: "green" }} data-testid="custom-root" />;
+export const WrappedRoot = (given: RenderProps) => (
+  <div data-testid="base-ui-wrapper">
+    <div {...given} data-testid="wrapped" data-test-value="x2" />
+  </div>
+);
+
 const tagWith = (html: string, name: string, value: string): string => {
   const tag = new RegExp(`<[a-z]+[^>]*\\b${name}="${value}"[^>]*>`).exec(html)?.[0];
   assert.ok(tag, `No element has ${name}="${value}" in ${html}`);
   return tag;
 };
 
-export function conformance(name: string, component: Component, { props = {}, wrap = (element) => element, render }: Options = {}): void {
+const holding = (html: string, name: string): string => {
+  const tag = new RegExp(`<[a-z]+[^>]* class="[^"]*\\b${name}\\b[^>]*>`).exec(html)?.[0];
+  assert.ok(tag, `No element has the class ${name} in ${html}`);
+  return tag;
+};
+
+export function conformance(name: string, component: Component, { props = {}, wrap = (element) => element, render, inner }: Options = {}): void {
   const Part = component as unknown as Open;
   const show = async (own: Record<string, unknown>) => (await renderHtml(wrap(<Part {...props} {...own} />))).html;
 
@@ -58,14 +75,14 @@ export function conformance(name: string, component: Component, { props = {}, wr
     });
 
     test("applies the class", async () => {
-      const root = tagWith(await show({ "data-testid": "root", class: "test-class" }), "data-testid", "root");
-      assert.match(root, / class="[^"]*\btest-class\b/);
+      const html = await show({ "data-testid": "root", class: "test-class" });
+      assert.match(inner ? holding(html, inner) : tagWith(html, "data-testid", "root"), / class="[^"]*\btest-class\b/);
     });
 
     if (!render) return;
 
     test("forwards custom props to the element a function renders", async () => {
-      const html = await drawn(render.call({ ...props, lang: "fr", "data-foobar": "x1" }, (given: RenderProps) => <div {...given} data-testid="custom-root" />));
+      const html = await drawn(render.call({ ...props, lang: "fr", "data-foobar": "x1" }));
       const root = tagWith(html, "data-testid", "custom-root");
       assert.match(root, / lang="fr"/);
       assert.match(root, / data-foobar="x1"/);
@@ -78,7 +95,7 @@ export function conformance(name: string, component: Component, { props = {}, wr
     });
 
     test("keeps the style of the element a function renders", async () => {
-      const html = await drawn(render.call({ ...props }, (given: RenderProps) => <div {...given} style={{ color: "green" }} data-testid="custom-root" />));
+      const html = await drawn(render.styled({ ...props }));
       assert.match(tagWith(html, "data-testid", "custom-root"), / style="[^"]*color: ?green/);
     });
 
@@ -88,12 +105,7 @@ export function conformance(name: string, component: Component, { props = {}, wr
     });
 
     test("renders the root with a function", async () => {
-      const html = await drawn(render.call({ ...props }, (given: RenderProps) => (
-          <div data-testid="base-ui-wrapper">
-            <div {...given} data-testid="wrapped" data-test-value="x2" />
-          </div>
-        ),
-      ));
+      const html = await drawn(render.wrapped({ ...props }));
       tagWith(html, "data-testid", "base-ui-wrapper");
       assert.match(tagWith(html, "data-testid", "wrapped"), / data-test-value="x2"/);
     });
@@ -109,8 +121,12 @@ export function conformance(name: string, component: Component, { props = {}, wr
     });
 
     test("merges the class of the part and of the component in render", async () => {
-      const root = tagWith(await drawn(render.box({ ...props, "data-testid": "root", class: "part-class" }, { class: "render-class" })), "data-testid", "root");
-      assert.match(root, / class="[^"]*\brender-class\b[^"]*\bpart-class\b/);
+      const html = await drawn(render.box({ ...props, "data-testid": "root", class: "part-class" }, { class: "render-class" }));
+      const root = tagWith(html, "data-testid", "root");
+      if (inner) {
+        assert.match(root, / class="[^"]*\brender-class\b/);
+        assert.match(holding(html, inner), / class="[^"]*\bpart-class\b/);
+      } else assert.match(root, / class="[^"]*\brender-class\b[^"]*\bpart-class\b/);
     });
   });
 }

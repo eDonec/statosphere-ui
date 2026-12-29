@@ -1,9 +1,12 @@
+import { Slot } from "statosphere";
 import { cn } from "../lib/cn";
 import type { Props } from "../lib/props";
+import type { Render } from "../lib/slot";
 
-export function Input({ class: look, ...props }: Props<"input">) {
+export function Input({ class: look, render, ...props }: Props<"input"> & { render?: Render }) {
   return (
-    <input
+    <Slot
+      of={render ?? <input />}
       data-slot="input"
       {...props}
       class={cn(

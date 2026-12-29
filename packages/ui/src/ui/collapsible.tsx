@@ -2,18 +2,18 @@ import { Slot } from "statosphere";
 import { cn } from "../lib/cn";
 import { show } from "../lib/collapsible";
 import type { Props } from "../lib/props";
-import type { PartProps } from "../lib/slot";
+import type { PartProps, Render } from "../lib/slot";
 
 const CollapsibleRoot = $context<{ id: string; open: boolean; disabled: boolean }>();
 
-export type CollapsibleProps = Props<"div"> & {
+export type CollapsibleProps = { render?: Render } & Props<"div"> & {
   defaultOpen?: boolean;
   disabled?: boolean;
   onOpenChange?: (open: boolean, event: Event) => void;
   open?: boolean | null;
 };
 
-export function Collapsible({ open = null, defaultOpen = false, disabled = false, onClick, onOpenChange, children, ...props }: CollapsibleProps) {
+export function Collapsible({ open = null, defaultOpen = false, disabled = false, onClick, onOpenChange, children, render, ...props }: CollapsibleProps) {
   const id = $id();
   let first = $state(open ?? defaultOpen);
   let own = $state(defaultOpen);
@@ -43,7 +43,8 @@ export function Collapsible({ open = null, defaultOpen = false, disabled = false
     return () => root.removeEventListener("beforematch", match);
   });
   return (
-    <div
+    <Slot
+      of={render ?? <div />}
       ref={root}
       data-slot="collapsible"
       data-collapsible
@@ -57,7 +58,7 @@ export function Collapsible({ open = null, defaultOpen = false, disabled = false
       }}
     >
       <CollapsibleRoot.Provider value={{ id, open: first, disabled }}>{children}</CollapsibleRoot.Provider>
-    </div>
+    </Slot>
   );
 }
 
@@ -81,12 +82,13 @@ export function CollapsibleTrigger({ disabled: own = false, render, children, ..
   );
 }
 
-export type CollapsibleContentProps = Props<"div"> & { hiddenUntilFound?: boolean };
+export type CollapsibleContentProps = { render?: Render } & Props<"div"> & { hiddenUntilFound?: boolean };
 
-export function CollapsibleContent({ class: look, hiddenUntilFound = false, ...props }: CollapsibleContentProps) {
+export function CollapsibleContent({ class: look, hiddenUntilFound = false, children, render, ...props }: CollapsibleContentProps) {
   const { id, open, disabled } = $use(CollapsibleRoot);
   return (
-    <div
+    <Slot
+      of={render ?? <div />}
       id={id}
       hidden={open ? undefined : hiddenUntilFound ? "until-found" : true}
       data-slot="collapsible-content"
@@ -96,8 +98,10 @@ export function CollapsibleContent({ class: look, hiddenUntilFound = false, ...p
       data-still={open ? "" : undefined}
       data-found={hiddenUntilFound ? "" : undefined}
       data-disabled={disabled ? "" : undefined}
-      class={cn("data-still:animate-none! data-still:transition-none!", look)}
       {...props}
-    />
+      class={cn("data-still:animate-none! data-still:transition-none!", look)}
+    >
+      {children}
+    </Slot>
   );
 }

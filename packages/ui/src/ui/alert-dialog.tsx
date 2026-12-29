@@ -1,7 +1,8 @@
+import { Slot } from "statosphere";
 import { cn } from "../lib/cn";
 import { lasting, Modal, ModalClose, ModalDescription, type ModalFocus, ModalPortal, ModalRoot, type ModalRootProps, ModalTitle, ModalTrigger, type ModalTriggerProps, naming } from "../lib/modal";
 import type { Props } from "../lib/props";
-import type { PartProps } from "../lib/slot";
+import type { PartProps, Render } from "../lib/slot";
 import { Button, type ButtonProps, buttonVariants } from "./button";
 
 export type AlertDialogProps = Omit<ModalRootProps, "modal" | "disablePointerDismissal">;
@@ -18,15 +19,18 @@ export function AlertDialogPortal(props: Props<"dialog"> & ModalFocus) {
   return <ModalPortal data-slot="alert-dialog-portal" role="alertdialog" {...props} />;
 }
 
-export function AlertDialogOverlay({ class: look, forceRender = false, ...props }: Props<"div"> & { forceRender?: boolean }) {
+export function AlertDialogOverlay({ class: look, forceRender = false, children, render, ...props }: Props<"div"> & { forceRender?: boolean } & { render?: Render }) {
   const { nested } = $use(Modal);
   return (
-    <div
+    <Slot
+      of={render ?? <div />}
       role="presentation"
       data-slot="alert-dialog-overlay"
-      class={cn("cn-alert-dialog-overlay fixed inset-0 isolate z-40", look, nested && !forceRender && "opacity-0")}
       {...props}
-    />
+      class={cn("cn-alert-dialog-overlay fixed inset-0 isolate z-40", look, nested && !forceRender && "opacity-0")}
+    >
+      {children}
+    </Slot>
   );
 }
 
@@ -39,22 +43,27 @@ export function AlertDialogContent({
   "aria-describedby": describedby,
   initialFocus,
   finalFocus,
+  children,
+  render,
   ...props
-}: Props<"div"> & ModalFocus & { size?: "default" | "sm" }) {
+}: Props<"div"> & ModalFocus & { size?: "default" | "sm" } & { render?: Render }) {
   const { id, nested } = $use(Modal);
   return (
     <AlertDialogPortal class={lasting("duration-100", look)} initialFocus={initialFocus} finalFocus={finalFocus} {...naming({ role, "aria-label": label, "aria-labelledby": labelledby, "aria-describedby": describedby }, id)}>
       <AlertDialogOverlay />
-      <div
+      <Slot
+        of={render ?? <div />}
         data-slot="alert-dialog-content"
         data-nested={nested || undefined}
         data-size={size}
+        {...props}
         class={cn(
           "cn-alert-dialog-content group/alert-dialog-content fixed top-1/2 left-1/2 z-50 grid w-full -translate-x-1/2 -translate-y-1/2 outline-none",
           look,
         )}
-        {...props}
-      />
+      >
+        {children}
+      </Slot>
     </AlertDialogPortal>
   );
 }
@@ -80,11 +89,11 @@ export function AlertDialogMedia({ class: look, ...props }: Props<"div">) {
   return <div data-slot="alert-dialog-media" class={cn("cn-alert-dialog-media", look)} {...props} />;
 }
 
-export function AlertDialogTitle({ class: look, ...props }: Props<"h2">) {
+export function AlertDialogTitle({ class: look, ...props }: Props<"h2"> & { render?: Render }) {
   return <ModalTitle data-slot="alert-dialog-title" class={cn("cn-alert-dialog-title cn-font-heading", look)} {...props} />;
 }
 
-export function AlertDialogDescription({ class: look, ...props }: Props<"p">) {
+export function AlertDialogDescription({ class: look, ...props }: Props<"p"> & { render?: Render }) {
   return <ModalDescription data-slot="alert-dialog-description" class={cn("cn-alert-dialog-description", look)} {...props} />;
 }
 

@@ -1,8 +1,9 @@
+import { Slot } from "statosphere";
 import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
 import { lasting, Modal, ModalClose, ModalDescription, type ModalFocus, ModalOverlay, ModalPortal, ModalRoot, type ModalRootProps, ModalTitle, ModalTrigger, type ModalTriggerProps, naming } from "../lib/modal";
 import type { Props } from "../lib/props";
-import type { PartProps } from "../lib/slot";
+import type { PartProps, Render } from "../lib/slot";
 import { Button } from "./button";
 
 export type SheetProps = ModalRootProps;
@@ -43,20 +44,22 @@ export function SheetContent({
   "aria-describedby": describedby,
   initialFocus,
   finalFocus,
+  render,
   ...props
-}: Props<"div"> & ModalFocus & { side?: "top" | "right" | "bottom" | "left"; showCloseButton?: boolean }) {
+}: Props<"div"> & ModalFocus & { side?: "top" | "right" | "bottom" | "left"; showCloseButton?: boolean } & { render?: Render }) {
   const { id, nested } = $use(Modal);
   return (
     <ModalPortal data-slot="sheet-portal" class={lasting("duration-200", look)} initialFocus={initialFocus} finalFocus={finalFocus} {...naming({ role, "aria-label": label, "aria-labelledby": labelledby, "aria-describedby": describedby }, id)}>
-      <div
+      <Slot
+        of={render ?? <div />}
         data-slot="sheet-content"
         data-nested={nested || undefined}
         data-side={side}
+        {...props}
         class={cn(
           "cn-sheet-content data-ending-style:opacity-0 data-starting-style:opacity-0 data-[side=bottom]:data-ending-style:translate-y-[2.5rem] data-[side=bottom]:data-starting-style:translate-y-[2.5rem] data-[side=left]:data-ending-style:translate-x-[-2.5rem] data-[side=left]:data-starting-style:translate-x-[-2.5rem] data-[side=right]:data-ending-style:translate-x-[2.5rem] data-[side=right]:data-starting-style:translate-x-[2.5rem] data-[side=top]:data-ending-style:translate-y-[-2.5rem] data-[side=top]:data-starting-style:translate-y-[-2.5rem]",
           look,
         )}
-        {...props}
       >
         {children}
         {showCloseButton && (
@@ -65,7 +68,7 @@ export function SheetContent({
             <span class="sr-only">Close</span>
           </SheetClose>
         )}
-      </div>
+      </Slot>
       <SheetOverlay />
     </ModalPortal>
   );
@@ -79,10 +82,10 @@ export function SheetFooter({ class: look, ...props }: Props<"div">) {
   return <div data-slot="sheet-footer" class={cn("cn-sheet-footer mt-auto flex flex-col", look)} {...props} />;
 }
 
-export function SheetTitle({ class: look, ...props }: Props<"h2">) {
+export function SheetTitle({ class: look, ...props }: Props<"h2"> & { render?: Render }) {
   return <ModalTitle data-slot="sheet-title" class={cn("cn-sheet-title cn-font-heading", look)} {...props} />;
 }
 
-export function SheetDescription({ class: look, ...props }: Props<"p">) {
+export function SheetDescription({ class: look, ...props }: Props<"p"> & { render?: Render }) {
   return <ModalDescription data-slot="sheet-description" class={cn("cn-sheet-description", look)} {...props} />;
 }

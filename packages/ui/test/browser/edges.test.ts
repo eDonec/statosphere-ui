@@ -447,3 +447,77 @@ test("a Select gives the focus to the element that `finalFocus` names, and to no
     else await expect(page.getByRole("combobox")).not.toBeFocused();
   }
 });
+
+for (const name of ["Popover", "Dialog"])
+  test(`a ${name} that begins with radios gives the focus to the checked one`, async ({ page, visit }) => {
+    await visit("edges/RadioFirst");
+    await button(page, name).click();
+    await expect(page.getByRole("radio", { name: "Large" })).toBeFocused();
+  });
+
+test.describe("what Tab reaches in a popup", () => {
+  type Part = readonly [tag: string, id: string, given?: Readonly<Record<string, string>>, inner?: readonly Part[]];
+  const hidden = { style: "clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0; padding: 0; width: 1px; height: 1px; margin: -1px; position: fixed; top: 0; left: 0" };
+  const cases: readonly (readonly [title: string, parts: readonly Part[], expected: readonly string[]])[] = [
+    ["buttons and fields, not a hidden one", [["button", "a"], ["input", "b"], ["input", "c", { type: "hidden" }]], ["a", "b"]],
+    ["a frame", [["iframe", "a"]], ["a"]],
+    ["nothing that is disabled", [["button", "a"], ["button", "b", { disabled: "" }]], ["a"]],
+    ["the summary of closed details, not their content", [["details", "", {}, [["summary", "a"], ["button", "b"]]]], ["a"]],
+    ["only the first summary of open details", [["details", "", { open: "" }, [["summary", "a"], ["summary", "b"], ["button", "c"]]]], ["a", "c"]],
+    ["what is only marked as disabled", [["div", "a", { tabindex: "0", "aria-disabled": "true" }]], ["a"]],
+    ["nothing with visibility hidden", [["button", "a", { style: "visibility: hidden" }]], []],
+    ["what stands in display contents, not that itself", [["div", "a", { style: "display: contents", tabindex: "0" }, [["button", "b"]]]], ["b"]],
+    ["nothing in display contents that is hidden", [["div", "", { style: "display: contents; visibility: hidden" }, [["button", "a"]]]], []],
+    ["what is visible again in something hidden", [["div", "", { style: "visibility: hidden" }, [["button", "a", { style: "visibility: visible" }]]]], ["a"]],
+    ["no button that is display contents", [["button", "a", { style: "display: contents" }]], []],
+    ["nothing in display none", [["div", "", { style: "display: none" }, [["button", "a"]]]], []],
+    ["nothing in a block with content-visibility hidden", [["div", "", { style: "content-visibility: hidden" }, [["button", "a"]]]], []],
+    ["what stands in display contents with content-visibility hidden", [["div", "", { style: "display: contents; content-visibility: hidden" }, [["button", "a"]]]], ["a"]],
+    ["what stands in something inline with content-visibility hidden", [["div", "", { style: "display: inline; content-visibility: hidden" }, [["button", "a"]]]], ["a"]],
+    ["what hides only its own content", [["button", "a", { style: "content-visibility: hidden" }]], ["a"]],
+    ["what has no size", [["div", "a", { tabindex: "0", style: "width: 0; height: 0; padding: 0; border: 0" }]], ["a"]],
+    ["what only a screen reader sees", [["button", "a", hidden], ["input", "b", { type: "checkbox", ...hidden }]], ["a", "b"]],
+    ["of radios with a name the checked one", [["input", "a", { type: "radio", name: "group" }], ["input", "b", { type: "radio", name: "group", checked: "" }], ["button", "c"]], ["b", "c"]],
+    ["of radios with a name and none checked the first", [["input", "a", { type: "radio", name: "group" }], ["input", "b", { type: "radio", name: "group" }]], ["a"]],
+    ["nothing inert", [["div", "", { inert: "" }, [["button", "a"]]], ["button", "b"]], ["b"]],
+  ];
+
+  for (const [title, parts, expected] of cases)
+    test(title, async ({ page, visit }) => {
+      await visit("edges/Tabbable");
+      const reached = await page.getByTestId("place").evaluate((place, parts) => {
+        const make = ([tag, id, given = {}, inner = []]: Part): HTMLElement => {
+          const element = document.createElement(tag);
+          if (id) element.id = id;
+          const { style, ...rest } = given;
+          for (const [name, value] of Object.entries(rest)) element.setAttribute(name, value);
+          if (style) element.style.cssText = style;
+          element.append(...(inner.length ? inner.map(make) : tag === "input" || tag === "iframe" ? [] : [id]));
+          return element;
+        };
+        place.append(...parts.map(make));
+        return (globalThis as unknown as { reached(): string[] }).reached();
+      }, parts);
+      expect(reached).toEqual(expected);
+    });
+
+  test("what a custom element shows of its children, and nothing in an inert part of it", async ({ page, visit }) => {
+    await visit("edges/Tabbable");
+    const reached = await page.getByTestId("place").evaluate((place) => {
+      for (const kind of ["slot", "none", "inert"]) {
+        const host = document.createElement("div");
+        const child = document.createElement("button");
+        child.id = kind;
+        host.append(child);
+        const root = host.attachShadow({ mode: "open" });
+        const around = document.createElement("div");
+        around.inert = kind === "inert";
+        if (kind !== "none") around.append(document.createElement("slot"));
+        root.append(around);
+        place.append(host);
+      }
+      return (globalThis as unknown as { reached(): string[] }).reached();
+    });
+    expect(reached).toEqual(["slot"]);
+  });
+});

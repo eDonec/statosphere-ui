@@ -4,9 +4,11 @@ import { Drawer, DrawerContent, DrawerTitle } from "@statosphere/ui/drawer";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@statosphere/ui/dropdown-menu";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@statosphere/ui/hover-card";
 import { Popover, PopoverContent, type PopoverContentProps, PopoverTrigger } from "@statosphere/ui/popover";
+import { RadioGroup, RadioGroupItem } from "@statosphere/ui/radio-group";
 import { Select, SelectContent, type SelectContentProps, SelectItem, SelectTrigger, SelectValue } from "@statosphere/ui/select";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@statosphere/ui/tooltip";
 import { record } from "../record";
+import tabbable from "../tabbable.client";
 
 const Focused = (props: PopoverContentProps) => (
   <div>
@@ -431,3 +433,27 @@ const Chosen = (props: SelectContentProps) => (
 );
 export const SelectGiven = () => <Chosen finalFocus="other" />;
 export const SelectLeft = () => <Chosen finalFocus={false} />;
+
+export const Tabbable = () => <div data-testid="place" use={tabbable} />;
+
+const Sizes = () => (
+  <RadioGroup defaultValue="large">
+    <RadioGroupItem value="small" aria-label="Small" />
+    <RadioGroupItem value="large" aria-label="Large" />
+  </RadioGroup>
+);
+export const RadioFirst = () => (
+  <div>
+    <Popover>
+      <PopoverTrigger>Popover</PopoverTrigger>
+      <PopoverContent><Sizes /></PopoverContent>
+    </Popover>
+    <Dialog>
+      <DialogTrigger>Dialog</DialogTrigger>
+      <DialogContent>
+        <DialogTitle>Sizes</DialogTitle>
+        <Sizes />
+      </DialogContent>
+    </Dialog>
+  </div>
+);

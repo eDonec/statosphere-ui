@@ -1,4 +1,5 @@
-import { leave, follow, opener, reflect, shield, tabbables, triggersOf } from "./popup";
+import { tabbables } from "../lib/tabbable";
+import { follow, leave, opener, reflect, shield, triggersOf } from "./popup";
 
 export default (popup: HTMLElement, { open, first, last }: { open?: boolean; first?: string | false; last?: string | false }) => {
   const stop = new AbortController();

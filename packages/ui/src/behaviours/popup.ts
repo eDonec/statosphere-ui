@@ -2,11 +2,6 @@ const opposite: Record<string, string> = { top: "bottom", bottom: "top", left: "
 
 export const triggersOf = (popup: HTMLElement): NodeListOf<HTMLElement> => document.querySelectorAll(`[popovertarget="${popup.id}"],[aria-controls="${popup.id}"]`);
 
-export const tabbables = (popup: HTMLElement): HTMLElement[] =>
-  [...popup.querySelectorAll<HTMLElement>("a[href],button,input,select,textarea,summary,[contenteditable],[tabindex]")].filter(
-    (element) => element.tabIndex >= 0 && !element.matches(":disabled") && element.checkVisibility({ visibilityProperty: true }),
-  );
-
 export const isRtl = (element: Element): boolean => getComputedStyle(element).direction === "rtl";
 
 export type Point = readonly [number, number];

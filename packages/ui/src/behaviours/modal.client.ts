@@ -1,4 +1,5 @@
-import { leave, tabbables, triggersOf } from "./popup";
+import { tabbables } from "../lib/tabbable";
+import { leave, triggersOf } from "./popup";
 
 export interface ModalOptions {
   open?: boolean;
@@ -62,6 +63,7 @@ export default (dialog: HTMLDialogElement, { open, trap, first, last }: ModalOpt
         if (loose && first === false) source?.focus({ preventScroll: true });
         else if (loose) start?.focus();
         else if (dialog.autofocus) dialog.focus({ preventScroll: true });
+        else if (active?.matches("[type=radio]:not(:checked,[autofocus])")) tabbables(dialog)[0]?.focus();
       } else if (last !== undefined) leave(last, source);
       else if (start && active === start) source?.focus();
       else if (active === document.body && !source?.checkVisibility()) {

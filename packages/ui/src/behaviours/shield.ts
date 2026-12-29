@@ -11,21 +11,51 @@ function reach(element: Element): { x: number; y: number; width: number; height:
 export function shield(popup: HTMLElement, signal: AbortSignal): void {
   let held = false;
   const layers: HTMLElement[] = [];
+  let watched: Element | undefined;
+  let last: DOMRect | undefined;
+  let moves: IntersectionObserver | undefined;
   const blocks = (): boolean => "modal" in popup.dataset && !("hovered" in popup.dataset);
+  const check = (): void => {
+    const now = watched?.getBoundingClientRect();
+    if (now && last && (now.x !== last.x || now.y !== last.y || now.width !== last.width || now.height !== last.height)) cover();
+  };
+  const sizes = new ResizeObserver(check);
+  const watch = (element?: Element): void => {
+    moves?.disconnect();
+    if (element !== watched) {
+      sizes.disconnect();
+      if (element) sizes.observe(element);
+      watched = element;
+    }
+    last = element?.getBoundingClientRect();
+    if (!element || !last) return;
+    const { clientWidth, clientHeight } = document.documentElement;
+    const rootMargin = [-last.top, last.right - clientWidth, last.bottom - clientHeight, -last.left].map((at) => `${at}px`).join(" ");
+    moves = new IntersectionObserver(check, { root: document, rootMargin, threshold: Array.from({ length: 101 }, (_, at) => at / 100) });
+    moves.observe(element);
+  };
   const uncover = (): void => {
+    watch();
     for (const layer of layers.splice(0)) {
       layer.style.pointerEvents = "none";
       setTimeout(() => layer.remove());
     }
   };
   const cover = (): void => {
+    if (!layers.length) return;
     const trigger = opener(popup);
-    const area = trigger?.hasAttribute("popovertarget") && reach(trigger.closest("[role=menubar]") ?? trigger);
-    for (const layer of layers) {
-      layer.style.cssText = `all:unset;position:fixed;inset:0;z-index:2147483647;pointer-events:${blocks() ? "auto" : "none"}`;
-      const { x, y } = layer.getBoundingClientRect();
-      if (area) layer.style.clipPath = `path(evenodd,"M0 0H99999V99999H0ZM${area.x - x} ${area.y - y}h${area.width}v${area.height}h${-area.width}Z")`;
-    }
+    const open = trigger?.hasAttribute("popovertarget") ? (trigger.closest("[role=menubar]") ?? trigger) : undefined;
+    const area = open && reach(open);
+    for (const { style } of layers) style.cssText = `all:unset;position:fixed;inset:0;z-index:2147483647;pointer-events:${blocks() ? "auto" : "none"}`;
+    const boxes = layers.map((layer) => layer.getBoundingClientRect());
+    layers.forEach(({ style }, index) => {
+      const { x, y } = boxes[index]!;
+      const { x: left, y: top, width, height } = area ?? { x, y, width: 0, height: 0 };
+      const [above, before, below, after] = [top - y, left - x, top - y + height, left - x + width].map((at) => `${at}px`);
+      const under = `calc(100% - ${below})`;
+      style.inset = [`0 0 calc(100% - ${above})`, `${below} 0 0`, `${above} calc(100% - ${before}) ${under} 0`, `${above} 0 ${under} ${after}`][index % 4]!;
+    });
+    watch(open);
   };
   const turn = ({ target, newState }: ToggleEvent): void => {
     if (target !== popup) return;
@@ -34,10 +64,12 @@ export function shield(popup: HTMLElement, signal: AbortSignal): void {
     if (!layers.length)
       for (let host: Element | null = popup; host && host !== document.body && !host.matches("dialog:modal"); ) {
         host = host.parentElement?.closest(":popover-open,dialog[open]") ?? document.body;
-        const layer = document.createElement("div");
-        layer.dataset.shield = "";
-        host.append(layer);
-        layers.push(layer);
+        for (let side = 0; side < 4; side++) {
+          const layer = document.createElement("div");
+          layer.dataset.shield = "";
+          host.append(layer);
+          layers.push(layer);
+        }
       }
     cover();
   };

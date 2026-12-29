@@ -1,6 +1,6 @@
 import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
-import { Modal, ModalClose, ModalDescription, type ModalFocus, ModalOverlay, ModalPortal, ModalRoot, type ModalRootProps, ModalTitle, ModalTrigger, type ModalTriggerProps, naming } from "../lib/modal";
+import { lasting, Modal, ModalClose, ModalDescription, type ModalFocus, ModalOverlay, ModalPortal, ModalRoot, type ModalRootProps, ModalTitle, ModalTrigger, type ModalTriggerProps, naming } from "../lib/modal";
 import type { Props } from "../lib/props";
 import type { PartProps } from "../lib/slot";
 import { Button } from "./button";
@@ -41,7 +41,7 @@ export function DialogContent({
 }: Props<"div"> & ModalFocus & { showCloseButton?: boolean }) {
   const { id, nested } = $use(Modal);
   return (
-    <DialogPortal initialFocus={initialFocus} finalFocus={finalFocus} {...naming({ role, "aria-label": label, "aria-labelledby": labelledby, "aria-describedby": describedby }, id)}>
+    <DialogPortal class={lasting("duration-100", look)} initialFocus={initialFocus} finalFocus={finalFocus} {...naming({ role, "aria-label": label, "aria-labelledby": labelledby, "aria-describedby": describedby }, id)}>
       <div
         data-slot="dialog-content"
         data-nested={nested || undefined}

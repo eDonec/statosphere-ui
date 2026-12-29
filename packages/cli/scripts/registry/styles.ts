@@ -5,7 +5,10 @@ const STYLE_SCOPE = /^&:where\(\.style-[\w-]+ \*\)$/;
 
 const starred = (params: string): string =>
   params
-    .replaceAll(/\[&([>_])\*\[data-([\w-]+)([^\]]*)\]\]:/g, (_, by: string, name: string, state: string) => `[&${by}*]:data-${state ? `[${name}${state}]` : name}:`)
+    .replaceAll(
+      /\[&([>_])\*\[data-([\w-]+)([^\]]*)\]\]:/g,
+      (_, by: string, name: string, state: string) => `[&${by}*]:data-${state ? `[${name}${state}]` : name}:`,
+    )
     .replaceAll(/\[&([>_]):is\(((?:[^()]|\([^()]*\))*)\)\]:/g, "[&$1*]:[$2]:")
     .replaceAll("[&_*]:", "**:")
     .replaceAll("[&>*]:", "*:");

@@ -19,7 +19,7 @@ The source of a component is `.reference/ui/apps/v4/registry/bases/base/ui/<name
 
 - No comments in code. No emoji. No `any`.
 - Script only for what HTML and CSS cannot do. A component that needs none ships none: check with `npx statosphere explain <Name>`.
-- The compiler refuses something it should accept, writes something wrong or lacks something: no way around it. Write `docs/upstream/<slug>.md` with the smallest code that shows it, what you expected, what happened and what it blocks. Put the tests that fail because of it in `docs/upstream/waiting.json`.
+- The compiler refuses something it should accept, writes something wrong or lacks something: no way around it. Write `docs/upstream/<slug>.md` with the smallest code that shows it, what you expected, what happened and what it blocks. Put the tests that fail because of it in `docs/upstream/waiting.json`. With a new version, `node docs/upstream/probe.ts <version or .tgz>` builds and runs the code of each report and says which are closed. Give a new report its entry there.
 
 ## A component without script
 
@@ -165,7 +165,8 @@ An indicator that shows only when ticked is in the page from the start: `<span c
 
 - Both are in the top layer: no portal, no `z-index` between them. A `*Portal` renders its children. A popup inside a popup stays inside it in the DOM, so that the platform knows they belong together.
 - A `<dialog>` fills the window and holds the content, then the overlay. The overlay is a `<button tabindex="-1" aria-hidden="true">` with `command="close"`: a press outside closes, in every browser, without script. Attributes that name the dialog (`aria-label`, `role`) go from the content to the `<dialog>`.
-- `ui.css` locks scrolling while a modal `<dialog>` or a `[data-modal]` popup is open. `shield` in `behaviours/popup.ts` lays an element with a hole for the trigger over the page behind a modal popup. An inherited property on `body`, such as `pointer-events`, does the same but restyles every element of the page. The element is no popover: Chromium refuses to show one while another is being shown. It leaves the page only after the press that closes the popup, because Firefox would hand that press to the document.
+- `ui.css` locks scrolling while a modal `<dialog>` or a `[data-modal]` popup is open. `shield` in `behaviours/shield.ts` lays four elements around the trigger, its `::before` and its `::after` over the page behind a modal popup. An inherited property on `body`, such as `pointer-events`, does the same but restyles every element of the page. They are no popovers: Chromium refuses to show one while another is being shown. They leave the page only after the press that closes the popup, because Firefox would hand that press to the document. One element with a hole cut by `clip-path` is not enough: for a moment Firefox gives the pointer to the part that is cut away, and the trigger hears that it left.
+- A closed popup stays in the page for the duration on the popup itself, 150 ms without one, as in `tw-animate`. A `<dialog>` animates its children, so `lasting()` hands their duration on to it. With reduced motion a popup goes at once, which shadcn's does not.
 - The platform gives Escape, the way back of the focus and the order of closing. Check them in the test, do not write them again.
 
 ## Positioning

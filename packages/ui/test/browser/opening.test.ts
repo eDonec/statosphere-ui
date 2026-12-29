@@ -450,8 +450,8 @@ test("a Tooltip held open stays while a trigger inside it is hovered", async ({ 
   await expect(outer).toBeVisible();
 });
 
-test("the end is reported when the browser draws no frame that would tell it", async ({ page, visit, calls }) => {
-  await page.addInitScript(() => {
+const silent = (page: Page) =>
+  page.addInitScript(() => {
     Object.defineProperty(Animation.prototype, "finished", {
       get: () => {
         document.documentElement.dataset.asked = "";
@@ -459,8 +459,19 @@ test("the end is reported when the browser draws no frame that would tell it", a
       },
     });
   });
+const shortly = (page: Page, more = "") =>
+  page.addStyleTag({ content: `@keyframes short { from { opacity: 0.2 } } @keyframes scrolled { from { outline-offset: 1px } } [data-testid=content] { transition: none !important; animation: short 0.2s !important; ${more} }` });
+const animation = (page: Page, change: "pause" | "play" | "lengthen" | "finish") =>
+  page.evaluate((what) => {
+    const one = document.getAnimations().find((each) => (each as CSSAnimation).animationName === "short")!;
+    if (what === "lengthen") one.effect!.updateTiming({ duration: 60_000 });
+    else one[what]();
+  }, change);
+
+test("the end is reported when the browser draws no frame that would tell it", async ({ page, visit, calls }) => {
+  await silent(page);
   await visit("opening/SideChanges");
-  await page.addStyleTag({ content: "@keyframes short { from { opacity: 0.2 } } [data-testid=content] { animation: short 0.2s !important }" });
+  await shortly(page);
   await press(page);
   await expect.poll(() => calls("done")).toEqual([[true]]);
   await expect(page.locator("html")).toHaveAttribute("data-asked");
@@ -478,3 +489,47 @@ for (const [kind, name] of [["Alert", "Alert Dialog"], ["Plain", "Dialog"], ["Si
     await expect(popup(page)).toBeVisible();
     expect((await calls("open")).map(([call]) => (call as { open: boolean }).open)).toEqual([true, false]);
   });
+
+test("the end waits for a paused animation, also without a word from the browser", async ({ page, visit, calls }) => {
+  await silent(page);
+  await visit("opening/SideChanges");
+  await shortly(page, "animation-play-state: paused !important;");
+  await press(page);
+  await expect.poll(() => running(page, "short")).toBe(true);
+  await page.waitForTimeout(900);
+  expect(await calls("done")).toEqual([]);
+  await animation(page, "play");
+  await expect.poll(() => calls("done")).toEqual([[true]]);
+});
+
+test("the end waits for the delay of an animation, also without a word from the browser", async ({ page, visit, calls }) => {
+  await silent(page);
+  await visit("opening/SideChanges");
+  await shortly(page, "animation-delay: 1.5s !important;");
+  await press(page);
+  await expect.poll(() => running(page, "short")).toBe(true);
+  await page.waitForTimeout(700);
+  expect(await calls("done")).toEqual([]);
+  await expect.poll(() => calls("done")).toEqual([[true]]);
+  expect(await running(page, "short")).toBe(false);
+});
+
+test("the end waits for an animation that the page makes longer", async ({ page, visit, calls }) => {
+  await visit("opening/SideChanges");
+  await shortly(page, "animation-play-state: paused !important;");
+  await press(page);
+  await expect.poll(() => running(page, "short")).toBe(true);
+  await animation(page, "lengthen");
+  await animation(page, "play");
+  await page.waitForTimeout(900);
+  expect(await calls("done")).toEqual([]);
+  await animation(page, "finish");
+  await expect.poll(() => calls("done")).toEqual([[true]]);
+});
+
+test("the end does not wait for an animation that follows a scroller", async ({ page, visit, calls }) => {
+  await visit("opening/SideChanges");
+  await shortly(page, "animation: scrolled linear both !important; animation-timeline: scroll(root) !important;");
+  await press(page);
+  await expect.poll(() => calls("done")).toEqual([[true]]);
+});

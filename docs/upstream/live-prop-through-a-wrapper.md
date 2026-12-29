@@ -1,6 +1,6 @@
 # A live prop handed on by `{...props}` makes a whole context follow state
 
-Severity: medium. `statosphere` 0.9.0 (`release/0.9.0`). The build refuses a page that wraps a dialog, and blames lines that do not read the prop. We no longer depend on it: `ModalRoot` keeps a first value with `$state(…)`, as the guide says.
+Severity: medium. `statosphere` 0.9.0 (`release/0.9.0`). The build refuses a page that wraps a dialog, and blames lines that do not read the prop. `ModalRoot` goes around it for now, with a first value kept in `$state(…)`. When the fix is out, `first` leaves `packages/ui/src/lib/modal.tsx` and `options` reads `open` again.
 
 ## Code
 

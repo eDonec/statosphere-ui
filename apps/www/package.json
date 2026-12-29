@@ -7,7 +7,7 @@
     "check": "stato check",
     "build": "stato build",
     "preview": "stato preview",
-    "test": "node --import statosphere/register --test \"docs-engine/test/*.test.ts\""
+    "test": "node --import statosphere/register --test \"docs-engine/test/*.test.ts\" \"src/**/*.test.ts\""
   },
   "dependencies": {
     "@statosphere/ui": "*",

@@ -2,10 +2,9 @@ import { FONT_DEFINITIONS } from "@statosphere/ui/themes/font-definitions";
 import { BASE_COLORS } from "@statosphere/ui/themes/base-colors";
 import { THEMES } from "@statosphere/ui/themes/themes";
 import { PRESET_ICON_LIBRARIES } from "../../../../packages/cli/src/preset/preset";
+import { radii } from "./radii";
 
 type Values = Readonly<Record<string, string>>;
-
-export const radii: Values = { none: "0", small: "0.45rem", medium: "0.625rem", large: "0.875rem" };
 
 const rule = (selector: string, values: Values): string =>
   `${selector}{${Object.entries(values)

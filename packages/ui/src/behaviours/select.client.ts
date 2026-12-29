@@ -22,6 +22,7 @@ export default (list: HTMLElement, { plain, begin, of: id }: SelectOptions) => {
   const shown = trigger.querySelector<HTMLElement>("[data-shown]");
   const arrows = [...popup.querySelectorAll<HTMLElement>("[data-scroll]")];
   let pressed = 0;
+  let start: readonly [number, number] = [0, 0];
   let sure = false;
   let dragged = 0;
   let own = false;
@@ -243,6 +244,7 @@ export default (list: HTMLElement, { plain, begin, of: id }: SelectOptions) => {
     if ("modal" in popup.dataset) popup.dataset.modal = event.pointerType === "touch" ? "touch" : "";
     if (event.pointerType !== "mouse" || event.button || event.ctrlKey || isOpen() || trigger.disabled) return;
     pressed = event.timeStamp;
+    start = [event.clientX, event.clientY];
     trigger.focus();
     show();
   });
@@ -272,7 +274,7 @@ export default (list: HTMLElement, { plain, begin, of: id }: SelectOptions) => {
     const { target, clientX: x, clientY: y } = event;
     const option = popup.contains(target as Node) ? optionAt(target) : null;
     const box = trigger.getBoundingClientRect();
-    const long = event.timeStamp - pressed > 400;
+    const long = event.timeStamp - pressed > 400 && (x !== start[0] || y !== start[1]);
     if (option) {
       if (long || (Math.abs(dragged) >= 8 && option.ariaSelected !== "true")) {
         sure = true;

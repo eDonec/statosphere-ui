@@ -107,10 +107,10 @@ test.describe("Select", () => {
   });
 
   test.describe("choosing", () => {
-    for (const [name, held] of [["a click of 50 ms leaves it open", 50], ["a press of 600 ms chooses the option at its end", 600]] as const)
+    for (const [name, held, moved] of [["a click of 50 ms leaves it open", 50, 0], ["a press of 600 ms at one place leaves it open", 600, 0], ["a press of 600 ms chooses the option at its end", 600, 5]] as const)
       test(`${name}, also when the page is blocked for 600 ms`, async ({ page, visit, calls }) => {
         await visit("select/Basic");
-        await trigger(page).evaluate((button, held) => {
+        await trigger(page).evaluate((button, [held, moved]) => {
           const block = (time: number): void => {
             const end = performance.now() + time;
             while (performance.now() < end) {}
@@ -118,14 +118,14 @@ test.describe("Select", () => {
           const mouse = { bubbles: true, cancelable: true, pointerType: "mouse", isPrimary: true };
           const press = new PointerEvent("pointerdown", { ...mouse, buttons: 1 });
           block(held);
-          const release = new PointerEvent("pointerup", mouse);
+          const release = new PointerEvent("pointerup", { ...mouse, clientY: moved });
           button.addEventListener("pointerdown", () => block(600));
           button.dispatchEvent(press);
           block(600);
           document.querySelector("[popover]:popover-open [role=option][data-value=banana]")!.dispatchEvent(release);
-        }, held);
-        await expect(list(page)).toBeVisible({ visible: held < 400 });
-        expect(await calls("change")).toHaveLength(held < 400 ? 0 : 1);
+        }, [held, moved] as const);
+        await expect(list(page)).toBeVisible({ visible: !moved });
+        expect(await calls("change")).toHaveLength(moved ? 1 : 0);
       });
 
     test("a click selects, reports once and closes", async ({ page, visit, calls }) => {

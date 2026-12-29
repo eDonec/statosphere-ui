@@ -61,7 +61,7 @@ export default (menu: HTMLElement, options: MenuOptions) => {
       if (!turning) return;
       turning = false;
       if (!inMenu(event)) {
-        if (event.timeStamp - opened >= holdFor) menu.hidePopover();
+        if (event.timeStamp - opened >= holdFor && !near(event.clientX, event.clientY, 1)) menu.hidePopover();
       } else if (event.button === 2 && /mac/i.test(navigator.platform) && !near(event.clientX, event.clientY, 1)) itemOf(event.target)?.click();
     });
     listen(document, "pointerdown", (event) => inMenu(event) || menu.hidePopover(), true);

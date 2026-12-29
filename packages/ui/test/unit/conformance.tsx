@@ -9,14 +9,21 @@ type Open = (props: Record<string, unknown>) => JSX.Element;
 interface Options {
   props?: Record<string, unknown>;
   wrap?: (element: JSX.Element) => JSX.Element;
-  render?: boolean;
+  render?: Drawn;
 }
 
-function Box({ children, ...props }: RenderProps) {
+type Given = Record<string, unknown>;
+export interface Drawn {
+  box: (props: Given, given: Given) => JSX.Element;
+  wrapper: (props: Given, given: Given) => JSX.Element;
+  call: (props: Given, render: (props: RenderProps) => JSX.Element) => JSX.Element;
+}
+
+export function Box({ children, ...props }: RenderProps) {
   return <div {...props}>{children}</div>;
 }
 
-function Wrapper({ children, ...props }: RenderProps) {
+export function Wrapper({ children, ...props }: RenderProps) {
   return (
     <div data-testid="base-ui-wrapper">
       <div {...props} data-testid="wrapped">
@@ -32,9 +39,11 @@ const tagWith = (html: string, name: string, value: string): string => {
   return tag;
 };
 
-export function conformance(name: string, component: Component, { props = {}, wrap = (element) => element, render = true }: Options = {}): void {
+export function conformance(name: string, component: Component, { props = {}, wrap = (element) => element, render }: Options = {}): void {
   const Part = component as unknown as Open;
   const show = async (own: Record<string, unknown>) => (await renderHtml(wrap(<Part {...props} {...own} />))).html;
+
+  const drawn = async (element: JSX.Element) => (await renderHtml(wrap(element))).html;
 
   describe(name, () => {
     test("forwards custom props to the default element", async () => {
@@ -56,53 +65,52 @@ export function conformance(name: string, component: Component, { props = {}, wr
     if (!render) return;
 
     test("forwards custom props to the element a function renders", async () => {
-      const html = await show({ lang: "fr", "data-foobar": "x1", render: (given: RenderProps) => <div {...given} data-testid="custom-root" /> });
+      const html = await drawn(render.call({ ...props, lang: "fr", "data-foobar": "x1" }, (given: RenderProps) => <div {...given} data-testid="custom-root" />));
       const root = tagWith(html, "data-testid", "custom-root");
       assert.match(root, / lang="fr"/);
       assert.match(root, / data-foobar="x1"/);
     });
 
     test("forwards custom props to the component in render", async () => {
-      const root = tagWith(await show({ lang: "fr", "data-foobar": "x1", render: <Box data-testid="custom-root" /> }), "data-testid", "custom-root");
+      const root = tagWith(await drawn(render.box({ ...props, lang: "fr", "data-foobar": "x1" }, { "data-testid": "custom-root" })), "data-testid", "custom-root");
       assert.match(root, / lang="fr"/);
       assert.match(root, / data-foobar="x1"/);
     });
 
     test("keeps the style of the element a function renders", async () => {
-      const html = await show({ render: (given: RenderProps) => <div {...given} style={{ color: "green" }} data-testid="custom-root" /> });
+      const html = await drawn(render.call({ ...props }, (given: RenderProps) => <div {...given} style={{ color: "green" }} data-testid="custom-root" />));
       assert.match(tagWith(html, "data-testid", "custom-root"), / style="[^"]*color: ?green/);
     });
 
     test("keeps the style of the component in render", async () => {
-      const html = await show({ render: <Box style={{ color: "green" }} data-testid="custom-root" /> });
+      const html = await drawn(render.box({ ...props }, { "style": { color: "green" }, "data-testid": "custom-root" }));
       assert.match(tagWith(html, "data-testid", "custom-root"), / style="[^"]*color: ?green/);
     });
 
     test("renders the root with a function", async () => {
-      const html = await show({
-        render: (given: RenderProps) => (
+      const html = await drawn(render.call({ ...props }, (given: RenderProps) => (
           <div data-testid="base-ui-wrapper">
             <div {...given} data-testid="wrapped" data-test-value="x2" />
           </div>
         ),
-      });
+      ));
       tagWith(html, "data-testid", "base-ui-wrapper");
       assert.match(tagWith(html, "data-testid", "wrapped"), / data-test-value="x2"/);
     });
 
     test("renders the root with a component", async () => {
-      const html = await show({ render: <Wrapper data-test-value="x2" /> });
+      const html = await drawn(render.wrapper({ ...props }, { "data-test-value": "x2" }));
       tagWith(html, "data-testid", "base-ui-wrapper");
       assert.match(tagWith(html, "data-testid", "wrapped"), / data-test-value="x2"/);
     });
 
     test("renders the root with a component that is given nothing", async () => {
-      tagWith(await show({ render: <Wrapper /> }), "data-testid", "base-ui-wrapper");
+      tagWith(await drawn(render.wrapper({ ...props }, {})), "data-testid", "base-ui-wrapper");
     });
 
     test("merges the class of the part and of the component in render", async () => {
-      const root = tagWith(await show({ "data-testid": "root", class: "part-class", render: <Box class="render-class" /> }), "data-testid", "root");
-      assert.match(root, / class="[^"]*\bpart-class\b[^"]*\brender-class\b/);
+      const root = tagWith(await drawn(render.box({ ...props, "data-testid": "root", class: "part-class" }, { class: "render-class" })), "data-testid", "root");
+      assert.match(root, / class="[^"]*\brender-class\b[^"]*\bpart-class\b/);
     });
   });
 }

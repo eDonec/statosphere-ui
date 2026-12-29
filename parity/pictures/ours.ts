@@ -1,19 +1,19 @@
 import { execSync } from "node:child_process";
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "../..");
 const pages = `${import.meta.dirname}/site/src/pages`;
 export const dist = `${import.meta.dirname}/site/dist`;
 
-export function buildOurs(names: readonly string[], looks: readonly string[]): void {
+export function buildOurs(names: readonly string[], looks: readonly string[], rtl = false): void {
   mkdirSync(pages, { recursive: true });
   for (const file of readdirSync(pages)) rmSync(`${pages}/${file}`, { recursive: true });
   writeFileSync(
     `${pages}/_layout.tsx`,
     `import { Head, type LayoutProps } from "statosphere";
 export default ({ children, url }: LayoutProps) => (
-  <html lang="en" class={\`style-\${url.pathname.split("/")[1]}\`}>
+  <html lang="en"${rtl ? ' dir="rtl"' : ""} class={\`style-\${url.pathname.split("/")[1]}\`}>
     <head>
       <meta charset="utf-8" />
       <Head>
@@ -43,10 +43,11 @@ export default ({ children }: LayoutProps) => <main>{children}</main>;
 `,
     );
     for (const name of names) {
-      const toasts = /ui\/lib\/(toast|sonner)"/.exec(readFileSync(`${root}/apps/www/src/examples/${name}.tsx`, "utf8"))?.[1];
+      const folder = existsSync(`${root}/apps/www/src/examples/${name}.tsx`) ? "examples" : "previews";
+      const toasts = /ui\/lib\/(toast|sonner)"/.exec(readFileSync(`${root}/apps/www/src/${folder}/${name}.tsx`, "utf8"))?.[1];
       writeFileSync(
         `${pages}/${look}/${name}.tsx`,
-        `import Example from "../../../../../../apps/www/src/examples/${name}";
+        `import Example from "../../../../../../apps/www/src/${folder}/${name}";
 import { Translation } from "../../../../../../apps/www/src/lib/language";
 ${toasts ? `import { Toaster } from "@statosphere/ui/${toasts}";` : ""}
 export default () => (

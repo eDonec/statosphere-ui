@@ -28,10 +28,12 @@ const running = (page: Page, name: string) => page.evaluate((wanted) => document
 const kinds = [
   { kind: "Alert", name: "Alert Dialog", open: press, close: escape, modal: true },
   { kind: "Plain", name: "Dialog", open: press, close: escape, modal: true },
+  { kind: "Away", name: "Dialog with a trigger elsewhere", open: press, close: escape, modal: true },
   { kind: "Side", name: "Sheet", open: press, close: escape, modal: true },
   { kind: "Drawn", name: "Drawer", open: press, close: escape, modal: true },
   { kind: "Pop", name: "Popover", open: press, close: escape, modal: false },
   { kind: "List", name: "Dropdown Menu", open: press, close: escape, modal: false },
+  { kind: "ListAway", name: "Dropdown Menu with a trigger elsewhere", open: press, close: escape, modal: false },
   { kind: "Tip", name: "Tooltip", open: hover, close: away, modal: false },
   { kind: "Card", name: "Hover Card", open: hover, close: away, modal: false },
 ];

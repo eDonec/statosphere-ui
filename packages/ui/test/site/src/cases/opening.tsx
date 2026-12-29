@@ -930,3 +930,206 @@ export function PlainConfirms() {
     </div>
   );
 }
+
+export function AwayControlled() {
+  let open = $state(false);
+  return (
+    <div>
+      <DialogTrigger handle="away">Open</DialogTrigger>
+      <Dialog id="away" open={open} onOpenChange={(next, event) => {
+        tell(next, event);
+        open = next;
+      }} onOpenChangeComplete={done}>
+        <DialogContent data-testid="content">
+        <DialogTitle>Title</DialogTitle>
+        <DialogClose>Shut</DialogClose>
+        </DialogContent>
+      </Dialog>
+      <button type="button" onClick={() => setTimeout(() => (open = !open), 300)}>
+        Outside
+      </button>
+    </div>
+  );
+}
+
+export function AwayStays() {
+  return (
+    <div>
+      <DialogTrigger handle="away">Open</DialogTrigger>
+      <Dialog id="away" open onOpenChange={tell}>
+        <DialogContent data-testid="content">
+        <DialogTitle>Title</DialogTitle>
+        <DialogClose>Shut</DialogClose>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
+
+export function AwayShut() {
+  return (
+    <div>
+      <DialogTrigger handle="away">Open</DialogTrigger>
+      <Dialog id="away" open={false} defaultOpen onOpenChange={tell}>
+        <DialogContent data-testid="content">
+        <DialogTitle>Title</DialogTitle>
+        <DialogClose>Shut</DialogClose>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
+
+export function AwayChanges() {
+  return (
+    <div>
+      <DialogTrigger handle="away">Open</DialogTrigger>
+      <Dialog id="away" onOpenChange={tell} onOpenChangeComplete={done}>
+        <DialogContent data-testid="content">
+        <DialogTitle>Title</DialogTitle>
+        <DialogClose>Shut</DialogClose>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
+
+export function AwayBegins() {
+  return (
+    <div>
+      <DialogTrigger handle="away">Open</DialogTrigger>
+      <Dialog id="away" defaultOpen onOpenChange={tell} onOpenChangeComplete={done}>
+        <DialogContent data-testid="content">
+        <DialogTitle>Title</DialogTitle>
+        <DialogClose>Shut</DialogClose>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
+
+export function AwayRefusesOpen() {
+  return (
+    <div>
+      <DialogTrigger handle="away">Open</DialogTrigger>
+      <Dialog id="away" onOpenChange={refuse}>
+        <DialogContent data-testid="content">
+        <DialogTitle>Title</DialogTitle>
+        <DialogClose>Shut</DialogClose>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
+
+export function AwayRefusesClose() {
+  return (
+    <div>
+      <DialogTrigger handle="away">Open</DialogTrigger>
+      <Dialog id="away" defaultOpen onOpenChange={refuse}>
+        <DialogContent data-testid="content">
+        <DialogTitle>Title</DialogTitle>
+        <DialogClose>Shut</DialogClose>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
+
+export function ListAwayControlled() {
+  let open = $state(false);
+  return (
+    <div>
+      <DropdownMenuTrigger handle="away">Open</DropdownMenuTrigger>
+      <DropdownMenu id="away" open={open} onOpenChange={(next, event) => {
+        tell(next, event);
+        open = next;
+      }} onOpenChangeComplete={done}>
+        <DropdownMenuContent data-testid="content">
+        <DropdownMenuItem>Title</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <button type="button" onClick={() => setTimeout(() => (open = !open), 300)}>
+        Outside
+      </button>
+    </div>
+  );
+}
+
+export function ListAwayStays() {
+  return (
+    <div>
+      <DropdownMenuTrigger handle="away">Open</DropdownMenuTrigger>
+      <DropdownMenu id="away" open onOpenChange={tell}>
+        <DropdownMenuContent data-testid="content">
+        <DropdownMenuItem>Title</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+}
+
+export function ListAwayShut() {
+  return (
+    <div>
+      <DropdownMenuTrigger handle="away">Open</DropdownMenuTrigger>
+      <DropdownMenu id="away" open={false} defaultOpen onOpenChange={tell}>
+        <DropdownMenuContent data-testid="content">
+        <DropdownMenuItem>Title</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+}
+
+export function ListAwayChanges() {
+  return (
+    <div>
+      <DropdownMenuTrigger handle="away">Open</DropdownMenuTrigger>
+      <DropdownMenu id="away" onOpenChange={tell} onOpenChangeComplete={done}>
+        <DropdownMenuContent data-testid="content">
+        <DropdownMenuItem>Title</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+}
+
+export function ListAwayBegins() {
+  return (
+    <div>
+      <DropdownMenuTrigger handle="away">Open</DropdownMenuTrigger>
+      <DropdownMenu id="away" defaultOpen onOpenChange={tell} onOpenChangeComplete={done}>
+        <DropdownMenuContent data-testid="content">
+        <DropdownMenuItem>Title</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+}
+
+export function ListAwayRefusesOpen() {
+  return (
+    <div>
+      <DropdownMenuTrigger handle="away">Open</DropdownMenuTrigger>
+      <DropdownMenu id="away" onOpenChange={refuse}>
+        <DropdownMenuContent data-testid="content">
+        <DropdownMenuItem>Title</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+}
+
+export function ListAwayRefusesClose() {
+  return (
+    <div>
+      <DropdownMenuTrigger handle="away">Open</DropdownMenuTrigger>
+      <DropdownMenu id="away" defaultOpen onOpenChange={refuse}>
+        <DropdownMenuContent data-testid="content">
+        <DropdownMenuItem>Title</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+}

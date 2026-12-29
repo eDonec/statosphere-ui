@@ -228,6 +228,59 @@ test("the tasks sort, filter, hide a column, select and turn the page", async ({
   await expect(rows).toHaveCount(50);
 });
 
+test("each task has a menu of its own, and its label is the one that is checked", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/examples/tasks/");
+  const rows = page.locator("tbody tr:not([hidden])");
+  for (const [at, label] of [[0, "Documentation"], [2, "Bug"]] as const) {
+    await rows.nth(at).getByRole("button", { name: "Open menu" }).click();
+    await expect(page.getByRole("menuitem", { name: "Make a copy" })).toBeVisible();
+    await page.getByRole("menuitem", { name: "Labels" }).click();
+    await expect(page.getByRole("menuitemradio", { checked: true })).toHaveText(label);
+    await page.keyboard.press("Escape");
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("menu")).toHaveCount(0);
+  }
+});
+
+test("the header of a column sorts both ways and hides it, and the menu of the view brings it back", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/examples/tasks/");
+  const rows = page.locator("tbody tr:not([hidden])");
+  const head = page.getByRole("columnheader", { name: "Priority" });
+  await head.getByRole("button").click();
+  await page.getByRole("menuitem", { name: "Asc" }).click();
+  await expect(rows.first()).toContainText("High");
+  await head.getByRole("button").click();
+  await page.getByRole("menuitem", { name: "Desc" }).click();
+  await expect(rows.first()).toContainText("Medium");
+  await head.getByRole("button").click();
+  await page.getByRole("menuitem", { name: "Hide" }).click();
+  await expect(head).toBeHidden();
+  await expect(rows.first().getByText("Medium")).toBeHidden();
+  await page.getByRole("button", { name: "View" }).click();
+  await page.getByRole("menuitemcheckbox", { name: "priority" }).click();
+  await expect(head).toBeVisible();
+});
+
+test("two filters of the tasks count together, and one is cleared alone", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/examples/tasks/");
+  const rows = page.locator("tbody tr:not([hidden])");
+  const status = page.getByRole("button", { name: /^Status/ }).first();
+  const priority = page.getByRole("button", { name: /^Priority/ }).first();
+  await status.click();
+  await page.getByRole("option", { name: "Todo" }).click();
+  await page.keyboard.press("Escape");
+  await priority.click();
+  await page.getByRole("option", { name: "High" }).click();
+  for (const text of await rows.allInnerTexts()) expect(text).toMatch(/Todo[\s\S]*High/);
+  await page.getByRole("option", { name: "Clear filters" }).click();
+  await page.keyboard.press("Escape");
+  await expect(status).toContainText("Todo");
+  await expect(priority).toHaveText("Priority");
+});
+
 for (const path of ["/", "/colors/", "/examples/authentication/", "/examples/dashboard/", "/examples/tasks/", "/examples/playground/", "/examples/rtl/", "/404.html"]) {
   for (const width of [360, 768, 1440]) {
     test(`${path} at ${width} has no error and fits the window`, async ({ page }) => {

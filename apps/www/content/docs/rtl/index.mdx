@@ -7,7 +7,7 @@ The components have first-class support for right-to-left (RTL) layouts. Text al
 
 <ComponentPreview name="card-rtl" direction="rtl" previewClassName="h-auto" caption="A card component in RTL mode." className="mb-8" hideCode />
 
-When you install components, the CLI automatically transforms physical positioning classes to logical equivalents, so your components work seamlessly in both LTR and RTL contexts.
+The components are written with logical classes, `ps-2` and `start-0` in place of `pl-2` and `left-0`, so the same component works seamlessly in both LTR and RTL contexts.
 
 ## Get Started
 
@@ -129,9 +129,9 @@ When you add components with `rtl: true` set in your `components.json`, the CLI 
 - Supported icons are automatically flipped using `rtl:rotate-180`.
 
 <Callout className="mt-6">
-  This happens to files that the CLI adds to your project. The components in the
-  npm package `@statosphere/ui` are the originals, so for an RTL site add them
-  with the CLI.
+  The components of this port need none of it: in the npm package and in the
+  files that the CLI adds, they are logical already. It is for components of
+  other registries that are written with physical classes.
 </Callout>
 
 ## Font Recommendations
@@ -168,7 +168,7 @@ There is a [known issue](https://github.com/Wombosvideo/tw-animate-css/issues/67
 
 ## Migrating existing components
 
-If you have existing components installed before enabling RTL, you can migrate them using the CLI as follows:
+If you have components of your own, or of a registry that is written with physical classes, you can migrate them using the CLI as follows:
 
 <Steps>
 
@@ -182,10 +182,10 @@ npx @statosphere/ui-cli@latest migrate rtl [path]
 
 ### Manual Migration (Optional)
 
-The following components are not automatically migrated by the CLI. Follow the RTL support section for each component to manually migrate them.
+The following components need the side or the language as well. See their RTL sections.
 
-- [Calendar](/docs/components/calendar#rtl-support)
-- [Sidebar](/docs/components/sidebar#rtl-support)
+- [Calendar](/docs/components/calendar#rtl)
+- [Sidebar](/docs/components/sidebar#rtl)
 
 ### Migrate Icons
 

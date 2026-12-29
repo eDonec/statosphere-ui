@@ -1,1 +1,11 @@
-{}
+{
+  "handler-elsewhere-stops-a-render.md": {
+    "tests": [
+      "shared.test.ts > the handler of the page runs first and preventDefault() stops the part > CollapsibleTrigger",
+      "shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DropdownMenuTrigger",
+      "shared.test.ts > the handler of the page runs first and preventDefault() stops the part > DropdownMenuTrigger with ArrowDown",
+      "shared.test.ts > the handler of the page runs first and preventDefault() stops the part > MenubarTrigger with ArrowRight",
+      "shared.test.ts > the handler of the page runs first and preventDefault() stops the part > MenubarTrigger with ArrowDown"
+    ]
+  }
+}

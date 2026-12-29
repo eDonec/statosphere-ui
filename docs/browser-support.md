@@ -16,7 +16,7 @@ Tried as they are and in order, for the openings listed below: Chromium 143, 145
 
 ## One place where Chromium differs
 
-Chromium looks at the first five entries of `position-try-fallbacks` only. In a window of 48rem or wider, a Popover, Hover Card, Tooltip or submenu with `align` start or end that fits on no side stays on the side that was asked for, also when the other side has more room. Firefox, Safari and shadcn/ui take the side with more room.
+Chromium looks at the first five entries of `position-try-fallbacks` only. In a window of 48rem or wider, a Popover, Hover Card or Tooltip for above or below its trigger, with `align` start or end, that fits on no side stays on the side that was asked for, also when the other side has more room. Firefox, Safari and shadcn/ui take the side with more room.
 
 ## What the components rely on
 

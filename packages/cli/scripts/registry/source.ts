@@ -33,6 +33,8 @@ const listFiles = (folder: string): string[] =>
         .sort()
     : [];
 
+const moduleOf = (path: string) => path.replace(SOURCE, "");
+
 const publicPath = (path: string) => (path === "lib/cn.ts" ? "lib/utils.ts" : path);
 
 export function readComponents(folder: string) {
@@ -44,11 +46,19 @@ export function readComponents(folder: string) {
       path: publicPath(`${to}/${file}`),
     })),
   );
-  const paths = new Map(sources.map(({ source, path }) => [source, path]));
-  for (const { source, path, type } of sources) {
-    if (files.has(path)) {
-      throw new Error(`${source}: two sources would be written to ${path}.`);
+  const modules = new Set(sources.filter(({ source, path }) => source === path).map(({ path }) => moduleOf(path)));
+  for (const entry of sources) {
+    if (entry.source.startsWith("behaviours/") && modules.has(moduleOf(entry.path))) {
+      entry.path = entry.path.replace(SOURCE, "-behaviour$&");
     }
+  }
+  const paths = new Map(sources.map(({ source, path }) => [source, path]));
+  const written = new Set<string>();
+  for (const { source, path, type } of sources) {
+    if (written.has(moduleOf(path))) {
+      throw new Error(`${source}: two sources would be imported as ${moduleOf(path)}.`);
+    }
+    written.add(moduleOf(path));
     if (PROVIDED_BY_CLI.has(source.replace(SOURCE, ""))) {
       continue;
     }

@@ -54,6 +54,7 @@ It writes `apps/www/public/r`, which is not committed: an index, every item in e
 - `lib/cn.ts` is published as `lib/utils.ts`, the name shadcn's items import.
 - A `lib` file that one item uses is a file of that item. One that several use is a `registry:lib` item. Behaviours (`*.client.ts`) are `lib` files.
 - `cn-*` names are replaced by the classes of the style. Names that no style defines are dropped, apart from the ones the CLI replaces later (`cn-menu-target`, `cn-rtl-flip` and a few more).
+- `behaviours/` is written to `lib/`. A behaviour whose name a file of `lib/` has already becomes `<name>-behaviour`.
 - Classes that a component joins in the browser with a template string are merged again in one `cn()` call, so that a user's class still wins. A join that cannot be merged stops the build and names the file.
 - `<Icon>` is written as shadcn's `IconPlaceholder`, and the CLI puts the icon of the chosen library in its place.
 

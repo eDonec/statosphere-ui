@@ -39,7 +39,9 @@ describe("the public registry of packages/ui", () => {
   let output: string
 
   beforeAll(async () => {
-    output = await fs.mkdtemp(path.join(import.meta.dirname, "../../../../.tmp/registry-"))
+    const temporary = path.join(import.meta.dirname, "../../../../.tmp")
+    await fs.ensureDir(temporary)
+    output = await fs.mkdtemp(path.join(temporary, "registry-"))
     await buildRegistry({ components: UI, blocks: BLOCKS, output })
   }, 120000)
 
@@ -129,6 +131,21 @@ describe("items of the public registry", () => {
     expect(item.registryDependencies).toEqual(["two", "utils"])
     expect(names).toContain("two")
     expect(names).not.toContain("one")
+  })
+
+  it("keeps a behaviour and a lib of one name apart", async () => {
+    const { button: item } = await build({
+      "behaviours/open.ts": "export const start = 1;\n",
+      "lib/open.tsx": "export const Open = () => <i />;\n",
+      "ui/button.tsx": `import { start } from "../behaviours/open";\nimport { Open } from "../lib/open";\n${button}export const own = [start, Open];\n`,
+    })
+    const [{ content }, ...others] = item.files!
+    expect(content).toContain('import { start } from "@/registry/nova/lib/open-behaviour"')
+    expect(content).toContain('import { Open } from "@/registry/nova/lib/open"')
+    expect(others.map((file) => file.path).sort()).toEqual([
+      "registry/nova/lib/open-behaviour.ts",
+      "registry/nova/lib/open.tsx",
+    ])
   })
 
   it("refuses two items of one name", async () => {

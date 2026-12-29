@@ -58,6 +58,7 @@ export default async function setup() {
   )
   process.env.REGISTRY_URL = `${registry.url}/r`
   process.env.npm_config_registry = npm.url
+  process.env.pnpm_config_registry = npm.url
 
   return async () => {
     await registry.close()

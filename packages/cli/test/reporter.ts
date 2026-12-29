@@ -15,7 +15,7 @@ export default class ParityReporter implements Reporter {
     for (const module of modules) {
       for (const test of module.children.allTests()) {
         const { state } = test.result();
-        record(results, repositoryPath(module.moduleId), pathOf(test), state === "pending" ? "skipped" : state);
+        record(results, repositoryPath(module.moduleId), pathOf(test), state === "pending" ? "skipped" : state === "passed" && test.options.fails ? "failed" : state);
       }
     }
     saveResults(results);

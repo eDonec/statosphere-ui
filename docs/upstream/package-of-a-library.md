@@ -1,6 +1,6 @@
 # A package that a library of the workspace needs is looked up from the site
 
-Severity: high. `statosphere` 0.4.0 and 0.5.0. No site in a pnpm monorepo can use a library that has a dependency of its own. With npm it works only because npm puts every package at the root.
+Severity: high. `statosphere` 0.4.0 to 0.7.0. No site in a pnpm monorepo can use a library that has a dependency of its own. With npm it works only because npm puts every package at the root.
 
 ## Smallest code
 
@@ -34,4 +34,4 @@ The server build leaves the import of `clsx` as it is and writes the module into
 
 ## Blocks
 
-`stato-ui init --monorepo` with pnpm: `packages/ui` depends on `cn`. The test "is created as a monorepo with pnpm, and builds" in `packages/cli/test/cli/tests/site.test.ts` stays red until this is fixed. A site can add the package to its own dependencies meanwhile, which the CLI does not do for it.
+`stato-ui init --monorepo` with pnpm: `packages/ui` depends on `cn`. The test "is created as a monorepo with pnpm, and builds" in `packages/cli/test/cli/tests/site.test.ts` is on the list `waiting.json` until this is fixed. A site can add the package to its own dependencies meanwhile, which the CLI does not do for it.

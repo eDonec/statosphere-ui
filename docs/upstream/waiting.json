@@ -30,5 +30,10 @@
       "calendar.test.ts > TestCase2389 > when moving to the next month > when clicking a day button > should select the day",
       "calendar.test.ts > TestCase2389 > when moving to the next month > when clicking a day button > should still display the next month"
     ]
+  },
+  "package-of-a-library.md": {
+    "tests": [
+      "site.test.ts > a StatoSphere site > is created as a monorepo with pnpm, and builds"
+    ]
   }
 }

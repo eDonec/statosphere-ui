@@ -1,9 +1,10 @@
 import { choice, isOff as off, labelled, nameOf, optionAt } from "./choice";
 import { partsOf } from "./parts";
-import { clickedOutside, isRtl, leave, reflect, resized, seen } from "./popup";
+import { isRtl, resized } from "./place";
+import { clickedOutside, reflect } from "./popup";
 import { shield } from "./shield";
 import { isLetter, typeahead } from "./typeahead";
-import { whileOpen } from "./while-open";
+import { leave, seen, whileOpen } from "./while-open";
 
 export interface SelectOptions {
   plain?: boolean;

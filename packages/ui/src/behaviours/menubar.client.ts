@@ -1,4 +1,4 @@
-import { isRtl } from "./popup";
+import { isRtl } from "./place";
 
 export interface MenubarOptions {
   still?: boolean;

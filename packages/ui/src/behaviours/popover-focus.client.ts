@@ -1,4 +1,4 @@
-import { leave, triggersOf } from "./popup";
+import { leave, triggersOf } from "./while-open";
 
 export default (_: HTMLElement, { of: id, first, last }: { of: string; first?: string | false; last?: string | false }) => {
   const popup = document.getElementById(id)!;

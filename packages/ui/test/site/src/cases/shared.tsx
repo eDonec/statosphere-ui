@@ -60,7 +60,7 @@ export const Toggles = () => (
       </AccordionItem>
     </Accordion>
     <Collapsible onOpenChange={change}>
-      <CollapsibleTrigger data-testid="CollapsibleTrigger" onClick={(event) => own(event)}>Collapsible</CollapsibleTrigger>
+      <CollapsibleTrigger data-testid="CollapsibleTrigger">Collapsible</CollapsibleTrigger>
       <CollapsibleContent>Content</CollapsibleContent>
     </Collapsible>
     <Collapsible data-testid="Collapsible" onClick={(event) => own(event)} onOpenChange={change}>
@@ -128,7 +128,7 @@ export const Openers = () => (
       <PopoverContent><PopoverTitle>Popover</PopoverTitle></PopoverContent>
     </Popover>
     <DropdownMenu onOpenChange={change}>
-      <DropdownMenuTrigger data-testid="DropdownMenuTrigger" onClick={(event) => own(event)} onKeyDown={(event) => own(event)}>Menu</DropdownMenuTrigger>
+      <DropdownMenuTrigger data-testid="DropdownMenuTrigger">Menu</DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuItem data-testid="DropdownMenuItem" onClick={(event) => own(event)}>Item</DropdownMenuItem>
         <DropdownMenuCheckboxItem data-testid="DropdownMenuCheckboxItem" onClick={(event) => own(event)} onCheckedChange={change}>Check</DropdownMenuCheckboxItem>
@@ -199,7 +199,7 @@ export const Keys = () => (
     </Tabs>
     <Menubar>
       <MenubarMenu>
-        <MenubarTrigger data-testid="MenubarTrigger" onKeyDown={(event) => own(event)}>File</MenubarTrigger>
+        <MenubarTrigger data-testid="MenubarTrigger">File</MenubarTrigger>
         <MenubarContent><MenubarItem>Open</MenubarItem></MenubarContent>
       </MenubarMenu>
       <MenubarMenu>

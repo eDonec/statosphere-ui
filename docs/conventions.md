@@ -61,6 +61,7 @@ return <button {...props} class={`${own} ${looks.variant[variant]} ${looks.size[
 - `peer-disabled:` on a label works beside a disabled checkbox, radio or switch, because each is a real input. In shadcn's Base UI version the peer is a `<span>`, so its label stays dark there. That difference is wanted.
 - The styles of shadcn's side, in the bench and in the pictures, come from its own files through `utilities(…, "shadcn")` in `packages/ui/scripts/look.ts`: logical sides, and nothing that fits only our markup.
 - Never let a selector end in a bare `*` inside `:is()` after a `:has()`, which is what `has-[…]:*:data-[slot=x]:` makes. With it in the sheet, every change of an attribute that any `:has()` names restyles the whole page: 0.9 s for each key on `/docs/forms/state/`. Write `has-[…]:[&>[data-slot=x]]:`; `look.ts` does so for shadcn's.
+- Never write `**:` or `*:` in a style. Tailwind makes `:is(& *)` of them, which the browser tries on every element of the page: 280 such rules took two thirds of the time of a restyle in Chromium. `look.ts` writes `[&_*]:` and `[&>*]:` for shadcn's, and `packages/ui/test/unit/styles.test.ts` checks it. The class string of a component keeps `*:`, and so does what the CLI writes into a user's file: Tailwind sorts `[&>*]:w-full` after `md:w-20` of a child, and `cn` would not let a user's `*:w-auto` replace it. What those few rules cost is lost in the noise of the measurement.
 
 ## `render`: another element in place of ours
 
@@ -243,7 +244,7 @@ npm run pictures -- dropdown-menu-demo --click Open --press ArrowDown --style lu
 npm run pictures -- select-demo select-rtl --open --style all --both
 ```
 
-An open popover or hover card differs by 500 to 2700 pixels, and that is the smoothing of its text: the browser places ours, and Base UI moves its own with a transform to whole pixels. Measured on `popover-basic`, `popover-demo`, `popover-form`, `popover-rtl` and `hover-card-demo` in the eight styles, in light and in dark: every element and every line of text has the same size and stands within half a pixel, and only properties that place, move or hide the popup itself have other values. The exception is `popover-rtl` in lyra, where Base UI keeps 5 px to the edge of the window and turns to the other side.
+An open popover or hover card differs by 500 to 2700 pixels, and that is the smoothing of its text: the browser places ours, and Base UI moves its own with a transform to whole pixels. Measured on `popover-basic`, `popover-demo`, `popover-form`, `popover-rtl` and `hover-card-demo` in the eight styles, in light and in dark: every element and every line of text has the same size and stands within half a pixel, and only properties that place, move or hide the popup itself have other values.
 
 Builds the example of ours and the same file of the reference with React, opens both, and writes `.tmp/pictures/<name>-<style>.png`: ours, shadcn's and the difference in red. The number of pixels that differ is 0 for most, or some hundreds where text stands on a fraction of a pixel. When the accessibility trees differ, both are printed. Look at every example this way, in each style, in light and dark.
 

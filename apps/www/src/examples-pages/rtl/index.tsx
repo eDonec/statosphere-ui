@@ -4,11 +4,15 @@ import { NativeSelect, NativeSelectOption } from "@statosphere/ui/native-select"
 import { type Language, languages, Translation } from "../../lib/language";
 import { AppearanceSettings } from "./appearance-settings";
 import { ButtonGroupDemo } from "./button-group-demo";
+import { ButtonGroupInputGroup } from "./button-group-input-group";
 import { ButtonGroupNested } from "./button-group-nested";
+import { ButtonGroupPopover } from "./button-group-popover";
 import { EmptyAvatarGroup } from "./empty-avatar-group";
 import { FieldCheckbox } from "./field-checkbox";
 import { FieldHear } from "./field-hear";
 import { FieldSlider } from "./field-slider";
+import { InputGroupButtonExample } from "./input-group-button";
+import { InputGroupDemo } from "./input-group-demo";
 import { ItemDemo } from "./item-demo";
 import { SpinnerBadge } from "./spinner-badge";
 import { SpinnerEmpty } from "./spinner-empty";
@@ -21,9 +25,12 @@ const Board = ({ language }: { language: Language }) => (
     <div class={column}>
       <EmptyAvatarGroup />
       <SpinnerBadge />
+      <ButtonGroupInputGroup />
       <FieldSlider />
+      <InputGroupDemo />
     </div>
     <div class={column}>
+      <InputGroupButtonExample />
       <ItemDemo />
       <FieldSeparator class="my-4">{language === "he" ? "הגדרות מראה" : "إعدادات المظهر"}</FieldSeparator>
       <AppearanceSettings />
@@ -33,6 +40,7 @@ const Board = ({ language }: { language: Language }) => (
       <FieldCheckbox />
       <div class="flex justify-between gap-4">
         <ButtonGroupNested />
+        <ButtonGroupPopover />
       </div>
       <FieldHear />
       <SpinnerEmpty />
@@ -44,7 +52,7 @@ export function RtlComponents() {
   let language = $state<Language>("ar");
   return (
     <div class="style-nova relative" data-slot="rtl-components">
-      <NativeSelect size="sm" aria-label="Language" class="absolute -top-12 right-52 hidden lg:block" autocomplete="off" onChange={(event) => (language = event.currentTarget.value as Language)}>
+      <NativeSelect size="sm" aria-label="Language" class="absolute -top-12 end-52 hidden lg:block" autocomplete="off" onChange={(event) => (language = event.currentTarget.value as Language)}>
         {shown.map(({ value, label }) => (
           <NativeSelectOption value={value}>{label}</NativeSelectOption>
         ))}

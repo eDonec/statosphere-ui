@@ -38,7 +38,7 @@ export const Header = ({ path }: { path: string }) => (
       <div class="flex h-(--header-height) items-center group-has-data-[slot=designer]/layout:fixed:max-w-none 3xl:fixed:container">
         <MobileNav />
         <MainNav path={path} />
-        <div class="ml-auto flex items-center gap-2 md:flex-1 md:justify-end">
+        <div class="ms-auto flex items-center gap-2 md:flex-1 md:justify-end">
           <GitHubLink />
           <Divider />
           <Button variant="ghost" size="icon" class="hidden rounded-md 3xl:flex" data-switch="layout" title="Toggle layout">

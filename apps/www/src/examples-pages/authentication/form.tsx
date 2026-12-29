@@ -33,7 +33,7 @@ export function AuthenticationForm() {
       </form>
       <FieldSeparator>Or continue with</FieldSeparator>
       <Button variant="outline" disabled={loading}>
-        {loading ? <Spinner /> : <GitHubMark class="mr-2 h-4 w-4" />} GitHub
+        {loading ? <Spinner /> : <GitHubMark class="me-2 h-4 w-4" />} GitHub
       </Button>
     </div>
   );

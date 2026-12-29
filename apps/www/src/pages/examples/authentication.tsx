@@ -10,13 +10,13 @@ export default function Authentication() {
       <Meta title="Authentication" description="Authentication forms built using the components." picture="examples" />
       <Picture name="authentication" label="Authentication" height={843} />
       <div class="style-vega relative container hidden flex-1 shrink-0 items-center justify-center md:grid lg:max-w-none lg:grid-cols-2 lg:px-0">
-        <a href="/examples/authentication/" class={buttonVariants({ variant: "ghost", class: "absolute top-4 right-4 z-10 md:top-8 md:right-8" })}>
+        <a href="/examples/authentication/" class={buttonVariants({ variant: "ghost", class: "absolute top-4 end-4 z-10 md:top-8 md:end-8" })}>
           Login
         </a>
-        <div class="relative hidden h-full flex-col p-10 text-primary lg:flex dark:border-r">
+        <div class="relative hidden h-full flex-col p-10 text-primary lg:flex dark:border-e">
           <div class="absolute inset-0 bg-primary/5" />
           <div class="relative z-20 flex items-center text-lg font-medium">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 h-6 w-6" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="me-2 h-6 w-6" aria-hidden="true">
               <path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3" />
             </svg>
             Acme Inc

@@ -13,6 +13,8 @@ import { SavingsTargets } from "./cards/savings-targets";
 import { AccountAccess as SkeletonAccountAccess } from "./skeletons/account-access";
 import { AnalyticsCard as SkeletonAnalyticsCard } from "./skeletons/analytics-card";
 import { ClaimableBalance as SkeletonClaimableBalance } from "./skeletons/claimable-balance";
+import { SidebarNav } from "./cards/sidebar-nav";
+import { UIElements } from "./cards/ui-elements";
 import { ContributionHistory as SkeletonContributionHistory } from "./skeletons/contribution-history";
 import { DividendIncome as SkeletonDividendIncome } from "./skeletons/dividend-income";
 import { EmptyDistributeTrack as SkeletonEmptyDistributeTrack } from "./skeletons/empty-distribute-track";
@@ -31,7 +33,7 @@ const Rails = () => (
     aria-hidden="true"
     class="pointer-events-none absolute inset-x-0 top-12 z-10 hidden min-[2200px]:block [&_[data-slot=skeleton]:nth-child(even)]:hidden"
   >
-    <div class="absolute top-0 left-[calc(50%-950px-var(--rail-width)-var(--gap))] grid w-(--rail-width) grid-cols-[repeat(2,var(--rail-column))] gap-(--gap) opacity-50 [--rail-column:20rem] [--rail-width:calc(var(--rail-column)*2+var(--gap))]">
+    <div class="absolute top-0 start-[calc(50%-950px-var(--rail-width)-var(--gap))] grid w-(--rail-width) grid-cols-[repeat(2,var(--rail-column))] gap-(--gap) opacity-50 [--rail-column:20rem] [--rail-width:calc(var(--rail-column)*2+var(--gap))]">
       <div class="flex flex-col gap-(--gap)">
         <SkeletonContributionHistory />
         <SkeletonClaimableBalance />
@@ -46,7 +48,7 @@ const Rails = () => (
         <SkeletonAccountAccess />
       </div>
     </div>
-    <div class="absolute top-0 right-[calc(50%-950px-var(--rail-width)-var(--gap))] grid w-(--rail-width) grid-cols-[repeat(2,var(--rail-column))] gap-(--gap) opacity-50 [--rail-column:20rem] [--rail-width:calc(var(--rail-column)*2+var(--gap))]">
+    <div class="absolute top-0 end-[calc(50%-950px-var(--rail-width)-var(--gap))] grid w-(--rail-width) grid-cols-[repeat(2,var(--rail-column))] gap-(--gap) opacity-50 [--rail-column:20rem] [--rail-width:calc(var(--rail-column)*2+var(--gap))]">
       <div class="flex flex-col gap-(--gap)">
         <SkeletonNewMilestone />
         <SkeletonPayoutThreshold />
@@ -77,6 +79,8 @@ export const Cards = () => (
     <Rails />
     <div class="relative z-10 mx-auto grid gap-(--gap) **:data-[slot=card]:w-full min-[1400px]:grid-cols-4! min-[1900px]:grid-cols-5! md:max-w-3xl md:grid-cols-2 lg:max-w-none lg:grid-cols-3 xl:max-w-[1600px] 2xl:max-w-[1900px]">
       <div class="flex flex-col items-start gap-(--gap)">
+        <UIElements />
+        <SidebarNav />
         <SavingsTargets />
       </div>
       <div class="hidden flex-col gap-(--gap) lg:flex">

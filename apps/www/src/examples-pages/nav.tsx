@@ -28,7 +28,7 @@ export const ExamplesNav = ({ path }: { path: string }) => (
           </a>
         ))}
       </nav>
-      <div use={palette} class="mr-4">
+      <div use={palette} class="me-4">
         <NativeSelect aria-label="Theme" class="w-36 *:[select]:w-full">
           {themes.map(({ name, label }) => (
             <NativeSelectOption value={name} selected={name === "neutral"}>

@@ -21,7 +21,7 @@ export function UIElements() {
             <Skeleton class="h-5 w-16 rounded-full" />
             <Skeleton class="hidden h-5 w-14 rounded-full 4xl:block" />
           </div>
-          <div class="ml-auto flex gap-3">
+          <div class="ms-auto flex gap-3">
             <Skeleton class="size-4 rounded-full" />
             <Skeleton class="size-4 rounded-full" />
           </div>
@@ -29,15 +29,15 @@ export function UIElements() {
             <Skeleton class="size-4 rounded-sm" />
             <Skeleton class="hidden size-4 rounded-sm 4xl:block" />
           </div>
-          <Skeleton class="ml-auto h-5 w-9 rounded-full 4xl:hidden" />
+          <Skeleton class="ms-auto h-5 w-9 rounded-full 4xl:hidden" />
         </div>
         <div class="flex items-center gap-4">
           <Skeleton class="h-9 w-24 rounded-lg" />
           <div class="flex">
-            <Skeleton class="h-9 w-28 rounded-l-lg rounded-r-none" />
-            <Skeleton class="ml-px h-9 w-9 rounded-l-none rounded-r-lg" />
+            <Skeleton class="h-9 w-28 rounded-s-lg rounded-e-none" />
+            <Skeleton class="ms-px h-9 w-9 rounded-s-none rounded-e-lg" />
           </div>
-          <Skeleton class="ml-auto hidden h-5 w-9 rounded-full 4xl:block" />
+          <Skeleton class="ms-auto hidden h-5 w-9 rounded-full 4xl:block" />
         </div>
       </CardContent>
     </Card>

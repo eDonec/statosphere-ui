@@ -3,7 +3,7 @@ import { groups } from "docs:content";
 import { Button } from "@statosphere/ui/button";
 import { navigation, sections } from "../config";
 
-const bar = "absolute left-0 block h-0.5 w-4 bg-foreground transition-all duration-100 group-has-[:popover-open]/menu:top-[0.4rem]";
+const bar = "absolute start-0 block h-0.5 w-4 bg-foreground transition-all duration-100 group-has-[:popover-open]/menu:top-[0.4rem]";
 
 const Group = ({ title, children }: { title: string; children: Children }) => (
   <section class="flex flex-col gap-4">

@@ -11,10 +11,10 @@ const Swatch = ({ color }: { color: Color }) => (
     class="group relative flex aspect-[3/1] w-full flex-1 cursor-pointer flex-col gap-2 text-(--text) sm:aspect-[2/3] sm:h-auto sm:w-auto"
     style={{ "--bg": color.oklch, "--text": color.foreground }}
   >
-    <svg viewBox="0 0 24 24" aria-hidden="true" class="absolute top-4 right-4 z-10 size-3.5 opacity-0 transition-opacity group-hover:opacity-100 group-data-[last-copied=true]:hidden">
+    <svg viewBox="0 0 24 24" aria-hidden="true" class="absolute top-4 end-4 z-10 size-3.5 opacity-0 transition-opacity group-hover:opacity-100 group-data-[last-copied=true]:hidden">
       <use href="#clipboard" />
     </svg>
-    <svg viewBox="0 0 24 24" aria-hidden="true" class="absolute top-4 right-4 z-10 hidden size-3.5 group-data-[last-copied=true]:block">
+    <svg viewBox="0 0 24 24" aria-hidden="true" class="absolute top-4 end-4 z-10 hidden size-3.5 group-data-[last-copied=true]:block">
       <use href="#check" />
     </svg>
     <span class="border-ghost block w-full flex-1 rounded-md bg-(--bg) after:rounded-lg after:border-input md:rounded-lg" />
@@ -40,8 +40,8 @@ export const Marks = () => (
 export const Palette = ({ palette }: { palette: ColorPalette }) => (
   <div id={palette.name} class="scroll-mt-20 rounded-lg">
     <div class="flex items-center px-4">
-      <h2 class="flex-1 pl-1 text-sm font-medium capitalize">{palette.name}</h2>
-      <label class="ml-auto flex h-8 items-center rounded-md bg-secondary pl-3 text-sm font-medium text-secondary-foreground focus-within:ring-3 focus-within:ring-ring/50">
+      <h2 class="flex-1 ps-1 text-sm font-medium capitalize">{palette.name}</h2>
+      <label class="ms-auto flex h-8 items-center rounded-md bg-secondary ps-3 text-sm font-medium text-secondary-foreground focus-within:ring-3 focus-within:ring-ring/50">
         Format:
         <NativeSelect size="sm" class="font-mono text-muted-foreground *:data-[slot=native-select]:field-sizing-content *:data-[slot=native-select]:h-8 *:data-[slot=native-select]:border-0 *:data-[slot=native-select]:bg-transparent *:data-[slot=native-select]:text-sm *:data-[slot=native-select]:ring-0">
           {colorFormats.map((format) => (

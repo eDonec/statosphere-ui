@@ -133,7 +133,67 @@ test("the dashboard hides a column, turns a tab and opens a section", async ({ p
   await expect(page.getByRole("table")).toBeHidden();
 });
 
-for (const path of ["/", "/colors/", "/examples/authentication/", "/examples/dashboard/", "/examples/rtl/", "/404.html"]) {
+test("the command menu opens with the keyboard, finds a page and goes to it", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await page.keyboard.press("Control+k");
+  const menu = page.getByRole("dialog", { name: "Search documentation..." });
+  await expect(menu.getByRole("option", { name: "Docs", exact: true })).toHaveAttribute("aria-selected", "true");
+  await expect(menu).toContainText("Go to Page");
+  await menu.getByRole("combobox").fill("red-500");
+  await expect(menu).toContainText("Copy OKLCH");
+  await page.keyboard.press("Enter");
+  await expect(menu).toBeHidden();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/^oklch\(/);
+  await page.keyboard.press("/");
+  await menu.getByRole("combobox").fill("accordion");
+  await expect(menu).toContainText("@statosphere/ui-cli@latest add accordion");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/docs\/components\/accordion\/$/);
+});
+
+test("the command menu finds a word in the text of the docs", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/colors/");
+  await page.getByRole("button", { name: "Search documentation..." }).click();
+  const menu = page.getByRole("dialog", { name: "Search documentation..." });
+  await menu.getByRole("combobox").fill("installation");
+  await expect(menu.getByRole("group", { name: "Search Results" }).getByRole("option").first()).toBeVisible();
+});
+
+test("the playground picks a model and a preset, and opens its dialogs", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/examples/playground/");
+  await page.getByRole("combobox", { name: "Model" }).click();
+  await page.getByPlaceholder("Search Models...").fill("cushman");
+  await expect(page.getByRole("heading", { name: "code-cushman-001" })).toBeVisible();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("combobox", { name: "Model" })).toHaveText("code-cushman-001");
+  await page.getByRole("combobox").filter({ hasText: "Load a preset..." }).click();
+  await page.getByRole("option", { name: "Explain code" }).click();
+  await expect(page.getByRole("combobox").filter({ hasText: "Explain code" })).toBeVisible();
+  await page.getByRole("button", { name: "Actions" }).click();
+  await page.getByRole("menuitem", { name: "Delete preset" }).click();
+  await page.getByRole("alertdialog", { name: "Are you absolutely sure?" }).getByRole("button", { name: "Cancel" }).click();
+  await page.getByRole("tab", { name: "Edit" }).click();
+  await expect(page.getByLabel("Instructions")).toBeVisible();
+});
+
+test("the prompt takes a mention once and gives it back", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/examples/rtl/");
+  const board = page.locator("[data-lang=ar]").first();
+  await board.getByRole("button", { name: "أضف سياق" }).click();
+  await board.getByRole("option", { name: "maxleiter" }).click();
+  const chip = board.getByRole("button", { name: "maxleiter" });
+  await expect(chip).toBeVisible();
+  await expect(board.getByRole("option", { name: "maxleiter", includeHidden: true })).toHaveAttribute("aria-disabled", "true");
+  await chip.click();
+  await expect(chip).toBeHidden();
+});
+
+for (const path of ["/", "/colors/", "/examples/authentication/", "/examples/dashboard/", "/examples/playground/", "/examples/rtl/", "/404.html"]) {
   for (const width of [360, 768, 1440]) {
     test(`${path} at ${width} has no error and fits the window`, async ({ page }) => {
       const errors: string[] = [];

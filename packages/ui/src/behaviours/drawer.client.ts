@@ -226,7 +226,7 @@ export default (popup: HTMLElement, { points = [], start = points[0], step }: Dr
   };
 
   const on = <Name extends keyof HTMLElementEventMap>(name: Name, run: (event: HTMLElementEventMap[Name]) => void, options: AddEventListenerOptions = {}): void =>
-    dialog.addEventListener(name, (event) => (event.target as Element).closest("dialog") === dialog && run(event), { signal, ...options });
+    dialog.addEventListener(name, (event) => (event.target as Element).closest("dialog,[popover]") === dialog && run(event), { signal, ...options });
   const scrolls = (from: Element, down: boolean): HTMLElement | undefined => {
     for (let at: Element | null = from; at && at !== dialog; at = at.parentElement) {
       const style = getComputedStyle(at);

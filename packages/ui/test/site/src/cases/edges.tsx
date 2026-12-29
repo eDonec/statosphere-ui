@@ -376,3 +376,45 @@ export const SnapHeld = () => (
     </DrawerContent>
   </Drawer>
 );
+
+const fruits = Array.from({ length: 30 }, (_, at) => `Fruit ${at}`);
+
+export const DrawerWithCombobox = () => (
+  <Drawer defaultOpen onOpenChange={(open) => record("open", open)}>
+    <DrawerContent data-testid="content">
+      <DrawerTitle>Title</DrawerTitle>
+      <Combobox>
+        <ComboboxInput aria-label="Fruit" showTrigger={false} />
+        <ComboboxContent>
+          <ComboboxList style={{ "max-height": "80px" }}>{fruits.map((fruit) => <ComboboxItem key={fruit} value={fruit}>{fruit}</ComboboxItem>)}</ComboboxList>
+        </ComboboxContent>
+      </Combobox>
+    </DrawerContent>
+  </Drawer>
+);
+
+export const DrawerFalls = () => (
+  <Drawer defaultOpen snapPoints={["200px", "300px", 1]} showSwipeHandle onOpenChange={(open) => record("open", open)}>
+    <DrawerContent data-testid="content">
+      <DrawerTitle>Title</DrawerTitle>
+    </DrawerContent>
+  </Drawer>
+);
+
+export function DrawerGoes() {
+  let shown = $state(true);
+  return (
+    <div>
+      {shown && (
+        <div>
+          <Drawer defaultOpen showSwipeHandle>
+            <DrawerContent data-testid="content">
+              <DrawerTitle>Title</DrawerTitle>
+              <button type="button" onClick={() => (shown = false)}>Remove</button>
+            </DrawerContent>
+          </Drawer>
+        </div>
+      )}
+    </div>
+  );
+}

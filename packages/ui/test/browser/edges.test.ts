@@ -223,6 +223,20 @@ test.describe("a Hover Card in a Hover Card", () => {
     await expect(child(page)).toBeVisible();
   });
 
+  test("both close when the pointer leaves the inner one for the page", async ({ page, visit }) => {
+    await visit("edges/CardsTimed");
+    await page.getByRole("link", { name: "Parent" }).hover();
+    await expect(parent(page)).toBeVisible();
+    await settled(page);
+    await page.getByRole("link", { name: "Child" }).hover();
+    await expect(child(page)).toBeVisible();
+    await settled(page);
+    await child(page).hover();
+    await page.mouse.move(1000, 650);
+    await expect(child(page)).toBeHidden();
+    await expect(parent(page)).toBeHidden({ timeout: 400 });
+  });
+
   test("back in the outer one before it closes, only the inner one closes, and it opens again", async ({ page, visit }) => {
     await visit("edges/CardsTimed");
     const [outer, inner] = [page.getByRole("link", { name: "Parent" }), page.getByRole("link", { name: "Child" })];
@@ -359,5 +373,66 @@ test.describe("the snap point of a Drawer", () => {
     await expect.poll(() => calls("snap")).toEqual([["200px"]]);
     await settled(page);
     await expect.poll(() => top(page)).toBe(before);
+  });
+});
+
+test.describe("a Drawer", () => {
+  const touch = (page: Page, selector: string, y: number): Promise<boolean> =>
+    page.locator(selector).first().evaluate((element, y) => {
+      const box = element.getBoundingClientRect();
+      const send = (type: string, dy: number): boolean => {
+        const event = new Event(type, { bubbles: true, cancelable: true });
+        Object.defineProperty(event, "touches", { value: type === "touchend" ? [] : [{ clientX: box.x + 5, clientY: box.y + 5 + dy }] });
+        return !element.dispatchEvent(event);
+      };
+      send("touchstart", 0);
+      send("touchmove", y / 4);
+      return send("touchmove", y);
+    }, y);
+
+  test("leaves a finger on the list of a Combobox inside to the list", async ({ page, visit, calls }) => {
+    await visit("edges/DrawerWithCombobox");
+    await settled(page);
+    await page.getByRole("combobox", { name: "Fruit" }).click();
+    await expect(page.getByRole("listbox")).toBeVisible();
+    for (const y of [60, -60]) expect(await touch(page, "[role=option]", y)).toBe(false);
+    await expect(page.locator("[data-swiping]")).toHaveCount(0);
+    expect(await calls("open")).toEqual([]);
+    await expect(page.getByRole("listbox")).toBeVisible();
+  });
+
+  test("that leaves the page in a swipe leaves no trace of it", async ({ page, visit }) => {
+    await visit("edges/DrawerGoes");
+    await settled(page);
+    const overlay = (await page.locator("[data-slot=drawer-overlay]").elementHandle())!;
+    await touch(page, "[data-slot=drawer-popup]", 40);
+    expect(await overlay.evaluate((element) => element.hasAttribute("data-swiping"))).toBe(true);
+    await press(page, "Remove");
+    await expect(page.getByTestId("content")).toHaveCount(0);
+    expect(await overlay.evaluate((element) => [element.isConnected, element.hasAttribute("data-swiping")])).toEqual([false, false]);
+  });
+
+  test("stays open when a fast pull upwards turns back at its end", async ({ page, visit, calls }) => {
+    await visit("edges/DrawerFalls");
+    await settled(page);
+    await page.locator("[data-slot=drawer-swipe-handle]").evaluate((element) => {
+      const box = element.getBoundingClientRect();
+      element.closest<HTMLElement>("[data-slot=drawer-popup]")!.setPointerCapture = () => undefined;
+      for (const [type, y, time] of [["pointerdown", 0, 1000], ["pointermove", -1, 1003], ["pointermove", -180, 1010], ["pointermove", -160, 1015], ["pointerup", -160, 1025]] as const) {
+        const event = new PointerEvent(type, { bubbles: true, cancelable: true, pointerType: "mouse", pointerId: 1, buttons: type === "pointerup" ? 0 : 1, clientX: box.x + 5, clientY: box.y + 2 + y });
+        Object.defineProperty(event, "timeStamp", { value: time });
+        element.dispatchEvent(event);
+      }
+    });
+    await settled(page);
+    await expect(page.getByRole("dialog")).toBeVisible();
+    expect(await calls("open")).toEqual([]);
+  });
+
+  test("puts nothing on its content that keeps swipes away", async ({ page, visit }) => {
+    await visit("edges/DrawerFalls");
+    const content = page.locator("[data-slot=drawer-content]");
+    await expect(content).not.toHaveAttribute("data-swipe-ignore");
+    await expect(content).not.toHaveAttribute("data-base-ui-swipe-ignore");
   });
 });

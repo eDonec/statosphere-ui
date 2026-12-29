@@ -41,7 +41,7 @@ const fruits = [{ id: 1, label: "apple", other: "one" }, { id: 2, label: "orange
 export const ComboboxFiltered = () => {
   let text = $state("");
   let value = $state<string | null>(null);
-  const shown = $derived(fruits.filter((fruit) => `${fruit.label} ${fruit.other}`.includes(text)));
+  const shown = $derived(fruits.filter((fruit) => text === value || `${fruit.label} ${fruit.other}`.includes(text)));
   return (
     <div>
       <Combobox filter={null} inputValue={text} onInputValueChange={(next) => (text = next)} value={value} onValueChange={(next) => (value = next)}>

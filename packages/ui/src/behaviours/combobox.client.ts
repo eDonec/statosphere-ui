@@ -80,7 +80,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
     const text = input.value.trim();
     const query = whole || (!typed && (store.multiple || text === labelOf(keys()[0] ?? ""))) ? "" : text;
     let left = Number(store.dataset.limit ?? -1);
-    for (const option of options()) option.hidden = left === 0 || !(contains(labelOf(option.dataset.value!), query, collator) && left--);
+    if (!whole || left >= 0) for (const option of options()) option.hidden = left === 0 || !(contains(labelOf(option.dataset.value!), query, collator) && left--);
     for (const group of list.querySelectorAll<HTMLElement>("[role=group]")) group.hidden = !group.querySelector("[role=option]:not([hidden])");
     const none = !visible().length;
     for (const part of [popup, list, input, ...triggers]) part.toggleAttribute("data-empty", none);

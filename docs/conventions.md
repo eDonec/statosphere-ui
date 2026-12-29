@@ -19,7 +19,7 @@ The source of a component is `.reference/ui/apps/v4/registry/bases/base/ui/<name
 
 - No comments in code. No emoji. No `any`.
 - Script only for what HTML and CSS cannot do. A component that needs none ships none: check with `npx statosphere explain <Name>`.
-- The compiler refuses something it should accept, writes something wrong or lacks something: no way around it. Write `docs/upstream/<slug>.md` with the smallest code that shows it, what you expected, what happened and what it blocks. Put the tests that fail because of it in `docs/upstream/waiting.json`.
+- The compiler refuses something it should accept, writes something wrong or lacks something: no way around it. Write `docs/upstream/<slug>.md` with the smallest code that shows it, what you expected, what happened and what it blocks. Put the tests that fail because of it in `docs/upstream/waiting.json`. With a new version, `node docs/upstream/probe.ts <version or .tgz>` builds and runs the code of each report and says which are closed. Give a new report its entry there.
 
 ## A component without script
 

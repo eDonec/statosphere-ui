@@ -43,3 +43,5 @@ It compiles. `render` never follows state, so each use has one root, known in th
 `render` itself is held back on the parts that pages do give state or handlers: `AvatarImage` (`src`, `onLoadingStatusChange`), `AvatarFallback` (`delay`), `Progress`, `ProgressIndicator`, `ProgressValue`, `Input` and `Button`. Adding it would make those pages illegal. The cases of Base UI for it stay open in the test ledger.
 
 The block `sidebar-09`: its page gives `isActive` from state to `SidebarMenuButton`, which has `render`. The block `sidebar-06`: the items of its menus are links, and `DropdownMenuItem` has no `render` for this reason.
+
+The block `dashboard-01`: the name in each row of its table is a `DrawerTrigger` with `render` and `onClick`, which tells the one drawer of the table what to show.

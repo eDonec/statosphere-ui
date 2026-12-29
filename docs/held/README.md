@@ -20,4 +20,4 @@ Each is finished and moves to `apps/www/src/examples` when what it waits for is 
 | `sidebar-06` | `DropdownMenuItem` with `render` |
 | `sidebar-09` | `docs/upstream/root-chosen-by-fixed-prop.md` |
 | `sidebar-13` | `Dialog` with `defaultOpen` |
-| `dashboard-01` | The toast. Its `data-table.tsx` is not written yet: in shadcn's it stands on TanStack Table and dnd-kit, so it is to be written with state of its own (selection, columns, pages, order of the rows, a drawer for each row) |
+| `dashboard-01` | `docs/upstream/projection-through-components.md`, `docs/upstream/root-chosen-by-fixed-prop.md`, and `docs/upstream/handler-on-a-root-of-many.md` for `Select`. Written in full, but never built: its `data-table.tsx`, `section-editor.tsx` and `sortable.client.ts` replace TanStack Table, dnd-kit and one drawer for each row. The two number fields of a row save with a toast in shadcn's: add it when there is one |

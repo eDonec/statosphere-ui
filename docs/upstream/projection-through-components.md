@@ -64,3 +64,5 @@ Neither fix fits. A part of a library cannot list every attribute of a `<tr>`. A
 ## Blocks
 
 `data-table-demo`, `data-table-rtl`, the tables of the tasks page and of the dashboard: each is `<Table><TableBody>{rows.map((row) => <TableRow key={row.id}>…)}`.
+
+`docs/held/blocks/dashboard-01/components/data-table.tsx` is such a table, finished but for this. It meets a third face of the same rule: its root is a component, `<Tabs>`, and that is refused with `SS1900 A component with a projection whose root cannot hold a <script> is not supported`.

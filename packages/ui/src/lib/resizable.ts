@@ -257,7 +257,7 @@ const keyOf = ({ panels }: Group) =>
     .join();
 
 function measure(group: Group) {
-  const extent = (group.extent = calculateAvailableGroupSize(group));
+  const extent = (group.extent = getComputedStyle(group.element).display === "flex" ? calculateAvailableGroupSize(group) : 0);
   group.constraints = group.panels.map((panel) => {
     const read = (name: string) => {
       const size = panel.dataset[name];
@@ -283,6 +283,7 @@ function show(group: Group, sizes: number[]) {
     set(separator, "aria-valuemin", valueMin);
     set(separator, "aria-valuenow", valueNow);
   }
+  if (!group.extent) return;
   const layout = toLayout(group, sizes);
   if (group.told && layoutsEqual(group.told, layout)) return;
   group.told = layout;
@@ -430,13 +431,12 @@ export function openGroup(element: HTMLElement, defaultLayout: Layout | null, on
 
   const resizes = new ResizeObserver((entries) => {
     for (const { target, borderBoxSize } of entries) {
-      if (target === element) {
-        if (!group.extent) read(group, defaultLayout);
-        else if (calculateAvailableGroupSize(group)) {
-          measure(group);
-          change(group, validatePanelGroupLayout(group.sizes, group.constraints));
-        }
-      } else {
+      if (!group.extent) read(group, defaultLayout);
+      else if (target === element && calculateAvailableGroupSize(group)) {
+        measure(group);
+        change(group, validatePanelGroupLayout(group.sizes, group.constraints));
+      }
+      if (target !== element) {
         const inPixels = borderBoxSize[0]![orientationOf(group) === "horizontal" ? "inlineSize" : "blockSize"];
         const extent = calculateAvailableGroupSize(group);
         const detail: PanelSize = { asPercentage: extent && formatLayoutNumber((inPixels / extent) * 100), inPixels };

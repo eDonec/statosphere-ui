@@ -98,17 +98,17 @@ const Code = ({ sight, rest, copy }: { sight: string; rest: string; copy: string
       </pre>
     </figure>
     <div data-code-cover class="absolute inset-0 hidden items-center justify-center bg-linear-to-t from-code via-code/60 to-transparent pb-4 group-data-[state=closed]/code:flex">
-      <button type="button" data-code-open class={[viewer, copy && "[@media(scripting:none)]:hidden"]}>
+      <button type="button" data-code-open class={viewer}>
         View Code
       </button>
-      {copy ? (
-        <noscript>
-          <a href={copy} class={viewer}>
-            View Code
-          </a>
-        </noscript>
-      ) : null}
     </div>
+    {rest && copy ? (
+      <noscript class="flex justify-center bg-code pb-4">
+        <a href={copy} class={viewer}>
+          View the whole code
+        </a>
+      </noscript>
+    ) : null}
   </div>
 );
 

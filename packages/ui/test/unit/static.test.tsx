@@ -14,6 +14,7 @@ import { Label } from "@statosphere/ui/label";
 import { PaginationLink } from "@statosphere/ui/pagination";
 import { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from "@statosphere/ui/progress";
 import { Separator } from "@statosphere/ui/separator";
+import { Slot } from "@statosphere/ui/slot";
 import { conformance } from "./conformance";
 
 const inProgress = (part: JSX.Element) => <Progress value={40}>{part}</Progress>;
@@ -218,5 +219,48 @@ describe("classes", () => {
     assert.equal(attribute(html, "pagination-link", "aria-current"), "page");
     assert.equal(attribute(html, "pagination-link", "data-active"), "true");
     assert.match(attribute(html, "pagination-link", "class") ?? "", /cn-button-variant-outline/);
+  });
+});
+
+describe("Button", () => {
+  const tag = async (element: JSX.Element) => (await show(element)).match(/<button[^>]*>/)?.[0].replace(/ class="[^"]*"/, "") ?? "";
+
+  test("keeps the disabled marks it is given", async () => {
+    const button = await tag(
+      <Button aria-disabled={true} data-disabled="yes">
+        Save
+      </Button>,
+    );
+    assert.match(button, / aria-disabled="true"/);
+    assert.match(button, / data-disabled="yes"/);
+    assert.doesNotMatch(button, / disabled[ >]/);
+  });
+
+  test("has none of them by itself", async () => {
+    assert.doesNotMatch(await tag(<Button>Save</Button>), /disabled|tabindex/);
+    assert.match(await tag(<Button disabled>Save</Button>), / disabled[ >]/);
+  });
+
+  test("takes them from a trigger", async () => {
+    const button = await tag(
+      <Slot.Provider value={{ attributes: { "aria-disabled": "true", "data-disabled": "", disabled: true } }}>
+        <Button>Save</Button>
+      </Slot.Provider>,
+    );
+    assert.match(button, / aria-disabled="true"/);
+    assert.match(button, / data-disabled(=""|[ >])/);
+    assert.match(button, / disabled[ >]/);
+  });
+
+  test("says that it is disabled when it stays focusable", async () => {
+    const button = await tag(
+      <Button disabled focusableWhenDisabled>
+        Save
+      </Button>,
+    );
+    assert.match(button, / aria-disabled="true"/);
+    assert.match(button, / data-disabled(=""|[ >])/);
+    assert.match(button, / tabindex="0"/);
+    assert.doesNotMatch(button, / disabled[ >]/);
   });
 });

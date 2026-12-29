@@ -38,22 +38,26 @@ export function Button({
   size = "default",
   focusableWhenDisabled = false,
   disabled,
+  "aria-disabled": ariaDisabled = null,
+  "data-disabled": dataDisabled = null,
   children,
   ...props
 }: ButtonProps & { focusableWhenDisabled?: boolean }) {
   const slot = $use(Slot);
   const own = cn(base, slot?.attributes.class, look);
   const held = slot?.attributes.disabled === true;
+  const heldAria = slot?.attributes["aria-disabled"] ?? null;
+  const heldData = slot?.attributes["data-disabled"] ?? null;
   return (
     <button
       type="button"
       data-slot="button"
-      aria-disabled={focusableWhenDisabled && disabled ? "true" : undefined}
-      data-disabled={focusableWhenDisabled && disabled ? "" : undefined}
       {...slot?.attributes}
       {...(focusableWhenDisabled ? { use: refusePress, tabindex: 0 } : {})}
       {...props}
       disabled={!focusableWhenDisabled && (disabled || held)}
+      aria-disabled={focusableWhenDisabled && disabled ? "true" : (ariaDisabled ?? heldAria)}
+      data-disabled={focusableWhenDisabled && disabled ? "" : (dataDisabled ?? heldData)}
       class={`${own} ${looks.variant[variant]} ${looks.size[size]}`}
     >
       <Slot.Provider value={null}>{children ?? slot?.children}</Slot.Provider>

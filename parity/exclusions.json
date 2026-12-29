@@ -5,7 +5,8 @@
     "other-base": "Exists only to serve the bases Radix, React Aria and UI SDK; there is one base here",
     "react": "A mechanism of React with no counterpart",
     "guides": "A guide for one framework or library, or a heading with a name of shadcn's that is ours here: docs/exclusions/docs.md",
-    "platform": "A detail of how Base UI builds a control or mounts and links a popup, which the platform does by itself"
+    "platform": "A detail of how Base UI builds a control or mounts and links a popup, which the platform does by itself",
+    "server": "An answer computed when a page is requested, which a static site gives in another way: docs/exclusions/create.md"
   },
   "rules": [
     { "match": "ui/{message,message-scroller,bubble,attachment,marker,trace,questionnaire}#*", "category": "chat", "reason": "A chat component" },
@@ -51,6 +52,9 @@
     { "match": "skill/shadcn#file:rules/chat.md", "category": "chat", "reason": "Rules for the chat components" },
     { "match": "skill/shadcn#file:rules/{base-vs-radix,ui-sdk}.md", "category": "other-base", "reason": "Differences between bases. What is true here is in skills/statosphere-ui/rules/statosphere.md" },
     { "match": "template/*#*", "category": "react", "reason": "Starters for React frameworks; the CLI has a StatoSphere site and monorepo in packages/cli/templates" },
-    { "match": "command/{docs,init}#option:base", "category": "other-base", "reason": "The choice of a base" }
+    { "match": "command/{docs,init}#option:base", "category": "other-base", "reason": "The choice of a base" },
+    { "match": "route/init#*", "category": "server", "reason": "The CLI makes the answer itself, from the same codec and data" },
+    { "match": "route/init/md#*", "category": "server", "reason": "The Prompt tab of Get Code on /create/ holds the text, with the choices in it" },
+    { "match": "route/init/v0#*", "category": "react", "reason": "v0 opens React components" }
   ]
 }

@@ -835,13 +835,22 @@ for (const [title, at] of [
     });
 
     test("a submenu opens while the pointer goes on moving", async ({ page, visit }) => {
+      await page.addInitScript(() => {
+        const log: string[] = ((window as any).log = []);
+        const name = (node: any): string => (node?.dataset?.slot ?? node?.nodeName ?? "-") + ":" + (node?.textContent ?? "").trim().slice(0, 6);
+        for (const type of ["pointermove", "pointerover", "pointerout", "focusin", "focusout", "toggle", "scroll", "resize"])
+          addEventListener(type, (event: any) => log.push(`${performance.now().toFixed(1)} ${type} ${event.newState ?? ""} ${name(event.target)} ${event.clientX ?? ""},${event.clientY ?? ""} to ${name(event.relatedTarget)} active ${name(document.activeElement)}`), true);
+      });
       await visit(`${at}/Opened`);
       const box = (await item(page, "Four").boundingBox())!;
       for (let at = 0; at < 8; at += 1) {
         await page.mouse.move(box.x + 5 + at * 4, box.y + 5);
         await page.waitForTimeout(25);
       }
-      await expect(menus(page)).toHaveCount(2);
+      await expect(menus(page)).toHaveCount(2).catch(async (error) => {
+        console.log("PROBE", JSON.stringify({ box, now: await item(page, "Four").boundingBox(), at: await page.evaluate(([x, y]) => (document.elementFromPoint(x!, y!) as HTMLElement)?.outerHTML.slice(0, 200), [box.x + 33, box.y + 5]), log: await page.evaluate(() => (window as any).log) }, null, 1));
+        throw error;
+      });
     });
   });
 });

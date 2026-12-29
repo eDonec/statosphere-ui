@@ -166,10 +166,10 @@ export function Icon({ lucide: a, tabler: b, hugeicons: c, phosphor: d, remixico
   const find = (from: keyof Names) => (libraries[from] as Record<string, (props: JSX.IntrinsicElements["svg"]) => JSX.Element>)[names[from] ?? ""];
   if (library === "every")
     return (
-      <svg width="24" height="24" fill="none" aria-hidden={props["aria-label"] || props.role ? undefined : "true"} {...props}>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden={props["aria-label"] || props.role ? undefined : "true"} {...props}>
         {(Object.keys(libraries) as (keyof Names)[]).map((from) => {
           const One = find(from);
-          return One ? <One class={\`size-full icons-\${from}\`} /> : null;
+          return One ? <One class={\`size-full! icons-\${from}\`} /> : null;
         })}
       </svg>
     );

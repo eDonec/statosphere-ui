@@ -3,7 +3,7 @@ import { expect } from "@playwright/test";
 import { daysOf, defaultLabels, headsOf, modifiersOf, monthDates, monthsFrom, type Grid } from "../../src/lib/calendar";
 
 const june = "2023-06-01";
-const grid = { system: { weekStartsOn: 0, firstWeekContainsDate: 1 }, fixedWeeks: false, showOutsideDays: true, marks: [] } satisfies Grid;
+const grid = { system: { weekStartsOn: 0, firstWeekContainsDate: 1 }, fixedWeeks: false, showOutsideDays: true, modifiers: {} } satisfies Grid;
 const heads = (months: string[], own: object = {}, fixed = false) => headsOf(months, {}, { ...grid.system, ...own }, fixed, defaultLabels, null, {});
 const days = (months: string[]) => daysOf(months, grid, null, "", "", "", {}, {}, defaultLabels, null);
 

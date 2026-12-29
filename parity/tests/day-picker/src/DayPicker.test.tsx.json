@@ -29,7 +29,7 @@
       "ported": "packages/ui/test/browser/calendar.test.ts > DayPicker > when a day is mouse entered > should call the event handler"
     },
     "when the `month` is changed programmatically > should update the calendar to reflect the new month": {
-      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+      "ported": "packages/ui/test/browser/calendar.test.ts > MonthChanged > when the `month` is changed programmatically > should update the calendar to reflect the new month"
     },
     "extends the default locale": {
       "open": "docs/upstream/function-props.md"

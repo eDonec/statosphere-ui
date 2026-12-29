@@ -2,10 +2,10 @@
   "source": "examples/Controlled.test.tsx",
   "cases": {
     "when the \"Today\" button is clicked > the button should be disabled": {
-      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+      "ported": "packages/ui/test/browser/calendar.test.ts > Controlled > when the \"Today\" button is clicked > the button should be disabled"
     },
     "when the \"Today\" button is clicked > should display the current month": {
-      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+      "ported": "packages/ui/test/browser/calendar.test.ts > Controlled > when the \"Today\" button is clicked > should display the current month"
     }
   }
 }

@@ -390,33 +390,17 @@ export const headsOf = (months: CalendarDate[], bounds: Bounds, system: System, 
     };
   });
 
-export interface Mark {
-  name: string;
-  rule: Exclude<DateRule, { dayOfWeek: number | number[] }> | { dayOfWeek: number };
-}
-
-export const marksOf = (modifiers: Record<string, DateRule | DateRule[]>): Mark[] =>
-  Object.entries(modifiers).flatMap(([name, rules]) =>
-    [rules].flat().flatMap((rule): Mark[] => (typeof rule === "object" && "dayOfWeek" in rule ? [rule.dayOfWeek].flat().map((dayOfWeek) => ({ name, rule: { dayOfWeek } })) : [{ name, rule }])),
-  );
-
-export const gather = (marks: Mark[]) => {
-  const all: Record<string, DateRule[]> = {};
-  for (const { name, rule } of marks) (all[name] ??= []).push(rule);
-  return all;
-};
-
 export interface Grid extends Bounds {
   system: System;
   fixedWeeks: boolean;
   showOutsideDays?: boolean;
   disabled?: DateRule | DateRule[];
   hidden?: DateRule | DateRule[];
-  marks: Mark[];
+  modifiers: Record<string, DateRule | DateRule[]>;
 }
 
 export const modifiersOf = (date: CalendarDate, month: CalendarDate, grid: Grid, selected: Selected, now: string, focused = "") =>
-  selectionModifiers(date, dayModifiers(date, month, { ...grid, ...grid.system, modifiers: gather(grid.marks) }, now, focused), selected);
+  selectionModifiers(date, dayModifiers(date, month, { ...grid, ...grid.system }, now, focused), selected);
 
 export const joined = (names: string[], values: Record<string, string>, by: string) => names.map((name) => values[name]).filter(Boolean).join(by);
 

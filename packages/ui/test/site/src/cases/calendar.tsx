@@ -82,3 +82,21 @@ export const TestCase1567 = () => (
 export const Weeknumber = () => <Calendar showWeekNumber />;
 export const WeeknumberCustom = () => <Calendar showWeekNumber defaultMonth="2020-12-01" labels={{ labelWeekNumber: "W{}" }} formatters={{ formatWeekNumber: "W{}" }} />;
 export const Caption = () => <Calendar mode="single" captionLayout="dropdown" />;
+export function Controlled() {
+  let month = $state("2022-07-01");
+  return (
+    <div>
+      <Calendar month={month} onMonthChange={(to) => (month = to)} />
+      <button type="button" disabled={month.startsWith("2022-06")} onClick={() => (month = "2022-06-10")}>Go to Today</button>
+    </div>
+  );
+}
+export function MonthChanged() {
+  let month = $state("2023-01-01");
+  return (
+    <div>
+      <Calendar mode="single" month={month} />
+      <button type="button" onClick={() => (month = "2023-02-01")}>February</button>
+    </div>
+  );
+}

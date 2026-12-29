@@ -23,7 +23,6 @@ import {
   monthOptions,
   monthsFrom,
   type MoveBy,
-  marksOf,
   nextFocus,
   type Option,
   resolve,
@@ -448,7 +447,6 @@ export function Calendar({
   const formatters = formattersOf(ownFormatters);
   const yearFormat = formatters.formatYearDropdown ?? null;
   const numberText = formatters.formatWeekNumber ?? "{}";
-  const marks = marksOf(modifiers);
   const dayFormat = formatters.formatDay ?? null;
   const choice = mode ?? null;
   const controlled = onSelect !== undefined;
@@ -470,7 +468,7 @@ export function Calendar({
   const paging = $derived({ ...bounds, numberOfMonths, pagedNavigation, disableNavigation, calendar });
   const shown = $derived(given ? firstMonth(resolve(given, clock), paging) : first || firstMonth(resolve(defaultMonth || "today", clock), paging));
   const months = $derived(monthsFrom(shown, numberOfMonths, reverseMonths, calendar));
-  const grid = $derived({ ...bounds, system, fixedWeeks, showOutsideDays, disabled, hidden, marks });
+  const grid = $derived({ ...bounds, system, fixedWeeks, showOutsideDays, disabled, hidden, modifiers });
   const heads = $derived(headsOf(months, bounds, system, fixedWeeks, labels, captionFormat, monthFormat, numberText));
   const days = $derived(daysOf(months, grid, choice ? chosen : null, now, focused, last, looks, dayStyles, labels, dayFormat));
   const yearList = $derived(years ? yearOptions(bounds, system, yearFormat) : []);

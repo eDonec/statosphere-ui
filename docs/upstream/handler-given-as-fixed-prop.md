@@ -47,4 +47,4 @@ The same cause has a second face. `const chosen = $derived(onSelect !== undefine
 
 `onSelect` on `Calendar`, in every use: a calendar that is given it shows what the page selected, as in day-picker. That is `calendar-demo`, `calendar-range`, `calendar-presets` and every date picker.
 
-`onDayClick` on `Calendar`: days are buttons when a day can be picked, and plain text otherwise. Cases `ModifiersCustom` and `ModifiersToday` of day-picker.
+`onDayClick` on `Calendar`: days are buttons when a day can be picked, and plain text otherwise. Cases `ModifiersCustom` and `ModifiersToday` of day-picker, and `CustomSingle`, `CustomMultiple` and `CustomWeek`.

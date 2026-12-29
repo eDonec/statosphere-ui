@@ -866,3 +866,30 @@ suite("Dropdown at the end of the year", "2026-12-29", () => {
     await expect(page.locator('[data-day="2027-01-01"]').first()).toHaveAttribute("data-hidden", "true");
   });
 });
+
+suite("Controlled", "2022-06-10", () => {
+  opened("Controlled");
+  const todayButton = (page: Page) => page.getByRole("button", { name: "Go to Today" });
+  test('when the "Today" button is clicked > the button should be disabled', async ({ page }) => {
+    await todayButton(page).click();
+    await expect(todayButton(page)).toBeDisabled();
+  });
+  test('when the "Today" button is clicked > should display the current month', async ({ page }) => {
+    await expect(grid(page)).toHaveAccessibleName("July 2022");
+    await todayButton(page).click();
+    await expect(grid(page)).toHaveAccessibleName("June 2022");
+  });
+});
+
+suite("MonthChanged", "2023-01-10", () => {
+  opened("MonthChanged");
+  test("when the `month` is changed programmatically > should update the calendar to reflect the new month", async ({ page }) => {
+    await expect(grid(page, "January 2023")).toBeVisible();
+    await page.getByRole("button", { name: "February", exact: true }).click();
+    await expect(grid(page, "February 2023")).toBeVisible();
+  });
+  test("a month that is given stays when the page does not follow a turn", async ({ page }) => {
+    await nextButton(page).click();
+    await expect(grid(page, "January 2023")).toBeVisible();
+  });
+});

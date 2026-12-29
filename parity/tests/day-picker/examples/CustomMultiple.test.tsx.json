@@ -2,19 +2,19 @@
   "source": "examples/CustomMultiple.test.tsx",
   "cases": {
     "when a day is clicked > should appear as selected": {
-      "open": "docs/upstream/capture-depth.md"
+      "open": "docs/upstream/handler-given-as-fixed-prop.md"
     },
     "when a day is clicked > should update the footer": {
-      "open": "docs/upstream/capture-depth.md"
+      "open": "docs/upstream/handler-given-as-fixed-prop.md"
     },
     "when a day is clicked > when a second day is clicked > the first day should appear as selected": {
-      "open": "docs/upstream/capture-depth.md"
+      "open": "docs/upstream/handler-given-as-fixed-prop.md"
     },
     "when a day is clicked > when a second day is clicked > the second day should appear as selected": {
-      "open": "docs/upstream/capture-depth.md"
+      "open": "docs/upstream/handler-given-as-fixed-prop.md"
     },
     "when a day is clicked > when a second day is clicked > should update the footer": {
-      "open": "docs/upstream/capture-depth.md"
+      "open": "docs/upstream/handler-given-as-fixed-prop.md"
     }
   }
 }

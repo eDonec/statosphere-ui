@@ -2,16 +2,16 @@
   "source": "examples/CustomSingle.test.tsx",
   "cases": {
     "when a day is clicked > the gridcell should appear as selected": {
-      "open": "docs/upstream/capture-depth.md"
+      "open": "docs/upstream/handler-given-as-fixed-prop.md"
     },
     "when a day is clicked > should update the footer": {
-      "open": "docs/upstream/capture-depth.md"
+      "open": "docs/upstream/handler-given-as-fixed-prop.md"
     },
     "when a day is clicked > when clicking the day again > should not appear as selected": {
-      "open": "docs/upstream/capture-depth.md"
+      "open": "docs/upstream/handler-given-as-fixed-prop.md"
     },
     "when a day is clicked > when clicking the day again > should update the footer": {
-      "open": "docs/upstream/capture-depth.md"
+      "open": "docs/upstream/handler-given-as-fixed-prop.md"
     }
   }
 }

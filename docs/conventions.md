@@ -180,7 +180,7 @@ What each engine can do, in `ui.css`:
 | Firefox | stays laid out with `visibility: hidden`, which changes at the end | the same |
 | WebKit | as in Firefox | closes at once: WebKit does not focus what is still hidden when a dialog opens |
 
-A visitor who asks for less motion gets no wait in Firefox and WebKit: a popover is gone at once. With that setting WebKit now and then left the closing popover on the screen until the pointer moved, because it drew no frame in which the transition of `visibility` could end. Measured on Linux: 3 of 45 closings with the setting, none without it, none after the fix. A test of an exit animation sets `contextOptions: { reducedMotion: "no-preference" }`.
+A visitor who asks for less motion gets no wait in Firefox and WebKit: a popover is gone at once. WebKit now and then left the closing popover on the screen until the pointer moved, because it drew no frame in which the transition of `visibility` could end. With normal motion the transition is still there, and so is the fault: on a busy Linux machine WebKit left a closed combobox list visible in 3 of 4 runs of its tests. A test of an exit animation sets `contextOptions: { reducedMotion: "no-preference" }`.
 
 A dialog-like component (alert dialog, sheet, drawer) is built from the parts of `src/lib/modal.tsx`.
 

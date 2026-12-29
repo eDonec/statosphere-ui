@@ -145,6 +145,7 @@ test.describe("Hover Card", () => {
     await one.focus();
     await expect(card(page)).toBeVisible();
     await page.keyboard.press("Escape");
+    await expect(card(page)).toBeHidden();
     await one.hover();
     await expect(card(page)).toBeVisible();
     const open = await two.evaluate((element) => {

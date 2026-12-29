@@ -94,8 +94,8 @@ export const startHover = (element: HTMLElement, { for: id, group: name, timeout
   const warm = (): boolean => !!group && (!!group.close || performance.now() < group.until);
 
   const gone = new MutationObserver(() => {
-    if (!source || source.isConnected) return;
-    source = undefined;
+    if (!source || (source.isConnected && (id || source.dataset.off === undefined))) return;
+    if (!source.isConnected) source = undefined;
     hovered = 0;
     hide();
   });
@@ -105,7 +105,7 @@ export const startHover = (element: HTMLElement, { for: id, group: name, timeout
     if (event.target !== popup) return;
     gone.disconnect();
     if (isOpen()) {
-      gone.observe(document.body, { childList: true, subtree: true });
+      gone.observe(document.body, { childList: true, subtree: true, attributeFilter: ["data-off"] });
       if (!id && source && source.dataset.popupOpen === undefined) attach(named() ?? source);
       return;
     }

@@ -41,6 +41,7 @@ export function Tooltip({ id: given, handle, disabled = false, open, defaultOpen
   const own = $id();
   const id = given ?? handle ?? own;
   const group = $use(TooltipGroup);
+  let begin = $state(open === undefined && defaultOpen && !disabled);
   return (
     <TooltipContext.Provider
       value={{
@@ -51,7 +52,7 @@ export function Tooltip({ id: given, handle, disabled = false, open, defaultOpen
           timeout: group && group.timeout !== 400 ? group.timeout : undefined,
           still: disableHoverablePopup || undefined,
           track: trackCursorAxis === "none" ? undefined : trackCursorAxis,
-          open: (open === undefined && defaultOpen && !disabled) || undefined,
+          open: begin || undefined,
         },
       }}
     >

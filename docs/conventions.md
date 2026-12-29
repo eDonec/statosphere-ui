@@ -158,6 +158,7 @@ An indicator that shows only when ticked is in the page from the start: `<span c
 - Both are in the top layer: no portal, no `z-index` between them. A `*Portal` renders its children. A popup inside a popup stays inside it in the DOM, so that the platform knows they belong together.
 - A `<dialog>` fills the window and holds the content, then the overlay. The overlay is a `<button tabindex="-1" aria-hidden="true">` with `command="close"`: a press outside closes, in every browser, without script. Attributes that name the dialog (`aria-label`, `role`) go from the content to the `<dialog>`.
 - `ui.css` locks scrolling while a modal `<dialog>` or a `[data-modal]` popup is open. `shield` in `behaviours/popup.ts` lays an element with a hole for the trigger over the page behind a modal popup. An inherited property on `body`, such as `pointer-events`, does the same but restyles every element of the page. The element is no popover: Chromium refuses to show one while another is being shown. It leaves the page only after the press that closes the popup, because Firefox would hand that press to the document.
+- A closed popup stays in the page for the duration on the popup itself, 150 ms without one, as in `tw-animate`. A `<dialog>` animates its children, so `lasting()` hands their duration on to it. With reduced motion a popup goes at once, which shadcn's does not.
 - The platform gives Escape, the way back of the focus and the order of closing. Check them in the test, do not write them again.
 
 ## Positioning

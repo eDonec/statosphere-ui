@@ -382,3 +382,12 @@ export const Parts = () => (
     </DialogContent>
   </Dialog>
 );
+
+export const Lasting = () => (
+  <Dialog>
+    <DialogTrigger>Open</DialogTrigger>
+    <DialogContent class="duration-500">
+      <DialogTitle>Lasting</DialogTitle>
+    </DialogContent>
+  </Dialog>
+);

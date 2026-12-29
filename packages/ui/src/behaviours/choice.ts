@@ -1,3 +1,5 @@
+import { ended } from "./popup";
+
 export interface Choice {
   options(): HTMLElement[];
   keys(): string[];
@@ -105,11 +107,11 @@ export function choice({ store, list, signal, render, show, hide, isOpen, fixed,
     if (value !== undefined) {
       take();
       update();
-    }
+    } else render();
     if (input !== undefined) type?.(input);
     if (open !== undefined && (open === "true") !== isOpen()) (open === "true" ? show : hide)();
   });
-  follow.observe(store, { attributeFilter: ["data-value", "data-open", "data-input"] });
+  follow.observe(store, { attributeFilter: ["data-value", "data-open", "data-input", "data-limit"] });
   const rows = new MutationObserver(() => {
     const gone = prune && kept.some((key) => key && had.has(key) && !optionOf(key));
     fill();
@@ -123,9 +125,7 @@ export function choice({ store, list, signal, render, show, hide, isOpen, fixed,
     ({ target }) => {
       const shown = isOpen();
       if (target === popup)
-        void Promise.allSettled(popup.getAnimations({ subtree: true }).map((animation) => animation.finished)).then(() => {
-          if (shown === isOpen()) report("toggle", shown);
-        });
+        void ended(popup, () => shown === isOpen()).then((done) => done && report("toggle", shown));
     },
     { signal },
   );

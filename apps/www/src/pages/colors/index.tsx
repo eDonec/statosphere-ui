@@ -13,7 +13,6 @@ export default function Colors() {
       <div class="style-nova container-wrapper">
         <div class="container py-6">
           <section id="colors" use={colors} class="grid scroll-mt-20 gap-8 lg:gap-16 xl:gap-20">
-            <p role="status" class="sr-only" />
             <Marks />
             {colorPalettes.map((palette) => (
               <Palette palette={palette} />

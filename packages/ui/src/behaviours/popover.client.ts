@@ -24,8 +24,9 @@ export default (popup: HTMLElement, { open }: { open?: boolean }) => {
       reflect(popup, shown);
       const hovered = "hovered" in popup.dataset;
       for (const trigger of triggers) {
-        trigger.toggleAttribute("data-popup-open", shown);
-        trigger.toggleAttribute("data-pressed", shown && !hovered);
+        const on = trigger.ariaExpanded === "true";
+        trigger.toggleAttribute("data-popup-open", on);
+        trigger.toggleAttribute("data-pressed", on && !hovered);
       }
       if (!shown) delete popup.dataset.hovered;
       else if (popup.dataset.modal && popup.offsetWidth >= document.documentElement.clientWidth - 20) popup.dataset.modal = "";
@@ -41,6 +42,17 @@ export default (popup: HTMLElement, { open }: { open?: boolean }) => {
       if (event.target !== popup) return;
       if (event.newState === "open") begin();
       else if (popup.contains(document.activeElement)) (source ?? (before === document.body ? opener(popup) : (before as HTMLElement | null)))?.focus({ preventScroll: true });
+    },
+    { signal },
+  );
+  popup.addEventListener(
+    "follow",
+    () => {
+      const named = document.getElementById(popup.dataset.trigger ?? "");
+      if (!named) return;
+      follow(popup, named, false);
+      reflect(popup, true);
+      for (const trigger of triggers) trigger.toggleAttribute("data-popup-open", trigger === named);
     },
     { signal },
   );

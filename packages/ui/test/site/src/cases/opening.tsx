@@ -1,3 +1,4 @@
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@statosphere/ui/dropdown-menu";
 import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogTitle, AlertDialogTrigger } from "@statosphere/ui/alert-dialog";
 import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from "@statosphere/ui/dialog";
 import { Drawer, DrawerClose, DrawerContent, DrawerTitle, DrawerTrigger } from "@statosphere/ui/drawer";
@@ -794,3 +795,432 @@ export function PopNested() {
     </div>
   );
 }
+
+export function ListControlled() {
+  let open = $state(false);
+  return (
+    <div>
+      <DropdownMenu open={open} onOpenChange={(next, event) => {
+        tell(next, event);
+        open = next;
+      }} onOpenChangeComplete={done}>
+        <DropdownMenuTrigger>Open</DropdownMenuTrigger>
+        <DropdownMenuContent data-testid="content">
+        <DropdownMenuItem>Title</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <button type="button" onClick={() => setTimeout(() => (open = !open), 300)}>
+        Outside
+      </button>
+    </div>
+  );
+}
+
+export function ListStays() {
+  return (
+    <div>
+      <DropdownMenu open onOpenChange={tell}>
+        <DropdownMenuTrigger>Open</DropdownMenuTrigger>
+        <DropdownMenuContent data-testid="content">
+        <DropdownMenuItem>Title</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+}
+
+export function ListShut() {
+  return (
+    <div>
+      <DropdownMenu open={false} defaultOpen onOpenChange={tell}>
+        <DropdownMenuTrigger>Open</DropdownMenuTrigger>
+        <DropdownMenuContent data-testid="content">
+        <DropdownMenuItem>Title</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+}
+
+export function ListChanges() {
+  return (
+    <div>
+      <DropdownMenu onOpenChange={tell} onOpenChangeComplete={done}>
+        <DropdownMenuTrigger>Open</DropdownMenuTrigger>
+        <DropdownMenuContent data-testid="content">
+        <DropdownMenuItem>Title</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+}
+
+export function ListBegins() {
+  return (
+    <div>
+      <DropdownMenu defaultOpen onOpenChange={tell} onOpenChangeComplete={done}>
+        <DropdownMenuTrigger>Open</DropdownMenuTrigger>
+        <DropdownMenuContent data-testid="content">
+        <DropdownMenuItem>Title</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+}
+
+export function ListRefusesOpen() {
+  return (
+    <div>
+      <DropdownMenu onOpenChange={refuse}>
+        <DropdownMenuTrigger>Open</DropdownMenuTrigger>
+        <DropdownMenuContent data-testid="content">
+        <DropdownMenuItem>Title</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+}
+
+export function ListRefusesClose() {
+  return (
+    <div>
+      <DropdownMenu defaultOpen onOpenChange={refuse}>
+        <DropdownMenuTrigger>Open</DropdownMenuTrigger>
+        <DropdownMenuContent data-testid="content">
+        <DropdownMenuItem>Title</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+}
+
+export const PlainSecond = () => (
+  <Dialog open triggerId="second">
+    <DialogTrigger id="first">First</DialogTrigger>
+    <DialogTrigger id="second">Second</DialogTrigger>
+    <DialogContent data-testid="content"><DialogTitle>Title</DialogTitle></DialogContent>
+  </Dialog>
+);
+
+export function PlainConfirms() {
+  let open = $state(false);
+  let asks = $state(false);
+  let text = $state("");
+  return (
+    <div>
+      <Dialog open={open} onOpenChange={(next, event) => {
+        if (next || !text) open = next;
+        else {
+          event.preventDefault();
+          asks = true;
+        }
+      }}>
+        <DialogTrigger>Write</DialogTrigger>
+        <DialogContent data-testid="content">
+          <DialogTitle>Title</DialogTitle>
+          <textarea aria-label="Text" value={text} onInput={(event) => (text = event.currentTarget.value)} />
+          <AlertDialog open={asks} onOpenChange={(next) => (asks = next)}>
+            <AlertDialogContent data-testid="question">
+              <AlertDialogTitle>Leave?</AlertDialogTitle>
+              <AlertDialogCancel>Go back</AlertDialogCancel>
+            </AlertDialogContent>
+          </AlertDialog>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
+
+export function AwayControlled() {
+  let open = $state(false);
+  return (
+    <div>
+      <DialogTrigger handle="away">Open</DialogTrigger>
+      <Dialog id="away" open={open} onOpenChange={(next, event) => {
+        tell(next, event);
+        open = next;
+      }} onOpenChangeComplete={done}>
+        <DialogContent data-testid="content">
+        <DialogTitle>Title</DialogTitle>
+        <DialogClose>Shut</DialogClose>
+        </DialogContent>
+      </Dialog>
+      <button type="button" onClick={() => setTimeout(() => (open = !open), 300)}>
+        Outside
+      </button>
+    </div>
+  );
+}
+
+export function AwayStays() {
+  return (
+    <div>
+      <DialogTrigger handle="away">Open</DialogTrigger>
+      <Dialog id="away" open onOpenChange={tell}>
+        <DialogContent data-testid="content">
+        <DialogTitle>Title</DialogTitle>
+        <DialogClose>Shut</DialogClose>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
+
+export function AwayShut() {
+  return (
+    <div>
+      <DialogTrigger handle="away">Open</DialogTrigger>
+      <Dialog id="away" open={false} defaultOpen onOpenChange={tell}>
+        <DialogContent data-testid="content">
+        <DialogTitle>Title</DialogTitle>
+        <DialogClose>Shut</DialogClose>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
+
+export function AwayChanges() {
+  return (
+    <div>
+      <DialogTrigger handle="away">Open</DialogTrigger>
+      <Dialog id="away" onOpenChange={tell} onOpenChangeComplete={done}>
+        <DialogContent data-testid="content">
+        <DialogTitle>Title</DialogTitle>
+        <DialogClose>Shut</DialogClose>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
+
+export function AwayBegins() {
+  return (
+    <div>
+      <DialogTrigger handle="away">Open</DialogTrigger>
+      <Dialog id="away" defaultOpen onOpenChange={tell} onOpenChangeComplete={done}>
+        <DialogContent data-testid="content">
+        <DialogTitle>Title</DialogTitle>
+        <DialogClose>Shut</DialogClose>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
+
+export function AwayRefusesOpen() {
+  return (
+    <div>
+      <DialogTrigger handle="away">Open</DialogTrigger>
+      <Dialog id="away" onOpenChange={refuse}>
+        <DialogContent data-testid="content">
+        <DialogTitle>Title</DialogTitle>
+        <DialogClose>Shut</DialogClose>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
+
+export function AwayRefusesClose() {
+  return (
+    <div>
+      <DialogTrigger handle="away">Open</DialogTrigger>
+      <Dialog id="away" defaultOpen onOpenChange={refuse}>
+        <DialogContent data-testid="content">
+        <DialogTitle>Title</DialogTitle>
+        <DialogClose>Shut</DialogClose>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
+
+export function ListAwayControlled() {
+  let open = $state(false);
+  return (
+    <div>
+      <DropdownMenuTrigger handle="away">Open</DropdownMenuTrigger>
+      <DropdownMenu id="away" open={open} onOpenChange={(next, event) => {
+        tell(next, event);
+        open = next;
+      }} onOpenChangeComplete={done}>
+        <DropdownMenuContent data-testid="content">
+        <DropdownMenuItem>Title</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <button type="button" onClick={() => setTimeout(() => (open = !open), 300)}>
+        Outside
+      </button>
+    </div>
+  );
+}
+
+export function ListAwayStays() {
+  return (
+    <div>
+      <DropdownMenuTrigger handle="away">Open</DropdownMenuTrigger>
+      <DropdownMenu id="away" open onOpenChange={tell}>
+        <DropdownMenuContent data-testid="content">
+        <DropdownMenuItem>Title</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+}
+
+export function ListAwayShut() {
+  return (
+    <div>
+      <DropdownMenuTrigger handle="away">Open</DropdownMenuTrigger>
+      <DropdownMenu id="away" open={false} defaultOpen onOpenChange={tell}>
+        <DropdownMenuContent data-testid="content">
+        <DropdownMenuItem>Title</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+}
+
+export function ListAwayChanges() {
+  return (
+    <div>
+      <DropdownMenuTrigger handle="away">Open</DropdownMenuTrigger>
+      <DropdownMenu id="away" onOpenChange={tell} onOpenChangeComplete={done}>
+        <DropdownMenuContent data-testid="content">
+        <DropdownMenuItem>Title</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+}
+
+export function ListAwayBegins() {
+  return (
+    <div>
+      <DropdownMenuTrigger handle="away">Open</DropdownMenuTrigger>
+      <DropdownMenu id="away" defaultOpen onOpenChange={tell} onOpenChangeComplete={done}>
+        <DropdownMenuContent data-testid="content">
+        <DropdownMenuItem>Title</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+}
+
+export function ListAwayRefusesOpen() {
+  return (
+    <div>
+      <DropdownMenuTrigger handle="away">Open</DropdownMenuTrigger>
+      <DropdownMenu id="away" onOpenChange={refuse}>
+        <DropdownMenuContent data-testid="content">
+        <DropdownMenuItem>Title</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+}
+
+export function ListAwayRefusesClose() {
+  return (
+    <div>
+      <DropdownMenuTrigger handle="away">Open</DropdownMenuTrigger>
+      <DropdownMenu id="away" defaultOpen onOpenChange={refuse}>
+        <DropdownMenuContent data-testid="content">
+        <DropdownMenuItem>Title</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+}
+
+export function TipSeveral() {
+  let open = $state(false);
+  let active = $state<string | null>(null);
+  return (
+    <div>
+      <Tooltip open={open} triggerId={active} onOpenChange={(next) => (open = next)}>
+        <TooltipTrigger id="first">First</TooltipTrigger>
+        <TooltipTrigger id="second">Second</TooltipTrigger>
+        <TooltipContent data-testid="content" side="bottom" align="start">Content</TooltipContent>
+      </Tooltip>
+      <button type="button" onClick={() => { active = "first"; open = true; }}>By the first</button>
+      <button type="button" onClick={() => { active = "second"; open = true; }}>By the second</button>
+      <button type="button" onClick={() => (open = false)}>Shut</button>
+    </div>
+  );
+}
+
+export function CardSeveral() {
+  let open = $state(false);
+  let active = $state<string | null>(null);
+  return (
+    <div>
+      <HoverCard open={open} triggerId={active} onOpenChange={(next) => (open = next)}>
+        <HoverCardTrigger id="first">First</HoverCardTrigger>
+        <HoverCardTrigger id="second">Second</HoverCardTrigger>
+        <HoverCardContent data-testid="content" side="bottom" align="start" alignOffset={0}>Content</HoverCardContent>
+      </HoverCard>
+      <button type="button" onClick={() => { active = "first"; open = true; }}>By the first</button>
+      <button type="button" onClick={() => { active = "second"; open = true; }}>By the second</button>
+      <button type="button" onClick={() => (open = false)}>Shut</button>
+    </div>
+  );
+}
+
+export function DrawnSnaps() {
+  let open = $state(true);
+  return (
+    <Drawer open={open} onOpenChange={(next, event) => {
+      tell(next, event);
+      open = next;
+    }} snapPoints={["200px", 0.5, 1]} showSwipeHandle>
+      <DrawerContent data-testid="content">
+        <DrawerTitle>Title</DrawerTitle>
+      </DrawerContent>
+    </Drawer>
+  );
+}
+
+export const DrawnSnapsRefused = () => (
+  <Drawer defaultOpen onOpenChange={refuse} snapPoints={["200px", 0.5, 1]} showSwipeHandle>
+    <DrawerContent data-testid="content">
+      <DrawerTitle>Title</DrawerTitle>
+    </DrawerContent>
+  </Drawer>
+);
+
+export const DrawnSnapsHeld = () => (
+  <Drawer open onOpenChange={tell} snapPoints={["200px", 0.5, 1]} showSwipeHandle>
+    <DrawerContent data-testid="content">
+      <DrawerTitle>Title</DrawerTitle>
+    </DrawerContent>
+  </Drawer>
+);
+
+export function ListHover() {
+  let open = $state(false);
+  return (
+    <div>
+      <DropdownMenu open={open} onOpenChange={(next) => (open = next)}>
+        <DropdownMenuTrigger openOnHover delay={0}>Open</DropdownMenuTrigger>
+        <DropdownMenuContent data-testid="content">
+          <DropdownMenuItem>One</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <button type="button" onClick={() => (open = true)}>Show</button>
+    </div>
+  );
+}
+
+export const TipNested = () => (
+  <Tooltip open onOpenChange={tell}>
+    <TooltipTrigger>Outer</TooltipTrigger>
+    <TooltipContent data-testid="outer">
+      <Tooltip>
+        <TooltipTrigger delay={0}>Inner</TooltipTrigger>
+        <TooltipContent data-testid="content">Content</TooltipContent>
+      </Tooltip>
+    </TooltipContent>
+  </Tooltip>
+);

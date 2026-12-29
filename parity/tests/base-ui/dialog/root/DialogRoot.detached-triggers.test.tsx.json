@@ -17,7 +17,7 @@
       "difference": "A trigger names its dialog by `handle`, the `id` of the dialog, in place of an object from `createHandle()`."
     },
     "<Dialog.Root /> > multiple triggers within Root > synchronizes ARIA attributes in controlled mode": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > a Dialog that is open from the start marks the trigger that `triggerId` names"
     },
     "<Dialog.Root /> > multiple triggers within Root > sets the payload when opening programmatically with a controlled triggerId": {
       "open": "docs/upstream/root-without-element.md"

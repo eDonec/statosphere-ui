@@ -77,7 +77,8 @@
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > disabled, read-only and required > required stops the form and points at the input"
     },
     "<Combobox.Input /> > onOpenChange reason > fires with reason input-press when Input is clicked": {
-      "open": "docs/upstream/root-is-live-with-data.md"
+      "ported": "packages/ui/test/browser/controlled.test.ts > Combobox from the page > without state it reports each thing once",
+      "difference": "There is no `reason`. The page gets the event, which tells a request to close (`cancel`) from a popup that opens or closes (`beforetoggle`), but not a press outside from Escape or the close button."
     },
     "<Combobox.Input /> > interaction behavior > clears selected value when input text is cleared (single selection)": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > typing > clears the highlight, and the value when the text is empty"
@@ -104,7 +105,7 @@
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > Home and End scroll a text that is longer than the input"
     },
     "<Combobox.Input /> > interaction behavior > preserves caret position when controlled and inserting in the middle": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/controlled.test.ts > Combobox from the page > the caret stays where a letter was put in the middle of the text of the page"
     },
     "<Combobox.Input /> > interaction behavior > removes the last rendered chip when pressing Backspace in an empty input": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips > Backspace in an empty input takes the last away"

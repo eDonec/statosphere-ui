@@ -27,7 +27,8 @@
       "excluded": "Tests when React mounts and unmounts the popup. The element is always in the page here, hidden while closed."
     },
     "<PreviewCard.Root /> > multiple triggers within Root > should allow controlling the preview card state programmatically": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Hover Card opened by the page goes to the trigger that `triggerId` names",
+      "difference": "Without the payload, which is `docs/upstream/function-child.md`."
     },
     "<PreviewCard.Root /> > multiple triggers within Root > allows setting an initially open preview card": {
       "ported": "packages/ui/test/browser/hover-card.test.ts > Hover Card > Escape and a press outside close it"

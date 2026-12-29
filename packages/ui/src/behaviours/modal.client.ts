@@ -28,6 +28,13 @@ export default (dialog: HTMLDialogElement, { open, trap, first, last }: ModalOpt
       { signal, capture: true },
     );
   dialog.addEventListener(
+    "mousedown",
+    (event) => {
+      if (event.target === dialog || (event.target as Element).matches("dialog > [aria-hidden]")) event.preventDefault();
+    },
+    { signal },
+  );
+  dialog.addEventListener(
     "command",
     (event) => {
       if (event.target === dialog && !dialog.matches(":is([open],:popover-open)")) source = (event as Event & { source: HTMLElement | null }).source;
@@ -43,7 +50,9 @@ export default (dialog: HTMLDialogElement, { open, trap, first, last }: ModalOpt
       content?.toggleAttribute("data-nested-dialog-open", inner > 0);
       if (event.target !== dialog) return;
       const shown = event.newState === "open";
-      for (const trigger of document.querySelectorAll<HTMLElement>(`[aria-haspopup][commandfor="${dialog.id}"]`)) {
+      const triggers = document.querySelectorAll<HTMLElement>(`[aria-haspopup][commandfor="${dialog.id}"]`);
+      if (shown) source = document.getElementById(dialog.dataset.trigger ?? "") ?? source ?? (triggers.length === 1 ? triggers[0]! : null);
+      for (const trigger of triggers) {
         const on = shown && trigger === source;
         trigger.ariaExpanded = `${on}`;
         trigger.toggleAttribute("data-popup-open", on);
@@ -59,6 +68,7 @@ export default (dialog: HTMLDialogElement, { open, trap, first, last }: ModalOpt
         const around = source?.closest<HTMLElement>("[popover]");
         if (around) triggersOf(around)[0]?.focus();
       }
+      if (!shown) source = null;
     },
     { signal, capture: true },
   );

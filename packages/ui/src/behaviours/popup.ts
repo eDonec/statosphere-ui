@@ -80,9 +80,25 @@ export function flip(popup: HTMLElement, open: boolean, first: Element | undefin
   if (!open || !first || !side) return;
   const from = first.getBoundingClientRect();
   const to = popup.getBoundingClientRect();
+  const { offsetLeft: left, offsetTop: top, offsetWidth: width, offsetHeight: height } = popup;
+  const beside = left >= from.right - 1 || left + width <= from.left + 1;
+  const stacked = top >= from.bottom - 1 || top + height <= from.top + 1;
   const middle = (box: DOMRect, down: boolean): number => (down ? box.top + box.bottom : box.left + box.right);
   const down = side === "top" || side === "bottom";
   const after = middle(to, down) > middle(from, down);
+  if (down ? beside && !stacked : stacked && !beside) {
+    popup.dataset.side = down ? (left < from.left ? "left" : "right") : top < from.top ? "top" : "bottom";
+    return;
+  }
   const wanted = side === "bottom" || side === "right" || side === (isRtl(popup) ? "inline-start" : "inline-end");
   if (after !== wanted) popup.dataset.side = opposite[side]!;
+}
+
+export async function ended(popup: HTMLElement, lasts: () => boolean): Promise<boolean> {
+  while (lasts()) {
+    const running = popup.getAnimations({ subtree: true }).filter(({ playState, effect }) => playState !== "finished" && effect?.getComputedTiming().endTime !== Infinity);
+    if (!running.length) return true;
+    await Promise.allSettled(running.map(({ finished }) => finished));
+  }
+  return false;
 }

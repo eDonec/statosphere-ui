@@ -1,4 +1,4 @@
-import { inside, isRtl, leave, opener, type Point, reflect, shield, triggersOf } from "./popup";
+import { follow, inside, isRtl, leave, opener, type Point, reflect, shield, triggersOf } from "./popup";
 
 export interface MenuOptions {
   still?: boolean;
@@ -26,6 +26,8 @@ export function startMenu(menu: HTMLElement, { still, plain, escapeAll, open, la
   let forget: Timer;
   let wait: Timer;
   let apex: Point = [0, 0];
+  let own = false;
+  let before: Element | null = null;
 
   const popupOf = (node: EventTarget | null): HTMLElement => (node as Element).closest<HTMLElement>("[role=menu]")!;
   const itemOf = (node: EventTarget | null): HTMLElement | null => (node as Element).closest<HTMLElement>("[role^=menuitem]");
@@ -37,7 +39,9 @@ export function startMenu(menu: HTMLElement, { still, plain, escapeAll, open, la
 
   const show = (popup: HTMLElement, at?: number): void => {
     clearTimeout(wait);
+    own = true;
     if (!isOpen(popup)) popup.showPopover();
+    own = false;
     if (!isOpen(popup)) return;
     reflect(popup, true);
     if (at !== undefined) (itemsOf(popup).at(at) ?? popup).focus();
@@ -59,7 +63,10 @@ export function startMenu(menu: HTMLElement, { still, plain, escapeAll, open, la
       const open = (event as ToggleEvent).newState === "open";
       if (popup.role !== "menu") return;
       reflect(popup, open);
-      if (open) return;
+      if (open) {
+        if (popup === menu && !("hovered" in menu.dataset) && !menu.contains(document.activeElement)) menu.focus({ preventScroll: true });
+        return;
+      }
       delete popup.dataset.hovered;
       if (popup === menu && last !== undefined) leave(last, [...triggersOf(menu)].find((trigger) => trigger === document.activeElement));
     },
@@ -70,9 +77,27 @@ export function startMenu(menu: HTMLElement, { still, plain, escapeAll, open, la
     menu,
     "beforetoggle",
     (event) => {
-      if (event.target === menu && (event as ToggleEvent).newState === "closed" && menu.contains(document.activeElement)) opener(menu)?.focus({ preventScroll: true });
+      if (event.target !== menu) return;
+      if ((event as ToggleEvent).newState === "closed") {
+        if (menu.contains(document.activeElement)) ((before as HTMLElement | null) ?? opener(menu))?.focus({ preventScroll: true });
+        return;
+      }
+      const named = document.getElementById(menu.dataset.trigger ?? "");
+      before = own || document.activeElement === document.body ? null : document.activeElement;
+      if (!own && named) follow(menu, named);
     },
     true,
+  );
+
+  menu.addEventListener(
+    "follow",
+    () => {
+      const named = document.getElementById(menu.dataset.trigger ?? "");
+      if (!named) return;
+      follow(menu, named);
+      reflect(menu, true);
+    },
+    { signal },
   );
 
   for (const name of ["click", "keydown", "keyup"] as const)

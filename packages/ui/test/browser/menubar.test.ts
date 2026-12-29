@@ -28,6 +28,35 @@ test.describe("Menubar", () => {
     await expect(bar(page)).toHaveCSS("color", "rgb(0, 128, 0)");
   });
 
+  for (const name of ["Rendered", "Slotted"])
+    test(`what stands in for it keeps what it is given, and works (${name})`, async ({ page, visit }) => {
+      await visit(`menubar/${name}`);
+      await expect(page.locator("[data-wrapper] > [role=menubar]")).toHaveCount(1);
+      expect(await bar(page).evaluate((element) => element.tagName)).toBe("NAV");
+      await expect(bar(page)).toHaveAttribute("data-own", "yes");
+      await expect(bar(page)).toHaveAttribute("data-custom", "yes");
+      await expect(bar(page)).toHaveAttribute("lang", "fr");
+      await expect(bar(page)).toHaveClass(/(^| )p-4( |$)/);
+      await expect(bar(page)).toHaveClass(/(^| )cn-menubar( |$)/);
+      if (name === "Slotted") await expect(bar(page)).toHaveClass(/(^| )mt-3( |$)/);
+      await expect(bar(page)).toHaveCSS("color", "rgb(0, 128, 0)");
+      await trigger(page, "File").focus();
+      await page.keyboard.press("ArrowRight");
+      await expect(trigger(page, "Edit")).toBeFocused();
+      await page.keyboard.press("Enter");
+      await expect(item(page, "Copy")).toBeFocused();
+      await page.keyboard.press("ArrowRight");
+      await expect(menu(page, "View")).toBeVisible();
+      await expect(menus(page)).toHaveCount(1);
+    });
+
+  for (const name of ["StyledByRender", "StyledBySlot"])
+    test(`what stands in for it keeps its own style (${name})`, async ({ page, visit }) => {
+      await visit(`menubar/${name}`);
+      expect(await bar(page).evaluate((element) => element.tagName)).toBe("NAV");
+      await expect(bar(page)).toHaveCSS("text-indent", "3px");
+    });
+
   test("a click opens a menu and the next closes it", async ({ page, visit }) => {
     await visit("menubar/Basic");
     await trigger(page, "File").click({ delay: 30 });
@@ -373,7 +402,10 @@ test.describe("Menubar", () => {
     test("an item of it runs nothing", async ({ page, visit, calls }) => {
       await visit("menubar/Disabled");
       const open = page.locator("[data-slot=menubar-item]", { hasText: "Open" });
-      await page.locator("[data-slot=menubar-content]").first().evaluate((popup) => (popup as HTMLElement).showPopover());
+      await page
+        .locator("[data-slot=menubar-content]")
+        .first()
+        .evaluate((popup) => (popup as HTMLElement).showPopover());
       await open.click({ force: true });
       await open.focus();
       await page.keyboard.press("Enter");

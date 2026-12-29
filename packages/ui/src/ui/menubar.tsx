@@ -1,16 +1,9 @@
 import menubar from "../behaviours/menubar.client";
 import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
-import {
-  MenuBar,
-  MenuCheckboxItem,
-  type MenuCheckboxItemProps,
-  MenuDisabled,
-  type MenuPopupProps,
-  MenuRadioItem,
-  type MenuRadioItemProps,
-} from "../lib/menu";
+import { MenuBar, MenuCheckboxItem, type MenuCheckboxItemProps, MenuDisabled, type MenuPopupProps, MenuRadioItem, type MenuRadioItemProps } from "../lib/menu";
 import type { Props } from "../lib/props";
+import { type Attributes, Part, type Render } from "../lib/slot";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -34,23 +27,39 @@ export type MenubarProps = Props<"div"> & {
   loopFocus?: boolean;
   modal?: boolean;
   disabled?: boolean;
+  render?: Render;
 };
 
-export function Menubar({ class: look, orientation = "horizontal", loopFocus = true, modal = true, disabled = false, children, ...props }: MenubarProps) {
-  return (
-    <div
-      role="menubar"
-      aria-orientation={orientation}
-      data-slot="menubar"
-      data-orientation={orientation}
-      class={cn("cn-menubar flex items-center", look)}
-      {...props}
-      use={menubar.with({ still: !loopFocus || undefined, vertical: orientation === "vertical" || undefined })}
-    >
-      <MenuBar.Provider value={{ modal }}>
-        <MenuDisabled.Provider value={disabled}>{children}</MenuDisabled.Provider>
-      </MenuBar.Provider>
-    </div>
+export function Menubar({
+  class: look,
+  orientation = "horizontal",
+  loopFocus = true,
+  modal = true,
+  disabled = false,
+  render,
+  children,
+  ...props
+}: MenubarProps) {
+  const attributes = {
+    role: "menubar",
+    "aria-orientation": orientation,
+    "data-slot": "menubar",
+    "data-orientation": orientation,
+    ...props,
+    class: cn("cn-menubar flex items-center", look),
+    use: menubar.with({ still: !loopFocus || undefined, vertical: orientation === "vertical" || undefined }),
+  } as const;
+  const content = (
+    <MenuBar.Provider value={{ modal }}>
+      <MenuDisabled.Provider value={disabled}>{children}</MenuDisabled.Provider>
+    </MenuBar.Provider>
+  );
+  return render ? (
+    <Part render={render} attributes={attributes as Attributes}>
+      {content}
+    </Part>
+  ) : (
+    <div {...attributes}>{content}</div>
   );
 }
 

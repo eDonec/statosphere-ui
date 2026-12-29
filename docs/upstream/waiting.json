@@ -1,11 +1,4 @@
 {
-  "children-string.md": {
-    "tests": [
-      "code-block.test.ts > CodeBlock > splits a text into numbered lines, without the last line break",
-      "code-block.test.ts > CodeBlock > a selection keeps empty lines and leaves the numbers out",
-      "combobox.test.ts > Combobox > rows that change > the text follows a new name of the value, also when the row comes later"
-    ]
-  },
   "text-node-replaced.md": {
     "engines": [
       "webkit"
@@ -50,11 +43,6 @@
       "calendar-controlled.test.ts > KeptMultiple > what the page selected stays when the page does not take the choice",
       "calendar-controlled.test.ts > ModifiersToday > when another date is clicked > should update the footer",
       "calendar-controlled.test.ts > KeptRange > what the page selected stays when the page does not take the choice"
-    ]
-  },
-  "package-of-a-library.md": {
-    "tests": [
-      "site.test.ts > a StatoSphere site > is created as a monorepo with pnpm, and builds"
     ]
   }
 }

@@ -21,19 +21,19 @@
       "open": "docs/upstream/root-without-element.md"
     },
     "<Drawer.Root /> > does not reset snap point when a close is canceled": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > a swipe that closes a Drawer > refused by the handler puts it back at its snap point"
     },
     "<Drawer.Root /> > clears swipe-dismiss styles when swipe close is canceled": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > a swipe that closes a Drawer > refused by the handler puts it back at its snap point"
     },
     "<Drawer.Root /> > does not dismiss a controlled drawer via swipe when open is always true": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > a swipe that closes a Drawer > not taken by the page puts it back at its snap point"
     },
     "<Drawer.Root /> > does not restore snap point when a controlled swipe close is accepted by the parent": {
       "open": "docs/upstream/root-without-element.md"
     },
     "<Drawer.Root /> > restores snap point and swipe offsets when swipe close is canceled": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > a swipe that closes a Drawer > refused by the handler puts it back at its snap point"
     },
     "<Drawer.Root /> > damps active snap point overshoot after the swipe direction is established": {
       "ported": "packages/ui/test/browser/drawer.test.ts > Drawer snap points > a pull beyond the full height is damped"

@@ -1,3 +1,5 @@
+import { ended } from "../behaviours/popup";
+
 export type OpenChange = (open: boolean, event: Event) => void;
 
 export interface OpenProps {
@@ -17,31 +19,29 @@ function turn(popup: HTMLElement, open: boolean): void {
   else (popup as HTMLDialogElement).close();
 }
 
-export function Opening({ id, open = null, begin = false, triggerId = null, onOpenChange, onOpenChangeComplete }: Omit<OpenProps, "open" | "defaultOpen"> & { id: string; open?: boolean | null; begin?: boolean }) {
-  $effect(() => {
-    if (begin) turn(document.getElementById(id)!, true);
-  });
-
+export function Opening({ id, open = null, triggerId = null, onOpenChange, onOpenChangeComplete }: Omit<OpenProps, "open" | "defaultOpen"> & { id: string; open?: boolean | null }) {
   $effect(() => {
     const popup = document.getElementById(id)!;
     const stop = new AbortController();
     const options = { signal: stop.signal };
-    if (triggerId === null) delete popup.dataset.trigger;
-    else popup.dataset.trigger = triggerId;
-    if (open !== null) turn(popup, open);
     let asked = false;
     let back = false;
+    let returned = false;
     const ask = (event: Event): void => {
       if (event.target !== popup) return;
       const next = (event as ToggleEvent).newState === "open";
       const told = asked;
       asked = false;
-      if (told || next === isOpen(popup)) return;
+      const { dataset } = popup;
+      if (told || next === isOpen(popup) || dataset.held === `${next}`) return;
       const request = event.cancelable ? event : new Event(event.type, { cancelable: true });
+      dataset.asking = "";
       onOpenChange?.(next, request);
-      if (open !== null) event.preventDefault();
-      asked = event.type === "cancel" && !event.defaultPrevented;
-      back = request.defaultPrevented && !event.defaultPrevented;
+      delete dataset.asking;
+      const refused = request.defaultPrevented || (dataset.held !== undefined && dataset.held !== `${next}`);
+      if (refused) event.preventDefault();
+      asked = event.type === "cancel" && !refused;
+      back = refused && !event.defaultPrevented;
     };
     popup.addEventListener("beforetoggle", ask, options);
     popup.addEventListener("cancel", ask, options);
@@ -49,17 +49,37 @@ export function Opening({ id, open = null, begin = false, triggerId = null, onOp
       "toggle",
       (event) => {
         if (event.target !== popup) return;
+        const again = returned;
+        returned = back;
+        if (back) {
+          back = false;
+          asked = true;
+          turn(popup, true);
+          asked = false;
+        }
+        if (again || returned) return;
         const shown = isOpen(popup);
-        if (open !== null) turn(popup, open);
-        else if (back) turn(popup, true);
-        back = false;
-        void Promise.allSettled(popup.getAnimations({ subtree: true }).map((animation) => animation.finished)).then(() => {
-          if (shown === isOpen(popup)) onOpenChangeComplete?.(shown);
+        void ended(popup, () => shown === isOpen(popup)).then((done) => {
+          if (done) onOpenChangeComplete?.(shown);
         });
       },
       options,
     );
     return () => stop.abort();
+  });
+
+  $effect(() => {
+    const popup = document.getElementById(id)!;
+    if (triggerId === null) delete popup.dataset.trigger;
+    else if (popup.dataset.trigger !== triggerId) {
+      popup.dataset.trigger = triggerId;
+      if (isOpen(popup)) popup.dispatchEvent(new Event("follow"));
+    }
+    if (open === null) delete popup.dataset.held;
+    else {
+      popup.dataset.held = `${open}`;
+      if (popup.dataset.asking === undefined) turn(popup, open);
+    }
   });
 
   return <span hidden />;

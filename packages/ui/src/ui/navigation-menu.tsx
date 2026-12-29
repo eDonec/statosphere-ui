@@ -5,6 +5,7 @@ import type { NavigationMenuValue } from "../lib/navigation-menu";
 import { type Align, offsets, type Placement, placed } from "../lib/placement";
 import type { Props } from "../lib/props";
 import { type Attributes, ButtonPart, Part, type PartProps, type Render } from "../lib/slot";
+import { styled } from "../lib/style";
 import { variants } from "../lib/variants";
 
 const Root = $context<{ id: string; first: string | undefined; options: NavigationMenuOptions } | null>(null);
@@ -176,7 +177,7 @@ export function NavigationMenuPositioner({
           "within-window",
           look,
         )}
-        style={{ ...offsets(`--${root?.id}`, sideOffset, alignOffset), ...(style as object | undefined) }}
+        style={styled(offsets(`--${root?.id}`, sideOffset, alignOffset), style)}
         {...props}
       >
         <div

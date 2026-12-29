@@ -5,6 +5,7 @@ import { type Placement, offsets, placed } from "../lib/placement";
 import { Opening, type OpenProps } from "../lib/opening";
 import type { Props } from "../lib/props";
 import { ButtonPart, type PartProps } from "../lib/slot";
+import { styled } from "../lib/style";
 
 interface Group {
   id: string;
@@ -35,7 +36,7 @@ export interface TooltipProps extends OpenProps {
   children?: Children;
 }
 
-export function Tooltip({ id, disabled = false, open, defaultOpen = false, onOpenChange, onOpenChangeComplete, disableHoverablePopup = false, trackCursorAxis = "none", children }: TooltipProps) {
+export function Tooltip({ id, disabled = false, open, defaultOpen = false, triggerId, onOpenChange, onOpenChangeComplete, disableHoverablePopup = false, trackCursorAxis = "none", children }: TooltipProps) {
   const own = $id();
   const group = $use(TooltipGroup);
   return (
@@ -53,7 +54,7 @@ export function Tooltip({ id, disabled = false, open, defaultOpen = false, onOpe
       }}
     >
       {children}
-      {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id ?? own} open={open === undefined ? undefined : open && !disabled} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
+      {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id ?? own} open={open === undefined ? undefined : open && !disabled} triggerId={triggerId} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
     </TooltipContext.Provider>
   );
 }
@@ -72,7 +73,7 @@ export function TooltipTrigger({ delay, closeDelay, closeOnClick = true, disable
         "data-close-delay": closeDelay ?? group?.closeDelay ?? 0,
         "data-keep": closeOnClick ? undefined : "",
         "data-off": off || disabled ? "" : undefined,
-        style: { "anchor-name": `--${id}`, ...(style as object | undefined) },
+        style: styled({ "anchor-name": `--${id}` }, style),
       }}
       {...props}
     />
@@ -101,11 +102,11 @@ export function TooltipContent({ side = "top", align = "center", sideOffset = 4,
       data-align={align}
       class={cn(
         placed(side, align),
-        "cn-tooltip-content cn-tooltip-content-logical z-50 w-fit max-w-xs origin-(--transform-origin) bg-foreground text-background",
+        "any-side cn-tooltip-content cn-tooltip-content-logical z-50 w-fit max-w-xs origin-(--transform-origin) bg-foreground text-background",
         options.still && "pointer-events-none",
         look,
       )}
-      style={{ ...offsets(`--${id}`, sideOffset, alignOffset), ...(style as object | undefined) }}
+      style={styled(offsets(`--${id}`, sideOffset, alignOffset), style)}
       {...props}
     >
       {children}

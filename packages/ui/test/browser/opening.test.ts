@@ -15,12 +15,30 @@ const away = async (page: Page): Promise<void> => {
   await page.mouse.move(900, 600, { steps: 4 });
 };
 
+const slowly = (page: Page) =>
+  page.evaluate(() => {
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(
+      "@keyframes slow { from { opacity: 0.2 } } @keyframes other { from { opacity: 0.3 } } @keyframes endless { to { outline-offset: 1px } } [data-testid=content] { animation: slow 60s !important; transition: none !important } [data-testid=content].other { animation-name: other !important } [data-testid=content] > :first-child { animation: endless 1s infinite !important }",
+    );
+    document.adoptedStyleSheets.push(sheet);
+  });
+const running = (page: Page, name: string) => page.evaluate((wanted) => document.getAnimations().some((one) => (one as CSSAnimation).animationName === wanted), name);
+
+const finish = (page: Page, name: string) =>
+  page.evaluate((wanted) => {
+    for (const one of document.getAnimations()) if ((one as CSSAnimation).animationName === wanted) one.finish();
+  }, name);
+
 const kinds = [
   { kind: "Alert", name: "Alert Dialog", open: press, close: escape, modal: true },
   { kind: "Plain", name: "Dialog", open: press, close: escape, modal: true },
+  { kind: "Away", name: "Dialog with a trigger elsewhere", open: press, close: escape, modal: true },
   { kind: "Side", name: "Sheet", open: press, close: escape, modal: true },
   { kind: "Drawn", name: "Drawer", open: press, close: escape, modal: true },
   { kind: "Pop", name: "Popover", open: press, close: escape, modal: false },
+  { kind: "List", name: "Dropdown Menu", open: press, close: escape, modal: false },
+  { kind: "ListAway", name: "Dropdown Menu with a trigger elsewhere", open: press, close: escape, modal: false },
   { kind: "Tip", name: "Tooltip", open: hover, close: away, modal: false },
   { kind: "Card", name: "Hover Card", open: hover, close: away, modal: false },
 ];
@@ -83,12 +101,36 @@ for (const { kind, name, open, close, modal } of kinds) {
 
     test("the end is reported after the animation", async ({ page, visit, calls }) => {
       await visit(`opening/${kind}Changes`);
-      await page.addStyleTag({ content: "@keyframes slow { from { opacity: 0.2 } } [data-testid=content] { animation: slow 700ms !important; transition: none !important }" });
+      await slowly(page);
       await open(page);
       await expect(popup(page)).toBeVisible();
       await expect.poll(() => page.evaluate(() => document.getAnimations().some((one) => (one as CSSAnimation).animationName === "slow"))).toBe(true);
       expect(await calls("done")).toEqual([]);
+      await finish(page, "slow");
       await expect.poll(() => calls("done")).toEqual([[true]]);
+    });
+
+    test("an animation that starts again is waited for", async ({ page, visit, calls }) => {
+      await visit(`opening/${kind}Changes`);
+      await slowly(page);
+      await open(page);
+      await expect.poll(() => running(page, "slow")).toBe(true);
+      await popup(page).evaluate((element) => element.classList.add("other"));
+      await expect.poll(() => running(page, "other")).toBe(true);
+      expect(await calls("done")).toEqual([]);
+      await finish(page, "other");
+      await expect.poll(() => calls("done")).toEqual([[true]]);
+    });
+
+    test("closed during its animation it reports only the end of closing", async ({ page, visit, calls }) => {
+      await visit(`opening/${kind}Changes`);
+      await slowly(page);
+      await open(page);
+      await expect.poll(() => running(page, "slow")).toBe(true);
+      await page.keyboard.press("Escape");
+      await expect.poll(() => calls("done")).toEqual([[false]]);
+      await expect(popup(page)).toBeHidden();
+      expect(await calls("done")).toEqual([[false]]);
     });
 
     test("`defaultOpen` opens it once and says nothing", async ({ page, visit, calls }) => {
@@ -183,6 +225,19 @@ test.describe("Popover opened by the page", () => {
     await expect(button(page, browserName === "webkit" ? "Second" : "By the second")).toBeFocused();
   });
 
+  test("goes to the other trigger when the page names it while it is open", async ({ page, visit }) => {
+    await visit("opening/PopSeveral");
+    await button(page, "By the first").click();
+    await expect(popup(page)).toBeVisible();
+    await beside(page, "First");
+    await button(page, "By the second").evaluate((element: HTMLElement) => element.click());
+    await beside(page, "Second");
+    await expect(button(page, "First")).toHaveAttribute("aria-expanded", "false");
+    await expect(button(page, "First")).not.toHaveAttribute("data-popup-open");
+    await expect(button(page, "Second")).toHaveAttribute("aria-expanded", "true");
+    await expect(button(page, "Second")).toHaveAttribute("data-popup-open");
+  });
+
   test("gives the focus to the trigger it names when nothing had it, not to the one used before", async ({ page, visit }) => {
     await visit("opening/PopSeveral");
     await button(page, "First").click();
@@ -230,8 +285,6 @@ test.describe("Popover opened by the page", () => {
     await visit("opening/PopHover");
     await trigger(page).hover();
     await expect(popup(page)).toBeVisible();
-    await settled(page);
-    await popup(page).hover();
     await trigger(page).click();
     await expect(popup(page)).toBeVisible();
     await popup(page).hover();
@@ -255,4 +308,143 @@ test.describe("Popover opened by the page", () => {
     await expect(page.getByTestId("parent")).toBeHidden();
     await expect(button(page, "Parent")).toBeFocused();
   });
+});
+
+test("a Dropdown Menu opened by the page takes the focus and gives it back to what opened it", async ({ page, visit }) => {
+  await visit("opening/ListControlled");
+  await page.getByRole("button", { name: "Outside" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(popup(page)).toBeVisible();
+  await expect(popup(page)).toBeFocused();
+  await settled(page);
+  await page.keyboard.press("Escape");
+  await expect(popup(page)).toBeHidden();
+  await expect(page.getByRole("button", { name: "Outside" })).toBeFocused();
+});
+
+test("a Dialog that is open from the start marks the trigger that `triggerId` names", async ({ page, visit }) => {
+  await visit("opening/PlainSecond");
+  await expect(popup(page)).toBeVisible();
+  await expect(page.locator("#first")).toHaveAttribute("aria-expanded", "false");
+  await expect(page.locator("#second")).toHaveAttribute("aria-expanded", "true");
+});
+
+test("an Alert Dialog held open marks its only trigger", async ({ page, visit }) => {
+  await visit("opening/AlertStays");
+  await expect(popup(page)).toBeVisible();
+  await expect(trigger(page)).toHaveAttribute("aria-expanded", "true");
+});
+
+test("only the main button on the backdrop asks a Dialog to close", async ({ page, visit, calls }) => {
+  await visit("opening/PlainStays");
+  await expect(popup(page)).toBeVisible();
+  await settled(page);
+  await page.mouse.click(8, 8, { button: "right" });
+  await settled(page);
+  expect(await calls("open")).toEqual([]);
+  await page.mouse.click(8, 8);
+  await expect.poll(async () => (await calls("open")).length).toBe(1);
+});
+
+test("a question that a refused close opens gives the focus back into the Dialog", async ({ page, visit }) => {
+  await visit("opening/PlainConfirms");
+  await trigger(page, "Write").click();
+  const text = page.getByLabel("Text");
+  await text.click();
+  await page.keyboard.type("x");
+  await settled(page);
+  await page.mouse.click(8, 8);
+  const back = page.getByRole("button", { name: "Go back" });
+  await expect(back).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("question")).toBeHidden();
+  await expect(text).toBeFocused();
+  await expect(popup(page)).toBeVisible();
+});
+
+for (const [kind, name] of [["Tip", "Tooltip"], ["Card", "Hover Card"]] as const)
+  test(`${name} opened by the page goes to the trigger that \`triggerId\` names`, async ({ page, visit }) => {
+    await visit(`opening/${kind}Several`);
+    const beside = (at: string) =>
+      expect.poll(async () => Math.abs((await popup(page).boundingBox())!.x - (await trigger(page, at).boundingBox())!.x)).toBeLessThanOrEqual(1);
+    for (const [press, at, other] of [["By the first", "First", "Second"], ["By the second", "Second", "First"]] as const) {
+      await page.getByText(press, { exact: true }).evaluate((element: HTMLElement) => element.click());
+      await expect(popup(page)).toBeVisible();
+      await settled(page);
+      await beside(at);
+      await expect(trigger(page, at)).toHaveAttribute("data-popup-open");
+      await expect(trigger(page, other)).not.toHaveAttribute("data-popup-open");
+    }
+    await page.getByText("Shut", { exact: true }).evaluate((element: HTMLElement) => element.click());
+    await expect(popup(page)).toBeHidden();
+  });
+
+test.describe("a swipe that closes a Drawer", () => {
+  const top = async (page: Page) => Math.round((await popup(page).boundingBox())!.y);
+  const swipe = async (page: Page): Promise<void> => {
+    await settled(page);
+    const box = (await popup(page).locator("[data-slot=drawer-swipe-handle]").boundingBox())!;
+    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    for (let step = 1; step <= 5; step += 1) await page.mouse.move(x, y + step * 36);
+    await page.mouse.up();
+  };
+
+  for (const [name, story] of [["refused by the handler", "DrawnSnapsRefused"], ["not taken by the page", "DrawnSnapsHeld"]] as const)
+    test(`${name} puts it back at its snap point`, async ({ page, visit, calls }) => {
+      await visit(`opening/${story}`);
+      await settled(page);
+      const before = await top(page);
+      await swipe(page);
+      await expect.poll(async () => (await calls("open")).length).toBe(1);
+      await settled(page);
+      await expect(popup(page)).toBeVisible();
+      await expect.poll(() => top(page)).toBe(before);
+      await expect(popup(page)).not.toHaveAttribute("data-swipe-dismiss");
+      await expect(popup(page)).not.toHaveAttribute("data-swiping");
+      expect(await popup(page).evaluate((element) => element.style.getPropertyValue("--drawer-swipe-movement-y"))).toMatch(/^(0px)?$/);
+    });
+
+  test("taken by the page closes it once", async ({ page, visit, calls }) => {
+    await visit("opening/DrawnSnaps");
+    await swipe(page);
+    await expect(popup(page)).toBeHidden();
+    expect((await calls("open")).length).toBe(1);
+  });
+});
+
+for (const [name, show, stays] of [["the page", "Show", true], ["its trigger", "Open", false]] as const)
+  test(`a Dropdown Menu that ${name} opened ${stays ? "stays" : "closes"} when the pointer leaves it`, async ({ page, visit }) => {
+    await visit("opening/ListHover");
+    const button = page.getByRole("button", { name: show, exact: true });
+    await (stays ? button.click() : button.hover());
+    await expect(popup(page)).toBeVisible();
+    await settled(page);
+    await popup(page).hover();
+    await away(page);
+    await settled(page);
+    await expect(popup(page)).toBeVisible({ visible: stays });
+  });
+
+for (const [kind, name] of [["Tip", "Tooltip"], ["Card", "Hover Card"]] as const)
+  test(`${name} opens on focus and closes on blur, and reports both`, async ({ page, visit, calls }) => {
+    await visit(`opening/${kind}Changes`);
+    await page.keyboard.press("Tab");
+    await trigger(page).focus();
+    await expect(popup(page)).toBeVisible();
+    await trigger(page).blur();
+    await expect(popup(page)).toBeHidden();
+    expect((await calls("open")).map(([call]) => (call as { open: boolean }).open)).toEqual([true, false]);
+  });
+
+test("a Tooltip held open stays while a trigger inside it is hovered", async ({ page, visit }) => {
+  await visit("opening/TipNested");
+  const outer = page.getByTestId("outer");
+  await expect(outer).toBeVisible();
+  await settled(page);
+  await trigger(page, "Inner").hover();
+  await expect(popup(page)).toBeVisible();
+  await settled(page);
+  await expect(outer).toBeVisible();
 });

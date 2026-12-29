@@ -2,7 +2,7 @@
   "source": "packages/react/src/preview-card/root/PreviewCardRoot.test.tsx",
   "cases": {
     "<PreviewCard.Root /> > Popup conformance > controlled mode > opens the popup with the `open` prop": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Hover Card open state > stays open while `open` is true"
     },
     "<PreviewCard.Root /> > Popup conformance > animations > removes the popup when there is no exit animation defined": {
       "ported": "packages/ui/test/browser/tooltip.test.ts > hover-card is gone at the end of its exit animation, or at once without one"
@@ -11,37 +11,37 @@
       "ported": "packages/ui/test/browser/tooltip.test.ts > hover-card is gone at the end of its exit animation, or at once without one"
     },
     "<PreviewCard.Root /> > when using contained triggers > uncontrolled open > should open when the trigger is hovered": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Hover Card open state > without `open` it reports each change once and its end"
     },
     "<PreviewCard.Root /> > when using contained triggers > uncontrolled open > should close when the trigger is unhovered": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Hover Card open state > without `open` it reports each change once and its end"
     },
     "<PreviewCard.Root /> > when using contained triggers > uncontrolled open > should open when the trigger is focused": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Hover Card opens on focus and closes on blur, and reports both"
     },
     "<PreviewCard.Root /> > when using contained triggers > uncontrolled open > should close when the trigger is blurred": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Hover Card opens on focus and closes on blur, and reports both"
     },
     "<PreviewCard.Root /> > when using contained triggers > prop: onOpenChange > should call onOpenChange when the open state changes": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Hover Card open state > follows `open` and reports what the reader asks for"
     },
     "<PreviewCard.Root /> > when using contained triggers > prop: onOpenChange > does not close after hovering out of a popup opened externally": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Hover Card opened by the page is at its trigger and stays when the pointer goes over it and away"
     },
     "<PreviewCard.Root /> > when using contained triggers > prop: onOpenChange > closes after hovering out of a popup opened by its trigger": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Hover Card open state > follows `open` and reports what the reader asks for"
     },
     "<PreviewCard.Root /> > when using contained triggers > prop: onOpenChange > should not call onChange when the open state does not change": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Hover Card open state > follows `open` and reports what the reader asks for"
     },
     "<PreviewCard.Root /> > when using contained triggers > prop: defaultOpen > should open when the component is rendered": {
       "ported": "packages/ui/test/browser/hover-card.test.ts > Hover Card > Escape and a press outside close it"
     },
     "<PreviewCard.Root /> > when using contained triggers > prop: defaultOpen > should not open when the component is rendered and open is controlled": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Hover Card open state > stays closed while `open` is false, with `defaultOpen` too"
     },
     "<PreviewCard.Root /> > when using contained triggers > prop: defaultOpen > should not close when the component is rendered and open is controlled": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Hover Card open state > stays open while `open` is true"
     },
     "<PreviewCard.Root /> > when using contained triggers > prop: defaultOpen > should remain uncontrolled": {
       "ported": "packages/ui/test/browser/hover-card.test.ts > Hover Card > Escape and a press outside close it"
@@ -56,7 +56,7 @@
       "ported": "packages/ui/test/browser/hover-card.test.ts > Hover Card > waits 600 ms to open and 300 ms to close"
     },
     "<PreviewCard.Root /> > when using contained triggers > BaseUIChangeEventDetails > onOpenChange cancel() prevents opening while uncontrolled": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Hover Card open state > preventDefault() keeps it closed"
     },
     "<PreviewCard.Root /> > when using contained triggers > dismissal > reopens on hover after Escape closes it": {
       "ported": "packages/ui/test/browser/hover-card.test.ts > Hover Card > Escape and a press outside close it"
@@ -65,25 +65,25 @@
       "excluded": "actionsRef is a React ref on a popup that is mounted and unmounted. The popup is always in the page here and `hidePopover()` and `close()` of the element do the rest."
     },
     "<PreviewCard.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Hover Card open state > without `open` it reports each change once and its end"
     },
     "<PreviewCard.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on close when the exit animation finishes": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Hover Card open state > the end is reported after the animation"
     },
     "<PreviewCard.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on close when there is no exit animation defined (2)": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Hover Card open state > without `open` it reports each change once and its end"
     },
     "<PreviewCard.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on close when the exit animation finishes (2)": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Hover Card open state > the end is reported after the animation"
     },
     "<PreviewCard.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Hover Card open state > without `open` it reports each change once and its end"
     },
     "<PreviewCard.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on open when the enter animation finishes": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Hover Card open state > the end is reported after the animation"
     },
     "<PreviewCard.Root /> > when using contained triggers > prop: onOpenChangeComplete > does not get called on mount when not open": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Hover Card open state > without `open` it reports each change once and its end"
     },
     "<PreviewCard.Root /> > when using detached triggers > uncontrolled open > should open when the trigger is hovered": {
       "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."

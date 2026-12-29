@@ -6,3 +6,5 @@ export const styleText = (style: JSX.Style | null | undefined): string => {
     .map(([name, value]) => `${name}:${value};`)
     .join("");
 };
+
+export const styled = (own: JSX.Style, given: unknown): string => styleText(own) + styleText(given as JSX.Style | undefined);

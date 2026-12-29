@@ -18,7 +18,6 @@ export function isSafeTarget(targetPath: string, cwd: string): boolean {
   }
 
   const normalizedTarget = path.normalize(decodedPath.replace(/\\/g, "/"));
-  const normalizedRoot = path.normalize(cwd);
 
   const hasPathTraversal = (path: string) => {
     const withoutBrackets = path.replace(/\[\.\.\..*?\]/g, "");
@@ -46,18 +45,14 @@ export function isSafeTarget(targetPath: string, cwd: string): boolean {
     return false;
   }
 
-  const driveLetterRegex = /^[a-zA-Z]:[/\\]/;
-  if (driveLetterRegex.test(decodedPath)) {
-    if (process.platform === "win32") {
-      return decodedPath.toLowerCase().startsWith(cwd.toLowerCase());
-    }
+  if (process.platform !== "win32" && /^[a-zA-Z]:[/\\]/.test(decodedPath)) {
     return false;
   }
 
-  if (path.isAbsolute(normalizedTarget)) {
-    return normalizedTarget.startsWith(normalizedRoot + path.sep);
+  const root = path.resolve(cwd);
+  const fromRoot = path.relative(root, path.resolve(root, normalizedTarget));
+  if (fromRoot === "") {
+    return !path.isAbsolute(normalizedTarget);
   }
-
-  const resolvedPath = path.resolve(normalizedRoot, normalizedTarget);
-  return resolvedPath.startsWith(normalizedRoot + path.sep) || resolvedPath === normalizedRoot;
+  return !fromRoot.startsWith("..") && !path.isAbsolute(fromRoot);
 }

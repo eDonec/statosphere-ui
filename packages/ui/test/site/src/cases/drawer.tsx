@@ -197,7 +197,11 @@ export const SnapsHeld = () => {
     <div>
       <output>{points.indexOf(point!)}</output>
       <button type="button" onClick={() => (point = "355px")}>Further</button>
-      <Sample open snapPoints={points} snapPoint={point} onSnapPointChange={(next) => (point = next)} />
+      <Drawer open showSwipeHandle snapPoints={points} snapPoint={point} onSnapPointChange={(next) => (point = next)}>
+        <DrawerContent>
+          <DrawerTitle>Drawer</DrawerTitle>
+        </DrawerContent>
+      </Drawer>
     </div>
   );
 };

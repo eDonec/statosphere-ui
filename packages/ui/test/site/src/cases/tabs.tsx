@@ -106,6 +106,18 @@ export const InPopover = () => (
   </Popover>
 );
 
+const Pages = ({ value, defaultValue, orientation, disabled = [] }: Pick<TabsProps, "value" | "defaultValue" | "orientation"> & { disabled?: number[] }) => (
+  <Tabs value={value} defaultValue={defaultValue} orientation={orientation} onValueChange={(next) => record("change", next)}>
+    <TabsList>
+      {[1, 2, 3].map((each) => (
+        <TabsTrigger value={each} disabled={disabled.includes(each)}>{`Tab ${each}`}</TabsTrigger>
+      ))}
+    </TabsList>
+    {[1, 2, 3].map((each) => (
+      <TabsContent value={each}>{`Panel ${each}`}</TabsContent>
+    ))}
+  </Tabs>
+);
 export const Follows = () => {
   let value = $state<string | number | null>(1);
   return (
@@ -114,7 +126,7 @@ export const Follows = () => {
       <button type="button" onClick={() => (value = 1)}>First</button>
       <button type="button" onClick={() => (value = null)}>None</button>
       <button type="button" onClick={() => setTimeout(() => (value = 3), 300)}>Third soon</button>
-      <Three root={{ value }} />
+      <Pages value={value} />
     </div>
   );
 };
@@ -124,7 +136,7 @@ export const FollowsVertical = () => {
     <div>
       <button type="button" onClick={() => (value = 3)}>Third</button>
       <button type="button" onClick={() => (value = 1)}>First</button>
-      <Three root={{ value, orientation: "vertical" }} />
+      <Pages value={value} orientation="vertical" />
     </div>
   );
 };
@@ -133,7 +145,7 @@ export const FollowsDisabled = () => {
   return (
     <div>
       <button type="button" onClick={() => (value = 1)}>First</button>
-      <Three root={{ value }} disabled={[1]} />
+      <Pages value={value} disabled={[1]} />
     </div>
   );
 };
@@ -155,7 +167,7 @@ export const Takes = () => {
   let value = $state<string | number | null>("a");
   return (
     <div>
-      <output>{value}</output>
+      <output>{String(value)}</output>
       <Tabs value={value} onValueChange={(next) => { record("change", next); value = next; }}>
         <TabsList>
           <TabsTrigger value="a">A</TabsTrigger>
@@ -229,7 +241,7 @@ export const DefaultChanges = () => {
     <div>
       <button type="button" onClick={() => (first = 2)}>Change</button>
       <output>{first}</output>
-      <Three root={{ defaultValue: first }} disabled={[1]} />
+      <Pages defaultValue={first} disabled={[1]} />
     </div>
   );
 };

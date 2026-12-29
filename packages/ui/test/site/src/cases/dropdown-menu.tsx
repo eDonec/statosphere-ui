@@ -530,7 +530,7 @@ export const RadiosFollow = () => {
   return (
     <div>
       <button type="button" onClick={() => (value = "one")}>First</button>
-      <output>{value ?? "null"}</output>
+      <output>{String(value)}</output>
       <Menu>
         <DropdownMenuRadioGroup
           value={value}

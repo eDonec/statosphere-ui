@@ -33,11 +33,10 @@ export type TabsProps = Props<"div"> & {
 
 export function Tabs({ class: look, orientation = "horizontal", value, defaultValue, onValueChange, onClick, children, ...props }: TabsProps) {
   const id = $id();
-  const chosen = defaultValue ?? null;
-  const free = value === undefined;
-  const implicit = free && defaultValue === undefined;
-  let own = $state(chosen);
-  let fresh = $state(implicit);
+  let own = $state(defaultValue ?? null);
+  let fresh = $state(value === undefined && defaultValue === undefined);
+  let free = $state(value === undefined);
+  let wants = $state(defaultValue != null);
   const picked = $derived(value === undefined ? own : value);
   const choose = (next: string, event: Event) => {
     const asked: Value | null = JSON.parse(next);
@@ -61,7 +60,7 @@ export function Tabs({ class: look, orientation = "horizontal", value, defaultVa
       }}
       onTabsFall={(event) => choose(event.detail, event)}
     >
-      <TabsRoot.Provider value={{ id, orientation, first: {}, free, wants: chosen !== null }}>
+      <TabsRoot.Provider value={{ id, orientation, first: {}, free, wants }}>
         <TabsContext.Provider value={{ picked, fresh }}>{children}</TabsContext.Provider>
       </TabsRoot.Provider>
     </div>
@@ -104,7 +103,7 @@ export type TabsTriggerProps = Omit<Props<"button">, "disabled"> & { value: Valu
 export function TabsTrigger({ class: look, value, disabled = false, onClick, children, ...props }: TabsTriggerProps) {
   const { id, orientation, first } = $use(TabsRoot);
   const tabs = $use(TabsContext);
-  const leads = claim(first, value, disabled);
+  const leads = $derived(claim(first, value, disabled));
   return (
     <button
       type="button"

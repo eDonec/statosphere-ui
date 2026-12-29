@@ -254,6 +254,8 @@ test("each task has a menu of its own, and its label is the one that is checked"
     await expect(page.getByRole("menuitem", { name: "Make a copy" })).toBeVisible();
     await choose(page.getByRole("menuitem", { name: "Labels" }));
     await expect(page.getByRole("menuitemradio", { checked: true })).toHaveText(label);
+    await choose(page.getByRole("menuitemradio", { name: "Feature" }));
+    await expect(page.getByRole("menuitemradio", { checked: true })).toHaveText(label);
     await page.keyboard.press("Escape");
     await page.keyboard.press("Escape");
     await expect(page.getByRole("menu")).toHaveCount(0);

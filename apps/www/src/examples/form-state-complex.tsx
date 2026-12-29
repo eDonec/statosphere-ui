@@ -17,6 +17,11 @@ import { RadioGroup, RadioGroupItem } from "@statosphere/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@statosphere/ui/select";
 import { Switch } from "@statosphere/ui/switch";
 
+const periods = [
+  { value: "monthly", label: "Monthly" },
+  { value: "yearly", label: "Yearly" },
+];
+
 const plans = [
   { id: "basic", title: "Basic", description: "For individuals and small teams" },
   { id: "pro", title: "Pro", description: "For businesses with higher demands" },
@@ -85,13 +90,14 @@ export default function FormStateComplex() {
             <FieldSeparator />
             <Field data-invalid={periodError !== ""}>
               <FieldLabel for="form-state-complex-period">Billing Period</FieldLabel>
-              <Select name="billingPeriod" value={period} onValueChange={(value) => (period = value)}>
+              <Select items={periods} name="billingPeriod" value={period} onValueChange={(value) => (period = value ?? "")}>
                 <SelectTrigger id="form-state-complex-period" aria-invalid={periodError !== ""} aria-describedby="form-state-complex-period-error">
                   <SelectValue placeholder="Select" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="monthly">Monthly</SelectItem>
-                  <SelectItem value="yearly">Yearly</SelectItem>
+                  {periods.map((item) => (
+                    <SelectItem value={item.value}>{item.label}</SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
               <FieldDescription>Choose how often you want to be billed.</FieldDescription>

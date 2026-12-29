@@ -21,6 +21,7 @@ import { clearRegistryContext } from "../registry/context.ts";
 import { isUrl } from "../registry/utils.ts";
 import type { registryConfigSchema } from "../schema/schema.ts";
 import { z } from "../schema/z.ts";
+import { requireStatosphere } from "../statosphere-version.ts";
 import { getTemplateForFramework } from "../templates/index.ts";
 import * as ERRORS from "../utils/errors.ts";
 import {
@@ -102,6 +103,8 @@ export const apply = new Command()
       if (!existingConfig) {
         process.exit(1);
       }
+
+      await requireStatosphere([options.cwd]);
 
       const rtl = existingConfig.rtl ?? false;
       const template = await resolveApplyTemplate(options.cwd);

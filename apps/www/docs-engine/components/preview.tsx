@@ -99,7 +99,7 @@ export function ComponentPreview(props: PreviewProps) {
   const content =
     type === "block" ? (
       <div data-not-typeset class="relative mt-6 aspect-[4/2.5] w-full overflow-hidden rounded-2xl border md:-mx-1">
-        <iframe src={`/view/vega/${name}/`} title={name} loading="lazy" class="absolute inset-0 h-full w-[1600px] max-w-none bg-background" />
+        <iframe data-preview={name} src={`/view/vega/${name}/`} title={name} loading="lazy" class="absolute inset-0 h-full w-[1600px] max-w-none bg-background" />
       </div>
     ) : (
       <div data-slot="component-preview" data-not-typeset class={["group relative mt-4 mb-12 flex flex-col overflow-hidden rounded-2xl border", className]}>

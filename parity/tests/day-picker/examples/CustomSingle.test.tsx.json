@@ -2,16 +2,16 @@
   "source": "examples/CustomSingle.test.tsx",
   "cases": {
     "when a day is clicked > the gridcell should appear as selected": {
-      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+      "ported": "packages/ui/test/browser/calendar-controlled.test.ts > CustomSingle > when a day is clicked > the gridcell should appear as selected"
     },
     "when a day is clicked > should update the footer": {
-      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+      "ported": "packages/ui/test/browser/calendar-controlled.test.ts > CustomSingle > when a day is clicked > should update the footer"
     },
     "when a day is clicked > when clicking the day again > should not appear as selected": {
-      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+      "ported": "packages/ui/test/browser/calendar-controlled.test.ts > CustomSingle > when a day is clicked > when clicking the day again > should not appear as selected"
     },
     "when a day is clicked > when clicking the day again > should update the footer": {
-      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+      "ported": "packages/ui/test/browser/calendar-controlled.test.ts > CustomSingle > when a day is clicked > when clicking the day again > should update the footer"
     }
   }
 }

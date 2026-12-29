@@ -2,22 +2,22 @@
   "source": "examples/Input.test.tsx",
   "cases": {
     "renders a textbox": {
-      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+      "ported": "packages/ui/test/browser/calendar-controlled.test.ts > Input > renders a textbox"
     },
     "updates the calendar when a date is typed in": {
-      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+      "ported": "packages/ui/test/browser/calendar-controlled.test.ts > Input > updates the calendar when a date is typed in"
     },
     "updates the input when a day is picked from the calendar": {
-      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+      "ported": "packages/ui/test/browser/calendar-controlled.test.ts > Input > updates the input when a day is picked from the calendar"
     },
     "clears the selected days when an invalid date is entered": {
-      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+      "ported": "packages/ui/test/browser/calendar-controlled.test.ts > Input > clears the selected days when an invalid date is entered"
     },
     "updates the month when a date is typed in": {
-      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+      "ported": "packages/ui/test/browser/calendar-controlled.test.ts > Input > updates the month when a date is typed in"
     },
     "reset the selected date when the field is emptied": {
-      "open": "docs/upstream/handler-given-as-fixed-prop.md"
+      "ported": "packages/ui/test/browser/calendar-controlled.test.ts > Input > reset the selected date when the field is emptied"
     }
   }
 }

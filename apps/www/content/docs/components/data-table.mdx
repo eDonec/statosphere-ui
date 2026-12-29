@@ -319,11 +319,13 @@ const shown = $derived(found.slice(page * size, page * size + size))
 The pager now counts `found.length`. Say so when nothing is left, in a row of its own after the others:
 
 ```tsx showLineNumbers
-<TableRow hidden={found.length > 0}>
-  <TableCell colspan={4} class="h-24 text-center">
-    No results.
-  </TableCell>
-</TableRow>
+{found.length === 0 && (
+  <TableRow>
+    <TableCell colspan={4} class="h-24 text-center">
+      No results.
+    </TableCell>
+  </TableRow>
+)}
 ```
 
 ## Visibility

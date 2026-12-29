@@ -118,3 +118,6 @@ export function ModifiersToday() {
     </Calendar>
   );
 }
+export const KeptSingle = () => <Calendar mode="single" defaultMonth="2023-10-01" selected="2023-10-01" onSelect={(to) => record("select", to)} />;
+export const KeptMultiple = () => <Calendar mode="multiple" defaultMonth="2023-10-01" selected={["2023-10-01", "2023-10-02"]} onSelect={(to) => record("select", to)} />;
+export const KeptRange = () => <Calendar mode="range" defaultMonth="2023-10-01" selected={{ from: "2023-10-01", to: "2023-10-05" }} onSelect={(to) => record("select", to)} />;

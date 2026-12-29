@@ -34,6 +34,7 @@
     { "match": "docs/registry/api-reference#heading:shadcn/*", "category": "guides", "reason": "The package is @statosphere/ui-cli" },
     { "match": "docs/registry/authentication#heading:Next.js*", "category": "guides", "reason": "A handler for any server" },
     { "match": "docs/registry/examples#heading:Custom style that extends shadcn/ui", "category": "guides", "reason": "It extends StatoSphere UI" },
+    { "match": "docs/components/data-table#heading:{Set up Table Features,Column Definitions,Update columns definition,Update column definitions,Update `<DataTable>`,Pagination is already enabled}*", "category": "react", "reason": "Steps of TanStack Table. Here a table is a list in state, and its columns are written in the page" },
     { "match": "docs/rtl#heading:{Try it out,Supported Styles}", "category": "guides", "reason": "v0 opens React components, and every style here has right-to-left text" },
     { "match": "docs/components/{card#heading:Spacing Variable,pagination#heading:RTL Support,pagination#heading:Next.js,toggle-group#heading:2026*,calendar#heading:RTL Support,sidebar#heading:RTL Support,resizable#heading:2025*,drawer#heading:Migrating from Vaul}", "category": "guides", "reason": "How to update a copy from before a change that this port always had" },
     { "match": "docs/changelog/*#preview:{message-scroller-demo,questionnaire-demo,trace-demo,chat-demo}", "category": "chat", "reason": "A chat component in an entry of the changelog" },

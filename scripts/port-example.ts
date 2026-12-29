@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 const root = resolve(import.meta.dirname, "..");
 const preview = process.argv.includes("--preview");
 const from = `${root}/.reference/ui/apps/v4/${preview ? "registry/bases/base/examples" : "examples/base"}`;
-const to = `${root}/apps/www/src/${preview ? "create/examples" : "examples"}`;
+const to = `${root}/apps/www/src/${preview ? "previews" : "examples"}`;
 
 const attributes: Record<string, string> = {
   className: "class",

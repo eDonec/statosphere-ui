@@ -315,3 +315,37 @@ test.describe("Combobox from the page", () => {
     await expect(page.getByRole("option")).toHaveText(["apple", "banana", "cherry"]);
   });
 });
+
+test("letters typed on a closed Select go on from the value that the page gave", async ({ page, visit }) => {
+  await visit("controlled/SelectTyped");
+  const control = page.getByRole("combobox", { name: "Animal" });
+  await expect(control).toContainText("dog");
+  await page.getByRole("button", { name: "Set car" }).click();
+  await expect(control).toContainText("car");
+  await control.focus();
+  await page.keyboard.press("c");
+  await expect(control).toContainText("cat");
+  await page.keyboard.press("a");
+  await expect(control).toContainText("cat");
+});
+
+test("a Combobox of several values empties its text after a choice while filtering", async ({ page, visit, calls }) => {
+  await visit("controlled/ComboboxManyTyped");
+  const control = page.getByRole("combobox", { name: "Fruit" });
+  await control.click();
+  await page.keyboard.type("ban");
+  await page.getByRole("option", { name: "Banana" }).click();
+  await expect(control).toHaveValue("");
+  expect(await calls("value")).toEqual([[["Banana"]]]);
+});
+
+test("a Combobox with an empty list from the page leaves the scrolling of the page alone", async ({ page, visit }) => {
+  await visit("controlled/ComboboxManyNone");
+  const locked = () => page.evaluate(() => [document.documentElement, document.body].some((element) => getComputedStyle(element).overflowY === "hidden"));
+  await page.getByRole("button", { name: "Clicks" }).click();
+  await expect(page.getByRole("button", { name: "Clicks 1" })).toBeVisible();
+  expect(await locked()).toBe(false);
+  await page.getByRole("combobox", { name: "Fruit" }).click();
+  await expect(page.getByRole("option", { name: "Apple" })).toBeVisible();
+  expect(await locked()).toBe(false);
+});

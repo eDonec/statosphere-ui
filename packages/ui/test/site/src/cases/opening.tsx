@@ -1133,3 +1133,94 @@ export function ListAwayRefusesClose() {
     </div>
   );
 }
+
+export function TipSeveral() {
+  let open = $state(false);
+  let active = $state<string | null>(null);
+  return (
+    <div>
+      <Tooltip open={open} triggerId={active} onOpenChange={(next) => (open = next)}>
+        <TooltipTrigger id="first">First</TooltipTrigger>
+        <TooltipTrigger id="second">Second</TooltipTrigger>
+        <TooltipContent data-testid="content" side="bottom" align="start">Content</TooltipContent>
+      </Tooltip>
+      <button type="button" onClick={() => { active = "first"; open = true; }}>By the first</button>
+      <button type="button" onClick={() => { active = "second"; open = true; }}>By the second</button>
+      <button type="button" onClick={() => (open = false)}>Shut</button>
+    </div>
+  );
+}
+
+export function CardSeveral() {
+  let open = $state(false);
+  let active = $state<string | null>(null);
+  return (
+    <div>
+      <HoverCard open={open} triggerId={active} onOpenChange={(next) => (open = next)}>
+        <HoverCardTrigger id="first">First</HoverCardTrigger>
+        <HoverCardTrigger id="second">Second</HoverCardTrigger>
+        <HoverCardContent data-testid="content" side="bottom" align="start">Content</HoverCardContent>
+      </HoverCard>
+      <button type="button" onClick={() => { active = "first"; open = true; }}>By the first</button>
+      <button type="button" onClick={() => { active = "second"; open = true; }}>By the second</button>
+      <button type="button" onClick={() => (open = false)}>Shut</button>
+    </div>
+  );
+}
+
+export function DrawnSnaps() {
+  let open = $state(true);
+  return (
+    <Drawer open={open} onOpenChange={(next, event) => {
+      tell(next, event);
+      open = next;
+    }} snapPoints={["200px", 0.5, 1]} showSwipeHandle>
+      <DrawerContent data-testid="content">
+        <DrawerTitle>Title</DrawerTitle>
+      </DrawerContent>
+    </Drawer>
+  );
+}
+
+export const DrawnSnapsRefused = () => (
+  <Drawer defaultOpen onOpenChange={refuse} snapPoints={["200px", 0.5, 1]} showSwipeHandle>
+    <DrawerContent data-testid="content">
+      <DrawerTitle>Title</DrawerTitle>
+    </DrawerContent>
+  </Drawer>
+);
+
+export const DrawnSnapsHeld = () => (
+  <Drawer open onOpenChange={tell} snapPoints={["200px", 0.5, 1]} showSwipeHandle>
+    <DrawerContent data-testid="content">
+      <DrawerTitle>Title</DrawerTitle>
+    </DrawerContent>
+  </Drawer>
+);
+
+export function ListHover() {
+  let open = $state(false);
+  return (
+    <div>
+      <DropdownMenu open={open} onOpenChange={(next) => (open = next)}>
+        <DropdownMenuTrigger openOnHover delay={0}>Open</DropdownMenuTrigger>
+        <DropdownMenuContent data-testid="content">
+          <DropdownMenuItem>One</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <button type="button" onClick={() => (open = true)}>Show</button>
+    </div>
+  );
+}
+
+export const TipNested = () => (
+  <Tooltip open onOpenChange={tell}>
+    <TooltipTrigger>Outer</TooltipTrigger>
+    <TooltipContent data-testid="outer">
+      <Tooltip>
+        <TooltipTrigger delay={0}>Inner</TooltipTrigger>
+        <TooltipContent data-testid="content">Content</TooltipContent>
+      </Tooltip>
+    </TooltipContent>
+  </Tooltip>
+);

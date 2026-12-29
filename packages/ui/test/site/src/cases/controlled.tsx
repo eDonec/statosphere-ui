@@ -247,3 +247,55 @@ export const ComboboxLimit = () => {
     </div>
   );
 };
+
+export const SelectTyped = () => {
+  let value = $state<string | null>("dog");
+  return (
+    <div>
+      <Select value={value} onValueChange={(next) => (value = next)}>
+        <SelectTrigger aria-label="Animal">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="car">car</SelectItem>
+          <SelectItem value="cat">cat</SelectItem>
+          <SelectItem value="dog">dog</SelectItem>
+        </SelectContent>
+      </Select>
+      <button type="button" onClick={() => (value = "car")}>Set car</button>
+    </div>
+  );
+};
+
+export const ComboboxManyTyped = () => (
+  <Combobox multiple onValueChange={(next) => record("value", next)}>
+    <ComboboxChips>
+      <ComboboxChipsInput aria-label="Fruit" />
+    </ComboboxChips>
+    <ComboboxContent>
+      <ComboboxList>
+        <ComboboxItem value="Apple">Apple</ComboboxItem>
+        <ComboboxItem value="Banana">Banana</ComboboxItem>
+      </ComboboxList>
+    </ComboboxContent>
+  </Combobox>
+);
+
+export const ComboboxManyNone = () => {
+  let clicks = $state(0);
+  return (
+    <div>
+      <Combobox multiple value={[]}>
+        <ComboboxChips>
+          <ComboboxChipsInput aria-label="Fruit" />
+        </ComboboxChips>
+        <ComboboxContent>
+          <ComboboxList>
+            <ComboboxItem value="Apple">Apple</ComboboxItem>
+          </ComboboxList>
+        </ComboboxContent>
+      </Combobox>
+      <button type="button" onClick={() => (clicks += 1)}>Clicks {clicks}</button>
+    </div>
+  );
+};

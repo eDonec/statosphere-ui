@@ -341,3 +341,90 @@ test("a question that a refused close opens gives the focus back into the Dialog
   await expect(text).toBeFocused();
   await expect(popup(page)).toBeVisible();
 });
+
+for (const [kind, name] of [["Tip", "Tooltip"], ["Card", "Hover Card"]] as const)
+  test(`${name} opened by the page goes to the trigger that \`triggerId\` names`, async ({ page, visit }) => {
+    await visit(`opening/${kind}Several`);
+    const beside = (at: string) =>
+      expect.poll(async () => Math.abs((await popup(page).boundingBox())!.x - (await trigger(page, at).boundingBox())!.x)).toBeLessThanOrEqual(1);
+    for (const [press, at, other] of [["By the first", "First", "Second"], ["By the second", "Second", "First"]] as const) {
+      await page.getByText(press, { exact: true }).evaluate((element: HTMLElement) => element.click());
+      await expect(popup(page)).toBeVisible();
+      await settled(page);
+      await beside(at);
+      await expect(trigger(page, at)).toHaveAttribute("data-popup-open");
+      await expect(trigger(page, other)).not.toHaveAttribute("data-popup-open");
+    }
+    await page.getByText("Shut", { exact: true }).evaluate((element: HTMLElement) => element.click());
+    await expect(popup(page)).toBeHidden();
+  });
+
+test.describe("a swipe that closes a Drawer", () => {
+  const top = async (page: Page) => Math.round((await popup(page).boundingBox())!.y);
+  const swipe = async (page: Page): Promise<void> => {
+    await settled(page);
+    const box = (await popup(page).locator("[data-slot=drawer-swipe-handle]").boundingBox())!;
+    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    for (let step = 1; step <= 5; step += 1) await page.mouse.move(x, y + step * 36);
+    await page.mouse.up();
+  };
+
+  for (const [name, story] of [["refused by the handler", "DrawnSnapsRefused"], ["not taken by the page", "DrawnSnapsHeld"]] as const)
+    test(`${name} puts it back at its snap point`, async ({ page, visit, calls }) => {
+      await visit(`opening/${story}`);
+      await settled(page);
+      const before = await top(page);
+      await swipe(page);
+      await expect.poll(async () => (await calls("open")).length).toBe(1);
+      await settled(page);
+      await expect(popup(page)).toBeVisible();
+      await expect.poll(() => top(page)).toBe(before);
+      await expect(popup(page)).not.toHaveAttribute("data-swipe-dismiss");
+      await expect(popup(page)).not.toHaveAttribute("data-swiping");
+      expect(await popup(page).evaluate((element) => element.style.getPropertyValue("--drawer-swipe-movement-y"))).toMatch(/^(0px)?$/);
+    });
+
+  test("taken by the page closes it once", async ({ page, visit, calls }) => {
+    await visit("opening/DrawnSnaps");
+    await swipe(page);
+    await expect(popup(page)).toBeHidden();
+    expect((await calls("open")).length).toBe(1);
+  });
+});
+
+for (const [name, show, stays] of [["the page", "Show", true], ["its trigger", "Open", false]] as const)
+  test(`a Dropdown Menu that ${name} opened ${stays ? "stays" : "closes"} when the pointer leaves it`, async ({ page, visit }) => {
+    await visit("opening/ListHover");
+    const button = page.getByRole("button", { name: show, exact: true });
+    await (stays ? button.click() : button.hover());
+    await expect(popup(page)).toBeVisible();
+    await settled(page);
+    await popup(page).hover();
+    await away(page);
+    await settled(page);
+    await expect(popup(page)).toBeVisible({ visible: stays });
+  });
+
+for (const [kind, name] of [["Tip", "Tooltip"], ["Card", "Hover Card"]] as const)
+  test(`${name} opens on focus and closes on blur, and reports both`, async ({ page, visit, calls }) => {
+    await visit(`opening/${kind}Changes`);
+    await page.keyboard.press("Tab");
+    await trigger(page).focus();
+    await expect(popup(page)).toBeVisible();
+    await trigger(page).blur();
+    await expect(popup(page)).toBeHidden();
+    expect((await calls("open")).map(([call]) => (call as { open: boolean }).open)).toEqual([true, false]);
+  });
+
+test("a Tooltip held open stays while a trigger inside it is hovered", async ({ page, visit }) => {
+  await visit("opening/TipNested");
+  const outer = page.getByTestId("outer");
+  await expect(outer).toBeVisible();
+  await settled(page);
+  await trigger(page, "Inner").hover();
+  await expect(popup(page)).toBeVisible();
+  await settled(page);
+  await expect(outer).toBeVisible();
+});

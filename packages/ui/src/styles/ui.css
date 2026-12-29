@@ -249,6 +249,13 @@
   margin-inline: 5px;
 }
 
+@position-try --back-to-edge {
+  position-area: var(--area) span-all;
+  justify-self: var(--edge, end);
+  margin-block: var(--back);
+  margin-inline: 5px;
+}
+
 @position-try --beside {
   position-area: x-end var(--beside);
   justify-self: normal;
@@ -301,11 +308,11 @@
 
   &:where(.side-top, .side-bottom) {
     position-try-fallbacks:
-      flip-inline, flip-block --back, flip-block --back flip-inline,
-      --beside, --beside flip-inline, --to-edge, flip-block --back --to-edge, flip-block --near, --near, var(--again, --near);
+      flip-inline, flip-block --back, --back flip-block flip-inline,
+      --beside, --beside flip-inline, --to-edge, --back-to-edge flip-block, flip-block --near, --near, var(--again, --near);
 
     @supports (overlay: auto) {
-      position-try-fallbacks: flip-inline, flip-block --back, flip-block --back flip-inline, --beside, flip-block --near;
+      position-try-fallbacks: flip-inline, flip-block --back, --back flip-block flip-inline, --beside, flip-block --near;
     }
   }
 

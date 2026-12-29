@@ -62,6 +62,15 @@ test.describe("placing in a small window", () => {
       expect(box.x).toBeCloseTo(left, 0);
     });
 
+  test("the browser reads the other places of every side", async ({ page, visit }) => {
+    for (const name of ["popover/Places", "popover/Basic", "dropdown-menu/Basic"]) {
+      await visit(name);
+      const read = await page.locator("[popover].anchored").evaluateAll((popups) => popups.map((popup) => getComputedStyle(popup).positionTryFallbacks));
+      expect(read.length).toBeGreaterThan(0);
+      expect(read).not.toContain("none");
+    }
+  });
+
   test("it goes to the left where the right has none, and stays in the window", async ({ page, visit }) => {
     await visit("popover/Basic");
     const { side, box } = await stand(page, "Open Popover", 650, 200, 200, 400);

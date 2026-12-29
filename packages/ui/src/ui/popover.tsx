@@ -11,7 +11,7 @@ import { type Placement, offsets, placed } from "../lib/placement";
 import { FirstTrigger, Opening, type OpenProps } from "../lib/opening";
 import type { Props } from "../lib/props";
 import { styled } from "../lib/style";
-import type { ButtonPartProps } from "../lib/slot";
+import type { ButtonPartProps, Render } from "../lib/slot";
 
 interface Root {
   id: string;
@@ -96,13 +96,14 @@ export function PopoverTrigger({ handle, openOnHover = false, delay = 300, close
   );
 }
 
-export type PopoverContentProps = Omit<Props<"div">, "id"> & Placement & { initialFocus?: string | false; finalFocus?: string | false };
+export type PopoverContentProps = { render?: Render } & Omit<Props<"div">, "id"> & Placement & { initialFocus?: string | false; finalFocus?: string | false };
 
-export function PopoverContent({ side = "bottom", align = "center", sideOffset = 4, alignOffset = 0, initialFocus, finalFocus, class: look, style, ...props }: PopoverContentProps) {
+export function PopoverContent({ side = "bottom", align = "center", sideOffset = 4, alignOffset = 0, initialFocus, finalFocus, class: look, style, children, render, ...props }: PopoverContentProps) {
   const { id, modal, open } = $use(PopoverContext);
   return (
     <div class="anchoring">
-      <div
+      <Slot
+        of={render ?? <div />}
         id={id}
         popover="auto"
         role="dialog"
@@ -114,11 +115,13 @@ export function PopoverContent({ side = "bottom", align = "center", sideOffset =
         data-align={align}
         data-modal={modal ? "" : undefined}
         data-unfocused={initialFocus === false ? "" : undefined}
-        class={cn(placed(side, align), "any-side cn-popover-content cn-popover-content-logical z-50 w-72 origin-(--transform-origin) outline-hidden", look)}
         style={styled(offsets(`--${id}`, sideOffset, alignOffset), style)}
         {...props}
+        class={cn(placed(side, align), "any-side cn-popover-content cn-popover-content-logical z-50 w-72 origin-(--transform-origin) outline-hidden", look)}
         use={popover.with({ open: open || undefined })}
-      />
+      >
+        {children}
+      </Slot>
       {align !== "center" && <span hidden use={quarter.with({ of: id })} />}
       {modal && <span hidden use={shield.with({ of: id })} />}
       {(initialFocus || finalFocus !== undefined) && <span hidden use={popoverFocus.with({ of: id, first: initialFocus, last: finalFocus })} />}
@@ -130,12 +133,20 @@ export function PopoverHeader({ class: look, ...props }: Props<"div">) {
   return <div data-slot="popover-header" class={cn("cn-popover-header", look)} {...props} />;
 }
 
-export function PopoverTitle({ class: look, ...props }: Omit<Props<"h2">, "id">) {
+export function PopoverTitle({ class: look, children, render, ...props }: Omit<Props<"h2">, "id"> & { render?: Render }) {
   const { id } = $use(PopoverContext);
-  return <h2 id={`${id}-title`} data-slot="popover-title" class={cn("cn-popover-title", look)} {...props} />;
+  return (
+    <Slot of={render ?? <h2 />} id={`${id}-title`} data-slot="popover-title" {...props} class={cn("cn-popover-title", look)}>
+      {children}
+    </Slot>
+  );
 }
 
-export function PopoverDescription({ class: look, ...props }: Omit<Props<"p">, "id">) {
+export function PopoverDescription({ class: look, children, render, ...props }: Omit<Props<"p">, "id"> & { render?: Render }) {
   const { id } = $use(PopoverContext);
-  return <p id={`${id}-description`} data-slot="popover-description" class={cn("cn-popover-description", look)} {...props} />;
+  return (
+    <Slot of={render ?? <p />} id={`${id}-description`} data-slot="popover-description" {...props} class={cn("cn-popover-description", look)}>
+      {children}
+    </Slot>
+  );
 }

@@ -1,7 +1,9 @@
+import { Slot } from "statosphere";
 import { cn } from "../lib/cn";
 import type { Props } from "../lib/props";
 import { quietly } from "../lib/quietly";
 import { type Collision, clamp, move, type NumberFormat, percent, placeAt, type Scale, spaced, spoken, stepBy, toStep } from "../lib/slider";
+import type { Render } from "../lib/slot";
 
 type Value = number | readonly number[];
 type Orientation = "horizontal" | "vertical";
@@ -88,7 +90,7 @@ function Parts() {
   );
 }
 
-export type SliderProps = Omit<Props<"div">, "children" | "aria-label" | "aria-labelledby" | "aria-describedby"> & {
+export type SliderProps = { render?: Render } & Omit<Props<"div">, "children" | "aria-label" | "aria-labelledby" | "aria-describedby"> & {
   "aria-label"?: string;
   "aria-labelledby"?: string;
   "aria-describedby"?: string;
@@ -130,6 +132,7 @@ export function Slider({
   thumbCollisionBehavior = "push",
   onValueChange,
   onValueCommitted,
+  render,
   ...props
 }: SliderProps) {
   const root = $ref<HTMLDivElement>();
@@ -264,14 +267,15 @@ export function Slider({
   });
 
   return (
-    <div
+    <Slot
+      of={render ?? <div />}
       role="group"
       data-slot="slider"
       {...props}
+      class={cn("data-horizontal:w-full data-vertical:h-full", look)}
       ref={root}
       data-orientation={orientation}
       data-disabled={disabled || undefined}
-      class={cn("data-horizontal:w-full data-vertical:h-full", look)}
     >
       <div
         ref={control}
@@ -311,6 +315,6 @@ export function Slider({
           <Parts />
         </Drawing.Provider>
       </div>
-    </div>
+    </Slot>
   );
 }

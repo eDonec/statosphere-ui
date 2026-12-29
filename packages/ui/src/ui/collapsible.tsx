@@ -87,12 +87,13 @@ export function CollapsibleTrigger({ disabled: own = false, nativeButton = true,
   );
 }
 
-export type CollapsibleContentProps = Props<"div"> & { hiddenUntilFound?: boolean };
+export type CollapsibleContentProps = { render?: Render } & Props<"div"> & { hiddenUntilFound?: boolean };
 
-export function CollapsibleContent({ class: look, hiddenUntilFound = false, ...props }: CollapsibleContentProps) {
+export function CollapsibleContent({ class: look, hiddenUntilFound = false, children, render, ...props }: CollapsibleContentProps) {
   const { id, open, disabled } = $use(CollapsibleRoot);
   return (
-    <div
+    <Slot
+      of={render ?? <div />}
       id={id}
       hidden={open ? undefined : hiddenUntilFound ? "until-found" : true}
       data-slot="collapsible-content"
@@ -102,8 +103,10 @@ export function CollapsibleContent({ class: look, hiddenUntilFound = false, ...p
       data-still={open ? "" : undefined}
       data-found={hiddenUntilFound ? "" : undefined}
       data-disabled={disabled ? "" : undefined}
-      class={cn("data-still:animate-none! data-still:transition-none!", look)}
       {...props}
-    />
+      class={cn("data-still:animate-none! data-still:transition-none!", look)}
+    >
+      {children}
+    </Slot>
   );
 }

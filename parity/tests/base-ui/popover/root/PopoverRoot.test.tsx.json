@@ -218,358 +218,784 @@
       "ported": "packages/ui/test/browser/popover.test.ts > Popover > nested ones close from the inside, and a press in the outer closes the inner"
     },
     "<Popover.Root /> > when using detached triggers > should render the children": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > opens from its trigger, named and described, and closes with it",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > uncontrolled open > should close when the anchor is clicked twice": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > opens from its trigger, named and described, and closes with it",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > uncontrolled open > rewires dismiss interactions after closing and reopening": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > opens from its trigger, named and described, and closes with it",
+        "packages/ui/test/browser/popover.test.ts > Popover > a press outside closes it, on the release",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > controlled open > should call onChange when the open state changes": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Popover open state > follows `open` and reports what the reader asks for",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > controlled open > unmounts on a normal close after preventUnmountOnClose and external reopen": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "excluded": "Tests when React mounts and unmounts the popup. The element is always in the page here, hidden while closed."
     },
     "<Popover.Root /> > when using detached triggers > controlled open > does not close after hovering out of a popup opened externally": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Popover opened by the page > stays when the pointer leaves it, also with a trigger that opens on hover",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > controlled open > closes after hovering out of a popup opened by its trigger": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Popover opened by the page > closes when the pointer leaves it after its trigger opened it on hover",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > controlled open > cleans up the safe polygon handler after a hover-opened popup becomes click-sticky": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Popover opened by the page > a press on the trigger keeps a popup that hover opened",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > nested menu interactions > keeps the popover open when a nested menu opens via Enter using a shared container": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > stays open while a menu in it is used, by key and by pointer",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > nested menu interactions > keeps the popover open when a nested menu opens via pointer using a shared container": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > stays open while a menu in it is used, by key and by pointer",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > prop: defaultOpen > should open when the component is rendered": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > defaultOpen is open at the start and closes as usual",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > prop: defaultOpen > should not open when the component is rendered and open is controlled": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Popover open state > stays closed while `open` is false, with `defaultOpen` too",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > prop: defaultOpen > should not close when the component is rendered and open is controlled": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Popover open state > stays open while `open` is true",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > prop: defaultOpen > should remain uncontrolled": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > defaultOpen is open at the start and closes as usual",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > prop: defaultOpen > does not close after hovering out of a popup opened without trigger hover": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > defaultOpen is open at the start and closes as usual",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > prop: delay > should open after delay with rest type by default": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover openOnHover > opens after its delay without taking the focus, and closes when left",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > prop: closeDelay > should close after delay": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover openOnHover > waits for closeDelay",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > hover close transitions > reopens immediately when re-hovering the trigger during a hover close transition": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover openOnHover > comes back while it is fading out",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > BaseUIChangeEventDetails > onOpenChange cancel() prevents opening while uncontrolled": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Popover open state > preventDefault() keeps it closed",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > BaseUIChangeEventDetails > onOpenChange cancel() prevents closing from a close press without changing the trigger": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Popover open state > preventDefault() keeps it open",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it. Closed by Escape. There is no `reason`. The page gets the event, which tells a request to close (`cancel`) from a popup that opens or closes (`beforetoggle`), but not a press outside from Escape or the close button."
     },
     "<Popover.Root /> > when using detached triggers > BaseUIChangeEventDetails > unmounts on a later normal close after a preventUnmountOnClose cycle and reopen": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "excluded": "Tests when React mounts and unmounts the popup. The element is always in the page here, hidden while closed."
     },
     "<Popover.Root /> > when using detached triggers > focus management > focuses the trigger after the popover is closed but not unmounted": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > focuses the first field that takes it, and gives the focus back",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > focus management > restores temporarily disabled focus before focusing a reopened keepMounted popover": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > focuses the first field that takes it, and gives the focus back",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > focus management > does not move focus to the popover when opened with hover": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover openOnHover > opens after its delay without taking the focus, and closes when left",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > focus management > does not change focus when opened with hover and closed": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover openOnHover > opens after its delay without taking the focus, and closes when left",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > focus management > with the popup following immediately the only trigger > moves focus to the element following the trigger, excluding the popup, when tabbing forward from the open popup": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > Tab leaves it for what follows the trigger and closes it, Shift+Tab goes to the trigger",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > focus management > with the popup following immediately the only trigger > closes a nested combobox popup when tabbing out of the popover": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/edges.test.ts > popups inside a Popover > Tab forward closes a Combobox inside",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > focus management > with the popup following immediately the only trigger > closes a nested combobox popup when tabbing backward to the trigger": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/edges.test.ts > popups inside a Popover > Tab backward to the trigger closes a Combobox inside",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > focus management > with the popup following immediately the only trigger > moves focus to the trigger when tabbing backward from the open popup then to the popup when tabbing forward": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > Tab leaves it for what follows the trigger and closes it, Shift+Tab goes to the trigger",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > focus management > with focusable elements between the trigger and the popup > moves focus to the element following the trigger when tabbing forward from the open popup": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > Tab leaves it for what follows the trigger and closes it, Shift+Tab goes to the trigger",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > focus management > with focusable elements between the trigger and the popup > moves focus to the trigger when tabbing backward from the open popup then to the popup when tabbing forward": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > Tab leaves it for what follows the trigger and closes it, Shift+Tab goes to the trigger",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > focus management > with the popup preceding immediately the only trigger > moves focus to the element following the trigger, excluding the popup, when tabbing forward from the open popup": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > Tab goes through it and on from the trigger also when it stands before the trigger",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > focus management > with the popup preceding immediately the only trigger > moves focus to the trigger when tabbing backward from the open popup then to the popup when tabbing forward": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > Tab goes through it and on from the trigger also when it stands before the trigger",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > outside press event with backdrops > uses intentional outside press with user backdrop (mouse): closes on click, not on mousedown": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > a press outside closes it, on the release",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it. The page itself stands for the backdrop, which shadcn does not have."
     },
     "<Popover.Root /> > when using detached triggers > outside press event with backdrops > uses intentional outside press with internal backdrop (modal=true): closes on click, not on mousedown": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > modal locks the page, and a press outside closes without reaching it",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it. The page behind takes no pointer, so no backdrop is needed to keep a press from it."
     },
     "<Popover.Root /> > when using detached triggers > outside press event with backdrops > closing via outside press: works when clicking another element inside the same shadow root": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "excluded": "Renders into a shadow root, which StatoSphere does not do."
     },
     "<Popover.Root /> > when using detached triggers > outside press event with backdrops > closing via outside press: works when clicking outside the shadow root": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "excluded": "Renders into a shadow root, which StatoSphere does not do."
     },
     "<Popover.Root /> > when using detached triggers > non-modal focus transitions > closes as soon as focus leaves the popup on pointer down outside": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > Tab leaves it for what follows the trigger and closes it, Shift+Tab goes to the trigger",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > non-modal focus transitions > moves focus to the next element when tabbing out of a nested menu inside the popover": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/edges.test.ts > popups inside a Popover > Tab in a menu inside goes to the element after the menu, and the Popover stays",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > pointerdown removal > moves focus to the popup when a focused child is removed on pointerdown and outside press still dismisses": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/edges.test.ts > the focus of a Popover > goes to the popup when the element that has it is removed on pointerdown, and a press outside still closes",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > prop: actionsRef > unmounts the popover when the `unmount` method is called": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "excluded": "actionsRef is a React ref on a popup that is mounted and unmounted. The popup is always in the page here and `hidePopover()` and `close()` of the element do the rest."
     },
     "<Popover.Root /> > when using detached triggers > prop: actionsRef > closes the popover when the `close` method is called": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "excluded": "actionsRef is a React ref on a popup that is mounted and unmounted. The popup is always in the page here and `hidePopover()` and `close()` of the element do the rest."
     },
     "<Popover.Root /> > when using detached triggers > prop: modal > should render an internal backdrop when `true`": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > modal locks the page, and a press outside closes without reaching it",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it. The page behind takes no pointer, so no backdrop is needed to keep a press from it."
     },
     "<Popover.Root /> > when using detached triggers > prop: modal > should only render focus guards inside the popup when `true`": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > Tab leaves it for what follows the trigger and closes it, Shift+Tab goes to the trigger",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it. Base UI puts guard elements around the popup. The browser orders the focus of a popover by itself, and the test follows that order."
     },
     "<Popover.Root /> > when using detached triggers > prop: modal > should keep trigger focus guards when `true` without a close part": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > Tab leaves it for what follows the trigger and closes it, Shift+Tab goes to the trigger",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it. Base UI puts guard elements around the popup. The browser orders the focus of a popover by itself, and the test follows that order."
     },
     "<Popover.Root /> > when using detached triggers > prop: modal > should not render an internal backdrop when `false`": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > modal locks the page, and a press outside closes without reaching it",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it. The page behind takes no pointer, so no backdrop is needed to keep a press from it."
     },
     "<Popover.Root /> > when using detached triggers > prop: modal > with openOnHover > enables modal behavior after a hover-open is clicked": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > modal locks the page, and a press outside closes without reaching it",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it. The page behind takes no pointer, so no backdrop is needed to keep a press from it."
     },
     "<Popover.Root /> > when using detached triggers > prop: modal > with openOnHover > reopens on hover after an impatient click is followed by a close button press": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover openOnHover > a quick click keeps it open for good, a later one closes it",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > scroll locking > touch scroll lock > applies scroll lock when a touch-opened popup covers the viewport width": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > opened by touch, a modal one locks the page only when it is as wide",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > scroll locking > touch scroll lock > does not apply scroll lock when a touch-opened popup is narrower than the viewport": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > opened by touch, a modal one locks the page only when it is as wide",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Popover open state > without `open` it reports each change once and its end",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on close when the exit animation finishes": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Popover open state > the end is reported after the animation",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Popover open state > without `open` it reports each change once and its end",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on open when the enter animation finishes": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Popover open state > the end is reported after the animation",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > prop: onOpenChangeComplete > does not get called on mount when not open": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Popover open state > without `open` it reports each change once and its end",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > nested popup interactions > returns focus through nested programmatic popovers in close order": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Popover opened by the page > nested ones give the focus back in the order they close",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > nested popup interactions > keeps the parent popover open when press starts in nested popover and ends outside": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > a press that starts in the inner one and ends outside closes neither",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > nested popup interactions > should not close popover when scrolling nested popup on touch": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/edges.test.ts > popups inside a Popover > scrolling a list inside by touch closes neither",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using detached triggers > nested popup interactions > should close child popover when clicking parent popover": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > nested ones close from the inside, and a press in the outer closes the inner",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > should render the children": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > opens from its trigger, named and described, and closes with it",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > uncontrolled open > should close when the anchor is clicked twice": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > opens from its trigger, named and described, and closes with it",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > uncontrolled open > rewires dismiss interactions after closing and reopening": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > opens from its trigger, named and described, and closes with it",
+        "packages/ui/test/browser/popover.test.ts > Popover > a press outside closes it, on the release",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > controlled open > should call onChange when the open state changes": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Popover open state > follows `open` and reports what the reader asks for",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > controlled open > unmounts on a normal close after preventUnmountOnClose and external reopen": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "excluded": "Tests when React mounts and unmounts the popup. The element is always in the page here, hidden while closed."
     },
     "<Popover.Root /> > when using multiple detached triggers > controlled open > does not close after hovering out of a popup opened externally": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Popover opened by the page > stays when the pointer leaves it, also with a trigger that opens on hover",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > controlled open > closes after hovering out of a popup opened by its trigger": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Popover opened by the page > closes when the pointer leaves it after its trigger opened it on hover",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > controlled open > cleans up the safe polygon handler after a hover-opened popup becomes click-sticky": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Popover opened by the page > a press on the trigger keeps a popup that hover opened",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > nested menu interactions > keeps the popover open when a nested menu opens via Enter using a shared container": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > stays open while a menu in it is used, by key and by pointer",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > nested menu interactions > keeps the popover open when a nested menu opens via pointer using a shared container": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > stays open while a menu in it is used, by key and by pointer",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > prop: defaultOpen > should open when the component is rendered": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > defaultOpen is open at the start and closes as usual",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > prop: defaultOpen > should not open when the component is rendered and open is controlled": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Popover open state > stays closed while `open` is false, with `defaultOpen` too",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > prop: defaultOpen > should not close when the component is rendered and open is controlled": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Popover open state > stays open while `open` is true",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > prop: defaultOpen > should remain uncontrolled": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > defaultOpen is open at the start and closes as usual",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > prop: defaultOpen > does not close after hovering out of a popup opened without trigger hover": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > defaultOpen is open at the start and closes as usual",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > prop: delay > should open after delay with rest type by default": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover openOnHover > opens after its delay without taking the focus, and closes when left",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > prop: closeDelay > should close after delay": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover openOnHover > waits for closeDelay",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > hover close transitions > reopens immediately when re-hovering the trigger during a hover close transition": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover openOnHover > comes back while it is fading out",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > BaseUIChangeEventDetails > onOpenChange cancel() prevents opening while uncontrolled": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Popover open state > preventDefault() keeps it closed",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > BaseUIChangeEventDetails > onOpenChange cancel() prevents closing from a close press without changing the trigger": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Popover open state > preventDefault() keeps it open",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it. Closed by Escape. There is no `reason`. The page gets the event, which tells a request to close (`cancel`) from a popup that opens or closes (`beforetoggle`), but not a press outside from Escape or the close button."
     },
     "<Popover.Root /> > when using multiple detached triggers > BaseUIChangeEventDetails > unmounts on a later normal close after a preventUnmountOnClose cycle and reopen": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "excluded": "Tests when React mounts and unmounts the popup. The element is always in the page here, hidden while closed."
     },
     "<Popover.Root /> > when using multiple detached triggers > focus management > focuses the trigger after the popover is closed but not unmounted": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > focuses the first field that takes it, and gives the focus back",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > focus management > restores temporarily disabled focus before focusing a reopened keepMounted popover": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > focuses the first field that takes it, and gives the focus back",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > focus management > does not move focus to the popover when opened with hover": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover openOnHover > opens after its delay without taking the focus, and closes when left",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > focus management > does not change focus when opened with hover and closed": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover openOnHover > opens after its delay without taking the focus, and closes when left",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > focus management > with the popup following immediately the only trigger > moves focus to the element following the trigger, excluding the popup, when tabbing forward from the open popup": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > Tab leaves it for what follows the trigger and closes it, Shift+Tab goes to the trigger",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > focus management > with the popup following immediately the only trigger > closes a nested combobox popup when tabbing out of the popover": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/edges.test.ts > popups inside a Popover > Tab forward closes a Combobox inside",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > focus management > with the popup following immediately the only trigger > closes a nested combobox popup when tabbing backward to the trigger": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/edges.test.ts > popups inside a Popover > Tab backward to the trigger closes a Combobox inside",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > focus management > with the popup following immediately the only trigger > moves focus to the trigger when tabbing backward from the open popup then to the popup when tabbing forward": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > Tab leaves it for what follows the trigger and closes it, Shift+Tab goes to the trigger",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > focus management > with focusable elements between the trigger and the popup > moves focus to the element following the trigger when tabbing forward from the open popup": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > Tab leaves it for what follows the trigger and closes it, Shift+Tab goes to the trigger",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > focus management > with focusable elements between the trigger and the popup > moves focus to the trigger when tabbing backward from the open popup then to the popup when tabbing forward": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > Tab leaves it for what follows the trigger and closes it, Shift+Tab goes to the trigger",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > focus management > with the popup preceding immediately the only trigger > moves focus to the element following the trigger, excluding the popup, when tabbing forward from the open popup": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > Tab goes through it and on from the trigger also when it stands before the trigger",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > focus management > with the popup preceding immediately the only trigger > moves focus to the trigger when tabbing backward from the open popup then to the popup when tabbing forward": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > Tab goes through it and on from the trigger also when it stands before the trigger",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > outside press event with backdrops > uses intentional outside press with user backdrop (mouse): closes on click, not on mousedown": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > a press outside closes it, on the release",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it. The page itself stands for the backdrop, which shadcn does not have."
     },
     "<Popover.Root /> > when using multiple detached triggers > outside press event with backdrops > uses intentional outside press with internal backdrop (modal=true): closes on click, not on mousedown": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > modal locks the page, and a press outside closes without reaching it",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it. The page behind takes no pointer, so no backdrop is needed to keep a press from it."
     },
     "<Popover.Root /> > when using multiple detached triggers > outside press event with backdrops > closing via outside press: works when clicking another element inside the same shadow root": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "excluded": "Renders into a shadow root, which StatoSphere does not do."
     },
     "<Popover.Root /> > when using multiple detached triggers > outside press event with backdrops > closing via outside press: works when clicking outside the shadow root": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "excluded": "Renders into a shadow root, which StatoSphere does not do."
     },
     "<Popover.Root /> > when using multiple detached triggers > non-modal focus transitions > closes as soon as focus leaves the popup on pointer down outside": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > Tab leaves it for what follows the trigger and closes it, Shift+Tab goes to the trigger",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > non-modal focus transitions > moves focus to the next element when tabbing out of a nested menu inside the popover": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/edges.test.ts > popups inside a Popover > Tab in a menu inside goes to the element after the menu, and the Popover stays",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > pointerdown removal > moves focus to the popup when a focused child is removed on pointerdown and outside press still dismisses": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/edges.test.ts > the focus of a Popover > goes to the popup when the element that has it is removed on pointerdown, and a press outside still closes",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > prop: actionsRef > unmounts the popover when the `unmount` method is called": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "excluded": "actionsRef is a React ref on a popup that is mounted and unmounted. The popup is always in the page here and `hidePopover()` and `close()` of the element do the rest."
     },
     "<Popover.Root /> > when using multiple detached triggers > prop: actionsRef > closes the popover when the `close` method is called": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "excluded": "actionsRef is a React ref on a popup that is mounted and unmounted. The popup is always in the page here and `hidePopover()` and `close()` of the element do the rest."
     },
     "<Popover.Root /> > when using multiple detached triggers > prop: modal > should render an internal backdrop when `true`": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > modal locks the page, and a press outside closes without reaching it",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it. The page behind takes no pointer, so no backdrop is needed to keep a press from it."
     },
     "<Popover.Root /> > when using multiple detached triggers > prop: modal > should only render focus guards inside the popup when `true`": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > Tab leaves it for what follows the trigger and closes it, Shift+Tab goes to the trigger",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it. Base UI puts guard elements around the popup. The browser orders the focus of a popover by itself, and the test follows that order."
     },
     "<Popover.Root /> > when using multiple detached triggers > prop: modal > should keep trigger focus guards when `true` without a close part": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > Tab leaves it for what follows the trigger and closes it, Shift+Tab goes to the trigger",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it. Base UI puts guard elements around the popup. The browser orders the focus of a popover by itself, and the test follows that order."
     },
     "<Popover.Root /> > when using multiple detached triggers > prop: modal > should not render an internal backdrop when `false`": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > modal locks the page, and a press outside closes without reaching it",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it. The page behind takes no pointer, so no backdrop is needed to keep a press from it."
     },
     "<Popover.Root /> > when using multiple detached triggers > prop: modal > with openOnHover > enables modal behavior after a hover-open is clicked": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > modal locks the page, and a press outside closes without reaching it",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it. The page behind takes no pointer, so no backdrop is needed to keep a press from it."
     },
     "<Popover.Root /> > when using multiple detached triggers > prop: modal > with openOnHover > reopens on hover after an impatient click is followed by a close button press": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover openOnHover > a quick click keeps it open for good, a later one closes it",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > scroll locking > touch scroll lock > applies scroll lock when a touch-opened popup covers the viewport width": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > opened by touch, a modal one locks the page only when it is as wide",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > scroll locking > touch scroll lock > does not apply scroll lock when a touch-opened popup is narrower than the viewport": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > opened by touch, a modal one locks the page only when it is as wide",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Popover open state > without `open` it reports each change once and its end",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > is called on close when the exit animation finishes": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Popover open state > the end is reported after the animation",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Popover open state > without `open` it reports each change once and its end",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > is called on open when the enter animation finishes": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Popover open state > the end is reported after the animation",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > does not get called on mount when not open": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Popover open state > without `open` it reports each change once and its end",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > nested popup interactions > returns focus through nested programmatic popovers in close order": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Popover opened by the page > nested ones give the focus back in the order they close",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > nested popup interactions > keeps the parent popover open when press starts in nested popover and ends outside": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > a press that starts in the inner one and ends outside closes neither",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > nested popup interactions > should not close popover when scrolling nested popup on touch": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/edges.test.ts > popups inside a Popover > scrolling a list inside by touch closes neither",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > when using multiple detached triggers > nested popup interactions > should close child popover when clicking parent popover": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/popover.test.ts > Popover > nested ones close from the inside, and a press in the outer closes the inner",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > preventUnmountOnClose() > does not leak from a canceled close into a synchronous second close": {
       "excluded": "Tests when React mounts and unmounts the popup. The element is always in the page here, hidden while closed."

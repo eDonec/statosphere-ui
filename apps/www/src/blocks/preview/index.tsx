@@ -23,6 +23,8 @@ import { StyleOverview } from "./cards/style-overview"
 import { UsageCard } from "./cards/usage-card"
 import { Visitors } from "./cards/visitors"
 import { WeeklyFitnessSummary } from "./cards/weekly-fitness-summary"
+import { CodespacesCard } from "./cards/codespaces-card"
+import { UIElements } from "./cards/ui-elements"
 
 export default function PreviewExample() {
   return (
@@ -34,10 +36,17 @@ export default function PreviewExample() {
         >
           <div class="flex flex-col p-px [contain-intrinsic-size:380px_1200px] [content-visibility:auto]">
             <StyleOverview />
+            <div class="md:hidden">
+              <UIElements />
+            </div>
+            <CodespacesCard />
             <Invoice />
           </div>
           <div class="flex flex-col p-px [contain-intrinsic-size:380px_1200px] [content-visibility:auto]">
             <IconPreviewGrid />
+            <div class="hidden w-full md:flex">
+              <UIElements />
+            </div>
             <ObservabilityCard />
           </div>
           <div class="flex flex-col p-px [contain-intrinsic-size:380px_1200px] [content-visibility:auto]">

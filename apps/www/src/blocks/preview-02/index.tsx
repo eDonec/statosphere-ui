@@ -26,6 +26,7 @@ import { SocialLinks } from "./cards/social-links"
 import { SyncingState } from "./cards/syncing-state"
 import { UpcomingPayments } from "./cards/upcoming-payments"
 import { Faq } from "./cards/faq"
+import { SidebarNav } from "./cards/sidebar-nav"
 
 export default function Preview02Example() {
   return (
@@ -53,6 +54,7 @@ export default function Preview02Example() {
             <RecentTransactions />
             <div class="grid grid-cols-2 items-start gap-(--gap)">
               <div class="flex flex-col gap-(--gap)">
+                <SidebarNav />
                 <Faq />
               </div>
               <div class="flex flex-col gap-(--gap)">

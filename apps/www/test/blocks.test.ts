@@ -125,3 +125,23 @@ test("the button in the header folds the sidebar", async ({ page }) => {
   await page.getByRole("button", { name: "Toggle Sidebar" }).first().click();
   await expect(link).not.toBeInViewport();
 });
+
+test("the actions of a page stand open, and Escape closes them", async ({ page }) => {
+  await page.goto("/view/vega/sidebar-10/");
+  const actions = page.getByRole("dialog");
+  await expect(actions.getByRole("button", { name: "Turn into wiki" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(actions).toBeHidden();
+});
+
+test("the preview opens an alert dialog and the ways to clone", async ({ page }) => {
+  await page.setViewportSize({ width: 1800, height: 1200 });
+  await page.goto("/preview/preview/");
+  await page.getByRole("button", { name: "Alert Dialog" }).click();
+  await expect(page.getByRole("alertdialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("alertdialog")).toBeHidden();
+  await page.getByRole("tab", { name: "Local" }).click();
+  await page.getByRole("tab", { name: "SSH" }).click();
+  await expect(page.locator("#ssh-url")).toHaveValue("git@github.com:shadcn-ui/ui.git");
+});

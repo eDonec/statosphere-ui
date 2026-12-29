@@ -182,7 +182,7 @@ export const Customizer = () => (
     <CardHeader class="hidden items-center justify-between gap-2 border-b md:flex">
       <MainMenu>
         <MenuGroup aria-labelledby={undefined}>
-          <Action data-action="navigate" data-later="command" aria-disabled="true" keys="Ctrl+P" mac="⌘P">
+          <Action data-action="navigate" keys="Ctrl+P" mac="⌘P">
             Navigate...
           </Action>
           <Action data-action="open" keys="O">

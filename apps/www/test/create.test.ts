@@ -15,7 +15,6 @@ test.describe("create", () => {
     await page.goto("/create/");
     const welcome = page.getByRole("dialog", { name: "Build your own StatoSphere UI" });
     await expect(welcome).toBeVisible();
-    await page.screenshot({ path: ".tmp/welcome.png" });
     await welcome.getByRole("button", { name: "Get Started" }).click();
     await expect(welcome).toBeHidden();
     await page.reload();
@@ -61,7 +60,17 @@ test.describe("create", () => {
     await expect.poll(() => page.url()).not.toBe(before);
     await page.keyboard.press("Shift+R");
     await page.getByRole("button", { name: "Reset", exact: true }).click();
-    await expect(frame).toHaveAttribute("data-style", "rhea");
+    await expect(page.getByRole("button", { name: "Reset", exact: true })).toBeHidden();
+  });
+
+  test("a reset keeps the style, and gives back the rest of its preset", async ({ page }) => {
+    const frame = await open(page, "/create/?style=lyra&theme=blue");
+    await expect(frame).toHaveAttribute("data-theme", "blue");
+    await page.keyboard.press("Shift+R");
+    await page.getByRole("button", { name: "Reset", exact: true }).click();
+    await expect(frame).toHaveAttribute("data-theme", "neutral");
+    await expect(frame).toHaveAttribute("data-style", "lyra");
+    await expect(frame).toHaveAttribute("data-font", "jetbrains-mono");
   });
 
   test("an address opens its design, and a pasted code replaces it", async ({ page }) => {
@@ -72,6 +81,17 @@ test.describe("create", () => {
     await page.getByRole("textbox", { name: "Preset code" }).fill("--preset b2D0wqNxT");
     await page.keyboard.press("Enter");
     await expect.poll(() => new URL(page.url()).searchParams.get("preset")).toBe("b2D0wqNxT");
+  });
+
+  test("the preview goes to an example that is searched for", async ({ page }) => {
+    await open(page, "/create/");
+    await page.keyboard.press("Control+p");
+    const dialog = page.getByRole("dialog", { name: "Command Palette" });
+    await dialog.getByRole("combobox").fill("accor");
+    await page.keyboard.press("Enter");
+    await expect(dialog).toBeHidden();
+    await expect.poll(() => new URL(page.url()).searchParams.get("item")).toBe("accordion-example");
+    await expect(page.frameLocator('iframe[title="Preview"]').getByText("Basic", { exact: true }).first()).toBeVisible();
   });
 
   test("the command carries the preset of the address", async ({ page }) => {

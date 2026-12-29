@@ -1,6 +1,7 @@
 import { Customizer } from "../../create/customizer";
 import { Designer } from "../../create/designer";
 import { GetCode } from "../../create/get-code";
+import { Navigate } from "../../create/navigate";
 import { OpenPreset } from "../../create/open-preset";
 import { Preview } from "../../create/preview";
 import { Reset } from "../../create/reset";
@@ -16,6 +17,7 @@ export default () => (
       <Customizer />
     </Designer>
     <GetCode />
+    <Navigate />
     <OpenPreset />
     <Reset />
     <Welcome />

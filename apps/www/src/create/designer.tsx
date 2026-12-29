@@ -31,7 +31,7 @@ export function Designer({ class: look, children }: { class: string; children: C
     const watch = new MutationObserver(() => (dark = page.classList.contains("dark")));
     watch.observe(page, { attributeFilter: ["class"] });
     dark = page.classList.contains("dark");
-    const stop = control(root, ["open", "shuffle", "reset", "undo", "redo"], {
+    const stop = control(root, ["navigate", "open", "shuffle", "reset", "undo", "redo"], {
       act,
       choose: (field, value) => choose(change(field, value)),
       attempt: (field, value) => attempt(change(field, value)),

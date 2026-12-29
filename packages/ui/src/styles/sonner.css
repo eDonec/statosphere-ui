@@ -368,7 +368,7 @@
   transition: none;
 }
 
-[data-sonner-toast]:is([data-swiping="true"], [data-swiped="true"]) {
+[data-sonner-toast][data-swiped="true"] {
   user-select: none;
 }
 

@@ -12,8 +12,9 @@ const pull = async (page: Page, x: number, y: number, rest = 0): Promise<void> =
   const [left, top] = await middle(all(page).first());
   await page.mouse.move(left, top);
   await page.mouse.down();
-  await page.mouse.move(left + x / 4, top + y / 4, { steps: 3 });
-  await page.mouse.move(left + x, top + y, { steps: 5 });
+  await page.mouse.move(left + x / 4, top + Math.sign(y) * Math.min(Math.abs(y) / 4, 20), { steps: 3 });
+  const end = page.context().browser()!.browserType().name() === "firefox" ? Math.min(Math.max(top + y, 1), page.viewportSize()!.height - 1) : top + y;
+  await page.mouse.move(left + x, end, { steps: 5 });
   await page.waitForTimeout(rest);
   await page.mouse.up();
 };
@@ -164,6 +165,37 @@ test.describe("Sonner", () => {
     await page.waitForTimeout(400);
     await expect(all(page)).toHaveCount(1);
     expect(await said(page)).toEqual([]);
+  });
+
+  test("a double click selects a word, and dragging on from it selects more and does not swipe", async ({ page, visit }) => {
+    await visit("sonner/Basic");
+    await page.evaluate(() => void window.sonner("Selectable words in a toast", { duration: Infinity }));
+    await settled(page);
+    const box = (await page.locator("[data-title]").boundingBox())!;
+    const y = box.y + box.height / 2;
+    const chosen = (): Promise<string> => page.evaluate(() => getSelection()!.toString().trim());
+    await page.mouse.dblclick(box.x + 10, y);
+    expect(await chosen()).toBe("Selectable");
+    await page.mouse.click(5, 5);
+    await page.mouse.move(box.x + 10, y);
+    await page.mouse.down();
+    await page.mouse.up();
+    await page.mouse.down({ clickCount: 2 });
+    await page.mouse.move(box.x + 90, y, { steps: 5 });
+    expect((await chosen()).length).toBeGreaterThan("Selectable".length);
+    await page.mouse.up({ clickCount: 2 });
+    await page.waitForTimeout(400);
+    await expect(all(page)).toHaveCount(1);
+    await expect(all(page)).toHaveAttribute("data-swiped", "false");
+  });
+
+  test("a pull selects no text", async ({ page, visit }) => {
+    await visit("sonner/Basic");
+    await hold(page);
+    await settled(page);
+    await pull(page, 0, -60, 400);
+    expect(await page.evaluate(() => getSelection()!.toString())).toBe("");
+    await expect(all(page)).toHaveCount(1);
   });
 
   test("waits under the pointer", async ({ page, visit }) => {

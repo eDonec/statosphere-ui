@@ -24,6 +24,11 @@ export function leave(last: string | false, source: Element | null | undefined):
 const nameOf = (popup: HTMLElement): string => `--${popup.id}-now`;
 const follows = (popup: HTMLElement, trigger: HTMLElement): boolean => trigger.style.getPropertyValue("anchor-name").includes(nameOf(popup));
 
+export const opener = (popup: HTMLElement): HTMLElement | undefined => {
+  const triggers = [...triggersOf(popup)];
+  return triggers.find((trigger) => follows(popup, trigger)) ?? triggers[0];
+};
+
 export function follow(popup: HTMLElement, trigger: HTMLElement): void {
   const name = nameOf(popup);
   const triggers = triggersOf(popup);
@@ -31,7 +36,8 @@ export function follow(popup: HTMLElement, trigger: HTMLElement): void {
   for (const { style } of triggers) style.setProperty("anchor-name", style.getPropertyValue("anchor-name").replace(`, ${name}`, ""));
   trigger.style.setProperty("anchor-name", `${trigger.style.getPropertyValue("anchor-name")}, ${name}`);
   popup.style.setProperty("position-anchor", name);
-  popup.setAttribute("aria-labelledby", (trigger.id ||= `${popup.id}-trigger`));
+  if (document.getElementById(trigger.id) !== trigger) trigger.id = `${popup.id}-trigger-${[...triggers].indexOf(trigger)}`;
+  popup.setAttribute("aria-labelledby", trigger.id);
 }
 
 export function reflect(popup: HTMLElement, open: boolean, first?: Element): void {

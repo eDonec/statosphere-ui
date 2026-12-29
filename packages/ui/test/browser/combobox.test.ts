@@ -820,6 +820,7 @@ test.describe("Combobox", () => {
       await expect(film).toHaveValue("My Neighbor Totoro");
       await film.click();
       await expect(option(page, "Film 2")).toHaveAttribute("aria-selected", "true");
+      await page.keyboard.press("Escape");
       expect(await sent(page, calls)).toEqual([["film", "film-2"]]);
       await film.fill("mono");
       await option(page, "Film 3").click();
@@ -893,13 +894,13 @@ test.describe("Combobox", () => {
   test.describe("rows that change", () => {
     test("the text follows a new name of the value, also when the row comes later", async ({ page, visit }) => {
       await visit("combobox/Default");
-      await list(page).evaluate((element) => {
+      await page.locator("[role=listbox]").evaluate((element) => {
         element.querySelector("[data-value=Banana]")!.firstChild!.textContent = "Big banana";
         element.append(element.querySelector("[data-value=Apple]")!);
       });
       await expect(field(page)).toHaveValue("Big banana");
       await visit("combobox/PopupDefault");
-      await list(page).evaluate((element) => {
+      await page.locator("[role=listbox]").evaluate((element) => {
         element.querySelector("[data-value=Banana]")!.firstChild!.textContent = "Big banana";
         element.append(element.querySelector("[data-value=Apple]")!);
       });
@@ -911,7 +912,7 @@ test.describe("Combobox", () => {
       await field(page).click();
       await option(page, "Cherry").click();
       await expect(list(page)).toBeHidden();
-      await list(page).evaluate((element) => {
+      await page.locator("[role=listbox]").evaluate((element) => {
         const fresh = [...element.children].map((child) => {
           const copy = child.cloneNode(true) as HTMLElement;
           copy.ariaSelected = "false";
@@ -1162,7 +1163,7 @@ test.describe("Combobox", () => {
       await expect(list(page)).toBeHidden();
       expect(await calls("change")).toEqual([]);
       await field(page).click();
-      await page.getByText("Plain", { exact: true }).click();
+      await option(page, "Plain").locator("a").click();
       await expect(list(page)).toBeHidden();
       expect(await calls("change")).toEqual([["Plain"]]);
     });
@@ -1193,7 +1194,7 @@ test.describe("Combobox", () => {
       await visit("combobox/Overlap");
       await fill(page, "CA");
       await expect(page.locator("select")).toHaveValue("ca");
-      await expect(field(page)).toHaveValue("Canada");
+      await expect(field(page)).toHaveValue("ca");
       await fill(page, "canada");
       await expect(page.locator("select")).toHaveValue("ca");
     });
@@ -1374,7 +1375,7 @@ test.describe("Combobox", () => {
         if (text) {
           await option(page, "Cherry").click();
           await input.pressSequentially(text);
-        } else await input.press("ArrowUp");
+        } else await input.press("ArrowDown");
         await expect(highlighted(page)).toHaveText("Cherry");
         await chip(page).filter({ hasText: "Cherry" }).getByRole("button").click();
         await expect(highlighted(page)).toHaveCount(0);

@@ -456,8 +456,8 @@ const tell = (value: { label: string } | null) => <b>{value ? value.label : "nul
 const options = (items: { value: unknown; label: Children }[]) => items.map((item) => <ComboboxItem value={item}>{item.label}</ComboboxItem>);
 export const Values = () => (
   <div class="grid gap-2">
-    <div data-testid="function">{word({ items: countries, defaultValue: countries[0] }, <ComboboxValue>{tell}</ComboboxValue>)}</div>
-    <div data-testid="function-none">{word({ items: countries }, <ComboboxValue placeholder="Not this">{tell}</ComboboxValue>)}</div>
+    <div data-testid="function">{word({ items: countries, defaultValue: countries[0] }, <ComboboxValue children={tell} />)}</div>
+    <div data-testid="function-none">{word({ items: countries }, <ComboboxValue placeholder="Not this" children={tell} />)}</div>
     <div data-testid="fixed">{word({ defaultValue: "x" }, <ComboboxValue>Custom text</ComboboxValue>)}</div>
     <div data-testid="fixed-node">{word({}, <ComboboxValue placeholder="Not this"><strong>Bold</strong> and <em>italic</em></ComboboxValue>)}</div>
     <div data-testid="label">{word({ defaultValue: { value: "x", label: "Label" } }, <ComboboxValue />)}</div>

@@ -621,6 +621,10 @@ for (const [title, at] of [
       await item(page, "Alpha").focus();
       await page.keyboard.press("b");
       await expect(item(page, "Beta")).not.toBeFocused();
+      await page.keyboard.press("ArrowDown");
+      await expect(item(page, "Beta")).not.toBeFocused();
+      await item(page, "Beta").hover({ force: true });
+      await expect(item(page, "Beta")).not.toBeFocused();
       await item(page, "Alpha").click({ force: true });
       await expect(item(page, "Submenu")).toHaveAttribute("aria-disabled", "true");
       await item(page, "Submenu").click({ force: true });
@@ -646,6 +650,20 @@ for (const [title, at] of [
         await expect(menus(page)).toHaveCount(1);
         await expect(item(page, "Four")).toBeFocused();
       });
+  });
+
+  test("ArrowLeft in an upright submenu of a menu that lies closes it and goes on to the item before", async ({ page, visit }) => {
+    await visit(`${at}/LyingOverUpright`);
+    await byKey(page);
+    await item(page, "Four").focus();
+    await page.keyboard.press("ArrowDown");
+    await expect(item(page, "Four a")).toBeFocused();
+    await page.keyboard.press("ArrowUp");
+    await expect(menus(page)).toHaveCount(2);
+    await page.keyboard.press("Home");
+    await page.keyboard.press("ArrowLeft");
+    await expect(menus(page)).toHaveCount(1);
+    await expect(item(page, "Three")).toBeFocused();
   });
 
   test("Shift+Tab in a submenu goes back to what opened it", async ({ page, visit, browserName }) => {

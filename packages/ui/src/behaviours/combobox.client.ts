@@ -1,4 +1,4 @@
-import { choice, isOff as off, labelled, optionAt } from "./choice";
+import { choice, isOff as off, labelled, nameOf, optionAt } from "./choice";
 import { isRtl, reflect } from "./popup";
 import { isLetter, typeahead } from "./typeahead";
 
@@ -40,6 +40,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, l
   let typed = false;
   let last = input.value;
   let pressed = 0;
+  let moved = false;
 
   const isOpen = (): boolean => inline || popup.matches(":popover-open");
   const fixed = (): boolean => input.matches(":disabled, :read-only");
@@ -177,13 +178,14 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, l
     to.addEventListener(name, run as EventListener, { signal, capture });
 
   const typedIn = (event: InputEvent | CompositionEvent): void => {
+    moved = false;
     if (event instanceof InputEvent && event.isComposing) return;
     const text = input.value;
     const own = event.type === "compositionend" || (!!(event as InputEvent).inputType && (event as InputEvent).inputType !== "insertReplacementText");
     if (!own) {
       const lower = text.toLowerCase();
       const all = options();
-      const found = all.find((option) => option.dataset.value!.toLowerCase() === lower) ?? all.find((option) => labelOf(option.dataset.value!).toLowerCase() === lower);
+      const found = all.find((option) => option.dataset.value!.toLowerCase() === lower) ?? all.find((option) => [labelOf(option.dataset.value!), nameOf(option)].some((name) => name.toLowerCase() === lower));
       if (found && !store.multiple && !inside) commit([found.dataset.value!]);
       return;
     }
@@ -210,6 +212,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, l
     else if (!still) point(auto ? all.at(way > 0 ? 0 : -1) : undefined);
   };
   listen(input, "keydown", (event) => {
+    moved = false;
     if (input.readOnly && event.key === "Backspace") event.preventDefault();
     if (fixed() || event.isComposing || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
     const { key } = event;
@@ -276,9 +279,12 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, l
   listen(popup, "mousedown", (event) => event.target !== input && event.preventDefault());
   listen(list, "pointermove", (event) => {
     const option = optionAt(event.target);
-    if (event.pointerType !== "touch" && !plain && option && (event.movementX || event.movementY)) point(option, true);
+    if (event.pointerType !== "touch" && !plain && option && (event.movementX || event.movementY)) {
+      moved = true;
+      point(option, true);
+    }
   });
-  listen(list, "pointerleave", (event) => event.pointerType !== "touch" && !plain && point());
+  listen(list, "pointerleave", (event) => event.pointerType !== "touch" && moved && point());
 
   for (const trigger of triggers) {
     if (!inside) {

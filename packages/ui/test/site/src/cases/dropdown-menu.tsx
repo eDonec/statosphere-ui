@@ -262,13 +262,18 @@ export const Radios = () => (
 
 export const Lying = () => (
   <Menu root={{ orientation: "horizontal" }}>
+    <Full root={{ orientation: "horizontal" }} />
+  </Menu>
+);
+export const LyingOverUpright = () => (
+  <Menu root={{ orientation: "horizontal" }}>
     <Full />
   </Menu>
 );
 export const LyingRtl = () => (
   <div dir="rtl">
     <Menu root={{ orientation: "horizontal" }}>
-      <Full />
+      <Full root={{ orientation: "horizontal" }} />
     </Menu>
   </div>
 );

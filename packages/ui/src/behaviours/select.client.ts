@@ -62,6 +62,8 @@ export default (list: HTMLElement, { plain, begin, of: id }: SelectOptions) => {
     const bottom = list.scrollTop < list.scrollHeight - list.clientHeight - 1;
     for (const arrow of arrows) arrow.hidden = popup.dataset.modal === "touch" || !("over" in popup.dataset) || !(arrow.dataset.scroll === "-1" ? top : bottom);
   };
+  const zoomOf = (): number => popup.currentCSSZoom ?? 1;
+  const screenOf = (zoom: number): [number, number] => [document.documentElement.clientWidth / zoom, document.documentElement.clientHeight / zoom];
   const settle = (): void => {
     delete popup.dataset.over;
     for (const name of ["top", "bottom", "left", "height"]) popup.style.removeProperty(name);
@@ -69,7 +71,7 @@ export default (list: HTMLElement, { plain, begin, of: id }: SelectOptions) => {
   const cover = (): void => {
     settle();
     popup.scrollTop = 0;
-    const zoom = popup.currentCSSZoom ?? 1;
+    const zoom = zoomOf();
     const boxOf = (element: Element): DOMRect => {
       const { x, y, width, height } = element.getBoundingClientRect();
       return new DOMRect(x / zoom, y / zoom, width / zoom, height / zoom);
@@ -79,7 +81,7 @@ export default (list: HTMLElement, { plain, begin, of: id }: SelectOptions) => {
     const value = shown && boxOf(shown);
     const from = boxOf(trigger);
     const box = boxOf(popup);
-    const { clientHeight, clientWidth } = document.documentElement;
+    const [clientWidth, clientHeight] = screenOf(zoom);
     const room = clientHeight - 20;
     const natural = Math.min(room, list.offsetHeight + popup.offsetHeight - popup.clientHeight);
     const rtl = isRtl(popup);
@@ -106,7 +108,7 @@ export default (list: HTMLElement, { plain, begin, of: id }: SelectOptions) => {
   const grow = (): void => {
     const { top, bottom } = popup.style;
     const tall = popup.offsetHeight;
-    const spare = document.documentElement.clientHeight - 20 - tall;
+    const spare = screenOf(zoomOf())[1] - 20 - tall;
     if (isOpen() && "over" in popup.dataset && spare > 0 && (top === "0px" || bottom === "0px")) {
       const furthest = list.scrollHeight - list.clientHeight;
       const rest = top ? furthest - list.scrollTop : list.scrollTop;

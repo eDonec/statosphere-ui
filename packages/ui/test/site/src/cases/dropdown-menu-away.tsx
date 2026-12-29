@@ -106,6 +106,11 @@ export const Lying = () => (
     <menu.Lying />
   </Away.Provider>
 );
+export const LyingOverUpright = () => (
+  <Away.Provider value={true}>
+    <menu.LyingOverUpright />
+  </Away.Provider>
+);
 export const LyingRtl = () => (
   <Away.Provider value={true}>
     <menu.LyingRtl />

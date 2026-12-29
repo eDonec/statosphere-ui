@@ -10,6 +10,7 @@ interface Root {
   id: string;
   modal: boolean;
   atCursor: boolean;
+  lying: boolean;
   options: MenuOptions;
 }
 
@@ -56,7 +57,7 @@ export function MenuRoot({
   const off = $use(MenuDisabled);
   return (
     <MenuContext.Provider
-      value={{ id, modal: bar?.modal ?? modal, atCursor, options: { open: defaultOpen || undefined, still: !loopFocus || undefined, plain: !highlightItemOnHover || undefined, escapeAll: closeParentOnEsc || undefined, horizontal: orientation === "horizontal" || undefined } }}
+      value={{ id, modal: bar?.modal ?? modal, atCursor, lying: orientation === "horizontal", options: { open: defaultOpen || undefined, still: !loopFocus || undefined, plain: !highlightItemOnHover || undefined, escapeAll: closeParentOnEsc || undefined} }}
     >
       <Outside.Provider value={id}>
         <MenuDisabled.Provider value={disabled || off}>{children}</MenuDisabled.Provider>
@@ -109,7 +110,7 @@ export function MenuArea({ render, style, children, ...props }: MenuAreaProps) {
 export type MenuPopupProps = Props<"div"> & Placement & { sub?: boolean; finalFocus?: string | false };
 
 export function MenuPopup({ sub = false, finalFocus, side = "bottom", align = "start", sideOffset = 0, alignOffset = 0, class: look, style, ...props }: MenuPopupProps) {
-  const { id, modal, atCursor, options } = $use(MenuContext);
+  const { id, modal, atCursor, lying, options } = $use(MenuContext);
   const disabled = $use(MenuDisabled);
   const color = $use(MenuColor);
   const attributes = {
@@ -120,6 +121,8 @@ export function MenuPopup({ sub = false, finalFocus, side = "bottom", align = "s
     ...(atCursor ? {} : { "aria-labelledby": `${id}-trigger` }),
     "data-side": side,
     "data-align": align,
+    "data-lying": lying ? "" : undefined,
+    "aria-disabled": disabled || undefined,
     class: cn(placed(side, align), atCursor && "at-cursor", "outline-none", look, color.startsWith("inverted") && "dark", color.endsWith("translucent") && "cn-menu-translucent"),
     style: { ...offsets(anchorOf(id), sideOffset, alignOffset), ...(style as object | undefined) },
   } as const;

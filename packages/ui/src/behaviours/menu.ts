@@ -1,10 +1,9 @@
-import { inside, isRtl, leave, type Point, reflect, triggersOf } from "./popup";
+import { inside, isRtl, leave, opener, type Point, reflect, triggersOf } from "./popup";
 
 export interface MenuOptions {
   still?: boolean;
   plain?: boolean;
   escapeAll?: boolean;
-  horizontal?: boolean;
   open?: boolean;
   last?: string | false;
 }
@@ -20,7 +19,7 @@ export type Openers = (
 
 export type Timer = ReturnType<typeof setTimeout> | undefined;
 
-export function startMenu(menu: HTMLElement, { still, plain, escapeAll, horizontal, open, last }: MenuOptions, openers: Openers): () => void {
+export function startMenu(menu: HTMLElement, { still, plain, escapeAll, open, last }: MenuOptions, openers: Openers): () => void {
   const stop = new AbortController();
   const { signal } = stop;
   let typed = "";
@@ -46,7 +45,7 @@ export function startMenu(menu: HTMLElement, { still, plain, escapeAll, horizont
   };
   const close = (popup: HTMLElement): void => {
     popup.hidePopover();
-    if (popup !== menu) triggersOf(popup)[0]?.focus();
+    if (popup !== menu) opener(popup)?.focus();
   };
   const openSub = (popup: HTMLElement): HTMLElement | null => popup.querySelector<HTMLElement>("[role=menu]:popover-open");
 
@@ -71,7 +70,7 @@ export function startMenu(menu: HTMLElement, { still, plain, escapeAll, horizont
     menu,
     "beforetoggle",
     (event) => {
-      if (event.target === menu && (event as ToggleEvent).newState === "closed" && menu.contains(document.activeElement)) triggersOf(menu)[0]?.focus({ preventScroll: true });
+      if (event.target === menu && (event as ToggleEvent).newState === "closed" && menu.contains(document.activeElement)) opener(menu)?.focus({ preventScroll: true });
     },
     true,
   );
@@ -99,13 +98,14 @@ export function startMenu(menu: HTMLElement, { still, plain, escapeAll, horizont
     const popup = popupOf(event.target);
     const item = itemOf(event.target);
     if (event.target !== popup && !item) return;
+    if (off(menu) && event.key !== "Escape" && event.key !== "Tab") return;
     const items = itemsOf(popup);
     const at = item ? items.indexOf(item) : -1;
     const move = (to: number): void => items[still ? Math.max(0, Math.min(to, items.length - 1)) : (to + items.length) % items.length]?.focus();
     const rtl = isRtl(popup);
     const forward = rtl ? "ArrowLeft" : "ArrowRight";
     const back = rtl ? "ArrowRight" : "ArrowLeft";
-    const lying = horizontal && popup === menu;
+    const lying = "lying" in popup.dataset;
     const { key } = event;
 
     if (key === (lying ? forward : "ArrowDown")) move(at + 1);
@@ -114,7 +114,12 @@ export function startMenu(menu: HTMLElement, { still, plain, escapeAll, horizont
     else if (key === "End") items.at(-1)?.focus();
     else if (key === "Enter" || (key === " " && !typed)) item?.click();
     else if (key === (lying ? "ArrowDown" : forward) && subOf(item) && !off(item!)) show(subOf(item)!, 0);
-    else if (key === back && popup !== menu) close(popup);
+    else if (key === (lying ? "ArrowUp" : back) && popup !== menu) {
+      close(popup);
+      const outer = popupOf(popup.parentElement);
+      const others = itemsOf(outer);
+      if (!lying && "lying" in outer.dataset) others.at(others.indexOf(document.activeElement as HTMLElement) - 1)?.focus();
+    }
     else if (key === "Escape") close(escapeAll ? menu : popup);
     else if (key === "Tab" && event.shiftKey && popup !== menu) close(popup);
     else if (key === "Tab") {
@@ -147,7 +152,7 @@ export function startMenu(menu: HTMLElement, { still, plain, escapeAll, horizont
   };
 
   listen(menu, "pointermove", (event) => {
-    if (event.pointerType === "touch" || plain) return;
+    if (event.pointerType === "touch" || plain || off(menu)) return;
     const item = itemOf(event.target);
     const from = apex;
     apex = [event.clientX, event.clientY];

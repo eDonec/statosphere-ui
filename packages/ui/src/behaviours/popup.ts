@@ -40,10 +40,21 @@ export function follow(popup: HTMLElement, trigger: HTMLElement): void {
   popup.setAttribute("aria-labelledby", trigger.id);
 }
 
+function shrink(popup: HTMLElement, open: boolean): void {
+  const shrunk = (): boolean => popup.scrollHeight > popup.clientHeight && getComputedStyle(popup).maxHeight.includes("%");
+  const before = "shrunk" in popup.dataset;
+  if (!popup.toggleAttribute("data-shrunk", open && shrunk()) || before) return;
+  const sizes = new ResizeObserver(() => {
+    if (!popup.toggleAttribute("data-shrunk", "shrunk" in popup.dataset && shrunk())) sizes.disconnect();
+  });
+  sizes.observe(popup);
+}
+
 export function reflect(popup: HTMLElement, open: boolean, first?: Element): void {
   const triggers = [...triggersOf(popup)];
   const now = triggers.find((trigger) => follows(popup, trigger));
   flip(popup, open, first ?? now ?? triggers[0]);
+  shrink(popup, open);
   for (const trigger of triggers) {
     const on = open && (!now || trigger === now);
     trigger.ariaExpanded = `${on}`;

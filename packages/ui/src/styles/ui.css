@@ -363,6 +363,11 @@
   position-try-fallbacks:
     flip-block, flip-inline, flip-block flip-inline, --fit, flip-block --fit, var(--again, --fit);
 
+  &[data-shrunk] {
+    min-height: 8rem;
+    max-height: calc(100% - var(--side-offset, 0px) - 5px);
+  }
+
   &:dir(ltr) {
     --at-start: left;
     --at-end: right;

@@ -560,3 +560,17 @@ export const ManyMenus = () => (
     ))}
   </div>
 );
+
+export const OwnTriggerId = () => (
+  <DropdownMenu>
+    <DropdownMenuTrigger id="mine">File</DropdownMenuTrigger>
+    <DropdownMenuContent>
+      <DropdownMenuSub>
+        <DropdownMenuSubTrigger id="inner">More</DropdownMenuSubTrigger>
+        <DropdownMenuSubContent>
+          <DropdownMenuItem>Deep</DropdownMenuItem>
+        </DropdownMenuSubContent>
+      </DropdownMenuSub>
+    </DropdownMenuContent>
+  </DropdownMenu>
+);

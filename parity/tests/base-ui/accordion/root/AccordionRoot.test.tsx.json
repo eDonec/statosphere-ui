@@ -75,10 +75,10 @@
       "difference": "The closed panel stays in the page and is hidden, where Base UI takes it out. The text is there without script, and in an accordion the search of the browser finds it and opens it."
     },
     "<Accordion.Root /> > controlled > open state": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/accordion.test.ts > a value of the page > decides what is open, and nothing is reported"
     },
     "<Accordion.Root /> > controlled > prop: value > custom item value": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/accordion.test.ts > a value of the page > opens what it names from the start, more than one with `multiple`"
     },
     "<Accordion.Root /> > prop: disabled > can disable the whole accordion": {
       "ported": "packages/ui/test/browser/accordion.test.ts > disabled > can disable the whole accordion"
@@ -122,10 +122,10 @@
       "difference": "A change is refused with event.preventDefault()."
     },
     "<Accordion.Root /> > BaseUIChangeEventDetails > onOpenChange cancel() prevents onValueChange while controlled": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/accordion.test.ts > a value of the page > onOpenChange prevents opening, and onValueChange is not called"
     },
     "<Accordion.Root /> > BaseUIChangeEventDetails > onValueChange cancel() prevents opening while controlled": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/accordion.test.ts > a value of the page > onValueChange prevents opening"
     },
     "<Accordion.Root /> > BaseUIChangeEventDetails > onValueChange cancel() prevents opening while multiple": {
       "ported": "packages/ui/test/browser/accordion.test.ts > change handlers > onValueChange prevents opening and closing while multiple",

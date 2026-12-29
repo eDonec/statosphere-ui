@@ -393,6 +393,15 @@ test.describe("Tabs", () => {
       expect(await calls("change")).toEqual([[1]]);
     });
 
+    test("is kept as a disabled default when the page changes defaultValue later", async ({ page, visit, calls }) => {
+      await visit("tabs/DefaultChanges");
+      await shows(page, 1);
+      await press(page, "Change");
+      await expect(page.getByRole("status")).toHaveText("2");
+      await shows(page, 1);
+      expect(await calls("change")).toEqual([]);
+    });
+
     test("is selected still when the page holds the value", async ({ page, visit, calls }) => {
       await visit("tabs/FallsNever");
       await press(page, "Switch");

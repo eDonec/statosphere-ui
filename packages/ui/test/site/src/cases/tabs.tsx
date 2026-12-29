@@ -222,3 +222,14 @@ export const Removed = () => <Removing defaultValue={0} />;
 export const RemovedAll = () => <Removing defaultValue={0} others={false} />;
 export const RemovedHeld = () => <Removing value={0} />;
 export const Missing = () => <Three root={{ defaultValue: 9 }} />;
+
+export const DefaultChanges = () => {
+  let first = $state(1);
+  return (
+    <div>
+      <button type="button" onClick={() => (first = 2)}>Change</button>
+      <output>{first}</output>
+      <Three root={{ defaultValue: first }} disabled={[1]} />
+    </div>
+  );
+};

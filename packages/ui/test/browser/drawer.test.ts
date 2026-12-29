@@ -731,3 +731,44 @@ test.describe("where the focus goes", () => {
     await expect(page.getByRole("button", { name: "Open Drawer" })).not.toBeFocused();
   });
 });
+
+test.describe("held by the page", () => {
+  test("a press outside, a swipe and DrawerClose leave it with `open` alone, and a button of the page closes it", async ({ page, visit }) => {
+    await visit("drawer/Held");
+    await expect(popup(page)).toHaveCount(0);
+    await open(page);
+    await page.mouse.click(5, 5);
+    await settled(page);
+    await expect(popup(page)).toBeVisible();
+    await drag(page, handle(page), 0, 800);
+    await settled(page);
+    await expect(popup(page)).toBeVisible();
+    await page.getByRole("button", { name: "Close Drawer" }).click();
+    await settled(page);
+    await expect(popup(page)).toBeVisible();
+    await page.getByRole("button", { name: "Done" }).click();
+    await gone(page);
+  });
+
+  test("a press outside closes it with `open` and `onOpenChange`", async ({ page, visit }) => {
+    await visit("drawer/Taken");
+    await expect(popup(page)).toHaveCount(0);
+    await open(page);
+    await expect(popup(page)).toBeVisible();
+    await page.mouse.click(5, 5);
+    await gone(page);
+  });
+
+  test("defaultOpen opens it from the start", async ({ page, visit }) => {
+    await visit("drawer/DefaultOpen");
+    await expect(popup(page)).toBeVisible();
+  });
+
+  test("open from the start it stands at the snap point of the page", async ({ page, visit }) => {
+    await visit("drawer/SnapsHeld");
+    await settled(page);
+    await expect(popup(page)).toBeVisible();
+    await expect(page.locator("output")).toHaveText("1");
+    await expect.poll(async () => page.viewportSize()!.height - (await top(popup(page)))).toBe(148);
+  });
+});

@@ -5,6 +5,8 @@ const next: Plugin = {
   name: "next",
   setup(build) {
     build.onResolve({ filter: /^next\/(image|link)$/ }, ({ path }) => ({ path, namespace: "next" }));
+    build.onResolve({ filter: /^next\/font\/google$/ }, ({ path }) => ({ path, namespace: "font" }));
+    build.onLoad({ filter: /.*/, namespace: "font" }, () => ({ contents: 'export const Vazirmatn = () => ({ className: "" });' }));
     build.onLoad({ filter: /.*/, namespace: "next" }, ({ path }) => ({
       contents: `import { jsx } from "react/jsx-runtime"; export default ({ fill, priority, unoptimized, prefetch, ...props }) => jsx("${path === "next/link" ? "a" : "img"}", props);`,
       resolveDir: `${import.meta.dirname}/../../bench`,

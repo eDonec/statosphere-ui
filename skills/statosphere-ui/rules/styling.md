@@ -156,7 +156,7 @@ import { cn } from "@/lib/utils"
 
 <div class={cn("flex items-center", look)}>
 <div class={["flex items-center", active ? "bg-primary text-primary-foreground" : "bg-muted"]}>
-<Badge data-active={active} class="data-active:font-medium">
+<Card data-active={active} class="data-active:border-primary">
 ```
 
 ---

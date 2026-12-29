@@ -185,12 +185,12 @@ export function ConfirmDialog({
   trigger,
   title,
   description,
-  onConfirm,
+  children,
 }: {
   trigger: Children
   title: string
   description: string
-  onConfirm: () => void
+  children: Children
 }) {
   return (
     <AlertDialog>
@@ -202,13 +202,23 @@ export function ConfirmDialog({
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction onClick={() => onConfirm()}>Confirm</AlertDialogAction>
+          {children}
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
   )
 }
 ```
+
+The action comes in as `children`, so that the component stays without script and only the button that acts is live:
+
+```tsx
+<ConfirmDialog trigger="Delete" title="Delete the file?" description="This cannot be undone.">
+  <AlertDialogAction onClick={remove}>Delete</AlertDialogAction>
+</ConfirmDialog>
+```
+
+A component that takes a handler is live and needs one element as its root. `AlertDialog` renders none.
 
 ---
 

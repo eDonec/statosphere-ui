@@ -115,7 +115,9 @@ Models: `dialog.tsx` with `lib/modal.tsx` (a small behaviour beside the platform
 | Base UI | Here |
 | --- | --- |
 | `createHandle()`, `handle={menu}` on a root and its triggers | `id="menu"` on the root, `handle="menu"` on a trigger that stands elsewhere in the page |
-| `initialFocus={ref}`, `finalFocus={ref}` | the `id` of the element, or `false`. A function waits for `docs/upstream/function-props.md` |
+| `initialFocus={ref}`, `finalFocus={ref}` | the `id` of the element, or `false`. A function gets how the popup was opened or closed (`"mouse"`, `"touch"`, `"pen"`, `"keyboard"` or `""`) and gives an element, an `id`, `true` or `null` for what happens without it, or `false` or nothing for no move |
+| `sideOffset`, `alignOffset` with a function | the same |
+| `filter` of `Combobox` and `Command` with a function | the same |
 | `payload` on a trigger, and a function between the tags of the root | waits for `docs/upstream/function-child-given-state.md` |
 | `snapPoint`, `onSnapPointChange` of a drawer | the same: the popup sends `snap`, and `data-snap` holds the point of the page |
 | `defaultOpen` | the same: the behaviour opens it when the page has loaded |
@@ -123,6 +125,7 @@ Models: `dialog.tsx` with `lib/modal.tsx` (a small behaviour beside the platform
 
 - `id` on `Select` and `Combobox` is the `id` of the control, as in Base UI. An `id` on the content names the popup: the behaviour gets the first id as `of` and points the triggers at the new one.
 - Several triggers of one popup each need an `id` of their own when they stand inside the root. The one that was used is the anchor and gives the popup its name: `follow(popup, trigger)` in `behaviours/follow.ts`. `reflect()` marks that one alone as expanded.
+- A behaviour cannot take a function: its options are JSON. A part that takes one from the page adds a small component with an effect beside the popup, only when the function is given: `FocusBy`, `OffsetBy`, `FilterItems` and `FilterCommand` in `lib/`. A filter reaches the behaviour through an event `filter` whose `detail.test` the component replaces. Such a function cannot change state of the page: only one named for an event can.
 - `preventDefault()` in a handler of the page stops the part, where Base UI has `preventBaseUIHandler()`. The handler of the page runs first: a behaviour binds a trigger on first contact (`meet` in `behaviours/meet.ts`), which also finds a trigger that comes to the page later. A menu and a Select open on `pointerdown`, so that is the event to prevent there.
 - The trigger of a menu that is no `<button>` opens on `click`. Firefox and WebKit close at `pointerup` a popover that opened at `pointerdown`, unless a button opened it.
 - `tabbables()` in `lib/tabbable.ts` is what Tab reaches in a popup: of a group of radios the checked one, and nothing inert or hidden.

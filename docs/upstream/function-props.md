@@ -37,3 +37,5 @@ Options that are functions in the originals: `disabled`, `hidden`, `modifiers`, 
 Still in 0.9.0 (`release/0.9.0`, 954cfc8e7): `SS1131` for `disabled`, with the type `((day: number) => boolean) | undefined`.
 
 Still in 0.8.3 for the `filter` of `Command`, called in a handler, whether it is optional, required or has a default: "Client code reads `filter`, whose type `Filter` cannot be written into the page as JSON." Where it is optional, the fix it names, a value in every case, does not help.
+
+Built in 0.10.0, seen in the local build 421ee48fd: `filter`, `sideOffset`, `alignOffset`, `initialFocus`, `finalFocus` and `getAriaValueText` take a function of the page. A function that changes state needs a name for an event, so the carousel keeps `onApi`.

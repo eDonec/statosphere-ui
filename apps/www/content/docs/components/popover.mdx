@@ -98,14 +98,16 @@ A `<button>`, or the element in `render`. It opens the popover without script. O
 
 ### PopoverContent
 
-A `popover`, placed with CSS anchor positioning. It turns to the other side where there is no room.
+A `popover`, placed with CSS anchor positioning. It turns to the other side where there is no room. An offset can be a function of the side and the alignment that it took, and of the width and height of the trigger and of the popup. `initialFocus` and `finalFocus` name the element that takes the focus when it opens and when it closes, by its `id`. `false` leaves the focus where it is. A function gets how that was done (`"keyboard"`, `"mouse"`, `"touch"`, `"pen"`, or `""` when the page did it) and answers with an element, an `id`, `true` for what happens without it, or nothing to leave the focus.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `side` | `"top" \| "bottom" \| "left" \| "right" \| "inline-start" \| "inline-end"` | `"bottom"` |
 | `align` | `"start" \| "center" \| "end"` | `"center"` |
-| `sideOffset` | `number` | `4` |
-| `alignOffset` | `number` | `0` |
+| `sideOffset` | `number \| ((data: { side, align, anchor, positioner }) => number)` | `4` |
+| `alignOffset` | `number \| ((data: { side, align, anchor, positioner }) => number)` | `0` |
+| `initialFocus` | `string \| false \| ((interaction: string) => HTMLElement \| string \| boolean \| null \| void)` | - |
+| `finalFocus` | `string \| false \| ((interaction: string) => HTMLElement \| string \| boolean \| null \| void)` | - |
 | `class` | `string` | - |
 
 ### PopoverHeader, PopoverTitle, PopoverDescription

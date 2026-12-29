@@ -17,7 +17,7 @@ export function OffsetBy({ id, side, align }: { id: string; side?: OffsetFunctio
   $effect(() => {
     const popup = document.getElementById(id)!;
     const place = () => {
-      const trigger = document.querySelector(`[data-popup="${id}"][data-popup-open]`) ?? opener(popup) ?? document.querySelector(`[data-popup="${id}"],[data-input-of="${id}"]`);
+      const trigger = document.querySelector(`body > span[style*="--${id};"]`) ?? document.querySelector(`[data-popup="${id}"][data-popup-open]`) ?? opener(popup) ?? document.querySelector(`[data-popup="${id}"],[data-input-of="${id}"]`);
       if (!trigger || !popup.matches(":popover-open")) return;
       const anchor = trigger.getBoundingClientRect();
       const at = popup.dataset.side as Side;

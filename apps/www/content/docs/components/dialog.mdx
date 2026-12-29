@@ -106,11 +106,13 @@ A `<button>`, or the element in `render`. A `DialogTrigger` outside of its `Dial
 
 ### DialogContent
 
-The window, inside a native `<dialog>`. The browser moves the focus into it, keeps it there and gives it back.
+The window, inside a native `<dialog>`. The browser moves the focus into it, keeps it there and gives it back. `initialFocus` and `finalFocus` name the element that takes the focus when it opens and when it closes, by its `id`. `false` leaves the focus where it is. A function gets how that was done (`"keyboard"`, `"mouse"`, `"touch"`, `"pen"`, or `""` when the page did it) and answers with an element, an `id`, `true` for what happens without it, or nothing to leave the focus.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `showCloseButton` | `boolean` | `true` |
+| `initialFocus` | `string \| false \| ((interaction: string) => HTMLElement \| string \| boolean \| null \| void)` | - |
+| `finalFocus` | `string \| false \| ((interaction: string) => HTMLElement \| string \| boolean \| null \| void)` | - |
 | `class` | `string` | - |
 
 ### DialogFooter

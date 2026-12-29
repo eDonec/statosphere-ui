@@ -12,6 +12,7 @@ const marks = {
   hugeicons: "cn-check-hugeicons",
   phosphor: "cn-check-phosphor",
   remixicon: "cn-check-remixicon",
+  every: "cn-check-every",
 };
 
 export type CheckboxProps = Omit<Props<"input">, "checked" | "type" | "children" | "readonly" | "onClick"> & {

@@ -199,19 +199,15 @@ export function NavigationMenuLink({ class: look, render, active = false, closeO
 }
 
 export function NavigationMenuIndicator({ class: look, render, ...props }: Props<"span"> & { render?: Render }) {
-  const attributes = {
-    "data-slot": "navigation-menu-indicator",
-    "aria-hidden": "true",
-    class: cn("cn-navigation-menu-indicator top-full z-1 flex h-1.5 items-end justify-center overflow-hidden", look),
-  } as const;
-  const arrow = <span class="cn-navigation-menu-indicator-arrow relative top-[60%] h-2 w-2 rotate-45" />;
-  return render ? (
-    <Part render={render} attributes={{ ...attributes, ...(props as Attributes) }}>
-      {arrow}
-    </Part>
-  ) : (
-    <span {...attributes} {...props}>
-      {arrow}
-    </span>
+  return (
+    <Slot
+      of={render ?? <span />}
+      data-slot="navigation-menu-indicator"
+      aria-hidden="true"
+      {...props}
+      class={cn("cn-navigation-menu-indicator top-full z-1 flex h-1.5 items-end justify-center overflow-hidden", look)}
+    >
+      <span class="cn-navigation-menu-indicator-arrow relative top-[60%] h-2 w-2 rotate-45" />
+    </Slot>
   );
 }

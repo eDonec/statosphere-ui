@@ -195,6 +195,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, l
     else if (!still) point(auto ? all.at(way > 0 ? 0 : -1) : undefined);
   };
   listen(input, "keydown", (event) => {
+    if (input.readOnly && event.key === "Backspace") event.preventDefault();
     if (fixed() || event.isComposing || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
     const { key } = event;
     const some = chipsNow();

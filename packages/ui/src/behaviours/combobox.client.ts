@@ -10,6 +10,8 @@ export interface ComboboxOptions {
   quiet?: boolean;
   whole?: boolean;
   limit?: number;
+  inline?: boolean;
+  of: string;
 }
 
 const contains = (text: string, query: string, { compare }: Intl.Collator): boolean => {
@@ -18,13 +20,12 @@ const contains = (text: string, query: string, { compare }: Intl.Collator): bool
   return letters.some((_, at) => compare(letters.slice(at, at + length).join(""), query) === 0);
 };
 
-export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, limit = -1 }: ComboboxOptions) => {
+export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, limit = -1, inline, of: id }: ComboboxOptions) => {
   const stop = new AbortController();
   const { signal } = stop;
-  const { id } = popup;
   const typing = typeahead();
   const collator = new Intl.Collator(document.documentElement.lang || undefined, { usage: "search", sensitivity: "base", ignorePunctuation: true });
-  const list = popup.querySelector<HTMLElement>("[role=listbox]")!;
+  const list = inline ? popup : popup.querySelector<HTMLElement>("[role=listbox]")!;
   const input = document.querySelector<HTMLInputElement>(`[data-input-of="${id}"]`)!;
   const store = document.getElementById(`${id}-store`) as HTMLSelectElement;
   const triggers = [...document.querySelectorAll<HTMLButtonElement>(`[popovertarget="${id}"]`)];
@@ -35,11 +36,12 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, l
   const inside = popup.contains(input);
   const button = inside ? triggers[0] : undefined;
   let active: HTMLElement | undefined;
+  let left: HTMLElement | undefined;
   let typed = false;
   let last = input.value;
   let pressed = 0;
 
-  const isOpen = (): boolean => popup.matches(":popover-open");
+  const isOpen = (): boolean => inline || popup.matches(":popover-open");
   const fixed = (): boolean => input.matches(":disabled, :read-only");
   const empty = shown && !store.selectedOptions[0]?.value ? [...shown.childNodes] : [];
   const { options, keys, valueOf, labelOf, report, commit, draw } = choice({
@@ -47,6 +49,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, l
     list,
     signal,
     isOpen,
+    fixed,
     show: () => show(),
     hide: () => hide(),
     render: () => render(),
@@ -114,22 +117,33 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, l
     sift();
     popup.showPopover();
     if (!isOpen()) return;
+    if (popup.dataset.modal && popup.offsetWidth >= innerWidth - 20) popup.dataset.modal = "";
     reflect(popup, true);
+    input.dataset.popupSide = popup.dataset.side;
     input.ariaExpanded = "true";
     if (inside) (popup.dataset.touch === undefined ? input : popup).focus({ preventScroll: true });
     const start = picked();
     start?.scrollIntoView({ block: "nearest" });
     if (!typed) point(start ?? (at === undefined ? (auto === "always" ? visible()[0] : undefined) : visible().at(at)));
   };
+  const settle = (): void => {
+    point();
+    typed = false;
+    type(inside || store.multiple ? "" : labelOf(keys()[0] ?? ""));
+  };
   const hide = (): void => {
+    if (inline) {
+      settle();
+      sift();
+      return;
+    }
     if (!isOpen() || !report("beforetoggle", false)) return;
     const back = popup.contains(document.activeElement);
     popup.hidePopover();
     input.ariaExpanded = "false";
     reflect(popup, false);
-    point();
-    typed = false;
-    type(inside || store.multiple ? "" : labelOf(keys()[0] ?? ""));
+    delete input.dataset.popupSide;
+    settle();
     if (back && inside) button?.focus({ preventScroll: true });
   };
   const pick = (option: HTMLElement): void => {
@@ -168,7 +182,8 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, l
     const own = event.type === "compositionend" || (!!(event as InputEvent).inputType && (event as InputEvent).inputType !== "insertReplacementText");
     if (!own) {
       const lower = text.toLowerCase();
-      const found = options().find((option) => option.dataset.value!.toLowerCase() === lower || labelOf(option.dataset.value!).toLowerCase() === lower);
+      const all = options();
+      const found = all.find((option) => option.dataset.value!.toLowerCase() === lower) ?? all.find((option) => labelOf(option.dataset.value!).toLowerCase() === lower);
       if (found && !store.multiple && !inside) commit([found.dataset.value!]);
       return;
     }
@@ -198,6 +213,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, l
     if (input.readOnly && event.key === "Backspace") event.preventDefault();
     if (fixed() || event.isComposing || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
     const { key } = event;
+    if (inline && (key === "Escape" || key === "Tab" || (key === "Enter" && !active))) return;
     const some = chipsNow();
     if (key === "ArrowDown" || key === "ArrowUp") {
       if (isOpen()) move(key === "ArrowDown" ? 1 : -1);
@@ -228,14 +244,27 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, l
     event.preventDefault();
     event.stopPropagation();
   });
-  listen(input, "pointerdown", () => {
+  const touched = (event: PointerEvent): void => {
+    const touch = event.pointerType === "touch";
+    popup.toggleAttribute("data-touch", touch);
+    if ("modal" in popup.dataset) popup.dataset.modal = touch ? "touch" : "";
+  };
+  listen(input, "pointerdown", (event) => {
+    touched(event);
     pressed = 0;
   });
   listen(input, "click", () => quiet || show());
   listen(input, "focusout", (event) => {
     const to = event.relatedTarget as Node | null;
+    if (inline) {
+      left = active;
+      point();
+      return;
+    }
     if (to && !popup.contains(to) && !triggers.some((trigger) => trigger.contains(to)) && !chips?.contains(to)) hide();
   });
+
+  if (inline) listen(input, "focus", () => point(left?.isConnected && !left.hidden ? left : undefined));
 
   listen(popup, "click", (event) => {
     const option = optionAt(event.target);
@@ -258,7 +287,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, l
       trigger.ariaHasPopup = "listbox";
     }
     listen(trigger, "pointerdown", (event) => {
-      popup.toggleAttribute("data-touch", event.pointerType === "touch");
+      touched(event);
       if (event.pointerType !== "mouse" || event.button || event.ctrlKey || isOpen() || trigger.disabled) return;
       pressed = event.timeStamp;
       show();
@@ -294,11 +323,13 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, l
       const box = trigger.getBoundingClientRect();
       return x >= box.left - 2 && x <= box.right + 2 && y >= box.top - 2 && y <= box.bottom + 2;
     });
+    const option = popup.contains(target as Node) ? optionAt(target) : null;
+    if (option && option === active) option.click();
     if (inside && !near && !popup.contains(target as Node)) hide();
     setTimeout(() => (pressed = 0));
   });
   listen(document, "pointerdown", ({ target }) => {
-    if (isOpen() && ![popup, input, chips, ...triggers, ...clears].some((part) => part?.contains(target as Node))) hide();
+    if (!inline && isOpen() && ![popup, input, chips, ...triggers, ...clears].some((part) => part?.contains(target as Node))) hide();
   }, true);
 
   for (const part of clears) {
@@ -314,22 +345,26 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, l
       for (const chip of template.content.querySelectorAll<HTMLElement>("[data-chip]")) spare.set(chip.dataset.chip!, chip);
     listen(chips, "mousedown", (event) => {
       const target = event.target as Element;
-      if (target === input) return;
+      if (target === input || input.readOnly) return;
+      const { defaultPrevented } = event;
       event.preventDefault();
-      if (target.closest("[data-chip]") || fixed()) return;
+      if (defaultPrevented || target.closest("[data-chip-remove]") || fixed()) return;
       input.focus();
       if (!quiet) show();
     });
     listen(chips, "click", (event) => {
       const target = event.target as Element;
-      if (!target.closest("[data-chip-remove]") || event.defaultPrevented || fixed()) return;
+      if (!target.closest("[data-chip-remove]")) return;
+      event.stopPropagation();
+      if (fixed()) return;
       remove(target.closest<HTMLElement>("[data-chip]")?.dataset.chip);
       input.focus();
-    });
+    }, true);
+    listen(chips, "focusin", (event) => event.target !== input && hide());
     listen(chips, "keydown", (event) => {
       const chip = (event.target as Element).closest<HTMLElement>("[data-chip]");
-      if (!chip || fixed()) return;
       const { key } = event;
+      if (!chip || fixed() || (event.target !== chip && (key === "Enter" || key === " "))) return;
       const all = chipsNow();
       const at = all.indexOf(chip);
       const [back, forward] = isRtl(chips) ? ["ArrowRight", "ArrowLeft"] : ["ArrowLeft", "ArrowRight"];
@@ -352,8 +387,14 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, l
   }
   labelled(button ?? input, list, id, signal);
   listen(store, "focus", () => setTimeout(() => (button ?? input).focus()));
+  if (popup.id !== id && !inline)
+    for (const trigger of triggers) {
+      trigger.setAttribute("aria-controls", popup.id);
+      trigger.setAttribute("popovertarget", popup.id);
+    }
   sift();
-  reflect(popup, false);
+  if (inline) input.ariaExpanded = "true";
+  else reflect(popup, false);
   if (begin) show();
   if (begin) point();
 

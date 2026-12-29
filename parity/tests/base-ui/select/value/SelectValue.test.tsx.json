@@ -1,14 +1,18 @@
 {
   "source": "packages/react/src/select/value/SelectValue.test.tsx",
   "cases": {
-    "<Select.Value /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
+    "<Select.Value /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > names and attributes > forwards props, class and style to every part"
+    },
     "<Select.Value /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Select.Value /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
-    "<Select.Value /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
+    "<Select.Value /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > names and attributes > forwards props, class and style to every part"
+    },
     "<Select.Value /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
@@ -39,7 +43,9 @@
     "<Select.Value /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
       "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
     },
-    "<Select.Value /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
+    "<Select.Value /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > names and attributes > forwards props, class and style to every part"
+    },
     "<Select.Value /> > prop: children > accepts a function with a value parameter": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > values and labels > children as a function write the value"
     },
@@ -139,7 +145,9 @@
     "<Select.Value /> > prop: placeholder > null item label in items takes precedence over placeholder": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > choosing > a click selects, reports once and closes"
     },
-    "<Select.Value /> > prop: placeholder > uses placeholder when items have null value without label": "open",
+    "<Select.Value /> > prop: placeholder > uses placeholder when items have null value without label": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > names and attributes > an empty value counts as none, and shows its label or the placeholder"
+    },
     "<Select.Value /> > prop: placeholder > displays placeholder when object items do not have a null key": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > labels of a record and of several values, and the placeholder, may be elements"
     },

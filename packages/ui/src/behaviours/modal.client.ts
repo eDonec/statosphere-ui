@@ -21,7 +21,9 @@ export default (dialog: HTMLDialogElement, { open, trap, first, last }: ModalOpt
     document.addEventListener(
       name,
       (event) => {
-        dialog.autofocus = first === false || ("pointerType" in event && event.pointerType === "touch" && !dialog.querySelector("[autofocus]"));
+        const quiet = first === false || ("pointerType" in event && event.pointerType === "touch" && !dialog.querySelector("[autofocus]:not([aria-hidden])"));
+        dialog.autofocus = quiet;
+        dialog.querySelector(":scope > [aria-hidden]")?.toggleAttribute("autofocus", quiet && !loose);
       },
       { signal, capture: true },
     );
@@ -50,6 +52,7 @@ export default (dialog: HTMLDialogElement, { open, trap, first, last }: ModalOpt
       if (shown) {
         if (loose && first === false) source?.focus({ preventScroll: true });
         else if (loose) start?.focus();
+        else if (dialog.autofocus) dialog.focus({ preventScroll: true });
       } else if (last !== undefined) leave(last, source);
       else if (start && active === start) source?.focus();
       else if (active === document.body && !source?.checkVisibility()) {

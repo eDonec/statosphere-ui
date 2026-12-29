@@ -1,14 +1,18 @@
 {
   "source": "packages/react/src/select/scroll-down-arrow/SelectScrollDownArrow.test.tsx",
   "cases": {
-    "<Select.ScrollDownArrow /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
+    "<Select.ScrollDownArrow /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > names and attributes > forwards props, class and style to every part"
+    },
     "<Select.ScrollDownArrow /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Select.ScrollDownArrow /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
-    "<Select.ScrollDownArrow /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
+    "<Select.ScrollDownArrow /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > names and attributes > forwards props, class and style to every part"
+    },
     "<Select.ScrollDownArrow /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
@@ -39,8 +43,14 @@
     "<Select.ScrollDownArrow /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
       "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
     },
-    "<Select.ScrollDownArrow /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Select.ScrollDownArrow /> > snaps hover scrolling to the true bottom when the remaining space is fractional": "open",
-    "<Select.ScrollDownArrow /> > keeps advancing when the next item bottom is fractionally within the visible bottom": "open"
+    "<Select.ScrollDownArrow /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > names and attributes > forwards props, class and style to every part"
+    },
+    "<Select.ScrollDownArrow /> > snaps hover scrolling to the true bottom when the remaining space is fractional": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > placing under odd conditions > rows of a broken height: a short list stays on the value, a long one scrolls to its true ends"
+    },
+    "<Select.ScrollDownArrow /> > keeps advancing when the next item bottom is fractionally within the visible bottom": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > placing under odd conditions > rows of a broken height: a short list stays on the value, a long one scrolls to its true ends"
+    }
   }
 }

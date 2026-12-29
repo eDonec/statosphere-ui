@@ -20,16 +20,20 @@ export interface ChoiceOptions {
   show(): void;
   hide(): void;
   isOpen(): boolean;
+  fixed(): boolean;
+  prune?: boolean;
   type?(text: string): void;
 }
 
-export function choice({ store, list, signal, render, show, hide, isOpen, type }: ChoiceOptions): Choice {
+export function choice({ store, list, signal, render, show, hide, isOpen, fixed, prune, type }: ChoiceOptions): Choice {
   const options = (): HTMLElement[] => [...list.querySelectorAll<HTMLElement>("[role=option]")];
   const optionOf = (key: string): HTMLElement | undefined => options().find((option) => option.dataset.value === key);
   const keys = (): string[] => [...store.selectedOptions].map((option) => option.value);
   const labels = new Map([...store.options].map((option) => [option.value, option.label]));
   const jsons = new Map([...store.options].map((option) => [option.value, option.dataset.json]));
   let kept = keys();
+  const first = kept;
+  let had = new Set<string>();
 
   const write = (next: readonly string[]): void => {
     for (const key of next) {
@@ -67,6 +71,7 @@ export function choice({ store, list, signal, render, show, hide, isOpen, type }
     return agreed;
   };
   const fill = (): void => {
+    had = new Set(options().map((option) => option.dataset.value!));
     for (const option of options()) if (![...store.options].some((other) => other.value === option.dataset.value)) store.append(new Option(nameOf(option), option.dataset.value, false, false));
   };
 
@@ -77,7 +82,7 @@ export function choice({ store, list, signal, render, show, hide, isOpen, type }
       event.stopImmediatePropagation();
       const next = keys();
       write(kept);
-      commit(next);
+      if (!fixed()) commit(next);
     },
     { signal, capture: true },
   );
@@ -96,8 +101,10 @@ export function choice({ store, list, signal, render, show, hide, isOpen, type }
   });
   follow.observe(store, { attributeFilter: ["data-value", "data-open", "data-input"] });
   const rows = new MutationObserver(() => {
+    const gone = prune && kept.some((key) => key && had.has(key) && !optionOf(key));
     fill();
-    update();
+    if (gone) commit(store.multiple ? kept.filter(optionOf) : [first.find(optionOf) ?? ""]);
+    else update();
   });
   rows.observe(list, { childList: true, subtree: true });
   signal.addEventListener("abort", () => {

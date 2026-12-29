@@ -27,6 +27,7 @@ interface Root {
 const SelectContext = $context<Root>();
 
 export interface SelectProps<Value, Multiple extends boolean = boolean> {
+  id?: string;
   items?: Items<Value>;
   value?: Value | null | readonly Value[];
   defaultValue?: Value | null | readonly Value[];
@@ -50,6 +51,7 @@ export interface SelectProps<Value, Multiple extends boolean = boolean> {
 }
 
 export function Select<Value, Multiple extends boolean = false>({
+  id: own,
   items,
   value,
   defaultValue = null,
@@ -78,7 +80,7 @@ export function Select<Value, Multiple extends boolean = false>({
   const key = (one: unknown): string => (one !== null && itemToStringValue ? itemToStringValue(one as Value) : keyOf(one));
   const label = (one: unknown): Children | undefined => (one !== null && itemToStringLabel ? itemToStringLabel(one as Value) : labelOf(one, items as Items<unknown> | undefined));
   const same = (item: unknown, one: unknown): boolean => (isItemEqualToValue && item !== null ? isItemEqualToValue(item as Value, one as Value) : key(item) === key(one));
-  const root: Root = { id, labels: { trigger: `${id}-trigger` }, picked, items: items as Items<unknown> | undefined, label, key, same, multiple, modal, plain: !highlightItemOnHover, begin: open ?? defaultOpen, disabled, readOnly, required };
+  const root: Root = { id, labels: { trigger: own ?? `${id}-trigger` }, picked, items: items as Items<unknown> | undefined, label, key, same, multiple, modal, plain: !highlightItemOnHover, begin: open ?? defaultOpen, disabled, readOnly, required };
   const stored = picked.length || multiple ? picked.map((one) => ({ key: key(one), label: textOf(label(one), key(one)), json: jsonOf(one) })) : [{ key: "", label: "", json: "null" }];
   return (
     <SelectContext.Provider value={root}>
@@ -147,7 +149,7 @@ export function SelectTrigger({ class: look, size = "default", id: own, style, c
     <button
       type="button"
       role="combobox"
-      id={own ?? `${id}-trigger`}
+      id={labels.trigger}
       aria-haspopup="listbox"
       aria-expanded="false"
       aria-controls={`${id}-list`}
@@ -209,7 +211,7 @@ export function SelectContent({ class: look, side = "bottom", sideOffset = 4, al
         aria-labelledby={labels.trigger}
         aria-multiselectable={multiple || undefined}
         class="outline-none"
-        use={select.with({ plain: plain || undefined, begin: begin || undefined })}
+        use={select.with({ of: id, plain: plain || undefined, begin: begin || undefined })}
       >
         {children}
       </div>

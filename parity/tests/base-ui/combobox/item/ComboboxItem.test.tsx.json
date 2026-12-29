@@ -1,14 +1,18 @@
 {
   "source": "packages/react/src/combobox/item/ComboboxItem.test.tsx",
   "cases": {
-    "<Combobox.Item /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
+    "<Combobox.Item /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > forwards props, class and style to every part"
+    },
     "<Combobox.Item /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Combobox.Item /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
-    "<Combobox.Item /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
+    "<Combobox.Item /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > forwards props, class and style to every part"
+    },
     "<Combobox.Item /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
@@ -39,20 +43,30 @@
     "<Combobox.Item /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
       "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
     },
-    "<Combobox.Item /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
+    "<Combobox.Item /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > forwards props, class and style to every part"
+    },
     "<Combobox.Item /> > selects item and closes in single mode": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > choosing > a click selects, fills, reports once and closes"
     },
-    "<Combobox.Item /> > prop: onClick > calls onClick when clicked with a pointer": "open",
-    "<Combobox.Item /> > prop: onClick > calls onClick when selected with Enter key (via root interaction)": "open",
-    "<Combobox.Item /> > prop: onClick > does not select the item when onClick prevents Base UI handler": "open",
+    "<Combobox.Item /> > prop: onClick > calls onClick when clicked with a pointer": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > onClick and links in an item > onClick runs by pointer and by Enter, and refuses with preventDefault()"
+    },
+    "<Combobox.Item /> > prop: onClick > calls onClick when selected with Enter key (via root interaction)": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > onClick and links in an item > onClick runs by pointer and by Enter, and refuses with preventDefault()"
+    },
+    "<Combobox.Item /> > prop: onClick > does not select the item when onClick prevents Base UI handler": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > onClick and links in an item > onClick runs by pointer and by Enter, and refuses with preventDefault()"
+    },
     "<Combobox.Item /> > does not select disabled item": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > choosing > a disabled item takes the highlight and nothing else"
     },
     "<Combobox.Item /> > Enter selects highlighted item": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > choosing > Enter selects the highlighted item and does not submit"
     },
-    "<Combobox.Item /> > keeps the input focused after selecting an item with touch": "open",
+    "<Combobox.Item /> > keeps the input focused after selecting an item with touch": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > by touch > the input keeps the focus after a choice"
+    },
     "<Combobox.Item /> > prevents default on mousedown so pointer selection does not steal input focus": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > choosing > a click selects, fills, reports once and closes"
     },
@@ -62,14 +76,20 @@
     "<Combobox.Item /> > reflects selected value with aria-selected when reopening": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > opening > defaultOpen opens without a highlight"
     },
-    "<Combobox.Item /> > link handling > clicking a link inside an item does not select or close (anchor with href)": "open",
-    "<Combobox.Item /> > link handling > clicking a hash link inside an item does not select and closes popup (anchor with #hash)": "open",
-    "<Combobox.Item /> > link handling > clicking an anchor without href behaves like normal item (selects and closes)": "open",
+    "<Combobox.Item /> > link handling > clicking a link inside an item does not select or close (anchor with href)": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > onClick and links in an item > a link goes its way, a link in the page closes, an anchor without address chooses"
+    },
+    "<Combobox.Item /> > link handling > clicking a hash link inside an item does not select and closes popup (anchor with #hash)": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > onClick and links in an item > a link goes its way, a link in the page closes, an anchor without address chooses"
+    },
+    "<Combobox.Item /> > link handling > clicking an anchor without href behaves like normal item (selects and closes)": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > onClick and links in an item > a link goes its way, a link in the page closes, an anchor without address chooses"
+    },
     "<Combobox.Item /> > virtualized without explicit index > selects the highlighted filtered item with the keyboard after filtering": {
-      "excluded": "shadcn's component does not expose this option (virtualized) and passes it nowhere."
+      "excluded": "The list of a virtualized combobox is drawn by `Combobox.useFilteredItems`, a React hook that shadcn/ui does not export. All rows are in the page here."
     },
     "<Combobox.Item /> > virtualized without explicit index > selects the clicked filtered item after filtering": {
-      "excluded": "shadcn's component does not expose this option (virtualized) and passes it nowhere."
+      "excluded": "The list of a virtualized combobox is drawn by `Combobox.useFilteredItems`, a React hook that shadcn/ui does not export. All rows are in the page here."
     },
     "<Combobox.Item /> > item re-renders on keystroke > does not re-render still-mounted items when filtering keeps the same membership": {
       "excluded": "Tests re-render counts, which exist in React only."

@@ -1,52 +1,140 @@
 {
   "source": "packages/react/src/combobox/trigger/ComboboxTrigger.test.tsx",
   "cases": {
-    "<Combobox.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
-    "<Combobox.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Combobox.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
-    "<Combobox.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
-    "<Combobox.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Combobox.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Combobox.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > forwards props, class and style to every part"
+    },
+    "<Combobox.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Combobox.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Combobox.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > forwards props, class and style to every part"
+    },
+    "<Combobox.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Combobox.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
     "<Combobox.Trigger /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Combobox.Trigger /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Combobox.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Combobox.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
-    "<Combobox.Trigger /> > Base UI component API > prop: render > should pass the ref to the custom component": "open",
-    "<Combobox.Trigger /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": "open",
-    "<Combobox.Trigger /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Combobox.Trigger /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
-    "<Combobox.Trigger /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Combobox.Trigger /> > sets tabIndex to -1 when not used as the main anchor": "open",
-    "<Combobox.Trigger /> > prop: disabled > should render aria-disabled attribute when disabled": "open",
-    "<Combobox.Trigger /> > prop: disabled > should inherit disabled state from ComboboxRoot": "open",
-    "<Combobox.Trigger /> > prop: disabled > should inherit disabled state from Field.Root": "open",
-    "<Combobox.Trigger /> > prop: disabled > should not open popup when disabled": "open",
-    "<Combobox.Trigger /> > prop: disabled > should prioritize local disabled over root disabled": "open",
-    "<Combobox.Trigger /> > prop: readOnly > should not open popup when readOnly": "open",
-    "<Combobox.Trigger /> > prop: readOnly > should not toggle when readOnly=false (control)": "open",
-    "<Combobox.Trigger /> > interaction behavior > should toggle popup when enabled": "open",
-    "<Combobox.Trigger /> > interaction behavior > should call onOpenChange when toggling": "open",
-    "<Combobox.Trigger /> > interaction behavior > opens popup when pressing ArrowDown or ArrowUp": "open",
-    "<Combobox.Trigger /> > interaction behavior > does not open on ArrowDown/ArrowUp when reference is a textarea": "open",
-    "<Combobox.Trigger /> > interaction behavior > fires with reason trigger-press when Trigger is clicked": "open",
-    "<Combobox.Trigger /> > drag selection > commits selection when the input is outside the popup": "open",
-    "<Combobox.Trigger /> > drag selection > commits selection when the input is inside the popup and the pointer is released over an item": "open",
-    "<Combobox.Trigger /> > drag selection > does not commit selection if the pointer never hovers the item": "open",
-    "<Combobox.Trigger /> > cancel-open > closes the popup when mouseup occurs outside the trigger bounds": "open",
-    "<Combobox.Trigger /> > cancel-open > keeps the popup open when mouseup remains near the trigger bounds": "open",
-    "<Combobox.Trigger /> > aria attributes > sets aria-required attribute when required (input inside popup)": "open",
-    "<Combobox.Trigger /> > aria attributes > does not set aria-required attribute when the input is outside the popup": "open",
-    "<Combobox.Trigger /> > aria attributes > sets all aria attributes on the input when closed": "open",
-    "<Combobox.Trigger /> > aria attributes > sets all aria attributes on the trigger when open": "open",
-    "<Combobox.Trigger /> > typeahead > selects item when typing on focused trigger (input inside popup)": "open",
-    "<Combobox.Trigger /> > typeahead > selects item when typing after the popup has been opened and closed (items prop)": "open",
-    "<Combobox.Trigger /> > data state attributes > sets data-popup-side to the current popup side": "open",
-    "<Combobox.Trigger /> > data state attributes > toggles data-list-empty when the filtered list is empty": "open",
-    "<Combobox.Trigger /> > data state attributes > has data-placeholder when no value is selected": "open",
-    "<Combobox.Trigger /> > data state attributes > does not have data-placeholder when value is selected": "open",
-    "<Combobox.Trigger /> > data state attributes > has data-placeholder when multiple mode has empty array": "open",
-    "<Combobox.Trigger /> > data state attributes > does not have data-placeholder when multiple mode has a default value": "open"
+    "<Combobox.Trigger /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Combobox.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Combobox.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Combobox.Trigger /> > Base UI component API > prop: render > should pass the ref to the custom component": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Combobox.Trigger /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
+      "excluded": "Tests the forwarding of a React ref."
+    },
+    "<Combobox.Trigger /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
+    "<Combobox.Trigger /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
+    },
+    "<Combobox.Trigger /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > forwards props, class and style to every part"
+    },
+    "<Combobox.Trigger /> > sets tabIndex to -1 when not used as the main anchor": {
+      "covered": "packages/ui/test/browser/combobox.test.ts > Combobox > opening > a click on the input or the button opens, the button closes"
+    },
+    "<Combobox.Trigger /> > prop: disabled > should render aria-disabled attribute when disabled": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > the trigger > disabled and read-only ones do not open"
+    },
+    "<Combobox.Trigger /> > prop: disabled > should inherit disabled state from ComboboxRoot": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > the trigger > disabled and read-only ones do not open"
+    },
+    "<Combobox.Trigger /> > prop: disabled > should inherit disabled state from Field.Root": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Combobox.Trigger /> > prop: disabled > should not open popup when disabled": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > the trigger > disabled and read-only ones do not open"
+    },
+    "<Combobox.Trigger /> > prop: disabled > should prioritize local disabled over root disabled": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > names and attributes > the input takes disabled itself"
+    },
+    "<Combobox.Trigger /> > prop: readOnly > should not open popup when readOnly": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > the trigger > disabled and read-only ones do not open"
+    },
+    "<Combobox.Trigger /> > prop: readOnly > should not toggle when readOnly=false (control)": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > opening > a click on the input or the button opens, the button closes"
+    },
+    "<Combobox.Trigger /> > interaction behavior > should toggle popup when enabled": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > opening > a click on the input or the button opens, the button closes"
+    },
+    "<Combobox.Trigger /> > interaction behavior > should call onOpenChange when toggling": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Combobox.Trigger /> > interaction behavior > opens popup when pressing ArrowDown or ArrowUp": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > the trigger > ArrowDown and ArrowUp open it"
+    },
+    "<Combobox.Trigger /> > interaction behavior > does not open on ArrowDown/ArrowUp when reference is a textarea": {
+      "excluded": "Tests a textarea that Base UI's hook takes for the trigger. The trigger is always a button here."
+    },
+    "<Combobox.Trigger /> > interaction behavior > fires with reason trigger-press when Trigger is clicked": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Combobox.Trigger /> > drag selection > commits selection when the input is outside the popup": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > the trigger > press, drag to an item and release picks it (Basic)"
+    },
+    "<Combobox.Trigger /> > drag selection > commits selection when the input is inside the popup and the pointer is released over an item": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > the trigger > press, drag to an item and release picks it (Popup)"
+    },
+    "<Combobox.Trigger /> > drag selection > does not commit selection if the pointer never hovers the item": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > the trigger > a release over an item that the pointer never moved over picks nothing (Popup)"
+    },
+    "<Combobox.Trigger /> > cancel-open > closes the popup when mouseup occurs outside the trigger bounds": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > the trigger > press, drag outside and release closes, near the trigger it stays"
+    },
+    "<Combobox.Trigger /> > cancel-open > keeps the popup open when mouseup remains near the trigger bounds": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > the trigger > press, drag outside and release closes, near the trigger it stays"
+    },
+    "<Combobox.Trigger /> > aria attributes > sets aria-required attribute when required (input inside popup)": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > names and attributes > the trigger with the input in the popup"
+    },
+    "<Combobox.Trigger /> > aria attributes > does not set aria-required attribute when the input is outside the popup": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > the trigger > press, drag to an item and release picks it (Basic)"
+    },
+    "<Combobox.Trigger /> > aria attributes > sets all aria attributes on the input when closed": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > says what it is"
+    },
+    "<Combobox.Trigger /> > aria attributes > sets all aria attributes on the trigger when open": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > names and attributes > the trigger with the input in the popup"
+    },
+    "<Combobox.Trigger /> > typeahead > selects item when typing on focused trigger (input inside popup)": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > the input in the popup > letters on the closed trigger select"
+    },
+    "<Combobox.Trigger /> > typeahead > selects item when typing after the popup has been opened and closed (items prop)": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > the trigger > ArrowDown and ArrowUp open it"
+    },
+    "<Combobox.Trigger /> > data state attributes > sets data-popup-side to the current popup side": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > names and attributes > data-popup-side tells the side while it is open"
+    },
+    "<Combobox.Trigger /> > data state attributes > toggles data-list-empty when the filtered list is empty": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > names and attributes > the trigger with the input in the popup"
+    },
+    "<Combobox.Trigger /> > data state attributes > has data-placeholder when no value is selected": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > names and attributes > data-placeholder says that nothing is picked"
+    },
+    "<Combobox.Trigger /> > data state attributes > does not have data-placeholder when value is selected": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > names and attributes > data-placeholder says that nothing is picked"
+    },
+    "<Combobox.Trigger /> > data state attributes > has data-placeholder when multiple mode has empty array": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > names and attributes > data-placeholder says that nothing is picked"
+    },
+    "<Combobox.Trigger /> > data state attributes > does not have data-placeholder when multiple mode has a default value": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > names and attributes > data-placeholder says that nothing is picked"
+    }
   }
 }

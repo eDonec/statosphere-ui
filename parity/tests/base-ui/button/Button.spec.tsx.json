@@ -1,6 +1,8 @@
 {
   "source": "packages/react/src/button/Button.spec.tsx",
   "cases": {
-    "types": "open"
+    "types": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    }
   }
 }

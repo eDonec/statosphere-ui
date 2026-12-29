@@ -1,14 +1,18 @@
 {
   "source": "packages/react/src/select/popup/SelectPopup.test.tsx",
   "cases": {
-    "<Select.Popup /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
+    "<Select.Popup /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > names and attributes > forwards props, class and style to every part"
+    },
     "<Select.Popup /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Select.Popup /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
-    "<Select.Popup /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
+    "<Select.Popup /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > names and attributes > forwards props, class and style to every part"
+    },
     "<Select.Popup /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
@@ -39,7 +43,9 @@
     "<Select.Popup /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
       "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
     },
-    "<Select.Popup /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
+    "<Select.Popup /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > names and attributes > forwards props, class and style to every part"
+    },
     "<Select.Popup /> > has aria attributes when no Select.List is present": {
       "excluded": "shadcn's component does not expose this option (Select.List) and passes it nowhere."
     },
@@ -49,15 +55,21 @@
     "<Select.Popup /> > restores transform-related inline styles after measurement": {
       "excluded": "Tests that Base UI puts back a transform which it takes off to measure the popup. Ours measures the size of the layout, which no transform changes, and writes none."
     },
-    "<Select.Popup /> > keeps alignItemWithTrigger active at browser zoom": "open",
+    "<Select.Popup /> > keeps alignItemWithTrigger active at browser zoom": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > placing under odd conditions > the selected text lies on the value at a zoom of 0.9, and the list grows"
+    },
     "<Select.Popup /> > aligns the selected item with the trigger inline start in ltr": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > placing > the selected text lies on the value in Aligned, again after reopening"
     },
-    "<Select.Popup /> > aligns the selected item with the trigger inline start in ltr when popup padding shifts the item text": "open",
+    "<Select.Popup /> > aligns the selected item with the trigger inline start in ltr when popup padding shifts the item text": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > placing under odd conditions > a padding of the popup does not shift the text"
+    },
     "<Select.Popup /> > aligns the selected item with the trigger inline end in rtl": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > placing > the selected text lies on the value in AlignedRtl, again after reopening"
     },
-    "<Select.Popup /> > aligns the popup with the trigger inline end in rtl when no selected item text is available": "open",
+    "<Select.Popup /> > aligns the popup with the trigger inline end in rtl when no selected item text is available": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > placing under odd conditions > without a selected row the popup begins where the trigger begins (AlignedNoneRtl)"
+    },
     "<Select.Popup /> > keeps item text aligned with the trigger after reopening": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > placing > the selected text lies on the value in Aligned, again after reopening"
     },
@@ -67,9 +79,15 @@
     "<Select.Popup /> > rtl alignment > seeds anchor width from the custom anchor on first open": {
       "excluded": "shadcn's component does not expose this option (anchor) and passes it nowhere."
     },
-    "<Select.Popup /> > keeps scrolling the aligned list at browser zoom after the popup fills the available height": "open",
-    "<Select.Popup /> > treats short popups as top-positioned when maxScrollTop is off by 1px": "open",
-    "<Select.Popup /> > keeps alignItemWithTrigger active when the aligned height is fractionally below minHeight": "open",
+    "<Select.Popup /> > keeps scrolling the aligned list at browser zoom after the popup fills the available height": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > placing under odd conditions > the selected text lies on the value at a zoom of 0.9, and the list grows"
+    },
+    "<Select.Popup /> > treats short popups as top-positioned when maxScrollTop is off by 1px": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > placing under odd conditions > rows of a broken height: a short list stays on the value, a long one scrolls to its true ends"
+    },
+    "<Select.Popup /> > keeps alignItemWithTrigger active when the aligned height is fractionally below minHeight": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > placing under odd conditions > rows of a broken height: a short list stays on the value, a long one scrolls to its true ends"
+    },
     "<Select.Popup /> > prop: finalFocus > should focus the trigger by default when closed": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > opening > Escape closes and focus returns"
     },

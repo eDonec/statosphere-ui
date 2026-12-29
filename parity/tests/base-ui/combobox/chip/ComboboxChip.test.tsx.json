@@ -1,14 +1,18 @@
 {
   "source": "packages/react/src/combobox/chip/ComboboxChip.test.tsx",
   "cases": {
-    "<Combobox.Chip /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
+    "<Combobox.Chip /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > forwards props, class and style to every part"
+    },
     "<Combobox.Chip /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Combobox.Chip /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
-    "<Combobox.Chip /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
+    "<Combobox.Chip /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > forwards props, class and style to every part"
+    },
     "<Combobox.Chip /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
@@ -39,30 +43,56 @@
     "<Combobox.Chip /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
       "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
     },
-    "<Combobox.Chip /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
+    "<Combobox.Chip /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > forwards props, class and style to every part"
+    },
     "<Combobox.Chip /> > prop: disabled > should render aria-disabled attribute when disabled": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips > disabled and read-only chips stay"
     },
-    "<Combobox.Chip /> > prop: disabled > should prevent keyboard navigation when disabled": "open",
-    "<Combobox.Chip /> > prop: disabled > should prevent deletion when disabled": "open",
-    "<Combobox.Chip /> > prop: disabled > should prevent mouse interactions when disabled": "open",
-    "<Combobox.Chip /> > prop: disabled > should prevent focus when disabled": "open",
-    "<Combobox.Chip /> > prop: readOnly > should render aria-readonly attribute when readOnly": "open",
-    "<Combobox.Chip /> > prop: readOnly > should prevent deletion when readOnly": "open",
-    "<Combobox.Chip /> > prop: readOnly > should prevent navigation when readOnly and also prevent deletion": "open",
-    "<Combobox.Chip /> > prop: readOnly > should focus when readOnly": "open",
-    "<Combobox.Chip /> > interaction behavior > does not dismiss the popup when clicking a chip (outsidePress is blocked)": "open",
-    "<Combobox.Chip /> > interaction behavior > closes the popup when a chip receives focus": "open",
+    "<Combobox.Chip /> > prop: disabled > should prevent keyboard navigation when disabled": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips and presses > a disabled chip takes no focus and no key, a read-only one takes the focus alone"
+    },
+    "<Combobox.Chip /> > prop: disabled > should prevent deletion when disabled": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips and presses > a disabled chip takes no focus and no key, a read-only one takes the focus alone"
+    },
+    "<Combobox.Chip /> > prop: disabled > should prevent mouse interactions when disabled": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips and presses > a disabled chip takes no focus and no key, a read-only one takes the focus alone"
+    },
+    "<Combobox.Chip /> > prop: disabled > should prevent focus when disabled": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips and presses > a disabled chip takes no focus and no key, a read-only one takes the focus alone"
+    },
+    "<Combobox.Chip /> > prop: readOnly > should render aria-readonly attribute when readOnly": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips and presses > a disabled chip takes no focus and no key, a read-only one takes the focus alone"
+    },
+    "<Combobox.Chip /> > prop: readOnly > should prevent deletion when readOnly": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips and presses > a disabled chip takes no focus and no key, a read-only one takes the focus alone"
+    },
+    "<Combobox.Chip /> > prop: readOnly > should prevent navigation when readOnly and also prevent deletion": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips and presses > a disabled chip takes no focus and no key, a read-only one takes the focus alone"
+    },
+    "<Combobox.Chip /> > prop: readOnly > should focus when readOnly": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips and presses > a disabled chip takes no focus and no key, a read-only one takes the focus alone"
+    },
+    "<Combobox.Chip /> > interaction behavior > does not dismiss the popup when clicking a chip (outsidePress is blocked)": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips and presses > a press on a chip focuses the input and opens, unless the page prevents it"
+    },
+    "<Combobox.Chip /> > interaction behavior > closes the popup when a chip receives focus": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips and presses > a chip that gets the focus closes the list"
+    },
     "<Combobox.Chip /> > interaction behavior > should handle keyboard navigation when enabled": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips > the arrows walk over the chips in MultipleTwo"
     },
     "<Combobox.Chip /> > interaction behavior > mirrors chip keyboard navigation in RTL mode": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips > the arrows walk over the chips in MultipleRtl"
     },
-    "<Combobox.Chip /> > interaction behavior > should navigate through only rendered chips": "open",
+    "<Combobox.Chip /> > interaction behavior > should navigate through only rendered chips": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips and presses > the arrows and Backspace go by the chips that are shown"
+    },
     "<Combobox.Chip /> > interaction behavior > should handle deletion when enabled": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips > keys on a chip"
     },
-    "<Combobox.Chip /> > interaction behavior > should focus input on mouse down when enabled": "open"
+    "<Combobox.Chip /> > interaction behavior > should focus input on mouse down when enabled": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips and presses > a press on a chip focuses the input and opens, unless the page prevents it"
+    }
   }
 }

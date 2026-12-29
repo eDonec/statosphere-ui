@@ -1,6 +1,8 @@
 {
   "source": "packages/react/src/combobox/status/ComboboxStatus.iOS.test.tsx",
   "cases": {
-    "<Combobox.Status /> iOS > skips the initial text mutation": "open"
+    "<Combobox.Status /> iOS > skips the initial text mutation": {
+      "excluded": "Base UI's Status is a part of its own that shadcn/ui does not export."
+    }
   }
 }

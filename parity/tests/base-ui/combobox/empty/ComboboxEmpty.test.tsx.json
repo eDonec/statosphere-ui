@@ -1,14 +1,18 @@
 {
   "source": "packages/react/src/combobox/empty/ComboboxEmpty.test.tsx",
   "cases": {
-    "<Combobox.Empty /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
+    "<Combobox.Empty /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > forwards props, class and style to every part"
+    },
     "<Combobox.Empty /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Combobox.Empty /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
-    "<Combobox.Empty /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
+    "<Combobox.Empty /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > forwards props, class and style to every part"
+    },
     "<Combobox.Empty /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
@@ -39,7 +43,9 @@
     "<Combobox.Empty /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
       "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
     },
-    "<Combobox.Empty /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
+    "<Combobox.Empty /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > forwards props, class and style to every part"
+    },
     "<Combobox.Empty /> > renders when there are no filtered items": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > typing > filters without regard to case or accents, and says when nothing is left"
     },
@@ -52,8 +58,14 @@
     "<Combobox.Empty /> > does not render when the search query matches an item": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > typing > filters without regard to case or accents, and says when nothing is left"
     },
-    "<Combobox.Empty /> > a11y > removes the initial text mutation after the reset delay": "open",
-    "<Combobox.Empty /> > a11y > updates the live region immediately when the empty content appears after mount": "open",
-    "<Combobox.Empty /> > a11y > preserves a custom render prop on the visible element": "open"
+    "<Combobox.Empty /> > a11y > removes the initial text mutation after the reset delay": {
+      "excluded": "Tests a mark that Base UI adds to the text for a moment, because React mounts the live region together with its text. The region is in the page before its text shows here."
+    },
+    "<Combobox.Empty /> > a11y > updates the live region immediately when the empty content appears after mount": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > typing > filters without regard to case or accents, and says when nothing is left"
+    },
+    "<Combobox.Empty /> > a11y > preserves a custom render prop on the visible element": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    }
   }
 }

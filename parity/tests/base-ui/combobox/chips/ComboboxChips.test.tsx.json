@@ -1,14 +1,18 @@
 {
   "source": "packages/react/src/combobox/chips/ComboboxChips.test.tsx",
   "cases": {
-    "<Combobox.Chips /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
+    "<Combobox.Chips /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > forwards props, class and style to every part"
+    },
     "<Combobox.Chips /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Combobox.Chips /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
-    "<Combobox.Chips /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
+    "<Combobox.Chips /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > forwards props, class and style to every part"
+    },
     "<Combobox.Chips /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
@@ -39,7 +43,9 @@
     "<Combobox.Chips /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
       "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
     },
-    "<Combobox.Chips /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
+    "<Combobox.Chips /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > forwards props, class and style to every part"
+    },
     "<Combobox.Chips /> > does not set role=\"toolbar\" when there are no chips": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips > picking a match clears the text and closes"
     },
@@ -49,13 +55,23 @@
     "<Combobox.Chips /> > focuses the input when clicking anywhere in the Chips area": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips > a press between the chips focuses the input and opens"
     },
-    "<Combobox.Chips /> > lets onMouseDown prevent the built-in focus and open behavior": "open",
-    "<Combobox.Chips /> > lets nested chip onMouseDown prevent the built-in focus and open behavior": "open",
-    "<Combobox.Chips /> > lets nested chip onContextMenu call preventBaseUIHandler": "open",
-    "<Combobox.Chips /> > does not treat chip remove presses as chips-area presses": "open",
+    "<Combobox.Chips /> > lets onMouseDown prevent the built-in focus and open behavior": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips and presses > a press on a chip focuses the input and opens, unless the page prevents it"
+    },
+    "<Combobox.Chips /> > lets nested chip onMouseDown prevent the built-in focus and open behavior": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips and presses > a press on a chip focuses the input and opens, unless the page prevents it"
+    },
+    "<Combobox.Chips /> > lets nested chip onContextMenu call preventBaseUIHandler": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips and presses > a right click on a chip does nothing"
+    },
+    "<Combobox.Chips /> > does not treat chip remove presses as chips-area presses": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips and presses > the button of a chip neither opens nor closes the list, nor clicks the chip"
+    },
     "<Combobox.Chips /> > does not focus or open when disabled by Field.Root": {
       "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
     },
-    "<Combobox.Chips /> > does not focus or open when readOnly": "open"
+    "<Combobox.Chips /> > does not focus or open when readOnly": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips and presses > a disabled chip takes no focus and no key, a read-only one takes the focus alone"
+    }
   }
 }

@@ -1,5 +1,5 @@
 import type { Locator, Page } from "@playwright/test";
-import { expect, settled, test } from "./support.ts";
+import { expect, restyle, settled, test } from "./support.ts";
 
 const trigger = (page: Page, name = "Fruit"): Locator => page.getByRole("combobox", { name });
 const option = (page: Page, name: string): Locator => page.getByRole("option", { name, exact: true });
@@ -688,5 +688,332 @@ test.describe("Select", () => {
     await expect(trigger(page)).toHaveText("Cherry");
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).toBeHidden();
+  });
+
+  test.describe("rows that change", () => {
+    const drop = (page: Page, value: string): Promise<void> => list(page).evaluate((element, key) => element.querySelector(`[data-value="${key}"]`)!.remove(), value);
+    const dropHidden = (page: Page, value: string): Promise<void> => page.locator(`[role=option][data-value="${value}"]`).evaluate((element) => element.remove());
+
+    test("the keys go over the rows that are left", async ({ page, visit }) => {
+      await visit("select/LongTop");
+      await open(page, "Row");
+      await list(page).evaluate((element) => [...element.querySelectorAll("[role=option]")].slice(1, 58).forEach((row) => row.remove()));
+      for (const name of ["Row 59", "Row 60", "Row 60"]) {
+        await page.keyboard.press("ArrowDown");
+        await expect(option(page, name)).toBeFocused();
+      }
+    });
+
+    test("a value whose row goes away falls back to the first value, then to none", async ({ page, visit, calls }) => {
+      await visit("select/Rest");
+      await trigger(page).click();
+      await option(page, "Cherry").click();
+      await dropHidden(page, "cherry");
+      await expect(trigger(page)).toHaveText("Banana");
+      await open(page);
+      await expect(option(page, "Banana")).toHaveAttribute("aria-selected", "true");
+      await drop(page, "banana");
+      await expect(trigger(page)).toHaveAttribute("data-placeholder", "");
+      await expect(trigger(page)).toHaveText("");
+      await expect(page.locator("[role=option][aria-selected=true]")).toHaveCount(0);
+      expect(await calls("change")).toEqual([["cherry"], ["banana"], [null]]);
+    });
+
+    test("a value whose row goes away is not picked again when the row comes back", async ({ page, visit }) => {
+      await visit("select/PlaceholderBelow");
+      await open(page);
+      await option(page, "Apple").click();
+      await open(page);
+      await list(page).evaluate((element) => {
+        const row = element.querySelector<HTMLElement>("[data-value=apple]")!;
+        row.remove();
+        setTimeout(() => element.append(row), 50);
+      });
+      await expect(option(page, "Apple")).toBeVisible();
+      await expect(option(page, "Apple")).toHaveAttribute("aria-selected", "false");
+      await expect(trigger(page)).toHaveText("Choose");
+    });
+
+    test("several values lose what goes away", async ({ page, visit, calls }) => {
+      await visit("select/MultipleDefault");
+      await dropHidden(page, "cherry");
+      await expect(trigger(page)).toHaveText("Apple");
+      await dropHidden(page, "apple");
+      await expect(trigger(page)).toHaveAttribute("data-placeholder", "");
+      await expect(page.locator("[role=option][aria-selected=true]")).toHaveCount(0);
+      expect(await calls("change")).toEqual([[["apple"]], [[]]]);
+    });
+  });
+
+  test.describe("names and attributes", () => {
+    test("the root names the trigger, the content the popup, and the field that is sent has a name of its own", async ({ page, visit }) => {
+      await visit("select/Named");
+      await expect(trigger(page)).toHaveId("mine");
+      await trigger(page).click();
+      await expect(page.locator("#own-popup")).toBeVisible();
+      await expect(list(page)).toHaveAttribute("aria-labelledby", "mine");
+      await expect(trigger(page)).toHaveAttribute("aria-expanded", "true");
+      await option(page, "Banana").click();
+      await expect(page.locator("#own-popup")).toBeHidden();
+      await expect(trigger(page)).toHaveText("Banana");
+      await visit("select/Bare");
+      await expect(store(page)).not.toHaveAttribute("name");
+      await expect(store(page)).toHaveAttribute("id", /-store$/);
+    });
+
+    test("an empty value counts as none, and shows its label or the placeholder", async ({ page, visit }) => {
+      for (const [name, text] of [["EmptyKey", "Default"], ["Basic", "Pick one"], ["NullLabel", "Choose"]] as const) {
+        await visit(`select/${name}`);
+        await expect(trigger(page)).toHaveAttribute("data-placeholder", "");
+        await expect(trigger(page)).toHaveText(text);
+      }
+    });
+
+    test("data-popup-side tells the side while it is open", async ({ page, visit }) => {
+      await visit("select/Offset");
+      await expect(trigger(page)).not.toHaveAttribute("data-popup-side");
+      await trigger(page).click();
+      await expect(trigger(page)).toHaveAttribute("data-popup-side", "right");
+      await page.keyboard.press("Escape");
+      await expect(trigger(page)).not.toHaveAttribute("data-popup-side");
+      await visit("select/Aligned");
+      await trigger(page).click();
+      await expect(trigger(page)).toHaveAttribute("data-popup-side", "none");
+    });
+
+    test("forwards props, class and style to every part", async ({ page, visit }) => {
+      await visit("select/Parts");
+      const roles = { trigger: "combobox", value: null, popup: "presentation", group: "group", label: "presentation", item: "option", separator: "separator" };
+      for (const [part, role] of Object.entries(roles)) {
+        const one = page.getByTestId(part);
+        await expect(one).toHaveAttribute("lang", "fr");
+        await expect(one).toHaveClass(/(^| )custom( |$)/);
+        await expect(one).toHaveCSS("color", "rgb(0, 128, 0)");
+        if (role) await expect(one).toHaveAttribute("role", role);
+      }
+    });
+  });
+
+  test.describe("clicks that are no press", () => {
+    test("a click selects without a highlight, a click by a program does not", async ({ page, visit, calls }) => {
+      await visit("select/NoHover");
+      await trigger(page).click();
+      await expect(option(page, "Apple")).not.toBeFocused();
+      await option(page, "Apple").evaluate((element: HTMLElement) => element.click());
+      expect(await calls("change")).toEqual([]);
+      await expect(list(page)).toBeVisible();
+      await option(page, "Banana").click();
+      await expect(trigger(page)).toHaveText("Banana");
+    });
+
+    for (const name of ["DisabledRoot", "ReadOnly"])
+      test(`nothing is chosen in a list that must not open (${name})`, async ({ page, visit, calls }) => {
+        await visit(`select/${name}`);
+        const before = await trigger(page).textContent();
+        await page.locator("[role=option][data-value=cherry]").dispatchEvent("click", { detail: 1 });
+        await store(page).evaluate((element: HTMLSelectElement) => {
+          element.value = "cherry";
+          element.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+        await expect(trigger(page)).toHaveText(before!);
+        await expect(store(page)).not.toHaveValue("cherry");
+        expect(await calls("change")).toEqual([]);
+      });
+
+    test("a quick release over the first item keeps the placeholder", async ({ page, visit, calls }) => {
+      await visit("select/Placeholder");
+      const at = await middle(trigger(page));
+      await page.mouse.move(at.x, at.y);
+      await page.mouse.down();
+      await expect(option(page, "Apple")).toBeFocused();
+      await page.mouse.move(at.x + 2, at.y + 1);
+      await page.mouse.up();
+      expect(await calls("change")).toEqual([]);
+      await expect(trigger(page)).toHaveText("Choose");
+    });
+
+    test("small movements over several items add up to a drag", async ({ page, visit, calls }) => {
+      await visit("select/DefaultBelow");
+      const at = await middle(trigger(page));
+      await page.mouse.move(at.x, at.y);
+      await page.mouse.down();
+      const to = await middle(option(page, "Cherry"));
+      await page.mouse.move(to.x, to.y - 6);
+      await page.mouse.move(to.x, to.y - 2);
+      await page.mouse.move(to.x, to.y + 3);
+      await page.mouse.up();
+      expect(await calls("change")).toEqual([["cherry"]]);
+    });
+  });
+
+  test.describe("placing under odd conditions", () => {
+    const words = (part: Locator): Promise<{ left: number; right: number; y: number }> =>
+      part.evaluate((element) => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        const box = range.getBoundingClientRect();
+        return { left: box.left, right: box.right, y: box.top + box.height / 2 };
+      });
+
+    for (const zoom of [0.9, 1.25])
+      test(`the selected text lies on the value at a zoom of ${zoom}, and the list grows`, async ({ page, visit }) => {
+        await visit("select/Aligned");
+        await page.evaluate((factor) => (document.documentElement.style.zoom = `${factor}`), zoom);
+        await trigger(page).click();
+        await expect(trigger(page)).toHaveAttribute("data-popup-side", "none");
+        const [text, value] = [await words(option(page, "Banana").locator("div")), await words(trigger(page).locator("[data-slot=select-value]"))];
+        expect(Math.abs(text.y - value.y)).toBeLessThan(1.5);
+        expect(Math.abs(text.left - value.left)).toBeLessThan(1.5);
+        await visit("select/LongMiddle");
+        await page.evaluate((factor) => (document.documentElement.style.zoom = `${factor}`), zoom);
+        await trigger(page, "Row").click();
+        await expect(trigger(page, "Row")).toHaveAttribute("data-popup-side", "none");
+        await list(page).evaluate((element) => element.scrollTo(0, element.scrollHeight));
+        await expect(option(page, "Row 60")).toBeInViewport();
+        await expect.poll(() => list(page).evaluate((element) => element.scrollHeight - element.clientHeight - element.scrollTop)).toBeLessThan(2);
+        const box = (await page.locator("[data-slot=select-content]").boundingBox())!;
+        expect(box.y).toBeGreaterThanOrEqual(0);
+        expect(box.y + box.height).toBeLessThanOrEqual(page.viewportSize()!.height);
+      });
+
+    test("a padding of the popup does not shift the text", async ({ page, visit }) => {
+      await visit("select/Aligned");
+      await restyle(page, "[data-slot=select-content] [role=option] { padding-inline-start: 37px !important; }");
+      await trigger(page).click();
+      const [text, value] = [await words(option(page, "Banana").locator("div")), await words(trigger(page).locator("[data-slot=select-value]"))];
+      expect(Math.abs(text.left - value.left)).toBeLessThan(1);
+    });
+
+    for (const [name, edge] of [["AlignedNone", "left"], ["AlignedNoneRtl", "right"]] as const)
+      test(`without a selected row the popup begins where the trigger begins (${name})`, async ({ page, visit }) => {
+        await visit(`select/${name}`);
+        await trigger(page).click();
+        const [popup, from] = [await middle(page.locator("[data-slot=select-content]")), await middle(trigger(page))];
+        expect(Math.abs(popup[edge] - from[edge])).toBeLessThan(1);
+      });
+
+    test("rows of a broken height: a short list stays on the value, a long one scrolls to its true ends", async ({ page, visit }) => {
+      const css = "[role=option] { height: 28.4px !important; }";
+      await visit("select/Aligned");
+      await restyle(page, css);
+      await trigger(page).click();
+      await expect(trigger(page)).toHaveAttribute("data-popup-side", "none");
+      const [text, value] = [await words(option(page, "Banana").locator("div")), await words(trigger(page).locator("[data-slot=select-value]"))];
+      expect(Math.abs(text.y - value.y)).toBeLessThan(1.5);
+      for (const way of ["up", "down"]) await expect(page.locator(`[data-slot=select-scroll-${way}-button]`)).toBeHidden();
+      await visit("select/LongMiddle");
+      await restyle(page, css);
+      await trigger(page, "Row").click();
+      const rest = (): Promise<number> => list(page).evaluate((element) => element.scrollHeight - element.clientHeight - element.scrollTop);
+      for (const [way, row, away] of [["down", "Row 60", -30], ["up", "Row 1", 30]] as const) {
+        const arrow = page.locator(`[data-slot=select-scroll-${way}-button]`);
+        const to = await middle(arrow);
+        await page.mouse.move(to.x, to.y + away);
+        await page.mouse.move(to.x, to.y, { steps: 3 });
+        await expect(option(page, row)).toBeInViewport({ timeout: 15000 });
+        await expect(arrow).toBeHidden();
+        expect(way === "down" ? await rest() : await list(page).evaluate((element) => element.scrollTop)).toBeLessThan(1);
+      }
+    });
+  });
+
+  test.describe("by touch", () => {
+    test.use({ hasTouch: true });
+
+    const locked = (page: Page): Promise<boolean> => page.evaluate(() => getComputedStyle(document.documentElement).overflowY === "hidden");
+
+    test("it opens below, again after closing, and leaves the scrolling", async ({ page, visit }) => {
+      await visit("select/Aligned");
+      const popup = page.locator("[data-slot=select-content]");
+      for (let round = 0; round < 2; round += 1) {
+        await trigger(page).tap();
+        await expect(list(page)).toBeVisible();
+        await expect(trigger(page)).toHaveAttribute("data-popup-side", "bottom");
+        const from = (await trigger(page).boundingBox())!;
+        expect((await popup.boundingBox())!.y).toBeGreaterThanOrEqual(from.y + from.height);
+        expect(await locked(page)).toBe(false);
+        await trigger(page).tap();
+        await expect(list(page)).toBeHidden();
+        await expect(popup).not.toHaveAttribute("data-over");
+      }
+    });
+
+    test("a list as wide as the screen locks the scrolling", async ({ page, visit }) => {
+      await visit("select/TouchWide");
+      await trigger(page).tap();
+      await expect(list(page)).toBeVisible();
+      expect(await locked(page)).toBe(true);
+    });
+
+    test("the selected item has the highlight when it opens again", async ({ page, visit }) => {
+      await visit("select/Rest");
+      await trigger(page).tap();
+      await option(page, "Cherry").tap();
+      await expect(list(page)).toBeHidden();
+      await trigger(page).tap();
+      await expect(option(page, "Cherry")).toBeFocused();
+    });
+
+    test("it follows a trigger that moved between two openings", async ({ page, visit }) => {
+      await visit("select/Aligned");
+      const popup = page.locator("[data-slot=select-content]");
+      await trigger(page).tap();
+      await page.touchscreen.tap(4, 4);
+      await expect(list(page)).toBeHidden();
+      await restyle(page, "body { padding-top: 330px; }");
+      await trigger(page).tap();
+      await expect(list(page)).toBeVisible();
+      await settled(page);
+      const [from, to] = [(await trigger(page).boundingBox())!, (await popup.boundingBox())!];
+      const gap = to.y > from.y ? to.y - from.y - from.height : from.y - to.y - to.height;
+      expect(gap).toBeCloseTo(4, 0);
+      expect(to.y).toBeGreaterThanOrEqual(0);
+      expect(to.y + to.height).toBeLessThanOrEqual(page.viewportSize()!.height);
+    });
+  });
+
+  test.describe("in a popover that the pointer uses", () => {
+    test("after opening it again by a held press, one press outside closes the popover", async ({ page, visit }) => {
+      await visit("select/ModalInPopover");
+      const popover = page.getByRole("dialog");
+      await page.getByRole("button", { name: "Open popover" }).click();
+      await trigger(page).hover();
+      await page.mouse.down();
+      await expect(option(page, "Banana")).toBeFocused();
+      await page.mouse.up();
+      await option(page, "Cherry").click();
+      await expect(list(page)).toBeHidden();
+      await expect(popover).toBeVisible();
+      await page.mouse.move(600, 600);
+      await page.mouse.down();
+      await page.waitForTimeout(100);
+      await page.mouse.up();
+      await expect(popover).toBeHidden();
+    });
+
+    test("a press that ends outside closes the list alone, the next one the popover", async ({ page, visit }) => {
+      await visit("select/ModalInPopover");
+      const popover = page.getByRole("dialog");
+      await page.getByRole("button", { name: "Open popover" }).click();
+      await trigger(page).hover();
+      await page.mouse.down();
+      await expect(list(page)).toBeVisible();
+      await page.mouse.move(900, 600, { steps: 4 });
+      await page.mouse.up();
+      await expect(list(page)).toBeHidden();
+      await expect(popover).toBeVisible();
+      await page.mouse.click(900, 600);
+      await expect(popover).toBeHidden();
+    });
+
+    test("a modal popover stays when an item is chosen", async ({ page, visit }) => {
+      await visit("select/InModalPopover");
+      await page.getByRole("button", { name: "Open popover" }).click();
+      await trigger(page).click();
+      await option(page, "Banana").click();
+      await expect(list(page)).toBeHidden();
+      await expect(page.getByRole("dialog")).toBeVisible();
+      await expect(trigger(page)).toHaveText("Banana");
+    });
   });
 });

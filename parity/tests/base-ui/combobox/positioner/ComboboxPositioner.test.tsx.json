@@ -1,15 +1,21 @@
 {
   "source": "packages/react/src/combobox/positioner/ComboboxPositioner.test.tsx",
   "cases": {
-    "<Combobox.Positioner /> > should not lock body scroll when controlled value={[]} triggers a re-render": "open",
-    "<Combobox.Positioner /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
+    "<Combobox.Positioner /> > should not lock body scroll when controlled value={[]} triggers a re-render": {
+      "open": "docs/upstream/root-is-live-with-data.md"
+    },
+    "<Combobox.Positioner /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > forwards props, class and style to every part"
+    },
     "<Combobox.Positioner /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Combobox.Positioner /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
-    "<Combobox.Positioner /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
+    "<Combobox.Positioner /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > forwards props, class and style to every part"
+    },
     "<Combobox.Positioner /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
@@ -40,8 +46,14 @@
     "<Combobox.Positioner /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
       "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
     },
-    "<Combobox.Positioner /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Combobox.Positioner /> > default anchor > uses the input when input group is absent": "open",
-    "<Combobox.Positioner /> > default anchor > uses the input group when present": "open"
+    "<Combobox.Positioner /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > forwards props, class and style to every part"
+    },
+    "<Combobox.Positioner /> > default anchor > uses the input when input group is absent": {
+      "excluded": "The input stands always in the input group or among the chips in shadcn's components."
+    },
+    "<Combobox.Positioner /> > default anchor > uses the input group when present": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > the popup is as wide as the field and opens under it"
+    }
   }
 }

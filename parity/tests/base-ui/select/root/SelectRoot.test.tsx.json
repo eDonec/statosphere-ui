@@ -19,9 +19,17 @@
     "<Select.Root /> > conformance > Popup conformance > ARIA attributes > has the `aria-haspopup` attribute on the trigger": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > says what it is"
     },
-    "<Select.Root /> > conformance > Popup conformance > ARIA attributes > allows a custom `id` prop": "open",
-    "<Select.Root /> > conformance > Popup conformance > animations > removes the popup when there is no exit animation defined": "open",
-    "<Select.Root /> > conformance > Popup conformance > animations > removes the popup when the animation finishes": "open",
+    "<Select.Root /> > conformance > Popup conformance > ARIA attributes > allows a custom `id` prop": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > names and attributes > the root names the trigger, the content the popup, and the field that is sent has a name of its own"
+    },
+    "<Select.Root /> > conformance > Popup conformance > animations > removes the popup when there is no exit animation defined": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > opening > Escape closes and focus returns",
+      "difference": "The closed list stays in the page and is hidden, so the test asks whether it can be seen."
+    },
+    "<Select.Root /> > conformance > Popup conformance > animations > removes the popup when the animation finishes": {
+      "covered": "packages/ui/test/browser/popover.test.ts > Popover animation > stays on the screen until its exit animation ends",
+      "difference": "The closed list stays in the page and is hidden, so the test asks whether it can be seen. One rule of ui.css does it for every popover."
+    },
     "<Select.Root /> > server-side rendering > does not link Select.Label before hydration": {
       "excluded": "shadcn's component does not expose this option (Select.Label) and passes it nowhere."
     },
@@ -49,7 +57,9 @@
     "<Select.Root /> > prop: itemToStringValue > uses itemToStringValue for multiple selection form submission": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > several objects with itemToStringValue and isItemEqualToValue"
     },
-    "<Select.Root /> > prop: itemToStringValue > does not invoke itemToStringValue with the value array in multiple mode": "open",
+    "<Select.Root /> > prop: itemToStringValue > does not invoke itemToStringValue with the value array in multiple mode": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > several objects with itemToStringValue and isItemEqualToValue"
+    },
     "<Select.Root /> > prop: itemToStringLabel > uses itemToStringLabel for trigger text when value is object": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > values and labels > itemToStringLabel, itemToStringValue and isItemEqualToValue"
     },
@@ -80,11 +90,26 @@
     "<Select.Root /> > should pass autoComplete to the hidden input": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > form and autoComplete reach the control"
     },
-    "<Select.Root /> > should handle browser autofill with object values": "open",
-    "<Select.Root /> > should handle browser autofill with object values when autofill uses the label": "open",
-    "<Select.Root /> > matches browser autofill against an item rendered label for primitive values regardless of case": "open",
-    "<Select.Root /> > matches browser autofill by serialized value before an earlier rendered label": "open",
-    "<Select.Root /> > matches browser autofill when an earlier item has no rendered label": "open",
+    "<Select.Root /> > should handle browser autofill with object values": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > in a form > what the browser fills in is taken over",
+      "difference": "The field that is sent is a `<select>` with every value and its label, so the browser itself matches what it fills in."
+    },
+    "<Select.Root /> > should handle browser autofill with object values when autofill uses the label": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > in a form > what the browser fills in is taken over",
+      "difference": "The field that is sent is a `<select>` with every value and its label, so the browser itself matches what it fills in."
+    },
+    "<Select.Root /> > matches browser autofill against an item rendered label for primitive values regardless of case": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > in a form > what the browser fills in is taken over",
+      "difference": "The field that is sent is a `<select>` with every value and its label, so the browser itself matches what it fills in."
+    },
+    "<Select.Root /> > matches browser autofill by serialized value before an earlier rendered label": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > in a form > what the browser fills in is taken over",
+      "difference": "The field that is sent is a `<select>` with every value and its label, so the browser itself matches what it fills in."
+    },
+    "<Select.Root /> > matches browser autofill when an earlier item has no rendered label": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > in a form > what the browser fills in is taken over",
+      "difference": "The field that is sent is a `<select>` with every value and its label, so the browser itself matches what it fills in."
+    },
     "<Select.Root /> > marks the field dirty and validates after successful autofill": {
       "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
     },
@@ -97,7 +122,9 @@
     "<Select.Root /> > compares object values with isItemEqualToValue when clearing [data-dirty] in multiple mode": {
       "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
     },
-    "<Select.Root /> > does not invoke isItemEqualToValue with the value array in multiple mode when empty": "open",
+    "<Select.Root /> > does not invoke isItemEqualToValue with the value array in multiple mode when empty": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > several objects with itemToStringValue and isItemEqualToValue"
+    },
     "<Select.Root /> > keeps [data-dirty] in multiple mode when the same values return in a different order": {
       "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
     },
@@ -107,10 +134,18 @@
     "<Select.Root /> > ignores hidden-input autofill when disabled inside Field": {
       "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
     },
-    "<Select.Root /> > ignores hidden-input autofill when readOnly outside Field": "open",
-    "<Select.Root /> > ignores hidden-input autofill when disabled outside Field": "open",
-    "<Select.Root /> > does not commit item selection when root is disabled and forced open": "open",
-    "<Select.Root /> > does not commit item selection when root is readOnly and forced open": "open",
+    "<Select.Root /> > ignores hidden-input autofill when readOnly outside Field": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > clicks that are no press > nothing is chosen in a list that must not open (ReadOnly)"
+    },
+    "<Select.Root /> > ignores hidden-input autofill when disabled outside Field": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > clicks that are no press > nothing is chosen in a list that must not open (DisabledRoot)"
+    },
+    "<Select.Root /> > does not commit item selection when root is disabled and forced open": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > clicks that are no press > nothing is chosen in a list that must not open (DisabledRoot)"
+    },
+    "<Select.Root /> > does not commit item selection when root is readOnly and forced open": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > clicks that are no press > nothing is chosen in a list that must not open (ReadOnly)"
+    },
     "<Select.Root /> > prop: modal > should render an internal backdrop when `true`": {
       "covered": "packages/ui/test/browser/select.test.ts > Select > the pointer > modal locks scrolling and the page, not modal does not",
       "difference": "The page behind is closed off by the popover of the browser, without an element of its own. The test asserts what the element is for."
@@ -119,42 +154,68 @@
       "covered": "packages/ui/test/browser/select.test.ts > Select > the pointer > modal locks scrolling and the page, not modal does not",
       "difference": "The page behind is closed off by the popover of the browser, without an element of its own. The test asserts what the element is for."
     },
-    "<Select.Root /> > scroll locking > interaction type tracking (openMethod) > keeps touch interaction type when reopening quickly after close": "open",
-    "<Select.Root /> > scroll locking > interaction type tracking (openMethod) > keeps touch positioning during the close transition": "open",
-    "<Select.Root /> > scroll locking > interaction type tracking (openMethod) > keeps the selected item highlighted when reopening after a touch-driven mouseleave": "open",
-    "<Select.Root /> > scroll locking > interaction type tracking (openMethod) > recomputes positioning before the popup becomes visible again after touch dismiss": "open",
-    "<Select.Root /> > scroll locking > touch scroll lock > applies scroll lock when a touch-opened popup covers the viewport width": "open",
-    "<Select.Root /> > scroll locking > touch scroll lock > does not apply scroll lock when a touch-opened popup is narrower than the viewport": "open",
+    "<Select.Root /> > scroll locking > interaction type tracking (openMethod) > keeps touch interaction type when reopening quickly after close": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > by touch > it opens below, again after closing, and leaves the scrolling"
+    },
+    "<Select.Root /> > scroll locking > interaction type tracking (openMethod) > keeps touch positioning during the close transition": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > by touch > it opens below, again after closing, and leaves the scrolling"
+    },
+    "<Select.Root /> > scroll locking > interaction type tracking (openMethod) > keeps the selected item highlighted when reopening after a touch-driven mouseleave": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > by touch > the selected item has the highlight when it opens again"
+    },
+    "<Select.Root /> > scroll locking > interaction type tracking (openMethod) > recomputes positioning before the popup becomes visible again after touch dismiss": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > by touch > it follows a trigger that moved between two openings"
+    },
+    "<Select.Root /> > scroll locking > touch scroll lock > applies scroll lock when a touch-opened popup covers the viewport width": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > by touch > a list as wide as the screen locks the scrolling"
+    },
+    "<Select.Root /> > scroll locking > touch scroll lock > does not apply scroll lock when a touch-opened popup is narrower than the viewport": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > by touch > it opens below, again after closing, and leaves the scrolling"
+    },
     "<Select.Root /> > prop: actionsRef > unmounts the select when the `unmount` method is called": {
-      "excluded": "shadcn's component does not expose this option (onOpenChangeComplete, actionsRef) and passes it nowhere."
+      "excluded": "Tests `actionsRef`, a React ref to unmount the popup by hand. The popup stays in the page here."
     },
     "<Select.Root /> > prop: actionsRef > does not leave a tabbable option while closed and kept mounted after tabbing out": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > opening > Tab closes and leaves no option in the order"
     },
-    "<Select.Root /> > scroll arrows > normalizes overlapping fractional scroll ranges when toggling scroll arrow visibility": "open",
-    "<Select.Root /> > scroll arrows > keeps a scroll arrow mounted while its exit animation runs": "open",
-    "<Select.Root /> > select inside popover > dismisses the popover with one outside press after reopening an aligned select": "open",
-    "<Select.Root /> > select inside popover > dismisses the popover after reopening a selected aligned select": "open",
-    "<Select.Root /> > select inside popover > keeps a modal popover open when choosing a non-modal aligned select item": "open",
+    "<Select.Root /> > scroll arrows > normalizes overlapping fractional scroll ranges when toggling scroll arrow visibility": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > placing under odd conditions > rows of a broken height: a short list stays on the value, a long one scrolls to its true ends"
+    },
+    "<Select.Root /> > scroll arrows > keeps a scroll arrow mounted while its exit animation runs": {
+      "excluded": "shadcn/ui gives the arrows no exit animation, and its component mounts them as they are."
+    },
+    "<Select.Root /> > select inside popover > dismisses the popover with one outside press after reopening an aligned select": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > in a popover that the pointer uses > after opening it again by a held press, one press outside closes the popover"
+    },
+    "<Select.Root /> > select inside popover > dismisses the popover after reopening a selected aligned select": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > in a popover that the pointer uses > after opening it again by a held press, one press outside closes the popover"
+    },
+    "<Select.Root /> > select inside popover > keeps a modal popover open when choosing a non-modal aligned select item": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > in a popover that the pointer uses > a modal popover stays when an item is chosen"
+    },
     "<Select.Root /> > select inside popover > does not bubble Escape from a non-modal select to the popover": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > in a popover, a choice and Escape leave it open, and one press outside closes it"
     },
-    "<Select.Root /> > select inside popover > returns focus to the opener when a select is opened programmatically inside a popover": "open",
-    "<Select.Root /> > select inside popover > does not consume the next outside press after a native drag from a modal select trigger outside all popups": "open",
+    "<Select.Root /> > select inside popover > returns focus to the opener when a select is opened programmatically inside a popover": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Select.Root /> > select inside popover > does not consume the next outside press after a native drag from a modal select trigger outside all popups": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > in a popover that the pointer uses > a press that ends outside closes the list alone, the next one the popover"
+    },
     "<Select.Root /> > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": {
-      "excluded": "shadcn's component does not expose this option (onOpenChangeComplete, actionsRef) and passes it nowhere."
+      "open": "docs/upstream/handler-in-a-context.md"
     },
     "<Select.Root /> > prop: onOpenChangeComplete > is called on close when the exit animation finishes": {
-      "excluded": "shadcn's component does not expose this option (onOpenChangeComplete, actionsRef) and passes it nowhere."
+      "open": "docs/upstream/handler-in-a-context.md"
     },
     "<Select.Root /> > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": {
-      "excluded": "shadcn's component does not expose this option (onOpenChangeComplete, actionsRef) and passes it nowhere."
+      "open": "docs/upstream/handler-in-a-context.md"
     },
     "<Select.Root /> > prop: onOpenChangeComplete > is called on open when the enter animation finishes": {
-      "excluded": "shadcn's component does not expose this option (onOpenChangeComplete, actionsRef) and passes it nowhere."
+      "open": "docs/upstream/handler-in-a-context.md"
     },
     "<Select.Root /> > prop: onOpenChangeComplete > does not get called on mount when not open": {
-      "excluded": "shadcn's component does not expose this option (onOpenChangeComplete, actionsRef) and passes it nowhere."
+      "open": "docs/upstream/handler-in-a-context.md"
     },
     "<Select.Root /> > prop: disabled > sets the disabled state": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > opening > a disabled select cannot be focused or opened, and is not sent"
@@ -171,16 +232,24 @@
     "<Select.Root /> > prop: readOnly > should not open the select when using keyboard": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > opening > a read-only select does not open or change"
     },
-    "<Select.Root /> > prop: id > sets the id on the trigger": "open",
-    "<Select.Root /> > prop: id > sets a hidden input id when name is not provided": "open",
-    "<Select.Root /> > prop: id > does not set a hidden input id when name is provided": "open",
+    "<Select.Root /> > prop: id > sets the id on the trigger": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > names and attributes > the root names the trigger, the content the popup, and the field that is sent has a name of its own"
+    },
+    "<Select.Root /> > prop: id > sets a hidden input id when name is not provided": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > names and attributes > the root names the trigger, the content the popup, and the field that is sent has a name of its own"
+    },
+    "<Select.Root /> > prop: id > does not set a hidden input id when name is provided": {
+      "excluded": "Base UI leaves out the id of its hidden input when there is a name, so that the browser fills in by the name. The script finds the field here by its id, and the name stands beside it."
+    },
     "<Select.Root /> > with Field.Root parent > should receive disabled prop from Field.Root": {
       "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
     },
     "<Select.Root /> > with Field.Root parent > should receive name prop from Field.Root": {
       "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
     },
-    "<Select.Root /> > resets selected index when value is set to null without a null item": "open",
+    "<Select.Root /> > resets selected index when value is set to null without a null item": {
+      "open": "docs/upstream/root-is-live-with-data.md"
+    },
     "<Select.Root /> > Form > submits stringified value to onFormSubmit when itemToStringValue is provided": {
       "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
     },
@@ -274,15 +343,33 @@
     "<Select.Root /> > Field > Field.Description": {
       "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
     },
-    "<Select.Root /> > dynamic items > skips null items when navigating": "open",
-    "<Select.Root /> > dynamic items > unselects the selected item if removed": "open",
-    "<Select.Root /> > dynamic items > resets to default when the selected item is removed from the list": "open",
-    "<Select.Root /> > dynamic items > resets via onValueChange and does not break in controlled mode when the selected item is removed": "open",
-    "<Select.Root /> > dynamic items > resets aligned positioning after controlled value reset and option replacement": "open",
-    "<Select.Root /> > dynamic items > resets aligned positioning when value reset, option replacement, and controlled open happen together": "open",
-    "<Select.Root /> > dynamic items > resets aligned positioning when a stale controlled value, option replacement, and controlled open happen together": "open",
-    "<Select.Root /> > dynamic items > falls back to null when both selected and initial default are removed (uncontrolled)": "open",
-    "<Select.Root /> > dynamic items > falls back to null when both selected and initial default are removed (controlled)": "open",
+    "<Select.Root /> > dynamic items > skips null items when navigating": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > rows that change > the keys go over the rows that are left"
+    },
+    "<Select.Root /> > dynamic items > unselects the selected item if removed": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > rows that change > a value whose row goes away is not picked again when the row comes back"
+    },
+    "<Select.Root /> > dynamic items > resets to default when the selected item is removed from the list": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > rows that change > a value whose row goes away falls back to the first value, then to none"
+    },
+    "<Select.Root /> > dynamic items > resets via onValueChange and does not break in controlled mode when the selected item is removed": {
+      "open": "docs/upstream/root-is-live-with-data.md"
+    },
+    "<Select.Root /> > dynamic items > resets aligned positioning after controlled value reset and option replacement": {
+      "open": "docs/upstream/root-is-live-with-data.md"
+    },
+    "<Select.Root /> > dynamic items > resets aligned positioning when value reset, option replacement, and controlled open happen together": {
+      "open": "docs/upstream/root-is-live-with-data.md"
+    },
+    "<Select.Root /> > dynamic items > resets aligned positioning when a stale controlled value, option replacement, and controlled open happen together": {
+      "open": "docs/upstream/root-is-live-with-data.md"
+    },
+    "<Select.Root /> > dynamic items > falls back to null when both selected and initial default are removed (uncontrolled)": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > rows that change > a value whose row goes away falls back to the first value, then to none"
+    },
+    "<Select.Root /> > dynamic items > falls back to null when both selected and initial default are removed (controlled)": {
+      "open": "docs/upstream/root-is-live-with-data.md"
+    },
     "<Select.Root /> > typeahead > does not trigger selection when Space is pressed during text navigation": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > Space while typing belongs to the text"
     },
@@ -301,8 +388,12 @@
     "<Select.Root /> > typeahead > starts from the first match after value reset (closed)": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > the closed trigger skips what is disabled, and starts over after a reset"
     },
-    "<Select.Root /> > typeahead > does not jump matches after a closed-state value reset": "open",
-    "<Select.Root /> > prop: multiple > removes selections that no longer exist": "open",
+    "<Select.Root /> > typeahead > does not jump matches after a closed-state value reset": {
+      "open": "docs/upstream/root-is-live-with-data.md"
+    },
+    "<Select.Root /> > prop: multiple > removes selections that no longer exist": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > rows that change > several values lose what goes away"
+    },
     "<Select.Root /> > prop: multiple > should allow multiple selections when multiple is true": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > several values > adds, takes away and stays open"
     },
@@ -324,7 +415,9 @@
     "<Select.Root /> > prop: multiple > does not submit multiple values when disabled": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > a disabled multiple select is not sent"
     },
-    "<Select.Root /> > prop: multiple > should serialize empty array as empty string in multiple mode": "open",
+    "<Select.Root /> > prop: multiple > should serialize empty array as empty string in multiple mode": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > several values > is required until one is picked"
+    },
     "<Select.Root /> > prop: multiple > does not mark the hidden input as required when selection exists": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > several values > is required until one is picked"
     },
@@ -337,18 +430,24 @@
     "<Select.Root /> > prop: multiple > should close popup in single select mode": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > choosing > a click selects, reports once and closes"
     },
-    "<Select.Root /> > prop: multiple > should update selected items when value prop changes": "open",
+    "<Select.Root /> > prop: multiple > should update selected items when value prop changes": {
+      "open": "docs/upstream/root-is-live-with-data.md"
+    },
     "<Select.Root /> > prop: isItemEqualToValue > matches object values using the provided comparator": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > values and labels > itemToStringLabel, itemToStringValue and isItemEqualToValue"
     },
-    "<Select.Root /> > prop: isItemEqualToValue > matches object values when the popup is mounted on the initial render": "open",
+    "<Select.Root /> > prop: isItemEqualToValue > matches object values when the popup is mounted on the initial render": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > values and labels > itemToStringLabel, itemToStringValue and isItemEqualToValue"
+    },
     "<Select.Root /> > prop: isItemEqualToValue > passes item as the first comparator argument in multiple mode": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > several objects with itemToStringValue and isItemEqualToValue"
     },
     "<Select.Root /> > prop: highlightItemOnHover > highlights an item on mouse move by default": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > the pointer > moving highlights, leaving takes it away"
     },
-    "<Select.Root /> > prop: highlightItemOnHover > highlights the first item after opening when alignItemWithTrigger is active and no value is selected": "open",
+    "<Select.Root /> > prop: highlightItemOnHover > highlights the first item after opening when alignItemWithTrigger is active and no value is selected": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > clicks that are no press > a quick release over the first item keeps the placeholder"
+    },
     "<Select.Root /> > prop: highlightItemOnHover > does not highlight items from mouse movement when disabled": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > the pointer > highlightItemOnHover={false} leaves the highlight to the keys"
     },

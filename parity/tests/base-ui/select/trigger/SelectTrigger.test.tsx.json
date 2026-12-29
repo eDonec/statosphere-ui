@@ -1,14 +1,18 @@
 {
   "source": "packages/react/src/select/trigger/SelectTrigger.test.tsx",
   "cases": {
-    "<Select.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
+    "<Select.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > names and attributes > forwards props, class and style to every part"
+    },
     "<Select.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Select.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
-    "<Select.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
+    "<Select.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > names and attributes > forwards props, class and style to every part"
+    },
     "<Select.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
@@ -39,7 +43,9 @@
     "<Select.Trigger /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
       "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
     },
-    "<Select.Trigger /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
+    "<Select.Trigger /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > names and attributes > forwards props, class and style to every part"
+    },
     "<Select.Trigger /> > disabled state > cannot be focused when disabled": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > opening > a disabled select cannot be focused or opened, and is not sent"
     },
@@ -49,17 +55,28 @@
     "<Select.Trigger /> > placeholder state > should have the data-placeholder attribute when provided `null` value": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > choosing > a click selects, reports once and closes"
     },
-    "<Select.Trigger /> > placeholder state > should have the data-placeholder attribute when provided custom property with `itemToStringValue`": "open",
-    "<Select.Trigger /> > placeholder state > should have the data-placeholder attribute when provided { value: null }": "open",
+    "<Select.Trigger /> > placeholder state > should have the data-placeholder attribute when provided custom property with `itemToStringValue`": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > names and attributes > an empty value counts as none, and shows its label or the placeholder"
+    },
+    "<Select.Trigger /> > placeholder state > should have the data-placeholder attribute when provided { value: null }": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > names and attributes > an empty value counts as none, and shows its label or the placeholder"
+    },
     "<Select.Trigger /> > placeholder state > should not have the data-placeholder attribute when provided a value": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > says what it is"
     },
     "<Select.Trigger /> > placeholder state > should not have the data-placeholder attribute when multiple mode has a default value": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > several objects with itemToStringValue and isItemEqualToValue"
     },
-    "<Select.Trigger /> > style hooks > sets data-popup-side to the current popup side": "open",
-    "<Select.Trigger /> > style hooks > sets data-popup-side to the resolved side when alignItemWithTrigger is active": "open",
-    "<Select.Trigger /> > style hooks > should have the data-popup-open and data-pressed attributes when open": "open",
+    "<Select.Trigger /> > style hooks > sets data-popup-side to the current popup side": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > names and attributes > data-popup-side tells the side while it is open"
+    },
+    "<Select.Trigger /> > style hooks > sets data-popup-side to the resolved side when alignItemWithTrigger is active": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > names and attributes > data-popup-side tells the side while it is open"
+    },
+    "<Select.Trigger /> > style hooks > should have the data-popup-open and data-pressed attributes when open": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > says what it is",
+      "difference": "`aria-expanded` tells it. The variant `data-popup-open:` of shadcn's classes matches it."
+    },
     "<Select.Trigger /> > prop: required > sets aria-required attribute when required": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > in a form > required stops the form and points at the trigger"
     }

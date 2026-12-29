@@ -1,14 +1,18 @@
 {
   "source": "packages/react/src/combobox/chip-remove/ComboboxChipRemove.test.tsx",
   "cases": {
-    "<Combobox.ChipRemove /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
+    "<Combobox.ChipRemove /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > forwards props, class and style to every part"
+    },
     "<Combobox.ChipRemove /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Combobox.ChipRemove /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
-    "<Combobox.ChipRemove /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
+    "<Combobox.ChipRemove /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > forwards props, class and style to every part"
+    },
     "<Combobox.ChipRemove /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
@@ -39,8 +43,12 @@
     "<Combobox.ChipRemove /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
       "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
     },
-    "<Combobox.ChipRemove /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Combobox.ChipRemove /> > throws a descriptive error when rendered outside <Combobox.Chip>": "open",
+    "<Combobox.ChipRemove /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > forwards props, class and style to every part"
+    },
+    "<Combobox.ChipRemove /> > throws a descriptive error when rendered outside <Combobox.Chip>": {
+      "excluded": "Tests the error of a remove button outside a chip. ComboboxChip renders the button itself."
+    },
     "<Combobox.ChipRemove /> > prop: disabled > should render disabled attribute when disabled": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips > disabled and read-only chips stay"
     },
@@ -50,16 +58,26 @@
     "<Combobox.ChipRemove /> > prop: readOnly > should not remove chip when readOnly": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips > disabled and read-only chips stay"
     },
-    "<Combobox.ChipRemove /> > prop: readOnly > should be focusable but not functional when readOnly": "open",
+    "<Combobox.ChipRemove /> > prop: readOnly > should be focusable but not functional when readOnly": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips and presses > the button of a chip works by key, and not when read-only"
+    },
     "<Combobox.ChipRemove /> > interaction behavior > should remove chip on click when enabled": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips > the button of a chip takes it away"
     },
     "<Combobox.ChipRemove /> > interaction behavior > should focus input after removing chip": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips > the button of a chip takes it away"
     },
-    "<Combobox.ChipRemove /> > interaction behavior > should keep the popup open while removing a chip": "open",
-    "<Combobox.ChipRemove /> > interaction behavior > should prevent event propagation": "open",
-    "<Combobox.ChipRemove /> > interaction behavior > should handle keyboard activation": "open",
-    "<Combobox.ChipRemove /> > interaction behavior > should have proper tab index": "open"
+    "<Combobox.ChipRemove /> > interaction behavior > should keep the popup open while removing a chip": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips and presses > the button of a chip neither opens nor closes the list, nor clicks the chip"
+    },
+    "<Combobox.ChipRemove /> > interaction behavior > should prevent event propagation": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips and presses > the button of a chip neither opens nor closes the list, nor clicks the chip"
+    },
+    "<Combobox.ChipRemove /> > interaction behavior > should handle keyboard activation": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips and presses > the button of a chip works by key, and not when read-only"
+    },
+    "<Combobox.ChipRemove /> > interaction behavior > should have proper tab index": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips and presses > the button of a chip neither opens nor closes the list, nor clicks the chip"
+    }
   }
 }

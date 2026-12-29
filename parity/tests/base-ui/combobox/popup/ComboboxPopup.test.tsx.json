@@ -1,14 +1,18 @@
 {
   "source": "packages/react/src/combobox/popup/ComboboxPopup.test.tsx",
   "cases": {
-    "<Combobox.Popup /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
+    "<Combobox.Popup /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > forwards props, class and style to every part"
+    },
     "<Combobox.Popup /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Combobox.Popup /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
-    "<Combobox.Popup /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
+    "<Combobox.Popup /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > forwards props, class and style to every part"
+    },
     "<Combobox.Popup /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
@@ -39,9 +43,16 @@
     "<Combobox.Popup /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
       "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
     },
-    "<Combobox.Popup /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Combobox.Popup /> > exposes open state via data attributes mapping": "open",
-    "<Combobox.Popup /> > sets role to presentation when input renders outside the popup": "open",
+    "<Combobox.Popup /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > forwards props, class and style to every part"
+    },
+    "<Combobox.Popup /> > exposes open state via data attributes mapping": {
+      "covered": "packages/ui/test/browser/combobox.test.ts > Combobox > opening > a click on the input or the button opens, the button closes",
+      "difference": "The browser tells that the popup is open as `:popover-open`. The variant `data-open:` of shadcn's classes matches it."
+    },
+    "<Combobox.Popup /> > sets role to presentation when input renders outside the popup": {
+      "covered": "packages/ui/test/browser/combobox.test.ts > Combobox > opening > a click on the input or the button opens, the button closes"
+    },
     "<Combobox.Popup /> > sets role to dialog when input renders inside the popup": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > the input in the popup > the trigger is the combobox, the popup a dialog with the focus on the input"
     }

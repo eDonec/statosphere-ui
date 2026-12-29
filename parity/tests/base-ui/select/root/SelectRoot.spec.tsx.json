@@ -1,6 +1,9 @@
 {
   "source": "packages/react/src/select/root/SelectRoot.spec.tsx",
   "cases": {
-    "types": "open"
+    "types": {
+      "covered": "packages/ui/test/browser/select.test.ts > Select > several values > adds, takes away and stays open",
+      "difference": "The original asks the type checker for the type of the value with and without `multiple`. The types here are checked by `npm run check` over the pages of the test."
+    }
   }
 }

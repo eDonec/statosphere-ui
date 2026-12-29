@@ -1,14 +1,18 @@
 {
   "source": "packages/react/src/select/scroll-up-arrow/SelectScrollUpArrow.test.tsx",
   "cases": {
-    "<Select.ScrollUpArrow /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
+    "<Select.ScrollUpArrow /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > names and attributes > forwards props, class and style to every part"
+    },
     "<Select.ScrollUpArrow /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Select.ScrollUpArrow /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
-    "<Select.ScrollUpArrow /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
+    "<Select.ScrollUpArrow /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > names and attributes > forwards props, class and style to every part"
+    },
     "<Select.ScrollUpArrow /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
@@ -39,7 +43,11 @@
     "<Select.ScrollUpArrow /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
       "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
     },
-    "<Select.ScrollUpArrow /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Select.ScrollUpArrow /> > keeps advancing when the previous item top is fractionally within the visible top": "open"
+    "<Select.ScrollUpArrow /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > names and attributes > forwards props, class and style to every part"
+    },
+    "<Select.ScrollUpArrow /> > keeps advancing when the previous item top is fractionally within the visible top": {
+      "ported": "packages/ui/test/browser/select.test.ts > Select > placing under odd conditions > rows of a broken height: a short list stays on the value, a long one scrolls to its true ends"
+    }
   }
 }

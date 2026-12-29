@@ -5,22 +5,24 @@ import { isLetter, typeahead } from "./typeahead";
 export interface SelectOptions {
   plain?: boolean;
   begin?: boolean;
+  of: string;
 }
 
 type Timer = ReturnType<typeof setTimeout> | undefined;
 
 const clamp = (value: number, from: number, to: number): number => Math.max(from, Math.min(value, to));
 
-export default (list: HTMLElement, { plain, begin }: SelectOptions) => {
+export default (list: HTMLElement, { plain, begin, of: id }: SelectOptions) => {
   const stop = new AbortController();
   const { signal } = stop;
   const typing = typeahead();
   const popup = list.parentElement!;
-  const trigger = document.querySelector<HTMLButtonElement>(`[popovertarget="${popup.id}"]`)!;
-  const store = document.getElementById(`${popup.id}-store`) as HTMLSelectElement;
+  const trigger = document.querySelector<HTMLButtonElement>(`[popovertarget="${id}"]`)!;
+  const store = document.getElementById(`${id}-store`) as HTMLSelectElement;
   const shown = trigger.querySelector<HTMLElement>("[data-shown]");
   const arrows = [...popup.querySelectorAll<HTMLElement>("[data-scroll]")];
   let pressed = 0;
+  let sure = false;
   let opened = 0;
   let dragged = 0;
   let own = false;
@@ -34,6 +36,8 @@ export default (list: HTMLElement, { plain, begin }: SelectOptions) => {
     list,
     signal,
     isOpen,
+    fixed,
+    prune: true,
     show: () => show(),
     hide: () => hide(),
     render: () => {
@@ -65,10 +69,16 @@ export default (list: HTMLElement, { plain, begin }: SelectOptions) => {
   const cover = (): void => {
     settle();
     popup.scrollTop = 0;
-    const text = (picked() ?? (keys().join("") ? undefined : options()[0]))?.firstElementChild?.getBoundingClientRect();
-    const value = shown?.getBoundingClientRect();
-    const from = trigger.getBoundingClientRect();
-    const box = popup.getBoundingClientRect();
+    const zoom = popup.currentCSSZoom ?? 1;
+    const boxOf = (element: Element): DOMRect => {
+      const { x, y, width, height } = element.getBoundingClientRect();
+      return new DOMRect(x / zoom, y / zoom, width / zoom, height / zoom);
+    };
+    const row = (picked() ?? (keys().join("") ? undefined : options()[0]))?.firstElementChild;
+    const text = row && boxOf(row);
+    const value = shown && boxOf(shown);
+    const from = boxOf(trigger);
+    const box = boxOf(popup);
     const { clientHeight, clientWidth } = document.documentElement;
     const room = clientHeight - 20;
     const natural = Math.min(room, list.offsetHeight + popup.offsetHeight - popup.clientHeight);
@@ -152,7 +162,7 @@ export default (list: HTMLElement, { plain, begin }: SelectOptions) => {
 
   listen(popup, "click", (event) => {
     const option = optionAt(event.target);
-    if (option && !event.defaultPrevented) pick(option);
+    if (option && !event.defaultPrevented && (event.detail || sure || option === document.activeElement)) pick(option);
   });
   listen(popup, "keydown", (event) => {
     const all = options();
@@ -235,7 +245,7 @@ export default (list: HTMLElement, { plain, begin }: SelectOptions) => {
     } else return;
     event.preventDefault();
   });
-  labelled(trigger, list, popup.id, signal);
+  labelled(trigger, list, id, signal);
   listen(trigger, "focus", () => "over" in popup.dataset && isOpen() && hide());
   listen(document, "pointerup", (event) => {
     if (!pressed) return;
@@ -244,12 +254,17 @@ export default (list: HTMLElement, { plain, begin }: SelectOptions) => {
     const box = trigger.getBoundingClientRect();
     const long = performance.now() - opened > 400;
     if (option) {
-      if (long || (Math.abs(dragged) >= 8 && option.ariaSelected !== "true")) option.click();
+      if (long || (Math.abs(dragged) >= 8 && option.ariaSelected !== "true")) {
+        sure = true;
+        option.click();
+        sure = false;
+      }
     } else if (!popup.contains(target as Node) && (x < box.left - 2 || x > box.right + 2 || y < box.top - 2 || y > box.bottom + 2)) hide();
     setTimeout(() => (pressed = 0));
   });
 
   listen(store, "focus", () => setTimeout(() => trigger.focus()));
+  if (popup.id !== id) trigger.setAttribute("popovertarget", popup.id);
   if (begin) show();
   reflect(popup, isOpen());
 

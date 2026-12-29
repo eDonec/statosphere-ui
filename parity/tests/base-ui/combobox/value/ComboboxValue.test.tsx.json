@@ -1,37 +1,101 @@
 {
   "source": "packages/react/src/combobox/value/ComboboxValue.test.tsx",
   "cases": {
-    "<Combobox.Value /> > prop: children > renders current selected value via function child": "open",
-    "<Combobox.Value /> > prop: children > renders function child with null when no value selected": "open",
-    "<Combobox.Value /> > prop: children > renders function child with complex objects": "open",
-    "<Combobox.Value /> > prop: children > overrides the value display when children is a static ReactNode": "open",
-    "<Combobox.Value /> > prop: children > renders complex ReactNode children": "open",
-    "<Combobox.Value /> > selected value with label property > renders label from selected value object": "open",
-    "<Combobox.Value /> > selected value with label property > renders ReactNode label from selected value object": "open",
-    "<Combobox.Value /> > selected value with label property > handles selected value with null label": "open",
-    "<Combobox.Value /> > items array format > renders null item label from items array when no value selected": "open",
-    "<Combobox.Value /> > items array format > renders null item label when input is inside popup and no defaultValue": "open",
-    "<Combobox.Value /> > items array format > displays the label from items array when value is selected": "open",
-    "<Combobox.Value /> > items array format > updates the label when value changes with items array": "open",
-    "<Combobox.Value /> > items array format > supports ReactNode labels in items array": "open",
-    "<Combobox.Value /> > items array format > handles duplicate values in items array (uses first match)": "open",
-    "<Combobox.Value /> > items array format > is not stale after items are updated": "open",
-    "<Combobox.Value /> > grouped items > handles grouped items correctly": "open",
-    "<Combobox.Value /> > grouped items > handles null items in grouped structure": "open",
-    "<Combobox.Value /> > multiple selection > displays comma-separated labels from items array": "open",
-    "<Combobox.Value /> > multiple selection > supports ReactNode labels for multiple selections": "open",
-    "<Combobox.Value /> > multiple selection > falls back to raw values when items are not provided": "open",
-    "<Combobox.Value /> > primitive values > handles string values correctly": "open",
-    "<Combobox.Value /> > primitive values > handles number values correctly": "open",
-    "<Combobox.Value /> > primitive values > handles boolean values correctly": "open",
-    "<Combobox.Value /> > prop: itemToStringLabel > uses custom itemToStringLabel function": "open",
-    "<Combobox.Value /> > prop: placeholder > displays placeholder when no value is selected": "open",
-    "<Combobox.Value /> > prop: placeholder > does not display placeholder when value is selected": "open",
-    "<Combobox.Value /> > prop: placeholder > children prop takes precedence over placeholder": "open",
-    "<Combobox.Value /> > prop: placeholder > children function takes precedence over placeholder": "open",
-    "<Combobox.Value /> > prop: placeholder > null item label in items takes precedence over placeholder": "open",
-    "<Combobox.Value /> > prop: placeholder > uses placeholder when items have null value without label": "open",
-    "<Combobox.Value /> > prop: placeholder > supports ReactNode as placeholder": "open",
-    "<Combobox.Value /> > prop: placeholder > displays placeholder when multiple mode has empty array": "open"
+    "<Combobox.Value /> > prop: children > renders current selected value via function child": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > ComboboxValue writes what is picked"
+    },
+    "<Combobox.Value /> > prop: children > renders function child with null when no value selected": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > ComboboxValue writes what is picked"
+    },
+    "<Combobox.Value /> > prop: children > renders function child with complex objects": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > ComboboxValue writes what is picked"
+    },
+    "<Combobox.Value /> > prop: children > overrides the value display when children is a static ReactNode": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > ComboboxValue writes what is picked"
+    },
+    "<Combobox.Value /> > prop: children > renders complex ReactNode children": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > ComboboxValue writes what is picked"
+    },
+    "<Combobox.Value /> > selected value with label property > renders label from selected value object": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > ComboboxValue writes what is picked"
+    },
+    "<Combobox.Value /> > selected value with label property > renders ReactNode label from selected value object": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > ComboboxValue writes what is picked"
+    },
+    "<Combobox.Value /> > selected value with label property > handles selected value with null label": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > ComboboxValue writes what is picked"
+    },
+    "<Combobox.Value /> > items array format > renders null item label from items array when no value selected": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > ComboboxValue writes what is picked"
+    },
+    "<Combobox.Value /> > items array format > renders null item label when input is inside popup and no defaultValue": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > ComboboxValue writes what is picked"
+    },
+    "<Combobox.Value /> > items array format > displays the label from items array when value is selected": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > ComboboxValue writes what is picked"
+    },
+    "<Combobox.Value /> > items array format > updates the label when value changes with items array": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > rows that change > the text follows a new name of the value, also when the row comes later"
+    },
+    "<Combobox.Value /> > items array format > supports ReactNode labels in items array": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > ComboboxValue writes what is picked"
+    },
+    "<Combobox.Value /> > items array format > handles duplicate values in items array (uses first match)": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > ComboboxValue writes what is picked"
+    },
+    "<Combobox.Value /> > items array format > is not stale after items are updated": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > rows that change > the text follows a new name of the value, also when the row comes later"
+    },
+    "<Combobox.Value /> > grouped items > handles grouped items correctly": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > ComboboxValue writes what is picked"
+    },
+    "<Combobox.Value /> > grouped items > handles null items in grouped structure": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > ComboboxValue writes what is picked"
+    },
+    "<Combobox.Value /> > multiple selection > displays comma-separated labels from items array": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > ComboboxValue writes what is picked"
+    },
+    "<Combobox.Value /> > multiple selection > supports ReactNode labels for multiple selections": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > ComboboxValue writes what is picked"
+    },
+    "<Combobox.Value /> > multiple selection > falls back to raw values when items are not provided": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > ComboboxValue writes what is picked"
+    },
+    "<Combobox.Value /> > primitive values > handles string values correctly": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > ComboboxValue writes what is picked"
+    },
+    "<Combobox.Value /> > primitive values > handles number values correctly": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > ComboboxValue writes what is picked"
+    },
+    "<Combobox.Value /> > primitive values > handles boolean values correctly": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > ComboboxValue writes what is picked"
+    },
+    "<Combobox.Value /> > prop: itemToStringLabel > uses custom itemToStringLabel function": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > ComboboxValue writes what is picked"
+    },
+    "<Combobox.Value /> > prop: placeholder > displays placeholder when no value is selected": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > ComboboxValue writes what is picked"
+    },
+    "<Combobox.Value /> > prop: placeholder > does not display placeholder when value is selected": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > ComboboxValue writes what is picked"
+    },
+    "<Combobox.Value /> > prop: placeholder > children prop takes precedence over placeholder": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > ComboboxValue writes what is picked"
+    },
+    "<Combobox.Value /> > prop: placeholder > children function takes precedence over placeholder": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > ComboboxValue writes what is picked"
+    },
+    "<Combobox.Value /> > prop: placeholder > null item label in items takes precedence over placeholder": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > ComboboxValue writes what is picked"
+    },
+    "<Combobox.Value /> > prop: placeholder > uses placeholder when items have null value without label": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > ComboboxValue writes what is picked"
+    },
+    "<Combobox.Value /> > prop: placeholder > supports ReactNode as placeholder": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > ComboboxValue writes what is picked"
+    },
+    "<Combobox.Value /> > prop: placeholder > displays placeholder when multiple mode has empty array": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > ComboboxValue writes what is picked"
+    }
   }
 }

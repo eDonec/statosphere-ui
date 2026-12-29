@@ -1,6 +1,9 @@
 {
   "source": "packages/react/src/combobox/root/ComboboxRoot.spec.tsx",
   "cases": {
-    "types": "open"
+    "types": {
+      "covered": "packages/ui/test/browser/combobox.test.ts > Combobox > ComboboxValue writes what is picked",
+      "difference": "The original asks the type checker for the type of the value with and without `multiple`. The types here are checked by `npm run check` over the pages of the test."
+    }
   }
 }

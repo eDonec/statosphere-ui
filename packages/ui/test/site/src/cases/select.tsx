@@ -256,3 +256,44 @@ export const InPopover = () => (
     <PopoverContent><Fruit modal={false} /></PopoverContent>
   </Popover>
 );
+
+export const Named = () => <Watch><Fruit id="mine" list={plain} content={{ ...below, id: "own-popup" }} /></Watch>;
+export const Bare = () => <Fruit id="mine" name={undefined} list={plain} />;
+const methods = [{ id: "", name: "Default" }, { id: "express", name: "Express" }];
+export const EmptyKey = () => (
+  <Select defaultValue={methods[0]} itemToStringValue={(item) => item.id} itemToStringLabel={(item) => item.name}>
+    <SelectTrigger aria-label="Fruit"><SelectValue /></SelectTrigger>
+    <SelectContent>{methods.map((item) => <SelectItem value={item}>{item.name}</SelectItem>)}</SelectContent>
+  </Select>
+);
+export const NullLabel = () => <Fruit list={[{ value: null, label: null as unknown as string }, ...plain]} placeholder="Choose" />;
+export const Rest = () => <Watch><Fruit list={plain} defaultValue="banana" content={below} /></Watch>;
+export const TouchWide = () => <Watch><Fruit list={plain} content={{ style: { width: "calc(100vw - 10px)", maxWidth: "none" } }} /></Watch>;
+export const AlignedNone = () => <Middle><Fruit list={plain} defaultValue="durian" /></Middle>;
+export const AlignedNoneRtl = () => <div dir="rtl"><Middle><Fruit list={plain} defaultValue="durian" /></Middle></div>;
+export const InModalPopover = () => (
+  <Popover modal>
+    <PopoverTrigger>Open popover</PopoverTrigger>
+    <PopoverContent><Fruit modal={false} /></PopoverContent>
+  </Popover>
+);
+export const ModalInPopover = () => (
+  <Popover>
+    <PopoverTrigger>Open popover</PopoverTrigger>
+    <PopoverContent><Fruit defaultValue="banana" /></PopoverContent>
+  </Popover>
+);
+
+const look = { lang: "fr", class: "custom", style: { color: "rgb(0, 128, 0)" } } as const;
+export const Parts = () => (
+  <Select items={plain} defaultValue="apple" defaultOpen>
+    <SelectTrigger aria-label="Fruit" data-testid="trigger" {...look}><SelectValue data-testid="value" {...look} /></SelectTrigger>
+    <SelectContent alignItemWithTrigger={false} data-testid="popup" {...look}>
+      <SelectGroup data-testid="group" {...look}>
+        <SelectLabel data-testid="label" {...look}>Label</SelectLabel>
+        <SelectItem data-testid="item" value="apple" {...look}>Apple</SelectItem>
+      </SelectGroup>
+      <SelectSeparator data-testid="separator" {...look} />
+    </SelectContent>
+  </Select>
+);

@@ -1,14 +1,18 @@
 {
   "source": "packages/react/src/combobox/input/ComboboxInput.test.tsx",
   "cases": {
-    "<Combobox.Input /> > Base UI component API > prop forwarding > forwards custom props to the default element": "open",
+    "<Combobox.Input /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > forwards props, class and style to every part"
+    },
     "<Combobox.Input /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
     "<Combobox.Input /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
-    "<Combobox.Input /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": "open",
+    "<Combobox.Input /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > forwards props, class and style to every part"
+    },
     "<Combobox.Input /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
       "open": "docs/upstream/root-chosen-by-fixed-prop.md"
     },
@@ -39,8 +43,12 @@
     "<Combobox.Input /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
       "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
     },
-    "<Combobox.Input /> > Base UI component API > prop: className > should apply the className when passed as a string": "open",
-    "<Combobox.Input /> > prop: disabled > should render aria-disabled attribute when disabled": "open",
+    "<Combobox.Input /> > Base UI component API > prop: className > should apply the className when passed as a string": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > forwards props, class and style to every part"
+    },
+    "<Combobox.Input /> > prop: disabled > should render aria-disabled attribute when disabled": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > names and attributes > the input takes disabled itself"
+    },
     "<Combobox.Input /> > prop: disabled > should inherit disabled state from ComboboxRoot": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > disabled, read-only and required > disabled does nothing and is not sent"
     },
@@ -50,7 +58,9 @@
     "<Combobox.Input /> > prop: disabled > should not open popup when disabled": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > disabled, read-only and required > disabled does nothing and is not sent"
     },
-    "<Combobox.Input /> > prop: disabled > should prioritize local disabled over root disabled": "open",
+    "<Combobox.Input /> > prop: disabled > should prioritize local disabled over root disabled": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > names and attributes > the input takes disabled itself"
+    },
     "<Combobox.Input /> > prop: readOnly > should render aria-readonly and readonly attributes when readOnly": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > disabled, read-only and required > read-only does not open, type or clear"
     },
@@ -60,7 +70,9 @@
     "<Combobox.Input /> > prop: readOnly > should prevent keyboard interactions when readOnly": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > disabled, read-only and required > read-only does not open, type or clear"
     },
-    "<Combobox.Input /> > prop: readOnly > allows interactions when readOnly={false}": "open",
+    "<Combobox.Input /> > prop: readOnly > allows interactions when readOnly={false}": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > names and attributes > the input takes disabled itself"
+    },
     "<Combobox.Input /> > prop: required > sets aria-required attribute when required": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > disabled, read-only and required > required stops the form and points at the input"
     },
@@ -79,23 +91,33 @@
     "<Combobox.Input /> > interaction behavior > should handle multiple selection with chips when readOnly": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips > disabled and read-only chips stay"
     },
-    "<Combobox.Input /> > interaction behavior > should move focus to clear button when pressing Escape and popup is closed": "open",
+    "<Combobox.Input /> > interaction behavior > should move focus to clear button when pressing Escape and popup is closed": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > Escape > closes first and clears after, each time"
+    },
     "<Combobox.Input /> > interaction behavior > pressing Home moves caret to start": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > typing > Home and End move the caret"
     },
     "<Combobox.Input /> > interaction behavior > pressing End moves caret to end": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > typing > Home and End move the caret"
     },
-    "<Combobox.Input /> > interaction behavior > scrolls to the start and end when pressing Home/End on overflowing input": "open",
-    "<Combobox.Input /> > interaction behavior > preserves caret position when controlled and inserting in the middle": "open",
+    "<Combobox.Input /> > interaction behavior > scrolls to the start and end when pressing Home/End on overflowing input": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > Home and End scroll a text that is longer than the input"
+    },
+    "<Combobox.Input /> > interaction behavior > preserves caret position when controlled and inserting in the middle": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
     "<Combobox.Input /> > interaction behavior > removes the last rendered chip when pressing Backspace in an empty input": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips > Backspace in an empty input takes the last away"
     },
-    "<Combobox.Input /> > interaction behavior > removes the last selected value when no chips are rendered": "open",
+    "<Combobox.Input /> > interaction behavior > removes the last selected value when no chips are rendered": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips and presses > the arrows and Backspace go by the chips that are shown"
+    },
     "<Combobox.Input /> > interaction behavior > closes the popup when tabbing out": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > opening > Tab closes and goes on"
     },
-    "<Combobox.Input /> > data state attributes > sets data-popup-side to the current popup side": "open",
+    "<Combobox.Input /> > data state attributes > sets data-popup-side to the current popup side": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > names and attributes > data-popup-side tells the side while it is open"
+    },
     "<Combobox.Input /> > data state attributes > toggles data-empty when the filtered list is empty": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > typing > filters without regard to case or accents, and says when nothing is left"
     }

@@ -37,8 +37,13 @@ export function follow(popup: HTMLElement, trigger: HTMLElement): void {
 export function reflect(popup: HTMLElement, open: boolean, first?: Element): void {
   const triggers = [...triggersOf(popup)];
   const now = triggers.find((trigger) => follows(popup, trigger));
-  for (const trigger of triggers) trigger.ariaExpanded = `${open && (!now || trigger === now)}`;
   flip(popup, open, first ?? now ?? triggers[0]);
+  for (const trigger of triggers) {
+    const on = open && (!now || trigger === now);
+    trigger.ariaExpanded = `${on}`;
+    if (on) trigger.dataset.popupSide = "over" in popup.dataset ? "none" : popup.dataset.side;
+    else delete trigger.dataset.popupSide;
+  }
 }
 
 export function flip(popup: HTMLElement, open: boolean, first: Element | undefined): void {

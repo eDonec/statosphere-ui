@@ -20,7 +20,8 @@ export function labelOf<Value>(value: Value, items: Items<Value> | undefined): C
 
 export const isText = (label: unknown): label is string | number => typeof label === "string" || typeof label === "number";
 
-export const jsonOf = (value: unknown): string | undefined => (typeof value === "string" ? undefined : JSON.stringify(value));
+export const jsonOf = (value: unknown): string | undefined =>
+  typeof value === "string" ? undefined : JSON.stringify(value, (name, part: unknown) => (name === "label" && typeof part === "object" ? undefined : part));
 
 export const textOf = (label: unknown, key: string): string => (isText(label) ? String(label) : key);
 

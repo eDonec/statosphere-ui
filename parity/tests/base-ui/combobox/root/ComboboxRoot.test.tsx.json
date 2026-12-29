@@ -19,24 +19,51 @@
     "<Combobox.Root /> > Popup conformance > ARIA attributes > has the `aria-haspopup` attribute on the trigger": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > says what it is"
     },
-    "<Combobox.Root /> > Popup conformance > ARIA attributes > allows a custom `id` prop": "open",
-    "<Combobox.Root /> > Popup conformance > animations > removes the popup when there is no exit animation defined": "open",
-    "<Combobox.Root /> > Popup conformance > animations > removes the popup when the animation finishes": "open",
-    "<Combobox.Root /> > server-side rendering > sets combobox aria attributes on the input": "open",
-    "<Combobox.Root /> > server-side rendering > sets combobox aria attributes on the trigger when input is inside popup": "open",
+    "<Combobox.Root /> > Popup conformance > ARIA attributes > allows a custom `id` prop": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > names and attributes > the root names its control, the content its popup"
+    },
+    "<Combobox.Root /> > Popup conformance > animations > removes the popup when there is no exit animation defined": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > opening > a click on the input or the button opens, the button closes",
+      "difference": "The closed list stays in the page and is hidden, so the test asks whether it can be seen."
+    },
+    "<Combobox.Root /> > Popup conformance > animations > removes the popup when the animation finishes": {
+      "covered": "packages/ui/test/browser/popover.test.ts > Popover animation > stays on the screen until its exit animation ends",
+      "difference": "The closed list stays in the page and is hidden, so the test asks whether it can be seen. One rule of ui.css does it for every popover."
+    },
+    "<Combobox.Root /> > server-side rendering > sets combobox aria attributes on the input": {
+      "covered": "packages/ui/test/browser/combobox.test.ts > Combobox > says what it is",
+      "difference": "The page asks for the attributes after the script ran. They are written on the server."
+    },
+    "<Combobox.Root /> > server-side rendering > sets combobox aria attributes on the trigger when input is inside popup": {
+      "covered": "packages/ui/test/browser/combobox.test.ts > Combobox > names and attributes > the trigger with the input in the popup"
+    },
     "<Combobox.Root /> > server-side rendering > does not link Combobox.Label to trigger before hydration": {
       "excluded": "shadcn's component does not expose this option (Combobox.Label) and passes it nowhere."
     },
-    "<Combobox.Root /> > does not focus input when closing via trigger click (input inside popup)": "open",
-    "<Combobox.Root /> > does not aria-hide the input group when the input is outside the popup": "open",
-    "<Combobox.Root /> > dismisses the popup when clicking a plain wrapper around the input": "open",
+    "<Combobox.Root /> > does not focus input when closing via trigger click (input inside popup)": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > the input in the popup > the trigger is the combobox, the popup a dialog with the focus on the input"
+    },
+    "<Combobox.Root /> > does not aria-hide the input group when the input is outside the popup": {
+      "excluded": "Base UI hides the rest of the page from assistive technology while the list is open, so it adds hidden buttons to get out. The page stays in reach here, and nothing has to be added."
+    },
+    "<Combobox.Root /> > dismisses the popup when clicking a plain wrapper around the input": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > a press beside the input closes"
+    },
     "<Combobox.Root /> > does not cause infinite re-renders when items becomes undefined": {
       "open": "docs/upstream/root-is-live-with-data.md"
     },
-    "<Combobox.Root /> > hides the trigger when popup is open with input outside the popup": "open",
-    "<Combobox.Root /> > does not render the start dismiss button while closed": "open",
-    "<Combobox.Root /> > renders internal dismiss buttons before the input and after the popup": "open",
-    "<Combobox.Root /> > renders an internal dismiss button for the input-outside-popup pattern": "open",
+    "<Combobox.Root /> > hides the trigger when popup is open with input outside the popup": {
+      "excluded": "Base UI hides the rest of the page from assistive technology while the list is open, so it adds hidden buttons to get out. The page stays in reach here, and nothing has to be added."
+    },
+    "<Combobox.Root /> > does not render the start dismiss button while closed": {
+      "excluded": "Base UI hides the rest of the page from assistive technology while the list is open, so it adds hidden buttons to get out. The page stays in reach here, and nothing has to be added."
+    },
+    "<Combobox.Root /> > renders internal dismiss buttons before the input and after the popup": {
+      "excluded": "Base UI hides the rest of the page from assistive technology while the list is open, so it adds hidden buttons to get out. The page stays in reach here, and nothing has to be added."
+    },
+    "<Combobox.Root /> > renders an internal dismiss button for the input-outside-popup pattern": {
+      "excluded": "Base UI hides the rest of the page from assistive technology while the list is open, so it adds hidden buttons to get out. The page stays in reach here, and nothing has to be added."
+    },
     "<Combobox.Root /> > selection behavior > single > fires onOpenChange once with reason item-press on mouse click": {
       "open": "docs/upstream/root-is-live-with-data.md"
     },
@@ -46,7 +73,9 @@
     "<Combobox.Root /> > selection behavior > single > should auto-close popup after selection when open state is uncontrolled": {
       "open": "docs/upstream/root-is-live-with-data.md"
     },
-    "<Combobox.Root /> > selection behavior > single > syncs selected index when items change after close": "open",
+    "<Combobox.Root /> > selection behavior > single > syncs selected index when items change after close": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > rows that change > a list that is written again keeps the choice"
+    },
     "<Combobox.Root /> > selection behavior > single > should not auto-close popup when open state is controlled": {
       "open": "docs/upstream/root-is-live-with-data.md"
     },
@@ -59,11 +88,15 @@
     "<Combobox.Root /> > selection behavior > single > should reset input value to selected value when popup closes without selection": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > opening > a press outside closes and brings the text back"
     },
-    "<Combobox.Root /> > selection behavior > single > should not auto-close during browser autofill": "open",
+    "<Combobox.Root /> > selection behavior > single > should not auto-close during browser autofill": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > what the browser fills in > does not open or close, and all rows show after it (insertReplacementText)"
+    },
     "<Combobox.Root /> > selection behavior > multiple > should handle multiple selection": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips > picking adds a chip, picking again takes it away"
     },
-    "<Combobox.Root /> > selection behavior > multiple > resets selectedIndex when clearing all selections while open": "open",
+    "<Combobox.Root /> > selection behavior > multiple > resets selectedIndex when clearing all selections while open": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
     "<Combobox.Root /> > selection behavior > multiple > re-syncs selectedIndex after an external controlled update when closing": {
       "open": "docs/upstream/root-is-live-with-data.md"
     },
@@ -88,19 +121,27 @@
     "<Combobox.Root /> > keyboard interaction > opens, navigates with ArrowDown, and Enter selects": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > choosing > Enter selects the highlighted item and does not submit"
     },
-    "<Combobox.Root /> > keyboard interaction > Enter selects with manual indices provided to items": "open",
+    "<Combobox.Root /> > keyboard interaction > Enter selects with manual indices provided to items": {
+      "excluded": "Tests `index`, which spares Base UI from counting the items in the page. Nothing counts them here."
+    },
     "<Combobox.Root /> > keyboard interaction > clicking on \"listbox\" keeps the focus on the input": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > opening > a press on the list keeps the focus on the input"
     },
-    "<Combobox.Root /> > keyboard interaction > Escape closes the popup without committing when nothing highlighted": "open",
+    "<Combobox.Root /> > keyboard interaction > Escape closes the popup without committing when nothing highlighted": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > Escape > without a highlight chooses nothing"
+    },
     "<Combobox.Root /> > keyboard interaction > bubbles Escape key when rendered inline without Positioner/Popup": {
-      "excluded": "shadcn's component does not expose this option (inline) and passes it nowhere."
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > inline > the list is there and stays, Escape goes on to the page, Enter keeps the text"
     },
     "<Combobox.Root /> > keyboard interaction > keeps input value on Enter when inline and no item is highlighted": {
-      "excluded": "shadcn's component does not expose this option (inline) and passes it nowhere."
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > inline > the list is there and stays, Escape goes on to the page, Enter keeps the text"
     },
-    "<Combobox.Root /> > keyboard interaction > bubbles Escape key when list is empty and popup hidden with CSS": "open",
-    "<Combobox.Root /> > keyboard interaction > does not bubble Escape key when Empty component is present": "open",
+    "<Combobox.Root /> > keyboard interaction > bubbles Escape key when list is empty and popup hidden with CSS": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > Escape > goes on to the page when there is nothing to show"
+    },
+    "<Combobox.Root /> > keyboard interaction > does not bubble Escape key when Empty component is present": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > Escape > stays when the list says that it is empty"
+    },
     "<Combobox.Root /> > aria attributes > sets all aria attributes on the input when closed": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > says what it is"
     },
@@ -113,8 +154,12 @@
     "<Combobox.Root /> > aria attributes > sets aria-controls to the dialog popup on trigger": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > the input in the popup > the trigger is the combobox, the popup a dialog with the focus on the input"
     },
-    "<Combobox.Root /> > aria attributes > points aria-controls at a custom popup id on the trigger": "open",
-    "<Combobox.Root /> > aria attributes > points aria-controls at a popup id supplied through the render prop": "open",
+    "<Combobox.Root /> > aria attributes > points aria-controls at a custom popup id on the trigger": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > names and attributes > the root names its control, the content its popup"
+    },
+    "<Combobox.Root /> > aria attributes > points aria-controls at a popup id supplied through the render prop": {
+      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
+    },
     "<Combobox.Root /> > should handle browser autofill": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > disabled, read-only and required > what the browser fills in is taken over"
     },
@@ -124,19 +169,39 @@
     "<Combobox.Root /> > ignores hidden-input autofill when disabled inside Field": {
       "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
     },
-    "<Combobox.Root /> > ignores hidden-input autofill when readOnly outside Field": "open",
-    "<Combobox.Root /> > ignores hidden-input autofill when disabled outside Field": "open",
-    "<Combobox.Root /> > shows all items when opening after browser autofill": "open",
-    "<Combobox.Root /> > shows all items when opening after browser autofill with insertReplacementText": "open",
-    "<Combobox.Root /> > should handle browser autofill with object values": "open",
-    "<Combobox.Root /> > should handle browser autofill with object values when autofill uses the label": "open",
+    "<Combobox.Root /> > ignores hidden-input autofill when readOnly outside Field": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > what the browser fills in > is not taken when ReadOnly"
+    },
+    "<Combobox.Root /> > ignores hidden-input autofill when disabled outside Field": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > what the browser fills in > is not taken when Disabled"
+    },
+    "<Combobox.Root /> > shows all items when opening after browser autofill": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > what the browser fills in > does not open or close, and all rows show after it (a plain event)"
+    },
+    "<Combobox.Root /> > shows all items when opening after browser autofill with insertReplacementText": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > what the browser fills in > does not open or close, and all rows show after it (insertReplacementText)"
+    },
+    "<Combobox.Root /> > should handle browser autofill with object values": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > what the browser fills in > an object is found by its value and by its name"
+    },
+    "<Combobox.Root /> > should handle browser autofill with object values when autofill uses the label": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > what the browser fills in > an object is found by its value and by its name"
+    },
     "<Combobox.Root /> > matches browser autofill against an item rendered label for primitive values regardless of case": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > disabled, read-only and required > what the browser fills in is taken over"
     },
-    "<Combobox.Root /> > matches browser autofill by serialized value before an earlier rendered label": "open",
-    "<Combobox.Root /> > matches browser autofill when an earlier item has no rendered label": "open",
-    "<Combobox.Root /> > matches browser autofill against an item rendered label when using the items prop": "open",
-    "<Combobox.Root /> > does not force-mount the list when autofill matches a serialized value with the items prop": "open",
+    "<Combobox.Root /> > matches browser autofill by serialized value before an earlier rendered label": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > what the browser fills in > the value counts before a name, and a row without a name is passed over"
+    },
+    "<Combobox.Root /> > matches browser autofill when an earlier item has no rendered label": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > what the browser fills in > the value counts before a name, and a row without a name is passed over"
+    },
+    "<Combobox.Root /> > matches browser autofill against an item rendered label when using the items prop": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > what the browser fills in > the value counts before a name, and a row without a name is passed over"
+    },
+    "<Combobox.Root /> > does not force-mount the list when autofill matches a serialized value with the items prop": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > what the browser fills in > does not open or close, and all rows show after it (a plain event)"
+    },
     "<Combobox.Root /> > marks the field dirty and validates after successful autofill": {
       "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
     },
@@ -146,25 +211,39 @@
     "<Combobox.Root /> > does not mark the field dirty when input autofill is canceled": {
       "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
     },
-    "<Combobox.Root /> > should pass autoComplete to the hidden input": "open",
-    "<Combobox.Root /> > scroll locking > touch scroll lock > applies scroll lock when a touch-opened popup covers the viewport width": "open",
-    "<Combobox.Root /> > scroll locking > touch scroll lock > does not apply scroll lock when a touch-opened popup is narrower than the viewport": "open",
+    "<Combobox.Root /> > should pass autoComplete to the hidden input": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > names and attributes > the field that is sent has the autocomplete, the input has none and no name"
+    },
+    "<Combobox.Root /> > scroll locking > touch scroll lock > applies scroll lock when a touch-opened popup covers the viewport width": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > by touch > a modal list as wide as the screen locks the scrolling (Wide)"
+    },
+    "<Combobox.Root /> > scroll locking > touch scroll lock > does not apply scroll lock when a touch-opened popup is narrower than the viewport": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > by touch > a modal list that is narrow leaves the scrolling (Narrow)"
+    },
     "<Combobox.Root /> > does not open on programmatic input events": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > opening > text that a program sets does not open, pasted text does"
     },
     "<Combobox.Root /> > opens on paste input events": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > opening > text that a program sets does not open, pasted text does"
     },
-    "<Combobox.Root /> > prop: id > sets the id on the input when it is outside the popup": "open",
-    "<Combobox.Root /> > prop: id > sets the id on the trigger when the input is inside the popup": "open",
+    "<Combobox.Root /> > prop: id > sets the id on the input when it is outside the popup": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > names and attributes > the root names its control, the content its popup"
+    },
+    "<Combobox.Root /> > prop: id > sets the id on the trigger when the input is inside the popup": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > names and attributes > the root names its control, the content its popup"
+    },
     "<Combobox.Root /> > prop: disabled > should render disabled state on all interactive components": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > disabled, read-only and required > disabled does nothing and is not sent"
     },
     "<Combobox.Root /> > prop: disabled > should not open popup when disabled": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > disabled, read-only and required > disabled does nothing and is not sent"
     },
-    "<Combobox.Root /> > prop: disabled > should prevent keyboard interactions when disabled": "open",
-    "<Combobox.Root /> > prop: disabled > should set disabled attribute on hidden input": "open",
+    "<Combobox.Root /> > prop: disabled > should prevent keyboard interactions when disabled": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > disabled, read-only and required > disabled does nothing and is not sent"
+    },
+    "<Combobox.Root /> > prop: disabled > should set disabled attribute on hidden input": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > disabled, read-only and required > disabled does nothing and is not sent"
+    },
     "<Combobox.Root /> > prop: required > does not mark the hidden input as required when selection exists in multiple mode": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips > required until one is picked"
     },
@@ -180,16 +259,28 @@
     "<Combobox.Root /> > prop: readOnly > should prevent keyboard interactions when readOnly": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > disabled, read-only and required > read-only does not open, type or clear"
     },
-    "<Combobox.Root /> > prop: readOnly > should set readOnly attribute on hidden input": "open",
+    "<Combobox.Root /> > prop: readOnly > should set readOnly attribute on hidden input": {
+      "ported": [
+        "packages/ui/test/browser/combobox.test.ts > Combobox > disabled, read-only and required > read-only does not open, type or clear",
+        "packages/ui/test/browser/combobox.test.ts > Combobox > what the browser fills in > is not taken when ReadOnly"
+      ],
+      "difference": "A `<select>` has no `readonly`. The component refuses the change itself."
+    },
     "<Combobox.Root /> > prop: readOnly > should prevent value changes when readOnly with items": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > disabled, read-only and required > read-only does not open, type or clear"
     },
-    "<Combobox.Root /> > prop: itemToStringLabel > uses itemToStringLabel for input value synchronization": "open",
+    "<Combobox.Root /> > prop: itemToStringLabel > uses itemToStringLabel for input value synchronization": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > values that are objects > are compared, named and sent by the functions of the page"
+    },
     "<Combobox.Root /> > prop: itemToStringLabel > shows the label for a controlled object value not in items": {
       "open": "docs/upstream/root-is-live-with-data.md"
     },
-    "<Combobox.Root /> > prop: itemToStringValue > uses itemToStringValue for form submission": "open",
-    "<Combobox.Root /> > prop: itemToStringValue > uses itemToStringValue for multiple selection form submission": "open",
+    "<Combobox.Root /> > prop: itemToStringValue > uses itemToStringValue for form submission": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > values that are objects > are compared, named and sent by the functions of the page"
+    },
+    "<Combobox.Root /> > prop: itemToStringValue > uses itemToStringValue for multiple selection form submission": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > values that are objects > are compared, named and sent by the functions of the page"
+    },
     "<Combobox.Root /> > initial input value derivation > derives input from defaultValue on first mount when unspecified": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > opening > opens on the selected item and shows all"
     },
@@ -205,36 +296,44 @@
     "<Combobox.Root /> > initial input value derivation > inputValue overrides derivation when provided": {
       "open": "docs/upstream/root-is-live-with-data.md"
     },
-    "<Combobox.Root /> > initial input value derivation > multiple mode initial input remains empty": "open",
-    "<Combobox.Root /> > initial input value derivation > does not set input value for input-inside-popup pattern": "open",
+    "<Combobox.Root /> > initial input value derivation > multiple mode initial input remains empty": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips and presses > text that chose nothing goes away on closing"
+    },
+    "<Combobox.Root /> > initial input value derivation > does not set input value for input-inside-popup pattern": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > the input in the popup > the trigger is the combobox, the popup a dialog with the focus on the input"
+    },
     "<Combobox.Root /> > input value synchronization > updates derived input when controlled value changes externally": {
       "open": "docs/upstream/root-is-live-with-data.md"
     },
-    "<Combobox.Root /> > input value synchronization > re-derives input when items array changes": "open",
-    "<Combobox.Root /> > input value synchronization > restores derived input after items load asynchronously": "open",
+    "<Combobox.Root /> > input value synchronization > re-derives input when items array changes": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > rows that change > the text follows a new name of the value, also when the row comes later"
+    },
+    "<Combobox.Root /> > input value synchronization > restores derived input after items load asynchronously": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > rows that change > the text follows a new name of the value, also when the row comes later"
+    },
     "<Combobox.Root /> > prop: grid > sets grid roles when grid is enabled and rows are used": {
-      "excluded": "shadcn's component does not expose this option (grid) and passes it nowhere."
+      "excluded": "A grid needs `Combobox.Row`, which shadcn/ui does not export."
     },
     "<Combobox.Root /> > prop: grid > arrow keys navigate across rows and columns in grid mode": {
-      "excluded": "shadcn's component does not expose this option (grid) and passes it nowhere."
+      "excluded": "A grid needs `Combobox.Row`, which shadcn/ui does not export."
     },
     "<Combobox.Root /> > prop: grid > moves the input caret on ArrowLeft when no item is highlighted in grid mode": {
-      "excluded": "shadcn's component does not expose this option (grid) and passes it nowhere."
+      "excluded": "A grid needs `Combobox.Row`, which shadcn/ui does not export."
     },
     "<Combobox.Root /> > prop: grid > moves the input caret on ArrowRight when no item is highlighted in grid mode": {
-      "excluded": "shadcn's component does not expose this option (grid) and passes it nowhere."
+      "excluded": "A grid needs `Combobox.Row`, which shadcn/ui does not export."
     },
     "<Combobox.Root /> > prop: grid > keeps grid navigation when autoHighlight surfaces an item before typing arrow keys": {
-      "excluded": "shadcn's component does not expose this option (grid) and passes it nowhere."
+      "excluded": "A grid needs `Combobox.Row`, which shadcn/ui does not export."
     },
     "<Combobox.Root /> > prop: grid > mirrors horizontal grid navigation in RTL mode": {
-      "excluded": "shadcn's component does not expose this option (grid) and passes it nowhere."
+      "excluded": "A grid needs `Combobox.Row`, which shadcn/ui does not export."
     },
     "<Combobox.Root /> > prop: grid > supports uneven rows navigation": {
-      "excluded": "shadcn's component does not expose this option (grid) and passes it nowhere."
+      "excluded": "A grid needs `Combobox.Row`, which shadcn/ui does not export."
     },
     "<Combobox.Root /> > prop: grid > supports uneven rows navigation within groups": {
-      "excluded": "shadcn's component does not expose this option (grid) and passes it nowhere."
+      "excluded": "A grid needs `Combobox.Row`, which shadcn/ui does not export."
     },
     "<Combobox.Root /> > prop: multiple > \"single\" selects and closes, then reopens with selection focused": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > choosing > a click selects, fills, reports once and closes"
@@ -248,23 +347,35 @@
     "<Combobox.Root /> > prop: multiple > does not close popup when filtering with input inside popup in multiple mode": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > the input in the popup > several stay open, and picking clears the text"
     },
-    "<Combobox.Root /> > prop: multiple > keeps filtered popup content stable while closing with input inside popup": "open",
-    "<Combobox.Root /> > prop: multiple > clears the deferred popup input when reopening during close animation": "open",
-    "<Combobox.Root /> > prop: multiple > \"multiple\" clears typed input on close when no selection made": "open",
-    "<Combobox.Root /> > prop: multiple > does not clear popup input after canceled multiple value changes": "open",
+    "<Combobox.Root /> > prop: multiple > keeps filtered popup content stable while closing with input inside popup": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > the trigger > the rows stay as they are while it closes, and the text is gone when it opens again"
+    },
+    "<Combobox.Root /> > prop: multiple > clears the deferred popup input when reopening during close animation": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > the trigger > the rows stay as they are while it closes, and the text is gone when it opens again"
+    },
+    "<Combobox.Root /> > prop: multiple > \"multiple\" clears typed input on close when no selection made": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips and presses > text that chose nothing goes away on closing"
+    },
+    "<Combobox.Root /> > prop: multiple > does not clear popup input after canceled multiple value changes": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > the trigger > a refused choice keeps the text"
+    },
     "<Combobox.Root /> > prop: multiple > \"single\" clears typed input on close when no selection made (input outside popup)": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > typing > filters without regard to case or accents, and says when nothing is left"
     },
-    "<Combobox.Root /> > prop: filter > uses custom filter to narrow results": "open",
-    "<Combobox.Root /> > prop: filter > resets filtered results after selecting when using a custom search stringifier": "open",
+    "<Combobox.Root /> > prop: filter > uses custom filter to narrow results": {
+      "open": "docs/upstream/function-props.md"
+    },
+    "<Combobox.Root /> > prop: filter > resets filtered results after selecting when using a custom search stringifier": {
+      "open": "docs/upstream/function-props.md"
+    },
     "<Combobox.Root /> > prop: filteredItems > resets external filteredItems when reopening after a selection": {
-      "excluded": "shadcn's component does not expose this option (filteredItems) and passes it nowhere."
+      "open": "docs/upstream/root-is-live-with-data.md"
     },
     "<Combobox.Root /> > prop: filteredItems > uses filteredItems when items prop is omitted": {
-      "excluded": "shadcn's component does not expose this option (filteredItems) and passes it nowhere."
+      "open": "docs/upstream/root-is-live-with-data.md"
     },
     "<Combobox.Root /> > prop: filteredItems > highlights the externally filtered item order when filtering reorders items": {
-      "excluded": "shadcn's component does not expose this option (filteredItems) and passes it nowhere."
+      "open": "docs/upstream/root-is-live-with-data.md"
     },
     "<Combobox.Root /> > prop: openOnInputClick > opens on input click by default": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > opening > a click on the input or the button opens, the button closes"
@@ -281,34 +392,62 @@
     "<Combobox.Root /> > prop: autoHighlight > highlights the first matching item after typing (single mode)": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > typing > autoHighlight takes the first match"
     },
-    "<Combobox.Root /> > prop: autoHighlight > highlights the first matching item after IME composition": "open",
-    "<Combobox.Root /> > prop: autoHighlight > highlights the first matching item for a static list without the items prop": "open",
-    "<Combobox.Root /> > prop: autoHighlight > keeps gridcell typeahead active across Space in row mode without selecting": {
-      "excluded": "shadcn's component does not expose this option (grid) and passes it nowhere."
+    "<Combobox.Root /> > prop: autoHighlight > highlights the first matching item after IME composition": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > autoHighlight and the highlight > composed text counts when it is done"
     },
-    "<Combobox.Root /> > prop: autoHighlight > does not run follow-up state changes after canceled input value changes": "open",
+    "<Combobox.Root /> > prop: autoHighlight > highlights the first matching item for a static list without the items prop": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > autoHighlight and the highlight > works on rows that the page writes itself"
+    },
+    "<Combobox.Root /> > prop: autoHighlight > keeps gridcell typeahead active across Space in row mode without selecting": {
+      "excluded": "A grid needs `Combobox.Row`, which shadcn/ui does not export."
+    },
+    "<Combobox.Root /> > prop: autoHighlight > does not run follow-up state changes after canceled input value changes": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > autoHighlight and the highlight > text that the page refuses changes nothing"
+    },
     "<Combobox.Root /> > prop: autoHighlight > retains highlight when query is cleared back to empty": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > typing > autoHighlight takes the first match"
     },
-    "<Combobox.Root /> > prop: autoHighlight > retains highlight when clearing the query with input-change behavior": "open",
+    "<Combobox.Root /> > prop: autoHighlight > retains highlight when clearing the query with input-change behavior": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > autoHighlight and the highlight > comes back when the text is emptied"
+    },
     "<Combobox.Root /> > prop: autoHighlight > highlights the first matching item after typing (multiple mode)": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips > picking a match clears the text and closes"
     },
-    "<Combobox.Root /> > prop: autoHighlight > clears highlight after removing the highlighted chip while filtering (multiple mode)": "open",
-    "<Combobox.Root /> > prop: autoHighlight > keeps the active item highlighted after clearing the last selected value": "open",
-    "<Combobox.Root /> > prop: autoHighlight > does not shift highlight to the previous selected item on Enter deselect": "open",
-    "<Combobox.Root /> > prop: autoHighlight > continues ArrowDown navigation from the Enter-selected item (multiple mode)": "open",
-    "<Combobox.Root /> > prop: autoHighlight > clears active highlight when removing the highlighted chip item": "open",
-    "<Combobox.Root /> > prop: autoHighlight > keeps highlight in sync after selecting then backspacing to a single match": "open",
-    "<Combobox.Root /> > prop: autoHighlight > navigates on first ArrowDown after editing selection to a new matching query": "open",
-    "<Combobox.Root /> > prop: autoHighlight > updates highlighted callback with newly filtered first item": "open",
-    "<Combobox.Root /> > prop: autoHighlight > fires a single clearing highlight on Enter selection": "open",
-    "<Combobox.Root /> > prop: onItemHighlighted > fires on keyboard navigation": "open",
+    "<Combobox.Root /> > prop: autoHighlight > clears highlight after removing the highlighted chip while filtering (multiple mode)": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips and presses > taking away the chip of the highlighted item clears the highlight (MultipleAuto)"
+    },
+    "<Combobox.Root /> > prop: autoHighlight > keeps the active item highlighted after clearing the last selected value": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips and presses > the highlight stays when the last one is taken away by the mouse"
+    },
+    "<Combobox.Root /> > prop: autoHighlight > does not shift highlight to the previous selected item on Enter deselect": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips and presses > the highlight stays on what Enter takes away, and ArrowDown goes on from there"
+    },
+    "<Combobox.Root /> > prop: autoHighlight > continues ArrowDown navigation from the Enter-selected item (multiple mode)": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips and presses > the highlight stays on what Enter takes away, and ArrowDown goes on from there"
+    },
+    "<Combobox.Root /> > prop: autoHighlight > clears active highlight when removing the highlighted chip item": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips and presses > taking away the chip of the highlighted item clears the highlight (MultipleTwo)"
+    },
+    "<Combobox.Root /> > prop: autoHighlight > keeps highlight in sync after selecting then backspacing to a single match": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > autoHighlight and the highlight > one letter less than the value still finds it, and ArrowDown goes on from the first match"
+    },
+    "<Combobox.Root /> > prop: autoHighlight > navigates on first ArrowDown after editing selection to a new matching query": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > autoHighlight and the highlight > one letter less than the value still finds it, and ArrowDown goes on from the first match"
+    },
+    "<Combobox.Root /> > prop: autoHighlight > updates highlighted callback with newly filtered first item": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > autoHighlight and the highlight > is told as it moves, and once when Enter clears it"
+    },
+    "<Combobox.Root /> > prop: autoHighlight > fires a single clearing highlight on Enter selection": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > autoHighlight and the highlight > is told as it moves, and once when Enter clears it"
+    },
+    "<Combobox.Root /> > prop: onItemHighlighted > fires on keyboard navigation": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > autoHighlight and the highlight > is told as it moves, and once when Enter clears it"
+    },
     "<Combobox.Root /> > prop: open > controls the open state": {
       "open": "docs/upstream/root-is-live-with-data.md"
     },
     "<Combobox.Root /> > prop: open > keeps filtering responsive after selection when inline and open is controlled": {
-      "excluded": "shadcn's component does not expose this option (inline) and passes it nowhere."
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > inline > goes on filtering after a choice"
     },
     "<Combobox.Root /> > prop: onOpenChange > fires when opening and closing": {
       "open": "docs/upstream/root-is-live-with-data.md"
@@ -328,20 +467,48 @@
     "<Combobox.Root /> > prop: limit > limits the number of items displayed when no groups are used": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > typing > limit and filter={null}"
     },
-    "<Combobox.Root /> > prop: limit > limits the number of items displayed when groups are used": "open",
-    "<Combobox.Root /> > prop: limit > respects limit when filtering items": "open",
-    "<Combobox.Root /> > prop: limit > shows all items when limit is -1 (default)": "open",
-    "<Combobox.Root /> > prop: limit > handles limit of 0 gracefully": "open",
-    "<Combobox.Root /> > prop: limit > preserves order of items when applying limit across groups": "open",
-    "<Combobox.Root /> > prop: limit > does not limit items when not using items prop": "open",
-    "<Combobox.Root /> > prop: limit > updates displayed items when limit changes": "open",
-    "<Combobox.Root /> > dialog pattern > does not let pending dialog initial focus steal focus from an async-enabled combobox": "open",
-    "<Combobox.Root /> > dialog pattern > multiple > clears input after filtering, removes filter and highlight": "open",
-    "<Combobox.Root /> > dialog pattern > multiple > still filters after selecting an item": "open",
-    "<Combobox.Root /> > dialog pattern > multiple > retains highlight on selected item when not filtering": "open",
-    "<Combobox.Root /> > dialog pattern > single > closes the dialog after selecting an item and updates the trigger value": "open",
-    "<Combobox.Root /> > dialog pattern > single > clears the filter input when re-opening after a selection": "open",
-    "<Combobox.Root /> > dialog pattern > single > restores highlight when the input regains focus": "open",
+    "<Combobox.Root /> > prop: limit > limits the number of items displayed when groups are used": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > limit > counts over all groups, in order"
+    },
+    "<Combobox.Root /> > prop: limit > respects limit when filtering items": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > limit > counts what matches"
+    },
+    "<Combobox.Root /> > prop: limit > shows all items when limit is -1 (default)": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > limit > 0 shows none, -1 all"
+    },
+    "<Combobox.Root /> > prop: limit > handles limit of 0 gracefully": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > limit > 0 shows none, -1 all"
+    },
+    "<Combobox.Root /> > prop: limit > preserves order of items when applying limit across groups": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > limit > counts over all groups, in order"
+    },
+    "<Combobox.Root /> > prop: limit > does not limit items when not using items prop": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > limit > does not touch rows that the page writes itself"
+    },
+    "<Combobox.Root /> > prop: limit > updates displayed items when limit changes": {
+      "open": "docs/upstream/root-is-live-with-data.md"
+    },
+    "<Combobox.Root /> > dialog pattern > does not let pending dialog initial focus steal focus from an async-enabled combobox": {
+      "excluded": "Tests a race with the frame in which Base UI's Dialog moves the focus. The browser moves the focus here, before the dialog can be seen."
+    },
+    "<Combobox.Root /> > dialog pattern > multiple > clears input after filtering, removes filter and highlight": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > inline > in a dialog, picking several clears the text, the filter and the highlight"
+    },
+    "<Combobox.Root /> > dialog pattern > multiple > still filters after selecting an item": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > inline > in a dialog, picking several clears the text, the filter and the highlight"
+    },
+    "<Combobox.Root /> > dialog pattern > multiple > retains highlight on selected item when not filtering": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > inline > in a dialog, the highlight stays on what is picked, leaves with the focus and comes back with it"
+    },
+    "<Combobox.Root /> > dialog pattern > single > closes the dialog after selecting an item and updates the trigger value": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Combobox.Root /> > dialog pattern > single > clears the filter input when re-opening after a selection": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
+    "<Combobox.Root /> > dialog pattern > single > restores highlight when the input regains focus": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > inline > in a dialog, the highlight stays on what is picked, leaves with the focus and comes back with it"
+    },
     "<Combobox.Root /> > Form > submits stringified value to onFormSubmit when itemToStringValue is provided": {
       "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
     },
@@ -351,20 +518,37 @@
     "<Combobox.Root /> > Form > submits multiple values to an external form when `form` is provided": {
       "open": "docs/upstream/root-is-live-with-data.md"
     },
-    "<Combobox.Root /> > Form > serialization for object values > serializes {value,label} objects using their value field": "open",
+    "<Combobox.Root /> > Form > serialization for object values > serializes {value,label} objects using their value field": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > values that are objects > are compared, named and sent by the functions of the page"
+    },
     "<Combobox.Root /> > Form > serialization for object values > serializes multiple {value,label} objects into multiple hidden inputs": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > chips > picking adds a chip, picking again takes it away"
     },
-    "<Combobox.Root /> > Form > serialization for object values > falls back to itemToStringValue when object lacks value": "open",
-    "<Combobox.Root /> > Form > triggers native HTML validation on submit": "open",
-    "<Combobox.Root /> > Form > focuses trigger and surfaces errors when input is inside popup": "open",
-    "<Combobox.Root /> > Form > submits when input renders a field-aware input": "open",
-    "<Combobox.Root /> > Form > submits when input inside popup renders a field-aware input": "open",
+    "<Combobox.Root /> > Form > serialization for object values > falls back to itemToStringValue when object lacks value": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > values that are objects > are compared, named and sent by the functions of the page"
+    },
+    "<Combobox.Root /> > Form > triggers native HTML validation on submit": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > disabled, read-only and required > required stops the form and points at the input"
+    },
+    "<Combobox.Root /> > Form > focuses trigger and surfaces errors when input is inside popup": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > the trigger > a form without a choice points at it",
+      "difference": "The browser shows the message. shadcn/ui does not use Base UI's Field.Error."
+    },
+    "<Combobox.Root /> > Form > submits when input renders a field-aware input": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
+    "<Combobox.Root /> > Form > submits when input inside popup renders a field-aware input": {
+      "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
+    },
     "<Combobox.Root /> > Form > clears external errors on change": {
       "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
     },
-    "<Combobox.Root /> > Form > submits on Enter when no item is highlighted (does not prevent)": "open",
-    "<Combobox.Root /> > Form > prevents submit on Enter when an item is highlighted": "open",
+    "<Combobox.Root /> > Form > submits on Enter when no item is highlighted (does not prevent)": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > choosing > Enter without a highlight closes and submits"
+    },
+    "<Combobox.Root /> > Form > prevents submit on Enter when an item is highlighted": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > choosing > Enter selects the highlighted item and does not submit"
+    },
     "<Combobox.Root /> > Field > should receive disabled prop from Field.Root": {
       "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
     },
@@ -449,20 +633,44 @@
     "<Combobox.Root /> > Field > Field.Description": {
       "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
     },
-    "<Combobox.Root /> > prop: isItemEqualToValue > matches object values using the provided comparator": "open",
-    "<Combobox.Root /> > prop: isItemEqualToValue > properly deselects object values using the provided comparator": "open",
-    "<Combobox.Root /> > prop: isItemEqualToValue > passes item as the first comparator argument in multiple mode": "open",
-    "<Combobox.Root /> > prop: isItemEqualToValue > does not call comparator with null when clearing the value": "open",
-    "<Combobox.Root /> > prop: isItemEqualToValue > does not call comparator with undefined when items load asynchronously after opening": "open",
+    "<Combobox.Root /> > prop: isItemEqualToValue > matches object values using the provided comparator": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > values that are objects > are compared, named and sent by the functions of the page"
+    },
+    "<Combobox.Root /> > prop: isItemEqualToValue > properly deselects object values using the provided comparator": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > values that are objects > several: an equal one is taken away, not added"
+    },
+    "<Combobox.Root /> > prop: isItemEqualToValue > passes item as the first comparator argument in multiple mode": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > values that are objects > several: an equal one is taken away, not added"
+    },
+    "<Combobox.Root /> > prop: isItemEqualToValue > does not call comparator with null when clearing the value": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > values that are objects > are compared, named and sent by the functions of the page"
+    },
+    "<Combobox.Root /> > prop: isItemEqualToValue > does not call comparator with undefined when items load asynchronously after opening": {
+      "open": "docs/upstream/handler-in-a-context.md"
+    },
     "<Combobox.Root /> > prop: isItemEqualToValue > keeps showing items after selecting in controlled input-inside-popup async load flow": {
       "open": "docs/upstream/root-is-live-with-data.md"
     },
-    "<Combobox.Root /> > prop: highlightItemOnHover > highlights an item on mouse move by default": "open",
-    "<Combobox.Root /> > prop: highlightItemOnHover > does not highlight items from mouse movement when disabled": "open",
-    "<Combobox.Root /> > prop: loopFocus > loops focus from last to first item with ArrowDown by default": "open",
-    "<Combobox.Root /> > prop: loopFocus > loops focus from first to last item with ArrowUp by default": "open",
-    "<Combobox.Root /> > prop: loopFocus > does not loop focus from last to first with ArrowDown when loopFocus={false}": "open",
-    "<Combobox.Root /> > prop: loopFocus > does not loop focus from first to last with ArrowUp when loopFocus={false}": "open",
-    "<Combobox.Root /> > within Composite > should navigate between combobox and composite items": "open"
+    "<Combobox.Root /> > prop: highlightItemOnHover > highlights an item on mouse move by default": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > choosing > the mouse highlights, unless told not to"
+    },
+    "<Combobox.Root /> > prop: highlightItemOnHover > does not highlight items from mouse movement when disabled": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > choosing > the mouse highlights, unless told not to"
+    },
+    "<Combobox.Root /> > prop: loopFocus > loops focus from last to first item with ArrowDown by default": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > choosing > the keys go round through the input"
+    },
+    "<Combobox.Root /> > prop: loopFocus > loops focus from first to last item with ArrowUp by default": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > choosing > the keys go round through the input"
+    },
+    "<Combobox.Root /> > prop: loopFocus > does not loop focus from last to first with ArrowDown when loopFocus={false}": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > choosing > loopFocus={false} stops at the ends"
+    },
+    "<Combobox.Root /> > prop: loopFocus > does not loop focus from first to last with ArrowUp when loopFocus={false}": {
+      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > choosing > loopFocus={false} stops at the ends"
+    },
+    "<Combobox.Root /> > within Composite > should navigate between combobox and composite items": {
+      "excluded": "Tests Base UI's Composite around the input, which shadcn/ui has not."
+    }
   }
 }

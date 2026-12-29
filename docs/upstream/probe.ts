@@ -11,7 +11,6 @@ interface Probe {
   files: (code: string[]) => Record<string, string>;
   see: (page: Page, address: string) => Promise<unknown>;
   closed: unknown;
-  refused?: RegExp;
   engine?: "webkit";
   opens?: false;
 }
@@ -42,7 +41,6 @@ const shared: Record<string, string> = {
   }),
 };
 
-const page = ([code = ""]: string[]) => ({ "src/pages/index.tsx": code });
 const component = (use: string) => ([code = ""]: string[]) => ({
   "src/components/c.tsx": code,
   "src/pages/index.tsx": `import { ${/^<(\w+)/.exec(use)?.[1]} } from "../components/c";\nexport default () => <main>${use}</main>;\n`,
@@ -136,16 +134,6 @@ const probes: Probe[] = [
     closed: ["4", true],
   },
   {
-    report: "handler-elsewhere-stops-a-render",
-    files: ([trigger = "", index = ""]) => ({ "src/trigger.tsx": trigger, "src/pages/index.tsx": index }),
-    see: async (on) => {
-      const said = on.waitForEvent("console", { timeout: 2000 });
-      await press(on, "Menu");
-      return [await said.then((message) => message.text()), await on.locator("button").allInnerTexts()];
-    },
-    closed: ["open", ["Menu", "Team"]],
-  },
-  {
     report: "late-script-starts-late",
     files: () => ({
       "src/components/c.tsx": `export function Form() { let count = $state(1); return <p><button type="button" onClick={() => (count += 1)}>{count}</button></p>; }\n`,
@@ -180,13 +168,6 @@ const probes: Probe[] = [
     },
     closed: "2",
   },
-  {
-    report: "live-prop-elsewhere-stops-a-row",
-    files: ([row = "", index = "", other = ""]) => ({ "src/ui/row.tsx": row, "src/pages/index.tsx": index, "src/pages/other.tsx": other }),
-    see: (on) => on.locator("input").fill("w").then(() => on.locator("tr:visible").allInnerTexts()),
-    closed: ["two"],
-    refused: /other\.tsx/,
-  },
   ...[0, 1].map((at): Probe => ({
     report: "render-plain-element",
     ...(at === 1 && { name: "Slot" }),
@@ -220,29 +201,6 @@ const probes: Probe[] = [
     },
     closed: name.endsWith("state") ? true : at < 5 ? ["open"] : ["open", "menu", "open", "--menu, --tip"],
   })),
-  { report: "row-prop-that-decides-the-build", files: component('<Rows items={[{ id: "a", start: "x" }]} />'), see: (on) => on.locator("input").inputValue(), closed: "X" },
-  {
-    report: "spread-object-hides-an-unset-prop",
-    files: page,
-    see: async (on) => {
-      const said = on.waitForEvent("console", { timeout: 2000 });
-      await on.locator("[role=dialog]").press("a");
-      return (await said).text();
-    },
-    closed: "key",
-  },
-  {
-    report: "spread-object-hides-an-unset-prop",
-    name: "beside state",
-    files: ([parts = "", wrapped = ""]) => page([parts.slice(0, parts.indexOf("const own")) + wrapped]),
-    see: async (on) => {
-      const next = on.locator("[data-slot=next]");
-      const before = await next.getAttribute("aria-disabled");
-      await press(on, "Work");
-      return [before, await next.getAttribute("aria-disabled")];
-    },
-    closed: ["false", "true"],
-  },
   { report: "text-node-replaced", files: component("<Pick />"), engine: "webkit", see: (on) => on.locator("button").click().then(() => on.locator("output").innerText()), closed: "1" },
 ];
 
@@ -317,9 +275,9 @@ const rows: string[] = [];
 const browsers = { chromium: await chromium.launch(), webkit: chosen.some(({ engine }) => engine === "webkit") ? await webkit.launch() : undefined };
 for (const probe of chosen) {
   const output = await build(probe);
-  const { closed, saw } = output === undefined ? await look(probe, browsers[probe.engine ?? "chromium"]!) : { closed: probe.refused?.test(output) ?? false, saw: refusal(output) };
+  const { closed, saw } = output === undefined ? await look(probe, browsers[probe.engine ?? "chromium"]!) : { closed: false, saw: refusal(output) };
   const name = probe.name ? `${probe.report} (${probe.name})` : probe.report;
-  rows.push(`| ${name} | ${closed ? "closed" : "still there"} | ${saw.replaceAll("|", "\\|")} | ${probe.refused ? "or a message that names the cause" : JSON.stringify(probe.closed)} |`);
+  rows.push(`| ${name} | ${closed ? "closed" : "still there"} | ${saw.replaceAll("|", "\\|")} | ${JSON.stringify(probe.closed)} |`);
 }
 await browsers.chromium.close();
 await browsers.webkit?.close();

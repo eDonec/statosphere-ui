@@ -8,19 +8,20 @@
       "open": "docs/upstream/function-child.md"
     },
     "<Popover.Root /> > multiple triggers within Root > synchronizes ARIA attributes in controlled mode": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Popover opened by the page > open from the start marks the trigger that `triggerId` names"
     },
     "<Popover.Root /> > multiple triggers within Root > synchronizes ARIA attributes for a controlled open single trigger without triggerId": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Popover opened by the page > open from the start marks the trigger that `triggerId` names"
     },
     "<Popover.Root /> > multiple triggers within Root > should reuse the popup and positioner DOM nodes when switching triggers": {
       "excluded": "Tests when React mounts and unmounts the popup. The element is always in the page here, hidden while closed."
     },
     "<Popover.Root /> > multiple triggers within Root > should allow controlling the popover state programmatically": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Popover opened by the page > opens at the trigger that `triggerId` names and gives the focus back to where it was",
+      "difference": "Without the payload, which is `docs/upstream/function-child.md`."
     },
     "<Popover.Root /> > multiple triggers within Root > returns focus to the active trigger when opening programmatically from body focus": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Popover opened by the page > gives the focus to the trigger it names when nothing had it, not to the one used before"
     },
     "<Popover.Root /> > multiple triggers within Root > returns focus to the previous element when the trigger unmounts while open": "open",
     "<Popover.Root /> > multiple triggers within Root > allows setting an initially open popover": {

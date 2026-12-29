@@ -1,11 +1,4 @@
 {
-  "children-string.md": {
-    "tests": [
-      "code-block.test.ts > CodeBlock > splits a text into numbered lines, without the last line break",
-      "code-block.test.ts > CodeBlock > a selection keeps empty lines and leaves the numbers out",
-      "combobox.test.ts > Combobox > rows that change > the text follows a new name of the value, also when the row comes later"
-    ]
-  },
   "text-node-replaced.md": {
     "engines": [
       "webkit"

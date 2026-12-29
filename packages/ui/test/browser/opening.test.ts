@@ -19,11 +19,16 @@ const slowly = (page: Page) =>
   page.evaluate(() => {
     const sheet = new CSSStyleSheet();
     sheet.replaceSync(
-      "@keyframes slow { from { opacity: 0.2 } } @keyframes other { from { opacity: 0.3 } } @keyframes endless { to { outline-offset: 1px } } [data-testid=content] { animation: slow 700ms !important; transition: none !important } [data-testid=content].other { animation-name: other !important } [data-testid=content] > :first-child { animation: endless 1s infinite !important }",
+      "@keyframes slow { from { opacity: 0.2 } } @keyframes other { from { opacity: 0.3 } } @keyframes endless { to { outline-offset: 1px } } [data-testid=content] { animation: slow 60s !important; transition: none !important } [data-testid=content].other { animation-name: other !important } [data-testid=content] > :first-child { animation: endless 1s infinite !important }",
     );
     document.adoptedStyleSheets.push(sheet);
   });
 const running = (page: Page, name: string) => page.evaluate((wanted) => document.getAnimations().some((one) => (one as CSSAnimation).animationName === wanted), name);
+
+const finish = (page: Page, name: string) =>
+  page.evaluate((wanted) => {
+    for (const one of document.getAnimations()) if ((one as CSSAnimation).animationName === wanted) one.finish();
+  }, name);
 
 const kinds = [
   { kind: "Alert", name: "Alert Dialog", open: press, close: escape, modal: true },
@@ -101,6 +106,7 @@ for (const { kind, name, open, close, modal } of kinds) {
       await expect(popup(page)).toBeVisible();
       await expect.poll(() => page.evaluate(() => document.getAnimations().some((one) => (one as CSSAnimation).animationName === "slow"))).toBe(true);
       expect(await calls("done")).toEqual([]);
+      await finish(page, "slow");
       await expect.poll(() => calls("done")).toEqual([[true]]);
     });
 
@@ -112,6 +118,7 @@ for (const { kind, name, open, close, modal } of kinds) {
       await popup(page).evaluate((element) => element.classList.add("other"));
       await expect.poll(() => running(page, "other")).toBe(true);
       expect(await calls("done")).toEqual([]);
+      await finish(page, "other");
       await expect.poll(() => calls("done")).toEqual([[true]]);
     });
 

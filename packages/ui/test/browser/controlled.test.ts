@@ -9,7 +9,7 @@ const said = (page: Page): Locator => page.locator("output");
 const slowly = (page: Page) =>
   page.evaluate(() => {
     const sheet = new CSSStyleSheet();
-    sheet.replaceSync("@keyframes slow { from { opacity: 0.2 } } [data-slot$=-content] { animation: slow 700ms !important; transition: none !important }");
+    sheet.replaceSync("@keyframes slow { from { opacity: 0.2 } } [data-slot$=-content] { animation: slow 60s !important; transition: none !important }");
     document.adoptedStyleSheets.push(sheet);
     for (const popup of document.querySelectorAll(".cn-menu-translucent")) popup.classList.remove("cn-menu-translucent");
   });
@@ -171,6 +171,7 @@ test.describe("Select from the page", () => {
     await trigger(page).click();
     await expect.poll(() => page.evaluate(() => document.getAnimations().some((one) => (one as CSSAnimation).animationName === "slow"))).toBe(true);
     expect(await calls("done")).toEqual([]);
+    await page.evaluate(() => document.getAnimations().forEach((one) => one.finish()));
     await expect.poll(() => calls("done")).toEqual([[true]]);
   });
 });
@@ -285,6 +286,7 @@ test.describe("Combobox from the page", () => {
     await field(page).click();
     await expect.poll(() => page.evaluate(() => document.getAnimations().some((one) => (one as CSSAnimation).animationName === "slow"))).toBe(true);
     expect(await calls("done")).toEqual([]);
+    await page.evaluate(() => document.getAnimations().forEach((one) => one.finish()));
     await expect.poll(() => calls("done")).toEqual([[true]]);
   });
 

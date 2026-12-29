@@ -1159,7 +1159,7 @@ export function CardSeveral() {
       <HoverCard open={open} triggerId={active} onOpenChange={(next) => (open = next)}>
         <HoverCardTrigger id="first">First</HoverCardTrigger>
         <HoverCardTrigger id="second">Second</HoverCardTrigger>
-        <HoverCardContent data-testid="content" side="bottom" align="start">Content</HoverCardContent>
+        <HoverCardContent data-testid="content" side="bottom" align="start" alignOffset={0}>Content</HoverCardContent>
       </HoverCard>
       <button type="button" onClick={() => { active = "first"; open = true; }}>By the first</button>
       <button type="button" onClick={() => { active = "second"; open = true; }}>By the second</button>

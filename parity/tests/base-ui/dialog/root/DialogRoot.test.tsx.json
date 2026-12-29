@@ -2,10 +2,10 @@
   "source": "packages/react/src/dialog/root/DialogRoot.test.tsx",
   "cases": {
     "<Dialog.Root /> > Popup conformance > controlled mode > opens the popup with the `open` prop": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog open state > stays open while `open` is true"
     },
     "<Dialog.Root /> > Popup conformance > uncontrolled mode > opens the popup when clicking on the trigger": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog open state > without `open` it reports each change once and its end"
     },
     "<Dialog.Root /> > Popup conformance > ARIA attributes > has the dialog role on the popup": {
       "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > opens from its trigger, focuses inside and is named by its title and description"
@@ -40,34 +40,38 @@
       "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger inside > says what the trigger opens and whether it is open"
     },
     "<Dialog.Root /> > when using contained triggers > prop: onOpenChange > calls onOpenChange with the new open state": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog open state > without `open` it reports each change once and its end"
     },
     "<Dialog.Root /> > when using contained triggers > prop: onOpenChange > calls onOpenChange with the reason for change when clicked on trigger and close button": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog open state > without `open` it reports each change once and its end",
+      "difference": "There is no `reason`. The page gets the event, which tells a request to close (`cancel`) from a popup that opens or closes (`beforetoggle`), but not a press outside from Escape or the close button."
     },
     "<Dialog.Root /> > when using contained triggers > prop: onOpenChange > calls onOpenChange with the reason for change when pressed Esc while the dialog is open": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog open state > without `open` it reports each change once and its end",
+      "difference": "There is no `reason`. The page gets the event, which tells a request to close (`cancel`) from a popup that opens or closes (`beforetoggle`), but not a press outside from Escape or the close button."
     },
     "<Dialog.Root /> > when using contained triggers > prop: onOpenChange > calls onOpenChange with the reason for change when user clicks backdrop while the modal dialog is open": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog open state > without `open` it reports each change once and its end",
+      "difference": "There is no `reason`. The page gets the event, which tells a request to close (`cancel`) from a popup that opens or closes (`beforetoggle`), but not a press outside from Escape or the close button."
     },
     "<Dialog.Root /> > when using contained triggers > prop: onOpenChange > calls onOpenChange with the reason for change when user clicks outside while the non-modal dialog is open": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog open state > without `open` it reports each change once and its end",
+      "difference": "There is no `reason`. The page gets the event, which tells a request to close (`cancel`) from a popup that opens or closes (`beforetoggle`), but not a press outside from Escape or the close button."
     },
     "<Dialog.Root /> > when using contained triggers > prop: onOpenChange > clicks on user backdrop > detects clicks on user backdrop": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > only the main button on the backdrop asks a Dialog to close"
     },
     "<Dialog.Root /> > when using contained triggers > prop: onOpenChange > clicks on user backdrop > does not change open state on non-main button clicks": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > only the main button on the backdrop asks a Dialog to close"
     },
     "<Dialog.Root /> > when using contained triggers > prop: onOpenChange > cancel() prevents opening while uncontrolled": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog open state > preventDefault() keeps it closed"
     },
     "<Dialog.Root /> > when using contained triggers > prop: onOpenChange > emits a single internal openchange when closing on Escape": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog open state > without `open` it reports each change once and its end"
     },
     "<Dialog.Root /> > when using contained triggers > prop: onOpenChange > does not emit internal openchange when an Escape close is canceled": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog open state > preventDefault() keeps it open"
     },
     "<Dialog.Root /> > when using contained triggers > prop: modal > makes other interactive elements on the page inert when a modal dialog is open": {
       "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger inside > modal: the rest of the page is out of reach"
@@ -138,25 +142,25 @@
       "excluded": "Tests Base UI's NumberField in the dialog. shadcn/ui has no such component."
     },
     "<Dialog.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog open state > without `open` it reports each change once and its end"
     },
     "<Dialog.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on close when the exit animation finishes": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog open state > the end is reported after the animation"
     },
     "<Dialog.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog open state > without `open` it reports each change once and its end"
     },
     "<Dialog.Root /> > when using contained triggers > prop: onOpenChangeComplete > is called on open when the enter animation finishes": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog open state > the end is reported after the animation"
     },
     "<Dialog.Root /> > when using contained triggers > prop: onOpenChangeComplete > waits for a restarted enter animation to finish": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog open state > an animation that starts again is waited for"
     },
     "<Dialog.Root /> > when using contained triggers > prop: onOpenChangeComplete > does not get called on open when dismissed during the enter animation": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog open state > closed during its animation it reports only the end of closing"
     },
     "<Dialog.Root /> > when using contained triggers > prop: onOpenChangeComplete > does not get called on mount when not open": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog open state > without `open` it reports each change once and its end"
     },
     "<Dialog.Root /> > when using detached triggers > rewires dismiss interactions after closing and reopening": {
       "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger elsewhere > closes and opens again, each time by Escape, a press outside and the button"
@@ -165,34 +169,38 @@
       "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger elsewhere > says what the trigger opens and whether it is open"
     },
     "<Dialog.Root /> > when using detached triggers > prop: onOpenChange > calls onOpenChange with the new open state": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog with a trigger elsewhere open state > without `open` it reports each change once and its end"
     },
     "<Dialog.Root /> > when using detached triggers > prop: onOpenChange > calls onOpenChange with the reason for change when clicked on trigger and close button": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog with a trigger elsewhere open state > without `open` it reports each change once and its end",
+      "difference": "There is no `reason`. The page gets the event, which tells a request to close (`cancel`) from a popup that opens or closes (`beforetoggle`), but not a press outside from Escape or the close button."
     },
     "<Dialog.Root /> > when using detached triggers > prop: onOpenChange > calls onOpenChange with the reason for change when pressed Esc while the dialog is open": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog with a trigger elsewhere open state > without `open` it reports each change once and its end",
+      "difference": "There is no `reason`. The page gets the event, which tells a request to close (`cancel`) from a popup that opens or closes (`beforetoggle`), but not a press outside from Escape or the close button."
     },
     "<Dialog.Root /> > when using detached triggers > prop: onOpenChange > calls onOpenChange with the reason for change when user clicks backdrop while the modal dialog is open": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog with a trigger elsewhere open state > without `open` it reports each change once and its end",
+      "difference": "There is no `reason`. The page gets the event, which tells a request to close (`cancel`) from a popup that opens or closes (`beforetoggle`), but not a press outside from Escape or the close button."
     },
     "<Dialog.Root /> > when using detached triggers > prop: onOpenChange > calls onOpenChange with the reason for change when user clicks outside while the non-modal dialog is open": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog with a trigger elsewhere open state > without `open` it reports each change once and its end",
+      "difference": "There is no `reason`. The page gets the event, which tells a request to close (`cancel`) from a popup that opens or closes (`beforetoggle`), but not a press outside from Escape or the close button."
     },
     "<Dialog.Root /> > when using detached triggers > prop: onOpenChange > clicks on user backdrop > detects clicks on user backdrop": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > only the main button on the backdrop asks a Dialog to close"
     },
     "<Dialog.Root /> > when using detached triggers > prop: onOpenChange > clicks on user backdrop > does not change open state on non-main button clicks": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > only the main button on the backdrop asks a Dialog to close"
     },
     "<Dialog.Root /> > when using detached triggers > prop: onOpenChange > cancel() prevents opening while uncontrolled": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog with a trigger elsewhere open state > preventDefault() keeps it closed"
     },
     "<Dialog.Root /> > when using detached triggers > prop: onOpenChange > emits a single internal openchange when closing on Escape": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog with a trigger elsewhere open state > without `open` it reports each change once and its end"
     },
     "<Dialog.Root /> > when using detached triggers > prop: onOpenChange > does not emit internal openchange when an Escape close is canceled": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog with a trigger elsewhere open state > preventDefault() keeps it open"
     },
     "<Dialog.Root /> > when using detached triggers > prop: modal > makes other interactive elements on the page inert when a modal dialog is open": {
       "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger elsewhere > modal: the rest of the page is out of reach"
@@ -263,25 +271,25 @@
       "excluded": "Tests Base UI's NumberField in the dialog. shadcn/ui has no such component."
     },
     "<Dialog.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog with a trigger elsewhere open state > without `open` it reports each change once and its end"
     },
     "<Dialog.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on close when the exit animation finishes": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog with a trigger elsewhere open state > the end is reported after the animation"
     },
     "<Dialog.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog with a trigger elsewhere open state > without `open` it reports each change once and its end"
     },
     "<Dialog.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on open when the enter animation finishes": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog with a trigger elsewhere open state > the end is reported after the animation"
     },
     "<Dialog.Root /> > when using detached triggers > prop: onOpenChangeComplete > waits for a restarted enter animation to finish": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog with a trigger elsewhere open state > an animation that starts again is waited for"
     },
     "<Dialog.Root /> > when using detached triggers > prop: onOpenChangeComplete > does not get called on open when dismissed during the enter animation": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog with a trigger elsewhere open state > closed during its animation it reports only the end of closing"
     },
     "<Dialog.Root /> > when using detached triggers > prop: onOpenChangeComplete > does not get called on mount when not open": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog with a trigger elsewhere open state > without `open` it reports each change once and its end"
     },
     "<Dialog.Root /> > when using multiple detached triggers > rewires dismiss interactions after closing and reopening": {
       "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with several triggers elsewhere > closes and opens again, each time by Escape, a press outside and the button"
@@ -290,34 +298,38 @@
       "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with several triggers elsewhere > says what the trigger opens and whether it is open"
     },
     "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChange > calls onOpenChange with the new open state": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog with a trigger elsewhere open state > without `open` it reports each change once and its end"
     },
     "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChange > calls onOpenChange with the reason for change when clicked on trigger and close button": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog with a trigger elsewhere open state > without `open` it reports each change once and its end",
+      "difference": "There is no `reason`. The page gets the event, which tells a request to close (`cancel`) from a popup that opens or closes (`beforetoggle`), but not a press outside from Escape or the close button."
     },
     "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChange > calls onOpenChange with the reason for change when pressed Esc while the dialog is open": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog with a trigger elsewhere open state > without `open` it reports each change once and its end",
+      "difference": "There is no `reason`. The page gets the event, which tells a request to close (`cancel`) from a popup that opens or closes (`beforetoggle`), but not a press outside from Escape or the close button."
     },
     "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChange > calls onOpenChange with the reason for change when user clicks backdrop while the modal dialog is open": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog with a trigger elsewhere open state > without `open` it reports each change once and its end",
+      "difference": "There is no `reason`. The page gets the event, which tells a request to close (`cancel`) from a popup that opens or closes (`beforetoggle`), but not a press outside from Escape or the close button."
     },
     "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChange > calls onOpenChange with the reason for change when user clicks outside while the non-modal dialog is open": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog with a trigger elsewhere open state > without `open` it reports each change once and its end",
+      "difference": "There is no `reason`. The page gets the event, which tells a request to close (`cancel`) from a popup that opens or closes (`beforetoggle`), but not a press outside from Escape or the close button."
     },
     "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChange > clicks on user backdrop > detects clicks on user backdrop": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > only the main button on the backdrop asks a Dialog to close"
     },
     "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChange > clicks on user backdrop > does not change open state on non-main button clicks": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > only the main button on the backdrop asks a Dialog to close"
     },
     "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChange > cancel() prevents opening while uncontrolled": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog with a trigger elsewhere open state > preventDefault() keeps it closed"
     },
     "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChange > emits a single internal openchange when closing on Escape": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog with a trigger elsewhere open state > without `open` it reports each change once and its end"
     },
     "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChange > does not emit internal openchange when an Escape close is canceled": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog with a trigger elsewhere open state > preventDefault() keeps it open"
     },
     "<Dialog.Root /> > when using multiple detached triggers > prop: modal > makes other interactive elements on the page inert when a modal dialog is open": {
       "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with several triggers elsewhere > modal: the rest of the page is out of reach"
@@ -388,25 +400,25 @@
       "excluded": "Tests Base UI's NumberField in the dialog. shadcn/ui has no such component."
     },
     "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog with a trigger elsewhere open state > without `open` it reports each change once and its end"
     },
     "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > is called on close when the exit animation finishes": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog with a trigger elsewhere open state > the end is reported after the animation"
     },
     "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog with a trigger elsewhere open state > without `open` it reports each change once and its end"
     },
     "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > is called on open when the enter animation finishes": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog with a trigger elsewhere open state > the end is reported after the animation"
     },
     "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > waits for a restarted enter animation to finish": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog with a trigger elsewhere open state > an animation that starts again is waited for"
     },
     "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > does not get called on open when dismissed during the enter animation": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog with a trigger elsewhere open state > closed during its animation it reports only the end of closing"
     },
     "<Dialog.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > does not get called on mount when not open": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > Dialog with a trigger elsewhere open state > without `open` it reports each change once and its end"
     },
     "<Dialog.Root /> > returns focus to the menu trigger when a detached dialog trigger unmounts": {
       "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > the focus on closing > goes to the trigger of the menu that held the trigger"
@@ -415,7 +427,7 @@
       "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > the focus on opening > trap-focus holds with nothing to focus but an area that does not scroll"
     },
     "<Dialog.Root /> > returns focus into the dialog when a close confirmation opened by an outside press closes": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/opening.test.ts > a question that a refused close opens gives the focus back into the Dialog"
     },
     "<Dialog.Root /> > does not leak a non-modal popup field into an unrelated dialog return focus": {
       "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > the focus on closing > does not go into another dialog that is not modal"

@@ -2,7 +2,7 @@
   "source": "packages/react/src/select/root/SelectRoot.test.tsx",
   "cases": {
     "<Select.Root /> > conformance > Popup conformance > controlled mode > opens the popup with the `open` prop": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/controlled.test.ts > Select from the page > open on the first render, with its value selected"
     },
     "<Select.Root /> > conformance > Popup conformance > uncontrolled mode > opens the popup when clicking on the trigger": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > opening > a press opens, focuses the selected item and a second press outside closes"
@@ -37,19 +37,19 @@
       "ported": "packages/ui/test/browser/select.test.ts > Select > says what it is"
     },
     "<Select.Root /> > prop: value > should select the item specified by the value prop": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/controlled.test.ts > Select from the page > shows the value, and follows it before the popup was ever open"
     },
     "<Select.Root /> > prop: value > selects the controlled value when the popup is mounted on the initial render": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/controlled.test.ts > Select from the page > open on the first render, with its value selected"
     },
     "<Select.Root /> > prop: value > should update the selected item when the value prop changes": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/controlled.test.ts > Select from the page > shows the value, and follows it before the popup was ever open"
     },
     "<Select.Root /> > prop: value > should not update the internal value if the controlled value prop does not change": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/controlled.test.ts > Select from the page > keeps the value when the page does not take the choice"
     },
     "<Select.Root /> > prop: value > updates <Select.Value /> label when the value prop changes before the popup opens": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/controlled.test.ts > Select from the page > shows the value, and follows it before the popup was ever open"
     },
     "<Select.Root /> > prop: itemToStringValue > uses itemToStringValue for form submission": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > values and labels > itemToStringLabel, itemToStringValue and isItemEqualToValue"
@@ -79,10 +79,10 @@
       "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > defaultOpen opens, and a click selects and closes"
     },
     "<Select.Root /> > prop: onOpenChange > should call onOpenChange when the select is opened or closed": {
-      "open": "docs/upstream/root-is-live-with-data.md"
+      "ported": "packages/ui/test/browser/controlled.test.ts > Select from the page > without state it reports opening and closing once each"
     },
     "<Select.Root /> > BaseUIChangeEventDetails > onOpenChange cancel() prevents opening while uncontrolled": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/controlled.test.ts > Select from the page > preventDefault() keeps it closed"
     },
     "<Select.Root /> > should handle browser autofill": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > in a form > what the browser fills in is taken over"
@@ -197,31 +197,31 @@
       "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > in a popover, a choice and Escape leave it open, and one press outside closes it"
     },
     "<Select.Root /> > select inside popover > returns focus to the opener when a select is opened programmatically inside a popover": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/controlled.test.ts > Select from the page > opened by the page inside a popover it gives the focus back to what opened it"
     },
     "<Select.Root /> > select inside popover > does not consume the next outside press after a native drag from a modal select trigger outside all popups": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > in a popover that the pointer uses > a press that ends outside closes the list alone, the next one the popover"
     },
     "<Select.Root /> > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/controlled.test.ts > Select from the page > reports the end of opening after the animation"
     },
     "<Select.Root /> > prop: onOpenChangeComplete > is called on close when the exit animation finishes": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/controlled.test.ts > Select from the page > reports the end of opening after the animation"
     },
     "<Select.Root /> > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/controlled.test.ts > Select from the page > reports the end of opening after the animation"
     },
     "<Select.Root /> > prop: onOpenChangeComplete > is called on open when the enter animation finishes": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/controlled.test.ts > Select from the page > reports the end of opening after the animation"
     },
     "<Select.Root /> > prop: onOpenChangeComplete > does not get called on mount when not open": {
-      "open": "docs/upstream/root-without-element.md"
+      "ported": "packages/ui/test/browser/controlled.test.ts > Select from the page > reports the end of opening and closing, and nothing at the start"
     },
     "<Select.Root /> > prop: disabled > sets the disabled state": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > opening > a disabled select cannot be focused or opened, and is not sent"
     },
     "<Select.Root /> > prop: disabled > updates the disabled state when the disabled prop changes": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/controlled.test.ts > Select from the page > disabled follows the page"
     },
     "<Select.Root /> > prop: readOnly > sets the readOnly state": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > opening > a read-only select does not open or change"
@@ -248,7 +248,7 @@
       "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
     },
     "<Select.Root /> > resets selected index when value is set to null without a null item": {
-      "open": "docs/upstream/root-is-live-with-data.md"
+      "ported": "packages/ui/test/browser/controlled.test.ts > Select from the page > null empties it, and nothing is selected"
     },
     "<Select.Root /> > Form > submits stringified value to onFormSubmit when itemToStringValue is provided": {
       "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."
@@ -353,22 +353,22 @@
       "ported": "packages/ui/test/browser/select.test.ts > Select > rows that change > a value whose row goes away falls back to the first value, then to none"
     },
     "<Select.Root /> > dynamic items > resets via onValueChange and does not break in controlled mode when the selected item is removed": {
-      "open": "docs/upstream/root-is-live-with-data.md"
+      "open": "docs/upstream/function-of-the-root-in-a-row.md"
     },
     "<Select.Root /> > dynamic items > resets aligned positioning after controlled value reset and option replacement": {
-      "open": "docs/upstream/root-is-live-with-data.md"
+      "open": "docs/upstream/function-of-the-root-in-a-row.md"
     },
     "<Select.Root /> > dynamic items > resets aligned positioning when value reset, option replacement, and controlled open happen together": {
-      "open": "docs/upstream/root-is-live-with-data.md"
+      "open": "docs/upstream/function-of-the-root-in-a-row.md"
     },
     "<Select.Root /> > dynamic items > resets aligned positioning when a stale controlled value, option replacement, and controlled open happen together": {
-      "open": "docs/upstream/root-is-live-with-data.md"
+      "open": "docs/upstream/function-of-the-root-in-a-row.md"
     },
     "<Select.Root /> > dynamic items > falls back to null when both selected and initial default are removed (uncontrolled)": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > rows that change > a value whose row goes away falls back to the first value, then to none"
     },
     "<Select.Root /> > dynamic items > falls back to null when both selected and initial default are removed (controlled)": {
-      "open": "docs/upstream/root-is-live-with-data.md"
+      "open": "docs/upstream/function-of-the-root-in-a-row.md"
     },
     "<Select.Root /> > typeahead > does not trigger selection when Space is pressed during text navigation": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > Space while typing belongs to the text"
@@ -389,7 +389,7 @@
       "ported": "packages/ui/test/browser/select.test.ts > Select > more of the sources > the closed trigger skips what is disabled, and starts over after a reset"
     },
     "<Select.Root /> > typeahead > does not jump matches after a closed-state value reset": {
-      "open": "docs/upstream/root-is-live-with-data.md"
+      "ported": "packages/ui/test/browser/controlled.test.ts > letters typed on a closed Select go on from the value that the page gave"
     },
     "<Select.Root /> > prop: multiple > removes selections that no longer exist": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > rows that change > several values lose what goes away"
@@ -401,7 +401,7 @@
       "ported": "packages/ui/test/browser/select.test.ts > Select > several values > adds, takes away and stays open"
     },
     "<Select.Root /> > prop: multiple > should update selected items when the controlled value prop changes while open": {
-      "open": "docs/upstream/context-value-from-state.md"
+      "ported": "packages/ui/test/browser/controlled.test.ts > Select from the page > several values follow the page, also while it is open"
     },
     "<Select.Root /> > prop: multiple > keeps the active index on a deselected item in multiple mode": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > several values > adds, takes away and stays open"
@@ -431,7 +431,7 @@
       "ported": "packages/ui/test/browser/select.test.ts > Select > choosing > a click selects, reports once and closes"
     },
     "<Select.Root /> > prop: multiple > should update selected items when value prop changes": {
-      "open": "docs/upstream/root-is-live-with-data.md"
+      "ported": "packages/ui/test/browser/controlled.test.ts > Select from the page > several values follow the page, also while it is open"
     },
     "<Select.Root /> > prop: isItemEqualToValue > matches object values using the provided comparator": {
       "ported": "packages/ui/test/browser/select.test.ts > Select > values and labels > itemToStringLabel, itemToStringValue and isItemEqualToValue"

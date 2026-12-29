@@ -1,22 +1,56 @@
 {
   "source": "packages/registry/src/registry/validate.test.ts",
   "cases": {
-    "validateRegistry > validates a buildable source registry with include": "open",
-    "validateRegistry > validates an empty source registry": "open",
-    "validateRegistry > preserves cwd-relative files for legacy single-file registries": "open",
-    "validateRegistry > collects independent diagnostics across include branches": "open",
-    "validateRegistry > continues validating valid items when another item is invalid": "open",
-    "validateRegistry > reports all root-level issues for an empty object": "open",
-    "validateRegistry > filters internal registry item types from item type diagnostics": "open",
-    "validateRegistry > requires the root registry file to be named registry.json": "open",
-    "validateRegistry > reports missing root registry files as validation diagnostics": "open",
-    "validateRegistry > reports include cycles": "open",
-    "validateRegistry > reports include paths that are remote, absolute, or parent-traversing": "open",
-    "validateRegistry > reports root registry files outside cwd": "open",
-    "validateRegistry > reports include trees that are too deep": "open",
-    "validateRegistry > reports registry files included through multiple branches": "open",
-    "validateRegistry > reports missing root registry metadata": "open",
-    "validateRegistry > reports invalid JSON and missing includes without validating dependency names": "open",
-    "validateRegistry > reports remote and parent-traversing item file paths": "open"
+    "validateRegistry > validates a buildable source registry with include": {
+      "ported": "packages/cli/test/registry/validate.test.ts > validateRegistry > validates a buildable source registry with include"
+    },
+    "validateRegistry > validates an empty source registry": {
+      "ported": "packages/cli/test/registry/validate.test.ts > validateRegistry > validates an empty source registry"
+    },
+    "validateRegistry > preserves cwd-relative files for legacy single-file registries": {
+      "ported": "packages/cli/test/registry/validate.test.ts > validateRegistry > preserves cwd-relative files for legacy single-file registries"
+    },
+    "validateRegistry > collects independent diagnostics across include branches": {
+      "ported": "packages/cli/test/registry/validate.test.ts > validateRegistry > collects independent diagnostics across include branches"
+    },
+    "validateRegistry > continues validating valid items when another item is invalid": {
+      "ported": "packages/cli/test/registry/validate.test.ts > validateRegistry > continues validating valid items when another item is invalid"
+    },
+    "validateRegistry > reports all root-level issues for an empty object": {
+      "ported": "packages/cli/test/registry/validate.test.ts > validateRegistry > reports all root-level issues for an empty object"
+    },
+    "validateRegistry > filters internal registry item types from item type diagnostics": {
+      "ported": "packages/cli/test/registry/validate.test.ts > validateRegistry > filters internal registry item types from item type diagnostics"
+    },
+    "validateRegistry > requires the root registry file to be named registry.json": {
+      "ported": "packages/cli/test/registry/validate.test.ts > validateRegistry > requires the root registry file to be named registry.json"
+    },
+    "validateRegistry > reports missing root registry files as validation diagnostics": {
+      "ported": "packages/cli/test/registry/validate.test.ts > validateRegistry > reports missing root registry files as validation diagnostics"
+    },
+    "validateRegistry > reports include cycles": {
+      "ported": "packages/cli/test/registry/validate.test.ts > validateRegistry > reports include cycles"
+    },
+    "validateRegistry > reports include paths that are remote, absolute, or parent-traversing": {
+      "ported": "packages/cli/test/registry/validate.test.ts > validateRegistry > reports include paths that are remote, absolute, or parent-traversing"
+    },
+    "validateRegistry > reports root registry files outside cwd": {
+      "ported": "packages/cli/test/registry/validate.test.ts > validateRegistry > reports root registry files outside cwd"
+    },
+    "validateRegistry > reports include trees that are too deep": {
+      "ported": "packages/cli/test/registry/validate.test.ts > validateRegistry > reports include trees that are too deep"
+    },
+    "validateRegistry > reports registry files included through multiple branches": {
+      "ported": "packages/cli/test/registry/validate.test.ts > validateRegistry > reports registry files included through multiple branches"
+    },
+    "validateRegistry > reports missing root registry metadata": {
+      "ported": "packages/cli/test/registry/validate.test.ts > validateRegistry > reports missing root registry metadata"
+    },
+    "validateRegistry > reports invalid JSON and missing includes without validating dependency names": {
+      "ported": "packages/cli/test/registry/validate.test.ts > validateRegistry > reports invalid JSON and missing includes without validating dependency names"
+    },
+    "validateRegistry > reports remote and parent-traversing item file paths": {
+      "ported": "packages/cli/test/registry/validate.test.ts > validateRegistry > reports remote and parent-traversing item file paths"
+    }
   }
 }

@@ -1,38 +1,104 @@
 {
   "source": "packages/registry/src/is-safe-target.test.ts",
   "cases": {
-    "isSafeTarget > should reject path traversal attempts > basic path traversal with ../": "open",
-    "isSafeTarget > should reject path traversal attempts > nested path traversal": "open",
-    "isSafeTarget > should reject path traversal attempts > path traversal with ~/../": "open",
-    "isSafeTarget > should reject path traversal attempts > absolute paths outside project": "open",
-    "isSafeTarget > should reject path traversal attempts > paths that resolve outside project root": "open",
-    "isSafeTarget > should reject path traversal attempts > URL-encoded path traversal": "open",
-    "isSafeTarget > should reject path traversal attempts > double URL-encoded sequences": "open",
-    "isSafeTarget > should reject path traversal attempts > mixed encoded/plain traversal": "open",
-    "isSafeTarget > should reject path traversal attempts > null byte injection": "open",
-    "isSafeTarget > should reject path traversal attempts > Windows-style path traversal": "open",
-    "isSafeTarget > should reject path traversal attempts > Windows absolute paths": "open",
-    "isSafeTarget > should reject path traversal attempts > mixed separator traversal": "open",
-    "isSafeTarget > should reject path traversal attempts > current directory reference attacks": "open",
-    "isSafeTarget > should reject path traversal attempts > control characters in paths": "open",
-    "isSafeTarget > should reject path traversal attempts > Unicode normalization attacks": "open",
-    "isSafeTarget > should reject path traversal attempts > path traversal with square brackets outside [...] pattern": "open",
-    "isSafeTarget > should accept safe paths > simple relative path": "open",
-    "isSafeTarget > should accept safe paths > nested relative path": "open",
-    "isSafeTarget > should accept safe paths > home directory expansion": "open",
-    "isSafeTarget > should accept safe paths > nested home directory path": "open",
-    "isSafeTarget > should accept safe paths > dot in filename": "open",
-    "isSafeTarget > should accept safe paths > path with spaces": "open",
-    "isSafeTarget > should accept safe paths > path with special characters": "open",
-    "isSafeTarget > should accept safe paths > framework routing with square brackets": "open",
-    "isSafeTarget > should accept safe paths > catch-all routes with [...param]": "open",
-    "isSafeTarget > should accept safe paths > optional catch-all routes": "open",
-    "isSafeTarget > should accept safe paths > dollar sign routes": "open",
-    "isSafeTarget > should accept safe paths > complex routing patterns": "open",
-    "isSafeTarget > edge cases > should handle empty string": "open",
-    "isSafeTarget > edge cases > should handle single dot": "open",
-    "isSafeTarget > edge cases > should reject malformed URL encoding": "open",
-    "isSafeTarget > edge cases > should handle paths at project root": "open",
-    "isSafeTarget > edge cases > should reject paths just outside project root": "open"
+    "isSafeTarget > should reject path traversal attempts > basic path traversal with ../": {
+      "ported": "packages/cli/test/is-safe-target.test.ts > isSafeTarget > should reject path traversal attempts > 'basic path traversal with ../'"
+    },
+    "isSafeTarget > should reject path traversal attempts > nested path traversal": {
+      "ported": "packages/cli/test/is-safe-target.test.ts > isSafeTarget > should reject path traversal attempts > 'nested path traversal'"
+    },
+    "isSafeTarget > should reject path traversal attempts > path traversal with ~/../": {
+      "ported": "packages/cli/test/is-safe-target.test.ts > isSafeTarget > should reject path traversal attempts > 'path traversal with ~/../'"
+    },
+    "isSafeTarget > should reject path traversal attempts > absolute paths outside project": {
+      "ported": "packages/cli/test/is-safe-target.test.ts > isSafeTarget > should reject path traversal attempts > 'absolute paths outside project'"
+    },
+    "isSafeTarget > should reject path traversal attempts > paths that resolve outside project root": {
+      "ported": "packages/cli/test/is-safe-target.test.ts > isSafeTarget > should reject path traversal attempts > 'paths that resolve outside project ro…'"
+    },
+    "isSafeTarget > should reject path traversal attempts > URL-encoded path traversal": {
+      "ported": "packages/cli/test/is-safe-target.test.ts > isSafeTarget > should reject path traversal attempts > 'URL-encoded path traversal'"
+    },
+    "isSafeTarget > should reject path traversal attempts > double URL-encoded sequences": {
+      "ported": "packages/cli/test/is-safe-target.test.ts > isSafeTarget > should reject path traversal attempts > 'double URL-encoded sequences'"
+    },
+    "isSafeTarget > should reject path traversal attempts > mixed encoded/plain traversal": {
+      "ported": "packages/cli/test/is-safe-target.test.ts > isSafeTarget > should reject path traversal attempts > 'mixed encoded/plain traversal'"
+    },
+    "isSafeTarget > should reject path traversal attempts > null byte injection": {
+      "ported": "packages/cli/test/is-safe-target.test.ts > isSafeTarget > should reject path traversal attempts > 'null byte injection'"
+    },
+    "isSafeTarget > should reject path traversal attempts > Windows-style path traversal": {
+      "ported": "packages/cli/test/is-safe-target.test.ts > isSafeTarget > should reject path traversal attempts > 'Windows-style path traversal'"
+    },
+    "isSafeTarget > should reject path traversal attempts > Windows absolute paths": {
+      "ported": "packages/cli/test/is-safe-target.test.ts > isSafeTarget > should reject path traversal attempts > 'Windows absolute paths'"
+    },
+    "isSafeTarget > should reject path traversal attempts > mixed separator traversal": {
+      "ported": "packages/cli/test/is-safe-target.test.ts > isSafeTarget > should reject path traversal attempts > 'mixed separator traversal'"
+    },
+    "isSafeTarget > should reject path traversal attempts > current directory reference attacks": {
+      "ported": "packages/cli/test/is-safe-target.test.ts > isSafeTarget > should reject path traversal attempts > 'current directory reference attacks'"
+    },
+    "isSafeTarget > should reject path traversal attempts > control characters in paths": {
+      "ported": "packages/cli/test/is-safe-target.test.ts > isSafeTarget > should reject path traversal attempts > 'control characters in paths'"
+    },
+    "isSafeTarget > should reject path traversal attempts > Unicode normalization attacks": {
+      "ported": "packages/cli/test/is-safe-target.test.ts > isSafeTarget > should reject path traversal attempts > 'Unicode normalization attacks'"
+    },
+    "isSafeTarget > should reject path traversal attempts > path traversal with square brackets outside [...] pattern": {
+      "ported": "packages/cli/test/is-safe-target.test.ts > isSafeTarget > should reject path traversal attempts > 'path traversal with square brackets o…'"
+    },
+    "isSafeTarget > should accept safe paths > simple relative path": {
+      "ported": "packages/cli/test/is-safe-target.test.ts > isSafeTarget > should accept safe paths > 'simple relative path'"
+    },
+    "isSafeTarget > should accept safe paths > nested relative path": {
+      "ported": "packages/cli/test/is-safe-target.test.ts > isSafeTarget > should accept safe paths > 'nested relative path'"
+    },
+    "isSafeTarget > should accept safe paths > home directory expansion": {
+      "ported": "packages/cli/test/is-safe-target.test.ts > isSafeTarget > should accept safe paths > 'home directory expansion'"
+    },
+    "isSafeTarget > should accept safe paths > nested home directory path": {
+      "ported": "packages/cli/test/is-safe-target.test.ts > isSafeTarget > should accept safe paths > 'nested home directory path'"
+    },
+    "isSafeTarget > should accept safe paths > dot in filename": {
+      "ported": "packages/cli/test/is-safe-target.test.ts > isSafeTarget > should accept safe paths > 'dot in filename'"
+    },
+    "isSafeTarget > should accept safe paths > path with spaces": {
+      "ported": "packages/cli/test/is-safe-target.test.ts > isSafeTarget > should accept safe paths > 'path with spaces'"
+    },
+    "isSafeTarget > should accept safe paths > path with special characters": {
+      "ported": "packages/cli/test/is-safe-target.test.ts > isSafeTarget > should accept safe paths > 'path with special characters'"
+    },
+    "isSafeTarget > should accept safe paths > framework routing with square brackets": {
+      "ported": "packages/cli/test/is-safe-target.test.ts > isSafeTarget > should accept safe paths > 'framework routing with square brackets'"
+    },
+    "isSafeTarget > should accept safe paths > catch-all routes with [...param]": {
+      "ported": "packages/cli/test/is-safe-target.test.ts > isSafeTarget > should accept safe paths > 'catch-all routes with [...param]'"
+    },
+    "isSafeTarget > should accept safe paths > optional catch-all routes": {
+      "ported": "packages/cli/test/is-safe-target.test.ts > isSafeTarget > should accept safe paths > 'optional catch-all routes'"
+    },
+    "isSafeTarget > should accept safe paths > dollar sign routes": {
+      "ported": "packages/cli/test/is-safe-target.test.ts > isSafeTarget > should accept safe paths > 'dollar sign routes'"
+    },
+    "isSafeTarget > should accept safe paths > complex routing patterns": {
+      "ported": "packages/cli/test/is-safe-target.test.ts > isSafeTarget > should accept safe paths > 'complex routing patterns'"
+    },
+    "isSafeTarget > edge cases > should handle empty string": {
+      "ported": "packages/cli/test/is-safe-target.test.ts > isSafeTarget > edge cases > should handle empty string"
+    },
+    "isSafeTarget > edge cases > should handle single dot": {
+      "ported": "packages/cli/test/is-safe-target.test.ts > isSafeTarget > edge cases > should handle single dot"
+    },
+    "isSafeTarget > edge cases > should reject malformed URL encoding": {
+      "ported": "packages/cli/test/is-safe-target.test.ts > isSafeTarget > edge cases > should reject malformed URL encoding"
+    },
+    "isSafeTarget > edge cases > should handle paths at project root": {
+      "ported": "packages/cli/test/is-safe-target.test.ts > isSafeTarget > edge cases > should handle paths at project root"
+    },
+    "isSafeTarget > edge cases > should reject paths just outside project root": {
+      "ported": "packages/cli/test/is-safe-target.test.ts > isSafeTarget > edge cases > should reject paths just outside project root"
+    }
   }
 }

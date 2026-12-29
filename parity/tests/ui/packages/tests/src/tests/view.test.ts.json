@@ -1,42 +1,117 @@
 {
   "source": "packages/tests/src/tests/view.test.ts",
   "cases": {
-    "shadcn view > should view a single component from shadcn registry": "open",
-    "shadcn view > should view multiple components from shadcn registry": "open",
-    "shadcn view > should view component with registry dependencies": "open",
-    "shadcn view > should view component from URL without needing config": "open",
-    "shadcn view > should view multiple URLs without needing config": "open",
-    "shadcn view > should view component from configured registry": "open",
-    "shadcn view > should view multiple components from different registries": "open",
-    "shadcn view > should view component with nested registry dependencies": "open",
-    "shadcn view > should view component with cross-registry dependencies": "open",
-    "shadcn view > should handle authentication for secured registries": "open",
-    "shadcn view > should fail when viewing secured item without authentication": "open",
-    "shadcn view > should handle authentication with environment variables": "open",
-    "shadcn view > should mix URLs and named components": "open",
-    "shadcn view > should handle non-existent component gracefully": "open",
-    "shadcn view > should handle non-existent registry gracefully": "open",
-    "shadcn view > should work with @shadcn namespace": "open",
-    "shadcn view > should handle 404 for non-existent URL": "open",
-    "shadcn view > should handle multiple errors in batch": "open",
-    "shadcn view > should handle invalid URL format": "open",
-    "shadcn view > should handle network timeouts gracefully": "open",
-    "shadcn view > should handle mixed success and failure": "open",
-    "shadcn view > should handle missing environment variables for authenticated registry": "open",
-    "shadcn view > should handle validation errors": "open",
-    "shadcn view > should handle dependencies that require authentication": "open",
-    "shadcn view > should fail when viewing component with unauthenticated dependencies": "open",
-    "shadcn view > should view authenticated dependencies when directly requested": "open",
-    "shadcn view > should view component with all metadata fields": "open",
-    "shadcn view > should handle namespace with special characters": "open",
-    "shadcn view > should handle empty component name in namespace": "open",
-    "shadcn view > should handle namespace without @ prefix": "open",
-    "shadcn view > should handle double namespace": "open",
-    "shadcn view > should two error for unknown registry": "open",
-    "shadcn view > should two error for unknown registry not in first position": "open",
-    "shadcn view > should handle namespace with multiple slashes": "open",
-    "shadcn view > should view from components.json with registries config only": "open",
-    "shadcn view > should error when viewing from non-existent registry with configured registries": "open",
-    "shadcn view > should error when viewing non-existent item from configured registry": "open"
+    "shadcn view > should view a single component from shadcn registry": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should view a single component from shadcn registry"
+    },
+    "shadcn view > should view multiple components from shadcn registry": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should view multiple components from shadcn registry"
+    },
+    "shadcn view > should view component with registry dependencies": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should view component with registry dependencies",
+      "difference": "The item also lists props and utils, small lib items that shadcn's components do not have."
+    },
+    "shadcn view > should view component from URL without needing config": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should view component from URL without needing config"
+    },
+    "shadcn view > should view multiple URLs without needing config": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should view multiple URLs without needing config"
+    },
+    "shadcn view > should view component from configured registry": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should view component from configured registry"
+    },
+    "shadcn view > should view multiple components from different registries": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should view multiple components from different registries"
+    },
+    "shadcn view > should view component with nested registry dependencies": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should view component with nested registry dependencies"
+    },
+    "shadcn view > should view component with cross-registry dependencies": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should view component with cross-registry dependencies"
+    },
+    "shadcn view > should handle authentication for secured registries": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should handle authentication for secured registries"
+    },
+    "shadcn view > should fail when viewing secured item without authentication": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should fail when viewing secured item without authentication"
+    },
+    "shadcn view > should handle authentication with environment variables": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should handle authentication with environment variables"
+    },
+    "shadcn view > should mix URLs and named components": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should mix URLs and named components"
+    },
+    "shadcn view > should handle non-existent component gracefully": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should handle non-existent component gracefully"
+    },
+    "shadcn view > should handle non-existent registry gracefully": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should handle non-existent registry gracefully"
+    },
+    "shadcn view > should work with @shadcn namespace": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should work with @shadcn namespace"
+    },
+    "shadcn view > should handle 404 for non-existent URL": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should handle 404 for non-existent URL"
+    },
+    "shadcn view > should handle multiple errors in batch": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should handle multiple errors in batch"
+    },
+    "shadcn view > should handle invalid URL format": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should handle invalid URL format"
+    },
+    "shadcn view > should handle network timeouts gracefully": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should handle network timeouts gracefully"
+    },
+    "shadcn view > should handle mixed success and failure": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should handle mixed success and failure"
+    },
+    "shadcn view > should handle missing environment variables for authenticated registry": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should handle missing environment variables for authenticated registry"
+    },
+    "shadcn view > should handle validation errors": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should handle validation errors"
+    },
+    "shadcn view > should handle dependencies that require authentication": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should handle dependencies that require authentication"
+    },
+    "shadcn view > should fail when viewing component with unauthenticated dependencies": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should fail when viewing component with unauthenticated dependencies"
+    },
+    "shadcn view > should view authenticated dependencies when directly requested": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should view authenticated dependencies when directly requested"
+    },
+    "shadcn view > should view component with all metadata fields": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should view component with all metadata fields"
+    },
+    "shadcn view > should handle namespace with special characters": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should handle namespace with special characters"
+    },
+    "shadcn view > should handle empty component name in namespace": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should handle empty component name in namespace"
+    },
+    "shadcn view > should handle namespace without @ prefix": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should handle namespace without @ prefix"
+    },
+    "shadcn view > should handle double namespace": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should handle double namespace"
+    },
+    "shadcn view > should two error for unknown registry": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should two error for unknown registry"
+    },
+    "shadcn view > should two error for unknown registry not in first position": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should two error for unknown registry not in first position"
+    },
+    "shadcn view > should handle namespace with multiple slashes": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should handle namespace with multiple slashes"
+    },
+    "shadcn view > should view from components.json with registries config only": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should view from components.json with registries config only"
+    },
+    "shadcn view > should error when viewing from non-existent registry with configured registries": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should error when viewing from non-existent registry with configured registries"
+    },
+    "shadcn view > should error when viewing non-existent item from configured registry": {
+      "ported": "packages/cli/test/cli/tests/view.test.ts > shadcn view > should error when viewing non-existent item from configured registry"
+    }
   }
 }

@@ -1,16 +1,38 @@
 {
   "source": "packages/registry/src/registry/github-ref.test.ts",
   "cases": {
-    "GitHub ref resolution > resolves HEAD through git ls-remote": "open",
-    "GitHub ref resolution > uses a full commit SHA without calling git": "open",
-    "GitHub ref resolution > prefers branch names before tag names for shorthand refs": "open",
-    "GitHub ref resolution > prefers peeled annotated tags over tag objects": "open",
-    "GitHub ref resolution > treats short SHAs as refs": "open",
-    "GitHub ref resolution > reuses command-local ref cache": "open",
-    "GitHub ref resolution > removes failed ref resolutions from the command-local cache": "open",
-    "GitHub ref resolution > returns a clear missing git suggestion": "open",
-    "GitHub ref resolution > returns a clear timeout suggestion": "open",
-    "GitHub ls-remote parsing > parses advertised refs and skips symref lines": "open",
-    "GitHub ls-remote parsing > deduplicates ref candidates": "open"
+    "GitHub ref resolution > resolves HEAD through git ls-remote": {
+      "ported": "packages/cli/test/registry/github-ref.test.ts > GitHub ref resolution > resolves HEAD through git ls-remote"
+    },
+    "GitHub ref resolution > uses a full commit SHA without calling git": {
+      "ported": "packages/cli/test/registry/github-ref.test.ts > GitHub ref resolution > uses a full commit SHA without calling git"
+    },
+    "GitHub ref resolution > prefers branch names before tag names for shorthand refs": {
+      "ported": "packages/cli/test/registry/github-ref.test.ts > GitHub ref resolution > prefers branch names before tag names for shorthand refs"
+    },
+    "GitHub ref resolution > prefers peeled annotated tags over tag objects": {
+      "ported": "packages/cli/test/registry/github-ref.test.ts > GitHub ref resolution > prefers peeled annotated tags over tag objects"
+    },
+    "GitHub ref resolution > treats short SHAs as refs": {
+      "ported": "packages/cli/test/registry/github-ref.test.ts > GitHub ref resolution > treats short SHAs as refs"
+    },
+    "GitHub ref resolution > reuses command-local ref cache": {
+      "ported": "packages/cli/test/registry/github-ref.test.ts > GitHub ref resolution > reuses command-local ref cache"
+    },
+    "GitHub ref resolution > removes failed ref resolutions from the command-local cache": {
+      "ported": "packages/cli/test/registry/github-ref.test.ts > GitHub ref resolution > removes failed ref resolutions from the command-local cache"
+    },
+    "GitHub ref resolution > returns a clear missing git suggestion": {
+      "ported": "packages/cli/test/registry/github-ref.test.ts > GitHub ref resolution > returns a clear missing git suggestion"
+    },
+    "GitHub ref resolution > returns a clear timeout suggestion": {
+      "ported": "packages/cli/test/registry/github-ref.test.ts > GitHub ref resolution > returns a clear timeout suggestion"
+    },
+    "GitHub ls-remote parsing > parses advertised refs and skips symref lines": {
+      "ported": "packages/cli/test/registry/github-ref.test.ts > GitHub ls-remote parsing > parses advertised refs and skips symref lines"
+    },
+    "GitHub ls-remote parsing > deduplicates ref candidates": {
+      "ported": "packages/cli/test/registry/github-ref.test.ts > GitHub ls-remote parsing > deduplicates ref candidates"
+    }
   }
 }

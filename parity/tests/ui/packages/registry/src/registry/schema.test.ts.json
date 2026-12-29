@@ -1,20 +1,50 @@
 {
   "source": "packages/registry/src/registry/schema.test.ts",
   "cases": {
-    "registryConfigSchema > should accept valid registry names starting with @": "open",
-    "registryConfigSchema > should reject registry names not starting with @": "open",
-    "registryConfigSchema > should reject URLs without {name} placeholder": "open",
-    "registrySchema > should accept registry chunks with includes": "open",
-    "registrySchema > should require name and homepage for root registries": "open",
-    "registrySchema > should reject registries without items or include": "open",
-    "registrySchema > should accept registries with pagination": "open",
-    "registrySchema > should accept registries without pagination": "open",
-    "registrySchema > should reject registries with invalid pagination": "open",
-    "registrySchema > should reject invalid items": "open",
-    "rawConfigSchema > should apply defaults to required fields": "open",
-    "rawConfigSchema > should leave optional fields unset": "open",
-    "registryBaseConfigSchema > should not apply defaults": "open",
-    "registryBaseConfigSchema > should parse registry:base config without defaults": "open",
-    "registryBaseConfigSchema > should reject unknown keys": "open"
+    "registryConfigSchema > should accept valid registry names starting with @": {
+      "ported": "packages/cli/test/schema/schema.test.ts > registryConfigSchema > should accept valid registry names starting with @"
+    },
+    "registryConfigSchema > should reject registry names not starting with @": {
+      "ported": "packages/cli/test/schema/schema.test.ts > registryConfigSchema > should reject registry names not starting with @"
+    },
+    "registryConfigSchema > should reject URLs without {name} placeholder": {
+      "ported": "packages/cli/test/schema/schema.test.ts > registryConfigSchema > should reject URLs without {name} placeholder"
+    },
+    "registrySchema > should accept registry chunks with includes": {
+      "ported": "packages/cli/test/schema/schema.test.ts > registrySchema > should accept registry chunks with includes"
+    },
+    "registrySchema > should require name and homepage for root registries": {
+      "ported": "packages/cli/test/schema/schema.test.ts > registrySchema > should require name and homepage for root registries"
+    },
+    "registrySchema > should reject registries without items or include": {
+      "ported": "packages/cli/test/schema/schema.test.ts > registrySchema > should reject registries without items or include"
+    },
+    "registrySchema > should accept registries with pagination": {
+      "ported": "packages/cli/test/schema/schema.test.ts > registrySchema > should accept registries with pagination"
+    },
+    "registrySchema > should accept registries without pagination": {
+      "ported": "packages/cli/test/schema/schema.test.ts > registrySchema > should accept registries without pagination"
+    },
+    "registrySchema > should reject registries with invalid pagination": {
+      "ported": "packages/cli/test/schema/schema.test.ts > registrySchema > should reject registries with invalid pagination"
+    },
+    "registrySchema > should reject invalid items": {
+      "ported": "packages/cli/test/schema/schema.test.ts > registrySchema > should reject invalid items"
+    },
+    "rawConfigSchema > should apply defaults to required fields": {
+      "ported": "packages/cli/test/schema/schema.test.ts > rawConfigSchema > should apply defaults to required fields"
+    },
+    "rawConfigSchema > should leave optional fields unset": {
+      "ported": "packages/cli/test/schema/schema.test.ts > rawConfigSchema > should leave optional fields unset"
+    },
+    "registryBaseConfigSchema > should not apply defaults": {
+      "ported": "packages/cli/test/schema/schema.test.ts > registryBaseConfigSchema > should not apply defaults"
+    },
+    "registryBaseConfigSchema > should parse registry:base config without defaults": {
+      "ported": "packages/cli/test/schema/schema.test.ts > registryBaseConfigSchema > should parse registry:base config without defaults"
+    },
+    "registryBaseConfigSchema > should reject unknown keys": {
+      "ported": "packages/cli/test/schema/schema.test.ts > registryBaseConfigSchema > should reject unknown keys"
+    }
   }
 }

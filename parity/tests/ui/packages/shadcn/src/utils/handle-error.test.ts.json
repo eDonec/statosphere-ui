@@ -1,10 +1,20 @@
 {
   "source": "packages/shadcn/src/utils/handle-error.test.ts",
   "cases": {
-    "handleError > gets the previous minor version": "open",
-    "handleError > builds a previous minor command from the failed arguments": "open",
-    "handleError > uses the package runner from the user agent": "open",
-    "handleError > quotes arguments that need shell escaping": "open",
-    "handleError > prints the previous minor command before exiting": "open"
+    "handleError > gets the previous minor version": {
+      "ported": "packages/cli/test/utils/handle-error.test.ts > handleError > gets the previous minor version"
+    },
+    "handleError > builds a previous minor command from the failed arguments": {
+      "ported": "packages/cli/test/utils/handle-error.test.ts > handleError > builds a previous minor command from the failed arguments"
+    },
+    "handleError > uses the package runner from the user agent": {
+      "ported": "packages/cli/test/utils/handle-error.test.ts > handleError > uses the package runner from the user agent"
+    },
+    "handleError > quotes arguments that need shell escaping": {
+      "ported": "packages/cli/test/utils/handle-error.test.ts > handleError > quotes arguments that need shell escaping"
+    },
+    "handleError > prints the previous minor command before exiting": {
+      "ported": "packages/cli/test/utils/handle-error.test.ts > handleError > prints the previous minor command before exiting"
+    }
   }
 }

@@ -1,33 +1,89 @@
 {
   "source": "packages/shadcn/src/styles/transform-style-map.test.ts",
   "cases": {
-    "transformStyleMap > adds tailwind classes to existing cn call": "open",
-    "transformStyleMap > adds tailwind classes to cn calls nested in className expressions": "open",
-    "transformStyleMap > adds tailwind classes to string literal className": "open",
-    "transformStyleMap > applies base classes to cva base string": "open",
-    "transformStyleMap > applies variant classes to cva variant entries": "open",
-    "transformStyleMap > handles multiple cn-* classes in one className": "open",
-    "transformStyleMap > does not apply base-specific hooks that are absent from the component": "open",
-    "transformStyleMap > skips cn-* classes not in styleMap": "open",
-    "transformStyleMap > handles className with no cn-* classes": "open",
-    "transformStyleMap > handles multiple cn-* classes in cn() arguments": "open",
-    "transformStyleMap > handles size variants in cva": "open",
-    "transformStyleMap > handles button with base, variant, and size classes": "open",
-    "transformStyleMap > removes empty string arguments from cn() calls": "open",
-    "transformStyleMap > prevents duplicate application when cn-* class is in both cva and className": "open",
-    "transformStyleMap > applies styles to multiple occurrences of the same cn-* class": "open",
-    "transformStyleMap > applies styles to cn-* classes inside mergeProps within useRender": "open",
-    "transformStyleMap > applies styles to cn-* classes inside render prop objects": "open",
-    "transformStyleMap > preserves allowlisted classes even when not in styleMap": "open",
-    "transformStyleMap > preserves allowlisted classes even when in styleMap": "open",
-    "transformStyleMap > preserves allowlisted classes in mergeProps within useRender": "open",
-    "transformStyleMap > deduplicates classes when style map classes overlap with existing": "open",
-    "transformStyleMap > handles conflicting tailwind classes with tailwind-merge": "open",
-    "transformStyleMap > handles conflicting color classes with tailwind-merge": "open",
-    "transformStyleMap > handles conflicting size classes with tailwind-merge": "open",
-    "transformStyleMap > handles multiple duplicates in cva base and variants": "open",
-    "transformStyleMap > handles conflicting spacing classes with tailwind-merge": "open",
-    "transformStyleMap > handles arbitrary values with tailwind-merge": "open",
-    "transformStyleMap > preserves allowlisted classes in cva base string": "open"
+    "transformStyleMap > adds tailwind classes to existing cn call": {
+      "ported": "packages/cli/test/styles/transform-style-map.test.ts > transformStyleMap > adds tailwind classes to existing cn call"
+    },
+    "transformStyleMap > adds tailwind classes to cn calls nested in className expressions": {
+      "ported": "packages/cli/test/styles/transform-style-map.test.ts > transformStyleMap > adds tailwind classes to cn calls nested in className expressions"
+    },
+    "transformStyleMap > adds tailwind classes to string literal className": {
+      "ported": "packages/cli/test/styles/transform-style-map.test.ts > transformStyleMap > adds tailwind classes to string literal className"
+    },
+    "transformStyleMap > applies base classes to cva base string": {
+      "ported": "packages/cli/test/styles/transform-style-map.test.ts > transformStyleMap > applies base classes to cva base string"
+    },
+    "transformStyleMap > applies variant classes to cva variant entries": {
+      "ported": "packages/cli/test/styles/transform-style-map.test.ts > transformStyleMap > applies variant classes to cva variant entries"
+    },
+    "transformStyleMap > handles multiple cn-* classes in one className": {
+      "ported": "packages/cli/test/styles/transform-style-map.test.ts > transformStyleMap > handles multiple cn-* classes in one className"
+    },
+    "transformStyleMap > does not apply base-specific hooks that are absent from the component": {
+      "ported": "packages/cli/test/styles/transform-style-map.test.ts > transformStyleMap > does not apply base-specific hooks that are absent from the component"
+    },
+    "transformStyleMap > skips cn-* classes not in styleMap": {
+      "ported": "packages/cli/test/styles/transform-style-map.test.ts > transformStyleMap > skips cn-* classes not in styleMap"
+    },
+    "transformStyleMap > handles className with no cn-* classes": {
+      "ported": "packages/cli/test/styles/transform-style-map.test.ts > transformStyleMap > handles className with no cn-* classes"
+    },
+    "transformStyleMap > handles multiple cn-* classes in cn() arguments": {
+      "ported": "packages/cli/test/styles/transform-style-map.test.ts > transformStyleMap > handles multiple cn-* classes in cn() arguments"
+    },
+    "transformStyleMap > handles size variants in cva": {
+      "ported": "packages/cli/test/styles/transform-style-map.test.ts > transformStyleMap > handles size variants in cva"
+    },
+    "transformStyleMap > handles button with base, variant, and size classes": {
+      "ported": "packages/cli/test/styles/transform-style-map.test.ts > transformStyleMap > handles button with base, variant, and size classes"
+    },
+    "transformStyleMap > removes empty string arguments from cn() calls": {
+      "ported": "packages/cli/test/styles/transform-style-map.test.ts > transformStyleMap > removes empty string arguments from cn() calls"
+    },
+    "transformStyleMap > prevents duplicate application when cn-* class is in both cva and className": {
+      "ported": "packages/cli/test/styles/transform-style-map.test.ts > transformStyleMap > prevents duplicate application when cn-* class is in both cva and className"
+    },
+    "transformStyleMap > applies styles to multiple occurrences of the same cn-* class": {
+      "ported": "packages/cli/test/styles/transform-style-map.test.ts > transformStyleMap > applies styles to multiple occurrences of the same cn-* class"
+    },
+    "transformStyleMap > applies styles to cn-* classes inside mergeProps within useRender": {
+      "ported": "packages/cli/test/styles/transform-style-map.test.ts > transformStyleMap > applies styles to cn-* classes inside mergeProps within useRender"
+    },
+    "transformStyleMap > applies styles to cn-* classes inside render prop objects": {
+      "ported": "packages/cli/test/styles/transform-style-map.test.ts > transformStyleMap > applies styles to cn-* classes inside render prop objects"
+    },
+    "transformStyleMap > preserves allowlisted classes even when not in styleMap": {
+      "ported": "packages/cli/test/styles/transform-style-map.test.ts > transformStyleMap > preserves allowlisted classes even when not in styleMap"
+    },
+    "transformStyleMap > preserves allowlisted classes even when in styleMap": {
+      "ported": "packages/cli/test/styles/transform-style-map.test.ts > transformStyleMap > preserves allowlisted classes even when in styleMap"
+    },
+    "transformStyleMap > preserves allowlisted classes in mergeProps within useRender": {
+      "ported": "packages/cli/test/styles/transform-style-map.test.ts > transformStyleMap > preserves allowlisted classes in mergeProps within useRender"
+    },
+    "transformStyleMap > deduplicates classes when style map classes overlap with existing": {
+      "ported": "packages/cli/test/styles/transform-style-map.test.ts > transformStyleMap > deduplicates classes when style map classes overlap with existing"
+    },
+    "transformStyleMap > handles conflicting tailwind classes with tailwind-merge": {
+      "ported": "packages/cli/test/styles/transform-style-map.test.ts > transformStyleMap > handles conflicting tailwind classes with tailwind-merge"
+    },
+    "transformStyleMap > handles conflicting color classes with tailwind-merge": {
+      "ported": "packages/cli/test/styles/transform-style-map.test.ts > transformStyleMap > handles conflicting color classes with tailwind-merge"
+    },
+    "transformStyleMap > handles conflicting size classes with tailwind-merge": {
+      "ported": "packages/cli/test/styles/transform-style-map.test.ts > transformStyleMap > handles conflicting size classes with tailwind-merge"
+    },
+    "transformStyleMap > handles multiple duplicates in cva base and variants": {
+      "ported": "packages/cli/test/styles/transform-style-map.test.ts > transformStyleMap > handles multiple duplicates in cva base and variants"
+    },
+    "transformStyleMap > handles conflicting spacing classes with tailwind-merge": {
+      "ported": "packages/cli/test/styles/transform-style-map.test.ts > transformStyleMap > handles conflicting spacing classes with tailwind-merge"
+    },
+    "transformStyleMap > handles arbitrary values with tailwind-merge": {
+      "ported": "packages/cli/test/styles/transform-style-map.test.ts > transformStyleMap > handles arbitrary values with tailwind-merge"
+    },
+    "transformStyleMap > preserves allowlisted classes in cva base string": {
+      "ported": "packages/cli/test/styles/transform-style-map.test.ts > transformStyleMap > preserves allowlisted classes in cva base string"
+    }
   }
 }

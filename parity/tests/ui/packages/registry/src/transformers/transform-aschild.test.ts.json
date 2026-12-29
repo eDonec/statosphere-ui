@@ -1,43 +1,119 @@
 {
   "source": "packages/registry/src/transformers/transform-aschild.test.ts",
   "cases": {
-    "transformAsChild > DialogTrigger with Button child > transforms asChild to render prop without nativeButton": "open",
-    "transformAsChild > DialogTrigger with non-Button child > transforms asChild to render prop without nativeButton": "open",
-    "transformAsChild > Button with anchor child > transforms asChild to render prop with nativeButton={false}": "open",
-    "transformAsChild > Button with span child > transforms asChild to render prop with nativeButton={false}": "open",
-    "transformAsChild > PopoverTrigger with custom component child > transforms asChild to render prop without nativeButton": "open",
-    "transformAsChild > Button with Link child > transforms asChild to render prop with nativeButton={false}": "open",
-    "transformAsChild > preserves child props > preserves className and other attributes on child": "open",
-    "transformAsChild > handles nested children > preserves complex children content": "open",
-    "transformAsChild > self-closing child element > handles self-closing child with no children": "open",
-    "transformAsChild > non-base style > does not transform when style is not base-*": "open",
-    "transformAsChild > multiple asChild elements > transforms multiple asChild elements in same file": "open",
-    "transformAsChild > nested asChild > transforms inner asChild first, then outer": "open",
-    "transformAsChild > nested asChild > adds nativeButton={false} only on nested Button": "open",
-    "transformAsChild > nested asChild > transforms nested with sibling asChild elements": "open",
-    "transformAsChild > nested asChild > transforms nested with self-closing inner child": "open",
-    "transformAsChild > nested asChild > transforms triple-nested asChild": "open",
-    "transformAsChild > idempotency > running twice produces same output": "open",
-    "transformAsChild characterization > multi-line input > joins element children and drops whitespace-only text between them": "open",
-    "transformAsChild characterization > multi-line input > re-indents multi-line text children": "open",
-    "transformAsChild characterization > multi-line input > collapses multi-line child props onto one line": "open",
-    "transformAsChild characterization > multi-line input > re-indents a multi-line child prop value": "open",
-    "transformAsChild characterization > multi-line input > collapses multi-line parent props onto one line": "open",
-    "transformAsChild characterization > children text > drops leading whitespace including NBSP but keeps &nbsp; entities": "open",
-    "transformAsChild characterization > children text > keeps comments inside the child and drops siblings of the child": "open",
-    "transformAsChild characterization > children text > keeps expression children": "open",
-    "transformAsChild characterization > attributes > keeps spread props on parent and child": "open",
-    "transformAsChild characterization > attributes > treats asChild={true} and asChild={false} like asChild": "open",
-    "transformAsChild characterization > attributes > ignores self-closing elements with asChild": "open",
-    "transformAsChild characterization > attributes > removes asChild and its preceding whitespace when there is no child element": "open",
-    "transformAsChild characterization > attributes > removes asChild without a child element between replaced siblings": "open",
-    "transformAsChild characterization > nativeButton > adds nativeButton={false} only for Button with a listed element child": "open",
-    "transformAsChild characterization > nesting > transforms 10 nested levels": "open",
-    "transformAsChild characterization > nesting > leaves the outermost of 11 nested levels untransformed": "open",
-    "transformAsChild characterization > nesting > a second run finishes 11 nested levels": "open",
-    "transformAsChild characterization > nesting > running twice on re-indented output is a no-op": "open",
-    "transformAsChild characterization > styles > is a no-op for radix styles": "open",
-    "transformAsChild characterization > styles > runs for any base- style": "open",
-    "transformAsChild characterization > line endings > CRLF input": "open"
+    "transformAsChild > DialogTrigger with Button child > transforms asChild to render prop without nativeButton": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild > DialogTrigger with non-Button child > transforms asChild to render prop without nativeButton": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild > Button with anchor child > transforms asChild to render prop with nativeButton={false}": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild > Button with span child > transforms asChild to render prop with nativeButton={false}": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild > PopoverTrigger with custom component child > transforms asChild to render prop without nativeButton": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild > Button with Link child > transforms asChild to render prop with nativeButton={false}": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild > preserves child props > preserves className and other attributes on child": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild > handles nested children > preserves complex children content": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild > self-closing child element > handles self-closing child with no children": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild > non-base style > does not transform when style is not base-*": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild > multiple asChild elements > transforms multiple asChild elements in same file": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild > nested asChild > transforms inner asChild first, then outer": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild > nested asChild > adds nativeButton={false} only on nested Button": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild > nested asChild > transforms nested with sibling asChild elements": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild > nested asChild > transforms nested with self-closing inner child": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild > nested asChild > transforms triple-nested asChild": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild > idempotency > running twice produces same output": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild characterization > multi-line input > joins element children and drops whitespace-only text between them": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild characterization > multi-line input > re-indents multi-line text children": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild characterization > multi-line input > collapses multi-line child props onto one line": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild characterization > multi-line input > re-indents a multi-line child prop value": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild characterization > multi-line input > collapses multi-line parent props onto one line": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild characterization > children text > drops leading whitespace including NBSP but keeps &nbsp; entities": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild characterization > children text > keeps comments inside the child and drops siblings of the child": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild characterization > children text > keeps expression children": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild characterization > attributes > keeps spread props on parent and child": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild characterization > attributes > treats asChild={true} and asChild={false} like asChild": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild characterization > attributes > ignores self-closing elements with asChild": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild characterization > attributes > removes asChild and its preceding whitespace when there is no child element": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild characterization > attributes > removes asChild without a child element between replaced siblings": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild characterization > nativeButton > adds nativeButton={false} only for Button with a listed element child": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild characterization > nesting > transforms 10 nested levels": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild characterization > nesting > leaves the outermost of 11 nested levels untransformed": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild characterization > nesting > a second run finishes 11 nested levels": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild characterization > nesting > running twice on re-indented output is a no-op": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild characterization > styles > is a no-op for radix styles": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild characterization > styles > runs for any base- style": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    },
+    "transformAsChild characterization > line endings > CRLF input": {
+      "excluded": "It turns the asChild of Radix into the render prop of Base UI. The port has one base and its items use neither."
+    }
   }
 }

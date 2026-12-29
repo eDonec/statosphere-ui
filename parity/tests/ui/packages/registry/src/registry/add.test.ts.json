@@ -1,21 +1,53 @@
 {
   "source": "packages/registry/src/registry/add.test.ts",
   "cases": {
-    "addRegistryItems > uses a full project config to install registry items": "open",
-    "addRegistryItems > uses a registries-only config for universal items": "open",
-    "addRegistryItems > uses default config for universal URL items": "open",
-    "addRegistryItems > uses the config cwd when cwd is omitted": "open",
-    "addRegistryItems > defaults cwd to process.cwd()": "open",
-    "addRegistryItems > rejects a cwd that conflicts with a full project config": "open",
-    "addRegistryItems > rejects empty cwd values that conflict with a full project config": "open",
-    "addRegistryItems > reports partial configs with resolvedPaths as invalid": "open",
-    "addRegistryItems > reports invalid attempted full configs": "open",
-    "addRegistryItems > reports missing fields in attempted full configs": "open",
-    "addRegistryItems > reports invalid resolvedPaths cwd values": "open",
-    "addRegistryItems > rejects non-universal items without a full project config": "open",
-    "addRegistryItems > rejects unresolved target aliases without a full project config": "open",
-    "addRegistryItems > reports unresolved registry items without a full project config": "open",
-    "addRegistryItems > propagates installation errors": "open",
-    "addRegistryItems > does nothing when no items are provided": "open"
+    "addRegistryItems > uses a full project config to install registry items": {
+      "ported": "packages/cli/test/registry/add.test.ts > addRegistryItems > uses a full project config to install registry items"
+    },
+    "addRegistryItems > uses a registries-only config for universal items": {
+      "ported": "packages/cli/test/registry/add.test.ts > addRegistryItems > uses a registries-only config for universal items"
+    },
+    "addRegistryItems > uses default config for universal URL items": {
+      "ported": "packages/cli/test/registry/add.test.ts > addRegistryItems > uses default config for universal URL items"
+    },
+    "addRegistryItems > uses the config cwd when cwd is omitted": {
+      "ported": "packages/cli/test/registry/add.test.ts > addRegistryItems > uses the config cwd when cwd is omitted"
+    },
+    "addRegistryItems > defaults cwd to process.cwd()": {
+      "ported": "packages/cli/test/registry/add.test.ts > addRegistryItems > defaults cwd to process.cwd()"
+    },
+    "addRegistryItems > rejects a cwd that conflicts with a full project config": {
+      "ported": "packages/cli/test/registry/add.test.ts > addRegistryItems > rejects a cwd that conflicts with a full project config"
+    },
+    "addRegistryItems > rejects empty cwd values that conflict with a full project config": {
+      "ported": "packages/cli/test/registry/add.test.ts > addRegistryItems > rejects empty cwd values that conflict with a full project config"
+    },
+    "addRegistryItems > reports partial configs with resolvedPaths as invalid": {
+      "ported": "packages/cli/test/registry/add.test.ts > addRegistryItems > reports partial configs with resolvedPaths as invalid"
+    },
+    "addRegistryItems > reports invalid attempted full configs": {
+      "ported": "packages/cli/test/registry/add.test.ts > addRegistryItems > reports invalid attempted full configs"
+    },
+    "addRegistryItems > reports missing fields in attempted full configs": {
+      "ported": "packages/cli/test/registry/add.test.ts > addRegistryItems > reports missing fields in attempted full configs"
+    },
+    "addRegistryItems > reports invalid resolvedPaths cwd values": {
+      "ported": "packages/cli/test/registry/add.test.ts > addRegistryItems > reports invalid resolvedPaths cwd values"
+    },
+    "addRegistryItems > rejects non-universal items without a full project config": {
+      "ported": "packages/cli/test/registry/add.test.ts > addRegistryItems > rejects non-universal items without a full project config"
+    },
+    "addRegistryItems > rejects unresolved target aliases without a full project config": {
+      "ported": "packages/cli/test/registry/add.test.ts > addRegistryItems > rejects unresolved target aliases without a full project config"
+    },
+    "addRegistryItems > reports unresolved registry items without a full project config": {
+      "ported": "packages/cli/test/registry/add.test.ts > addRegistryItems > reports unresolved registry items without a full project config"
+    },
+    "addRegistryItems > propagates installation errors": {
+      "ported": "packages/cli/test/registry/add.test.ts > addRegistryItems > propagates installation errors"
+    },
+    "addRegistryItems > does nothing when no items are provided": {
+      "ported": "packages/cli/test/registry/add.test.ts > addRegistryItems > does nothing when no items are provided"
+    }
   }
 }

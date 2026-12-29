@@ -1,22 +1,56 @@
 {
   "source": "packages/registry/src/codemod/jsx-attributes.test.ts",
   "cases": {
-    "getJsxAttributes > lists the attributes in source order, without spreads": "open",
-    "removeJsxAttributes > removes className from \"<a id=\\\"x\\\" className=\\\"c\\\" />\"": "open",
-    "removeJsxAttributes > removes className from \"<a className=\\\"c\\\" id=\\\"x\\\" />\"": "open",
-    "removeJsxAttributes > removes className from \"<a\\n id=\\\"x\\\"\\n className=\\\"c\\\"\\n/>\"": "open",
-    "removeJsxAttributes > removes className from \"<a\\n className=\\\"c\\\"\\n id=\\\"x\\\"\\n/>\"": "open",
-    "removeJsxAttributes > removes className from \"<a id=\\\"x\\\" /* c */ className=\\\"c\\\" />\"": "open",
-    "removeJsxAttributes > removes className from \"<a\\n id=\\\"x\\\"\\n // c\\n className=\\\"c\\\"\\n/>\"": "open",
-    "removeJsxAttributes > removes className from \"<a\\n id=\\\"x\\\" // c\\n className=\\\"c\\\"\\n/>\"": "open",
-    "removeJsxAttributes > removes className from \"<a /* c */ className=\\\"c\\\" />\"": "open",
-    "removeJsxAttributes > removes className from \"<a {...p} className=\\\"c\\\" />\"": "open",
-    "removeJsxAttributes > removes className from \"<A<T> className=\\\"c\\\" />\"": "open",
-    "removeJsxAttributes > removes className from \"<a\\r\\n id=\\\"x\\\"\\r\\n className=\\\"c\\\"\\r\\n/>\"": "open",
-    "removeJsxAttributes > removes them one after the other in \"<a className=\\\"c\\\" /* c */ classNames=\\\"d\\\" />\"": "open",
-    "removeJsxAttributes > removes them one after the other in \"<a id=\\\"x\\\" className=\\\"c\\\" /* c */ classNames=\\\"d\\\" />\"": "open",
-    "removeJsxAttributes > removes them one after the other in \"x = <a className=\\\"c\\\" />\\ny = <b className=\\\"d\\\" />\"": "open",
-    "setJsxAttributeInitializer > indents the lines after the first to the attribute": "open",
-    "setJsxAttributeInitializer > replaces the initializer": "open"
+    "getJsxAttributes > lists the attributes in source order, without spreads": {
+      "ported": "packages/cli/test/codemod/jsx-attributes.test.ts > getJsxAttributes > lists the attributes in source order, without spreads"
+    },
+    "removeJsxAttributes > removes className from \"<a id=\\\"x\\\" className=\\\"c\\\" />\"": {
+      "ported": "packages/cli/test/codemod/jsx-attributes.test.ts > removeJsxAttributes > removes className from \"<a id=\\\"x\\\" className=\\\"c\\\" />\""
+    },
+    "removeJsxAttributes > removes className from \"<a className=\\\"c\\\" id=\\\"x\\\" />\"": {
+      "ported": "packages/cli/test/codemod/jsx-attributes.test.ts > removeJsxAttributes > removes className from \"<a className=\\\"c\\\" id=\\\"x\\\" />\""
+    },
+    "removeJsxAttributes > removes className from \"<a\\n id=\\\"x\\\"\\n className=\\\"c\\\"\\n/>\"": {
+      "ported": "packages/cli/test/codemod/jsx-attributes.test.ts > removeJsxAttributes > removes className from \"<a\\n id=\\\"x\\\"\\n className=\\\"c\\\"\\n/>\""
+    },
+    "removeJsxAttributes > removes className from \"<a\\n className=\\\"c\\\"\\n id=\\\"x\\\"\\n/>\"": {
+      "ported": "packages/cli/test/codemod/jsx-attributes.test.ts > removeJsxAttributes > removes className from \"<a\\n className=\\\"c\\\"\\n id=\\\"x\\\"\\n/>\""
+    },
+    "removeJsxAttributes > removes className from \"<a id=\\\"x\\\" /* c */ className=\\\"c\\\" />\"": {
+      "ported": "packages/cli/test/codemod/jsx-attributes.test.ts > removeJsxAttributes > removes className from \"<a id=\\\"x\\\" /* c */ className=\\\"c\\\" />\""
+    },
+    "removeJsxAttributes > removes className from \"<a\\n id=\\\"x\\\"\\n // c\\n className=\\\"c\\\"\\n/>\"": {
+      "ported": "packages/cli/test/codemod/jsx-attributes.test.ts > removeJsxAttributes > removes className from \"<a\\n id=\\\"x\\\"\\n // c\\n className=\\\"c\\\"\\n/>\""
+    },
+    "removeJsxAttributes > removes className from \"<a\\n id=\\\"x\\\" // c\\n className=\\\"c\\\"\\n/>\"": {
+      "ported": "packages/cli/test/codemod/jsx-attributes.test.ts > removeJsxAttributes > removes className from \"<a\\n id=\\\"x\\\" // c\\n className=\\\"c\\\"\\n/>\""
+    },
+    "removeJsxAttributes > removes className from \"<a /* c */ className=\\\"c\\\" />\"": {
+      "ported": "packages/cli/test/codemod/jsx-attributes.test.ts > removeJsxAttributes > removes className from \"<a /* c */ className=\\\"c\\\" />\""
+    },
+    "removeJsxAttributes > removes className from \"<a {...p} className=\\\"c\\\" />\"": {
+      "ported": "packages/cli/test/codemod/jsx-attributes.test.ts > removeJsxAttributes > removes className from \"<a {...p} className=\\\"c\\\" />\""
+    },
+    "removeJsxAttributes > removes className from \"<A<T> className=\\\"c\\\" />\"": {
+      "ported": "packages/cli/test/codemod/jsx-attributes.test.ts > removeJsxAttributes > removes className from \"<A<T> className=\\\"c\\\" />\""
+    },
+    "removeJsxAttributes > removes className from \"<a\\r\\n id=\\\"x\\\"\\r\\n className=\\\"c\\\"\\r\\n/>\"": {
+      "ported": "packages/cli/test/codemod/jsx-attributes.test.ts > removeJsxAttributes > removes className from \"<a\\r\\n id=\\\"x\\\"\\r\\n className=\\\"c\\\"\\r\\n/>\""
+    },
+    "removeJsxAttributes > removes them one after the other in \"<a className=\\\"c\\\" /* c */ classNames=\\\"d\\\" />\"": {
+      "ported": "packages/cli/test/codemod/jsx-attributes.test.ts > removeJsxAttributes > removes them one after the other in \"<a className=\\\"c\\\" /* c */ classNames=\\\"d\\\" />\""
+    },
+    "removeJsxAttributes > removes them one after the other in \"<a id=\\\"x\\\" className=\\\"c\\\" /* c */ classNames=\\\"d\\\" />\"": {
+      "ported": "packages/cli/test/codemod/jsx-attributes.test.ts > removeJsxAttributes > removes them one after the other in \"<a id=\\\"x\\\" className=\\\"c\\\" /* c */ classNames=\\\"d\\\" />\""
+    },
+    "removeJsxAttributes > removes them one after the other in \"x = <a className=\\\"c\\\" />\\ny = <b className=\\\"d\\\" />\"": {
+      "ported": "packages/cli/test/codemod/jsx-attributes.test.ts > removeJsxAttributes > removes them one after the other in \"x = <a className=\\\"c\\\" />\\ny = <b className=\\\"d\\\" />\""
+    },
+    "setJsxAttributeInitializer > indents the lines after the first to the attribute": {
+      "ported": "packages/cli/test/codemod/jsx-attributes.test.ts > setJsxAttributeInitializer > indents the lines after the first to the attribute"
+    },
+    "setJsxAttributeInitializer > replaces the initializer": {
+      "ported": "packages/cli/test/codemod/jsx-attributes.test.ts > setJsxAttributeInitializer > replaces the initializer"
+    }
   }
 }

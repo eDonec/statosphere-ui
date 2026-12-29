@@ -1,25 +1,65 @@
 {
   "source": "packages/registry/src/get-monorepo-info.test.ts",
   "cases": {
-    "isMonorepoRoot > should detect pnpm-workspace.yaml": "open",
-    "isMonorepoRoot > should detect package.json with workspaces array": "open",
-    "isMonorepoRoot > should detect package.json with workspaces.packages": "open",
-    "isMonorepoRoot > should detect lerna.json": "open",
-    "isMonorepoRoot > should detect nx.json": "open",
-    "isMonorepoRoot > should return false for a regular project": "open",
-    "isMonorepoRoot > should return false for an empty directory": "open",
-    "getWorkspacePatterns > should read only the packages section from pnpm-workspace.yaml": "open",
-    "getMonorepoTargets > should find targets from pnpm-workspace.yaml": "open",
-    "getMonorepoTargets > should find targets from package.json workspaces": "open",
-    "getMonorepoTargets > should skip unreadable workspace directories": "open",
-    "getMonorepoTargets > should set hasConfig when components.json exists": "open",
-    "getMonorepoTargets > should find multiple targets": "open",
-    "getMonorepoTargets > should skip directories without package.json": "open",
-    "getMonorepoTargets > should skip directories without framework config or components.json": "open",
-    "getMonorepoTargets > should return empty for no workspace patterns": "open",
-    "getMonorepoTargets > should detect astro, remix, and svelte configs": "open",
-    "getMonorepoTargets > should deduplicate patterns from both pnpm-workspace.yaml and package.json": "open",
-    "formatMonorepoMessage > should log the monorepo message with targets": "open",
-    "formatMonorepoMessage > should use the correct command name": "open"
+    "isMonorepoRoot > should detect pnpm-workspace.yaml": {
+      "ported": "packages/cli/test/get-monorepo-info.test.ts > isMonorepoRoot > should detect pnpm-workspace.yaml"
+    },
+    "isMonorepoRoot > should detect package.json with workspaces array": {
+      "ported": "packages/cli/test/get-monorepo-info.test.ts > isMonorepoRoot > should detect package.json with workspaces array"
+    },
+    "isMonorepoRoot > should detect package.json with workspaces.packages": {
+      "ported": "packages/cli/test/get-monorepo-info.test.ts > isMonorepoRoot > should detect package.json with workspaces.packages"
+    },
+    "isMonorepoRoot > should detect lerna.json": {
+      "ported": "packages/cli/test/get-monorepo-info.test.ts > isMonorepoRoot > should detect lerna.json"
+    },
+    "isMonorepoRoot > should detect nx.json": {
+      "ported": "packages/cli/test/get-monorepo-info.test.ts > isMonorepoRoot > should detect nx.json"
+    },
+    "isMonorepoRoot > should return false for a regular project": {
+      "ported": "packages/cli/test/get-monorepo-info.test.ts > isMonorepoRoot > should return false for a regular project"
+    },
+    "isMonorepoRoot > should return false for an empty directory": {
+      "ported": "packages/cli/test/get-monorepo-info.test.ts > isMonorepoRoot > should return false for an empty directory"
+    },
+    "getWorkspacePatterns > should read only the packages section from pnpm-workspace.yaml": {
+      "ported": "packages/cli/test/get-monorepo-info.test.ts > getWorkspacePatterns > should read only the packages section from pnpm-workspace.yaml"
+    },
+    "getMonorepoTargets > should find targets from pnpm-workspace.yaml": {
+      "ported": "packages/cli/test/get-monorepo-info.test.ts > getMonorepoTargets > should find targets from pnpm-workspace.yaml"
+    },
+    "getMonorepoTargets > should find targets from package.json workspaces": {
+      "ported": "packages/cli/test/get-monorepo-info.test.ts > getMonorepoTargets > should find targets from package.json workspaces"
+    },
+    "getMonorepoTargets > should skip unreadable workspace directories": {
+      "ported": "packages/cli/test/get-monorepo-info.test.ts > getMonorepoTargets > should skip unreadable workspace directories"
+    },
+    "getMonorepoTargets > should set hasConfig when components.json exists": {
+      "ported": "packages/cli/test/get-monorepo-info.test.ts > getMonorepoTargets > should set hasConfig when components.json exists"
+    },
+    "getMonorepoTargets > should find multiple targets": {
+      "ported": "packages/cli/test/get-monorepo-info.test.ts > getMonorepoTargets > should find multiple targets"
+    },
+    "getMonorepoTargets > should skip directories without package.json": {
+      "ported": "packages/cli/test/get-monorepo-info.test.ts > getMonorepoTargets > should skip directories without package.json"
+    },
+    "getMonorepoTargets > should skip directories without framework config or components.json": {
+      "ported": "packages/cli/test/get-monorepo-info.test.ts > getMonorepoTargets > should skip directories without framework config or components.json"
+    },
+    "getMonorepoTargets > should return empty for no workspace patterns": {
+      "ported": "packages/cli/test/get-monorepo-info.test.ts > getMonorepoTargets > should return empty for no workspace patterns"
+    },
+    "getMonorepoTargets > should detect astro, remix, and svelte configs": {
+      "ported": "packages/cli/test/get-monorepo-info.test.ts > getMonorepoTargets > should detect astro, remix, and svelte configs"
+    },
+    "getMonorepoTargets > should deduplicate patterns from both pnpm-workspace.yaml and package.json": {
+      "ported": "packages/cli/test/get-monorepo-info.test.ts > getMonorepoTargets > should deduplicate patterns from both pnpm-workspace.yaml and package.json"
+    },
+    "formatMonorepoMessage > should log the monorepo message with targets": {
+      "ported": "packages/cli/test/get-monorepo-info.test.ts > formatMonorepoMessage > should log the monorepo message with targets"
+    },
+    "formatMonorepoMessage > should use the correct command name": {
+      "ported": "packages/cli/test/get-monorepo-info.test.ts > formatMonorepoMessage > should use the correct command name"
+    }
   }
 }

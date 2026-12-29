@@ -1,7 +1,11 @@
 {
   "source": "packages/shadcn/src/commands/build.test.ts",
   "cases": {
-    "build command > writes flattened registries for source registries that use include": "open",
-    "build command > creates nested output directories for item names with path segments": "open"
+    "build command > writes flattened registries for source registries that use include": {
+      "ported": "packages/cli/test/commands/build.test.ts > build command > writes flattened registries for source registries that use include"
+    },
+    "build command > creates nested output directories for item names with path segments": {
+      "ported": "packages/cli/test/commands/build.test.ts > build command > creates nested output directories for item names with path segments"
+    }
   }
 }

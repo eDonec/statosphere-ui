@@ -1,98 +1,284 @@
 {
   "source": "packages/registry/src/registry/parser.test.ts",
   "cases": {
-    "parseRegistryAndItemFromString > valid registry items > should parse registry item: @v0/button": "open",
-    "parseRegistryAndItemFromString > valid registry items > should parse registry item: @acme/data-table": "open",
-    "parseRegistryAndItemFromString > valid registry items > should parse registry item: @company/nested/component": "open",
-    "parseRegistryAndItemFromString > valid registry items > should parse registry item: @test/simple": "open",
-    "parseRegistryAndItemFromString > valid registry items > should parse registry item: @my-registry/item": "open",
-    "parseRegistryAndItemFromString > valid registry items > should parse registry item: @my_registry/item": "open",
-    "parseRegistryAndItemFromString > valid registry items > should parse registry item: @123registry/item": "open",
-    "parseRegistryAndItemFromString > valid registry items > should parse registry item: @registry123/item": "open",
-    "parseRegistryAndItemFromString > valid registry items > should parse registry item: @r/item": "open",
-    "parseRegistryAndItemFromString > valid registry items > should parse registry item: @very-long-registry-name/item": "open",
-    "parseRegistryAndItemFromString > non-registry items > should return null registry for non-registry item: button": "open",
-    "parseRegistryAndItemFromString > non-registry items > should return null registry for non-registry item: components/button": "open",
-    "parseRegistryAndItemFromString > non-registry items > should return null registry for non-registry item: v0/button": "open",
-    "parseRegistryAndItemFromString > non-registry items > should return null registry for non-registry item: @button": "open",
-    "parseRegistryAndItemFromString > non-registry items > should return null registry for non-registry item: button@": "open",
-    "parseRegistryAndItemFromString > non-registry items > should return null registry for non-registry item: @": "open",
-    "parseRegistryAndItemFromString > non-registry items > should return null registry for non-registry item: @/button": "open",
-    "parseRegistryAndItemFromString > non-registry items > should return null registry for non-registry item: @-registry/item": "open",
-    "parseRegistryAndItemFromString > non-registry items > should return null registry for non-registry item: @registry-/item": "open",
-    "parseRegistryAndItemFromString > non-registry items > should return null registry for non-registry item: @-registry-/item": "open",
-    "parseRegistryAndItemFromString > URLs and external paths > should handle URLs: https://example.com/button": "open",
-    "parseRegistryAndItemFromString > URLs and external paths > should handle URLs: http://localhost:3000/component": "open",
-    "parseRegistryAndItemFromString > URLs and external paths > should handle URLs: file:///path/to/component": "open",
-    "parseRegistryAndItemFromString > URLs and external paths > should handle URLs: ftp://example.com/file": "open",
-    "parseRegistryAndItemFromString > URLs and external paths > should handle URLs: //cdn.example.com/component": "open",
-    "parseRegistryAndItemFromString > complex item paths > should handle complex item paths: @acme/ui/button": "open",
-    "parseRegistryAndItemFromString > complex item paths > should handle complex item paths: @company/components/forms/input": "open",
-    "parseRegistryAndItemFromString > complex item paths > should handle complex item paths: @test/nested/deep/path/component": "open",
-    "parseRegistryAndItemFromString > complex item paths > should handle complex item paths: @registry/path/with/multiple/slashes": "open",
-    "parseRegistryAndItemFromString > edge cases and special characters > should handle edge cases:": "open",
-    "parseRegistryAndItemFromString > edge cases and special characters > should handle edge cases: @": "open",
-    "parseRegistryAndItemFromString > edge cases and special characters > should handle edge cases: @@": "open",
-    "parseRegistryAndItemFromString > edge cases and special characters > should handle edge cases: @@@": "open",
-    "parseRegistryAndItemFromString > edge cases and special characters > should handle edge cases: @/": "open",
-    "parseRegistryAndItemFromString > edge cases and special characters > should handle edge cases: @//": "open",
-    "parseRegistryAndItemFromString > edge cases and special characters > should handle edge cases: @/item": "open",
-    "parseRegistryAndItemFromString > edge cases and special characters > should handle edge cases: @registry/": "open",
-    "parseRegistryAndItemFromString > edge cases and special characters > should handle edge cases: @registry//": "open",
-    "parseRegistryAndItemFromString > edge cases and special characters > should handle edge cases: @registry///": "open",
-    "parseRegistryAndItemFromString > registry names with special characters > should handle registry names with special characters: @my-registry/item": "open",
-    "parseRegistryAndItemFromString > registry names with special characters > should handle registry names with special characters: @my_registry/item": "open",
-    "parseRegistryAndItemFromString > registry names with special characters > should handle registry names with special characters: @my-registry-name/item": "open",
-    "parseRegistryAndItemFromString > registry names with special characters > should handle registry names with special characters: @my_registry_name/item": "open",
-    "parseRegistryAndItemFromString > registry names with special characters > should handle registry names with special characters: @my-registry_name/item": "open",
-    "parseRegistryAndItemFromString > registry names with special characters > should handle registry names with special characters: @my_registry-name/item": "open",
-    "parseRegistryAndItemFromString > registry names with special characters > should handle registry names with special characters: @123-registry/item": "open",
-    "parseRegistryAndItemFromString > registry names with special characters > should handle registry names with special characters: @registry-123/item": "open",
-    "parseRegistryAndItemFromString > registry names with special characters > should handle registry names with special characters: @123_registry/item": "open",
-    "parseRegistryAndItemFromString > registry names with special characters > should handle registry names with special characters: @registry_123/item": "open",
-    "parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @-registry/item": "open",
-    "parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @registry-/item": "open",
-    "parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @-registry-/item": "open",
-    "parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @-item": "open",
-    "parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @item-": "open",
-    "parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @-item-": "open",
-    "parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @_registry/item": "open",
-    "parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @registry_/item": "open",
-    "parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @_registry_/item": "open",
-    "parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @_item": "open",
-    "parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @item_": "open",
-    "parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @_item_": "open",
-    "parseRegistryAndItemFromString > whitespace and formatting > should handle whitespace: @v0/button": "open",
-    "parseRegistryAndItemFromString > whitespace and formatting > should handle whitespace: @v0/button (2)": "open",
-    "parseRegistryAndItemFromString > whitespace and formatting > should handle whitespace: @v0/button (3)": "open",
-    "parseRegistryAndItemFromString > whitespace and formatting > should handle whitespace: @v0/button (4)": "open",
-    "parseRegistryAndItemFromString > whitespace and formatting > should handle whitespace: @v0/button (5)": "open",
-    "parseRegistryAndItemFromString > whitespace and formatting > should handle whitespace: @v0/button (6)": "open",
-    "parseRegistryAndItemFromString > whitespace and formatting > should handle whitespace: @v0/button (7)": "open",
-    "parseRegistryAndItemFromString > case sensitivity > should be case sensitive: @V0/button": "open",
-    "parseRegistryAndItemFromString > case sensitivity > should be case sensitive: @v0/BUTTON": "open",
-    "parseRegistryAndItemFromString > case sensitivity > should be case sensitive: @V0/BUTTON": "open",
-    "parseRegistryAndItemFromString > case sensitivity > should be case sensitive: @MyRegistry/item": "open",
-    "parseRegistryAndItemFromString > case sensitivity > should be case sensitive: @MYREGISTRY/item": "open",
-    "parseRegistryAndItemFromString > case sensitivity > should be case sensitive: @myregistry/ITEM": "open",
-    "parseRegistryAndItemFromString > numbers and mixed content > should handle numbers and mixed content: @123/item": "open",
-    "parseRegistryAndItemFromString > numbers and mixed content > should handle numbers and mixed content: @registry123/item": "open",
-    "parseRegistryAndItemFromString > numbers and mixed content > should handle numbers and mixed content: @123registry/item": "open",
-    "parseRegistryAndItemFromString > numbers and mixed content > should handle numbers and mixed content: @r123/item": "open",
-    "parseRegistryAndItemFromString > numbers and mixed content > should handle numbers and mixed content: @123r/item": "open",
-    "parseRegistryAndItemFromString > numbers and mixed content > should handle numbers and mixed content: @item123/item": "open",
-    "parseRegistryAndItemFromString > numbers and mixed content > should handle numbers and mixed content: @123-item/item": "open",
-    "parseRegistryAndItemFromString > numbers and mixed content > should handle numbers and mixed content: @item-123/item": "open",
-    "parseRegistryAndItemFromString > numbers and mixed content > should handle numbers and mixed content: @123_item/item": "open",
-    "parseRegistryAndItemFromString > numbers and mixed content > should handle numbers and mixed content: @item_123/item": "open",
-    "parseRegistryAndItemFromString > single character cases > should handle single character registry names: @a/b": "open",
-    "parseRegistryAndItemFromString > single character cases > should handle single character registry names: @a/": "open",
-    "parseRegistryAndItemFromString > single character cases > should handle single character registry names: @a//": "open",
-    "parseRegistryAndItemFromString > single character cases > should handle single character registry names: @1/b": "open",
-    "parseRegistryAndItemFromString > single character cases > should handle single character registry names: @1/": "open",
-    "parseRegistryAndItemFromString > single character cases > should handle single character registry names: @1//": "open",
-    "parseRegistryAndItemFromString > very long inputs > should handle very long registry names": "open",
-    "parseRegistryAndItemFromString > very long inputs > should handle very long item paths": "open",
-    "parseRegistryAndItemFromString > very long inputs > should handle very long non-registry paths": "open"
+    "parseRegistryAndItemFromString > valid registry items > should parse registry item: @v0/button": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > valid registry items > should parse registry item: @v0/button"
+    },
+    "parseRegistryAndItemFromString > valid registry items > should parse registry item: @acme/data-table": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > valid registry items > should parse registry item: @acme/data-table"
+    },
+    "parseRegistryAndItemFromString > valid registry items > should parse registry item: @company/nested/component": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > valid registry items > should parse registry item: @company/nested/component"
+    },
+    "parseRegistryAndItemFromString > valid registry items > should parse registry item: @test/simple": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > valid registry items > should parse registry item: @test/simple"
+    },
+    "parseRegistryAndItemFromString > valid registry items > should parse registry item: @my-registry/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > valid registry items > should parse registry item: @my-registry/item"
+    },
+    "parseRegistryAndItemFromString > valid registry items > should parse registry item: @my_registry/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > valid registry items > should parse registry item: @my_registry/item"
+    },
+    "parseRegistryAndItemFromString > valid registry items > should parse registry item: @123registry/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > valid registry items > should parse registry item: @123registry/item"
+    },
+    "parseRegistryAndItemFromString > valid registry items > should parse registry item: @registry123/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > valid registry items > should parse registry item: @registry123/item"
+    },
+    "parseRegistryAndItemFromString > valid registry items > should parse registry item: @r/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > valid registry items > should parse registry item: @r/item"
+    },
+    "parseRegistryAndItemFromString > valid registry items > should parse registry item: @very-long-registry-name/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > valid registry items > should parse registry item: @very-long-registry-name/item"
+    },
+    "parseRegistryAndItemFromString > non-registry items > should return null registry for non-registry item: button": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > non-registry items > should return null registry for non-registry item: button"
+    },
+    "parseRegistryAndItemFromString > non-registry items > should return null registry for non-registry item: components/button": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > non-registry items > should return null registry for non-registry item: components/button"
+    },
+    "parseRegistryAndItemFromString > non-registry items > should return null registry for non-registry item: v0/button": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > non-registry items > should return null registry for non-registry item: v0/button"
+    },
+    "parseRegistryAndItemFromString > non-registry items > should return null registry for non-registry item: @button": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > non-registry items > should return null registry for non-registry item: @button"
+    },
+    "parseRegistryAndItemFromString > non-registry items > should return null registry for non-registry item: button@": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > non-registry items > should return null registry for non-registry item: button@"
+    },
+    "parseRegistryAndItemFromString > non-registry items > should return null registry for non-registry item: @": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > non-registry items > should return null registry for non-registry item: @"
+    },
+    "parseRegistryAndItemFromString > non-registry items > should return null registry for non-registry item: @/button": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > non-registry items > should return null registry for non-registry item: @/button"
+    },
+    "parseRegistryAndItemFromString > non-registry items > should return null registry for non-registry item: @-registry/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > non-registry items > should return null registry for non-registry item: @-registry/item"
+    },
+    "parseRegistryAndItemFromString > non-registry items > should return null registry for non-registry item: @registry-/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > non-registry items > should return null registry for non-registry item: @registry-/item"
+    },
+    "parseRegistryAndItemFromString > non-registry items > should return null registry for non-registry item: @-registry-/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > non-registry items > should return null registry for non-registry item: @-registry-/item"
+    },
+    "parseRegistryAndItemFromString > URLs and external paths > should handle URLs: https://example.com/button": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > URLs and external paths > should handle URLs: https://example.com/button"
+    },
+    "parseRegistryAndItemFromString > URLs and external paths > should handle URLs: http://localhost:3000/component": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > URLs and external paths > should handle URLs: http://localhost:3000/component"
+    },
+    "parseRegistryAndItemFromString > URLs and external paths > should handle URLs: file:///path/to/component": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > URLs and external paths > should handle URLs: file:///path/to/component"
+    },
+    "parseRegistryAndItemFromString > URLs and external paths > should handle URLs: ftp://example.com/file": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > URLs and external paths > should handle URLs: ftp://example.com/file"
+    },
+    "parseRegistryAndItemFromString > URLs and external paths > should handle URLs: //cdn.example.com/component": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > URLs and external paths > should handle URLs: //cdn.example.com/component"
+    },
+    "parseRegistryAndItemFromString > complex item paths > should handle complex item paths: @acme/ui/button": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > complex item paths > should handle complex item paths: @acme/ui/button"
+    },
+    "parseRegistryAndItemFromString > complex item paths > should handle complex item paths: @company/components/forms/input": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > complex item paths > should handle complex item paths: @company/components/forms/input"
+    },
+    "parseRegistryAndItemFromString > complex item paths > should handle complex item paths: @test/nested/deep/path/component": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > complex item paths > should handle complex item paths: @test/nested/deep/path/component"
+    },
+    "parseRegistryAndItemFromString > complex item paths > should handle complex item paths: @registry/path/with/multiple/slashes": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > complex item paths > should handle complex item paths: @registry/path/with/multiple/slashes"
+    },
+    "parseRegistryAndItemFromString > edge cases and special characters > should handle edge cases:": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > edge cases and special characters > should handle edge cases:"
+    },
+    "parseRegistryAndItemFromString > edge cases and special characters > should handle edge cases: @": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > edge cases and special characters > should handle edge cases: @"
+    },
+    "parseRegistryAndItemFromString > edge cases and special characters > should handle edge cases: @@": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > edge cases and special characters > should handle edge cases: @@"
+    },
+    "parseRegistryAndItemFromString > edge cases and special characters > should handle edge cases: @@@": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > edge cases and special characters > should handle edge cases: @@@"
+    },
+    "parseRegistryAndItemFromString > edge cases and special characters > should handle edge cases: @/": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > edge cases and special characters > should handle edge cases: @/"
+    },
+    "parseRegistryAndItemFromString > edge cases and special characters > should handle edge cases: @//": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > edge cases and special characters > should handle edge cases: @//"
+    },
+    "parseRegistryAndItemFromString > edge cases and special characters > should handle edge cases: @/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > edge cases and special characters > should handle edge cases: @/item"
+    },
+    "parseRegistryAndItemFromString > edge cases and special characters > should handle edge cases: @registry/": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > edge cases and special characters > should handle edge cases: @registry/"
+    },
+    "parseRegistryAndItemFromString > edge cases and special characters > should handle edge cases: @registry//": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > edge cases and special characters > should handle edge cases: @registry//"
+    },
+    "parseRegistryAndItemFromString > edge cases and special characters > should handle edge cases: @registry///": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > edge cases and special characters > should handle edge cases: @registry///"
+    },
+    "parseRegistryAndItemFromString > registry names with special characters > should handle registry names with special characters: @my-registry/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > registry names with special characters > should handle registry names with special characters: @my-registry/item"
+    },
+    "parseRegistryAndItemFromString > registry names with special characters > should handle registry names with special characters: @my_registry/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > registry names with special characters > should handle registry names with special characters: @my_registry/item"
+    },
+    "parseRegistryAndItemFromString > registry names with special characters > should handle registry names with special characters: @my-registry-name/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > registry names with special characters > should handle registry names with special characters: @my-registry-name/item"
+    },
+    "parseRegistryAndItemFromString > registry names with special characters > should handle registry names with special characters: @my_registry_name/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > registry names with special characters > should handle registry names with special characters: @my_registry_name/item"
+    },
+    "parseRegistryAndItemFromString > registry names with special characters > should handle registry names with special characters: @my-registry_name/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > registry names with special characters > should handle registry names with special characters: @my-registry_name/item"
+    },
+    "parseRegistryAndItemFromString > registry names with special characters > should handle registry names with special characters: @my_registry-name/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > registry names with special characters > should handle registry names with special characters: @my_registry-name/item"
+    },
+    "parseRegistryAndItemFromString > registry names with special characters > should handle registry names with special characters: @123-registry/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > registry names with special characters > should handle registry names with special characters: @123-registry/item"
+    },
+    "parseRegistryAndItemFromString > registry names with special characters > should handle registry names with special characters: @registry-123/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > registry names with special characters > should handle registry names with special characters: @registry-123/item"
+    },
+    "parseRegistryAndItemFromString > registry names with special characters > should handle registry names with special characters: @123_registry/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > registry names with special characters > should handle registry names with special characters: @123_registry/item"
+    },
+    "parseRegistryAndItemFromString > registry names with special characters > should handle registry names with special characters: @registry_123/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > registry names with special characters > should handle registry names with special characters: @registry_123/item"
+    },
+    "parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @-registry/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @-registry/item"
+    },
+    "parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @registry-/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @registry-/item"
+    },
+    "parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @-registry-/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @-registry-/item"
+    },
+    "parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @-item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @-item"
+    },
+    "parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @item-": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @item-"
+    },
+    "parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @-item-": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @-item-"
+    },
+    "parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @_registry/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @_registry/item"
+    },
+    "parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @registry_/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @registry_/item"
+    },
+    "parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @_registry_/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @_registry_/item"
+    },
+    "parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @_item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @_item"
+    },
+    "parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @item_": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @item_"
+    },
+    "parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @_item_": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > invalid registry patterns > should reject invalid registry patterns: @_item_"
+    },
+    "parseRegistryAndItemFromString > whitespace and formatting > should handle whitespace: @v0/button": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > whitespace and formatting > should handle whitespace: @v0/button"
+    },
+    "parseRegistryAndItemFromString > whitespace and formatting > should handle whitespace: @v0/button (2)": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > whitespace and formatting > should handle whitespace: @v0/button"
+    },
+    "parseRegistryAndItemFromString > whitespace and formatting > should handle whitespace: @v0/button (3)": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > whitespace and formatting > should handle whitespace: @v0/button"
+    },
+    "parseRegistryAndItemFromString > whitespace and formatting > should handle whitespace: @v0/button (4)": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > whitespace and formatting > should handle whitespace: @v0/button"
+    },
+    "parseRegistryAndItemFromString > whitespace and formatting > should handle whitespace: @v0/button (5)": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > whitespace and formatting > should handle whitespace: @v0/button"
+    },
+    "parseRegistryAndItemFromString > whitespace and formatting > should handle whitespace: @v0/button (6)": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > whitespace and formatting > should handle whitespace: @v0/button"
+    },
+    "parseRegistryAndItemFromString > whitespace and formatting > should handle whitespace: @v0/button (7)": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > whitespace and formatting > should handle whitespace: @v0/button"
+    },
+    "parseRegistryAndItemFromString > case sensitivity > should be case sensitive: @V0/button": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > case sensitivity > should be case sensitive: @V0/button"
+    },
+    "parseRegistryAndItemFromString > case sensitivity > should be case sensitive: @v0/BUTTON": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > case sensitivity > should be case sensitive: @v0/BUTTON"
+    },
+    "parseRegistryAndItemFromString > case sensitivity > should be case sensitive: @V0/BUTTON": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > case sensitivity > should be case sensitive: @V0/BUTTON"
+    },
+    "parseRegistryAndItemFromString > case sensitivity > should be case sensitive: @MyRegistry/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > case sensitivity > should be case sensitive: @MyRegistry/item"
+    },
+    "parseRegistryAndItemFromString > case sensitivity > should be case sensitive: @MYREGISTRY/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > case sensitivity > should be case sensitive: @MYREGISTRY/item"
+    },
+    "parseRegistryAndItemFromString > case sensitivity > should be case sensitive: @myregistry/ITEM": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > case sensitivity > should be case sensitive: @myregistry/ITEM"
+    },
+    "parseRegistryAndItemFromString > numbers and mixed content > should handle numbers and mixed content: @123/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > numbers and mixed content > should handle numbers and mixed content: @123/item"
+    },
+    "parseRegistryAndItemFromString > numbers and mixed content > should handle numbers and mixed content: @registry123/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > numbers and mixed content > should handle numbers and mixed content: @registry123/item"
+    },
+    "parseRegistryAndItemFromString > numbers and mixed content > should handle numbers and mixed content: @123registry/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > numbers and mixed content > should handle numbers and mixed content: @123registry/item"
+    },
+    "parseRegistryAndItemFromString > numbers and mixed content > should handle numbers and mixed content: @r123/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > numbers and mixed content > should handle numbers and mixed content: @r123/item"
+    },
+    "parseRegistryAndItemFromString > numbers and mixed content > should handle numbers and mixed content: @123r/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > numbers and mixed content > should handle numbers and mixed content: @123r/item"
+    },
+    "parseRegistryAndItemFromString > numbers and mixed content > should handle numbers and mixed content: @item123/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > numbers and mixed content > should handle numbers and mixed content: @item123/item"
+    },
+    "parseRegistryAndItemFromString > numbers and mixed content > should handle numbers and mixed content: @123-item/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > numbers and mixed content > should handle numbers and mixed content: @123-item/item"
+    },
+    "parseRegistryAndItemFromString > numbers and mixed content > should handle numbers and mixed content: @item-123/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > numbers and mixed content > should handle numbers and mixed content: @item-123/item"
+    },
+    "parseRegistryAndItemFromString > numbers and mixed content > should handle numbers and mixed content: @123_item/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > numbers and mixed content > should handle numbers and mixed content: @123_item/item"
+    },
+    "parseRegistryAndItemFromString > numbers and mixed content > should handle numbers and mixed content: @item_123/item": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > numbers and mixed content > should handle numbers and mixed content: @item_123/item"
+    },
+    "parseRegistryAndItemFromString > single character cases > should handle single character registry names: @a/b": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > single character cases > should handle single character registry names: @a/b"
+    },
+    "parseRegistryAndItemFromString > single character cases > should handle single character registry names: @a/": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > single character cases > should handle single character registry names: @a/"
+    },
+    "parseRegistryAndItemFromString > single character cases > should handle single character registry names: @a//": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > single character cases > should handle single character registry names: @a//"
+    },
+    "parseRegistryAndItemFromString > single character cases > should handle single character registry names: @1/b": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > single character cases > should handle single character registry names: @1/b"
+    },
+    "parseRegistryAndItemFromString > single character cases > should handle single character registry names: @1/": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > single character cases > should handle single character registry names: @1/"
+    },
+    "parseRegistryAndItemFromString > single character cases > should handle single character registry names: @1//": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > single character cases > should handle single character registry names: @1//"
+    },
+    "parseRegistryAndItemFromString > very long inputs > should handle very long registry names": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > very long inputs > should handle very long registry names"
+    },
+    "parseRegistryAndItemFromString > very long inputs > should handle very long item paths": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > very long inputs > should handle very long item paths"
+    },
+    "parseRegistryAndItemFromString > very long inputs > should handle very long non-registry paths": {
+      "ported": "packages/cli/test/registry/parser.test.ts > parseRegistryAndItemFromString > very long inputs > should handle very long non-registry paths"
+    }
   }
 }

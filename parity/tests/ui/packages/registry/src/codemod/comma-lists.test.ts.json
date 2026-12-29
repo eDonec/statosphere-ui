@@ -1,10 +1,20 @@
 {
   "source": "packages/registry/src/codemod/comma-lists.test.ts",
   "cases": {
-    "appendCommaToText > appends a comma after the last token": "open",
-    "appendCommaToText > puts the comma before the whitespace and comments that end the text": "open",
-    "appendCommaToText > adds no comma after a comma, or to text without tokens": "open",
-    "appendCommaToText > does not read comments in strings and template literals": "open",
-    "appendCommaToText > ends an unterminated string at the line break": "open"
+    "appendCommaToText > appends a comma after the last token": {
+      "ported": "packages/cli/test/codemod/comma-lists.test.ts > appendCommaToText > appends a comma after the last token"
+    },
+    "appendCommaToText > puts the comma before the whitespace and comments that end the text": {
+      "ported": "packages/cli/test/codemod/comma-lists.test.ts > appendCommaToText > puts the comma before the whitespace and comments that end the text"
+    },
+    "appendCommaToText > adds no comma after a comma, or to text without tokens": {
+      "ported": "packages/cli/test/codemod/comma-lists.test.ts > appendCommaToText > adds no comma after a comma, or to text without tokens"
+    },
+    "appendCommaToText > does not read comments in strings and template literals": {
+      "ported": "packages/cli/test/codemod/comma-lists.test.ts > appendCommaToText > does not read comments in strings and template literals"
+    },
+    "appendCommaToText > ends an unterminated string at the line break": {
+      "ported": "packages/cli/test/codemod/comma-lists.test.ts > appendCommaToText > ends an unterminated string at the line break"
+    }
   }
 }

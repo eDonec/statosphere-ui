@@ -1,43 +1,119 @@
 {
   "source": "packages/shadcn/src/migrations/migrate-radix.test.ts",
   "cases": {
-    "migrateRadixFile > should migrate namespace imports": "open",
-    "migrateRadixFile > should migrate named imports": "open",
-    "migrateRadixFile > should handle mixed import types": "open",
-    "migrateRadixFile > should not modify non-Radix imports": "open",
-    "migrateRadixFile > should handle files with no Radix imports": "open",
-    "migrateRadixFile > should preserve import position in file": "open",
-    "migrateRadixFile > should handle multiple Radix imports without node removal errors": "open",
-    "migrateRadixFile > should preserve single quotes if used in original imports": "open",
-    "migrateRadixFile > should preserve mixed quote styles from first import": "open",
-    "migrateRadixFile > should handle type-only imports": "open",
-    "migrateRadixFile > should handle mixed type and value imports": "open",
-    "migrateRadixFile > should handle type-only namespace imports": "open",
-    "migrateRadixFile > should not migrate @radix-ui/react-icons imports": "open",
-    "migrateRadixFile > should not migrate type imports from @radix-ui/react-icons": "open",
-    "migrateRadixFile > should handle mixed imports with icons and other radix packages": "open",
-    "migrateRadixFile > should handle multi-line imports": "open",
-    "migrateRadixFile > should handle multi-line imports with mixed formatting": "open",
-    "migrateRadixFile > should handle multi-line type imports": "open",
-    "migrateRadixFile > should handle complex multi-line imports with comments and extra whitespace": "open",
-    "migrateRadixFile > should handle multi-line imports with block comments": "open",
-    "migrateRadixFile > should handle real-world shadcn/ui patterns from registry files": "open",
-    "migrateRadixFile > should handle the special sheet.tsx pattern from registry": "open",
-    "migrateRadixFile > should handle form.tsx mixed pattern from registry": "open",
-    "migrateRadixFile > should handle all 26 packages used in shadcn/ui registry": "open",
-    "migrateRadixFile > should transform Slot usage in ternary expressions": "open",
-    "migrateRadixFile > should handle Slot usage with different spacing patterns": "open",
-    "migrateRadixFile > should handle custom Slot aliases differently": "open",
-    "migrateRadixFile > should transform all Slot references but preserve string literals": "open",
-    "migrateRadixFile > should transform React.ComponentProps<typeof Slot>": "open",
-    "migrateRadixFile > should transform ComponentProps<typeof Slot> without React prefix": "open",
-    "migrateRadixFile > should not add double semicolons when import already ends with semicolon": "open",
-    "migrateRadixFile > should not add semicolon when original imports don't have semicolons": "open",
-    "migrateRadix - package.json updates > should update package.json with Radix dependencies": "open",
-    "migrateRadix - package.json updates > should handle package.json with no Radix dependencies": "open",
-    "migrateRadix - package.json updates > should handle missing package.json gracefully": "open",
-    "migrateRadix - package.json updates > should automatically install radix-ui dependency": "open",
-    "migrateRadix - package.json updates > should not remove old @radix-ui packages from package.json": "open",
-    "migrateRadix - package.json updates > should keep @radix-ui/react-icons and other packages in package.json": "open"
+    "migrateRadixFile > should migrate namespace imports": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadixFile > should migrate named imports": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadixFile > should handle mixed import types": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadixFile > should not modify non-Radix imports": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadixFile > should handle files with no Radix imports": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadixFile > should preserve import position in file": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadixFile > should handle multiple Radix imports without node removal errors": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadixFile > should preserve single quotes if used in original imports": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadixFile > should preserve mixed quote styles from first import": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadixFile > should handle type-only imports": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadixFile > should handle mixed type and value imports": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadixFile > should handle type-only namespace imports": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadixFile > should not migrate @radix-ui/react-icons imports": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadixFile > should not migrate type imports from @radix-ui/react-icons": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadixFile > should handle mixed imports with icons and other radix packages": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadixFile > should handle multi-line imports": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadixFile > should handle multi-line imports with mixed formatting": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadixFile > should handle multi-line type imports": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadixFile > should handle complex multi-line imports with comments and extra whitespace": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadixFile > should handle multi-line imports with block comments": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadixFile > should handle real-world shadcn/ui patterns from registry files": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadixFile > should handle the special sheet.tsx pattern from registry": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadixFile > should handle form.tsx mixed pattern from registry": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadixFile > should handle all 26 packages used in shadcn/ui registry": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadixFile > should transform Slot usage in ternary expressions": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadixFile > should handle Slot usage with different spacing patterns": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadixFile > should handle custom Slot aliases differently": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadixFile > should transform all Slot references but preserve string literals": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadixFile > should transform React.ComponentProps<typeof Slot>": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadixFile > should transform ComponentProps<typeof Slot> without React prefix": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadixFile > should not add double semicolons when import already ends with semicolon": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadixFile > should not add semicolon when original imports don't have semicolons": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadix - package.json updates > should update package.json with Radix dependencies": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadix - package.json updates > should handle package.json with no Radix dependencies": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadix - package.json updates > should handle missing package.json gracefully": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadix - package.json updates > should automatically install radix-ui dependency": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadix - package.json updates > should not remove old @radix-ui packages from package.json": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    },
+    "migrateRadix - package.json updates > should keep @radix-ui/react-icons and other packages in package.json": {
+      "excluded": "It joins the @radix-ui/react-* packages, which are React components that no component of this port imports."
+    }
   }
 }

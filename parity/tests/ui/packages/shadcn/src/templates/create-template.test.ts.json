@@ -1,18 +1,44 @@
 {
   "source": "packages/shadcn/src/templates/create-template.test.ts",
   "cases": {
-    "getInstallArgs > returns --no-frozen-lockfile for pnpm": "open",
-    "getInstallArgs > returns --no-immutable for yarn": "open",
-    "getInstallArgs > skips audit and fund for npm": "open",
-    "getInstallArgs > returns an empty array for bun": "open",
-    "rewriteWorkspaceProtocol > rewrites workspace: specifiers to * across dependencies, devDependencies, peerDependencies, and optionalDependencies": "open",
-    "rewriteWorkspaceProtocol > skips node_modules entirely": "open",
-    "rewriteWorkspaceProtocol > leaves package.json files without workspace: references byte-identical": "open",
-    "rewriteWorkspaceProtocol > writes rewritten package.json files with a trailing newline": "open",
-    "adaptWorkspaceConfig > no-ops for pnpm": "open",
-    "adaptWorkspaceConfig > adapts a monorepo for npm: removes lockfile/yaml, sets packageManager and workspaces, rewrites workspace: deps": "open",
-    "adaptWorkspaceConfig > adapts a monorepo for bun: sets packageManager and workspaces but does not rewrite workspace: deps": "open",
-    "adaptWorkspaceConfig > deletes packageManager and adds no workspaces for a single-package npm project": "open",
-    "adaptWorkspaceConfig > falls back to <pm>@* when execa rejects": "open"
+    "getInstallArgs > returns --no-frozen-lockfile for pnpm": {
+      "ported": "packages/cli/test/templates/create-template.test.ts > getInstallArgs > returns --no-frozen-lockfile for pnpm"
+    },
+    "getInstallArgs > returns --no-immutable for yarn": {
+      "ported": "packages/cli/test/templates/create-template.test.ts > getInstallArgs > returns --no-immutable for yarn"
+    },
+    "getInstallArgs > skips audit and fund for npm": {
+      "ported": "packages/cli/test/templates/create-template.test.ts > getInstallArgs > skips audit and fund for npm"
+    },
+    "getInstallArgs > returns an empty array for bun": {
+      "ported": "packages/cli/test/templates/create-template.test.ts > getInstallArgs > returns an empty array for bun"
+    },
+    "rewriteWorkspaceProtocol > rewrites workspace: specifiers to * across dependencies, devDependencies, peerDependencies, and optionalDependencies": {
+      "ported": "packages/cli/test/templates/create-template.test.ts > rewriteWorkspaceProtocol > rewrites workspace: specifiers to * across dependencies, devDependencies, peerDependencies, and optionalDependencies"
+    },
+    "rewriteWorkspaceProtocol > skips node_modules entirely": {
+      "ported": "packages/cli/test/templates/create-template.test.ts > rewriteWorkspaceProtocol > skips node_modules entirely"
+    },
+    "rewriteWorkspaceProtocol > leaves package.json files without workspace: references byte-identical": {
+      "ported": "packages/cli/test/templates/create-template.test.ts > rewriteWorkspaceProtocol > leaves package.json files without workspace: references byte-identical"
+    },
+    "rewriteWorkspaceProtocol > writes rewritten package.json files with a trailing newline": {
+      "ported": "packages/cli/test/templates/create-template.test.ts > rewriteWorkspaceProtocol > writes rewritten package.json files with a trailing newline"
+    },
+    "adaptWorkspaceConfig > no-ops for pnpm": {
+      "ported": "packages/cli/test/templates/create-template.test.ts > adaptWorkspaceConfig > no-ops for pnpm"
+    },
+    "adaptWorkspaceConfig > adapts a monorepo for npm: removes lockfile/yaml, sets packageManager and workspaces, rewrites workspace: deps": {
+      "ported": "packages/cli/test/templates/create-template.test.ts > adaptWorkspaceConfig > adapts a monorepo for npm: removes lockfile/yaml, sets packageManager and workspaces, rewrites workspace: deps"
+    },
+    "adaptWorkspaceConfig > adapts a monorepo for bun: sets packageManager and workspaces but does not rewrite workspace: deps": {
+      "ported": "packages/cli/test/templates/create-template.test.ts > adaptWorkspaceConfig > adapts a monorepo for bun: sets packageManager and workspaces but does not rewrite workspace: deps"
+    },
+    "adaptWorkspaceConfig > deletes packageManager and adds no workspaces for a single-package npm project": {
+      "ported": "packages/cli/test/templates/create-template.test.ts > adaptWorkspaceConfig > deletes packageManager and adds no workspaces for a single-package npm project"
+    },
+    "adaptWorkspaceConfig > falls back to <pm>@* when execa rejects": {
+      "ported": "packages/cli/test/templates/create-template.test.ts > adaptWorkspaceConfig > falls back to <pm>@* when execa rejects"
+    }
   }
 }

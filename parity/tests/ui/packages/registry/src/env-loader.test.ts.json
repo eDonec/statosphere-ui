@@ -1,7 +1,11 @@
 {
   "source": "packages/registry/src/env-loader.test.ts",
   "cases": {
-    "loadEnvFiles > can load project variables without mutating process.env": "open",
-    "loadEnvFiles > preserves existing values and env file priority": "open"
+    "loadEnvFiles > can load project variables without mutating process.env": {
+      "ported": "packages/cli/test/env-loader.test.ts > loadEnvFiles > can load project variables without mutating process.env"
+    },
+    "loadEnvFiles > preserves existing values and env file priority": {
+      "ported": "packages/cli/test/env-loader.test.ts > loadEnvFiles > preserves existing values and env file priority"
+    }
   }
 }

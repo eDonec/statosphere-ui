@@ -1,7 +1,11 @@
 {
   "source": "packages/tests/src/tests/mcp.test.ts",
   "cases": {
-    "shadcn mcp > serves protocol 2025-11-25": "open",
-    "shadcn mcp > serves protocol 2026-07-28": "open"
+    "shadcn mcp > serves protocol 2025-11-25": {
+      "ported": "packages/cli/test/cli/tests/mcp.test.ts > shadcn mcp > serves protocol 2025-11-25"
+    },
+    "shadcn mcp > serves protocol 2026-07-28": {
+      "ported": "packages/cli/test/cli/tests/mcp.test.ts > shadcn mcp > serves protocol 2026-07-28"
+    }
   }
 }

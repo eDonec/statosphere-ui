@@ -1,33 +1,89 @@
 {
   "source": "packages/registry/src/registry/github.test.ts",
   "cases": {
-    "GitHub registry items > fetches an item from a GitHub source registry with include": "open",
-    "GitHub registry items > fetches an item from an explicit GitHub ref": "open",
-    "GitHub registry items > uses a full commit SHA without resolving refs through git": "open",
-    "GitHub registry items > encodes GitHub refs with slashes": "open",
-    "GitHub registry items > fails when a GitHub ref cannot be resolved": "open",
-    "GitHub registry items > fails when the root registry.json file is missing": "open",
-    "GitHub registry items > explains raw.githubusercontent.com failures after ref resolution": "open",
-    "GitHub registry items > validates root registry item file paths": "open",
-    "GitHub registry items > resolves explicit GitHub dependencies and keeps bare dependencies as shadcn items": "open",
-    "GitHub registry items > resolves tagged and SHA-pinned GitHub dependencies": "open",
-    "GitHub registry items > keeps same-name GitHub dependencies from different repositories distinct": "open",
-    "GitHub registry items > validates a GitHub source registry with include and checks item files": "open",
-    "GitHub registry items > bounds item validation concurrency for GitHub source registries": "open",
-    "GitHub registry items > reports duplicate item names in a root GitHub source registry": "open",
-    "GitHub registry items > reports invalid GitHub source registry item files": "open",
-    "GitHub registry items > does not rewrite GitHub addresses as shadcn registry items": "open",
-    "GitHub registry items > lists items from a GitHub source registry": "open",
-    "GitHub registry items > private GitHub registries > upgrades a root 404 to the env token and sends it only to api.github.com": "open",
-    "GitHub registry items > private GitHub registries > keeps env-token failures terminal without falling through to gh": "open",
-    "GitHub registry items > private GitHub registries > upgrades a root 404 through gh once across concurrent items": "open",
-    "GitHub registry items > private GitHub registries > awaits the context notice callback before the first authenticated request": "open",
-    "GitHub registry items > private GitHub registries > reports the original anonymous error when the authenticated root also 404s": "open",
-    "GitHub registry items > private GitHub registries > locks a public source to anonymous so a missing child never authenticates": "open",
-    "GitHub registry items > private GitHub registries > prints the notice once across separate top-level calls for the same source": "open",
-    "GitHub registry items > private GitHub registries > evicts rejected source promises so a retry can succeed": "open",
-    "GitHub registry items > private GitHub registries > falls back to authenticated ref resolution when git ls-remote fails": "open",
-    "GitHub registry items > private GitHub registries > preserves the original ref error when authenticated resolution 404s": "open",
-    "GitHub registry items > searches items from a GitHub source registry with an explicit ref": "open"
+    "GitHub registry items > fetches an item from a GitHub source registry with include": {
+      "ported": "packages/cli/test/registry/github.test.ts > GitHub registry items > fetches an item from a GitHub source registry with include"
+    },
+    "GitHub registry items > fetches an item from an explicit GitHub ref": {
+      "ported": "packages/cli/test/registry/github.test.ts > GitHub registry items > fetches an item from an explicit GitHub ref"
+    },
+    "GitHub registry items > uses a full commit SHA without resolving refs through git": {
+      "ported": "packages/cli/test/registry/github.test.ts > GitHub registry items > uses a full commit SHA without resolving refs through git"
+    },
+    "GitHub registry items > encodes GitHub refs with slashes": {
+      "ported": "packages/cli/test/registry/github.test.ts > GitHub registry items > encodes GitHub refs with slashes"
+    },
+    "GitHub registry items > fails when a GitHub ref cannot be resolved": {
+      "ported": "packages/cli/test/registry/github.test.ts > GitHub registry items > fails when a GitHub ref cannot be resolved"
+    },
+    "GitHub registry items > fails when the root registry.json file is missing": {
+      "ported": "packages/cli/test/registry/github.test.ts > GitHub registry items > fails when the root registry.json file is missing"
+    },
+    "GitHub registry items > explains raw.githubusercontent.com failures after ref resolution": {
+      "ported": "packages/cli/test/registry/github.test.ts > GitHub registry items > explains raw.githubusercontent.com failures after ref resolution"
+    },
+    "GitHub registry items > validates root registry item file paths": {
+      "ported": "packages/cli/test/registry/github.test.ts > GitHub registry items > validates root registry item file paths"
+    },
+    "GitHub registry items > resolves explicit GitHub dependencies and keeps bare dependencies as shadcn items": {
+      "ported": "packages/cli/test/registry/github.test.ts > GitHub registry items > resolves explicit GitHub dependencies and keeps bare dependencies as shadcn items"
+    },
+    "GitHub registry items > resolves tagged and SHA-pinned GitHub dependencies": {
+      "ported": "packages/cli/test/registry/github.test.ts > GitHub registry items > resolves tagged and SHA-pinned GitHub dependencies"
+    },
+    "GitHub registry items > keeps same-name GitHub dependencies from different repositories distinct": {
+      "ported": "packages/cli/test/registry/github.test.ts > GitHub registry items > keeps same-name GitHub dependencies from different repositories distinct"
+    },
+    "GitHub registry items > validates a GitHub source registry with include and checks item files": {
+      "ported": "packages/cli/test/registry/github.test.ts > GitHub registry items > validates a GitHub source registry with include and checks item files"
+    },
+    "GitHub registry items > bounds item validation concurrency for GitHub source registries": {
+      "ported": "packages/cli/test/registry/github.test.ts > GitHub registry items > bounds item validation concurrency for GitHub source registries"
+    },
+    "GitHub registry items > reports duplicate item names in a root GitHub source registry": {
+      "ported": "packages/cli/test/registry/github.test.ts > GitHub registry items > reports duplicate item names in a root GitHub source registry"
+    },
+    "GitHub registry items > reports invalid GitHub source registry item files": {
+      "ported": "packages/cli/test/registry/github.test.ts > GitHub registry items > reports invalid GitHub source registry item files"
+    },
+    "GitHub registry items > does not rewrite GitHub addresses as shadcn registry items": {
+      "ported": "packages/cli/test/registry/github.test.ts > GitHub registry items > does not rewrite GitHub addresses as stato-ui registry items"
+    },
+    "GitHub registry items > lists items from a GitHub source registry": {
+      "ported": "packages/cli/test/registry/github.test.ts > GitHub registry items > lists items from a GitHub source registry"
+    },
+    "GitHub registry items > private GitHub registries > upgrades a root 404 to the env token and sends it only to api.github.com": {
+      "ported": "packages/cli/test/registry/github.test.ts > GitHub registry items > private GitHub registries > upgrades a root 404 to the env token and sends it only to api.github.com"
+    },
+    "GitHub registry items > private GitHub registries > keeps env-token failures terminal without falling through to gh": {
+      "ported": "packages/cli/test/registry/github.test.ts > GitHub registry items > private GitHub registries > keeps env-token failures terminal without falling through to gh"
+    },
+    "GitHub registry items > private GitHub registries > upgrades a root 404 through gh once across concurrent items": {
+      "ported": "packages/cli/test/registry/github.test.ts > GitHub registry items > private GitHub registries > upgrades a root 404 through gh once across concurrent items"
+    },
+    "GitHub registry items > private GitHub registries > awaits the context notice callback before the first authenticated request": {
+      "ported": "packages/cli/test/registry/github.test.ts > GitHub registry items > private GitHub registries > awaits the context notice callback before the first authenticated request"
+    },
+    "GitHub registry items > private GitHub registries > reports the original anonymous error when the authenticated root also 404s": {
+      "ported": "packages/cli/test/registry/github.test.ts > GitHub registry items > private GitHub registries > reports the original anonymous error when the authenticated root also 404s"
+    },
+    "GitHub registry items > private GitHub registries > locks a public source to anonymous so a missing child never authenticates": {
+      "ported": "packages/cli/test/registry/github.test.ts > GitHub registry items > private GitHub registries > locks a public source to anonymous so a missing child never authenticates"
+    },
+    "GitHub registry items > private GitHub registries > prints the notice once across separate top-level calls for the same source": {
+      "ported": "packages/cli/test/registry/github.test.ts > GitHub registry items > private GitHub registries > prints the notice once across separate top-level calls for the same source"
+    },
+    "GitHub registry items > private GitHub registries > evicts rejected source promises so a retry can succeed": {
+      "ported": "packages/cli/test/registry/github.test.ts > GitHub registry items > private GitHub registries > evicts rejected source promises so a retry can succeed"
+    },
+    "GitHub registry items > private GitHub registries > falls back to authenticated ref resolution when git ls-remote fails": {
+      "ported": "packages/cli/test/registry/github.test.ts > GitHub registry items > private GitHub registries > falls back to authenticated ref resolution when git ls-remote fails"
+    },
+    "GitHub registry items > private GitHub registries > preserves the original ref error when authenticated resolution 404s": {
+      "ported": "packages/cli/test/registry/github.test.ts > GitHub registry items > private GitHub registries > preserves the original ref error when authenticated resolution 404s"
+    },
+    "GitHub registry items > searches items from a GitHub source registry with an explicit ref": {
+      "ported": "packages/cli/test/registry/github.test.ts > GitHub registry items > searches items from a GitHub source registry with an explicit ref"
+    }
   }
 }

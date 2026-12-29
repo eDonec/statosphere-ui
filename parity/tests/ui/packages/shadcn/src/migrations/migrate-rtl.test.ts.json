@@ -1,13 +1,29 @@
 {
   "source": "packages/shadcn/src/migrations/migrate-rtl.test.ts",
   "cases": {
-    "migrateRtl > transformDirection > should transform className string literals": "open",
-    "migrateRtl > transformDirection > should transform cn() function arguments": "open",
-    "migrateRtl > transformDirection > should transform cva base classes and variants": "open",
-    "migrateRtl > transformDirection > should not transform when rtl is false": "open",
-    "migrateRtl > transformDirection > should skip classes with rtl: or ltr: prefixes": "open",
-    "migrateRtl > transformDirection > should add rtl: variants for translate-x classes": "open",
-    "migrateRtl > transformDirection > should add rtl:space-x-reverse for space-x classes": "open",
-    "migrateRtl > transformDirection > should transform cn-rtl-flip marker to rtl:rotate-180": "open"
+    "migrateRtl > transformDirection > should transform className string literals": {
+      "ported": "packages/cli/test/migrations/migrate-rtl.test.ts > migrateRtl > transformDirection > should transform className string literals"
+    },
+    "migrateRtl > transformDirection > should transform cn() function arguments": {
+      "ported": "packages/cli/test/migrations/migrate-rtl.test.ts > migrateRtl > transformDirection > should transform cn() function arguments"
+    },
+    "migrateRtl > transformDirection > should transform cva base classes and variants": {
+      "ported": "packages/cli/test/migrations/migrate-rtl.test.ts > migrateRtl > transformDirection > should transform cva base classes and variants"
+    },
+    "migrateRtl > transformDirection > should not transform when rtl is false": {
+      "ported": "packages/cli/test/migrations/migrate-rtl.test.ts > migrateRtl > transformDirection > should not transform when rtl is false"
+    },
+    "migrateRtl > transformDirection > should skip classes with rtl: or ltr: prefixes": {
+      "ported": "packages/cli/test/migrations/migrate-rtl.test.ts > migrateRtl > transformDirection > should skip classes with rtl: or ltr: prefixes"
+    },
+    "migrateRtl > transformDirection > should add rtl: variants for translate-x classes": {
+      "ported": "packages/cli/test/migrations/migrate-rtl.test.ts > migrateRtl > transformDirection > should add rtl: variants for translate-x classes"
+    },
+    "migrateRtl > transformDirection > should add rtl:space-x-reverse for space-x classes": {
+      "ported": "packages/cli/test/migrations/migrate-rtl.test.ts > migrateRtl > transformDirection > should add rtl:space-x-reverse for space-x classes"
+    },
+    "migrateRtl > transformDirection > should transform cn-rtl-flip marker to rtl:rotate-180": {
+      "ported": "packages/cli/test/migrations/migrate-rtl.test.ts > migrateRtl > transformDirection > should transform cn-rtl-flip marker to rtl:rotate-180"
+    }
   }
 }

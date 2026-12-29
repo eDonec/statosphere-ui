@@ -1,8 +1,14 @@
 {
   "source": "packages/registry/src/get-package-manager.test.ts",
   "cases": {
-    "getPackageManager > get package manager": "open",
-    "getPackageManagerFromUserAgent > get package manager from user agent": "open",
-    "getPackageRunnerCommand > get package runner command": "open"
+    "getPackageManager > get package manager": {
+      "ported": "packages/cli/test/get-package-manager.test.ts > getPackageManager > get package manager"
+    },
+    "getPackageManagerFromUserAgent > get package manager from user agent": {
+      "ported": "packages/cli/test/get-package-manager.test.ts > getPackageManagerFromUserAgent > get package manager from user agent"
+    },
+    "getPackageRunnerCommand > get package runner command": {
+      "ported": "packages/cli/test/get-package-manager.test.ts > getPackageRunnerCommand > get package runner command"
+    }
   }
 }

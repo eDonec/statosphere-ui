@@ -1,39 +1,107 @@
 {
   "source": "packages/registry/src/transformers/transform-menu.test.ts",
   "cases": {
-    "transformMenu > menuColor is inverted > replaces cn-menu-target with dark in string literal": "open",
-    "transformMenu > menuColor is inverted > replaces cn-menu-target with dark in cn() call": "open",
-    "transformMenu > menuColor is inverted > handles multiple occurrences": "open",
-    "transformMenu > menuColor is default or not set > removes cn-menu-target from string literal": "open",
-    "transformMenu > menuColor is default or not set > removes cn-menu-target when menuColor is not set": "open",
-    "transformMenu > menuColor is default or not set > removes cn-menu-target from cn() call and cleans up empty string": "open",
-    "transformMenu > menuColor is default or not set > cleans up cn-menu-target at the end of cn() call": "open",
-    "transformMenu > menuColor is default or not set > cleans up cn-menu-target in the middle of cn() call": "open",
-    "transformMenu > menuColor is default or not set > handles multiple occurrences when removing": "open",
-    "transformMenu > does not modify className without cn-menu-target": "open",
-    "transformMenu > menuColor is default-translucent > inlines cn-menu-translucent styles": "open",
-    "transformMenu > menuColor is default-translucent > inlines cn-menu-translucent styles in cn() call": "open",
-    "transformMenu > menuColor is inverted-translucent > replaces cn-menu-target with dark and inlines cn-menu-translucent": "open",
-    "transformMenu > menuColor is inverted-translucent > replaces cn-menu-target with dark and inlines cn-menu-translucent in cn() call": "open",
-    "transformMenu > menuColor is inverted removes cn-menu-translucent > replaces cn-menu-target with dark and removes cn-menu-translucent": "open",
-    "transformMenu > menuColor is default removes cn-menu-translucent > removes both cn-menu-target and cn-menu-translucent": "open",
-    "transformMenu > preserves semicolons": "open",
-    "transformMenu > multi-line cn() from real components > menuColor is not set": "open",
-    "transformMenu > multi-line cn() from real components > menuColor is default": "open",
-    "transformMenu > multi-line cn() from real components > menuColor is inverted": "open",
-    "transformMenu > multi-line cn() from real components > menuColor is default-translucent": "open",
-    "transformMenu > multi-line cn() from real components > menuColor is inverted-translucent": "open",
-    "transformMenu > edge cases > menuColor is not set": "open",
-    "transformMenu > edge cases > menuColor is default": "open",
-    "transformMenu > edge cases > menuColor is inverted": "open",
-    "transformMenu > edge cases > menuColor is default-translucent": "open",
-    "transformMenu > edge cases > menuColor is inverted-translucent": "open",
-    "transformMenu > ts-morph errors > throws at an attribute inside a className it rewrote": "open",
-    "transformMenu > ts-morph errors > throws when a collapsed className ends in a line comment": "open",
-    "transformMenu > CRLF input > menuColor is not set": "open",
-    "transformMenu > CRLF input > menuColor is default": "open",
-    "transformMenu > CRLF input > menuColor is inverted": "open",
-    "transformMenu > CRLF input > menuColor is default-translucent": "open",
-    "transformMenu > CRLF input > menuColor is inverted-translucent": "open"
+    "transformMenu > menuColor is inverted > replaces cn-menu-target with dark in string literal": {
+      "ported": "packages/cli/test/transformers/transform-menu.test.ts > transformMenu > menuColor is inverted > replaces cn-menu-target with dark in string literal"
+    },
+    "transformMenu > menuColor is inverted > replaces cn-menu-target with dark in cn() call": {
+      "ported": "packages/cli/test/transformers/transform-menu.test.ts > transformMenu > menuColor is inverted > replaces cn-menu-target with dark in cn() call"
+    },
+    "transformMenu > menuColor is inverted > handles multiple occurrences": {
+      "ported": "packages/cli/test/transformers/transform-menu.test.ts > transformMenu > menuColor is inverted > handles multiple occurrences"
+    },
+    "transformMenu > menuColor is default or not set > removes cn-menu-target from string literal": {
+      "ported": "packages/cli/test/transformers/transform-menu.test.ts > transformMenu > menuColor is default or not set > removes cn-menu-target from string literal"
+    },
+    "transformMenu > menuColor is default or not set > removes cn-menu-target when menuColor is not set": {
+      "ported": "packages/cli/test/transformers/transform-menu.test.ts > transformMenu > menuColor is default or not set > removes cn-menu-target when menuColor is not set"
+    },
+    "transformMenu > menuColor is default or not set > removes cn-menu-target from cn() call and cleans up empty string": {
+      "ported": "packages/cli/test/transformers/transform-menu.test.ts > transformMenu > menuColor is default or not set > removes cn-menu-target from cn() call and cleans up empty string"
+    },
+    "transformMenu > menuColor is default or not set > cleans up cn-menu-target at the end of cn() call": {
+      "ported": "packages/cli/test/transformers/transform-menu.test.ts > transformMenu > menuColor is default or not set > cleans up cn-menu-target at the end of cn() call"
+    },
+    "transformMenu > menuColor is default or not set > cleans up cn-menu-target in the middle of cn() call": {
+      "ported": "packages/cli/test/transformers/transform-menu.test.ts > transformMenu > menuColor is default or not set > cleans up cn-menu-target in the middle of cn() call"
+    },
+    "transformMenu > menuColor is default or not set > handles multiple occurrences when removing": {
+      "ported": "packages/cli/test/transformers/transform-menu.test.ts > transformMenu > menuColor is default or not set > handles multiple occurrences when removing"
+    },
+    "transformMenu > does not modify className without cn-menu-target": {
+      "ported": "packages/cli/test/transformers/transform-menu.test.ts > transformMenu > does not modify className without cn-menu-target"
+    },
+    "transformMenu > menuColor is default-translucent > inlines cn-menu-translucent styles": {
+      "ported": "packages/cli/test/transformers/transform-menu.test.ts > transformMenu > menuColor is default-translucent > inlines cn-menu-translucent styles"
+    },
+    "transformMenu > menuColor is default-translucent > inlines cn-menu-translucent styles in cn() call": {
+      "ported": "packages/cli/test/transformers/transform-menu.test.ts > transformMenu > menuColor is default-translucent > inlines cn-menu-translucent styles in cn() call"
+    },
+    "transformMenu > menuColor is inverted-translucent > replaces cn-menu-target with dark and inlines cn-menu-translucent": {
+      "ported": "packages/cli/test/transformers/transform-menu.test.ts > transformMenu > menuColor is inverted-translucent > replaces cn-menu-target with dark and inlines cn-menu-translucent"
+    },
+    "transformMenu > menuColor is inverted-translucent > replaces cn-menu-target with dark and inlines cn-menu-translucent in cn() call": {
+      "ported": "packages/cli/test/transformers/transform-menu.test.ts > transformMenu > menuColor is inverted-translucent > replaces cn-menu-target with dark and inlines cn-menu-translucent in cn() call"
+    },
+    "transformMenu > menuColor is inverted removes cn-menu-translucent > replaces cn-menu-target with dark and removes cn-menu-translucent": {
+      "ported": "packages/cli/test/transformers/transform-menu.test.ts > transformMenu > menuColor is inverted removes cn-menu-translucent > replaces cn-menu-target with dark and removes cn-menu-translucent"
+    },
+    "transformMenu > menuColor is default removes cn-menu-translucent > removes both cn-menu-target and cn-menu-translucent": {
+      "ported": "packages/cli/test/transformers/transform-menu.test.ts > transformMenu > menuColor is default removes cn-menu-translucent > removes both cn-menu-target and cn-menu-translucent"
+    },
+    "transformMenu > preserves semicolons": {
+      "ported": "packages/cli/test/transformers/transform-menu.test.ts > transformMenu > preserves semicolons"
+    },
+    "transformMenu > multi-line cn() from real components > menuColor is not set": {
+      "ported": "packages/cli/test/transformers/transform-menu.test.ts > transformMenu > multi-line cn() from real components > menuColor is not set"
+    },
+    "transformMenu > multi-line cn() from real components > menuColor is default": {
+      "ported": "packages/cli/test/transformers/transform-menu.test.ts > transformMenu > multi-line cn() from real components > menuColor is default"
+    },
+    "transformMenu > multi-line cn() from real components > menuColor is inverted": {
+      "ported": "packages/cli/test/transformers/transform-menu.test.ts > transformMenu > multi-line cn() from real components > menuColor is inverted"
+    },
+    "transformMenu > multi-line cn() from real components > menuColor is default-translucent": {
+      "ported": "packages/cli/test/transformers/transform-menu.test.ts > transformMenu > multi-line cn() from real components > menuColor is default-translucent"
+    },
+    "transformMenu > multi-line cn() from real components > menuColor is inverted-translucent": {
+      "ported": "packages/cli/test/transformers/transform-menu.test.ts > transformMenu > multi-line cn() from real components > menuColor is inverted-translucent"
+    },
+    "transformMenu > edge cases > menuColor is not set": {
+      "ported": "packages/cli/test/transformers/transform-menu.test.ts > transformMenu > edge cases > menuColor is not set"
+    },
+    "transformMenu > edge cases > menuColor is default": {
+      "ported": "packages/cli/test/transformers/transform-menu.test.ts > transformMenu > edge cases > menuColor is default"
+    },
+    "transformMenu > edge cases > menuColor is inverted": {
+      "ported": "packages/cli/test/transformers/transform-menu.test.ts > transformMenu > edge cases > menuColor is inverted"
+    },
+    "transformMenu > edge cases > menuColor is default-translucent": {
+      "ported": "packages/cli/test/transformers/transform-menu.test.ts > transformMenu > edge cases > menuColor is default-translucent"
+    },
+    "transformMenu > edge cases > menuColor is inverted-translucent": {
+      "ported": "packages/cli/test/transformers/transform-menu.test.ts > transformMenu > edge cases > menuColor is inverted-translucent"
+    },
+    "transformMenu > ts-morph errors > throws at an attribute inside a className it rewrote": {
+      "ported": "packages/cli/test/transformers/transform-menu.test.ts > transformMenu > ts-morph errors > throws at an attribute inside a className it rewrote"
+    },
+    "transformMenu > ts-morph errors > throws when a collapsed className ends in a line comment": {
+      "ported": "packages/cli/test/transformers/transform-menu.test.ts > transformMenu > ts-morph errors > throws when a collapsed className ends in a line comment"
+    },
+    "transformMenu > CRLF input > menuColor is not set": {
+      "ported": "packages/cli/test/transformers/transform-menu.test.ts > transformMenu > CRLF input > menuColor is not set"
+    },
+    "transformMenu > CRLF input > menuColor is default": {
+      "ported": "packages/cli/test/transformers/transform-menu.test.ts > transformMenu > CRLF input > menuColor is default"
+    },
+    "transformMenu > CRLF input > menuColor is inverted": {
+      "ported": "packages/cli/test/transformers/transform-menu.test.ts > transformMenu > CRLF input > menuColor is inverted"
+    },
+    "transformMenu > CRLF input > menuColor is default-translucent": {
+      "ported": "packages/cli/test/transformers/transform-menu.test.ts > transformMenu > CRLF input > menuColor is default-translucent"
+    },
+    "transformMenu > CRLF input > menuColor is inverted-translucent": {
+      "ported": "packages/cli/test/transformers/transform-menu.test.ts > transformMenu > CRLF input > menuColor is inverted-translucent"
+    }
   }
 }

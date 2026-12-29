@@ -1,12 +1,26 @@
 {
   "source": "packages/registry/src/codemod/trivia.test.ts",
   "cases": {
-    "getLeadingCommentRanges and getTrailingCommentRanges > finds trailing comments up to the end of the line": "open",
-    "getLeadingCommentRanges and getTrailingCommentRanges > finds leading comments after the first line break": "open",
-    "getLeadingCommentRanges and getTrailingCommentRanges > collects leading comments at the start of the text": "open",
-    "getLeadingCommentRanges and getTrailingCommentRanges > goes on past a line break beyond ASCII": "open",
-    "getJsDocStart > is the first JSDoc comment among the leading comments": "open",
-    "getJsDocStart > leaves out comments on the line pos is on, unless asked for": "open",
-    "getJsDocStart > is not an empty /**/ comment": "open"
+    "getLeadingCommentRanges and getTrailingCommentRanges > finds trailing comments up to the end of the line": {
+      "ported": "packages/cli/test/codemod/trivia.test.ts > getLeadingCommentRanges and getTrailingCommentRanges > finds trailing comments up to the end of the line"
+    },
+    "getLeadingCommentRanges and getTrailingCommentRanges > finds leading comments after the first line break": {
+      "ported": "packages/cli/test/codemod/trivia.test.ts > getLeadingCommentRanges and getTrailingCommentRanges > finds leading comments after the first line break"
+    },
+    "getLeadingCommentRanges and getTrailingCommentRanges > collects leading comments at the start of the text": {
+      "ported": "packages/cli/test/codemod/trivia.test.ts > getLeadingCommentRanges and getTrailingCommentRanges > collects leading comments at the start of the text"
+    },
+    "getLeadingCommentRanges and getTrailingCommentRanges > goes on past a line break beyond ASCII": {
+      "ported": "packages/cli/test/codemod/trivia.test.ts > getLeadingCommentRanges and getTrailingCommentRanges > goes on past a line break beyond ASCII"
+    },
+    "getJsDocStart > is the first JSDoc comment among the leading comments": {
+      "ported": "packages/cli/test/codemod/trivia.test.ts > getJsDocStart > is the first JSDoc comment among the leading comments"
+    },
+    "getJsDocStart > leaves out comments on the line pos is on, unless asked for": {
+      "ported": "packages/cli/test/codemod/trivia.test.ts > getJsDocStart > leaves out comments on the line pos is on, unless asked for"
+    },
+    "getJsDocStart > is not an empty /**/ comment": {
+      "ported": "packages/cli/test/codemod/trivia.test.ts > getJsDocStart > is not an empty /**/ comment"
+    }
   }
 }

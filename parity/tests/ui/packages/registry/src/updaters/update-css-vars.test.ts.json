@@ -1,46 +1,128 @@
 {
   "source": "packages/registry/src/updaters/update-css-vars.test.ts",
   "cases": {
-    "transformCssVars > should add light and dark css vars if not present": "open",
-    "transformCssVars > should update light and dark css vars if present": "open",
-    "transformCssVars > should not add the base layer if it is already present": "open",
-    "transformCssVarsV4 > should transform css vars for v4": "open",
-    "transformCssVarsV4 > should update light and dark css vars if present": "open",
-    "transformCssVarsV4 > should update theme vars if present": "open",
-    "transformCssVarsV4 > should NOT override theme vars if overwriteCssVars is false": "open",
-    "transformCssVarsV4 > should override theme vars if overwriteCssVars is true": "open",
-    "transformCssVarsV4 > should only add hsl and color vars if color": "open",
-    "transformCssVarsV4 > should not add base layer if it is already present": "open",
-    "transformCssVarsV4 > it should add the dark @custom-variant if not present": "open",
-    "transformCssVarsV4 > it should only add hsl() if not already present": "open",
-    "transformCssVarsV4 > it should only add hsl() for rgb and hex values": "open",
-    "transformCssVarsV4 > should add --radius-* if radius present": "open",
-    "transformCssVarsV4 > should NOT add --radius-* if already present": "open",
-    "transformCssVarsV4 > should use --sidebar for --sidebar-background": "open",
-    "transformCssVarsV4 > should add plugin if not present": "open",
-    "transformCssVarsV4 > should NOT add plugin if already present": "open",
-    "transformCssVarsV4 > should preserve quotes": "open",
-    "transformCssVarsV4 > should add @keyframes if not present": "open",
-    "transformCssVarsV4 > should NOT add @keyframes if already present": "open",
-    "transformCssVarsV4 > should add --animate if not present": "open",
-    "transformCssVarsV4 > should NOT add --animate if already present": "open",
-    "transformCssVarsV4 > should handle var(--color-*) references as colors": "open",
-    "isLocalHSLValue > 210 40% 98% -> true": "open",
-    "isLocalHSLValue > rgb(210 40% 98%) -> false": "open",
-    "isLocalHSLValue > oklch(210 40% 98%) -> false": "open",
-    "isLocalHSLValue > 10 42 98% -> false": "open",
-    "isLocalHSLValue > hsl(210 40% 98% / 0.5) -> false": "open",
-    "isColorValue > hsl(0 0% 100%) -> true": "open",
-    "isColorValue > rgb(255 255 255) -> true": "open",
-    "isColorValue > #ffffff -> true": "open",
-    "isColorValue > oklch(0.5 0.2 180) -> true": "open",
-    "isColorValue > var(--color-background) -> true": "open",
-    "isColorValue > var(--color-blue-500) -> true": "open",
-    "isColorValue > --alpha(var(--color-black) / 10%) -> true": "open",
-    "isColorValue > --alpha(var(--color-black) / 4%) -> true": "open",
-    "isColorValue > var(--radius) -> false": "open",
-    "isColorValue > var(--spacing) -> false": "open",
-    "isColorValue > 0.5rem -> false": "open",
-    "isColorValue > 16px -> false": "open"
+    "transformCssVars > should add light and dark css vars if not present": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > transformCssVars > should add light and dark css vars if not present"
+    },
+    "transformCssVars > should update light and dark css vars if present": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > transformCssVars > should update light and dark css vars if present"
+    },
+    "transformCssVars > should not add the base layer if it is already present": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > transformCssVars > should not add the base layer if it is already present"
+    },
+    "transformCssVarsV4 > should transform css vars for v4": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > transformCssVarsV4 > should transform css vars for v4"
+    },
+    "transformCssVarsV4 > should update light and dark css vars if present": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > transformCssVarsV4 > should update light and dark css vars if present"
+    },
+    "transformCssVarsV4 > should update theme vars if present": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > transformCssVarsV4 > should update theme vars if present"
+    },
+    "transformCssVarsV4 > should NOT override theme vars if overwriteCssVars is false": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > transformCssVarsV4 > should NOT override theme vars if overwriteCssVars is false"
+    },
+    "transformCssVarsV4 > should override theme vars if overwriteCssVars is true": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > transformCssVarsV4 > should override theme vars if overwriteCssVars is true"
+    },
+    "transformCssVarsV4 > should only add hsl and color vars if color": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > transformCssVarsV4 > should only add hsl and color vars if color"
+    },
+    "transformCssVarsV4 > should not add base layer if it is already present": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > transformCssVarsV4 > should not add base layer if it is already present"
+    },
+    "transformCssVarsV4 > it should add the dark @custom-variant if not present": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > transformCssVarsV4 > it should add the dark @custom-variant if not present"
+    },
+    "transformCssVarsV4 > it should only add hsl() if not already present": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > transformCssVarsV4 > it should only add hsl() if not already present"
+    },
+    "transformCssVarsV4 > it should only add hsl() for rgb and hex values": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > transformCssVarsV4 > it should only add hsl() for rgb and hex values"
+    },
+    "transformCssVarsV4 > should add --radius-* if radius present": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > transformCssVarsV4 > should add --radius-* if radius present"
+    },
+    "transformCssVarsV4 > should NOT add --radius-* if already present": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > transformCssVarsV4 > should NOT add --radius-* if already present"
+    },
+    "transformCssVarsV4 > should use --sidebar for --sidebar-background": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > transformCssVarsV4 > should use --sidebar for --sidebar-background"
+    },
+    "transformCssVarsV4 > should add plugin if not present": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > transformCssVarsV4 > should add plugin if not present"
+    },
+    "transformCssVarsV4 > should NOT add plugin if already present": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > transformCssVarsV4 > should NOT add plugin if already present"
+    },
+    "transformCssVarsV4 > should preserve quotes": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > transformCssVarsV4 > should preserve quotes"
+    },
+    "transformCssVarsV4 > should add @keyframes if not present": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > transformCssVarsV4 > should add @keyframes if not present"
+    },
+    "transformCssVarsV4 > should NOT add @keyframes if already present": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > transformCssVarsV4 > should NOT add @keyframes if already present"
+    },
+    "transformCssVarsV4 > should add --animate if not present": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > transformCssVarsV4 > should add --animate if not present"
+    },
+    "transformCssVarsV4 > should NOT add --animate if already present": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > transformCssVarsV4 > should NOT add --animate if already present"
+    },
+    "transformCssVarsV4 > should handle var(--color-*) references as colors": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > transformCssVarsV4 > should handle var(--color-*) references as colors"
+    },
+    "isLocalHSLValue > 210 40% 98% -> true": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > isLocalHSLValue > 210 40% 98% -> true"
+    },
+    "isLocalHSLValue > rgb(210 40% 98%) -> false": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > isLocalHSLValue > rgb(210 40% 98%) -> false"
+    },
+    "isLocalHSLValue > oklch(210 40% 98%) -> false": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > isLocalHSLValue > oklch(210 40% 98%) -> false"
+    },
+    "isLocalHSLValue > 10 42 98% -> false": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > isLocalHSLValue > 10 42 98% -> false"
+    },
+    "isLocalHSLValue > hsl(210 40% 98% / 0.5) -> false": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > isLocalHSLValue > hsl(210 40% 98% / 0.5) -> false"
+    },
+    "isColorValue > hsl(0 0% 100%) -> true": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > isColorValue > hsl(0 0% 100%) -> true"
+    },
+    "isColorValue > rgb(255 255 255) -> true": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > isColorValue > rgb(255 255 255) -> true"
+    },
+    "isColorValue > #ffffff -> true": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > isColorValue > #ffffff -> true"
+    },
+    "isColorValue > oklch(0.5 0.2 180) -> true": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > isColorValue > oklch(0.5 0.2 180) -> true"
+    },
+    "isColorValue > var(--color-background) -> true": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > isColorValue > var(--color-background) -> true"
+    },
+    "isColorValue > var(--color-blue-500) -> true": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > isColorValue > var(--color-blue-500) -> true"
+    },
+    "isColorValue > --alpha(var(--color-black) / 10%) -> true": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > isColorValue > --alpha(var(--color-black) / 10%) -> true"
+    },
+    "isColorValue > --alpha(var(--color-black) / 4%) -> true": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > isColorValue > --alpha(var(--color-black) / 4%) -> true"
+    },
+    "isColorValue > var(--radius) -> false": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > isColorValue > var(--radius) -> false"
+    },
+    "isColorValue > var(--spacing) -> false": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > isColorValue > var(--spacing) -> false"
+    },
+    "isColorValue > 0.5rem -> false": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > isColorValue > 0.5rem -> false"
+    },
+    "isColorValue > 16px -> false": {
+      "ported": "packages/cli/test/updaters/update-css-vars.test.ts > isColorValue > 16px -> false"
+    }
   }
 }

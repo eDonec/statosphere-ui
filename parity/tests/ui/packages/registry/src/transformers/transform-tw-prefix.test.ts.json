@@ -1,44 +1,122 @@
 {
   "source": "packages/registry/src/transformers/transform-tw-prefix.test.ts",
   "cases": {
-    "apply tailwind prefix v3 > applyTwPrefix(bg-slate-800 text-gray-500) -> tw-bg-slate-800 tw-text-gray-500": "open",
-    "apply tailwind prefix v3 > applyTwPrefix(hover:dark:bg-background dark:text-foreground) -> hover:dark:tw-bg-background dark:tw-text-foreground": "open",
-    "apply tailwind prefix v3 > applyTwPrefix(rounded-lg border border-slate-200 bg-white text-slate-950 shadow-sm dark:border-slate-800 dark:bg-slate-950 dark:text-slate-50) -> tw-rounded-lg tw-border tw-border-slate-200 tw-bg-white tw-text-slate-950 tw-shadow-sm dark:tw-border-slate-800 dark:tw-bg-slate-950 dark:tw-text-slate-50": "open",
-    "apply tailwind prefix v3 > applyTwPrefix(text-red-500 border-red-500/50 dark:border-red-500 [&>svg]:text-red-500 text-red-500 dark:text-red-900 dark:border-red-900/50 dark:dark:border-red-900 dark:[&>svg]:text-red-900 dark:text-red-900) -> tw-text-red-500 tw-border-red-500/50 dark:tw-border-red-500 [&>svg]:tw-text-red-500 tw-text-red-500 dark:tw-text-red-900 dark:tw-border-red-900/50 dark:dark:tw-border-red-900 dark:[&>svg]:tw-text-red-900 dark:tw-text-red-900": "open",
-    "apply tailwind prefix v3 > applyTwPrefix(flex h-full w-full items-center justify-center rounded-full bg-muted) -> tw-flex tw-h-full tw-w-full tw-items-center tw-justify-center tw-rounded-full tw-bg-muted": "open",
-    "apply tailwind prefix v3 > applyTwPrefix(absolute right-4 top-4 bg-primary rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-secondary) -> tw-absolute tw-right-4 tw-top-4 tw-bg-primary tw-rounded-sm tw-opacity-70 tw-ring-offset-background tw-transition-opacity hover:tw-opacity-100 focus:tw-outline-none focus:tw-ring-2 focus:tw-ring-ring focus:tw-ring-offset-2 disabled:tw-pointer-events-none data-[state=open]:tw-bg-secondary": "open",
-    "apply tailwind prefix v4 > applyTwPrefix(bg-slate-800 text-gray-500) -> tw:bg-slate-800 tw:text-gray-500": "open",
-    "apply tailwind prefix v4 > applyTwPrefix(hover:dark:bg-background dark:text-foreground) -> tw:hover:dark:bg-background tw:dark:text-foreground": "open",
-    "apply tailwind prefix v4 > applyTwPrefix(rounded-lg border border-slate-200 bg-white text-slate-950 shadow-sm dark:border-slate-800 dark:bg-slate-950 dark:text-slate-50) -> tw:rounded-lg tw:border tw:border-slate-200 tw:bg-white tw:text-slate-950 tw:shadow-sm tw:dark:border-slate-800 tw:dark:bg-slate-950 tw:dark:text-slate-50": "open",
-    "apply tailwind prefix v4 > applyTwPrefix(text-red-500 border-red-500/50 dark:border-red-500 [&>svg]:text-red-500 text-red-500 dark:text-red-900 dark:border-red-900/50 dark:dark:border-red-900 dark:[&>svg]:text-red-900 dark:text-red-900) -> tw:text-red-500 tw:border-red-500/50 tw:dark:border-red-500 tw:[&>svg]:text-red-500 tw:text-red-500 tw:dark:text-red-900 tw:dark:border-red-900/50 tw:dark:dark:border-red-900 tw:dark:[&>svg]:text-red-900 tw:dark:text-red-900": "open",
-    "apply tailwind prefix v4 > applyTwPrefix(flex h-full w-full items-center justify-center rounded-full bg-muted) -> tw:flex tw:h-full tw:w-full tw:items-center tw:justify-center tw:rounded-full tw:bg-muted": "open",
-    "apply tailwind prefix v4 > applyTwPrefix(absolute right-4 top-4 bg-primary rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-secondary) -> tw:absolute tw:right-4 tw:top-4 tw:bg-primary tw:rounded-sm tw:opacity-70 tw:ring-offset-background tw:transition-opacity tw:hover:opacity-100 tw:focus:outline-none tw:focus:ring-2 tw:focus:ring-ring tw:focus:ring-offset-2 tw:disabled:pointer-events-none tw:data-[state=open]:bg-secondary": "open",
-    "transform tailwind prefix": "open",
-    "transformTwPrefixes > returns the file untouched without a prefix": "open",
-    "transformTwPrefixes > prefixes cva base and variants (v3)": "open",
-    "transformTwPrefixes > prefixes cva base and variants (v4)": "open",
-    "transformTwPrefixes > prefixes nested variant objects twice": "open",
-    "transformTwPrefixes > leaves non-string cva arguments untouched": "open",
-    "transformTwPrefixes > rewrites single-quoted strings to double quotes and strips inner quotes": "open",
-    "transformTwPrefixes > leaves a stray backslash when stripping escaped quotes": "open",
-    "transformTwPrefixes > prefixes className strings and cn() arguments (v3)": "open",
-    "transformTwPrefixes > turns an empty className into a bare prefix": "open",
-    "transformTwPrefixes > prefixes className strings and cn() arguments (v4)": "open",
-    "transformTwPrefixes > only rewrites direct string arguments of the first cn() call": "open",
-    "transformTwPrefixes > prefixes classNames object values (v3)": "open",
-    "transformTwPrefixes > does not prefix && operands inside classNames calls": "open",
-    "transformTwPrefixes > prefixes a quoted variant key in classNames": "open",
-    "transformTwPrefixes > prefixes classNames object values (v4)": "open",
-    "transformTwPrefixes > ignores a classNames attribute that is not an expression": "open",
-    "transformTwPrefixes > prefixes a cva base again inside a classNames call": "open",
-    "transformTwPrefixes > skips a quoted variants key and reads an optional cn call": "open",
-    "transformTwPrefixes > adds the prefix again to already-prefixed classes in v3": "open",
-    "transformTwPrefixes > keeps CRLF line endings": "open",
-    "transformTwPrefixes > treats a project without tailwindcss as v4": "open",
-    "applyPrefix edge cases > v3": "open",
-    "applyPrefix edge cases > v4": "open",
-    "applyPrefixesCss > prefixes @apply lines (v3)": "open",
-    "applyPrefixesCss > prefixes the first match again for a repeated @apply value": "open",
-    "applyPrefixesCss > prefixes @apply lines with CRLF (v4)": "open"
+    "apply tailwind prefix v3 > applyTwPrefix(bg-slate-800 text-gray-500) -> tw-bg-slate-800 tw-text-gray-500": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > apply tailwind prefix v3 > applyTwPrefix('bg-slate-800 text-gray-500') -> 'tw-bg-slate-800 tw-text-gray-500'"
+    },
+    "apply tailwind prefix v3 > applyTwPrefix(hover:dark:bg-background dark:text-foreground) -> hover:dark:tw-bg-background dark:tw-text-foreground": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > apply tailwind prefix v3 > applyTwPrefix('hover:dark:bg-background dark:text-fo…') -> 'hover:dark:tw-bg-background dark:tw-t…'"
+    },
+    "apply tailwind prefix v3 > applyTwPrefix(rounded-lg border border-slate-200 bg-white text-slate-950 shadow-sm dark:border-slate-800 dark:bg-slate-950 dark:text-slate-50) -> tw-rounded-lg tw-border tw-border-slate-200 tw-bg-white tw-text-slate-950 tw-shadow-sm dark:tw-border-slate-800 dark:tw-bg-slate-950 dark:tw-text-slate-50": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > apply tailwind prefix v3 > applyTwPrefix('rounded-lg border border-slate-200 bg…') -> 'tw-rounded-lg tw-border tw-border-sla…'"
+    },
+    "apply tailwind prefix v3 > applyTwPrefix(text-red-500 border-red-500/50 dark:border-red-500 [&>svg]:text-red-500 text-red-500 dark:text-red-900 dark:border-red-900/50 dark:dark:border-red-900 dark:[&>svg]:text-red-900 dark:text-red-900) -> tw-text-red-500 tw-border-red-500/50 dark:tw-border-red-500 [&>svg]:tw-text-red-500 tw-text-red-500 dark:tw-text-red-900 dark:tw-border-red-900/50 dark:dark:tw-border-red-900 dark:[&>svg]:tw-text-red-900 dark:tw-text-red-900": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > apply tailwind prefix v3 > applyTwPrefix('text-red-500 border-red-500/50 dark:b…') -> 'tw-text-red-500 tw-border-red-500/50 …'"
+    },
+    "apply tailwind prefix v3 > applyTwPrefix(flex h-full w-full items-center justify-center rounded-full bg-muted) -> tw-flex tw-h-full tw-w-full tw-items-center tw-justify-center tw-rounded-full tw-bg-muted": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > apply tailwind prefix v3 > applyTwPrefix('flex h-full w-full items-center justi…') -> 'tw-flex tw-h-full tw-w-full tw-items-…'"
+    },
+    "apply tailwind prefix v3 > applyTwPrefix(absolute right-4 top-4 bg-primary rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-secondary) -> tw-absolute tw-right-4 tw-top-4 tw-bg-primary tw-rounded-sm tw-opacity-70 tw-ring-offset-background tw-transition-opacity hover:tw-opacity-100 focus:tw-outline-none focus:tw-ring-2 focus:tw-ring-ring focus:tw-ring-offset-2 disabled:tw-pointer-events-none data-[state=open]:tw-bg-secondary": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > apply tailwind prefix v3 > applyTwPrefix('absolute right-4 top-4 bg-primary rou…') -> 'tw-absolute tw-right-4 tw-top-4 tw-bg…'"
+    },
+    "apply tailwind prefix v4 > applyTwPrefix(bg-slate-800 text-gray-500) -> tw:bg-slate-800 tw:text-gray-500": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > apply tailwind prefix v4 > applyTwPrefix('bg-slate-800 text-gray-500') -> 'tw:bg-slate-800 tw:text-gray-500'"
+    },
+    "apply tailwind prefix v4 > applyTwPrefix(hover:dark:bg-background dark:text-foreground) -> tw:hover:dark:bg-background tw:dark:text-foreground": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > apply tailwind prefix v4 > applyTwPrefix('hover:dark:bg-background dark:text-fo…') -> 'tw:hover:dark:bg-background tw:dark:t…'"
+    },
+    "apply tailwind prefix v4 > applyTwPrefix(rounded-lg border border-slate-200 bg-white text-slate-950 shadow-sm dark:border-slate-800 dark:bg-slate-950 dark:text-slate-50) -> tw:rounded-lg tw:border tw:border-slate-200 tw:bg-white tw:text-slate-950 tw:shadow-sm tw:dark:border-slate-800 tw:dark:bg-slate-950 tw:dark:text-slate-50": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > apply tailwind prefix v4 > applyTwPrefix('rounded-lg border border-slate-200 bg…') -> 'tw:rounded-lg tw:border tw:border-sla…'"
+    },
+    "apply tailwind prefix v4 > applyTwPrefix(text-red-500 border-red-500/50 dark:border-red-500 [&>svg]:text-red-500 text-red-500 dark:text-red-900 dark:border-red-900/50 dark:dark:border-red-900 dark:[&>svg]:text-red-900 dark:text-red-900) -> tw:text-red-500 tw:border-red-500/50 tw:dark:border-red-500 tw:[&>svg]:text-red-500 tw:text-red-500 tw:dark:text-red-900 tw:dark:border-red-900/50 tw:dark:dark:border-red-900 tw:dark:[&>svg]:text-red-900 tw:dark:text-red-900": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > apply tailwind prefix v4 > applyTwPrefix('text-red-500 border-red-500/50 dark:b…') -> 'tw:text-red-500 tw:border-red-500/50 …'"
+    },
+    "apply tailwind prefix v4 > applyTwPrefix(flex h-full w-full items-center justify-center rounded-full bg-muted) -> tw:flex tw:h-full tw:w-full tw:items-center tw:justify-center tw:rounded-full tw:bg-muted": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > apply tailwind prefix v4 > applyTwPrefix('flex h-full w-full items-center justi…') -> 'tw:flex tw:h-full tw:w-full tw:items-…'"
+    },
+    "apply tailwind prefix v4 > applyTwPrefix(absolute right-4 top-4 bg-primary rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-secondary) -> tw:absolute tw:right-4 tw:top-4 tw:bg-primary tw:rounded-sm tw:opacity-70 tw:ring-offset-background tw:transition-opacity tw:hover:opacity-100 tw:focus:outline-none tw:focus:ring-2 tw:focus:ring-ring tw:focus:ring-offset-2 tw:disabled:pointer-events-none tw:data-[state=open]:bg-secondary": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > apply tailwind prefix v4 > applyTwPrefix('absolute right-4 top-4 bg-primary rou…') -> 'tw:absolute tw:right-4 tw:top-4 tw:bg…'"
+    },
+    "transform tailwind prefix": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > transform tailwind prefix"
+    },
+    "transformTwPrefixes > returns the file untouched without a prefix": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > transformTwPrefixes > returns the file untouched without a prefix"
+    },
+    "transformTwPrefixes > prefixes cva base and variants (v3)": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > transformTwPrefixes > prefixes cva base and variants (v3)"
+    },
+    "transformTwPrefixes > prefixes cva base and variants (v4)": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > transformTwPrefixes > prefixes cva base and variants (v4)"
+    },
+    "transformTwPrefixes > prefixes nested variant objects twice": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > transformTwPrefixes > prefixes nested variant objects twice"
+    },
+    "transformTwPrefixes > leaves non-string cva arguments untouched": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > transformTwPrefixes > leaves non-string cva arguments untouched"
+    },
+    "transformTwPrefixes > rewrites single-quoted strings to double quotes and strips inner quotes": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > transformTwPrefixes > rewrites single-quoted strings to double quotes and strips inner quotes"
+    },
+    "transformTwPrefixes > leaves a stray backslash when stripping escaped quotes": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > transformTwPrefixes > leaves a stray backslash when stripping escaped quotes"
+    },
+    "transformTwPrefixes > prefixes className strings and cn() arguments (v3)": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > transformTwPrefixes > prefixes className strings and cn() arguments (v3)"
+    },
+    "transformTwPrefixes > turns an empty className into a bare prefix": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > transformTwPrefixes > turns an empty className into a bare prefix"
+    },
+    "transformTwPrefixes > prefixes className strings and cn() arguments (v4)": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > transformTwPrefixes > prefixes className strings and cn() arguments (v4)"
+    },
+    "transformTwPrefixes > only rewrites direct string arguments of the first cn() call": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > transformTwPrefixes > only rewrites direct string arguments of the first cn() call"
+    },
+    "transformTwPrefixes > prefixes classNames object values (v3)": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > transformTwPrefixes > prefixes classNames object values (v3)"
+    },
+    "transformTwPrefixes > does not prefix && operands inside classNames calls": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > transformTwPrefixes > does not prefix && operands inside classNames calls"
+    },
+    "transformTwPrefixes > prefixes a quoted variant key in classNames": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > transformTwPrefixes > prefixes a quoted variant key in classNames"
+    },
+    "transformTwPrefixes > prefixes classNames object values (v4)": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > transformTwPrefixes > prefixes classNames object values (v4)"
+    },
+    "transformTwPrefixes > ignores a classNames attribute that is not an expression": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > transformTwPrefixes > ignores a classNames attribute that is not an expression"
+    },
+    "transformTwPrefixes > prefixes a cva base again inside a classNames call": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > transformTwPrefixes > prefixes a cva base again inside a classNames call"
+    },
+    "transformTwPrefixes > skips a quoted variants key and reads an optional cn call": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > transformTwPrefixes > skips a quoted variants key and reads an optional cn call"
+    },
+    "transformTwPrefixes > adds the prefix again to already-prefixed classes in v3": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > transformTwPrefixes > adds the prefix again to already-prefixed classes in v3"
+    },
+    "transformTwPrefixes > keeps CRLF line endings": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > transformTwPrefixes > keeps CRLF line endings"
+    },
+    "transformTwPrefixes > treats a project without tailwindcss as v4": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > transformTwPrefixes > treats a project without tailwindcss as v4"
+    },
+    "applyPrefix edge cases > v3": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > applyPrefix edge cases > v3"
+    },
+    "applyPrefix edge cases > v4": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > applyPrefix edge cases > v4"
+    },
+    "applyPrefixesCss > prefixes @apply lines (v3)": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > applyPrefixesCss > prefixes @apply lines (v3)"
+    },
+    "applyPrefixesCss > prefixes the first match again for a repeated @apply value": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > applyPrefixesCss > prefixes the first match again for a repeated @apply value"
+    },
+    "applyPrefixesCss > prefixes @apply lines with CRLF (v4)": {
+      "ported": "packages/cli/test/transformers/transform-tw-prefix.test.ts > applyPrefixesCss > prefixes @apply lines with CRLF (v4)"
+    }
   }
 }

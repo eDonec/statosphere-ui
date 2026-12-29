@@ -1,20 +1,50 @@
 {
   "source": "packages/registry/src/transformers/transform-font.test.ts",
   "cases": {
-    "transformFont > does not rewrite cn-font-heading unless transformFont is explicitly included": "open",
-    "transformFont > rewrites cn-font-heading to font-heading when the project supports it": "open",
-    "transformFont > removes cn-font-heading when the project does not support it": "open",
-    "transformFont > rewrites cn-font-heading inside cva and mergeProps calls": "open",
-    "transformFont > rewrites cn-font-heading when the current install adds heading font support": "open",
-    "transformFont > removes an empty className attribute when it only contains cn-font-heading": "open",
-    "transformFont > rewrites every class string site when supported": "open",
-    "transformFont > removes the marker from every class string site when unsupported": "open",
-    "transformFont > removes className and classNames attributes that become empty": "open",
-    "transformFont > uses supportedFontMarkers without a tailwind CSS file": "open",
-    "transformFont > treats a missing tailwind CSS file as unsupported": "open",
-    "transformFont > requires the --font-heading: declaration, not just a reference": "open",
-    "transformFont > caches support per CSS path": "open",
-    "transformFont > matches the marker on word boundaries inside larger tokens": "open",
-    "transformFont > keeps CRLF line endings when removing an attribute": "open"
+    "transformFont > does not rewrite cn-font-heading unless transformFont is explicitly included": {
+      "ported": "packages/cli/test/transformers/transform-font.test.ts > transformFont > does not rewrite cn-font-heading unless transformFont is explicitly included"
+    },
+    "transformFont > rewrites cn-font-heading to font-heading when the project supports it": {
+      "ported": "packages/cli/test/transformers/transform-font.test.ts > transformFont > rewrites cn-font-heading to font-heading when the project supports it"
+    },
+    "transformFont > removes cn-font-heading when the project does not support it": {
+      "ported": "packages/cli/test/transformers/transform-font.test.ts > transformFont > removes cn-font-heading when the project does not support it"
+    },
+    "transformFont > rewrites cn-font-heading inside cva and mergeProps calls": {
+      "ported": "packages/cli/test/transformers/transform-font.test.ts > transformFont > rewrites cn-font-heading inside cva and mergeProps calls"
+    },
+    "transformFont > rewrites cn-font-heading when the current install adds heading font support": {
+      "ported": "packages/cli/test/transformers/transform-font.test.ts > transformFont > rewrites cn-font-heading when the current install adds heading font support"
+    },
+    "transformFont > removes an empty className attribute when it only contains cn-font-heading": {
+      "ported": "packages/cli/test/transformers/transform-font.test.ts > transformFont > removes an empty className attribute when it only contains cn-font-heading"
+    },
+    "transformFont > rewrites every class string site when supported": {
+      "ported": "packages/cli/test/transformers/transform-font.test.ts > transformFont > rewrites every class string site when supported"
+    },
+    "transformFont > removes the marker from every class string site when unsupported": {
+      "ported": "packages/cli/test/transformers/transform-font.test.ts > transformFont > removes the marker from every class string site when unsupported"
+    },
+    "transformFont > removes className and classNames attributes that become empty": {
+      "ported": "packages/cli/test/transformers/transform-font.test.ts > transformFont > removes className and classNames attributes that become empty"
+    },
+    "transformFont > uses supportedFontMarkers without a tailwind CSS file": {
+      "ported": "packages/cli/test/transformers/transform-font.test.ts > transformFont > uses supportedFontMarkers without a tailwind CSS file"
+    },
+    "transformFont > treats a missing tailwind CSS file as unsupported": {
+      "ported": "packages/cli/test/transformers/transform-font.test.ts > transformFont > treats a missing tailwind CSS file as unsupported"
+    },
+    "transformFont > requires the --font-heading: declaration, not just a reference": {
+      "ported": "packages/cli/test/transformers/transform-font.test.ts > transformFont > requires the --font-heading: declaration, not just a reference"
+    },
+    "transformFont > caches support per CSS path": {
+      "ported": "packages/cli/test/transformers/transform-font.test.ts > transformFont > caches support per CSS path"
+    },
+    "transformFont > matches the marker on word boundaries inside larger tokens": {
+      "ported": "packages/cli/test/transformers/transform-font.test.ts > transformFont > matches the marker on word boundaries inside larger tokens"
+    },
+    "transformFont > keeps CRLF line endings when removing an attribute": {
+      "ported": "packages/cli/test/transformers/transform-font.test.ts > transformFont > keeps CRLF line endings when removing an attribute"
+    }
   }
 }

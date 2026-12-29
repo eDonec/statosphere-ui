@@ -1,11 +1,23 @@
 {
   "source": "packages/shadcn/src/commands/eject.test.ts",
   "cases": {
-    "runEject > inlines shadcn/tailwind.css and removes the dependency": "open",
-    "runEject > removes shadcn from devDependencies": "open",
-    "runEject > skips dependency removal when shadcn is not in package.json": "open",
-    "runEject > removes shadcn from package.json for deno": "open",
-    "runEject > exits when shadcn/tailwind.css is not imported": "open",
-    "runEject > shows monorepo suggestions when run from a monorepo root": "open"
+    "runEject > inlines shadcn/tailwind.css and removes the dependency": {
+      "ported": "packages/cli/test/commands/eject.test.ts > runEject > inlines @statosphere/ui-cli/tailwind.css and removes the dependency"
+    },
+    "runEject > removes shadcn from devDependencies": {
+      "ported": "packages/cli/test/commands/eject.test.ts > runEject > removes the CLI from devDependencies"
+    },
+    "runEject > skips dependency removal when shadcn is not in package.json": {
+      "ported": "packages/cli/test/commands/eject.test.ts > runEject > skips dependency removal when the CLI is not in package.json"
+    },
+    "runEject > removes shadcn from package.json for deno": {
+      "ported": "packages/cli/test/commands/eject.test.ts > runEject > removes the CLI from package.json for deno"
+    },
+    "runEject > exits when shadcn/tailwind.css is not imported": {
+      "ported": "packages/cli/test/commands/eject.test.ts > runEject > exits when @statosphere/ui-cli/tailwind.css is not imported"
+    },
+    "runEject > shows monorepo suggestions when run from a monorepo root": {
+      "ported": "packages/cli/test/commands/eject.test.ts > runEject > shows monorepo suggestions when run from a monorepo root"
+    }
   }
 }

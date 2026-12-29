@@ -1,10 +1,20 @@
 {
   "source": "apps/v4/app/(app)/(create)/lib/parse-config.test.ts",
   "cases": {
-    "parseDesignSystemConfig > defaults pointer to false when omitted": "open",
-    "parseDesignSystemConfig > parses pointer=true": "open",
-    "parseDesignSystemConfig > defaults missing chartColor from the selected theme": "open",
-    "parseDesignSystemConfig > honors explicit fontHeading and chartColor overrides when a preset is present": "open",
-    "parseDesignSystemConfig > keeps pointer outside preset decoding": "open"
+    "parseDesignSystemConfig > defaults pointer to false when omitted": {
+      "ported": "packages/cli/test/preset/parse-config.test.ts > parseDesignSystemConfig > defaults pointer to false when omitted"
+    },
+    "parseDesignSystemConfig > parses pointer=true": {
+      "ported": "packages/cli/test/preset/parse-config.test.ts > parseDesignSystemConfig > parses pointer=true"
+    },
+    "parseDesignSystemConfig > defaults missing chartColor from the selected theme": {
+      "ported": "packages/cli/test/preset/parse-config.test.ts > parseDesignSystemConfig > defaults missing chartColor from the selected theme"
+    },
+    "parseDesignSystemConfig > honors explicit fontHeading and chartColor overrides when a preset is present": {
+      "ported": "packages/cli/test/preset/parse-config.test.ts > parseDesignSystemConfig > honors explicit fontHeading and chartColor overrides when a preset is present"
+    },
+    "parseDesignSystemConfig > keeps pointer outside preset decoding": {
+      "ported": "packages/cli/test/preset/parse-config.test.ts > parseDesignSystemConfig > keeps pointer outside preset decoding"
+    }
   }
 }

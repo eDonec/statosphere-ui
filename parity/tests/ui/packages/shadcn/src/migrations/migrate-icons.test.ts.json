@@ -1,22 +1,56 @@
 {
   "source": "packages/shadcn/src/migrations/migrate-icons.test.ts",
   "cases": {
-    "migrateIconsFile > should replace radix icons with lucide icons": "open",
-    "migrateIconsFile > should return null if no radix icons are found": "open",
-    "migrateIconsFile > should handle mixed icon imports from different packages": "open",
-    "migrateIconsFile > should preserve all props and children on icons": "open",
-    "migrateIconsFile > should leave unmapped icons untouched": "open",
-    "migrateIconsFile > should migrate from lucide to radix": "open",
-    "migrateIconsFile > should handle aliased imports": "open",
-    "migrateIconsFile > should handle icons used as prop references": "open",
-    "migrateIconsFile (cross-library) > should migrate from lucide to tabler": "open",
-    "migrateIconsFile (cross-library) > should migrate lucide suffixed aliases (CheckIcon)": "open",
-    "migrateIconsFile (cross-library) > should migrate from lucide to hugeicons (wrapper target)": "open",
-    "migrateIconsFile (cross-library) > should migrate from hugeicons to lucide (wrapper source)": "open",
-    "migrateIconsFile (cross-library) > should migrate from lucide to phosphor with default props": "open",
-    "migrateIconsFile (cross-library) > should migrate from phosphor to lucide stripping template defaults": "open",
-    "migrateIconsFile (cross-library) > should migrate from radix to phosphor via the canonical name": "open",
-    "migrateIconsFile (cross-library) > should ignore type-only imports": "open",
-    "migrateIconsFile (cross-library) > should report skipped icons": "open"
+    "migrateIconsFile > should replace radix icons with lucide icons": {
+      "ported": "packages/cli/test/migrations/migrate-icons.test.ts > migrateIconsFile > should replace radix icons with lucide icons"
+    },
+    "migrateIconsFile > should return null if no radix icons are found": {
+      "ported": "packages/cli/test/migrations/migrate-icons.test.ts > migrateIconsFile > should return null if no radix icons are found"
+    },
+    "migrateIconsFile > should handle mixed icon imports from different packages": {
+      "ported": "packages/cli/test/migrations/migrate-icons.test.ts > migrateIconsFile > should handle mixed icon imports from different packages"
+    },
+    "migrateIconsFile > should preserve all props and children on icons": {
+      "ported": "packages/cli/test/migrations/migrate-icons.test.ts > migrateIconsFile > should preserve all props and children on icons"
+    },
+    "migrateIconsFile > should leave unmapped icons untouched": {
+      "ported": "packages/cli/test/migrations/migrate-icons.test.ts > migrateIconsFile > should leave unmapped icons untouched"
+    },
+    "migrateIconsFile > should migrate from lucide to radix": {
+      "ported": "packages/cli/test/migrations/migrate-icons.test.ts > migrateIconsFile > should migrate from lucide to radix"
+    },
+    "migrateIconsFile > should handle aliased imports": {
+      "ported": "packages/cli/test/migrations/migrate-icons.test.ts > migrateIconsFile > should handle aliased imports"
+    },
+    "migrateIconsFile > should handle icons used as prop references": {
+      "ported": "packages/cli/test/migrations/migrate-icons.test.ts > migrateIconsFile > should handle icons used as prop references"
+    },
+    "migrateIconsFile (cross-library) > should migrate from lucide to tabler": {
+      "ported": "packages/cli/test/migrations/migrate-icons.test.ts > migrateIconsFile (cross-library) > should migrate from lucide to tabler"
+    },
+    "migrateIconsFile (cross-library) > should migrate lucide suffixed aliases (CheckIcon)": {
+      "ported": "packages/cli/test/migrations/migrate-icons.test.ts > migrateIconsFile (cross-library) > should migrate lucide suffixed aliases (CheckIcon)"
+    },
+    "migrateIconsFile (cross-library) > should migrate from lucide to hugeicons (wrapper target)": {
+      "ported": "packages/cli/test/migrations/migrate-icons.test.ts > migrateIconsFile (cross-library) > should migrate from lucide to hugeicons (wrapper target)"
+    },
+    "migrateIconsFile (cross-library) > should migrate from hugeicons to lucide (wrapper source)": {
+      "ported": "packages/cli/test/migrations/migrate-icons.test.ts > migrateIconsFile (cross-library) > should migrate from hugeicons to lucide (wrapper source)"
+    },
+    "migrateIconsFile (cross-library) > should migrate from lucide to phosphor with default props": {
+      "ported": "packages/cli/test/migrations/migrate-icons.test.ts > migrateIconsFile (cross-library) > should migrate from lucide to phosphor with default props"
+    },
+    "migrateIconsFile (cross-library) > should migrate from phosphor to lucide stripping template defaults": {
+      "ported": "packages/cli/test/migrations/migrate-icons.test.ts > migrateIconsFile (cross-library) > should migrate from phosphor to lucide stripping template defaults"
+    },
+    "migrateIconsFile (cross-library) > should migrate from radix to phosphor via the canonical name": {
+      "ported": "packages/cli/test/migrations/migrate-icons.test.ts > migrateIconsFile (cross-library) > should migrate from radix to phosphor via the canonical name"
+    },
+    "migrateIconsFile (cross-library) > should ignore type-only imports": {
+      "ported": "packages/cli/test/migrations/migrate-icons.test.ts > migrateIconsFile (cross-library) > should ignore type-only imports"
+    },
+    "migrateIconsFile (cross-library) > should report skipped icons": {
+      "ported": "packages/cli/test/migrations/migrate-icons.test.ts > migrateIconsFile (cross-library) > should report skipped icons"
+    }
   }
 }

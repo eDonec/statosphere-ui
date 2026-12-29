@@ -1,23 +1,59 @@
 {
   "source": "packages/shadcn/src/commands/apply.test.ts",
   "cases": {
-    "resolveApplyInitUrl > should keep aria as the current base": "open",
-    "resolveApplyInitUrl > should include the inferred template for preset codes": "open",
-    "resolveApplyInitUrl > should include the inferred template for named presets": "open",
-    "resolveApplyInitUrl > should keep the current base for raw preset URLs without injecting a template": "open",
-    "resolveApplyInitUrl > should include only for preset codes": "open",
-    "resolveApplyInitUrl > should include only for named presets": "open",
-    "resolveApplyInitUrl > should include only for raw preset URLs": "open",
-    "resolveApplyInitUrl > should preserve only from raw preset URLs": "open",
-    "parseApplyOnlyParts > returns undefined when only is omitted": "open",
-    "parseApplyOnlyParts > rejects missing only values with allowed values": "open",
-    "parseApplyOnlyParts > normalizes explicit values and aliases": "open",
-    "parseApplyOnlyParts > dedupes and accepts plural aliases": "open",
-    "parseApplyOnlyParts > rejects invalid values": "open",
-    "getPresetUrlOnly > reads only from shadcn init URLs": "open",
-    "getPresetUrlOnly > reads only from non-shadcn init URLs": "open",
-    "getPresetUrlOnly > ignores only on non-init URLs": "open",
-    "validateApplyOnlyPreset > rejects only without a preset": "open",
-    "validateApplyOnlyPreset > allows only with a preset": "open"
+    "resolveApplyInitUrl > should keep aria as the current base": {
+      "excluded": "The port has one base library, so there is no base to choose or to infer."
+    },
+    "resolveApplyInitUrl > should include the inferred template for preset codes": {
+      "ported": "packages/cli/test/commands/apply.test.ts > resolveApplyInitUrl > should include the inferred template for preset codes"
+    },
+    "resolveApplyInitUrl > should include the inferred template for named presets": {
+      "ported": "packages/cli/test/commands/apply.test.ts > resolveApplyInitUrl > should include the inferred template for named presets"
+    },
+    "resolveApplyInitUrl > should keep the current base for raw preset URLs without injecting a template": {
+      "ported": "packages/cli/test/commands/apply.test.ts > resolveApplyInitUrl > should keep raw preset URLs without injecting a template"
+    },
+    "resolveApplyInitUrl > should include only for preset codes": {
+      "ported": "packages/cli/test/commands/apply.test.ts > resolveApplyInitUrl > should include only for preset codes"
+    },
+    "resolveApplyInitUrl > should include only for named presets": {
+      "ported": "packages/cli/test/commands/apply.test.ts > resolveApplyInitUrl > should include only for named presets"
+    },
+    "resolveApplyInitUrl > should include only for raw preset URLs": {
+      "ported": "packages/cli/test/commands/apply.test.ts > resolveApplyInitUrl > should include only for raw preset URLs"
+    },
+    "resolveApplyInitUrl > should preserve only from raw preset URLs": {
+      "ported": "packages/cli/test/commands/apply.test.ts > resolveApplyInitUrl > should preserve only from raw preset URLs"
+    },
+    "parseApplyOnlyParts > returns undefined when only is omitted": {
+      "ported": "packages/cli/test/commands/apply.test.ts > parseApplyOnlyParts > returns undefined when only is omitted"
+    },
+    "parseApplyOnlyParts > rejects missing only values with allowed values": {
+      "ported": "packages/cli/test/commands/apply.test.ts > parseApplyOnlyParts > rejects missing only values with allowed values"
+    },
+    "parseApplyOnlyParts > normalizes explicit values and aliases": {
+      "ported": "packages/cli/test/commands/apply.test.ts > parseApplyOnlyParts > normalizes explicit values and aliases"
+    },
+    "parseApplyOnlyParts > dedupes and accepts plural aliases": {
+      "ported": "packages/cli/test/commands/apply.test.ts > parseApplyOnlyParts > dedupes and accepts plural aliases"
+    },
+    "parseApplyOnlyParts > rejects invalid values": {
+      "ported": "packages/cli/test/commands/apply.test.ts > parseApplyOnlyParts > rejects invalid values"
+    },
+    "getPresetUrlOnly > reads only from shadcn init URLs": {
+      "ported": "packages/cli/test/commands/apply.test.ts > getPresetUrlOnly > reads only from stato-ui init URLs"
+    },
+    "getPresetUrlOnly > reads only from non-shadcn init URLs": {
+      "ported": "packages/cli/test/commands/apply.test.ts > getPresetUrlOnly > reads only from non-stato-ui init URLs"
+    },
+    "getPresetUrlOnly > ignores only on non-init URLs": {
+      "ported": "packages/cli/test/commands/apply.test.ts > getPresetUrlOnly > ignores only on non-init URLs"
+    },
+    "validateApplyOnlyPreset > rejects only without a preset": {
+      "ported": "packages/cli/test/commands/apply.test.ts > validateApplyOnlyPreset > rejects only without a preset"
+    },
+    "validateApplyOnlyPreset > allows only with a preset": {
+      "ported": "packages/cli/test/commands/apply.test.ts > validateApplyOnlyPreset > allows only with a preset"
+    }
   }
 }

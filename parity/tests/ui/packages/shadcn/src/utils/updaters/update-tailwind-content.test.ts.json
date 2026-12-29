@@ -1,7 +1,11 @@
 {
   "source": "packages/shadcn/src/utils/updaters/update-tailwind-content.test.ts",
   "cases": {
-    "transformTailwindContent -> content property > should add content property if not in config": "open",
-    "transformTailwindContent -> content property > should NOT add content property if already in config": "open"
+    "transformTailwindContent -> content property > should add content property if not in config": {
+      "excluded": "It is the content list of a Tailwind v3 template of shadcn's Next.js scaffold. The templates here use Tailwind v4, which has no such list."
+    },
+    "transformTailwindContent -> content property > should NOT add content property if already in config": {
+      "excluded": "It is the content list of a Tailwind v3 template of shadcn's Next.js scaffold. The templates here use Tailwind v4, which has no such list."
+    }
   }
 }

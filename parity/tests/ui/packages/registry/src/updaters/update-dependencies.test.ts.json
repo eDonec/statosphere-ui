@@ -1,23 +1,59 @@
 {
   "source": "packages/registry/src/updaters/update-dependencies.test.ts",
   "cases": {
-    "updateDependencies > npm without react-day-picker v8 includes no additional flags": "open",
-    "updateDependencies > npm with react-day-picker v8 applies force prompt when silent": "open",
-    "updateDependencies > npm with react-day-picker v8 applies force when non-interactive": "open",
-    "updateDependencies > npm with react-day-picker v8 prompts for flag when not silent": "open",
-    "updateDependencies > deno uses npm: package prefix": "open",
-    "updateDependencies > bun uses bun": "open",
-    "updateDependencies > pnpm uses pnpm": "open",
-    "updateDependencies > deduplicates input dependencies": "open",
-    "updateDependencies > skips bare dependencies already declared in package.json (#10525)": "open",
-    "updateDependencies > prefers explicit specs over duplicate bare requests": "open",
-    "updateDependencies > does not skip already declared deps for expo projects": "open",
-    "updateDependencies > rejects registry dependencies that begin with a dash (flag injection)": "open",
-    "assertSafeDependencies > does not throw for normal names and specifiers": "open",
-    "assertSafeDependencies > throws for a specifier starting with a dash": "open",
-    "assertSafeDependencies > throws when a dash follows leading whitespace": "open",
-    "dependency commands > installs dependencies from a cwd without a shadcn config": "open",
-    "dependency commands > removes only dependencies declared by the project": "open",
-    "dependency commands > uninstalls with npm without running audit or fund": "open"
+    "updateDependencies > npm without react-day-picker v8 includes no additional flags": {
+      "ported": "packages/cli/test/updaters/update-dependencies.test.ts > updateDependencies > 'npm without react-day-picker v8 inclu…'"
+    },
+    "updateDependencies > npm with react-day-picker v8 applies force prompt when silent": {
+      "ported": "packages/cli/test/updaters/update-dependencies.test.ts > updateDependencies > 'npm with react-day-picker v8 applies …'"
+    },
+    "updateDependencies > npm with react-day-picker v8 applies force when non-interactive": {
+      "ported": "packages/cli/test/updaters/update-dependencies.test.ts > updateDependencies > 'npm with react-day-picker v8 applies …'"
+    },
+    "updateDependencies > npm with react-day-picker v8 prompts for flag when not silent": {
+      "ported": "packages/cli/test/updaters/update-dependencies.test.ts > updateDependencies > 'npm with react-day-picker v8 prompts …'"
+    },
+    "updateDependencies > deno uses npm: package prefix": {
+      "ported": "packages/cli/test/updaters/update-dependencies.test.ts > updateDependencies > 'deno uses npm: package prefix'"
+    },
+    "updateDependencies > bun uses bun": {
+      "ported": "packages/cli/test/updaters/update-dependencies.test.ts > updateDependencies > 'bun uses bun'"
+    },
+    "updateDependencies > pnpm uses pnpm": {
+      "ported": "packages/cli/test/updaters/update-dependencies.test.ts > updateDependencies > 'pnpm uses pnpm'"
+    },
+    "updateDependencies > deduplicates input dependencies": {
+      "ported": "packages/cli/test/updaters/update-dependencies.test.ts > updateDependencies > 'deduplicates input dependencies'"
+    },
+    "updateDependencies > skips bare dependencies already declared in package.json (#10525)": {
+      "ported": "packages/cli/test/updaters/update-dependencies.test.ts > updateDependencies > skips bare dependencies already declared in package.json (#10525)"
+    },
+    "updateDependencies > prefers explicit specs over duplicate bare requests": {
+      "ported": "packages/cli/test/updaters/update-dependencies.test.ts > updateDependencies > prefers explicit specs over duplicate bare requests"
+    },
+    "updateDependencies > does not skip already declared deps for expo projects": {
+      "ported": "packages/cli/test/updaters/update-dependencies.test.ts > updateDependencies > does not skip already declared deps for expo projects"
+    },
+    "updateDependencies > rejects registry dependencies that begin with a dash (flag injection)": {
+      "ported": "packages/cli/test/updaters/update-dependencies.test.ts > updateDependencies > rejects registry dependencies that begin with a dash (flag injection)"
+    },
+    "assertSafeDependencies > does not throw for normal names and specifiers": {
+      "ported": "packages/cli/test/updaters/update-dependencies.test.ts > assertSafeDependencies > does not throw for normal names and specifiers"
+    },
+    "assertSafeDependencies > throws for a specifier starting with a dash": {
+      "ported": "packages/cli/test/updaters/update-dependencies.test.ts > assertSafeDependencies > throws for a specifier starting with a dash"
+    },
+    "assertSafeDependencies > throws when a dash follows leading whitespace": {
+      "ported": "packages/cli/test/updaters/update-dependencies.test.ts > assertSafeDependencies > throws when a dash follows leading whitespace"
+    },
+    "dependency commands > installs dependencies from a cwd without a shadcn config": {
+      "ported": "packages/cli/test/updaters/update-dependencies.test.ts > dependency commands > installs dependencies from a cwd without a shadcn config"
+    },
+    "dependency commands > removes only dependencies declared by the project": {
+      "ported": "packages/cli/test/updaters/update-dependencies.test.ts > dependency commands > removes only dependencies declared by the project"
+    },
+    "dependency commands > uninstalls with npm without running audit or fund": {
+      "ported": "packages/cli/test/updaters/update-dependencies.test.ts > dependency commands > uninstalls with npm without running audit or fund"
+    }
   }
 }

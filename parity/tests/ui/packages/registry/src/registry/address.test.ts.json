@@ -1,40 +1,110 @@
 {
   "source": "packages/registry/src/registry/address.test.ts",
   "cases": {
-    "resolveItemAddress > resolves shadcn item address button": "open",
-    "resolveItemAddress > resolves shadcn item address calendar": "open",
-    "resolveItemAddress > resolves namespace item address @acme/button": "open",
-    "resolveItemAddress > resolves namespace item address @acme/ui/button": "open",
-    "resolveItemAddress > resolves url item address https://example.com/r/button.json": "open",
-    "resolveItemAddress > resolves url item address https://example.com/r/button.json#fragment": "open",
-    "resolveItemAddress > resolves file item address ./button.json": "open",
-    "resolveItemAddress > resolves file item address ../registry/button.json": "open",
-    "resolveItemAddress > resolves file item address /Users/me/registry/button.json": "open",
-    "resolveItemAddress > resolves GitHub item address acme/ui/button": "open",
-    "resolveItemAddress > resolves GitHub item address acme/ui/forms/login": "open",
-    "resolveItemAddress > resolves GitHub item address acme/ui/button#v1.2.0": "open",
-    "resolveItemAddress > resolves GitHub item address acme/ui/button#feature/login-form": "open",
-    "resolveItemAddress > does not classify invalid GitHub addresses as GitHub: foo/bar": "open",
-    "resolveItemAddress > does not classify invalid GitHub addresses as GitHub: -owner/repo/button": "open",
-    "resolveItemAddress > does not classify invalid GitHub addresses as GitHub: owner-/repo/button": "open",
-    "resolveItemAddress > does not classify invalid GitHub addresses as GitHub: owner/./button": "open",
-    "resolveItemAddress > does not classify invalid GitHub addresses as GitHub: owner/../button": "open",
-    "resolveItemAddress > does not classify invalid GitHub addresses as GitHub: owner/repo with space/button": "open",
-    "resolveItemAddress > keeps .json addresses classified as file paths": "open",
-    "resolveItemAddress > rejects empty GitHub refs": "open",
-    "resolveItemAddress > rejects GitHub refs with control characters": "open",
-    "resolveItemAddress > rejects GitHub refs with whitespace": "open",
-    "resolveItemAddress > rejects GitHub refs that look like git options": "open",
-    "resolveGitHubRegistrySource > resolves GitHub registry source acme/ui": "open",
-    "resolveGitHubRegistrySource > resolves GitHub registry source acme/ui#v1.0.0": "open",
-    "resolveGitHubRegistrySource > resolves GitHub registry source acme/ui#feature/forms": "open",
-    "resolveGitHubRegistrySource > does not resolve non-GitHub registry source acme": "open",
-    "resolveGitHubRegistrySource > does not resolve non-GitHub registry source acme/ui/button": "open",
-    "resolveGitHubRegistrySource > does not resolve non-GitHub registry source @acme/ui": "open",
-    "resolveGitHubRegistrySource > does not resolve non-GitHub registry source https://example.com": "open",
-    "resolveGitHubRegistrySource > does not resolve non-GitHub registry source owner/.": "open",
-    "resolveGitHubRegistrySource > does not resolve non-GitHub registry source owner/..": "open",
-    "resolveGitHubRegistrySource > rejects refs that look like git options": "open",
-    "resolveGitHubRegistrySource > rejects refs with whitespace": "open"
+    "resolveItemAddress > resolves shadcn item address button": {
+      "ported": "packages/cli/test/registry/address.test.ts > resolveItemAddress > resolves shadcn item address button"
+    },
+    "resolveItemAddress > resolves shadcn item address calendar": {
+      "ported": "packages/cli/test/registry/address.test.ts > resolveItemAddress > resolves shadcn item address calendar"
+    },
+    "resolveItemAddress > resolves namespace item address @acme/button": {
+      "ported": "packages/cli/test/registry/address.test.ts > resolveItemAddress > resolves namespace item address @acme/button"
+    },
+    "resolveItemAddress > resolves namespace item address @acme/ui/button": {
+      "ported": "packages/cli/test/registry/address.test.ts > resolveItemAddress > resolves namespace item address @acme/ui/button"
+    },
+    "resolveItemAddress > resolves url item address https://example.com/r/button.json": {
+      "ported": "packages/cli/test/registry/address.test.ts > resolveItemAddress > resolves url item address https://example.com/r/button.json"
+    },
+    "resolveItemAddress > resolves url item address https://example.com/r/button.json#fragment": {
+      "ported": "packages/cli/test/registry/address.test.ts > resolveItemAddress > resolves url item address https://example.com/r/button.json#fragment"
+    },
+    "resolveItemAddress > resolves file item address ./button.json": {
+      "ported": "packages/cli/test/registry/address.test.ts > resolveItemAddress > resolves file item address ./button.json"
+    },
+    "resolveItemAddress > resolves file item address ../registry/button.json": {
+      "ported": "packages/cli/test/registry/address.test.ts > resolveItemAddress > resolves file item address ../registry/button.json"
+    },
+    "resolveItemAddress > resolves file item address /Users/me/registry/button.json": {
+      "ported": "packages/cli/test/registry/address.test.ts > resolveItemAddress > resolves file item address /Users/me/registry/button.json"
+    },
+    "resolveItemAddress > resolves GitHub item address acme/ui/button": {
+      "ported": "packages/cli/test/registry/address.test.ts > resolveItemAddress > resolves GitHub item address acme/ui/button"
+    },
+    "resolveItemAddress > resolves GitHub item address acme/ui/forms/login": {
+      "ported": "packages/cli/test/registry/address.test.ts > resolveItemAddress > resolves GitHub item address acme/ui/forms/login"
+    },
+    "resolveItemAddress > resolves GitHub item address acme/ui/button#v1.2.0": {
+      "ported": "packages/cli/test/registry/address.test.ts > resolveItemAddress > resolves GitHub item address acme/ui/button#v1.2.0"
+    },
+    "resolveItemAddress > resolves GitHub item address acme/ui/button#feature/login-form": {
+      "ported": "packages/cli/test/registry/address.test.ts > resolveItemAddress > resolves GitHub item address acme/ui/button#feature/login-form"
+    },
+    "resolveItemAddress > does not classify invalid GitHub addresses as GitHub: foo/bar": {
+      "ported": "packages/cli/test/registry/address.test.ts > resolveItemAddress > does not classify invalid GitHub addresses as GitHub: foo/bar"
+    },
+    "resolveItemAddress > does not classify invalid GitHub addresses as GitHub: -owner/repo/button": {
+      "ported": "packages/cli/test/registry/address.test.ts > resolveItemAddress > does not classify invalid GitHub addresses as GitHub: -owner/repo/button"
+    },
+    "resolveItemAddress > does not classify invalid GitHub addresses as GitHub: owner-/repo/button": {
+      "ported": "packages/cli/test/registry/address.test.ts > resolveItemAddress > does not classify invalid GitHub addresses as GitHub: owner-/repo/button"
+    },
+    "resolveItemAddress > does not classify invalid GitHub addresses as GitHub: owner/./button": {
+      "ported": "packages/cli/test/registry/address.test.ts > resolveItemAddress > does not classify invalid GitHub addresses as GitHub: owner/./button"
+    },
+    "resolveItemAddress > does not classify invalid GitHub addresses as GitHub: owner/../button": {
+      "ported": "packages/cli/test/registry/address.test.ts > resolveItemAddress > does not classify invalid GitHub addresses as GitHub: owner/../button"
+    },
+    "resolveItemAddress > does not classify invalid GitHub addresses as GitHub: owner/repo with space/button": {
+      "ported": "packages/cli/test/registry/address.test.ts > resolveItemAddress > does not classify invalid GitHub addresses as GitHub: owner/repo with space/button"
+    },
+    "resolveItemAddress > keeps .json addresses classified as file paths": {
+      "ported": "packages/cli/test/registry/address.test.ts > resolveItemAddress > keeps .json addresses classified as file paths"
+    },
+    "resolveItemAddress > rejects empty GitHub refs": {
+      "ported": "packages/cli/test/registry/address.test.ts > resolveItemAddress > rejects empty GitHub refs"
+    },
+    "resolveItemAddress > rejects GitHub refs with control characters": {
+      "ported": "packages/cli/test/registry/address.test.ts > resolveItemAddress > rejects GitHub refs with control characters"
+    },
+    "resolveItemAddress > rejects GitHub refs with whitespace": {
+      "ported": "packages/cli/test/registry/address.test.ts > resolveItemAddress > rejects GitHub refs with whitespace"
+    },
+    "resolveItemAddress > rejects GitHub refs that look like git options": {
+      "ported": "packages/cli/test/registry/address.test.ts > resolveItemAddress > rejects GitHub refs that look like git options"
+    },
+    "resolveGitHubRegistrySource > resolves GitHub registry source acme/ui": {
+      "ported": "packages/cli/test/registry/address.test.ts > resolveGitHubRegistrySource > resolves GitHub registry source acme/ui"
+    },
+    "resolveGitHubRegistrySource > resolves GitHub registry source acme/ui#v1.0.0": {
+      "ported": "packages/cli/test/registry/address.test.ts > resolveGitHubRegistrySource > resolves GitHub registry source acme/ui#v1.0.0"
+    },
+    "resolveGitHubRegistrySource > resolves GitHub registry source acme/ui#feature/forms": {
+      "ported": "packages/cli/test/registry/address.test.ts > resolveGitHubRegistrySource > resolves GitHub registry source acme/ui#feature/forms"
+    },
+    "resolveGitHubRegistrySource > does not resolve non-GitHub registry source acme": {
+      "ported": "packages/cli/test/registry/address.test.ts > resolveGitHubRegistrySource > does not resolve non-GitHub registry source acme"
+    },
+    "resolveGitHubRegistrySource > does not resolve non-GitHub registry source acme/ui/button": {
+      "ported": "packages/cli/test/registry/address.test.ts > resolveGitHubRegistrySource > does not resolve non-GitHub registry source acme/ui/button"
+    },
+    "resolveGitHubRegistrySource > does not resolve non-GitHub registry source @acme/ui": {
+      "ported": "packages/cli/test/registry/address.test.ts > resolveGitHubRegistrySource > does not resolve non-GitHub registry source @acme/ui"
+    },
+    "resolveGitHubRegistrySource > does not resolve non-GitHub registry source https://example.com": {
+      "ported": "packages/cli/test/registry/address.test.ts > resolveGitHubRegistrySource > does not resolve non-GitHub registry source https://example.com"
+    },
+    "resolveGitHubRegistrySource > does not resolve non-GitHub registry source owner/.": {
+      "ported": "packages/cli/test/registry/address.test.ts > resolveGitHubRegistrySource > does not resolve non-GitHub registry source owner/."
+    },
+    "resolveGitHubRegistrySource > does not resolve non-GitHub registry source owner/..": {
+      "ported": "packages/cli/test/registry/address.test.ts > resolveGitHubRegistrySource > does not resolve non-GitHub registry source owner/.."
+    },
+    "resolveGitHubRegistrySource > rejects refs that look like git options": {
+      "ported": "packages/cli/test/registry/address.test.ts > resolveGitHubRegistrySource > rejects refs that look like git options"
+    },
+    "resolveGitHubRegistrySource > rejects refs with whitespace": {
+      "ported": "packages/cli/test/registry/address.test.ts > resolveGitHubRegistrySource > rejects refs with whitespace"
+    }
   }
 }

@@ -1,48 +1,141 @@
 {
   "source": "packages/tests/src/tests/add.test.ts",
   "cases": {
-    "shadcn add > should add item to project": "open",
-    "shadcn add > should add multiple items to project": "open",
-    "shadcn add > should install cn for a pre-existing project that never had it": "open",
-    "shadcn add > should add item from url": "open",
-    "shadcn add > should add component from local file": "open",
-    "shadcn add > should add registry:page to the correct path": "open",
-    "shadcn add > should add item with registryDependencies": "open",
-    "shadcn add > should add item with npm dependencies": "open",
-    "shadcn add > should install cssVars": "open",
-    "shadcn add > should add item with target": "open",
-    "shadcn add > should preview add changes without writing files": "open",
-    "shadcn add > should show no changes for identical files with diff": "open",
-    "shadcn add > should add item with target to src": "open",
-    "shadcn add > should add item with target to root": "open",
-    "shadcn add > should add item with target to root when src": "open",
-    "shadcn add > should add item with registry target aliases": "open",
-    "shadcn add > should add registryDependencies with registry target aliases": "open",
-    "shadcn add > should prefer registry target aliases over the file type": "open",
-    "shadcn add > should add item with envVars": "open",
-    "shadcn add > should add monorepo components and rewrite app-local imports with package imports": "open",
-    "shadcn add > should add monorepo item with registry target aliases and package imports": "open",
-    "shadcn add > should prefer registry target aliases over the file type in monorepos": "open",
-    "shadcn add > should preview monorepo adds without writing files": "open",
-    "shadcn add > should show no changes for identical monorepo files with diff": "open",
-    "shadcn add > should add NOT update existing envVars": "open",
-    "shadcn add > should use existing .env if it exists": "open",
-    "shadcn add > should add registry:item with no framework": "open",
-    "shadcn add > should add component to custom file path": "open",
-    "shadcn add > should add component to custom directory": "open",
-    "shadcn add > should add multiple files to custom directory": "open",
-    "shadcn add > should add component to a single-package #imports project": "open",
-    "shadcn add > should add multi-file block to a single-package #imports project": "open",
-    "shadcn add > should preview --dry-run for a single-package #imports project": "open",
-    "shadcn add > should show --diff no-op for identical content in a #imports project": "open",
-    "shadcn add > should add namespaced registry item to a #imports project": "open",
-    "shadcn add > should add at-property": "open",
-    "shadcn registry add > should add registry from index to components.json": "open",
-    "shadcn registry add > should add custom registry with URL": "open",
-    "shadcn registry add > should add multiple registries": "open",
-    "shadcn registry add > should skip already configured registries": "open",
-    "shadcn registry add > should error for registry not in index without URL": "open",
-    "shadcn registry add > should error for invalid URL missing {name}": "open",
-    "shadcn registry add > should require components.json for adding registries": "open"
+    "shadcn add > should add item to project": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should add item to project"
+    },
+    "shadcn add > should add multiple items to project": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should add multiple items to project"
+    },
+    "shadcn add > should install cn for a pre-existing project that never had it": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should install cn for a pre-existing project that never had it",
+      "difference": "Components import cn from lib/utils, which wraps the cn package to accept the values of StatoSphere's class attribute."
+    },
+    "shadcn add > should add item from url": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should add item from url",
+      "difference": "StatoSphere has its pages in src/pages, so app/login/page.tsx is written as src/pages/login.tsx."
+    },
+    "shadcn add > should add component from local file": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should add component from local file"
+    },
+    "shadcn add > should add registry:page to the correct path": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should add registry:page to the correct path",
+      "difference": "StatoSphere has its pages in src/pages, so app/login/page.tsx is written as src/pages/login.tsx."
+    },
+    "shadcn add > should add item with registryDependencies": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should add item with registryDependencies"
+    },
+    "shadcn add > should add item with npm dependencies": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should add item with npm dependencies",
+      "difference": "The icons of a component are in @statosphere/ui, so that is the package the item installs."
+    },
+    "shadcn add > should install cssVars": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should install cssVars"
+    },
+    "shadcn add > should add item with target": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should add item with target"
+    },
+    "shadcn add > should preview add changes without writing files": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should preview add changes without writing files"
+    },
+    "shadcn add > should show no changes for identical files with diff": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should show no changes for identical files with diff"
+    },
+    "shadcn add > should add item with target to src": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should add item with target to src"
+    },
+    "shadcn add > should add item with target to root": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should add item with target to root"
+    },
+    "shadcn add > should add item with target to root when src": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should add item with target to root when src"
+    },
+    "shadcn add > should add item with registry target aliases": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should add item with registry target aliases"
+    },
+    "shadcn add > should add registryDependencies with registry target aliases": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should add registryDependencies with registry target aliases"
+    },
+    "shadcn add > should prefer registry target aliases over the file type": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should prefer registry target aliases over the file type"
+    },
+    "shadcn add > should add item with envVars": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should add item with envVars"
+    },
+    "shadcn add > should add monorepo components and rewrite app-local imports with package imports": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should add monorepo components and rewrite app-local imports with package imports",
+      "difference": "Components import cn from lib/utils, which wraps the cn package to accept the values of StatoSphere's class attribute."
+    },
+    "shadcn add > should add monorepo item with registry target aliases and package imports": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should add monorepo item with registry target aliases and package imports"
+    },
+    "shadcn add > should prefer registry target aliases over the file type in monorepos": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should prefer registry target aliases over the file type in monorepos"
+    },
+    "shadcn add > should preview monorepo adds without writing files": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should preview monorepo adds without writing files"
+    },
+    "shadcn add > should show no changes for identical monorepo files with diff": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should show no changes for identical monorepo files with diff"
+    },
+    "shadcn add > should add NOT update existing envVars": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should add NOT update existing envVars"
+    },
+    "shadcn add > should use existing .env if it exists": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should use existing .env if it exists"
+    },
+    "shadcn add > should add registry:item with no framework": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should add registry:item with no framework"
+    },
+    "shadcn add > should add component to custom file path": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should add component to custom file path"
+    },
+    "shadcn add > should add component to custom directory": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should add component to custom directory"
+    },
+    "shadcn add > should add multiple files to custom directory": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should add multiple files to custom directory"
+    },
+    "shadcn add > should add component to a single-package #imports project": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should add component to a single-package #imports project",
+      "difference": "Components import cn from lib/utils, which wraps the cn package to accept the values of StatoSphere's class attribute."
+    },
+    "shadcn add > should add multi-file block to a single-package #imports project": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should add multi-file block to a single-package #imports project",
+      "difference": "Components import cn from lib/utils, which wraps the cn package to accept the values of StatoSphere's class attribute."
+    },
+    "shadcn add > should preview --dry-run for a single-package #imports project": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should preview --dry-run for a single-package #imports project"
+    },
+    "shadcn add > should show --diff no-op for identical content in a #imports project": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should show --diff no-op for identical content in a #imports project"
+    },
+    "shadcn add > should add namespaced registry item to a #imports project": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should add namespaced registry item to a #imports project"
+    },
+    "shadcn add > should add at-property": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn add > should add at-property"
+    },
+    "shadcn registry add > should add registry from index to components.json": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn registry add > should add registry from index to components.json"
+    },
+    "shadcn registry add > should add custom registry with URL": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn registry add > should add custom registry with URL"
+    },
+    "shadcn registry add > should add multiple registries": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn registry add > should add multiple registries"
+    },
+    "shadcn registry add > should skip already configured registries": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn registry add > should skip already configured registries"
+    },
+    "shadcn registry add > should error for registry not in index without URL": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn registry add > should error for registry not in index without URL"
+    },
+    "shadcn registry add > should error for invalid URL missing {name}": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn registry add > should error for invalid URL missing {name}"
+    },
+    "shadcn registry add > should require components.json for adding registries": {
+      "ported": "packages/cli/test/cli/tests/add.test.ts > shadcn registry add > should require components.json for adding registries"
+    }
   }
 }

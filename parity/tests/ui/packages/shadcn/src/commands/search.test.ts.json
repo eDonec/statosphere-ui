@@ -1,13 +1,29 @@
 {
   "source": "packages/shadcn/src/commands/search.test.ts",
   "cases": {
-    "search command > only discovers namespace registries for search inputs": "open",
-    "search command > prints human-readable output by default": "open",
-    "search command > prints JSON output with --json": "open",
-    "search command > requires a registry when no components.json is present": "open",
-    "search command > requires a registry when components.json has no registries": "open",
-    "search command > errors on an unknown --type": "open",
-    "search command > searches all configured registries when none are provided": "open",
-    "search command > exits non-zero when every registry fails in search-all": "open"
+    "search command > only discovers namespace registries for search inputs": {
+      "ported": "packages/cli/test/commands/search.test.ts > search command > only discovers namespace registries for search inputs"
+    },
+    "search command > prints human-readable output by default": {
+      "ported": "packages/cli/test/commands/search.test.ts > search command > prints human-readable output by default"
+    },
+    "search command > prints JSON output with --json": {
+      "ported": "packages/cli/test/commands/search.test.ts > search command > prints JSON output with --json"
+    },
+    "search command > requires a registry when no components.json is present": {
+      "ported": "packages/cli/test/commands/search.test.ts > search command > requires a registry when no components.json is present"
+    },
+    "search command > requires a registry when components.json has no registries": {
+      "ported": "packages/cli/test/commands/search.test.ts > search command > requires a registry when components.json has no registries"
+    },
+    "search command > errors on an unknown --type": {
+      "ported": "packages/cli/test/commands/search.test.ts > search command > errors on an unknown --type"
+    },
+    "search command > searches all configured registries when none are provided": {
+      "ported": "packages/cli/test/commands/search.test.ts > search command > searches all configured registries when none are provided"
+    },
+    "search command > exits non-zero when every registry fails in search-all": {
+      "ported": "packages/cli/test/commands/search.test.ts > search command > exits non-zero when every registry fails in search-all"
+    }
   }
 }

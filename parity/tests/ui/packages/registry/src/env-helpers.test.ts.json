@@ -1,34 +1,92 @@
 {
   "source": "packages/registry/src/env-helpers.test.ts",
   "cases": {
-    "isEnvFile > should identify .env files": "open",
-    "isEnvFile > should not identify non-.env files": "open",
-    "parseEnvContent > should parse basic key-value pairs": "open",
-    "parseEnvContent > should handle comments and empty lines": "open",
-    "parseEnvContent > should handle quoted values": "open",
-    "parseEnvContent > should handle values with equals signs": "open",
-    "parseEnvContent > should handle empty values": "open",
-    "parseEnvContent > should skip malformed lines": "open",
-    "parseEnvContent > should handle multi-line values (current limitation: breaks them)": "open",
-    "parseEnvContent > should handle escaped newlines in values": "open",
-    "parseEnvContent > should handle values with unmatched quotes": "open",
-    "parseEnvContent > should handle backtick quotes (not supported)": "open",
-    "mergeEnvContent > should append only new keys": "open",
-    "mergeEnvContent > should preserve existing values and NOT overwrite them": "open",
-    "mergeEnvContent > should handle empty existing content": "open",
-    "mergeEnvContent > should not add any content if all keys already exist": "open",
-    "mergeEnvContent > should return unchanged content when all keys exist and formatting is correct": "open",
-    "mergeEnvContent > should handle existing content with comments": "open",
-    "mergeEnvContent > should maintain proper formatting": "open",
-    "mergeEnvContent > should handle multiple new keys": "open",
-    "mergeEnvContent > should handle multi-line values in merge (current limitation)": "open",
-    "getNewEnvKeys > should identify new keys": "open",
-    "getNewEnvKeys > should return empty array when all keys exist": "open",
-    "getNewEnvKeys > should handle empty existing content": "open",
-    "findExistingEnvFile > should return .env.local if it exists": "open",
-    "findExistingEnvFile > should return .env if .env.local doesn't exist": "open",
-    "findExistingEnvFile > should return .env.development.local if earlier variants don't exist": "open",
-    "findExistingEnvFile > should return null if no env files exist": "open",
-    "findExistingEnvFile > should check all variants in correct order": "open"
+    "isEnvFile > should identify .env files": {
+      "ported": "packages/cli/test/env-helpers.test.ts > isEnvFile > should identify .env files"
+    },
+    "isEnvFile > should not identify non-.env files": {
+      "ported": "packages/cli/test/env-helpers.test.ts > isEnvFile > should not identify non-.env files"
+    },
+    "parseEnvContent > should parse basic key-value pairs": {
+      "ported": "packages/cli/test/env-helpers.test.ts > parseEnvContent > should parse basic key-value pairs"
+    },
+    "parseEnvContent > should handle comments and empty lines": {
+      "ported": "packages/cli/test/env-helpers.test.ts > parseEnvContent > should handle comments and empty lines"
+    },
+    "parseEnvContent > should handle quoted values": {
+      "ported": "packages/cli/test/env-helpers.test.ts > parseEnvContent > should handle quoted values"
+    },
+    "parseEnvContent > should handle values with equals signs": {
+      "ported": "packages/cli/test/env-helpers.test.ts > parseEnvContent > should handle values with equals signs"
+    },
+    "parseEnvContent > should handle empty values": {
+      "ported": "packages/cli/test/env-helpers.test.ts > parseEnvContent > should handle empty values"
+    },
+    "parseEnvContent > should skip malformed lines": {
+      "ported": "packages/cli/test/env-helpers.test.ts > parseEnvContent > should skip malformed lines"
+    },
+    "parseEnvContent > should handle multi-line values (current limitation: breaks them)": {
+      "ported": "packages/cli/test/env-helpers.test.ts > parseEnvContent > should handle multi-line values (current limitation: breaks them)"
+    },
+    "parseEnvContent > should handle escaped newlines in values": {
+      "ported": "packages/cli/test/env-helpers.test.ts > parseEnvContent > should handle escaped newlines in values"
+    },
+    "parseEnvContent > should handle values with unmatched quotes": {
+      "ported": "packages/cli/test/env-helpers.test.ts > parseEnvContent > should handle values with unmatched quotes"
+    },
+    "parseEnvContent > should handle backtick quotes (not supported)": {
+      "ported": "packages/cli/test/env-helpers.test.ts > parseEnvContent > should handle backtick quotes (not supported)"
+    },
+    "mergeEnvContent > should append only new keys": {
+      "ported": "packages/cli/test/env-helpers.test.ts > mergeEnvContent > should append only new keys"
+    },
+    "mergeEnvContent > should preserve existing values and NOT overwrite them": {
+      "ported": "packages/cli/test/env-helpers.test.ts > mergeEnvContent > should preserve existing values and NOT overwrite them"
+    },
+    "mergeEnvContent > should handle empty existing content": {
+      "ported": "packages/cli/test/env-helpers.test.ts > mergeEnvContent > should handle empty existing content"
+    },
+    "mergeEnvContent > should not add any content if all keys already exist": {
+      "ported": "packages/cli/test/env-helpers.test.ts > mergeEnvContent > should not add any content if all keys already exist"
+    },
+    "mergeEnvContent > should return unchanged content when all keys exist and formatting is correct": {
+      "ported": "packages/cli/test/env-helpers.test.ts > mergeEnvContent > should return unchanged content when all keys exist and formatting is correct"
+    },
+    "mergeEnvContent > should handle existing content with comments": {
+      "ported": "packages/cli/test/env-helpers.test.ts > mergeEnvContent > should handle existing content with comments"
+    },
+    "mergeEnvContent > should maintain proper formatting": {
+      "ported": "packages/cli/test/env-helpers.test.ts > mergeEnvContent > should maintain proper formatting"
+    },
+    "mergeEnvContent > should handle multiple new keys": {
+      "ported": "packages/cli/test/env-helpers.test.ts > mergeEnvContent > should handle multiple new keys"
+    },
+    "mergeEnvContent > should handle multi-line values in merge (current limitation)": {
+      "ported": "packages/cli/test/env-helpers.test.ts > mergeEnvContent > should handle multi-line values in merge (current limitation)"
+    },
+    "getNewEnvKeys > should identify new keys": {
+      "ported": "packages/cli/test/env-helpers.test.ts > getNewEnvKeys > should identify new keys"
+    },
+    "getNewEnvKeys > should return empty array when all keys exist": {
+      "ported": "packages/cli/test/env-helpers.test.ts > getNewEnvKeys > should return empty array when all keys exist"
+    },
+    "getNewEnvKeys > should handle empty existing content": {
+      "ported": "packages/cli/test/env-helpers.test.ts > getNewEnvKeys > should handle empty existing content"
+    },
+    "findExistingEnvFile > should return .env.local if it exists": {
+      "ported": "packages/cli/test/env-helpers.test.ts > findExistingEnvFile > should return .env.local if it exists"
+    },
+    "findExistingEnvFile > should return .env if .env.local doesn't exist": {
+      "ported": "packages/cli/test/env-helpers.test.ts > findExistingEnvFile > should return .env if .env.local doesn't exist"
+    },
+    "findExistingEnvFile > should return .env.development.local if earlier variants don't exist": {
+      "ported": "packages/cli/test/env-helpers.test.ts > findExistingEnvFile > should return .env.development.local if earlier variants don't exist"
+    },
+    "findExistingEnvFile > should return null if no env files exist": {
+      "ported": "packages/cli/test/env-helpers.test.ts > findExistingEnvFile > should return null if no env files exist"
+    },
+    "findExistingEnvFile > should check all variants in correct order": {
+      "ported": "packages/cli/test/env-helpers.test.ts > findExistingEnvFile > should check all variants in correct order"
+    }
   }
 }

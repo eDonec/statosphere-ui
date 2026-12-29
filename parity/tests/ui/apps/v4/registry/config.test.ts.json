@@ -1,27 +1,71 @@
 {
   "source": "apps/v4/registry/config.test.ts",
   "cases": {
-    "buildRegistryBase > declares the ui-sdk layer and installs ui-sdk for the ui-sdk base": "open",
-    "buildRegistryBase > does not declare extra layers for other bases": "open",
-    "buildRegistryBase > seeds a font-heading fallback when heading inherits the body font": "open",
-    "buildRegistryBase > adds a heading font dependency when a distinct heading font is selected": "open",
-    "buildRegistryBase > normalizes a matching heading font back to inherit": "open",
-    "buildRegistryBase > inherits the selected body font variable for non-sans body fonts": "open",
-    "buildRegistryBase > defaults chartColor to neutral when omitted": "open",
-    "buildRegistryBase > defaults pointer to false when omitted": "open",
-    "buildRegistryBase > does not include pointer cursor css by default": "open",
-    "buildRegistryBase > includes pointer cursor css when pointer is enabled": "open",
-    "buildRegistryBase > defaults chartColor to the selected theme when omitted": "open",
-    "buildRegistryBase > keeps the public schema style enum in sync with presets": "open",
-    "buildRegistryBase > defines every base and style preset exactly once": "open",
-    "buildRegistryBase > rejects chartColor values that are unavailable for the selected base color": "open",
-    "buildThemeForPreset > builds a copyable registry theme item": "open",
-    "parseRegistryBaseParts > returns undefined parts when only is omitted": "open",
-    "parseRegistryBaseParts > normalizes and dedupes only values": "open",
-    "parseRegistryBaseParts > rejects invalid only values": "open",
-    "buildPartialRegistryBase > builds a sparse theme payload": "open",
-    "buildPartialRegistryBase > builds a sparse font payload": "open",
-    "buildPartialRegistryBase > adds a heading fallback when font heading inherits": "open",
-    "buildPartialRegistryBase > merges combined partial payloads": "open"
+    "buildRegistryBase > declares the ui-sdk layer and installs ui-sdk for the ui-sdk base": {
+      "excluded": "The port has one base library, so there is no base to choose or to infer."
+    },
+    "buildRegistryBase > does not declare extra layers for other bases": {
+      "ported": "packages/cli/test/preset/config.test.ts > buildRegistryBase > does not declare extra layers"
+    },
+    "buildRegistryBase > seeds a font-heading fallback when heading inherits the body font": {
+      "ported": "packages/cli/test/preset/config.test.ts > buildRegistryBase > seeds a font-heading fallback when heading inherits the body font"
+    },
+    "buildRegistryBase > adds a heading font dependency when a distinct heading font is selected": {
+      "ported": "packages/cli/test/preset/config.test.ts > buildRegistryBase > adds a heading font dependency when a distinct heading font is selected"
+    },
+    "buildRegistryBase > normalizes a matching heading font back to inherit": {
+      "ported": "packages/cli/test/preset/config.test.ts > buildRegistryBase > normalizes a matching heading font back to inherit"
+    },
+    "buildRegistryBase > inherits the selected body font variable for non-sans body fonts": {
+      "excluded": "The port has one base library, so there is no base to choose or to infer."
+    },
+    "buildRegistryBase > defaults chartColor to neutral when omitted": {
+      "ported": "packages/cli/test/preset/config.test.ts > buildRegistryBase > defaults chartColor to neutral when omitted"
+    },
+    "buildRegistryBase > defaults pointer to false when omitted": {
+      "ported": "packages/cli/test/preset/config.test.ts > buildRegistryBase > defaults pointer to false when omitted"
+    },
+    "buildRegistryBase > does not include pointer cursor css by default": {
+      "ported": "packages/cli/test/preset/config.test.ts > buildRegistryBase > does not include pointer cursor css by default"
+    },
+    "buildRegistryBase > includes pointer cursor css when pointer is enabled": {
+      "ported": "packages/cli/test/preset/config.test.ts > buildRegistryBase > includes pointer cursor css when pointer is enabled"
+    },
+    "buildRegistryBase > defaults chartColor to the selected theme when omitted": {
+      "ported": "packages/cli/test/preset/config.test.ts > buildRegistryBase > defaults chartColor to the selected theme when omitted"
+    },
+    "buildRegistryBase > keeps the public schema style enum in sync with presets": {
+      "ported": "packages/cli/test/preset/config.test.ts > buildRegistryBase > keeps the public schema style enum in sync with presets"
+    },
+    "buildRegistryBase > defines every base and style preset exactly once": {
+      "ported": "packages/cli/test/preset/config.test.ts > buildRegistryBase > defines every style preset exactly once"
+    },
+    "buildRegistryBase > rejects chartColor values that are unavailable for the selected base color": {
+      "ported": "packages/cli/test/preset/config.test.ts > buildRegistryBase > rejects chartColor values that are unavailable for the selected base color"
+    },
+    "buildThemeForPreset > builds a copyable registry theme item": {
+      "ported": "packages/cli/test/preset/config.test.ts > buildThemeForPreset > builds a copyable registry theme item"
+    },
+    "parseRegistryBaseParts > returns undefined parts when only is omitted": {
+      "ported": "packages/cli/test/preset/config.test.ts > parseRegistryBaseParts > returns undefined parts when only is omitted"
+    },
+    "parseRegistryBaseParts > normalizes and dedupes only values": {
+      "ported": "packages/cli/test/preset/config.test.ts > parseRegistryBaseParts > normalizes and dedupes only values"
+    },
+    "parseRegistryBaseParts > rejects invalid only values": {
+      "ported": "packages/cli/test/preset/config.test.ts > parseRegistryBaseParts > rejects invalid only values"
+    },
+    "buildPartialRegistryBase > builds a sparse theme payload": {
+      "ported": "packages/cli/test/preset/config.test.ts > buildPartialRegistryBase > builds a sparse theme payload"
+    },
+    "buildPartialRegistryBase > builds a sparse font payload": {
+      "ported": "packages/cli/test/preset/config.test.ts > buildPartialRegistryBase > builds a sparse font payload"
+    },
+    "buildPartialRegistryBase > adds a heading fallback when font heading inherits": {
+      "ported": "packages/cli/test/preset/config.test.ts > buildPartialRegistryBase > adds a heading fallback when font heading inherits"
+    },
+    "buildPartialRegistryBase > merges combined partial payloads": {
+      "ported": "packages/cli/test/preset/config.test.ts > buildPartialRegistryBase > merges combined partial payloads"
+    }
   }
 }

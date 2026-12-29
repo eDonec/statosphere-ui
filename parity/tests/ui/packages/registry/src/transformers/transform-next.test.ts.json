@@ -1,36 +1,98 @@
 {
   "source": "packages/registry/src/transformers/transform-next.test.ts",
   "cases": {
-    "transformNext > Next.js 16+ transformations > should transform function declaration export": "open",
-    "transformNext > Next.js 16+ transformations > should transform async function declaration": "open",
-    "transformNext > Next.js 16+ transformations > should transform const arrow function export": "open",
-    "transformNext > Next.js 16+ transformations > should transform named export with alias": "open",
-    "transformNext > Next.js < 16 or unknown versions (no transformation) > should not transform for Next.js 15": "open",
-    "transformNext > Next.js < 16 or unknown versions (no transformation) > should not transform when frameworkVersion is null": "open",
-    "transformNext > Next.js < 16 or unknown versions (no transformation) > should not transform for canary tag (unknown version)": "open",
-    "transformNext > Next.js < 16 or unknown versions (no transformation) > should not transform for latest tag (unknown version)": "open",
-    "transformNext > Non-middleware files > should not transform non-middleware files": "open",
-    "transformNext > Non-middleware files > should not transform nested middleware files": "open",
-    "transformNext > Non-Next.js projects > should not transform for Vite projects": "open",
-    "transformNext characterization > declarations > renames a default exported function": "open",
-    "transformNext characterization > declarations > renames a const and its default export (next-intl)": "open",
-    "transformNext characterization > declarations > does not rename a destructured binding (next-auth)": "open",
-    "transformNext characterization > declarations > leaves a file without middleware untouched": "open",
-    "transformNext characterization > export specifiers > renames a local function exported with export { middleware }": "open",
-    "transformNext characterization > export specifiers > renames a local const exported as default": "open",
-    "transformNext characterization > export specifiers > renames an aliased re-export (next-auth v5)": "open",
-    "transformNext characterization > export specifiers > renames a default re-export alias": "open",
-    "transformNext characterization > export specifiers > renames the exported name of a plain re-export": "open",
-    "transformNext characterization > export specifiers > renames the export of an imported binding but not the import": "open",
-    "transformNext characterization > references > renames references, typeof and nested uses but not strings or comments": "open",
-    "transformNext characterization > references > does not rename a shadowed local middleware": "open",
-    "transformNext characterization > references > renames into a local name that already exists": "open",
-    "transformNext characterization > references > renames next to an existing exported proxy": "open",
-    "transformNext characterization > line endings > keeps CRLF line endings": "open",
-    "transformNext renames as TypeScript does > leaves a parameter of the same name, and strings": "open",
-    "transformNext renames as TypeScript does > renames the overloads with the implementation": "open",
-    "transformNext renames as TypeScript does > renames a typed declaration and the types that refer to it": "open",
-    "transformNext renames as TypeScript does > renames re-exported names, but not a string alias": "open",
-    "transformNext renames as TypeScript does > renames a function exported as default": "open"
+    "transformNext > Next.js 16+ transformations > should transform function declaration export": {
+      "excluded": "It renames middleware to proxy for Next.js 16. StatoSphere has no such file."
+    },
+    "transformNext > Next.js 16+ transformations > should transform async function declaration": {
+      "excluded": "It renames middleware to proxy for Next.js 16. StatoSphere has no such file."
+    },
+    "transformNext > Next.js 16+ transformations > should transform const arrow function export": {
+      "excluded": "It renames middleware to proxy for Next.js 16. StatoSphere has no such file."
+    },
+    "transformNext > Next.js 16+ transformations > should transform named export with alias": {
+      "excluded": "It renames middleware to proxy for Next.js 16. StatoSphere has no such file."
+    },
+    "transformNext > Next.js < 16 or unknown versions (no transformation) > should not transform for Next.js 15": {
+      "excluded": "It renames middleware to proxy for Next.js 16. StatoSphere has no such file."
+    },
+    "transformNext > Next.js < 16 or unknown versions (no transformation) > should not transform when frameworkVersion is null": {
+      "excluded": "It renames middleware to proxy for Next.js 16. StatoSphere has no such file."
+    },
+    "transformNext > Next.js < 16 or unknown versions (no transformation) > should not transform for canary tag (unknown version)": {
+      "excluded": "It renames middleware to proxy for Next.js 16. StatoSphere has no such file."
+    },
+    "transformNext > Next.js < 16 or unknown versions (no transformation) > should not transform for latest tag (unknown version)": {
+      "excluded": "It renames middleware to proxy for Next.js 16. StatoSphere has no such file."
+    },
+    "transformNext > Non-middleware files > should not transform non-middleware files": {
+      "excluded": "It renames middleware to proxy for Next.js 16. StatoSphere has no such file."
+    },
+    "transformNext > Non-middleware files > should not transform nested middleware files": {
+      "excluded": "It renames middleware to proxy for Next.js 16. StatoSphere has no such file."
+    },
+    "transformNext > Non-Next.js projects > should not transform for Vite projects": {
+      "excluded": "It renames middleware to proxy for Next.js 16. StatoSphere has no such file."
+    },
+    "transformNext characterization > declarations > renames a default exported function": {
+      "excluded": "It renames middleware to proxy for Next.js 16. StatoSphere has no such file."
+    },
+    "transformNext characterization > declarations > renames a const and its default export (next-intl)": {
+      "excluded": "It renames middleware to proxy for Next.js 16. StatoSphere has no such file."
+    },
+    "transformNext characterization > declarations > does not rename a destructured binding (next-auth)": {
+      "excluded": "It renames middleware to proxy for Next.js 16. StatoSphere has no such file."
+    },
+    "transformNext characterization > declarations > leaves a file without middleware untouched": {
+      "excluded": "It renames middleware to proxy for Next.js 16. StatoSphere has no such file."
+    },
+    "transformNext characterization > export specifiers > renames a local function exported with export { middleware }": {
+      "excluded": "It renames middleware to proxy for Next.js 16. StatoSphere has no such file."
+    },
+    "transformNext characterization > export specifiers > renames a local const exported as default": {
+      "excluded": "It renames middleware to proxy for Next.js 16. StatoSphere has no such file."
+    },
+    "transformNext characterization > export specifiers > renames an aliased re-export (next-auth v5)": {
+      "excluded": "It renames middleware to proxy for Next.js 16. StatoSphere has no such file."
+    },
+    "transformNext characterization > export specifiers > renames a default re-export alias": {
+      "excluded": "It renames middleware to proxy for Next.js 16. StatoSphere has no such file."
+    },
+    "transformNext characterization > export specifiers > renames the exported name of a plain re-export": {
+      "excluded": "It renames middleware to proxy for Next.js 16. StatoSphere has no such file."
+    },
+    "transformNext characterization > export specifiers > renames the export of an imported binding but not the import": {
+      "excluded": "It renames middleware to proxy for Next.js 16. StatoSphere has no such file."
+    },
+    "transformNext characterization > references > renames references, typeof and nested uses but not strings or comments": {
+      "excluded": "It renames middleware to proxy for Next.js 16. StatoSphere has no such file."
+    },
+    "transformNext characterization > references > does not rename a shadowed local middleware": {
+      "excluded": "It renames middleware to proxy for Next.js 16. StatoSphere has no such file."
+    },
+    "transformNext characterization > references > renames into a local name that already exists": {
+      "excluded": "It renames middleware to proxy for Next.js 16. StatoSphere has no such file."
+    },
+    "transformNext characterization > references > renames next to an existing exported proxy": {
+      "excluded": "It renames middleware to proxy for Next.js 16. StatoSphere has no such file."
+    },
+    "transformNext characterization > line endings > keeps CRLF line endings": {
+      "excluded": "It renames middleware to proxy for Next.js 16. StatoSphere has no such file."
+    },
+    "transformNext renames as TypeScript does > leaves a parameter of the same name, and strings": {
+      "excluded": "It renames middleware to proxy for Next.js 16. StatoSphere has no such file."
+    },
+    "transformNext renames as TypeScript does > renames the overloads with the implementation": {
+      "excluded": "It renames middleware to proxy for Next.js 16. StatoSphere has no such file."
+    },
+    "transformNext renames as TypeScript does > renames a typed declaration and the types that refer to it": {
+      "excluded": "It renames middleware to proxy for Next.js 16. StatoSphere has no such file."
+    },
+    "transformNext renames as TypeScript does > renames re-exported names, but not a string alias": {
+      "excluded": "It renames middleware to proxy for Next.js 16. StatoSphere has no such file."
+    },
+    "transformNext renames as TypeScript does > renames a function exported as default": {
+      "excluded": "It renames middleware to proxy for Next.js 16. StatoSphere has no such file."
+    }
   }
 }

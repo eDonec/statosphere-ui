@@ -1,45 +1,125 @@
 {
   "source": "packages/registry/src/preset/preset.test.ts",
   "cases": {
-    "preset bases > should include aria without changing preset code versions": "open",
-    "preset bases > should include ui-sdk without changing preset code versions": "open",
-    "preset bases > parses prefixed and legacy preset styles": "open",
-    "base62 > should round-trip numbers": "open",
-    "base62 > should encode 0 as '0'": "open",
-    "base62 > should return -1 for invalid base62 characters": "open",
-    "encodePreset / decodePreset > should round-trip the default config": "open",
-    "encodePreset / decodePreset > should round-trip a custom config": "open",
-    "encodePreset / decodePreset > should produce short codes (max 10 chars)": "open",
-    "encodePreset / decodePreset > should start with the version character": "open",
-    "encodePreset / decodePreset > should handle partial config by filling defaults": "open",
-    "encodePreset / decodePreset > should round-trip all styles": "open",
-    "encodePreset / decodePreset > should round-trip all themes": "open",
-    "encodePreset / decodePreset > should round-trip all fonts": "open",
-    "encodePreset / decodePreset > should round-trip all font headings": "open",
-    "encodePreset / decodePreset > should round-trip all icon libraries": "open",
-    "encodePreset / decodePreset > should round-trip all radii": "open",
-    "encodePreset / decodePreset > should round-trip all base colors": "open",
-    "encodePreset / decodePreset > should round-trip all chart colors": "open",
-    "encodePreset / decodePreset > should round-trip all menu accents and colors": "open",
-    "encodePreset / decodePreset > should round-trip default-translucent menu color": "open",
-    "decodePreset edge cases > should return null for empty string": "open",
-    "decodePreset edge cases > should return null for single character": "open",
-    "decodePreset edge cases > should return null for wrong version prefix": "open",
-    "decodePreset edge cases > should return null for invalid base62 characters": "open",
-    "v1/v2 backward compatibility > should decode old 'a'-prefixed codes without chartColor": "open",
-    "v1/v2 backward compatibility > should decode new 'b'-prefixed codes with chartColor": "open",
-    "v1/v2 backward compatibility > should decode old b-prefixed codes with fontHeading defaulting to inherit": "open",
-    "v1/v2 backward compatibility > should encode always produces 'b'-prefixed codes": "open",
-    "v1/v2 backward compatibility > should accept both 'a' and 'b' in isPresetCode": "open",
-    "isPresetCode > should return true for valid preset codes": "open",
-    "isPresetCode > should return false for empty string": "open",
-    "isPresetCode > should return false for URLs": "open",
-    "isPresetCode > should return false for named presets": "open",
-    "isPresetCode > should return false for strings that are too long": "open",
-    "isPresetCode > should return false for invalid characters after version": "open",
-    "isValidPreset > should return true for encodable presets": "open",
-    "isValidPreset > should return false for invalid codes": "open",
-    "generateRandomPreset > should produce a valid preset code": "open",
-    "generateRandomPreset > should round-trip through decode": "open"
+    "preset bases > should include aria without changing preset code versions": {
+      "excluded": "The port has one base library, so there is no base to choose or to infer."
+    },
+    "preset bases > should include ui-sdk without changing preset code versions": {
+      "excluded": "The port has one base library, so there is no base to choose or to infer."
+    },
+    "preset bases > parses prefixed and legacy preset styles": {
+      "ported": "packages/cli/test/preset/preset.test.ts > preset styles > parses prefixed and legacy preset styles"
+    },
+    "base62 > should round-trip numbers": {
+      "ported": "packages/cli/test/preset/preset.test.ts > base62 > should round-trip numbers"
+    },
+    "base62 > should encode 0 as '0'": {
+      "ported": "packages/cli/test/preset/preset.test.ts > base62 > should encode 0 as '0'"
+    },
+    "base62 > should return -1 for invalid base62 characters": {
+      "ported": "packages/cli/test/preset/preset.test.ts > base62 > should return -1 for invalid base62 characters"
+    },
+    "encodePreset / decodePreset > should round-trip the default config": {
+      "ported": "packages/cli/test/preset/preset.test.ts > encodePreset / decodePreset > should round-trip the default config"
+    },
+    "encodePreset / decodePreset > should round-trip a custom config": {
+      "ported": "packages/cli/test/preset/preset.test.ts > encodePreset / decodePreset > should round-trip a custom config"
+    },
+    "encodePreset / decodePreset > should produce short codes (max 10 chars)": {
+      "ported": "packages/cli/test/preset/preset.test.ts > encodePreset / decodePreset > should produce short codes (max 10 chars)"
+    },
+    "encodePreset / decodePreset > should start with the version character": {
+      "ported": "packages/cli/test/preset/preset.test.ts > encodePreset / decodePreset > should start with the version character"
+    },
+    "encodePreset / decodePreset > should handle partial config by filling defaults": {
+      "ported": "packages/cli/test/preset/preset.test.ts > encodePreset / decodePreset > should handle partial config by filling defaults"
+    },
+    "encodePreset / decodePreset > should round-trip all styles": {
+      "ported": "packages/cli/test/preset/preset.test.ts > encodePreset / decodePreset > should round-trip all styles"
+    },
+    "encodePreset / decodePreset > should round-trip all themes": {
+      "ported": "packages/cli/test/preset/preset.test.ts > encodePreset / decodePreset > should round-trip all themes"
+    },
+    "encodePreset / decodePreset > should round-trip all fonts": {
+      "ported": "packages/cli/test/preset/preset.test.ts > encodePreset / decodePreset > should round-trip all fonts"
+    },
+    "encodePreset / decodePreset > should round-trip all font headings": {
+      "ported": "packages/cli/test/preset/preset.test.ts > encodePreset / decodePreset > should round-trip all font headings"
+    },
+    "encodePreset / decodePreset > should round-trip all icon libraries": {
+      "ported": "packages/cli/test/preset/preset.test.ts > encodePreset / decodePreset > should round-trip all icon libraries"
+    },
+    "encodePreset / decodePreset > should round-trip all radii": {
+      "ported": "packages/cli/test/preset/preset.test.ts > encodePreset / decodePreset > should round-trip all radii"
+    },
+    "encodePreset / decodePreset > should round-trip all base colors": {
+      "ported": "packages/cli/test/preset/preset.test.ts > encodePreset / decodePreset > should round-trip all base colors"
+    },
+    "encodePreset / decodePreset > should round-trip all chart colors": {
+      "ported": "packages/cli/test/preset/preset.test.ts > encodePreset / decodePreset > should round-trip all chart colors"
+    },
+    "encodePreset / decodePreset > should round-trip all menu accents and colors": {
+      "ported": "packages/cli/test/preset/preset.test.ts > encodePreset / decodePreset > should round-trip all menu accents and colors"
+    },
+    "encodePreset / decodePreset > should round-trip default-translucent menu color": {
+      "ported": "packages/cli/test/preset/preset.test.ts > encodePreset / decodePreset > should round-trip default-translucent menu color"
+    },
+    "decodePreset edge cases > should return null for empty string": {
+      "ported": "packages/cli/test/preset/preset.test.ts > decodePreset edge cases > should return null for empty string"
+    },
+    "decodePreset edge cases > should return null for single character": {
+      "ported": "packages/cli/test/preset/preset.test.ts > decodePreset edge cases > should return null for single character"
+    },
+    "decodePreset edge cases > should return null for wrong version prefix": {
+      "ported": "packages/cli/test/preset/preset.test.ts > decodePreset edge cases > should return null for wrong version prefix"
+    },
+    "decodePreset edge cases > should return null for invalid base62 characters": {
+      "ported": "packages/cli/test/preset/preset.test.ts > decodePreset edge cases > should return null for invalid base62 characters"
+    },
+    "v1/v2 backward compatibility > should decode old 'a'-prefixed codes without chartColor": {
+      "ported": "packages/cli/test/preset/preset.test.ts > v1/v2 backward compatibility > should decode old 'a'-prefixed codes without chartColor"
+    },
+    "v1/v2 backward compatibility > should decode new 'b'-prefixed codes with chartColor": {
+      "ported": "packages/cli/test/preset/preset.test.ts > v1/v2 backward compatibility > should decode new 'b'-prefixed codes with chartColor"
+    },
+    "v1/v2 backward compatibility > should decode old b-prefixed codes with fontHeading defaulting to inherit": {
+      "ported": "packages/cli/test/preset/preset.test.ts > v1/v2 backward compatibility > should decode old b-prefixed codes with fontHeading defaulting to inherit"
+    },
+    "v1/v2 backward compatibility > should encode always produces 'b'-prefixed codes": {
+      "ported": "packages/cli/test/preset/preset.test.ts > v1/v2 backward compatibility > should encode always produces 'b'-prefixed codes"
+    },
+    "v1/v2 backward compatibility > should accept both 'a' and 'b' in isPresetCode": {
+      "ported": "packages/cli/test/preset/preset.test.ts > v1/v2 backward compatibility > should accept both 'a' and 'b' in isPresetCode"
+    },
+    "isPresetCode > should return true for valid preset codes": {
+      "ported": "packages/cli/test/preset/preset.test.ts > isPresetCode > should return true for valid preset codes"
+    },
+    "isPresetCode > should return false for empty string": {
+      "ported": "packages/cli/test/preset/preset.test.ts > isPresetCode > should return false for empty string"
+    },
+    "isPresetCode > should return false for URLs": {
+      "ported": "packages/cli/test/preset/preset.test.ts > isPresetCode > should return false for URLs"
+    },
+    "isPresetCode > should return false for named presets": {
+      "ported": "packages/cli/test/preset/preset.test.ts > isPresetCode > should return false for named presets"
+    },
+    "isPresetCode > should return false for strings that are too long": {
+      "ported": "packages/cli/test/preset/preset.test.ts > isPresetCode > should return false for strings that are too long"
+    },
+    "isPresetCode > should return false for invalid characters after version": {
+      "ported": "packages/cli/test/preset/preset.test.ts > isPresetCode > should return false for invalid characters after version"
+    },
+    "isValidPreset > should return true for encodable presets": {
+      "ported": "packages/cli/test/preset/preset.test.ts > isValidPreset > should return true for encodable presets"
+    },
+    "isValidPreset > should return false for invalid codes": {
+      "ported": "packages/cli/test/preset/preset.test.ts > isValidPreset > should return false for invalid codes"
+    },
+    "generateRandomPreset > should produce a valid preset code": {
+      "ported": "packages/cli/test/preset/preset.test.ts > generateRandomPreset > should produce a valid preset code"
+    },
+    "generateRandomPreset > should round-trip through decode": {
+      "ported": "packages/cli/test/preset/preset.test.ts > generateRandomPreset > should round-trip through decode"
+    }
   }
 }

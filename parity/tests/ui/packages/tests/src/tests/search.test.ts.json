@@ -1,41 +1,113 @@
 {
   "source": "packages/tests/src/tests/search.test.ts",
   "cases": {
-    "shadcn search > should search items from shadcn registry": "open",
-    "shadcn search > should list items from multiple registries": "open",
-    "shadcn search > should list from configured registry": "open",
-    "shadcn search > should handle non-existent registry gracefully": "open",
-    "shadcn search > should handle authentication for secured registries": "open",
-    "shadcn search > should fail when listing secured registry without authentication": "open",
-    "shadcn search > should handle authentication with environment variables": "open",
-    "shadcn search > should handle missing environment variables for authenticated registry": "open",
-    "shadcn search > should work with @shadcn namespace": "open",
-    "shadcn search > should handle namespace with special characters": "open",
-    "shadcn search > should handle namespace without @ prefix": "open",
-    "shadcn search > should list from components.json with registries config only (shadow config)": "open",
-    "shadcn search > should error when listing from non-existent registry with configured registries": "open",
-    "shadcn search > should handle validation errors": "open",
-    "shadcn search > should handle network timeouts gracefully": "open",
-    "shadcn search > should list multiple registries with mixed success and failure": "open",
-    "shadcn search > should handle partial components.json without other required fields": "open",
-    "shadcn search > should handle dependencies that require authentication": "open",
-    "shadcn search > should handle search with pagination": "open",
-    "shadcn search > should handle empty search results with pagination": "open",
-    "shadcn search > should handle typos in search (fuzzy matching)": "open",
-    "shadcn search > should handle partial word matching": "open",
-    "shadcn search > should handle case-insensitive search": "open",
-    "shadcn search > should handle special characters in search": "open",
-    "shadcn search > should rank exact matches higher than fuzzy matches": "open",
-    "shadcn search > should work with 'search' command alias": "open",
-    "shadcn search > should handle limit edge cases": "open",
-    "shadcn search > should handle pagination across registries with search": "open",
-    "shadcn search > should handle large dataset pagination properly": "open",
-    "shadcn search > should list with only name, type, description, registry, and addCommandArgument fields": "open",
-    "shadcn search > should handle different registry URL patterns for addCommand": "open",
-    "shadcn search > filters results by type (shorthand and full namespace)": "open",
-    "shadcn search > errors on an unknown --type": "open",
-    "shadcn search > searches all configured registries when no registry is provided": "open",
-    "shadcn search > exits non-zero when every registry fails under search-all": "open",
-    "shadcn search > skips registries that fail to load when searching all and reports them": "open"
+    "shadcn search > should search items from shadcn registry": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > should search items from shadcn registry"
+    },
+    "shadcn search > should list items from multiple registries": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > should list items from multiple registries"
+    },
+    "shadcn search > should list from configured registry": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > should list from configured registry"
+    },
+    "shadcn search > should handle non-existent registry gracefully": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > should handle non-existent registry gracefully"
+    },
+    "shadcn search > should handle authentication for secured registries": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > should handle authentication for secured registries"
+    },
+    "shadcn search > should fail when listing secured registry without authentication": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > should fail when listing secured registry without authentication"
+    },
+    "shadcn search > should handle authentication with environment variables": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > should handle authentication with environment variables"
+    },
+    "shadcn search > should handle missing environment variables for authenticated registry": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > should handle missing environment variables for authenticated registry"
+    },
+    "shadcn search > should work with @shadcn namespace": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > should work with @shadcn namespace"
+    },
+    "shadcn search > should handle namespace with special characters": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > should handle namespace with special characters"
+    },
+    "shadcn search > should handle namespace without @ prefix": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > should handle namespace without @ prefix"
+    },
+    "shadcn search > should list from components.json with registries config only (shadow config)": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > should list from components.json with registries config only (shadow config)"
+    },
+    "shadcn search > should error when listing from non-existent registry with configured registries": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > should error when listing from non-existent registry with configured registries"
+    },
+    "shadcn search > should handle validation errors": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > should handle validation errors"
+    },
+    "shadcn search > should handle network timeouts gracefully": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > should handle network timeouts gracefully"
+    },
+    "shadcn search > should list multiple registries with mixed success and failure": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > should list multiple registries with mixed success and failure"
+    },
+    "shadcn search > should handle partial components.json without other required fields": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > should handle partial components.json without other required fields"
+    },
+    "shadcn search > should handle dependencies that require authentication": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > should handle dependencies that require authentication"
+    },
+    "shadcn search > should handle search with pagination": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > should handle search with pagination"
+    },
+    "shadcn search > should handle empty search results with pagination": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > should handle empty search results with pagination"
+    },
+    "shadcn search > should handle typos in search (fuzzy matching)": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > should handle typos in search (fuzzy matching)"
+    },
+    "shadcn search > should handle partial word matching": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > should handle partial word matching"
+    },
+    "shadcn search > should handle case-insensitive search": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > should handle case-insensitive search"
+    },
+    "shadcn search > should handle special characters in search": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > should handle special characters in search"
+    },
+    "shadcn search > should rank exact matches higher than fuzzy matches": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > should rank exact matches higher than fuzzy matches"
+    },
+    "shadcn search > should work with 'search' command alias": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > should work with 'search' command alias"
+    },
+    "shadcn search > should handle limit edge cases": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > should handle limit edge cases"
+    },
+    "shadcn search > should handle pagination across registries with search": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > should handle pagination across registries with search"
+    },
+    "shadcn search > should handle large dataset pagination properly": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > should handle large dataset pagination properly"
+    },
+    "shadcn search > should list with only name, type, description, registry, and addCommandArgument fields": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > should list with only name, type, description, registry, and addCommandArgument fields"
+    },
+    "shadcn search > should handle different registry URL patterns for addCommand": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > should handle different registry URL patterns for addCommand"
+    },
+    "shadcn search > filters results by type (shorthand and full namespace)": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > filters results by type (shorthand and full namespace)"
+    },
+    "shadcn search > errors on an unknown --type": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > errors on an unknown --type"
+    },
+    "shadcn search > searches all configured registries when no registry is provided": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > searches all configured registries when no registry is provided"
+    },
+    "shadcn search > exits non-zero when every registry fails under search-all": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > exits non-zero when every registry fails under search-all"
+    },
+    "shadcn search > skips registries that fail to load when searching all and reports them": {
+      "ported": "packages/cli/test/cli/tests/search.test.ts > shadcn search > skips registries that fail to load when searching all and reports them"
+    }
   }
 }

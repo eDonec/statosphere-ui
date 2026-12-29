@@ -1,143 +1,420 @@
 {
   "source": "packages/registry/src/updaters/update-files.test.ts",
   "cases": {
-    "resolveFilePath > should use target when provided": "open",
-    "resolveFilePath > should use nested target when provided": "open",
-    "resolveFilePath > should use home target (~) when provided": "open",
-    "resolveFilePath > should resolve @components target aliases": "open",
-    "resolveFilePath > should resolve @ui target aliases": "open",
-    "resolveFilePath > should resolve @lib target aliases": "open",
-    "resolveFilePath > should resolve @hooks target aliases": "open",
-    "resolveFilePath > should resolve target aliases with package import backed aliases": "open",
-    "resolveFilePath > should fall back to normal target resolution for unknown aliases": "open",
-    "resolveFilePath > should not resolve embedded alias-like path segments": "open",
-    "resolveFilePath > should bypass page target mapping for target aliases": "open",
-    "resolveFilePath > should reject target aliases that escape the alias root": "open",
-    "resolveFilePath > should use src directory when provided": "open",
-    "resolveFilePath > should NOT use src directory for root files": "open",
-    "resolveFilePath > should use src directory when isSrcDir is true": "open",
-    "resolveFilePath > should strip src directory when isSrcDir is false": "open",
-    "resolveFilePath > should resolve registry:ui file types": "open",
-    "resolveFilePath > should resolve registry:component and registry:block file types": "open",
-    "resolveFilePath > should resolve registry:lib file types": "open",
-    "resolveFilePath > should resolve registry:hook file types": "open",
-    "resolveFilePath > should resolve registry:file file types": "open",
-    "resolveFilePath > should resolve nested files": "open",
-    "resolveFilePath > should fall back to the components directory for registry:example without a target": "open",
-    "resolveFilePath > should fall back to the components directory for registry:page without a target": "open",
-    "resolveFilePath > should fall back to the components directory for registry:file without a target": "open",
-    "resolveFilePath with custom path > should use custom file path for exact file target": "open",
-    "resolveFilePath with custom path > should use custom directory path and strip type prefix": "open",
-    "resolveFilePath with custom path > should strip nested paths when using custom directory": "open",
-    "resolveFilePath with custom path > should handle lib files with custom directory": "open",
-    "resolveFilePath with custom path > should handle hooks with custom directory": "open",
-    "resolveFilePath with custom path > should use custom file path with different extension": "open",
-    "resolveFilePath with custom path > should not use custom path when not provided": "open",
-    "resolveFilePath with custom path > should support any file extension for file paths": "open",
-    "resolveFilePath with custom path > decides file or directory from the last segment of /foo/bar/custom/.env": "open",
-    "resolveFilePath with custom path > decides file or directory from the last segment of /foo/bar/v1.2/custom": "open",
-    "resolveFilePath with custom path > decides file or directory from the last segment of /foo/bar/custom/": "open",
-    "resolveFilePath with custom path > decides file or directory from the last segment of /foo/bar/custom.": "open",
-    "resolveFilePath with custom path > decides file or directory from the last segment of /foo/bar/v1.2\\custom": "open",
-    "resolveFilePath with framework > should not resolve for unknown or unsupported framework": "open",
-    "resolveFilePath with framework > should resolve for next-app": "open",
-    "resolveFilePath with framework > should resolve for next-pages": "open",
-    "resolveFilePath with framework > should resolve for react-router": "open",
-    "resolveFilePath with framework > should resolve for laravel": "open",
-    "findCommonRoot > should find the common root of sibling files": "open",
-    "findCommonRoot > should find common root with nested structures": "open",
-    "findCommonRoot > should handle single file in paths": "open",
-    "findCommonRoot > should handle root level files": "open",
-    "findCommonRoot > should handle unrelated paths": "open",
-    "resolveNestedFilePath > should resolve path after common components directory": "open",
-    "resolveNestedFilePath > should handle different directory depths": "open",
-    "resolveNestedFilePath > should handle nested component paths": "open",
-    "resolveNestedFilePath > should return the file path if no common directory": "open",
-    "resolveNestedFilePath > should handle paths with multiple common directories": "open",
-    "updateFiles > should create missing files": "open",
-    "updateFiles > should skip existing files if same content": "open",
-    "updateFiles > should skip existing files without prompting when non-interactive": "open",
-    "updateFiles > should update file if different content": "open",
-    "updateFiles > should rewrite exact package-import subpaths to valid relative imports": "open",
-    "updateFiles > should preserve skipped package-import files in non-interactive mode": "open",
-    "updateFiles > should remove temporary source files after rewriting content": "open",
-    "updateFiles > should return each call's own content when reusing one project": "open",
-    "updateFiles > should mark .env file as created when it doesn't exist": "open",
-    "updateFiles > should rewrite app-local files to workspace utils aliases in monorepos without tsconfig paths": "open",
-    "updateFiles > should mark .env file as updated when merging content": "open",
-    "updateFiles > should use .env.local when .env doesn't exist": "open",
-    "updateFiles > should use existing .env when target is .env.local but doesn't exist": "open",
-    "updateFiles > should create .env when no env variants exist": "open",
-    "updateFiles > should place first file at custom file path": "open",
-    "updateFiles > should place all files in custom directory": "open",
-    "updateFiles > should only apply file path to first file": "open",
-    "updateFiles > should preserve 'use client' directive for universal item files (registry:file)": "open",
-    "updateFiles > should preserve 'use client' directive for universal item files (registry:item)": "open",
-    "updateFiles > should remove 'use client' directive for non-universal item files when rsc is false": "open",
-    "updateFiles > should return empty results when there are no files": "open",
-    "updateFiles > should ignore files without content": "open",
-    "updateFiles > should silently drop pages for frameworks without page support": "open",
-    "updateFiles > should write .jsx and .js files when tsx is disabled": "open",
-    "updateFiles > should throw when the target path is an existing directory": "open",
-    "updateFiles > should skip existing files when the overwrite prompt is declined": "open",
-    "updateFiles > should overwrite existing files when the overwrite prompt is accepted": "open",
-    "updateFiles > should prompt without a root spinner": "open",
-    "updateFiles > should log created, updated, skipped files and added env vars when not silent": "open",
-    "updateFiles > should skip existing .env files when no new keys are added": "open",
-    "updateFiles > should skip an existing lib/utils.ts in laravel projects": "open",
-    "updateFiles > should write root middleware as proxy.ts for next ^16.0.0": "open",
-    "updateFiles > should write root middleware as middleware.ts for next 15.2.0": "open",
-    "updateFiles > should rewrite written files on disk and skip .d.ts files": "open",
-    "updateFiles > should write the exact relative import for exact package-import subpaths": "open",
-    "updateFiles > should not rewrite written files when tsconfig cannot be loaded": "open",
-    "updateFiles > should write the exact workspace utils import in monorepos without tsconfig paths": "open",
-    "resolveModuleByProbablePath > should resolve exact file match in provided files list": "open",
-    "resolveModuleByProbablePath > should resolve index file": "open",
-    "resolveModuleByProbablePath > should try different extensions": "open",
-    "resolveModuleByProbablePath > should fallback to basename matching": "open",
-    "resolveModuleByProbablePath > should return null when file not found": "open",
-    "resolveModuleByProbablePath > should sort by extension priority": "open",
-    "resolveModuleByProbablePath > should preserve extension if specified in path": "open",
-    "resolveModuleByProbablePath > should prefer the candidate under the probable path when extensions tie": "open",
-    "resolveModuleByProbablePath > should keep candidate order when the probable path is the cwd": "open",
-    "resolveModuleByProbablePath > should return the exact match over a same-named file elsewhere": "open",
-    "getPlannedFilePaths > should return no paths without files": "open",
-    "toAliasedImport > should convert components path to aliased import": "open",
-    "toAliasedImport > should convert ui path to aliased import": "open",
-    "toAliasedImport > should collapse index files": "open",
-    "toAliasedImport > should return null when no matching alias found": "open",
-    "toAliasedImport > should handle nested directories": "open",
-    "toAliasedImport > should keep non-code file extensions": "open",
-    "toAliasedImport > should prefer longer matching paths": "open",
-    "toAliasedImport > should support tilde (~) alias prefix": "open",
-    "toAliasedImport > should support @shadcn alias prefix": "open",
-    "toAliasedImport > should support ~cn alias prefix": "open",
-    "toAliasedImport > should use project alias prefix when aliasKey is cwd": "open",
-    "toAliasedImport > should preserve extensions for package imports that target bare wildcards": "open",
-    "toAliasedImport > should strip extensions for package imports whose target already includes them": "open",
-    "toAliasedImport > should keep exact package import aliases for index files": "open",
-    "toAliasedImport > should prefer exact package import aliases over parent directory aliases": "open",
-    "toAliasedImport > should match a non-package alias root exactly": "open",
-    "toAliasedImport > should return null when the file is outside every alias root": "open",
-    "toAliasedImport > with a non-src alias root > should strip the alias root inferred from components.json": "open",
-    "toAliasedImport > with a non-src alias root > should strip the alias root from tsconfig paths": "open",
-    "toAliasedImport > with a non-src alias root > should keep src stripping when the alias root is src or cwd": "open",
-    "toAliasedImport > should return null when the matching alias is not configured": "open",
-    "toAliasedImport > should fall back to ../hooks/use-thing for exact package-import subpaths": "open",
-    "toAliasedImport > should fall back to ./use-thing for exact package-import subpaths": "open",
-    "toAliasedImport > should fall back to ../hooks/nested for exact package-import subpaths": "open",
-    "toAliasedImport > should fall back to ../hooks/data.json for exact package-import subpaths": "open",
-    "toAliasedImport > should return the bare root wildcard alias for the project root": "open",
-    "rewriteResolvedImportsInContent > rewrites a relocated alias import and keeps double quotes": "open",
-    "rewriteResolvedImportsInContent > keeps single quotes": "open",
-    "rewriteResolvedImportsInContent > keeps CRLF line endings": "open",
-    "rewriteResolvedImportsInContent > rewrites every matching import and leaves everything else untouched": "open",
-    "rewriteResolvedImportsInContent > does not rewrite export-from, dynamic import() or require()": "open",
-    "rewriteResolvedImportsInContent > escapes the literal's own quote character in rewritten specifiers": "open",
-    "rewriteResolvedImportsInContent > rewrites .d.ts files": "open",
-    "rewriteResolvedImportsInContent > returns the content unchanged when nothing can be rewritten": "open",
-    "rewriteResolvedImportsInContent > rewrites package-import aliases": "open",
-    "rewriteResolvedImportsInContent > falls back to configured aliases that tsconfig paths cannot resolve": "open",
-    "rewriteResolvedImportsInContent > rewrites imports for a non-src alias root": "open"
+    "resolveFilePath > should use target when provided": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath > 'should use target when provided'"
+    },
+    "resolveFilePath > should use nested target when provided": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath > 'should use nested target when provided'"
+    },
+    "resolveFilePath > should use home target (~) when provided": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath > 'should use home target (~) when provi…'"
+    },
+    "resolveFilePath > should resolve @components target aliases": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath > 'should resolve @components target ali…'"
+    },
+    "resolveFilePath > should resolve @ui target aliases": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath > 'should resolve @ui target aliases'"
+    },
+    "resolveFilePath > should resolve @lib target aliases": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath > 'should resolve @lib target aliases'"
+    },
+    "resolveFilePath > should resolve @hooks target aliases": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath > 'should resolve @hooks target aliases'"
+    },
+    "resolveFilePath > should resolve target aliases with package import backed aliases": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath > should resolve target aliases with package import backed aliases"
+    },
+    "resolveFilePath > should fall back to normal target resolution for unknown aliases": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath > should fall back to normal target resolution for unknown aliases"
+    },
+    "resolveFilePath > should not resolve embedded alias-like path segments": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath > should not resolve embedded alias-like path segments"
+    },
+    "resolveFilePath > should bypass page target mapping for target aliases": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath > should bypass page target mapping for target aliases"
+    },
+    "resolveFilePath > should reject target aliases that escape the alias root": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath > should reject target aliases that escape the alias root"
+    },
+    "resolveFilePath > should use src directory when provided": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath > 'should use src directory when provided'"
+    },
+    "resolveFilePath > should NOT use src directory for root files": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath > 'should NOT use src directory for root…'"
+    },
+    "resolveFilePath > should use src directory when isSrcDir is true": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath > 'should use src directory when isSrcDi…'"
+    },
+    "resolveFilePath > should strip src directory when isSrcDir is false": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath > 'should strip src directory when isSrc…'"
+    },
+    "resolveFilePath > should resolve registry:ui file types": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath > should resolve registry:ui file types"
+    },
+    "resolveFilePath > should resolve registry:component and registry:block file types": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath > should resolve registry:component and registry:block file types"
+    },
+    "resolveFilePath > should resolve registry:lib file types": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath > should resolve registry:lib file types"
+    },
+    "resolveFilePath > should resolve registry:hook file types": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath > should resolve registry:hook file types"
+    },
+    "resolveFilePath > should resolve registry:file file types": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath > should resolve registry:file file types"
+    },
+    "resolveFilePath > should resolve nested files": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath > should resolve nested files"
+    },
+    "resolveFilePath > should fall back to the components directory for registry:example without a target": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath > should fall back to the components directory for 'registry:example' without a target"
+    },
+    "resolveFilePath > should fall back to the components directory for registry:page without a target": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath > should fall back to the components directory for 'registry:page' without a target"
+    },
+    "resolveFilePath > should fall back to the components directory for registry:file without a target": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath > should fall back to the components directory for 'registry:file' without a target"
+    },
+    "resolveFilePath with custom path > should use custom file path for exact file target": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath with custom path > should use custom file path for exact file target"
+    },
+    "resolveFilePath with custom path > should use custom directory path and strip type prefix": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath with custom path > should use custom directory path and strip type prefix"
+    },
+    "resolveFilePath with custom path > should strip nested paths when using custom directory": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath with custom path > should strip nested paths when using custom directory"
+    },
+    "resolveFilePath with custom path > should handle lib files with custom directory": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath with custom path > should handle lib files with custom directory"
+    },
+    "resolveFilePath with custom path > should handle hooks with custom directory": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath with custom path > should handle hooks with custom directory"
+    },
+    "resolveFilePath with custom path > should use custom file path with different extension": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath with custom path > should use custom file path with different extension"
+    },
+    "resolveFilePath with custom path > should not use custom path when not provided": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath with custom path > should not use custom path when not provided"
+    },
+    "resolveFilePath with custom path > should support any file extension for file paths": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath with custom path > should support any file extension for file paths"
+    },
+    "resolveFilePath with custom path > decides file or directory from the last segment of /foo/bar/custom/.env": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath with custom path > decides file or directory from the last segment of /foo/bar/custom/.env"
+    },
+    "resolveFilePath with custom path > decides file or directory from the last segment of /foo/bar/v1.2/custom": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath with custom path > decides file or directory from the last segment of /foo/bar/v1.2/custom"
+    },
+    "resolveFilePath with custom path > decides file or directory from the last segment of /foo/bar/custom/": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath with custom path > decides file or directory from the last segment of /foo/bar/custom/"
+    },
+    "resolveFilePath with custom path > decides file or directory from the last segment of /foo/bar/custom.": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath with custom path > decides file or directory from the last segment of /foo/bar/custom."
+    },
+    "resolveFilePath with custom path > decides file or directory from the last segment of /foo/bar/v1.2\\custom": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath with custom path > decides file or directory from the last segment of /foo/bar/v1.2\\custom"
+    },
+    "resolveFilePath with framework > should not resolve for unknown or unsupported framework": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveFilePath with framework > should not resolve for unknown or unsupported framework"
+    },
+    "resolveFilePath with framework > should resolve for next-app": {
+      "excluded": "It is the page or file convention of another framework. The pages of StatoSphere are tested in the same suite."
+    },
+    "resolveFilePath with framework > should resolve for next-pages": {
+      "excluded": "It is the page or file convention of another framework. The pages of StatoSphere are tested in the same suite."
+    },
+    "resolveFilePath with framework > should resolve for react-router": {
+      "excluded": "It is the page or file convention of another framework. The pages of StatoSphere are tested in the same suite."
+    },
+    "resolveFilePath with framework > should resolve for laravel": {
+      "excluded": "It is the page or file convention of another framework. The pages of StatoSphere are tested in the same suite."
+    },
+    "findCommonRoot > should find the common root of sibling files": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > findCommonRoot > 'should find the common root of siblin…'"
+    },
+    "findCommonRoot > should find common root with nested structures": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > findCommonRoot > 'should find common root with nested s…'"
+    },
+    "findCommonRoot > should handle single file in paths": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > findCommonRoot > 'should handle single file in paths'"
+    },
+    "findCommonRoot > should handle root level files": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > findCommonRoot > 'should handle root level files'"
+    },
+    "findCommonRoot > should handle unrelated paths": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > findCommonRoot > 'should handle unrelated paths'"
+    },
+    "resolveNestedFilePath > should resolve path after common components directory": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveNestedFilePath > 'should resolve path after common comp…'"
+    },
+    "resolveNestedFilePath > should handle different directory depths": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveNestedFilePath > 'should handle different directory dep…'"
+    },
+    "resolveNestedFilePath > should handle nested component paths": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveNestedFilePath > 'should handle nested component paths'"
+    },
+    "resolveNestedFilePath > should return the file path if no common directory": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveNestedFilePath > 'should return the file path if no com…'"
+    },
+    "resolveNestedFilePath > should handle paths with multiple common directories": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveNestedFilePath > 'should handle paths with multiple com…'"
+    },
+    "updateFiles > should create missing files": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > updateFiles > should create missing files"
+    },
+    "updateFiles > should skip existing files if same content": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > updateFiles > should skip existing files if same content"
+    },
+    "updateFiles > should skip existing files without prompting when non-interactive": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > updateFiles > should skip existing files without prompting when non-interactive"
+    },
+    "updateFiles > should update file if different content": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > updateFiles > should update file if different content"
+    },
+    "updateFiles > should rewrite exact package-import subpaths to valid relative imports": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > updateFiles > should rewrite exact package-import subpaths to valid relative imports"
+    },
+    "updateFiles > should preserve skipped package-import files in non-interactive mode": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > updateFiles > should preserve skipped package-import files in non-interactive mode"
+    },
+    "updateFiles > should remove temporary source files after rewriting content": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > updateFiles > should remove temporary source files after rewriting content"
+    },
+    "updateFiles > should return each call's own content when reusing one project": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > updateFiles > should return each call's own content when reusing one project"
+    },
+    "updateFiles > should mark .env file as created when it doesn't exist": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > updateFiles > should mark .env file as created when it doesn't exist"
+    },
+    "updateFiles > should rewrite app-local files to workspace utils aliases in monorepos without tsconfig paths": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > updateFiles > should rewrite app-local files to workspace utils aliases in monorepos without tsconfig paths"
+    },
+    "updateFiles > should mark .env file as updated when merging content": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > updateFiles > should mark .env file as updated when merging content"
+    },
+    "updateFiles > should use .env.local when .env doesn't exist": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > updateFiles > should use .env.local when .env doesn't exist"
+    },
+    "updateFiles > should use existing .env when target is .env.local but doesn't exist": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > updateFiles > should use existing .env when target is .env.local but doesn't exist"
+    },
+    "updateFiles > should create .env when no env variants exist": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > updateFiles > should create .env when no env variants exist"
+    },
+    "updateFiles > should place first file at custom file path": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > updateFiles > should place first file at custom file path"
+    },
+    "updateFiles > should place all files in custom directory": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > updateFiles > should place all files in custom directory"
+    },
+    "updateFiles > should only apply file path to first file": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > updateFiles > should only apply file path to first file"
+    },
+    "updateFiles > should preserve 'use client' directive for universal item files (registry:file)": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > updateFiles > should preserve 'use client' directive for universal item files (registry:file)"
+    },
+    "updateFiles > should preserve 'use client' directive for universal item files (registry:item)": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > updateFiles > should preserve 'use client' directive for universal item files (registry:item)"
+    },
+    "updateFiles > should remove 'use client' directive for non-universal item files when rsc is false": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > updateFiles > should remove 'use client' directive for non-universal item files when rsc is false"
+    },
+    "updateFiles > should return empty results when there are no files": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > updateFiles > should return empty results when there are no files"
+    },
+    "updateFiles > should ignore files without content": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > updateFiles > should ignore files without content"
+    },
+    "updateFiles > should silently drop pages for frameworks without page support": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > updateFiles > should silently drop pages for frameworks without page support"
+    },
+    "updateFiles > should write .jsx and .js files when tsx is disabled": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > updateFiles > should write .tsx and .ts files when tsx is disabled",
+      "difference": "The StatoSphere compiler needs types, so the files keep them and their extension."
+    },
+    "updateFiles > should throw when the target path is an existing directory": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > updateFiles > should throw when the target path is an existing directory"
+    },
+    "updateFiles > should skip existing files when the overwrite prompt is declined": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > updateFiles > should skip existing files when the overwrite prompt is declined"
+    },
+    "updateFiles > should overwrite existing files when the overwrite prompt is accepted": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > updateFiles > should overwrite existing files when the overwrite prompt is accepted"
+    },
+    "updateFiles > should prompt without a root spinner": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > updateFiles > should prompt without a root spinner"
+    },
+    "updateFiles > should log created, updated, skipped files and added env vars when not silent": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > updateFiles > should log created, updated, skipped files and added env vars when not silent"
+    },
+    "updateFiles > should skip existing .env files when no new keys are added": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > updateFiles > should skip existing .env files when no new keys are added"
+    },
+    "updateFiles > should skip an existing lib/utils.ts in laravel projects": {
+      "excluded": "It is the page or file convention of another framework. The pages of StatoSphere are tested in the same suite."
+    },
+    "updateFiles > should write root middleware as proxy.ts for next ^16.0.0": {
+      "excluded": "It is the page or file convention of another framework. The pages of StatoSphere are tested in the same suite."
+    },
+    "updateFiles > should write root middleware as middleware.ts for next 15.2.0": {
+      "excluded": "It is the page or file convention of another framework. The pages of StatoSphere are tested in the same suite."
+    },
+    "updateFiles > should rewrite written files on disk and skip .d.ts files": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > updateFiles > should rewrite written files on disk and skip .d.ts files"
+    },
+    "updateFiles > should write the exact relative import for exact package-import subpaths": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > updateFiles > should write the exact relative import for exact package-import subpaths"
+    },
+    "updateFiles > should not rewrite written files when tsconfig cannot be loaded": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > updateFiles > should not rewrite written files when tsconfig cannot be loaded"
+    },
+    "updateFiles > should write the exact workspace utils import in monorepos without tsconfig paths": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > updateFiles > should write the exact workspace utils import in monorepos without tsconfig paths"
+    },
+    "resolveModuleByProbablePath > should resolve exact file match in provided files list": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveModuleByProbablePath > should resolve exact file match in provided files list"
+    },
+    "resolveModuleByProbablePath > should resolve index file": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveModuleByProbablePath > should resolve index file"
+    },
+    "resolveModuleByProbablePath > should try different extensions": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveModuleByProbablePath > should try different extensions"
+    },
+    "resolveModuleByProbablePath > should fallback to basename matching": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveModuleByProbablePath > should fallback to basename matching"
+    },
+    "resolveModuleByProbablePath > should return null when file not found": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveModuleByProbablePath > should return null when file not found"
+    },
+    "resolveModuleByProbablePath > should sort by extension priority": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveModuleByProbablePath > should sort by extension priority"
+    },
+    "resolveModuleByProbablePath > should preserve extension if specified in path": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveModuleByProbablePath > should preserve extension if specified in path"
+    },
+    "resolveModuleByProbablePath > should prefer the candidate under the probable path when extensions tie": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveModuleByProbablePath > should prefer the candidate under the probable path when extensions tie"
+    },
+    "resolveModuleByProbablePath > should keep candidate order when the probable path is the cwd": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveModuleByProbablePath > should keep candidate order when the probable path is the cwd"
+    },
+    "resolveModuleByProbablePath > should return the exact match over a same-named file elsewhere": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > resolveModuleByProbablePath > should return the exact match over a same-named file elsewhere"
+    },
+    "getPlannedFilePaths > should return no paths without files": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > getPlannedFilePaths > should return no paths without files"
+    },
+    "toAliasedImport > should convert components path to aliased import": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > toAliasedImport > should convert components path to aliased import"
+    },
+    "toAliasedImport > should convert ui path to aliased import": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > toAliasedImport > should convert ui path to aliased import"
+    },
+    "toAliasedImport > should collapse index files": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > toAliasedImport > should collapse index files"
+    },
+    "toAliasedImport > should return null when no matching alias found": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > toAliasedImport > should return null when no matching alias found"
+    },
+    "toAliasedImport > should handle nested directories": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > toAliasedImport > should handle nested directories"
+    },
+    "toAliasedImport > should keep non-code file extensions": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > toAliasedImport > should keep non-code file extensions"
+    },
+    "toAliasedImport > should prefer longer matching paths": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > toAliasedImport > should prefer longer matching paths"
+    },
+    "toAliasedImport > should support tilde (~) alias prefix": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > toAliasedImport > should support tilde (~) alias prefix"
+    },
+    "toAliasedImport > should support @shadcn alias prefix": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > toAliasedImport > should support @statosphere alias prefix"
+    },
+    "toAliasedImport > should support ~cn alias prefix": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > toAliasedImport > should support ~cn alias prefix"
+    },
+    "toAliasedImport > should use project alias prefix when aliasKey is cwd": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > toAliasedImport > should use project alias prefix when aliasKey is cwd"
+    },
+    "toAliasedImport > should preserve extensions for package imports that target bare wildcards": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > toAliasedImport > should preserve extensions for package imports that target bare wildcards"
+    },
+    "toAliasedImport > should strip extensions for package imports whose target already includes them": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > toAliasedImport > should strip extensions for package imports whose target already includes them"
+    },
+    "toAliasedImport > should keep exact package import aliases for index files": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > toAliasedImport > should keep exact package import aliases for index files"
+    },
+    "toAliasedImport > should prefer exact package import aliases over parent directory aliases": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > toAliasedImport > should prefer exact package import aliases over parent directory aliases"
+    },
+    "toAliasedImport > should match a non-package alias root exactly": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > toAliasedImport > should match a non-package alias root exactly"
+    },
+    "toAliasedImport > should return null when the file is outside every alias root": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > toAliasedImport > should return null when the file is outside every alias root"
+    },
+    "toAliasedImport > with a non-src alias root > should strip the alias root inferred from components.json": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > toAliasedImport > with a non-src alias root > should strip the alias root inferred from components.json"
+    },
+    "toAliasedImport > with a non-src alias root > should strip the alias root from tsconfig paths": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > toAliasedImport > with a non-src alias root > should strip the alias root from tsconfig paths"
+    },
+    "toAliasedImport > with a non-src alias root > should keep src stripping when the alias root is src or cwd": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > toAliasedImport > with a non-src alias root > should keep src stripping when the alias root is src or cwd"
+    },
+    "toAliasedImport > should return null when the matching alias is not configured": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > toAliasedImport > should return null when the matching alias is not configured"
+    },
+    "toAliasedImport > should fall back to ../hooks/use-thing for exact package-import subpaths": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > toAliasedImport > should fall back to '../hooks/use-thing' for exact package-import subpaths"
+    },
+    "toAliasedImport > should fall back to ./use-thing for exact package-import subpaths": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > toAliasedImport > should fall back to './use-thing' for exact package-import subpaths"
+    },
+    "toAliasedImport > should fall back to ../hooks/nested for exact package-import subpaths": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > toAliasedImport > should fall back to '../hooks/nested' for exact package-import subpaths"
+    },
+    "toAliasedImport > should fall back to ../hooks/data.json for exact package-import subpaths": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > toAliasedImport > should fall back to '../hooks/data.json' for exact package-import subpaths"
+    },
+    "toAliasedImport > should return the bare root wildcard alias for the project root": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > toAliasedImport > should return the bare root wildcard alias for the project root"
+    },
+    "rewriteResolvedImportsInContent > rewrites a relocated alias import and keeps double quotes": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > rewriteResolvedImportsInContent > rewrites a relocated alias import and keeps double quotes"
+    },
+    "rewriteResolvedImportsInContent > keeps single quotes": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > rewriteResolvedImportsInContent > keeps single quotes"
+    },
+    "rewriteResolvedImportsInContent > keeps CRLF line endings": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > rewriteResolvedImportsInContent > keeps CRLF line endings"
+    },
+    "rewriteResolvedImportsInContent > rewrites every matching import and leaves everything else untouched": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > rewriteResolvedImportsInContent > rewrites every matching import and leaves everything else untouched"
+    },
+    "rewriteResolvedImportsInContent > does not rewrite export-from, dynamic import() or require()": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > rewriteResolvedImportsInContent > does not rewrite export-from, dynamic import() or require()"
+    },
+    "rewriteResolvedImportsInContent > escapes the literal's own quote character in rewritten specifiers": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > rewriteResolvedImportsInContent > escapes the literal's own quote character in rewritten specifiers"
+    },
+    "rewriteResolvedImportsInContent > rewrites .d.ts files": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > rewriteResolvedImportsInContent > rewrites .d.ts files"
+    },
+    "rewriteResolvedImportsInContent > returns the content unchanged when nothing can be rewritten": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > rewriteResolvedImportsInContent > returns the content unchanged when nothing can be rewritten"
+    },
+    "rewriteResolvedImportsInContent > rewrites package-import aliases": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > rewriteResolvedImportsInContent > rewrites package-import aliases"
+    },
+    "rewriteResolvedImportsInContent > falls back to configured aliases that tsconfig paths cannot resolve": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > rewriteResolvedImportsInContent > falls back to configured aliases that tsconfig paths cannot resolve"
+    },
+    "rewriteResolvedImportsInContent > rewrites imports for a non-src alias root": {
+      "ported": "packages/cli/test/updaters/update-files.test.ts > rewriteResolvedImportsInContent > rewrites imports for a non-src alias root"
+    }
   }
 }

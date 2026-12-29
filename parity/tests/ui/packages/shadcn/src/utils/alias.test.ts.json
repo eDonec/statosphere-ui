@@ -1,13 +1,29 @@
 {
   "source": "packages/shadcn/src/utils/alias.test.ts",
   "cases": {
-    "deriveAliasFromComponents > derives ui aliases from components": "open",
-    "deriveAliasFromComponents > derives utils aliases from lib aliases": "open",
-    "deriveAliasFromComponents > derives sibling lib and hooks aliases from components": "open",
-    "deriveAliasFromComponents > returns an empty string when components alias has no sibling base": "open",
-    "getInitAliasDefaults > derives standard aliases from components": "open",
-    "getInitAliasDefaults > derives package import aliases from #components": "open",
-    "getInitAliasDefaults > derives sibling aliases for nested custom aliases": "open",
-    "getInitAliasDefaults > preserves existing aliases when components alias is unchanged": "open"
+    "deriveAliasFromComponents > derives ui aliases from components": {
+      "ported": "packages/cli/test/utils/alias.test.ts > deriveAliasFromComponents > derives ui aliases from components"
+    },
+    "deriveAliasFromComponents > derives utils aliases from lib aliases": {
+      "ported": "packages/cli/test/utils/alias.test.ts > deriveAliasFromComponents > derives utils aliases from lib aliases"
+    },
+    "deriveAliasFromComponents > derives sibling lib and hooks aliases from components": {
+      "ported": "packages/cli/test/utils/alias.test.ts > deriveAliasFromComponents > derives sibling lib and hooks aliases from components"
+    },
+    "deriveAliasFromComponents > returns an empty string when components alias has no sibling base": {
+      "ported": "packages/cli/test/utils/alias.test.ts > deriveAliasFromComponents > returns an empty string when components alias has no sibling base"
+    },
+    "getInitAliasDefaults > derives standard aliases from components": {
+      "ported": "packages/cli/test/utils/alias.test.ts > getInitAliasDefaults > derives standard aliases from components"
+    },
+    "getInitAliasDefaults > derives package import aliases from #components": {
+      "ported": "packages/cli/test/utils/alias.test.ts > getInitAliasDefaults > derives package import aliases from #components"
+    },
+    "getInitAliasDefaults > derives sibling aliases for nested custom aliases": {
+      "ported": "packages/cli/test/utils/alias.test.ts > getInitAliasDefaults > derives sibling aliases for nested custom aliases"
+    },
+    "getInitAliasDefaults > preserves existing aliases when components alias is unchanged": {
+      "ported": "packages/cli/test/utils/alias.test.ts > getInitAliasDefaults > preserves existing aliases when components alias is unchanged"
+    }
   }
 }

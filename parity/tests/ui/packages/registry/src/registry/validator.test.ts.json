@@ -1,14 +1,32 @@
 {
   "source": "packages/registry/src/registry/validator.test.ts",
   "cases": {
-    "extractEnvVarsFromRegistryConfig > should extract vars from string config": "open",
-    "extractEnvVarsFromRegistryConfig > should extract vars from object config": "open",
-    "extractEnvVarsFromRegistryConfig > should handle config without params or headers": "open",
-    "validateRegistryConfig > built-in registries > should not throw for @shadcn since it's now a built-in registry": "open",
-    "validateRegistryConfig > built-in registries > should not throw for non-built-in registry names": "open",
-    "validateRegistryConfig > built-in registries > should not throw for similar but different registry names": "open",
-    "validateRegistryConfig > should pass when all env vars are set": "open",
-    "validateRegistryConfig > should throw when env vars are missing": "open",
-    "validateRegistryConfig > should list all missing variables": "open"
+    "extractEnvVarsFromRegistryConfig > should extract vars from string config": {
+      "ported": "packages/cli/test/registry/validator.test.ts > extractEnvVarsFromRegistryConfig > should extract vars from string config"
+    },
+    "extractEnvVarsFromRegistryConfig > should extract vars from object config": {
+      "ported": "packages/cli/test/registry/validator.test.ts > extractEnvVarsFromRegistryConfig > should extract vars from object config"
+    },
+    "extractEnvVarsFromRegistryConfig > should handle config without params or headers": {
+      "ported": "packages/cli/test/registry/validator.test.ts > extractEnvVarsFromRegistryConfig > should handle config without params or headers"
+    },
+    "validateRegistryConfig > built-in registries > should not throw for @shadcn since it's now a built-in registry": {
+      "ported": "packages/cli/test/registry/validator.test.ts > validateRegistryConfig > built-in registries > should not throw for @statosphere since it's now a built-in registry"
+    },
+    "validateRegistryConfig > built-in registries > should not throw for non-built-in registry names": {
+      "ported": "packages/cli/test/registry/validator.test.ts > validateRegistryConfig > built-in registries > should not throw for non-built-in registry names"
+    },
+    "validateRegistryConfig > built-in registries > should not throw for similar but different registry names": {
+      "ported": "packages/cli/test/registry/validator.test.ts > validateRegistryConfig > built-in registries > should not throw for similar but different registry names"
+    },
+    "validateRegistryConfig > should pass when all env vars are set": {
+      "ported": "packages/cli/test/registry/validator.test.ts > validateRegistryConfig > should pass when all env vars are set"
+    },
+    "validateRegistryConfig > should throw when env vars are missing": {
+      "ported": "packages/cli/test/registry/validator.test.ts > validateRegistryConfig > should throw when env vars are missing"
+    },
+    "validateRegistryConfig > should list all missing variables": {
+      "ported": "packages/cli/test/registry/validator.test.ts > validateRegistryConfig > should list all missing variables"
+    }
   }
 }

@@ -1,38 +1,104 @@
 {
   "source": "packages/registry/src/registry/github-cli.test.ts",
   "cases": {
-    "github-cli > getEnvGitHubToken > returns null when no token is configured": "open",
-    "github-cli > getEnvGitHubToken > prefers GH_TOKEN over GITHUB_TOKEN": "open",
-    "github-cli > getEnvGitHubToken > trims token values": "open",
-    "github-cli > getEnvGitHubToken > falls back to a valid second variable when the first is unsafe": "open",
-    "github-cli > getEnvGitHubToken > rejects tokens with control characters": "open",
-    "github-cli > getEnvGitHubToken > reads through the scoped registry context env": "open",
-    "github-cli > getEnvGitHubToken > does not fall back to process.env when a context env is set": "open",
-    "github-cli > fetchGitHubFileViaGh > invokes gh with pinned hostname, fixed headers, and a hermetic env": "open",
-    "github-cli > fetchGitHubFileViaGh > scrubs inherited gh env vars even when set in the parent": "open",
-    "github-cli > fetchGitHubFileViaGh > encodes path segments without encoding separators": "open",
-    "github-cli > fetchGitHubFileViaGh > classifies a missing gh binary": "open",
-    "github-cli > fetchGitHubFileViaGh > classifies a timeout": "open",
-    "github-cli > fetchGitHubFileViaGh > classifies an unauthenticated gh": "open",
-    "github-cli > fetchGitHubFileViaGh > parses a validated HTTP status from gh stderr": "open",
-    "github-cli > fetchGitHubFileViaGh > treats unknown stderr as a generic network failure": "open",
-    "github-cli > fetchGitHubFileViaGh > never leaks subprocess output into the sanitized failure": "open",
-    "github-cli > fetchGitHubFileViaGh > bounds concurrent gh processes to eight": "open",
-    "github-cli > fetchGitHubFileViaRest > sends the token to api.github.com with the raw media type": "open",
-    "github-cli > fetchGitHubFileViaRest > classifies HTTP failures without leaking the token": "open",
-    "github-cli > fetchGitHubFileViaRest > rejects oversized files by content length": "open",
-    "github-cli > readGitHubResponseTextWithLimit > reads a body within the limit": "open",
-    "github-cli > readGitHubResponseTextWithLimit > rejects a streamed body that crosses the limit": "open",
-    "github-cli > resolveGitHubRefViaAuth (token mode) > prefers the branch when a branch and tag share a name": "open",
-    "github-cli > resolveGitHubRefViaAuth (token mode) > falls back to the tag only on a branch 404": "open",
-    "github-cli > resolveGitHubRefViaAuth (token mode) > treats a non-404 branch failure as terminal": "open",
-    "github-cli > resolveGitHubRefViaAuth (token mode) > resolves HEAD through the commits endpoint": "open",
-    "github-cli > resolveGitHubRefViaAuth (token mode) > resolves fully qualified branch and tag refs directly": "open",
-    "github-cli > resolveGitHubRefViaAuth (token mode) > resolves other qualified refs through the git refs API with tag peeling": "open",
-    "github-cli > resolveGitHubRefViaAuth (token mode) > encodes unsafe ref characters": "open",
-    "github-cli > resolveGitHubRefViaAuth (token mode) > rejects malformed SHAs from the API": "open",
-    "github-cli > resolveGitHubRefViaAuth (gh mode) > resolves through gh api and validates the SHA": "open",
-    "github-cli > resolveGitHubRefViaAuth (gh mode) > rejects unparseable gh output": "open",
-    "github-cli > encodeGitHubPath > encodes segments and preserves separators": "open"
+    "github-cli > getEnvGitHubToken > returns null when no token is configured": {
+      "ported": "packages/cli/test/registry/github-cli.test.ts > github-cli > getEnvGitHubToken > returns null when no token is configured"
+    },
+    "github-cli > getEnvGitHubToken > prefers GH_TOKEN over GITHUB_TOKEN": {
+      "ported": "packages/cli/test/registry/github-cli.test.ts > github-cli > getEnvGitHubToken > prefers GH_TOKEN over GITHUB_TOKEN"
+    },
+    "github-cli > getEnvGitHubToken > trims token values": {
+      "ported": "packages/cli/test/registry/github-cli.test.ts > github-cli > getEnvGitHubToken > trims token values"
+    },
+    "github-cli > getEnvGitHubToken > falls back to a valid second variable when the first is unsafe": {
+      "ported": "packages/cli/test/registry/github-cli.test.ts > github-cli > getEnvGitHubToken > falls back to a valid second variable when the first is unsafe"
+    },
+    "github-cli > getEnvGitHubToken > rejects tokens with control characters": {
+      "ported": "packages/cli/test/registry/github-cli.test.ts > github-cli > getEnvGitHubToken > rejects tokens with control characters"
+    },
+    "github-cli > getEnvGitHubToken > reads through the scoped registry context env": {
+      "ported": "packages/cli/test/registry/github-cli.test.ts > github-cli > getEnvGitHubToken > reads through the scoped registry context env"
+    },
+    "github-cli > getEnvGitHubToken > does not fall back to process.env when a context env is set": {
+      "ported": "packages/cli/test/registry/github-cli.test.ts > github-cli > getEnvGitHubToken > does not fall back to process.env when a context env is set"
+    },
+    "github-cli > fetchGitHubFileViaGh > invokes gh with pinned hostname, fixed headers, and a hermetic env": {
+      "ported": "packages/cli/test/registry/github-cli.test.ts > github-cli > fetchGitHubFileViaGh > invokes gh with pinned hostname, fixed headers, and a hermetic env"
+    },
+    "github-cli > fetchGitHubFileViaGh > scrubs inherited gh env vars even when set in the parent": {
+      "ported": "packages/cli/test/registry/github-cli.test.ts > github-cli > fetchGitHubFileViaGh > scrubs inherited gh env vars even when set in the parent"
+    },
+    "github-cli > fetchGitHubFileViaGh > encodes path segments without encoding separators": {
+      "ported": "packages/cli/test/registry/github-cli.test.ts > github-cli > fetchGitHubFileViaGh > encodes path segments without encoding separators"
+    },
+    "github-cli > fetchGitHubFileViaGh > classifies a missing gh binary": {
+      "ported": "packages/cli/test/registry/github-cli.test.ts > github-cli > fetchGitHubFileViaGh > classifies a missing gh binary"
+    },
+    "github-cli > fetchGitHubFileViaGh > classifies a timeout": {
+      "ported": "packages/cli/test/registry/github-cli.test.ts > github-cli > fetchGitHubFileViaGh > classifies a timeout"
+    },
+    "github-cli > fetchGitHubFileViaGh > classifies an unauthenticated gh": {
+      "ported": "packages/cli/test/registry/github-cli.test.ts > github-cli > fetchGitHubFileViaGh > classifies an unauthenticated gh"
+    },
+    "github-cli > fetchGitHubFileViaGh > parses a validated HTTP status from gh stderr": {
+      "ported": "packages/cli/test/registry/github-cli.test.ts > github-cli > fetchGitHubFileViaGh > parses a validated HTTP status from gh stderr"
+    },
+    "github-cli > fetchGitHubFileViaGh > treats unknown stderr as a generic network failure": {
+      "ported": "packages/cli/test/registry/github-cli.test.ts > github-cli > fetchGitHubFileViaGh > treats unknown stderr as a generic network failure"
+    },
+    "github-cli > fetchGitHubFileViaGh > never leaks subprocess output into the sanitized failure": {
+      "ported": "packages/cli/test/registry/github-cli.test.ts > github-cli > fetchGitHubFileViaGh > never leaks subprocess output into the sanitized failure"
+    },
+    "github-cli > fetchGitHubFileViaGh > bounds concurrent gh processes to eight": {
+      "ported": "packages/cli/test/registry/github-cli.test.ts > github-cli > fetchGitHubFileViaGh > bounds concurrent gh processes to eight"
+    },
+    "github-cli > fetchGitHubFileViaRest > sends the token to api.github.com with the raw media type": {
+      "ported": "packages/cli/test/registry/github-cli.test.ts > github-cli > fetchGitHubFileViaRest > sends the token to api.github.com with the raw media type"
+    },
+    "github-cli > fetchGitHubFileViaRest > classifies HTTP failures without leaking the token": {
+      "ported": "packages/cli/test/registry/github-cli.test.ts > github-cli > fetchGitHubFileViaRest > classifies HTTP failures without leaking the token"
+    },
+    "github-cli > fetchGitHubFileViaRest > rejects oversized files by content length": {
+      "ported": "packages/cli/test/registry/github-cli.test.ts > github-cli > fetchGitHubFileViaRest > rejects oversized files by content length"
+    },
+    "github-cli > readGitHubResponseTextWithLimit > reads a body within the limit": {
+      "ported": "packages/cli/test/registry/github-cli.test.ts > github-cli > readGitHubResponseTextWithLimit > reads a body within the limit"
+    },
+    "github-cli > readGitHubResponseTextWithLimit > rejects a streamed body that crosses the limit": {
+      "ported": "packages/cli/test/registry/github-cli.test.ts > github-cli > readGitHubResponseTextWithLimit > rejects a streamed body that crosses the limit"
+    },
+    "github-cli > resolveGitHubRefViaAuth (token mode) > prefers the branch when a branch and tag share a name": {
+      "ported": "packages/cli/test/registry/github-cli.test.ts > github-cli > resolveGitHubRefViaAuth (token mode) > prefers the branch when a branch and tag share a name"
+    },
+    "github-cli > resolveGitHubRefViaAuth (token mode) > falls back to the tag only on a branch 404": {
+      "ported": "packages/cli/test/registry/github-cli.test.ts > github-cli > resolveGitHubRefViaAuth (token mode) > falls back to the tag only on a branch 404"
+    },
+    "github-cli > resolveGitHubRefViaAuth (token mode) > treats a non-404 branch failure as terminal": {
+      "ported": "packages/cli/test/registry/github-cli.test.ts > github-cli > resolveGitHubRefViaAuth (token mode) > treats a non-404 branch failure as terminal"
+    },
+    "github-cli > resolveGitHubRefViaAuth (token mode) > resolves HEAD through the commits endpoint": {
+      "ported": "packages/cli/test/registry/github-cli.test.ts > github-cli > resolveGitHubRefViaAuth (token mode) > resolves HEAD through the commits endpoint"
+    },
+    "github-cli > resolveGitHubRefViaAuth (token mode) > resolves fully qualified branch and tag refs directly": {
+      "ported": "packages/cli/test/registry/github-cli.test.ts > github-cli > resolveGitHubRefViaAuth (token mode) > resolves fully qualified branch and tag refs directly"
+    },
+    "github-cli > resolveGitHubRefViaAuth (token mode) > resolves other qualified refs through the git refs API with tag peeling": {
+      "ported": "packages/cli/test/registry/github-cli.test.ts > github-cli > resolveGitHubRefViaAuth (token mode) > resolves other qualified refs through the git refs API with tag peeling"
+    },
+    "github-cli > resolveGitHubRefViaAuth (token mode) > encodes unsafe ref characters": {
+      "ported": "packages/cli/test/registry/github-cli.test.ts > github-cli > resolveGitHubRefViaAuth (token mode) > encodes unsafe ref characters"
+    },
+    "github-cli > resolveGitHubRefViaAuth (token mode) > rejects malformed SHAs from the API": {
+      "ported": "packages/cli/test/registry/github-cli.test.ts > github-cli > resolveGitHubRefViaAuth (token mode) > rejects malformed SHAs from the API"
+    },
+    "github-cli > resolveGitHubRefViaAuth (gh mode) > resolves through gh api and validates the SHA": {
+      "ported": "packages/cli/test/registry/github-cli.test.ts > github-cli > resolveGitHubRefViaAuth (gh mode) > resolves through gh api and validates the SHA"
+    },
+    "github-cli > resolveGitHubRefViaAuth (gh mode) > rejects unparseable gh output": {
+      "ported": "packages/cli/test/registry/github-cli.test.ts > github-cli > resolveGitHubRefViaAuth (gh mode) > rejects unparseable gh output"
+    },
+    "github-cli > encodeGitHubPath > encodes segments and preserves separators": {
+      "ported": "packages/cli/test/registry/github-cli.test.ts > github-cli > encodeGitHubPath > encodes segments and preserves separators"
+    }
   }
 }

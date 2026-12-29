@@ -1,10 +1,20 @@
 {
   "source": "packages/shadcn/src/utils/create-project.test.ts",
   "cases": {
-    "createProject > should create a Next.js project with default options": "open",
-    "createProject > should create a monorepo project with --monorepo flag": "open",
-    "createProject > should force next template for remote components": "open",
-    "createProject > should throw error if project path already exists": "open",
-    "createProject > should throw error if path is not writable": "open"
+    "createProject > should create a Next.js project with default options": {
+      "ported": "packages/cli/test/utils/create-project.test.ts > createProject > should create a project with default options"
+    },
+    "createProject > should create a monorepo project with --monorepo flag": {
+      "ported": "packages/cli/test/utils/create-project.test.ts > createProject > should create a monorepo project with --monorepo flag"
+    },
+    "createProject > should force next template for remote components": {
+      "excluded": "It picks Next.js for components of v0 URLs. There is one template."
+    },
+    "createProject > should throw error if project path already exists": {
+      "ported": "packages/cli/test/utils/create-project.test.ts > createProject > should throw error if project path already exists"
+    },
+    "createProject > should throw error if path is not writable": {
+      "ported": "packages/cli/test/utils/create-project.test.ts > createProject > should throw error if path is not writable"
+    }
   }
 }

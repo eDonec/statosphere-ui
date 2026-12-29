@@ -1,10 +1,20 @@
 {
   "source": "packages/shadcn/src/commands/docs.test.ts",
   "cases": {
-    "resolveDocsBase > accepts aria explicitly": "open",
-    "resolveDocsBase > infers aria from the project style": "open",
-    "resolveDocsBase > rejects unsupported bases": "open",
-    "normalizeLinks > points ui.shadcn.com links at SHADCN_URL": "open",
-    "normalizeLinks > leaves other hosts alone": "open"
+    "resolveDocsBase > accepts aria explicitly": {
+      "excluded": "The port has one base library, so there is no base to choose or to infer."
+    },
+    "resolveDocsBase > infers aria from the project style": {
+      "excluded": "The port has one base library, so there is no base to choose or to infer."
+    },
+    "resolveDocsBase > rejects unsupported bases": {
+      "excluded": "The port has one base library, so there is no base to choose or to infer."
+    },
+    "normalizeLinks > points ui.shadcn.com links at SHADCN_URL": {
+      "ported": "packages/cli/test/commands/docs.test.ts > normalizeLinks > points ui.statosphere.dev links at SITE_URL"
+    },
+    "normalizeLinks > leaves other hosts alone": {
+      "ported": "packages/cli/test/commands/docs.test.ts > normalizeLinks > leaves other hosts alone"
+    }
   }
 }

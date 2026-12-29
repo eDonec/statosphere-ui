@@ -1,73 +1,209 @@
 {
   "source": "packages/registry/src/transformers/transform-icons.test.ts",
   "cases": {
-    "transformIconPlaceholder > lucide library > transforms IconPlaceholder to icon component": "open",
-    "transformIconPlaceholder > lucide library > preserves className and other props": "open",
-    "transformIconPlaceholder > lucide library > handles multiple icons": "open",
-    "transformIconPlaceholder > lucide library > preserves semicolons": "open",
-    "transformIconPlaceholder > tabler library > transforms IconPlaceholder to icon component": "open",
-    "transformIconPlaceholder > tabler library > preserves className and other props": "open",
-    "transformIconPlaceholder > tabler library > handles multiple icons": "open",
-    "transformIconPlaceholder > tabler library > preserves semicolons": "open",
-    "transformIconPlaceholder > hugeicons library > transforms IconPlaceholder to HugeiconsIcon wrapper": "open",
-    "transformIconPlaceholder > hugeicons library > preserves className and other props": "open",
-    "transformIconPlaceholder > hugeicons library > does not add strokeWidth if already present": "open",
-    "transformIconPlaceholder > hugeicons library > handles multiple icons": "open",
-    "transformIconPlaceholder > does not transform when iconLibrary is not set": "open",
-    "transformIconPlaceholder > skips icons when library prop is not provided": "open",
-    "transformIconPlaceholder > handles props with spaces in values": "open",
-    "transformIconPlaceholder > no extra spacing when no user props - lucide": "open",
-    "transformIconPlaceholder > no extra spacing when no user props - hugeicons": "open",
-    "transformIconPlaceholder > removes IconPlaceholder import after transformation": "open",
-    "transformIconPlaceholder > does not transform for invalid icon library": "open",
-    "transformIconPlaceholder > does not forward library-specific props (lucide)": "open",
-    "transformIconPlaceholder > does not forward library-specific props (tabler)": "open",
-    "transformIconPlaceholder > does not forward library-specific props (hugeicons)": "open",
-    "transformIcons characterization > registry spinner (multi-line element with user attributes) > lucide": "open",
-    "transformIcons characterization > registry spinner (multi-line element with user attributes) > tabler": "open",
-    "transformIcons characterization > registry spinner (multi-line element with user attributes) > hugeicons": "open",
-    "transformIcons characterization > registry spinner (multi-line element with user attributes) > phosphor drops the usage strokeWidth default": "open",
-    "transformIcons characterization > registry spinner (multi-line element with user attributes) > remixicon": "open",
-    "transformIcons characterization > registry checkbox (multi-line element with only library props) > lucide keeps the newline before the closing slash": "open",
-    "transformIcons characterization > registry checkbox (multi-line element with only library props) > hugeicons collapses the element onto one line": "open",
-    "transformIcons characterization > registry checkbox (multi-line element with only library props) > phosphor": "open",
-    "transformIcons characterization > registry checkbox (multi-line element with only library props) > remixicon": "open",
-    "transformIcons characterization > attributes > collapses a multi-line attribute list onto one line": "open",
-    "transformIcons characterization > attributes > re-indents a multi-line attribute value (lucide)": "open",
-    "transformIcons characterization > attributes > re-indents a multi-line attribute value (hugeicons)": "open",
-    "transformIcons characterization > attributes > keeps user attributes before and after the library prop": "open",
-    "transformIcons characterization > attributes > puts default props before user attributes (hugeicons)": "open",
-    "transformIcons characterization > attributes > keeps spread attributes (lucide)": "open",
-    "transformIcons characterization > attributes > keeps spread attributes (hugeicons)": "open",
-    "transformIcons characterization > attributes > accepts a single-quoted library prop": "open",
-    "transformIcons characterization > attributes > skips boolean and empty library props": "open",
-    "transformIcons characterization > attributes > throws on a non-literal library prop (lucide)": "open",
-    "transformIcons characterization > attributes > throws on a quoted expression library prop (lucide)": "open",
-    "transformIcons characterization > attributes > emits invalid code for a non-literal library prop (hugeicons)": "open",
-    "transformIcons characterization > elements > ignores other self-closing elements and non-self-closing placeholders": "open",
-    "transformIcons characterization > elements > transforms only icons with the library prop and dedupes names": "open",
-    "transformIcons characterization > elements > does not add an import when no icon matches the library": "open",
-    "transformIcons characterization > elements > emits invalid code for non-literal props on a multi-line element (registry icon-preview-grid)": "open",
-    "transformIcons characterization > elements > throws when a replaced placeholder holds an element in a prop": "open",
-    "transformIcons characterization > elements > is a no-op for a legacy icon library": "open",
-    "transformIcons characterization > imports > inserts the new import above use client when the placeholder import was the only import": "open",
-    "transformIcons characterization > imports > inserts both hugeicons imports above use client when the placeholder import was the only import": "open",
-    "transformIcons characterization > imports > inserts the new import at the top when the placeholder import was the only import": "open",
-    "transformIcons characterization > imports > edits the imports after a placeholder between them": "open",
-    "transformIcons characterization > imports > drops a leading comment header": "open",
-    "transformIcons characterization > imports > orphans the leading comment and drops the trailing comment of the removed import": "open",
-    "transformIcons characterization > imports > keeps other named imports from the icon-placeholder module": "open",
-    "transformIcons characterization > imports > removes the placeholder from a multi-line specifier list": "open",
-    "transformIcons characterization > imports > removes the placeholder when it is last in a multi-line specifier list": "open",
-    "transformIcons characterization > imports > removes a default import from the icon-placeholder module": "open",
-    "transformIcons characterization > imports > removes a default import together with the placeholder specifier": "open",
-    "transformIcons characterization > imports > adds a separate import when the library is already imported": "open",
-    "transformIcons characterization > imports > normalizes blank lines after the removed import": "open",
-    "transformIcons characterization > imports > removes a placeholder import between import groups": "open",
-    "transformIcons characterization > imports > uses the first import to decide on semicolons (no semicolon first)": "open",
-    "transformIcons characterization > imports > uses the first import to decide on semicolons (semicolon first)": "open",
-    "transformIcons characterization > imports > keeps semicolons on hugeicons imports in a semicolon file": "open",
-    "transformIcons characterization > line endings > CRLF input (lucide)": "open",
-    "transformIcons characterization > line endings > CRLF input (hugeicons)": "open"
+    "transformIconPlaceholder > lucide library > transforms IconPlaceholder to icon component": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIconPlaceholder > lucide library > transforms IconPlaceholder to icon component"
+    },
+    "transformIconPlaceholder > lucide library > preserves className and other props": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIconPlaceholder > lucide library > preserves className and other props"
+    },
+    "transformIconPlaceholder > lucide library > handles multiple icons": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIconPlaceholder > lucide library > handles multiple icons"
+    },
+    "transformIconPlaceholder > lucide library > preserves semicolons": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIconPlaceholder > lucide library > preserves semicolons"
+    },
+    "transformIconPlaceholder > tabler library > transforms IconPlaceholder to icon component": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIconPlaceholder > tabler library > transforms IconPlaceholder to icon component"
+    },
+    "transformIconPlaceholder > tabler library > preserves className and other props": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIconPlaceholder > tabler library > preserves className and other props"
+    },
+    "transformIconPlaceholder > tabler library > handles multiple icons": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIconPlaceholder > tabler library > handles multiple icons"
+    },
+    "transformIconPlaceholder > tabler library > preserves semicolons": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIconPlaceholder > tabler library > preserves semicolons"
+    },
+    "transformIconPlaceholder > hugeicons library > transforms IconPlaceholder to HugeiconsIcon wrapper": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIconPlaceholder > hugeicons library > transforms IconPlaceholder to HugeiconsIcon wrapper"
+    },
+    "transformIconPlaceholder > hugeicons library > preserves className and other props": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIconPlaceholder > hugeicons library > preserves className and other props"
+    },
+    "transformIconPlaceholder > hugeicons library > does not add strokeWidth if already present": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIconPlaceholder > hugeicons library > does not add strokeWidth if already present"
+    },
+    "transformIconPlaceholder > hugeicons library > handles multiple icons": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIconPlaceholder > hugeicons library > handles multiple icons"
+    },
+    "transformIconPlaceholder > does not transform when iconLibrary is not set": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIconPlaceholder > does not transform when iconLibrary is not set"
+    },
+    "transformIconPlaceholder > skips icons when library prop is not provided": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIconPlaceholder > skips icons when library prop is not provided"
+    },
+    "transformIconPlaceholder > handles props with spaces in values": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIconPlaceholder > handles props with spaces in values"
+    },
+    "transformIconPlaceholder > no extra spacing when no user props - lucide": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIconPlaceholder > no extra spacing when no user props - lucide"
+    },
+    "transformIconPlaceholder > no extra spacing when no user props - hugeicons": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIconPlaceholder > no extra spacing when no user props - hugeicons"
+    },
+    "transformIconPlaceholder > removes IconPlaceholder import after transformation": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIconPlaceholder > removes IconPlaceholder import after transformation"
+    },
+    "transformIconPlaceholder > does not transform for invalid icon library": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIconPlaceholder > does not transform for invalid icon library"
+    },
+    "transformIconPlaceholder > does not forward library-specific props (lucide)": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIconPlaceholder > does not forward library-specific props (lucide)"
+    },
+    "transformIconPlaceholder > does not forward library-specific props (tabler)": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIconPlaceholder > does not forward library-specific props (tabler)"
+    },
+    "transformIconPlaceholder > does not forward library-specific props (hugeicons)": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIconPlaceholder > does not forward library-specific props (hugeicons)"
+    },
+    "transformIcons characterization > registry spinner (multi-line element with user attributes) > lucide": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > registry spinner (multi-line element with user attributes) > lucide"
+    },
+    "transformIcons characterization > registry spinner (multi-line element with user attributes) > tabler": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > registry spinner (multi-line element with user attributes) > tabler"
+    },
+    "transformIcons characterization > registry spinner (multi-line element with user attributes) > hugeicons": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > registry spinner (multi-line element with user attributes) > hugeicons"
+    },
+    "transformIcons characterization > registry spinner (multi-line element with user attributes) > phosphor drops the usage strokeWidth default": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > registry spinner (multi-line element with user attributes) > phosphor drops the usage strokeWidth default"
+    },
+    "transformIcons characterization > registry spinner (multi-line element with user attributes) > remixicon": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > registry spinner (multi-line element with user attributes) > remixicon"
+    },
+    "transformIcons characterization > registry checkbox (multi-line element with only library props) > lucide keeps the newline before the closing slash": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > registry checkbox (multi-line element with only library props) > lucide keeps the newline before the closing slash"
+    },
+    "transformIcons characterization > registry checkbox (multi-line element with only library props) > hugeicons collapses the element onto one line": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > registry checkbox (multi-line element with only library props) > hugeicons collapses the element onto one line"
+    },
+    "transformIcons characterization > registry checkbox (multi-line element with only library props) > phosphor": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > registry checkbox (multi-line element with only library props) > phosphor"
+    },
+    "transformIcons characterization > registry checkbox (multi-line element with only library props) > remixicon": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > registry checkbox (multi-line element with only library props) > remixicon"
+    },
+    "transformIcons characterization > attributes > collapses a multi-line attribute list onto one line": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > attributes > collapses a multi-line attribute list onto one line"
+    },
+    "transformIcons characterization > attributes > re-indents a multi-line attribute value (lucide)": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > attributes > re-indents a multi-line attribute value (lucide)"
+    },
+    "transformIcons characterization > attributes > re-indents a multi-line attribute value (hugeicons)": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > attributes > re-indents a multi-line attribute value (hugeicons)"
+    },
+    "transformIcons characterization > attributes > keeps user attributes before and after the library prop": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > attributes > keeps user attributes before and after the library prop"
+    },
+    "transformIcons characterization > attributes > puts default props before user attributes (hugeicons)": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > attributes > puts default props before user attributes (hugeicons)"
+    },
+    "transformIcons characterization > attributes > keeps spread attributes (lucide)": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > attributes > keeps spread attributes (lucide)"
+    },
+    "transformIcons characterization > attributes > keeps spread attributes (hugeicons)": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > attributes > keeps spread attributes (hugeicons)"
+    },
+    "transformIcons characterization > attributes > accepts a single-quoted library prop": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > attributes > accepts a single-quoted library prop"
+    },
+    "transformIcons characterization > attributes > skips boolean and empty library props": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > attributes > skips boolean and empty library props"
+    },
+    "transformIcons characterization > attributes > throws on a non-literal library prop (lucide)": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > attributes > throws on a non-literal library prop (lucide)"
+    },
+    "transformIcons characterization > attributes > throws on a quoted expression library prop (lucide)": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > attributes > throws on a quoted expression library prop (lucide)"
+    },
+    "transformIcons characterization > attributes > emits invalid code for a non-literal library prop (hugeicons)": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > attributes > emits invalid code for a non-literal library prop (hugeicons)"
+    },
+    "transformIcons characterization > elements > ignores other self-closing elements and non-self-closing placeholders": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > elements > ignores other self-closing elements and non-self-closing placeholders"
+    },
+    "transformIcons characterization > elements > transforms only icons with the library prop and dedupes names": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > elements > transforms only icons with the library prop and dedupes names"
+    },
+    "transformIcons characterization > elements > does not add an import when no icon matches the library": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > elements > does not add an import when no icon matches the library"
+    },
+    "transformIcons characterization > elements > emits invalid code for non-literal props on a multi-line element (registry icon-preview-grid)": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > elements > emits invalid code for non-literal props on a multi-line element (registry icon-preview-grid)"
+    },
+    "transformIcons characterization > elements > throws when a replaced placeholder holds an element in a prop": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > elements > throws when a replaced placeholder holds an element in a prop"
+    },
+    "transformIcons characterization > elements > is a no-op for a legacy icon library": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > elements > is a no-op for a legacy icon library"
+    },
+    "transformIcons characterization > imports > inserts the new import above use client when the placeholder import was the only import": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > imports > inserts the new import above use client when the placeholder import was the only import"
+    },
+    "transformIcons characterization > imports > inserts both hugeicons imports above use client when the placeholder import was the only import": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > imports > inserts both hugeicons imports above use client when the placeholder import was the only import"
+    },
+    "transformIcons characterization > imports > inserts the new import at the top when the placeholder import was the only import": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > imports > inserts the new import at the top when the placeholder import was the only import"
+    },
+    "transformIcons characterization > imports > edits the imports after a placeholder between them": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > imports > edits the imports after a placeholder between them"
+    },
+    "transformIcons characterization > imports > drops a leading comment header": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > imports > drops a leading comment header"
+    },
+    "transformIcons characterization > imports > orphans the leading comment and drops the trailing comment of the removed import": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > imports > orphans the leading comment and drops the trailing comment of the removed import"
+    },
+    "transformIcons characterization > imports > keeps other named imports from the icon-placeholder module": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > imports > keeps other named imports from the icon-placeholder module"
+    },
+    "transformIcons characterization > imports > removes the placeholder from a multi-line specifier list": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > imports > removes the placeholder from a multi-line specifier list"
+    },
+    "transformIcons characterization > imports > removes the placeholder when it is last in a multi-line specifier list": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > imports > removes the placeholder when it is last in a multi-line specifier list"
+    },
+    "transformIcons characterization > imports > removes a default import from the icon-placeholder module": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > imports > removes a default import from the icon-placeholder module"
+    },
+    "transformIcons characterization > imports > removes a default import together with the placeholder specifier": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > imports > removes a default import together with the placeholder specifier"
+    },
+    "transformIcons characterization > imports > adds a separate import when the library is already imported": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > imports > adds a separate import when the library is already imported"
+    },
+    "transformIcons characterization > imports > normalizes blank lines after the removed import": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > imports > normalizes blank lines after the removed import"
+    },
+    "transformIcons characterization > imports > removes a placeholder import between import groups": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > imports > removes a placeholder import between import groups"
+    },
+    "transformIcons characterization > imports > uses the first import to decide on semicolons (no semicolon first)": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > imports > uses the first import to decide on semicolons (no semicolon first)"
+    },
+    "transformIcons characterization > imports > uses the first import to decide on semicolons (semicolon first)": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > imports > uses the first import to decide on semicolons (semicolon first)"
+    },
+    "transformIcons characterization > imports > keeps semicolons on hugeicons imports in a semicolon file": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > imports > keeps semicolons on hugeicons imports in a semicolon file"
+    },
+    "transformIcons characterization > line endings > CRLF input (lucide)": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > line endings > CRLF input (lucide)"
+    },
+    "transformIcons characterization > line endings > CRLF input (hugeicons)": {
+      "ported": "packages/cli/test/transformers/transform-icons.test.ts > transformIcons characterization > line endings > CRLF input (hugeicons)"
+    }
   }
 }

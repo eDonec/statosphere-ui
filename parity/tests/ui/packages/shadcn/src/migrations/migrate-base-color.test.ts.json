@@ -1,11 +1,23 @@
 {
   "source": "packages/shadcn/src/migrations/migrate-base-color.test.ts",
   "cases": {
-    "getBaseColorMigration > replaces tokens that still hold the source base color value": "open",
-    "getBaseColorMigration > keeps and reports tokens that no longer match the source": "open",
-    "getBaseColorMigration > does not touch or report tokens that are equal across base colors": "open",
-    "getBaseColorMigration > reports tokens that are missing from the CSS": "open",
-    "getBaseColorMigration > wraps local hsl channels before comparing in v4": "open",
-    "getBaseColorMigration + transformCssVars > writes the computed subset into the theme CSS for v4": "open"
+    "getBaseColorMigration > replaces tokens that still hold the source base color value": {
+      "ported": "packages/cli/test/migrations/migrate-base-color.test.ts > getBaseColorMigration > replaces tokens that still hold the source base color value"
+    },
+    "getBaseColorMigration > keeps and reports tokens that no longer match the source": {
+      "ported": "packages/cli/test/migrations/migrate-base-color.test.ts > getBaseColorMigration > keeps and reports tokens that no longer match the source"
+    },
+    "getBaseColorMigration > does not touch or report tokens that are equal across base colors": {
+      "ported": "packages/cli/test/migrations/migrate-base-color.test.ts > getBaseColorMigration > does not touch or report tokens that are equal across base colors"
+    },
+    "getBaseColorMigration > reports tokens that are missing from the CSS": {
+      "ported": "packages/cli/test/migrations/migrate-base-color.test.ts > getBaseColorMigration > reports tokens that are missing from the CSS"
+    },
+    "getBaseColorMigration > wraps local hsl channels before comparing in v4": {
+      "ported": "packages/cli/test/migrations/migrate-base-color.test.ts > getBaseColorMigration > wraps local hsl channels before comparing in v4"
+    },
+    "getBaseColorMigration + transformCssVars > writes the computed subset into the theme CSS for v4": {
+      "ported": "packages/cli/test/migrations/migrate-base-color.test.ts > getBaseColorMigration + transformCssVars > writes the computed subset into the theme CSS for v4"
+    }
   }
 }

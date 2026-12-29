@@ -1,62 +1,176 @@
 {
   "source": "packages/registry/src/registry/search.test.ts",
   "cases": {
-    "searchRegistries > should fetch and return registries in flat format": "open",
-    "searchRegistries > includes titles in the SDK output and searches them": "open",
-    "searchRegistries > should apply search filter when query is provided": "open",
-    "searchRegistries > should fail fast on registry error": "open",
-    "searchRegistries > collects errors and continues when continueOnError is set": "open",
-    "searchRegistries > preserves argument order even when responses resolve out of order": "open",
-    "searchRegistries > caps how many registries are fetched concurrently": "open",
-    "searchRegistries > filters by type (shorthand and full namespace, multiple)": "open",
-    "searchRegistries > combines a type filter with a query": "open",
-    "searchRegistries > should return empty items when search has no matches": "open",
-    "searchRegistries > should handle fuzzy search": "open",
-    "searchRegistries > should search in descriptions": "open",
-    "searchRegistries > should respect limit option": "open",
-    "searchRegistries > should handle offset and limit for pagination": "open",
-    "searchRegistries > should set hasMore to false when no more items": "open",
-    "searchRegistries > should handle pagination across multiple registries": "open",
-    "searchRegistries > should search registries from direct URLs": "open",
-    "searchRegistries > should handle mixed registry names and URLs": "open",
-    "searchRegistries > should handle URL fetch errors gracefully": "open",
-    "buildRegistryItemNameFromRegistry > namespace registry": "open",
-    "buildRegistryItemNameFromRegistry > namespace registry with org": "open",
-    "buildRegistryItemNameFromRegistry > URL with registry.json": "open",
-    "buildRegistryItemNameFromRegistry > URL with multiple registry in path - replaces last": "open",
-    "buildRegistryItemNameFromRegistry > URL with registry in nested path": "open",
-    "buildRegistryItemNameFromRegistry > URL with registry in query param": "open",
-    "buildRegistryItemNameFromRegistry > URL with registry in query param (multiple params)": "open",
-    "buildRegistryItemNameFromRegistry > URL with registry in both path and query": "open",
-    "buildRegistryItemNameFromRegistry > URL with registry in subdomain - should NOT replace": "open",
-    "buildRegistryItemNameFromRegistry > URL with registry in domain - should NOT replace": "open",
-    "buildRegistryItemNameFromRegistry > URL without registry word": "open",
-    "buildRegistryItemNameFromRegistry > URL with only query params, no registry": "open",
-    "buildRegistryItemNameFromRegistry > HTTPS URL with registry": "open",
-    "buildRegistryItemNameFromRegistry > URL with port and registry": "open",
-    "buildRegistryItemNameFromRegistry > URL with hash and registry": "open",
-    "buildRegistryItemNameFromRegistry > URL with encoded characters": "open",
-    "formatSearchResultType > strips the registry prefix": "open",
-    "formatSearchResultType > returns other types unchanged": "open",
-    "formatSearchResultDescription > returns short descriptions unchanged": "open",
-    "formatSearchResultDescription > truncates long descriptions with an ellipsis": "open",
-    "printSearchResults > prints type and description inline": "open",
-    "printSearchResults > includes the type filter in the header (normalized for display)": "open",
-    "printSearchResults > prints registry when searching multiple registries": "open",
-    "printSearchResults > prints a warning for each skipped registry": "open",
-    "printSearchResults > prints a warning when no items are found": "open",
-    "resolveSearchRegistries > returns explicitly provided registries unchanged": "open",
-    "resolveSearchRegistries > returns all configured registries (excluding builtins) when none given": "open",
-    "resolveSearchRegistries > returns empty when none given and nothing is configured": "open",
-    "findUnknownSearchTypes > accepts known types in shorthand and full form": "open",
-    "findUnknownSearchTypes > returns the unknown types": "open",
-    "findUnknownSearchTypes > does not offer internal-only types": "open",
-    "searchRegistries with dynamic registries > forwards search params to the registry": "open",
-    "searchRegistries with dynamic registries > pushes down filters but not offset when searching multiple registries": "open",
-    "searchRegistries with dynamic registries > trusts server results when a single dynamic registry is searched": "open",
-    "searchRegistries with dynamic registries > merges dynamic and static registries": "open",
-    "searchRegistries with dynamic registries > reports more pages when a dynamic registry fills the requested limit": "open",
-    "searchRegistries with dynamic registries > does not report more pages when a dynamic registry caps its response": "open",
-    "searchRegistries with dynamic registries > keeps local pagination when no registry returns pagination": "open"
+    "searchRegistries > should fetch and return registries in flat format": {
+      "ported": "packages/cli/test/registry/search.test.ts > searchRegistries > should fetch and return registries in flat format"
+    },
+    "searchRegistries > includes titles in the SDK output and searches them": {
+      "ported": "packages/cli/test/registry/search.test.ts > searchRegistries > includes titles in the SDK output and searches them"
+    },
+    "searchRegistries > should apply search filter when query is provided": {
+      "ported": "packages/cli/test/registry/search.test.ts > searchRegistries > should apply search filter when query is provided"
+    },
+    "searchRegistries > should fail fast on registry error": {
+      "ported": "packages/cli/test/registry/search.test.ts > searchRegistries > should fail fast on registry error"
+    },
+    "searchRegistries > collects errors and continues when continueOnError is set": {
+      "ported": "packages/cli/test/registry/search.test.ts > searchRegistries > collects errors and continues when continueOnError is set"
+    },
+    "searchRegistries > preserves argument order even when responses resolve out of order": {
+      "ported": "packages/cli/test/registry/search.test.ts > searchRegistries > preserves argument order even when responses resolve out of order"
+    },
+    "searchRegistries > caps how many registries are fetched concurrently": {
+      "ported": "packages/cli/test/registry/search.test.ts > searchRegistries > caps how many registries are fetched concurrently"
+    },
+    "searchRegistries > filters by type (shorthand and full namespace, multiple)": {
+      "ported": "packages/cli/test/registry/search.test.ts > searchRegistries > filters by type (shorthand and full namespace, multiple)"
+    },
+    "searchRegistries > combines a type filter with a query": {
+      "ported": "packages/cli/test/registry/search.test.ts > searchRegistries > combines a type filter with a query"
+    },
+    "searchRegistries > should return empty items when search has no matches": {
+      "ported": "packages/cli/test/registry/search.test.ts > searchRegistries > should return empty items when search has no matches"
+    },
+    "searchRegistries > should handle fuzzy search": {
+      "ported": "packages/cli/test/registry/search.test.ts > searchRegistries > should handle fuzzy search"
+    },
+    "searchRegistries > should search in descriptions": {
+      "ported": "packages/cli/test/registry/search.test.ts > searchRegistries > should search in descriptions"
+    },
+    "searchRegistries > should respect limit option": {
+      "ported": "packages/cli/test/registry/search.test.ts > searchRegistries > should respect limit option"
+    },
+    "searchRegistries > should handle offset and limit for pagination": {
+      "ported": "packages/cli/test/registry/search.test.ts > searchRegistries > should handle offset and limit for pagination"
+    },
+    "searchRegistries > should set hasMore to false when no more items": {
+      "ported": "packages/cli/test/registry/search.test.ts > searchRegistries > should set hasMore to false when no more items"
+    },
+    "searchRegistries > should handle pagination across multiple registries": {
+      "ported": "packages/cli/test/registry/search.test.ts > searchRegistries > should handle pagination across multiple registries"
+    },
+    "searchRegistries > should search registries from direct URLs": {
+      "ported": "packages/cli/test/registry/search.test.ts > searchRegistries > should search registries from direct URLs"
+    },
+    "searchRegistries > should handle mixed registry names and URLs": {
+      "ported": "packages/cli/test/registry/search.test.ts > searchRegistries > should handle mixed registry names and URLs"
+    },
+    "searchRegistries > should handle URL fetch errors gracefully": {
+      "ported": "packages/cli/test/registry/search.test.ts > searchRegistries > should handle URL fetch errors gracefully"
+    },
+    "buildRegistryItemNameFromRegistry > namespace registry": {
+      "ported": "packages/cli/test/registry/search.test.ts > buildRegistryItemNameFromRegistry > 'namespace registry'"
+    },
+    "buildRegistryItemNameFromRegistry > namespace registry with org": {
+      "ported": "packages/cli/test/registry/search.test.ts > buildRegistryItemNameFromRegistry > 'namespace registry with org'"
+    },
+    "buildRegistryItemNameFromRegistry > URL with registry.json": {
+      "ported": "packages/cli/test/registry/search.test.ts > buildRegistryItemNameFromRegistry > 'URL with registry.json'"
+    },
+    "buildRegistryItemNameFromRegistry > URL with multiple registry in path - replaces last": {
+      "ported": "packages/cli/test/registry/search.test.ts > buildRegistryItemNameFromRegistry > 'URL with multiple registry in path - …'"
+    },
+    "buildRegistryItemNameFromRegistry > URL with registry in nested path": {
+      "ported": "packages/cli/test/registry/search.test.ts > buildRegistryItemNameFromRegistry > 'URL with registry in nested path'"
+    },
+    "buildRegistryItemNameFromRegistry > URL with registry in query param": {
+      "ported": "packages/cli/test/registry/search.test.ts > buildRegistryItemNameFromRegistry > 'URL with registry in query param'"
+    },
+    "buildRegistryItemNameFromRegistry > URL with registry in query param (multiple params)": {
+      "ported": "packages/cli/test/registry/search.test.ts > buildRegistryItemNameFromRegistry > 'URL with registry in query param (mul…'"
+    },
+    "buildRegistryItemNameFromRegistry > URL with registry in both path and query": {
+      "ported": "packages/cli/test/registry/search.test.ts > buildRegistryItemNameFromRegistry > 'URL with registry in both path and qu…'"
+    },
+    "buildRegistryItemNameFromRegistry > URL with registry in subdomain - should NOT replace": {
+      "ported": "packages/cli/test/registry/search.test.ts > buildRegistryItemNameFromRegistry > 'URL with registry in subdomain - shou…'"
+    },
+    "buildRegistryItemNameFromRegistry > URL with registry in domain - should NOT replace": {
+      "ported": "packages/cli/test/registry/search.test.ts > buildRegistryItemNameFromRegistry > 'URL with registry in domain - should …'"
+    },
+    "buildRegistryItemNameFromRegistry > URL without registry word": {
+      "ported": "packages/cli/test/registry/search.test.ts > buildRegistryItemNameFromRegistry > 'URL without registry word'"
+    },
+    "buildRegistryItemNameFromRegistry > URL with only query params, no registry": {
+      "ported": "packages/cli/test/registry/search.test.ts > buildRegistryItemNameFromRegistry > 'URL with only query params, no regist…'"
+    },
+    "buildRegistryItemNameFromRegistry > HTTPS URL with registry": {
+      "ported": "packages/cli/test/registry/search.test.ts > buildRegistryItemNameFromRegistry > 'HTTPS URL with registry'"
+    },
+    "buildRegistryItemNameFromRegistry > URL with port and registry": {
+      "ported": "packages/cli/test/registry/search.test.ts > buildRegistryItemNameFromRegistry > 'URL with port and registry'"
+    },
+    "buildRegistryItemNameFromRegistry > URL with hash and registry": {
+      "ported": "packages/cli/test/registry/search.test.ts > buildRegistryItemNameFromRegistry > 'URL with hash and registry'"
+    },
+    "buildRegistryItemNameFromRegistry > URL with encoded characters": {
+      "ported": "packages/cli/test/registry/search.test.ts > buildRegistryItemNameFromRegistry > 'URL with encoded characters'"
+    },
+    "formatSearchResultType > strips the registry prefix": {
+      "ported": "packages/cli/test/registry/search.test.ts > formatSearchResultType > strips the registry prefix"
+    },
+    "formatSearchResultType > returns other types unchanged": {
+      "ported": "packages/cli/test/registry/search.test.ts > formatSearchResultType > returns other types unchanged"
+    },
+    "formatSearchResultDescription > returns short descriptions unchanged": {
+      "ported": "packages/cli/test/registry/search.test.ts > formatSearchResultDescription > returns short descriptions unchanged"
+    },
+    "formatSearchResultDescription > truncates long descriptions with an ellipsis": {
+      "ported": "packages/cli/test/registry/search.test.ts > formatSearchResultDescription > truncates long descriptions with an ellipsis"
+    },
+    "printSearchResults > prints type and description inline": {
+      "ported": "packages/cli/test/registry/search.test.ts > printSearchResults > prints type and description inline"
+    },
+    "printSearchResults > includes the type filter in the header (normalized for display)": {
+      "ported": "packages/cli/test/registry/search.test.ts > printSearchResults > includes the type filter in the header (normalized for display)"
+    },
+    "printSearchResults > prints registry when searching multiple registries": {
+      "ported": "packages/cli/test/registry/search.test.ts > printSearchResults > prints registry when searching multiple registries"
+    },
+    "printSearchResults > prints a warning for each skipped registry": {
+      "ported": "packages/cli/test/registry/search.test.ts > printSearchResults > prints a warning for each skipped registry"
+    },
+    "printSearchResults > prints a warning when no items are found": {
+      "ported": "packages/cli/test/registry/search.test.ts > printSearchResults > prints a warning when no items are found"
+    },
+    "resolveSearchRegistries > returns explicitly provided registries unchanged": {
+      "ported": "packages/cli/test/registry/search.test.ts > resolveSearchRegistries > returns explicitly provided registries unchanged"
+    },
+    "resolveSearchRegistries > returns all configured registries (excluding builtins) when none given": {
+      "ported": "packages/cli/test/registry/search.test.ts > resolveSearchRegistries > returns all configured registries (excluding builtins) when none given"
+    },
+    "resolveSearchRegistries > returns empty when none given and nothing is configured": {
+      "ported": "packages/cli/test/registry/search.test.ts > resolveSearchRegistries > returns empty when none given and nothing is configured"
+    },
+    "findUnknownSearchTypes > accepts known types in shorthand and full form": {
+      "ported": "packages/cli/test/registry/search.test.ts > findUnknownSearchTypes > accepts known types in shorthand and full form"
+    },
+    "findUnknownSearchTypes > returns the unknown types": {
+      "ported": "packages/cli/test/registry/search.test.ts > findUnknownSearchTypes > returns the unknown types"
+    },
+    "findUnknownSearchTypes > does not offer internal-only types": {
+      "ported": "packages/cli/test/registry/search.test.ts > findUnknownSearchTypes > does not offer internal-only types"
+    },
+    "searchRegistries with dynamic registries > forwards search params to the registry": {
+      "ported": "packages/cli/test/registry/search.test.ts > searchRegistries with dynamic registries > forwards search params to the registry"
+    },
+    "searchRegistries with dynamic registries > pushes down filters but not offset when searching multiple registries": {
+      "ported": "packages/cli/test/registry/search.test.ts > searchRegistries with dynamic registries > pushes down filters but not offset when searching multiple registries"
+    },
+    "searchRegistries with dynamic registries > trusts server results when a single dynamic registry is searched": {
+      "ported": "packages/cli/test/registry/search.test.ts > searchRegistries with dynamic registries > trusts server results when a single dynamic registry is searched"
+    },
+    "searchRegistries with dynamic registries > merges dynamic and static registries": {
+      "ported": "packages/cli/test/registry/search.test.ts > searchRegistries with dynamic registries > merges dynamic and static registries"
+    },
+    "searchRegistries with dynamic registries > reports more pages when a dynamic registry fills the requested limit": {
+      "ported": "packages/cli/test/registry/search.test.ts > searchRegistries with dynamic registries > reports more pages when a dynamic registry fills the requested limit"
+    },
+    "searchRegistries with dynamic registries > does not report more pages when a dynamic registry caps its response": {
+      "ported": "packages/cli/test/registry/search.test.ts > searchRegistries with dynamic registries > does not report more pages when a dynamic registry caps its response"
+    },
+    "searchRegistries with dynamic registries > keeps local pagination when no registry returns pagination": {
+      "ported": "packages/cli/test/registry/search.test.ts > searchRegistries with dynamic registries > keeps local pagination when no registry returns pagination"
+    }
   }
 }

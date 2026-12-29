@@ -1,13 +1,29 @@
 {
   "source": "packages/shadcn/src/commands/init.test.ts",
   "cases": {
-    "runInit > does not run template postInit for existing projects with an explicit template": "open",
-    "runInit > runs template postInit after creating a new project": "open",
-    "runInit > does not run template postInit when isNewProject is true but createProject was skipped": "open",
-    "init options > accepts aria as a base": "open",
-    "init options > accepts ui-sdk as a base": "open",
-    "init options > parses pointer flags": "open",
-    "init options > applies pointer to raw init urls": "open",
-    "init options > removes pointer from raw init urls when disabled": "open"
+    "runInit > does not run template postInit for existing projects with an explicit template": {
+      "ported": "packages/cli/test/commands/init.test.ts > runInit > does not run template postInit for existing projects with an explicit template"
+    },
+    "runInit > runs template postInit after creating a new project": {
+      "ported": "packages/cli/test/commands/init.test.ts > runInit > runs template postInit after creating a new project"
+    },
+    "runInit > does not run template postInit when isNewProject is true but createProject was skipped": {
+      "ported": "packages/cli/test/commands/init.test.ts > runInit > does not run template postInit when isNewProject is true but createProject was skipped"
+    },
+    "init options > accepts aria as a base": {
+      "excluded": "The port has one base library, so there is no base to choose or to infer."
+    },
+    "init options > accepts ui-sdk as a base": {
+      "excluded": "The port has one base library, so there is no base to choose or to infer."
+    },
+    "init options > parses pointer flags": {
+      "ported": "packages/cli/test/commands/init.test.ts > init options > parses pointer flags"
+    },
+    "init options > applies pointer to raw init urls": {
+      "ported": "packages/cli/test/commands/init.test.ts > init options > applies pointer to raw init urls"
+    },
+    "init options > removes pointer from raw init urls when disabled": {
+      "ported": "packages/cli/test/commands/init.test.ts > init options > removes pointer from raw init urls when disabled"
+    }
   }
 }

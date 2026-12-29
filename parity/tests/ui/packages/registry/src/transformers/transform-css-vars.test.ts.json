@@ -1,23 +1,59 @@
 {
   "source": "packages/registry/src/transformers/transform-css-vars.test.ts",
   "cases": {
-    "split className > splitClassName(bg-popover) -> [ null, 'bg-popover', null ]": "open",
-    "split className > splitClassName(bg-popover/50) -> [ null, 'bg-popover', '50' ]": "open",
-    "split className > splitClassName(hover:bg-popover/50) -> [ 'hover', 'bg-popover', '50' ]": "open",
-    "split className > splitClassName(hover:bg-popover) -> [ 'hover', 'bg-popover', null ]": "open",
-    "split className > splitClassName([&_[cmdk-group-heading]]:px-2) -> [ '[&_[cmdk-group-heading]]', 'px-2', null ]": "open",
-    "split className > splitClassName([&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0) -> [ '[&_[cmdk-group]:not([hidden])_~[cmdk-group]]', 'pt-0', null ]": "open",
-    "split className > splitClassName([&_[cmdk-group]:not([hidden])_~[cmdk-group]]:bg-red-200) -> [ '[&_[cmdk-group]:not([hidden])_~[cmdk-group]]', 'bg-red-200', null ]": "open",
-    "split className > splitClassName(sm:focus:text-accent-foreground/30) -> [ 'sm:focus', 'text-accent-foreground', '30' ]": "open",
-    "apply color mapping > applyColorMapping(bg-background text-foreground) -> bg-white text-slate-950 dark:bg-slate-950 dark:text-slate-50": "open",
-    "apply color mapping > applyColorMapping(rounded-lg border bg-card text-card-foreground shadow-sm) -> rounded-lg border border-slate-200 bg-white text-slate-950 shadow-sm dark:border-slate-800 dark:bg-slate-950 dark:text-slate-50": "open",
-    "apply color mapping > applyColorMapping(text-destructive border-destructive/50 dark:border-destructive [&>svg]:text-destructive text-destructive) -> text-red-500 border-red-500/50 dark:border-red-500 [&>svg]:text-red-500 dark:text-red-900 dark:border-red-900/50 dark:dark:border-red-900 dark:[&>svg]:text-red-900": "open",
-    "apply color mapping > applyColorMapping(flex h-full w-full items-center justify-center rounded-full bg-muted) -> flex h-full w-full items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800": "open",
-    "apply color mapping > applyColorMapping(absolute right-4 top-4 bg-primary rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-secondary) -> absolute right-4 top-4 bg-slate-900 rounded-sm opacity-70 ring-offset-white transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-slate-100 dark:bg-slate-50 dark:ring-offset-slate-950 dark:focus:ring-slate-800 dark:data-[state=open]:bg-slate-800": "open",
-    "transform css vars": "open",
-    "transformCssVars string literals > \"\\\"bg-background\\\"\\nimport \\\"bg-muted\\\"\\nconst a = { \\\"bg-card\\\": true }\\ntype T = \\\"text-primary\\\"\\n\"": "open",
-    "transformCssVars string literals > \"const a = <div className=\\\"bg-background &amp;\\\" title='text-foreground' />\\n\"": "open",
-    "transformCssVars string literals > \"const a = \\\" flex \\\"\\nconst b = \\\"bg-background x\\\\ny\\\"\\n\"": "open",
-    "transformCssVars string literals > \"const a = `bg-background`\\n\"": "open"
+    "split className > splitClassName(bg-popover) -> [ null, 'bg-popover', null ]": {
+      "ported": "packages/cli/test/transformers/transform-css-vars.test.ts > split className > splitClassName('bg-popover') -> [ null, 'bg-popover', null ]"
+    },
+    "split className > splitClassName(bg-popover/50) -> [ null, 'bg-popover', '50' ]": {
+      "ported": "packages/cli/test/transformers/transform-css-vars.test.ts > split className > splitClassName('bg-popover/50') -> [ null, 'bg-popover', '50' ]"
+    },
+    "split className > splitClassName(hover:bg-popover/50) -> [ 'hover', 'bg-popover', '50' ]": {
+      "ported": "packages/cli/test/transformers/transform-css-vars.test.ts > split className > splitClassName('hover:bg-popover/50') -> [ 'hover', 'bg-popover', '50' ]"
+    },
+    "split className > splitClassName(hover:bg-popover) -> [ 'hover', 'bg-popover', null ]": {
+      "ported": "packages/cli/test/transformers/transform-css-vars.test.ts > split className > splitClassName('hover:bg-popover') -> [ 'hover', 'bg-popover', null ]"
+    },
+    "split className > splitClassName([&_[cmdk-group-heading]]:px-2) -> [ '[&_[cmdk-group-heading]]', 'px-2', null ]": {
+      "ported": "packages/cli/test/transformers/transform-css-vars.test.ts > split className > splitClassName('[&_[cmdk-group-heading]]:px-2') -> [ '[&_[cmdk-group-heading]]', …(2) ]"
+    },
+    "split className > splitClassName([&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0) -> [ '[&_[cmdk-group]:not([hidden])_~[cmdk-group]]', 'pt-0', null ]": {
+      "ported": "packages/cli/test/transformers/transform-css-vars.test.ts > split className > splitClassName('[&_[cmdk-group]:not([hidden])_~[cmdk-…') -> [ …(3) ]"
+    },
+    "split className > splitClassName([&_[cmdk-group]:not([hidden])_~[cmdk-group]]:bg-red-200) -> [ '[&_[cmdk-group]:not([hidden])_~[cmdk-group]]', 'bg-red-200', null ]": {
+      "ported": "packages/cli/test/transformers/transform-css-vars.test.ts > split className > splitClassName('[&_[cmdk-group]:not([hidden])_~[cmdk-…') -> [ …(3) ]"
+    },
+    "split className > splitClassName(sm:focus:text-accent-foreground/30) -> [ 'sm:focus', 'text-accent-foreground', '30' ]": {
+      "ported": "packages/cli/test/transformers/transform-css-vars.test.ts > split className > splitClassName('sm:focus:text-accent-foreground/30') -> [ 'sm:focus', …(2) ]"
+    },
+    "apply color mapping > applyColorMapping(bg-background text-foreground) -> bg-white text-slate-950 dark:bg-slate-950 dark:text-slate-50": {
+      "ported": "packages/cli/test/transformers/transform-css-vars.test.ts > apply color mapping > applyColorMapping('bg-background text-foreground') -> 'bg-white text-slate-950 dark:bg-slate…'"
+    },
+    "apply color mapping > applyColorMapping(rounded-lg border bg-card text-card-foreground shadow-sm) -> rounded-lg border border-slate-200 bg-white text-slate-950 shadow-sm dark:border-slate-800 dark:bg-slate-950 dark:text-slate-50": {
+      "ported": "packages/cli/test/transformers/transform-css-vars.test.ts > apply color mapping > applyColorMapping('rounded-lg border bg-card text-card-f…') -> 'rounded-lg border border-slate-200 bg…'"
+    },
+    "apply color mapping > applyColorMapping(text-destructive border-destructive/50 dark:border-destructive [&>svg]:text-destructive text-destructive) -> text-red-500 border-red-500/50 dark:border-red-500 [&>svg]:text-red-500 dark:text-red-900 dark:border-red-900/50 dark:dark:border-red-900 dark:[&>svg]:text-red-900": {
+      "ported": "packages/cli/test/transformers/transform-css-vars.test.ts > apply color mapping > applyColorMapping('text-destructive border-destructive/5…') -> 'text-red-500 border-red-500/50 dark:b…'"
+    },
+    "apply color mapping > applyColorMapping(flex h-full w-full items-center justify-center rounded-full bg-muted) -> flex h-full w-full items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800": {
+      "ported": "packages/cli/test/transformers/transform-css-vars.test.ts > apply color mapping > applyColorMapping('flex h-full w-full items-center justi…') -> 'flex h-full w-full items-center justi…'"
+    },
+    "apply color mapping > applyColorMapping(absolute right-4 top-4 bg-primary rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-secondary) -> absolute right-4 top-4 bg-slate-900 rounded-sm opacity-70 ring-offset-white transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-slate-100 dark:bg-slate-50 dark:ring-offset-slate-950 dark:focus:ring-slate-800 dark:data-[state=open]:bg-slate-800": {
+      "ported": "packages/cli/test/transformers/transform-css-vars.test.ts > apply color mapping > applyColorMapping('absolute right-4 top-4 bg-primary rou…') -> 'absolute right-4 top-4 bg-slate-900 r…'"
+    },
+    "transform css vars": {
+      "ported": "packages/cli/test/transformers/transform-css-vars.test.ts > transform css vars"
+    },
+    "transformCssVars string literals > \"\\\"bg-background\\\"\\nimport \\\"bg-muted\\\"\\nconst a = { \\\"bg-card\\\": true }\\ntype T = \\\"text-primary\\\"\\n\"": {
+      "ported": "packages/cli/test/transformers/transform-css-vars.test.ts > transformCssVars string literals > \"\\\"bg-background\\\"\\nimport \\\"bg-muted\\\"\\nconst a = { \\\"bg-card\\\": true }\\ntype T = \\\"text-primary\\\"\\n\""
+    },
+    "transformCssVars string literals > \"const a = <div className=\\\"bg-background &amp;\\\" title='text-foreground' />\\n\"": {
+      "ported": "packages/cli/test/transformers/transform-css-vars.test.ts > transformCssVars string literals > \"const a = <div className=\\\"bg-background &amp;\\\" title='text-foreground' />\\n\""
+    },
+    "transformCssVars string literals > \"const a = \\\" flex \\\"\\nconst b = \\\"bg-background x\\\\ny\\\"\\n\"": {
+      "ported": "packages/cli/test/transformers/transform-css-vars.test.ts > transformCssVars string literals > \"const a = \\\" flex \\\"\\nconst b = \\\"bg-background x\\\\ny\\\"\\n\""
+    },
+    "transformCssVars string literals > \"const a = `bg-background`\\n\"": {
+      "ported": "packages/cli/test/transformers/transform-css-vars.test.ts > transformCssVars string literals > \"const a = `bg-background`\\n\""
+    }
   }
 }

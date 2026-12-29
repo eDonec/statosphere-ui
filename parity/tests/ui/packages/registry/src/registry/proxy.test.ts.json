@@ -1,31 +1,83 @@
 {
   "source": "packages/registry/src/registry/proxy.test.ts",
   "cases": {
-    "createProxyDispatcher > returns undefined when no proxy env vars are set": "open",
-    "createProxyDispatcher > returns undefined when only no_proxy is set (no proxy to bypass)": "open",
-    "createProxyDispatcher > returns an EnvHttpProxyAgent when https_proxy is set": "open",
-    "createProxyDispatcher > returns an EnvHttpProxyAgent when HTTPS_PROXY is set": "open",
-    "createProxyDispatcher > returns an EnvHttpProxyAgent when http_proxy is set": "open",
-    "createProxyDispatcher > returns an EnvHttpProxyAgent when HTTP_PROXY is set": "open",
-    "createProxyDispatcher > ignores empty proxy env var values": "open",
-    "createProxyDispatcher > returns an EnvHttpProxyAgent when multiple proxy vars are set": "open",
-    "createProxyDispatcher > defaults to process.env when no env argument is passed": "open",
-    "createProxyDispatcher > SOCKS via ALL_PROXY > returns a SOCKS-routed Agent (not EnvHttpProxyAgent) when ALL_PROXY=socks5://proxy.example.com:1080": "open",
-    "createProxyDispatcher > SOCKS via ALL_PROXY > returns a SOCKS-routed Agent (not EnvHttpProxyAgent) when all_proxy=socks5://proxy.example.com:1080": "open",
-    "createProxyDispatcher > SOCKS via ALL_PROXY > returns a SOCKS-routed Agent (not EnvHttpProxyAgent) when ALL_PROXY=socks4://proxy.example.com:1080": "open",
-    "createProxyDispatcher > SOCKS via ALL_PROXY > returns a SOCKS-routed Agent (not EnvHttpProxyAgent) when ALL_PROXY=socks://proxy.example.com:1080": "open",
-    "createProxyDispatcher > SOCKS via ALL_PROXY > returns a SOCKS-routed Agent (not EnvHttpProxyAgent) when ALL_PROXY=socks5h://proxy.example.com:1080": "open",
-    "createProxyDispatcher > SOCKS via ALL_PROXY > does NOT trigger SOCKS path when ALL_PROXY scheme is http": "open",
-    "createProxyDispatcher > SOCKS via ALL_PROXY > ignores empty ALL_PROXY values": "open",
-    "createProxyDispatcher > SOCKS via ALL_PROXY > ignores ALL_PROXY values that don't parse as URLs": "open",
-    "createProxyDispatcher > priority ordering > prefers SOCKS over HTTP when both are set": "open",
-    "fetchWithProxy > returns a direct (non-redirect) response as-is": "open",
-    "fetchWithProxy > keeps custom headers on a same-origin redirect": "open",
-    "fetchWithProxy > keeps custom headers on a relative (path-only) same-origin redirect": "open",
-    "fetchWithProxy > drops custom headers on a cross-origin redirect": "open",
-    "fetchWithProxy > throws when the redirect chain exceeds the limit": "open",
-    "fetchWithProxy > Authorization across redirect chains > keeps Authorization on a same-origin api.github.com redirect": "open",
-    "fetchWithProxy > Authorization across redirect chains > removes Authorization on every cross-origin hop": "open",
-    "fetchWithProxy > Authorization across redirect chains > restores Authorization only after a chain returns to the original origin": "open"
+    "createProxyDispatcher > returns undefined when no proxy env vars are set": {
+      "ported": "packages/cli/test/registry/proxy.test.ts > createProxyDispatcher > returns undefined when no proxy env vars are set"
+    },
+    "createProxyDispatcher > returns undefined when only no_proxy is set (no proxy to bypass)": {
+      "ported": "packages/cli/test/registry/proxy.test.ts > createProxyDispatcher > returns undefined when only no_proxy is set (no proxy to bypass)"
+    },
+    "createProxyDispatcher > returns an EnvHttpProxyAgent when https_proxy is set": {
+      "ported": "packages/cli/test/registry/proxy.test.ts > createProxyDispatcher > returns an EnvHttpProxyAgent when https_proxy is set"
+    },
+    "createProxyDispatcher > returns an EnvHttpProxyAgent when HTTPS_PROXY is set": {
+      "ported": "packages/cli/test/registry/proxy.test.ts > createProxyDispatcher > returns an EnvHttpProxyAgent when HTTPS_PROXY is set"
+    },
+    "createProxyDispatcher > returns an EnvHttpProxyAgent when http_proxy is set": {
+      "ported": "packages/cli/test/registry/proxy.test.ts > createProxyDispatcher > returns an EnvHttpProxyAgent when http_proxy is set"
+    },
+    "createProxyDispatcher > returns an EnvHttpProxyAgent when HTTP_PROXY is set": {
+      "ported": "packages/cli/test/registry/proxy.test.ts > createProxyDispatcher > returns an EnvHttpProxyAgent when HTTP_PROXY is set"
+    },
+    "createProxyDispatcher > ignores empty proxy env var values": {
+      "ported": "packages/cli/test/registry/proxy.test.ts > createProxyDispatcher > ignores empty proxy env var values"
+    },
+    "createProxyDispatcher > returns an EnvHttpProxyAgent when multiple proxy vars are set": {
+      "ported": "packages/cli/test/registry/proxy.test.ts > createProxyDispatcher > returns an EnvHttpProxyAgent when multiple proxy vars are set"
+    },
+    "createProxyDispatcher > defaults to process.env when no env argument is passed": {
+      "ported": "packages/cli/test/registry/proxy.test.ts > createProxyDispatcher > defaults to process.env when no env argument is passed"
+    },
+    "createProxyDispatcher > SOCKS via ALL_PROXY > returns a SOCKS-routed Agent (not EnvHttpProxyAgent) when ALL_PROXY=socks5://proxy.example.com:1080": {
+      "ported": "packages/cli/test/registry/proxy.test.ts > createProxyDispatcher > SOCKS via ALL_PROXY > returns a SOCKS-routed Agent (not EnvHttpProxyAgent) when ALL_PROXY=socks5://proxy.example.com:1080"
+    },
+    "createProxyDispatcher > SOCKS via ALL_PROXY > returns a SOCKS-routed Agent (not EnvHttpProxyAgent) when all_proxy=socks5://proxy.example.com:1080": {
+      "ported": "packages/cli/test/registry/proxy.test.ts > createProxyDispatcher > SOCKS via ALL_PROXY > returns a SOCKS-routed Agent (not EnvHttpProxyAgent) when all_proxy=socks5://proxy.example.com:1080"
+    },
+    "createProxyDispatcher > SOCKS via ALL_PROXY > returns a SOCKS-routed Agent (not EnvHttpProxyAgent) when ALL_PROXY=socks4://proxy.example.com:1080": {
+      "ported": "packages/cli/test/registry/proxy.test.ts > createProxyDispatcher > SOCKS via ALL_PROXY > returns a SOCKS-routed Agent (not EnvHttpProxyAgent) when ALL_PROXY=socks4://proxy.example.com:1080"
+    },
+    "createProxyDispatcher > SOCKS via ALL_PROXY > returns a SOCKS-routed Agent (not EnvHttpProxyAgent) when ALL_PROXY=socks://proxy.example.com:1080": {
+      "ported": "packages/cli/test/registry/proxy.test.ts > createProxyDispatcher > SOCKS via ALL_PROXY > returns a SOCKS-routed Agent (not EnvHttpProxyAgent) when ALL_PROXY=socks://proxy.example.com:1080"
+    },
+    "createProxyDispatcher > SOCKS via ALL_PROXY > returns a SOCKS-routed Agent (not EnvHttpProxyAgent) when ALL_PROXY=socks5h://proxy.example.com:1080": {
+      "ported": "packages/cli/test/registry/proxy.test.ts > createProxyDispatcher > SOCKS via ALL_PROXY > returns a SOCKS-routed Agent (not EnvHttpProxyAgent) when ALL_PROXY=socks5h://proxy.example.com:1080"
+    },
+    "createProxyDispatcher > SOCKS via ALL_PROXY > does NOT trigger SOCKS path when ALL_PROXY scheme is http": {
+      "ported": "packages/cli/test/registry/proxy.test.ts > createProxyDispatcher > SOCKS via ALL_PROXY > does NOT trigger SOCKS path when ALL_PROXY scheme is http"
+    },
+    "createProxyDispatcher > SOCKS via ALL_PROXY > ignores empty ALL_PROXY values": {
+      "ported": "packages/cli/test/registry/proxy.test.ts > createProxyDispatcher > SOCKS via ALL_PROXY > ignores empty ALL_PROXY values"
+    },
+    "createProxyDispatcher > SOCKS via ALL_PROXY > ignores ALL_PROXY values that don't parse as URLs": {
+      "ported": "packages/cli/test/registry/proxy.test.ts > createProxyDispatcher > SOCKS via ALL_PROXY > ignores ALL_PROXY values that don't parse as URLs"
+    },
+    "createProxyDispatcher > priority ordering > prefers SOCKS over HTTP when both are set": {
+      "ported": "packages/cli/test/registry/proxy.test.ts > createProxyDispatcher > priority ordering > prefers SOCKS over HTTP when both are set"
+    },
+    "fetchWithProxy > returns a direct (non-redirect) response as-is": {
+      "ported": "packages/cli/test/registry/proxy.test.ts > fetchWithProxy > returns a direct (non-redirect) response as-is"
+    },
+    "fetchWithProxy > keeps custom headers on a same-origin redirect": {
+      "ported": "packages/cli/test/registry/proxy.test.ts > fetchWithProxy > keeps custom headers on a same-origin redirect"
+    },
+    "fetchWithProxy > keeps custom headers on a relative (path-only) same-origin redirect": {
+      "ported": "packages/cli/test/registry/proxy.test.ts > fetchWithProxy > keeps custom headers on a relative (path-only) same-origin redirect"
+    },
+    "fetchWithProxy > drops custom headers on a cross-origin redirect": {
+      "ported": "packages/cli/test/registry/proxy.test.ts > fetchWithProxy > drops custom headers on a cross-origin redirect"
+    },
+    "fetchWithProxy > throws when the redirect chain exceeds the limit": {
+      "ported": "packages/cli/test/registry/proxy.test.ts > fetchWithProxy > throws when the redirect chain exceeds the limit"
+    },
+    "fetchWithProxy > Authorization across redirect chains > keeps Authorization on a same-origin api.github.com redirect": {
+      "ported": "packages/cli/test/registry/proxy.test.ts > fetchWithProxy > Authorization across redirect chains > keeps Authorization on a same-origin api.github.com redirect"
+    },
+    "fetchWithProxy > Authorization across redirect chains > removes Authorization on every cross-origin hop": {
+      "ported": "packages/cli/test/registry/proxy.test.ts > fetchWithProxy > Authorization across redirect chains > removes Authorization on every cross-origin hop"
+    },
+    "fetchWithProxy > Authorization across redirect chains > restores Authorization only after a chain returns to the original origin": {
+      "ported": "packages/cli/test/registry/proxy.test.ts > fetchWithProxy > Authorization across redirect chains > restores Authorization only after a chain returns to the original origin"
+    }
   }
 }

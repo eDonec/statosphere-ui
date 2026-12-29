@@ -1,10 +1,20 @@
 {
   "source": "packages/registry/src/codemod/variables.test.ts",
   "cases": {
-    "setInitializer > replaces the initializer": "open",
-    "setInitializer > keeps the type annotation": "open",
-    "setInitializer > adds spaces around the `=`": "open",
-    "setInitializer > removes a comment before the `=` on the same line": "open",
-    "setInitializer > leaves the line break before an `=` on the next line": "open"
+    "setInitializer > replaces the initializer": {
+      "ported": "packages/cli/test/codemod/variables.test.ts > setInitializer > replaces the initializer"
+    },
+    "setInitializer > keeps the type annotation": {
+      "ported": "packages/cli/test/codemod/variables.test.ts > setInitializer > keeps the type annotation"
+    },
+    "setInitializer > adds spaces around the `=`": {
+      "ported": "packages/cli/test/codemod/variables.test.ts > setInitializer > adds spaces around the `=`"
+    },
+    "setInitializer > removes a comment before the `=` on the same line": {
+      "ported": "packages/cli/test/codemod/variables.test.ts > setInitializer > removes a comment before the `=` on the same line"
+    },
+    "setInitializer > leaves the line break before an `=` on the next line": {
+      "ported": "packages/cli/test/codemod/variables.test.ts > setInitializer > leaves the line break before an `=` on the next line"
+    }
   }
 }

@@ -1,13 +1,29 @@
 {
   "source": "packages/shadcn/src/utils/transformers/source-file.test.ts",
   "cases": {
-    "fromTextTransformer > writes text with CRLF line endings back as it is": "open",
-    "fromTextTransformer > writes text with leading comments and blank lines back as it is": "open",
-    "fromTextTransformer > writes text with trailing whitespace back as it is": "open",
-    "fromTextTransformer > writes text with a shebang back as it is": "open",
-    "fromTextTransformer > leaves the SourceFile alone when the text is the same": "open",
-    "fromTextTransformer > leaves the tree ts-morph parses from the new text": "open",
-    "toTextTransformer > runs on a SourceFile of the text and returns its full text": "open",
-    "toTextTransformer > runs in transform(), between text transformers": "open"
+    "fromTextTransformer > writes text with CRLF line endings back as it is": {
+      "excluded": "It tests the ts-morph and Radix adapters of shadcn's legacy styles, which are for React components of its Radix base."
+    },
+    "fromTextTransformer > writes text with leading comments and blank lines back as it is": {
+      "excluded": "It tests the ts-morph and Radix adapters of shadcn's legacy styles, which are for React components of its Radix base."
+    },
+    "fromTextTransformer > writes text with trailing whitespace back as it is": {
+      "excluded": "It tests the ts-morph and Radix adapters of shadcn's legacy styles, which are for React components of its Radix base."
+    },
+    "fromTextTransformer > writes text with a shebang back as it is": {
+      "excluded": "It tests the ts-morph and Radix adapters of shadcn's legacy styles, which are for React components of its Radix base."
+    },
+    "fromTextTransformer > leaves the SourceFile alone when the text is the same": {
+      "excluded": "It tests the ts-morph and Radix adapters of shadcn's legacy styles, which are for React components of its Radix base."
+    },
+    "fromTextTransformer > leaves the tree ts-morph parses from the new text": {
+      "excluded": "It tests the ts-morph and Radix adapters of shadcn's legacy styles, which are for React components of its Radix base."
+    },
+    "toTextTransformer > runs on a SourceFile of the text and returns its full text": {
+      "excluded": "It tests the ts-morph and Radix adapters of shadcn's legacy styles, which are for React components of its Radix base."
+    },
+    "toTextTransformer > runs in transform(), between text transformers": {
+      "excluded": "It tests the ts-morph and Radix adapters of shadcn's legacy styles, which are for React components of its Radix base."
+    }
   }
 }

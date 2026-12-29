@@ -1,7 +1,11 @@
 {
   "source": "apps/v4/app/(app)/(create)/lib/preset-query.test.ts",
   "cases": {
-    "resolvePresetOverrides > prefers explicit fontHeading and chartColor query params": "open",
-    "resolvePresetOverrides > falls back to decoded preset values when no overrides are present": "open"
+    "resolvePresetOverrides > prefers explicit fontHeading and chartColor query params": {
+      "ported": "packages/cli/test/preset/preset-query.test.ts > resolvePresetOverrides > prefers explicit fontHeading and chartColor query params"
+    },
+    "resolvePresetOverrides > falls back to decoded preset values when no overrides are present": {
+      "ported": "packages/cli/test/preset/preset-query.test.ts > resolvePresetOverrides > falls back to decoded preset values when no overrides are present"
+    }
   }
 }

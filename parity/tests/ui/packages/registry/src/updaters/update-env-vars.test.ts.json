@@ -1,11 +1,23 @@
 {
   "source": "packages/registry/src/updaters/update-env-vars.test.ts",
   "cases": {
-    "updateEnvVars > should create new .env.local file when none exists": "open",
-    "updateEnvVars > should update existing .env.local file with new variables": "open",
-    "updateEnvVars > should skip when all variables already exist": "open",
-    "updateEnvVars > should find and use .env.local when .env doesn't exist": "open",
-    "updateEnvVars > should return early when no env vars provided": "open",
-    "updateEnvVars > should return early when empty env vars object provided": "open"
+    "updateEnvVars > should create new .env.local file when none exists": {
+      "ported": "packages/cli/test/updaters/update-env-vars.test.ts > updateEnvVars > should create new .env.local file when none exists"
+    },
+    "updateEnvVars > should update existing .env.local file with new variables": {
+      "ported": "packages/cli/test/updaters/update-env-vars.test.ts > updateEnvVars > should update existing .env.local file with new variables"
+    },
+    "updateEnvVars > should skip when all variables already exist": {
+      "ported": "packages/cli/test/updaters/update-env-vars.test.ts > updateEnvVars > should skip when all variables already exist"
+    },
+    "updateEnvVars > should find and use .env.local when .env doesn't exist": {
+      "ported": "packages/cli/test/updaters/update-env-vars.test.ts > updateEnvVars > should find and use .env.local when .env doesn't exist"
+    },
+    "updateEnvVars > should return early when no env vars provided": {
+      "ported": "packages/cli/test/updaters/update-env-vars.test.ts > updateEnvVars > should return early when no env vars provided"
+    },
+    "updateEnvVars > should return early when empty env vars object provided": {
+      "ported": "packages/cli/test/updaters/update-env-vars.test.ts > updateEnvVars > should return early when empty env vars object provided"
+    }
   }
 }

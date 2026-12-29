@@ -1,25 +1,65 @@
 {
   "source": "packages/registry/src/registry/source.test.ts",
   "cases": {
-    "loadRegistryCatalogFromSource: probe / happy paths > loads a single registry.json with no include and no files": "open",
-    "loadRegistryCatalogFromSource: probe / happy paths > loads two items from a single flat registry.json": "open",
-    "loadRegistryCatalogFromSource: probe / happy paths > flattens items from a single include": "open",
-    "loadRegistryCatalogFromSource: probe / happy paths > flattens items from a two-level nested include": "open",
-    "loadRegistryItemFromSource: happy paths > loads item file content from inside the chunk directory": "open",
-    "loadRegistryItemFromSource: happy paths > throws RegistryItemNotFoundError for an unknown item name": "open",
-    "root registry validation > requires name and homepage on the root registry.json": "open",
-    "root registry validation > requires the root file to be named registry.json when it uses include": "open",
-    "include guards > rejects an absolute include path": "open",
-    "include guards > rejects an include path with parent-directory traversal": "open",
-    "include guards > rejects an include path not named registry.json": "open",
-    "include guards > rejects a root registry file that resolves outside the source root": "open",
-    "include guards > rejects an include cycle": "open",
-    "include guards > rejects the same registry.json included twice from different parents": "open",
-    "include guards > rejects an include tree deeper than the maximum depth of 32": "open",
-    "item file guards > rejects a URL item file path": "open",
-    "item file guards > rejects an absolute item file path": "open",
-    "item file guards > rejects an item file path with parent-directory traversal": "open",
-    "item file guards > rejects an item file path that resolves to the chunk directory itself": "open",
-    "item name guards > rejects a duplicate item name across two included files": "open"
+    "loadRegistryCatalogFromSource: probe / happy paths > loads a single registry.json with no include and no files": {
+      "ported": "packages/cli/test/registry/source.test.ts > loadRegistryCatalogFromSource: probe / happy paths > loads a single registry.json with no include and no files"
+    },
+    "loadRegistryCatalogFromSource: probe / happy paths > loads two items from a single flat registry.json": {
+      "ported": "packages/cli/test/registry/source.test.ts > loadRegistryCatalogFromSource: probe / happy paths > loads two items from a single flat registry.json"
+    },
+    "loadRegistryCatalogFromSource: probe / happy paths > flattens items from a single include": {
+      "ported": "packages/cli/test/registry/source.test.ts > loadRegistryCatalogFromSource: probe / happy paths > flattens items from a single include"
+    },
+    "loadRegistryCatalogFromSource: probe / happy paths > flattens items from a two-level nested include": {
+      "ported": "packages/cli/test/registry/source.test.ts > loadRegistryCatalogFromSource: probe / happy paths > flattens items from a two-level nested include"
+    },
+    "loadRegistryItemFromSource: happy paths > loads item file content from inside the chunk directory": {
+      "ported": "packages/cli/test/registry/source.test.ts > loadRegistryItemFromSource: happy paths > loads item file content from inside the chunk directory"
+    },
+    "loadRegistryItemFromSource: happy paths > throws RegistryItemNotFoundError for an unknown item name": {
+      "ported": "packages/cli/test/registry/source.test.ts > loadRegistryItemFromSource: happy paths > throws RegistryItemNotFoundError for an unknown item name"
+    },
+    "root registry validation > requires name and homepage on the root registry.json": {
+      "ported": "packages/cli/test/registry/source.test.ts > root registry validation > requires name and homepage on the root registry.json"
+    },
+    "root registry validation > requires the root file to be named registry.json when it uses include": {
+      "ported": "packages/cli/test/registry/source.test.ts > root registry validation > requires the root file to be named registry.json when it uses include"
+    },
+    "include guards > rejects an absolute include path": {
+      "ported": "packages/cli/test/registry/source.test.ts > include guards > rejects an absolute include path"
+    },
+    "include guards > rejects an include path with parent-directory traversal": {
+      "ported": "packages/cli/test/registry/source.test.ts > include guards > rejects an include path with parent-directory traversal"
+    },
+    "include guards > rejects an include path not named registry.json": {
+      "ported": "packages/cli/test/registry/source.test.ts > include guards > rejects an include path not named registry.json"
+    },
+    "include guards > rejects a root registry file that resolves outside the source root": {
+      "ported": "packages/cli/test/registry/source.test.ts > include guards > rejects a root registry file that resolves outside the source root"
+    },
+    "include guards > rejects an include cycle": {
+      "ported": "packages/cli/test/registry/source.test.ts > include guards > rejects an include cycle"
+    },
+    "include guards > rejects the same registry.json included twice from different parents": {
+      "ported": "packages/cli/test/registry/source.test.ts > include guards > rejects the same registry.json included twice from different parents"
+    },
+    "include guards > rejects an include tree deeper than the maximum depth of 32": {
+      "ported": "packages/cli/test/registry/source.test.ts > include guards > rejects an include tree deeper than the maximum depth of 32"
+    },
+    "item file guards > rejects a URL item file path": {
+      "ported": "packages/cli/test/registry/source.test.ts > item file guards > rejects a URL item file path"
+    },
+    "item file guards > rejects an absolute item file path": {
+      "ported": "packages/cli/test/registry/source.test.ts > item file guards > rejects an absolute item file path"
+    },
+    "item file guards > rejects an item file path with parent-directory traversal": {
+      "ported": "packages/cli/test/registry/source.test.ts > item file guards > rejects an item file path with parent-directory traversal"
+    },
+    "item file guards > rejects an item file path that resolves to the chunk directory itself": {
+      "ported": "packages/cli/test/registry/source.test.ts > item file guards > rejects an item file path that resolves to the chunk directory itself"
+    },
+    "item name guards > rejects a duplicate item name across two included files": {
+      "ported": "packages/cli/test/registry/source.test.ts > item name guards > rejects a duplicate item name across two included files"
+    }
   }
 }

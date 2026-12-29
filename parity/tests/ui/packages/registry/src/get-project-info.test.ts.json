@@ -1,64 +1,195 @@
 {
   "source": "packages/registry/src/get-project-info.test.ts",
   "cases": {
-    "get project info > getProjectType(next-app) -> { framework: { name: 'next-app', label: 'Next.js', links: { installation: '${REGISTRY_URL.replace(/\\\\/r\\\\/?$/, \"\")}/docs/installation/next', tailwind: 'https://tailwindcss.com/docs/guides/nextjs' } }, isSrcDir: false, isRSC: true, isTsx: true, tailwindConfigFile: 'tailwind.config.ts', tailwindCssFile: 'app/globals.css', tailwindVersion: 'v3', frameworkVersion: null, aliasPrefix: '@' }": "open",
-    "get project info > getProjectType(next-app-src) -> { framework: { name: 'next-app', label: 'Next.js', links: { installation: '${REGISTRY_URL.replace(/\\\\/r\\\\/?$/, \"\")}/docs/installation/next', tailwind: 'https://tailwindcss.com/docs/guides/nextjs' } }, isSrcDir: true, isRSC: true, isTsx: true, tailwindConfigFile: 'tailwind.config.ts', tailwindCssFile: 'src/app/styles.css', tailwindVersion: 'v3', frameworkVersion: null, aliasPrefix: '#' }": "open",
-    "get project info > getProjectType(next-app-imports) -> { framework: { name: 'next-app', label: 'Next.js', links: { installation: '${REGISTRY_URL.replace(/\\\\/r\\\\/?$/, \"\")}/docs/installation/next', tailwind: 'https://tailwindcss.com/docs/guides/nextjs' } }, isSrcDir: true, isRSC: true, isTsx: true, tailwindConfigFile: 'tailwind.config.ts', tailwindCssFile: 'src/app/styles.css', tailwindVersion: 'v3', frameworkVersion: null, aliasPrefix: '#' }": "open",
-    "get project info > getProjectType(vite-app-imports) -> { framework: { name: 'vite', label: 'Vite', links: { installation: '${REGISTRY_URL.replace(/\\\\/r\\\\/?$/, \"\")}/docs/installation/vite', tailwind: 'https://tailwindcss.com/docs/guides/vite' } }, isSrcDir: true, isRSC: false, isTsx: true, tailwindConfigFile: null, tailwindCssFile: 'src/index.css', tailwindVersion: 'v4', frameworkVersion: null, aliasPrefix: '#custom' }": "open",
-    "get project info > getProjectType(vite-root-imports) -> { framework: { name: 'vite', label: 'Vite', links: { installation: '${REGISTRY_URL.replace(/\\\\/r\\\\/?$/, \"\")}/docs/installation/vite', tailwind: 'https://tailwindcss.com/docs/guides/vite' } }, isSrcDir: true, isRSC: false, isTsx: true, tailwindConfigFile: null, tailwindCssFile: 'src/index.css', tailwindVersion: 'v4', frameworkVersion: null, aliasPrefix: '#' }": "open",
-    "get project info > getProjectType(vite-partial-imports) -> { framework: { name: 'vite', label: 'Vite', links: { installation: '${REGISTRY_URL.replace(/\\\\/r\\\\/?$/, \"\")}/docs/installation/vite', tailwind: 'https://tailwindcss.com/docs/guides/vite' } }, isSrcDir: true, isRSC: false, isTsx: true, tailwindConfigFile: null, tailwindCssFile: 'src/index.css', tailwindVersion: 'v4', frameworkVersion: null, aliasPrefix: '#' }": "open",
-    "get project info > getProjectType(next-pages) -> { framework: { name: 'next-pages', label: 'Next.js', links: { installation: '${REGISTRY_URL.replace(/\\\\/r\\\\/?$/, \"\")}/docs/installation/next', tailwind: 'https://tailwindcss.com/docs/guides/nextjs' } }, isSrcDir: false, isRSC: false, isTsx: true, tailwindConfigFile: 'tailwind.config.ts', tailwindCssFile: 'styles/globals.css', tailwindVersion: 'v4', frameworkVersion: null, aliasPrefix: '~' }": "open",
-    "get project info > getProjectType(next-pages-src) -> { framework: { name: 'next-pages', label: 'Next.js', links: { installation: '${REGISTRY_URL.replace(/\\\\/r\\\\/?$/, \"\")}/docs/installation/next', tailwind: 'https://tailwindcss.com/docs/guides/nextjs' } }, isSrcDir: true, isRSC: false, isTsx: true, tailwindConfigFile: 'tailwind.config.ts', tailwindCssFile: 'src/styles/globals.css', tailwindVersion: 'v4', frameworkVersion: null, aliasPrefix: '@' }": "open",
-    "get project info > getProjectType(t3-app) -> { framework: { name: 'next-app', label: 'Next.js', links: { installation: '${REGISTRY_URL.replace(/\\\\/r\\\\/?$/, \"\")}/docs/installation/next', tailwind: 'https://tailwindcss.com/docs/guides/nextjs' } }, isSrcDir: true, isRSC: true, isTsx: true, tailwindConfigFile: 'tailwind.config.ts', tailwindCssFile: 'src/styles/globals.css', tailwindVersion: 'v3', frameworkVersion: '14.2.35', aliasPrefix: '~' }": "open",
-    "get project info > getProjectType(t3-pages) -> { framework: { name: 'next-pages', label: 'Next.js', links: { installation: '${REGISTRY_URL.replace(/\\\\/r\\\\/?$/, \"\")}/docs/installation/next', tailwind: 'https://tailwindcss.com/docs/guides/nextjs' } }, isSrcDir: true, isRSC: false, isTsx: true, tailwindConfigFile: 'tailwind.config.ts', tailwindCssFile: 'src/styles/globals.css', tailwindVersion: 'v3', frameworkVersion: '14.2.35', aliasPrefix: '~' }": "open",
-    "get project info > getProjectType(remix) -> { framework: { name: 'remix', label: 'Remix', links: { installation: '${REGISTRY_URL.replace(/\\\\/r\\\\/?$/, \"\")}/docs/installation/remix', tailwind: 'https://tailwindcss.com/docs/guides/remix' } }, isSrcDir: false, isRSC: false, isTsx: true, tailwindConfigFile: 'tailwind.config.ts', tailwindCssFile: 'app/tailwind.css', tailwindVersion: 'v3', frameworkVersion: null, aliasPrefix: '~' }": "open",
-    "get project info > getProjectType(remix-indie-stack) -> { framework: { name: 'remix', label: 'Remix', links: { installation: '${REGISTRY_URL.replace(/\\\\/r\\\\/?$/, \"\")}/docs/installation/remix', tailwind: 'https://tailwindcss.com/docs/guides/remix' } }, isSrcDir: false, isRSC: false, isTsx: true, tailwindConfigFile: 'tailwind.config.ts', tailwindCssFile: 'app/tailwind.css', tailwindVersion: 'v3', frameworkVersion: null, aliasPrefix: '~' }": "open",
-    "get project info > getProjectType(vite) -> { framework: { name: 'vite', label: 'Vite', links: { installation: '${REGISTRY_URL.replace(/\\\\/r\\\\/?$/, \"\")}/docs/installation/vite', tailwind: 'https://tailwindcss.com/docs/guides/vite' } }, isSrcDir: true, isRSC: false, isTsx: true, tailwindConfigFile: 'tailwind.config.js', tailwindCssFile: 'src/index.css', tailwindVersion: 'v3', frameworkVersion: null, aliasPrefix: null }": "open",
-    "getFrameworkVersion > Next.js version detection > should extract exact semver (16.0.0) -> 16.0.0": "open",
-    "getFrameworkVersion > Next.js version detection > should extract caret prefix (^16.1.2) -> 16.1.2": "open",
-    "getFrameworkVersion > Next.js version detection > should extract tilde prefix (~15.0.3) -> 15.0.3": "open",
-    "getFrameworkVersion > Next.js version detection > should extract version range (>=15.0.0 <16.0.0) -> 15.0.0": "open",
-    "getFrameworkVersion > Next.js version detection > should extract latest tag (latest) -> latest": "open",
-    "getFrameworkVersion > Next.js version detection > should extract canary tag (canary) -> canary": "open",
-    "getFrameworkVersion > Next.js version detection > should extract rc tag (rc) -> rc": "open",
-    "getFrameworkVersion > Next.js version detection > should handle version in devDependencies": "open",
-    "getFrameworkVersion > Next.js version detection > should return null when next is not in dependencies": "open",
-    "getFrameworkVersion > Next.js version detection > should return null when packageJson is null": "open",
-    "getFrameworkVersion > Other frameworks > should return null for Vite": "open",
-    "getFrameworkVersion > Other frameworks > should return null for Remix": "open",
-    "getFrameworkVersion > Other frameworks > should return null for Astro": "open",
-    "getProjectComponents > should return empty array when no config exists": "open",
-    "getProjectComponents > should return empty array when ui directory does not exist": "open",
-    "getProjectComponents > should return only components that exist in the registry": "open",
-    "getProjectComponents > should handle jsx files": "open",
-    "getProjectComponents > should ignore non-tsx/jsx files": "open",
-    "getProjectComponents > should throw when the registry index cannot be loaded": "open",
-    "getProjectComponents > should return empty array when ui directory is empty": "open",
-    "get tailwindcss file > getTailwindCssFile(next-app) -> app/globals.css": "open",
-    "get tailwindcss file > getTailwindCssFile(next-app-src) -> src/app/styles.css": "open",
-    "get tailwindcss file > getTailwindCssFile(next-pages) -> styles/globals.css": "open",
-    "get tailwindcss file > getTailwindCssFile(next-pages-src) -> src/styles/globals.css": "open",
-    "get tailwindcss file > getTailwindCssFile(t3-app) -> src/styles/globals.css": "open",
-    "get tailwindcss file > getTailwindCssFile(t3-pages) -> src/styles/globals.css": "open",
-    "get tailwindcss file > getTailwindCssFile(remix) -> app/tailwind.css": "open",
-    "get tailwindcss file > getTailwindCssFile(vite) -> src/index.css": "open",
-    "get tailwindcss file > should use configCssFile when provided and file exists": "open",
-    "get tailwindcss file > should fall back to glob when configCssFile does not exist": "open",
-    "get tailwindcss file > should return null when no css file found and no configCssFile": "open",
-    "get ts config alias prefix > getTsConfigAliasPrefix(next-app) -> @": "open",
-    "get ts config alias prefix > getTsConfigAliasPrefix(next-app-src) -> #": "open",
-    "get ts config alias prefix > getTsConfigAliasPrefix(next-pages) -> ~": "open",
-    "get ts config alias prefix > getTsConfigAliasPrefix(next-pages-src) -> @": "open",
-    "get ts config alias prefix > getTsConfigAliasPrefix(t3-app) -> ~": "open",
-    "get ts config alias prefix > getTsConfigAliasPrefix(next-app-custom-alias) -> @custom-alias": "open",
-    "get ts config alias prefix > getTsConfigAliasPrefix(vite-partial-imports) -> #components": "open",
-    "get ts config alias prefix > getTsConfigAliasPrefix(vite-root-paths) -> @": "open",
-    "get ts config alias prefix > parses JSONC tsconfig files with trailing commas": "open",
-    "is TypeScript project > isTypeScriptProject(next-app) -> true": "open",
-    "is TypeScript project > isTypeScriptProject(next-app-src) -> true": "open",
-    "is TypeScript project > isTypeScriptProject(next-pages) -> true": "open",
-    "is TypeScript project > isTypeScriptProject(next-pages-src) -> true": "open",
-    "is TypeScript project > isTypeScriptProject(t3-app) -> true": "open",
-    "is TypeScript project > isTypeScriptProject(next-app-js) -> false": "open"
+    "get project info > getProjectType(next-app) -> { framework: { name: 'next-app', label: 'Next.js', links: { installation: '${REGISTRY_URL.replace(/\\\\/r\\\\/?$/, \"\")}/docs/installation/next', tailwind: 'https://tailwindcss.com/docs/guides/nextjs' } }, isSrcDir: false, isRSC: true, isTsx: true, tailwindConfigFile: 'tailwind.config.ts', tailwindCssFile: 'app/globals.css', tailwindVersion: 'v3', frameworkVersion: null, aliasPrefix: '@' }": {
+      "ported": "packages/cli/test/get-project-info.test.ts > get project info > getProjectType('next-app') -> { framework: { …(3) }, …(7) }",
+      "difference": "Another framework than StatoSphere is reported as manual; every other field is asserted unchanged, and once more with a stato.config.ts."
+    },
+    "get project info > getProjectType(next-app-src) -> { framework: { name: 'next-app', label: 'Next.js', links: { installation: '${REGISTRY_URL.replace(/\\\\/r\\\\/?$/, \"\")}/docs/installation/next', tailwind: 'https://tailwindcss.com/docs/guides/nextjs' } }, isSrcDir: true, isRSC: true, isTsx: true, tailwindConfigFile: 'tailwind.config.ts', tailwindCssFile: 'src/app/styles.css', tailwindVersion: 'v3', frameworkVersion: null, aliasPrefix: '#' }": {
+      "ported": "packages/cli/test/get-project-info.test.ts > get project info > getProjectType('next-app-src') -> { framework: { …(3) }, …(7) }",
+      "difference": "Another framework than StatoSphere is reported as manual; every other field is asserted unchanged, and once more with a stato.config.ts."
+    },
+    "get project info > getProjectType(next-app-imports) -> { framework: { name: 'next-app', label: 'Next.js', links: { installation: '${REGISTRY_URL.replace(/\\\\/r\\\\/?$/, \"\")}/docs/installation/next', tailwind: 'https://tailwindcss.com/docs/guides/nextjs' } }, isSrcDir: true, isRSC: true, isTsx: true, tailwindConfigFile: 'tailwind.config.ts', tailwindCssFile: 'src/app/styles.css', tailwindVersion: 'v3', frameworkVersion: null, aliasPrefix: '#' }": {
+      "ported": "packages/cli/test/get-project-info.test.ts > get project info > getProjectType('next-app-imports') -> { framework: { …(3) }, …(7) }",
+      "difference": "Another framework than StatoSphere is reported as manual; every other field is asserted unchanged, and once more with a stato.config.ts."
+    },
+    "get project info > getProjectType(vite-app-imports) -> { framework: { name: 'vite', label: 'Vite', links: { installation: '${REGISTRY_URL.replace(/\\\\/r\\\\/?$/, \"\")}/docs/installation/vite', tailwind: 'https://tailwindcss.com/docs/guides/vite' } }, isSrcDir: true, isRSC: false, isTsx: true, tailwindConfigFile: null, tailwindCssFile: 'src/index.css', tailwindVersion: 'v4', frameworkVersion: null, aliasPrefix: '#custom' }": {
+      "ported": "packages/cli/test/get-project-info.test.ts > get project info > getProjectType('vite-app-imports') -> { framework: { …(3) }, …(7) }",
+      "difference": "Another framework than StatoSphere is reported as manual; every other field is asserted unchanged, and once more with a stato.config.ts."
+    },
+    "get project info > getProjectType(vite-root-imports) -> { framework: { name: 'vite', label: 'Vite', links: { installation: '${REGISTRY_URL.replace(/\\\\/r\\\\/?$/, \"\")}/docs/installation/vite', tailwind: 'https://tailwindcss.com/docs/guides/vite' } }, isSrcDir: true, isRSC: false, isTsx: true, tailwindConfigFile: null, tailwindCssFile: 'src/index.css', tailwindVersion: 'v4', frameworkVersion: null, aliasPrefix: '#' }": {
+      "ported": "packages/cli/test/get-project-info.test.ts > get project info > getProjectType('vite-root-imports') -> { framework: { …(3) }, …(7) }",
+      "difference": "Another framework than StatoSphere is reported as manual; every other field is asserted unchanged, and once more with a stato.config.ts."
+    },
+    "get project info > getProjectType(vite-partial-imports) -> { framework: { name: 'vite', label: 'Vite', links: { installation: '${REGISTRY_URL.replace(/\\\\/r\\\\/?$/, \"\")}/docs/installation/vite', tailwind: 'https://tailwindcss.com/docs/guides/vite' } }, isSrcDir: true, isRSC: false, isTsx: true, tailwindConfigFile: null, tailwindCssFile: 'src/index.css', tailwindVersion: 'v4', frameworkVersion: null, aliasPrefix: '#' }": {
+      "ported": "packages/cli/test/get-project-info.test.ts > get project info > getProjectType('vite-partial-imports') -> { framework: { …(3) }, …(7) }",
+      "difference": "Another framework than StatoSphere is reported as manual; every other field is asserted unchanged, and once more with a stato.config.ts."
+    },
+    "get project info > getProjectType(next-pages) -> { framework: { name: 'next-pages', label: 'Next.js', links: { installation: '${REGISTRY_URL.replace(/\\\\/r\\\\/?$/, \"\")}/docs/installation/next', tailwind: 'https://tailwindcss.com/docs/guides/nextjs' } }, isSrcDir: false, isRSC: false, isTsx: true, tailwindConfigFile: 'tailwind.config.ts', tailwindCssFile: 'styles/globals.css', tailwindVersion: 'v4', frameworkVersion: null, aliasPrefix: '~' }": {
+      "ported": "packages/cli/test/get-project-info.test.ts > get project info > getProjectType('next-pages') -> { framework: { …(3) }, …(7) }",
+      "difference": "Another framework than StatoSphere is reported as manual; every other field is asserted unchanged, and once more with a stato.config.ts."
+    },
+    "get project info > getProjectType(next-pages-src) -> { framework: { name: 'next-pages', label: 'Next.js', links: { installation: '${REGISTRY_URL.replace(/\\\\/r\\\\/?$/, \"\")}/docs/installation/next', tailwind: 'https://tailwindcss.com/docs/guides/nextjs' } }, isSrcDir: true, isRSC: false, isTsx: true, tailwindConfigFile: 'tailwind.config.ts', tailwindCssFile: 'src/styles/globals.css', tailwindVersion: 'v4', frameworkVersion: null, aliasPrefix: '@' }": {
+      "ported": "packages/cli/test/get-project-info.test.ts > get project info > getProjectType('next-pages-src') -> { framework: { …(3) }, …(7) }",
+      "difference": "Another framework than StatoSphere is reported as manual; every other field is asserted unchanged, and once more with a stato.config.ts."
+    },
+    "get project info > getProjectType(t3-app) -> { framework: { name: 'next-app', label: 'Next.js', links: { installation: '${REGISTRY_URL.replace(/\\\\/r\\\\/?$/, \"\")}/docs/installation/next', tailwind: 'https://tailwindcss.com/docs/guides/nextjs' } }, isSrcDir: true, isRSC: true, isTsx: true, tailwindConfigFile: 'tailwind.config.ts', tailwindCssFile: 'src/styles/globals.css', tailwindVersion: 'v3', frameworkVersion: '14.2.35', aliasPrefix: '~' }": {
+      "ported": "packages/cli/test/get-project-info.test.ts > get project info > getProjectType('t3-app') -> { framework: { …(3) }, …(7) }",
+      "difference": "Another framework than StatoSphere is reported as manual; every other field is asserted unchanged, and once more with a stato.config.ts."
+    },
+    "get project info > getProjectType(t3-pages) -> { framework: { name: 'next-pages', label: 'Next.js', links: { installation: '${REGISTRY_URL.replace(/\\\\/r\\\\/?$/, \"\")}/docs/installation/next', tailwind: 'https://tailwindcss.com/docs/guides/nextjs' } }, isSrcDir: true, isRSC: false, isTsx: true, tailwindConfigFile: 'tailwind.config.ts', tailwindCssFile: 'src/styles/globals.css', tailwindVersion: 'v3', frameworkVersion: '14.2.35', aliasPrefix: '~' }": {
+      "ported": "packages/cli/test/get-project-info.test.ts > get project info > getProjectType('t3-pages') -> { framework: { …(3) }, …(7) }",
+      "difference": "Another framework than StatoSphere is reported as manual; every other field is asserted unchanged, and once more with a stato.config.ts."
+    },
+    "get project info > getProjectType(remix) -> { framework: { name: 'remix', label: 'Remix', links: { installation: '${REGISTRY_URL.replace(/\\\\/r\\\\/?$/, \"\")}/docs/installation/remix', tailwind: 'https://tailwindcss.com/docs/guides/remix' } }, isSrcDir: false, isRSC: false, isTsx: true, tailwindConfigFile: 'tailwind.config.ts', tailwindCssFile: 'app/tailwind.css', tailwindVersion: 'v3', frameworkVersion: null, aliasPrefix: '~' }": {
+      "ported": "packages/cli/test/get-project-info.test.ts > get project info > getProjectType('remix') -> { framework: { …(3) }, …(7) }",
+      "difference": "Another framework than StatoSphere is reported as manual; every other field is asserted unchanged, and once more with a stato.config.ts."
+    },
+    "get project info > getProjectType(remix-indie-stack) -> { framework: { name: 'remix', label: 'Remix', links: { installation: '${REGISTRY_URL.replace(/\\\\/r\\\\/?$/, \"\")}/docs/installation/remix', tailwind: 'https://tailwindcss.com/docs/guides/remix' } }, isSrcDir: false, isRSC: false, isTsx: true, tailwindConfigFile: 'tailwind.config.ts', tailwindCssFile: 'app/tailwind.css', tailwindVersion: 'v3', frameworkVersion: null, aliasPrefix: '~' }": {
+      "ported": "packages/cli/test/get-project-info.test.ts > get project info > getProjectType('remix-indie-stack') -> { framework: { …(3) }, …(7) }",
+      "difference": "Another framework than StatoSphere is reported as manual; every other field is asserted unchanged, and once more with a stato.config.ts."
+    },
+    "get project info > getProjectType(vite) -> { framework: { name: 'vite', label: 'Vite', links: { installation: '${REGISTRY_URL.replace(/\\\\/r\\\\/?$/, \"\")}/docs/installation/vite', tailwind: 'https://tailwindcss.com/docs/guides/vite' } }, isSrcDir: true, isRSC: false, isTsx: true, tailwindConfigFile: 'tailwind.config.js', tailwindCssFile: 'src/index.css', tailwindVersion: 'v3', frameworkVersion: null, aliasPrefix: null }": {
+      "ported": "packages/cli/test/get-project-info.test.ts > get project info > getProjectType('vite') -> { framework: { …(3) }, …(7) }",
+      "difference": "Another framework than StatoSphere is reported as manual; every other field is asserted unchanged, and once more with a stato.config.ts."
+    },
+    "getFrameworkVersion > Next.js version detection > should extract exact semver (16.0.0) -> 16.0.0": {
+      "ported": "packages/cli/test/get-project-info.test.ts > getFrameworkVersion > StatoSphere version detection > should extract 'exact semver' ('16.0.0') -> '16.0.0'"
+    },
+    "getFrameworkVersion > Next.js version detection > should extract caret prefix (^16.1.2) -> 16.1.2": {
+      "ported": "packages/cli/test/get-project-info.test.ts > getFrameworkVersion > StatoSphere version detection > should extract 'caret prefix' ('^16.1.2') -> '16.1.2'"
+    },
+    "getFrameworkVersion > Next.js version detection > should extract tilde prefix (~15.0.3) -> 15.0.3": {
+      "ported": "packages/cli/test/get-project-info.test.ts > getFrameworkVersion > StatoSphere version detection > should extract 'tilde prefix' ('~15.0.3') -> '15.0.3'"
+    },
+    "getFrameworkVersion > Next.js version detection > should extract version range (>=15.0.0 <16.0.0) -> 15.0.0": {
+      "ported": "packages/cli/test/get-project-info.test.ts > getFrameworkVersion > StatoSphere version detection > should extract 'version range' ('>=15.0.0 <16.0.0') -> '15.0.0'"
+    },
+    "getFrameworkVersion > Next.js version detection > should extract latest tag (latest) -> latest": {
+      "ported": "packages/cli/test/get-project-info.test.ts > getFrameworkVersion > StatoSphere version detection > should extract 'latest tag' ('latest') -> 'latest'"
+    },
+    "getFrameworkVersion > Next.js version detection > should extract canary tag (canary) -> canary": {
+      "ported": "packages/cli/test/get-project-info.test.ts > getFrameworkVersion > StatoSphere version detection > should extract 'canary tag' ('canary') -> 'canary'"
+    },
+    "getFrameworkVersion > Next.js version detection > should extract rc tag (rc) -> rc": {
+      "ported": "packages/cli/test/get-project-info.test.ts > getFrameworkVersion > StatoSphere version detection > should extract 'rc tag' ('rc') -> 'rc'"
+    },
+    "getFrameworkVersion > Next.js version detection > should handle version in devDependencies": {
+      "ported": "packages/cli/test/get-project-info.test.ts > getFrameworkVersion > StatoSphere version detection > should handle version in devDependencies"
+    },
+    "getFrameworkVersion > Next.js version detection > should return null when next is not in dependencies": {
+      "ported": "packages/cli/test/get-project-info.test.ts > getFrameworkVersion > StatoSphere version detection > should return null when statosphere is not in dependencies"
+    },
+    "getFrameworkVersion > Next.js version detection > should return null when packageJson is null": {
+      "ported": "packages/cli/test/get-project-info.test.ts > getFrameworkVersion > StatoSphere version detection > should return null when packageJson is null"
+    },
+    "getFrameworkVersion > Other frameworks > should return null for Vite": {
+      "ported": "packages/cli/test/get-project-info.test.ts > getFrameworkVersion > Other frameworks > should return null for 'Vite'"
+    },
+    "getFrameworkVersion > Other frameworks > should return null for Remix": {
+      "ported": "packages/cli/test/get-project-info.test.ts > getFrameworkVersion > Other frameworks > should return null for 'Remix'"
+    },
+    "getFrameworkVersion > Other frameworks > should return null for Astro": {
+      "ported": "packages/cli/test/get-project-info.test.ts > getFrameworkVersion > Other frameworks > should return null for 'Astro'"
+    },
+    "getProjectComponents > should return empty array when no config exists": {
+      "ported": "packages/cli/test/get-project-info.test.ts > getProjectComponents > should return empty array when no config exists"
+    },
+    "getProjectComponents > should return empty array when ui directory does not exist": {
+      "ported": "packages/cli/test/get-project-info.test.ts > getProjectComponents > should return empty array when ui directory does not exist"
+    },
+    "getProjectComponents > should return only components that exist in the registry": {
+      "ported": "packages/cli/test/get-project-info.test.ts > getProjectComponents > should return only components that exist in the registry"
+    },
+    "getProjectComponents > should handle jsx files": {
+      "ported": "packages/cli/test/get-project-info.test.ts > getProjectComponents > should handle jsx files"
+    },
+    "getProjectComponents > should ignore non-tsx/jsx files": {
+      "ported": "packages/cli/test/get-project-info.test.ts > getProjectComponents > should ignore non-tsx/jsx files"
+    },
+    "getProjectComponents > should throw when the registry index cannot be loaded": {
+      "ported": "packages/cli/test/get-project-info.test.ts > getProjectComponents > should throw when the registry index cannot be loaded"
+    },
+    "getProjectComponents > should return empty array when ui directory is empty": {
+      "ported": "packages/cli/test/get-project-info.test.ts > getProjectComponents > should return empty array when ui directory is empty"
+    },
+    "get tailwindcss file > getTailwindCssFile(next-app) -> app/globals.css": {
+      "ported": "packages/cli/test/get-project-info.test.ts > get tailwindcss file > getTailwindCssFile('next-app') -> 'app/globals.css'"
+    },
+    "get tailwindcss file > getTailwindCssFile(next-app-src) -> src/app/styles.css": {
+      "ported": "packages/cli/test/get-project-info.test.ts > get tailwindcss file > getTailwindCssFile('next-app-src') -> 'src/app/styles.css'"
+    },
+    "get tailwindcss file > getTailwindCssFile(next-pages) -> styles/globals.css": {
+      "ported": "packages/cli/test/get-project-info.test.ts > get tailwindcss file > getTailwindCssFile('next-pages') -> 'styles/globals.css'"
+    },
+    "get tailwindcss file > getTailwindCssFile(next-pages-src) -> src/styles/globals.css": {
+      "ported": "packages/cli/test/get-project-info.test.ts > get tailwindcss file > getTailwindCssFile('next-pages-src') -> 'src/styles/globals.css'"
+    },
+    "get tailwindcss file > getTailwindCssFile(t3-app) -> src/styles/globals.css": {
+      "ported": "packages/cli/test/get-project-info.test.ts > get tailwindcss file > getTailwindCssFile('t3-app') -> 'src/styles/globals.css'"
+    },
+    "get tailwindcss file > getTailwindCssFile(t3-pages) -> src/styles/globals.css": {
+      "ported": "packages/cli/test/get-project-info.test.ts > get tailwindcss file > getTailwindCssFile('t3-pages') -> 'src/styles/globals.css'"
+    },
+    "get tailwindcss file > getTailwindCssFile(remix) -> app/tailwind.css": {
+      "ported": "packages/cli/test/get-project-info.test.ts > get tailwindcss file > getTailwindCssFile('remix') -> 'app/tailwind.css'"
+    },
+    "get tailwindcss file > getTailwindCssFile(vite) -> src/index.css": {
+      "ported": "packages/cli/test/get-project-info.test.ts > get tailwindcss file > getTailwindCssFile('vite') -> 'src/index.css'"
+    },
+    "get tailwindcss file > should use configCssFile when provided and file exists": {
+      "ported": "packages/cli/test/get-project-info.test.ts > get tailwindcss file > should use configCssFile when provided and file exists"
+    },
+    "get tailwindcss file > should fall back to glob when configCssFile does not exist": {
+      "ported": "packages/cli/test/get-project-info.test.ts > get tailwindcss file > should fall back to glob when configCssFile does not exist"
+    },
+    "get tailwindcss file > should return null when no css file found and no configCssFile": {
+      "ported": "packages/cli/test/get-project-info.test.ts > get tailwindcss file > should return null when no css file found and no configCssFile"
+    },
+    "get ts config alias prefix > getTsConfigAliasPrefix(next-app) -> @": {
+      "ported": "packages/cli/test/get-project-info.test.ts > get ts config alias prefix > getTsConfigAliasPrefix('next-app') -> '@'"
+    },
+    "get ts config alias prefix > getTsConfigAliasPrefix(next-app-src) -> #": {
+      "ported": "packages/cli/test/get-project-info.test.ts > get ts config alias prefix > getTsConfigAliasPrefix('next-app-src') -> '#'"
+    },
+    "get ts config alias prefix > getTsConfigAliasPrefix(next-pages) -> ~": {
+      "ported": "packages/cli/test/get-project-info.test.ts > get ts config alias prefix > getTsConfigAliasPrefix('next-pages') -> '~'"
+    },
+    "get ts config alias prefix > getTsConfigAliasPrefix(next-pages-src) -> @": {
+      "ported": "packages/cli/test/get-project-info.test.ts > get ts config alias prefix > getTsConfigAliasPrefix('next-pages-src') -> '@'"
+    },
+    "get ts config alias prefix > getTsConfigAliasPrefix(t3-app) -> ~": {
+      "ported": "packages/cli/test/get-project-info.test.ts > get ts config alias prefix > getTsConfigAliasPrefix('t3-app') -> '~'"
+    },
+    "get ts config alias prefix > getTsConfigAliasPrefix(next-app-custom-alias) -> @custom-alias": {
+      "ported": "packages/cli/test/get-project-info.test.ts > get ts config alias prefix > getTsConfigAliasPrefix('next-app-custom-alias') -> '@custom-alias'"
+    },
+    "get ts config alias prefix > getTsConfigAliasPrefix(vite-partial-imports) -> #components": {
+      "ported": "packages/cli/test/get-project-info.test.ts > get ts config alias prefix > getTsConfigAliasPrefix('vite-partial-imports') -> '#components'"
+    },
+    "get ts config alias prefix > getTsConfigAliasPrefix(vite-root-paths) -> @": {
+      "ported": "packages/cli/test/get-project-info.test.ts > get ts config alias prefix > getTsConfigAliasPrefix('vite-root-paths') -> '@'"
+    },
+    "get ts config alias prefix > parses JSONC tsconfig files with trailing commas": {
+      "ported": "packages/cli/test/get-project-info.test.ts > get ts config alias prefix > parses JSONC tsconfig files with trailing commas"
+    },
+    "is TypeScript project > isTypeScriptProject(next-app) -> true": {
+      "ported": "packages/cli/test/get-project-info.test.ts > is TypeScript project > isTypeScriptProject('next-app') -> true"
+    },
+    "is TypeScript project > isTypeScriptProject(next-app-src) -> true": {
+      "ported": "packages/cli/test/get-project-info.test.ts > is TypeScript project > isTypeScriptProject('next-app-src') -> true"
+    },
+    "is TypeScript project > isTypeScriptProject(next-pages) -> true": {
+      "ported": "packages/cli/test/get-project-info.test.ts > is TypeScript project > isTypeScriptProject('next-pages') -> true"
+    },
+    "is TypeScript project > isTypeScriptProject(next-pages-src) -> true": {
+      "ported": "packages/cli/test/get-project-info.test.ts > is TypeScript project > isTypeScriptProject('next-pages-src') -> true"
+    },
+    "is TypeScript project > isTypeScriptProject(t3-app) -> true": {
+      "ported": "packages/cli/test/get-project-info.test.ts > is TypeScript project > isTypeScriptProject('t3-app') -> true"
+    },
+    "is TypeScript project > isTypeScriptProject(next-app-js) -> false": {
+      "ported": "packages/cli/test/get-project-info.test.ts > is TypeScript project > isTypeScriptProject('next-app-js') -> false"
+    }
   }
 }

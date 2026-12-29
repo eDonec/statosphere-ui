@@ -1,9 +1,17 @@
 {
   "source": "apps/v4/app/(app)/(create)/init/route.test.ts",
   "cases": {
-    "GET /init > returns the full registry base when only is omitted": "open",
-    "GET /init > returns pointer cursor css when pointer is enabled": "open",
-    "GET /init > returns a sparse registry base when only is provided": "open",
-    "GET /init > rejects unsupported only values": "open"
+    "GET /init > returns the full registry base when only is omitted": {
+      "ported": "packages/cli/test/preset/init-route.test.ts > GET /init > returns the full registry base when only is omitted"
+    },
+    "GET /init > returns pointer cursor css when pointer is enabled": {
+      "ported": "packages/cli/test/preset/init-route.test.ts > GET /init > returns pointer cursor css when pointer is enabled"
+    },
+    "GET /init > returns a sparse registry base when only is provided": {
+      "ported": "packages/cli/test/preset/init-route.test.ts > GET /init > returns a sparse registry base when only is provided"
+    },
+    "GET /init > rejects unsupported only values": {
+      "ported": "packages/cli/test/preset/init-route.test.ts > GET /init > rejects unsupported only values"
+    }
   }
 }

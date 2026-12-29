@@ -1,13 +1,29 @@
 {
   "source": "packages/shadcn/src/preset/resolve.test.ts",
   "cases": {
-    "resolveProjectPreset > derives preset values and code from project css": "open",
-    "resolveProjectPreset > resolves self-referential theme font vars from root vars": "open",
-    "resolveProjectPreset > matches serif font imports against the serif root variable": "open",
-    "resolveProjectPreset > falls back to preset defaults when css values cannot be matched": "open",
-    "resolveProjectPreset > derives body and heading fonts from next/font declarations in layout.tsx": "open",
-    "resolveProjectPreset > derives body font from next-pages _app when only one root font is defined": "open",
-    "resolveProjectPreset > returns an empty preset for unsupported legacy styles": "open",
-    "resolveProjectPreset > resolves presets from aria styles": "open"
+    "resolveProjectPreset > derives preset values and code from project css": {
+      "ported": "packages/cli/test/preset/resolve.test.ts > resolveProjectPreset > derives preset values and code from project css"
+    },
+    "resolveProjectPreset > resolves self-referential theme font vars from root vars": {
+      "ported": "packages/cli/test/preset/resolve.test.ts > resolveProjectPreset > resolves self-referential theme font vars from root vars"
+    },
+    "resolveProjectPreset > matches serif font imports against the serif root variable": {
+      "ported": "packages/cli/test/preset/resolve.test.ts > resolveProjectPreset > matches serif font imports against the serif root variable"
+    },
+    "resolveProjectPreset > falls back to preset defaults when css values cannot be matched": {
+      "ported": "packages/cli/test/preset/resolve.test.ts > resolveProjectPreset > falls back to preset defaults when css values cannot be matched"
+    },
+    "resolveProjectPreset > derives body and heading fonts from next/font declarations in layout.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "resolveProjectPreset > derives body font from next-pages _app when only one root font is defined": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "resolveProjectPreset > returns an empty preset for unsupported legacy styles": {
+      "ported": "packages/cli/test/preset/resolve.test.ts > resolveProjectPreset > returns an empty preset for unsupported legacy styles"
+    },
+    "resolveProjectPreset > resolves presets from aria styles": {
+      "ported": "packages/cli/test/preset/resolve.test.ts > resolveProjectPreset > resolves presets from aria styles"
+    }
   }
 }

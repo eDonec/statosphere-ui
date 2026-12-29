@@ -1,49 +1,140 @@
 {
   "source": "packages/tests/src/tests/registries.test.ts",
   "cases": {
-    "registries > should add from registry using url": "open",
-    "registries > should add multiple items from registry using urls": "open",
-    "registries > should add multiple items from multiple registries using urls": "open",
-    "registries > should add item using name and from registry url": "open",
-    "registries > should add item from name, local path and registry url": "open",
-    "registries > should show only built-in registries when not configured": "open",
-    "registries > should show an error when adding from a non-existent registry": "open",
-    "registries > should show registries when configured": "open",
-    "registries > should show multiple registries when configured": "open",
-    "registries > should show an error when adding from a non-existent registry with configured registries": "open",
-    "registries > should add item using namespaced registry": "open",
-    "registries > should add multiple items using namespaced registry": "open",
-    "registries > should add registry dependencies when adding from namespaced registry": "open",
-    "registries > should add nested registry dependencies when adding from namespaced registry": "open",
-    "registries > should show an error when adding url with namespaced dependency": "open",
-    "registries > should show an error when adding url with unconfigured registry": "open",
-    "registries > should show an error when adding namespaced with unconfigured registry": "open",
-    "registries > should show an error when adding multiple namespaced items with unconfigured registry": "open",
-    "registries > should show an error when authentication is not configured": "open",
-    "registries > should add item when authentication is configured": "open",
-    "registries > should show an error for nested unauthorized dependencies": "open",
-    "registries > should add item when authentication is configured and nested dependencies are authorized": "open",
-    "registries > should error when adding item with api key authentication and no api key is provided": "open",
-    "registries > should add item with api key authentication": "open",
-    "registries > should error when adding item with client secret authentication and no client secret is provided": "open",
-    "registries > should add item with client secret authentication": "open",
-    "registries > should expand env vars in registries config": "open",
-    "registries > should expand env vars in registries config with multiple registries": "open",
-    "registries > fetchFromRegistry improvements > should handle registry resolution transparently": "open",
-    "registries > fetchFromRegistry improvements > should maintain type safety with mixed registries": "open",
-    "registries > fetchFromRegistry improvements > should handle circular dependencies gracefully": "open",
-    "registries > fetchFromRegistry improvements > should preserve header context across dependency resolution": "open",
-    "registries > built-in registries > should error when trying to override @shadcn in config": "open",
-    "registries > built-in registries > should work with @shadcn namespace without configuration": "open",
-    "registries > built-in registries > should allow similar but different registry names": "open",
-    "registries > should add registry:item with no framework": "open",
-    "registries > should add registry:theme": "open",
-    "registries > should merge registry:theme with existing theme": "open",
-    "registries > should add named item from shadcn registry": "open",
-    "registries > should add namespaced items from the shadcn registry": "open",
-    "registries > should add namespaced items from shadcn registry with no-framework": "open",
-    "registries:init > should error when init with unconfigured registries": "open",
-    "registries:init > should init from registry:style": "open",
-    "registries:init > should init from registry:style with auth": "open"
+    "registries > should add from registry using url": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > should add from registry using url"
+    },
+    "registries > should add multiple items from registry using urls": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > should add multiple items from registry using urls"
+    },
+    "registries > should add multiple items from multiple registries using urls": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > should add multiple items from multiple registries using urls"
+    },
+    "registries > should add item using name and from registry url": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > should add item using name and from registry url"
+    },
+    "registries > should add item from name, local path and registry url": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > should add item from name, local path and registry url"
+    },
+    "registries > should show only built-in registries when not configured": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > should show only built-in registries when not configured"
+    },
+    "registries > should show an error when adding from a non-existent registry": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > should show an error when adding from a non-existent registry"
+    },
+    "registries > should show registries when configured": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > should show registries when configured"
+    },
+    "registries > should show multiple registries when configured": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > should show multiple registries when configured"
+    },
+    "registries > should show an error when adding from a non-existent registry with configured registries": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > should show an error when adding from a non-existent registry with configured registries"
+    },
+    "registries > should add item using namespaced registry": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > should add item using namespaced registry"
+    },
+    "registries > should add multiple items using namespaced registry": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > should add multiple items using namespaced registry"
+    },
+    "registries > should add registry dependencies when adding from namespaced registry": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > should add registry dependencies when adding from namespaced registry"
+    },
+    "registries > should add nested registry dependencies when adding from namespaced registry": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > should add nested registry dependencies when adding from namespaced registry"
+    },
+    "registries > should show an error when adding url with namespaced dependency": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > should show an error when adding url with namespaced dependency"
+    },
+    "registries > should show an error when adding url with unconfigured registry": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > should show an error when adding url with unconfigured registry"
+    },
+    "registries > should show an error when adding namespaced with unconfigured registry": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > should show an error when adding namespaced with unconfigured registry"
+    },
+    "registries > should show an error when adding multiple namespaced items with unconfigured registry": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > should show an error when adding multiple namespaced items with unconfigured registry"
+    },
+    "registries > should show an error when authentication is not configured": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > should show an error when authentication is not configured"
+    },
+    "registries > should add item when authentication is configured": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > should add item when authentication is configured"
+    },
+    "registries > should show an error for nested unauthorized dependencies": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > should show an error for nested unauthorized dependencies"
+    },
+    "registries > should add item when authentication is configured and nested dependencies are authorized": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > should add item when authentication is configured and nested dependencies are authorized",
+      "difference": "StatoSphere has its pages in src/pages, so app/login/page.tsx is written as src/pages/login.tsx."
+    },
+    "registries > should error when adding item with api key authentication and no api key is provided": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > should error when adding item with api key authentication and no api key is provided"
+    },
+    "registries > should add item with api key authentication": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > should add item with api key authentication"
+    },
+    "registries > should error when adding item with client secret authentication and no client secret is provided": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > should error when adding item with client secret authentication and no client secret is provided"
+    },
+    "registries > should add item with client secret authentication": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > should add item with client secret authentication"
+    },
+    "registries > should expand env vars in registries config": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > should expand env vars in registries config"
+    },
+    "registries > should expand env vars in registries config with multiple registries": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > should expand env vars in registries config with multiple registries"
+    },
+    "registries > fetchFromRegistry improvements > should handle registry resolution transparently": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > fetchFromRegistry improvements > should handle registry resolution transparently"
+    },
+    "registries > fetchFromRegistry improvements > should maintain type safety with mixed registries": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > fetchFromRegistry improvements > should maintain type safety with mixed registries"
+    },
+    "registries > fetchFromRegistry improvements > should handle circular dependencies gracefully": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > fetchFromRegistry improvements > should handle circular dependencies gracefully"
+    },
+    "registries > fetchFromRegistry improvements > should preserve header context across dependency resolution": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > fetchFromRegistry improvements > should preserve header context across dependency resolution"
+    },
+    "registries > built-in registries > should error when trying to override @shadcn in config": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > built-in registries > should error when trying to override @shadcn in config"
+    },
+    "registries > built-in registries > should work with @shadcn namespace without configuration": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > built-in registries > should work with @shadcn namespace without configuration"
+    },
+    "registries > built-in registries > should allow similar but different registry names": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > built-in registries > should allow similar but different registry names"
+    },
+    "registries > should add registry:item with no framework": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > should add registry:item with no framework"
+    },
+    "registries > should add registry:theme": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > should add registry:theme"
+    },
+    "registries > should merge registry:theme with existing theme": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > should merge registry:theme with existing theme"
+    },
+    "registries > should add named item from shadcn registry": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > should add named item from shadcn registry"
+    },
+    "registries > should add namespaced items from the shadcn registry": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > should add namespaced items from the shadcn registry"
+    },
+    "registries > should add namespaced items from shadcn registry with no-framework": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries > should add namespaced items from shadcn registry with no-framework"
+    },
+    "registries:init > should error when init with unconfigured registries": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries:init > should error when init with unconfigured registries"
+    },
+    "registries:init > should init from registry:style": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries:init > should init from registry:style",
+      "difference": "The default style is nova: the new-york style of shadcn is for its Radix base."
+    },
+    "registries:init > should init from registry:style with auth": {
+      "ported": "packages/cli/test/cli/tests/registries.test.ts > registries:init > should init from registry:style with auth",
+      "difference": "The default style is nova: the new-york style of shadcn is for its Radix base."
+    }
   }
 }

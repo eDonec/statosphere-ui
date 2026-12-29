@@ -1,106 +1,515 @@
 {
   "source": "packages/registry/src/updaters/update-tailwind-config-corpus.test.ts",
   "cases": {
-    "index > ${fixture.name}": "open",
-    "accordion > ${fixture.name}": "open",
-    "sidebar > ${fixture.name}": "open",
-    "init-slate > create-next-app--15.ts": "open",
-    "init-slate > shadcn--next.js": "open",
-    "init-slate > starter--t3-app.ts": "open",
-    "init-neutral > broken--commented-out-plugins.ts": "open",
-    "init-neutral > broken--theme-member-access.js": "open",
-    "init-neutral > create-next-app--13.ts": "open",
-    "init-neutral > create-next-app--14.ts": "open",
-    "init-neutral > create-next-app--15-empty.ts": "open",
-    "init-neutral > create-next-app--15-js.mjs": "open",
-    "init-neutral > plugins--missing.js": "open",
-    "init-neutral > shadcn--next.js": "open",
-    "init-neutral > shadcn--monorepo-ui.ts": "open",
-    "init-neutral > starter--astro.mjs": "open",
-    "init-neutral > starter--laravel-breeze.js": "open",
-    "init-neutral > starter--vite.js": "open",
-    "init-neutral > text--crlf.ts": "open",
-    "typography > broken--plugins-line-comment.js": "open",
-    "typography > create-next-app--15.ts": "open",
-    "typography > plugins--multiline.js": "open",
-    "typography > plugins--multiline-no-trailing-comma.js": "open",
-    "typography > plugins--single-quotes.js": "open",
-    "typography > plugins--with-options.js": "open",
-    "typography > repo--root.cjs": "open",
-    "typography > shadcn--monorepo-ui.ts": "open",
-    "typography > shadcn--next.js": "open",
-    "typography > starter--laravel-breeze.js": "open",
-    "typography > text--crlf-plugins.js": "open",
-    "font-family > create-next-app--15.ts": "open",
-    "font-family > starter--laravel-breeze.js": "open",
-    "font-family > starter--t3-app.ts": "open",
-    "font-family > theme--spreads.mjs": "open",
-    "caret-blink > create-next-app--15.ts": "open",
-    "caret-blink > repo--root.cjs": "open",
-    "caret-blink > starter--vite.js": "open",
-    "caret-blink > theme--computed-keys.js": "open",
-    "container > create-next-app--15.ts": "open",
-    "container > shadcn--next-app-tailwind-v3.ts": "open",
-    "container > theme--literals.js": "open",
-    "init-neutral, then accordion > create-next-app--14.ts": "open",
-    "init-neutral, then accordion > create-next-app--15-js.mjs": "open",
-    "init-neutral, then accordion > plugins--missing.js": "open",
-    "init-neutral, then accordion > shadcn--next.js": "open",
-    "init-neutral, then accordion > starter--astro.mjs": "open",
-    "init-neutral, then accordion > starter--laravel-breeze.js": "open",
-    "init-neutral, then accordion > starter--t3-app.ts": "open",
-    "init-neutral, then accordion > text--crlf.ts": "open",
-    "init-neutral, then accordion > theme--root-spread-comments.js": "open",
-    "init-neutral, then accordion > theme--spreads.mjs": "open",
-    "init-neutral, then sidebar > create-next-app--14.ts": "open",
-    "init-neutral, then sidebar > create-next-app--15-js.mjs": "open",
-    "init-neutral, then sidebar > plugins--missing.js": "open",
-    "init-neutral, then sidebar > shadcn--next.js": "open",
-    "init-neutral, then sidebar > starter--astro.mjs": "open",
-    "init-neutral, then sidebar > starter--laravel-breeze.js": "open",
-    "init-neutral, then sidebar > starter--t3-app.ts": "open",
-    "init-neutral, then sidebar > text--crlf.ts": "open",
-    "init-neutral, then sidebar > theme--root-spread-comments.js": "open",
-    "init-neutral, then sidebar > theme--spreads.mjs": "open",
-    "init-slate, then init-slate > create-next-app--14.ts": "open",
-    "init-slate, then init-slate > create-next-app--15-js.mjs": "open",
-    "init-slate, then init-slate > plugins--missing.js": "open",
-    "init-slate, then init-slate > shadcn--next.js": "open",
-    "init-slate, then init-slate > starter--astro.mjs": "open",
-    "init-slate, then init-slate > starter--laravel-breeze.js": "open",
-    "init-slate, then init-slate > starter--t3-app.ts": "open",
-    "init-slate, then init-slate > text--crlf.ts": "open",
-    "init-slate, then init-slate > theme--root-spread-comments.js": "open",
-    "init-slate, then init-slate > theme--spreads.mjs": "open",
-    "accordion, then sidebar > create-next-app--14.ts": "open",
-    "accordion, then sidebar > create-next-app--15-js.mjs": "open",
-    "accordion, then sidebar > plugins--missing.js": "open",
-    "accordion, then sidebar > shadcn--next.js": "open",
-    "accordion, then sidebar > starter--astro.mjs": "open",
-    "accordion, then sidebar > starter--laravel-breeze.js": "open",
-    "accordion, then sidebar > starter--t3-app.ts": "open",
-    "accordion, then sidebar > text--crlf.ts": "open",
-    "accordion, then sidebar > theme--root-spread-comments.js": "open",
-    "accordion, then sidebar > theme--spreads.mjs": "open",
-    "accordion, then accordion > create-next-app--14.ts": "open",
-    "accordion, then accordion > create-next-app--15-js.mjs": "open",
-    "accordion, then accordion > plugins--missing.js": "open",
-    "accordion, then accordion > shadcn--next.js": "open",
-    "accordion, then accordion > starter--astro.mjs": "open",
-    "accordion, then accordion > starter--laravel-breeze.js": "open",
-    "accordion, then accordion > starter--t3-app.ts": "open",
-    "accordion, then accordion > text--crlf.ts": "open",
-    "accordion, then accordion > theme--root-spread-comments.js": "open",
-    "accordion, then accordion > theme--spreads.mjs": "open",
-    "index, then index > create-next-app--14.ts": "open",
-    "index, then index > create-next-app--15-js.mjs": "open",
-    "index, then index > plugins--missing.js": "open",
-    "index, then index > shadcn--next.js": "open",
-    "index, then index > starter--astro.mjs": "open",
-    "index, then index > starter--laravel-breeze.js": "open",
-    "index, then index > starter--t3-app.ts": "open",
-    "index, then index > text--crlf.ts": "open",
-    "index, then index > theme--root-spread-comments.js": "open",
-    "index, then index > theme--spreads.mjs": "open"
+    "index > ${fixture.name}": {
+      "ported": [
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > broken--comment-after-last-property.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > broken--commented-out-plugins.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > broken--dark-mode-line-comment.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > broken--plugins-line-comment.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > broken--theme-indexed-spread.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > broken--theme-member-access.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > create-next-app--13-js.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > create-next-app--13.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > create-next-app--14-js.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > create-next-app--14.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > create-next-app--15-empty.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > create-next-app--15-js.mjs",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > create-next-app--15.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > dark-mode--array-other-quotes.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > dark-mode--class.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > dark-mode--expression.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > dark-mode--media.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > dark-mode--selector.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > dark-mode--shorthand.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > dark-mode--variant-multiline.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > plugins--expression.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > plugins--missing.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > plugins--multiline-no-trailing-comma.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > plugins--multiline.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > plugins--shorthand.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > plugins--single-quotes.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > plugins--spread.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > plugins--with-options.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > repo--next-app-imports.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > repo--playground.cjs",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > repo--root.cjs",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > repo--www.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > shadcn--monorepo-ui.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > shadcn--next-app-tailwind-v3.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > shadcn--next.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > shape--content-in-nested-object.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > shape--content-object.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > shape--content-shorthand.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > shape--define-config.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > shape--quoted-keys.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > shape--spread-comments.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > shape--use-strict.cjs",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > starter--astro.mjs",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > starter--gatsby.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > starter--laravel-breeze.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > starter--nativewind.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > starter--remix.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > starter--t3-app.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > starter--tailwindcss-init-ts.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > starter--tailwindcss-init.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > starter--vite.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > text--bom.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > text--crlf-plugins.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > text--crlf.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > text--flat-indent.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > text--indent-4.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > text--no-trailing-newline.mjs",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > text--one-line.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > text--tabs.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > theme--comments.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > theme--computed-keys.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > theme--function-values.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > theme--function.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > theme--literals.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > theme--nested-arrays.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > theme--root-spread-comments.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > theme--shorthand.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index > theme--spreads.mjs"
+      ]
+    },
+    "accordion > ${fixture.name}": {
+      "ported": [
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > broken--comment-after-last-property.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > broken--commented-out-plugins.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > broken--dark-mode-line-comment.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > broken--plugins-line-comment.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > broken--theme-indexed-spread.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > broken--theme-member-access.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > create-next-app--13-js.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > create-next-app--13.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > create-next-app--14-js.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > create-next-app--14.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > create-next-app--15-empty.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > create-next-app--15-js.mjs",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > create-next-app--15.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > dark-mode--array-other-quotes.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > dark-mode--class.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > dark-mode--expression.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > dark-mode--media.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > dark-mode--selector.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > dark-mode--shorthand.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > dark-mode--variant-multiline.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > plugins--expression.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > plugins--missing.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > plugins--multiline-no-trailing-comma.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > plugins--multiline.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > plugins--shorthand.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > plugins--single-quotes.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > plugins--spread.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > plugins--with-options.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > repo--next-app-imports.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > repo--playground.cjs",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > repo--root.cjs",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > repo--www.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > shadcn--monorepo-ui.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > shadcn--next-app-tailwind-v3.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > shadcn--next.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > shape--content-in-nested-object.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > shape--content-object.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > shape--content-shorthand.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > shape--define-config.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > shape--quoted-keys.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > shape--spread-comments.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > shape--use-strict.cjs",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > starter--astro.mjs",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > starter--gatsby.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > starter--laravel-breeze.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > starter--nativewind.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > starter--remix.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > starter--t3-app.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > starter--tailwindcss-init-ts.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > starter--tailwindcss-init.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > starter--vite.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > text--bom.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > text--crlf-plugins.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > text--crlf.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > text--flat-indent.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > text--indent-4.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > text--no-trailing-newline.mjs",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > text--one-line.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > text--tabs.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > theme--comments.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > theme--computed-keys.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > theme--function-values.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > theme--function.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > theme--literals.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > theme--nested-arrays.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > theme--root-spread-comments.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > theme--shorthand.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion > theme--spreads.mjs"
+      ]
+    },
+    "sidebar > ${fixture.name}": {
+      "ported": [
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > broken--comment-after-last-property.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > broken--commented-out-plugins.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > broken--dark-mode-line-comment.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > broken--plugins-line-comment.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > broken--theme-indexed-spread.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > broken--theme-member-access.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > create-next-app--13-js.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > create-next-app--13.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > create-next-app--14-js.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > create-next-app--14.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > create-next-app--15-empty.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > create-next-app--15-js.mjs",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > create-next-app--15.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > dark-mode--array-other-quotes.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > dark-mode--class.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > dark-mode--expression.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > dark-mode--media.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > dark-mode--selector.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > dark-mode--shorthand.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > dark-mode--variant-multiline.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > plugins--expression.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > plugins--missing.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > plugins--multiline-no-trailing-comma.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > plugins--multiline.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > plugins--shorthand.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > plugins--single-quotes.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > plugins--spread.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > plugins--with-options.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > repo--next-app-imports.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > repo--playground.cjs",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > repo--root.cjs",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > repo--www.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > shadcn--monorepo-ui.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > shadcn--next-app-tailwind-v3.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > shadcn--next.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > shape--content-in-nested-object.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > shape--content-object.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > shape--content-shorthand.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > shape--define-config.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > shape--quoted-keys.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > shape--spread-comments.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > shape--use-strict.cjs",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > starter--astro.mjs",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > starter--gatsby.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > starter--laravel-breeze.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > starter--nativewind.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > starter--remix.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > starter--t3-app.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > starter--tailwindcss-init-ts.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > starter--tailwindcss-init.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > starter--vite.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > text--bom.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > text--crlf-plugins.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > text--crlf.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > text--flat-indent.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > text--indent-4.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > text--no-trailing-newline.mjs",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > text--one-line.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > text--tabs.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > theme--comments.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > theme--computed-keys.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > theme--function-values.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > theme--function.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > theme--literals.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > theme--nested-arrays.ts",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > theme--root-spread-comments.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > theme--shorthand.js",
+        "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > sidebar > theme--spreads.mjs"
+      ]
+    },
+    "init-slate > create-next-app--15.ts": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-slate > create-next-app--15.ts"
+    },
+    "init-slate > shadcn--next.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-slate > shadcn--next.js"
+    },
+    "init-slate > starter--t3-app.ts": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-slate > starter--t3-app.ts"
+    },
+    "init-neutral > broken--commented-out-plugins.ts": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-neutral > broken--commented-out-plugins.ts"
+    },
+    "init-neutral > broken--theme-member-access.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-neutral > broken--theme-member-access.js"
+    },
+    "init-neutral > create-next-app--13.ts": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-neutral > create-next-app--13.ts"
+    },
+    "init-neutral > create-next-app--14.ts": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-neutral > create-next-app--14.ts"
+    },
+    "init-neutral > create-next-app--15-empty.ts": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-neutral > create-next-app--15-empty.ts"
+    },
+    "init-neutral > create-next-app--15-js.mjs": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-neutral > create-next-app--15-js.mjs"
+    },
+    "init-neutral > plugins--missing.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-neutral > plugins--missing.js"
+    },
+    "init-neutral > shadcn--next.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-neutral > shadcn--next.js"
+    },
+    "init-neutral > shadcn--monorepo-ui.ts": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-neutral > shadcn--monorepo-ui.ts"
+    },
+    "init-neutral > starter--astro.mjs": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-neutral > starter--astro.mjs"
+    },
+    "init-neutral > starter--laravel-breeze.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-neutral > starter--laravel-breeze.js"
+    },
+    "init-neutral > starter--vite.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-neutral > starter--vite.js"
+    },
+    "init-neutral > text--crlf.ts": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-neutral > text--crlf.ts"
+    },
+    "typography > broken--plugins-line-comment.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > typography > broken--plugins-line-comment.js"
+    },
+    "typography > create-next-app--15.ts": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > typography > create-next-app--15.ts"
+    },
+    "typography > plugins--multiline.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > typography > plugins--multiline.js"
+    },
+    "typography > plugins--multiline-no-trailing-comma.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > typography > plugins--multiline-no-trailing-comma.js"
+    },
+    "typography > plugins--single-quotes.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > typography > plugins--single-quotes.js"
+    },
+    "typography > plugins--with-options.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > typography > plugins--with-options.js"
+    },
+    "typography > repo--root.cjs": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > typography > repo--root.cjs"
+    },
+    "typography > shadcn--monorepo-ui.ts": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > typography > shadcn--monorepo-ui.ts"
+    },
+    "typography > shadcn--next.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > typography > shadcn--next.js"
+    },
+    "typography > starter--laravel-breeze.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > typography > starter--laravel-breeze.js"
+    },
+    "typography > text--crlf-plugins.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > typography > text--crlf-plugins.js"
+    },
+    "font-family > create-next-app--15.ts": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > font-family > create-next-app--15.ts"
+    },
+    "font-family > starter--laravel-breeze.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > font-family > starter--laravel-breeze.js"
+    },
+    "font-family > starter--t3-app.ts": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > font-family > starter--t3-app.ts"
+    },
+    "font-family > theme--spreads.mjs": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > font-family > theme--spreads.mjs"
+    },
+    "caret-blink > create-next-app--15.ts": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > caret-blink > create-next-app--15.ts"
+    },
+    "caret-blink > repo--root.cjs": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > caret-blink > repo--root.cjs"
+    },
+    "caret-blink > starter--vite.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > caret-blink > starter--vite.js"
+    },
+    "caret-blink > theme--computed-keys.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > caret-blink > theme--computed-keys.js"
+    },
+    "container > create-next-app--15.ts": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > container > create-next-app--15.ts"
+    },
+    "container > shadcn--next-app-tailwind-v3.ts": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > container > shadcn--next-app-tailwind-v3.ts"
+    },
+    "container > theme--literals.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > container > theme--literals.js"
+    },
+    "init-neutral, then accordion > create-next-app--14.ts": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-neutral, then accordion > create-next-app--14.ts"
+    },
+    "init-neutral, then accordion > create-next-app--15-js.mjs": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-neutral, then accordion > create-next-app--15-js.mjs"
+    },
+    "init-neutral, then accordion > plugins--missing.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-neutral, then accordion > plugins--missing.js"
+    },
+    "init-neutral, then accordion > shadcn--next.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-neutral, then accordion > shadcn--next.js"
+    },
+    "init-neutral, then accordion > starter--astro.mjs": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-neutral, then accordion > starter--astro.mjs"
+    },
+    "init-neutral, then accordion > starter--laravel-breeze.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-neutral, then accordion > starter--laravel-breeze.js"
+    },
+    "init-neutral, then accordion > starter--t3-app.ts": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-neutral, then accordion > starter--t3-app.ts"
+    },
+    "init-neutral, then accordion > text--crlf.ts": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-neutral, then accordion > text--crlf.ts"
+    },
+    "init-neutral, then accordion > theme--root-spread-comments.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-neutral, then accordion > theme--root-spread-comments.js"
+    },
+    "init-neutral, then accordion > theme--spreads.mjs": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-neutral, then accordion > theme--spreads.mjs"
+    },
+    "init-neutral, then sidebar > create-next-app--14.ts": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-neutral, then sidebar > create-next-app--14.ts"
+    },
+    "init-neutral, then sidebar > create-next-app--15-js.mjs": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-neutral, then sidebar > create-next-app--15-js.mjs"
+    },
+    "init-neutral, then sidebar > plugins--missing.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-neutral, then sidebar > plugins--missing.js"
+    },
+    "init-neutral, then sidebar > shadcn--next.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-neutral, then sidebar > shadcn--next.js"
+    },
+    "init-neutral, then sidebar > starter--astro.mjs": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-neutral, then sidebar > starter--astro.mjs"
+    },
+    "init-neutral, then sidebar > starter--laravel-breeze.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-neutral, then sidebar > starter--laravel-breeze.js"
+    },
+    "init-neutral, then sidebar > starter--t3-app.ts": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-neutral, then sidebar > starter--t3-app.ts"
+    },
+    "init-neutral, then sidebar > text--crlf.ts": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-neutral, then sidebar > text--crlf.ts"
+    },
+    "init-neutral, then sidebar > theme--root-spread-comments.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-neutral, then sidebar > theme--root-spread-comments.js"
+    },
+    "init-neutral, then sidebar > theme--spreads.mjs": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-neutral, then sidebar > theme--spreads.mjs"
+    },
+    "init-slate, then init-slate > create-next-app--14.ts": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-slate, then init-slate > create-next-app--14.ts"
+    },
+    "init-slate, then init-slate > create-next-app--15-js.mjs": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-slate, then init-slate > create-next-app--15-js.mjs"
+    },
+    "init-slate, then init-slate > plugins--missing.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-slate, then init-slate > plugins--missing.js"
+    },
+    "init-slate, then init-slate > shadcn--next.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-slate, then init-slate > shadcn--next.js"
+    },
+    "init-slate, then init-slate > starter--astro.mjs": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-slate, then init-slate > starter--astro.mjs"
+    },
+    "init-slate, then init-slate > starter--laravel-breeze.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-slate, then init-slate > starter--laravel-breeze.js"
+    },
+    "init-slate, then init-slate > starter--t3-app.ts": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-slate, then init-slate > starter--t3-app.ts"
+    },
+    "init-slate, then init-slate > text--crlf.ts": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-slate, then init-slate > text--crlf.ts"
+    },
+    "init-slate, then init-slate > theme--root-spread-comments.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-slate, then init-slate > theme--root-spread-comments.js"
+    },
+    "init-slate, then init-slate > theme--spreads.mjs": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > init-slate, then init-slate > theme--spreads.mjs"
+    },
+    "accordion, then sidebar > create-next-app--14.ts": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion, then sidebar > create-next-app--14.ts"
+    },
+    "accordion, then sidebar > create-next-app--15-js.mjs": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion, then sidebar > create-next-app--15-js.mjs"
+    },
+    "accordion, then sidebar > plugins--missing.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion, then sidebar > plugins--missing.js"
+    },
+    "accordion, then sidebar > shadcn--next.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion, then sidebar > shadcn--next.js"
+    },
+    "accordion, then sidebar > starter--astro.mjs": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion, then sidebar > starter--astro.mjs"
+    },
+    "accordion, then sidebar > starter--laravel-breeze.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion, then sidebar > starter--laravel-breeze.js"
+    },
+    "accordion, then sidebar > starter--t3-app.ts": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion, then sidebar > starter--t3-app.ts"
+    },
+    "accordion, then sidebar > text--crlf.ts": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion, then sidebar > text--crlf.ts"
+    },
+    "accordion, then sidebar > theme--root-spread-comments.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion, then sidebar > theme--root-spread-comments.js"
+    },
+    "accordion, then sidebar > theme--spreads.mjs": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion, then sidebar > theme--spreads.mjs"
+    },
+    "accordion, then accordion > create-next-app--14.ts": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion, then accordion > create-next-app--14.ts"
+    },
+    "accordion, then accordion > create-next-app--15-js.mjs": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion, then accordion > create-next-app--15-js.mjs"
+    },
+    "accordion, then accordion > plugins--missing.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion, then accordion > plugins--missing.js"
+    },
+    "accordion, then accordion > shadcn--next.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion, then accordion > shadcn--next.js"
+    },
+    "accordion, then accordion > starter--astro.mjs": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion, then accordion > starter--astro.mjs"
+    },
+    "accordion, then accordion > starter--laravel-breeze.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion, then accordion > starter--laravel-breeze.js"
+    },
+    "accordion, then accordion > starter--t3-app.ts": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion, then accordion > starter--t3-app.ts"
+    },
+    "accordion, then accordion > text--crlf.ts": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion, then accordion > text--crlf.ts"
+    },
+    "accordion, then accordion > theme--root-spread-comments.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion, then accordion > theme--root-spread-comments.js"
+    },
+    "accordion, then accordion > theme--spreads.mjs": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > accordion, then accordion > theme--spreads.mjs"
+    },
+    "index, then index > create-next-app--14.ts": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index, then index > create-next-app--14.ts"
+    },
+    "index, then index > create-next-app--15-js.mjs": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index, then index > create-next-app--15-js.mjs"
+    },
+    "index, then index > plugins--missing.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index, then index > plugins--missing.js"
+    },
+    "index, then index > shadcn--next.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index, then index > shadcn--next.js"
+    },
+    "index, then index > starter--astro.mjs": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index, then index > starter--astro.mjs"
+    },
+    "index, then index > starter--laravel-breeze.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index, then index > starter--laravel-breeze.js"
+    },
+    "index, then index > starter--t3-app.ts": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index, then index > starter--t3-app.ts"
+    },
+    "index, then index > text--crlf.ts": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index, then index > text--crlf.ts"
+    },
+    "index, then index > theme--root-spread-comments.js": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index, then index > theme--root-spread-comments.js"
+    },
+    "index, then index > theme--spreads.mjs": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config-corpus.test.ts > index, then index > theme--spreads.mjs"
+    }
   }
 }

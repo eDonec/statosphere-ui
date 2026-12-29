@@ -1,22 +1,59 @@
 {
   "source": "packages/registry/src/transformers/transform-rsc.test.ts",
   "cases": {
-    "transform rsc": "open",
-    "transformRsc > resets the regex on a CSS file, which ts-morph tested and failed": "open",
-    "transformRsc > consecutive removals alternate because the regex is global": "open",
-    "transformRsc > keeps \"use client\"; with a semicolon": "open",
-    "transformRsc > removes 'use client' with single quotes": "open",
-    "transformRsc > removes the directive after a leading line comment": "open",
-    "transformRsc > removes a JSDoc block before the directive": "open",
-    "transformRsc > removes a trailing comment on the directive line": "open",
-    "transformRsc > removes \"use client\" when it is not the first statement": "open",
-    "transformRsc > keeps \"use client\" after another expression statement": "open",
-    "transformRsc > keeps the directive when rsc is true": "open",
-    "transformRsc > keeps other directives": "open",
-    "transformRsc > CRLF input": "open",
-    "transformRsc > a file that only contains the directive": "open",
-    "transformRsc > separates the statements around it: \"function a() {}\\n\\n\\\"use client\\\"\\n\\nfunction b() {}\\n\"": "open",
-    "transformRsc > separates the statements around it: \"import a from \\\"a\\\"\\n\\\"use client\\\"\\nimport b from \\\"b\\\"\\n\"": "open",
-    "transformRsc > separates the statements around it: \"#!/usr/bin/env node\\n\\\"use client\\\"\\n\\nconsole.log(1)\\n\"": "open"
+    "transform rsc": {
+      "ported": "packages/cli/test/transformers/transform-rsc.test.ts > transform rsc"
+    },
+    "transformRsc > resets the regex on a CSS file, which ts-morph tested and failed": {
+      "ported": "packages/cli/test/transformers/transform-rsc.test.ts > transformRsc > removes the directive before and after a CSS file",
+      "difference": "shadcn keeps the state of a global expression between files, so it leaves every other directive. Here every file is treated the same."
+    },
+    "transformRsc > consecutive removals alternate because the regex is global": {
+      "ported": "packages/cli/test/transformers/transform-rsc.test.ts > transformRsc > consecutive removals do not depend on each other",
+      "difference": "shadcn keeps the state of a global expression between files, so it leaves every other directive. Here every file is treated the same."
+    },
+    "transformRsc > keeps \"use client\"; with a semicolon": {
+      "ported": "packages/cli/test/transformers/transform-rsc.test.ts > transformRsc > removes \"use client\"; with a semicolon",
+      "difference": "The directive means the same with a semicolon, and React's is of no use here."
+    },
+    "transformRsc > removes 'use client' with single quotes": {
+      "ported": "packages/cli/test/transformers/transform-rsc.test.ts > transformRsc > removes 'use client' with single quotes"
+    },
+    "transformRsc > removes the directive after a leading line comment": {
+      "ported": "packages/cli/test/transformers/transform-rsc.test.ts > transformRsc > removes the directive after a leading line comment"
+    },
+    "transformRsc > removes a JSDoc block before the directive": {
+      "ported": "packages/cli/test/transformers/transform-rsc.test.ts > transformRsc > removes a JSDoc block before the directive"
+    },
+    "transformRsc > removes a trailing comment on the directive line": {
+      "ported": "packages/cli/test/transformers/transform-rsc.test.ts > transformRsc > removes a trailing comment on the directive line"
+    },
+    "transformRsc > removes \"use client\" when it is not the first statement": {
+      "ported": "packages/cli/test/transformers/transform-rsc.test.ts > transformRsc > removes \"use client\" when it is not the first statement"
+    },
+    "transformRsc > keeps \"use client\" after another expression statement": {
+      "ported": "packages/cli/test/transformers/transform-rsc.test.ts > transformRsc > keeps \"use client\" after another expression statement"
+    },
+    "transformRsc > keeps the directive when rsc is true": {
+      "ported": "packages/cli/test/transformers/transform-rsc.test.ts > transformRsc > keeps the directive when rsc is true"
+    },
+    "transformRsc > keeps other directives": {
+      "ported": "packages/cli/test/transformers/transform-rsc.test.ts > transformRsc > keeps other directives"
+    },
+    "transformRsc > CRLF input": {
+      "ported": "packages/cli/test/transformers/transform-rsc.test.ts > transformRsc > CRLF input"
+    },
+    "transformRsc > a file that only contains the directive": {
+      "ported": "packages/cli/test/transformers/transform-rsc.test.ts > transformRsc > a file that only contains the directive"
+    },
+    "transformRsc > separates the statements around it: \"function a() {}\\n\\n\\\"use client\\\"\\n\\nfunction b() {}\\n\"": {
+      "ported": "packages/cli/test/transformers/transform-rsc.test.ts > transformRsc > separates the statements around it: \"function a() {}\\n\\n\\\"use client\\\"\\n\\nfunction b() {}\\n\""
+    },
+    "transformRsc > separates the statements around it: \"import a from \\\"a\\\"\\n\\\"use client\\\"\\nimport b from \\\"b\\\"\\n\"": {
+      "ported": "packages/cli/test/transformers/transform-rsc.test.ts > transformRsc > separates the statements around it: \"import a from \\\"a\\\"\\n\\\"use client\\\"\\nimport b from \\\"b\\\"\\n\""
+    },
+    "transformRsc > separates the statements around it: \"#!/usr/bin/env node\\n\\\"use client\\\"\\n\\nconsole.log(1)\\n\"": {
+      "ported": "packages/cli/test/transformers/transform-rsc.test.ts > transformRsc > separates the statements around it: \"#!/usr/bin/env node\\n\\\"use client\\\"\\n\\nconsole.log(1)\\n\""
+    }
   }
 }

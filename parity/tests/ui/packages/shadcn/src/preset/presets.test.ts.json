@@ -1,23 +1,59 @@
 {
   "source": "packages/shadcn/src/preset/presets.test.ts",
   "cases": {
-    "promptForBase > should offer and return the aria base": "open",
-    "createPresetUrl > should not include rtl by default": "open",
-    "createPresetUrl > should append search params when provided": "open",
-    "buildInitUrl > should build url with all preset fields as query params": "open",
-    "buildInitUrl > should set rtl=true when preset.rtl is true": "open",
-    "buildInitUrl > should include template when provided": "open",
-    "buildInitUrl > should not include template when not provided": "open",
-    "buildInitUrl > should include chartColor when provided": "open",
-    "buildInitUrl > should not include chartColor when it is neutral": "open",
-    "buildInitUrl > should include chartColor from default presets": "open",
-    "buildInitUrl > should not include chartColor when not provided": "open",
-    "buildInitUrl > should include fontHeading when it is explicitly set": "open",
-    "buildInitUrl > should not include fontHeading when it inherits the body font": "open",
-    "buildInitUrl > should include preset code when provided": "open",
-    "buildInitUrl > should not include preset when not provided": "open",
-    "buildInitUrl > should include pointer when enabled": "open",
-    "buildInitUrl > should not include pointer when disabled": "open",
-    "buildInitUrl > should include pointer with preset codes": "open"
+    "promptForBase > should offer and return the aria base": {
+      "excluded": "The port has one base library, so there is no base to choose or to infer."
+    },
+    "createPresetUrl > should not include rtl by default": {
+      "ported": "packages/cli/test/preset/presets.test.ts > createPresetUrl > should not include rtl by default"
+    },
+    "createPresetUrl > should append search params when provided": {
+      "ported": "packages/cli/test/preset/presets.test.ts > createPresetUrl > should append search params when provided"
+    },
+    "buildInitUrl > should build url with all preset fields as query params": {
+      "ported": "packages/cli/test/preset/presets.test.ts > buildInitUrl > should build url with all preset fields as query params"
+    },
+    "buildInitUrl > should set rtl=true when preset.rtl is true": {
+      "ported": "packages/cli/test/preset/presets.test.ts > buildInitUrl > should set rtl=true when preset.rtl is true"
+    },
+    "buildInitUrl > should include template when provided": {
+      "ported": "packages/cli/test/preset/presets.test.ts > buildInitUrl > should include template when provided"
+    },
+    "buildInitUrl > should not include template when not provided": {
+      "ported": "packages/cli/test/preset/presets.test.ts > buildInitUrl > should not include template when not provided"
+    },
+    "buildInitUrl > should include chartColor when provided": {
+      "ported": "packages/cli/test/preset/presets.test.ts > buildInitUrl > should include chartColor when provided"
+    },
+    "buildInitUrl > should not include chartColor when it is neutral": {
+      "ported": "packages/cli/test/preset/presets.test.ts > buildInitUrl > should not include chartColor when it is neutral"
+    },
+    "buildInitUrl > should include chartColor from default presets": {
+      "ported": "packages/cli/test/preset/presets.test.ts > buildInitUrl > should include chartColor from default presets"
+    },
+    "buildInitUrl > should not include chartColor when not provided": {
+      "ported": "packages/cli/test/preset/presets.test.ts > buildInitUrl > should not include chartColor when not provided"
+    },
+    "buildInitUrl > should include fontHeading when it is explicitly set": {
+      "ported": "packages/cli/test/preset/presets.test.ts > buildInitUrl > should include fontHeading when it is explicitly set"
+    },
+    "buildInitUrl > should not include fontHeading when it inherits the body font": {
+      "ported": "packages/cli/test/preset/presets.test.ts > buildInitUrl > should not include fontHeading when it inherits the body font"
+    },
+    "buildInitUrl > should include preset code when provided": {
+      "ported": "packages/cli/test/preset/presets.test.ts > buildInitUrl > should include preset code when provided"
+    },
+    "buildInitUrl > should not include preset when not provided": {
+      "ported": "packages/cli/test/preset/presets.test.ts > buildInitUrl > should not include preset when not provided"
+    },
+    "buildInitUrl > should include pointer when enabled": {
+      "ported": "packages/cli/test/preset/presets.test.ts > buildInitUrl > should include pointer when enabled"
+    },
+    "buildInitUrl > should not include pointer when disabled": {
+      "ported": "packages/cli/test/preset/presets.test.ts > buildInitUrl > should not include pointer when disabled"
+    },
+    "buildInitUrl > should include pointer with preset codes": {
+      "ported": "packages/cli/test/preset/presets.test.ts > buildInitUrl > should include pointer with preset codes"
+    }
   }
 }

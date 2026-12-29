@@ -1,93 +1,269 @@
 {
   "source": "packages/registry/src/registry/utils.test.ts",
   "cases": {
-    "getDependencyFromModuleSpecifier > should return the first part of a non-scoped package with path": "open",
-    "getDependencyFromModuleSpecifier > should return the full package name for scoped packages": "open",
-    "getDependencyFromModuleSpecifier > should return null for core package react": "open",
-    "getDependencyFromModuleSpecifier > should return null for core package react/jsx-runtime": "open",
-    "getDependencyFromModuleSpecifier > should return null for core package react/dom": "open",
-    "getDependencyFromModuleSpecifier > should return null for core package react/experimental": "open",
-    "getDependencyFromModuleSpecifier > should return null for core package react-dom": "open",
-    "getDependencyFromModuleSpecifier > should return null for core package react-dom/client": "open",
-    "getDependencyFromModuleSpecifier > should return null for core package react-dom/server": "open",
-    "getDependencyFromModuleSpecifier > should return null for core package react-dom/test-utils": "open",
-    "getDependencyFromModuleSpecifier > should return null for core package next": "open",
-    "getDependencyFromModuleSpecifier > should return null for core package next/link": "open",
-    "getDependencyFromModuleSpecifier > should return null for core package next/image": "open",
-    "getDependencyFromModuleSpecifier > should return null for core package next/navigation": "open",
-    "getDependencyFromModuleSpecifier > should return null for prefixed module node:fs": "open",
-    "getDependencyFromModuleSpecifier > should return null for prefixed module node:path": "open",
-    "getDependencyFromModuleSpecifier > should return null for prefixed module node:http": "open",
-    "getDependencyFromModuleSpecifier > should return null for prefixed module node:stream": "open",
-    "getDependencyFromModuleSpecifier > should return null for prefixed module jsr:@std/fs": "open",
-    "getDependencyFromModuleSpecifier > should return null for prefixed module jsr:@std/path": "open",
-    "getDependencyFromModuleSpecifier > should return null for prefixed module jsr:@std/http": "open",
-    "getDependencyFromModuleSpecifier > should return null for prefixed module npm:lodash": "open",
-    "getDependencyFromModuleSpecifier > should return null for prefixed module npm:@types/react": "open",
-    "getDependencyFromModuleSpecifier > should return null for prefixed module npm:express": "open",
-    "getDependencyFromModuleSpecifier > should handle empty or invalid input": "open",
-    "getDependencyFromModuleSpecifier > should handle empty or invalid input (2)": "open",
-    "getDependencyFromModuleSpecifier > should handle empty or invalid input /": "open",
-    "getDependencyFromModuleSpecifier > should handle package foo/bar/baz with multiple slashes": "open",
-    "getDependencyFromModuleSpecifier > should handle package lodash/get/set with multiple slashes": "open",
-    "getDependencyFromModuleSpecifier > should handle edge cases for scoped packages": "open",
-    "isUrl > should return true for valid URLs": "open",
-    "isUrl > should return false for non-URLs": "open",
-    "isLocalFile > should return true for local JSON files": "open",
-    "isLocalFile > should return false for URLs ending with .json": "open",
-    "isLocalFile > should return false for non-JSON files": "open",
-    "isLocalFile > should return false for directory paths": "open",
-    "isUniversalRegistryItem > should return true when all files have targets with registry:file type": "open",
-    "isUniversalRegistryItem > should return true when registry item type is registry:file and all files have targets": "open",
-    "isUniversalRegistryItem > should return false for any registry item type other than registry:item or registry:file": "open",
-    "isUniversalRegistryItem > should return false when some files lack targets": "open",
-    "isUniversalRegistryItem > should return false when files have non-registry:file type": "open",
-    "isUniversalRegistryItem > should return false when no files have targets": "open",
-    "isUniversalRegistryItem > should return true when files array is empty and type is registry:item": "open",
-    "isUniversalRegistryItem > should return true when files is undefined and type is registry:item": "open",
-    "isUniversalRegistryItem > should return false when type is registry:style": "open",
-    "isUniversalRegistryItem > should return false when type is registry:ui": "open",
-    "isUniversalRegistryItem > should return false when files is undefined and type is not registry:item or registry:file": "open",
-    "isUniversalRegistryItem > should return false when registryItem is null": "open",
-    "isUniversalRegistryItem > should return false when registryItem is undefined": "open",
-    "isUniversalRegistryItem > should return false when target is null": "open",
-    "isUniversalRegistryItem > should return false when target is undefined": "open",
-    "isUniversalRegistryItem > should return false when files have registry:component type even with targets": "open",
-    "isUniversalRegistryItem > should return false when files have registry:hook type even with targets": "open",
-    "isUniversalRegistryItem > should return false when files have registry:lib type even with targets": "open",
-    "isUniversalRegistryItem > should return true when all targets are non-empty strings for registry:file": "open",
-    "isUniversalRegistryItem > should handle real-world example with path traversal attempts for registry:file": "open",
-    "isUniversalRegistryItem > should return false when registry item type is registry:ui": "open",
-    "deduplicateFilesByTarget > should deduplicate files with same resolved path": "open",
-    "deduplicateFilesByTarget > should preserve files with different resolved paths": "open",
-    "deduplicateFilesByTarget > should handle explicit targets": "open",
-    "deduplicateFilesByTarget > should handle undefined file arrays": "open",
-    "deduplicateFilesByTarget > should fallback to concatenation when config is incomplete": "open",
-    "deduplicateFilesByTarget > should maintain last-wins behavior for conflicting files": "open",
-    "canDeduplicateFiles > should return true when all required paths are present": "open",
-    "canDeduplicateFiles > should return true when cwd and at least one component path is present": "open",
-    "canDeduplicateFiles > should return false when cwd is missing": "open",
-    "canDeduplicateFiles > should return false when no component paths are present": "open",
-    "canDeduplicateFiles > should return false when config is undefined": "open",
-    "isUrl > should return true for valid URLs (2)": "open",
-    "isUrl > should return false for non-URLs (2)": "open",
-    "recursivelyResolveFileImports > resolves cn as a dependency for a component importing it": "open",
-    "recursivelyResolveFileImports > crawls relative imports and collects bare packages as dependencies": "open",
-    "recursivelyResolveFileImports > crawls alias imports through tsconfig paths and types files by specifier": "open",
-    "recursivelyResolveFileImports > types the root file and relative imports by path substring": "open",
-    "recursivelyResolveFileImports > keeps dependencies but drops files more than one import deep": "open",
-    "recursivelyResolveFileImports > counts type-only imports as dependencies and crawls type-only files": "open",
-    "recursivelyResolveFileImports > reads quoted @import rules in css files as imports": "open",
-    "recursivelyResolveFileImports > does not follow export-from, dynamic import(), require() or import-equals": "open",
-    "recursivelyResolveFileImports > reads the imports around a line it cannot parse": "open",
-    "recursivelyResolveFileImports > handles import cycles and self imports": "open",
-    "recursivelyResolveFileImports > tries lookup extensions in order for extensionless imports": "open",
-    "recursivelyResolveFileImports > lists unresolved extensionless imports without crawling them": "open",
-    "recursivelyResolveFileImports > skips alias imports that tsconfig paths cannot resolve": "open",
-    "recursivelyResolveFileImports > rejects when an import with an extension points to a missing file": "open",
-    "recursivelyResolveFileImports > rejects when the root file does not exist": "open",
-    "recursivelyResolveFileImports > returns empty results for skipped, unsupported, processed and non-file paths": "open",
-    "recursivelyResolveFileImports > adds the crawled path to processedFiles": "open",
-    "recursivelyResolveFileImports > returns empty results when tsconfig cannot be loaded": "open"
+    "getDependencyFromModuleSpecifier > should return the first part of a non-scoped package with path": {
+      "ported": "packages/cli/test/registry/utils.test.ts > getDependencyFromModuleSpecifier > should return the first part of a non-scoped package with path"
+    },
+    "getDependencyFromModuleSpecifier > should return the full package name for scoped packages": {
+      "ported": "packages/cli/test/registry/utils.test.ts > getDependencyFromModuleSpecifier > should return the full package name for scoped packages"
+    },
+    "getDependencyFromModuleSpecifier > should return null for core package react": {
+      "ported": "packages/cli/test/registry/utils.test.ts > getDependencyFromModuleSpecifier > should return null for core package react"
+    },
+    "getDependencyFromModuleSpecifier > should return null for core package react/jsx-runtime": {
+      "ported": "packages/cli/test/registry/utils.test.ts > getDependencyFromModuleSpecifier > should return null for core package react/jsx-runtime"
+    },
+    "getDependencyFromModuleSpecifier > should return null for core package react/dom": {
+      "ported": "packages/cli/test/registry/utils.test.ts > getDependencyFromModuleSpecifier > should return null for core package react/dom"
+    },
+    "getDependencyFromModuleSpecifier > should return null for core package react/experimental": {
+      "ported": "packages/cli/test/registry/utils.test.ts > getDependencyFromModuleSpecifier > should return null for core package react/experimental"
+    },
+    "getDependencyFromModuleSpecifier > should return null for core package react-dom": {
+      "ported": "packages/cli/test/registry/utils.test.ts > getDependencyFromModuleSpecifier > should return null for core package react-dom"
+    },
+    "getDependencyFromModuleSpecifier > should return null for core package react-dom/client": {
+      "ported": "packages/cli/test/registry/utils.test.ts > getDependencyFromModuleSpecifier > should return null for core package react-dom/client"
+    },
+    "getDependencyFromModuleSpecifier > should return null for core package react-dom/server": {
+      "ported": "packages/cli/test/registry/utils.test.ts > getDependencyFromModuleSpecifier > should return null for core package react-dom/server"
+    },
+    "getDependencyFromModuleSpecifier > should return null for core package react-dom/test-utils": {
+      "ported": "packages/cli/test/registry/utils.test.ts > getDependencyFromModuleSpecifier > should return null for core package react-dom/test-utils"
+    },
+    "getDependencyFromModuleSpecifier > should return null for core package next": {
+      "ported": "packages/cli/test/registry/utils.test.ts > getDependencyFromModuleSpecifier > should return null for core package next"
+    },
+    "getDependencyFromModuleSpecifier > should return null for core package next/link": {
+      "ported": "packages/cli/test/registry/utils.test.ts > getDependencyFromModuleSpecifier > should return null for core package next/link"
+    },
+    "getDependencyFromModuleSpecifier > should return null for core package next/image": {
+      "ported": "packages/cli/test/registry/utils.test.ts > getDependencyFromModuleSpecifier > should return null for core package next/image"
+    },
+    "getDependencyFromModuleSpecifier > should return null for core package next/navigation": {
+      "ported": "packages/cli/test/registry/utils.test.ts > getDependencyFromModuleSpecifier > should return null for core package next/navigation"
+    },
+    "getDependencyFromModuleSpecifier > should return null for prefixed module node:fs": {
+      "ported": "packages/cli/test/registry/utils.test.ts > getDependencyFromModuleSpecifier > should return null for prefixed module node:fs"
+    },
+    "getDependencyFromModuleSpecifier > should return null for prefixed module node:path": {
+      "ported": "packages/cli/test/registry/utils.test.ts > getDependencyFromModuleSpecifier > should return null for prefixed module node:path"
+    },
+    "getDependencyFromModuleSpecifier > should return null for prefixed module node:http": {
+      "ported": "packages/cli/test/registry/utils.test.ts > getDependencyFromModuleSpecifier > should return null for prefixed module node:http"
+    },
+    "getDependencyFromModuleSpecifier > should return null for prefixed module node:stream": {
+      "ported": "packages/cli/test/registry/utils.test.ts > getDependencyFromModuleSpecifier > should return null for prefixed module node:stream"
+    },
+    "getDependencyFromModuleSpecifier > should return null for prefixed module jsr:@std/fs": {
+      "ported": "packages/cli/test/registry/utils.test.ts > getDependencyFromModuleSpecifier > should return null for prefixed module jsr:@std/fs"
+    },
+    "getDependencyFromModuleSpecifier > should return null for prefixed module jsr:@std/path": {
+      "ported": "packages/cli/test/registry/utils.test.ts > getDependencyFromModuleSpecifier > should return null for prefixed module jsr:@std/path"
+    },
+    "getDependencyFromModuleSpecifier > should return null for prefixed module jsr:@std/http": {
+      "ported": "packages/cli/test/registry/utils.test.ts > getDependencyFromModuleSpecifier > should return null for prefixed module jsr:@std/http"
+    },
+    "getDependencyFromModuleSpecifier > should return null for prefixed module npm:lodash": {
+      "ported": "packages/cli/test/registry/utils.test.ts > getDependencyFromModuleSpecifier > should return null for prefixed module npm:lodash"
+    },
+    "getDependencyFromModuleSpecifier > should return null for prefixed module npm:@types/react": {
+      "ported": "packages/cli/test/registry/utils.test.ts > getDependencyFromModuleSpecifier > should return null for prefixed module npm:@types/react"
+    },
+    "getDependencyFromModuleSpecifier > should return null for prefixed module npm:express": {
+      "ported": "packages/cli/test/registry/utils.test.ts > getDependencyFromModuleSpecifier > should return null for prefixed module npm:express"
+    },
+    "getDependencyFromModuleSpecifier > should handle empty or invalid input": {
+      "ported": "packages/cli/test/registry/utils.test.ts > getDependencyFromModuleSpecifier > should handle empty or invalid input"
+    },
+    "getDependencyFromModuleSpecifier > should handle empty or invalid input (2)": {
+      "ported": "packages/cli/test/registry/utils.test.ts > getDependencyFromModuleSpecifier > should handle empty or invalid input"
+    },
+    "getDependencyFromModuleSpecifier > should handle empty or invalid input /": {
+      "ported": "packages/cli/test/registry/utils.test.ts > getDependencyFromModuleSpecifier > should handle empty or invalid input /"
+    },
+    "getDependencyFromModuleSpecifier > should handle package foo/bar/baz with multiple slashes": {
+      "ported": "packages/cli/test/registry/utils.test.ts > getDependencyFromModuleSpecifier > should handle package foo/bar/baz with multiple slashes"
+    },
+    "getDependencyFromModuleSpecifier > should handle package lodash/get/set with multiple slashes": {
+      "ported": "packages/cli/test/registry/utils.test.ts > getDependencyFromModuleSpecifier > should handle package lodash/get/set with multiple slashes"
+    },
+    "getDependencyFromModuleSpecifier > should handle edge cases for scoped packages": {
+      "ported": "packages/cli/test/registry/utils.test.ts > getDependencyFromModuleSpecifier > should handle edge cases for scoped packages"
+    },
+    "isUrl > should return true for valid URLs": {
+      "ported": "packages/cli/test/registry/utils.test.ts > isUrl > should return true for valid URLs"
+    },
+    "isUrl > should return false for non-URLs": {
+      "ported": "packages/cli/test/registry/utils.test.ts > isUrl > should return false for non-URLs"
+    },
+    "isLocalFile > should return true for local JSON files": {
+      "ported": "packages/cli/test/registry/utils.test.ts > isLocalFile > should return true for local JSON files"
+    },
+    "isLocalFile > should return false for URLs ending with .json": {
+      "ported": "packages/cli/test/registry/utils.test.ts > isLocalFile > should return false for URLs ending with .json"
+    },
+    "isLocalFile > should return false for non-JSON files": {
+      "ported": "packages/cli/test/registry/utils.test.ts > isLocalFile > should return false for non-JSON files"
+    },
+    "isLocalFile > should return false for directory paths": {
+      "ported": "packages/cli/test/registry/utils.test.ts > isLocalFile > should return false for directory paths"
+    },
+    "isUniversalRegistryItem > should return true when all files have targets with registry:file type": {
+      "ported": "packages/cli/test/registry/utils.test.ts > isUniversalRegistryItem > should return true when all files have targets with registry:file type"
+    },
+    "isUniversalRegistryItem > should return true when registry item type is registry:file and all files have targets": {
+      "ported": "packages/cli/test/registry/utils.test.ts > isUniversalRegistryItem > should return true when registry item type is registry:file and all files have targets"
+    },
+    "isUniversalRegistryItem > should return false for any registry item type other than registry:item or registry:file": {
+      "ported": "packages/cli/test/registry/utils.test.ts > isUniversalRegistryItem > should return false for any registry item type other than registry:item or registry:file"
+    },
+    "isUniversalRegistryItem > should return false when some files lack targets": {
+      "ported": "packages/cli/test/registry/utils.test.ts > isUniversalRegistryItem > should return false when some files lack targets"
+    },
+    "isUniversalRegistryItem > should return false when files have non-registry:file type": {
+      "ported": "packages/cli/test/registry/utils.test.ts > isUniversalRegistryItem > should return false when files have non-registry:file type"
+    },
+    "isUniversalRegistryItem > should return false when no files have targets": {
+      "ported": "packages/cli/test/registry/utils.test.ts > isUniversalRegistryItem > should return false when no files have targets"
+    },
+    "isUniversalRegistryItem > should return true when files array is empty and type is registry:item": {
+      "ported": "packages/cli/test/registry/utils.test.ts > isUniversalRegistryItem > should return true when files array is empty and type is registry:item"
+    },
+    "isUniversalRegistryItem > should return true when files is undefined and type is registry:item": {
+      "ported": "packages/cli/test/registry/utils.test.ts > isUniversalRegistryItem > should return true when files is undefined and type is registry:item"
+    },
+    "isUniversalRegistryItem > should return false when type is registry:style": {
+      "ported": "packages/cli/test/registry/utils.test.ts > isUniversalRegistryItem > should return false when type is registry:style"
+    },
+    "isUniversalRegistryItem > should return false when type is registry:ui": {
+      "ported": "packages/cli/test/registry/utils.test.ts > isUniversalRegistryItem > should return false when type is registry:ui"
+    },
+    "isUniversalRegistryItem > should return false when files is undefined and type is not registry:item or registry:file": {
+      "ported": "packages/cli/test/registry/utils.test.ts > isUniversalRegistryItem > should return false when files is undefined and type is not registry:item or registry:file"
+    },
+    "isUniversalRegistryItem > should return false when registryItem is null": {
+      "ported": "packages/cli/test/registry/utils.test.ts > isUniversalRegistryItem > should return false when registryItem is null"
+    },
+    "isUniversalRegistryItem > should return false when registryItem is undefined": {
+      "ported": "packages/cli/test/registry/utils.test.ts > isUniversalRegistryItem > should return false when registryItem is undefined"
+    },
+    "isUniversalRegistryItem > should return false when target is null": {
+      "ported": "packages/cli/test/registry/utils.test.ts > isUniversalRegistryItem > should return false when target is null"
+    },
+    "isUniversalRegistryItem > should return false when target is undefined": {
+      "ported": "packages/cli/test/registry/utils.test.ts > isUniversalRegistryItem > should return false when target is undefined"
+    },
+    "isUniversalRegistryItem > should return false when files have registry:component type even with targets": {
+      "ported": "packages/cli/test/registry/utils.test.ts > isUniversalRegistryItem > should return false when files have registry:component type even with targets"
+    },
+    "isUniversalRegistryItem > should return false when files have registry:hook type even with targets": {
+      "ported": "packages/cli/test/registry/utils.test.ts > isUniversalRegistryItem > should return false when files have registry:hook type even with targets"
+    },
+    "isUniversalRegistryItem > should return false when files have registry:lib type even with targets": {
+      "ported": "packages/cli/test/registry/utils.test.ts > isUniversalRegistryItem > should return false when files have registry:lib type even with targets"
+    },
+    "isUniversalRegistryItem > should return true when all targets are non-empty strings for registry:file": {
+      "ported": "packages/cli/test/registry/utils.test.ts > isUniversalRegistryItem > should return true when all targets are non-empty strings for registry:file"
+    },
+    "isUniversalRegistryItem > should handle real-world example with path traversal attempts for registry:file": {
+      "ported": "packages/cli/test/registry/utils.test.ts > isUniversalRegistryItem > should handle real-world example with path traversal attempts for registry:file"
+    },
+    "isUniversalRegistryItem > should return false when registry item type is registry:ui": {
+      "ported": "packages/cli/test/registry/utils.test.ts > isUniversalRegistryItem > should return false when registry item type is registry:ui"
+    },
+    "deduplicateFilesByTarget > should deduplicate files with same resolved path": {
+      "ported": "packages/cli/test/registry/utils.test.ts > deduplicateFilesByTarget > should deduplicate files with same resolved path"
+    },
+    "deduplicateFilesByTarget > should preserve files with different resolved paths": {
+      "ported": "packages/cli/test/registry/utils.test.ts > deduplicateFilesByTarget > should preserve files with different resolved paths"
+    },
+    "deduplicateFilesByTarget > should handle explicit targets": {
+      "ported": "packages/cli/test/registry/utils.test.ts > deduplicateFilesByTarget > should handle explicit targets"
+    },
+    "deduplicateFilesByTarget > should handle undefined file arrays": {
+      "ported": "packages/cli/test/registry/utils.test.ts > deduplicateFilesByTarget > should handle undefined file arrays"
+    },
+    "deduplicateFilesByTarget > should fallback to concatenation when config is incomplete": {
+      "ported": "packages/cli/test/registry/utils.test.ts > deduplicateFilesByTarget > should fallback to concatenation when config is incomplete"
+    },
+    "deduplicateFilesByTarget > should maintain last-wins behavior for conflicting files": {
+      "ported": "packages/cli/test/registry/utils.test.ts > deduplicateFilesByTarget > should maintain last-wins behavior for conflicting files"
+    },
+    "canDeduplicateFiles > should return true when all required paths are present": {
+      "ported": "packages/cli/test/registry/utils.test.ts > canDeduplicateFiles > should return true when all required paths are present"
+    },
+    "canDeduplicateFiles > should return true when cwd and at least one component path is present": {
+      "ported": "packages/cli/test/registry/utils.test.ts > canDeduplicateFiles > should return true when cwd and at least one component path is present"
+    },
+    "canDeduplicateFiles > should return false when cwd is missing": {
+      "ported": "packages/cli/test/registry/utils.test.ts > canDeduplicateFiles > should return false when cwd is missing"
+    },
+    "canDeduplicateFiles > should return false when no component paths are present": {
+      "ported": "packages/cli/test/registry/utils.test.ts > canDeduplicateFiles > should return false when no component paths are present"
+    },
+    "canDeduplicateFiles > should return false when config is undefined": {
+      "ported": "packages/cli/test/registry/utils.test.ts > canDeduplicateFiles > should return false when config is undefined"
+    },
+    "isUrl > should return true for valid URLs (2)": {
+      "ported": "packages/cli/test/registry/utils.test.ts > isUrl > should return true for valid URLs"
+    },
+    "isUrl > should return false for non-URLs (2)": {
+      "ported": "packages/cli/test/registry/utils.test.ts > isUrl > should return false for non-URLs"
+    },
+    "recursivelyResolveFileImports > resolves cn as a dependency for a component importing it": {
+      "ported": "packages/cli/test/registry/utils.test.ts > recursivelyResolveFileImports > resolves cn as a dependency for a component importing it"
+    },
+    "recursivelyResolveFileImports > crawls relative imports and collects bare packages as dependencies": {
+      "ported": "packages/cli/test/registry/utils.test.ts > recursivelyResolveFileImports > crawls relative imports and collects bare packages as dependencies"
+    },
+    "recursivelyResolveFileImports > crawls alias imports through tsconfig paths and types files by specifier": {
+      "ported": "packages/cli/test/registry/utils.test.ts > recursivelyResolveFileImports > crawls alias imports through tsconfig paths and types files by specifier"
+    },
+    "recursivelyResolveFileImports > types the root file and relative imports by path substring": {
+      "ported": "packages/cli/test/registry/utils.test.ts > recursivelyResolveFileImports > types the root file and relative imports by path substring"
+    },
+    "recursivelyResolveFileImports > keeps dependencies but drops files more than one import deep": {
+      "ported": "packages/cli/test/registry/utils.test.ts > recursivelyResolveFileImports > keeps dependencies but drops files more than one import deep"
+    },
+    "recursivelyResolveFileImports > counts type-only imports as dependencies and crawls type-only files": {
+      "ported": "packages/cli/test/registry/utils.test.ts > recursivelyResolveFileImports > counts type-only imports as dependencies and crawls type-only files"
+    },
+    "recursivelyResolveFileImports > reads quoted @import rules in css files as imports": {
+      "ported": "packages/cli/test/registry/utils.test.ts > recursivelyResolveFileImports > reads quoted @import rules in css files as imports"
+    },
+    "recursivelyResolveFileImports > does not follow export-from, dynamic import(), require() or import-equals": {
+      "ported": "packages/cli/test/registry/utils.test.ts > recursivelyResolveFileImports > does not follow export-from, dynamic import(), require() or import-equals"
+    },
+    "recursivelyResolveFileImports > reads the imports around a line it cannot parse": {
+      "ported": "packages/cli/test/registry/utils.test.ts > recursivelyResolveFileImports > reads the imports around a line it cannot parse"
+    },
+    "recursivelyResolveFileImports > handles import cycles and self imports": {
+      "ported": "packages/cli/test/registry/utils.test.ts > recursivelyResolveFileImports > handles import cycles and self imports"
+    },
+    "recursivelyResolveFileImports > tries lookup extensions in order for extensionless imports": {
+      "ported": "packages/cli/test/registry/utils.test.ts > recursivelyResolveFileImports > tries lookup extensions in order for extensionless imports"
+    },
+    "recursivelyResolveFileImports > lists unresolved extensionless imports without crawling them": {
+      "ported": "packages/cli/test/registry/utils.test.ts > recursivelyResolveFileImports > lists unresolved extensionless imports without crawling them"
+    },
+    "recursivelyResolveFileImports > skips alias imports that tsconfig paths cannot resolve": {
+      "ported": "packages/cli/test/registry/utils.test.ts > recursivelyResolveFileImports > skips alias imports that tsconfig paths cannot resolve"
+    },
+    "recursivelyResolveFileImports > rejects when an import with an extension points to a missing file": {
+      "ported": "packages/cli/test/registry/utils.test.ts > recursivelyResolveFileImports > rejects when an import with an extension points to a missing file"
+    },
+    "recursivelyResolveFileImports > rejects when the root file does not exist": {
+      "ported": "packages/cli/test/registry/utils.test.ts > recursivelyResolveFileImports > rejects when the root file does not exist"
+    },
+    "recursivelyResolveFileImports > returns empty results for skipped, unsupported, processed and non-file paths": {
+      "ported": "packages/cli/test/registry/utils.test.ts > recursivelyResolveFileImports > returns empty results for skipped, unsupported, processed and non-file paths"
+    },
+    "recursivelyResolveFileImports > adds the crawled path to processedFiles": {
+      "ported": "packages/cli/test/registry/utils.test.ts > recursivelyResolveFileImports > adds the crawled path to processedFiles"
+    },
+    "recursivelyResolveFileImports > returns empty results when tsconfig cannot be loaded": {
+      "ported": "packages/cli/test/registry/utils.test.ts > recursivelyResolveFileImports > returns empty results when tsconfig cannot be loaded"
+    }
   }
 }

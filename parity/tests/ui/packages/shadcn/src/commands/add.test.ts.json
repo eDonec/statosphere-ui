@@ -1,42 +1,116 @@
 {
   "source": "packages/shadcn/src/commands/add.test.ts",
   "cases": {
-    "add command > happy path > installs components via addComponents when a valid project exists": "open",
-    "add command > dry run > previews with --dry-run and never calls addComponents": "open",
-    "add command > dry run > implies dry-run with --diff": "open",
-    "add command > dry run > implies dry-run with --view": "open",
-    "add command > style availability > offers components for the initialized style in the interactive picker": "open",
-    "add command > style availability > uses the initialized style for --all (empty project: false)": "open",
-    "add command > style availability > uses the initialized style for --all (empty project: true)": "open",
-    "add command > style availability > adds only available UI components for new-york in config-full": "open",
-    "add command > style availability > adds only available UI components for new-york in vite-with-tailwind": "open",
-    "add command > style availability > adds only available UI components for radix-nova in vite-with-tailwind": "open",
-    "add command > style availability > does not offer unavailable components in the interactive picker": "open",
-    "add command > style availability > fails when the style catalog cannot be fetched": "open",
-    "add command > missing components.json (init flow) > runs init with the documented flags when the user proceeds": "open",
-    "add command > missing components.json (init flow) > exits 1 without running init when the user declines": "open",
-    "add command > missing components.json (init flow) > allows toast after selecting Base UI": "open",
-    "add command > missing components.json (init flow) > warns about toast after selecting a non-Base UI library": "open",
-    "add command > empty/missing project (create-project flow) > does not scaffold before warning about toast for a non-Base UI library": "open",
-    "add command > empty/missing project (create-project flow) > runs init with isNewProject/skipPreflight after scaffolding a project": "open",
-    "add command > empty/missing project (create-project flow) > exits 1 when createProject cannot resolve a project path": "open",
-    "add command > empty/missing project (create-project flow) > updates the app index for a single v0 chat component": "open",
-    "add command > empty/missing project (create-project flow) > does not update the app index for multiple components": "open",
-    "add command > empty/missing project (create-project flow) > does not update the app index for a non-matching single component": "open",
-    "add command > registry:style / registry:theme overwrite confirm > exits 1 when the user declines the overwrite confirm": "open",
-    "add command > registry:style / registry:theme overwrite confirm > proceeds when the user confirms the overwrite": "open",
-    "add command > registry:style / registry:theme overwrite confirm > skips the confirm prompt entirely with --yes": "open",
-    "add command > registry:style / registry:theme overwrite confirm > also prompts for registry:theme items": "open",
-    "add command > universal registry item short-circuit > calls addComponents directly without running preflight/init": "open",
-    "add command > deprecated components guard (Tailwind v4) > exits 1 and warns when adding toaster": "open",
-    "add command > deprecated components guard (Tailwind v4) > exits 1 and warns when adding toast to a legacy style": "open",
-    "add command > deprecated components guard (Tailwind v4) > exits 1 and warns when adding toast to radix-nova": "open",
-    "add command > deprecated components guard (Tailwind v4) > exits 1 and warns when adding toast to aria-nova": "open",
-    "add command > deprecated components guard (Tailwind v4) > allows adding toast to a Base UI style": "open",
-    "add command > deprecated components guard (Tailwind v4) > allows explicitly adding sonner to a Base UI style": "open",
-    "add command > deprecated components guard (Tailwind v4) > filters toast from --all for legacy styles": "open",
-    "add command > deprecated components guard (Tailwind v4) > includes toast in --all for Base UI styles": "open",
-    "add command > deprecated components guard (Tailwind v4) > filters the interactive picker for new-york-v4": "open",
-    "add command > deprecated components guard (Tailwind v4) > filters the interactive picker for base-nova": "open"
+    "add command > happy path > installs components via addComponents when a valid project exists": {
+      "ported": "packages/cli/test/commands/add.test.ts > add command > happy path > installs components via addComponents when a valid project exists"
+    },
+    "add command > dry run > previews with --dry-run and never calls addComponents": {
+      "ported": "packages/cli/test/commands/add.test.ts > add command > dry run > previews with --dry-run and never calls addComponents"
+    },
+    "add command > dry run > implies dry-run with --diff": {
+      "ported": "packages/cli/test/commands/add.test.ts > add command > dry run > implies dry-run with --diff"
+    },
+    "add command > dry run > implies dry-run with --view": {
+      "ported": "packages/cli/test/commands/add.test.ts > add command > dry run > implies dry-run with --view"
+    },
+    "add command > style availability > offers components for the initialized style in the interactive picker": {
+      "ported": "packages/cli/test/commands/add.test.ts > add command > style availability > offers components for the initialized style in the interactive picker"
+    },
+    "add command > style availability > uses the initialized style for --all (empty project: false)": {
+      "ported": "packages/cli/test/commands/add.test.ts > add command > style availability > uses the initialized style for --all (empty project: false)"
+    },
+    "add command > style availability > uses the initialized style for --all (empty project: true)": {
+      "ported": "packages/cli/test/commands/add.test.ts > add command > style availability > uses the initialized style for --all (empty project: true)"
+    },
+    "add command > style availability > adds only available UI components for new-york in config-full": {
+      "ported": "packages/cli/test/commands/add.test.ts > add command > style availability > adds only available UI components for 'new-york' in 'config-full'"
+    },
+    "add command > style availability > adds only available UI components for new-york in vite-with-tailwind": {
+      "ported": "packages/cli/test/commands/add.test.ts > add command > style availability > adds only available UI components for 'new-york' in 'vite-with-tailwind'"
+    },
+    "add command > style availability > adds only available UI components for radix-nova in vite-with-tailwind": {
+      "ported": "packages/cli/test/commands/add.test.ts > add command > style availability > adds only available UI components for 'nova' in 'vite-with-tailwind'"
+    },
+    "add command > style availability > does not offer unavailable components in the interactive picker": {
+      "ported": "packages/cli/test/commands/add.test.ts > add command > style availability > does not offer unavailable components in the interactive picker"
+    },
+    "add command > style availability > fails when the style catalog cannot be fetched": {
+      "ported": "packages/cli/test/commands/add.test.ts > add command > style availability > fails when the style catalog cannot be fetched"
+    },
+    "add command > missing components.json (init flow) > runs init with the documented flags when the user proceeds": {
+      "ported": "packages/cli/test/commands/add.test.ts > add command > missing components.json (init flow) > runs init with the documented flags when the user proceeds"
+    },
+    "add command > missing components.json (init flow) > exits 1 without running init when the user declines": {
+      "ported": "packages/cli/test/commands/add.test.ts > add command > missing components.json (init flow) > exits 1 without running init when the user declines"
+    },
+    "add command > missing components.json (init flow) > allows toast after selecting Base UI": {
+      "ported": "packages/cli/test/commands/add.test.ts > add command > missing components.json (init flow) > allows toast after initializing"
+    },
+    "add command > missing components.json (init flow) > warns about toast after selecting a non-Base UI library": {
+      "excluded": "The port has one base library, and its toast is always available. The guard is for the bases that have none."
+    },
+    "add command > empty/missing project (create-project flow) > does not scaffold before warning about toast for a non-Base UI library": {
+      "excluded": "The port has one base library, and its toast is always available. The guard is for the bases that have none."
+    },
+    "add command > empty/missing project (create-project flow) > runs init with isNewProject/skipPreflight after scaffolding a project": {
+      "ported": "packages/cli/test/commands/add.test.ts > add command > empty/missing project (create-project flow) > runs init with isNewProject/skipPreflight after scaffolding a project"
+    },
+    "add command > empty/missing project (create-project flow) > exits 1 when createProject cannot resolve a project path": {
+      "ported": "packages/cli/test/commands/add.test.ts > add command > empty/missing project (create-project flow) > exits 1 when createProject cannot resolve a project path"
+    },
+    "add command > empty/missing project (create-project flow) > updates the app index for a single v0 chat component": {
+      "excluded": "It writes the page of a Next.js app for v0 chats. Chat is out of the port, see docs/exclusions/chat.md."
+    },
+    "add command > empty/missing project (create-project flow) > does not update the app index for multiple components": {
+      "excluded": "It writes the page of a Next.js app for v0 chats. Chat is out of the port, see docs/exclusions/chat.md."
+    },
+    "add command > empty/missing project (create-project flow) > does not update the app index for a non-matching single component": {
+      "excluded": "It writes the page of a Next.js app for v0 chats. Chat is out of the port, see docs/exclusions/chat.md."
+    },
+    "add command > registry:style / registry:theme overwrite confirm > exits 1 when the user declines the overwrite confirm": {
+      "ported": "packages/cli/test/commands/add.test.ts > add command > registry:style / registry:theme overwrite confirm > exits 1 when the user declines the overwrite confirm"
+    },
+    "add command > registry:style / registry:theme overwrite confirm > proceeds when the user confirms the overwrite": {
+      "ported": "packages/cli/test/commands/add.test.ts > add command > registry:style / registry:theme overwrite confirm > proceeds when the user confirms the overwrite"
+    },
+    "add command > registry:style / registry:theme overwrite confirm > skips the confirm prompt entirely with --yes": {
+      "ported": "packages/cli/test/commands/add.test.ts > add command > registry:style / registry:theme overwrite confirm > skips the confirm prompt entirely with --yes"
+    },
+    "add command > registry:style / registry:theme overwrite confirm > also prompts for registry:theme items": {
+      "ported": "packages/cli/test/commands/add.test.ts > add command > registry:style / registry:theme overwrite confirm > also prompts for registry:theme items"
+    },
+    "add command > universal registry item short-circuit > calls addComponents directly without running preflight/init": {
+      "ported": "packages/cli/test/commands/add.test.ts > add command > universal registry item short-circuit > calls addComponents directly without running preflight/init"
+    },
+    "add command > deprecated components guard (Tailwind v4) > exits 1 and warns when adding toaster": {
+      "ported": "packages/cli/test/commands/add.test.ts > add command > deprecated components guard (Tailwind v4) > exits 1 and warns when adding toaster"
+    },
+    "add command > deprecated components guard (Tailwind v4) > exits 1 and warns when adding toast to a legacy style": {
+      "excluded": "The port has one base library, and its toast is always available. The guard is for the bases that have none."
+    },
+    "add command > deprecated components guard (Tailwind v4) > exits 1 and warns when adding toast to radix-nova": {
+      "excluded": "The port has one base library, and its toast is always available. The guard is for the bases that have none."
+    },
+    "add command > deprecated components guard (Tailwind v4) > exits 1 and warns when adding toast to aria-nova": {
+      "excluded": "The port has one base library, and its toast is always available. The guard is for the bases that have none."
+    },
+    "add command > deprecated components guard (Tailwind v4) > allows adding toast to a Base UI style": {
+      "ported": "packages/cli/test/commands/add.test.ts > add command > deprecated components guard (Tailwind v4) > allows adding toast to a project"
+    },
+    "add command > deprecated components guard (Tailwind v4) > allows explicitly adding sonner to a Base UI style": {
+      "ported": "packages/cli/test/commands/add.test.ts > add command > deprecated components guard (Tailwind v4) > allows explicitly adding sonner to a project"
+    },
+    "add command > deprecated components guard (Tailwind v4) > filters toast from --all for legacy styles": {
+      "excluded": "The port has one base library, and its toast is always available. The guard is for the bases that have none."
+    },
+    "add command > deprecated components guard (Tailwind v4) > includes toast in --all for Base UI styles": {
+      "ported": "packages/cli/test/commands/add.test.ts > add command > deprecated components guard (Tailwind v4) > includes toast in --all"
+    },
+    "add command > deprecated components guard (Tailwind v4) > filters the interactive picker for new-york-v4": {
+      "excluded": "The port has one base library, and its toast is always available. The guard is for the bases that have none."
+    },
+    "add command > deprecated components guard (Tailwind v4) > filters the interactive picker for base-nova": {
+      "ported": "packages/cli/test/commands/add.test.ts > add command > deprecated components guard (Tailwind v4) > filters the interactive picker for 'nova'"
+    }
   }
 }

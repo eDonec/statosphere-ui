@@ -1,7 +1,11 @@
 {
   "source": "packages/tests/src/tests/add-project-config.test.ts",
   "cases": {
-    "shadcn add edits project config > wires a font into the Next.js layout": "open",
-    "shadcn add edits project config > merges tailwind.config on Tailwind v3": "open"
+    "shadcn add edits project config > wires a font into the Next.js layout": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "shadcn add edits project config > merges tailwind.config on Tailwind v3": {
+      "ported": "packages/cli/test/cli/tests/add-project-config.test.ts > shadcn add edits project config > merges tailwind.config on Tailwind v3"
+    }
   }
 }

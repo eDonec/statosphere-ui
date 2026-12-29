@@ -1,22 +1,57 @@
 {
   "source": "packages/registry/src/add-components.workspace.test.ts",
   "cases": {
-    "addComponents workspace routing > throws when workspace registry items cannot be resolved": "open",
-    "addComponents workspace routing > should route registry:hook files to workspaceConfig.hooks": "open",
-    "addComponents workspace routing > should route registry:lib files to workspaceConfig.lib": "open",
-    "addComponents workspace routing > should fall back to app config for unmapped types like registry:component": "open",
-    "addComponents workspace routing > should fall back to app config when workspace key is missing": "open",
-    "addComponents workspace routing > should route all three mapped types to their workspace configs": "open",
-    "addComponents workspace routing > should fall back to app config for registry:file": "open",
-    "addComponents workspace routing > should default files with no type to registry:ui": "open",
-    "addComponents workspace routing > should group multiple files of the same type into one updateFiles call": "open",
-    "addComponents workspace routing > should route hooks to separate package when aliases differ": "open",
-    "addComponents workspace routing > should rewrite cross-type imports when files target the same workspace package": "open",
-    "addComponents workspace routing > should call updateFonts with app config, not workspace config": "open",
-    "addComponents workspace routing > reports a layout updateFonts skipped, unless silent (false)": "open",
-    "addComponents workspace routing > reports a layout updateFonts skipped, unless silent (true)": "open",
-    "addComponents workspace routing > reports a tailwind config updateTailwindConfig skipped, unless silent, and does not list it as updated (skipped: false, silent: false)": "open",
-    "addComponents workspace routing > reports a tailwind config updateTailwindConfig skipped, unless silent, and does not list it as updated (skipped: true, silent: false)": "open",
-    "addComponents workspace routing > reports a tailwind config updateTailwindConfig skipped, unless silent, and does not list it as updated (skipped: true, silent: true)": "open"
+    "addComponents workspace routing > throws when workspace registry items cannot be resolved": {
+      "ported": "packages/cli/test/add-components.workspace.test.ts > addComponents workspace routing > throws when workspace registry items cannot be resolved"
+    },
+    "addComponents workspace routing > should route registry:hook files to workspaceConfig.hooks": {
+      "ported": "packages/cli/test/add-components.workspace.test.ts > addComponents workspace routing > should route registry:hook files to workspaceConfig.hooks"
+    },
+    "addComponents workspace routing > should route registry:lib files to workspaceConfig.lib": {
+      "ported": "packages/cli/test/add-components.workspace.test.ts > addComponents workspace routing > should route registry:lib files to workspaceConfig.lib"
+    },
+    "addComponents workspace routing > should fall back to app config for unmapped types like registry:component": {
+      "ported": "packages/cli/test/add-components.workspace.test.ts > addComponents workspace routing > should fall back to app config for unmapped types like registry:component"
+    },
+    "addComponents workspace routing > should fall back to app config when workspace key is missing": {
+      "ported": "packages/cli/test/add-components.workspace.test.ts > addComponents workspace routing > should fall back to app config when workspace key is missing"
+    },
+    "addComponents workspace routing > should route all three mapped types to their workspace configs": {
+      "ported": "packages/cli/test/add-components.workspace.test.ts > addComponents workspace routing > should route all three mapped types to their workspace configs"
+    },
+    "addComponents workspace routing > should fall back to app config for registry:file": {
+      "ported": "packages/cli/test/add-components.workspace.test.ts > addComponents workspace routing > should fall back to app config for registry:file"
+    },
+    "addComponents workspace routing > should default files with no type to registry:ui": {
+      "ported": "packages/cli/test/add-components.workspace.test.ts > addComponents workspace routing > should default files with no type to registry:ui"
+    },
+    "addComponents workspace routing > should group multiple files of the same type into one updateFiles call": {
+      "ported": "packages/cli/test/add-components.workspace.test.ts > addComponents workspace routing > should group multiple files of the same type into one updateFiles call"
+    },
+    "addComponents workspace routing > should route hooks to separate package when aliases differ": {
+      "ported": "packages/cli/test/add-components.workspace.test.ts > addComponents workspace routing > should route hooks to separate package when aliases differ"
+    },
+    "addComponents workspace routing > should rewrite cross-type imports when files target the same workspace package": {
+      "ported": "packages/cli/test/add-components.workspace.test.ts > addComponents workspace routing > should rewrite cross-type imports when files target the same workspace package"
+    },
+    "addComponents workspace routing > should call updateFonts with app config, not workspace config": {
+      "ported": "packages/cli/test/add-components.workspace.test.ts > addComponents workspace routing > should resolve fonts with app config, not workspace config",
+      "difference": "The font goes to the CSS file instead of a Next.js layout; the config it is resolved with is asserted the same."
+    },
+    "addComponents workspace routing > reports a layout updateFonts skipped, unless silent (false)": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "addComponents workspace routing > reports a layout updateFonts skipped, unless silent (true)": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "addComponents workspace routing > reports a tailwind config updateTailwindConfig skipped, unless silent, and does not list it as updated (skipped: false, silent: false)": {
+      "ported": "packages/cli/test/add-components.workspace.test.ts > addComponents workspace routing > reports a tailwind config updateTailwindConfig skipped, unless silent, and does not list it as updated (skipped: false, silent: false)"
+    },
+    "addComponents workspace routing > reports a tailwind config updateTailwindConfig skipped, unless silent, and does not list it as updated (skipped: true, silent: false)": {
+      "ported": "packages/cli/test/add-components.workspace.test.ts > addComponents workspace routing > reports a tailwind config updateTailwindConfig skipped, unless silent, and does not list it as updated (skipped: true, silent: false)"
+    },
+    "addComponents workspace routing > reports a tailwind config updateTailwindConfig skipped, unless silent, and does not list it as updated (skipped: true, silent: true)": {
+      "ported": "packages/cli/test/add-components.workspace.test.ts > addComponents workspace routing > reports a tailwind config updateTailwindConfig skipped, unless silent, and does not list it as updated (skipped: true, silent: true)"
+    }
   }
 }

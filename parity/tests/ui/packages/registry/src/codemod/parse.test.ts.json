@@ -1,35 +1,95 @@
 {
   "source": "packages/registry/src/codemod/parse.test.ts",
   "cases": {
-    "parseModule > parses past a comma TypeScript skips where an object literal member goes: \"x = { a: 1,, b: 2 }\"": "open",
-    "parseModule > parses past a comma TypeScript skips where an object literal member goes: \"x = { , a: 1 }\"": "open",
-    "parseModule > parses past a comma TypeScript skips where an object literal member goes: \"x = { a: 1,,, b: 2 }\"": "open",
-    "parseModule > parses past a comma TypeScript skips where an object literal member goes: \"x = { a: 1,, }\"": "open",
-    "parseModule > parses past a comma TypeScript skips where an object literal member goes: \"x = { a: 1,\\n // c\\n , b: 2 }\"": "open",
-    "parseModule > parses past a comma TypeScript skips where an object literal member goes: \"x = { a: { b: 1,, c: 2 },, d: 3 }\"": "open",
-    "parseModule > parses past a comma TypeScript skips where an object literal member goes: \"x = f({ a: 1,, b: 2 })\"": "open",
-    "parseModule > parses past a comma TypeScript skips where an object literal member goes: \"const x = { a: 1,, b: 2 }\"": "open",
-    "parseModule > parses past a comma TypeScript skips where an object literal member goes: \"x = { a: 1,\\n , b: 2 }\"": "open",
-    "parseModule > parses past a comma TypeScript skips where an object literal member goes: \"x = <div style={{ a: 1,, b }} />\"": "open",
-    "parseModule > does not parse past a comma a list around the object takes, where TypeScript's object ends: \"x = [{ a: 1,, b: 2 }]\"": "open",
-    "parseModule > does not parse past a comma a list around the object takes, where TypeScript's object ends: \"x = [f(() => ({ a: 1,, b: 2 }))]\"": "open",
-    "parseModule > does not parse past a comma a list around the object takes, where TypeScript's object ends: \"const [a = { b: 1,, c }] = d\"": "open",
-    "parseModule > does not parse past a comma a list around the object takes, where TypeScript's object ends: \"let x: Foo<(a = { a: 1,, b: 2 }) => void>\"": "open",
-    "parseModule > does not parse past a comma a list around the object takes, where TypeScript's object ends: \"let x: [(a = { a: 1,, b: 2 }) => void]\"": "open",
-    "parseModule > does not parse past a comma a list around the object takes, where TypeScript's object ends: \"const x = { a: 1,\\n , b: 2 }\"": "open",
-    "parseModule > does not parse past a comma a list around the object takes, where TypeScript's object ends: \"const x = { a: 1, /* c\\n */ , b: 2 }\"": "open",
-    "parseModule > does not parse past a comma a list around the object takes, where TypeScript's object ends: \"x = <div>{ { a: 1,, b } }</div>\"": "open",
-    "parseModule > does not parse past a comma a list around the object takes, where TypeScript's object ends: \"x = <div><p style={{ a: 1,, b }} /></div>\"": "open",
-    "parseModule > does not parse past other commas Babel throws on: \"x = { a: , b }\"": "open",
-    "parseModule > does not parse past other commas Babel throws on: \"import { a,, b } from 'c'\"": "open",
-    "parseModule > throws Babel's error for the code as written": "open",
-    "countSyntaxErrors and countSyntaxErrorsExceptSkippedCommas > differ on a skipped comma, which only countSyntaxErrors counts, as unparsable": "open",
-    "countSyntaxErrors and countSyntaxErrorsExceptSkippedCommas > count a comma TypeScript does not skip as unparsable": "open",
-    "countSyntaxErrors and countSyntaxErrorsExceptSkippedCommas > agree on code without skipped commas": "open",
-    "addsSyntaxErrors > is whether the output has more syntax errors than the input": "open",
-    "addsSyntaxErrors > parses .ts code without JSX": "open",
-    "parseTransformInput > parses the code around an unterminated string, which TypeScript ends at the line break: \"foo(\\\"a\\\")\\nconst b = \\\"bc\\nbaz(\\\"d\\\")\\n\"": "open",
-    "parseTransformInput > parses the code around an unterminated string, which TypeScript ends at the line break: \"x = 'a\\r\\ny = \\\"b\\\"\"": "open",
-    "parseTransformInput > returns undefined when Babel cannot parse the code": "open"
+    "parseModule > parses past a comma TypeScript skips where an object literal member goes: \"x = { a: 1,, b: 2 }\"": {
+      "ported": "packages/cli/test/codemod/parse.test.ts > parseModule > parses past a comma TypeScript skips where an object literal member goes: \"x = { a: 1,, b: 2 }\""
+    },
+    "parseModule > parses past a comma TypeScript skips where an object literal member goes: \"x = { , a: 1 }\"": {
+      "ported": "packages/cli/test/codemod/parse.test.ts > parseModule > parses past a comma TypeScript skips where an object literal member goes: \"x = { , a: 1 }\""
+    },
+    "parseModule > parses past a comma TypeScript skips where an object literal member goes: \"x = { a: 1,,, b: 2 }\"": {
+      "ported": "packages/cli/test/codemod/parse.test.ts > parseModule > parses past a comma TypeScript skips where an object literal member goes: \"x = { a: 1,,, b: 2 }\""
+    },
+    "parseModule > parses past a comma TypeScript skips where an object literal member goes: \"x = { a: 1,, }\"": {
+      "ported": "packages/cli/test/codemod/parse.test.ts > parseModule > parses past a comma TypeScript skips where an object literal member goes: \"x = { a: 1,, }\""
+    },
+    "parseModule > parses past a comma TypeScript skips where an object literal member goes: \"x = { a: 1,\\n // c\\n , b: 2 }\"": {
+      "ported": "packages/cli/test/codemod/parse.test.ts > parseModule > parses past a comma TypeScript skips where an object literal member goes: \"x = { a: 1,\\n // c\\n , b: 2 }\""
+    },
+    "parseModule > parses past a comma TypeScript skips where an object literal member goes: \"x = { a: { b: 1,, c: 2 },, d: 3 }\"": {
+      "ported": "packages/cli/test/codemod/parse.test.ts > parseModule > parses past a comma TypeScript skips where an object literal member goes: \"x = { a: { b: 1,, c: 2 },, d: 3 }\""
+    },
+    "parseModule > parses past a comma TypeScript skips where an object literal member goes: \"x = f({ a: 1,, b: 2 })\"": {
+      "ported": "packages/cli/test/codemod/parse.test.ts > parseModule > parses past a comma TypeScript skips where an object literal member goes: \"x = f({ a: 1,, b: 2 })\""
+    },
+    "parseModule > parses past a comma TypeScript skips where an object literal member goes: \"const x = { a: 1,, b: 2 }\"": {
+      "ported": "packages/cli/test/codemod/parse.test.ts > parseModule > parses past a comma TypeScript skips where an object literal member goes: \"const x = { a: 1,, b: 2 }\""
+    },
+    "parseModule > parses past a comma TypeScript skips where an object literal member goes: \"x = { a: 1,\\n , b: 2 }\"": {
+      "ported": "packages/cli/test/codemod/parse.test.ts > parseModule > parses past a comma TypeScript skips where an object literal member goes: \"x = { a: 1,\\n , b: 2 }\""
+    },
+    "parseModule > parses past a comma TypeScript skips where an object literal member goes: \"x = <div style={{ a: 1,, b }} />\"": {
+      "ported": "packages/cli/test/codemod/parse.test.ts > parseModule > parses past a comma TypeScript skips where an object literal member goes: \"x = <div style={{ a: 1,, b }} />\""
+    },
+    "parseModule > does not parse past a comma a list around the object takes, where TypeScript's object ends: \"x = [{ a: 1,, b: 2 }]\"": {
+      "ported": "packages/cli/test/codemod/parse.test.ts > parseModule > does not parse past a comma a list around the object takes, where TypeScript's object ends: \"x = [{ a: 1,, b: 2 }]\""
+    },
+    "parseModule > does not parse past a comma a list around the object takes, where TypeScript's object ends: \"x = [f(() => ({ a: 1,, b: 2 }))]\"": {
+      "ported": "packages/cli/test/codemod/parse.test.ts > parseModule > does not parse past a comma a list around the object takes, where TypeScript's object ends: \"x = [f(() => ({ a: 1,, b: 2 }))]\""
+    },
+    "parseModule > does not parse past a comma a list around the object takes, where TypeScript's object ends: \"const [a = { b: 1,, c }] = d\"": {
+      "ported": "packages/cli/test/codemod/parse.test.ts > parseModule > does not parse past a comma a list around the object takes, where TypeScript's object ends: \"const [a = { b: 1,, c }] = d\""
+    },
+    "parseModule > does not parse past a comma a list around the object takes, where TypeScript's object ends: \"let x: Foo<(a = { a: 1,, b: 2 }) => void>\"": {
+      "ported": "packages/cli/test/codemod/parse.test.ts > parseModule > does not parse past a comma a list around the object takes, where TypeScript's object ends: \"let x: Foo<(a = { a: 1,, b: 2 }) => void>\""
+    },
+    "parseModule > does not parse past a comma a list around the object takes, where TypeScript's object ends: \"let x: [(a = { a: 1,, b: 2 }) => void]\"": {
+      "ported": "packages/cli/test/codemod/parse.test.ts > parseModule > does not parse past a comma a list around the object takes, where TypeScript's object ends: \"let x: [(a = { a: 1,, b: 2 }) => void]\""
+    },
+    "parseModule > does not parse past a comma a list around the object takes, where TypeScript's object ends: \"const x = { a: 1,\\n , b: 2 }\"": {
+      "ported": "packages/cli/test/codemod/parse.test.ts > parseModule > does not parse past a comma a list around the object takes, where TypeScript's object ends: \"const x = { a: 1,\\n , b: 2 }\""
+    },
+    "parseModule > does not parse past a comma a list around the object takes, where TypeScript's object ends: \"const x = { a: 1, /* c\\n */ , b: 2 }\"": {
+      "ported": "packages/cli/test/codemod/parse.test.ts > parseModule > does not parse past a comma a list around the object takes, where TypeScript's object ends: \"const x = { a: 1, /* c\\n */ , b: 2 }\""
+    },
+    "parseModule > does not parse past a comma a list around the object takes, where TypeScript's object ends: \"x = <div>{ { a: 1,, b } }</div>\"": {
+      "ported": "packages/cli/test/codemod/parse.test.ts > parseModule > does not parse past a comma a list around the object takes, where TypeScript's object ends: \"x = <div>{ { a: 1,, b } }</div>\""
+    },
+    "parseModule > does not parse past a comma a list around the object takes, where TypeScript's object ends: \"x = <div><p style={{ a: 1,, b }} /></div>\"": {
+      "ported": "packages/cli/test/codemod/parse.test.ts > parseModule > does not parse past a comma a list around the object takes, where TypeScript's object ends: \"x = <div><p style={{ a: 1,, b }} /></div>\""
+    },
+    "parseModule > does not parse past other commas Babel throws on: \"x = { a: , b }\"": {
+      "ported": "packages/cli/test/codemod/parse.test.ts > parseModule > does not parse past other commas Babel throws on: \"x = { a: , b }\""
+    },
+    "parseModule > does not parse past other commas Babel throws on: \"import { a,, b } from 'c'\"": {
+      "ported": "packages/cli/test/codemod/parse.test.ts > parseModule > does not parse past other commas Babel throws on: \"import { a,, b } from 'c'\""
+    },
+    "parseModule > throws Babel's error for the code as written": {
+      "ported": "packages/cli/test/codemod/parse.test.ts > parseModule > throws Babel's error for the code as written"
+    },
+    "countSyntaxErrors and countSyntaxErrorsExceptSkippedCommas > differ on a skipped comma, which only countSyntaxErrors counts, as unparsable": {
+      "ported": "packages/cli/test/codemod/parse.test.ts > countSyntaxErrors and countSyntaxErrorsExceptSkippedCommas > differ on a skipped comma, which only countSyntaxErrors counts, as unparsable"
+    },
+    "countSyntaxErrors and countSyntaxErrorsExceptSkippedCommas > count a comma TypeScript does not skip as unparsable": {
+      "ported": "packages/cli/test/codemod/parse.test.ts > countSyntaxErrors and countSyntaxErrorsExceptSkippedCommas > count a comma TypeScript does not skip as unparsable"
+    },
+    "countSyntaxErrors and countSyntaxErrorsExceptSkippedCommas > agree on code without skipped commas": {
+      "ported": "packages/cli/test/codemod/parse.test.ts > countSyntaxErrors and countSyntaxErrorsExceptSkippedCommas > agree on code without skipped commas"
+    },
+    "addsSyntaxErrors > is whether the output has more syntax errors than the input": {
+      "ported": "packages/cli/test/codemod/parse.test.ts > addsSyntaxErrors > is whether the output has more syntax errors than the input"
+    },
+    "addsSyntaxErrors > parses .ts code without JSX": {
+      "ported": "packages/cli/test/codemod/parse.test.ts > addsSyntaxErrors > parses .ts code without JSX"
+    },
+    "parseTransformInput > parses the code around an unterminated string, which TypeScript ends at the line break: \"foo(\\\"a\\\")\\nconst b = \\\"bc\\nbaz(\\\"d\\\")\\n\"": {
+      "ported": "packages/cli/test/codemod/parse.test.ts > parseTransformInput > parses the code around an unterminated string, which TypeScript ends at the line break: \"foo(\\\"a\\\")\\nconst b = \\\"bc\\nbaz(\\\"d\\\")\\n\""
+    },
+    "parseTransformInput > parses the code around an unterminated string, which TypeScript ends at the line break: \"x = 'a\\r\\ny = \\\"b\\\"\"": {
+      "ported": "packages/cli/test/codemod/parse.test.ts > parseTransformInput > parses the code around an unterminated string, which TypeScript ends at the line break: \"x = 'a\\r\\ny = \\\"b\\\"\""
+    },
+    "parseTransformInput > returns undefined when Babel cannot parse the code": {
+      "ported": "packages/cli/test/codemod/parse.test.ts > parseTransformInput > returns undefined when Babel cannot parse the code"
+    }
   }
 }

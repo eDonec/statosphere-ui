@@ -1,61 +1,173 @@
 {
   "source": "packages/registry/src/get-config.test.ts",
   "cases": {
-    "explorer > search > returns the components.json in the directory": "open",
-    "explorer > search > only looks in the given directory": "open",
-    "explorer > search > returns null when the directory does not exist": "open",
-    "explorer > search > returns null when components.json is missing": "open",
-    "explorer > search > returns null when components.json is empty": "open",
-    "explorer > search > returns null when components.json is whitespace": "open",
-    "explorer > search > returns null when components.json is a byte order mark and CRLF": "open",
-    "explorer > search > returns null when components.json is JSON null": "open",
-    "explorer > search > returns null when components.json is a directory": "open",
-    "explorer > search > caches a null result until clearCaches()": "open",
-    "explorer > search > returns null when components.json is unreadable": "open",
-    "explorer > search > throws on invalid JSON, naming the file": "open",
-    "explorer > search > throws on a trailing comma, naming the file": "open",
-    "explorer > search > throws on a comment, naming the file": "open",
-    "explorer > search > throws on UTF-16, naming the file": "open",
-    "explorer > search > reads a file that starts with a byte order mark": "open",
-    "explorer > search > resolves a relative directory from the working directory": "open",
-    "explorer > search > caches results until clearCaches()": "open",
-    "explorer > search > caches a failed read until clearCaches()": "open",
-    "explorer > search > shares one read between concurrent calls": "open",
-    "explorer > load > returns the parsed file": "open",
-    "explorer > load > returns null for an empty file": "open",
-    "explorer > load > throws when the file cannot be read": "open",
-    "explorer > load > caches separately from search()": "open",
-    "explorer > treats $import as a plain key": "open",
-    "explorer > is not affected by files in the working directory": "open",
-    "getRawConfig > get raw config": "open",
-    "getRawConfig > returns null for an empty components.json": "open",
-    "getRawConfig > reports a components.json of false as an invalid configuration": "open",
-    "getRawConfig > reports a components.json of 0 as an invalid configuration": "open",
-    "getRawConfig > reports a components.json of \"\" as an invalid configuration": "open",
-    "getRawConfig > reports a components.json of [] as an invalid configuration": "open",
-    "getRawConfig > reports invalid JSON as an invalid configuration": "open",
-    "getProjectConfig > get project config from package imports": "open",
-    "getProjectConfig > get project config from generic package import prefix": "open",
-    "getProjectConfig > get project config from root package imports": "open",
-    "getProjectConfig > get project config from partial package imports": "open",
-    "getConfig > get config": "open",
-    "getWorkspaceConfig > get workspace config resolves cross-package aliases without tsconfig paths": "open",
-    "getWorkspaceConfig > get workspace config shows an actionable error when a workspace package is missing imports": "open",
-    "getWorkspaceConfig > get workspace config shows an actionable error when a workspace package is missing components.json": "open",
-    "getBase > returns radix for radix styles": "open",
-    "getBase > returns base for base styles": "open",
-    "getBase > returns aria for aria styles": "open",
-    "getBase > returns ui-sdk for ui-sdk styles": "open",
-    "getBase > returns base for undefined": "open",
-    "getBase > returns radix for legacy unprefixed styles": "open",
-    "getBase > returns radix for an empty string style": "open",
-    "createConfig > creates default config when called without arguments": "open",
-    "createConfig > overrides cwd in resolvedPaths": "open",
-    "createConfig > overrides style": "open",
-    "createConfig > overrides tailwind settings": "open",
-    "createConfig > overrides boolean flags": "open",
-    "createConfig > overrides aliases": "open",
-    "createConfig > handles complex partial overrides": "open",
-    "createConfig > returns new object instances": "open"
+    "explorer > search > returns the components.json in the directory": {
+      "ported": "packages/cli/test/get-config.test.ts > explorer > search > returns the components.json in the directory"
+    },
+    "explorer > search > only looks in the given directory": {
+      "ported": "packages/cli/test/get-config.test.ts > explorer > search > only looks in the given directory"
+    },
+    "explorer > search > returns null when the directory does not exist": {
+      "ported": "packages/cli/test/get-config.test.ts > explorer > search > returns null when the directory does not exist"
+    },
+    "explorer > search > returns null when components.json is missing": {
+      "ported": "packages/cli/test/get-config.test.ts > explorer > search > returns null when components.json is missing"
+    },
+    "explorer > search > returns null when components.json is empty": {
+      "ported": "packages/cli/test/get-config.test.ts > explorer > search > returns null when components.json is empty"
+    },
+    "explorer > search > returns null when components.json is whitespace": {
+      "ported": "packages/cli/test/get-config.test.ts > explorer > search > returns null when components.json is whitespace"
+    },
+    "explorer > search > returns null when components.json is a byte order mark and CRLF": {
+      "ported": "packages/cli/test/get-config.test.ts > explorer > search > returns null when components.json is a byte order mark and CRLF"
+    },
+    "explorer > search > returns null when components.json is JSON null": {
+      "ported": "packages/cli/test/get-config.test.ts > explorer > search > returns null when components.json is JSON null"
+    },
+    "explorer > search > returns null when components.json is a directory": {
+      "ported": "packages/cli/test/get-config.test.ts > explorer > search > returns null when components.json is a directory"
+    },
+    "explorer > search > caches a null result until clearCaches()": {
+      "ported": "packages/cli/test/get-config.test.ts > explorer > search > caches a null result until clearCaches()"
+    },
+    "explorer > search > returns null when components.json is unreadable": {
+      "ported": "packages/cli/test/get-config.test.ts > explorer > search > returns null when components.json is unreadable"
+    },
+    "explorer > search > throws on invalid JSON, naming the file": {
+      "ported": "packages/cli/test/get-config.test.ts > explorer > search > throws on invalid JSON, naming the file"
+    },
+    "explorer > search > throws on a trailing comma, naming the file": {
+      "ported": "packages/cli/test/get-config.test.ts > explorer > search > throws on a trailing comma, naming the file"
+    },
+    "explorer > search > throws on a comment, naming the file": {
+      "ported": "packages/cli/test/get-config.test.ts > explorer > search > throws on a comment, naming the file"
+    },
+    "explorer > search > throws on UTF-16, naming the file": {
+      "ported": "packages/cli/test/get-config.test.ts > explorer > search > throws on UTF-16, naming the file"
+    },
+    "explorer > search > reads a file that starts with a byte order mark": {
+      "ported": "packages/cli/test/get-config.test.ts > explorer > search > reads a file that starts with a byte order mark"
+    },
+    "explorer > search > resolves a relative directory from the working directory": {
+      "ported": "packages/cli/test/get-config.test.ts > explorer > search > resolves a relative directory from the working directory"
+    },
+    "explorer > search > caches results until clearCaches()": {
+      "ported": "packages/cli/test/get-config.test.ts > explorer > search > caches results until clearCaches()"
+    },
+    "explorer > search > caches a failed read until clearCaches()": {
+      "ported": "packages/cli/test/get-config.test.ts > explorer > search > caches a failed read until clearCaches()"
+    },
+    "explorer > search > shares one read between concurrent calls": {
+      "ported": "packages/cli/test/get-config.test.ts > explorer > search > shares one read between concurrent calls"
+    },
+    "explorer > load > returns the parsed file": {
+      "ported": "packages/cli/test/get-config.test.ts > explorer > load > returns the parsed file"
+    },
+    "explorer > load > returns null for an empty file": {
+      "ported": "packages/cli/test/get-config.test.ts > explorer > load > returns null for an empty file"
+    },
+    "explorer > load > throws when the file cannot be read": {
+      "ported": "packages/cli/test/get-config.test.ts > explorer > load > throws when the file cannot be read"
+    },
+    "explorer > load > caches separately from search()": {
+      "ported": "packages/cli/test/get-config.test.ts > explorer > load > caches separately from search()"
+    },
+    "explorer > treats $import as a plain key": {
+      "ported": "packages/cli/test/get-config.test.ts > explorer > treats $import as a plain key"
+    },
+    "explorer > is not affected by files in the working directory": {
+      "ported": "packages/cli/test/get-config.test.ts > explorer > is not affected by files in the working directory"
+    },
+    "getRawConfig > get raw config": {
+      "ported": "packages/cli/test/get-config.test.ts > getRawConfig > get raw config"
+    },
+    "getRawConfig > returns null for an empty components.json": {
+      "ported": "packages/cli/test/get-config.test.ts > getRawConfig > returns null for an empty components.json"
+    },
+    "getRawConfig > reports a components.json of false as an invalid configuration": {
+      "ported": "packages/cli/test/get-config.test.ts > getRawConfig > reports a components.json of false as an invalid configuration"
+    },
+    "getRawConfig > reports a components.json of 0 as an invalid configuration": {
+      "ported": "packages/cli/test/get-config.test.ts > getRawConfig > reports a components.json of 0 as an invalid configuration"
+    },
+    "getRawConfig > reports a components.json of \"\" as an invalid configuration": {
+      "ported": "packages/cli/test/get-config.test.ts > getRawConfig > reports a components.json of \"\" as an invalid configuration"
+    },
+    "getRawConfig > reports a components.json of [] as an invalid configuration": {
+      "ported": "packages/cli/test/get-config.test.ts > getRawConfig > reports a components.json of [] as an invalid configuration"
+    },
+    "getRawConfig > reports invalid JSON as an invalid configuration": {
+      "ported": "packages/cli/test/get-config.test.ts > getRawConfig > reports invalid JSON as an invalid configuration"
+    },
+    "getProjectConfig > get project config from package imports": {
+      "ported": "packages/cli/test/get-config.test.ts > getProjectConfig > get project config from package imports"
+    },
+    "getProjectConfig > get project config from generic package import prefix": {
+      "ported": "packages/cli/test/get-config.test.ts > getProjectConfig > get project config from generic package import prefix"
+    },
+    "getProjectConfig > get project config from root package imports": {
+      "ported": "packages/cli/test/get-config.test.ts > getProjectConfig > get project config from root package imports"
+    },
+    "getProjectConfig > get project config from partial package imports": {
+      "ported": "packages/cli/test/get-config.test.ts > getProjectConfig > get project config from partial package imports"
+    },
+    "getConfig > get config": {
+      "ported": "packages/cli/test/get-config.test.ts > getConfig > get config"
+    },
+    "getWorkspaceConfig > get workspace config resolves cross-package aliases without tsconfig paths": {
+      "ported": "packages/cli/test/get-config.test.ts > getWorkspaceConfig > get workspace config resolves cross-package aliases without tsconfig paths"
+    },
+    "getWorkspaceConfig > get workspace config shows an actionable error when a workspace package is missing imports": {
+      "ported": "packages/cli/test/get-config.test.ts > getWorkspaceConfig > get workspace config shows an actionable error when a workspace package is missing imports"
+    },
+    "getWorkspaceConfig > get workspace config shows an actionable error when a workspace package is missing components.json": {
+      "ported": "packages/cli/test/get-config.test.ts > getWorkspaceConfig > get workspace config shows an actionable error when a workspace package is missing components.json"
+    },
+    "getBase > returns radix for radix styles": {
+      "excluded": "The port has one base library, so there is no base to choose or to infer."
+    },
+    "getBase > returns base for base styles": {
+      "excluded": "The port has one base library, so there is no base to choose or to infer."
+    },
+    "getBase > returns aria for aria styles": {
+      "excluded": "The port has one base library, so there is no base to choose or to infer."
+    },
+    "getBase > returns ui-sdk for ui-sdk styles": {
+      "excluded": "The port has one base library, so there is no base to choose or to infer."
+    },
+    "getBase > returns base for undefined": {
+      "excluded": "The port has one base library, so there is no base to choose or to infer."
+    },
+    "getBase > returns radix for legacy unprefixed styles": {
+      "excluded": "The port has one base library, so there is no base to choose or to infer."
+    },
+    "getBase > returns radix for an empty string style": {
+      "excluded": "The port has one base library, so there is no base to choose or to infer."
+    },
+    "createConfig > creates default config when called without arguments": {
+      "ported": "packages/cli/test/get-config.test.ts > createConfig > creates default config when called without arguments"
+    },
+    "createConfig > overrides cwd in resolvedPaths": {
+      "ported": "packages/cli/test/get-config.test.ts > createConfig > overrides cwd in resolvedPaths"
+    },
+    "createConfig > overrides style": {
+      "ported": "packages/cli/test/get-config.test.ts > createConfig > overrides style"
+    },
+    "createConfig > overrides tailwind settings": {
+      "ported": "packages/cli/test/get-config.test.ts > createConfig > overrides tailwind settings"
+    },
+    "createConfig > overrides boolean flags": {
+      "ported": "packages/cli/test/get-config.test.ts > createConfig > overrides boolean flags"
+    },
+    "createConfig > overrides aliases": {
+      "ported": "packages/cli/test/get-config.test.ts > createConfig > overrides aliases"
+    },
+    "createConfig > handles complex partial overrides": {
+      "ported": "packages/cli/test/get-config.test.ts > createConfig > handles complex partial overrides"
+    },
+    "createConfig > returns new object instances": {
+      "ported": "packages/cli/test/get-config.test.ts > createConfig > returns new object instances"
+    }
   }
 }

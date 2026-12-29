@@ -1,133 +1,389 @@
 {
   "source": "packages/registry/src/updaters/update-tailwind-config.test.ts",
   "cases": {
-    "transformTailwindConfig -> darkMode property > should add darkMode property if not in config": "open",
-    "transformTailwindConfig -> darkMode property > should append class to darkMode property if existing array": "open",
-    "transformTailwindConfig -> darkMode property > should preserve quote kind": "open",
-    "transformTailwindConfig -> darkMode property > should convert string to array and add class if darkMode is string": "open",
-    "transformTailwindConfig -> darkMode property > should work with multiple darkMode selectors": "open",
-    "transformTailwindConfig -> darkMode property > should not add darkMode property if already in config": "open",
-    "transformTailwindConfig -> plugin > should add plugin if not in config": "open",
-    "transformTailwindConfig -> plugin > should append plugin to existing array": "open",
-    "transformTailwindConfig -> plugin > should not add plugin if already in config": "open",
-    "transformTailwindConfig -> theme > should add theme if not in config": "open",
-    "transformTailwindConfig -> theme > should merge existing theme": "open",
-    "transformTailwindConfig -> theme > should keep spread assignments": "open",
-    "transformTailwindConfig -> theme > should handle multiple properties": "open",
-    "transformTailwindConfig -> theme > should not make any updates running on already updated config": "open",
-    "transformTailwindConfig -> theme > should keep quotes in strings": "open",
-    "transformTailwindConfig -> theme > should keep arrays when formatted on multilines": "open",
-    "transformTailwindConfig -> theme > should handle objects nested in arrays": "open",
-    "transformTailwindConfig -> theme > should preserve boolean values": "open",
-    "nestSpreadProperties > should nest spread properties": "open",
-    "nestSpreadProperties > should handle mixed property assignments": "open",
-    "nestSpreadProperties > should handle objects with only spread properties": "open",
-    "nestSpreadProperties > should handle property name conflicts": "open",
-    "nestSpreadProperties > should handle shorthand property names": "open",
-    "nestSpreadProperties > should handle computed property names": "open",
-    "nestSpreadProperties > should handle spreads in arrays": "open",
-    "nestSpreadProperties > should handle deep nesting in arrays": "open",
-    "nestSpreadElements > should spread elements": "open",
-    "nestSpreadElements > should handle mixed element types": "open",
-    "nestSpreadElements > should handle arrays with only spread elements": "open",
-    "nestSpreadElements > should handle nested arrays with spreads": "open",
-    "nestSpreadElements > should handle nested arrays within objects": "open",
-    "nestSpreadElements > should handle deeply nested arrays within spread objects": "open",
-    "nestSpreadElements > should handle optional paths in spread": "open",
-    "nestSpreadElements > should handle computed property paths within spread": "open",
-    "nestSpreadElements > should handle indexed paths in spread": "open",
-    "unnestSpreadProperties > should nest spread properties": "open",
-    "unnestSpreadProperties > should handle mixed property assignments": "open",
-    "unnestSpreadProperties > should handle objects with only spread properties": "open",
-    "unnestSpreadProperties > should handle property name conflicts": "open",
-    "unnestSpreadProperties > should handle shorthand property names": "open",
-    "unnestSpreadProperties > should handle computed property names": "open",
-    "unnestSpreadProperties > should handle spread objects within arrays": "open",
-    "unnestSpreadProperties > should handle deeply nested spread objects within an array": "open",
-    "unnestSpreadElements > should spread elements": "open",
-    "unnestSpreadElements > should handle mixed element types": "open",
-    "unnestSpreadElements > should handle arrays with only spread elements": "open",
-    "unnestSpreadElements > should handle nested arrays with spreads": "open",
-    "unnestSpreadElements > should handle nested arrays within objects": "open",
-    "unnestSpreadElements > should handle deeply nested arrays within spread objects": "open",
-    "unnestSpreadElements > should handle optional paths in spread": "open",
-    "unnestSpreadElements > should handle computed property paths (') within spread": "open",
-    "unnestSpreadElements > should handle computed property paths (\") within spread": "open",
-    "unnestSpreadElements > should handle indexed paths in spread": "open",
-    "buildTailwindThemeColorsFromCssVars > should inline color names": "open",
-    "buildTailwindThemeColorsFromCssVars > should not add a DEFAULT if not present": "open",
-    "buildTailwindThemeColorsFromCssVars > should set DEFAULT on an existing object when the base key comes last": "open",
-    "buildTailwindThemeColorsFromCssVars > should build tailwind theme colors from css vars": "open",
-    "transformTailwindConfig -> config file shapes > should update a 2-space indented ts config using satisfies Config": "open",
-    "transformTailwindConfig -> config file shapes > should parse a .js config path as JavaScript with the same output": "open",
-    "transformTailwindConfig -> config file shapes > should parse a .ts config without JSX, where <Config> is a type assertion": "open",
-    "transformTailwindConfig -> config file shapes > should parse TypeScript syntax in a .js config": "open",
-    "transformTailwindConfig -> config file shapes > should update a tab-indented module.exports js config": "open",
-    "transformTailwindConfig -> config file shapes > should update a single-quoted export default mjs config": "open",
-    "transformTailwindConfig -> config file shapes > should update a cjs config without theme or plugins": "open",
-    "transformTailwindConfig -> config file shapes > should update a config with CRLF line endings": "open",
-    "transformTailwindConfig -> config file shapes > should parse JSX in a JavaScript config": "open",
-    "transformTailwindConfig -> config file shapes > should parse a config without a resolved path as TypeScript": "open",
-    "transformTailwindConfig -> config file shapes > should return a config with a byte order mark and no content property as it was": "open",
-    "transformTailwindConfig -> config file shapes > should return the input unchanged when no object has a content property": "open",
-    "transformTailwindConfig -> config file shapes > should return the input unchanged when content is a shorthand property": "open",
-    "transformTailwindConfig -> config file shapes > should update the first object with a content property": "open",
-    "transformTailwindConfig -> darkMode variants > should keep a shorthand darkMode property": "open",
-    "transformTailwindConfig -> darkMode variants > should keep a darkMode expression that is not a string or array": "open",
-    "transformTailwindConfig -> darkMode variants > should keep a darkMode method": "open",
-    "transformTailwindConfig -> darkMode variants > should duplicate class when darkMode is already the string class": "open",
-    "transformTailwindConfig -> darkMode variants > should use the quote kind of the first string in the config object": "open",
-    "transformTailwindConfig -> darkMode variants > should use the quote kind of a directive in a plugin function": "open",
-    "transformTailwindConfig -> darkMode variants > should not use the quote kind of a string in a JSDoc type": "open",
-    "transformTailwindConfig -> darkMode variants > should use double quotes when the config object has no string literal": "open",
-    "transformTailwindConfig -> darkMode variants > should insert darkMode at 4 spaces in a tab-indented config": "open",
-    "transformTailwindConfig -> plugin variants > should keep a shorthand plugins property": "open",
-    "transformTailwindConfig -> plugin variants > should append to a multi-line plugins array": "open",
-    "transformTailwindConfig -> plugin variants > should leave a plugins expression that is not an array": "open",
-    "transformTailwindConfig -> theme variants > should keep spreads at the root of the config object": "open",
-    "transformTailwindConfig -> theme variants > should round-trip numbers, booleans, null, identifiers, calls and nested arrays": "open",
-    "transformTailwindConfig -> theme variants > should drop shorthand and method properties inside the theme when merging": "open",
-    "transformTailwindConfig -> theme variants > should drop comments inside the theme when merging": "open",
-    "transformTailwindConfig -> theme variants > should not merge into a theme function": "open",
-    "transformTailwindConfig -> theme variants > should add darkMode and plugins but leave a theme that is not an object literal: sharedTheme": "open",
-    "transformTailwindConfig -> theme variants > should add darkMode and plugins but leave a theme that is not an object literal: require(\"./theme\")": "open",
-    "transformTailwindConfig -> theme variants > should merge into a theme with a type assertion in a .ts config": "open",
-    "transformTailwindConfig -> theme variants > should write a \"...name\" string in the theme it adds as a spread": "open",
-    "transformTailwindConfig -> theme variants > should throw instead of writing a hole in a theme array as a quote": "open",
-    "transformTailwindConfig -> theme variants > should write the second comma ts-morph wrote after a comment after the last property": "open",
-    "transformTailwindConfig -> theme variants > should throw on a spread whose ... is on another line than its argument": "open",
-    "transformTailwindConfig -> theme variants > should throw on a spread whose argument has double quotes": "open",
-    "transformTailwindConfig -> theme variants > should keep spreads after a comment in a theme": "open",
-    "transformTailwindConfig -> theme variants > should keep spreads after a comment in the config object": "open",
-    "transformTailwindConfig -> theme variants > should keep spreads after a comment when adding a component's theme": "open",
-    "transformTailwindConfig -> theme variants > should keep spreads after a comment in a config declared with const": "open",
-    "transformTailwindConfig -> theme variants > should throw when the second comma ends the object, as ts-morph did, in a config declared with const, when the comma starts a line": "open",
-    "transformTailwindConfig -> theme variants > should throw when the second comma ends the object, as ts-morph did, in an object in an array": "open",
-    "transformTailwindConfig -> theme variants > should throw on a theme ts-morph moved members in, where a second comma starts a line": "open",
-    "transformTailwindConfig -> theme variants > should throw on a theme ts-morph kept the members of, where a second comma starts a line": "open",
-    "transformTailwindConfig -> theme variants > should throw on a plugin added after a spread whose comma follows a line comment": "open",
-    "transformTailwindConfig -> theme variants > should throw instead of dropping elements before a hole and a spread: [\"./app/**/*.{ts,tsx}\",, ...shared.content]": "open",
-    "transformTailwindConfig -> theme variants > should throw instead of dropping elements before a hole and a spread: [require(\"@tailwindcss/forms\"), , ...basePlugins]": "open",
-    "transformTailwindConfig -> theme variants > should throw instead of turning the spread after a removed spread into a shorthand property": "open",
-    "transformTailwindConfig -> theme variants > should throw instead of commenting out the property after a removed spread": "open",
-    "transformTailwindConfig -> theme variants > should throw with ts-morph's message when theme is a GetAccessor": "open",
-    "transformTailwindConfig -> theme variants > should throw with ts-morph's message when theme is a SetAccessor": "open",
-    "transformTailwindConfig -> theme variants > should throw with ts-morph's message when theme is a MethodDeclaration": "open",
-    "transformTailwindConfig -> theme variants > should throw when theme is a shorthand property": "open",
-    "updateTailwindConfig > should do nothing without a tailwind config": "open",
-    "updateTailwindConfig > should do nothing for tailwind v4": "open",
-    "updateTailwindConfig > should default to v3 and write the transformed config": "open",
-    "updateTailwindConfig > should update a nested .js config and default silent to false": "open",
-    "updateTailwindConfig > should write a .ts config with a type assertion, which it parses without JSX": "open",
-    "updateTailwindConfig > should write a config that already has a syntax error Babel recovers from": "open",
-    "updateTailwindConfig > should reject when the config file is missing": "open",
-    "updateTailwindConfig > when it skips the config > leaves a config the edit would break untouched and warns": "open",
-    "updateTailwindConfig > when it skips the config > returns the warning instead of printing it when silent": "open",
-    "updateTailwindConfig > when it skips the config > leaves a config Babel cannot parse untouched and warns": "open",
-    "updateTailwindConfig > when it skips the config > leaves a JavaScript config with JSX in its theme untouched and warns": "open",
-    "updateTailwindConfig > when it skips the config > names the config from the workspace root in a workspace install": "open",
-    "updateTailwindConfig > when it skips the config > names what the install would have added": "open",
-    "updateTailwindConfig > when it skips the config > names a plugin in linear time": "open",
-    "updateTailwindConfig > when it skips the config > fails the spinner and rethrows other errors": "open"
+    "transformTailwindConfig -> darkMode property > should add darkMode property if not in config": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> darkMode property > should add darkMode property if not in config"
+    },
+    "transformTailwindConfig -> darkMode property > should append class to darkMode property if existing array": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> darkMode property > should append class to darkMode property if existing array"
+    },
+    "transformTailwindConfig -> darkMode property > should preserve quote kind": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> darkMode property > should preserve quote kind"
+    },
+    "transformTailwindConfig -> darkMode property > should convert string to array and add class if darkMode is string": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> darkMode property > should convert string to array and add class if darkMode is string"
+    },
+    "transformTailwindConfig -> darkMode property > should work with multiple darkMode selectors": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> darkMode property > should work with multiple darkMode selectors"
+    },
+    "transformTailwindConfig -> darkMode property > should not add darkMode property if already in config": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> darkMode property > should not add darkMode property if already in config"
+    },
+    "transformTailwindConfig -> plugin > should add plugin if not in config": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> plugin > should add plugin if not in config"
+    },
+    "transformTailwindConfig -> plugin > should append plugin to existing array": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> plugin > should append plugin to existing array"
+    },
+    "transformTailwindConfig -> plugin > should not add plugin if already in config": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> plugin > should not add plugin if already in config"
+    },
+    "transformTailwindConfig -> theme > should add theme if not in config": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme > should add theme if not in config"
+    },
+    "transformTailwindConfig -> theme > should merge existing theme": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme > should merge existing theme"
+    },
+    "transformTailwindConfig -> theme > should keep spread assignments": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme > should keep spread assignments"
+    },
+    "transformTailwindConfig -> theme > should handle multiple properties": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme > should handle multiple properties"
+    },
+    "transformTailwindConfig -> theme > should not make any updates running on already updated config": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme > should not make any updates running on already updated config"
+    },
+    "transformTailwindConfig -> theme > should keep quotes in strings": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme > should keep quotes in strings"
+    },
+    "transformTailwindConfig -> theme > should keep arrays when formatted on multilines": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme > should keep arrays when formatted on multilines"
+    },
+    "transformTailwindConfig -> theme > should handle objects nested in arrays": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme > should handle objects nested in arrays"
+    },
+    "transformTailwindConfig -> theme > should preserve boolean values": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme > should preserve boolean values"
+    },
+    "nestSpreadProperties > should nest spread properties": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > nestSpreadProperties > should nest spread properties"
+    },
+    "nestSpreadProperties > should handle mixed property assignments": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > nestSpreadProperties > should handle mixed property assignments"
+    },
+    "nestSpreadProperties > should handle objects with only spread properties": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > nestSpreadProperties > should handle objects with only spread properties"
+    },
+    "nestSpreadProperties > should handle property name conflicts": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > nestSpreadProperties > should handle property name conflicts"
+    },
+    "nestSpreadProperties > should handle shorthand property names": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > nestSpreadProperties > should handle shorthand property names"
+    },
+    "nestSpreadProperties > should handle computed property names": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > nestSpreadProperties > should handle computed property names"
+    },
+    "nestSpreadProperties > should handle spreads in arrays": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > nestSpreadProperties > should handle spreads in arrays"
+    },
+    "nestSpreadProperties > should handle deep nesting in arrays": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > nestSpreadProperties > should handle deep nesting in arrays"
+    },
+    "nestSpreadElements > should spread elements": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > nestSpreadElements > should spread elements"
+    },
+    "nestSpreadElements > should handle mixed element types": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > nestSpreadElements > should handle mixed element types"
+    },
+    "nestSpreadElements > should handle arrays with only spread elements": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > nestSpreadElements > should handle arrays with only spread elements"
+    },
+    "nestSpreadElements > should handle nested arrays with spreads": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > nestSpreadElements > should handle nested arrays with spreads"
+    },
+    "nestSpreadElements > should handle nested arrays within objects": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > nestSpreadElements > should handle nested arrays within objects"
+    },
+    "nestSpreadElements > should handle deeply nested arrays within spread objects": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > nestSpreadElements > should handle deeply nested arrays within spread objects"
+    },
+    "nestSpreadElements > should handle optional paths in spread": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > nestSpreadElements > should handle optional paths in spread"
+    },
+    "nestSpreadElements > should handle computed property paths within spread": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > nestSpreadElements > should handle computed property paths within spread"
+    },
+    "nestSpreadElements > should handle indexed paths in spread": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > nestSpreadElements > should handle indexed paths in spread"
+    },
+    "unnestSpreadProperties > should nest spread properties": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > unnestSpreadProperties > should nest spread properties"
+    },
+    "unnestSpreadProperties > should handle mixed property assignments": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > unnestSpreadProperties > should handle mixed property assignments"
+    },
+    "unnestSpreadProperties > should handle objects with only spread properties": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > unnestSpreadProperties > should handle objects with only spread properties"
+    },
+    "unnestSpreadProperties > should handle property name conflicts": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > unnestSpreadProperties > should handle property name conflicts"
+    },
+    "unnestSpreadProperties > should handle shorthand property names": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > unnestSpreadProperties > should handle shorthand property names"
+    },
+    "unnestSpreadProperties > should handle computed property names": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > unnestSpreadProperties > should handle computed property names"
+    },
+    "unnestSpreadProperties > should handle spread objects within arrays": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > unnestSpreadProperties > should handle spread objects within arrays"
+    },
+    "unnestSpreadProperties > should handle deeply nested spread objects within an array": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > unnestSpreadProperties > should handle deeply nested spread objects within an array"
+    },
+    "unnestSpreadElements > should spread elements": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > unnestSpreadElements > should spread elements"
+    },
+    "unnestSpreadElements > should handle mixed element types": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > unnestSpreadElements > should handle mixed element types"
+    },
+    "unnestSpreadElements > should handle arrays with only spread elements": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > unnestSpreadElements > should handle arrays with only spread elements"
+    },
+    "unnestSpreadElements > should handle nested arrays with spreads": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > unnestSpreadElements > should handle nested arrays with spreads"
+    },
+    "unnestSpreadElements > should handle nested arrays within objects": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > unnestSpreadElements > should handle nested arrays within objects"
+    },
+    "unnestSpreadElements > should handle deeply nested arrays within spread objects": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > unnestSpreadElements > should handle deeply nested arrays within spread objects"
+    },
+    "unnestSpreadElements > should handle optional paths in spread": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > unnestSpreadElements > should handle optional paths in spread"
+    },
+    "unnestSpreadElements > should handle computed property paths (') within spread": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > unnestSpreadElements > should handle computed property paths (\") within spread"
+    },
+    "unnestSpreadElements > should handle computed property paths (\") within spread": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > unnestSpreadElements > should handle computed property paths (\") within spread"
+    },
+    "unnestSpreadElements > should handle indexed paths in spread": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > unnestSpreadElements > should handle indexed paths in spread"
+    },
+    "buildTailwindThemeColorsFromCssVars > should inline color names": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > buildTailwindThemeColorsFromCssVars > should inline color names"
+    },
+    "buildTailwindThemeColorsFromCssVars > should not add a DEFAULT if not present": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > buildTailwindThemeColorsFromCssVars > should not add a DEFAULT if not present"
+    },
+    "buildTailwindThemeColorsFromCssVars > should set DEFAULT on an existing object when the base key comes last": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > buildTailwindThemeColorsFromCssVars > should set DEFAULT on an existing object when the base key comes last"
+    },
+    "buildTailwindThemeColorsFromCssVars > should build tailwind theme colors from css vars": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > buildTailwindThemeColorsFromCssVars > should build tailwind theme colors from css vars"
+    },
+    "transformTailwindConfig -> config file shapes > should update a 2-space indented ts config using satisfies Config": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> config file shapes > should update a 2-space indented ts config using satisfies Config"
+    },
+    "transformTailwindConfig -> config file shapes > should parse a .js config path as JavaScript with the same output": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> config file shapes > should parse a .js config path as JavaScript with the same output"
+    },
+    "transformTailwindConfig -> config file shapes > should parse a .ts config without JSX, where <Config> is a type assertion": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> config file shapes > should parse a .ts config without JSX, where <Config> is a type assertion"
+    },
+    "transformTailwindConfig -> config file shapes > should parse TypeScript syntax in a .js config": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> config file shapes > should parse TypeScript syntax in a .js config"
+    },
+    "transformTailwindConfig -> config file shapes > should update a tab-indented module.exports js config": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> config file shapes > should update a tab-indented module.exports js config"
+    },
+    "transformTailwindConfig -> config file shapes > should update a single-quoted export default mjs config": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> config file shapes > should update a single-quoted export default mjs config"
+    },
+    "transformTailwindConfig -> config file shapes > should update a cjs config without theme or plugins": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> config file shapes > should update a cjs config without theme or plugins"
+    },
+    "transformTailwindConfig -> config file shapes > should update a config with CRLF line endings": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> config file shapes > should update a config with CRLF line endings"
+    },
+    "transformTailwindConfig -> config file shapes > should parse JSX in a JavaScript config": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> config file shapes > should parse JSX in a JavaScript config"
+    },
+    "transformTailwindConfig -> config file shapes > should parse a config without a resolved path as TypeScript": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> config file shapes > should parse a config without a resolved path as TypeScript"
+    },
+    "transformTailwindConfig -> config file shapes > should return a config with a byte order mark and no content property as it was": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> config file shapes > should return a config with a byte order mark and no content property as it was"
+    },
+    "transformTailwindConfig -> config file shapes > should return the input unchanged when no object has a content property": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> config file shapes > should return the input unchanged when no object has a content property"
+    },
+    "transformTailwindConfig -> config file shapes > should return the input unchanged when content is a shorthand property": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> config file shapes > should return the input unchanged when content is a shorthand property"
+    },
+    "transformTailwindConfig -> config file shapes > should update the first object with a content property": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> config file shapes > should update the first object with a content property"
+    },
+    "transformTailwindConfig -> darkMode variants > should keep a shorthand darkMode property": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> darkMode variants > should keep a shorthand darkMode property"
+    },
+    "transformTailwindConfig -> darkMode variants > should keep a darkMode expression that is not a string or array": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> darkMode variants > should keep a darkMode expression that is not a string or array"
+    },
+    "transformTailwindConfig -> darkMode variants > should keep a darkMode method": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> darkMode variants > should keep a darkMode method"
+    },
+    "transformTailwindConfig -> darkMode variants > should duplicate class when darkMode is already the string class": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> darkMode variants > should duplicate class when darkMode is already the string class"
+    },
+    "transformTailwindConfig -> darkMode variants > should use the quote kind of the first string in the config object": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> darkMode variants > should use the quote kind of the first string in the config object"
+    },
+    "transformTailwindConfig -> darkMode variants > should use the quote kind of a directive in a plugin function": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> darkMode variants > should use the quote kind of a directive in a plugin function"
+    },
+    "transformTailwindConfig -> darkMode variants > should not use the quote kind of a string in a JSDoc type": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> darkMode variants > should not use the quote kind of a string in a JSDoc type"
+    },
+    "transformTailwindConfig -> darkMode variants > should use double quotes when the config object has no string literal": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> darkMode variants > should use double quotes when the config object has no string literal"
+    },
+    "transformTailwindConfig -> darkMode variants > should insert darkMode at 4 spaces in a tab-indented config": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> darkMode variants > should insert darkMode at 4 spaces in a tab-indented config"
+    },
+    "transformTailwindConfig -> plugin variants > should keep a shorthand plugins property": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> plugin variants > should keep a shorthand plugins property"
+    },
+    "transformTailwindConfig -> plugin variants > should append to a multi-line plugins array": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> plugin variants > should append to a multi-line plugins array"
+    },
+    "transformTailwindConfig -> plugin variants > should leave a plugins expression that is not an array": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> plugin variants > should leave a plugins expression that is not an array"
+    },
+    "transformTailwindConfig -> theme variants > should keep spreads at the root of the config object": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme variants > should keep spreads at the root of the config object"
+    },
+    "transformTailwindConfig -> theme variants > should round-trip numbers, booleans, null, identifiers, calls and nested arrays": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme variants > should round-trip numbers, booleans, null, identifiers, calls and nested arrays"
+    },
+    "transformTailwindConfig -> theme variants > should drop shorthand and method properties inside the theme when merging": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme variants > should drop shorthand and method properties inside the theme when merging"
+    },
+    "transformTailwindConfig -> theme variants > should drop comments inside the theme when merging": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme variants > should drop comments inside the theme when merging"
+    },
+    "transformTailwindConfig -> theme variants > should not merge into a theme function": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme variants > should not merge into a theme function"
+    },
+    "transformTailwindConfig -> theme variants > should add darkMode and plugins but leave a theme that is not an object literal: sharedTheme": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme variants > should add darkMode and plugins but leave a theme that is not an object literal: sharedTheme"
+    },
+    "transformTailwindConfig -> theme variants > should add darkMode and plugins but leave a theme that is not an object literal: require(\"./theme\")": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme variants > should add darkMode and plugins but leave a theme that is not an object literal: require(\"./theme\")"
+    },
+    "transformTailwindConfig -> theme variants > should merge into a theme with a type assertion in a .ts config": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme variants > should merge into a theme with a type assertion in a .ts config"
+    },
+    "transformTailwindConfig -> theme variants > should write a \"...name\" string in the theme it adds as a spread": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme variants > should write a \"...name\" string in the theme it adds as a spread"
+    },
+    "transformTailwindConfig -> theme variants > should throw instead of writing a hole in a theme array as a quote": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme variants > should throw instead of writing a hole in a theme array as a quote"
+    },
+    "transformTailwindConfig -> theme variants > should write the second comma ts-morph wrote after a comment after the last property": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme variants > should write the second comma ts-morph wrote after a comment after the last property"
+    },
+    "transformTailwindConfig -> theme variants > should throw on a spread whose ... is on another line than its argument": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme variants > should throw on a spread whose ... is on another line than its argument"
+    },
+    "transformTailwindConfig -> theme variants > should throw on a spread whose argument has double quotes": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme variants > should throw on a spread whose argument has double quotes"
+    },
+    "transformTailwindConfig -> theme variants > should keep spreads after a comment in a theme": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme variants > should keep spreads after a comment in a theme"
+    },
+    "transformTailwindConfig -> theme variants > should keep spreads after a comment in the config object": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme variants > should keep spreads after a comment in the config object"
+    },
+    "transformTailwindConfig -> theme variants > should keep spreads after a comment when adding a component's theme": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme variants > should keep spreads after a comment when adding a component's theme"
+    },
+    "transformTailwindConfig -> theme variants > should keep spreads after a comment in a config declared with const": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme variants > should keep spreads after a comment in a config declared with const"
+    },
+    "transformTailwindConfig -> theme variants > should throw when the second comma ends the object, as ts-morph did, in a config declared with const, when the comma starts a line": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme variants > should throw when the second comma ends the object, as ts-morph did, in 'a config declared with const, when th…'"
+    },
+    "transformTailwindConfig -> theme variants > should throw when the second comma ends the object, as ts-morph did, in an object in an array": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme variants > should throw when the second comma ends the object, as ts-morph did, in 'an object in an array'"
+    },
+    "transformTailwindConfig -> theme variants > should throw on a theme ts-morph moved members in, where a second comma starts a line": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme variants > should throw on 'a theme ts-morph moved members in', where a second comma starts a line"
+    },
+    "transformTailwindConfig -> theme variants > should throw on a theme ts-morph kept the members of, where a second comma starts a line": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme variants > should throw on 'a theme ts-morph kept the members of', where a second comma starts a line"
+    },
+    "transformTailwindConfig -> theme variants > should throw on a plugin added after a spread whose comma follows a line comment": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme variants > should throw on a plugin added after a spread whose comma follows a line comment"
+    },
+    "transformTailwindConfig -> theme variants > should throw instead of dropping elements before a hole and a spread: [\"./app/**/*.{ts,tsx}\",, ...shared.content]": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme variants > should throw instead of dropping elements before a hole and a spread: [\"./app/**/*.{ts,tsx}\",, ...shared.content]"
+    },
+    "transformTailwindConfig -> theme variants > should throw instead of dropping elements before a hole and a spread: [require(\"@tailwindcss/forms\"), , ...basePlugins]": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme variants > should throw instead of dropping elements before a hole and a spread: [require(\"@tailwindcss/forms\"), , ...basePlugins]"
+    },
+    "transformTailwindConfig -> theme variants > should throw instead of turning the spread after a removed spread into a shorthand property": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme variants > 'should throw instead of turning the s…'"
+    },
+    "transformTailwindConfig -> theme variants > should throw instead of commenting out the property after a removed spread": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme variants > 'should throw instead of commenting ou…'"
+    },
+    "transformTailwindConfig -> theme variants > should throw with ts-morph's message when theme is a GetAccessor": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme variants > should throw with ts-morph's message when theme is a 'GetAccessor'"
+    },
+    "transformTailwindConfig -> theme variants > should throw with ts-morph's message when theme is a SetAccessor": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme variants > should throw with ts-morph's message when theme is a 'SetAccessor'"
+    },
+    "transformTailwindConfig -> theme variants > should throw with ts-morph's message when theme is a MethodDeclaration": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme variants > should throw with ts-morph's message when theme is a 'MethodDeclaration'"
+    },
+    "transformTailwindConfig -> theme variants > should throw when theme is a shorthand property": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > transformTailwindConfig -> theme variants > should throw when theme is a shorthand property"
+    },
+    "updateTailwindConfig > should do nothing without a tailwind config": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > updateTailwindConfig > should do nothing without a tailwind config"
+    },
+    "updateTailwindConfig > should do nothing for tailwind v4": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > updateTailwindConfig > should do nothing for tailwind v4"
+    },
+    "updateTailwindConfig > should default to v3 and write the transformed config": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > updateTailwindConfig > should default to v3 and write the transformed config"
+    },
+    "updateTailwindConfig > should update a nested .js config and default silent to false": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > updateTailwindConfig > should update a nested .js config and default silent to false"
+    },
+    "updateTailwindConfig > should write a .ts config with a type assertion, which it parses without JSX": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > updateTailwindConfig > should write a .ts config with a type assertion, which it parses without JSX"
+    },
+    "updateTailwindConfig > should write a config that already has a syntax error Babel recovers from": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > updateTailwindConfig > should write a config that already has a syntax error Babel recovers from"
+    },
+    "updateTailwindConfig > should reject when the config file is missing": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > updateTailwindConfig > should reject when the config file is missing"
+    },
+    "updateTailwindConfig > when it skips the config > leaves a config the edit would break untouched and warns": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > updateTailwindConfig > when it skips the config > leaves a config the edit would break untouched and warns"
+    },
+    "updateTailwindConfig > when it skips the config > returns the warning instead of printing it when silent": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > updateTailwindConfig > when it skips the config > returns the warning instead of printing it when silent"
+    },
+    "updateTailwindConfig > when it skips the config > leaves a config Babel cannot parse untouched and warns": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > updateTailwindConfig > when it skips the config > leaves a config Babel cannot parse untouched and warns"
+    },
+    "updateTailwindConfig > when it skips the config > leaves a JavaScript config with JSX in its theme untouched and warns": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > updateTailwindConfig > when it skips the config > leaves a JavaScript config with JSX in its theme untouched and warns"
+    },
+    "updateTailwindConfig > when it skips the config > names the config from the workspace root in a workspace install": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > updateTailwindConfig > when it skips the config > names the config from the workspace root in a workspace install"
+    },
+    "updateTailwindConfig > when it skips the config > names what the install would have added": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > updateTailwindConfig > when it skips the config > names what the install would have added"
+    },
+    "updateTailwindConfig > when it skips the config > names a plugin in linear time": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > updateTailwindConfig > when it skips the config > names a plugin in linear time"
+    },
+    "updateTailwindConfig > when it skips the config > fails the spinner and rethrows other errors": {
+      "ported": "packages/cli/test/updaters/update-tailwind-config.test.ts > updateTailwindConfig > when it skips the config > fails the spinner and rethrows other errors"
+    }
   }
 }

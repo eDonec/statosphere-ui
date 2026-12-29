@@ -1,19 +1,47 @@
 {
   "source": "packages/registry/src/codemod/array-literals.test.ts",
   "cases": {
-    "insertElement > inserts on the same line in a one-line array": "open",
-    "insertElement > inserts on its own line when every element is on its own line": "open",
-    "insertElement > inserts on its own line when an array with one element spans lines": "open",
-    "insertElement > counts holes as elements": "open",
-    "insertElement > keeps the JSDoc comments TypeScript attaches to the next element": "open",
-    "insertElement > throws on an index past the last element": "open",
-    "addElement > adds the element after the last one": "open",
-    "addElement > adds the element on its own line to an array that spans lines": "open",
-    "addElement > keeps the comments after the last element in front of it": "open",
-    "removeElement > keeps a hole after the element": "open",
-    "removeElement > throws when the hole before the last element goes with it, which ts-morph rejected": "open",
-    "removeElement > removes the element with its comma and the spaces after it": "open",
-    "removeElement > removes the comma before the last element": "open",
-    "removeElement > removes the only element": "open"
+    "insertElement > inserts on the same line in a one-line array": {
+      "ported": "packages/cli/test/codemod/array-literals.test.ts > insertElement > inserts on the same line in a one-line array"
+    },
+    "insertElement > inserts on its own line when every element is on its own line": {
+      "ported": "packages/cli/test/codemod/array-literals.test.ts > insertElement > inserts on its own line when every element is on its own line"
+    },
+    "insertElement > inserts on its own line when an array with one element spans lines": {
+      "ported": "packages/cli/test/codemod/array-literals.test.ts > insertElement > inserts on its own line when an array with one element spans lines"
+    },
+    "insertElement > counts holes as elements": {
+      "ported": "packages/cli/test/codemod/array-literals.test.ts > insertElement > counts holes as elements"
+    },
+    "insertElement > keeps the JSDoc comments TypeScript attaches to the next element": {
+      "ported": "packages/cli/test/codemod/array-literals.test.ts > insertElement > keeps the JSDoc comments TypeScript attaches to the next element"
+    },
+    "insertElement > throws on an index past the last element": {
+      "ported": "packages/cli/test/codemod/array-literals.test.ts > insertElement > throws on an index past the last element"
+    },
+    "addElement > adds the element after the last one": {
+      "ported": "packages/cli/test/codemod/array-literals.test.ts > addElement > adds the element after the last one"
+    },
+    "addElement > adds the element on its own line to an array that spans lines": {
+      "ported": "packages/cli/test/codemod/array-literals.test.ts > addElement > adds the element on its own line to an array that spans lines"
+    },
+    "addElement > keeps the comments after the last element in front of it": {
+      "ported": "packages/cli/test/codemod/array-literals.test.ts > addElement > keeps the comments after the last element in front of it"
+    },
+    "removeElement > keeps a hole after the element": {
+      "ported": "packages/cli/test/codemod/array-literals.test.ts > removeElement > keeps a hole after the element"
+    },
+    "removeElement > throws when the hole before the last element goes with it, which ts-morph rejected": {
+      "ported": "packages/cli/test/codemod/array-literals.test.ts > removeElement > throws when the hole before the last element goes with it, which ts-morph rejected"
+    },
+    "removeElement > removes the element with its comma and the spaces after it": {
+      "ported": "packages/cli/test/codemod/array-literals.test.ts > removeElement > removes the element with its comma and the spaces after it"
+    },
+    "removeElement > removes the comma before the last element": {
+      "ported": "packages/cli/test/codemod/array-literals.test.ts > removeElement > removes the comma before the last element"
+    },
+    "removeElement > removes the only element": {
+      "ported": "packages/cli/test/codemod/array-literals.test.ts > removeElement > removes the only element"
+    }
   }
 }

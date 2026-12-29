@@ -1,13 +1,29 @@
 {
   "source": "packages/registry/src/codemod/named-imports.test.ts",
   "cases": {
-    "addNamedImport > appends to the named imports": "open",
-    "addNamedImport > keeps comments after the last named import in front of the new comma": "open",
-    "addNamedImport > reuses a trailing comma, keeping the comments around it": "open",
-    "addNamedImport > fills empty braces": "open",
-    "addNamedImport > adds braces after a default import": "open",
-    "addNamedImport > adds an import clause to a side-effect import": "open",
-    "addNamedImport > throws for a namespace import": "open",
-    "addNamedImport > throws like ts-morph when the name would land in a line comment": "open"
+    "addNamedImport > appends to the named imports": {
+      "ported": "packages/cli/test/codemod/named-imports.test.ts > addNamedImport > appends to the named imports"
+    },
+    "addNamedImport > keeps comments after the last named import in front of the new comma": {
+      "ported": "packages/cli/test/codemod/named-imports.test.ts > addNamedImport > keeps comments after the last named import in front of the new comma"
+    },
+    "addNamedImport > reuses a trailing comma, keeping the comments around it": {
+      "ported": "packages/cli/test/codemod/named-imports.test.ts > addNamedImport > reuses a trailing comma, keeping the comments around it"
+    },
+    "addNamedImport > fills empty braces": {
+      "ported": "packages/cli/test/codemod/named-imports.test.ts > addNamedImport > fills empty braces"
+    },
+    "addNamedImport > adds braces after a default import": {
+      "ported": "packages/cli/test/codemod/named-imports.test.ts > addNamedImport > adds braces after a default import"
+    },
+    "addNamedImport > adds an import clause to a side-effect import": {
+      "ported": "packages/cli/test/codemod/named-imports.test.ts > addNamedImport > adds an import clause to a side-effect import"
+    },
+    "addNamedImport > throws for a namespace import": {
+      "ported": "packages/cli/test/codemod/named-imports.test.ts > addNamedImport > throws for a namespace import"
+    },
+    "addNamedImport > throws like ts-morph when the name would land in a line comment": {
+      "ported": "packages/cli/test/codemod/named-imports.test.ts > addNamedImport > throws like ts-morph when the name would land in a line comment"
+    }
   }
 }

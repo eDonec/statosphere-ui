@@ -1,17 +1,41 @@
 {
   "source": "packages/shadcn/src/commands/registry/add.test.ts",
   "cases": {
-    "parseRegistryArg > should parse namespace without URL": "open",
-    "parseRegistryArg > should parse namespace with URL": "open",
-    "parseRegistryArg > should handle URL with query params containing =": "open",
-    "parseRegistryArg > should handle URL with multiple = in query params": "open",
-    "parseRegistryArg > should handle URL with port number": "open",
-    "parseRegistryArg > should throw for namespace without @": "open",
-    "addRegistriesToConfig > should write registries to components.json when it exists": "open",
-    "addRegistriesToConfig > should prefer components.json over package.json when both exist": "open",
-    "addRegistriesToConfig > should write registries to package.json when components.json does not exist": "open",
-    "addRegistriesToConfig > should preserve existing registries when adding to package.json": "open",
-    "addRegistriesToConfig > should skip registries already configured in package.json": "open",
-    "addRegistriesToConfig > should throw when neither components.json nor package.json exists": "open"
+    "parseRegistryArg > should parse namespace without URL": {
+      "ported": "packages/cli/test/commands/registry/add.test.ts > parseRegistryArg > should parse namespace without URL"
+    },
+    "parseRegistryArg > should parse namespace with URL": {
+      "ported": "packages/cli/test/commands/registry/add.test.ts > parseRegistryArg > should parse namespace with URL"
+    },
+    "parseRegistryArg > should handle URL with query params containing =": {
+      "ported": "packages/cli/test/commands/registry/add.test.ts > parseRegistryArg > should handle URL with query params containing ="
+    },
+    "parseRegistryArg > should handle URL with multiple = in query params": {
+      "ported": "packages/cli/test/commands/registry/add.test.ts > parseRegistryArg > should handle URL with multiple = in query params"
+    },
+    "parseRegistryArg > should handle URL with port number": {
+      "ported": "packages/cli/test/commands/registry/add.test.ts > parseRegistryArg > should handle URL with port number"
+    },
+    "parseRegistryArg > should throw for namespace without @": {
+      "ported": "packages/cli/test/commands/registry/add.test.ts > parseRegistryArg > should throw for namespace without @"
+    },
+    "addRegistriesToConfig > should write registries to components.json when it exists": {
+      "ported": "packages/cli/test/commands/registry/add.test.ts > addRegistriesToConfig > should write registries to components.json when it exists"
+    },
+    "addRegistriesToConfig > should prefer components.json over package.json when both exist": {
+      "ported": "packages/cli/test/commands/registry/add.test.ts > addRegistriesToConfig > should prefer components.json over package.json when both exist"
+    },
+    "addRegistriesToConfig > should write registries to package.json when components.json does not exist": {
+      "ported": "packages/cli/test/commands/registry/add.test.ts > addRegistriesToConfig > should write registries to package.json when components.json does not exist"
+    },
+    "addRegistriesToConfig > should preserve existing registries when adding to package.json": {
+      "ported": "packages/cli/test/commands/registry/add.test.ts > addRegistriesToConfig > should preserve existing registries when adding to package.json"
+    },
+    "addRegistriesToConfig > should skip registries already configured in package.json": {
+      "ported": "packages/cli/test/commands/registry/add.test.ts > addRegistriesToConfig > should skip registries already configured in package.json"
+    },
+    "addRegistriesToConfig > should throw when neither components.json nor package.json exists": {
+      "ported": "packages/cli/test/commands/registry/add.test.ts > addRegistriesToConfig > should throw when neither components.json nor package.json exists"
+    }
   }
 }

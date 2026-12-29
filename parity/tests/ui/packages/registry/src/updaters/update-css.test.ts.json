@@ -1,50 +1,140 @@
 {
   "source": "packages/registry/src/updaters/update-css.test.ts",
   "cases": {
-    "transformCss > should add utility classes": "open",
-    "transformCss > should add utility classes with pseudo-selectors": "open",
-    "transformCss > should add parameterized utility classes": "open",
-    "transformCss > should add component styles": "open",
-    "transformCss > should add base styles": "open",
-    "transformCss > should update existing rules": "open",
-    "transformCss > should add multiple rules and types": "open",
-    "transformCss > should handle nested selectors with &": "open",
-    "transformCss > should prepend a bodiless @layer statement before imports": "open",
-    "transformCss > should not duplicate an existing @layer statement": "open",
-    "transformCss > should handle direct string content": "open",
-    "transformCss > should handle nested at-rules": "open",
-    "transformCss > should place keyframes under @theme inline directive": "open",
-    "transformCss > should add plugin directive": "open",
-    "transformCss > should group plugins together after imports": "open",
-    "transformCss > should not add duplicate plugins": "open",
-    "transformCss > should add plugin when no imports exist": "open",
-    "transformCss > should handle plugins with quoted parameters": "open",
-    "transformCss > should handle plugins with complex parameters": "open",
-    "transformCss > should handle multiple imports with plugins": "open",
-    "transformCss > should add plugins to empty file": "open",
-    "transformCss > should maintain plugin order with existing plugins": "open",
-    "transformCss > should automatically add quotes to unquoted plugin names": "open",
-    "transformCss > should detect duplicate plugins regardless of quotes": "open",
-    "transformCss > should not double-quote already quoted plugin names": "open",
-    "transformCss > should add @import statements": "open",
-    "transformCss > should add @import with url() syntax": "open",
-    "transformCss > should not duplicate existing @import statements": "open",
-    "transformCss > should handle @import with media queries": "open",
-    "transformCss > should place imports before plugins and other content": "open",
-    "transformCss > should handle @apply within rules": "open",
-    "transformCss > should handle at-rules with empty body": "open",
-    "transformCss > should handle empty CSS rules": "open",
-    "transformCss > should handle comprehensive CSS with plugins": "open",
-    "transformCss > should add base layer styles from registry:style css field": "open",
-    "transformCss > should not duplicate base layer styles if already present": "open",
-    "transformCss > should handle @apply inside @utility": "open",
-    "transformCss > should handle @apply mixed with declarations inside @utility": "open",
-    "transformCss > should handle multiple @apply inside @utility": "open",
-    "transformCss > should add @apply to existing @utility": "open",
-    "transformCss > should not duplicate @apply inside existing @utility": "open",
-    "transformCss > should merge @apply directives in the same rule instead of duplicating": "open",
-    "transformCss > should resolve conflicting tailwind classes when merging @apply": "open",
-    "transformCss > should not duplicate @apply classes that already exist": "open",
-    "transformCss > should replace existing keyframes instead of duplicating": "open"
+    "transformCss > should add utility classes": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should add utility classes"
+    },
+    "transformCss > should add utility classes with pseudo-selectors": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should add utility classes with pseudo-selectors"
+    },
+    "transformCss > should add parameterized utility classes": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should add parameterized utility classes"
+    },
+    "transformCss > should add component styles": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should add component styles"
+    },
+    "transformCss > should add base styles": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should add base styles"
+    },
+    "transformCss > should update existing rules": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should update existing rules"
+    },
+    "transformCss > should add multiple rules and types": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should add multiple rules and types"
+    },
+    "transformCss > should handle nested selectors with &": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should handle nested selectors with &"
+    },
+    "transformCss > should prepend a bodiless @layer statement before imports": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should prepend a bodiless @layer statement before imports"
+    },
+    "transformCss > should not duplicate an existing @layer statement": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should not duplicate an existing @layer statement"
+    },
+    "transformCss > should handle direct string content": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should handle direct string content"
+    },
+    "transformCss > should handle nested at-rules": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should handle nested at-rules"
+    },
+    "transformCss > should place keyframes under @theme inline directive": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should place keyframes under @theme inline directive"
+    },
+    "transformCss > should add plugin directive": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should add plugin directive"
+    },
+    "transformCss > should group plugins together after imports": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should group plugins together after imports"
+    },
+    "transformCss > should not add duplicate plugins": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should not add duplicate plugins"
+    },
+    "transformCss > should add plugin when no imports exist": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should add plugin when no imports exist"
+    },
+    "transformCss > should handle plugins with quoted parameters": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should handle plugins with quoted parameters"
+    },
+    "transformCss > should handle plugins with complex parameters": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should handle plugins with complex parameters"
+    },
+    "transformCss > should handle multiple imports with plugins": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should handle multiple imports with plugins"
+    },
+    "transformCss > should add plugins to empty file": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should add plugins to empty file"
+    },
+    "transformCss > should maintain plugin order with existing plugins": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should maintain plugin order with existing plugins"
+    },
+    "transformCss > should automatically add quotes to unquoted plugin names": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should automatically add quotes to unquoted plugin names"
+    },
+    "transformCss > should detect duplicate plugins regardless of quotes": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should detect duplicate plugins regardless of quotes"
+    },
+    "transformCss > should not double-quote already quoted plugin names": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should not double-quote already quoted plugin names"
+    },
+    "transformCss > should add @import statements": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should add @import statements"
+    },
+    "transformCss > should add @import with url() syntax": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should add @import with url() syntax"
+    },
+    "transformCss > should not duplicate existing @import statements": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should not duplicate existing @import statements"
+    },
+    "transformCss > should handle @import with media queries": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should handle @import with media queries"
+    },
+    "transformCss > should place imports before plugins and other content": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should place imports before plugins and other content"
+    },
+    "transformCss > should handle @apply within rules": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should handle @apply within rules"
+    },
+    "transformCss > should handle at-rules with empty body": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should handle at-rules with empty body"
+    },
+    "transformCss > should handle empty CSS rules": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should handle empty CSS rules"
+    },
+    "transformCss > should handle comprehensive CSS with plugins": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should handle comprehensive CSS with plugins"
+    },
+    "transformCss > should add base layer styles from registry:style css field": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should add base layer styles from registry:style css field"
+    },
+    "transformCss > should not duplicate base layer styles if already present": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should not duplicate base layer styles if already present"
+    },
+    "transformCss > should handle @apply inside @utility": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should handle @apply inside @utility"
+    },
+    "transformCss > should handle @apply mixed with declarations inside @utility": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should handle @apply mixed with declarations inside @utility"
+    },
+    "transformCss > should handle multiple @apply inside @utility": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should handle multiple @apply inside @utility"
+    },
+    "transformCss > should add @apply to existing @utility": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should add @apply to existing @utility"
+    },
+    "transformCss > should not duplicate @apply inside existing @utility": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should not duplicate @apply inside existing @utility"
+    },
+    "transformCss > should merge @apply directives in the same rule instead of duplicating": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should merge @apply directives in the same rule instead of duplicating"
+    },
+    "transformCss > should resolve conflicting tailwind classes when merging @apply": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should resolve conflicting tailwind classes when merging @apply"
+    },
+    "transformCss > should not duplicate @apply classes that already exist": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should not duplicate @apply classes that already exist"
+    },
+    "transformCss > should replace existing keyframes instead of duplicating": {
+      "ported": "packages/cli/test/updaters/update-css.test.ts > transformCss > should replace existing keyframes instead of duplicating"
+    }
   }
 }

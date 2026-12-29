@@ -1,13 +1,29 @@
 {
   "source": "packages/registry/src/codemod/statements.test.ts",
   "cases": {
-    "addImportDeclaration > adds the import after the last import": "open",
-    "addImportDeclaration > adds the import after a leading block comment": "open",
-    "addImportDeclaration > adds the import above a leading JSDoc or line comment": "open",
-    "addImportDeclaration > adds the import above a directive": "open",
-    "addImportDeclaration > adds the import to an empty file": "open",
-    "insertStatement > separates the statement from neighbors of another kind with a blank line": "open",
-    "insertStatement > puts no blank line between statements of the same kind": "open",
-    "insertStatement > ends the file with a line break": "open"
+    "addImportDeclaration > adds the import after the last import": {
+      "ported": "packages/cli/test/codemod/statements.test.ts > addImportDeclaration > adds the import after the last import"
+    },
+    "addImportDeclaration > adds the import after a leading block comment": {
+      "ported": "packages/cli/test/codemod/statements.test.ts > addImportDeclaration > adds the import after a leading block comment"
+    },
+    "addImportDeclaration > adds the import above a leading JSDoc or line comment": {
+      "ported": "packages/cli/test/codemod/statements.test.ts > addImportDeclaration > adds the import above a leading JSDoc or line comment"
+    },
+    "addImportDeclaration > adds the import above a directive": {
+      "ported": "packages/cli/test/codemod/statements.test.ts > addImportDeclaration > adds the import above a directive"
+    },
+    "addImportDeclaration > adds the import to an empty file": {
+      "ported": "packages/cli/test/codemod/statements.test.ts > addImportDeclaration > adds the import to an empty file"
+    },
+    "insertStatement > separates the statement from neighbors of another kind with a blank line": {
+      "ported": "packages/cli/test/codemod/statements.test.ts > insertStatement > separates the statement from neighbors of another kind with a blank line"
+    },
+    "insertStatement > puts no blank line between statements of the same kind": {
+      "ported": "packages/cli/test/codemod/statements.test.ts > insertStatement > puts no blank line between statements of the same kind"
+    },
+    "insertStatement > ends the file with a line break": {
+      "ported": "packages/cli/test/codemod/statements.test.ts > insertStatement > ends the file with a line break"
+    }
   }
 }

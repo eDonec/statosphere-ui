@@ -1,9 +1,17 @@
 {
   "source": "packages/registry/src/registry/github-cli.integration.test.ts",
   "cases": {
-    "gh executor with a real subprocess > returns fake-gh stdout as file content": "open",
-    "gh executor with a real subprocess > classifies a real nonzero exit with an HTTP status from stderr": "open",
-    "gh executor with a real subprocess > never leaks partial stdout from a failed subprocess": "open",
-    "gh executor with a real subprocess > classifies a missing gh binary from a real spawn failure": "open"
+    "gh executor with a real subprocess > returns fake-gh stdout as file content": {
+      "ported": "packages/cli/test/registry/github-cli.integration.test.ts > gh executor with a real subprocess > returns fake-gh stdout as file content"
+    },
+    "gh executor with a real subprocess > classifies a real nonzero exit with an HTTP status from stderr": {
+      "ported": "packages/cli/test/registry/github-cli.integration.test.ts > gh executor with a real subprocess > classifies a real nonzero exit with an HTTP status from stderr"
+    },
+    "gh executor with a real subprocess > never leaks partial stdout from a failed subprocess": {
+      "ported": "packages/cli/test/registry/github-cli.integration.test.ts > gh executor with a real subprocess > never leaks partial stdout from a failed subprocess"
+    },
+    "gh executor with a real subprocess > classifies a missing gh binary from a real spawn failure": {
+      "ported": "packages/cli/test/registry/github-cli.integration.test.ts > gh executor with a real subprocess > classifies a missing gh binary from a real spawn failure"
+    }
   }
 }

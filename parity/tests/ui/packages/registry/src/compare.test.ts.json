@@ -1,27 +1,71 @@
 {
   "source": "packages/registry/src/compare.test.ts",
   "cases": {
-    "isContentSame > basic comparisons > should return true for identical content": "open",
-    "isContentSame > basic comparisons > should return true for content with different line endings": "open",
-    "isContentSame > basic comparisons > should return true for content with different whitespace at ends": "open",
-    "isContentSame > basic comparisons > should return false for different content": "open",
-    "isContentSame > import comparisons with ignoreImports enabled > should return true for different aliased imports to same module": "open",
-    "isContentSame > import comparisons with ignoreImports enabled > should return true for different paths to same final module": "open",
-    "isContentSame > import comparisons with ignoreImports enabled > should preserve relative imports and require exact match": "open",
-    "isContentSame > import comparisons with ignoreImports enabled > should handle multiple imports with different aliases": "open",
-    "isContentSame > import comparisons with ignoreImports enabled > should handle type imports": "open",
-    "isContentSame > import comparisons with ignoreImports enabled > should handle namespace imports": "open",
-    "isContentSame > import comparisons with ignoreImports enabled > should handle mixed default and named imports": "open",
-    "isContentSame > import comparisons with ignoreImports enabled > should return false if non-import content differs": "open",
-    "isContentSame > import comparisons with ignoreImports enabled > should handle imports with renamed exports": "open",
-    "isContentSame > import comparisons with ignoreImports enabled > should handle multiline imports": "open",
-    "isContentSame > import comparisons with ignoreImports disabled (default) > should return false for different aliased imports": "open",
-    "isContentSame > import comparisons with ignoreImports disabled (default) > should return false for different aliased imports by default": "open",
-    "isContentSame > import comparisons with ignoreImports disabled (default) > should return true only for exact matches": "open",
-    "isContentSame > import comparisons with ignoreImports disabled (default) > should still normalize line endings and whitespace": "open",
-    "isContentSame > complex real-world scenarios > should handle React component with different import aliases": "open",
-    "isContentSame > complex real-world scenarios > should detect actual code differences": "open",
-    "isContentSame > complex real-world scenarios > should handle files with no imports": "open",
-    "isContentSame > complex real-world scenarios > should handle CSS imports": "open"
+    "isContentSame > basic comparisons > should return true for identical content": {
+      "ported": "packages/cli/test/compare.test.ts > isContentSame > basic comparisons > should return true for identical content"
+    },
+    "isContentSame > basic comparisons > should return true for content with different line endings": {
+      "ported": "packages/cli/test/compare.test.ts > isContentSame > basic comparisons > should return true for content with different line endings"
+    },
+    "isContentSame > basic comparisons > should return true for content with different whitespace at ends": {
+      "ported": "packages/cli/test/compare.test.ts > isContentSame > basic comparisons > should return true for content with different whitespace at ends"
+    },
+    "isContentSame > basic comparisons > should return false for different content": {
+      "ported": "packages/cli/test/compare.test.ts > isContentSame > basic comparisons > should return false for different content"
+    },
+    "isContentSame > import comparisons with ignoreImports enabled > should return true for different aliased imports to same module": {
+      "ported": "packages/cli/test/compare.test.ts > isContentSame > import comparisons with ignoreImports enabled > should return true for different aliased imports to same module"
+    },
+    "isContentSame > import comparisons with ignoreImports enabled > should return true for different paths to same final module": {
+      "ported": "packages/cli/test/compare.test.ts > isContentSame > import comparisons with ignoreImports enabled > should return true for different paths to same final module"
+    },
+    "isContentSame > import comparisons with ignoreImports enabled > should preserve relative imports and require exact match": {
+      "ported": "packages/cli/test/compare.test.ts > isContentSame > import comparisons with ignoreImports enabled > should preserve relative imports and require exact match"
+    },
+    "isContentSame > import comparisons with ignoreImports enabled > should handle multiple imports with different aliases": {
+      "ported": "packages/cli/test/compare.test.ts > isContentSame > import comparisons with ignoreImports enabled > should handle multiple imports with different aliases"
+    },
+    "isContentSame > import comparisons with ignoreImports enabled > should handle type imports": {
+      "ported": "packages/cli/test/compare.test.ts > isContentSame > import comparisons with ignoreImports enabled > should handle type imports"
+    },
+    "isContentSame > import comparisons with ignoreImports enabled > should handle namespace imports": {
+      "ported": "packages/cli/test/compare.test.ts > isContentSame > import comparisons with ignoreImports enabled > should handle namespace imports"
+    },
+    "isContentSame > import comparisons with ignoreImports enabled > should handle mixed default and named imports": {
+      "ported": "packages/cli/test/compare.test.ts > isContentSame > import comparisons with ignoreImports enabled > should handle mixed default and named imports"
+    },
+    "isContentSame > import comparisons with ignoreImports enabled > should return false if non-import content differs": {
+      "ported": "packages/cli/test/compare.test.ts > isContentSame > import comparisons with ignoreImports enabled > should return false if non-import content differs"
+    },
+    "isContentSame > import comparisons with ignoreImports enabled > should handle imports with renamed exports": {
+      "ported": "packages/cli/test/compare.test.ts > isContentSame > import comparisons with ignoreImports enabled > should handle imports with renamed exports"
+    },
+    "isContentSame > import comparisons with ignoreImports enabled > should handle multiline imports": {
+      "ported": "packages/cli/test/compare.test.ts > isContentSame > import comparisons with ignoreImports enabled > should handle multiline imports"
+    },
+    "isContentSame > import comparisons with ignoreImports disabled (default) > should return false for different aliased imports": {
+      "ported": "packages/cli/test/compare.test.ts > isContentSame > import comparisons with ignoreImports disabled (default) > should return false for different aliased imports"
+    },
+    "isContentSame > import comparisons with ignoreImports disabled (default) > should return false for different aliased imports by default": {
+      "ported": "packages/cli/test/compare.test.ts > isContentSame > import comparisons with ignoreImports disabled (default) > should return false for different aliased imports by default"
+    },
+    "isContentSame > import comparisons with ignoreImports disabled (default) > should return true only for exact matches": {
+      "ported": "packages/cli/test/compare.test.ts > isContentSame > import comparisons with ignoreImports disabled (default) > should return true only for exact matches"
+    },
+    "isContentSame > import comparisons with ignoreImports disabled (default) > should still normalize line endings and whitespace": {
+      "ported": "packages/cli/test/compare.test.ts > isContentSame > import comparisons with ignoreImports disabled (default) > should still normalize line endings and whitespace"
+    },
+    "isContentSame > complex real-world scenarios > should handle React component with different import aliases": {
+      "ported": "packages/cli/test/compare.test.ts > isContentSame > complex real-world scenarios > should handle React component with different import aliases"
+    },
+    "isContentSame > complex real-world scenarios > should detect actual code differences": {
+      "ported": "packages/cli/test/compare.test.ts > isContentSame > complex real-world scenarios > should detect actual code differences"
+    },
+    "isContentSame > complex real-world scenarios > should handle files with no imports": {
+      "ported": "packages/cli/test/compare.test.ts > isContentSame > complex real-world scenarios > should handle files with no imports"
+    },
+    "isContentSame > complex real-world scenarios > should handle CSS imports": {
+      "ported": "packages/cli/test/compare.test.ts > isContentSame > complex real-world scenarios > should handle CSS imports"
+    }
   }
 }

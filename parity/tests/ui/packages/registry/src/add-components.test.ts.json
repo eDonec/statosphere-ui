@@ -1,16 +1,38 @@
 {
   "source": "packages/registry/src/add-components.test.ts",
   "cases": {
-    "addComponents > throws when registry items cannot be resolved": "open",
-    "addComponents > passes non-interactive mode to prompt-capable updaters": "open",
-    "addComponents > leaves the warning for a skipped tailwind config to updateTailwindConfig": "open",
-    "addComponents > reuses a pre-resolved registry tree": "open",
-    "addComponents > passes pending heading font markers into updateFiles before CSS is written": "open",
-    "validateFilesTarget > rejects target-less file whose path escapes root": "open",
-    "validateFilesTarget > rejects target-less file with absolute escaping path": "open",
-    "validateFilesTarget > still rejects unsafe target": "open",
-    "validateFilesTarget > allows normal target-less file": "open",
-    "validateFilesTarget > allows normal nested target-less path": "open",
-    "validateFilesTarget > allows safe target": "open"
+    "addComponents > throws when registry items cannot be resolved": {
+      "ported": "packages/cli/test/add-components.test.ts > addComponents > throws when registry items cannot be resolved"
+    },
+    "addComponents > passes non-interactive mode to prompt-capable updaters": {
+      "ported": "packages/cli/test/add-components.test.ts > addComponents > passes non-interactive mode to prompt-capable updaters"
+    },
+    "addComponents > leaves the warning for a skipped tailwind config to updateTailwindConfig": {
+      "ported": "packages/cli/test/add-components.test.ts > addComponents > leaves the warning for a skipped tailwind config to updateTailwindConfig"
+    },
+    "addComponents > reuses a pre-resolved registry tree": {
+      "ported": "packages/cli/test/add-components.test.ts > addComponents > reuses a pre-resolved registry tree"
+    },
+    "addComponents > passes pending heading font markers into updateFiles before CSS is written": {
+      "ported": "packages/cli/test/add-components.test.ts > addComponents > passes pending heading font markers into updateFiles before CSS is written"
+    },
+    "validateFilesTarget > rejects target-less file whose path escapes root": {
+      "ported": "packages/cli/test/add-components.test.ts > validateFilesTarget > rejects target-less file whose path escapes root"
+    },
+    "validateFilesTarget > rejects target-less file with absolute escaping path": {
+      "ported": "packages/cli/test/add-components.test.ts > validateFilesTarget > rejects target-less file with absolute escaping path"
+    },
+    "validateFilesTarget > still rejects unsafe target": {
+      "ported": "packages/cli/test/add-components.test.ts > validateFilesTarget > still rejects unsafe target"
+    },
+    "validateFilesTarget > allows normal target-less file": {
+      "ported": "packages/cli/test/add-components.test.ts > validateFilesTarget > allows normal target-less file"
+    },
+    "validateFilesTarget > allows normal nested target-less path": {
+      "ported": "packages/cli/test/add-components.test.ts > validateFilesTarget > allows normal nested target-less path"
+    },
+    "validateFilesTarget > allows safe target": {
+      "ported": "packages/cli/test/add-components.test.ts > validateFilesTarget > allows safe target"
+    }
   }
 }

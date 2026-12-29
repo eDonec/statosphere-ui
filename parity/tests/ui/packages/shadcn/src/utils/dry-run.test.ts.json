@@ -1,59 +1,167 @@
 {
   "source": "packages/shadcn/src/utils/dry-run.test.ts",
   "cases": {
-    "dryRunComponents > should return basic component dry-run result": "open",
-    "dryRunComponents > should handle multiple files (ui + hook + lib)": "open",
-    "dryRunComponents > should include CSS output when tree has cssVars and css": "open",
-    "dryRunComponents > should include env vars in output": "open",
-    "dryRunComponents > should pass through dependencies and devDependencies": "open",
-    "dryRunComponents > should return empty result for no components": "open",
-    "dryRunComponents > should include docs when present": "open",
-    "dryRunComponents > should collect font metadata": "open",
-    "dryRunComponents > should deduplicate dependencies": "open",
-    "dryRunComponents > should throw when registry tree resolution fails": "open",
-    "dryRunComponents > should skip package-import files when final rewritten content matches": "open",
-    "dryRunComponents > should rewrite app-local files to workspace utils aliases in monorepo dry-runs": "open",
-    "formatDryRunResult > should format a simple component": "open",
-    "formatDryRunResult > should show dependencies section when present": "open",
-    "formatDryRunResult > should hide empty sections": "open",
-    "formatDryRunResult > should show overwrite warning and diff hint": "open",
-    "formatDryRunResult > should list all files without truncation": "open",
-    "formatDryRunResult > should format CSS section with variable count": "open",
-    "formatDryRunResult > should format env vars section": "open",
-    "formatDryRunResult > should format fonts section": "open",
-    "formatDryRunResult > should show multiple overwrite warning": "open",
-    "formatDryRunResult > should list all files with mixed actions": "open",
-    "formatDryRunResult --diff > should show focused diff output with box-drawing borders": "open",
-    "formatDryRunResult --diff > should show diff hint in dry-run summary": "open",
-    "formatDryRunResult --diff > should only show matched file": "open",
-    "formatDryRunResult --diff > should show error when --diff path matches no files": "open",
-    "formatDryRunResult --diff > should show new file content as additions": "open",
-    "formatDryRunResult --diff > should show no changes for skipped files": "open",
-    "formatDryRunResult --diff > should show formatting-only message for whitespace/quote differences": "open",
-    "formatDryRunResult --diff > should show real diff for non-formatting changes": "open",
-    "formatDryRunResult --diff > should show CSS diff when path matches CSS file": "open",
-    "formatDryRunResult --diff > should detect multi-line to single-line reformatting as formatting-only": "open",
-    "formatDryRunResult --diff > should suppress multi-line to single-line reformatting but show real change in same hunk": "open",
-    "formatDryRunResult --diff > should detect semicolon-only differences as formatting-only": "open",
-    "formatDryRunResult --diff > should skip quote-only line changes but show real changes in same group": "open",
-    "formatDryRunResult --diff > should show correct hunk header when formatting changes are mixed with real changes": "open",
-    "formatDryRunResult --diff > should suppress formatting-only hunks entirely": "open",
-    "formatDryRunResult --diff > should suppress formatting-only hunk but show real-change hunk with correct position": "open",
-    "formatDryRunResult --diff > should show semicolons mixed with real changes correctly": "open",
-    "formatDryRunResult --diff > should display actual file content not normalized content": "open",
-    "formatDryRunResult --diff > should skip whitespace-only line changes in diff": "open",
-    "formatDryRunResult --diff > should show CSS diff with full context showing existing vars": "open",
-    "formatDryRunResult --diff > should show new CSS file as all additions": "open",
-    "formatDryRunResult --diff > should match both file and CSS when filter is ambiguous": "open",
-    "formatDryRunResult --view > should show focused view with full content": "open",
-    "formatDryRunResult --view > should show all matched files with full content": "open",
-    "formatDryRunResult --view > should show only matched file": "open",
-    "formatDryRunResult --view > should show error when --view path matches no files": "open",
-    "formatDryRunResult --view > should show CSS file content when path matches": "open",
-    "resolveFilterPath > should match exact path": "open",
-    "resolveFilterPath > should match partial path (filename)": "open",
-    "resolveFilterPath > should match partial path (directory segment)": "open",
-    "resolveFilterPath > should return multiple matches for ambiguous filter": "open",
-    "resolveFilterPath > should return empty array when no match": "open"
+    "dryRunComponents > should return basic component dry-run result": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > dryRunComponents > should return basic component dry-run result"
+    },
+    "dryRunComponents > should handle multiple files (ui + hook + lib)": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > dryRunComponents > should handle multiple files (ui + hook + lib)"
+    },
+    "dryRunComponents > should include CSS output when tree has cssVars and css": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > dryRunComponents > should include CSS output when tree has cssVars and css"
+    },
+    "dryRunComponents > should include env vars in output": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > dryRunComponents > should include env vars in output"
+    },
+    "dryRunComponents > should pass through dependencies and devDependencies": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > dryRunComponents > should pass through dependencies and devDependencies"
+    },
+    "dryRunComponents > should return empty result for no components": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > dryRunComponents > should return empty result for no components"
+    },
+    "dryRunComponents > should include docs when present": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > dryRunComponents > should include docs when present"
+    },
+    "dryRunComponents > should collect font metadata": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > dryRunComponents > should collect font metadata"
+    },
+    "dryRunComponents > should deduplicate dependencies": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > dryRunComponents > should deduplicate dependencies"
+    },
+    "dryRunComponents > should throw when registry tree resolution fails": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > dryRunComponents > should throw when registry tree resolution fails"
+    },
+    "dryRunComponents > should skip package-import files when final rewritten content matches": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > dryRunComponents > should skip package-import files when final rewritten content matches"
+    },
+    "dryRunComponents > should rewrite app-local files to workspace utils aliases in monorepo dry-runs": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > dryRunComponents > should rewrite app-local files to workspace utils aliases in monorepo dry-runs"
+    },
+    "formatDryRunResult > should format a simple component": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult > should format a simple component"
+    },
+    "formatDryRunResult > should show dependencies section when present": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult > should show dependencies section when present"
+    },
+    "formatDryRunResult > should hide empty sections": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult > should hide empty sections"
+    },
+    "formatDryRunResult > should show overwrite warning and diff hint": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult > should show overwrite warning and diff hint"
+    },
+    "formatDryRunResult > should list all files without truncation": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult > should list all files without truncation"
+    },
+    "formatDryRunResult > should format CSS section with variable count": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult > should format CSS section with variable count"
+    },
+    "formatDryRunResult > should format env vars section": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult > should format env vars section"
+    },
+    "formatDryRunResult > should format fonts section": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult > should format fonts section"
+    },
+    "formatDryRunResult > should show multiple overwrite warning": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult > should show multiple overwrite warning"
+    },
+    "formatDryRunResult > should list all files with mixed actions": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult > should list all files with mixed actions"
+    },
+    "formatDryRunResult --diff > should show focused diff output with box-drawing borders": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult --diff > should show focused diff output with box-drawing borders"
+    },
+    "formatDryRunResult --diff > should show diff hint in dry-run summary": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult --diff > should show diff hint in dry-run summary"
+    },
+    "formatDryRunResult --diff > should only show matched file": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult --diff > should only show matched file"
+    },
+    "formatDryRunResult --diff > should show error when --diff path matches no files": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult --diff > should show error when --diff path matches no files"
+    },
+    "formatDryRunResult --diff > should show new file content as additions": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult --diff > should show new file content as additions"
+    },
+    "formatDryRunResult --diff > should show no changes for skipped files": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult --diff > should show no changes for skipped files"
+    },
+    "formatDryRunResult --diff > should show formatting-only message for whitespace/quote differences": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult --diff > should show formatting-only message for whitespace/quote differences"
+    },
+    "formatDryRunResult --diff > should show real diff for non-formatting changes": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult --diff > should show real diff for non-formatting changes"
+    },
+    "formatDryRunResult --diff > should show CSS diff when path matches CSS file": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult --diff > should show CSS diff when path matches CSS file"
+    },
+    "formatDryRunResult --diff > should detect multi-line to single-line reformatting as formatting-only": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult --diff > should detect multi-line to single-line reformatting as formatting-only"
+    },
+    "formatDryRunResult --diff > should suppress multi-line to single-line reformatting but show real change in same hunk": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult --diff > should suppress multi-line to single-line reformatting but show real change in same hunk"
+    },
+    "formatDryRunResult --diff > should detect semicolon-only differences as formatting-only": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult --diff > should detect semicolon-only differences as formatting-only"
+    },
+    "formatDryRunResult --diff > should skip quote-only line changes but show real changes in same group": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult --diff > should skip quote-only line changes but show real changes in same group"
+    },
+    "formatDryRunResult --diff > should show correct hunk header when formatting changes are mixed with real changes": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult --diff > should show correct hunk header when formatting changes are mixed with real changes"
+    },
+    "formatDryRunResult --diff > should suppress formatting-only hunks entirely": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult --diff > should suppress formatting-only hunks entirely"
+    },
+    "formatDryRunResult --diff > should suppress formatting-only hunk but show real-change hunk with correct position": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult --diff > should suppress formatting-only hunk but show real-change hunk with correct position"
+    },
+    "formatDryRunResult --diff > should show semicolons mixed with real changes correctly": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult --diff > should show semicolons mixed with real changes correctly"
+    },
+    "formatDryRunResult --diff > should display actual file content not normalized content": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult --diff > should display actual file content not normalized content"
+    },
+    "formatDryRunResult --diff > should skip whitespace-only line changes in diff": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult --diff > should skip whitespace-only line changes in diff"
+    },
+    "formatDryRunResult --diff > should show CSS diff with full context showing existing vars": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult --diff > should show CSS diff with full context showing existing vars"
+    },
+    "formatDryRunResult --diff > should show new CSS file as all additions": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult --diff > should show new CSS file as all additions"
+    },
+    "formatDryRunResult --diff > should match both file and CSS when filter is ambiguous": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult --diff > should match both file and CSS when filter is ambiguous"
+    },
+    "formatDryRunResult --view > should show focused view with full content": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult --view > should show focused view with full content"
+    },
+    "formatDryRunResult --view > should show all matched files with full content": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult --view > should show all matched files with full content"
+    },
+    "formatDryRunResult --view > should show only matched file": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult --view > should show only matched file"
+    },
+    "formatDryRunResult --view > should show error when --view path matches no files": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult --view > should show error when --view path matches no files"
+    },
+    "formatDryRunResult --view > should show CSS file content when path matches": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > formatDryRunResult --view > should show CSS file content when path matches"
+    },
+    "resolveFilterPath > should match exact path": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > resolveFilterPath > should match exact path"
+    },
+    "resolveFilterPath > should match partial path (filename)": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > resolveFilterPath > should match partial path (filename)"
+    },
+    "resolveFilterPath > should match partial path (directory segment)": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > resolveFilterPath > should match partial path (directory segment)"
+    },
+    "resolveFilterPath > should return multiple matches for ambiguous filter": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > resolveFilterPath > should return multiple matches for ambiguous filter"
+    },
+    "resolveFilterPath > should return empty array when no match": {
+      "ported": "packages/cli/test/utils/dry-run.test.ts > resolveFilterPath > should return empty array when no match"
+    }
   }
 }

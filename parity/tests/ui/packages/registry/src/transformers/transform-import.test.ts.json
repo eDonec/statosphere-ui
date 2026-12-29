@@ -1,54 +1,152 @@
 {
   "source": "packages/registry/src/transformers/transform-import.test.ts",
   "cases": {
-    "transform nested workspace folder for utils, website/src/utils": "open",
-    "transform import with non-sigil aliases: bare aliases": "open",
-    "transform import with non-sigil aliases: path-like aliases": "open",
-    "transform import": "open",
-    "transform import with configured package-import aliases": "open",
-    "transform import keeps exact #utils aliases": "open",
-    "transform import keeps #lib/utils aliases": "open",
-    "transform import for monorepo": "open",
-    "transform package import aliases and #registry placeholders": "open",
-    "prefers explicit workspace utils alias over local lib alias": "open",
-    "prefers explicit utils alias for registry lib utils imports": "open",
-    "transform async/dynamic imports": "open",
-    "transform dynamic imports with cn utility": "open",
-    "does not rewrite foreign scoped package imports when project uses # aliases": "open",
-    "does not rewrite workspace package exports when project uses # aliases": "open",
-    "transform re-exports with dynamic imports": "open",
-    "leaves the cn package import untouched: default aliases": "open",
-    "leaves the cn package import untouched: monorepo aliases": "open",
-    "leaves the cn package import untouched: package imports aliases": "open",
-    "leaves the cn package import untouched: remote registry": "open",
-    "transformImport characterization > filename extension: button.tsx": "open",
-    "transformImport characterization > filename extension: button.ts": "open",
-    "transformImport characterization > filename extension: button.js": "open",
-    "transformImport characterization > filename extension: button.jsx": "open",
-    "transformImport characterization > filename extension: button.mjs": "open",
-    "transformImport characterization > filename extension: button.mts": "open",
-    "transformImport characterization > filename extension: button.d.ts": "open",
-    "transformImport characterization > filename extension: button.css": "open",
-    "transformImport characterization > filename extension: button.mdx": "open",
-    "transformImport characterization > rewrites the imports of a .ts file with a <T> cast": "open",
-    "transformImport characterization > leaves a template literal in an import type alone": "open",
-    "transformImport characterization > leaves CSS @import specifiers alone": "open",
-    "transformImport characterization > keeps single quotes and semicolons": "open",
-    "transformImport characterization > keeps CRLF line endings": "open",
-    "transformImport characterization > rewrites every import literal kind ts-morph collects": "open",
-    "transformImport characterization > isRemote treats @/ imports as coming from a registry": "open",
-    "transformImport characterization > registry components, lib and hooks paths": "open",
-    "transformImport characterization > registry lib and hooks paths fall back to components without lib/hooks aliases": "open",
-    "transformImport characterization > registry /ui match has no segment boundary": "open",
-    "transformImport characterization > cn imports and the workspace alias derived from utils: # alias": "open",
-    "transformImport characterization > cn imports and the workspace alias derived from utils: /lib/utils suffix": "open",
-    "transformImport characterization > cn imports and the workspace alias derived from utils: scoped package with subpath": "open",
-    "transformImport characterization > cn imports and the workspace alias derived from utils: scoped alias without a name": "open",
-    "transformImport characterization > cn imports and the workspace alias derived from utils: unscoped alias with a slash": "open",
-    "transformImport characterization > cn imports and the workspace alias derived from utils: unscoped alias without a slash": "open",
-    "transformImport characterization > redirects cn imports that resolve to the literal @/lib/utils": "open",
-    "transformImport characterization > ambient modules and escapes: \"declare module \\\"@/registry/new-york/ui/button\\\" {\\n import { cn } from \\\"@/lib/utils\\\"\\n import { Slot } from \\\"./slot\\\"\\n export { Root } from \\\"@/components/ui/root\\\"\\n}\\n\"": "open",
-    "transformImport characterization > ambient modules and escapes: \"const url = import.meta.url\\n\\ndeclare module \\\"@/registry/new-york/ui/button\\\" {\\n import { cn } from \\\"@/lib/utils\\\"\\n}\\n\"": "open",
-    "transformImport characterization > ambient modules and escapes: \"import { cn } from \\\"@/lib/\\\\u0075tils\\\"\\nimport { Button } from '@/components/ui/it\\\\'s'\\n\"": "open"
+    "transform nested workspace folder for utils, website/src/utils": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transform nested workspace folder for utils, website/src/utils"
+    },
+    "transform import with non-sigil aliases: bare aliases": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transform import with non-sigil aliases: 'bare aliases'"
+    },
+    "transform import with non-sigil aliases: path-like aliases": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transform import with non-sigil aliases: 'path-like aliases'"
+    },
+    "transform import": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transform import"
+    },
+    "transform import with configured package-import aliases": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transform import with configured package-import aliases"
+    },
+    "transform import keeps exact #utils aliases": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transform import keeps exact #utils aliases"
+    },
+    "transform import keeps #lib/utils aliases": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transform import keeps #lib/utils aliases"
+    },
+    "transform import for monorepo": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transform import for monorepo"
+    },
+    "transform package import aliases and #registry placeholders": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transform package import aliases and #registry placeholders"
+    },
+    "prefers explicit workspace utils alias over local lib alias": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > prefers explicit workspace utils alias over local lib alias"
+    },
+    "prefers explicit utils alias for registry lib utils imports": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > prefers explicit utils alias for registry lib utils imports"
+    },
+    "transform async/dynamic imports": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transform async/dynamic imports"
+    },
+    "transform dynamic imports with cn utility": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transform dynamic imports with cn utility"
+    },
+    "does not rewrite foreign scoped package imports when project uses # aliases": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > does not rewrite foreign scoped package imports when project uses # aliases"
+    },
+    "does not rewrite workspace package exports when project uses # aliases": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > does not rewrite workspace package exports when project uses # aliases"
+    },
+    "transform re-exports with dynamic imports": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transform re-exports with dynamic imports"
+    },
+    "leaves the cn package import untouched: default aliases": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > leaves the cn package import untouched: 'default aliases'"
+    },
+    "leaves the cn package import untouched: monorepo aliases": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > leaves the cn package import untouched: 'monorepo aliases'"
+    },
+    "leaves the cn package import untouched: package imports aliases": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > leaves the cn package import untouched: 'package imports aliases'"
+    },
+    "leaves the cn package import untouched: remote registry": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > leaves the cn package import untouched: 'remote registry'"
+    },
+    "transformImport characterization > filename extension: button.tsx": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transformImport characterization > filename extension: 'button.tsx'"
+    },
+    "transformImport characterization > filename extension: button.ts": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transformImport characterization > filename extension: 'button.ts'"
+    },
+    "transformImport characterization > filename extension: button.js": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transformImport characterization > filename extension: 'button.js'"
+    },
+    "transformImport characterization > filename extension: button.jsx": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transformImport characterization > filename extension: 'button.jsx'"
+    },
+    "transformImport characterization > filename extension: button.mjs": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transformImport characterization > filename extension: 'button.mjs'"
+    },
+    "transformImport characterization > filename extension: button.mts": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transformImport characterization > filename extension: 'button.mts'"
+    },
+    "transformImport characterization > filename extension: button.d.ts": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transformImport characterization > filename extension: 'button.d.ts'"
+    },
+    "transformImport characterization > filename extension: button.css": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transformImport characterization > filename extension: 'button.css'"
+    },
+    "transformImport characterization > filename extension: button.mdx": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transformImport characterization > filename extension: 'button.mdx'"
+    },
+    "transformImport characterization > rewrites the imports of a .ts file with a <T> cast": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transformImport characterization > rewrites the imports of a .ts file with a <T> cast"
+    },
+    "transformImport characterization > leaves a template literal in an import type alone": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transformImport characterization > leaves a template literal in an import type alone"
+    },
+    "transformImport characterization > leaves CSS @import specifiers alone": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transformImport characterization > leaves CSS @import specifiers alone"
+    },
+    "transformImport characterization > keeps single quotes and semicolons": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transformImport characterization > keeps single quotes and semicolons"
+    },
+    "transformImport characterization > keeps CRLF line endings": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transformImport characterization > keeps CRLF line endings"
+    },
+    "transformImport characterization > rewrites every import literal kind ts-morph collects": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transformImport characterization > rewrites every import literal kind ts-morph collects"
+    },
+    "transformImport characterization > isRemote treats @/ imports as coming from a registry": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transformImport characterization > isRemote treats @/ imports as coming from a registry"
+    },
+    "transformImport characterization > registry components, lib and hooks paths": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transformImport characterization > registry components, lib and hooks paths"
+    },
+    "transformImport characterization > registry lib and hooks paths fall back to components without lib/hooks aliases": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transformImport characterization > registry lib and hooks paths fall back to components without lib/hooks aliases"
+    },
+    "transformImport characterization > registry /ui match has no segment boundary": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transformImport characterization > registry /ui match has no segment boundary"
+    },
+    "transformImport characterization > cn imports and the workspace alias derived from utils: # alias": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transformImport characterization > cn imports and the workspace alias derived from utils: '# alias'"
+    },
+    "transformImport characterization > cn imports and the workspace alias derived from utils: /lib/utils suffix": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transformImport characterization > cn imports and the workspace alias derived from utils: '/lib/utils suffix'"
+    },
+    "transformImport characterization > cn imports and the workspace alias derived from utils: scoped package with subpath": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transformImport characterization > cn imports and the workspace alias derived from utils: 'scoped package with subpath'"
+    },
+    "transformImport characterization > cn imports and the workspace alias derived from utils: scoped alias without a name": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transformImport characterization > cn imports and the workspace alias derived from utils: 'scoped alias without a name'"
+    },
+    "transformImport characterization > cn imports and the workspace alias derived from utils: unscoped alias with a slash": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transformImport characterization > cn imports and the workspace alias derived from utils: 'unscoped alias with a slash'"
+    },
+    "transformImport characterization > cn imports and the workspace alias derived from utils: unscoped alias without a slash": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transformImport characterization > cn imports and the workspace alias derived from utils: 'unscoped alias without a slash'"
+    },
+    "transformImport characterization > redirects cn imports that resolve to the literal @/lib/utils": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transformImport characterization > redirects cn imports that resolve to the literal @/lib/utils"
+    },
+    "transformImport characterization > ambient modules and escapes: \"declare module \\\"@/registry/new-york/ui/button\\\" {\\n import { cn } from \\\"@/lib/utils\\\"\\n import { Slot } from \\\"./slot\\\"\\n export { Root } from \\\"@/components/ui/root\\\"\\n}\\n\"": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transformImport characterization > ambient modules and escapes: \"declare module \\\"@/registry/new-york/ui/button\\\" {\\n import { cn } from \\\"@/lib/utils\\\"\\n import { Slot } from \\\"./slot\\\"\\n export { Root } from \\\"@/components/ui/root\\\"\\n}\\n\""
+    },
+    "transformImport characterization > ambient modules and escapes: \"const url = import.meta.url\\n\\ndeclare module \\\"@/registry/new-york/ui/button\\\" {\\n import { cn } from \\\"@/lib/utils\\\"\\n}\\n\"": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transformImport characterization > ambient modules and escapes: \"const url = import.meta.url\\n\\ndeclare module \\\"@/registry/new-york/ui/button\\\" {\\n import { cn } from \\\"@/lib/utils\\\"\\n}\\n\""
+    },
+    "transformImport characterization > ambient modules and escapes: \"import { cn } from \\\"@/lib/\\\\u0075tils\\\"\\nimport { Button } from '@/components/ui/it\\\\'s'\\n\"": {
+      "ported": "packages/cli/test/transformers/transform-import.test.ts > transformImport characterization > ambient modules and escapes: \"import { cn } from \\\"@/lib/\\\\u0075tils\\\"\\nimport { Button } from '@/components/ui/it\\\\'s'\\n\""
+    }
   }
 }

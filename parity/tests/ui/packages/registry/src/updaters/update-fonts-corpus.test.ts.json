@@ -1,51 +1,143 @@
 {
   "source": "packages/registry/src/updaters/update-fonts-corpus.test.ts",
   "cases": {
-    "inter > ${fixture.name}": "open",
-    "geist > ${fixture.name}": "open",
-    "geist-mono > ${fixture.name}": "open",
-    "lora > ${fixture.name}": "open",
-    "instrument-serif > ${fixture.name}": "open",
-    "heading-playfair-display > ${fixture.name}": "open",
-    "inter + heading-inter > ${fixture.name}": "open",
-    "geist + geist-mono > ${fixture.name}": "open",
-    "lora + inter > ${fixture.name}": "open",
-    "inter + heading-playfair-display + jetbrains-mono > ${fixture.name}": "open",
-    "inter, then lora > create-next-app--15.tsx": "open",
-    "inter, then lora > create-next-app--16.tsx": "open",
-    "inter, then lora > html--cn-font-sans.tsx": "open",
-    "inter, then lora > repo--templates-next-app.tsx": "open",
-    "inter, then lora > shape--providers.tsx": "open",
-    "inter, then lora > text--crlf.tsx": "open",
-    "geist, then geist > create-next-app--15.tsx": "open",
-    "geist, then geist > create-next-app--16.tsx": "open",
-    "geist, then geist > html--cn-font-sans.tsx": "open",
-    "geist, then geist > repo--templates-next-app.tsx": "open",
-    "geist, then geist > shape--providers.tsx": "open",
-    "geist, then geist > text--crlf.tsx": "open",
-    "lora, then inter > create-next-app--15.tsx": "open",
-    "lora, then inter > create-next-app--16.tsx": "open",
-    "lora, then inter > html--cn-font-sans.tsx": "open",
-    "lora, then inter > repo--templates-next-app.tsx": "open",
-    "lora, then inter > shape--providers.tsx": "open",
-    "lora, then inter > text--crlf.tsx": "open",
-    "inter + heading-playfair-display, then geist + heading-geist > create-next-app--15.tsx": "open",
-    "inter + heading-playfair-display, then geist + heading-geist > create-next-app--16.tsx": "open",
-    "inter + heading-playfair-display, then geist + heading-geist > html--cn-font-sans.tsx": "open",
-    "inter + heading-playfair-display, then geist + heading-geist > repo--templates-next-app.tsx": "open",
-    "inter + heading-playfair-display, then geist + heading-geist > shape--providers.tsx": "open",
-    "inter + heading-playfair-display, then geist + heading-geist > text--crlf.tsx": "open",
-    "heading-playfair-display, then inter + heading-playfair-display > create-next-app--15.tsx": "open",
-    "heading-playfair-display, then inter + heading-playfair-display > create-next-app--16.tsx": "open",
-    "heading-playfair-display, then inter + heading-playfair-display > html--cn-font-sans.tsx": "open",
-    "heading-playfair-display, then inter + heading-playfair-display > repo--templates-next-app.tsx": "open",
-    "heading-playfair-display, then inter + heading-playfair-display > shape--providers.tsx": "open",
-    "heading-playfair-display, then inter + heading-playfair-display > text--crlf.tsx": "open",
-    "noto-serif, then heading-noto-serif + noto-sans > create-next-app--15.tsx": "open",
-    "noto-serif, then heading-noto-serif + noto-sans > create-next-app--16.tsx": "open",
-    "noto-serif, then heading-noto-serif + noto-sans > html--cn-font-sans.tsx": "open",
-    "noto-serif, then heading-noto-serif + noto-sans > repo--templates-next-app.tsx": "open",
-    "noto-serif, then heading-noto-serif + noto-sans > shape--providers.tsx": "open",
-    "noto-serif, then heading-noto-serif + noto-sans > text--crlf.tsx": "open"
+    "inter > ${fixture.name}": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "geist > ${fixture.name}": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "geist-mono > ${fixture.name}": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "lora > ${fixture.name}": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "instrument-serif > ${fixture.name}": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "heading-playfair-display > ${fixture.name}": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "inter + heading-inter > ${fixture.name}": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "geist + geist-mono > ${fixture.name}": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "lora + inter > ${fixture.name}": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "inter + heading-playfair-display + jetbrains-mono > ${fixture.name}": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "inter, then lora > create-next-app--15.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "inter, then lora > create-next-app--16.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "inter, then lora > html--cn-font-sans.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "inter, then lora > repo--templates-next-app.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "inter, then lora > shape--providers.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "inter, then lora > text--crlf.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "geist, then geist > create-next-app--15.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "geist, then geist > create-next-app--16.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "geist, then geist > html--cn-font-sans.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "geist, then geist > repo--templates-next-app.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "geist, then geist > shape--providers.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "geist, then geist > text--crlf.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "lora, then inter > create-next-app--15.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "lora, then inter > create-next-app--16.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "lora, then inter > html--cn-font-sans.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "lora, then inter > repo--templates-next-app.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "lora, then inter > shape--providers.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "lora, then inter > text--crlf.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "inter + heading-playfair-display, then geist + heading-geist > create-next-app--15.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "inter + heading-playfair-display, then geist + heading-geist > create-next-app--16.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "inter + heading-playfair-display, then geist + heading-geist > html--cn-font-sans.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "inter + heading-playfair-display, then geist + heading-geist > repo--templates-next-app.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "inter + heading-playfair-display, then geist + heading-geist > shape--providers.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "inter + heading-playfair-display, then geist + heading-geist > text--crlf.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "heading-playfair-display, then inter + heading-playfair-display > create-next-app--15.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "heading-playfair-display, then inter + heading-playfair-display > create-next-app--16.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "heading-playfair-display, then inter + heading-playfair-display > html--cn-font-sans.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "heading-playfair-display, then inter + heading-playfair-display > repo--templates-next-app.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "heading-playfair-display, then inter + heading-playfair-display > shape--providers.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "heading-playfair-display, then inter + heading-playfair-display > text--crlf.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "noto-serif, then heading-noto-serif + noto-sans > create-next-app--15.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "noto-serif, then heading-noto-serif + noto-sans > create-next-app--16.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "noto-serif, then heading-noto-serif + noto-sans > html--cn-font-sans.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "noto-serif, then heading-noto-serif + noto-sans > repo--templates-next-app.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "noto-serif, then heading-noto-serif + noto-sans > shape--providers.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    },
+    "noto-serif, then heading-noto-serif + noto-sans > text--crlf.tsx": {
+      "excluded": "next/font exists only in Next.js. A font is installed from Fontsource and imported in the CSS file, which update-css and add-project-config test."
+    }
   }
 }

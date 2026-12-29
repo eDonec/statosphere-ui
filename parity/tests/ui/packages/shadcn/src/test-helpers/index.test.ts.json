@@ -1,10 +1,20 @@
 {
   "source": "packages/shadcn/src/test-helpers/index.test.ts",
   "cases": {
-    "getFixturesDir > resolves an absolute path into test/fixtures": "open",
-    "withTempDir > passes an existing directory to the callback": "open",
-    "withTempDir > removes the directory after the callback resolves": "open",
-    "withTempDir > passes through the callback's return value": "open",
-    "withTempDir > cleans up the directory even when the callback throws": "open"
+    "getFixturesDir > resolves an absolute path into test/fixtures": {
+      "ported": "packages/cli/test/test-helpers-cli/index.test.ts > getFixturesDir > resolves an absolute path into test/fixtures"
+    },
+    "withTempDir > passes an existing directory to the callback": {
+      "ported": "packages/cli/test/test-helpers-cli/index.test.ts > withTempDir > passes an existing directory to the callback"
+    },
+    "withTempDir > removes the directory after the callback resolves": {
+      "ported": "packages/cli/test/test-helpers-cli/index.test.ts > withTempDir > removes the directory after the callback resolves"
+    },
+    "withTempDir > passes through the callback's return value": {
+      "ported": "packages/cli/test/test-helpers-cli/index.test.ts > withTempDir > passes through the callback's return value"
+    },
+    "withTempDir > cleans up the directory even when the callback throws": {
+      "ported": "packages/cli/test/test-helpers-cli/index.test.ts > withTempDir > cleans up the directory even when the callback throws"
+    }
   }
 }

@@ -1,24 +1,62 @@
 {
   "source": "packages/registry/src/registry/loader.test.ts",
   "cases": {
-    "readRegistryWithIncludes > resolves explicit registry.json includes before local items": "open",
-    "readRegistryWithIncludes > rejects root registries without name and homepage": "open",
-    "readRegistryWithIncludes > reports invalid registry JSON as a parse error": "open",
-    "readRegistryWithIncludes > rejects include targets that are not registry.json files": "open",
-    "readRegistryWithIncludes > rejects remote include paths": "open",
-    "readRegistryWithIncludes > rejects absolute include paths": "open",
-    "readRegistryWithIncludes > rejects include cycles": "open",
-    "readRegistryWithIncludes > rejects include trees that exceed the maximum depth": "open",
-    "readRegistryWithIncludes > rejects duplicate include files before duplicate item validation": "open",
-    "readRegistryWithIncludes > rejects duplicate item names in the resolved catalog": "open",
-    "readRegistryWithIncludes > rejects parent traversal in item file paths for include composition": "open",
-    "readRegistryWithIncludes > keeps legacy single-file registries compatible": "open",
-    "readRegistryWithIncludes > keeps legacy file paths cwd-relative for nested single-file registries": "open",
-    "readRegistryWithIncludes > preserves registry dependencies for install-time resolution": "open",
-    "readRegistryWithIncludes > resolves a local registry catalog for dynamic registry routes": "open",
-    "readRegistryWithIncludes > resolves a local registry item for dynamic item routes": "open",
-    "readRegistryWithIncludes > reports missing item files with item and source context": "open",
-    "readRegistryWithIncludes > uses the selected item source when duplicate names exist in a flat registry": "open",
-    "readRegistryWithIncludes > throws a typed error when a registry item is not found": "open"
+    "readRegistryWithIncludes > resolves explicit registry.json includes before local items": {
+      "ported": "packages/cli/test/registry/loader.test.ts > readRegistryWithIncludes > resolves explicit registry.json includes before local items"
+    },
+    "readRegistryWithIncludes > rejects root registries without name and homepage": {
+      "ported": "packages/cli/test/registry/loader.test.ts > readRegistryWithIncludes > rejects root registries without name and homepage"
+    },
+    "readRegistryWithIncludes > reports invalid registry JSON as a parse error": {
+      "ported": "packages/cli/test/registry/loader.test.ts > readRegistryWithIncludes > reports invalid registry JSON as a parse error"
+    },
+    "readRegistryWithIncludes > rejects include targets that are not registry.json files": {
+      "ported": "packages/cli/test/registry/loader.test.ts > readRegistryWithIncludes > rejects include targets that are not registry.json files"
+    },
+    "readRegistryWithIncludes > rejects remote include paths": {
+      "ported": "packages/cli/test/registry/loader.test.ts > readRegistryWithIncludes > rejects remote include paths"
+    },
+    "readRegistryWithIncludes > rejects absolute include paths": {
+      "ported": "packages/cli/test/registry/loader.test.ts > readRegistryWithIncludes > rejects absolute include paths"
+    },
+    "readRegistryWithIncludes > rejects include cycles": {
+      "ported": "packages/cli/test/registry/loader.test.ts > readRegistryWithIncludes > rejects include cycles"
+    },
+    "readRegistryWithIncludes > rejects include trees that exceed the maximum depth": {
+      "ported": "packages/cli/test/registry/loader.test.ts > readRegistryWithIncludes > rejects include trees that exceed the maximum depth"
+    },
+    "readRegistryWithIncludes > rejects duplicate include files before duplicate item validation": {
+      "ported": "packages/cli/test/registry/loader.test.ts > readRegistryWithIncludes > rejects duplicate include files before duplicate item validation"
+    },
+    "readRegistryWithIncludes > rejects duplicate item names in the resolved catalog": {
+      "ported": "packages/cli/test/registry/loader.test.ts > readRegistryWithIncludes > rejects duplicate item names in the resolved catalog"
+    },
+    "readRegistryWithIncludes > rejects parent traversal in item file paths for include composition": {
+      "ported": "packages/cli/test/registry/loader.test.ts > readRegistryWithIncludes > rejects parent traversal in item file paths for include composition"
+    },
+    "readRegistryWithIncludes > keeps legacy single-file registries compatible": {
+      "ported": "packages/cli/test/registry/loader.test.ts > readRegistryWithIncludes > keeps legacy single-file registries compatible"
+    },
+    "readRegistryWithIncludes > keeps legacy file paths cwd-relative for nested single-file registries": {
+      "ported": "packages/cli/test/registry/loader.test.ts > readRegistryWithIncludes > keeps legacy file paths cwd-relative for nested single-file registries"
+    },
+    "readRegistryWithIncludes > preserves registry dependencies for install-time resolution": {
+      "ported": "packages/cli/test/registry/loader.test.ts > readRegistryWithIncludes > preserves registry dependencies for install-time resolution"
+    },
+    "readRegistryWithIncludes > resolves a local registry catalog for dynamic registry routes": {
+      "ported": "packages/cli/test/registry/loader.test.ts > readRegistryWithIncludes > resolves a local registry catalog for dynamic registry routes"
+    },
+    "readRegistryWithIncludes > resolves a local registry item for dynamic item routes": {
+      "ported": "packages/cli/test/registry/loader.test.ts > readRegistryWithIncludes > resolves a local registry item for dynamic item routes"
+    },
+    "readRegistryWithIncludes > reports missing item files with item and source context": {
+      "ported": "packages/cli/test/registry/loader.test.ts > readRegistryWithIncludes > reports missing item files with item and source context"
+    },
+    "readRegistryWithIncludes > uses the selected item source when duplicate names exist in a flat registry": {
+      "ported": "packages/cli/test/registry/loader.test.ts > readRegistryWithIncludes > uses the selected item source when duplicate names exist in a flat registry"
+    },
+    "readRegistryWithIncludes > throws a typed error when a registry item is not found": {
+      "ported": "packages/cli/test/registry/loader.test.ts > readRegistryWithIncludes > throws a typed error when a registry item is not found"
+    }
   }
 }

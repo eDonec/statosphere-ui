@@ -9,12 +9,14 @@ import "../styles.css";
 import "../shell/fonts.css";
 
 const plain = { ...attributesOf(DEFAULT_DESIGN), class: `style-${DEFAULT_DESIGN.style}` };
+const typeset = { ...plain, "data-font": "geist", "data-mono": "geist-mono" };
+const framed = (path: string) => (path.startsWith("/preview/typeset/") ? typeset : path.startsWith("/preview/") ? plain : {});
 const alone = /^\/(view|preview)\//;
 const styledByPage = /^\/(|404\/|(colors|examples|blocks|charts|create|typeset)\/.*)$/;
 
 export default function Root({ children, url }: LayoutProps) {
   return (
-    <html lang="en" data-slot="site" {...(url.pathname.startsWith("/preview/") ? plain : {})}>
+    <html lang="en" data-slot="site" {...framed(url.pathname)}>
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />

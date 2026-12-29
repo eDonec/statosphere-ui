@@ -41,7 +41,7 @@ export default (element: HTMLElement, { for: id, card, group: name, timeout = 40
   const triggers = document.querySelectorAll<HTMLElement>(`[data-popup="${popup.id}"]`);
   const group = name ? (groups.get(name) ?? { until: 0 }) : undefined;
   if (name) groups.set(name, group!);
-  let source = triggers[0];
+  let source: HTMLElement | undefined = triggers[0];
   let wait: ReturnType<typeof setTimeout> | undefined;
   let leaving: ReturnType<typeof setTimeout> | undefined;
   let focused = false;
@@ -99,9 +99,19 @@ export default (element: HTMLElement, { for: id, card, group: name, timeout = 40
   };
   const warm = (): boolean => !!group && (!!group.close || performance.now() < group.until);
 
+  const gone = new MutationObserver(() => {
+    if (!source || source.isConnected) return;
+    source = undefined;
+    hovered = 0;
+    hide();
+  });
+  signal.addEventListener("abort", () => gone.disconnect());
+
   on(popup, "toggle", (event) => {
     if (event.target !== popup) return;
+    gone.disconnect();
     if (isOpen()) {
+      gone.observe(document.body, { childList: true, subtree: true });
       if (source && source.dataset.popupOpen === undefined) place(named() ?? source);
       return;
     }

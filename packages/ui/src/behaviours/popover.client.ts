@@ -1,10 +1,11 @@
-import { follow, opener, reflect, shield, tabbables, triggersOf } from "./popup";
+import { leave, follow, opener, reflect, shield, tabbables, triggersOf } from "./popup";
 
-export default (popup: HTMLElement, { open }: { open?: boolean }) => {
+export default (popup: HTMLElement, { open, first, last }: { open?: boolean; first?: string | false; last?: string | false }) => {
   const stop = new AbortController();
   const { signal } = stop;
   const triggers = triggersOf(popup);
   let touched = false;
+  let within = false;
   let pressed: HTMLElement | undefined;
   let source: HTMLElement | undefined;
   let before: Element | null = null;
@@ -14,7 +15,13 @@ export default (popup: HTMLElement, { open }: { open?: boolean }) => {
     if (source) follow(popup, source, false);
     if (!pressed && before !== document.body) source = undefined;
   };
+  const lost = new MutationObserver(() =>
+    requestAnimationFrame(() => {
+      if (within && document.activeElement === document.body && popup.matches(":popover-open")) popup.focus({ preventScroll: true });
+    }),
+  );
   shield(popup, signal);
+  popup.addEventListener("focusin", () => (within = true), { signal });
 
   popup.addEventListener(
     "toggle",
@@ -30,9 +37,15 @@ export default (popup: HTMLElement, { open }: { open?: boolean }) => {
       }
       if (!shown) delete popup.dataset.hovered;
       else if (popup.dataset.modal && popup.offsetWidth >= document.documentElement.clientWidth - 20) popup.dataset.modal = "";
-      if (!shown || hovered || popup.contains(document.activeElement)) return;
-      const [first] = tabbables(popup);
-      (popup.querySelector<HTMLElement>("[autofocus]") ?? (touched ? popup : (first ?? popup))).focus({ preventScroll: true });
+      lost.disconnect();
+      if (shown) lost.observe(popup, { attributes: true, childList: true, subtree: true });
+      else {
+        within = false;
+        if (last !== undefined) leave(last, [...triggers].find((trigger) => trigger === document.activeElement));
+      }
+      if (!shown || hovered || first === false || popup.contains(document.activeElement)) return;
+      const [one] = tabbables(popup);
+      ((first && document.getElementById(first)) || (popup.querySelector<HTMLElement>("[autofocus]") ?? (touched ? popup : (one ?? popup)))).focus({ preventScroll: true });
     },
     { signal },
   );
@@ -41,7 +54,7 @@ export default (popup: HTMLElement, { open }: { open?: boolean }) => {
     (event) => {
       if (event.target !== popup) return;
       if (event.newState === "open") begin();
-      else if (popup.contains(document.activeElement)) (source ?? (before === document.body ? opener(popup) : (before as HTMLElement | null)))?.focus({ preventScroll: true });
+      else if (last === undefined && popup.contains(document.activeElement)) ((source?.isConnected && source) || (before === document.body ? opener(popup) : (before as HTMLElement | null)))?.focus({ preventScroll: true });
     },
     { signal },
   );
@@ -59,6 +72,7 @@ export default (popup: HTMLElement, { open }: { open?: boolean }) => {
   popup.addEventListener(
     "focusout",
     ({ relatedTarget }) => {
+      if (relatedTarget) within = false;
       if (relatedTarget instanceof Node && ![popup, ...triggers].some((area) => area.contains(relatedTarget)) && popup.dispatchEvent(new Event("cancel", { cancelable: true }))) popup.hidePopover();
     },
     { signal },
@@ -85,5 +99,8 @@ export default (popup: HTMLElement, { open }: { open?: boolean }) => {
   else if (popup.matches(":popover-open")) begin();
   reflect(popup, popup.matches(":popover-open"));
 
-  return () => stop.abort();
+  return () => {
+    stop.abort();
+    lost.disconnect();
+  };
 };

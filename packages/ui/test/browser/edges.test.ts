@@ -1,0 +1,363 @@
+import type { Page } from "@playwright/test";
+import { expect, settled, test } from "./support.ts";
+
+const popup = (page: Page) => page.getByTestId("content");
+const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
+const press = (page: Page, name: string) => page.getByRole("button", { name, exact: true, includeHidden: true }).evaluate((element: HTMLElement) => element.click());
+const away = (page: Page) => page.mouse.move(1000, 650, { steps: 4 });
+
+test.describe("the focus of a Popover", () => {
+  test("`initialFocus` and `finalFocus` name the elements that get it", async ({ page, visit }) => {
+    await visit("edges/FocusGiven");
+    await button(page, "Open").click();
+    await expect(button(page, "Second")).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(popup(page)).toBeHidden();
+    await expect(button(page, "Other")).toBeFocused();
+  });
+
+  test("`false` for both leaves it where it is", async ({ page, visit }) => {
+    await visit("edges/FocusLeft");
+    await button(page, "Open").focus();
+    await page.keyboard.press("Enter");
+    await expect(popup(page)).toBeVisible();
+    await settled(page);
+    await expect(button(page, "Open")).toBeFocused();
+    await button(page, "First").focus();
+    await page.keyboard.press("Escape");
+    await expect(popup(page)).toBeHidden();
+    await expect(button(page, "Open")).not.toBeFocused();
+  });
+
+  test("goes to the popup when the element that has it is hidden", async ({ page, visit }) => {
+    await visit("edges/Hides");
+    await expect(button(page, "Hide")).toBeFocused();
+    await button(page, "Hide").click();
+    await expect(popup(page)).toBeFocused();
+  });
+
+  test("goes to the popup when the element that has it is removed on pointerdown, and a press outside still closes", async ({ page, visit }) => {
+    await visit("edges/Removes");
+    await expect(button(page, "Remove")).toBeFocused();
+    await button(page, "Remove").dispatchEvent("pointerdown");
+    await expect(popup(page)).toBeFocused();
+    await page.mouse.click(1000, 650);
+    await expect(popup(page)).toBeHidden();
+  });
+
+  test("goes back to the element before when the trigger is gone", async ({ page, visit }) => {
+    await visit("edges/TriggerGoes");
+    await button(page, "Fallback").focus();
+    await button(page, "Goes").click();
+    await expect(popup(page)).toBeVisible();
+    await expect(page.getByText("Goes")).toHaveCount(0);
+    await button(page, "Close").click();
+    await expect(popup(page)).toBeHidden();
+    await expect(button(page, "Fallback")).toBeFocused();
+  });
+});
+
+test.describe("popups inside a Popover", () => {
+  const list = (page: Page) => page.getByRole("listbox");
+
+  for (const [way, keys] of [["forward", "Tab"], ["backward to the trigger", "Shift+Tab"]] as const)
+    test(`Tab ${way} closes a Combobox inside`, async ({ page, visit, browserName }) => {
+      await visit("edges/WithCombobox");
+      await button(page, "Open").click();
+      await page.getByRole("combobox", { name: "Fruit" }).click();
+      await expect(list(page)).toBeVisible();
+      await page.keyboard.press(browserName === "webkit" ? `Alt+${keys}` : keys);
+      await expect(keys === "Tab" ? page.getByLabel("After") : button(page, "Open")).toBeFocused();
+      await expect(list(page)).toBeHidden();
+    });
+
+  test("Tab in a menu inside goes to the element after the menu, and the Popover stays", async ({ page, visit, browserName }) => {
+    await visit("edges/WithMenu");
+    await button(page, "Open").click();
+    await button(page, "Menu").click();
+    await expect(page.getByRole("menu")).toBeVisible();
+    await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
+    await expect(page.getByRole("menu")).toBeHidden();
+    await expect(button(page, "After")).toBeFocused();
+    await expect(popup(page)).toBeVisible();
+  });
+
+  test("scrolling a list inside by touch closes neither", async ({ page, visit }) => {
+    await visit("edges/WithCombobox");
+    await button(page, "Open").click();
+    await page.getByRole("combobox", { name: "Fruit" }).click();
+    await expect(list(page)).toBeVisible();
+    await list(page).evaluate(async (element) => {
+      for (const [type, y] of [["touchstart", 100], ["touchmove", 50], ["touchend", 50]] as const) {
+        const touch = { identifier: 1, target: element, clientX: 100, clientY: y };
+        const event = new Event(type, { bubbles: true, cancelable: true });
+        Object.defineProperty(event, "touches", { value: type === "touchend" ? [] : [touch] });
+        Object.defineProperty(event, "changedTouches", { value: [touch] });
+        element.dispatchEvent(event);
+        await new Promise((done) => setTimeout(done, 20));
+      }
+      element.scrollTop = 50;
+    });
+    await settled(page);
+    await expect(popup(page)).toBeVisible();
+    await expect(list(page)).toBeVisible();
+  });
+});
+
+for (const [kind, name] of [["Tip", "Tooltip"], ["Card", "Hover Card"]] as const) {
+  test(`${name} closes when its trigger leaves the page`, async ({ page, visit, calls }) => {
+    await visit(`edges/${kind}Goes`);
+    await expect(popup(page)).toBeVisible();
+    await press(page, "Remove");
+    await expect(popup(page)).toBeHidden();
+    expect(await calls("open")).toEqual([[false]]);
+  });
+
+  test(`${name} stays without its trigger when the close is refused`, async ({ page, visit, calls }) => {
+    await visit(`edges/${kind}StaysWithout`);
+    await expect(popup(page)).toBeVisible();
+    await press(page, "Remove");
+    await expect.poll(() => calls("open")).toEqual([[false]]);
+    await settled(page);
+    await expect(page.locator("#first")).toHaveCount(0);
+    await expect(popup(page)).toBeVisible();
+    await expect(page.locator("#second")).not.toHaveAttribute("data-popup-open");
+  });
+}
+
+test("a Tooltip stays open on the way over spaced triggers", async ({ page, visit }) => {
+  await visit("edges/Spaced");
+  for (const name of ["First", "Second", "Third"]) {
+    await button(page, name).hover();
+    await expect(popup(page)).toBeVisible();
+    await expect(button(page, name)).toHaveAttribute("data-popup-open");
+  }
+});
+
+test.describe("a Hover Card at a link of several lines", () => {
+  const lines = (page: Page, at = 0) => page.locator("[data-slot=hover-card-trigger]").nth(at).evaluate((element) => [...element.getClientRects()].map(({ x, y, width, height }) => ({ x, y, width, height })));
+  type Line = Awaited<ReturnType<typeof lines>>[number];
+  const to = (page: Page, { x, y, width, height }: Line) => page.mouse.move(x + width / 2, y + height / 2);
+  const under = async (page: Page, line: Line): Promise<void> => {
+    await expect(popup(page)).toBeVisible();
+    await expect.poll(async () => Math.abs((await popup(page).boundingBox())!.y - line.y - line.height - 5)).toBeLessThan(1);
+    const box = (await popup(page).boundingBox())!;
+    expect(Math.abs(box.x + box.width / 2 - line.x - line.width / 2)).toBeLessThan(1);
+  };
+
+  test("held open by the page it stands at the last line", async ({ page, visit }) => {
+    await visit("edges/LineOpen");
+    const all = await lines(page);
+    expect(all.length).toBeGreaterThan(2);
+    await under(page, all.at(-1)!);
+  });
+
+  test("after a delay it stands at the line where the pointer is by then, also when the page is scrolled", async ({ page, visit }) => {
+    await visit("edges/LineLate");
+    await page.evaluate(() => scrollTo(0, 1000));
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(1000);
+    const all = await lines(page);
+    await to(page, all[0]!);
+    await to(page, all[1]!);
+    await under(page, all[1]!);
+  });
+
+  test("open, it stays at its line when the pointer goes to another", async ({ page, visit }) => {
+    await visit("edges/LineLate");
+    await page.evaluate(() => scrollTo(0, 1000));
+    const all = await lines(page);
+    await to(page, all[0]!);
+    await under(page, all[0]!);
+    await to(page, all[1]!);
+    await page.waitForTimeout(100);
+    await under(page, all[0]!);
+  });
+
+  test("opened again while it fades it goes to the new line", async ({ page, visit }) => {
+    await visit("edges/LineFades");
+    const all = await lines(page);
+    await to(page, all[0]!);
+    await under(page, all[0]!);
+    await page.mouse.move(1000, 650);
+    await expect.poll(() => popup(page).evaluate((element) => element.matches(":popover-open"))).toBe(false);
+    await to(page, all[1]!);
+    await under(page, all[1]!);
+  });
+
+  test("opened again by the page it forgets the line that was hovered", async ({ page, visit }) => {
+    await visit("edges/LineAgain");
+    const all = await lines(page);
+    await to(page, all[1]!);
+    await under(page, all[1]!);
+    await press(page, "Close");
+    await expect(popup(page)).toBeHidden();
+    await page.mouse.move(1000, 650);
+    await press(page, "Show");
+    await under(page, all.at(-1)!);
+  });
+
+  test("moved by the page to another link it stands at the last line there", async ({ page, visit }) => {
+    await visit("edges/LineAgain");
+    const all = await lines(page);
+    await to(page, all[0]!);
+    await under(page, all[0]!);
+    await press(page, "Switch");
+    await under(page, (await lines(page, 1)).at(-1)!);
+  });
+});
+
+test.describe("a Hover Card in a Hover Card", () => {
+  const [parent, child] = [(page: Page) => page.getByTestId("parent"), (page: Page) => page.getByTestId("child")];
+
+  test("a press that starts in the inner one and ends outside closes neither", async ({ page, visit }) => {
+    await visit("edges/CardsOpen");
+    await expect(child(page)).toBeVisible();
+    await settled(page);
+    const box = (await child(page).boundingBox())!;
+    await page.mouse.move(box.x + 5, box.y + 5);
+    await page.mouse.down();
+    await page.mouse.move(1000, 650, { steps: 4 });
+    await page.mouse.up();
+    await settled(page);
+    await expect(parent(page)).toBeVisible();
+    await expect(child(page)).toBeVisible();
+  });
+
+  test("back in the outer one before it closes, only the inner one closes, and it opens again", async ({ page, visit }) => {
+    await visit("edges/CardsTimed");
+    const [outer, inner] = [page.getByRole("link", { name: "Parent" }), page.getByRole("link", { name: "Child" })];
+    await outer.hover();
+    await expect(parent(page)).toBeVisible();
+    await settled(page);
+    await inner.hover();
+    await expect(child(page)).toBeVisible();
+    await settled(page);
+    await away(page);
+    await page.waitForTimeout(150);
+    const box = (await parent(page).boundingBox())!;
+    await page.mouse.move(box.x + 6, box.y + 6);
+    await page.mouse.move(box.x + 8, box.y + 8);
+    await expect(child(page)).toBeHidden();
+    await page.waitForTimeout(700);
+    await expect(parent(page)).toBeVisible();
+    await inner.hover();
+    await expect(child(page)).toBeVisible();
+    await settled(page);
+    await child(page).hover();
+    await page.waitForTimeout(700);
+    await expect(parent(page)).toBeVisible();
+    await expect(child(page)).toBeVisible();
+  });
+});
+
+test.describe("a Combobox and the page", () => {
+  test("in a Dialog of the same state a choice closes the Dialog, changes the trigger and empties the filter", async ({ page, visit }) => {
+    await visit("edges/InDialog");
+    const trigger = page.locator("[data-slot=dialog-trigger]");
+    await expect(trigger).toHaveText("Select a fruit");
+    await trigger.click();
+    const field = page.getByRole("combobox", { name: "Fruit" });
+    await field.click();
+    await page.keyboard.type("ap");
+    await expect(page.getByRole("option", { name: "Banana" })).toBeHidden();
+    await page.getByRole("option", { name: "Apple" }).click();
+    await expect(page.getByRole("dialog")).toBeHidden();
+    await expect(trigger).toHaveText("Apple");
+    await trigger.click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await expect(field).toHaveValue("");
+    await expect(page.getByRole("option", { name: "Banana" })).toBeVisible();
+  });
+
+  test("a value set by the page while it is open is the selected one when it opens again", async ({ page, visit }) => {
+    await visit("edges/SetWhileOpen");
+    const field = page.getByRole("combobox", { name: "Fruit" });
+    await field.click();
+    await expect(page.getByRole("option", { selected: true })).toHaveText(["apple"]);
+    await button(page, "Set").click();
+    await expect(page.getByRole("listbox")).toBeHidden();
+    await field.click();
+    await expect(page.getByRole("option", { selected: true })).toHaveText(["cherry"]);
+  });
+});
+
+for (const [kind, where] of [["Menu", ""], ["MenuAway", " with its triggers elsewhere"]] as const)
+  test(`a Dropdown Menu${where} opened by the page goes to the trigger that \`triggerId\` names`, async ({ page, visit }) => {
+    await visit(`edges/${kind}Several`);
+    for (const [name, at, other] of [["By the first", "First", "Second"], ["By the second", "Second", "First"]] as const) {
+      await press(page, name);
+      await expect(popup(page)).toBeVisible();
+      await settled(page);
+      const box = (await page.locator(`#${at.toLowerCase()}`).boundingBox())!;
+      await expect.poll(async () => Math.abs((await popup(page).boundingBox())!.x - box.x)).toBeLessThanOrEqual(1);
+      await expect(page.locator(`#${at.toLowerCase()}`)).toHaveAttribute("aria-expanded", "true");
+      await expect(page.locator(`#${other.toLowerCase()}`)).toHaveAttribute("aria-expanded", "false");
+    }
+    await press(page, "Shut");
+    await expect(popup(page)).toBeHidden();
+  });
+
+test("a Dropdown Menu with its trigger elsewhere follows the pointer only when the trigger opened it", async ({ page, visit }) => {
+  await visit("edges/MenuAwayHover");
+  await button(page, "Show").click();
+  await expect(popup(page)).toBeVisible();
+  await settled(page);
+  await popup(page).hover();
+  await away(page);
+  await settled(page);
+  await expect(popup(page)).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(popup(page)).toBeHidden();
+  await expect(button(page, "Show")).toBeFocused();
+  await button(page, "Open").hover();
+  await expect(popup(page)).toBeVisible();
+  await settled(page);
+  await popup(page).hover();
+  await away(page);
+  await expect(popup(page)).toBeHidden();
+});
+
+test.describe("the snap point of a Drawer", () => {
+  const top = async (page: Page) => Math.round((await page.locator("[data-slot=drawer-popup]").boundingBox())!.y);
+  const swipe = async (page: Page, by: number, quick = false): Promise<void> => {
+    await settled(page);
+    const box = (await page.locator("[data-slot=drawer-swipe-handle]").boundingBox())!;
+    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    for (let step = 1; step <= 5; step += 1) {
+      if (!quick) await page.waitForTimeout(60);
+      await page.mouse.move(x, y + (by * step) / 5);
+    }
+    if (!quick) await page.waitForTimeout(100);
+    await page.mouse.up();
+  };
+
+  test("follows the page and reports a swipe, and closing puts it back to the first", async ({ page, visit, calls }) => {
+    await visit("edges/Snapped");
+    await settled(page);
+    const height = page.viewportSize()!.height;
+    expect(await top(page)).toBe(height - 300);
+    expect(await calls("snap")).toEqual([]);
+    await button(page, "Low").click();
+    await settled(page);
+    expect(await top(page)).toBe(height - 200);
+    expect(await calls("snap")).toEqual([]);
+    await swipe(page, -110);
+    await expect.poll(() => calls("snap")).toEqual([[{ next: "300px", type: "snap" }]]);
+    await expect(page.getByTestId("point")).toHaveText("300px");
+    await swipe(page, 290, true);
+    await expect(page.getByRole("dialog")).toBeHidden();
+    await expect(page.getByTestId("point")).toHaveText("200px");
+  });
+
+  test("stays where the page keeps it", async ({ page, visit, calls }) => {
+    await visit("edges/SnapHeld");
+    await settled(page);
+    const before = await top(page);
+    await swipe(page, 100);
+    await expect.poll(() => calls("snap")).toEqual([["200px"]]);
+    await settled(page);
+    await expect.poll(() => top(page)).toBe(before);
+  });
+});

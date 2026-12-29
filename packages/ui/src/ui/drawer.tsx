@@ -19,29 +19,57 @@ interface Swiping {
 
 const Swiping = $context<Swiping>();
 
+type SnapPointChange = (point: DrawerSnapPoint | null, event: Event) => void;
+
+function Snapping({ id, point, onChange }: { id: string; point?: string | undefined; onChange?: SnapPointChange | undefined }) {
+  const popup = (): HTMLElement => document.getElementById(id)!.querySelector<HTMLElement>("[data-slot=drawer-popup]")!;
+
+  $effect(() => {
+    const stop = new AbortController();
+    popup().addEventListener("snap", (event) => onChange?.((event as CustomEvent<DrawerSnapPoint | null>).detail, event), { signal: stop.signal });
+    return () => stop.abort();
+  });
+
+  $effect(() => {
+    if (point === undefined) return;
+    const element = popup();
+    element.dataset.snap = point;
+    element.dispatchEvent(new Event("follow"));
+  });
+
+  return <span hidden />;
+}
+
 export interface DrawerProps extends ModalRootProps {
   showSwipeHandle?: boolean;
   swipeDirection?: DrawerDirection;
   snapPoints?: readonly DrawerSnapPoint[];
+  snapPoint?: DrawerSnapPoint | null;
   defaultSnapPoint?: DrawerSnapPoint | null;
+  onSnapPointChange?: SnapPointChange;
   snapToSequentialPoints?: boolean;
   shouldScaleBackground?: boolean;
 }
 
 export function Drawer({
+  id,
   showSwipeHandle = false,
   swipeDirection = "down",
   snapPoints = [],
+  snapPoint,
   defaultSnapPoint,
+  onSnapPointChange,
   snapToSequentialPoints = false,
   shouldScaleBackground = false,
   ...props
 }: DrawerProps) {
+  const own = $id();
   return (
     <Swiping.Provider
       value={{ direction: swipeDirection, handle: showSwipeHandle, scale: shouldScaleBackground, points: snapPoints, start: defaultSnapPoint, step: snapToSequentialPoints }}
     >
-      <ModalRoot {...props} />
+      <ModalRoot id={id ?? own} {...props} />
+      {(snapPoint !== undefined || onSnapPointChange) && <Snapping id={id ?? own} point={snapPoint === undefined ? undefined : JSON.stringify(snapPoint)} onChange={onSnapPointChange} />}
     </Swiping.Provider>
   );
 }

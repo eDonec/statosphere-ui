@@ -1,5 +1,5 @@
 import { opener } from "./popup";
-import { whileOpen } from "./while-open";
+import { lock, whileOpen } from "./while-open";
 
 function reach(element: Element): { x: number; y: number; width: number; height: number } {
   const box = element.getBoundingClientRect();
@@ -99,6 +99,14 @@ export function shield(popup: HTMLElement, signal: AbortSignal): (event: Pick<To
   new MutationObserver(cover).observe(popup, { attributeFilter: ["data-hovered"] });
   signal.addEventListener("abort", uncover);
   whileOpen(popup, signal, (signal) => {
+    const hold = (): void => lock(popup, "over" in popup.dataset || (blocks() && !popup.dataset.modal));
+    const changes = new MutationObserver(hold);
+    changes.observe(popup, { attributeFilter: ["data-modal", "data-hovered", "data-over"] });
+    hold();
+    signal.addEventListener("abort", () => {
+      changes.disconnect();
+      lock(popup, false);
+    });
     addEventListener("resize", cover, { signal });
     document.addEventListener("pointerdown", ({ target }) => blocks() && !popup.contains(target as Node) && !(target as Element).closest("[popovertarget],input") && swallow(), { signal, capture: true });
   });

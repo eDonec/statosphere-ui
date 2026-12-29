@@ -1,4 +1,5 @@
 import { leave, triggersOf } from "./popup";
+import { lock, whileOpen } from "./while-open";
 
 export interface ModalOptions {
   open?: boolean;
@@ -38,6 +39,11 @@ export default (dialog: HTMLDialogElement, { open, first, last }: ModalOptions) 
     if (!modals.size) for (const name of presses) document.removeEventListener(name, note, true);
   });
   quieten();
+  if (!loose)
+    whileOpen(dialog, signal, (signal) => {
+      lock(dialog, true);
+      signal.addEventListener("abort", () => lock(dialog, false));
+    });
   dialog.addEventListener(
     "mousedown",
     (event) => {

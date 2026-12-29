@@ -227,7 +227,7 @@
     }
   }
 
-  :root:has(dialog:modal, [data-over]:popover-open, [data-modal=""]:popover-open:not([data-hovered])) {
+  :root[data-locked] {
     overflow: hidden;
     scrollbar-gutter: stable;
 
@@ -247,6 +247,17 @@
   }
 
   @media (scripting: none) {
+    :root:has(dialog:modal, [data-modal=""]:popover-open) {
+      overflow: hidden;
+      scrollbar-gutter: stable;
+
+      @supports (animation-timeline: scroll()) {
+        scrollbar-gutter: auto;
+        animation: keep-gutter 1ms;
+        animation-timeline: scroll(self);
+      }
+    }
+
     body:has([data-modal]:popover-open) {
       pointer-events: none;
     }

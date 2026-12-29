@@ -134,6 +134,9 @@ export default (popup: HTMLElement, { points = [], start = points[0], step }: Dr
       active = wish() ?? start;
       rest();
     } else pick(start);
+    const scaled = [...(open ? [popup] : []), ...parents].find((drawer) => "scaleBackground" in drawer.closest("dialog")!.dataset);
+    if (scaled) document.body.dataset.behind = scaled.dataset.swipeDirection;
+    else delete document.body.dataset.behind;
     for (const parent of parents) {
       const count = Number(parent.style.getPropertyValue("--nested-drawers")) + (open ? 1 : -1);
       if (open && !parent.style.getPropertyValue("--drawer-height")) put(parent, "height", `${parent.offsetHeight}px`);

@@ -1,6 +1,7 @@
 import type { Children } from "statosphere";
 import contextMenu from "../behaviours/context-menu.client";
 import menu, { type MenuOptions } from "../behaviours/menu.client";
+import menuHover from "../behaviours/menu-hover.client";
 import { cn } from "./cn";
 import { type Placement, offsets, placed } from "./placement";
 import { Opening, type OpenProps } from "./opening";
@@ -92,8 +93,8 @@ export function MenuTrigger({ handle, openOnHover = false, delay, closeDelay, di
         "aria-expanded": "false",
         popovertarget: id,
         style: styled({ "anchor-name": anchorOf(id) }, style),
-        ...(openOnHover ? { "data-hover": "", "data-delay": delay, "data-close-delay": closeDelay } : {}),
-      }}
+        ...(openOnHover ? { use: menuHover.with({ of: id, delay, closeDelay }) } : {}),
+      } as Attributes}
       {...props}
     />
   );

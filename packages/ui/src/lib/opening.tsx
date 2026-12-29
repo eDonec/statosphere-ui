@@ -72,9 +72,9 @@ export function Opening({ id, open = null, triggerId = null, onOpenChange, onOpe
   $effect(() => {
     const popup = document.getElementById(id)!;
     if (triggerId === null) delete popup.dataset.trigger;
-    else if (popup.dataset.trigger !== triggerId) {
+    else if (popup.dataset.trigger !== triggerId || !isOpen(popup)) {
       popup.dataset.trigger = triggerId;
-      if (isOpen(popup)) refer(popup);
+      refer(popup);
     }
     if (open === null) delete popup.dataset.held;
     else {

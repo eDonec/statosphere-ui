@@ -1,4 +1,3 @@
-import { follow } from "./follow";
 import { clickedOutside, inside, isRtl, leave, opener, type Point, reflect, resized, seen, shield, triggersOf } from "./popup";
 
 export interface MenuOptions {
@@ -83,9 +82,7 @@ export function startMenu(menu: HTMLElement, { open, last }: MenuOptions, opener
         if (menu.contains(document.activeElement) || (document.activeElement === document.body && !("hovered" in menu.dataset))) ((before as HTMLElement | null) ?? opener(menu))?.focus({ preventScroll: true });
         return;
       }
-      const named = document.getElementById(menu.dataset.trigger ?? "");
       before = own || document.activeElement === document.body ? null : document.activeElement;
-      if (!own && named) follow(menu, named);
     },
     true,
   );

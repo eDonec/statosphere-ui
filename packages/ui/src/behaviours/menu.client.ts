@@ -1,6 +1,6 @@
-import { type MenuOptions, type Timer, startMenu } from "./menu";
 import { follow } from "./follow";
 import { meet } from "./meet";
+import { type MenuOptions, startMenu } from "./menu";
 import { triggersOf } from "./popup";
 
 export type { MenuOptions };
@@ -13,11 +13,8 @@ const within = (event: MouseEvent, element: Element): boolean => {
 
 export default (menu: HTMLElement, options: MenuOptions) =>
   startMenu(menu, options, (show, isOpen, itemOf, listen, signal) => {
-    let wait: Timer;
-    let leave: Timer;
     let pressed = 0;
     let refused = false;
-    let hovered = 0;
     const from = (trigger: HTMLElement, at?: number): void => {
       follow(menu, trigger);
       show(menu, at);
@@ -35,7 +32,6 @@ export default (menu: HTMLElement, options: MenuOptions) =>
         if ("modal" in menu.dataset) menu.dataset.modal = event.pointerType === "touch" ? "touch" : "";
         refused = event.defaultPrevented;
         if (event.pointerType !== "mouse" || trigger.localName !== "button" || event.button || event.ctrlKey || refused || isOpen(menu) || trigger.matches(":disabled")) return;
-        clearTimeout(wait);
         pressed = event.timeStamp;
         trigger.focus();
         from(trigger);
@@ -46,31 +42,12 @@ export default (menu: HTMLElement, options: MenuOptions) =>
         event.preventDefault();
         if (refused && event.detail) return;
         if (!isOpen(menu)) pressed || from(trigger, event.detail ? undefined : 0);
-        else if (!pressed && !("hovered" in menu.dataset && performance.now() - hovered < 500)) menu.hidePopover();
+        else if (!pressed && !("hovered" in menu.dataset && event.timeStamp - Number(menu.dataset.hovered) < 500)) menu.hidePopover();
         if (menu.dataset.modal && menu.offsetWidth >= innerWidth - 20) menu.dataset.modal = "";
         delete menu.dataset.hovered;
         pressed = 0;
       });
-      const { hover, delay = 100, closeDelay = 0 } = trigger.dataset;
-      if (hover === undefined) return;
-      listen(trigger, "pointerenter", (event) => {
-        if (event.pointerType !== "mouse") return;
-        clearTimeout(leave);
-        wait = setTimeout(() => {
-          if (isOpen(menu)) return;
-          hovered = performance.now();
-          menu.dataset.hovered = "";
-          from(trigger);
-        }, +delay);
-      });
-      for (const area of [trigger, menu]) {
-        listen(area, "pointerleave", () => {
-          clearTimeout(wait);
-          clearTimeout(leave);
-          leave = setTimeout(() => "hovered" in menu.dataset && menu.hidePopover(), Math.max(+closeDelay, 50));
-        });
-        listen(area, "pointerenter", () => clearTimeout(leave));
-      }
+      listen(trigger, "show" as "toggle", () => from(trigger));
     });
     listen(document, "pointerup", (event) => {
       if (!pressed) return;

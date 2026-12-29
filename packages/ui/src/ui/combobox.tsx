@@ -23,15 +23,14 @@ interface Root {
   items: readonly unknown[];
   picked: readonly unknown[];
   text: string;
-  key(value: unknown): string;
-  label(value: unknown): string;
-  same(item: unknown, value: unknown): boolean;
   multiple: boolean;
   modal: boolean;
   options: ComboboxOptions;
 }
 
 const ComboboxContext = $context<Root>();
+
+const ComboboxText = $context<{ key(value: unknown): string; label(value: unknown): string; same(item: unknown, value: unknown): boolean }>();
 
 interface Field {
   disabled: boolean;
@@ -132,9 +131,6 @@ export function Combobox<Value, Multiple extends boolean = false>({
     items,
     picked,
     text: typed ?? (multiple || !picked.length ? "" : label(picked[0])),
-    key,
-    label,
-    same,
     multiple,
     modal,
     options: {
@@ -152,7 +148,9 @@ export function Combobox<Value, Multiple extends boolean = false>({
   const stored = picked.length || multiple ? picked.map((one) => ({ key: key(one), label: label(one), json: jsonOf(one) })) : [{ key: "", label: "", json: "null" }];
   return (
     <ComboboxContext.Provider value={root}>
-      <ComboboxField.Provider value={{ disabled, readOnly, required }}>{children}</ComboboxField.Provider>
+      <ComboboxText.Provider value={{ key, label, same }}>
+        <ComboboxField.Provider value={{ disabled, readOnly, required }}>{children}</ComboboxField.Provider>
+      </ComboboxText.Provider>
       <ChoiceStore
         id={`${id}-store`}
         first={stored}
@@ -182,7 +180,8 @@ export interface ComboboxValueProps {
 }
 
 export function ComboboxValue({ placeholder, children }: ComboboxValueProps) {
-  const { id, items, picked, multiple, key, label, parts } = $use(ComboboxContext);
+  const { id, items, picked, multiple, parts } = $use(ComboboxContext);
+  const { key, label } = $use(ComboboxText);
   const write = typeof children === "function" ? (children as (value: unknown) => Children) : undefined;
   const known = items.flatMap((item) => (isGroup(item) ? item.items : [item]));
   const rest = known.filter((item) => !picked.some((one) => key(one) === key(item)));
@@ -221,7 +220,8 @@ export function ComboboxValue({ placeholder, children }: ComboboxValueProps) {
 export type ComboboxTriggerProps = PartProps;
 
 export function ComboboxTrigger({ class: look, id: own, disabled, render, children, ...props }: ComboboxTriggerProps) {
-  const { id, parts, picked, key } = $use(ComboboxContext);
+  const { id, parts, picked } = $use(ComboboxContext);
+  const { key } = $use(ComboboxText);
   const { disabled: off, readOnly, required } = $use(ComboboxField);
   if (!parts.outside) parts.control = String(own ?? parts.control);
   return (
@@ -417,7 +417,9 @@ export function ComboboxList({ class: look, render, children, ...props }: Combob
 export type ComboboxItemProps = { render?: Render } & Omit<Props<"div">, "disabled"> & { value?: unknown; disabled?: boolean };
 
 export function ComboboxItem({ class: look, value = null, disabled = false, children, render, ...props }: ComboboxItemProps) {
-  const { picked, key, label, same } = $use(ComboboxContext);
+  const { picked } = $use(ComboboxContext);
+  const { key, label, same } = $use(ComboboxText);
+  const own = key(value);
   const shown = label(value);
   return (
     <Slot
@@ -425,9 +427,9 @@ export function ComboboxItem({ class: look, value = null, disabled = false, chil
       role="option"
       tabindex={-1}
       data-slot="combobox-item"
-      data-value={key(value)}
+      data-value={own}
       data-json={jsonOf(value)}
-      data-label={String(children) === shown ? undefined : shown}
+      data-label={shown === own ? undefined : shown}
       aria-selected={picked.some((one) => same(value, one))}
       {...props}
       class={cn(
@@ -515,7 +517,7 @@ export function ComboboxChips({ class: look, style, children, render, ...props }
 export type ComboboxChipProps = { render?: Render } & Props<"div"> & { showRemove?: boolean };
 
 export function ComboboxChip({ class: look, children, showRemove = true, render, ...props }: ComboboxChipProps) {
-  const { key } = $use(ComboboxContext);
+  const { key } = $use(ComboboxText);
   const { disabled, readOnly } = $use(ComboboxField);
   const turn = $use(Turn);
   return (

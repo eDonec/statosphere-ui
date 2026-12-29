@@ -10,7 +10,7 @@ export default defineConfig({
   testDir: "test/browser",
   outputDir: "../../test-results/browser",
   fullyParallel: true,
-  workers: !process.env.CI ? "50%" : engines.includes("webkit") && process.env.MOTION === "normal" ? 2 : "100%",
+  workers: process.env.CI ? "100%" : "50%",
   timeout: 10_000,
   expect: { timeout: 2_000 },
   reporter: [[process.env.CI ? "dot" : "list"], ["../../parity/tests/reporters/playwright.ts"], ["./test/waiting.ts"]],

@@ -30,7 +30,7 @@ conformance("Badge", Badge);
 conformance("BreadcrumbLink", BreadcrumbLink);
 conformance("ButtonGroupText", ButtonGroupText);
 conformance("Item", Item);
-conformance("Progress", Progress, { props: { value: 50 }, render: false });
+conformance("Progress", Progress, { state: ["aria-valuenow", "data-progressing"], props: { value: 50 }, render: false });
 conformance("ProgressTrack", ProgressTrack, { wrap: inProgress });
 conformance("ProgressIndicator", ProgressIndicator, { wrap: inProgress, render: false });
 conformance("ProgressLabel", ProgressLabel, { wrap: inProgress });

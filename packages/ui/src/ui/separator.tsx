@@ -21,7 +21,7 @@ export function Separator({ class: look, orientation = "horizontal", render, chi
       {children}
     </Part>
   ) : (
-    <div data-slot="separator" role="separator" {...props} class={own} aria-orientation={orientation} data-orientation={orientation}>
+    <div data-slot="separator" role="separator" aria-orientation={orientation} data-orientation={orientation} {...props} class={own}>
       {children}
     </div>
   );

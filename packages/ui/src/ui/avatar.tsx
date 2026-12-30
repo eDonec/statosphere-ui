@@ -24,7 +24,7 @@ export function Avatar({ class: look, size = "default", render, children, ...pro
       {children}
     </Part>
   ) : (
-    <span data-slot="avatar" use={imageStatus} {...props} class={own} data-size={size}>
+    <span data-slot="avatar" use={imageStatus} data-size={size} {...props} class={own}>
       {children}
     </span>
   );

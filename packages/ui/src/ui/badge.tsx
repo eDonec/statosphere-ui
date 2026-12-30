@@ -32,7 +32,7 @@ export function Badge({
       {children}
     </Part>
   ) : (
-    <span data-slot="badge" {...props} data-variant={variant} class={`${own} ${looks.variant[variant]}`}>
+    <span data-slot="badge" data-variant={variant} {...props} class={`${own} ${looks.variant[variant]}`}>
       {children}
     </span>
   );

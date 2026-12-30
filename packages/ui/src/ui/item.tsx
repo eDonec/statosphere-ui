@@ -53,7 +53,7 @@ export function Item({
       {children}
     </Part>
   ) : (
-    <div data-slot="item" {...props} data-variant={variant} data-size={size} class={`${own} ${looks.variant[variant]} ${looks.size[size]}`}>
+    <div data-slot="item" data-variant={variant} data-size={size} {...props} class={`${own} ${looks.variant[variant]} ${looks.size[size]}`}>
       {children}
     </div>
   );
@@ -73,7 +73,7 @@ const itemMediaVariants = variants(mediaBase, { variants: mediaLooks, defaults: 
 
 export function ItemMedia({ class: look, variant = "default", ...props }: Props<"div"> & VariantProps<typeof itemMediaVariants>) {
   const own = cn(mediaBase, look);
-  return <div data-slot="item-media" {...props} data-variant={variant} class={`${own} ${mediaLooks.variant[variant]}`} />;
+  return <div data-slot="item-media" data-variant={variant} {...props} class={`${own} ${mediaLooks.variant[variant]}`} />;
 }
 
 export function ItemContent({ class: look, ...props }: Props<"div">) {

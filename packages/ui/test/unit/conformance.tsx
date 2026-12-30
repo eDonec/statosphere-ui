@@ -11,6 +11,7 @@ interface Options {
   wrap?: (element: JSX.Element) => JSX.Element;
   render?: Drawn;
   inner?: string;
+  state?: string[];
 }
 
 type Given = Record<string, unknown>;
@@ -44,6 +45,9 @@ export const WrappedRoot = (given: RenderProps) => (
   </div>
 );
 
+const own = /^(class|style|data-testid|data-enhanced|data-[a-z])$/;
+const flags = /^(autofocus|disabled|hidden|inert|open|readonly|required)$/;
+
 const tagWith = (html: string, name: string, value: string): string => {
   const tag = new RegExp(`<[a-z]+[^>]*\\b${name}="${value}"[^>]*>`).exec(html)?.[0];
   assert.ok(tag, `No element has ${name}="${value}" in ${html}`);
@@ -56,7 +60,7 @@ const holding = (html: string, name: string): string => {
   return tag;
 };
 
-export function conformance(name: string, component: Component, { props = {}, wrap = (element) => element, render, inner }: Options = {}): void {
+export function conformance(name: string, component: Component, { props = {}, wrap = (element) => element, render, inner, state = [] }: Options = {}): void {
   const Part = component as unknown as Open;
   const show = async (own: Record<string, unknown>) => (await renderHtml(wrap(<Part {...props} {...own} />))).html;
 
@@ -77,6 +81,18 @@ export function conformance(name: string, component: Component, { props = {}, wr
     test("applies the class", async () => {
       const html = await show({ "data-testid": "root", class: "test-class" });
       assert.match(inner ? holding(html, inner) : tagWith(html, "data-testid", "root"), / class="[^"]*\btest-class\b/);
+    });
+
+    test("lets the page replace each attribute that it sets", async () => {
+      const root = tagWith(await show({ "data-testid": "root" }), "data-testid", "root");
+      const kept: string[] = [];
+      for (const [, attribute] of root.matchAll(/ ([a-z][\w-]*)(?=[ =>/])/g)) {
+        if (!attribute || own.test(attribute) || state.includes(attribute)) continue;
+        const flag = flags.test(attribute);
+        const given = tagWith(await show({ "data-testid": "root", [attribute]: flag ? false : "x1" }), "data-testid", "root");
+        if (flag ? new RegExp(` ${attribute}[ =>]`).test(given) : !given.includes(` ${attribute}="x1"`)) kept.push(attribute);
+      }
+      assert.deepEqual([name, ...kept], [name]);
     });
 
     if (!render) return;

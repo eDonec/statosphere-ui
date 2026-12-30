@@ -70,7 +70,7 @@ export function CollapsibleTrigger({ disabled: own = false, nativeButton = true,
   return (
     <Slot
       of={render ?? <button />}
-      type={render ? undefined : "button"}
+      type={nativeButton ? "button" : undefined}
       data-slot="collapsible-trigger"
       data-collapsible-trigger=""
       data-panel-open={open ? "" : undefined}

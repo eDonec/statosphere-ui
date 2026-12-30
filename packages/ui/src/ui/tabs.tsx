@@ -110,7 +110,7 @@ export function TabsTrigger({ class: look, value, disabled = false, nativeButton
   return (
     <Slot
       of={render ?? <button />}
-      type={render ? undefined : "button"}
+      type={nativeButton ? "button" : undefined}
       role="tab"
       use={nativeButton ? undefined : asButton}
       id={idOf(id, "tab", value)}

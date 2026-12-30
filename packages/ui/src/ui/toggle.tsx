@@ -48,7 +48,7 @@ export function Toggle({
   return (
     <Slot
       of={render ?? <button />}
-      type={render ? undefined : "button"}
+      type="button"
       data-slot="toggle"
       {...props}
       aria-pressed={on}

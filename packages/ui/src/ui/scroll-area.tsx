@@ -49,7 +49,8 @@ export function ScrollBar({ class: look, orientation = "vertical", keepMounted =
   );
   return (
     <Slot
-      of={render ?? <div hidden />}
+      of={render ?? <div />}
+      hidden
       data-slot="scroll-area-scrollbar"
       data-scrollbar=""
       data-orientation={orientation}

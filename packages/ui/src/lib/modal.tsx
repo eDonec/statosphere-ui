@@ -65,7 +65,7 @@ export function ModalTrigger({ handle, modal, nativeButton = true, payload, disa
   return (
     <Slot
       of={render ?? <button />}
-      type={render ? undefined : "button"}
+      type={nativeButton ? "button" : undefined}
       aria-haspopup="dialog"
       aria-expanded="false"
       aria-controls={id}
@@ -90,7 +90,7 @@ export function ModalClose({ nativeButton = true, disabled, render, children, ..
   return (
     <Slot
       of={render ?? <button />}
-      type={render ? undefined : "button"}
+      type={nativeButton ? "button" : undefined}
       role={nativeButton ? undefined : "button"}
       use={nativeButton ? undefined : asButton}
       disabled={nativeButton && disabled}

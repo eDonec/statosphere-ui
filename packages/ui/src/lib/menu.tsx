@@ -103,7 +103,7 @@ export function MenuTrigger({ handle, nativeButton = true, payload, openOnHover 
   return (
     <Slot
       of={render ?? <button />}
-      type={render ? undefined : "button"}
+      type={nativeButton ? "button" : undefined}
       id={handle ? undefined : `${id}-trigger`}
       role={bar ? "menuitem" : nativeButton ? undefined : "button"}
       disabled={(nativeButton && (disabled || off)) || undefined}

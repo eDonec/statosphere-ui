@@ -29,7 +29,7 @@ export function Badge({
 }: Props<"span"> & VariantProps<typeof badgeVariants> & { render?: Render }) {
   const own = cn(base, look);
   return (
-    <Slot of={render ?? <span />} data-slot="badge" {...props} data-variant={variant} class={`${own} ${looks.variant[variant]}`}>
+    <Slot of={render ?? <span />} data-slot="badge" data-variant={variant} {...props} class={`${own} ${looks.variant[variant]}`}>
       {children}
     </Slot>
   );

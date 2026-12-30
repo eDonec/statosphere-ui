@@ -265,7 +265,7 @@ const accents = [
 function ChatTabs({ children }: { children?: Children }) {
   let tab = $state("general");
   return (
-    <>
+    <div class="flex flex-col gap-4">
       <NativeSelect value={tab} onChange={(event) => (tab = event.currentTarget.value)} class="w-full md:hidden">
         <NativeSelectOption value="general">General</NativeSelectOption>
         <NativeSelectOption value="notifications">Notifications</NativeSelectOption>
@@ -275,7 +275,7 @@ function ChatTabs({ children }: { children?: Children }) {
       <Tabs value={tab} onValueChange={(next) => (tab = String(next))}>
         {children}
       </Tabs>
-    </>
+    </div>
   );
 }
 
@@ -294,8 +294,7 @@ function DialogChatSettings() {
               language, voice, personality, and custom instructions.
             </DialogDescription>
           </DialogHeader>
-          <div class="flex flex-col gap-4">
-            <ChatTabs>
+          <ChatTabs>
               <TabsList class="hidden w-full md:flex">
                 <TabsTrigger value="general">General</TabsTrigger>
                 <TabsTrigger value="notifications">Notifications</TabsTrigger>
@@ -571,7 +570,6 @@ function DialogChatSettings() {
                 </TabsContent>
               </div>
             </ChatTabs>
-          </div>
         </DialogContent>
       </Dialog>
     </Example>

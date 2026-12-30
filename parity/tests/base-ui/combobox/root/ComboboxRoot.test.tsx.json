@@ -306,10 +306,10 @@
       "ported": "packages/ui/test/browser/controlled.test.ts > Combobox from the page > the text comes from the first value and follows it"
     },
     "<Combobox.Root /> > input value synchronization > re-derives input when items array changes": {
-      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > rows that change > the text follows a new name of the value, also when the row comes later"
+      "ported": "packages/ui/test/browser/changing-rows.test.ts > rows that the page changes > the text of a Combobox follows the new name of its value"
     },
     "<Combobox.Root /> > input value synchronization > restores derived input after items load asynchronously": {
-      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > rows that change > the text follows a new name of the value, also when the row comes later"
+      "ported": "packages/ui/test/browser/changing-rows.test.ts > rows that the page changes > a value that is its own text stays in the field while its rows come and go"
     },
     "<Combobox.Root /> > prop: grid > sets grid roles when grid is enabled and rows are used": {
       "excluded": "A grid needs `Combobox.Row`, which shadcn/ui does not export."

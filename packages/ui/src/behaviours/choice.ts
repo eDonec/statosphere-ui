@@ -120,7 +120,7 @@ export function choice({ store, list, signal, render, show, hide, isOpen, fixed,
     if (gone) commit(store.multiple ? kept.filter(optionOf) : [first.find(optionOf) ?? ""]);
     else update();
   });
-  rows.observe(list, { childList: true, subtree: true });
+  rows.observe(list, { childList: true, subtree: true, attributeFilter: ["data-label"] });
   const popup = list.closest<HTMLElement>("[popover]");
   popup?.addEventListener(
     "toggle",

@@ -39,14 +39,14 @@ export const PopoverLeftByAlign = () => (
 export const PopoverRightBySide = () => (
   <Popover>
     <PopoverTrigger data-testid="trigger" class="fixed! h-[36px]! w-[72px]!">Trigger</PopoverTrigger>
-    <PopoverContent data-testid="content" class="h-[24px]! min-h-0! w-[52px]! min-w-0! overflow-hidden p-0!" side="right" align="start" sideOffset={(data) => { record("data", data.side, data.align); return 0; }}>Popup</PopoverContent>
+    <PopoverContent data-testid="content" class="h-[120px]! min-h-0! w-[52px]! min-w-0! overflow-hidden p-0!" side="right" align="start" sideOffset={(data) => { record("data", data.side, data.align); return 0; }}>Popup</PopoverContent>
   </Popover>
 );
 
 export const PopoverRightByAlign = () => (
   <Popover>
     <PopoverTrigger data-testid="trigger" class="fixed! h-[36px]! w-[72px]!">Trigger</PopoverTrigger>
-    <PopoverContent data-testid="content" class="h-[24px]! min-h-0! w-[52px]! min-w-0! overflow-hidden p-0!" side="right" align="start" alignOffset={(data) => { record("data", data.side, data.align); return 0; }}>Popup</PopoverContent>
+    <PopoverContent data-testid="content" class="h-[120px]! min-h-0! w-[52px]! min-w-0! overflow-hidden p-0!" side="right" align="start" alignOffset={(data) => { record("data", data.side, data.align); return 0; }}>Popup</PopoverContent>
   </Popover>
 );
 
@@ -95,14 +95,14 @@ export const DropdownMenuLeftByAlign = () => (
 export const DropdownMenuRightBySide = () => (
   <DropdownMenu>
     <DropdownMenuTrigger data-testid="trigger" class="fixed! h-[36px]! w-[72px]!">Trigger</DropdownMenuTrigger>
-    <DropdownMenuContent data-testid="content" class="h-[24px]! min-h-0! w-[52px]! min-w-0! overflow-hidden p-0!" side="right" align="start" sideOffset={(data) => { record("data", data.side, data.align); return 0; }}>Popup</DropdownMenuContent>
+    <DropdownMenuContent data-testid="content" class="h-[120px]! min-h-0! w-[52px]! min-w-0! overflow-hidden p-0!" side="right" align="start" sideOffset={(data) => { record("data", data.side, data.align); return 0; }}>Popup</DropdownMenuContent>
   </DropdownMenu>
 );
 
 export const DropdownMenuRightByAlign = () => (
   <DropdownMenu>
     <DropdownMenuTrigger data-testid="trigger" class="fixed! h-[36px]! w-[72px]!">Trigger</DropdownMenuTrigger>
-    <DropdownMenuContent data-testid="content" class="h-[24px]! min-h-0! w-[52px]! min-w-0! overflow-hidden p-0!" side="right" align="start" alignOffset={(data) => { record("data", data.side, data.align); return 0; }}>Popup</DropdownMenuContent>
+    <DropdownMenuContent data-testid="content" class="h-[120px]! min-h-0! w-[52px]! min-w-0! overflow-hidden p-0!" side="right" align="start" alignOffset={(data) => { record("data", data.side, data.align); return 0; }}>Popup</DropdownMenuContent>
   </DropdownMenu>
 );
 
@@ -151,14 +151,14 @@ export const TooltipLeftByAlign = () => (
 export const TooltipRightBySide = () => (
   <Tooltip>
     <TooltipTrigger data-testid="trigger" delay={0} class="fixed! h-[36px]! w-[72px]!">Trigger</TooltipTrigger>
-    <TooltipContent data-testid="content" class="h-[24px]! min-h-0! w-[52px]! min-w-0! overflow-hidden p-0!" side="right" align="start" sideOffset={(data) => { record("data", data.side, data.align); return 0; }}>Popup</TooltipContent>
+    <TooltipContent data-testid="content" class="h-[120px]! min-h-0! w-[52px]! min-w-0! overflow-hidden p-0!" side="right" align="start" sideOffset={(data) => { record("data", data.side, data.align); return 0; }}>Popup</TooltipContent>
   </Tooltip>
 );
 
 export const TooltipRightByAlign = () => (
   <Tooltip>
     <TooltipTrigger data-testid="trigger" delay={0} class="fixed! h-[36px]! w-[72px]!">Trigger</TooltipTrigger>
-    <TooltipContent data-testid="content" class="h-[24px]! min-h-0! w-[52px]! min-w-0! overflow-hidden p-0!" side="right" align="start" alignOffset={(data) => { record("data", data.side, data.align); return 0; }}>Popup</TooltipContent>
+    <TooltipContent data-testid="content" class="h-[120px]! min-h-0! w-[52px]! min-w-0! overflow-hidden p-0!" side="right" align="start" alignOffset={(data) => { record("data", data.side, data.align); return 0; }}>Popup</TooltipContent>
   </Tooltip>
 );
 
@@ -207,14 +207,14 @@ export const HoverCardLeftByAlign = () => (
 export const HoverCardRightBySide = () => (
   <HoverCard>
     <HoverCardTrigger data-testid="trigger" href="#" delay={0} class="fixed! h-[36px]! w-[72px]!">Trigger</HoverCardTrigger>
-    <HoverCardContent data-testid="content" class="h-[24px]! min-h-0! w-[52px]! min-w-0! overflow-hidden p-0!" side="right" align="start" sideOffset={(data) => { record("data", data.side, data.align); return 0; }}>Popup</HoverCardContent>
+    <HoverCardContent data-testid="content" class="h-[120px]! min-h-0! w-[52px]! min-w-0! overflow-hidden p-0!" side="right" align="start" sideOffset={(data) => { record("data", data.side, data.align); return 0; }}>Popup</HoverCardContent>
   </HoverCard>
 );
 
 export const HoverCardRightByAlign = () => (
   <HoverCard>
     <HoverCardTrigger data-testid="trigger" href="#" delay={0} class="fixed! h-[36px]! w-[72px]!">Trigger</HoverCardTrigger>
-    <HoverCardContent data-testid="content" class="h-[24px]! min-h-0! w-[52px]! min-w-0! overflow-hidden p-0!" side="right" align="start" alignOffset={(data) => { record("data", data.side, data.align); return 0; }}>Popup</HoverCardContent>
+    <HoverCardContent data-testid="content" class="h-[120px]! min-h-0! w-[52px]! min-w-0! overflow-hidden p-0!" side="right" align="start" alignOffset={(data) => { record("data", data.side, data.align); return 0; }}>Popup</HoverCardContent>
   </HoverCard>
 );
 
@@ -263,14 +263,14 @@ export const SelectLeftByAlign = () => (
 export const SelectRightBySide = () => (
   <Select>
     <SelectTrigger data-testid="trigger" aria-label="Letter" class="fixed! h-[36px]! w-[72px]!"><SelectValue placeholder="Trigger" /></SelectTrigger>
-    <SelectContent data-testid="content" class="h-[24px]! min-h-0! w-[52px]! min-w-0! overflow-hidden p-0!" alignItemWithTrigger={false} side="right" align="start" sideOffset={(data) => { record("data", data.side, data.align); return 0; }}><SelectItem value="a">A</SelectItem></SelectContent>
+    <SelectContent data-testid="content" class="h-[120px]! min-h-0! w-[52px]! min-w-0! overflow-hidden p-0!" alignItemWithTrigger={false} side="right" align="start" sideOffset={(data) => { record("data", data.side, data.align); return 0; }}><SelectItem value="a">A</SelectItem></SelectContent>
   </Select>
 );
 
 export const SelectRightByAlign = () => (
   <Select>
     <SelectTrigger data-testid="trigger" aria-label="Letter" class="fixed! h-[36px]! w-[72px]!"><SelectValue placeholder="Trigger" /></SelectTrigger>
-    <SelectContent data-testid="content" class="h-[24px]! min-h-0! w-[52px]! min-w-0! overflow-hidden p-0!" alignItemWithTrigger={false} side="right" align="start" alignOffset={(data) => { record("data", data.side, data.align); return 0; }}><SelectItem value="a">A</SelectItem></SelectContent>
+    <SelectContent data-testid="content" class="h-[120px]! min-h-0! w-[52px]! min-w-0! overflow-hidden p-0!" alignItemWithTrigger={false} side="right" align="start" alignOffset={(data) => { record("data", data.side, data.align); return 0; }}><SelectItem value="a">A</SelectItem></SelectContent>
   </Select>
 );
 

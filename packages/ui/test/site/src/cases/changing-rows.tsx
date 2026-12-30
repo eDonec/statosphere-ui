@@ -1,4 +1,4 @@
-import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList, ComboboxTrigger } from "@statosphere/ui/combobox";
+import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList, ComboboxTrigger, ComboboxValue } from "@statosphere/ui/combobox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@statosphere/ui/select";
 import { record } from "../record";
 
@@ -65,6 +65,11 @@ const compared = (item: Country, value: Country) => {
 
 export const ComboboxLoaded = () => {
   let items = $state<Country[]>([]);
+  $effect(() => {
+    const change = () => (items = countries);
+    addEventListener("change-rows", change);
+    return () => removeEventListener("change-rows", change);
+  });
   return (
     <div>
       <Combobox value={countries[0]!} inputValue="" filter={null} itemToStringLabel={(item) => item.label} isItemEqualToValue={compared}>
@@ -73,7 +78,6 @@ export const ComboboxLoaded = () => {
           <ComboboxList>{items.map((item) => <ComboboxItem key={item.code} value={item}>{item.label}</ComboboxItem>)}</ComboboxList>
         </ComboboxContent>
       </Combobox>
-      <button type="button" onClick={() => (items = countries)}>Load</button>
     </div>
   );
 };
@@ -82,6 +86,11 @@ export const ComboboxLoadedInside = () => {
   let items = $state<Country[]>([]);
   let value = $state<Country | null>(null);
   let text = $state("");
+  $effect(() => {
+    const change = () => (items = countries);
+    addEventListener("change-rows", change);
+    return () => removeEventListener("change-rows", change);
+  });
   return (
     <div>
       <Combobox
@@ -100,13 +109,17 @@ export const ComboboxLoadedInside = () => {
           <ComboboxList>{items.map((item) => <ComboboxItem key={item.code} value={item}>{item.label}</ComboboxItem>)}</ComboboxList>
         </ComboboxContent>
       </Combobox>
-      <button type="button" onClick={() => (items = countries)}>Load</button>
     </div>
   );
 };
 
 export const ComboboxEmptied = () => {
   let items = $state(["Apple", "Banana"]);
+  $effect(() => {
+    const change = () => (items = []);
+    addEventListener("change-rows", change);
+    return () => removeEventListener("change-rows", change);
+  });
   return (
     <div>
       <Combobox defaultOpen filter={null}>
@@ -116,7 +129,6 @@ export const ComboboxEmptied = () => {
           <ComboboxList>{items.map((item) => <ComboboxItem key={item} value={item}>{item}</ComboboxItem>)}</ComboboxList>
         </ComboboxContent>
       </Combobox>
-      <button type="button" onClick={() => (items = [])}>Empty</button>
     </div>
   );
 };
@@ -130,5 +142,77 @@ export const ComboboxRowsOnly = () => {
         <ComboboxList>{["Apple", "Banana", "Cherry"].map((item) => <ComboboxItem key={item} value={item}>{item}</ComboboxItem>)}</ComboboxList>
       </ComboboxContent>
     </Combobox>
+  );
+};
+
+interface Letter {
+  value: string;
+  label: string;
+}
+
+const letters: Letter[] = [
+  { value: "a", label: "Apple" },
+  { value: "b", label: "Banana" },
+];
+const renamed: Letter[] = [
+  { value: "a", label: "Apricot" },
+  { value: "b", label: "Banana" },
+  { value: "c", label: "Cherry" },
+];
+const renamedAgain: Letter[] = [
+  { value: "a", label: "Ambrosia" },
+  { value: "b", label: "Blue Java" },
+  { value: "c", label: "Clementine" },
+];
+
+export const ComboboxRenamed = () => {
+  let items = $state(letters);
+  let value = $state<Letter | null>(letters[0]!);
+  return (
+    <div>
+      <button type="button" onClick={() => { items = renamed; value = renamed[0]!; }}>Rename</button>
+      <button type="button" onClick={() => { items = renamedAgain; value = renamedAgain[0]!; }}>Rename again</button>
+      <Combobox value={value} onValueChange={(next) => (value = next)} filter={null}>
+        <ComboboxInput aria-label="Fruit" />
+        <ComboboxContent>
+          <ComboboxList>{items.map((item) => <ComboboxItem key={item.value} value={item}>{item.label}</ComboboxItem>)}</ComboboxList>
+        </ComboboxContent>
+      </Combobox>
+    </div>
+  );
+};
+
+export const ComboboxRenamedInside = () => {
+  let items = $state(letters);
+  let value = $state<Letter | null>(letters[0]!);
+  return (
+    <div>
+      <button type="button" onClick={() => (items = renamed)}>Rename</button>
+      <button type="button" onClick={() => (value = renamed[2]!)}>Choose c</button>
+      <button type="button" onClick={() => (value = null)}>Clear</button>
+      <Combobox value={value} onValueChange={(next) => (value = next)} filter={null}>
+        <ComboboxTrigger aria-label="Fruit"><ComboboxValue /></ComboboxTrigger>
+        <ComboboxContent>
+          <ComboboxInput showTrigger={false} aria-label="Search" />
+          <ComboboxList>{items.map((item) => <ComboboxItem key={item.value} value={item}>{item.label}</ComboboxItem>)}</ComboboxList>
+        </ComboboxContent>
+      </Combobox>
+    </div>
+  );
+};
+
+export const ComboboxTextLate = () => {
+  let items = $state<string[]>([]);
+  return (
+    <div>
+      <button type="button" onClick={() => (items = ["apple", "banana", "bread"])}>Load</button>
+      <button type="button" onClick={() => (items = ["banana"])}>Load one</button>
+      <Combobox value="banana" filter={null}>
+        <ComboboxInput aria-label="Fruit" />
+        <ComboboxContent>
+          <ComboboxList>{items.map((item) => <ComboboxItem key={item} value={item}>{item}</ComboboxItem>)}</ComboboxList>
+        </ComboboxContent>
+      </Combobox>
+    </div>
   );
 };

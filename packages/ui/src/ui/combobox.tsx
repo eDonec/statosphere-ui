@@ -5,7 +5,9 @@ import noText from "../behaviours/no-text.client";
 import shield from "../behaviours/shield.client";
 import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
-import { type Change, ChoiceStore, isText, jsonOf, keyOf, labelOf, listed, type Stored, type StoreProps, textOf } from "../lib/listbox";
+import { type Change, ChoiceStore, jsonOf, labelOf, listed, type Stored, type StoreProps } from "../lib/listbox";
+import { NameValues } from "../lib/name-by";
+import { isText, keyOf, wordsOf } from "../lib/value";
 import { MenuGroup, MenuLabel } from "../lib/menu";
 import { colored, MenuColor } from "../lib/menu-color";
 import { type Placement, offsets, placed } from "../lib/placement";
@@ -130,7 +132,7 @@ export function Combobox<Value, Multiple extends boolean = false>({
   let typed = $state(inputValue ?? defaultInputValue);
   let begin = $state(open ?? defaultOpen);
   const key = (one: unknown): string => (one !== null && itemToStringValue ? itemToStringValue(one as Value) : keyOf(one));
-  const label = (one: unknown): string => (one === null ? "" : itemToStringLabel ? itemToStringLabel(one as Value) : textOf(labelOf(one, undefined), keyOf(one)));
+  const label = (one: unknown): string => (one === null ? "" : itemToStringLabel ? itemToStringLabel(one as Value) : wordsOf(one));
   const same = (item: unknown, one: unknown): boolean => (isItemEqualToValue && item !== null ? isItemEqualToValue(item as Value, one as Value) : key(item) === key(one));
   const nodes = (items as readonly unknown[]).flatMap((item) => (isGroup(item) ? item.items : [item])).map((one) => ({ key: key(one), label: label(one), item: one }));
   const options: ComboboxOptions = {
@@ -184,6 +186,7 @@ export function Combobox<Value, Multiple extends boolean = false>({
         onInputValueChange={onInputValueChange}
         onItemHighlighted={onItemHighlighted}
       />
+      {(itemToStringLabel || itemToStringValue) && <NameValues id={`${id}-store`} toLabel={itemToStringLabel as ((value: unknown) => string) | undefined} toKey={itemToStringValue as ((value: unknown) => string) | undefined} />}
       {filter && <FilterItems id={`${id}-store`} filter={filter as ItemFilter<unknown>} itemToString={itemToStringLabel as ((item: unknown) => string) | undefined} />}
     </ComboboxContext.Provider>
   );

@@ -1,3 +1,4 @@
+import type { Naming } from "../lib/name-by";
 import { alone } from "./alone";
 import { choice, isOff as off, labelled, nameOf, optionAt } from "./choice";
 import type { Sieved } from "../lib/filter-by";
@@ -33,7 +34,7 @@ export default (popup: HTMLElement, { plain, auto, still, quiet, whole, inline, 
   const collator = new Intl.Collator(locale ?? (document.documentElement.lang || undefined), { usage: "search", sensitivity: "base", ignorePunctuation: true });
   const list = inline ? popup : popup.querySelector<HTMLElement>("[role=listbox]")!;
   const input = partsOf("data-input-of", id!).at(-1) as HTMLInputElement;
-  const store = document.getElementById(`${id}-store`) as HTMLSelectElement;
+  const store = document.getElementById(`${id}-store`) as Naming;
   const triggers = partsOf("popovertarget", id!) as HTMLButtonElement[];
   const clears = partsOf("data-clear-of", id!);
   const chips = partsOf("data-chips-of", id!)[0];

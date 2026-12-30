@@ -1,3 +1,4 @@
+import type { Naming } from "../lib/name-by";
 import { choice, isOff as off, labelled, nameOf, optionAt } from "./choice";
 import { partsOf } from "./parts";
 import { isRtl, resized } from "./place";
@@ -22,7 +23,7 @@ export default (list: HTMLElement, { plain, last, of: id }: SelectOptions) => {
   const typing = typeahead();
   const popup = list.parentElement!;
   const trigger = partsOf("popovertarget", id!)[0] as HTMLButtonElement;
-  const store = document.getElementById(`${id}-store`) as HTMLSelectElement;
+  const store = document.getElementById(`${id}-store`) as Naming;
   const shown = trigger.querySelector<HTMLElement>("[data-shown]");
   const arrows = [...popup.querySelectorAll<HTMLElement>("[data-scroll]")];
   let pressed = 0;

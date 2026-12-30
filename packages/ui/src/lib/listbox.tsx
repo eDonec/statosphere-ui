@@ -1,5 +1,6 @@
 import type { Children } from "statosphere";
 import type { Props } from "./props";
+import { isText, keyOf } from "./value";
 
 export type Items<Value> = Readonly<Record<string, Children>> | readonly { value: Value; label: Children }[];
 export type Groups<Value> = readonly { [name: string]: unknown; items: readonly { value: Value; label: Children }[] }[];
@@ -7,14 +8,7 @@ export type Groups<Value> = readonly { [name: string]: unknown; items: readonly 
 export const flat = <Value,>(items: Items<Value> | Groups<Value> | undefined): Items<Value> | undefined =>
   Array.isArray(items) && items[0] && "items" in items[0] ? (items as Groups<Value>).flatMap((group) => group.items) : (items as Items<Value> | undefined);
 
-const field = (value: unknown, name: "value" | "label"): unknown => (value && typeof value === "object" && name in value ? (value as Record<string, unknown>)[name] : undefined);
-
-export function keyOf(value: unknown): string {
-  const inner = field(value, "value");
-  const own = inner === undefined ? value : inner;
-  if (own === null || own === undefined) return "";
-  return typeof own === "object" ? JSON.stringify(own) : String(own);
-}
+const field = (value: unknown, name: "label"): unknown => (value && typeof value === "object" && name in value ? (value as Record<string, unknown>)[name] : undefined);
 
 export function labelOf<Value>(value: Value, items: Items<Value> | undefined): Children | undefined {
   const own = field(value, "label");
@@ -26,21 +20,12 @@ export function labelOf<Value>(value: Value, items: Items<Value> | undefined): C
 export const namesOf = (items: Items<unknown> | undefined): Readonly<Record<string, string>> =>
   Object.fromEntries((Array.isArray(items) ? items.map(({ value, label }) => [keyOf(value), label]) : Object.entries(items ?? {}).map(([key, label]) => [key === "null" ? "" : key, label])).map(([key, label]) => [key, isText(label) ? `${label}` : ""]));
 
-export function nameIn(value: unknown, names: Readonly<Record<string, string>>): string | undefined {
-  const own = field(value, "label");
-  return own === undefined ? names[keyOf(value)] : isText(own) ? `${own}` : "";
-}
-
 export type Held = string | number | boolean | null;
 
 export const listed = (value: unknown, multiple: boolean): readonly Held[] => (multiple ? ((value ?? []) as readonly Held[]) : value === null ? [] : [value as Held]);
 
-export const isText = (label: unknown): label is string | number => typeof label === "string" || typeof label === "number";
-
 export const jsonOf = (value: unknown): string | undefined =>
   typeof value === "string" ? undefined : JSON.stringify(value, (name, part: unknown) => (name === "label" && typeof part === "object" ? undefined : part));
-
-export const textOf = (label: unknown, key: string): string => (isText(label) ? String(label) : key);
 
 export type Change<Value> = (value: Value, event: Event) => void;
 

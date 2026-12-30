@@ -329,3 +329,84 @@ export const ComboboxManyNone = () => {
     </div>
   );
 };
+
+type Stranger = { value?: string; label?: string; code?: string } | number | null;
+
+const strangers: Stranger[] = [{ value: "jp", label: "Japan" }, { value: "no" }, { code: "PE" }, { code: "CL" }, 7, null];
+
+const read = (event: SubmitEvent) => {
+  event.preventDefault();
+  record("submit", new FormData(event.currentTarget as HTMLFormElement).getAll("country"));
+};
+
+export const SelectStrangers = () => {
+  let at = $state(0);
+  return (
+    <form onSubmit={read}>
+      <Select name="country" value={strangers[at] ?? null}>
+        <SelectTrigger aria-label="Country"><SelectValue /></SelectTrigger>
+        <SelectContent><SelectItem value="ca">Canada</SelectItem></SelectContent>
+      </Select>
+      <button type="button" onClick={() => (at = (at + 1) % strangers.length)}>Other</button>
+      <button type="submit">Send</button>
+    </form>
+  );
+};
+
+export const ComboboxStrangers = () => {
+  let at = $state(0);
+  return (
+    <form onSubmit={read}>
+      <Combobox name="country" value={strangers[at] ?? null}>
+        <ComboboxInput aria-label="Country" />
+        <ComboboxContent><ComboboxList><ComboboxItem value="ca">Canada</ComboboxItem></ComboboxList></ComboboxContent>
+      </Combobox>
+      <button type="button" onClick={() => (at = (at + 1) % strangers.length)}>Other</button>
+      <button type="submit">Send</button>
+    </form>
+  );
+};
+
+export const SelectSeveralStrangers = () => {
+  let held = $state<{ code: string }[]>([]);
+  return (
+    <form onSubmit={read}>
+      <Select name="country" multiple value={held}>
+        <SelectTrigger aria-label="Country"><SelectValue /></SelectTrigger>
+        <SelectContent><SelectItem value="ca">Canada</SelectItem></SelectContent>
+      </Select>
+      <button type="button" onClick={() => (held = [{ code: "PE" }, { code: "CL" }])}>Other</button>
+      <button type="submit">Send</button>
+    </form>
+  );
+};
+
+const peru = { code: "PE", country: "Peru" };
+
+export const SelectNamedStranger = () => {
+  let held = $state<Country | null>(null);
+  return (
+    <form onSubmit={read}>
+      <Select name="country" value={held} itemToStringLabel={(one) => one.country} itemToStringValue={(one) => one.code}>
+        <SelectTrigger aria-label="Country"><SelectValue /></SelectTrigger>
+        <SelectContent><SelectItem value={canada}>Canada</SelectItem></SelectContent>
+      </Select>
+      <button type="button" onClick={() => (held = peru)}>Other</button>
+      <button type="submit">Send</button>
+    </form>
+  );
+};
+
+export const ComboboxNamedStranger = () => {
+  let held = $state<Country | null>(null);
+  return (
+    <form onSubmit={read}>
+      <Combobox name="country" items={[canada]} value={held} itemToStringLabel={(one) => one.country} itemToStringValue={(one) => one.code}>
+        <ComboboxInput aria-label="Country" />
+        <ComboboxContent><ComboboxList><ComboboxItem value={canada}>Canada</ComboboxItem></ComboboxList></ComboboxContent>
+      </Combobox>
+      <button type="button" onClick={() => (held = peru)}>Other</button>
+      <button type="submit">Send</button>
+    </form>
+  );
+};

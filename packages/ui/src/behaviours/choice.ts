@@ -1,3 +1,5 @@
+import type { Naming } from "../lib/name-by";
+import { keyOf, wordsOf } from "../lib/value";
 import { write as patch } from "../lib/write";
 import { ended } from "./ended";
 import { partsOf } from "./parts";
@@ -18,7 +20,7 @@ export const optionAt = (node: EventTarget | null): HTMLElement | null => (node 
 export const isOff = (option: Element): boolean => option.ariaDisabled === "true";
 
 export interface ChoiceOptions {
-  store: HTMLSelectElement;
+  store: Naming;
   list: HTMLElement;
   signal: AbortSignal;
   render(): void;
@@ -79,7 +81,12 @@ export function choice({ store, list, signal, render, show, hide, isOpen, fixed,
     write(
       all.map((one) => {
         const json = JSON.stringify(one);
-        return options().find((option) => (option.dataset.json ?? JSON.stringify(option.dataset.value)) === json)?.dataset.value ?? [...jsons].find(([, own]) => own === json)?.[0] ?? (one === null ? "" : String(one));
+        const known = options().find((option) => (option.dataset.json ?? JSON.stringify(option.dataset.value)) === json)?.dataset.value ?? [...jsons].find(([, own]) => own === json)?.[0];
+        if (known !== undefined || one === null) return known ?? "";
+        const { key = keyOf(one), label = wordsOf(one) } = store.naming?.(one) ?? {};
+        jsons.set(key, json);
+        labels.set(key, label);
+        return key;
       }),
     );
   };

@@ -3,7 +3,9 @@ import { type Children, Slot } from "statosphere";
 import select from "../behaviours/select.client";
 import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
-import { type Change, ChoiceStore, flat, type Groups, type Items, isText, jsonOf, keyOf, labelOf, listed, nameIn, namesOf, type Stored, type StoreProps } from "../lib/listbox";
+import { type Change, ChoiceStore, flat, type Groups, type Items, jsonOf, labelOf, listed, namesOf, type Stored, type StoreProps } from "../lib/listbox";
+import { NameValues } from "../lib/name-by";
+import { isText, keyOf, nameIn } from "../lib/value";
 import { MenuGroup, MenuLabel } from "../lib/menu";
 import { colored, MenuColor } from "../lib/menu-color";
 import { type Placement, offsets, placed } from "../lib/placement";
@@ -109,6 +111,7 @@ export function Select<Value, Multiple extends boolean = false>({
         onOpenChange={onOpenChange}
         onOpenChangeComplete={onOpenChangeComplete}
       />
+      {(itemToStringLabel || itemToStringValue) && <NameValues id={`${id}-store`} toLabel={itemToStringLabel as ((value: unknown) => string) | undefined} toKey={itemToStringValue as ((value: unknown) => string) | undefined} />}
     </SelectContext.Provider>
   );
 }

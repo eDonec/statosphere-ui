@@ -2,7 +2,6 @@ import { lock } from "./lock";
 import { leave, triggersOf, whileOpen } from "./while-open";
 
 export interface ModalOptions {
-  open?: boolean;
   first?: string | false;
   last?: string | false;
 }
@@ -29,7 +28,7 @@ function mark(trigger: HTMLElement, on: boolean): void {
   trigger.toggleAttribute("data-popup-open", on);
 }
 
-export default (dialog: HTMLDialogElement, { open, first, last }: ModalOptions) => {
+export default (dialog: HTMLDialogElement, { first, last }: ModalOptions) => {
   const stop = new AbortController();
   const { signal } = stop;
   const loose = !!dialog.popover;
@@ -106,7 +105,6 @@ export default (dialog: HTMLDialogElement, { open, first, last }: ModalOptions) 
     },
     { signal, capture: true },
   );
-  if (open) loose ? dialog.showPopover() : dialog.showModal();
 
   return () => stop.abort();
 };

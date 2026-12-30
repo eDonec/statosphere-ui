@@ -54,6 +54,7 @@ export const Following = () => {
         </ComboboxContent>
       </Combobox>
       <Combobox inline>
+        <ComboboxInput aria-label="Vegetable" />
         <ComboboxList data-testid="ComboboxListAlone" aria-pressed={on}><ComboboxItem value="one">One</ComboboxItem></ComboboxList>
       </Combobox>
     </div>
@@ -171,6 +172,7 @@ export const FramesOwn = () => (
       </ComboboxContent>
     </Combobox>
     <Combobox inline>
+      <ComboboxInput aria-label="Fruit" />
       <ComboboxList data-testid="ComboboxListAlone" onClick={() => record("ComboboxListAlone")}><ComboboxItem value="one">One</ComboboxItem></ComboboxList>
     </Combobox>
     <SidebarProvider>
@@ -255,6 +257,7 @@ export const OpenersOwn = () => (
     <Combobox>
       <ComboboxTrigger aria-label="Combobox" data-testid="ComboboxTrigger" onClick={() => record("ComboboxTrigger")}>Combobox</ComboboxTrigger>
       <ComboboxContent>
+        <ComboboxInput aria-label="Search" showTrigger={false} />
         <ComboboxEmpty data-testid="ComboboxEmpty" onClick={() => record("ComboboxEmpty")}>None</ComboboxEmpty>
         <ComboboxList>
           <ComboboxItem value="one" data-testid="ComboboxItem" onClick={() => record("ComboboxItem")}>One</ComboboxItem>
@@ -376,6 +379,7 @@ export const FramesElement = () => (
       </ComboboxContent>
     </Combobox>
     <Combobox inline>
+      <ComboboxInput aria-label="Fruit" />
       <ComboboxList data-testid="ComboboxListAlone" render={<div class="given" />} onClick={() => record("ComboboxListAlone")}><ComboboxItem value="one">One</ComboboxItem></ComboboxList>
     </Combobox>
     <SidebarProvider>
@@ -460,6 +464,7 @@ export const OpenersElement = () => (
     <Combobox>
       <ComboboxTrigger aria-label="Combobox" data-testid="ComboboxTrigger" render={<button type="button" class="given" />} onClick={() => record("ComboboxTrigger")}>Combobox</ComboboxTrigger>
       <ComboboxContent>
+        <ComboboxInput aria-label="Search" showTrigger={false} />
         <ComboboxEmpty data-testid="ComboboxEmpty" render={<div class="given" />} onClick={() => record("ComboboxEmpty")}>None</ComboboxEmpty>
         <ComboboxList>
           <ComboboxItem value="one" data-testid="ComboboxItem" render={<div class="given" />} onClick={() => record("ComboboxItem")}>One</ComboboxItem>
@@ -633,6 +638,7 @@ export const OpenersPart = () => (
     <Combobox>
       <ComboboxTrigger aria-label="Combobox" data-testid="ComboboxTrigger" render={<Button variant="outline" />} onClick={() => record("ComboboxTrigger")}>Combobox</ComboboxTrigger>
       <ComboboxContent>
+        <ComboboxInput aria-label="Search" showTrigger={false} />
         <ComboboxEmpty>None</ComboboxEmpty>
         <ComboboxList>
           <ComboboxItem value="one">One</ComboboxItem>

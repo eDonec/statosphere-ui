@@ -6,7 +6,11 @@ test.use({ viewport: { width: 1400, height: 900 } });
 test("Copy Page puts the Markdown of the page on the clipboard", async ({ page, context, request }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/docs/components/alert/");
-  await page.getByRole("button", { name: "Copy Page" }).click();
+  const button = page.getByRole("button", { name: "Copy Page" });
+  await expect(button.locator("svg:visible")).toHaveCount(1);
+  await button.click();
+  await expect(button).toHaveAttribute("data-copied", "true");
+  await expect(button.locator("svg:visible")).toHaveCount(1);
   const markdown = await (await request.get("/docs/components/alert.md")).text();
   expect(markdown).toContain("## Usage");
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText().then((text) => text.replaceAll("\r\n", "\n")))).toBe(markdown);

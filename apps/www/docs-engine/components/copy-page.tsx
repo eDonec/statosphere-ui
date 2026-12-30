@@ -6,22 +6,17 @@ const prompt = (base: string, url: string) =>
 
 const item = "flex items-center gap-2 rounded-md px-2 py-1.5 text-sm text-foreground outline-none hover:bg-accent focus-visible:bg-accent [&_svg]:size-4 [&_svg]:text-muted-foreground";
 
-function CopyButton({ file }: { file: string }) {
-  let copied = $state(false);
-
-  async function copy() {
-    const text = fetch(file).then(async (response) => new Blob([await response.text()], { type: "text/plain" }));
-    await navigator.clipboard.write([new ClipboardItem({ "text/plain": text })]);
-    copied = true;
-    setTimeout(() => (copied = false), 2000);
-  }
-
-  return (
-    <button type="button" data-slot="button" class="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-l-lg px-3 text-sm font-medium outline-none hover:bg-foreground/5 focus-visible:ring-3 focus-visible:ring-ring/50 md:h-7 md:text-[0.8rem] [&_svg]:size-4" onClick={copy}>
-      {copied ? <IconCheck /> : <IconCopy />} Copy Page
-    </button>
-  );
-}
+const CopyButton = ({ file }: { file: string }) => (
+  <button
+    type="button"
+    data-slot="button"
+    data-code-page={file}
+    class="group/copy inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-l-lg px-3 text-sm font-medium outline-none hover:bg-foreground/5 focus-visible:ring-3 focus-visible:ring-ring/50 md:h-7 md:text-[0.8rem] [&_svg]:size-4"
+  >
+    <IconCopy class="group-data-copied/copy:hidden" />
+    <IconCheck class="hidden group-data-copied/copy:block" /> Copy Page
+  </button>
+);
 
 export function CopyPage({ url, file }: { url: string; file: string }) {
   const menu = $id();

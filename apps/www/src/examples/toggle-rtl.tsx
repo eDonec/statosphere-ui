@@ -10,9 +10,6 @@ const texts = {
   ar: {
     label: "إشارة مرجعية",
   },
-  he: {
-    label: "סימנייה",
-  },
 };
 
 export default function ToggleRtl() {

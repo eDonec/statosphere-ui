@@ -34,14 +34,6 @@ const translations = {
     github: "جيت هاب",
     breadcrumb: "مسار التنقل",
   },
-  he: {
-    home: "בית",
-    components: "רכיבים",
-    documentation: "תיעוד",
-    themes: "ערכות נושא",
-    github: "גיטהאב",
-    breadcrumb: "פירורי לחם",
-  },
 };
 
 export default function BreadcrumbRtl() {

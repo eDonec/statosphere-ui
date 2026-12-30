@@ -18,10 +18,6 @@ const translations = {
     previous: "السابق",
     next: "التالي",
   },
-  he: {
-    previous: "הקודם",
-    next: "הבא",
-  },
 };
 
 function toArabicNumerals(num: number): string {

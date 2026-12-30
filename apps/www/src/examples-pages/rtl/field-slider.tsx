@@ -1,4 +1,3 @@
-import { Translation } from "../../lib/language";
 import {
   Field,
   FieldDescription,
@@ -6,46 +5,24 @@ import {
 } from "@statosphere/ui/field";
 import { Slider } from "@statosphere/ui/slider";
 
-const translations = {
-  ar: {
-    dir: "rtl" as const,
-    locale: "ar-SA",
-    title: "نطاق السعر",
-    description: "حدد نطاق ميزانيتك",
-    ariaLabel: "نطاق السعر",
-    currency: "﷼",
-  },
-  he: {
-    dir: "rtl" as const,
-    locale: "he-IL",
-    title: "טווח מחירים",
-    description: "הגדר את טווח התקציב שלך",
-    ariaLabel: "טווח מחירים",
-    currency: "₪",
-  },
-};
-
-function formatNumber(value: number, locale: string) {
-  return new Intl.NumberFormat(locale).format(value);
+function formatNumber(value: number) {
+  return new Intl.NumberFormat("ar-SA").format(value);
 };
 
 export function FieldSlider() {
-  const { language } = $use(Translation);
-  const lang = language === "he" ? "he" : "ar";
-  const t = translations[lang];
   let value = $state<readonly [number, number]>([200, 800]);
 
   return (
-    <Field dir={t.dir}>
-      <FieldTitle>{t.title}</FieldTitle>
+    <Field dir="rtl">
+      <FieldTitle>نطاق السعر</FieldTitle>
       <FieldDescription>
-        {t.description} ({t.currency}
+        حدد نطاق ميزانيتك (﷼
         <span class="font-medium tabular-nums">
-          {formatNumber(value[0], t.locale)}
+          {formatNumber(value[0])}
         </span>{" "}
         -{" "}
         <span class="font-medium tabular-nums">
-          {formatNumber(value[1], t.locale)}
+          {formatNumber(value[1])}
         </span>
         ).
       </FieldDescription>
@@ -56,7 +33,7 @@ export function FieldSlider() {
         min={0}
         step={10}
         class="mt-2 w-full"
-        aria-label={t.ariaLabel}
+        aria-label="نطاق السعر"
       />
     </Field>
   );

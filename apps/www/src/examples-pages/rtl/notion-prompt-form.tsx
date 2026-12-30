@@ -11,7 +11,6 @@ import {
   IconX,
 } from "@statosphere/ui/icons/tabler";
 
-import { Translation } from "../../lib/language";
 import {
   Avatar,
   AvatarFallback,
@@ -54,87 +53,6 @@ import {
   TooltipTrigger,
 } from "@statosphere/ui/tooltip";
 
-const translations = {
-  ar: {
-    dir: "rtl" as const,
-    prompt: "الأمر",
-    placeholder: "اسأل، ابحث، أو أنشئ أي شيء...",
-    addContext: "أضف سياق",
-    mentionTooltip: "اذكر شخصًا أو صفحة أو تاريخًا",
-    searchPages: "البحث في الصفحات...",
-    noPagesFound: "لم يتم العثور على صفحات",
-    pages: "الصفحات",
-    users: "المستخدمون",
-    attachFile: "إرفاق ملف",
-    selectModel: "اختر نموذج الذكاء الاصطناعي",
-    selectAgentMode: "اختر وضع الوكيل",
-    webSearch: "البحث على الويب",
-    appsIntegrations: "التطبيقات والتكاملات",
-    allSourcesAccess: "جميع المصادر التي يمكنني الوصول إليها",
-    findKnowledge: "ابحث أو استخدم المعرفة في...",
-    noKnowledgeFound: "لم يتم العثور على معرفة",
-    helpCenter: "مركز المساعدة",
-    connectApps: "ربط التطبيقات",
-    searchSourcesNote: "سنبحث فقط في المصادر المحددة هنا.",
-    send: "إرسال",
-    allSources: "جميع المصادر",
-    auto: "تلقائي",
-    agentMode: "وضع الوكيل",
-    planMode: "وضع التخطيط",
-    beta: "تجريبي",
-    workspace: "مساحة العمل",
-    meetingNotes: "ملاحظات الاجتماع",
-    projectDashboard: "لوحة المشروع",
-    ideasBrainstorming: "أفكار وعصف ذهني",
-    calendarEvents: "التقويم والأحداث",
-    documentation: "التوثيق",
-    goalsObjectives: "الأهداف والغايات",
-    budgetPlanning: "تخطيط الميزانية",
-    teamDirectory: "دليل الفريق",
-    technicalSpecs: "المواصفات التقنية",
-    analyticsReport: "تقرير التحليلات",
-  },
-  he: {
-    dir: "rtl" as const,
-    prompt: "פקודה",
-    placeholder: "שאל, חפש, או צור משהו...",
-    addContext: "הוסף הקשר",
-    mentionTooltip: "הזכר אדם, עמוד או תאריך",
-    searchPages: "חפש עמודים...",
-    noPagesFound: "לא נמצאו עמודים",
-    pages: "עמודים",
-    users: "משתמשים",
-    attachFile: "צרף קובץ",
-    selectModel: "בחר מודל AI",
-    selectAgentMode: "בחר מצב סוכן",
-    webSearch: "חיפוש באינטרנט",
-    appsIntegrations: "אפליקציות ואינטגרציות",
-    allSourcesAccess: "כל המקורות שיש לי גישה אליהם",
-    findKnowledge: "מצא או השתמש בידע ב...",
-    noKnowledgeFound: "לא נמצא ידע",
-    helpCenter: "מרכז עזרה",
-    connectApps: "חבר אפליקציות",
-    searchSourcesNote: "נחפש רק במקורות שנבחרו כאן.",
-    send: "שלח",
-    allSources: "כל המקורות",
-    auto: "אוטומטי",
-    agentMode: "מצב סוכן",
-    planMode: "מצב תכנון",
-    beta: "בטא",
-    workspace: "סביבת עבודה",
-    meetingNotes: "הערות פגישה",
-    projectDashboard: "לוח מחוונים לפרויקט",
-    ideasBrainstorming: "רעיונות וסיעור מוחות",
-    calendarEvents: "יומן ואירועים",
-    documentation: "תיעוד",
-    goalsObjectives: "מטרות ויעדים",
-    budgetPlanning: "תכנון תקציב",
-    teamDirectory: "ספריית צוות",
-    technicalSpecs: "מפרט טכני",
-    analyticsReport: "דוח אנליטיקה",
-  },
-};
-
 const people = ["shadcn", "maxleiter", "evilrabbit"];
 
 const MentionIcon = ({ title }: { title: string }) =>
@@ -164,20 +82,17 @@ const Mentionable = ({ title, taken, onPick }: { title: string; taken: boolean; 
 );
 
 function Mentions() {
-  const { language } = $use(Translation);
-  const lang = language === "he" ? "he" : "ar";
-  const t = translations[lang];
   const pages = [
-    t.meetingNotes,
-    t.projectDashboard,
-    t.ideasBrainstorming,
-    t.calendarEvents,
-    t.documentation,
-    t.goalsObjectives,
-    t.budgetPlanning,
-    t.teamDirectory,
-    t.technicalSpecs,
-    t.analyticsReport,
+    "ملاحظات الاجتماع",
+    "لوحة المشروع",
+    "أفكار وعصف ذهني",
+    "التقويم والأحداث",
+    "التوثيق",
+    "الأهداف والغايات",
+    "تخطيط الميزانية",
+    "دليل الفريق",
+    "المواصفات التقنية",
+    "تقرير التحليلات",
   ];
   let mentions = $state<string[]>([]);
   return (
@@ -185,21 +100,21 @@ function Mentions() {
       <Popover>
         <Tooltip>
           <TooltipTrigger render={<PopoverTrigger render={<InputGroupButton variant="outline" size="sm" class="rounded-full transition-transform" />} />}>
-            <IconAt /> <span hidden={mentions.length > 0}>{t.addContext}</span>
+            <IconAt /> <span hidden={mentions.length > 0}>أضف سياق</span>
           </TooltipTrigger>
-          <TooltipContent>{t.mentionTooltip}</TooltipContent>
+          <TooltipContent>اذكر شخصًا أو صفحة أو تاريخًا</TooltipContent>
         </Tooltip>
-        <PopoverContent class="p-0" align="start" dir={t.dir}>
+        <PopoverContent class="p-0" align="start" dir="rtl">
           <Command>
-            <CommandInput placeholder={t.searchPages} />
+            <CommandInput placeholder="البحث في الصفحات..." />
             <CommandList>
-              <CommandEmpty>{t.noPagesFound}</CommandEmpty>
-              <CommandGroup heading={t.pages}>
+              <CommandEmpty>لم يتم العثور على صفحات</CommandEmpty>
+              <CommandGroup heading="الصفحات">
                 {pages.map((title) => (
                   <Mentionable title={title} taken={mentions.includes(title)} onPick={(next) => (mentions = [...mentions, next])} />
                 ))}
               </CommandGroup>
-              <CommandGroup heading={t.users}>
+              <CommandGroup heading="المستخدمون">
                 {people.map((title) => (
                   <Mentionable title={title} taken={mentions.includes(title)} onPick={(next) => (mentions = [...mentions, next])} />
                 ))}
@@ -228,21 +143,18 @@ function Mentions() {
 }
 
 function Models() {
-  const { language } = $use(Translation);
-  const lang = language === "he" ? "he" : "ar";
-  const t = translations[lang];
-  const models = [{ name: t.auto }, { name: t.agentMode, badge: t.beta }, { name: t.planMode }];
-  let chosen = $state<string>(t.auto);
+  const models = [{ name: "تلقائي" }, { name: "وضع الوكيل", badge: "تجريبي" }, { name: "وضع التخطيط" }];
+  let chosen = $state<string>("تلقائي");
   return (
     <div class="contents">
       <DropdownMenu>
         <Tooltip>
           <TooltipTrigger render={<DropdownMenuTrigger render={<InputGroupButton size="sm" class="rounded-full" />} />}>{chosen}</TooltipTrigger>
-          <TooltipContent>{t.selectModel}</TooltipContent>
+          <TooltipContent>اختر نموذج الذكاء الاصطناعي</TooltipContent>
         </Tooltip>
-        <DropdownMenuContent side="top" align="start" class="w-48" dir={t.dir}>
+        <DropdownMenuContent side="top" align="start" class="w-48" dir="rtl">
           <DropdownMenuGroup class="w-48">
-            <DropdownMenuLabel class="text-xs text-muted-foreground">{t.selectAgentMode}</DropdownMenuLabel>
+            <DropdownMenuLabel class="text-xs text-muted-foreground">اختر وضع الوكيل</DropdownMenuLabel>
             {models.map(({ name, badge }) => (
               <DropdownMenuCheckboxItem checked={name === chosen} onCheckedChange={(on) => on && (chosen = name)}>
                 {name}
@@ -261,9 +173,6 @@ function Models() {
 }
 
 function Scope() {
-  const { language } = $use(Translation);
-  const lang = language === "he" ? "he" : "ar";
-  const t = translations[lang];
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -271,32 +180,32 @@ function Scope() {
           <InputGroupButton size="sm" class="rounded-full" />
         }
       >
-        <IconWorld /> {t.allSources}
+        <IconWorld /> جميع المصادر
       </DropdownMenuTrigger>
       <DropdownMenuContent
         side="top"
         align="end"
         class="w-72"
-        dir={t.dir}
+        dir="rtl"
       >
         <DropdownMenuGroup>
           <DropdownMenuItem closeOnClick={false}>
-            <label for={`rtl-web-search-${lang}`} class="flex flex-1 items-center gap-2">
-              <IconWorld /> {t.webSearch}
-              <Switch id={`rtl-web-search-${lang}`} class="ms-auto" defaultChecked size="sm" />
+            <label for="rtl-web-search" class="flex flex-1 items-center gap-2">
+              <IconWorld /> البحث على الويب
+              <Switch id="rtl-web-search" class="ms-auto" defaultChecked size="sm" />
             </label>
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem closeOnClick={false}>
-            <label for={`rtl-apps-${lang}`} class="flex flex-1 items-center gap-2">
-              <IconApps /> {t.appsIntegrations}
-              <Switch id={`rtl-apps-${lang}`} class="ms-auto" defaultChecked size="sm" />
+            <label for="rtl-apps" class="flex flex-1 items-center gap-2">
+              <IconApps /> التطبيقات والتكاملات
+              <Switch id="rtl-apps" class="ms-auto" defaultChecked size="sm" />
             </label>
           </DropdownMenuItem>
           <DropdownMenuItem>
-            <IconCircleDashedPlus /> {t.allSourcesAccess}
+            <IconCircleDashedPlus /> جميع المصادر التي يمكنني الوصول إليها
           </DropdownMenuItem>
           <DropdownMenuSub>
             <DropdownMenuSubTrigger>
@@ -308,16 +217,16 @@ function Scope() {
             </DropdownMenuSubTrigger>
             <DropdownMenuSubContent
               class="w-72 rounded-lg p-0"
-              dir={t.dir}
+              dir="rtl"
               side="left"
             >
               <Command>
                 <CommandInput
-                  placeholder={t.findKnowledge}
+                  placeholder="ابحث أو استخدم المعرفة في..."
                            
                 />
                 <CommandList>
-                  <CommandEmpty>{t.noKnowledgeFound}</CommandEmpty>
+                  <CommandEmpty>لم يتم العثور على معرفة</CommandEmpty>
                   <CommandGroup>
                     {people.map((user) => (
                         <CommandItem
@@ -330,7 +239,7 @@ function Scope() {
                             </AvatarFallback>
                           </Avatar>
                           {user}{" "}
-                          <span class="text-muted-foreground">- {t.workspace}</span>
+                          <span class="text-muted-foreground">- مساحة العمل</span>
                         </CommandItem>
                       ))}
                   </CommandGroup>
@@ -339,16 +248,16 @@ function Scope() {
             </DropdownMenuSubContent>
           </DropdownMenuSub>
           <DropdownMenuItem>
-            <IconBook /> {t.helpCenter}
+            <IconBook /> مركز المساعدة
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem>
-            <IconPlus /> {t.connectApps}
+            <IconPlus /> ربط التطبيقات
           </DropdownMenuItem>
           <DropdownMenuLabel class="text-xs text-muted-foreground">
-            {t.searchSourcesNote}
+            سنبحث فقط في المصادر المحددة هنا.
           </DropdownMenuLabel>
         </DropdownMenuGroup>
       </DropdownMenuContent>
@@ -357,29 +266,26 @@ function Scope() {
 }
 
 export function NotionPromptForm() {
-  const { language } = $use(Translation);
-  const lang = language === "he" ? "he" : "ar";
-  const t = translations[lang];
   return (
-    <div dir={t.dir}>
+    <div dir="rtl">
       <form>
         <Field>
-          <FieldLabel for={`rtl-notion-prompt-${lang}`} class="sr-only">
-            {t.prompt}
+          <FieldLabel for="rtl-notion-prompt" class="sr-only">
+            الأمر
           </FieldLabel>
           <InputGroup>
-            <InputGroupTextarea id={`rtl-notion-prompt-${lang}`} placeholder={t.placeholder} />
+            <InputGroupTextarea id="rtl-notion-prompt" placeholder="اسأل، ابحث، أو أنشئ أي شيء..." />
             <Mentions />
             <InputGroupAddon align="block-end" class="gap-1">
               <Tooltip>
-                <TooltipTrigger render={<InputGroupButton size="icon-sm" class="rounded-full" aria-label={t.attachFile} />}>
+                <TooltipTrigger render={<InputGroupButton size="icon-sm" class="rounded-full" aria-label="إرفاق ملف" />}>
                   <IconPaperclip />
                 </TooltipTrigger>
-                <TooltipContent>{t.attachFile}</TooltipContent>
+                <TooltipContent>إرفاق ملف</TooltipContent>
               </Tooltip>
               <Models />
               <Scope />
-              <InputGroupButton aria-label={t.send} class="ms-auto rounded-full" variant="default" size="icon-sm">
+              <InputGroupButton aria-label="إرسال" class="ms-auto rounded-full" variant="default" size="icon-sm">
                 <IconArrowUp />
               </InputGroupButton>
             </InputGroupAddon>

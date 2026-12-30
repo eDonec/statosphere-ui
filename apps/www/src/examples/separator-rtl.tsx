@@ -12,11 +12,6 @@ const translations = {
     subtitle: "الأساس لنظام التصميم الخاص بك",
     description: "مجموعة من المكونات المصممة بشكل جميل يمكنك تخصيصها وتوسيعها والبناء عليها.",
   },
-  he: {
-    title: "shadcn/ui",
-    subtitle: "הבסיס למערכת העיצוב שלך",
-    description: "סט של רכיבים מעוצבים בצורה יפה שאתה יכול להתאים אישית, להרחיב ולבנות עליהם.",
-  },
 };
 
 export default function SeparatorRtl() {

@@ -9,9 +9,6 @@ const translations = {
   ar: {
     label: "قبول الشروط والأحكام",
   },
-  he: {
-    label: "קבל תנאים והגבלות",
-  },
 };
 
 export default function LabelRtl() {

@@ -8,9 +8,6 @@ const translations = {
   ar: {
     caption: "منظر طبيعي جميل",
   },
-  he: {
-    caption: "נוף יפה",
-  },
 };
 
 export default function AspectRatioRtl() {

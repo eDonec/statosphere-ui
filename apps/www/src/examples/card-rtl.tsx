@@ -35,17 +35,6 @@ const translations = {
     login: "تسجيل الدخول",
     loginWithGoogle: "تسجيل الدخول باستخدام Google",
   },
-  he: {
-    title: "התחבר לחשבון שלך",
-    description: "הזן את האימייל שלך למטה כדי להתחבר לחשבון שלך",
-    signUp: "הירשם",
-    email: "אימייל",
-    emailPlaceholder: "m@example.com",
-    password: "סיסמה",
-    forgotPassword: "שכחת את הסיסמה?",
-    login: "התחבר",
-    loginWithGoogle: "התחבר עם Google",
-  },
 };
 
 export default function CardRtl() {

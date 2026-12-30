@@ -111,7 +111,7 @@ An RTL example, `<name>-rtl.tsx`, has its texts in the file and asks which langu
 ```tsx
 import { Translation } from "../lib/language";
 
-const texts = { en: { save: "Save" }, ar: { save: "حفظ" }, he: { save: "שמירה" } };
+const texts = { en: { save: "Save" }, ar: { save: "حفظ" } };
 
 export default function ButtonRtl() {
   const { language, dir } = $use(Translation);

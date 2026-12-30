@@ -16,12 +16,6 @@ const texts = {
     enableNotifications: "تفعيل الإشعارات",
     enableNotificationsDescription: "يمكنك تفعيل أو إلغاء تفعيل الإشعارات في أي وقت.",
   },
-  he: {
-    acceptTerms: "קבל תנאים והגבלות",
-    acceptTermsDescription: "על ידי לחיצה על תיבת הסימון הזו, אתה מסכים לתנאים.",
-    enableNotifications: "הפעל התראות",
-    enableNotificationsDescription: "אתה יכול להפעיל או להשבית התראות בכל עת.",
-  },
 };
 
 export default function CheckboxRtl() {

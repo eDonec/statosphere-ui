@@ -16,12 +16,6 @@ const translations = {
     featureTitle: "ميزة جديدة متاحة",
     featureDescription: "لقد أضفنا دعم الوضع الداكن. يمكنك تفعيله في إعدادات حسابك.",
   },
-  he: {
-    paymentTitle: "התשלום בוצע בהצלחה",
-    paymentDescription: "התשלום שלך בסך 29.99 דולר עובד. קבלה נשלחה לכתובת האימייל שלך.",
-    featureTitle: "תכונה חדשה זמינה",
-    featureDescription: "הוספנו תמיכה במצב כהה. אתה יכול להפעיל אותו בהגדרות החשבון שלך.",
-  },
 };
 
 const alerts = [

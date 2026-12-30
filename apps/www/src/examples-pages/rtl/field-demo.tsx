@@ -1,4 +1,3 @@
-import { Translation } from "../../lib/language";
 import { Button } from "@statosphere/ui/button";
 import { Checkbox } from "@statosphere/ui/checkbox";
 import {
@@ -21,60 +20,17 @@ import {
 } from "@statosphere/ui/select";
 import { Textarea } from "@statosphere/ui/textarea";
 
-const translations = {
-  ar: {
-    dir: "rtl" as const,
-    locale: "ar-SA",
-    paymentMethod: "طريقة الدفع",
-    secureEncrypted: "جميع المعاملات آمنة ومشفرة",
-    nameOnCard: "الاسم على البطاقة",
-    namePlaceholder: "أحمد محمد",
-    cardNumber: "رقم البطاقة",
-    cardDescription: "أدخل رقمك المكون من 16 رقمًا.",
-    cvv: "رمز الأمان",
-    month: "الشهر",
-    year: "السنة",
-    billingAddress: "عنوان الفواتير",
-    billingDescription: "عنوان الفواتير المرتبط بطريقة الدفع الخاصة بك",
-    sameAsShipping: "نفس عنوان الشحن",
-    comments: "تعليقات",
-    commentsPlaceholder: "أضف أي تعليقات إضافية",
-    submit: "إرسال",
-    cancel: "إلغاء",
-  },
-  he: {
-    dir: "rtl" as const,
-    locale: "he-IL",
-    paymentMethod: "אמצעי תשלום",
-    secureEncrypted: "כל העסקאות מאובטחות ומוצפנות",
-    nameOnCard: "שם על הכרטיס",
-    namePlaceholder: "ישראל ישראלי",
-    cardNumber: "מספר כרטיס",
-    cardDescription: "הזן את המספר בן 16 הספרות שלך.",
-    cvv: "קוד אבטחה",
-    month: "חודש",
-    year: "שנה",
-    billingAddress: "כתובת לחיוב",
-    billingDescription: "כתובת החיוב המשויכת לאמצעי התשלום שלך",
-    sameAsShipping: "זהה לכתובת המשלוח",
-    comments: "הערות",
-    commentsPlaceholder: "הוסף הערות נוספות",
-    submit: "שלח",
-    cancel: "ביטול",
-  },
-}
-
-function formatCardNumber(locale: string) {
-  const formatter = new Intl.NumberFormat(locale, { useGrouping: false })
+function formatCardNumber() {
+  const formatter = new Intl.NumberFormat("ar-SA", { useGrouping: false })
   return `${formatter.format(1234)} ${formatter.format(5678)} ${formatter.format(9012)} ${formatter.format(3456)}`
 }
 
-function formatCvv(locale: string) {
-  return new Intl.NumberFormat(locale, { useGrouping: false }).format(123)
+function formatCvv() {
+  return new Intl.NumberFormat("ar-SA", { useGrouping: false }).format(123)
 }
 
-function getMonths(locale: string) {
-  const formatter = new Intl.NumberFormat(locale, {
+function getMonths() {
+  const formatter = new Intl.NumberFormat("ar-SA", {
     minimumIntegerDigits: 2,
     useGrouping: false,
   })
@@ -84,8 +40,8 @@ function getMonths(locale: string) {
   })
 }
 
-function getYears(locale: string) {
-  const formatter = new Intl.NumberFormat(locale, { useGrouping: false })
+function getYears() {
+  const formatter = new Intl.NumberFormat("ar-SA", { useGrouping: false })
   return Array.from({ length: 6 }, (_, i) => {
     const year = 2024 + i
     return { label: formatter.format(year), value: String(year) }
@@ -93,55 +49,52 @@ function getYears(locale: string) {
 }
 
 export function FieldDemo() {
-  const { language } = $use(Translation);
-  const lang = language === "he" ? "he" : "ar";
-  const t = translations[lang];
-  const months = getMonths(t.locale)
-  const years = getYears(t.locale)
-  const cardPlaceholder = formatCardNumber(t.locale)
-  const cvvPlaceholder = formatCvv(t.locale)
+  const months = getMonths()
+  const years = getYears()
+  const cardPlaceholder = formatCardNumber()
+  const cvvPlaceholder = formatCvv()
 
   return (
-    <div dir={t.dir} class="w-full max-w-md rounded-lg border p-6">
+    <div dir="rtl" class="w-full max-w-md rounded-lg border p-6">
       <form>
         <FieldGroup>
           <FieldSet>
-            <FieldLegend>{t.paymentMethod}</FieldLegend>
-            <FieldDescription>{t.secureEncrypted}</FieldDescription>
+            <FieldLegend>طريقة الدفع</FieldLegend>
+            <FieldDescription>جميع المعاملات آمنة ومشفرة</FieldDescription>
             <FieldGroup>
               <Field>
-                <FieldLabel for={`rtl-card-name-${lang}`}>{t.nameOnCard}</FieldLabel>
+                <FieldLabel for="rtl-card-name">الاسم على البطاقة</FieldLabel>
                 <Input
-                  id={`rtl-card-name-${lang}`}
-                  placeholder={t.namePlaceholder}
+                  id="rtl-card-name"
+                  placeholder="أحمد محمد"
                   required
                 />
               </Field>
               <div class="grid grid-cols-3 gap-4">
                 <Field class="col-span-2">
-                  <FieldLabel for={`rtl-card-number-${lang}`}>
-                    {t.cardNumber}
+                  <FieldLabel for="rtl-card-number">
+                    رقم البطاقة
                   </FieldLabel>
                   <Input
-                    id={`rtl-card-number-${lang}`}
+                    id="rtl-card-number"
                     placeholder={cardPlaceholder}
                     required
                   />
-                  <FieldDescription>{t.cardDescription}</FieldDescription>
+                  <FieldDescription>أدخل رقمك المكون من 16 رقمًا.</FieldDescription>
                 </Field>
                 <Field class="col-span-1">
-                  <FieldLabel for={`rtl-cvv-${lang}`}>{t.cvv}</FieldLabel>
-                  <Input id={`rtl-cvv-${lang}`} placeholder={cvvPlaceholder} required />
+                  <FieldLabel for="rtl-cvv">رمز الأمان</FieldLabel>
+                  <Input id="rtl-cvv" placeholder={cvvPlaceholder} required />
                 </Field>
               </div>
               <div class="grid grid-cols-2 gap-4">
                 <Field>
-                  <FieldLabel for={`rtl-exp-month-${lang}`}>{t.month}</FieldLabel>
+                  <FieldLabel for="rtl-exp-month">الشهر</FieldLabel>
                   <Select>
-                    <SelectTrigger id={`rtl-exp-month-${lang}`}>
+                    <SelectTrigger id="rtl-exp-month">
                       <SelectValue placeholder="MM" />
                     </SelectTrigger>
-                    <SelectContent data-lang={lang} dir={t.dir}>
+                    <SelectContent data-lang="ar" dir="rtl">
                       <SelectGroup>
                         {months.map((item) => (
                           <SelectItem value={item.value}>
@@ -153,12 +106,12 @@ export function FieldDemo() {
                   </Select>
                 </Field>
                 <Field>
-                  <FieldLabel for={`rtl-exp-year-${lang}`}>{t.year}</FieldLabel>
+                  <FieldLabel for="rtl-exp-year">السنة</FieldLabel>
                   <Select>
-                    <SelectTrigger id={`rtl-exp-year-${lang}`}>
+                    <SelectTrigger id="rtl-exp-year">
                       <SelectValue placeholder="YYYY" />
                     </SelectTrigger>
-                    <SelectContent data-lang={lang} dir={t.dir}>
+                    <SelectContent data-lang="ar" dir="rtl">
                       <SelectGroup>
                         {years.map((item) => (
                           <SelectItem value={item.value}>
@@ -174,16 +127,16 @@ export function FieldDemo() {
           </FieldSet>
           <FieldSeparator />
           <FieldSet>
-            <FieldLegend>{t.billingAddress}</FieldLegend>
-            <FieldDescription>{t.billingDescription}</FieldDescription>
+            <FieldLegend>عنوان الفواتير</FieldLegend>
+            <FieldDescription>عنوان الفواتير المرتبط بطريقة الدفع الخاصة بك</FieldDescription>
             <FieldGroup>
               <Field orientation="horizontal">
-                <Checkbox id={`rtl-same-as-shipping-${lang}`} defaultChecked />
+                <Checkbox id="rtl-same-as-shipping" defaultChecked />
                 <FieldLabel
-                  for={`rtl-same-as-shipping-${lang}`}
+                  for="rtl-same-as-shipping"
                   class="font-normal"
                 >
-                  {t.sameAsShipping}
+                  نفس عنوان الشحن
                 </FieldLabel>
               </Field>
             </FieldGroup>
@@ -192,19 +145,19 @@ export function FieldDemo() {
           <FieldSet>
             <FieldGroup>
               <Field>
-                <FieldLabel for={`rtl-comments-${lang}`}>{t.comments}</FieldLabel>
+                <FieldLabel for="rtl-comments">تعليقات</FieldLabel>
                 <Textarea
-                  id={`rtl-comments-${lang}`}
-                  placeholder={t.commentsPlaceholder}
+                  id="rtl-comments"
+                  placeholder="أضف أي تعليقات إضافية"
                   class="resize-none"
                 />
               </Field>
             </FieldGroup>
           </FieldSet>
           <Field orientation="horizontal">
-            <Button type="submit">{t.submit}</Button>
+            <Button type="submit">إرسال</Button>
             <Button variant="outline" type="button">
-              {t.cancel}
+              إلغاء
             </Button>
           </Field>
         </FieldGroup>

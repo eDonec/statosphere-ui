@@ -6,7 +6,6 @@ import {
 } from "@statosphere/ui/icons/tabler";
 import { ArrowUpIcon, Search } from "@statosphere/ui/icons/lucide";
 
-import { Translation } from "../../lib/language";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -28,53 +27,18 @@ import {
   TooltipTrigger,
 } from "@statosphere/ui/tooltip";
 
-const translations = {
-  ar: {
-    dir: "rtl" as const,
-    search: "بحث...",
-    results: "12 نتيجة",
-    example: "example.com",
-    tooltipContent: "هذا محتوى في تلميح.",
-    askSearchChat: "اسأل، ابحث أو تحدث...",
-    add: "إضافة",
-    auto: "تلقائي",
-    agent: "وكيل",
-    manual: "يدوي",
-    used: "52% مستخدم",
-    send: "إرسال",
-  },
-  he: {
-    dir: "rtl" as const,
-    search: "חיפוש...",
-    results: "12 תוצאות",
-    example: "example.com",
-    tooltipContent: "זה תוכן בטולטיפ.",
-    askSearchChat: "שאל, חפש או שוחח...",
-    add: "הוסף",
-    auto: "אוטומטי",
-    agent: "סוכן",
-    manual: "ידני",
-    used: "52% בשימוש",
-    send: "שלח",
-  },
-};
-
 export function InputGroupDemo() {
-  const { language } = $use(Translation);
-  const lang = language === "he" ? "he" : "ar";
-  const t = translations[lang];
-
   return (
-    <div dir={t.dir} class="grid w-full max-w-sm gap-6">
+    <div dir="rtl" class="grid w-full max-w-sm gap-6">
       <InputGroup>
-        <InputGroupInput placeholder={t.search} />
+        <InputGroupInput placeholder="بحث..." />
         <InputGroupAddon>
           <Search />
         </InputGroupAddon>
-        <InputGroupAddon align="inline-end">{t.results}</InputGroupAddon>
+        <InputGroupAddon align="inline-end">12 نتيجة</InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput placeholder={t.example} />
+        <InputGroupInput placeholder="example.com" />
         <InputGroupAddon align="inline-end">
           <Tooltip>
             <TooltipTrigger
@@ -82,24 +46,24 @@ export function InputGroupDemo() {
                 <InputGroupButton
                   class="rounded-full"
                   size="icon-xs"
-                  aria-label={t.add}
+                  aria-label="إضافة"
                 />
               }
             >
               <IconInfoCircle />
             </TooltipTrigger>
-            <TooltipContent>{t.tooltipContent}</TooltipContent>
+            <TooltipContent>هذا محتوى في تلميح.</TooltipContent>
           </Tooltip>
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupTextarea placeholder={t.askSearchChat} />
+        <InputGroupTextarea placeholder="اسأل، ابحث أو تحدث..." />
         <InputGroupAddon align="block-end">
           <InputGroupButton
             variant="outline"
             class="rounded-full"
             size="icon-xs"
-            aria-label={t.add}
+            aria-label="إضافة"
           >
             <IconPlus />
           </InputGroupButton>
@@ -108,12 +72,12 @@ export function InputGroupDemo() {
               <IconChevronDown />
             </DropdownMenuTrigger>
             <DropdownMenuContent side="top" align="start">
-              <DropdownMenuItem>{t.auto}</DropdownMenuItem>
-              <DropdownMenuItem>{t.agent}</DropdownMenuItem>
-              <DropdownMenuItem>{t.manual}</DropdownMenuItem>
+              <DropdownMenuItem>تلقائي</DropdownMenuItem>
+              <DropdownMenuItem>وكيل</DropdownMenuItem>
+              <DropdownMenuItem>يدوي</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
-          <InputGroupText class="ms-auto">{t.used}</InputGroupText>
+          <InputGroupText class="ms-auto">52% مستخدم</InputGroupText>
           <Separator orientation="vertical" class="h-4!" />
           <InputGroupButton
             variant="default"
@@ -121,7 +85,7 @@ export function InputGroupDemo() {
             size="icon-xs"
           >
             <ArrowUpIcon />
-            <span class="sr-only">{t.send}</span>
+            <span class="sr-only">إرسال</span>
           </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>

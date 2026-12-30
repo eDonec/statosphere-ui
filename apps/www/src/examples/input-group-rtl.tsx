@@ -37,18 +37,6 @@ const translations = {
     post: "نشر",
     textareaDescription: "تذييل موضع أسفل منطقة النص.",
   },
-  he: {
-    placeholder: "חפש...",
-    results: "12 תוצאות",
-    searching: "מחפש...",
-    saving: "שומר...",
-    savingChanges: "שומר שינויים...",
-    textareaLabel: "אזור טקסט",
-    textareaPlaceholder: "כתוב תגובה...",
-    characterCount: "0/280",
-    post: "פרסם",
-    textareaDescription: "כותרת תחתונה ממוקמת מתחת לאזור הטקסט.",
-  },
 };
 
 export default function InputGroupRtl() {

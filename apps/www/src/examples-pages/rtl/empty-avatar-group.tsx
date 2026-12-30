@@ -1,6 +1,5 @@
 import { PlusIcon } from "@statosphere/ui/icons/lucide";
 
-import { Translation } from "../../lib/language";
 import {
   Avatar,
   AvatarFallback,
@@ -17,28 +16,9 @@ import {
   EmptyTitle,
 } from "@statosphere/ui/empty";
 
-const translations = {
-  ar: {
-    dir: "rtl" as const,
-    title: "لا يوجد أعضاء في الفريق",
-    description: "قم بدعوة فريقك للتعاون في هذا المشروع.",
-    invite: "دعوة أعضاء",
-  },
-  he: {
-    dir: "rtl" as const,
-    title: "אין חברי צוות",
-    description: "הזמן את הצוות שלך לשתף פעולה בפרויקט זה.",
-    invite: "הזמן חברים",
-  },
-};
-
 export function EmptyAvatarGroup() {
-  const { language } = $use(Translation);
-  const lang = language === "he" ? "he" : "ar";
-  const t = translations[lang];
-
   return (
-    <Empty class="flex-none border py-10" dir={t.dir}>
+    <Empty class="flex-none border py-10" dir="rtl">
       <EmptyHeader>
         <EmptyMedia>
           <AvatarGroup class="grayscale">
@@ -62,13 +42,13 @@ export function EmptyAvatarGroup() {
             </Avatar>
           </AvatarGroup>
         </EmptyMedia>
-        <EmptyTitle>{t.title}</EmptyTitle>
-        <EmptyDescription>{t.description}</EmptyDescription>
+        <EmptyTitle>لا يوجد أعضاء في الفريق</EmptyTitle>
+        <EmptyDescription>قم بدعوة فريقك للتعاون في هذا المشروع.</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
         <Button size="sm">
           <PlusIcon />
-          {t.invite}
+          دعوة أعضاء
         </Button>
       </EmptyContent>
     </Empty>

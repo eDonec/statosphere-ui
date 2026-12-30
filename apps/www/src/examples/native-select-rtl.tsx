@@ -16,13 +16,6 @@ const translations = {
     done: "منجز",
     cancelled: "ملغي",
   },
-  he: {
-    placeholder: "בחר סטטוס",
-    todo: "לעשות",
-    inProgress: "בתהליך",
-    done: "הושלם",
-    cancelled: "בוטל",
-  },
 };
 
 export default function NativeSelectRtl() {

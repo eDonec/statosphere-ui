@@ -1,6 +1,5 @@
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/noto-sans-arabic";
-@import "@fontsource-variable/noto-sans-hebrew";
 
 @font-face {
   font-family: "Geist Mono Site";
@@ -33,7 +32,6 @@
   --font-heading: var(--font-sans);
   --font-mono: "Geist Mono Site", "Geist Mono Fallback", monospace;
   --font-ar: "Noto Sans Arabic Variable", var(--font-sans);
-  --font-he: "Noto Sans Hebrew Variable", var(--font-sans);
 }
 
 :root.dark {

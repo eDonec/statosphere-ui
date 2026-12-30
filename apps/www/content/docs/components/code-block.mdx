@@ -62,6 +62,28 @@ CodeBlock
 
 `CodeBlockContent` takes a string or a list of `CodeBlockLine`. Use lines when you need line variants or highlighted tokens.
 
+## In a List
+
+Where a code block stands in a list whose rows come and go in the browser, give `CodeBlockContent` the code of the row as text. `highlightCode` runs in the build, so it cannot color code that a row brings:
+
+```tsx showLineNumbers
+{files.map((file) => (
+  <li key={file.id}>
+    <CodeBlock>
+      <CodeBlockHeader>
+        <CodeBlockTitle>{file.title}</CodeBlockTitle>
+        <CodeBlockActions>
+          <CodeBlockCopyButton value={file.code} />
+        </CodeBlockActions>
+      </CodeBlockHeader>
+      <CodeBlockContent lineNumbers>{file.code}</CodeBlockContent>
+    </CodeBlock>
+  </li>
+))}
+```
+
+Highlighted code that is the same in every row goes into a component of its own that takes nothing from the row. To color code that arrives in the browser, see [Streaming](#streaming).
+
 ## Features
 
 - **It streams cheaply.** A string child renders as one text node, and the highlighter reads only the new lines as code arrives.

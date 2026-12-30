@@ -57,6 +57,8 @@ The fade is applied with `mask-image`, so it dissolves the content itself rather
 
 The [`ScrollArea`](/docs/components/scroll-area) component can use `scroll-fade` on its scrollable viewport.
 
+In a row that comes and goes in the browser, make the items with `.map()` over an array, and not with `Array.from()` that returns elements, which is refused there.
+
 ## No Overflow, No Fade
 
 If the content does not overflow, no fade is shown. You can apply `scroll-fade` to any list without checking whether it scrolls.

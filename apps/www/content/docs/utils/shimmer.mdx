@@ -130,6 +130,20 @@ Use `shimmer-once` to play a single sweep instead of looping, useful as a reveal
 </p>
 ```
 
+The example keeps the text in a `$ref`, and the button plays its animations again. In a list whose rows come and go in the browser a `$ref` belongs to a component of its own, so make the row one, or find the text from the event:
+
+```tsx showLineNumbers
+<Button
+  onClick={(event) =>
+    event.currentTarget.previousElementSibling
+      ?.getAnimations()
+      .forEach((animation) => animation.play())
+  }
+>
+  Replay
+</Button>
+```
+
 ## Disabling the Shimmer
 
 Use `shimmer-none` to turn the effect off and render the text normally. It works in any class order, so the typical use is responsive or stateful:

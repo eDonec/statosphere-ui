@@ -30,6 +30,19 @@ ScrollArea
 └── ScrollBar
 ```
 
+## In a List
+
+Where a scroll area with a list in it stands in a row that comes and goes in the browser, give each item one element with a `key`. A fragment is refused there:
+
+```tsx showLineNumbers
+{tags.map((tag) => (
+  <div key={tag}>
+    <div class="text-sm">{tag}</div>
+    <Separator class="my-2" />
+  </div>
+))}
+```
+
 ## Horizontal
 
 Use `ScrollBar` with `orientation="horizontal"` for horizontal scrolling.

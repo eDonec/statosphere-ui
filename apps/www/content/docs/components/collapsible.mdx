@@ -78,6 +78,8 @@ Use nested collapsibles to build a file tree.
 
 <ComponentPreview name="collapsible-file-tree" previewClassName="h-[36rem]" />
 
+The tree is written in the build, by a function that calls itself. In a list whose rows come and go in the browser, put the whole tree into a component of its own that takes nothing from the row, and write `<FileTree />` in the row. A row cannot bring a tree of its own.
+
 ## RTL
 
 To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).

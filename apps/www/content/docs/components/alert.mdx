@@ -69,6 +69,20 @@ You can customize the alert colors by adding custom classes such as `bg-amber-50
 
 <ComponentPreview name="alert-colors" previewClassName="h-auto sm:h-72 p-6" />
 
+## In a List
+
+Where alerts come and go in the browser, write the choice of an icon as a condition. An icon taken from the item, `const Icon = alert.icon`, is refused there:
+
+```tsx showLineNumbers
+{alerts.map((alert) => (
+  <Alert key={alert.id}>
+    {alert.done ? <CheckCircle2Icon /> : <InfoIcon />}
+    <AlertTitle>{alert.title}</AlertTitle>
+    <AlertDescription>{alert.text}</AlertDescription>
+  </Alert>
+))}
+```
+
 ## RTL
 
 To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).

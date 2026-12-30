@@ -73,7 +73,8 @@
       "excluded": "actionsRef is a React ref on a popup that is mounted and unmounted. The popup is always in the page here and `hidePopover()` and `close()` of the element do the rest."
     },
     "<AlertDialog.Root /> > prop: actionsRef > closes the alert dialog when the `close` method is called": {
-      "excluded": "actionsRef is a React ref on a popup that is mounted and unmounted. The popup is always in the page here and `hidePopover()` and `close()` of the element do the rest."
+      "ported": "packages/ui/test/browser/popups.test.ts > closing by script > AlertStarts: closes when the close method is called, and the trigger says so",
+      "difference": "The element of the popup has the method, `close()` or `hidePopover()`, instead of a ref."
     },
     "<AlertDialog.Root /> > multiple triggers within Root > opens the alert dialog with any trigger": {
       "ported": "packages/ui/test/browser/alert-dialog.test.ts > Alert Dialog > opens with any of its triggers and returns focus to the one used"
@@ -96,10 +97,10 @@
       "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<AlertDialog.Root /> > multiple detached triggers > keeps detached triggers clickable when reparented (remove wrappers)": {
-      "excluded": "Tests that React mounts, moves or replaces the trigger of a handle again. A trigger here is HTML that names its popup, and nothing registers it."
+      "ported": "packages/ui/test/browser/popups.test.ts > triggers that the page replaces > AlertDialog: keeps detached triggers clickable when reparented (remove wrappers)"
     },
     "<AlertDialog.Root /> > multiple detached triggers > keeps detached triggers clickable when reparented (add wrappers)": {
-      "excluded": "Tests that React mounts, moves or replaces the trigger of a handle again. A trigger here is HTML that names its popup, and nothing registers it."
+      "ported": "packages/ui/test/browser/popups.test.ts > triggers that the page replaces > AlertDialog: keeps detached triggers clickable when reparented (add wrappers)"
     },
     "<AlertDialog.Root /> > multiple detached triggers > keeps detached triggers clickable during Fast Refresh-like handle recreation": {
       "excluded": "Tests that React mounts, moves or replaces the trigger of a handle again. A trigger here is HTML that names its popup, and nothing registers it."
@@ -117,16 +118,18 @@
       "excluded": "Needs `createHandle()` of Base UI, which shadcn/ui neither exports nor gives to a component."
     },
     "<AlertDialog.Root /> > imperative actions on the handle > keeps the alert dialog open when the backdrop is clicked": {
-      "excluded": "Needs `createHandle()` of Base UI, which shadcn/ui neither exports nor gives to a component."
+      "ported": "packages/ui/test/browser/popups.test.ts > opening by script through a handle > AlertDialog: stays open when the backdrop is clicked"
     },
     "<AlertDialog.Root /> > imperative actions on the handle > opens and closes the dialog": {
-      "excluded": "Needs `createHandle()` of Base UI, which shadcn/ui neither exports nor gives to a component."
+      "ported": "packages/ui/test/browser/popups.test.ts > opening by script through a handle > AlertDialog: opens at the trigger that is named, with its payload, and closes",
+      "difference": "The page opens and closes it with `open` and `triggerId` instead of the methods of a handle."
     },
     "<AlertDialog.Root /> > imperative actions on the handle > sets the payload associated with the trigger": {
-      "excluded": "Needs `createHandle()` of Base UI, which shadcn/ui neither exports nor gives to a component."
+      "ported": "packages/ui/test/browser/popups.test.ts > opening by script through a handle > AlertDialog: opens at the trigger that is named, with its payload, and closes",
+      "difference": "The page opens and closes it with `open` and `triggerId` instead of the methods of a handle."
     },
     "<AlertDialog.Root /> > imperative actions on the handle > sets the payload programmatically": {
-      "excluded": "Needs `createHandle()` of Base UI, which shadcn/ui neither exports nor gives to a component."
+      "excluded": "`openWithPayload` gives a payload that belongs to no trigger. shadcn/ui exports no `createHandle()`, and a payload here is an attribute of a trigger. A page that opens the dialog itself writes its own state in the content."
     },
     "<AlertDialog.Root /> > modality > makes other interactive elements on the page inert when a modal dialog is open": {
       "ported": "packages/ui/test/browser/alert-dialog.test.ts > Alert Dialog > makes the rest of the page inert"

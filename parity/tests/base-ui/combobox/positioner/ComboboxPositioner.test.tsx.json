@@ -50,7 +50,7 @@
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > forwards props, class and style to every part"
     },
     "<Combobox.Positioner /> > default anchor > uses the input when input group is absent": {
-      "excluded": "The input stands always in the input group or among the chips in shadcn's components."
+      "ported": "packages/ui/test/browser/popups.test.ts > Combobox: uses the input when input group is absent"
     },
     "<Combobox.Positioner /> > default anchor > uses the input group when present": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > the popup is as wide as the field and opens under it"

@@ -80,10 +80,10 @@
       "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > Popover: alignOffset reads a side of the writing direction"
     },
     "<Popover.Positioner /> > remains anchored if keepMounted=false": {
-      "excluded": "Tests the props of a part. shadcn's PopoverContent renders the positioner itself and passes nothing to it."
+      "ported": "packages/ui/test/browser/popups.test.ts > Popover: remains anchored when its trigger moves"
     },
     "<Popover.Positioner /> > remains anchored if keepMounted=true": {
-      "excluded": "Tests the props of a part. shadcn's PopoverContent renders the positioner itself and passes nothing to it."
+      "ported": "packages/ui/test/browser/popups.test.ts > Popover: remains anchored when its trigger moves"
     },
     "<Popover.Positioner /> > observes a custom anchor for keepMounted auto-updates": {
       "excluded": "Tests the props of a part. shadcn's PopoverContent renders the positioner itself and passes nothing to it."

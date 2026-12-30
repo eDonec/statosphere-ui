@@ -236,10 +236,10 @@ test("a popup that is not modal hides nothing around it", async ({ page, visit }
   await expect(popup(page)).toBeVisible();
   expect(await hidden()).toBe(before);
   await visit("shared/Openers");
-  const beside = await hidden();
+  const inert = await page.locator("[inert]").count();
   await page.getByRole("combobox", { name: "Combobox" }).click();
   await expect(page.getByRole("option", { name: "Two" })).toBeVisible();
-  expect(await hidden()).toBe(beside);
+  await expect(page.locator("[inert]")).toHaveCount(inert);
 });
 
 test("a press that starts in a popup and ends outside leaves it open, and the next press outside closes it", async ({ page, visit }) => {

@@ -1364,7 +1364,7 @@ test.describe("Combobox", () => {
           await input.pressSequentially(text);
         } else await input.press("ArrowDown");
         await expect(highlighted(page)).toHaveText("Cherry");
-        await chip(page).filter({ hasText: "Cherry" }).getByRole("button").click();
+        await chip(page).filter({ hasText: "Cherry" }).getByRole("button", { includeHidden: true }).click();
         await expect(highlighted(page)).toHaveCount(0);
         await expect(input).not.toHaveAttribute("aria-activedescendant");
       });

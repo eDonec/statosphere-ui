@@ -237,7 +237,7 @@ test.describe("Combobox from the page", () => {
     expect(await calls("value")).toEqual([["Apple"]]);
     expect(await calls("open")).toEqual([[false]]);
     await expect(list(page)).toBeVisible();
-    await button(page, "Close").evaluate(change);
+    await page.getByRole("button", { name: "Close", exact: true, includeHidden: true }).evaluate(change);
     await expect(list(page)).toHaveCount(0);
   });
 
@@ -256,7 +256,7 @@ test.describe("Combobox from the page", () => {
     await option(page, "Banana").click();
     await expect(chips).toHaveText(["Apple", "Banana"]);
     expect(await calls("value")).toEqual([[["Apple", "Banana"]]]);
-    await button(page, "None").evaluate(change);
+    await page.getByRole("button", { name: "None", exact: true, includeHidden: true }).evaluate(change);
     await expect(chips).toHaveCount(0);
     await expect(page.locator("[role=option][aria-selected=true]")).toHaveCount(0);
   });
@@ -316,7 +316,7 @@ test.describe("Combobox from the page", () => {
   test("the limit follows the page", async ({ page, visit }) => {
     await visit("controlled/ComboboxLimit");
     await expect(page.getByRole("option")).toHaveText(["apple", "banana"]);
-    await button(page, "Three").evaluate(change);
+    await page.getByRole("button", { name: "Three", exact: true, includeHidden: true }).evaluate(change);
     await expect(page.getByRole("option")).toHaveText(["apple", "banana", "cherry"]);
   });
 });

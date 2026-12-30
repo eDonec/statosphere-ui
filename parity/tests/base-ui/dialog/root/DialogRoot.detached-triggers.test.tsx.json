@@ -30,10 +30,10 @@
       "difference": "A trigger names its dialog by `handle`, the `id` of the dialog, in place of an object from `createHandle()`."
     },
     "<Dialog.Root /> > multiple detached triggers > keeps detached triggers clickable when reparented (remove wrappers)": {
-      "excluded": "Tests that React mounts, moves or replaces the trigger of a handle again. A trigger here is HTML that names its dialog, and nothing registers it."
+      "ported": "packages/ui/test/browser/popups.test.ts > triggers that the page replaces > Dialog: keeps detached triggers clickable when reparented (remove wrappers)"
     },
     "<Dialog.Root /> > multiple detached triggers > keeps detached triggers clickable when reparented (add wrappers)": {
-      "excluded": "Tests that React mounts, moves or replaces the trigger of a handle again. A trigger here is HTML that names its dialog, and nothing registers it."
+      "ported": "packages/ui/test/browser/popups.test.ts > triggers that the page replaces > Dialog: keeps detached triggers clickable when reparented (add wrappers)"
     },
     "<Dialog.Root /> > multiple detached triggers > keeps detached triggers clickable during Fast Refresh-like handle recreation": {
       "excluded": "Tests that React mounts, moves or replaces the trigger of a handle again. A trigger here is HTML that names its dialog, and nothing registers it."
@@ -58,13 +58,15 @@
       "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with several triggers elsewhere > closes and opens again, each time by Escape, a press outside and the button"
     },
     "<Dialog.Root /> > imperative actions on the handle > opens and closes the dialog": {
-      "excluded": "Needs `createHandle()` of Base UI, which shadcn/ui neither exports nor gives to a component."
+      "ported": "packages/ui/test/browser/popups.test.ts > opening by script through a handle > Dialog: opens at the trigger that is named, with its payload, and closes",
+      "difference": "The page opens and closes it with `open` and `triggerId` instead of the methods of a handle."
     },
     "<Dialog.Root /> > imperative actions on the handle > sets the payload assosiated with the trigger": {
-      "excluded": "Needs `createHandle()` of Base UI, which shadcn/ui neither exports nor gives to a component."
+      "ported": "packages/ui/test/browser/popups.test.ts > opening by script through a handle > Dialog: opens at the trigger that is named, with its payload, and closes",
+      "difference": "The page opens and closes it with `open` and `triggerId` instead of the methods of a handle."
     },
     "<Dialog.Root /> > imperative actions on the handle > sets the payload programmatically": {
-      "excluded": "Needs `createHandle()` of Base UI, which shadcn/ui neither exports nor gives to a component."
+      "excluded": "`openWithPayload` gives a payload that belongs to no trigger. shadcn/ui exports no `createHandle()`, and a payload here is an attribute of a trigger. A page that opens the dialog itself writes its own state in the content."
     }
   }
 }

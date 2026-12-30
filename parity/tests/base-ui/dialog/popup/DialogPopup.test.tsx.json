@@ -124,10 +124,10 @@
       "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > a dialog in a dialog > counts what is open inside, and marks it"
     },
     "<Dialog.Popup /> > nested dialog count > decrements the count when an open nested dialog is unmounted": {
-      "excluded": "Tests what happens when React unmounts the nested dialog. The dialogs of a page stay in it here."
+      "ported": "packages/ui/test/browser/popups.test.ts > a dialog in a dialog that the page takes away > decrements the count when it was open"
     },
     "<Dialog.Popup /> > nested dialog count > does not change the count when a closed nested dialog is unmounted": {
-      "excluded": "Tests what happens when React unmounts the nested dialog. The dialogs of a page stay in it here."
+      "ported": "packages/ui/test/browser/popups.test.ts > a dialog in a dialog that the page takes away > does not change the count when it was closed"
     },
     "<Dialog.Popup /> > nested dialog count > increments for nested alert dialog and decrements on close (cross-type)": {
       "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > a dialog in a dialog > counts across kinds (NestedAlert)"

@@ -12,7 +12,12 @@
       "ported": "packages/ui/test/browser/outside.test.ts > an Escape that the page refuses is left to the page"
     },
     "useDismiss > default options > does not dismiss with escape key if IME is active": {
-      "excluded": "The browser closes a `dialog` and a `popover` on Escape itself, and gives the key to the input method first. What a script of ours reads is tested by \"composed text counts when it is done\" of the Combobox."
+      "ported": [
+        "packages/ui/test/browser/popups.test.ts > Escape that ends a composed text > TooltipInput: does not dismiss with escape key if IME is active",
+        "packages/ui/test/browser/popups.test.ts > Escape that ends a composed text > MenuInput: does not dismiss with escape key if IME is active",
+        "packages/ui/test/browser/popups.test.ts > Escape that ends a composed text > SelectInput: does not dismiss with escape key if IME is active",
+        "packages/ui/test/browser/popups.test.ts > Escape that ends a composed text > NavigationInput: does not dismiss with escape key if IME is active"
+      ]
     },
     "useDismiss > default options > dismisses with outside pointer press": {
       "covered": "packages/ui/test/browser/popover.test.ts > Popover > a press outside closes it, on the release"
@@ -27,7 +32,7 @@
       "excluded": "Tests a function for `outsidePress` of the internal hook `useDismiss`. Combobox, ContextMenu and NavigationMenu of Base UI set one so that a press on their own parts does not count as outside; a page cannot set it. Here those presses are tested in each component."
     },
     "useDismiss > default options > outsidePress ignored for third party elements": {
-      "excluded": "Tests elements that a script adds beside a modal popup. In a modal `dialog` of the browser the rest of the page takes no press."
+      "excluded": "Base UI leaves a popup open when an element that a script or an extension added later is pressed. A modal `dialog` of the browser makes everything outside it inert, so such an element gets no press and the overlay behind it does. A `popover` closes at any press outside it before a script hears of it. Neither can be told to spare one element."
     },
     "useDismiss > default options > dismisses when clicking outside a shared shadow root": {
       "excluded": "Tests a whole page inside a shadow root. A page of StatoSphere is a document."

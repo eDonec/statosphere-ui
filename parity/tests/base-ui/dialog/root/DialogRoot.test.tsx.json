@@ -31,7 +31,8 @@
       "difference": "The closed dialog stays in the page and is hidden, so the test asks whether it can be seen. WebKit closes a dialog at once, because it does not focus what is still hidden when a dialog opens."
     },
     "<Dialog.Root /> > keeps trigger ownership when another trigger mounts while open": {
-      "excluded": "Tests that React mounts, moves or replaces the trigger of a handle again. A trigger here is HTML that names its dialog, and nothing registers it."
+      "ported": "packages/ui/test/browser/popups.test.ts > triggers that the page replaces > Dialog: keeps trigger ownership when another trigger mounts while open",
+      "difference": "Every trigger names its dialog in `aria-controls`, also while it is closed. The one that opened it is told by `aria-expanded`."
     },
     "<Dialog.Root /> > when using contained triggers > rewires dismiss interactions after closing and reopening": {
       "ported": "packages/ui/test/browser/dialog.test.ts > Dialog > with a trigger inside > closes and opens again, each time by Escape, a press outside and the button"

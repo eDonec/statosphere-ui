@@ -44,7 +44,7 @@
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > the input in the popup > the trigger is the combobox, the popup a dialog with the focus on the input"
     },
     "<Combobox.Root /> > does not aria-hide the input group when the input is outside the popup": {
-      "excluded": "Base UI hides the rest of the page from assistive technology while the list is open, so it adds hidden buttons to get out. The page stays in reach here, and nothing has to be added."
+      "ported": "packages/ui/test/browser/popups.test.ts > the rest of the page for assistive technology > Combobox: hides the trigger when popup is open with input outside the popup"
     },
     "<Combobox.Root /> > dismisses the popup when clicking a plain wrapper around the input": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > a press beside the input closes"
@@ -53,16 +53,22 @@
       "ported": "packages/ui/test/browser/changing-rows.test.ts > rows that the page changes > an open Combobox whose rows all go says that there are none"
     },
     "<Combobox.Root /> > hides the trigger when popup is open with input outside the popup": {
-      "excluded": "Base UI hides the rest of the page from assistive technology while the list is open, so it adds hidden buttons to get out. The page stays in reach here, and nothing has to be added."
+      "ported": "packages/ui/test/browser/popups.test.ts > the rest of the page for assistive technology > Combobox: hides the trigger when popup is open with input outside the popup"
     },
     "<Combobox.Root /> > does not render the start dismiss button while closed": {
-      "excluded": "Base UI hides the rest of the page from assistive technology while the list is open, so it adds hidden buttons to get out. The page stays in reach here, and nothing has to be added."
+      "ported": "packages/ui/test/browser/popups.test.ts > the rest of the page for assistive technology > Combobox: the first dismiss button closes the list of an input outside it"
     },
     "<Combobox.Root /> > renders internal dismiss buttons before the input and after the popup": {
-      "excluded": "Base UI hides the rest of the page from assistive technology while the list is open, so it adds hidden buttons to get out. The page stays in reach here, and nothing has to be added."
+      "ported": [
+        "packages/ui/test/browser/popups.test.ts > the rest of the page for assistive technology > Combobox: renders internal dismiss buttons before the input and after the popup, and the first closes it",
+        "packages/ui/test/browser/popups.test.ts > the rest of the page for assistive technology > Combobox: renders internal dismiss buttons before the input and after the popup, and the last closes it"
+      ]
     },
     "<Combobox.Root /> > renders an internal dismiss button for the input-outside-popup pattern": {
-      "excluded": "Base UI hides the rest of the page from assistive technology while the list is open, so it adds hidden buttons to get out. The page stays in reach here, and nothing has to be added."
+      "ported": [
+        "packages/ui/test/browser/popups.test.ts > the rest of the page for assistive technology > Combobox: the first dismiss button closes the list of an input outside it",
+        "packages/ui/test/browser/popups.test.ts > the rest of the page for assistive technology > Combobox: the last dismiss button closes the list of an input outside it"
+      ]
     },
     "<Combobox.Root /> > selection behavior > single > fires onOpenChange once with reason item-press on mouse click": {
       "ported": "packages/ui/test/browser/controlled.test.ts > Combobox from the page > without state it reports each thing once"

@@ -71,7 +71,7 @@
       "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > within a provider the next opens at once and says so, in another it waits"
     },
     "<Tooltip.Root /> > when using contained triggers > animations > inline opacity: 0 is removed before user CSS transitions run": {
-      "excluded": "Tests when React mounts and unmounts the popup. The element is always in the page here, hidden while closed."
+      "ported": "packages/ui/test/browser/popups.test.ts > Tooltip: a transition of the page's own on opacity starts no fade (contained)"
     },
     "<Tooltip.Root /> > when using contained triggers > prop: disabled > should not open when disabled": {
       "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > does not open while disabled, not at the start and not on focus"
@@ -248,7 +248,7 @@
       "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Tooltip.Root /> > when using detached triggers > animations > inline opacity: 0 is removed before user CSS transitions run": {
-      "excluded": "Tests when React mounts and unmounts the popup. The element is always in the page here, hidden while closed."
+      "ported": "packages/ui/test/browser/popups.test.ts > Tooltip: a transition of the page's own on opacity starts no fade (detached)"
     },
     "<Tooltip.Root /> > when using detached triggers > prop: disabled > should not open when disabled": {
       "covered": [
@@ -473,7 +473,7 @@
       "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Tooltip.Root /> > when using multiple detached triggers > animations > inline opacity: 0 is removed before user CSS transitions run": {
-      "excluded": "Tests when React mounts and unmounts the popup. The element is always in the page here, hidden while closed."
+      "ported": "packages/ui/test/browser/popups.test.ts > Tooltip: a transition of the page's own on opacity starts no fade (one of several detached)"
     },
     "<Tooltip.Root /> > when using multiple detached triggers > prop: disabled > should not open when disabled": {
       "covered": [

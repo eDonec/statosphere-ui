@@ -65,10 +65,12 @@
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with several triggers elsewhere > press, drag to an item of a submenu and release clicks it"
     },
     "<MenuRoot /> > imperative actions on the handle > opens and closes the menu": {
-      "excluded": "Needs `createHandle()` of Base UI, which shadcn/ui neither exports nor gives to a component."
+      "ported": "packages/ui/test/browser/popups.test.ts > opening by script through a handle > DropdownMenu: opens at the trigger that is named, with its payload, and closes",
+      "difference": "The page opens and closes it with `open` and `triggerId` instead of the methods of a handle."
     },
     "<MenuRoot /> > imperative actions on the handle > sets the payload associated with the trigger": {
-      "excluded": "Needs `createHandle()` of Base UI, which shadcn/ui neither exports nor gives to a component."
+      "ported": "packages/ui/test/browser/popups.test.ts > opening by script through a handle > DropdownMenu: opens at the trigger that is named, with its payload, and closes",
+      "difference": "The page opens and closes it with `open` and `triggerId` instead of the methods of a handle."
     }
   }
 }

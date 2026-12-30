@@ -76,16 +76,23 @@
       "difference": "The inner Dialog stands in the content of the outer one, as nested popups do here."
     },
     "FloatingFocusManager > JSDOM-only coverage > prop: modal > true - applies aria-hidden to outside nodes": {
-      "excluded": "Tests the `aria-hidden` and `inert` that Base UI puts on what is outside a popup. The browser makes the rest of the page inert for a modal `dialog`, and nothing is marked."
+      "ported": [
+        "packages/ui/test/browser/popups.test.ts > the rest of the page for assistive technology > Context Menu: is hidden while it is open",
+        "packages/ui/test/browser/popups.test.ts > the rest of the page for assistive technology > Combobox: hides the trigger when popup is open with input outside the popup"
+      ]
     },
     "FloatingFocusManager > JSDOM-only coverage > prop: modal > true - keeps supplied inside elements outside the floating node exposed to assistive tech": {
-      "excluded": "Tests the `aria-hidden` and `inert` that Base UI puts on what is outside a popup. The browser makes the rest of the page inert for a modal `dialog`, and nothing is marked."
+      "ported": [
+        "packages/ui/test/browser/popups.test.ts > the rest of the page for assistive technology > Context Menu: a button after it closes it",
+        "packages/ui/test/browser/popups.test.ts > the rest of the page for assistive technology > Combobox: the first dismiss button closes the list of an input outside it",
+        "packages/ui/test/browser/popups.test.ts > the rest of the page for assistive technology > Combobox: the last dismiss button closes the list of an input outside it"
+      ]
     },
     "FloatingFocusManager > JSDOM-only coverage > prop: modal > false - does not apply inert to outside nodes": {
       "ported": "packages/ui/test/browser/shared.test.ts > a popup that is not modal hides nothing around it"
     },
     "FloatingFocusManager > JSDOM-only coverage > prop: modal > false - keeps marker on top-level outside ancestor when reference has siblings": {
-      "excluded": "Tests the `aria-hidden` and `inert` that Base UI puts on what is outside a popup. The browser makes the rest of the page inert for a modal `dialog`, and nothing is marked."
+      "excluded": "Tests `data-base-ui-inert`, a mark that Base UI sets for itself and reads to judge a press outside. A popup that is not modal marks nothing here, and the components need no such mark."
     },
     "FloatingFocusManager > JSDOM-only coverage > prop: disabled > true -> false": {
       "ported": "packages/ui/test/browser/shared.test.ts > a Popover that opens on hover > a click on the trigger keeps it open and moves the focus into it",
@@ -108,7 +115,7 @@
       "covered": "packages/ui/test/browser/popover.test.ts > Popover > Tab leaves it for what follows the trigger and closes it, Shift+Tab goes to the trigger"
     },
     "FloatingFocusManager > JSDOM-only coverage > non-modal + FloatingPortal > does not mark reference siblings due to outside focus guards": {
-      "excluded": "Tests the `aria-hidden` and `inert` that Base UI puts on what is outside a popup. The browser makes the rest of the page inert for a modal `dialog`, and nothing is marked."
+      "excluded": "Tests `data-base-ui-inert`, a mark that Base UI sets for itself and reads to judge a press outside. A popup that is not modal marks nothing here, and the components need no such mark."
     },
     "FloatingFocusManager > JSDOM-only coverage > non-modal + FloatingPortal > shift+tab": {
       "ported": "packages/ui/test/browser/shared.test.ts > focus that leaves > Shift+Tab goes from a Popover to its trigger and keeps it, the next one closes it"
@@ -162,7 +169,7 @@
       "covered": "packages/ui/test/browser/popover.test.ts > Popover openOnHover > opens after its delay without taking the focus, and closes when left"
     },
     "FloatingFocusManager > JSDOM-only coverage > uses aria-hidden instead of inert on outside nodes if opened with hover and modal=true": {
-      "excluded": "Tests the `aria-hidden` and `inert` that Base UI puts on what is outside a popup. The browser makes the rest of the page inert for a modal `dialog`, and nothing is marked."
+      "excluded": "Needs a popup that hides the page while it is opened by hover. In the components of shadcn/ui it is only the Popover that opens by hover and can be modal, and its popup turns the focus manager off then."
     },
     "FloatingFocusManager > JSDOM-only coverage > floating element with no focusable elements and no listbox role gets tabIndex=0 when initialFocus is -1": {
       "excluded": "Tests the `tabindex` that Base UI manages on a popup without `tabindex`. Every popup of its components has `tabindex=\"-1\"` of its own, for which the hook does nothing."

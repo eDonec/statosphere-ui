@@ -43,10 +43,10 @@
       "ported": "packages/ui/test/browser/payload.test.ts > PopoverApart: shows the payload of the trigger that opened it"
     },
     "<Popover.Root /> > multiple detached triggers > keeps detached triggers clickable when reparented (remove wrappers)": {
-      "excluded": "Tests that React mounts, moves or replaces the trigger of a handle again. A trigger here is HTML that names its popup, and nothing registers it."
+      "ported": "packages/ui/test/browser/popups.test.ts > triggers that the page replaces > Popover: keeps detached triggers clickable when reparented (remove wrappers)"
     },
     "<Popover.Root /> > multiple detached triggers > keeps detached triggers clickable when reparented (add wrappers)": {
-      "excluded": "Tests that React mounts, moves or replaces the trigger of a handle again. A trigger here is HTML that names its popup, and nothing registers it."
+      "ported": "packages/ui/test/browser/popups.test.ts > triggers that the page replaces > Popover: keeps detached triggers clickable when reparented (add wrappers)"
     },
     "<Popover.Root /> > multiple detached triggers > keeps detached triggers clickable when reparented during Fast Refresh-like handle recreation": {
       "excluded": "Tests that React mounts, moves or replaces the trigger of a handle again. A trigger here is HTML that names its popup, and nothing registers it."
@@ -74,13 +74,15 @@
       "excluded": "Tests an inline style that Base UI sets while its Viewport measures the popup. Nothing here measures it, and no script sets a scale."
     },
     "<Popover.Root /> > multiple detached triggers > keeps positioning correct when conditional triggers unmount and the tree remounts": {
-      "excluded": "Tests that React mounts, moves or replaces the trigger of a handle again. A trigger here is HTML that names its popup, and nothing registers it."
+      "ported": "packages/ui/test/browser/popups.test.ts > triggers that the page replaces > Popover: keeps positioning correct when conditional triggers unmount and the tree remounts"
     },
     "<Popover.Root /> > imperative actions on the handle > opens and closes the dialog": {
-      "excluded": "Needs `createHandle()` of Base UI, which shadcn/ui neither exports nor gives to a component."
+      "ported": "packages/ui/test/browser/popups.test.ts > opening by script through a handle > Popover: opens at the trigger that is named, with its payload, and closes",
+      "difference": "The page opens and closes it with `open` and `triggerId` instead of the methods of a handle."
     },
     "<Popover.Root /> > imperative actions on the handle > sets the payload assosiated with the trigger": {
-      "excluded": "Needs `createHandle()` of Base UI, which shadcn/ui neither exports nor gives to a component."
+      "ported": "packages/ui/test/browser/popups.test.ts > opening by script through a handle > Popover: opens at the trigger that is named, with its payload, and closes",
+      "difference": "The page opens and closes it with `open` and `triggerId` instead of the methods of a handle."
     }
   }
 }

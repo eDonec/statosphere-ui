@@ -86,10 +86,12 @@
       "excluded": "Tests an inline style that Base UI sets while its Viewport measures the popup. Nothing here measures it, and no script sets a scale."
     },
     "<Tooltip.Root /> > imperative actions on the handle > opens and closes the tooltip": {
-      "excluded": "Needs `createHandle()` of Base UI, which shadcn/ui neither exports nor gives to a component."
+      "ported": "packages/ui/test/browser/popups.test.ts > opening by script through a handle > Tooltip: opens at the trigger that is named, with its payload, and closes",
+      "difference": "The page opens and closes it with `open` and `triggerId` instead of the methods of a handle."
     },
     "<Tooltip.Root /> > imperative actions on the handle > sets the payload associated with the trigger": {
-      "excluded": "Needs `createHandle()` of Base UI, which shadcn/ui neither exports nor gives to a component."
+      "ported": "packages/ui/test/browser/popups.test.ts > opening by script through a handle > Tooltip: opens at the trigger that is named, with its payload, and closes",
+      "difference": "The page opens and closes it with `open` and `triggerId` instead of the methods of a handle."
     }
   }
 }

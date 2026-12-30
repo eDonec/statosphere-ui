@@ -159,7 +159,8 @@
       "excluded": "actionsRef is a React ref on a popup that is mounted and unmounted. The popup is always in the page here and `hidePopover()` and `close()` of the element do the rest."
     },
     "<Popover.Root /> > when using contained triggers > prop: actionsRef > closes the popover when the `close` method is called": {
-      "excluded": "actionsRef is a React ref on a popup that is mounted and unmounted. The popup is always in the page here and `hidePopover()` and `close()` of the element do the rest."
+      "ported": "packages/ui/test/browser/popups.test.ts > closing by script > PopoverContained: closes when the close method is called, and the trigger says so",
+      "difference": "The element of the popup has the method, `close()` or `hidePopover()`, instead of a ref."
     },
     "<Popover.Root /> > when using contained triggers > prop: modal > should render an internal backdrop when `true`": {
       "ported": "packages/ui/test/browser/popover.test.ts > Popover > modal locks the page, and a press outside closes without reaching it",
@@ -486,7 +487,8 @@
       "excluded": "actionsRef is a React ref on a popup that is mounted and unmounted. The popup is always in the page here and `hidePopover()` and `close()` of the element do the rest."
     },
     "<Popover.Root /> > when using detached triggers > prop: actionsRef > closes the popover when the `close` method is called": {
-      "excluded": "actionsRef is a React ref on a popup that is mounted and unmounted. The popup is always in the page here and `hidePopover()` and `close()` of the element do the rest."
+      "ported": "packages/ui/test/browser/popups.test.ts > closing by script > PopoverDetached: closes when the close method is called, and the trigger says so",
+      "difference": "The element of the popup has the method, `close()` or `hidePopover()`, instead of a ref."
     },
     "<Popover.Root /> > when using detached triggers > prop: modal > should render an internal backdrop when `true`": {
       "covered": [
@@ -876,7 +878,8 @@
       "excluded": "actionsRef is a React ref on a popup that is mounted and unmounted. The popup is always in the page here and `hidePopover()` and `close()` of the element do the rest."
     },
     "<Popover.Root /> > when using multiple detached triggers > prop: actionsRef > closes the popover when the `close` method is called": {
-      "excluded": "actionsRef is a React ref on a popup that is mounted and unmounted. The popup is always in the page here and `hidePopover()` and `close()` of the element do the rest."
+      "ported": "packages/ui/test/browser/popups.test.ts > closing by script > PopoverSeveral: closes when the close method is called, and the trigger says so",
+      "difference": "The element of the popup has the method, `close()` or `hidePopover()`, instead of a ref."
     },
     "<Popover.Root /> > when using multiple detached triggers > prop: modal > should render an internal backdrop when `true`": {
       "covered": [

@@ -91,7 +91,9 @@ export function ItemTitle({ class: look, render, children, ...props }: PartProps
 
 A trigger, a close part, a tab or a `Button` whose `render` draws something other than a `<button>` takes `nativeButton={false}`, as in Base UI. It then has `role="button"`, a tab stop, `aria-disabled` and `data-disabled` in place of `disabled`, and the behaviour `as-button.client.ts`: Enter and Space press it, a disabled one refuses every press, and `popovertarget` and `commandfor` work, which the browser gives to buttons only. A link keeps its own Enter, and Space presses it without following it. A page that never writes the prop does not load the file.
 
-Menu triggers do without the behaviour, since a menu opens itself from any element. Items of a menu or a list, `AccordionTrigger` and the native controls do not take the prop: `parity/exclusions.json` has the reasons.
+Menu triggers do without the behaviour, since a menu opens itself from any element. Items of a menu or a list and the native controls do not take the prop: `parity/exclusions.json` has the reasons.
+
+`AccordionTrigger` is the `<summary>` of a `<details>` and needs no script. With `render` the element of the page stands in the heading inside the summary, and `accordion-trigger.client.ts` hands its presses on to it, for a `<button>` too, which a summary would otherwise not hear. `AccordionItem` with `render` puts the `<details>` inside the element of the page and gives that one `data-open`.
 
 An attribute that follows state may stand before `{...props}`, so that the page can replace it. Where another part gives the same name with state (Button inside `ComboboxTrigger`, for one), take that name out of the props and write it after the spread.
 

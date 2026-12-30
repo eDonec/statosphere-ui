@@ -341,3 +341,141 @@ test.describe("a value of the page", () => {
     expect(await said("value")).toEqual([["one"]]);
   });
 });
+
+test.describe("a trigger that is another element", () => {
+  const rendered = (page: Page) => page.getByRole("button", { name: "Trigger 1" });
+  const expectShown = async (page: Page, open: boolean) => {
+    await expect(rendered(page)).toHaveAttribute("aria-expanded", `${open}`);
+    await (open ? expect(rendered(page)) : expect(rendered(page)).not).toHaveAttribute("data-panel-open");
+    await expectOpen(page, 1, open);
+  };
+
+  for (const file of ["RendersSpan", "RendersButton"]) {
+    for (const key of ["Enter", "Space"]) {
+      test(`${file}: key: ${key} toggles the Accordion open state`, async ({ page, visit, browserName, said }) => {
+        await visit(`accordion/${file}`);
+        await expectShown(page, false);
+        await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
+        await expect(rendered(page)).toBeFocused();
+        await page.keyboard.press(key);
+        await expectShown(page, true);
+        await page.keyboard.press(key);
+        await expectShown(page, false);
+        expect(await said("open")).toEqual([true, false]);
+        expect(await said("value")).toEqual([["one"], []]);
+      });
+    }
+
+    test(`${file}: opens and closes on Space keyup`, async ({ page, visit, said }) => {
+      await visit(`accordion/${file}`);
+      await rendered(page).focus();
+      for (const [index, open] of [true, false].entries()) {
+        await page.keyboard.down("Space");
+        await expectShown(page, !open);
+        expect(await said("open")).toHaveLength(index);
+        await page.keyboard.up("Space");
+        await expectShown(page, open);
+        expect(await said("open")).toHaveLength(index + 1);
+      }
+      expect(await said("open")).toEqual([true, false]);
+    });
+
+    test(`${file}: a click toggles once, and another item closes it`, async ({ page, visit, said }) => {
+      await visit(`accordion/${file}`);
+      await rendered(page).click();
+      await expectShown(page, true);
+      expect(await said("open")).toEqual([true]);
+      await trigger(page, 2).click();
+      await expectShown(page, false);
+      expect(await said("value")).toEqual([["one"], ["two"]]);
+    });
+
+    test(`${file}: is the only stop of the Tab key in its item`, async ({ page, visit, browserName }) => {
+      await visit(`accordion/${file}`);
+      const tab = browserName === "webkit" ? "Alt+Tab" : "Tab";
+      await rendered(page).focus();
+      await page.keyboard.press(tab);
+      await expect(trigger(page, 2)).toBeFocused();
+      await page.keyboard.press(`Shift+${tab}`);
+      await expect(rendered(page)).toBeFocused();
+    });
+  }
+
+  test("keeps a non-native trigger tabbable", async ({ page, visit }) => {
+    await visit("accordion/RendersSpan");
+    await expect(rendered(page)).toHaveAttribute("tabindex", "0");
+    await expect(page.getByRole("heading", { name: "Trigger 1", level: 3 }).getByRole("button")).toHaveText("Trigger 1");
+  });
+
+  test("stays closed when disabled", async ({ page, visit, said }) => {
+    await visit("accordion/RendersDisabled");
+    await expect(rendered(page)).toHaveAttribute("aria-disabled", "true");
+    await rendered(page).focus();
+    await page.keyboard.press("Enter");
+    await rendered(page).dispatchEvent("click");
+    await expectShown(page, false);
+    expect(await said("open")).toEqual([]);
+  });
+
+  test("works in an item that is another element, which says when it is open", async ({ page, visit, said }) => {
+    await visit("accordion/RendersItem");
+    const section = page.getByTestId("section");
+    expect(await section.evaluate((element) => element.localName)).toBe("section");
+    await expect(section).not.toHaveAttribute("data-open");
+    await rendered(page).click();
+    await expectShown(page, true);
+    await expect(section).toHaveAttribute("data-open");
+    await expect(section).toHaveCSS("text-decoration-line", "underline");
+    await rendered(page).click();
+    await expectShown(page, false);
+    await expect(section).not.toHaveAttribute("data-open");
+    expect(await said("open")).toEqual([true, false]);
+  });
+
+  test("follows a value of the page", async ({ page, visit }) => {
+    await visit("accordion/RendersFollowing");
+    for (const open of [true, false, true]) {
+      await page.getByRole("button", { name: "Change" }).click();
+      await expectShown(page, open);
+      await (open ? expect(page.getByTestId("section")) : expect(page.getByTestId("section")).not).toHaveAttribute("data-open");
+    }
+    await rendered(page).click();
+    await settled(page);
+    await expectShown(page, true);
+  });
+});
+
+test.describe("keyframes that the page writes on the panel", () => {
+  const animated = (page: Page) => page.getByTestId("panel");
+  const running = (page: Page) => animated(page).evaluate((element) => element.getAnimations().filter(({ playState }) => playState !== "finished").length);
+  const frames = (page: Page) => page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+
+  test("suppresses the initial keyframe animation from inline styles when rendered open", async ({ page, visit }) => {
+    await visit("accordion/KeyframesOpen");
+    expect(await running(page)).toBe(0);
+    await expect(animated(page)).toHaveCSS("animation-name", "none");
+  });
+
+  test("still animates on reopen after being initially open", async ({ page, visit }) => {
+    await visit("accordion/KeyframesOpen");
+    await trigger(page, 1).click();
+    await expect(panel(page, 1)).toBeHidden();
+    await trigger(page, 1).click();
+    await expect.poll(() => running(page)).toBe(1);
+  });
+
+  test("does not replay open keyframe animations from inline styles when revealing a panel opened by the user", async ({ page, visit }) => {
+    await visit("accordion/KeyframesClosed");
+    await trigger(page, 1).click();
+    await expect.poll(() => running(page)).toBe(1);
+    await expect.poll(() => running(page)).toBe(0);
+    await frames(page);
+    const around = page.getByTestId("around");
+    await around.evaluate((element: HTMLElement) => (element.hidden = true));
+    await frames(page);
+    await around.evaluate((element: HTMLElement) => (element.hidden = false));
+    await frames(page);
+    await expectOpen(page, 1, true);
+    expect(await running(page)).toBe(0);
+  });
+});

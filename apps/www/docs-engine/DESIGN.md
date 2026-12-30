@@ -34,7 +34,7 @@ Parsed pages are kept in `node_modules/.cache/docs-engine/`. The key covers the 
 | Links | `/docs/a` is written `/docs/a/`. A link to a page or a heading that does not exist stops the build |
 | Breadcrumb | Not shown. shadcn has the component and its pages do not use it |
 | Installing a component | `<Install name="button" />` writes the three tabs from the source of the component: what it is built on, and its code with the import paths that work outside the package. It is text before the page is parsed, so the Markdown copy has it too |
-| Previews that are missing | `strict: false` in `stato.config.ts` lists missing examples, sources and links in `node_modules/.cache/docs-engine/problems.txt`, while components are still being written. Remove it when they are here, and set `links` back to `"error"` |
+| Previews that are missing | `strict: true` in `stato.config.ts` stops the build at a missing example, source or link and names each. `strict: false` lists them in `node_modules/.cache/docs-engine/problems.txt` instead, for the time when components are still being written |
 | Old addresses | `docsRedirects` sends the addresses of shadcn that have no page here to the page that took their place, when that page exists |
 | Without script | Code is shown whole, both ways to install are shown, and buttons that need script are hidden |
 

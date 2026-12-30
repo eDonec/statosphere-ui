@@ -23,19 +23,7 @@ In the root of the Next.js project:
 npx create-stato-site@latest site --style tailwind
 ```
 
-The CLI writes imports that begin with `@/`, so tell TypeScript what that is:
-
-```json {3-5} title="site/tsconfig.json" showLineNumbers
-{
-  "compilerOptions": {
-    "paths": {
-      "@/*": ["./src/*"]
-    }
-  }
-}
-```
-
-Leave the other options as they are, and set up the components:
+Set up the components:
 
 ```bash
 npx @statosphere/ui-cli@latest init --cwd site

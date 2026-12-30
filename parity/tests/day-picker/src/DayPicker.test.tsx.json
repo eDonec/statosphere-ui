@@ -11,7 +11,7 @@
       "ported": "packages/ui/test/browser/calendar.test.ts > DayPicker > apply classnames and style according to props"
     },
     "use custom components": {
-      "open": "docs/upstream/function-props.md"
+      "excluded": "Replaces parts other than the day button. Calendar takes a component for the day alone: `components` is left out, see the calendar page. A footer of the page is `footer`."
     },
     "when the date picker is focused > focus the previous button": {
       "ported": "packages/ui/test/browser/calendar.test.ts > DayPicker > when the date picker is focused > focus the previous button"
@@ -32,10 +32,10 @@
       "ported": "packages/ui/test/browser/calendar.test.ts > MonthChanged > when the `month` is changed programmatically > should update the calendar to reflect the new month"
     },
     "extends the default locale": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/calendar.test.ts > Formatters > a month name of the page names the grid"
     },
     "should render the custom components": {
-      "open": "docs/upstream/function-props.md"
+      "excluded": "Replaces parts other than the day button. Calendar takes a component for the day alone: `components` is left out, see the calendar page. A footer of the page is `footer`."
     },
     "when interactive > render a valid HTML": {
       "ported": "packages/ui/test/browser/calendar.test.ts > DayPicker > when interactive > render a valid HTML"

@@ -1,4 +1,4 @@
-import { type CommandChange, score } from "../lib/command";
+import { type CommandChange, score, type Sifted } from "../lib/command";
 
 export interface CommandOptions {
   id: string;
@@ -109,13 +109,12 @@ export default (label: HTMLElement, { id, filter, loop, still, vim }: CommandOpt
     const items = all("item");
     const groups = all("group");
     for (const element of [...items, ...groups]) name(element);
-    const sieve = { test: (value: string, wanted: string, keywords?: string[]): number => score(keywords ? `${value} ${keywords.join(" ")}` : value, wanted) };
-    if (search) root.dispatchEvent(new CustomEvent("filter", { detail: sieve }));
+    const { sieve } = root as Sifted;
     const ranks = new Map<Element | null, number>();
     let matches = 0;
     for (const item of items) {
       const { value, keywords } = item.dataset;
-      const rank = search ? sieve.test(value!, search, keywords?.split("\n")) : 1;
+      const rank = !search ? 1 : sieve ? sieve(value!, search, keywords?.split("\n")) : score(keywords ? `${value} ${keywords}` : value!, search);
       const group = groupOf(item);
       const stays = forced(item) || forced(group);
       ranks.set(item, rank);

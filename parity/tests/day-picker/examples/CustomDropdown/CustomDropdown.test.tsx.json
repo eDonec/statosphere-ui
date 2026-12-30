@@ -2,13 +2,13 @@
   "source": "examples/CustomDropdown/CustomDropdown.test.tsx",
   "cases": {
     "should display the month dropdown": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/calendar.test.ts > CustomDropdown > should display the month dropdown"
     },
     "should display the year dropdown": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/calendar.test.ts > CustomDropdown > should display the year dropdown"
     },
     "change month": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/calendar.test.ts > CustomDropdown > change month"
     }
   }
 }

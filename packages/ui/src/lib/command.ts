@@ -1,3 +1,5 @@
+export type CommandFilter = (value: string, search: string, keywords?: string[]) => number;
+export type Sifted = HTMLElement & { sieve?: CommandFilter };
 export type CommandChange = CustomEvent<{ value: string; event: Event | undefined }>;
 
 declare global {

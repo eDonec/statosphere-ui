@@ -2,7 +2,7 @@
   "source": "examples/Formatters.test.tsx",
   "cases": {
     "should display the autumn emoji": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/calendar.test.ts > Formatters > should display the autumn emoji"
     }
   }
 }

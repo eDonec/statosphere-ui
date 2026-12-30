@@ -1,7 +1,5 @@
 {
-  "waits": {
-    "calendar/Calendar.components": "docs/upstream/function-props.md"
-  },
+  "waits": {},
   "renamed": {
     "carousel/Carousel.setApi": {
       "to": "onApi",
@@ -20,6 +18,8 @@
     "drawer/DrawerTrigger.asChild": "An old name, in the page's text on moving from the Vaul or Radix version",
     "dropdown-menu/DropdownMenuItem.onSelect": "Base UI's item has no such prop: `onClick` does it",
     "field/FieldLabel.defaultChecked": "A slip in the example: a label has no such prop",
-    "select/SelectContent.position": "A prop of the Radix version, which the Base UI version passes nowhere"
+    "select/SelectContent.position": "A prop of the Radix version, which the Base UI version passes nowhere",
+    "calendar/Calendar.components": "Only the day button can be replaced, with `dayButton`. The docs and examples of shadcn replace no other part",
+    "calendar/CalendarDayButton.locale": "The day that the button gets already has its date in the language of the calendar, `day.stamp`"
   }
 }

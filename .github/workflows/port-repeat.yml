@@ -1,0 +1,75 @@
+name: One browser test again
+
+on:
+  push:
+    branches: [ci/full-sets]
+    paths: [.github/full-sets/repeat.json]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: port-repeat-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      all: ${{ steps.read.outputs.all }}
+      port: ${{ steps.read.outputs.port }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: read
+        run: |
+          echo "all=$(tr -d '\n' < .github/full-sets/repeat.json)" >> "$GITHUB_OUTPUT"
+          echo "port=$(node -p "JSON.parse(fs.readFileSync('.github/full-sets/browser.json')).port")" >> "$GITHUB_OUTPUT"
+
+  repeat:
+    needs: plan
+    name: part ${{ matrix.job }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
+      options: --user 1001 --ipc=host --init
+    defaults:
+      run:
+        shell: bash
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(needs.plan.outputs.all).jobs }}
+    env:
+      ENGINES: ${{ fromJSON(needs.plan.outputs.all).engine }}
+      MOTION: reduced
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.plan.outputs.port }}
+          path: port
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/download-artifact@v5
+        with:
+          name: packed
+          path: packed
+          run-id: ${{ fromJSON(needs.plan.outputs.all).run }}
+          github-token: ${{ github.token }}
+      - run: |
+          npm ci --no-audit --no-fund
+          ../.github/full-sets/use.sh . ../packed/statosphere.tgz
+          tar xzf ../packed/cases.tgz
+          node ../.github/full-sets/${{ fromJSON(needs.plan.outputs.all).patch }}
+        working-directory: port
+      - working-directory: port
+        run: npx playwright test -c packages/ui/playwright.config.ts ${{ fromJSON(needs.plan.outputs.all).file }} -g "${{ fromJSON(needs.plan.outputs.all).test }}" --repeat-each ${{ fromJSON(needs.plan.outputs.all).times }} --trace retain-on-failure --reporter=list
+      - uses: actions/upload-artifact@v5
+        if: failure()
+        with:
+          name: traces-${{ matrix.job }}
+          path: port/test-results/browser

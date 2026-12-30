@@ -1,0 +1,1 @@
+{ "run": "52772951998", "engine": "firefox", "file": "carousel", "test": "a vertical carousel moves", "times": 500, "jobs": [1, 2, 3, 4], "patch": "look-again.mjs" }

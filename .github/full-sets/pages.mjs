@@ -8,7 +8,7 @@ for (const site of ["www", "cases"]) {
   const found = comparePages(`${first}/${site}`, `${second}/${site}`);
   writeFileSync(`${site}.json`, JSON.stringify(found, null, 1));
   const visible = found.html.filter((one) => one.visible);
-  findings += found.missing.length + found.added.length + found.html.length + found.larger.length + found.gained.length;
+  findings += found.missing.length + found.added.length + visible.length + found.larger.length + found.gained.length;
   lines.push(
     `## ${site}: ${found.pages} pages`,
     "",
@@ -18,7 +18,7 @@ for (const site of ["www", "cases"]) {
     "```",
     ...["smaller", "larger", "gained", "sameSize"].flatMap((kind) => found[kind].map(({ id, js, gz }) => `${kind} ${id} ${js} B, ${gz} B gzip`)),
     ...["missing", "added"].flatMap((kind) => found[kind].map((id) => `${kind} ${id}`)),
-    ...found.html.map(({ id, visible: isVisible, what }) => `html${isVisible ? "" : " (markers or templates only)"} ${id} ${what}`),
+    ...found.html.map(({ id, visible: isVisible, what }) => `html${isVisible ? "" : " (markers, templates or script tags only)"} ${id} ${what}`),
     "```",
     "",
   );

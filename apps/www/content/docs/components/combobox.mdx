@@ -304,6 +304,8 @@ The root. `items` is the list, or a list of groups `{ items }`. With `limit` no 
 | `onOpenChangeComplete` | `(open: boolean) => void` | - |
 | `highlightItemOnHover` | `boolean` | `true` |
 
+`itemToStringLabel` and `itemToStringValue` are also asked in the browser, for a value that the page gives and no list has: a page that passes one of them loads about 1.1 kB more script with gzip.
+
 A `value` or `defaultValue` may come from a row that is added in the browser. Pages of the site where a Combobox takes its value from state then load about 2.9 kB more script, because they share it; pages with a fixed value or none load nothing more. Keep the array of the items outside the row: `items={row.names.map(…)}` is refused.
 
 ### ComboboxInput

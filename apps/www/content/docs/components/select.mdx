@@ -138,6 +138,8 @@ The root. A value may be a text, a number or an object. `null` is no choice. Two
 | `readOnly` | `boolean` | `false` |
 | `onOpenChangeComplete` | `(open: boolean) => void` | - |
 
+`itemToStringLabel` and `itemToStringValue` are also asked in the browser, for a value that the page gives and no list has: a page that passes one of them loads about 1 kB more script with gzip.
+
 A `value` or `defaultValue` may come from a row that is added in the browser. Pages of the site where a Select takes its value from state then load about 2.1 kB more script, because they share it; pages with a fixed value or none load nothing more. A row brings its whole list with it: with 200 items it takes longer to add than in shadcn, and the list opens faster. Keep the array of the items outside the row: `items={row.names.map(…)}` is refused.
 
 ### SelectTrigger

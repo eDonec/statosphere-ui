@@ -4,7 +4,7 @@ name: Pages with another compiler
 on:
   push:
     branches: [ci/full-sets]
-    paths: [.github/full-sets/pages.json, .github/full-sets/pages.mjs, .github/full-sets/compare.mjs, .github/workflows/port-pages.yml]
+    paths: [.github/full-sets/pages.json]
   workflow_dispatch:
 
 permissions:

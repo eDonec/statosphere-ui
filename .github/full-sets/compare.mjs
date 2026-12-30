@@ -28,7 +28,7 @@ const shown = (html) => {
     before = html;
     html = html.replace(/<template\b(?:(?!<template\b)[\s\S])*?<\/template>/g, "");
   }
-  return html.replace(/<link rel="modulepreload"[^>]*>|<script type="module">[\s\S]*?<\/script>/g, "").replace(/ data-(?:[a-z]|[por]-[\w-]+)="[^"]*"/g, "");
+  return html.replace(/<link rel="modulepreload"[^>]*>|<script type="module">[\s\S]*?<\/script>/g, "").replace(/<span data-r="[^"]*">([^<]*)<\/span>/g, "$1").replace(/ data-(?:[a-z]|[por]-[\w-]+)="[^"]*"/g, "");
 };
 
 const around = (a, b) => {

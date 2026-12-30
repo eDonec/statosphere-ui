@@ -4,7 +4,7 @@ name: Browser tests with another compiler
 on:
   push:
     branches: [ci/full-sets]
-    paths: [.github/full-sets/browser*, .github/workflows/port-browser.yml]
+    paths: [.github/full-sets/browser.json]
   workflow_dispatch:
 
 permissions:

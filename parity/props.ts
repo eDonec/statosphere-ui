@@ -132,10 +132,14 @@ const untaken = Object.entries(known.renamed).filter(([name, { to }]) => {
   const [component, part] = name.slice(0, name.lastIndexOf(".")).split("/") as [string, string];
   return !takes(fileOf(component), part, to);
 });
+const takenNow = (name: string): boolean => {
+  const [component, part] = name.slice(0, name.lastIndexOf(".")).split("/") as [string, string];
+  return !has(`${component}/${part}`) || takes(fileOf(component), part, name.slice(name.lastIndexOf(".") + 1));
+};
 const wrong = [
   ...untaken.map(([name, { to }]) => `${name} is said to be ${to} here, which is not taken`),
   ...[...found].filter(([name]) => !reasons[name]).map(([name, what]) => `${name} ${what}`),
-  ...Object.keys(reasons).filter((name) => !found.has(name)).map((name) => `${name} is taken now, or no longer used: take it out of parity/props.json`),
+  ...Object.keys(reasons).filter((name) => !found.has(name) && takenNow(name)).map((name) => `${name} is taken now, or its part is gone: take it out of parity/props.json`),
 ].sort();
 
 const count = [...used.values()].reduce((sum, props) => sum + props.size, 0);

@@ -1,5 +1,7 @@
 # A component with `load="idle"` in a closed dialog cannot be ready for an early click
 
+Open in the local build 456d2973b of 0.10.0: for `idle` where the browser has no `requestIdleCallback`. `load={{ interact: "<id>" }}` starts the script at the press on that control, which closes the case of the dialog.
+
 Severity: medium, a lack. `statosphere` 0.6.0.
 
 ## Smallest code

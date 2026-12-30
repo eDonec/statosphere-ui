@@ -1,5 +1,7 @@
 # A behaviour is not stopped when a condition hides its element
 
+Open in the local build 456d2973b of 0.10.0: the probe still sees the behaviour running.
+
 Severity: medium. StatoSphere 0.9.0 (`release/0.9.0`, ccd2434a5).
 
 ## Smallest code

@@ -287,6 +287,82 @@ export const DialogControlled = () => {
   );
 };
 
+export const PopoverControlled = () => {
+  let open = $state(false);
+  let triggerId = $state<string | null>(null);
+  return (
+    <div>
+      <button type="button" onClick={() => { triggerId = "second"; open = true; }}>Open programmatically</button>
+      <Popover open={open} triggerId={triggerId} onOpenChange={(next) => (open = next)}>
+        {({ payload }: Given) => (
+          <div class="flex gap-40 p-40">
+            <PopoverTrigger id="first" payload={1}>First</PopoverTrigger>
+            <PopoverTrigger id="second" payload={2}>Second</PopoverTrigger>
+            <PopoverContent><PopoverTitle>Title</PopoverTitle><span data-testid="content">{String(payload ?? "")}</span></PopoverContent>
+          </div>
+        )}
+      </Popover>
+    </div>
+  );
+};
+
+export const DropdownMenuControlled = () => {
+  let open = $state(false);
+  let triggerId = $state<string | null>(null);
+  return (
+    <div>
+      <button type="button" onClick={() => { triggerId = "second"; open = true; }}>Open programmatically</button>
+      <DropdownMenu open={open} triggerId={triggerId} onOpenChange={(next) => (open = next)}>
+        {({ payload }: Given) => (
+          <div class="flex gap-40 p-40">
+            <DropdownMenuTrigger id="first" payload={1}>First</DropdownMenuTrigger>
+            <DropdownMenuTrigger id="second" payload={2}>Second</DropdownMenuTrigger>
+            <DropdownMenuContent><DropdownMenuItem><span data-testid="content">{String(payload ?? "")}</span></DropdownMenuItem></DropdownMenuContent>
+          </div>
+        )}
+      </DropdownMenu>
+    </div>
+  );
+};
+
+export const TooltipControlled = () => {
+  let open = $state(false);
+  let triggerId = $state<string | null>(null);
+  return (
+    <div>
+      <button type="button" onClick={() => { triggerId = "second"; open = true; }}>Open programmatically</button>
+      <Tooltip open={open} triggerId={triggerId} onOpenChange={(next) => (open = next)}>
+        {({ payload }: Given) => (
+          <div class="flex gap-40 p-40">
+            <TooltipTrigger id="first" payload={1}>First</TooltipTrigger>
+            <TooltipTrigger id="second" payload={2}>Second</TooltipTrigger>
+            <TooltipContent><span data-testid="content">{String(payload ?? "")}</span></TooltipContent>
+          </div>
+        )}
+      </Tooltip>
+    </div>
+  );
+};
+
+export const HoverCardControlled = () => {
+  let open = $state(false);
+  let triggerId = $state<string | null>(null);
+  return (
+    <div>
+      <button type="button" onClick={() => { triggerId = "second"; open = true; }}>Open programmatically</button>
+      <HoverCard open={open} triggerId={triggerId} onOpenChange={(next) => (open = next)}>
+        {({ payload }: Given) => (
+          <div class="flex gap-40 p-40">
+            <HoverCardTrigger id="first" payload={1}>First</HoverCardTrigger>
+            <HoverCardTrigger id="second" payload={2}>Second</HoverCardTrigger>
+            <HoverCardContent><span data-testid="content">{String(payload ?? "")}</span></HoverCardContent>
+          </div>
+        )}
+      </HoverCard>
+    </div>
+  );
+};
+
 function ReactiveParts({ payload }: Given) {
   let payloads = $state([1, 2]);
   return (

@@ -1,5 +1,7 @@
 # In WebKit the script of a page can run before its stylesheet is applied
 
+Open in the local build 456d2973b of 0.10.0: nothing in the guide or the build guards against it. `late-styles.test.ts` holds what this library does.
+
 Severity: medium. `statosphere` 0.8.0. The cause is the browser; the framework could guard every site against it.
 
 ## Smallest code

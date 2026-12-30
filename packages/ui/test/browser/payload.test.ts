@@ -69,6 +69,17 @@ test("Dialog: shows the payload of the trigger that the page names", async ({ pa
   await expect(button).toBeFocused();
 });
 
+for (const name of [...clicked, ...hovered])
+  test(`${name}: shows the payload of the trigger that the page names`, async ({ page, visit }) => {
+    await visit(`payload/${name}Controlled`);
+    await page.getByRole("button", { name: "Open programmatically" }).focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByTestId("content")).toBeVisible();
+    await expect(page.getByTestId("content")).toHaveText("2");
+    await page.keyboard.press("Escape");
+    await expect(page.getByTestId("content")).toBeHidden();
+  });
+
 for (const name of ["DialogReactive", "DialogReactiveApart"])
   test(`${name}: follows a payload that changes while it is open`, async ({ page, visit }) => {
     await visit(`payload/${name}`);

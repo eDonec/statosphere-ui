@@ -1,5 +1,7 @@
 # The first press on a part whose script is on its way does nothing
 
+Open in the local build 456d2973b of 0.10.0: the probe still loses the click and the key.
+
 Severity: high. StatoSphere 0.9.0 (`release/0.9.0`, cc0418547). A person presses a button that is there to see, or a key on a trigger that has the focus, and nothing happens, then or later. The guide says that a press before the script "is lost" and to write no `load` on what is pressed first. It does not speak of keys. `SPEC.md` has the click among its open questions and decides against a replay for `"interact"`.
 
 ## A click

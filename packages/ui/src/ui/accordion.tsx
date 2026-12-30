@@ -113,9 +113,14 @@ function Disclosure({ class: look, children, disabled: own = false, onClick, onT
   const root = $use(AccordionRoot);
   const value = given ?? id;
   const disabled = own || root.disabled;
-  let told = $state(root.open.includes(value));
+  const item = $ref<HTMLDetailsElement>();
+  let told = $state(false);
+  $effect(() => {
+    told = item.open;
+  });
   return (
     <details
+      ref={item}
       name={root.name}
       open={root.open.includes(value)}
       data-still={root.open.includes(value) || undefined}
@@ -125,7 +130,6 @@ function Disclosure({ class: look, children, disabled: own = false, onClick, onT
       class={cn(unfold, look)}
       onClick={(event) => {
         onClick?.(event);
-        const { currentTarget: item } = event;
         if ((event.target as Element).closest("a,button,summary")?.parentElement === item && !event.defaultPrevented) {
           onOpenChange?.(!item.open, event);
           told = !event.defaultPrevented;
@@ -133,7 +137,6 @@ function Disclosure({ class: look, children, disabled: own = false, onClick, onT
       }}
       onToggle={(event) => {
         onToggle?.(event);
-        const { currentTarget: item } = event;
         const asked = new Event("toggle", { cancelable: true });
         if (item.open && !told) onOpenChange?.(true, asked);
         told = false;
@@ -204,7 +207,10 @@ export function AccordionTrigger({ class: look, children, disabled: own = false,
             use={nativeButton ? undefined : asButton}
             aria-expanded={open}
             data-panel-open={open ? "" : undefined}
-            {...attributes}
+            data-slot={attributes["data-slot"]}
+            aria-disabled={attributes["aria-disabled"]}
+            data-disabled={attributes["data-disabled"]}
+            class={attributes.class}
             {...props}
           >
             {content}

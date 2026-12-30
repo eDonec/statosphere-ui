@@ -201,4 +201,58 @@ test.describe("parts whose value a row holds", () => {
     await page.keyboard.press("Delete");
     await expect(chips(1)).toHaveText(["Rome"]);
   });
+
+  test("an Accordion opens the item of its row and follows it", async ({ page, visit }) => {
+    await visit("holding-rows/AccordionHeld");
+    await grow(page);
+    const text = (at: number, name: string): Locator => row(page, at).getByText(`Text ${name}`);
+    for (const name of ["a", "b"]) await expect(text(0, name)).toBeHidden();
+    await expect(text(1, "b")).toBeVisible();
+    await expect(text(1, "a")).toBeHidden();
+    await row(page, 1).locator("summary").first().click();
+    await expect(said(page, 1)).toHaveText("a");
+    await expect(text(1, "a")).toBeVisible();
+    await expect(text(1, "b")).toBeHidden();
+    await row(page, 1).locator("summary").first().click();
+    await expect(said(page, 1)).toHaveText("");
+    await expect(text(1, "a")).toBeHidden();
+    await button(page, "Set all").click();
+    for (const at of [0, 1]) await expect(text(at, "a")).toBeVisible();
+  });
+
+  test("an Accordion item tells of a change, and not that it begins open", async ({ page, visit }) => {
+    await visit("holding-rows/AccordionTold");
+    await grow(page);
+    await expect(row(page, 1).getByText("Text a")).toBeVisible();
+    await page.waitForTimeout(300);
+    for (const at of [0, 1]) await expect(said(page, at)).toHaveText("");
+    for (const at of [0, 1]) await row(page, at).locator("summary").click();
+    await expect(said(page, 0)).toHaveText("open");
+    await expect(said(page, 1)).toHaveText("closed");
+    await row(page, 1).locator("summary").click();
+    await expect(said(page, 1)).toHaveText("closed open");
+  });
+
+  test("a Slider has the thumbs of its row and follows them", async ({ page, visit }) => {
+    await visit("holding-rows/SliderHeld");
+    await grow(page);
+    const thumbs = (at: number): Locator => row(page, at).getByRole("slider");
+    await expect(thumbs(0)).toHaveCount(1);
+    await expect(thumbs(1)).toHaveCount(2);
+    await expect(thumbs(0)).toHaveValue("40");
+    await expect(thumbs(1).last()).toHaveAttribute("aria-valuenow", "60");
+    await thumbs(1).last().focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(said(page, 1)).toHaveText("20 61");
+    const box = (await row(page, 0).locator("[data-slot=slider]").boundingBox())!;
+    await page.mouse.click(box.x + box.width * 0.75, box.y + box.height / 2);
+    await expect(said(page, 0)).toHaveText(/^7[4-6]$/);
+    await button(page, "Set all").click();
+    await expect(thumbs(0)).toHaveValue("10");
+    await expect(thumbs(1).first()).toHaveValue("10");
+    await expect(thumbs(1).last()).toHaveValue("80");
+    const range = (at: number): Promise<string> => row(page, at).locator("[data-slot=slider-range]").evaluate((part) => (part as HTMLElement).style.cssText.replaceAll(" ", ""));
+    expect(await range(1)).toContain("--from:10%");
+    expect(await range(1)).toContain("--to:80%");
+  });
 });

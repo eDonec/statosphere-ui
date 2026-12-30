@@ -49,31 +49,42 @@ const places = {
 };
 
 function Parts() {
-  const { values, orientation, centred, disabled, label, labelledBy, describedBy, format, locale, ...input } = $use(Drawing);
-  const [from, to] = ends(values, input);
+  const { values, orientation, centred, disabled, label, labelledBy, describedBy, format, locale, min, max, step, name, form } = $use(Drawing);
+  const reach = $derived(ends(values, { min, max }));
   const place = places[orientation];
-  const state = { "data-orientation": orientation, "data-disabled": disabled || undefined };
   return (
-    <>
-      <div data-slot="slider-track" {...state} class="cn-slider-track relative grow overflow-hidden select-none noscript:hidden">
+    <div
+      data-orientation={orientation}
+      data-disabled={disabled || undefined}
+      class="cn-slider relative flex w-full touch-none items-center select-none noscript:flex-col data-disabled:opacity-50 data-vertical:h-full data-vertical:w-auto data-vertical:flex-col"
+    >
+      <div data-slot="slider-track" data-orientation={orientation}
+        data-disabled={disabled || undefined} class="cn-slider-track relative grow overflow-hidden select-none noscript:hidden">
         <div
           data-slot="slider-range"
-          {...state}
-          style={{ "--from": from, "--to": to }}
+          data-orientation={orientation}
+        data-disabled={disabled || undefined}
+          style={{ "--from": reach[0], "--to": reach[1] }}
           class={`cn-slider-range absolute select-none data-horizontal:h-full data-vertical:w-full ${place.range}`}
         />
       </div>
       {values.map((value, index) => (
         <div
+          key={index}
           data-slot="slider-thumb"
           data-index={index}
-          {...state}
-          style={{ "--at": `${percent(value, input)}%` }}
-          class={cn("cn-slider-thumb block shrink-0 select-none disabled:pointer-events-none disabled:opacity-50 noscript:contents", "absolute", place.thumb, centred ? place.centre : place.edge)}
+          data-orientation={orientation}
+        data-disabled={disabled || undefined}
+          style={{ "--at": `${percent(value, { min, max })}%` }}
+          class={`cn-slider-thumb block shrink-0 select-none disabled:pointer-events-none disabled:opacity-50 noscript:contents absolute ${place.thumb} ${centred ? place.centre : place.edge}`}
         >
           <input
             type="range"
-            {...input}
+            min={min}
+            max={max}
+            step={step}
+            name={name}
+            form={form}
             value={value}
             disabled={disabled}
             aria-label={label}
@@ -82,11 +93,11 @@ function Parts() {
             aria-orientation={orientation}
             aria-valuenow={value}
             aria-valuetext={spoken(values, index, format, locale ?? "en-US")}
-            class={cn("pointer-events-none absolute inset-0 m-0 size-full opacity-0 noscript:pointer-events-auto noscript:static noscript:accent-primary noscript:opacity-100", place.input)}
+            class={`pointer-events-none absolute inset-0 m-0 size-full opacity-0 noscript:pointer-events-auto noscript:static noscript:accent-primary noscript:opacity-100 ${place.input}`}
           />
         </div>
       ))}
-    </>
+    </div>
   );
 }
 
@@ -139,7 +150,6 @@ export function Slider({
   ...props
 }: SliderProps) {
   const root = $ref<HTMLDivElement>();
-  const control = $ref<HTMLDivElement>();
   const scale = $derived<Scale>({ min, max, step, gap: step * minStepsBetweenValues });
   const vertical = orientation === "vertical";
   const single = $derived(!Array.isArray(value ?? defaultValue));
@@ -147,6 +157,7 @@ export function Slider({
   let first = $state(listOf(value ?? defaultValue ?? min, min, max));
   let off = $state(disabled);
 
+  const control = () => root.firstElementChild as HTMLDivElement;
   const inputs = () => [...root.querySelectorAll("input")];
   const current = () => inputs().map((input) => Number(input.ariaValueNow));
   const shaped = (values: number[]) => (single ? values[0]! : values);
@@ -187,7 +198,8 @@ export function Slider({
   };
 
   function press(event: PointerEvent) {
-    if (disabled || control.onpointermove || event.button || event.defaultPrevented) return;
+    const pad = control();
+    if (disabled || pad.onpointermove || event.button || event.defaultPrevented) return;
     const thumbs = inputs().map((input) => input.parentElement!);
     const along = (event: PointerEvent) => (vertical ? event.clientY : event.clientX);
     const off = (thumb: Element) => along(event) - (edges(thumb)[0] + edges(thumb)[1]) / 2;
@@ -202,7 +214,7 @@ export function Slider({
     const grip = hit < 0 ? 0 : off(thumbs[hit]!);
 
     const drag = (event: PointerEvent) => {
-      const [start, end] = edges(control);
+      const [start, end] = edges(pad);
       const [from, to] = edges(thumbs[index]!);
       const inset = thumbAlignment === "center" ? 0 : (to - from) / 2;
       const share = clamp((along(event) - grip - start - inset) / (end - start - inset * 2), 0, 1);
@@ -213,13 +225,13 @@ export function Slider({
     };
     const release = (event: PointerEvent) => {
       if (event.pointerId !== id) return;
-      control.onpointermove = control.onpointerup = control.onpointercancel = null;
+      pad.onpointermove = pad.onpointerup = pad.onpointercancel = null;
       root.removeAttribute("data-dragging");
       if (applied && !disabled) onValueCommitted?.(shaped(applied), event);
     };
 
-    control.onpointerup = control.onpointercancel = release;
-    control.onpointermove = (event) => {
+    pad.onpointerup = pad.onpointercancel = release;
+    pad.onpointermove = (event) => {
       if (event.pointerId !== id || disabled) return;
       if (event.buttons === 0) return release(event);
       moves += 1;
@@ -227,7 +239,7 @@ export function Slider({
       drag(event);
     };
 
-    control.setPointerCapture(id);
+    pad.setPointerCapture(id);
     focus(index);
     if (hit < 0) drag(event);
     event.preventDefault();
@@ -261,12 +273,25 @@ export function Slider({
     event.preventDefault();
   }
 
+  function raise(event: FocusEvent) {
+    for (const input of inputs()) input.parentElement!.style.zIndex = input === event.target ? "1" : "";
+  }
+
+  function input(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const asked = new Event("input", { cancelable: true });
+    input.dispatchEvent(asked);
+    set(input.valueAsNumber, inputs().indexOf(input), asked);
+  }
+
   $effect(() => {
     paint(value === null ? current() : listOf(value, min, max));
-    const { form } = root.querySelector("input")!;
+    Object.assign(control(), { onpointerdown: press, onkeydown: key, oninput: input });
+    root.addEventListener("focusin", raise);
+    const owner = form ? document.getElementById(form) : root.closest("form");
     const reset = () => setTimeout(() => paint(listOf(value ?? defaultValue ?? min, min, max)));
-    form?.addEventListener("reset", reset);
-    return () => form?.removeEventListener("reset", reset);
+    owner?.addEventListener("reset", reset);
+    return () => owner?.removeEventListener("reset", reset);
   });
 
   return (
@@ -283,44 +308,26 @@ export function Slider({
       data-orientation={orientation}
       data-disabled={disabled || undefined}
     >
-      <div
-        ref={control}
-        data-orientation={orientation}
-        data-disabled={disabled || undefined}
-        class="cn-slider relative flex w-full touch-none items-center select-none noscript:flex-col data-disabled:opacity-50 data-vertical:h-full data-vertical:w-auto data-vertical:flex-col"
-        onPointerDown={press}
-        onKeyDown={key}
-        onFocusIn={(event) => {
-          for (const input of inputs()) input.parentElement!.style.zIndex = input === event.target ? "1" : "";
-        }}
-        onInput={(event) => {
-          const input = event.target as HTMLInputElement;
-          const asked = new Event("input", { cancelable: true });
-          input.dispatchEvent(asked);
-          set(input.valueAsNumber, inputs().indexOf(input), asked);
+      <Drawing.Provider
+        value={{
+          values: first,
+          min,
+          max,
+          step,
+          orientation,
+          centred: thumbAlignment === "center",
+          disabled: off,
+          name,
+          form,
+          label,
+          labelledBy,
+          describedBy,
+          format,
+          locale: locale ?? undefined,
         }}
       >
-        <Drawing.Provider
-          value={{
-            values: first,
-            min,
-            max,
-            step,
-            orientation,
-            centred: thumbAlignment === "center",
-            disabled: off,
-            name,
-            form,
-            label,
-            labelledBy,
-            describedBy,
-            format,
-            locale: locale ?? undefined,
-          }}
-        >
-          <Parts />
-        </Drawing.Provider>
-      </div>
+        <Parts />
+      </Drawing.Provider>
     </Slot>
   );
 }

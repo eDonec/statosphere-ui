@@ -1,9 +1,11 @@
 import type { Children } from "statosphere";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@statosphere/ui/accordion";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@statosphere/ui/collapsible";
 import { Combobox, ComboboxChip, ComboboxChips, ComboboxChipsInput, ComboboxContent, ComboboxInput, ComboboxItem, ComboboxList, ComboboxTrigger, ComboboxValue } from "@statosphere/ui/combobox";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@statosphere/ui/input-otp";
 import { RadioGroup, RadioGroupItem } from "@statosphere/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@statosphere/ui/select";
+import { Slider } from "@statosphere/ui/slider";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@statosphere/ui/tabs";
 import { ToggleGroup, ToggleGroupItem } from "@statosphere/ui/toggle-group";
 
@@ -287,6 +289,71 @@ export const ComboboxChipsBetween = () => {
                 <ComboboxList>{(item) => <ComboboxItem key={item} value={item}>{item}</ComboboxItem>}</ComboboxList>
               </ComboboxContent>
             </Combobox>
+            <output>{row.held.join(" ")}</output>
+          </li>
+        ))}
+      </ul>
+    </Frame>
+  );
+};
+
+export const AccordionHeld = () => {
+  let rows = $state<{ id: number; held: string[] }[]>([]);
+  const hold = (id: number, held: string[]) => (rows = rows.map((row) => (row.id === id ? { ...row, held } : row)));
+  return (
+    <Frame onAdd={() => (rows = [...rows, { id: rows.length, held: rows.length ? ["b"] : [] }])} onSet={() => (rows = rows.map((row) => ({ ...row, held: ["a"] })))}>
+      <ul>
+        {rows.map((row) => (
+          <li key={row.id}>
+            <Accordion value={row.held} onValueChange={(held) => hold(row.id, held as string[])}>
+              <AccordionItem value="a">
+                <AccordionTrigger>A</AccordionTrigger>
+                <AccordionContent>Text a</AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="b">
+                <AccordionTrigger>B</AccordionTrigger>
+                <AccordionContent>Text b</AccordionContent>
+              </AccordionItem>
+            </Accordion>
+            <output>{row.held.join("")}</output>
+          </li>
+        ))}
+      </ul>
+    </Frame>
+  );
+};
+
+export const AccordionTold = () => {
+  let rows = $state<{ id: number; begins: string[]; told: string }[]>([]);
+  const tell = (id: number, open: boolean) => (rows = rows.map((row) => (row.id === id ? { ...row, told: `${row.told}${open ? "open " : "closed "}` } : row)));
+  return (
+    <Frame onAdd={() => (rows = [...rows, { id: rows.length, begins: rows.length ? ["a"] : [], told: "" }])} onSet={() => (rows = [])}>
+      <ul>
+        {rows.map((row) => (
+          <li key={row.id}>
+            <Accordion defaultValue={row.begins}>
+              <AccordionItem value="a" onOpenChange={(open) => tell(row.id, open)}>
+                <AccordionTrigger>A</AccordionTrigger>
+                <AccordionContent>Text a</AccordionContent>
+              </AccordionItem>
+            </Accordion>
+            <output>{row.told}</output>
+          </li>
+        ))}
+      </ul>
+    </Frame>
+  );
+};
+
+export const SliderHeld = () => {
+  let rows = $state<{ id: number; held: number[] }[]>([]);
+  const hold = (id: number, held: number[]) => (rows = rows.map((row) => (row.id === id ? { ...row, held } : row)));
+  return (
+    <Frame onAdd={() => (rows = [...rows, { id: rows.length, held: rows.length ? [20, 60] : [40] }])} onSet={() => (rows = rows.map((row) => ({ ...row, held: row.held.map((_, at) => 10 + at * 70) })))}>
+      <ul>
+        {rows.map((row) => (
+          <li key={row.id}>
+            <Slider class="w-60" aria-label="Volume" value={row.held} onValueChange={(held) => hold(row.id, held as number[])} />
             <output>{row.held.join(" ")}</output>
           </li>
         ))}

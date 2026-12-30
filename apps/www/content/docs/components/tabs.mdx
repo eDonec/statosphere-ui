@@ -67,15 +67,19 @@ To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
 
 ## API Reference
 
+A part with `render` can be [another element](/docs/components#another-element).
+
 ### Tabs
 
-Holds which tab is chosen. Without a `defaultValue` it is the first one that is not disabled, and `null` chooses none.
+Holds which tab is chosen. Without a `defaultValue` it is the first one that is not disabled, and `null` chooses none. With `value` the page holds it.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `defaultValue` | `string \| number \| null` | - |
-| `onValueChange` | `(value: string \| number, event: MouseEvent) => void` | - |
+| `onValueChange` | `(value: string \| number \| null, event: Event) => void` | - |
 | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+| `value` | `string \| number \| null` | - |
+| `render` | `Render` | - |
 
 ### TabsList
 
@@ -86,15 +90,18 @@ The arrow keys, Home and End move between its tabs.
 | `variant` | `"default" \| "line"` | `"default"` |
 | `activateOnFocus` | `boolean` | `false` |
 | `loopFocus` | `boolean` | `true` |
+| `render` | `Render` | - |
 
 ### TabsTrigger
 
-A `<button>` with the role `tab`.
+A `<button>` with the role `tab`, or the element in `render`. With `nativeButton={false}` the element in `render` need not be a `<button>`: it gets the role, the tab stop and the keys of one.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `value` | `string \| number` | - |
 | `disabled` | `boolean` | `false` |
+| `nativeButton` | `boolean` | `true` |
+| `render` | `Render` | - |
 
 ### TabsContent
 
@@ -103,5 +110,6 @@ Every panel is in the page, so its text can be found and read without waiting.
 | Prop | Type | Default |
 | --- | --- | --- |
 | `value` | `string \| number` | - |
+| `render` | `Render` | - |
 
 `event.preventDefault()` in `onValueChange` refuses the change.

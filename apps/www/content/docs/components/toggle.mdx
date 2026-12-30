@@ -47,6 +47,8 @@ To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
 
 ## API Reference
 
+A part with `render` can be [another element](/docs/components#another-element).
+
 ### Toggle
 
 A `<button>` with `aria-pressed`.
@@ -58,5 +60,8 @@ A `<button>` with `aria-pressed`.
 | `pressed` | `boolean \| null` | `null` |
 | `defaultPressed` | `boolean` | `false` |
 | `onPressedChange` | `(pressed: boolean, event: MouseEvent) => void` | - |
+| `value` | `string` | - |
+| `disabled` | `boolean` | `false` |
+| `render` | `Render` | - |
 
 Every change handler gets the event of the browser as its second argument. `event.preventDefault()` refuses the change.

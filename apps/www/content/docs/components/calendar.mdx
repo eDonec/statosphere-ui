@@ -218,6 +218,9 @@ Pass the `locale` and the `dir`. The names of the months and days come from the 
 | `onMonthChange` | `(month: CalendarDate) => void` | - |
 | `startMonth` | `CalendarDate` | - |
 | `endMonth` | `CalendarDate` | - |
+| `fromMonth`, `toMonth` | `CalendarDate` | - |
+| `fromYear`, `toYear` | `number` | - |
+| `onNextClick`, `onPrevClick` | `(month: CalendarDate) => void` | - |
 | `numberOfMonths` | `number` | `1` |
 | `pagedNavigation` | `boolean` | `false` |
 | `reverseMonths` | `boolean` | `false` |
@@ -237,11 +240,16 @@ Pass the `locale` and the `dir`. The names of the months and days come from the 
 | `hideWeekdays` | `boolean` | `false` |
 | `weekStartsOn` | `number` | - |
 | `ISOWeek` | `boolean` | `false` |
+| `firstWeekContainsDate` | `number` | - |
+| `broadcastCalendar` | `boolean` | `false` |
 | `notes` | `Record<string, DateRule \| DateRule[]>` | - |
 | `dayButton` | `(props: CalendarDayButtonProps) => JSX.Element` | `CalendarDayButton` |
 | `today` | `CalendarDate` | - |
 | `timeZone` | `string` | - |
-| `onDayClick` | `(date: CalendarDate, modifiers: Modifiers, event: MouseEvent) => void` | - |
+| `autoFocus` | `boolean` | `false` |
+| `onDayClick`, `onDayMouseEnter`, `onDayMouseLeave` | `(date: CalendarDate, modifiers: Modifiers, event: MouseEvent) => void` | - |
+| `onDayFocus`, `onDayBlur` | `(date: CalendarDate, modifiers: Modifiers, event: FocusEvent) => void` | - |
+| `onDayKeyDown` | `(date: CalendarDate, modifiers: Modifiers, event: KeyboardEvent) => void` | - |
 | `footer` | `Children` | - |
 
 ### Language

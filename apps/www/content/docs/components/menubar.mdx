@@ -115,6 +115,8 @@ To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
 
 ## API Reference
 
+A part with `render` can be [another element](/docs/components#another-element).
+
 ### Menubar
 
 The arrow keys move between its menus. When one is open, the pointer opens the next.
@@ -125,6 +127,7 @@ The arrow keys move between its menus. When one is open, the pointer opens the n
 | `loopFocus` | `boolean` | `true` |
 | `modal` | `boolean` | `true` |
 | `disabled` | `boolean` | `false` |
+| `render` | `Render` | - |
 
 ### MenubarMenu, MenubarSub
 
@@ -180,6 +183,14 @@ Holds the choice of its `MenubarRadioItem`s, each of which has a `value`.
 | --- | --- | --- |
 | `defaultValue` | `string \| number \| null` | `null` |
 | `onValueChange` | `(value: string \| number, event: MouseEvent) => void` | - |
+
+### MenubarRadioItem
+
+Takes the props of an item, with `closeOnClick` off, and:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `string \| number` | - |
 
 ### MenubarSubTrigger, MenubarSubContent, MenubarLabel, MenubarSeparator, MenubarShortcut
 

@@ -83,9 +83,13 @@ To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
 
 ## API Reference
 
+A part with `render` can be [another element](/docs/components#another-element).
+
 ### Dialog
 
 The root. It renders no element. It opens and closes with the `command` attribute of its buttons, so a dialog needs no script. `handle` is a name that triggers elsewhere on the page open it by. With `defaultOpen`, `defaultTriggerId` is the `id` of the trigger that counts as the one that opened it.
+
+With `open` the page says whether it is open, and `onOpenChange` is where it hears that the visitor wants it otherwise; `event.preventDefault()` in it refuses. `triggerId` is the `id` of the trigger it opens at then. `onOpenChangeComplete` comes when the animation has ended.
 
 | Prop | Type | Default |
 | --- | --- | --- |
@@ -94,16 +98,21 @@ The root. It renders no element. It opens and closes with the `command` attribut
 | `defaultOpen` | `boolean` | `false` |
 | `handle` | `string` | - |
 | `defaultTriggerId` | `string \| null` | - |
+| `open` | `boolean` | - |
+| `onOpenChange` | `(open: boolean, event: Event) => void` | - |
+| `onOpenChangeComplete` | `(open: boolean) => void` | - |
+| `triggerId` | `string \| null` | - |
 
 ### DialogTrigger, DialogClose
 
-A `<button>`, or the element in `render`. A `DialogTrigger` outside of its `Dialog` takes the same `handle`. `payload` is for a popup that several triggers share: a function between the tags of the root gets the payload of the trigger that opened it, as in `{({ payload }) => <DialogContent>…</DialogContent>}`.
+A `<button>`, or the element in `render`. With `nativeButton={false}` the element in `render` need not be a `<button>`: it gets the role, the tab stop and the keys of one. A `DialogTrigger` outside of its `Dialog` takes the same `handle`. `payload` is for a popup that several triggers share: a function between the tags of the root gets the payload of the trigger that opened it, as in `{({ payload }) => <DialogContent>…</DialogContent>}`.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `render` | `Render` | - |
 | `handle` | `string` | - |
 | `payload` | `unknown` | - |
+| `nativeButton` | `boolean` | `true` |
 
 ### DialogContent
 
@@ -114,7 +123,17 @@ The window, inside a native `<dialog>`. The browser moves the focus into it, kee
 | `showCloseButton` | `boolean` | `true` |
 | `initialFocus` | `string \| false \| ((interaction: string) => HTMLElement \| string \| boolean \| null \| void)` | - |
 | `finalFocus` | `string \| false \| ((interaction: string) => HTMLElement \| string \| boolean \| null \| void)` | - |
+| `render` | `Render` | - |
 | `class` | `string` | - |
+
+### DialogOverlay
+
+What covers the page behind the window. The content brings one. In a dialog inside another it is not seen, unless `forceRender` is set.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `forceRender` | `boolean` | `false` |
+| `render` | `Render` | - |
 
 ### DialogFooter
 
@@ -127,7 +146,7 @@ A row of buttons at the bottom.
 
 ### DialogHeader, DialogTitle, DialogDescription
 
-The title and the description name the dialog for assistive technology.
+The title and the description name the dialog for assistive technology, and take `render`.
 
 | Prop | Type | Default |
 | --- | --- | --- |

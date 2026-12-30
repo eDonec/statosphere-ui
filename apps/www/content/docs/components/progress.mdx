@@ -70,6 +70,8 @@ To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
 
 ## API Reference
 
+A part with `render` can be [another element](/docs/components#another-element).
+
 ### Progress
 
 Has the role `progressbar`. With `value={null}` it shows that work goes on, without how far it is. `aria-valuetext` says the value in words of your own, and `getAriaValueText` makes them from the value.
@@ -83,6 +85,7 @@ Has the role `progressbar`. With `value={null}` it shows that work goes on, with
 | `locale` | `string` | `"en-US"` |
 | `aria-valuetext` | `string` | - |
 | `getAriaValueText` | `(text: string, value: number \| null) => string` | - |
+| `render` | `Render` | - |
 
 ### ProgressLabel
 
@@ -90,6 +93,7 @@ The name of the bar.
 
 | Prop | Type | Default |
 | --- | --- | --- |
+| `render` | `Render` | - |
 | `class` | `string` | - |
 
 ### ProgressValue
@@ -99,3 +103,12 @@ The value as text. Its children may be a function of the text and the value.
 | Prop | Type | Default |
 | --- | --- | --- |
 | `children` | `(text: string, value: number \| null) => Children` | - |
+| `render` | `Render` | - |
+
+### ProgressTrack, ProgressIndicator
+
+The bar and the filled part of it. `Progress` brings both.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `Render` | - |

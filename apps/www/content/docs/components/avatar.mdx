@@ -114,6 +114,8 @@ To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
 
 ## API Reference
 
+A part with `render` can be [another element](/docs/components#another-element).
+
 ### Avatar
 
 The `Avatar` component is the root component that wraps the avatar image and fallback.
@@ -121,6 +123,7 @@ The `Avatar` component is the root component that wraps the avatar image and fal
 | Prop        | Type                        | Default     |
 | ----------- | --------------------------- | ----------- |
 | `size`      | `"default" \| "sm" \| "lg"` | `"default"` |
+| `render` | `Render` | - |
 | `class`     | `string`                    | -           |
 
 ### AvatarImage
@@ -132,6 +135,7 @@ The `AvatarImage` component displays the avatar image. It takes every attribute 
 | `src`       | `string` | -       |
 | `alt`       | `string` | -       |
 | `onLoadingStatusChange` | `(event: CustomEvent<ImageLoadingStatus>) => void` | - |
+| `render` | `Render` | - |
 | `class`     | `string` | -       |
 
 ### AvatarFallback
@@ -141,6 +145,7 @@ The `AvatarFallback` component stands in for the image until it has loaded, and 
 | Prop        | Type     | Default |
 | ----------- | -------- | ------- |
 | `delay` | `number` | - |
+| `render` | `Render` | - |
 | `class`     | `string` | -       |
 
 ### AvatarBadge

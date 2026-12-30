@@ -64,9 +64,13 @@ To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
 
 ## API Reference
 
+A part with `render` can be [another element](/docs/components#another-element).
+
 ### Tooltip
 
 The root. It renders no element. `handle` is a name that triggers elsewhere on the page open it by. With `defaultOpen`, `defaultTriggerId` is the `id` of the trigger that counts as the one that opened it.
+
+With `open` the page says whether it is open, and `onOpenChange` is where it hears that the visitor wants it otherwise; `event.preventDefault()` in it refuses. `triggerId` is the `id` of the trigger it opens at then. `onOpenChangeComplete` comes when the animation has ended.
 
 | Prop | Type | Default |
 | --- | --- | --- |
@@ -76,6 +80,10 @@ The root. It renders no element. `handle` is a name that triggers elsewhere on t
 | `defaultTriggerId` | `string \| null` | - |
 | `disableHoverablePopup` | `boolean` | `false` |
 | `trackCursorAxis` | `"none" \| "x" \| "y" \| "both"` | `"none"` |
+| `open` | `boolean` | - |
+| `onOpenChange` | `(open: boolean, event: Event) => void` | - |
+| `onOpenChangeComplete` | `(open: boolean) => void` | - |
+| `triggerId` | `string \| null` | - |
 
 ### TooltipTrigger
 
@@ -101,6 +109,7 @@ A `popover`, placed with CSS anchor positioning. It turns to the other side wher
 | `align` | `"start" \| "center" \| "end"` | `"center"` |
 | `sideOffset` | `number \| ((data: { side, align, anchor, positioner }) => number)` | `4` |
 | `alignOffset` | `number \| ((data: { side, align, anchor, positioner }) => number)` | `0` |
+| `render` | `Render` | - |
 | `class` | `string` | - |
 
 ### TooltipProvider

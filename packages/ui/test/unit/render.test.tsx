@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { render } from "statosphere/test";
 import { AlertDialog, AlertDialogContent, AlertDialogTrigger } from "@statosphere/ui/alert-dialog";
+import { Badge } from "@statosphere/ui/badge";
 import { Button } from "@statosphere/ui/button";
 import { Collapsible, CollapsibleTrigger } from "@statosphere/ui/collapsible";
 import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@statosphere/ui/dialog";
@@ -124,4 +125,25 @@ describe("render", () => {
       assert.equal(typeOf((await render(part({ type: "submit" }))).html), "submit");
       assert.equal(typeOf((await render(part({}))).html), "button");
     });
+});
+
+describe("what the part and the given element both say", () => {
+  const tag = async (one: JSX.Element, name: string): Promise<string> => new RegExp(`<${name}[^>]*>`).exec((await render(one)).html)![0];
+
+  test("an attribute of the given element wins", async () => {
+    assert.match(await tag(<Badge title="part" id="part" render={<a title="given" href="/x" />}>T</Badge>, "a"), /(?=.* id="part")(?=.* title="given")/);
+    assert.match(await tag(<Dialog><DialogTrigger title="part" render={<Button title="given" type="submit" />}>T</DialogTrigger></Dialog>, "button"), /(?=.* type="submit")(?=.* title="given")/);
+  });
+
+  test("`undefined` on the given element counts as not written", async () => {
+    assert.match(await tag(<Badge title="part" render={<a title={undefined} href="/x" />}>T</Badge>, "a"), / title="part"/);
+    assert.match(await tag(<Dialog><DialogTrigger title="part" render={<Button title={undefined} />}>T</DialogTrigger></Dialog>, "button"), / title="part"/);
+  });
+
+  test("`undefined` on the part takes its default away and leaves that of the given component", async () => {
+    const trigger = await tag(<Dialog><DialogTrigger aria-haspopup={undefined} render={<Button />}>T</DialogTrigger></Dialog>, "button");
+    assert.doesNotMatch(trigger, /aria-haspopup/);
+    assert.match(trigger, / type="button"/);
+    assert.match(await tag(<Badge data-slot={undefined} render={<Button />}>T</Badge>, "button"), / data-slot="button"/);
+  });
 });

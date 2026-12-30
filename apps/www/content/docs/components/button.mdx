@@ -110,6 +110,8 @@ To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
 
 ## API Reference
 
+A part with `render` can be [another element](/docs/components#another-element).
+
 ### Button
 
 The `Button` component is a wrapper around the `button` element that adds a variety of styles and functionality.
@@ -118,5 +120,11 @@ The `Button` component is a wrapper around the `button` element that adds a vari
 | --------- | ------------------------------------------------------------------------------------ | ----------- |
 | `variant` | `"default" \| "outline" \| "ghost" \| "destructive" \| "secondary" \| "link"`        | `"default"` |
 | `size`    | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg"` | `"default"` |
+| `focusableWhenDisabled` | `boolean` | `false` |
+| `nativeButton` | `boolean` | `true` |
+| `render` | `Render` | - |
+| `disabled` | `boolean` | `false` |
+
+`focusableWhenDisabled` keeps a disabled button in reach of Tab, so that a tooltip can say why. With `nativeButton={false}` the element in `render` need not be a `<button>`: it gets the role, the tab stop and the keys of one.
 
 Every attribute of a `<button>` is passed on. `type` is `"button"` unless you set it.

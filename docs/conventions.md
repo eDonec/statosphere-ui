@@ -82,6 +82,7 @@ export function ItemTitle({ class: look, render, children, ...props }: PartProps
 - Let `{...props}` be the only spread. In a component that some page runs in the browser, a second one beside a live prop stops the build (SS1900). Write everything else out, with the condition inside the value: `tabindex={still ? 0 : undefined}`, `use={still ? refusePress : undefined}`.
 - What stands before `{...props}` is a default that the page can replace. What stands after it is ours, and has to join what the page gave: `class={cn("…", look)}`, `style={styled({ … }, style)}`, `onClick?.(event)` in the handler.
 - Classes and styles of the given element are joined with ours, its class first, as in Base UI. Both handlers run, the element's first. Its other attributes win.
+- `undefined` on the given element counts as not written. `undefined` on the part takes away a default that stands before `{...props}`, and what a given component writes by itself then stays.
 - Two parts may meet on one element, such as a tooltip around the trigger of a dialog. So a part never writes an attribute or a style that another part may need as well; see the anchors under "Positioning".
 - A function gets everything in `props`, and nothing is joined for it: `<a {...props} class={`mine ${props.class ?? ""}`} />`.
 - `ItemTitle` without `render` costs no byte more than a plain `<div>`.

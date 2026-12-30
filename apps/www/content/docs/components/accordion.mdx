@@ -83,9 +83,11 @@ To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
 
 ## API Reference
 
+A part with `render` can be [another element](/docs/components#another-element).
+
 ### Accordion
 
-Its items are native `<details>`, so it opens and closes without script.
+Its items are native `<details>`, so it opens and closes without script. With `value` the page holds which items are open.
 
 | Prop | Type | Default |
 | --- | --- | --- |
@@ -93,6 +95,8 @@ Its items are native `<details>`, so it opens and closes without script.
 | `multiple` | `boolean` | `false` |
 | `disabled` | `boolean` | `false` |
 | `onValueChange` | `(value: (string \| number)[], event: Event) => void` | - |
+| `value` | `(string \| number)[]` | - |
+| `render` | `Render` | - |
 
 ### AccordionItem
 
@@ -103,14 +107,16 @@ An item without a `value` gets one of its own.
 | `value` | `string \| number` | - |
 | `disabled` | `boolean` | `false` |
 | `onOpenChange` | `(open: boolean, event: Event) => void` | - |
+| `render` | `Render` | - |
 
 ### AccordionTrigger
 
-The `<summary>` of the item.
+The `<summary>` of the item, or the element in `render`. It takes no `nativeButton`, since it is no button in the first place.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `disabled` | `boolean` | `false` |
+| `render` | `Render` | - |
 | `class` | `string` | - |
 
 ### AccordionContent
@@ -119,6 +125,7 @@ What the item shows when it is open.
 
 | Prop | Type | Default |
 | --- | --- | --- |
+| `render` | `Render` | - |
 | `class` | `string` | - |
 
 `event.preventDefault()` in a change handler refuses the change.

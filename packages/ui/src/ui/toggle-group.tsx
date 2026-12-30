@@ -125,6 +125,7 @@ export function ToggleGroupItem({
   disabled = false,
   onClick,
   onPressedChange,
+  type = "button",
   ...props
 }: ToggleGroupItemProps) {
   const group = $use(Group);
@@ -133,7 +134,7 @@ export function ToggleGroupItem({
   const drawn = { variant: group.variant ?? variant, size: group.size ?? size };
   return (
     <button
-      type="button"
+      type={type}
       data-slot="toggle-group-item"
       data-variant={drawn.variant}
       data-size={drawn.size}

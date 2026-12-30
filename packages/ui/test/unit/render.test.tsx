@@ -1,11 +1,17 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { render } from "statosphere/test";
+import { AlertDialog, AlertDialogContent, AlertDialogTrigger } from "@statosphere/ui/alert-dialog";
 import { Button } from "@statosphere/ui/button";
+import { Collapsible, CollapsibleTrigger } from "@statosphere/ui/collapsible";
 import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@statosphere/ui/dialog";
 import { DropdownMenu, DropdownMenuTrigger } from "@statosphere/ui/dropdown-menu";
 import { Item } from "@statosphere/ui/item";
-import { SidebarMenuButton, SidebarProvider } from "@statosphere/ui/sidebar";
+import { Popover, PopoverContent, PopoverTrigger } from "@statosphere/ui/popover";
+import { Sheet, SheetContent, SheetTrigger } from "@statosphere/ui/sheet";
+import { SidebarGroupAction, SidebarMenuAction, SidebarMenuButton, SidebarProvider } from "@statosphere/ui/sidebar";
+import { Toggle } from "@statosphere/ui/toggle";
+import { ToggleGroup, ToggleGroupItem } from "@statosphere/ui/toggle-group";
 import { Tooltip, TooltipTrigger } from "@statosphere/ui/tooltip";
 
 const parts: Record<string, { plain: JSX.Element; call: JSX.Element; button: JSX.Element }> = {
@@ -74,6 +80,35 @@ describe("render", () => {
     const [button] = html.match(/<button[^>]*>/)!;
     for (const part of [/ popovertarget="/, / data-popup="/, /--a-over:--[^;]+,;/, /--a-open:--/]) assert.match(button, part);
   });
+
+  const given: Record<string, (own: { type?: "submit" }) => JSX.Element> = {
+    AlertDialogTrigger: (own) => <AlertDialog><AlertDialogTrigger render={<Button {...own} />}>Text</AlertDialogTrigger><AlertDialogContent>Content</AlertDialogContent></AlertDialog>,
+    CollapsibleTrigger: (own) => <Collapsible><CollapsibleTrigger render={<Button {...own} />}>Text</CollapsibleTrigger></Collapsible>,
+    DialogTrigger: (own) => <Dialog><DialogTrigger render={<Button {...own} />}>Text</DialogTrigger><DialogContent>Content</DialogContent></Dialog>,
+    DialogClose: (own) => <Dialog><DialogContent showCloseButton={false}><DialogClose render={<Button {...own} />}>Text</DialogClose></DialogContent></Dialog>,
+    DropdownMenuTrigger: (own) => <DropdownMenu><DropdownMenuTrigger render={<Button {...own} />}>Text</DropdownMenuTrigger></DropdownMenu>,
+    PopoverTrigger: (own) => <Popover><PopoverTrigger render={<Button {...own} />}>Text</PopoverTrigger><PopoverContent>Content</PopoverContent></Popover>,
+    SheetTrigger: (own) => <Sheet><SheetTrigger render={<Button {...own} />}>Text</SheetTrigger><SheetContent>Content</SheetContent></Sheet>,
+    SidebarGroupAction: (own) => <SidebarProvider><SidebarGroupAction render={<Button {...own} />}>Text</SidebarGroupAction></SidebarProvider>,
+    SidebarMenuAction: (own) => <SidebarProvider><SidebarMenuAction render={<Button {...own} />}>Text</SidebarMenuAction></SidebarProvider>,
+    SidebarMenuButton: (own) => <SidebarProvider><SidebarMenuButton render={<Button {...own} />}>Text</SidebarMenuButton></SidebarProvider>,
+    TooltipTrigger: (own) => <Tooltip><TooltipTrigger render={<Button {...own} />}>Text</TooltipTrigger></Tooltip>,
+  };
+  for (const [name, part] of Object.entries(given))
+    test(`a button given to ${name} keeps its type, so that it does not send the form around it`, async () => {
+      assert.match((await render(<form>{part({})}</form>)).html, /<button(?=[^>]* type="button")[^>]*>(?:<!--.*?-->)*Text/);
+      assert.match((await render(<form>{part({ type: "submit" })}</form>)).html, /<button(?=[^>]* type="submit")[^>]*>(?:<!--.*?-->)*Text/);
+    });
+
+  const inTooltip: Record<string, JSX.Element> = {
+    DialogTrigger: <Dialog><Tooltip><TooltipTrigger render={<DialogTrigger />}>Text</TooltipTrigger></Tooltip><DialogContent>Content</DialogContent></Dialog>,
+    Toggle: <Tooltip><TooltipTrigger render={<Toggle />}>Text</TooltipTrigger></Tooltip>,
+    ToggleGroupItem: <ToggleGroup><Tooltip><TooltipTrigger render={<ToggleGroupItem value="a" />}>Text</TooltipTrigger></Tooltip></ToggleGroup>,
+  };
+  for (const [name, element] of Object.entries(inTooltip))
+    test(`${name} given to a TooltipTrigger stays of type button`, async () => {
+      assert.match((await render(element)).html, /<button(?=[^>]* type="button")[^>]*>(?:<!--.*?-->)*Text/);
+    });
 
   const buttons: Record<string, (given: { type?: "submit" }) => JSX.Element> = {
     Button: (given) => <Button {...given}>Text</Button>,

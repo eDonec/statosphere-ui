@@ -97,13 +97,13 @@ export const navigationMenuTriggerStyle = variants(
 
 export type NavigationMenuTriggerProps = Omit<ButtonPartProps, "disabled"> & { disabled?: boolean };
 
-export function NavigationMenuTrigger({ class: look, disabled = false, nativeButton = true, render, children, ...props }: NavigationMenuTriggerProps) {
+export function NavigationMenuTrigger({ class: look, disabled = false, nativeButton = true, render, children, type, ...props }: NavigationMenuTriggerProps) {
   const root = $use(Root);
   const value = $use(Item);
   return (
     <Slot
       of={render ?? <button />}
-      type={nativeButton ? "button" : undefined}
+      type={type ?? (nativeButton ? "button" : undefined)}
       data-slot="navigation-menu-trigger"
       data-value={value}
       role={nativeButton ? undefined : "button"}

@@ -67,7 +67,7 @@ export function Tooltip<Given>({ id: given, handle, disabled = false, open, defa
 
 export type TooltipTriggerProps = PartProps & { payload?: unknown; handle?: string; delay?: number; closeDelay?: number; closeOnClick?: boolean };
 
-export function TooltipTrigger({ handle, delay, closeDelay, closeOnClick = true, disabled = false, payload, render, style, children, ...props }: TooltipTriggerProps) {
+export function TooltipTrigger({ handle, delay, closeDelay, closeOnClick = true, disabled = false, payload, render, style, children, type, ...props }: TooltipTriggerProps) {
   const { id: around, disabled: off } = $use(TooltipContext);
   const id = handle ?? around;
   if (!id) throw new Error("A trigger that stands outside its tooltip needs `handle`, the `handle` or `id` of the tooltip.");
@@ -75,7 +75,7 @@ export function TooltipTrigger({ handle, delay, closeDelay, closeOnClick = true,
   return (
     <Slot
       of={render ?? <button />}
-      type={render ? undefined : "button"}
+      type={type ?? (render ? undefined : "button")}
       data-slot="tooltip-trigger"
       data-payload={written(payload)}
       data-popup={id}

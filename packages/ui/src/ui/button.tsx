@@ -46,13 +46,14 @@ export function Button({
   "aria-disabled": told,
   "data-disabled": marked,
   tabindex: stop,
+  type,
   ...props
 }: ButtonProps & { focusableWhenDisabled?: boolean }) {
   const own = cn(base, look);
   return (
     <Slot
       of={render ?? <button />}
-      type={nativeButton ? "button" : undefined}
+      type={type ?? (nativeButton ? "button" : undefined)}
       data-slot="button"
       role={nativeButton ? undefined : "button"}
       use={nativeButton ? (focusableWhenDisabled ? refusePress : undefined) : asButton}

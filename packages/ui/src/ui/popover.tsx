@@ -69,7 +69,7 @@ export function Popover<Given>({ id: given, handle, modal = false, open, default
 
 export type PopoverTriggerProps = ButtonPartProps & { payload?: unknown; handle?: string; openOnHover?: boolean; delay?: number; closeDelay?: number };
 
-export function PopoverTrigger({ handle, openOnHover = false, delay = 300, closeDelay = 0, nativeButton = true, payload, disabled, "data-off": refused, "data-delay": wait, "data-close-delay": rest, render, style, children, ...props }: PopoverTriggerProps & { "data-off"?: string; "data-delay"?: number; "data-close-delay"?: number }) {
+export function PopoverTrigger({ handle, openOnHover = false, delay = 300, closeDelay = 0, nativeButton = true, payload, disabled, "data-off": refused, "data-delay": wait, "data-close-delay": rest, render, style, children, type, ...props }: PopoverTriggerProps & { "data-off"?: string; "data-delay"?: number; "data-close-delay"?: number }) {
   const root = $use(PopoverContext);
   const id = handle ?? root.id;
   if (!id) throw new Error("A trigger that stands outside its popover needs `handle`, the `handle` or `id` of the popover.");
@@ -78,7 +78,7 @@ export function PopoverTrigger({ handle, openOnHover = false, delay = 300, close
   return (
     <Slot
       of={render ?? <button />}
-      type={nativeButton ? "button" : undefined}
+      type={type ?? (nativeButton ? "button" : undefined)}
       data-slot="popover-trigger"
       aria-haspopup="dialog"
       aria-expanded="false"

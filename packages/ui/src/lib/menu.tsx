@@ -92,7 +92,7 @@ export function MenuRoot<Given>({
 
 export type MenuTriggerProps = ButtonPartProps & { payload?: unknown; handle?: string; openOnHover?: boolean; delay?: number; closeDelay?: number };
 
-export function MenuTrigger({ handle, nativeButton = true, payload, openOnHover = false, delay, closeDelay, disabled = false, render, style, children, ...props }: MenuTriggerProps) {
+export function MenuTrigger({ handle, nativeButton = true, payload, openOnHover = false, delay, closeDelay, disabled = false, render, style, children, type, ...props }: MenuTriggerProps) {
   const around = $use(Outside);
   const id = handle ?? around;
   if (!id) throw new Error("A trigger that stands outside its menu needs `handle`, the `handle` or `id` of the menu.");
@@ -103,7 +103,7 @@ export function MenuTrigger({ handle, nativeButton = true, payload, openOnHover 
   return (
     <Slot
       of={render ?? <button />}
-      type={nativeButton ? "button" : undefined}
+      type={type ?? (nativeButton ? "button" : undefined)}
       id={handle ? undefined : `${id}-trigger`}
       role={bar ? "menuitem" : nativeButton ? undefined : "button"}
       disabled={(nativeButton && (disabled || off)) || undefined}

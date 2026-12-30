@@ -218,10 +218,10 @@ const dayClass = [buttonVariants({ variant: "ghost", size: "icon" }), dayBase];
 
 export type CalendarDayButtonProps = Props<"button"> & { day: Day; modifiers: Record<string, boolean> };
 
-export function CalendarDayButton({ day, modifiers, class: look, children, ...props }: CalendarDayButtonProps) {
+export function CalendarDayButton({ day, modifiers, class: look, children, type = "button", ...props }: CalendarDayButtonProps) {
   return (
     <button
-      type="button"
+      type={type}
       data-day={day.stamp}
       data-selected-single={day.single}
       data-range-start={day.start}

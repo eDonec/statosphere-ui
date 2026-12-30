@@ -256,10 +256,10 @@ export function SidebarGroupLabel({ class: look, render, children, ...props }: P
 const action =
   "flex items-center justify-center outline-hidden transition-transform group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 md:after:hidden [&>svg]:shrink-0";
 
-export function SidebarGroupAction({ class: look, render, children, ...props }: Props<"button"> & { render?: Render }) {
+export function SidebarGroupAction({ class: look, render, children, type, ...props }: Props<"button"> & { render?: Render }) {
   const own = cn("cn-sidebar-group-action aspect-square", action, look);
   return (
-    <Slot of={render ?? <button />} type={render ? undefined : "button"} data-slot="sidebar-group-action" data-sidebar="group-action" {...props} class={own}>
+    <Slot of={render ?? <button />} type={type ?? (render ? undefined : "button")} data-slot="sidebar-group-action" data-sidebar="group-action" {...props} class={own}>
       {children}
     </Slot>
   );
@@ -320,17 +320,18 @@ function MenuButton({
   size = "default",
   class: look,
   children,
+  type,
   ...props
 }: Omit<SidebarMenuButtonProps, "tooltip">) {
   const own = cn(base, look);
   return (
-    <Slot of={render ?? <button />} type={render ? undefined : "button"} data-slot="sidebar-menu-button" data-sidebar="menu-button" data-size={size} {...props} data-active={isActive || undefined} class={`${own} ${looks.variant[variant]} ${looks.size[size]}`}>
+    <Slot of={render ?? <button />} type={type ?? (render ? undefined : "button")} data-slot="sidebar-menu-button" data-sidebar="menu-button" data-size={size} {...props} data-active={isActive || undefined} class={`${own} ${looks.variant[variant]} ${looks.size[size]}`}>
       {children}
     </Slot>
   );
 }
 
-export function SidebarMenuAction({ class: look, render, showOnHover = false, children, ...props }: Props<"button"> & { render?: Render; showOnHover?: boolean }) {
+export function SidebarMenuAction({ class: look, render, showOnHover = false, children, type, ...props }: Props<"button"> & { render?: Render; showOnHover?: boolean }) {
   const own = cn(
     "cn-sidebar-menu-action",
     action,
@@ -339,7 +340,7 @@ export function SidebarMenuAction({ class: look, render, showOnHover = false, ch
     look,
   );
   return (
-    <Slot of={render ?? <button />} type={render ? undefined : "button"} data-slot="sidebar-menu-action" data-sidebar="menu-action" {...props} class={own}>
+    <Slot of={render ?? <button />} type={type ?? (render ? undefined : "button")} data-slot="sidebar-menu-action" data-sidebar="menu-action" {...props} class={own}>
       {children}
     </Slot>
   );

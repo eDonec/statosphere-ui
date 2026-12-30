@@ -40,6 +40,7 @@ export function Toggle({
   onPressedChange,
   render,
   children,
+  type = "button",
   ...props
 }: ToggleProps) {
   let own = $state(defaultPressed);
@@ -48,7 +49,7 @@ export function Toggle({
   return (
     <Slot
       of={render ?? <button />}
-      type="button"
+      type={type}
       data-slot="toggle"
       {...props}
       aria-pressed={on}

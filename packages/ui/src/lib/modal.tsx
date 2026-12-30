@@ -57,7 +57,7 @@ export function ModalRoot<Given>({ id: given, handle, modal = true, disablePoint
 
 export type ModalTriggerProps = ButtonPartProps & { payload?: unknown; handle?: string; modal?: boolean };
 
-export function ModalTrigger({ handle, modal, nativeButton = true, payload, disabled, render, children, ...props }: ModalTriggerProps) {
+export function ModalTrigger({ handle, modal, nativeButton = true, payload, disabled, render, children, type, ...props }: ModalTriggerProps) {
   const root = $use(Outside);
   const id = handle ?? root?.id;
   if (!id) throw new Error("A trigger that stands outside its dialog needs `handle`, the `handle` or `id` of the dialog.");
@@ -65,7 +65,7 @@ export function ModalTrigger({ handle, modal, nativeButton = true, payload, disa
   return (
     <Slot
       of={render ?? <button />}
-      type={nativeButton ? "button" : undefined}
+      type={type ?? (nativeButton ? "button" : undefined)}
       aria-haspopup="dialog"
       aria-expanded="false"
       aria-controls={id}
@@ -85,12 +85,12 @@ export function ModalTrigger({ handle, modal, nativeButton = true, payload, disa
   );
 }
 
-export function ModalClose({ nativeButton = true, disabled, render, children, ...props }: ButtonPartProps) {
+export function ModalClose({ nativeButton = true, disabled, render, children, type, ...props }: ButtonPartProps) {
   const { id, modal } = $use(Modal);
   return (
     <Slot
       of={render ?? <button />}
-      type={nativeButton ? "button" : undefined}
+      type={type ?? (nativeButton ? "button" : undefined)}
       role={nativeButton ? undefined : "button"}
       use={nativeButton ? undefined : asButton}
       disabled={nativeButton && disabled}
@@ -132,12 +132,12 @@ export function ModalPortal({ initialFocus, finalFocus, children, ...props }: Pr
 
 export type OverlayProps = Props<"button"> & { forceRender?: boolean; render?: Render };
 
-export function ModalOverlay({ class: look, forceRender = false, render, children, ...props }: OverlayProps) {
+export function ModalOverlay({ class: look, forceRender = false, render, children, type, ...props }: OverlayProps) {
   const { id, modal, dismissable, nested } = $use(Modal);
   return (
     <Slot
       of={render ?? <button />}
-      type={render ? undefined : "button"}
+      type={type ?? (render ? undefined : "button")}
       tabindex={-1}
       aria-hidden="true"
       hidden={!modal}

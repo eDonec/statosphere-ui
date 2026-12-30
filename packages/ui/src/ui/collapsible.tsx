@@ -64,13 +64,13 @@ export function Collapsible({ open = null, defaultOpen = false, disabled = false
   );
 }
 
-export function CollapsibleTrigger({ disabled: own = false, nativeButton = true, render, children, ...props }: ButtonPartProps) {
+export function CollapsibleTrigger({ disabled: own = false, nativeButton = true, render, children, type, ...props }: ButtonPartProps) {
   const { id, open, disabled: off } = $use(CollapsibleRoot);
   const disabled = own || off;
   return (
     <Slot
       of={render ?? <button />}
-      type={nativeButton ? "button" : undefined}
+      type={type ?? (nativeButton ? "button" : undefined)}
       data-slot="collapsible-trigger"
       data-collapsible-trigger=""
       data-panel-open={open ? "" : undefined}

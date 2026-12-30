@@ -223,7 +223,7 @@ export function ComboboxValue({ placeholder, children }: ComboboxValueProps) {
 
 export type ComboboxTriggerProps = ButtonPartProps;
 
-export function ComboboxTrigger({ class: look, id: own, disabled, nativeButton = true, render, children, ...props }: ComboboxTriggerProps) {
+export function ComboboxTrigger({ class: look, id: own, disabled, nativeButton = true, render, children, type, ...props }: ComboboxTriggerProps) {
   const { id, parts, picked } = $use(ComboboxContext);
   const { key } = $use(ComboboxText);
   const { disabled: off, readOnly, required } = $use(ComboboxField);
@@ -231,7 +231,7 @@ export function ComboboxTrigger({ class: look, id: own, disabled, nativeButton =
   return (
     <Slot
       of={render ?? <button />}
-      type={nativeButton ? "button" : undefined}
+      type={type ?? (nativeButton ? "button" : undefined)}
       id={(own as string | undefined) ?? (parts.outside ? undefined : parts.control)}
       role={parts.outside ? (nativeButton ? undefined : "button") : "combobox"}
       aria-expanded="false"

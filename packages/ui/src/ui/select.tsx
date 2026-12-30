@@ -155,7 +155,7 @@ export function SelectValue({ class: look, placeholder, children, render, ...pro
 
 export type SelectTriggerProps = { render?: Render } & Props<"button"> & { size?: "sm" | "default"; nativeButton?: boolean };
 
-export function SelectTrigger({ class: look, size = "default", nativeButton = true, id: own, style, children, render, ...props }: SelectTriggerProps) {
+export function SelectTrigger({ class: look, size = "default", nativeButton = true, id: own, style, children, render, type, ...props }: SelectTriggerProps) {
   const { id, labels, picked } = $use(SelectContext);
   const { key } = $use(SelectText);
   const { disabled, readOnly, required } = $use(SelectField);
@@ -163,7 +163,7 @@ export function SelectTrigger({ class: look, size = "default", nativeButton = tr
   return (
     <Slot
       of={render ?? <button />}
-      type={nativeButton ? "button" : undefined}
+      type={type ?? (nativeButton ? "button" : undefined)}
       role="combobox"
       id={labels.trigger}
       aria-haspopup="listbox"

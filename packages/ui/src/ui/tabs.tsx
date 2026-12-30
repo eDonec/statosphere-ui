@@ -103,14 +103,14 @@ export function TabsList({ class: look, variant = "default", activateOnFocus = f
 
 export type TabsTriggerProps = { render?: Render } & Omit<Props<"button">, "disabled"> & { value: Value; disabled?: boolean; nativeButton?: boolean };
 
-export function TabsTrigger({ class: look, value, disabled = false, nativeButton = true, onClick, children, render, ...props }: TabsTriggerProps) {
+export function TabsTrigger({ class: look, value, disabled = false, nativeButton = true, onClick, children, render, type, ...props }: TabsTriggerProps) {
   const { id, orientation, first } = $use(TabsRoot);
   const tabs = $use(TabsContext);
   const leads = $derived(claim(first, value, disabled));
   return (
     <Slot
       of={render ?? <button />}
-      type={nativeButton ? "button" : undefined}
+      type={type ?? (nativeButton ? "button" : undefined)}
       role="tab"
       use={nativeButton ? undefined : asButton}
       id={idOf(id, "tab", value)}

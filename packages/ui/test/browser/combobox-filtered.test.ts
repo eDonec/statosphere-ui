@@ -15,6 +15,7 @@ test("a list that the page filters is whole again after a choice", async ({ page
   await expect(list(page)).toBeHidden();
   await expect(input(page)).toHaveValue("apple");
   await input(page).fill("");
+  await input(page).click();
   await expect(page.getByRole("option")).toHaveText(["apple", "orange", "banana"]);
   await page.keyboard.type("zzz");
   await expect(page.getByRole("option")).toHaveCount(0);

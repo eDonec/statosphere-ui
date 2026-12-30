@@ -1,0 +1,68 @@
+name: Pages with another compiler
+
+# The commits stand in .github/full-sets/pages.json: a push that changes it starts the comparison.
+on:
+  push:
+    branches: [ci/full-sets]
+    paths: [.github/full-sets/pages.json, .github/full-sets/pages.mjs, .github/full-sets/compare.mjs, .github/workflows/port-pages.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: port-pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: build (${{ matrix.compiler }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [released, next]
+    steps:
+      - uses: actions/checkout@v5
+      - id: refs
+        run: node -p "Object.entries(JSON.parse(fs.readFileSync('.github/full-sets/pages.json'))).map((one) => one.join('=')).join('\n')" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ steps.refs.outputs.port }}
+          path: port
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+        working-directory: port
+      - if: matrix.compiler == 'next'
+        run: |
+          .github/full-sets/pack.sh ${{ steps.refs.outputs.compiler }} "$PWD/packed"
+          .github/full-sets/use.sh port packed/statosphere.tgz
+      - run: npm run build:cases && npm run build
+        working-directory: port
+      - run: mkdir built && mv port/apps/www/dist built/www && mv port/packages/ui/test/site/dist built/cases && tar czf built.tgz built
+      - uses: actions/upload-artifact@v5
+        with:
+          name: built-${{ matrix.compiler }}
+          path: built.tgz
+
+  summary:
+    needs: build
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          path: results
+      - run: |
+          for one in released next; do (cd results/built-$one && tar xzf built.tgz); done
+          node .github/full-sets/pages.mjs results/built-released/built results/built-next/built "The port's pages, $(node -p "Object.entries(JSON.parse(fs.readFileSync('.github/full-sets/pages.json'))).map((one) => one.join(' ')).join(', ')")"
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: port-pages
+          path: "*.json"

@@ -103,6 +103,7 @@ export function shield(popup: HTMLElement, signal: AbortSignal): (event: Pick<To
     signal.addEventListener("abort", () => {
       changes.disconnect();
       lock(popup, false);
+      uncover();
     });
     addEventListener("resize", cover, { signal });
     document.addEventListener("pointerdown", ({ target }) => blocks() && !popup.contains(target as Node) && !(target as Element).closest("[popovertarget],input") && swallow(), { signal, capture: true });

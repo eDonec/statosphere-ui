@@ -1,7 +1,7 @@
 import { inside, isRtl, type Point, resized } from "./place";
 import { clickedOutside, opener, reflect } from "./popup";
 import { shield } from "./shield";
-import { leave, seen, triggersOf } from "./while-open";
+import { composing, leave, seen, triggersOf } from "./while-open";
 
 export interface MenuOptions {
   open?: boolean;
@@ -120,7 +120,7 @@ export function startMenu(menu: HTMLElement, { open, last }: MenuOptions, opener
   listen(menu, "keydown", (event) => {
     const popup = popupOf(event.target);
     const item = itemOf(event.target);
-    if (event.defaultPrevented || (event.target !== popup && !item)) return;
+    if (event.defaultPrevented || composing(event) || (event.target !== popup && !item)) return;
     if (off(menu) && event.key !== "Escape" && event.key !== "Tab") return;
     const items = itemsOf(popup);
     const at = item ? items.indexOf(item) : -1;

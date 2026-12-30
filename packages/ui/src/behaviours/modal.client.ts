@@ -17,6 +17,18 @@ function note(event: PointerEvent | KeyboardEvent): void {
   if (touched || before) for (const quieten of modals) quieten();
 }
 
+function count(dialog: HTMLElement): void {
+  const inner = dialog.querySelectorAll("dialog:is([open],:popover-open)").length;
+  const content = dialog.querySelector<HTMLElement>(":scope > [data-slot$=content]");
+  content?.style.setProperty("--nested-dialogs", `${inner}`);
+  content?.toggleAttribute("data-nested-dialog-open", inner > 0);
+}
+
+function mark(trigger: HTMLElement, on: boolean): void {
+  trigger.ariaExpanded = `${on}`;
+  trigger.toggleAttribute("data-popup-open", on);
+}
+
 export default (dialog: HTMLDialogElement, { open, first, last }: ModalOptions) => {
   const stop = new AbortController();
   const { signal } = stop;
@@ -39,11 +51,18 @@ export default (dialog: HTMLDialogElement, { open, first, last }: ModalOptions) 
     if (!modals.size) for (const name of presses) document.removeEventListener(name, note, true);
   });
   quieten();
-  if (!loose)
-    whileOpen(dialog, signal, (signal) => {
-      lock(dialog, true);
-      signal.addEventListener("abort", () => lock(dialog, false));
+  whileOpen(dialog, signal, (signal) => {
+    let outer = dialog.parentElement?.closest("dialog");
+    if (!loose) lock(dialog, true);
+    signal.addEventListener("abort", () => {
+      lock(dialog, false);
+      if (dialog.isConnected) return;
+      dialog.removeAttribute("open");
+      if (source) mark(source, false);
+      source = null;
+      for (; outer; outer = outer.parentElement?.closest("dialog")) count(outer);
     });
+  });
   dialog.addEventListener(
     "mousedown",
     (event) => {
@@ -61,19 +80,12 @@ export default (dialog: HTMLDialogElement, { open, first, last }: ModalOptions) 
   dialog.addEventListener(
     "toggle",
     (event) => {
-      const inner = dialog.querySelectorAll("dialog:is([open],:popover-open)").length;
-      const content = dialog.querySelector<HTMLElement>(":scope > [data-slot$=content]");
-      content?.style.setProperty("--nested-dialogs", `${inner}`);
-      content?.toggleAttribute("data-nested-dialog-open", inner > 0);
+      count(dialog);
       if (event.target !== dialog) return;
       const shown = event.newState === "open";
       const triggers = document.querySelectorAll<HTMLElement>(`[aria-haspopup][commandfor="${dialog.id}"]`);
       if (shown) source = document.getElementById(dialog.dataset.trigger ?? "") ?? source ?? (triggers.length === 1 ? triggers[0]! : null);
-      for (const trigger of triggers) {
-        const on = shown && trigger === source;
-        trigger.ariaExpanded = `${on}`;
-        trigger.toggleAttribute("data-popup-open", on);
-      }
+      for (const trigger of triggers) mark(trigger, shown && trigger === source);
       const active = document.activeElement as HTMLElement;
       if (shown) {
         if (loose && first === false) source?.focus({ preventScroll: true });

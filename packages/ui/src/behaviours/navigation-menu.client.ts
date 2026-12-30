@@ -2,6 +2,7 @@ import type { NavigationMenuChange } from "../lib/navigation-menu";
 import type { Timer } from "./menu";
 import { inside, isRtl, type Point } from "./place";
 import { reflect } from "./popup";
+import { composing } from "./while-open";
 
 export interface NavigationMenuOptions {
   delay: number;
@@ -315,7 +316,7 @@ export default (root: HTMLElement, { delay, closeDelay, vertical, nested }: Navi
       pressed = false;
     });
     hear(document, "keydown", (event) => {
-      if (event.key === "Escape" && active && !positioner.querySelector(":popover-open,dialog[open]")) ask(undefined, event, true);
+      if (event.key === "Escape" && !composing(event) && active && !positioner.querySelector(":popover-open,dialog[open]")) ask(undefined, event, true);
     });
   };
   listen(nav, "pointermove", attend);

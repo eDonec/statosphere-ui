@@ -1,10 +1,11 @@
+import { alone } from "./alone";
 import { choice, isOff as off, labelled, nameOf, optionAt } from "./choice";
 import type { Sieved } from "../lib/filter-by";
 import { partsOf } from "./parts";
 import { isRtl, resized } from "./place";
 import { clickedOutside, reflect } from "./popup";
 import { isLetter, typeahead } from "./typeahead";
-import { seen, whileOpen } from "./while-open";
+import { composing, seen, whileOpen } from "./while-open";
 
 export interface ComboboxOptions {
   plain?: boolean;
@@ -231,7 +232,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
     moved = false;
     if (event.defaultPrevented) return;
     if (input.readOnly && event.key === "Backspace") event.preventDefault();
-    if (fixed() || event.isComposing || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
+    if (fixed() || composing(event) || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
     const { key } = event;
     if (inline && (key === "Escape" || key === "Tab" || (key === "Enter" && !active))) return;
     const some = chipsNow();
@@ -367,6 +368,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
   if (!inline) {
     whileOpen(popup, signal, (signal) => document.addEventListener("pointerdown", away, { signal, capture: true }));
     clickedOutside(popup, parts, signal, hide);
+    if (!inside || "modal" in popup.dataset) alone(popup, signal, hide, input);
   }
 
   for (const part of clears) {

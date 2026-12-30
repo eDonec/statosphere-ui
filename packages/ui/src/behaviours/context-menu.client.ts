@@ -1,3 +1,4 @@
+import { alone } from "./alone";
 import { type MenuOptions, type Timer, startMenu } from "./menu";
 import { reflect } from "./popup";
 import { whileOpen } from "./while-open";
@@ -65,6 +66,7 @@ export default (menu: HTMLElement, options: MenuOptions) => {
         if (event.timeStamp - opened >= holdFor && !near(event.clientX, event.clientY, 1)) menu.hidePopover();
       } else if (event.button === 2 && /mac/i.test(navigator.platform) && !near(event.clientX, event.clientY, 1)) itemOf(event.target)?.click();
     };
+    alone(menu, signal, () => menu.hidePopover());
     whileOpen(menu, signal, (signal) => {
       document.addEventListener("mouseup", release, { signal });
       document.addEventListener("pointerdown", (event) => inMenu(event) || menu.hidePopover(), { signal, capture: true });

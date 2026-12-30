@@ -1,7 +1,7 @@
 import { meet } from "./meet";
 import { partsOf } from "./parts";
 import { flip, inside, isRtl, type Point, resized } from "./place";
-import { seen, whileOpen } from "./while-open";
+import { composing, seen, whileOpen } from "./while-open";
 
 export interface HoverOptions {
   for?: string;
@@ -224,7 +224,7 @@ export const startHover = (element: HTMLElement, { for: id, group: name, timeout
     on(trigger, "focusout", blur);
   };
   const escape = (event: KeyboardEvent): void => {
-    if (event.key !== "Escape") return;
+    if (event.key !== "Escape" || composing(event)) return;
     event.preventDefault();
     event.stopPropagation();
     blocked = !!source?.matches(":hover");

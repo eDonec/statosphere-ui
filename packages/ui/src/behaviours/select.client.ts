@@ -4,7 +4,7 @@ import { isRtl, resized } from "./place";
 import { clickedOutside, reflect } from "./popup";
 import { shield } from "./shield";
 import { isLetter, typeahead } from "./typeahead";
-import { leave, seen, whileOpen } from "./while-open";
+import { composing, leave, seen, whileOpen } from "./while-open";
 
 export interface SelectOptions {
   plain?: boolean;
@@ -193,7 +193,7 @@ export default (list: HTMLElement, { plain, begin, last, of: id }: SelectOptions
     if (option && !event.defaultPrevented && (event.detail || sure || option === document.activeElement)) pick(option);
   });
   listen(popup, "keydown", (event) => {
-    if (event.defaultPrevented) return;
+    if (event.defaultPrevented || composing(event)) return;
     const all = options().filter(seen);
     const at = all.indexOf(optionAt(event.target)!);
     const { key } = event;

@@ -103,8 +103,9 @@ export function InputOTP({
       const index = Number(slot.dataset.index);
       const char = text.at(index) ?? (text ? "" : (placeholder.at(index) ?? ""));
       const active = focused && (start === end ? index === start : index >= start && index < end);
-      if (slot.firstChild?.nodeType !== 3) slot.prepend("");
-      slot.firstChild!.nodeValue = char;
+      const place = slot.querySelector(":scope > span") ?? slot;
+      if (place.firstChild?.nodeType !== 3) place.prepend("");
+      place.firstChild!.nodeValue = char;
       slot.dataset.active = String(active);
       slot.toggleAttribute("data-caret", active && text.at(index) === undefined);
     }
@@ -201,7 +202,7 @@ export function InputOTPSlot({ index, class: look, ...props }: Omit<Props<"div">
       class={cn("cn-input-otp-slot group/input-otp-slot relative flex items-center justify-center data-[active=true]:z-10", look)}
       {...props}
     >
-      {value[index]}
+      {value?.[index] ?? ""}
       <div class="cn-input-otp-caret pointer-events-none absolute inset-0 hidden items-center justify-center group-data-caret/input-otp-slot:flex">
         <div class="cn-input-otp-caret-line" />
       </div>

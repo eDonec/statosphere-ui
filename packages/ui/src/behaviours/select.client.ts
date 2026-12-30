@@ -1,6 +1,6 @@
 import type { Naming } from "../lib/name-by";
 import { choice, isOff as off, labelled, nameOf, optionAt } from "./choice";
-import { partsOf } from "./parts";
+import { nearest } from "./parts";
 import { isRtl, resized } from "./place";
 import { clickedOutside, reflect } from "./popup";
 import { shield } from "./shield";
@@ -22,7 +22,7 @@ export default (list: HTMLElement, { plain, last, of: id }: SelectOptions) => {
   const { signal } = stop;
   const typing = typeahead();
   const popup = list.parentElement!;
-  const trigger = partsOf("popovertarget", id!)[0] as HTMLButtonElement;
+  const trigger = nearest(popup, "popovertarget", id!) as HTMLButtonElement;
   const store = document.getElementById(`${id}-store`) as Naming;
   const shown = trigger.querySelector<HTMLElement>("[data-shown]");
   const arrows = [...popup.querySelectorAll<HTMLElement>("[data-scroll]")];

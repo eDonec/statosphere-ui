@@ -2,7 +2,7 @@ import type { Naming } from "../lib/name-by";
 import { keyOf, wordsOf } from "../lib/value";
 import { write as patch } from "../lib/write";
 import { ended } from "./ended";
-import { partsOf } from "./parts";
+import { labelsFor } from "./parts";
 
 export interface Choice {
   options(): HTMLElement[];
@@ -216,7 +216,7 @@ export function choice({ store, list, signal, render, show, hide, isOpen, fixed,
 
 export function labelled(control: HTMLButtonElement | HTMLInputElement, list: HTMLElement, id: string, signal: AbortSignal): void {
   const around = control.closest<HTMLElement>("label:not([for])");
-  for (const label of [...(around ? [around] : []), ...partsOf("for", control.id)]) {
+  for (const label of [...(around ? [around] : []), ...labelsFor(control.id)]) {
     label.id ||= `${id}-label`;
     list.setAttribute("aria-labelledby", label.id);
     label.addEventListener(

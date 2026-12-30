@@ -141,6 +141,8 @@ You can pass options to the carousel using the `opts` prop. See the [Embla Carou
 
 Use the `onApi` prop to get an instance of the carousel API. It is called once, when the carousel has started.
 
+It is `setApi` in shadcn/ui. The name is another one here because the function changes the state of your page, and StatoSphere allows that only for a function named for an event.
+
 <ComponentPreview name="carousel-api" previewClassName="sm:h-[32rem]" />
 
 ```tsx showLineNumbers {1-5,12-19}

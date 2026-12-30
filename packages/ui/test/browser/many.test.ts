@@ -94,7 +94,9 @@ test.describe("twice as many in a page search at most two and a half times as ma
     });
 });
 
+const limitWhileWebKitLaysOutHundredsOfClosedPopups = 60_000;
 test("twice as many Selects and Comboboxes beside each other search at most two and a half times as many elements at the start of a page", async ({ page, visit }) => {
+  test.setTimeout(limitWhileWebKitLaysOutHundredsOfClosedPopups);
   await watch(page);
   const start = async (size: "FixedFifty" | "FixedHundred"): Promise<number> => {
     await visit(`many/${size}`);

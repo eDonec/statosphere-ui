@@ -1,4 +1,4 @@
-import { Combobox, ComboboxChip, ComboboxChips, ComboboxChipsInput, ComboboxContent, ComboboxInput, ComboboxItem, ComboboxList, ComboboxTrigger, ComboboxValue } from "@statosphere/ui/combobox";
+import { Combobox, ComboboxChip, ComboboxChips, ComboboxChipsInput, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList, ComboboxTrigger, ComboboxValue } from "@statosphere/ui/combobox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@statosphere/ui/select";
 import { record } from "../record";
 
@@ -165,6 +165,49 @@ export const Added = () => {
           <Combobox items={cities} defaultValue={cities[1]!}>
             <ComboboxInput aria-label="Town" />
             <ComboboxContent><ComboboxList>{cities.map((city) => <ComboboxItem key={city.value} value={city}>{city.label}</ComboboxItem>)}</ComboboxList></ComboboxContent>
+          </Combobox>
+        </section>
+      ))}
+    </div>
+  );
+};
+
+export const Written = () => {
+  let rows = $state<{ id: number }[]>([{ id: 0 }, { id: 1 }]);
+  return (
+    <div>
+      <button type="button" onClick={() => (rows = [...rows, { id: rows.length }])}>Add</button>
+      {rows.map((row) => (
+        <section key={row.id}>
+          <Select items={cities} defaultValue="r">
+            <SelectTrigger aria-label="City"><SelectValue placeholder="Pick a city" /></SelectTrigger>
+            <SelectContent>{cities.map((city) => <SelectItem key={city.value} value={city.value}>{city.label}</SelectItem>)}</SelectContent>
+          </Select>
+          <Combobox items={cities} defaultValue={cities[1]!}>
+            <ComboboxInput aria-label="Town" />
+            <ComboboxContent><ComboboxList>{cities.map((city) => <ComboboxItem key={city.value} value={city}>{city.label}</ComboboxItem>)}</ComboboxList></ComboboxContent>
+          </Combobox>
+        </section>
+      ))}
+    </div>
+  );
+};
+
+export const Empty = () => {
+  let rows = $state<{ id: number }[]>([]);
+  let list = $state<string[]>([]);
+  return (
+    <div>
+      <button type="button" onClick={() => (rows = [...rows, { id: rows.length }])}>Add</button>
+      <button type="button" onClick={() => (list = [...list, "Paris"])}>More</button>
+      {rows.map((row) => (
+        <section key={row.id}>
+          <Combobox>
+            <ComboboxInput aria-label="City" />
+            <ComboboxContent>
+              <ComboboxEmpty>No city</ComboboxEmpty>
+              <ComboboxList>{list.map((city) => <ComboboxItem key={city} value={city}>{city}</ComboboxItem>)}</ComboboxList>
+            </ComboboxContent>
           </Combobox>
         </section>
       ))}

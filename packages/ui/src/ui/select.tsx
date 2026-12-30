@@ -4,6 +4,7 @@ import select from "../behaviours/select.client";
 import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
 import { type Change, ChoiceStore, flat, type Groups, type Items, jsonOf, labelOf, listed, namesOf, type Stored, type StoreProps } from "../lib/listbox";
+import { inNewRow, Late } from "../lib/late";
 import { NameValues } from "../lib/name-by";
 import { isText, keyOf, nameIn } from "../lib/value";
 import { MenuGroup, MenuLabel } from "../lib/menu";
@@ -253,7 +254,7 @@ export function SelectContent({ class: look, side = "bottom", sideOffset, align 
           data-begin={begin ? "" : undefined}
           use={select.with({ of: id, plain: plain || undefined, last: typeof finalFocus === "function" ? undefined : finalFocus })}
         >
-          {children}
+          {inNewRow(id) ? <Late>{children}</Late> : children}
         </div>
         <SelectScrollDownButton />
       </Slot>

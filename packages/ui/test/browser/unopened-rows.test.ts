@@ -1,5 +1,5 @@
 import type { Locator, Page } from "@playwright/test";
-import { expect, settled, test } from "./support.ts";
+import { expect, holdIdle, settled, test } from "./support.ts";
 
 const button = (page: Page, name: string): Locator => page.getByRole("button", { name, exact: true });
 const option = (page: Page, name: string): Locator => page.getByRole("option", { name, exact: true });
@@ -164,7 +164,21 @@ test.describe("a new row whose list was never opened", () => {
     expect(await sent(page)).toEqual({ "city-0": "r", "need-0": "" });
   });
 
+  test("the first letter brings the options, and the page hears the letter alone", async ({ page, visit, calls }) => {
+    await visit("unopened-rows/ComboboxHeld");
+    await button(page, "Add").click();
+    await expect(box(page, "City")).toHaveValue("Rome");
+    await expect(page.locator("[role=option]")).toHaveCount(0);
+    await box(page, "City").focus();
+    await page.keyboard.press("ControlOrMeta+a");
+    await page.keyboard.type("o");
+    await expect(page.locator("[role=option]:visible")).toHaveText(["Rome", "Oslo"]);
+    await expect(box(page, "City")).toHaveValue("o");
+    expect(await calls("input")).toEqual([["o"]]);
+  });
+
   test("the first letter filters a Combobox", async ({ page, visit }) => {
+    await holdIdle(page);
     await visit("unopened-rows/ComboboxForm");
     await button(page, "Add").click();
     await box(page, "City").focus();
@@ -236,17 +250,69 @@ test.describe("a new row whose list was never opened", () => {
     expect(await page.locator("section").ariaSnapshot()).toBe(seen);
   });
 
-  test("a named Select gives the browser its options, and takes one that the browser fills in", async ({ page, visit }) => {
-    await visit("unopened-rows/SelectForm");
+  test("a new row holds its options back until something needs them", async ({ page, visit }) => {
+    await visit("unopened-rows/Added");
     await button(page, "Add").click();
     await expect(box(page, "City")).toHaveText("Rome");
-    await expect.poll(() => page.locator("select[name=city-0]").evaluate((store: HTMLSelectElement) => [...store.options].map(({ value }) => value).toSorted())).toEqual(["o", "p", "r"]);
-    await page.locator("select[name=city-0]").evaluate((store: HTMLSelectElement) => {
-      store.value = "p";
-      store.dispatchEvent(new Event("change", { bubbles: true }));
-    });
-    await expect(box(page, "City")).toHaveText("Paris");
-    expect(await sent(page)).toMatchObject({ "city-0": "p" });
+    await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => setTimeout(done, 100))));
+    await expect(page.locator("[role=option]")).toHaveCount(0);
+    await box(page, "City").click();
+    await expect(page.getByRole("option")).toHaveText(["Paris", "Rome", "Oslo"]);
+    await expect(page.locator("[role=option]")).toHaveCount(3);
+    await page.keyboard.press("Escape");
+    await box(page, "Town").click();
+    await expect(page.locator("[role=option]:visible")).toHaveText(["Paris", "Rome", "Oslo"]);
+  });
+
+  test("a row that the build wrote keeps its options in the page, and the next one holds them back", async ({ page, visit, request }) => {
+    await visit("unopened-rows/Written");
+    const html = await (await request.get(page.url())).text();
+    expect(await page.evaluate((text) => new DOMParser().parseFromString(text, "text/html").querySelectorAll("section [role=option]").length, html)).toBe(12);
+    await expect(page.locator("[role=option]")).toHaveCount(12);
+    await expect(page.locator("[data-late]")).toHaveCount(0);
+    await box(page, "City", 1).click();
+    await option(page, "Oslo").click();
+    await expect(box(page, "City", 1)).toHaveText("Oslo");
+    await expect(box(page, "City")).toHaveText("Rome");
+    await button(page, "Add").click();
+    await expect(box(page, "City", 2)).toHaveText("Rome");
+    await expect(page.locator("[role=option]")).toHaveCount(12);
+    await box(page, "Town", 2).click();
+    await page.locator("[role=option]:visible", { hasText: "Paris" }).click();
+    await expect(box(page, "Town", 2)).toHaveValue("Paris");
+    await expect(box(page, "Town")).toHaveValue("Rome");
+  });
+
+  test("a Combobox without an option says so, also closed, until it gets one", async ({ page, visit }) => {
+    await visit("unopened-rows/Empty");
+    await button(page, "Add").click();
+    await expect(box(page, "City")).toHaveAttribute("data-empty", "");
+    await box(page, "City").click();
+    await expect(page.getByText("No city")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await button(page, "More").click();
+    await box(page, "City").click();
+    await expect(page.locator("[role=option]:visible")).toHaveText(["Paris"]);
+    await expect(page.getByText("No city")).toBeHidden();
+  });
+
+  test("a named Select and Combobox give the browser their options when it is idle, and take one that it fills in", async ({ page, visit }) => {
+    const idle = await holdIdle(page);
+    const values = (name: string) => page.locator(`select[name=${name}]`).evaluate((store: HTMLSelectElement) => [...store.options].map(({ value }) => value).toSorted());
+    for (const [example, filled] of [["SelectForm", () => expect(box(page, "City")).toHaveText("Paris")], ["ComboboxForm", () => expect(box(page, "City")).toHaveValue("Paris")]] as const) {
+      await visit(`unopened-rows/${example}`);
+      await button(page, "Add").click();
+      await expect(page.locator("select[name=city-0]")).toHaveValue("r");
+      await expect(page.locator("[role=option]")).toHaveCount(0);
+      await idle();
+      await expect.poll(() => values("city-0")).toEqual(["o", "p", "r"]);
+      await page.locator("select[name=city-0]").evaluate((store: HTMLSelectElement) => {
+        store.value = "p";
+        store.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+      await filled();
+      expect(await sent(page)).toMatchObject({ "city-0": "p" });
+    }
   });
 
   test("a Select without a list of names shows its value, before and after it was open", async ({ page, visit }) => {
@@ -258,6 +324,36 @@ test.describe("a new row whose list was never opened", () => {
     await page.keyboard.press("Escape");
     await expect(box(page, "City")).toHaveText("r");
   });
+});
+
+test("a Combobox makes its collator when the browser is idle after the first pointer or focus, or at the first letter", async ({ page, visit }) => {
+  const idle = await holdIdle(page);
+  await page.addInitScript(() => {
+    const { Collator } = Intl;
+    Object.assign(window, { made: 0 });
+    Intl.Collator = new Proxy(Collator, { construct: (own, given) => (((window as unknown as { made: number }).made += 1), Reflect.construct(own, given)) });
+  });
+  const made = () => page.evaluate(() => (window as unknown as { made: number }).made);
+  await visit("unopened-rows/PlacedStart");
+  await idle();
+  expect(await made()).toBe(0);
+  await page.getByRole("combobox").hover();
+  expect(await made()).toBe(0);
+  await idle();
+  expect(await made()).toBe(1);
+  await page.getByRole("combobox").click();
+  await page.keyboard.type("Bo");
+  await expect(page.locator("[role=option]:visible")).toHaveText(["Bonn"]);
+  await idle();
+  expect(await made()).toBe(1);
+  await visit("unopened-rows/PlacedStart");
+  await page.getByRole("combobox").focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.locator("[role=option]:visible")).toHaveCount(5);
+  expect(await made()).toBe(0);
+  await page.keyboard.type("Bo");
+  await expect(page.locator("[role=option]:visible")).toHaveText(["Bonn"]);
+  expect(await made()).toBe(1);
 });
 
 for (const [place, fresh] of ["PlacedStart", "PlacedCenter", "PlacedEnd"].flatMap((place) => [[place, true], [place, false]] as const))

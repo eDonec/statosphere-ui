@@ -40,7 +40,7 @@ export default (list: HTMLElement, { plain, last, of: id }: SelectOptions) => {
   const isOpen = (): boolean => popup.matches(":popover-open");
   const fixed = (): boolean => trigger.matches(":disabled, [aria-readonly=true]");
   const empty = shown && "placeholder" in trigger.dataset ? [...shown.childNodes] : [];
-  const { options, keys, ask, commit, draw } = choice({
+  const { options, keys, ask, commit, ready, draw } = choice({
     store,
     list,
     signal,
@@ -139,7 +139,7 @@ export default (list: HTMLElement, { plain, last, of: id }: SelectOptions) => {
   const reach = (): void => {
     if (!("over" in popup.dataset)) (optionAt(document.activeElement) ?? list).scrollIntoView({ block: "nearest" });
   };
-  const show = (at?: number, told = false): void => {
+  const open = (at?: number, told = false): void => {
     if (isOpen() || fixed() || !(told || ask(true))) return;
     if (!back) before = document.activeElement;
     own = true;
@@ -153,6 +153,7 @@ export default (list: HTMLElement, { plain, last, of: id }: SelectOptions) => {
     (target ?? list).focus({ preventScroll: true });
     reach();
   };
+  const show = (at?: number, told?: boolean): void => ready(() => open(at, told));
   const hide = (): void => {
     if (!isOpen() || !ask(false)) return;
     own = true;
@@ -281,7 +282,9 @@ export default (list: HTMLElement, { plain, last, of: id }: SelectOptions) => {
     if (refused && event.detail) return;
     if (!isOpen() && !pressed) show(event.detail ? undefined : 0);
     else if (!pressed) hide();
-    if (popup.dataset.modal && popup.offsetWidth >= innerWidth - 20) popup.dataset.modal = "";
+    ready(() => {
+      if (popup.dataset.modal && popup.offsetWidth >= innerWidth - 20) popup.dataset.modal = "";
+    });
     pressed = 0;
   });
   listen(trigger, "keydown", (event) => {
@@ -289,9 +292,11 @@ export default (list: HTMLElement, { plain, last, of: id }: SelectOptions) => {
     if (event.defaultPrevented) return;
     if (key === "ArrowDown" || key === "ArrowUp") show(key === "ArrowDown" ? 0 : -1);
     else if (isLetter(event) && !store.multiple && !fixed() && (key !== " " || typing.active())) {
-      const all = options();
-      const found = all[typing.seek(key, all.map((option) => (off(option) ? undefined : nameOf(option))), all.indexOf(picked()!))];
-      if (found) commit([found.dataset.value!]);
+      ready(() => {
+        const all = options();
+        const found = all[typing.seek(key, all.map((option) => (off(option) ? undefined : nameOf(option))), all.indexOf(picked()!))];
+        if (found) commit([found.dataset.value!]);
+      });
     } else return;
     event.preventDefault();
   });

@@ -1,6 +1,6 @@
 import type { Naming } from "../lib/name-by";
 import { alone } from "./alone";
-import { choice, isOff as off, labelled, nameOf, optionAt } from "./choice";
+import { choice, idle, isOff as off, labelled, nameOf, optionAt } from "./choice";
 import type { Sieved } from "../lib/filter-by";
 import { partsOf } from "./parts";
 import { isRtl, resized } from "./place";
@@ -46,6 +46,7 @@ export default (popup: HTMLElement, { plain, auto, still, quiet, whole, inline, 
   let active: HTMLElement | undefined;
   let left: HTMLElement | undefined;
   let typed = false;
+  let heard = false;
   let last = input.value;
   let pressed = 0;
   let moved = false;
@@ -54,7 +55,7 @@ export default (popup: HTMLElement, { plain, auto, still, quiet, whole, inline, 
   const isOpen = (): boolean => inline || popup.matches(":popover-open");
   const fixed = (): boolean => input.matches(":disabled, :read-only");
   const empty = shown && !store.selectedOptions[0]?.value ? [...shown.childNodes] : [];
-  const { options, keys, valueOf, labelOf, report, ask, commit, draw } = choice({
+  const { options, keys, valueOf, labelOf, report, ask, commit, waits, ready, draw } = choice({
     store,
     list,
     signal,
@@ -113,7 +114,7 @@ export default (popup: HTMLElement, { plain, auto, still, quiet, whole, inline, 
     const some = !!now.join("");
     for (const part of clears) part.hidden = !some;
     for (const trigger of triggers) trigger.toggleAttribute("data-placeholder", !some);
-    if (!inside && !store.multiple && !typed && store.dataset.input === undefined) type(some ? labelOf(now[0]!) : "");
+    if (!inside && !store.multiple && !typed && !heard && store.dataset.input === undefined) type(some ? labelOf(now[0]!) : "");
     if (shown) draw(shown, empty);
     if (isOpen()) sift();
     if (!chips) return;
@@ -146,12 +147,11 @@ export default (popup: HTMLElement, { plain, auto, still, quiet, whole, inline, 
     reflect(popup, true);
     input.dataset.popupSide = popup.dataset.side;
   };
-  const show = (at?: number, told = false): void => {
+  const open = (at?: number, told = false): void => {
     if (isOpen() || fixed() || !(told || ask(true))) return;
     sift();
     popup.showPopover();
     if (!isOpen()) return;
-    sorter();
     hold();
     if (popup.dataset.modal && popup.offsetWidth >= innerWidth - 20) popup.dataset.modal = "";
     turn();
@@ -162,6 +162,7 @@ export default (popup: HTMLElement, { plain, auto, still, quiet, whole, inline, 
     start?.scrollIntoView({ block: "nearest" });
     if (!typed) point(start ?? (at === undefined ? (auto === "always" ? visible()[0] : undefined) : visible().at(at)));
   };
+  const show = (at?: number, told?: boolean): void => ready(() => open(at, told));
   const settle = (): void => {
     point();
     typed = false;
@@ -239,8 +240,15 @@ export default (popup: HTMLElement, { plain, auto, still, quiet, whole, inline, 
     sift();
     if (auto && (text.trim() || auto === "always" || active)) point(visible()[0]);
   };
-  listen(input, "input", (event) => typedIn(event as InputEvent));
-  listen(input, "compositionend", typedIn);
+  const hear = (event: Event): void => {
+    heard = true;
+    ready(() => {
+      heard = false;
+      typedIn(event as InputEvent | CompositionEvent);
+    });
+  };
+  listen(input, "input", hear);
+  listen(input, "compositionend", hear);
 
   const move = (way: 1 | -1): void => {
     const all = visible();
@@ -287,6 +295,13 @@ export default (popup: HTMLElement, { plain, auto, still, quiet, whole, inline, 
     event.preventDefault();
     event.stopPropagation();
   });
+  const warm = (): void => {
+    if (!collator && !whole) idle(sorter);
+  };
+  for (const part of [input, ...triggers]) {
+    listen(part, "pointerenter", warm);
+    listen(part, "focus", warm);
+  }
   const touched = (event: PointerEvent): void => {
     const touch = event.pointerType === "touch";
     popup.toggleAttribute("data-touch", touch);
@@ -373,9 +388,11 @@ export default (popup: HTMLElement, { plain, auto, still, quiet, whole, inline, 
         show(event.key === "ArrowDown" ? 0 : -1);
         input.focus();
       } else if (isLetter(event) && !store.multiple && !isOpen() && !fixed() && (event.key !== " " || typing.active())) {
-        const all = options();
-        const found = all[typing.seek(event.key, all.map((option) => (off(option) ? undefined : labelOf(option.dataset.value!, option))), all.findIndex((option) => option.dataset.value === keys()[0]))];
-        if (found) commit([found.dataset.value!]);
+        ready(() => {
+          const all = options();
+          const found = all[typing.seek(event.key, all.map((option) => (off(option) ? undefined : labelOf(option.dataset.value!, option))), all.findIndex((option) => option.dataset.value === keys()[0]))];
+          if (found) commit([found.dataset.value!]);
+        });
       } else return;
       event.preventDefault();
       event.stopPropagation();
@@ -459,11 +476,11 @@ export default (popup: HTMLElement, { plain, auto, still, quiet, whole, inline, 
       trigger.setAttribute("aria-controls", popup.id);
       trigger.setAttribute("popovertarget", popup.id);
     }
-  sift();
+  if (!waits()) ready(sift);
   if (inline) input.ariaExpanded = "true";
   if ("begin" in popup.dataset) {
     show(undefined, true);
-    point();
+    ready(() => point());
     const settle = (): void => {
       if (!isOpen() || inline || typed) return;
       turn();

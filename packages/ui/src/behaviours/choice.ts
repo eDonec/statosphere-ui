@@ -12,12 +12,16 @@ export interface Choice {
   report(name: string, detail: unknown): boolean;
   ask(open: boolean): boolean;
   commit(next: readonly string[]): boolean;
+  waits(): boolean;
+  ready(run: () => void): void;
   draw(shown: HTMLElement, empty: readonly Node[]): void;
 }
 
 export const nameOf = (option: HTMLElement): string => (option.dataset.name ?? option.textContent).trim();
 export const optionAt = (node: EventTarget | null): HTMLElement | null => (node as Element).closest<HTMLElement>("[role=option]");
 export const isOff = (option: Element): boolean => option.ariaDisabled === "true";
+
+export const idle = (run: () => void): unknown => (globalThis.requestIdleCallback ?? setTimeout)(run);
 
 export interface ChoiceOptions {
   store: Naming;
@@ -41,6 +45,15 @@ export function choice({ store, list, signal, render, show, hide, isOpen, fixed,
   let kept = keys();
   const first = kept;
   let had = new Set<string>();
+  const late = list.querySelector<HTMLElement>("[data-late]");
+  const hidden = late?.querySelector("template")?.content;
+  const waiting: (() => void)[] = [];
+  const waits = (): boolean => late?.dataset.late !== undefined;
+  const ready = (run: () => void): void => {
+    if (!waits() && !waiting.length) return run();
+    waiting.push(run);
+    if (waits()) late!.dispatchEvent(new Event("listcome"));
+  };
 
   const write = (next: readonly string[]): void => {
     for (const key of next) {
@@ -74,15 +87,22 @@ export function choice({ store, list, signal, render, show, hide, isOpen, fixed,
     const held = (): boolean => store.dataset.open === `${open}`;
     return held() || (report("beforetoggle", open) && (store.dataset.open === undefined || held()));
   };
+  const given = (): unknown[] => {
+    const wanted = JSON.parse(store.dataset.value!) as unknown;
+    return (store.multiple ? wanted : [wanted]) as unknown[];
+  };
+  const known = (one: unknown): string | undefined => {
+    const json = JSON.stringify(one);
+    const key = options().find((option) => (option.dataset.json ?? JSON.stringify(option.dataset.value)) === json)?.dataset.value ?? [...jsons].find(([key, own]) => (own ?? (waits() ? JSON.stringify(key) : undefined)) === json)?.[0];
+    return key ?? (one === null ? "" : undefined);
+  };
   const take = (): void => {
     if (store.dataset.value === undefined) return;
-    const wanted = JSON.parse(store.dataset.value) as unknown;
-    const all = (store.multiple ? wanted : [wanted]) as unknown[];
     write(
-      all.map((one) => {
+      given().map((one) => {
         const json = JSON.stringify(one);
-        const known = options().find((option) => (option.dataset.json ?? JSON.stringify(option.dataset.value)) === json)?.dataset.value ?? [...jsons].find(([, own]) => own === json)?.[0];
-        if (known !== undefined || one === null) return known ?? "";
+        const own = known(one);
+        if (own !== undefined) return own;
         const { key = keyOf(one), label = wordsOf(one) } = store.naming?.(one) ?? {};
         jsons.set(key, json);
         labels.set(key, label);
@@ -121,19 +141,32 @@ export function choice({ store, list, signal, render, show, hide, isOpen, fixed,
   const follow = new MutationObserver(() => {
     const { value, open, input } = store.dataset;
     if (value !== undefined) {
-      take();
-      update();
+      const run = (): void => {
+        take();
+        update();
+      };
+      if (waits() && given().some((one) => known(one) === undefined)) ready(run);
+      else run();
     } else render();
     if (input !== undefined) type?.(input);
     if (open !== undefined && (open === "true") !== isOpen()) (open === "true" ? show : hide)();
   });
   follow.observe(store, { attributeFilter: ["data-value", "data-open", "data-input", "data-limit"] });
+  const early = new MutationObserver((changes) => {
+    const gone = changes.flatMap(({ removedNodes }) => [...removedNodes]).filter((node): node is Element => node instanceof Element && !node.parentNode);
+    if (!waits() && !gone.length) return;
+    ready(() => {});
+    late!.firstElementChild!.append(...gone);
+    waiting.unshift(() => gone.forEach((node) => node.remove()));
+  });
+  if (hidden) early.observe(hidden, { childList: true, subtree: true, characterData: true });
   const rows = new MutationObserver((changes) => {
     if (changes.every(({ attributeName, oldValue, target }) => attributeName && oldValue === (target as Element).getAttribute(attributeName))) return;
     const gone = prune && kept.some((key) => key && had.has(key) && !optionOf(key));
     fill();
     if (gone) commit(store.multiple ? kept.filter(optionOf) : [first.find(optionOf) ?? ""]);
     else update();
+    for (const run of waiting.splice(0)) run();
   });
   rows.observe(list, { childList: true, subtree: true, attributeFilter: ["data-label", "data-value"], attributeOldValue: true });
   const popup = list.closest<HTMLElement>("[popover]");
@@ -148,10 +181,15 @@ export function choice({ store, list, signal, render, show, hide, isOpen, fixed,
   );
   signal.addEventListener("abort", () => {
     follow.disconnect();
+    early.disconnect();
     rows.disconnect();
   });
   fill();
   write(kept);
+  if (waits()) {
+    if (!hidden?.querySelector("[role=option]")) ready(() => {});
+    else if (store.name) idle(() => signal.aborted || ready(() => {}));
+  }
 
   return {
     options,
@@ -161,6 +199,8 @@ export function choice({ store, list, signal, render, show, hide, isOpen, fixed,
     report,
     ask,
     commit,
+    waits,
+    ready,
     draw(shown, empty) {
       const templates = [...shown.parentElement!.querySelectorAll<HTMLTemplateElement>("template[data-for]")];
       const now = kept.length ? kept : [""];

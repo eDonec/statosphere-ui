@@ -6,6 +6,7 @@ import shield from "../behaviours/shield.client";
 import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
 import { type Change, ChoiceStore, jsonOf, labelOf, listed, type Stored, type StoreProps } from "../lib/listbox";
+import { inNewRow, Late } from "../lib/late";
 import { NameValues } from "../lib/name-by";
 import { isText, keyOf, wordsOf } from "../lib/value";
 import { MenuGroup, MenuLabel } from "../lib/menu";
@@ -480,7 +481,7 @@ export function ComboboxList({ class: look, render, children, ...props }: Combob
     );
   return (
     <Slot of={render ?? <div />} {...attributes} {...props}>
-      {rows(children, items)}
+      {inNewRow(id) && !options.inline ? <Late>{rows(children, items)}</Late> : rows(children, items)}
     </Slot>
   );
 }

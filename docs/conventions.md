@@ -254,9 +254,14 @@ ENGINES=chromium,firefox,webkit npm run test:browser  # before you call it done
 ```sh
 npm run bench        # sizes, written to bench/results.json
 npm run test:bench   # fails when ours is not strictly smaller
+npm run bench:www    # script of each page of apps/www/dist, written to bench/www.json
 ```
 
 A component joins the bench with a page `bench/site/src/pages/<name>.tsx` that uses every part of it, in a `<main>`. The script and the CSS of that page stand against shadcn's file, bundled for production with everything it imports except React. Script alone and script with CSS must be smaller, minified, with gzip and with Brotli, for each component and for all together. A chunk that holds the class merger fails: see Classes. shadcn's side keeps its `cn-*` names, which makes it smaller than what its users ship.
+
+The bench measures each component by itself, and cannot see what parts cost beside each other on one site. For that, `bench/www.json` holds the script of all pages of the website together, of the page in the middle, and of a page with buttons alone, with what loads later counted in. `apps/www/test/sizes.test.ts` fails when the average, the middle or the buttons grow by more than 2%. `npm run bench:www -- <dist> <dist before>` compares two builds, lists the pages that grew the most, and writes nothing. Write a larger number only with the reason in the commit.
+
+The layout of the website puts a toaster only on the pages that can call a toast, `withSonner` and `withToasts` in `apps/www/src/pages/_layout.tsx`: the two took half of the script of the site when every page had both. A new example that calls `toast` needs its page in that list, and `apps/www/test/toasters.test.ts` fails until it is there.
 
 Nothing that a visitor presses has `load="visible"` or `load="interact"`: a press before its script is there is lost (`docs/upstream/first-press-on-a-late-part.md`). It is fine on a drawing, and on a native control that keeps what was pressed, as a Checkbox or a Slider does.
 

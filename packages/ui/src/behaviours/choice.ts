@@ -30,7 +30,7 @@ export interface ChoiceOptions {
 }
 
 export function choice({ store, list, signal, render, show, hide, isOpen, fixed, prune, type }: ChoiceOptions): Choice {
-  const options = (): HTMLElement[] => [...list.querySelectorAll<HTMLElement>("[role=option]")];
+  const options = (): HTMLElement[] => [...list.querySelectorAll<HTMLElement>("[role=option][data-value]")];
   const optionOf = (key: string): HTMLElement | undefined => options().find((option) => option.dataset.value === key);
   const keys = (): string[] => [...store.selectedOptions].map((option) => option.value);
   const labels = new Map([...store.options].map((option) => [option.value, option.label]));
@@ -117,13 +117,13 @@ export function choice({ store, list, signal, render, show, hide, isOpen, fixed,
   });
   follow.observe(store, { attributeFilter: ["data-value", "data-open", "data-input", "data-limit"] });
   const rows = new MutationObserver((changes) => {
-    if (changes.every(({ type, oldValue, target }) => type === "attributes" && oldValue === (target as Element).getAttribute("data-label"))) return;
+    if (changes.every(({ attributeName, oldValue, target }) => attributeName && oldValue === (target as Element).getAttribute(attributeName))) return;
     const gone = prune && kept.some((key) => key && had.has(key) && !optionOf(key));
     fill();
     if (gone) commit(store.multiple ? kept.filter(optionOf) : [first.find(optionOf) ?? ""]);
     else update();
   });
-  rows.observe(list, { childList: true, subtree: true, attributeFilter: ["data-label"], attributeOldValue: true });
+  rows.observe(list, { childList: true, subtree: true, attributeFilter: ["data-label", "data-value"], attributeOldValue: true });
   const popup = list.closest<HTMLElement>("[popover]");
   popup?.addEventListener(
     "toggle",

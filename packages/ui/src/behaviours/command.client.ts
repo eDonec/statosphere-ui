@@ -15,7 +15,7 @@ export default (label: HTMLElement, { id, filter, loop, still, vim }: CommandOpt
   const root = label.parentElement!;
   const controlled = "controlled" in root.dataset;
   const first = root.dataset.value;
-  const derived = new WeakSet<Element>();
+  const derived = new WeakMap<Element, string>();
   const out = new WeakSet<Element>();
   let shown: HTMLElement[] = [];
   let placed: HTMLElement[] = [];
@@ -33,9 +33,9 @@ export default (label: HTMLElement, { id, filter, loop, still, vim }: CommandOpt
   const forced = (element: HTMLElement | null): boolean => !!element && "forceMount" in element.dataset;
 
   const name = (element: HTMLElement): void => {
-    if (!derived.has(element) && element.dataset.value !== undefined) return;
-    derived.add(element);
+    if (element.dataset.value !== undefined && element.dataset.value !== derived.get(element)) return;
     const text = (element.querySelector("[cmdk-group-heading]") ?? element).textContent.trim();
+    derived.set(element, text);
     if (element.dataset.value !== text) element.dataset.value = text;
   };
   const hide = (element: HTMLElement, away: boolean): void => {

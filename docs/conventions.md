@@ -283,6 +283,8 @@ A component joins the bench with a page `bench/site/src/pages/<name>.tsx` that u
 
 The bench measures each component by itself, and cannot see what parts cost beside each other on one site. For that, `bench/www.json` holds the script of all pages of the website together, of the page in the middle, and of a page with buttons alone, with what loads later counted in. `apps/www/test/sizes.test.ts` fails when the average, the middle or the buttons grow by more than 2%. `npm run bench:www -- <dist> <dist before>` compares two builds, lists the pages that grew the most, and writes nothing. Write a larger number only with the reason in the commit.
 
+The layout of the website puts a toaster only on the pages that can call a toast, `withSonner` and `withToasts` in `apps/www/src/pages/_layout.tsx`: the two took half of the script of the site when every page had both. A new example that calls `toast` needs its page in that list, and `apps/www/test/toasters.test.ts` fails until it is there.
+
 Nothing that a visitor presses has `load="visible"` or `load="interact"`: a press before its script is there is lost (`docs/upstream/first-press-on-a-late-part.md`). It is fine on a drawing, and on a native control that keeps what was pressed, as a Checkbox or a Slider does.
 
 The build warns above 2048 B of script for one component. One is over it on purpose: Slider, about 2.4 KB. All of it is behaviour of the original that no native input has: several thumbs that push, swap or stop each other, a press on the track, a grip that does not jump, thumbs kept inside the track, vertical and mirrored axes, large steps, and a visible focus ring after a key. shadcn's is about ten times that. The budget stays where it is, so the next component over it is seen.

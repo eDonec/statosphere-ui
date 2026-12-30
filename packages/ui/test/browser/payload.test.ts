@@ -43,7 +43,8 @@ for (const form of ["Inside", "Apart"])
 test("Dialog: shows the payload of the trigger that the page names", async ({ page, visit }) => {
   await visit("payload/DialogControlled");
   const button = page.getByRole("button", { name: "Open programmatically" });
-  await button.click();
+  await button.focus();
+  await page.keyboard.press("Enter");
   await expect(page.getByTestId("content")).toBeVisible();
   await expect(page.getByTestId("content")).toHaveText("2");
   await page.keyboard.press("Escape");

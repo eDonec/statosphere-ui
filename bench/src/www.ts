@@ -12,33 +12,35 @@ export interface Www {
 const single = "preview/button-example/index.html";
 const middle = (numbers: number[]): number => numbers.sort((a, b) => a - b)[numbers.length >> 1] ?? 0;
 
-export function scriptsOf(dist: string): Map<string, Size> {
-  const there = new Set(readdirSync(`${dist}/_stato`));
-  const known = new Map<string, { size: Size; next: string[] }>();
-  const read = (file: string) => {
-    const text = readFileSync(`${dist}/_stato/${file}`, "utf8");
-    return { size: sizeOf(text), next: [...text.matchAll(/["'`]\.?\/?(?:_stato\/)?([\w-]+\.js)["'`]/g)].map(([, name]) => name ?? "") };
-  };
-  const script = (html: string): Size => {
+export function chunksOf(dist: string): { text: Map<string, string>; pages: Map<string, string[]> } {
+  const folder = `${dist}/_stato/`;
+  const names = readdirSync(folder).filter((file) => file.endsWith(".js"));
+  const text = new Map(names.map((file) => [file, readFileSync(folder + file, "utf8")]));
+  const named = (code: string): string[] => [...code.matchAll(/["'`]\.?\/?(?:_stato\/)?([\w-]+\.js)["'`]/g)].map(([, name]) => name ?? "").filter((name) => text.has(name));
+  const next = new Map([...text].map(([file, code]) => [file, named(code)]));
+  const reached = (html: string): string[] => {
     const found = new Set<string>();
-    const visit = (file: string): Size => {
-      if (found.has(file) || !there.has(file)) return none;
+    const visit = (file: string): void => {
+      if (found.has(file) || !text.has(file)) return;
       found.add(file);
-      const chunk = known.get(file) ?? read(file);
-      known.set(file, chunk);
-      return chunk.next.map(visit).reduce(add, chunk.size);
+      next.get(file)?.forEach(visit);
     };
-    return [...html.matchAll(/_stato\/([\w-]+\.js)/g)].map(([, file]) => visit(file ?? "")).reduce(add, none);
+    for (const [, file] of html.matchAll(/_stato\/([\w-]+\.js)/g)) visit(file ?? "");
+    return [...found];
   };
-  const pages = readdirSync(dist, { recursive: true, encoding: "utf8" }).map((file) => file.replaceAll("\\", "/"));
-  return new Map(
-    pages
-      .filter((file) => file.endsWith("index.html"))
-      .sort()
-      .map((file) => [file, readFileSync(`${dist}/${file}`, "utf8")] as const)
-      .filter(([, html]) => !/http-equiv="refresh"/i.test(html))
-      .map(([file, html]) => [file, script(html)]),
-  );
+  const pages = readdirSync(dist, { recursive: true, encoding: "utf8" })
+    .map((file) => file.replaceAll("\\", "/"))
+    .filter((file) => file.endsWith("index.html"))
+    .sort()
+    .map((file) => [file, readFileSync(`${dist}/${file}`, "utf8")] as const)
+    .filter(([, html]) => !/http-equiv="refresh"/i.test(html));
+  return { text, pages: new Map(pages.map(([file, html]) => [file, reached(html)])) };
+}
+
+export function scriptsOf(dist: string): Map<string, Size> {
+  const { text, pages } = chunksOf(dist);
+  const sizes = new Map([...text].map(([file, code]) => [file, sizeOf(code)]));
+  return new Map([...pages].map(([page, files]) => [page, files.map((file) => sizes.get(file) ?? none).reduce(add, none)]));
 }
 
 export function sum(scripts: Map<string, Size>): Www {

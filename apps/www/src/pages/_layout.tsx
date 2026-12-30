@@ -20,7 +20,9 @@ const designer = /^\/(create|typeset)\//;
 const docs = /^\/docs\//;
 const soft = /^\/(blocks|examples)\//;
 const styledByPage = /^\/(|404\/|(colors|examples|blocks|create|typeset|sera)\/.*)$/;
-const withoutToasts = /^\/view\/[^/]+\/(?!dashboard-01\/)/;
+const withSonner =
+  /^\/(colors|examples\/(dashboard|playground)|preview\/(combobox|input-group|sonner)-example|docs\/(changelog\/2023-12-new-components|components\/(drawer|sonner))|view\/[^/]+\/dashboard-01)\//;
+const withToasts = /^\/(preview\/toast-example|docs\/(changelog\/2026-07-toast|components\/toast))\//;
 
 export default function Root({ children, url }: LayoutProps) {
   return (
@@ -64,14 +66,14 @@ export default function Root({ children, url }: LayoutProps) {
             {designer.test(url.pathname) || docs.test(url.pathname) ? null : <Footer soft={soft.test(url.pathname)} />}
           </div>
         )}
-        {withoutToasts.test(url.pathname) ? null : (
+        {withSonner.test(url.pathname) && (
           <div data-slot="toasters">
             <Sonner position="top-center" load="idle" />
-            {url.pathname.startsWith("/view/") ? null : (
-              <div class={!url.pathname.startsWith("/preview/") && plain.class}>
-                <Toaster load="idle" />
-              </div>
-            )}
+          </div>
+        )}
+        {withToasts.test(url.pathname) && (
+          <div data-slot="toasters" class={!url.pathname.startsWith("/preview/") && plain.class}>
+            <Toaster load="idle" />
           </div>
         )}
       </body>

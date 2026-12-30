@@ -4,7 +4,7 @@ import menu, { type MenuOptions } from "../behaviours/menu.client";
 import menuHover from "../behaviours/menu-hover.client";
 import { cn } from "./cn";
 import { type Placement, offsets, placed } from "./placement";
-import { Opening, type OpenProps } from "./opening";
+import { FirstTrigger, Opening, type OpenProps } from "./opening";
 import type { Props } from "./props";
 import { type Attributes, ButtonPart, Part, type PartProps, type Render } from "./slot";
 import { styled } from "./style";
@@ -16,6 +16,7 @@ interface Root {
   lying: boolean;
   options: MenuOptions;
   marks: Attributes;
+  apart: boolean;
 }
 
 interface Named {
@@ -37,6 +38,7 @@ const anchorOf = (id: string): string => `--${id}`;
 
 export interface MenuRootProps extends OpenProps {
   id?: string;
+  handle?: string;
   defaultOpen?: boolean;
   disabled?: boolean;
   modal?: boolean;
@@ -49,9 +51,11 @@ export interface MenuRootProps extends OpenProps {
 
 export function MenuRoot({
   id: given,
+  handle,
   open,
   defaultOpen,
   triggerId,
+  defaultTriggerId,
   onOpenChange,
   onOpenChangeComplete,
   disabled = false,
@@ -64,13 +68,13 @@ export function MenuRoot({
   children,
 }: MenuRootProps & { atCursor?: boolean }) {
   const own = $id();
-  const id = given ?? own;
+  const id = given ?? handle ?? own;
   const bar = $use(MenuBar);
   const off = $use(MenuDisabled);
   const named: Named = {};
   return (
     <MenuContext.Provider
-      value={{ id, modal: bar?.modal ?? modal, atCursor, lying: orientation === "horizontal", options: { open: (open === undefined && defaultOpen) || undefined }, marks: { "data-still": loopFocus ? undefined : "", "data-plain": highlightItemOnHover ? undefined : "", "data-escape-all": closeParentOnEsc ? "" : undefined } }}
+      value={{ id, apart: !!handle, modal: bar?.modal ?? modal, atCursor, lying: orientation === "horizontal", options: { open: (open === undefined && defaultOpen) || undefined }, marks: { "data-still": loopFocus ? undefined : "", "data-plain": highlightItemOnHover ? undefined : "", "data-escape-all": closeParentOnEsc ? "" : undefined } }}
     >
       <Outside.Provider value={id}>
         <MenuTriggerId.Provider value={named}>
@@ -78,6 +82,7 @@ export function MenuRoot({
         </MenuTriggerId.Provider>
       </Outside.Provider>
       {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id} open={open} triggerId={triggerId} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
+      {open === undefined && defaultOpen && defaultTriggerId && <FirstTrigger id={id} triggerId={defaultTriggerId} />}
     </MenuContext.Provider>
   );
 }
@@ -87,11 +92,11 @@ export type MenuTriggerProps = PartProps & { handle?: string; openOnHover?: bool
 export function MenuTrigger({ handle, openOnHover = false, delay, closeDelay, disabled = false, style, ...props }: MenuTriggerProps) {
   const around = $use(Outside);
   const id = handle ?? around;
-  if (!id) throw new Error("A trigger that stands outside its menu needs `handle`, the `id` of the menu.");
+  if (!id) throw new Error("A trigger that stands outside its menu needs `handle`, the `handle` or `id` of the menu.");
   const off = $use(MenuDisabled);
   const bar = $use(MenuBar);
   const named = $use(MenuTriggerId);
-  if (named && !handle && props.id) named.id = props.id as string;
+  if (named && !handle) named.id = (props.id as string | undefined) ?? `${id}-trigger`;
   return (
     <ButtonPart
       attributes={{
@@ -128,7 +133,7 @@ export function MenuArea({ render, style, children, ...props }: MenuAreaProps) {
 export type MenuPopupProps = Props<"div"> & Placement & { sub?: boolean; finalFocus?: string | false };
 
 export function MenuPopup({ sub = false, finalFocus, side = "bottom", align = "start", sideOffset = 0, alignOffset = 0, class: look, style, ...props }: MenuPopupProps) {
-  const { id, modal, atCursor, lying, options, marks } = $use(MenuContext);
+  const { id, apart, modal, atCursor, lying, options, marks } = $use(MenuContext);
   const disabled = $use(MenuDisabled);
   const named = $use(MenuTriggerId);
   const attributes = {
@@ -136,7 +141,7 @@ export function MenuPopup({ sub = false, finalFocus, side = "bottom", align = "s
     popover: atCursor ? "manual" : "auto",
     role: "menu",
     tabindex: -1,
-    ...(atCursor ? {} : { "aria-labelledby": named?.id ?? `${id}-trigger` }),
+    ...(atCursor ? {} : { "aria-labelledby": named?.id ?? (apart ? undefined : `${id}-trigger`) }),
     "data-side": side,
     "data-align": align,
     "data-lying": lying ? "" : undefined,

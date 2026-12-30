@@ -47,6 +47,47 @@ test.describe("Navigation Menu", () => {
     await expect(link(page, "Other link")).not.toHaveAttribute("aria-current");
   });
 
+  test("tells when it has opened and closed, once each, and not when it goes to another item", async ({ page, visit, calls }) => {
+    await visit("navigation-menu/Completed");
+    await trigger(page, "Item 1").click();
+    await expect.poll(() => calls("complete")).toEqual([[true]]);
+    await trigger(page, "Item 2").click();
+    await isOpen(page, "Item 2");
+    await settled(popup(page));
+    await page.keyboard.press("Escape");
+    await expect(popup(page)).toBeHidden();
+    await expect.poll(() => calls("complete")).toEqual([[true], [false]]);
+  });
+
+  test("tells of the end alone when it closes while it opens", async ({ page, visit, calls }) => {
+    await visit("navigation-menu/Completed");
+    await trigger(page, "Item 1").focus();
+    await page.evaluate(() => {
+      (document.activeElement as HTMLElement).click();
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    });
+    await expect.poll(() => calls("complete")).toEqual([[false]]);
+    await page.waitForTimeout(700);
+    expect(await calls("complete")).toEqual([[false]]);
+  });
+
+  test("the place of the popup stands at another anchor", async ({ page, visit }) => {
+    await visit("navigation-menu/Elsewhere");
+    const place = page.locator("[data-slot=navigation-menu-positioner]");
+    await place.evaluate((element: HTMLElement) => element.showPopover());
+    const { x, y } = await box(place);
+    expect(Math.round(x)).toBe(400);
+    expect(Math.round(y)).toBe(328);
+  });
+
+  test("another element stands for the indicator", async ({ page, visit }) => {
+    await visit("navigation-menu/IndicatorElement");
+    const indicator = page.locator("i[data-slot=navigation-menu-indicator]");
+    await expect(indicator).toHaveAttribute("aria-hidden", "true");
+    await expect(indicator).toHaveClass(/cn-navigation-menu-indicator/);
+    await expect(indicator.locator(".cn-navigation-menu-indicator-arrow")).toHaveCount(1);
+  });
+
   test("the contents are in the page, hidden, and move into the popup", async ({ page, visit }) => {
     await visit("navigation-menu/Basic");
     const contents = page.locator("[data-slot=navigation-menu-content]");

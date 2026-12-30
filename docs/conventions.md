@@ -96,6 +96,10 @@ export default function ButtonRtl() {
 }
 ```
 
+### Slips of shadcn that we do not copy
+
+- The versions in the menu of `apps/www/src/previews/sidebar-example.tsx` have `onClick`. shadcn writes `onSelect`, a prop of the Radix item that the Base UI one does not have, so a version cannot be chosen there.
+
 ## Names that change from React
 
 `className` is `class`, `htmlFor` is `for`, `onChange` of a text field is `onInput`. Everything else keeps shadcn's name.
@@ -140,7 +144,7 @@ Models: `dialog.tsx` with `lib/modal.tsx` (a small behaviour beside the platform
 - `open`, `onOpenChange`, `onOpenChangeComplete` and `triggerId` of a popup go to `Opening` in `src/lib/opening.tsx`, which every popup but `Select` and `Combobox` renders beside its children. It writes the wish of the page to the popup as `data-held` and `data-trigger`, asks the page at `cancel` or `beforetoggle`, and brings back a popup that the browser closed although the page keeps it open. When the page names another trigger while the popup is open, `refer` moves it there, and a popup with a place of its own (Hover Card, Drawer) hears a `follow` event for it. A file of `src/behaviours/` is a file of the site: what only some popups use stands in a file of its own (`follow`, `meet`, `ended`, `menu-hover`, `popover-focus`, `several-triggers`, `shield`), or every popup loads it. `Popover` counts its triggers while the page is built and brings `several-triggers` only where there is not exactly one.
 - A modal `<dialog>` makes the rest of the page inert, and Chromium then computes the style of every element with a `var()` in it once more, at opening and at closing. The rule `* { border-color: var(--border) }` puts one in every element. A popup that opens with `showPopover()` does not pay this. What the page changes itself is not reported.
 - A first value taken from a prop that may follow the page is a `$state`: `let first = $state(value === undefined ? defaultValue : value)`. `disabled`, `readOnly` and `required` have a context of their own, so that the other fields stay values of the build.
-- A part with `render` gets no handlers yet in a site that uses both on one component: `docs/upstream/root-chosen-by-fixed-prop.md`.
+- A part that is given `render` gets no handlers yet and no props that follow state: `docs/upstream/rest-props-through-context.md`. In its other uses it takes both.
 
 ### Looks that follow state
 
@@ -254,6 +258,8 @@ npm run test:bench   # fails when ours is not strictly smaller
 
 A component joins the bench with a page `bench/site/src/pages/<name>.tsx` that uses every part of it, in a `<main>`. The script and the CSS of that page stand against shadcn's file, bundled for production with everything it imports except React. Script alone and script with CSS must be smaller, minified, with gzip and with Brotli, for each component and for all together. A chunk that holds the class merger fails: see Classes. shadcn's side keeps its `cn-*` names, which makes it smaller than what its users ship.
 
+Nothing that a visitor presses has `load="visible"` or `load="interact"`: a press before its script is there is lost (`docs/upstream/first-press-on-a-late-part.md`). It is fine on a drawing, and on a native control that keeps what was pressed, as a Checkbox or a Slider does.
+
 The build warns above 2048 B of script for one component. One is over it on purpose: Slider, about 2.4 KB. All of it is behaviour of the original that no native input has: several thumbs that push, swap or stop each other, a press on the track, a grip that does not jump, thumbs kept inside the track, vertical and mirrored axes, large steps, and a visible focus ring after a key. shadcn's is about ten times that. The budget stays where it is, so the next component over it is seen.
 
 The docs site sets the budget at 4096 B, and the `Toaster` of Sonner is over it, with 4.7 KB. The one of Toast would be, with 5.0 KB, but its script is shared and not counted. Both were over it from the commit that ported them. Later fixes to toasts over dialogs added about 0.2 KB. The largest parts, with gzip:
@@ -294,7 +300,7 @@ Chromium and WebKit cut the scroll of a list while they try the fallbacks of its
 A site that uses the library imports one of the eight style files and is done. Ours shows several, so each page gets two stylesheets: `apps/www/src/styles/shared.css`, which is the same file on every page, and a small one with the rules of the styles that the page shows.
 
 - `apps/www/sheets.ts` compiles `src/styles.css` once and cuts it by the line `@styles` of each file in `src/styles/`. `@styles vega, luma(button badge);` keeps all of Vega, and of Luma only `cn-button…` and `cn-badge…`; `@styles none;` keeps all that belongs to no style. The rules of a style stand alone in their own cascade layer, so the cut changes nothing in the order.
-- A page asks for its styles with a component, `<Nova />`, `<Vega />`, `<Rhea />` or `<All />`. It stands in the page and not in a layout: the build joins the stylesheets of nested layouts into one file, and the shared part would come once more for each section.
+- A page asks for its styles with a component, `<Nova />`, `<Vega />`, `<Rhea />`, `<Sera />` or `<All />`. It stands in the page and not in a layout: the build joins the stylesheets of nested layouts into one file, and the shared part would come once more for each section.
 - `apps/www/test/sheets.test.ts` names the styles of each kind of page, and fails for an element whose style is missing.
 
 ## Blocks

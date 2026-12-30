@@ -13,6 +13,7 @@ const kinds: Record<string, { pages: string[]; whole: string[]; parts: Styles }>
   directions: { pages: ["/examples/rtl/", "/view/vega/sidebar-demo/", "/view/vega/sidebar-rtl/"], whole: ["nova"], parts: { luma: hero, rhea: toast, vega: tools } },
   examples: { pages: ["/examples/authentication/", "/examples/dashboard/", "/examples/playground/", "/examples/tasks/"], whole: ["vega"], parts: { luma: hero, nova: shell, rhea: toast } },
   blocks: { pages: ["/blocks/", "/blocks/login/", "/view/vega/login-01/"], whole: ["vega"], parts: { luma: hero, nova: shell, rhea: toast } },
+  sera: { pages: ["/sera/"], whole: ["sera"], parts: { luma: hero, nova: shell, rhea: toast } },
   home: { pages: ["/"], whole: ["rhea"], parts: { luma: hero, nova: shell } },
   previews: { pages: ["/preview/accordion-example/", "/preview/typeset/article/"], whole: ["luma", "nova", "rhea", "vega"], parts: {} },
 };
@@ -32,7 +33,10 @@ const linked = async (page: Page, path: string): Promise<Styles> => {
   return read((await Promise.all(found.map(async (href) => (await page.request.get(href)).text()))).join("\n"));
 };
 
-const everything = (page: Page) => linked(page, "/preview/accordion-example/");
+const everything = async (page: Page): Promise<Styles> => {
+  const { sera } = await linked(page, "/sera/");
+  return { ...(await linked(page, "/preview/accordion-example/")), sera: sera! };
+};
 
 const missing = (page: Page, all: Styles, held: Styles) =>
   page.evaluate(
@@ -104,7 +108,7 @@ test("no page has an element whose style is not in its stylesheet", async ({ pag
   expect(lost).toEqual([]);
 });
 
-for (const path of ["/", "/examples/dashboard/", "/examples/authentication/", "/blocks/"]) {
+for (const path of ["/", "/sera/", "/examples/dashboard/", "/examples/authentication/", "/blocks/"]) {
   test(`${path}: what opens in the frame of the page has its style`, async ({ page }) => {
     const [all, held] = [await everything(page), await linked(page, path)];
     await page.goto(path);

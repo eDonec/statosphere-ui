@@ -4,45 +4,27 @@
     "<NavigationMenu.Root /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
       "ported": "packages/ui/test/browser/navigation-menu.test.ts > Navigation Menu > every part keeps what it is given (Plain)"
     },
-    "<NavigationMenu.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
-    },
-    "<NavigationMenu.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
-    },
+    "<NavigationMenu.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
+    "<NavigationMenu.Root /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
     "<NavigationMenu.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
       "ported": "packages/ui/test/browser/navigation-menu.test.ts > Navigation Menu > every part keeps what it is given (Plain)"
     },
-    "<NavigationMenu.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
-    },
-    "<NavigationMenu.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
-    },
+    "<NavigationMenu.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
+    "<NavigationMenu.Root /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
     "<NavigationMenu.Root /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<NavigationMenu.Root /> > Base UI component API > prop: render > renders a customized root element with a function": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
-    },
-    "<NavigationMenu.Root /> > Base UI component API > prop: render > renders a customized root element with an element": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
-    },
-    "<NavigationMenu.Root /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
-    },
+    "<NavigationMenu.Root /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
+    "<NavigationMenu.Root /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
+    "<NavigationMenu.Root /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
     "<NavigationMenu.Root /> > Base UI component API > prop: render > should pass the ref to the custom component": {
       "excluded": "Tests the forwarding of a React ref."
     },
     "<NavigationMenu.Root /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<NavigationMenu.Root /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
-    },
-    "<NavigationMenu.Root /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
-    },
+    "<NavigationMenu.Root /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
+    "<NavigationMenu.Root /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
     "<NavigationMenu.Root /> > Base UI component API > prop: className > should apply the className when passed as a string": {
       "ported": "packages/ui/test/browser/navigation-menu.test.ts > Navigation Menu > every part keeps what it is given (Plain)"
     },

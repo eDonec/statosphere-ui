@@ -18,13 +18,13 @@ export function AlertDialogPortal(props: Props<"dialog"> & ModalFocus) {
   return <ModalPortal data-slot="alert-dialog-portal" role="alertdialog" {...props} />;
 }
 
-export function AlertDialogOverlay({ class: look, ...props }: Props<"div">) {
+export function AlertDialogOverlay({ class: look, forceRender = false, ...props }: Props<"div"> & { forceRender?: boolean }) {
   const { nested } = $use(Modal);
   return (
     <div
       role="presentation"
       data-slot="alert-dialog-overlay"
-      class={cn("cn-alert-dialog-overlay fixed inset-0 isolate z-40", look, nested && "opacity-0")}
+      class={cn("cn-alert-dialog-overlay fixed inset-0 isolate z-40", look, nested && !forceRender && "opacity-0")}
       {...props}
     />
   );

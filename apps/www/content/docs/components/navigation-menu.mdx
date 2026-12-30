@@ -94,6 +94,7 @@ A `<nav>`. The delays are in milliseconds.
 | `value` | `string \| number \| null` | - |
 | `defaultValue` | `string \| number \| null` | `null` |
 | `onValueChange` | `(value, event: Event) => void` | - |
+| `onOpenChangeComplete` | `(open: boolean) => void` | - |
 | `align` | `"start" \| "center" \| "end"` | `"start"` |
 | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
 | `delay` | `number` | `50` |
@@ -133,4 +134,4 @@ What the item shows. It is in the page from the start, so its links can be found
 
 ### NavigationMenuIndicator, NavigationMenuPositioner
 
-The arrow under the open trigger, and the place of the popup, which takes `side`, `align`, `sideOffset` and `alignOffset`.
+The arrow under the open trigger, and the place of the popup, which takes `side`, `align`, `sideOffset`, `alignOffset` and `anchor`, the name of a CSS anchor to stand at in place of the trigger. The indicator takes `render`.

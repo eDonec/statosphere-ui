@@ -271,11 +271,16 @@ export function DataTable({ data }: { data: Section[] }) {
           <div
             class="overflow-hidden rounded-lg border"
             use={sortable}
-            load="visible"
             onRowMove={(event) =>
               move(Number(event.detail.from), Number(event.detail.to))
             }
           >
+            <div role="status" aria-live="assertive" class="sr-only" />
+            <p id="drag-help" hidden>
+              To pick up a draggable item, press the space bar. While dragging,
+              use the arrow keys to move the item. Press space again to drop the
+              item in its new position, or press escape to cancel.
+            </p>
             <Table>
               <TableHeader class="sticky top-0 z-10 bg-muted">
                 <TableRow>
@@ -315,6 +320,7 @@ export function DataTable({ data }: { data: Section[] }) {
                       <Button
                         data-handle
                         aria-roledescription="sortable"
+                        aria-describedby="drag-help"
                         variant="ghost"
                         size="icon"
                         class="size-7 touch-none text-muted-foreground hover:bg-transparent"

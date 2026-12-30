@@ -2,7 +2,6 @@
   "waits": {
     "button/Button.render": "docs/upstream/spread-object-hides-an-unset-prop.md",
     "button/Button.nativeButton": "docs/upstream/spread-object-hides-an-unset-prop.md",
-    "calendar/CalendarDayButton": "docs/upstream/function-props.md",
     "calendar/Calendar.components": "docs/upstream/function-props.md",
     "carousel/Carousel.setApi": "docs/upstream/function-props.md. It is `onApi` until then, because client code can call a function prop only if its name starts with `on`",
     "collapsible/Collapsible.render": "docs/upstream/rest-props-through-context.md",

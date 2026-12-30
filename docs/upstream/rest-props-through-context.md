@@ -63,3 +63,62 @@ SS1900 in `Trigger` at `...props`: "A use of `props` other than `props.name` and
 The components are not changed.
 
 In 0.8.1: `SS1900` for `...props` in `Trigger`, and `SS1001` for its root, with the handler and with state.
+
+## The same with `<Slot>`
+
+`<Slot>` of StatoSphere (branch `feat/slot`) answers this without a context. The uses with a handler and with state stay as they are above:
+
+```tsx src/components/slot.tsx
+import { type Children, Slot } from "statosphere";
+
+type Attributes = Omit<JSX.IntrinsicElements["button"], "children"> & { children?: Children };
+type Given = Attributes & { render?: JSX.Element | ((props: Attributes) => JSX.Element) };
+
+export function Button({ children, ...rest }: Attributes) {
+  return <button type="button" class="button" {...rest}>{children}</button>;
+}
+
+export function Trigger({ render, children, ...rest }: Given) {
+  return <Slot of={render ?? <button type="button" />} aria-haspopup="dialog" {...rest}>{children}</Slot>;
+}
+
+export function Tip({ render, children, ...rest }: Given) {
+  let over = $state(false);
+  return (
+    <Slot of={render ?? <button type="button" />} {...rest} data-tip={over ? "open" : "closed"} style={{ "--a-tip": "--tip", ...(rest.style as object) }} onPointerEnter={() => (over = true)}>
+      {children}
+    </Slot>
+  );
+}
+
+export function Menu({ render, children, ...rest }: Given) {
+  return <Slot of={render ?? <button type="button" />} aria-haspopup="menu" {...rest} style={{ "--a-menu": "--menu", ...(rest.style as object) }}>{children}</Slot>;
+}
+```
+
+With a function, which gets the handler too:
+
+```tsx
+const Example = () => <Trigger render={(props) => <a href="#open" {...(props as object)} />} onClick={() => console.log("open")}>Open</Trigger>;
+```
+
+Two parts on one element, as a tooltip on the button of a menu. Both place their popup by a name that this element has to carry:
+
+```tsx
+const Example = () => <Tip render={<Menu render={<Button>Open</Button>} onClick={() => console.log("open")} />} />;
+```
+
+Expected: one `<button class="button" aria-haspopup="menu">`, whose `data-tip` turns to `open` under the pointer, whose handler runs, and whose `anchor-name` holds `--menu` and `--tip`. The last is what `merged` in `packages/ui/src/lib/slot.tsx` does today.
+
+Two things in the parts make it so:
+
+- Each part names its anchor in a property of its own, since `<Slot>` merges `style` by property and one `anchor-name` would win.
+- Each part spreads `rest.style` into its own. The part between gets the style of the outer one in `rest`, and a `style` after `{...rest}` takes its place. A `style` that a page gives as a string has to be an object by then.
+
+One rule joins the names, and a child does not inherit them:
+
+```css
+@property --a-tip { syntax: "*"; inherits: false }
+@property --a-menu { syntax: "*"; inherits: false }
+[style*="--a-"] { anchor-name: var(--a-menu, --none), var(--a-tip, --none) }
+```

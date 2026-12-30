@@ -49,6 +49,8 @@
     { "match": "ui/{checkbox,radio-group,switch}#slot:*={checkbox-indicator,radio-group-indicator,switch-thumb}", "category": "platform", "reason": "The control is one native input, which has no children: its mark is its ::before, with the same look" },
     { "match": "ui/radio-group#class:*=cn-radio-group-indicator", "category": "platform", "reason": "The box around the dot, which nothing shows" },
     { "match": "ui/{checkbox,radio-group,switch}#prop:{Checkbox,RadioGroupItem,Switch}.render", "category": "platform", "reason": "The control is a native input, and no other element carries its form value, validity and keys" },
+    { "match": "ui/{alert-dialog,dialog,drawer}#prop:{AlertDialogPortal,DialogPortal,DrawerPortal}.render", "category": "platform", "reason": "The portal is the `<dialog>` itself, and no other element has the top layer, the focus and the `command` of its buttons" },
+    { "match": "ui/context-menu#prop:ContextMenu.{handle,defaultTriggerId}", "category": "platform", "reason": "Inherited from the root of Menu, and without effect: the trigger of a context menu is an area around the pointer, and takes no handle" },
     { "match": "ui/checkbox#prop:Checkbox.parent", "category": "platform", "reason": "Works only inside Base UI's CheckboxGroup, which shadcn does not have" },
     { "match": "skill/migrate-radix-to-base#*", "category": "other-base", "reason": "Moves a project from one base to another; there is one base here" },
     { "match": "skill/shadcn#file:rules/chat.md", "category": "chat", "reason": "Rules for the chat components" },
@@ -57,6 +59,21 @@
     { "match": "command/{docs,init}#option:base", "category": "other-base", "reason": "The choice of a base" },
     { "match": "route/init#*", "category": "server", "reason": "The CLI makes the answer itself, from the same codec and data" },
     { "match": "route/init/md#*", "category": "server", "reason": "The Prompt tab of Get Code on /create/ holds the text, with the choices in it" },
-    { "match": "route/init/v0#*", "category": "react", "reason": "v0 opens React components" }
+    { "match": "route/init/v0#*", "category": "react", "reason": "v0 opens React components" },
+    { "match": "{example,preview}/{code-block-markdown,code-block-trace,shimmer-marker}#*", "category": "chat", "reason": "Code or text inside a chat component, or a streamed answer" },
+    { "match": "ui/toast#export:useToastManager", "category": "react", "reason": "A hook that reads a context: `createToastManager` gives the same manager to any script" },
+    { "match": "ui/carousel#export:useCarousel", "category": "react", "reason": "A hook that reads a context: `$use(CarouselContext)` stands for it" },
+    { "match": "ui/combobox#export:useComboboxAnchor", "category": "react", "reason": "A ref in a hook. `anchor` takes the name of a CSS anchor" },
+    { "match": "ui/*#slot:{AlertDialog,ContextMenu,Dialog,Drawer,DropdownMenu,HoverCard,Popover,Sheet,Tooltip,ContextMenuSub,DropdownMenuSub,MenubarMenu,MenubarSub,TooltipProvider,ComboboxCollection}=*", "category": "react", "reason": "The part renders no element in Base UI either, so the attribute reaches no page" },
+    { "match": "ui/*#slot:{ContextMenuPortal,DropdownMenuPortal,HoverCardContent,MenubarPortal,ToastPortal}=*-portal", "category": "platform", "reason": "The box that React moves to the end of the page. A popup here shows in the top layer from where it stands" },
+    { "match": "ui/{context-menu,dropdown-menu,toast}#prop:{ContextMenuPortal,DropdownMenuPortal,ToastPortal}.render", "category": "platform", "reason": "There is no box around the popup to put another element for" },
+    { "match": "ui/accordion#prop:Accordion.{loopFocus,orientation}", "category": "react", "reason": "Base UI marks both as deprecated: they no longer do anything" },
+    { "match": "ui/accordion#prop:{Accordion,AccordionContent}.hiddenUntilFound", "category": "platform", "reason": "An item is a `<details>`, which the search of the browser always finds and opens" },
+    { "match": "ui/combobox#prop:Combobox.{grid,virtualized}", "category": "react", "reason": "A grid needs `Combobox.Row` and a virtual list `Combobox.useFilteredItems`, which shadcn does not export" },
+    { "match": "ui/combobox#prop:ComboboxItem.index", "category": "react", "reason": "The place of a row in a virtual list" },
+    { "match": "ui/{context-menu,dropdown-menu,select,combobox}#prop:*Separator.orientation", "category": "platform", "reason": "All it writes is `aria-orientation`, an attribute that the part takes" },
+    { "match": "ui/navigation-menu#prop:NavigationMenuPositioner.{disableAnchorTracking,arrowPadding,collisionAvoidance,collisionBoundary,collisionPadding,sticky,positionMethod}", "category": "platform", "reason": "Settings of the script that places a popup. Here the browser places it, with CSS anchor positioning, in the top layer" },
+    { "match": "route/api/search#*", "category": "server", "reason": "The search reads /docs/search.json, which the build writes" },
+    { "match": "lib/utils#*", "category": "platform", "reason": "`cn` is in lib/cn, and the CLI writes the import that a project chose" }
   ]
 }

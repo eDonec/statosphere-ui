@@ -199,7 +199,7 @@ export default function SidebarExample() {
                 <DropdownMenuContent>
                   {data.versions.map((version) => (
                     <DropdownMenuItem
-                      onSelect={() => (selectedVersion = version)}
+                      onClick={() => (selectedVersion = version)}
                     >
                       v{version}{" "}
                       {version === selectedVersion && (

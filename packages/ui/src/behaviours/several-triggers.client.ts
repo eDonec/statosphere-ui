@@ -21,6 +21,7 @@ export default (_: HTMLElement, { of: id }: { of: string }) => {
     ),
   );
   popup.addEventListener("beforetoggle", ({ target, newState }) => target === popup && newState === "open" && turn(), options);
+  popup.addEventListener("move", (event) => follow(popup, (event as CustomEvent<HTMLElement>).detail, false), options);
   if (popup.matches(":popover-open")) turn();
   return () => stop.abort();
 };

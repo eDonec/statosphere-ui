@@ -227,6 +227,57 @@ suite("ContainerAttributes", "2024-02-04", () => {
   });
 });
 
+suite("CustomDayButton", "2021-11-25", () => {
+  opened("CustomDayButton");
+  test("update the footer when a day is double clicked", async ({ page }) => {
+    await dateButton(page, "2021-11-25").dblclick();
+    await expect(page.getByText("2021-11-25")).toBeVisible();
+  });
+  test("update the footer when a day is single clicked", async ({ page }) => {
+    await dateButton(page, "2021-11-01").click();
+    await expect(page.getByText("Double click to select a date")).toBeVisible();
+  });
+});
+
+suite("CustomDays", "2025-12-10", () => {
+  opened("CustomDays");
+  const cell = (page: Page, date: string) => page.locator(`td[data-day="${date}"]`);
+  test("a day shows what the page writes beside its number, by its modifiers", async ({ page }) => {
+    await expect(cell(page, "2025-12-06")).toHaveText("6$120");
+    await expect(cell(page, "2025-12-08")).toHaveText("8$100");
+    await expect(cell(page, "2025-11-30")).toHaveText("30");
+    await expect(cell(page, "2025-12-08").locator("button > span")).toHaveCSS("font-size", "12px");
+    await expect(cell(page, "2025-12-08").locator("b")).toHaveCSS("font-size", "14px");
+  });
+  test("the days follow the month", async ({ page }) => {
+    await nextButton(page).click();
+    await expect(cell(page, "2026-01-03")).toHaveText("3$120");
+    await expect(cell(page, "2026-01-05")).toHaveText("5$100");
+    await expect(cell(page, "2026-02-01")).toHaveText("1");
+  });
+  test("a day is chosen and reached by key as in a calendar of its own", async ({ page }) => {
+    await dateButton(page, "2025-12-08").click();
+    await page.keyboard.press("ArrowRight");
+    await expect(dateButton(page, "2025-12-09")).toBeFocused();
+    await page.keyboard.press("Enter");
+    await selected(page, ["2025-12-08", "2025-12-09"]);
+    await expect(dateButton(page, "2025-12-08")).toHaveAttribute("data-range-start", "true");
+    await expect(dateButton(page, "2025-12-09")).toHaveAttribute("data-range-end", "true");
+  });
+});
+
+suite("DayLook", "2025-12-10", () => {
+  opened("DayLook");
+  test("a class for the button of a day joins its look", async ({ page }) => {
+    for (const at of [0, 1]) {
+      const day = page.locator('td[data-day="2025-12-08"] button').nth(at);
+      await expect(day).toHaveClass(/(^| )cn-calendar-day-button( |$)/);
+      await expect(day).toHaveClass(/(^| )text-primary( |$)/);
+      await expect(day).toHaveCSS("display", "flex");
+    }
+  });
+});
+
 suite("DefaultMonth", "2022-06-10", () => {
   opened("DefaultMonth");
   test("should display September 1979", async ({ page }) => {

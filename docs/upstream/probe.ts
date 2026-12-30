@@ -59,7 +59,19 @@ const early = async (on: Page, address: string) => {
   await on.waitForTimeout(1000);
 };
 
+const slow = async (on: Page, address: string) => {
+  await on.route("**/*.js", (route) => new Promise((done) => setTimeout(done, 150)).then(() => route.continue()));
+  await on.goto(address);
+  await on.waitForTimeout(1000);
+};
+
 const probes: Probe[] = [
+  {
+    report: "behaviour-in-a-condition",
+    files: ([root = "", watch = ""]) => ({ "src/components/root.tsx": root, "src/components/watch.client.ts": watch, "src/pages/index.tsx": `import { Root } from "../components/root";\nexport default () => <main><Root /></main>;\n` }),
+    see: (on) => press(on, "Remove").then(() => on.title()),
+    closed: "stopped",
+  },
   {
     report: "bound-control-loses-early-input",
     files: ([, code = ""]) => component("<Page />")([code]),
@@ -70,17 +82,43 @@ const probes: Probe[] = [
     },
     closed: [true, "on"],
   },
-  { report: "children-string", files: page, see: (on) => on.locator("pre").evaluateAll((all) => all.map((one) => one.children.length)), closed: [2, 2] },
-  { report: "context-value-from-state", files: component("<Demo />"), see: (on) => press(on, "Go").then(() => on.locator("span").innerText()), closed: "66" },
-  { report: "function-child", files: page, see: (on) => on.locator("p").allInnerTexts(), closed: ["5 of 10", "5 of 10"] },
   {
-    report: "function-child-beside-state",
-    files: ([bar = "", index = ""]) => ({ "src/components/bar.tsx": bar, "src/pages/index.tsx": index }),
-    see: async (on) => {
-      await press(on, "Go on");
-      return [await on.locator("[role=progressbar]").first().getAttribute("aria-valuenow"), await on.locator("span").innerText()];
+    report: "first-press-on-a-late-part",
+    name: "click",
+    files: ([press = "", index = ""]) => ({ "src/components/press.tsx": press, "src/pages/index.tsx": index }),
+    opens: false,
+    see: async (on, address) => {
+      await slow(on, address);
+      await on.locator("button").evaluate((button) => button.scrollIntoView({ block: "center" }));
+      await on.locator("button").click();
+      await on.waitForTimeout(1000);
+      return on.locator("button").innerText();
     },
-    closed: ["77", "3 of 10"],
+    closed: "1",
+  },
+  {
+    report: "first-press-on-a-late-part",
+    name: "key",
+    files: ([, , menu = "", script = ""]) => ({ "src/components/menu.tsx": menu, "src/components/menu.client.ts": script, "src/pages/index.tsx": `import { Menu } from "../components/menu";\nexport default () => <main><Menu /></main>;\n` }),
+    opens: false,
+    see: async (on, address) => {
+      await slow(on, address);
+      await on.locator("#open").focus();
+      await on.keyboard.press("ArrowDown");
+      await on.waitForTimeout(1000);
+      return on.evaluate(() => document.activeElement!.textContent);
+    },
+    closed: "Copy",
+  },
+  {
+    report: "function-child-given-state",
+    files: ([root = "", index = ""]) => ({ "src/components/root.tsx": root, "src/pages/index.tsx": index }),
+    see: async (on) => {
+      const seen = [await on.locator("p").innerText()];
+      for (const name of ["One", "Two"]) seen.push(await press(on, name).then(() => on.locator("p").innerText()));
+      return seen;
+    },
+    closed: ["Chosen", "Chosen one", "Chosen two"],
   },
   {
     report: "function-of-the-root-in-a-row",
@@ -97,7 +135,16 @@ const probes: Probe[] = [
     },
     closed: ["4", true],
   },
-  { report: "handler-on-a-root-of-many", files: component("<Pager />"), see: (on) => on.locator("input").fill("25").then(() => on.locator("output").innerText()), closed: "25" },
+  {
+    report: "handler-elsewhere-stops-a-render",
+    files: ([trigger = "", index = ""]) => ({ "src/trigger.tsx": trigger, "src/pages/index.tsx": index }),
+    see: async (on) => {
+      const said = on.waitForEvent("console", { timeout: 2000 });
+      await press(on, "Menu");
+      return [await said.then((message) => message.text()), await on.locator("button").allInnerTexts()];
+    },
+    closed: ["open", ["Menu", "Team"]],
+  },
   {
     report: "late-script-starts-late",
     files: () => ({
@@ -140,22 +187,10 @@ const probes: Probe[] = [
     closed: ["two"],
     refused: /other\.tsx/,
   },
-  {
-    report: "live-root-without-element",
-    files: component("<Page />"),
-    see: async (on) => {
-      await on.locator("select").evaluate((select: HTMLSelectElement) => {
-        select.add(new Option("b", "b"));
-        select.value = "b";
-        select.dispatchEvent(new Event("change", { bubbles: true }));
-      });
-      return [await on.locator("p").innerText(), await on.locator("select").getAttribute("data-value")];
-    },
-    closed: ["b", "b"],
-  },
-  {
+  ...[0, 1].map((at): Probe => ({
     report: "render-plain-element",
-    files: ([code = ""]) => ({ "src/pages/index.tsx": code.replace('href="/x"', 'href="/"') }),
+    ...(at === 1 && { name: "Slot" }),
+    files: (all) => ({ "src/pages/index.tsx": all[at]!.replace('href="/x"', 'href="/"') }),
     see: async (on) => {
       const said: string[] = [];
       on.on("console", (message) => said.push(message.text()));
@@ -165,73 +200,53 @@ const probes: Probe[] = [
       return [...seen, ...said];
     },
     closed: ["item", "underline flex gap-2", "Text", "part"],
-  },
-  ...[1, 2].map((at): Probe => ({
+  })),
+  ...(["handler", "state", "Slot, handler", "Slot, state", "Slot, function", "Slot, two parts"] as const).map((name, at): Probe => ({
     report: "rest-props-through-context",
-    name: at === 1 ? "handler" : "state",
-    files: ([slot = "", ...uses]) => ({
-      "src/components/slot.tsx": slot,
-      "src/pages/index.tsx": `import { Button, Trigger } from "../components/slot";\n${uses[at - 1]}export default () => <main><Example /></main>;\n`,
+    name,
+    files: (all) => ({
+      "src/components/slot.tsx": all[at < 2 ? 0 : 3]!,
+      "src/pages/index.tsx": `import { ${at < 2 ? "Button, Trigger" : "Button, Menu, Tip, Trigger"} } from "../components/slot";\n${at < 5 ? "" : 'import "../anchors.css";\n'}${all[[1, 2, 1, 2, 4, 5][at]!]}export default () => <main><Example /></main>;\n`,
+      ...(at === 5 && { "src/anchors.css": all[6]! }),
     }),
     see: async (on) => {
       const said: string[] = [];
       on.on("console", (message) => said.push(message.text()));
-      if (at === 2) return press(on, "Work").then(() => on.getByText("Open").isDisabled());
-      return press(on, "Open").then(() => said);
+      const open = on.getByText("Open");
+      if (name.endsWith("state")) return press(on, "Work").then(() => open.isDisabled());
+      await open.click();
+      if (at < 5) return said;
+      return [...said, await open.getAttribute("aria-haspopup"), await open.getAttribute("data-tip"), await open.evaluate((one) => getComputedStyle(one).getPropertyValue("anchor-name"))];
     },
-    closed: at === 1 ? ["open"] : true,
+    closed: name.endsWith("state") ? true : at < 5 ? ["open"] : ["open", "menu", "open", "--menu, --tip"],
   })),
-  {
-    report: "root-chosen-by-fixed-prop",
-    files: component("<Filter />"),
-    see: async (on) => {
-      await on.getByText("Open").click();
-      return [await on.getByText("Open").getAttribute("aria-pressed"), await on.locator("a").innerText()];
-    },
-    closed: ["true", "Link"],
-  },
-  {
-    report: "root-without-element",
-    files: component("<Demo />"),
-    see: async (on) => {
-      const shown: boolean[] = [];
-      const look = async () => {
-        await on.waitForTimeout(100);
-        shown.push(await on.locator("[popover]").isVisible());
-      };
-      await press(on, "Outside");
-      await look();
-      await on.keyboard.press("Escape");
-      await look();
-      await press(on, "Outside");
-      await look();
-      return shown;
-    },
-    closed: [true, false, true],
-  },
   { report: "row-prop-that-decides-the-build", files: component('<Rows items={[{ id: "a", start: "x" }]} />'), see: (on) => on.locator("input").inputValue(), closed: "X" },
   {
-    report: "row-prop-that-decides-the-build",
-    name: "provider",
-    files: ([, code = ""]) => component("<Menus />")([code]),
-    see: (on) => press(on, "Next").then(() => on.locator("b").allInnerTexts()),
-    closed: ["two", "three"],
+    report: "spread-object-hides-an-unset-prop",
+    files: page,
+    see: async (on) => {
+      const said = on.waitForEvent("console", { timeout: 2000 });
+      await on.locator("[role=dialog]").press("a");
+      return (await said).text();
+    },
+    closed: "key",
   },
   {
-    report: "state-undefined",
-    files: component("<Picker />"),
+    report: "spread-object-hides-an-unset-prop",
+    name: "beside state",
+    files: ([parts = "", wrapped = ""]) => page([parts.slice(0, parts.indexOf("const own")) + wrapped]),
     see: async (on) => {
-      const first = await on.locator("button").innerText();
-      await on.locator("button").click();
-      return [first, await on.locator("button").innerText()];
+      const next = on.locator("[data-slot=next]");
+      const before = await next.getAttribute("aria-disabled");
+      await press(on, "Work");
+      return [before, await next.getAttribute("aria-disabled")];
     },
-    closed: ["Pick a date", "2025-06-12"],
+    closed: ["false", "true"],
   },
   { report: "text-node-replaced", files: component("<Pick />"), engine: "webkit", see: (on) => on.locator("button").click().then(() => on.locator("output").innerText()), closed: "1" },
-  { report: "unpassed-function-beside-context", files: page, see: (on) => press(on, "More").then(() => on.locator("span").innerText()), closed: "2" },
 ];
 
-const codeOf = (report: string) => [...readFileSync(join(reports, `${report}.md`), "utf8").replaceAll("\r\n", "\n").matchAll(/^```tsx?[^\n]*\n([\s\S]*?)^```/gm)].map(([, code = ""]) => code);
+const codeOf = (report: string) => [...readFileSync(join(reports, `${report}.md`), "utf8").replaceAll("\r\n", "\n").matchAll(/^```(?:tsx?|css)[^\n]*\n([\s\S]*?)^```/gm)].map(([, code = ""]) => code);
 const isOpen = (report: string) => existsSync(join(reports, `${report}.md`));
 const all = readdirSync(reports).filter((file) => file.endsWith(".md")).map((file) => file.slice(0, -3)).filter((report) => wanted.length === 0 || wanted.includes(report));
 

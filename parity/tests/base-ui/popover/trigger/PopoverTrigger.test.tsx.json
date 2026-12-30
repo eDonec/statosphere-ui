@@ -4,42 +4,26 @@
     "<Popover.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
       "ported": "packages/ui/test/browser/popover.test.ts > forwards props, class and style to every part"
     },
-    "<Popover.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
-    },
-    "<Popover.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
-    },
+    "<Popover.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
+    "<Popover.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
     "<Popover.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
       "ported": "packages/ui/test/browser/popover.test.ts > forwards props, class and style to every part"
     },
-    "<Popover.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
-    },
-    "<Popover.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
-    },
+    "<Popover.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
+    "<Popover.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
     "<Popover.Trigger /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Popover.Trigger /> > Base UI component API > prop: render > renders a customized root element with a function": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
-    },
-    "<Popover.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
-    },
-    "<Popover.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
-    },
+    "<Popover.Trigger /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
+    "<Popover.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
+    "<Popover.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
     "<Popover.Trigger /> > Base UI component API > prop: render > should pass the ref to the custom component": {
       "excluded": "Tests the forwarding of a React ref."
     },
     "<Popover.Trigger /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Popover.Trigger /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
-    },
+    "<Popover.Trigger /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
     "<Popover.Trigger /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
       "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
     },
@@ -49,9 +33,7 @@
     "<Popover.Trigger /> > prop: disabled > disables the popover": {
       "ported": "packages/ui/test/browser/popover.test.ts > Popover > a disabled trigger does not open it, by click or hover"
     },
-    "<Popover.Trigger /> > prop: disabled > custom element": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
-    },
+    "<Popover.Trigger /> > prop: disabled > custom element": "open",
     "<Popover.Trigger /> > prop: disabled > does not open on hover when disabled": {
       "ported": "packages/ui/test/browser/popover.test.ts > Popover > a disabled trigger does not open it, by click or hover"
     },
@@ -85,8 +67,6 @@
     "<Popover.Trigger /> > impatient clicks with `openOnHover=true` > should keep the popover open when re-hovered and clicked within the patient threshold": {
       "ported": "packages/ui/test/browser/popover.test.ts > Popover openOnHover > a quick click keeps it open for good, a later one closes it"
     },
-    "<Popover.Trigger /> > should toggle closed with Enter or Space when rendering a <div>": {
-      "open": "docs/upstream/root-chosen-by-fixed-prop.md"
-    }
+    "<Popover.Trigger /> > should toggle closed with Enter or Space when rendering a <div>": "open"
   }
 }

@@ -28,7 +28,7 @@ const write = (value: number | null, locale: string, options: string, scale: num
 const statusOf = (value: number | null, max: number): Status =>
   value == null || !Number.isFinite(value) ? "indeterminate" : value === max ? "complete" : "progressing";
 
-export function Progress({ class: look, children, value, min = 0, max = 100, format, locale = "en-US", ...props }: ProgressProps) {
+export function Progress({ class: look, children, value, min = 0, max = 100, format, locale = "en-US", "aria-valuetext": said, ...props }: ProgressProps) {
   const label = $id();
   const options = JSON.stringify(format ?? { style: "percent" });
   const scale = format ? 1 : 100;
@@ -42,7 +42,7 @@ export function Progress({ class: look, children, value, min = 0, max = 100, for
       class={cn("cn-progress-root flex flex-wrap gap-3", look)}
       {...props}
       aria-valuenow={value ?? undefined}
-      aria-valuetext={value == null ? "indeterminate progress" : write(value, locale, options, scale)}
+      aria-valuetext={said ?? (value == null ? "indeterminate progress" : write(value, locale, options, scale))}
       data-indeterminate={statusOf(value, max) === "indeterminate" ? "" : undefined}
       data-progressing={statusOf(value, max) === "progressing" ? "" : undefined}
       data-complete={statusOf(value, max) === "complete" ? "" : undefined}

@@ -1,23 +1,60 @@
 {
   "source": "cypress/integration/draggable_spec.ts",
   "cases": {
-    "Draggable > Basic setup > Move item": "open",
-    "Draggable > Drag handle > Does nothing when clicking on the item rather than the handle": "open",
-    "Draggable > Drag handle > Moves when clicking on the handle": "open",
-    "Draggable > Horizontal > Only moves horizontally": "open",
-    "Draggable > Vertical > Only moves vertically": "open",
-    "Draggable > Press delay > Activates after the press delay duration": "open",
-    "Draggable > Press delay > Activates after unsuccessful first drag attempt once the press delay duration is met": "open",
-    "Draggable > Press delay > Does not activate if the mouse is moved before the press delay duration": "open",
-    "Draggable > Minimum distance > Activates if the mouse is moved more than the minimum distance": "open",
-    "Draggable > Minimum distance > Activates if the mouse is moved more than the minimum distance in the x axis": "open",
-    "Draggable > Minimum distance > Activates if the mouse is moved more than the minimum distance in the y axis": "open",
-    "Draggable > Minimum distance > Activates if the mouse is moved more than the minimum distance in the x and y axis": "open",
-    "Draggable > Minimum distance > Activates after unsuccessful first drag attempt once the mouse is moved more than the minimum distance": "open",
-    "Draggable > Minimum distance > Does not activate if the mouse is moved less than the minimum distance": "open",
-    "Draggable > Minimum distance > Activates if the mouse is moved more than the minimum distance x and less than tolerance y": "open",
-    "Draggable > Minimum distance > Does not activate if the mouse is moved more than the minimum distance x and more than tolerance y": "open",
-    "Draggable > Minimum distance > Activates if the mouse is moved more than the minimum distance y and less than tolerance x": "open",
-    "Draggable > Minimum distance > Does not activate if the mouse is moved more than the minimum distance y and more than tolerance x": "open"
+    "Draggable > Basic setup > Move item": {
+      "ported": "apps/www/test/blocks.test.ts > dashboard-01 > dragging a row > follows the pointer up and down only, by its handle only",
+      "difference": "A row moves up and down only, as `restrictToVerticalAxis` has it in dashboard-01."
+    },
+    "Draggable > Drag handle > Does nothing when clicking on the item rather than the handle": {
+      "ported": "apps/www/test/blocks.test.ts > dashboard-01 > dragging a row > follows the pointer up and down only, by its handle only"
+    },
+    "Draggable > Drag handle > Moves when clicking on the handle": {
+      "ported": "apps/www/test/blocks.test.ts > dashboard-01 > dragging a row > follows the pointer up and down only, by its handle only"
+    },
+    "Draggable > Horizontal > Only moves horizontally": {
+      "excluded": "The table of dashboard-01 is held to the vertical axis, and shadcn drags nothing sideways."
+    },
+    "Draggable > Vertical > Only moves vertically": {
+      "ported": "apps/www/test/blocks.test.ts > dashboard-01 > dragging a row > follows the pointer up and down only, by its handle only"
+    },
+    "Draggable > Press delay > Activates after the press delay duration": {
+      "excluded": "An option of a sensor. dashboard-01 gives its three sensors none, so a drag starts with the press, with no delay and no distance."
+    },
+    "Draggable > Press delay > Activates after unsuccessful first drag attempt once the press delay duration is met": {
+      "excluded": "An option of a sensor. dashboard-01 gives its three sensors none, so a drag starts with the press, with no delay and no distance."
+    },
+    "Draggable > Press delay > Does not activate if the mouse is moved before the press delay duration": {
+      "excluded": "An option of a sensor. dashboard-01 gives its three sensors none, so a drag starts with the press, with no delay and no distance."
+    },
+    "Draggable > Minimum distance > Activates if the mouse is moved more than the minimum distance": {
+      "excluded": "An option of a sensor. dashboard-01 gives its three sensors none, so a drag starts with the press, with no delay and no distance."
+    },
+    "Draggable > Minimum distance > Activates if the mouse is moved more than the minimum distance in the x axis": {
+      "excluded": "An option of a sensor. dashboard-01 gives its three sensors none, so a drag starts with the press, with no delay and no distance."
+    },
+    "Draggable > Minimum distance > Activates if the mouse is moved more than the minimum distance in the y axis": {
+      "excluded": "An option of a sensor. dashboard-01 gives its three sensors none, so a drag starts with the press, with no delay and no distance."
+    },
+    "Draggable > Minimum distance > Activates if the mouse is moved more than the minimum distance in the x and y axis": {
+      "excluded": "An option of a sensor. dashboard-01 gives its three sensors none, so a drag starts with the press, with no delay and no distance."
+    },
+    "Draggable > Minimum distance > Activates after unsuccessful first drag attempt once the mouse is moved more than the minimum distance": {
+      "excluded": "An option of a sensor. dashboard-01 gives its three sensors none, so a drag starts with the press, with no delay and no distance."
+    },
+    "Draggable > Minimum distance > Does not activate if the mouse is moved less than the minimum distance": {
+      "excluded": "An option of a sensor. dashboard-01 gives its three sensors none, so a drag starts with the press, with no delay and no distance."
+    },
+    "Draggable > Minimum distance > Activates if the mouse is moved more than the minimum distance x and less than tolerance y": {
+      "excluded": "An option of a sensor. dashboard-01 gives its three sensors none, so a drag starts with the press, with no delay and no distance."
+    },
+    "Draggable > Minimum distance > Does not activate if the mouse is moved more than the minimum distance x and more than tolerance y": {
+      "excluded": "An option of a sensor. dashboard-01 gives its three sensors none, so a drag starts with the press, with no delay and no distance."
+    },
+    "Draggable > Minimum distance > Activates if the mouse is moved more than the minimum distance y and less than tolerance x": {
+      "excluded": "An option of a sensor. dashboard-01 gives its three sensors none, so a drag starts with the press, with no delay and no distance."
+    },
+    "Draggable > Minimum distance > Does not activate if the mouse is moved more than the minimum distance y and more than tolerance x": {
+      "excluded": "An option of a sensor. dashboard-01 gives its three sensors none, so a drag starts with the press, with no delay and no distance."
+    }
   }
 }

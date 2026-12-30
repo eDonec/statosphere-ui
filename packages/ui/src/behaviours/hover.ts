@@ -1,7 +1,7 @@
 import { meet } from "./meet";
 import { partsOf } from "./parts";
 import { flip, inside, isRtl, type Point, resized } from "./place";
-import { whileOpen } from "./while-open";
+import { seen, whileOpen } from "./while-open";
 
 export interface HoverOptions {
   for?: string;
@@ -33,6 +33,7 @@ export const startHover = (element: HTMLElement, { for: id, group: name, timeout
   let leaving: ReturnType<typeof setTimeout> | undefined;
   let focused = false;
   let blocked = false;
+  let fading = false;
   let hovered = 0;
   let apex: Point = [0, 0];
 
@@ -57,7 +58,8 @@ export const startHover = (element: HTMLElement, { for: id, group: name, timeout
   const named = (): HTMLElement | undefined => triggers().find((trigger) => trigger.id && trigger.id === popup.dataset.trigger);
   const attach = (trigger: HTMLElement, at?: Point): void => {
     const all = triggers();
-    if (all.length > 1) for (const other of all) other.style.setProperty("anchor-name", other === trigger ? `--${popup.id}` : "none");
+    if (id) popup.dispatchEvent(new CustomEvent("move", { detail: trigger }));
+    else if (all.length > 1) for (const other of all) other.style.setProperty("anchor-name", other === trigger ? `--${popup.id}` : "none");
     if (source !== trigger) source?.removeAttribute("data-popup-open");
     source = trigger;
     trigger.toggleAttribute("data-popup-open", true);
@@ -82,6 +84,7 @@ export const startHover = (element: HTMLElement, { for: id, group: name, timeout
     if (group) group.close = hide;
     source?.removeAttribute("data-popup-open");
     source = trigger;
+    fading = false;
     if (!isOpen()) popup.showPopover();
     if (isOpen()) return attach(trigger, at);
     if (group?.close === hide) group.close = undefined;
@@ -103,7 +106,7 @@ export const startHover = (element: HTMLElement, { for: id, group: name, timeout
     gone.disconnect();
     if (isOpen()) {
       gone.observe(document.body, { childList: true, subtree: true });
-      if (source && source.dataset.popupOpen === undefined) attach(named() ?? source);
+      if (!id && source && source.dataset.popupOpen === undefined) attach(named() ?? source);
       return;
     }
     focused = false;
@@ -130,7 +133,7 @@ export const startHover = (element: HTMLElement, { for: id, group: name, timeout
     clearTimeout(leaving);
     leaving = undefined;
     if (blocked || wait || (isOpen() && source === trigger)) return;
-    const delay = isOpen() || warm() ? 0 : Number(trigger.dataset.delay);
+    const delay = isOpen() || warm() || (fading && seen(popup)) ? 0 : Number(trigger.dataset.delay);
     const run = (): void => {
       if (!isOpen()) hovered = performance.now();
       if (id && hovered) popup.dataset.hovered = "";
@@ -143,8 +146,12 @@ export const startHover = (element: HTMLElement, { for: id, group: name, timeout
   const leave = (soon = 0): void => {
     if (!isOpen() || focused || !hovered || leaving) return;
     const delay = Math.max(soon, Number(source!.dataset.closeDelay));
-    if (delay) leaving = setTimeout(hide, delay);
-    else hide();
+    const fade = (): void => {
+      hide();
+      fading = !isOpen();
+    };
+    if (delay) leaving = setTimeout(fade, delay);
+    else fade();
   };
 
   const travel = (event: PointerEvent): void => {
@@ -172,7 +179,7 @@ export const startHover = (element: HTMLElement, { for: id, group: name, timeout
   };
 
   const blur = (event: FocusEvent): void => {
-    if (focused && ![popup, ...triggers()].some((area) => area.contains(event.relatedTarget as Node | null))) hide();
+    if (focused && ![popup, ...triggers().filter(({ dataset }) => dataset.off === undefined)].some((area) => area.contains(event.relatedTarget as Node | null))) hide();
   };
   const bind = (trigger: HTMLElement): void => {
     on(trigger, "pointerover", (event) => {

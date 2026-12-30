@@ -85,6 +85,7 @@ export default (dialog: HTMLDialogElement, { open, first, last }: ModalOptions) 
         else if (active?.matches("[type=radio]:not(:checked,[autofocus])")) dialog.querySelector<HTMLElement>(`[type=radio][name="${CSS.escape((active as HTMLInputElement).name)}"]:checked`)?.focus();
       } else if (last !== undefined) leave(last, source);
       else if (start && active === start) source?.focus();
+      else if ((active === document.body || dialog.contains(active)) && !loose && source?.checkVisibility()) source.focus({ preventScroll: true });
       else if (active === document.body && !source?.checkVisibility()) {
         const around = source?.closest<HTMLElement>("[popover]");
         if (around) triggersOf(around)[0]?.focus();

@@ -86,154 +86,346 @@
       "ported": "packages/ui/test/browser/opening.test.ts > Hover Card open state > without `open` it reports each change once and its end"
     },
     "<PreviewCard.Root /> > when using detached triggers > uncontrolled open > should open when the trigger is hovered": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card open state > without `open` it reports each change once and its end",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using detached triggers > uncontrolled open > should close when the trigger is unhovered": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card open state > without `open` it reports each change once and its end",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using detached triggers > uncontrolled open > should open when the trigger is focused": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card opens on focus and closes on blur, and reports both",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using detached triggers > uncontrolled open > should close when the trigger is blurred": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card opens on focus and closes on blur, and reports both",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using detached triggers > prop: onOpenChange > should call onOpenChange when the open state changes": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card open state > follows `open` and reports what the reader asks for",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using detached triggers > prop: onOpenChange > does not close after hovering out of a popup opened externally": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card opened by the page is at its trigger and stays when the pointer goes over it and away",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using detached triggers > prop: onOpenChange > closes after hovering out of a popup opened by its trigger": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card open state > follows `open` and reports what the reader asks for",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using detached triggers > prop: onOpenChange > should not call onChange when the open state does not change": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card open state > follows `open` and reports what the reader asks for",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using detached triggers > prop: defaultOpen > should open when the component is rendered": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/hover-card.test.ts > Hover Card > Escape and a press outside close it",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using detached triggers > prop: defaultOpen > should not open when the component is rendered and open is controlled": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card open state > stays closed while `open` is false, with `defaultOpen` too",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using detached triggers > prop: defaultOpen > should not close when the component is rendered and open is controlled": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card open state > stays open while `open` is true",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using detached triggers > prop: defaultOpen > should remain uncontrolled": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/hover-card.test.ts > Hover Card > Escape and a press outside close it",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using detached triggers > prop: defaultOpen > does not close after hovering out of a popup opened without trigger hover": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/hover-card.test.ts > Hover Card > Escape and a press outside close it",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using detached triggers > prop: delay > should open after delay with rest type by default": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/hover-card.test.ts > Hover Card > waits 600 ms to open and 300 ms to close",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using detached triggers > prop: closeDelay > should close after delay": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/hover-card.test.ts > Hover Card > waits 600 ms to open and 300 ms to close",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using detached triggers > BaseUIChangeEventDetails > onOpenChange cancel() prevents opening while uncontrolled": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card open state > preventDefault() keeps it closed",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using detached triggers > dismissal > reopens on hover after Escape closes it": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/hover-card.test.ts > Hover Card > Escape and a press outside close it",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using detached triggers > prop: actionsRef > unmounts the preview card when the `unmount` method is called": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "excluded": "actionsRef is a React ref on a popup that is mounted and unmounted. The popup is always in the page here and `hidePopover()` and `close()` of the element do the rest."
     },
     "<PreviewCard.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card open state > without `open` it reports each change once and its end",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on close when the exit animation finishes": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card open state > the end is reported after the animation",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on close when there is no exit animation defined (2)": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card open state > without `open` it reports each change once and its end",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on close when the exit animation finishes (2)": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card open state > the end is reported after the animation",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card open state > without `open` it reports each change once and its end",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using detached triggers > prop: onOpenChangeComplete > is called on open when the enter animation finishes": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card open state > the end is reported after the animation",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using detached triggers > prop: onOpenChangeComplete > does not get called on mount when not open": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card open state > without `open` it reports each change once and its end",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, one trigger"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using multiple detached triggers > uncontrolled open > should open when the trigger is hovered": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card open state > without `open` it reports each change once and its end",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using multiple detached triggers > uncontrolled open > should close when the trigger is unhovered": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card open state > without `open` it reports each change once and its end",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using multiple detached triggers > uncontrolled open > should open when the trigger is focused": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card opens on focus and closes on blur, and reports both",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using multiple detached triggers > uncontrolled open > should close when the trigger is blurred": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card opens on focus and closes on blur, and reports both",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using multiple detached triggers > prop: onOpenChange > should call onOpenChange when the open state changes": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card open state > follows `open` and reports what the reader asks for",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using multiple detached triggers > prop: onOpenChange > does not close after hovering out of a popup opened externally": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card opened by the page is at its trigger and stays when the pointer goes over it and away",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using multiple detached triggers > prop: onOpenChange > closes after hovering out of a popup opened by its trigger": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card open state > follows `open` and reports what the reader asks for",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using multiple detached triggers > prop: onOpenChange > should not call onChange when the open state does not change": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card open state > follows `open` and reports what the reader asks for",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using multiple detached triggers > prop: defaultOpen > should open when the component is rendered": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/hover-card.test.ts > Hover Card > Escape and a press outside close it",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using multiple detached triggers > prop: defaultOpen > should not open when the component is rendered and open is controlled": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card open state > stays closed while `open` is false, with `defaultOpen` too",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using multiple detached triggers > prop: defaultOpen > should not close when the component is rendered and open is controlled": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card open state > stays open while `open` is true",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using multiple detached triggers > prop: defaultOpen > should remain uncontrolled": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/hover-card.test.ts > Hover Card > Escape and a press outside close it",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using multiple detached triggers > prop: defaultOpen > does not close after hovering out of a popup opened without trigger hover": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/hover-card.test.ts > Hover Card > Escape and a press outside close it",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using multiple detached triggers > prop: delay > should open after delay with rest type by default": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/hover-card.test.ts > Hover Card > waits 600 ms to open and 300 ms to close",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using multiple detached triggers > prop: closeDelay > should close after delay": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/hover-card.test.ts > Hover Card > waits 600 ms to open and 300 ms to close",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using multiple detached triggers > BaseUIChangeEventDetails > onOpenChange cancel() prevents opening while uncontrolled": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card open state > preventDefault() keeps it closed",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using multiple detached triggers > dismissal > reopens on hover after Escape closes it": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/hover-card.test.ts > Hover Card > Escape and a press outside close it",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using multiple detached triggers > prop: actionsRef > unmounts the preview card when the `unmount` method is called": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "excluded": "actionsRef is a React ref on a popup that is mounted and unmounted. The popup is always in the page here and `hidePopover()` and `close()` of the element do the rest."
     },
     "<PreviewCard.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > is called on close when there is no exit animation defined": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card open state > without `open` it reports each change once and its end",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > is called on close when the exit animation finishes": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card open state > the end is reported after the animation",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > is called on close when there is no exit animation defined (2)": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card open state > without `open` it reports each change once and its end",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > is called on close when the exit animation finishes (2)": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card open state > the end is reported after the animation",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > is called on open when there is no enter animation defined": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card open state > without `open` it reports each change once and its end",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > is called on open when the enter animation finishes": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card open state > the end is reported after the animation",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > when using multiple detached triggers > prop: onOpenChangeComplete > does not get called on mount when not open": {
-      "excluded": "A detached trigger needs createHandle(), which shadcn exports nowhere and gives to no component."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card open state > without `open` it reports each change once and its end",
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, several triggers"
+      ],
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > nested preview card interactions > keeps the parent preview card open when clicking nested trigger": {
       "ported": "packages/ui/test/browser/hover-card.test.ts > Hover Card > a card in a card keeps the outer one open, and leaving both closes both"

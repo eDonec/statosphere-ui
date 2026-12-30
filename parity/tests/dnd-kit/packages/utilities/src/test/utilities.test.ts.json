@@ -1,6 +1,8 @@
 {
   "source": "packages/utilities/src/test/utilities.test.ts",
   "cases": {
-    "@dnd-kit/utilities > works": "open"
+    "@dnd-kit/utilities > works": {
+      "excluded": "A placeholder: it asserts that `true` is `true`."
+    }
   }
 }

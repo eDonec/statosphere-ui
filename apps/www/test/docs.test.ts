@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { choose } from "./choose";
 
 test.use({ viewport: { width: 1400, height: 900 } });
 
@@ -134,11 +135,11 @@ test("the menus with choices keep them", async ({ page }) => {
   await page.locator('[data-preview="dropdown-menu-checkboxes"]').getByRole("button", { name: "Open" }).click();
   await expect(page.getByRole("menuitemcheckbox", { name: "Activity Bar" })).toHaveAttribute("aria-disabled", "true");
   const panel = page.getByRole("menuitemcheckbox", { name: "Panel" });
-  await panel.click();
+  await choose(panel);
   await expect(panel).toBeChecked();
   await page.keyboard.press("Escape");
   await page.locator('[data-preview="dropdown-menu-radio-icons"]').getByRole("button", { name: "Payment Method" }).click();
-  await page.getByRole("menuitemradio", { name: "PayPal" }).click();
+  await choose(page.getByRole("menuitemradio", { name: "PayPal" }));
   await expect(page.getByRole("menuitemradio", { name: "PayPal" })).toBeChecked();
   await expect(page.getByRole("menuitemradio", { name: "Credit Card" })).not.toBeChecked();
 });

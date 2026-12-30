@@ -63,6 +63,20 @@ export const SelectHeld = () => {
   );
 };
 
+export const HeldFixed = () => {
+  let held = $state<string | null>("r");
+  let list = $state(cities);
+  return (
+    <section>
+      <button type="button" onClick={() => { list = [{ value: "b", label: "Bonn" }]; held = "b"; }}>Replace</button>
+      <Select items={cities} value={held} onValueChange={(to) => (held = to)}>
+        <SelectTrigger aria-label="City"><SelectValue placeholder="Pick a city" /></SelectTrigger>
+        <SelectContent>{list.map((city) => <SelectItem key={city.value} value={city.value}>{city.label}</SelectItem>)}</SelectContent>
+      </Select>
+    </section>
+  );
+};
+
 export const SelectBare = () => {
   let rows = $state<{ id: number; list: City[] }[]>([]);
   return (

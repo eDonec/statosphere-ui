@@ -50,7 +50,7 @@ export default (popup: HTMLElement, { plain, auto, still, quiet, whole, inline, 
   let last = input.value;
   let pressed = 0;
   let moved = false;
-  let fits = false;
+  let fits = !CSS.supports("overlay", "auto");
 
   const isOpen = (): boolean => inline || popup.matches(":popover-open");
   const fixed = (): boolean => input.matches(":disabled, :read-only");
@@ -152,7 +152,7 @@ export default (popup: HTMLElement, { plain, auto, still, quiet, whole, inline, 
     sift();
     popup.showPopover();
     if (!isOpen()) return;
-    hold();
+    if (!fits) hold();
     if (popup.dataset.modal && popup.offsetWidth >= innerWidth - 20) popup.dataset.modal = "";
     turn();
     input.ariaExpanded = "true";

@@ -8,6 +8,7 @@ const sent = (page: Page) => page.locator("form").evaluate((form: HTMLFormElemen
 
 test.describe("a new row whose list was never opened", () => {
   test("a Select sends its value, is required and comes back at a reset", async ({ page, visit }) => {
+    await holdIdle(page);
     await visit("unopened-rows/SelectForm");
     await button(page, "Add").click();
     await expect(box(page, "City")).toHaveText("Rome");
@@ -29,6 +30,7 @@ test.describe("a new row whose list was never opened", () => {
 
   for (const [key, name] of [["ArrowDown", "Rome"], ["ArrowUp", "Rome"], ["Enter", "Rome"], [" ", "Rome"]] as const)
     test(`a Select opens at its choice with ${key === " " ? "Space" : key}`, async ({ page, visit }) => {
+      await holdIdle(page);
       await visit("unopened-rows/SelectForm");
       await button(page, "Add").click();
       await box(page, "City").focus();
@@ -42,6 +44,7 @@ test.describe("a new row whose list was never opened", () => {
     });
 
   test("arrows open a Select without a choice at its first and last option", async ({ page, visit }) => {
+    await holdIdle(page);
     await visit("unopened-rows/SelectForm");
     await button(page, "Add").click();
     await button(page, "Add").click();
@@ -54,6 +57,7 @@ test.describe("a new row whose list was never opened", () => {
   });
 
   test("letters choose in a closed Select, one after the other", async ({ page, visit }) => {
+    await holdIdle(page);
     await visit("unopened-rows/SelectForm");
     await button(page, "Add").click();
     await box(page, "City").focus();
@@ -63,6 +67,7 @@ test.describe("a new row whose list was never opened", () => {
   });
 
   test("rows with a Select turn round and leave", async ({ page, visit }) => {
+    await holdIdle(page);
     await visit("unopened-rows/SelectForm");
     for (let at = 0; at < 3; at += 1) await button(page, "Add").click();
     await button(page, "Turn round").click();
@@ -126,11 +131,14 @@ test.describe("a new row whose list was never opened", () => {
     await expect(page.locator("[role=option][data-value=r]")).toHaveCount(0);
   });
 
-  test("a Select takes a new list together with its value", async ({ page, visit, calls }) => {
+  test("a Select takes a new list together with its value, and shows what a fixed page shows for one that `items` does not name", async ({ page, visit, calls }) => {
+    await visit("unopened-rows/HeldFixed");
+    await button(page, "Replace").click();
+    await expect(box(page, "City")).toHaveText("b");
     await visit("unopened-rows/SelectHeld");
     await button(page, "Add").click();
     await button(page, "Replace").click();
-    await expect(box(page, "City")).toHaveText(/^(b|Bonn)$/);
+    await expect(box(page, "City")).toHaveText("b");
     expect(await calls("value")).toEqual([]);
     await box(page, "City").click();
     await expect(page.getByRole("option")).toHaveText(["Bonn"]);
@@ -150,6 +158,7 @@ test.describe("a new row whose list was never opened", () => {
   });
 
   test("a Combobox sends its value, is required, clears and comes back at a reset", async ({ page, visit }) => {
+    await holdIdle(page);
     await visit("unopened-rows/ComboboxForm");
     await button(page, "Add").click();
     await expect(box(page, "City")).toHaveValue("Rome");
@@ -194,6 +203,7 @@ test.describe("a new row whose list was never opened", () => {
   });
 
   test("arrows and letters work on a Combobox that is closed", async ({ page, visit }) => {
+    await holdIdle(page);
     await visit("unopened-rows/ComboboxForm");
     await button(page, "Add").click();
     await box(page, "Needed").focus();
@@ -251,17 +261,33 @@ test.describe("a new row whose list was never opened", () => {
   });
 
   test("a new row holds its options back until something needs them", async ({ page, visit }) => {
+    const idle = await holdIdle(page);
+    await page.addInitScript(() => {
+      Object.assign(window, { brought: 0 });
+      document.addEventListener("listcome", () => ((window as unknown as { brought: number }).brought += 1), true);
+    });
+    const brought = () => page.evaluate(() => (window as unknown as { brought: number }).brought);
     await visit("unopened-rows/Added");
     await button(page, "Add").click();
     await expect(box(page, "City")).toHaveText("Rome");
+    await idle();
     await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => setTimeout(done, 100))));
+    expect(await brought()).toBe(0);
+    await expect(page.locator("[data-late]")).toHaveCount(2);
     await expect(page.locator("[role=option]")).toHaveCount(0);
     await box(page, "City").click();
+    expect(await brought()).toBe(1);
     await expect(page.getByRole("option")).toHaveText(["Paris", "Rome", "Oslo"]);
     await expect(page.locator("[role=option]")).toHaveCount(3);
     await page.keyboard.press("Escape");
     await box(page, "Town").click();
     await expect(page.locator("[role=option]:visible")).toHaveText(["Paris", "Rome", "Oslo"]);
+    expect(await brought()).toBe(2);
+    await page.keyboard.press("Escape");
+    await box(page, "City").click();
+    await page.keyboard.press("Escape");
+    await box(page, "Town").click();
+    expect(await brought()).toBe(2);
   });
 
   test("a row that the build wrote keeps its options in the page, and the next one holds them back", async ({ page, visit, request }) => {
@@ -356,8 +382,9 @@ test("a Combobox makes its collator when the browser is idle after the first poi
   expect(await made()).toBe(1);
 });
 
-for (const [place, fresh] of ["PlacedStart", "PlacedCenter", "PlacedEnd"].flatMap((place) => [[place, true], [place, false]] as const))
-  test(`a Combobox lands where all its positions would put it: ${place}, ${fresh ? "a new page" : "one page"} for each width`, async ({ page, visit }) => {
+const widths = ["180px", "340px", "380px", "394px", "397px", "398px", "399px", "400px", "404px", "440px"];
+for (const [place, walked] of ["PlacedStart", "PlacedCenter", "PlacedEnd"].flatMap((place) => [...widths.map((width) => [place, [width]] as const), [place, widths] as const]))
+  test(`a Combobox lands where all its positions would put it: ${place}, ${walked.length > 1 ? "one page for all widths" : walked[0]}`, async ({ page, visit }) => {
     test.slow();
     const walk = async () => {
       const boxes: Record<string, number[]> = {};
@@ -373,9 +400,8 @@ for (const [place, fresh] of ["PlacedStart", "PlacedCenter", "PlacedEnd"].flatMa
         held += Number(none);
       };
       await visit(`unopened-rows/${place}`);
-      for (const width of ["180px", "340px", "380px", "394px", "397px", "398px", "399px", "400px", "404px", "440px"]) {
+      for (const width of walked) {
         await wide(400);
-        if (fresh) await visit(`unopened-rows/${place}`);
         await page.evaluate(() => scrollTo(0, 0));
         await page.locator("#field").evaluate((element: HTMLElement, to) => (element.style.width = to), width);
         await page.getByRole("combobox").focus();
@@ -419,5 +445,5 @@ for (const [place, fresh] of ["PlacedStart", "PlacedCenter", "PlacedEnd"].flatMa
     const free = await walk();
     expect(free.held).toBe(0);
     expect(own.boxes).toEqual(free.boxes);
-    if (fresh && place === "PlacedStart" && (await page.evaluate(() => CSS.supports("position-try-fallbacks", "flip-block")))) expect(own.held).toBeGreaterThan(0);
+    if (place === "PlacedStart" && walked[0] === "400px") expect(own.held > 0).toBe(await page.evaluate(() => CSS.supports("overlay", "auto")));
   });

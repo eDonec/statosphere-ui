@@ -42,8 +42,8 @@ export function ModalRoot<Given>({ id: given, handle, modal = true, disablePoint
       </Outside.Provider>
       {modal === "trap-focus" && <span hidden use={trapFocus.with({ of: id })} />}
       {modal === false && !disablePointerDismissal && <span hidden use={closeOnLeave.with({ of: id })} />}
-      {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id} open={open} triggerId={triggerId} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
       {open === undefined && defaultOpen && <span hidden use={openFirst.with({ of: id })} />}
+      {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id} open={open} triggerId={triggerId} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
       {open === undefined && defaultOpen && defaultTriggerId && <FirstTrigger id={id} triggerId={defaultTriggerId ?? ""} />}
     </Modal.Provider>
   );

@@ -43,19 +43,6 @@ const translations = {
     dontAllow: "عدم السماح",
     allow: "السماح",
   },
-  he: {
-    showDialog: "הצג דיאלוג",
-    showDialogSm: "הצג דיאלוג (קטן)",
-    title: "האם אתה בטוח לחלוטין?",
-    description:
-      "פעולה זו לא ניתנת לביטול. זה ימחק לצמיתות את החשבון שלך מהשרתים שלנו.",
-    cancel: "ביטול",
-    continue: "המשך",
-    smallTitle: "לאפשר להתקן להתחבר?",
-    smallDescription: "האם אתה רוצה לאפשר להתקן USB להתחבר למכשיר זה?",
-    dontAllow: "אל תאפשר",
-    allow: "אפשר",
-  },
 };
 
 export default function AlertDialogRtl() {

@@ -39,20 +39,6 @@ const translations = {
     bankTransfer: "تحويل بنكي",
     total: "المجموع",
   },
-  he: {
-    caption: "רשימת החשבוניות האחרונות שלך.",
-    invoice: "חשבונית",
-    status: "סטטוס",
-    method: "שיטה",
-    amount: "סכום",
-    paid: "שולם",
-    pending: "ממתין",
-    unpaid: "לא שולם",
-    creditCard: "כרטיס אשראי",
-    paypal: "PayPal",
-    bankTransfer: "העברה בנקאית",
-    total: 'סה"כ',
-  },
 };
 
 const invoices = [

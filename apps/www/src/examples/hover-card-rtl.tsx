@@ -29,17 +29,6 @@ const texts = {
     right: "يمين",
     "inline-end": "نهاية السطر",
   },
-  he: {
-    trigger: "אוזניות אלחוטיות",
-    name: "אוזניות אלחוטיות",
-    price: "99.99 $",
-    "inline-start": "תחילת השורה",
-    left: "שמאל",
-    top: "למעלה",
-    bottom: "למטה",
-    right: "ימין",
-    "inline-end": "סוף השורה",
-  },
 };
 
 const physicalSides = ["left", "top", "bottom", "right"] as const

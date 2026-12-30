@@ -1,7 +1,5 @@
 import { DirectionProvider } from "@statosphere/ui/direction";
 import { FieldSeparator } from "@statosphere/ui/field";
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@statosphere/ui/select";
-import { type Language, languages, Translation } from "../../lib/language";
 import { AppearanceSettings } from "./appearance-settings";
 import { ButtonGroupDemo } from "./button-group-demo";
 import { ButtonGroupInputGroup } from "./button-group-input-group";
@@ -20,9 +18,8 @@ import { SpinnerBadge } from "./spinner-badge";
 import { SpinnerEmpty } from "./spinner-empty";
 
 const column = "flex flex-col gap-6 *:[div]:w-full *:[div]:max-w-full";
-const shown = languages.filter(({ dir }) => dir === "rtl");
 
-const Board = ({ language }: { language: Language }) => (
+const Board = () => (
   <div class="grid gap-8 p-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 xl:gap-6 2xl:gap-8">
     <div class={column}>
       <FieldDemo />
@@ -37,7 +34,7 @@ const Board = ({ language }: { language: Language }) => (
     <div class={column}>
       <InputGroupButtonExample />
       <ItemDemo />
-      <FieldSeparator class="my-4">{language === "he" ? "הגדרות מראה" : "إعدادات المظهر"}</FieldSeparator>
+      <FieldSeparator class="my-4">إعدادات المظهر</FieldSeparator>
       <AppearanceSettings />
     </div>
     <div class={`order-first lg:hidden xl:order-last xl:flex ${column}`}>
@@ -55,32 +52,11 @@ const Board = ({ language }: { language: Language }) => (
 );
 
 export function RtlComponents() {
-  let language = $state<Language>("ar");
   return (
-    <div class="style-nova relative" data-slot="rtl-components">
-      <div class="contents" onChange={(event) => (language = (event as unknown as CustomEvent<Language>).detail)}>
-        <Select items={shown} defaultValue="ar">
-          <SelectTrigger size="sm" dir="ltr" aria-label="Language" class="absolute -top-12 end-52 hidden w-36 data-[size=sm]:h-7 lg:flex">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent dir="ltr" class="data-open:animate-none data-closed:animate-none">
-            <SelectGroup>
-              {shown.map(({ value, label }) => (
-                <SelectItem value={value}>{label}</SelectItem>
-              ))}
-            </SelectGroup>
-          </SelectContent>
-        </Select>
-      </div>
-      {shown.map(({ value, dir }) => (
-        <div dir={dir} lang={value} data-lang={value} hidden={language !== value}>
-          <Translation.Provider value={{ language: value, dir }}>
-            <DirectionProvider direction={dir}>
-              <Board language={value} />
-            </DirectionProvider>
-          </Translation.Provider>
-        </div>
-      ))}
+    <div class="style-nova" data-slot="rtl-components" dir="rtl" lang="ar" data-lang="ar">
+      <DirectionProvider direction="rtl">
+        <Board />
+      </DirectionProvider>
     </div>
   );
 }

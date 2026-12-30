@@ -57,25 +57,6 @@ const texts = {
     pedro: "Pedro Duarte",
     colm: "Colm Tuite",
   },
-  he: {
-    rightClick: "לחץ לחיצה ימנית כאן",
-    longPress: "לחץ לחיצה ארוכה כאן",
-    navigation: "ניווט",
-    back: "חזור",
-    forward: "קדימה",
-    reload: "רענן",
-    moreTools: "כלים נוספים",
-    savePage: "שמור עמוד...",
-    createShortcut: "צור קיצור דרך...",
-    nameWindow: "שם חלון...",
-    developerTools: "כלי מפתח",
-    delete: "מחק",
-    showBookmarks: "הצג סימניות",
-    showFullUrls: "הצג כתובות URL מלאות",
-    people: "אנשים",
-    pedro: "Pedro Duarte",
-    colm: "Colm Tuite",
-  },
 };
 
 export default function ContextMenuRtl() {

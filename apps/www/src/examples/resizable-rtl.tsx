@@ -12,11 +12,6 @@ const texts = {
     two: "اثنان",
     three: "ثلاثة",
   },
-  he: {
-    one: "אחד",
-    two: "שניים",
-    three: "שלושה",
-  },
 };
 
 export default function ResizableRtl() {

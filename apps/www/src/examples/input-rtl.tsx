@@ -13,11 +13,6 @@ const translations = {
     placeholder: "sk-...",
     description: "مفتاح API الخاص بك مشفر ومخزن بأمان.",
   },
-  he: {
-    apiKey: "מפתח API",
-    placeholder: "sk-...",
-    description: "מפתח ה-API שלך מוצפן ונשמר בצורה מאובטחת.",
-  },
 };
 
 export default function InputRtl() {

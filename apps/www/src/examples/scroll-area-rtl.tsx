@@ -11,9 +11,6 @@ const texts = {
   ar: {
     tags: "العلامات",
   },
-  he: {
-    tags: "תגיות",
-  },
 };
 
 export default function ScrollAreaRtl() {

@@ -92,14 +92,31 @@ test("the authentication form waits and comes back", async ({ page }) => {
   await expect(page.getByLabel("Email")).toBeEnabled({ timeout: 5_000 });
 });
 
-test("the RTL example shows one language at a time", async ({ page }) => {
+test("the RTL example shows its texts in Arabic", async ({ page }) => {
   await page.goto("/examples/rtl/");
-  await expect(page.locator("[data-lang=ar]").first()).toBeVisible();
-  await page.getByRole("combobox", { name: "Language" }).click();
-  await choose(page.getByRole("option", { name: /Hebrew/ }));
-  await expect(page.locator("[data-lang=he]").first()).toBeVisible();
-  await expect(page.locator("[data-lang=ar]").first()).toBeHidden();
+  const board = page.locator("[data-lang=ar][dir=rtl]").first();
+  await expect(board.getByRole("button", { name: "أضف سياق" })).toBeVisible();
+  await expect(board).toHaveCSS("font-family", /Noto Sans Arabic/);
+  await expect(page.getByRole("combobox", { name: "Language" })).toHaveCount(0);
 });
+
+for (const path of ["/docs/rtl/", "/view/vega/sidebar-rtl/"]) {
+  test(`${path} shows one language at a time`, async ({ page }) => {
+    await page.goto(path);
+    const language = page.getByRole("combobox", { name: "Language" });
+    const arabic = page.locator("div[lang=ar][dir=rtl]").first();
+    const english = page.locator("div[lang=en][dir=ltr]").first();
+    await expect(language.getByRole("option")).toHaveText(["English", "Arabic (العربية)"]);
+    await expect(arabic).toBeVisible();
+    await expect(english).toBeHidden();
+    await language.selectOption({ label: "English" });
+    await expect(english).toBeVisible();
+    await expect(arabic).toBeHidden();
+    await language.selectOption("ar");
+    await expect(arabic).toBeVisible();
+    await expect(english).toBeHidden();
+  });
+}
 
 test("the code of the chosen theme opens and is copied", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);

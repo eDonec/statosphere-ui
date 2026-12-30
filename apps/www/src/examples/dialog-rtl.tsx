@@ -35,15 +35,6 @@ const texts = {
     cancel: "إلغاء",
     saveChanges: "حفظ التغييرات",
   },
-  he: {
-    openDialog: "פתח דיאלוג",
-    editProfile: "ערוך פרופיל",
-    description: "בצע שינויים בפרופיל שלך כאן. לחץ על שמור כשתסיים.",
-    name: "שם",
-    username: "שם משתמש",
-    cancel: "בטל",
-    saveChanges: "שמור שינויים",
-  },
 };
 
 export default function DialogRtl() {

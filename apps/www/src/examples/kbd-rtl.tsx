@@ -4,7 +4,6 @@ import { Kbd, KbdGroup } from "@statosphere/ui/kbd";
 const translations = {
   en: {},
   ar: {},
-  he: {},
 };
 
 export default function KbdRtl() {

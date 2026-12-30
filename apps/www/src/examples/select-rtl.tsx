@@ -37,19 +37,6 @@ const texts = {
     broccoli: "بروكلي",
     spinach: "سبانخ",
   },
-  he: {
-    selectFruit: "בחר פרי",
-    fruits: "פירות",
-    apple: "תפוח",
-    banana: "בננה",
-    blueberry: "אוכמניה",
-    grapes: "ענבים",
-    pineapple: "אננס",
-    vegetables: "ירקות",
-    carrot: "גזר",
-    broccoli: "ברוקולי",
-    spinach: "תרד",
-  },
 };
 
 export default function SelectRtl() {

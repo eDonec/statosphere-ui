@@ -20,13 +20,6 @@ const translations = {
     importProject: "استيراد مشروع",
     learnMore: "تعرف على المزيد",
   },
-  he: {
-    title: "אין פרויקטים עדיין",
-    description: "עדיין לא יצרת פרויקטים. התחל על ידי יצירת הפרויקט הראשון שלך.",
-    createProject: "צור פרויקט",
-    importProject: "ייבא פרויקט",
-    learnMore: "למד עוד",
-  },
 };
 
 export default function EmptyRtl() {

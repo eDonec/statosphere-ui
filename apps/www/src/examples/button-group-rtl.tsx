@@ -54,19 +54,6 @@ const translations = {
     other: "آخر",
     trash: "سلة المهملات",
   },
-  he: {
-    archive: "ארכיון",
-    report: "דוח",
-    snooze: "דחה",
-    markAsRead: "סמן כנקרא",
-    addToCalendar: "הוסף ליומן",
-    addToList: "הוסף לרשימה",
-    labelAs: "תייג כ...",
-    personal: "אישי",
-    work: "עבודה",
-    other: "אחר",
-    trash: "פח",
-  },
 };
 
 export default function ButtonGroupRtl() {

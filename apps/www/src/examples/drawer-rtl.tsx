@@ -60,25 +60,6 @@ const texts = {
     slot630Label: "6:30 م – 6:45 م",
     slot630Description: "آخر موعد قبل إغلاق المطبخ",
   },
-  he: {
-    trigger: "פתח מגירה",
-    title: "בחר זמן משלוח",
-    description: "נכין את ההזמנה שלך בהקדם האפשרי.",
-    confirm: "אשר זמן משלוח",
-    cancel: "בטל",
-    toastTitle: "זמן המשלוח אושר",
-    asapLabel: "משלוח רגיל",
-    asapDescription: "25–35 דק׳ · נהג הוקצה כעת",
-    asapBadge: "הכי מהיר",
-    slot500Label: "17:00 – 17:15",
-    slot500Description: "ההכנה מתחילה ב-16:45",
-    slot530Label: "17:30 – 17:45",
-    slot530Description: "מתאים אם אתה בדרך הביתה",
-    slot600Label: "18:00 – 18:15",
-    slot600Description: "הפופולרי ביותר · ביקוש גבוה",
-    slot630Label: "18:30 – 18:45",
-    slot630Description: "המשבצת האחרונה לפני סגירת המטבח",
-  },
 };
 
 const deliveryTimes = [

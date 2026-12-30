@@ -17,12 +17,6 @@ const translations = {
     action: "إجراء",
     verifiedTitle: "تم التحقق من ملفك الشخصي.",
   },
-  he: {
-    basicItem: "פריט בסיסי",
-    basicItemDesc: "פריט פשוט עם כותרת ותיאור.",
-    action: "פעולה",
-    verifiedTitle: "הפרופיל שלך אומת.",
-  },
 };
 
 export default function ItemRtl() {

@@ -16,12 +16,6 @@ const texts = {
     delete: "حذف",
     loading: "جاري التحميل",
   },
-  he: {
-    button: "כפתור",
-    submit: "שלח",
-    delete: "מחק",
-    loading: "טוען",
-  },
 };
 
 export default function ButtonRtl() {

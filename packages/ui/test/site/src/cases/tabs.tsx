@@ -257,3 +257,48 @@ export const Comes = () => {
     </div>
   );
 };
+
+const Moving = ({ styles, panels = [] }: { styles: string; panels?: number[] }) => (
+  <div>
+    <style>{styles}</style>
+    <Tabs defaultValue={1}>
+      <TabsList>
+        {[1, 2, 3].map((value) => (
+          <TabsTrigger value={value}>{`Tab ${value}`}</TabsTrigger>
+        ))}
+      </TabsList>
+      {[1, 2, 3].map((value) => (
+        <TabsContent value={value} class={panels.includes(value) ? "animation-test-panel" : ""} data-testid={`panel-${value}`} onTransitionEnd={() => record("transition", value)}>
+          {`Panel ${value}`}
+        </TabsContent>
+      ))}
+    </Tabs>
+  </div>
+);
+export const Entering = () => (
+  <Moving panels={[2]} styles=".animation-test-panel { transition: opacity 1ms } .animation-test-panel[data-starting-style], .animation-test-panel[data-ending-style] { opacity: 0 }" />
+);
+export const Leaving = () => <Moving panels={[1]} styles="@keyframes test-anim { to { opacity: 0 } } .animation-test-panel[data-ending-style] { animation: test-anim 700ms }" />;
+export const Fading = () => (
+  <Moving panels={[1, 2, 3]} styles=".animation-test-panel { transition: opacity 400ms } .animation-test-panel[data-starting-style], .animation-test-panel[data-ending-style] { opacity: 0 }" />
+);
+
+export const Presses = () => (
+  <form
+    onSubmit={(event) => {
+      event.preventDefault();
+      record("submit");
+    }}
+    onReset={() => record("reset")}
+  >
+    <Tabs defaultValue="none">
+      <TabsList>
+        {(["button", "submit", "reset"] as const).map((type) => (
+          <TabsTrigger value={type} type={type} onClick={() => record("click", type)}>
+            {type}
+          </TabsTrigger>
+        ))}
+      </TabsList>
+    </Tabs>
+  </form>
+);

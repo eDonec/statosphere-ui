@@ -102,16 +102,19 @@
       "ported": "packages/ui/test/browser/accordion.test.ts > keyboard > key: Space toggles the Accordion open state"
     },
     "<Accordion.Root /> > keyboard interactions > rendering non-interactive triggers > key: Enter toggles the Accordion open state": {
-      "excluded": "The trigger is always the summary of a details element, which nothing can stand in for. The browser gives it focus and keys."
+      "ported": "packages/ui/test/browser/accordion.test.ts > a trigger that is another element > RendersSpan: key: Enter toggles the Accordion open state",
+      "difference": "The rendered element stands in the summary of a details, so the item has the attribute open where Base UI gives the panel data-open."
     },
     "<Accordion.Root /> > keyboard interactions > rendering non-interactive triggers > key: Space toggles the Accordion open state": {
-      "excluded": "The trigger is always the summary of a details element, which nothing can stand in for. The browser gives it focus and keys."
+      "ported": "packages/ui/test/browser/accordion.test.ts > a trigger that is another element > RendersSpan: key: Space toggles the Accordion open state",
+      "difference": "The rendered element stands in the summary of a details, so the item has the attribute open where Base UI gives the panel data-open."
     },
     "<Accordion.Root /> > keyboard activation timing > opens and closes on Space keyup when rendering interactive triggers": {
       "ported": "packages/ui/test/browser/accordion.test.ts > keyboard > opens and closes on Space keyup"
     },
     "<Accordion.Root /> > keyboard activation timing > opens and closes on Space keyup when rendering non-interactive triggers": {
-      "excluded": "The trigger is always the summary of a details element, which nothing can stand in for. The browser gives it focus and keys."
+      "ported": "packages/ui/test/browser/accordion.test.ts > a trigger that is another element > RendersSpan: opens and closes on Space keyup",
+      "difference": "The rendered element stands in the summary of a details, so the item has the attribute open where Base UI gives the panel data-open."
     },
     "<Accordion.Root /> > BaseUIChangeEventDetails > onOpenChange cancel() prevents opening while uncontrolled": {
       "ported": "packages/ui/test/browser/accordion.test.ts > change handlers > onOpenChange prevents opening, and onValueChange is not called",

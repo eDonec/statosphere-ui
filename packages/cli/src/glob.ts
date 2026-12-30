@@ -21,8 +21,25 @@ function expandBraces(pattern: string): string[] {
   return match[1].split(",").flatMap((part) => expandBraces(pattern.replace(match[0], () => part)));
 }
 
+function toBranches(pattern: string) {
+  return expandBraces(pattern.replaceAll("\\", "/").replace(/^\.\//, "").replace(/\/$/, ""));
+}
+
+function toSteps(branch: string) {
+  return branch.split("/").map((step) => (step.includes("**") ? null : toRegExp(step)));
+}
+
+function leadsTo(steps: (RegExp | null)[], folder: string) {
+  const names = folder.split("/");
+  const open = steps.indexOf(null);
+  return (
+    (open !== -1 || names.length < steps.length) &&
+    names.every((name, at) => (open !== -1 && at >= open) || steps[at]?.test(name))
+  );
+}
+
 function toRegExp(pattern: string) {
-  const branches = expandBraces(pattern.replaceAll("\\", "/").replace(/^\.\//, "").replace(/\/$/, ""));
+  const branches = toBranches(pattern);
   const sources = branches.map((branch) =>
     branch.replace(/\*\*\/|\/\*\*$|\*\*|[*?.+^$()|[\]]/g, (token) => {
       switch (token) {
@@ -48,6 +65,7 @@ function sync(patterns: string | string[], options: GlobOptions = {}) {
   const all = [patterns].flat();
   const wanted = all.filter((pattern) => !pattern.startsWith("!"));
   const include = wanted.map(toRegExp);
+  const ways = wanted.flatMap(toBranches).map(toSteps);
   const unwanted = all.filter((pattern) => pattern.startsWith("!")).map((pattern) => pattern.slice(1));
   const exclude = [...(options.ignore ?? []), ...unwanted].map(toRegExp);
   const dot = options.dot || wanted.some((pattern) => /(^|\/)\.[^./]/.test(pattern));
@@ -77,7 +95,11 @@ function sync(patterns: string | string[], options: GlobOptions = {}) {
       if ((isFolder ? wantsFolders : wantsFiles) && include.some((pattern) => pattern.test(path))) {
         found.push(options.absolute ? `${cwd}/${path}` : path);
       }
-      if (isFolder && depth < (options.deep ?? Number.POSITIVE_INFINITY)) {
+      if (
+        isFolder &&
+        depth < (options.deep ?? Number.POSITIVE_INFINITY) &&
+        ways.some((steps) => leadsTo(steps, path))
+      ) {
         visit(path, depth + 1);
       }
     }

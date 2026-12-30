@@ -50,10 +50,12 @@
       "excluded": "Tests a panel that suspends, which is a mechanism of React."
     },
     "<Tabs.Panel /> > animations > triggers enter animation via data-starting-style when mounting": {
-      "excluded": "shadcn's TabsContent has no transition of its own, and its panels are not mounted and unmounted here: all are in the page and the hidden ones have the attribute hidden."
+      "ported": "packages/ui/test/browser/tabs.test.ts > panels that the page animates > triggers enter animation via data-starting-style when mounting",
+      "difference": "All panels are in the page and the ones that are not picked have the attribute hidden, where Base UI unmounts them."
     },
     "<Tabs.Panel /> > animations > applies data-ending-style before unmount": {
-      "excluded": "shadcn's TabsContent has no transition of its own, and its panels are not mounted and unmounted here: all are in the page and the hidden ones have the attribute hidden."
+      "ported": "packages/ui/test/browser/tabs.test.ts > panels that the page animates > applies data-ending-style before unmount",
+      "difference": "All panels are in the page and the ones that are not picked have the attribute hidden, where Base UI unmounts them."
     }
   }
 }

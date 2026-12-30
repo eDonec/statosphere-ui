@@ -1,4 +1,5 @@
-import { Accordion, AccordionContent, AccordionItem, type AccordionItemProps, type AccordionProps, AccordionTrigger } from "@statosphere/ui/accordion";
+import { Accordion, AccordionContent, AccordionItem, type AccordionItemProps, type AccordionProps, AccordionTrigger, type AccordionTriggerProps } from "@statosphere/ui/accordion";
+import { Button } from "@statosphere/ui/button";
 import { record } from "../record";
 
 const Two = ({ first = {}, second = {}, ...props }: AccordionProps & { first?: AccordionItemProps; second?: AccordionItemProps }) => (
@@ -267,3 +268,62 @@ export const HeldRoot = () => {
     />
   );
 };
+
+const Rendered = (trigger: AccordionTriggerProps) => (
+  <Accordion onValueChange={(value) => record("value", value)}>
+    <AccordionItem value="one" onOpenChange={(open) => record("open", open)}>
+      <AccordionTrigger {...trigger}>Trigger 1</AccordionTrigger>
+      <AccordionContent>Panel contents 1</AccordionContent>
+    </AccordionItem>
+    <AccordionItem value="two">
+      <AccordionTrigger>Trigger 2</AccordionTrigger>
+      <AccordionContent>Panel contents 2</AccordionContent>
+    </AccordionItem>
+  </Accordion>
+);
+
+export const RendersSpan = () => <Rendered nativeButton={false} render={<span />} />;
+export const RendersButton = () => <Rendered render={<Button variant="outline" />} />;
+export const RendersDisabled = () => <Rendered disabled render={<Button variant="outline" />} />;
+export const RendersItem = () => (
+  <Accordion>
+    <AccordionItem value="one" render={<section />} class="data-open:underline" data-testid="section" onOpenChange={(open) => record("open", open)}>
+      <AccordionTrigger nativeButton={false} render={<span />}>
+        Trigger 1
+      </AccordionTrigger>
+      <AccordionContent>Panel contents 1</AccordionContent>
+    </AccordionItem>
+  </Accordion>
+);
+export function RendersFollowing() {
+  let value = $state<string[]>([]);
+  return (
+    <div>
+      <button type="button" onClick={() => (value = value.length ? [] : ["one"])}>
+        Change
+      </button>
+      <Accordion value={value}>
+        <AccordionItem value="one" render={<section />} data-testid="section">
+          <AccordionTrigger render={<Button />}>Trigger 1</AccordionTrigger>
+          <AccordionContent>Panel contents 1</AccordionContent>
+        </AccordionItem>
+      </Accordion>
+    </div>
+  );
+}
+
+const Keyframes = (props: AccordionProps) => (
+  <div data-testid="around">
+    <style>{"@keyframes panel-slide-down { from { opacity: 0 } }"}</style>
+    <Accordion {...props}>
+      <AccordionItem value="one">
+        <AccordionTrigger>Trigger 1</AccordionTrigger>
+        <AccordionContent data-testid="panel" style="animation-duration:900ms;animation-name:panel-slide-down;animation-timing-function:linear;overflow:hidden">
+          Panel contents 1
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  </div>
+);
+export const KeyframesOpen = () => <Keyframes defaultValue={["one"]} />;
+export const KeyframesClosed = () => <Keyframes />;

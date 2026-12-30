@@ -100,7 +100,7 @@ Its items are native `<details>`, so it opens and closes without script. With `v
 
 ### AccordionItem
 
-An item without a `value` gets one of its own.
+A `<details>`. The element in `render` stands around it, and has `data-open` while the item is open. An item without a `value` gets one of its own.
 
 | Prop | Type | Default |
 | --- | --- | --- |
@@ -111,12 +111,13 @@ An item without a `value` gets one of its own.
 
 ### AccordionTrigger
 
-The `<summary>` of the item, or the element in `render`. It takes no `nativeButton`, since it is no button in the first place.
+The `<summary>` of the item. The element in `render` stands in the summary and is the button that opens the item. With `nativeButton={false}` it need not be a `<button>`: it gets the role, the tab stop and the keys of one.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `disabled` | `boolean` | `false` |
 | `render` | `Render` | - |
+| `nativeButton` | `boolean` | `true` |
 | `class` | `string` | - |
 
 ### AccordionContent

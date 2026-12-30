@@ -228,3 +228,18 @@ test.describe("ToggleGroup", () => {
     expect(await pressed(page)).toEqual([false, false]);
   });
 });
+
+test.describe("Space on an item", () => {
+  for (const type of ["button", "submit", "reset"]) {
+    test(`presses a ${type} once`, async ({ page, visit, calls }) => {
+      await visit("toggle-group/Presses");
+      const item = page.getByRole("button", { name: type });
+      await item.focus();
+      await page.keyboard.press("Space");
+      await expect(item).toHaveAttribute("aria-pressed", "true");
+      expect(await calls("click")).toEqual([[type]]);
+      expect(await calls("submit")).toHaveLength(type === "submit" ? 1 : 0);
+      expect(await calls("reset")).toHaveLength(type === "reset" ? 1 : 0);
+    });
+  }
+});

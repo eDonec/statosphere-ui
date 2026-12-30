@@ -1,15 +1,60 @@
+const panelOf = (tab: Element | undefined): HTMLElement | null => document.getElementById(tab?.getAttribute("aria-controls") ?? "");
+
+const moves = (panel: HTMLElement): boolean => {
+  const { animationName, transitionDuration } = getComputedStyle(panel);
+  return animationName !== "none" || /[1-9]/.test(transitionDuration);
+};
+
+const enter = (panel: HTMLElement): void => {
+  const start = (): void => panel.removeAttribute("data-starting-style");
+  if (moves(panel)) requestAnimationFrame(start);
+  else start();
+};
+
+const leave = async (panel: HTMLElement): Promise<void> => {
+  if (moves(panel)) {
+    panel.inert = true;
+    for (let running = panel.getAnimations(); running.length; running = panel.getAnimations().filter(({ playState }) => playState !== "finished")) {
+      await Promise.allSettled(running.map(({ finished }) => finished));
+    }
+    if (!panel.hasAttribute("data-ending-style")) return;
+    panel.inert = false;
+  }
+  panel.hidden = true;
+  panel.removeAttribute("data-ending-style");
+};
+
+const change = (from: HTMLElement | null, to: HTMLElement | null): void => {
+  if (from === to) return;
+  if (to) {
+    to.inert = false;
+    to.removeAttribute("data-ending-style");
+    to.setAttribute("data-starting-style", "");
+  }
+  if (from) {
+    from.hidden = false;
+    from.removeAttribute("data-starting-style");
+    from.setAttribute("data-ending-style", "");
+    leave(from);
+  }
+  if (to) enter(to);
+};
+
 export default (list: HTMLElement, { activate, still, vertical, free, wants }: { activate?: boolean; still?: boolean; vertical?: boolean; free?: boolean; wants?: boolean }) => {
   const stop = new AbortController();
   const tabs = (): HTMLElement[] => [...list.querySelectorAll<HTMLElement>("[role=tab]")];
   const isOff = (tab: HTMLElement): boolean => !!tab.ariaDisabled;
   const root = list.closest<HTMLElement>("[data-activation-direction]")!;
-  let last: { isConnected?: boolean; getBoundingClientRect?: () => DOMRect } | undefined = wants ? {} : undefined;
+  let last: Partial<HTMLElement> | undefined = wants ? {} : undefined;
+  let shown: Element | undefined | null = null;
   let kept = true;
   const settle = (): void => {
     const all = tabs();
     const now = all.find((tab) => tab.ariaSelected === "true");
     const first = all.find((tab) => !isOff(tab));
     const fits = now && !isOff(now);
+    if (shown !== null && now !== shown) change(panelOf(shown), panelOf(now));
+    shown = now;
     if (!list.contains(document.activeElement)) for (const tab of all) tab.tabIndex = tab === (fits ? now : (first ?? all[0])) ? 0 : -1;
     if (fits) kept = false;
     if (free && (now ? !fits && !kept : last && (all[0] || last.isConnected === false))) {

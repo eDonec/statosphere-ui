@@ -31,7 +31,8 @@ export default (popup: HTMLElement, { plain, auto, still, quiet, whole, inline, 
   const stop = new AbortController();
   const { signal } = stop;
   const typing = typeahead();
-  const collator = new Intl.Collator(locale ?? (document.documentElement.lang || undefined), { usage: "search", sensitivity: "base", ignorePunctuation: true });
+  let collator: Intl.Collator | undefined;
+  const sorter = (): Intl.Collator => (collator ??= new Intl.Collator(locale ?? (document.documentElement.lang || undefined), { usage: "search", sensitivity: "base", ignorePunctuation: true }));
   const list = inline ? popup : popup.querySelector<HTMLElement>("[role=listbox]")!;
   const input = partsOf("data-input-of", id!).at(-1) as HTMLInputElement;
   const store = document.getElementById(`${id}-store`) as Naming;
@@ -48,6 +49,7 @@ export default (popup: HTMLElement, { plain, auto, still, quiet, whole, inline, 
   let last = input.value;
   let pressed = 0;
   let moved = false;
+  let fits = false;
 
   const isOpen = (): boolean => inline || popup.matches(":popover-open");
   const fixed = (): boolean => input.matches(":disabled, :read-only");
@@ -87,12 +89,13 @@ export default (popup: HTMLElement, { plain, auto, still, quiet, whole, inline, 
     const text = input.value.trim();
     const query = whole || (!typed && (store.multiple || text === labelOf(keys()[0] ?? ""))) ? "" : text;
     const { sieve } = store as Sieved;
-    const fits = (option: HTMLElement): boolean => !query || (sieve ? sieve(valueOf(option.dataset.value!, option), query) : contains(labelOf(option.dataset.value!, option), query, collator));
+    const fits = (option: HTMLElement): boolean => !query || (sieve ? sieve(valueOf(option.dataset.value!, option), query) : contains(labelOf(option.dataset.value!, option), query, sorter()));
     let left = Number(store.dataset.limit ?? -1);
     if (!whole || left >= 0) for (const option of options()) option.hidden = left === 0 || !(fits(option) && left--);
     for (const group of list.querySelectorAll<HTMLElement>("[role=group]")) group.hidden = !group.querySelector("[role=option]:not([hidden])");
     const none = !visible().length;
     for (const part of [popup, list, input, ...triggers]) part.toggleAttribute("data-empty", none);
+    if (isOpen()) loosen();
     if (active?.hidden || !active?.isConnected) point();
   };
   const type = (text: string): boolean => {
@@ -123,6 +126,19 @@ export default (popup: HTMLElement, { plain, auto, still, quiet, whole, inline, 
     else chips.removeAttribute("role");
   };
 
+  const hold = (): void => {
+    const { marginLeft, marginRight } = getComputedStyle(popup);
+    const room = document.documentElement.clientWidth;
+    const name = popup.style.getPropertyValue("position-anchor");
+    const anchor = [chips, ...triggers, input].map((part) => part?.closest<HTMLElement>("[style*='--a-open']")).find((part) => part?.style.getPropertyValue("--a-open").trim() === name);
+    const { left = -1, right = 0 } = anchor?.getBoundingClientRect() ?? {};
+    const wide = (popup.offsetWidth + parseFloat(marginLeft) + parseFloat(marginRight)) * (popup.currentCSSZoom ?? 1);
+    fits ||= left < 0 || right > room || wide < room + 1;
+    popup.style.positionTryFallbacks = fits ? "" : "none";
+  };
+  const loosen = (): void => {
+    if (popup.style.positionTryFallbacks) hold();
+  };
   const turn = (): void => {
     reflect(popup, true);
     input.dataset.popupSide = popup.dataset.side;
@@ -132,6 +148,8 @@ export default (popup: HTMLElement, { plain, auto, still, quiet, whole, inline, 
     sift();
     popup.showPopover();
     if (!isOpen()) return;
+    sorter();
+    hold();
     if (popup.dataset.modal && popup.offsetWidth >= innerWidth - 20) popup.dataset.modal = "";
     turn();
     input.ariaExpanded = "true";
@@ -367,7 +385,11 @@ export default (popup: HTMLElement, { plain, auto, still, quiet, whole, inline, 
     if (inside && !isOpen()) document.addEventListener("pointerup", () => document.activeElement === document.body && button?.focus({ preventScroll: true }), { signal, once: true });
   };
   if (!inline) {
-    whileOpen(popup, signal, (signal) => document.addEventListener("pointerdown", away, { signal, capture: true }));
+    whileOpen(popup, signal, (signal) => {
+      document.addEventListener("pointerdown", away, { signal, capture: true });
+      addEventListener("resize", loosen, { signal });
+      addEventListener("scroll", loosen, { signal, capture: true });
+    });
     clickedOutside(popup, parts, signal, hide);
     if (!inside || "modal" in popup.dataset) alone(popup, signal, hide, input);
   }

@@ -460,3 +460,65 @@ test.describe("Tabs", () => {
     });
   });
 });
+
+test.describe("panels that the page animates", () => {
+  const each = (page: Page, value: number): Locator => page.getByTestId(`panel-${value}`);
+
+  test("triggers enter animation via data-starting-style when mounting", async ({ page, visit, calls }) => {
+    await visit("tabs/Entering");
+    await expect(each(page, 2)).toBeHidden();
+    expect(await calls("transition")).toEqual([]);
+    await tab(page, 2).click();
+    await expect.poll(() => calls("transition")).toEqual([[2]]);
+    await expect(each(page, 2)).toBeVisible();
+    await expect(each(page, 2)).not.toHaveAttribute("data-starting-style");
+    await expect(each(page, 1)).toBeHidden();
+  });
+
+  test("applies data-ending-style before unmount", async ({ page, visit }) => {
+    await visit("tabs/Leaving");
+    await expect(each(page, 1)).toBeVisible();
+    await tab(page, 2).click();
+    await expect(each(page, 1)).toHaveAttribute("data-ending-style");
+    await expect(each(page, 1)).toBeVisible();
+    await expect(each(page, 1)).toHaveJSProperty("inert", true);
+    await expect(each(page, 1)).toBeHidden();
+    await expect(each(page, 1)).not.toHaveAttribute("data-ending-style");
+    await expect(each(page, 1)).toHaveJSProperty("inert", false);
+  });
+
+  test("ends with the last tab that was picked, also when it is picked back at once", async ({ page, visit }) => {
+    await visit("tabs/Fading");
+    for (const value of [2, 1, 3, 1]) await tab(page, value).click();
+    for (const value of [2, 3]) await expect(each(page, value)).toBeHidden();
+    await expect(each(page, 1)).toBeVisible();
+    await expect(each(page, 1)).toHaveCSS("opacity", "1");
+    for (const value of [1, 2, 3]) {
+      await expect(each(page, value)).toHaveJSProperty("inert", false);
+      await expect(each(page, value)).not.toHaveAttribute("data-ending-style");
+      await expect(each(page, value)).not.toHaveAttribute("data-starting-style");
+    }
+  });
+
+  test("does not animate when the page opens, and panels without a style of their own change at once", async ({ page, visit }) => {
+    await visit("tabs/Fading");
+    expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+    await visit("tabs/Basic");
+    await page.evaluate(() => (document.querySelectorAll<HTMLElement>("[role=tab]")[1]!.click(), Promise.resolve()));
+    expect(await page.locator("[role=tabpanel]").evaluateAll((all) => all.map((element) => (element as HTMLElement).hidden))).toEqual([true, false, true]);
+  });
+});
+
+test.describe("Space on a tab", () => {
+  for (const type of ["button", "submit", "reset"]) {
+    test(`presses a ${type} once`, async ({ page, visit, calls }) => {
+      await visit("tabs/Presses");
+      await page.getByRole("tab", { name: type }).focus();
+      await page.keyboard.press("Space");
+      await expect(page.getByRole("tab", { name: type })).toHaveAttribute("aria-selected", "true");
+      expect(await calls("click")).toEqual([[type]]);
+      expect(await calls("submit")).toHaveLength(type === "submit" ? 1 : 0);
+      expect(await calls("reset")).toHaveLength(type === "reset" ? 1 : 0);
+    });
+  }
+});

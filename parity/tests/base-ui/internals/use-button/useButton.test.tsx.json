@@ -56,19 +56,23 @@
       "excluded": "No part of ours has this role inside a group that arrow keys go through."
     },
     "useButton > event handlers > key: Space fires keydown then click on native composite buttons": {
-      "excluded": "Ours are native buttons, so the browser makes the click, on keyup where Base UI makes it on keydown. The count and what `submit` and `reset` do are the browser's."
+      "covered": "packages/ui/test/browser/tabs.test.ts > Space on a tab > presses a button once",
+      "difference": "The parts are native buttons, so the browser makes the click, on keyup where Base UI makes it on keydown."
     },
     "useButton > event handlers > does not fire duplicate clicks for Space on native composite buttons": {
-      "excluded": "Ours are native buttons, so the browser makes the click, on keyup where Base UI makes it on keydown. The count and what `submit` and `reset` do are the browser's."
+      "covered": "packages/ui/test/browser/tabs.test.ts > Space on a tab > presses a button once",
+      "difference": "The parts are native buttons, so the browser makes the click, on keyup where Base UI makes it on keydown."
     },
     "useButton > event handlers > does not fire duplicate clicks for Space when composed with another useButton": {
       "excluded": "Tests the hook that makes a button of any element. A part here is a `<button>` of the browser, and `render` of a trigger that is none is tested in the menus and dialogs."
     },
     "useButton > event handlers > key: Space preserves native submit semantics on composite buttons": {
-      "excluded": "Ours are native buttons, so the browser makes the click, on keyup where Base UI makes it on keydown. The count and what `submit` and `reset` do are the browser's."
+      "covered": "packages/ui/test/browser/tabs.test.ts > Space on a tab > presses a submit once",
+      "difference": "The parts are native buttons, so the browser makes the click, on keyup where Base UI makes it on keydown."
     },
     "useButton > event handlers > key: Space preserves native reset semantics on composite buttons": {
-      "excluded": "Ours are native buttons, so the browser makes the click, on keyup where Base UI makes it on keydown. The count and what `submit` and `reset` do are the browser's."
+      "covered": "packages/ui/test/browser/tabs.test.ts > Space on a tab > presses a reset once",
+      "difference": "The parts are native buttons, so the browser makes the click, on keyup where Base UI makes it on keydown."
     },
     "useButton > event handlers > does not click composite buttons when keydown calls preventBaseUIHandler": {
       "ported": "packages/ui/test/browser/outside.test.ts > an item whose key the page prevents does not run"

@@ -145,3 +145,22 @@ export const Forwards = () => (
     </ToggleGroupItem>
   </ToggleGroup>
 );
+
+export const Presses = () => (
+  <form
+    onClickCapture={(event) => record("click", (event.target as HTMLButtonElement).type)}
+    onSubmit={(event) => {
+      event.preventDefault();
+      record("submit");
+    }}
+    onReset={() => record("reset")}
+  >
+    <ToggleGroup>
+      {(["button", "submit", "reset"] as const).map((type) => (
+        <ToggleGroupItem value={type} type={type}>
+          {type}
+        </ToggleGroupItem>
+      ))}
+    </ToggleGroup>
+  </form>
+);

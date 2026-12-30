@@ -14,7 +14,8 @@
       "ported": "packages/ui/test/browser/opening.test.ts > Popover opened by the page > open from the start marks the trigger that `triggerId` names"
     },
     "<Popover.Root /> > multiple triggers within Root > should reuse the popup and positioner DOM nodes when switching triggers": {
-      "excluded": "Tests when React mounts and unmounts the popup. The element is always in the page here, hidden while closed."
+      "ported": "packages/ui/test/browser/handles.test.ts > PopoverPair: an open popover goes to the other trigger that is pressed, and closes at its own",
+      "difference": "`onOpenChange` is not told, since the popover stays open. In Base UI it is told `true` again."
     },
     "<Popover.Root /> > multiple triggers within Root > should allow controlling the popover state programmatically": {
       "ported": "packages/ui/test/browser/opening.test.ts > Popover opened by the page > opens at the trigger that `triggerId` names and gives the focus back to where it was",
@@ -49,7 +50,8 @@
       "excluded": "Tests that React mounts, moves or replaces the trigger of a handle again. A trigger here is HTML that names its popup, and nothing registers it."
     },
     "<Popover.Root /> > multiple detached triggers > should reuse the popup and positioner DOM nodes when switching triggers": {
-      "excluded": "Tests when React mounts and unmounts the popup. The element is always in the page here, hidden while closed."
+      "ported": "packages/ui/test/browser/handles.test.ts > PopoverPair: an open popover goes to the other trigger that is pressed, and closes at its own",
+      "difference": "`onOpenChange` is not told, since the popover stays open. In Base UI it is told `true` again."
     },
     "<Popover.Root /> > multiple detached triggers > should allow controlling the popover state programmatically": {
       "covered": [

@@ -114,13 +114,14 @@ export function choice({ store, list, signal, render, show, hide, isOpen, fixed,
     if (open !== undefined && (open === "true") !== isOpen()) (open === "true" ? show : hide)();
   });
   follow.observe(store, { attributeFilter: ["data-value", "data-open", "data-input", "data-limit"] });
-  const rows = new MutationObserver(() => {
+  const rows = new MutationObserver((changes) => {
+    if (changes.every(({ type, oldValue, target }) => type === "attributes" && oldValue === (target as Element).getAttribute("data-label"))) return;
     const gone = prune && kept.some((key) => key && had.has(key) && !optionOf(key));
     fill();
     if (gone) commit(store.multiple ? kept.filter(optionOf) : [first.find(optionOf) ?? ""]);
     else update();
   });
-  rows.observe(list, { childList: true, subtree: true, attributeFilter: ["data-label"] });
+  rows.observe(list, { childList: true, subtree: true, attributeFilter: ["data-label"], attributeOldValue: true });
   const popup = list.closest<HTMLElement>("[popover]");
   popup?.addEventListener(
     "toggle",

@@ -11,7 +11,7 @@ export default (element: HTMLElement) => {
   let shown: boolean | undefined;
 
   on("pointerdown", () => {
-    shown = popup()?.matches(":popover-open");
+    shown = popup()?.matches(":popover-open") && element.ariaExpanded === "true";
   });
   const act = (event: MouseEvent): void => {
     const open = shown;

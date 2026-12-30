@@ -46,6 +46,29 @@ test("Popover: triggers that stand elsewhere open it at themselves, one of them 
   await under(page, "First");
 });
 
+for (const [name, first, second] of [["PopoverPair", "First", "Second"], ["PopoverSpans", "One", "Two"]] as const)
+  test(`${name}: an open popover goes to the other trigger that is pressed, and closes at its own`, async ({ page, visit }) => {
+    await visit(`handles/${name}`);
+    for (const [own, other] of [[first, second], [second, first]] as const) {
+      await trigger(page, own).click();
+      await expect(popup(page)).toBeVisible();
+      await under(page, own);
+      await trigger(page, other).click();
+      await expect(popup(page)).toBeVisible();
+      await under(page, other);
+      await expect(trigger(page, other)).toHaveAttribute("aria-expanded", "true");
+      await expect(trigger(page, own)).toHaveAttribute("aria-expanded", "false");
+      await popup(page).getByRole("button").focus();
+      await page.keyboard.press("Escape");
+      await expect(popup(page)).toBeHidden();
+      await expect(trigger(page, other)).toBeFocused();
+      await trigger(page, other).click();
+      await expect(popup(page)).toBeVisible();
+      await trigger(page, other).click();
+      await expect(popup(page)).toBeHidden();
+    }
+  });
+
 test("Dropdown Menu: triggers that stand elsewhere open it at themselves and name it", async ({ page, visit }) => {
   await visit("handles/MenuApart");
   for (const one of ["First", "Second", "First"]) {

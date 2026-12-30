@@ -139,4 +139,16 @@ test.describe("rows that the page changes", () => {
       await expect(field).toHaveValue("banana");
     }
   });
+
+  test("a Combobox that the page filters shows all rows again after a choice", async ({ page, visit }) => {
+    await visit("changing-rows/ComboboxFiltered");
+    const field = page.getByRole("combobox");
+    await field.click();
+    await page.keyboard.type("one");
+    await expect(option(page, "orange")).toHaveCount(0);
+    await option(page, "apple").click();
+    await expect(list(page)).toHaveCount(0);
+    await field.click();
+    await expect(option(page, "orange")).toBeVisible();
+  });
 });

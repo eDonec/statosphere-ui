@@ -369,7 +369,10 @@
       "ported": "packages/ui/test/browser/given-functions.test.ts > a filter that the page gives > Combobox: a filter that reads more than the label, and all items again after a choice"
     },
     "<Combobox.Root /> > prop: filteredItems > resets external filteredItems when reopening after a selection": {
-      "open": "docs/upstream/function-of-the-root-in-a-row.md"
+      "ported": [
+        "packages/ui/test/browser/combobox-filtered.test.ts > a list that the page filters is whole again after a choice",
+        "packages/ui/test/browser/changing-rows.test.ts > rows that the page changes > a Combobox that the page filters shows all rows again after a choice"
+      ]
     },
     "<Combobox.Root /> > prop: filteredItems > uses filteredItems when items prop is omitted": {
       "ported": "packages/ui/test/browser/changing-rows.test.ts > rows that the page changes > a Combobox with rows and no items shows them all again after a choice"

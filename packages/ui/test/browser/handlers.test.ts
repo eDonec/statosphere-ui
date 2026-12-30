@@ -3,7 +3,7 @@ import { expect, test } from "./support.ts";
 const shown = {
   Alone: ["Avatar", "Badge", "BreadcrumbLink", "Button", "Item", "ScrollArea", "ProgressTrack", "Toggle", "Separator", "ButtonGroupText", "ProgressLabel", "ProgressValue", "AccordionTrigger", "CollapsibleTrigger", "NavigationMenuList", "NavigationMenuItem", "NavigationMenuTrigger", "NavigationMenuLink", "TabsTrigger", "TooltipTrigger", "HoverCardTrigger"],
   Side: ["SidebarGroupLabel", "SidebarGroupAction", "SidebarMenuButton", "Tipped", "TippedByProps", "SidebarMenuAction", "SidebarMenuSubButton"],
-  Openers: ["DialogTrigger", "AlertDialogTrigger", "SheetTrigger", "DrawerTrigger", "PopoverTrigger", "DropdownMenuTrigger", "MenubarTrigger", "ContextMenuTrigger", "SelectTrigger", "ComboboxTrigger"],
+  Openers: ["DialogTrigger", "AlertDialogTrigger", "SheetTrigger", "DrawerTrigger", "PopoverTrigger", "DropdownMenuTrigger", "MenubarTrigger", "ContextMenuTrigger", "ComboboxTrigger"],
 };
 const hidden = {
   Alone: ["AccordionContent"],
@@ -11,7 +11,7 @@ const hidden = {
   Openers: ["DialogTitle", "DialogDescription", "DialogClose", "AlertDialogTitle", "AlertDialogDescription", "AlertDialogCancel", "SheetTitle", "SheetDescription", "SheetClose", "DrawerTitle", "DrawerDescription", "DrawerClose", "PopoverTitle", "PopoverDescription", "DropdownMenuGroup", "DropdownMenuItem", "DropdownMenuSeparator", "ContextMenuItem", "SelectItem", "SelectSeparator", "ComboboxEmpty", "ComboboxItem", "ComboboxSeparator"],
 };
 const withoutElement = ["Button", "Toggle", "Sidebar", "FixedSidebar"];
-const takesButton = ["CollapsibleTrigger", "NavigationMenuTrigger", "TabsTrigger", "TooltipTrigger", "SidebarGroupAction", "SidebarMenuButton", "Tipped", "TippedByProps", "SidebarMenuAction", "DialogTrigger", "DialogClose", "AlertDialogTrigger", "AlertDialogCancel", "SheetTrigger", "SheetClose", "DrawerTrigger", "DrawerClose", "PopoverTrigger", "DropdownMenuTrigger", "MenubarTrigger", "SelectTrigger", "ComboboxTrigger"];
+const takesButton = ["CollapsibleTrigger", "NavigationMenuTrigger", "TabsTrigger", "TooltipTrigger", "SidebarGroupAction", "SidebarMenuButton", "Tipped", "TippedByProps", "SidebarMenuAction", "DialogTrigger", "DialogClose", "AlertDialogTrigger", "AlertDialogCancel", "SheetTrigger", "SheetClose", "DrawerTrigger", "DrawerClose", "PopoverTrigger", "DropdownMenuTrigger", "MenubarTrigger", "ComboboxTrigger"];
 
 const options = [
   { name: "without render", page: "Own", takes: () => true },
@@ -28,6 +28,12 @@ for (const option of options)
           await view.getByTestId(part).click();
           await expect.poll(() => calls(part)).toHaveLength(1);
         });
+
+    test("SelectTrigger, with Enter, as its list covers it before the button of the mouse is up", async ({ page: view, visit, calls }) => {
+      await visit(`handlers/Openers${option.page}`);
+      await view.getByTestId("SelectTrigger").press("Enter");
+      await expect.poll(() => calls("SelectTrigger")).toHaveLength(1);
+    });
 
     for (const [page, parts] of Object.entries(hidden))
       for (const part of parts.filter(option.takes))

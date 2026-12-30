@@ -113,6 +113,8 @@ The `<ul>` that holds the items.
 
 ### NavigationMenuItem
 
+The items have to be there when the page is built. A list that the browser fills, `{items.map(…)}` over a `$state`, cannot write them: the build stops with `SS1400`.
+
 | Prop | Type | Default |
 | --- | --- | --- |
 | `value` | `string \| number` | - |

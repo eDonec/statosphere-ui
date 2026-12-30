@@ -304,7 +304,7 @@ The root. `items` is the list, or a list of groups `{ items }`. With `limit` no 
 | `onOpenChangeComplete` | `(open: boolean) => void` | - |
 | `highlightItemOnHover` | `boolean` | `true` |
 
-A `value` or `defaultValue` may come from a row that is added in the browser. The other Combobox pages of the site then load about 3.5 kB more script, because all of them share one. Keep the array of the items outside the row: `items={row.names.map(…)}` is refused.
+A `value` or `defaultValue` may come from a row that is added in the browser. Pages of the site where a Combobox takes its value from state then load about 2.9 kB more script, because they share it; pages with a fixed value or none load nothing more. Keep the array of the items outside the row: `items={row.names.map(…)}` is refused.
 
 ### ComboboxInput
 

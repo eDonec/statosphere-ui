@@ -87,8 +87,10 @@ export function choice({ store, list, signal, render, show, hide, isOpen, fixed,
     return agreed;
   };
   const fill = (): void => {
-    had = new Set(options().map((option) => option.dataset.value!));
-    for (const option of options()) if (![...store.options].some((other) => other.value === option.dataset.value)) store.append(new Option(nameOf(option), option.dataset.value, false, false));
+    const known = new Set([...store.options].map(({ value }) => value));
+    const all = options();
+    had = new Set(all.map((option) => option.dataset.value!));
+    store.append(...all.filter(({ dataset }) => !known.has(dataset.value!) && known.add(dataset.value!)).map((option) => new Option(nameOf(option), option.dataset.value, false, false)));
   };
 
   store.addEventListener(

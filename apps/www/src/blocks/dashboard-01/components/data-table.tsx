@@ -271,7 +271,6 @@ export function DataTable({ data }: { data: Section[] }) {
           <div
             class="overflow-hidden rounded-lg border"
             use={sortable}
-            load="visible"
             onRowMove={(event) =>
               move(Number(event.detail.from), Number(event.detail.to))
             }

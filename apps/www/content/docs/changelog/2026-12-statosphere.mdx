@@ -7,6 +7,7 @@ date: 2026-12-28
 shadcn/ui now has a port for [StatoSphere](https://www.statosphere.dev). The components become plain HTML in your build, and the browser gets script only for what they do.
 
 - **Components.** The same names, parts, variants and `data-slot` attributes as in shadcn/ui, in all eight styles. One set of components in place of three bases, written on `<dialog>`, `popover`, `<details>` and the form controls of the browser.
+- **Attributes.** What a part sets by default gives way to what you write yourself. Until 30 December 2026 four parts kept their own value: `data-size` on Avatar and Item, `data-variant` on Badge, Item and ItemMedia, and the orientation on Separator.
 - **CLI.** `npx @statosphere/ui-cli@latest` with the commands and the registry format you know.
 - **Two ways to use it.** Import from [`@statosphere/ui`](/docs/installation/manual), or let the CLI put the source in your project.
 - **Documentation.** These pages, with every example live.

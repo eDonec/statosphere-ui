@@ -31,7 +31,22 @@ If you know shadcn/ui, you know these components. The names, the parts, the vari
 | `cn()` runs in the browser, on every render | `cn()` runs in the build. The browser gets the finished class |
 | `className`, `htmlFor`, `onChange` on a text field | `class`, `for`, `onInput`, the names HTML has |
 | `setApi` on `Carousel` | `onApi`. Your page keeps the API in its state, and only a function named for an event may change state |
+| A row of a list may be any component, or a fragment | A row that comes and goes in the browser is [one element](#rows-of-a-list) |
 | Runs in any React framework | Runs in a StatoSphere site, and its HTML runs on any host |
+
+### Rows of a list
+
+In a list that changes in the browser, each row is one element of its own, with the `key`. React also takes a `Select` or a fragment there. Here the build stops, because many components write more than one element. Put an element around them:
+
+```tsx
+{rows.map((row) => (
+  <li key={row.id}>
+    <Select items={cities}>…</Select>
+  </li>
+))}
+```
+
+A component that returns one element can be the row itself. A list that never changes in the browser needs none of this.
 
 ### What is left out
 

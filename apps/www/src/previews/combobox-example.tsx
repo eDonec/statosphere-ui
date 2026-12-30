@@ -1128,7 +1128,7 @@ function ComboboxInDialog() {
           </Field>
           <DialogFooter>
             <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
-            <DialogClose render={<Button />}>Confirm</DialogClose>
+            <DialogClose render={<Button />} onClick={() => toast("Framework selected.")}>Confirm</DialogClose>
           </DialogFooter>
         </DialogContent>
       </Dialog>

@@ -4,7 +4,7 @@ import {
   ExampleWrapper,
 } from "./example";
 import { Button } from "@statosphere/ui/button";
-import { Calendar } from "@statosphere/ui/calendar";
+import { Calendar, CalendarDayButton, type CalendarDayButtonProps } from "@statosphere/ui/calendar";
 import { Card, CardContent, CardFooter } from "@statosphere/ui/card";
 import { Field, FieldGroup, FieldLabel } from "@statosphere/ui/field";
 import {
@@ -33,6 +33,7 @@ export default function CalendarExample() {
       <CalendarRangeMultipleMonths />
       <CalendarWithTime />
       <CalendarWithPresets />
+      <CalendarCustomDays />
       <DatePickerSimple />
       <DataPickerWithDropdowns />
       <DatePickerWithRange />
@@ -239,6 +240,35 @@ function CalendarWithTime() {
             </Field>
           </FieldGroup>
         </CardFooter>
+      </Card>
+    </Example>
+  );
+}
+
+const PricedDay = ({ children, day, modifiers, ...props }: CalendarDayButtonProps) => (
+  <CalendarDayButton day={day} modifiers={modifiers} {...props}>
+    {children}
+    {!modifiers.outside && <span>{modifiers.weekend ? "$120" : "$100"}</span>}
+  </CalendarDayButton>
+);
+
+function CalendarCustomDays() {
+  return (
+    <Example title="Custom Days">
+      <Card class="mx-auto w-fit p-0">
+        <CardContent class="p-0">
+          <Calendar
+            mode="range"
+            defaultMonth="XXXX-12-08"
+            selected={{ from: "XXXX-12-08", to: "XXXX-12-18" }}
+            numberOfMonths={1}
+            captionLayout="dropdown"
+            class="[--cell-size:--spacing(10)] md:[--cell-size:--spacing(12)]"
+            formatters={{ formatMonthDropdown: { month: "long" } }}
+            modifiers={{ weekend: { dayOfWeek: [0, 6] } }}
+            dayButton={PricedDay}
+          />
+        </CardContent>
       </Card>
     </Example>
   );

@@ -210,7 +210,7 @@ export default function SidebarFloatingExample() {
                       <DropdownMenuContent side="right" align="start">
                         <DropdownMenuGroup>
                           {item.items.map((subItem) => (
-                            <DropdownMenuItem>
+                            <DropdownMenuItem render={<a href={subItem.url} />}>
                               {subItem.title}
                             </DropdownMenuItem>
                           ))}

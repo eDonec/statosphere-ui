@@ -1,3 +1,4 @@
+import type { Children } from "statosphere";
 
 import {
   Example,
@@ -33,6 +34,7 @@ import {
   InputGroupInput,
 } from "@statosphere/ui/input-group";
 import { Kbd } from "@statosphere/ui/kbd";
+import { NativeSelect, NativeSelectOption } from "@statosphere/ui/native-select";
 import {
   Select,
   SelectContent,
@@ -260,6 +262,23 @@ const accents = [
   { label: "Pink", value: "pink" },
 ]
 
+function ChatTabs({ children }: { children?: Children }) {
+  let tab = $state("general");
+  return (
+    <>
+      <NativeSelect value={tab} onChange={(event) => (tab = event.currentTarget.value)} class="w-full md:hidden">
+        <NativeSelectOption value="general">General</NativeSelectOption>
+        <NativeSelectOption value="notifications">Notifications</NativeSelectOption>
+        <NativeSelectOption value="personalization">Personalization</NativeSelectOption>
+        <NativeSelectOption value="security">Security</NativeSelectOption>
+      </NativeSelect>
+      <Tabs value={tab} onValueChange={(next) => (tab = String(next))}>
+        {children}
+      </Tabs>
+    </>
+  );
+}
+
 function DialogChatSettings() {
   return (
     <Example title="Chat Settings" class="items-center justify-center">
@@ -276,8 +295,8 @@ function DialogChatSettings() {
             </DialogDescription>
           </DialogHeader>
           <div class="flex flex-col gap-4">
-            <Tabs defaultValue="general">
-              <TabsList class="w-full">
+            <ChatTabs>
+              <TabsList class="hidden w-full md:flex">
                 <TabsTrigger value="general">General</TabsTrigger>
                 <TabsTrigger value="notifications">Notifications</TabsTrigger>
                 <TabsTrigger value="personalization">
@@ -551,7 +570,7 @@ function DialogChatSettings() {
                   </FieldGroup>
                 </TabsContent>
               </div>
-            </Tabs>
+            </ChatTabs>
           </div>
         </DialogContent>
       </Dialog>

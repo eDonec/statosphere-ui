@@ -22,7 +22,7 @@ interface Group<Value> {
 
 interface Root {
   id: string;
-  parts: { control: string; outside: boolean; chips: boolean };
+  parts: { control: string; field: boolean; outside: boolean; chips: boolean };
   items: readonly unknown[];
   picked: readonly unknown[];
   text: string;
@@ -130,7 +130,7 @@ export function Combobox<Value, Multiple extends boolean = false>({
   const same = (item: unknown, one: unknown): boolean => (isItemEqualToValue && item !== null ? isItemEqualToValue(item as Value, one as Value) : key(item) === key(one));
   const root: Root = {
     id,
-    parts: { control: own ?? `${id}-input`, outside: false, chips: false },
+    parts: { control: own ?? `${id}-input`, field: false, outside: false, chips: false },
     items,
     picked,
     text: typed ?? (multiple || !picked.length ? "" : label(picked[0])),
@@ -152,7 +152,10 @@ export function Combobox<Value, Multiple extends boolean = false>({
   return (
     <ComboboxContext.Provider value={root}>
       <ComboboxText.Provider value={{ key, label, same }}>
-        <ComboboxField.Provider value={{ disabled, readOnly, required }}>{children}</ComboboxField.Provider>
+        <ComboboxField.Provider value={{ disabled, readOnly, required }}>
+          {children}
+          {inline && <Keys />}
+        </ComboboxField.Provider>
       </ComboboxText.Provider>
       <ChoiceStore
         id={`${id}-store`}
@@ -293,6 +296,7 @@ export function ComboboxClear({ class: look, disabled, tabindex = -1, ...props }
 function Control({ render, inside = false, id: own, disabled, style, ...props }: Omit<Props<"input">, "disabled" | "id"> & { render?: Render; inside?: boolean; id?: string; disabled?: boolean }) {
   const { id, parts, text } = $use(ComboboxContext);
   const { disabled: off, readOnly, required } = $use(ComboboxField);
+  parts.field = true;
   if (!inside) {
     parts.outside = true;
     parts.control = own ?? parts.control;
@@ -321,6 +325,12 @@ function Control({ render, inside = false, id: own, disabled, style, ...props }:
       disabled={disabled ?? off}
     />
   );
+}
+
+function Keys() {
+  const { parts, options } = $use(ComboboxContext);
+  if (parts.field) return null;
+  return <Control inside class="sr-only" maxlength={0} tabindex={-1} aria-autocomplete="none" aria-labelledby={options.inline ? undefined : parts.control} />;
 }
 
 export type ComboboxInputProps = { render?: Render } & Omit<Props<"input">, "disabled" | "id"> & { id?: string; disabled?: boolean; showTrigger?: boolean; showClear?: boolean };
@@ -386,7 +396,10 @@ export function ComboboxContent({ class: look, side = "bottom", sideOffset, alig
         )}
         use={combobox.with({ ...options, first: initialFocus, final: finalFocus })}
       >
-        <Inside.Provider value={true}>{children}</Inside.Provider>
+        <Inside.Provider value={true}>
+          {children}
+          <Keys />
+        </Inside.Provider>
       </Slot>
       {(typeof sideOffset === "function" || typeof alignOffset === "function") && <OffsetBy id={id} side={typeof sideOffset === "function" ? sideOffset : undefined} align={typeof alignOffset === "function" ? alignOffset : undefined} />}
       {modal && <span hidden use={shield.with({ of: id })} />}

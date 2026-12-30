@@ -366,3 +366,97 @@ test.describe("an overlay drawn as another element", () => {
       }
     });
 });
+
+test.describe("a Combobox without an input", () => {
+  const lit = (page: Page): Locator => page.locator("[data-highlighted]");
+  const trigger = (page: Page): Locator => page.locator("[data-slot=combobox-trigger]");
+  const failures = (page: Page): string[] => {
+    const all: string[] = [];
+    page.on("pageerror", ({ message }) => all.push(message));
+    return all;
+  };
+
+  test("opens, moves and chooses by keyboard, and takes no text", async ({ page, visit, calls }) => {
+    const failed = failures(page);
+    await visit("popups/NoField");
+    await trigger(page).click();
+    await expect(at(page, "floating")).toBeVisible();
+    await expect(at(page, "floating")).toHaveRole("dialog");
+    await expect(lit(page)).toHaveCount(0);
+    const walk = async (keys: [string, string | undefined][]): Promise<void> => {
+      for (const [key, name] of keys) {
+        await page.keyboard.press(key);
+        if (name) await expect(lit(page), key).toHaveText(name);
+        else await expect(lit(page), key).toHaveCount(0);
+      }
+    };
+    await walk([["ArrowDown", "Apple"], ["ArrowDown", "Banana"], ["b", "Banana"], ["x", "Banana"]]);
+    await expect(page.getByRole("option")).toHaveCount(3);
+    await page.keyboard.press("Enter");
+    await expect(at(page, "floating")).toBeHidden();
+    await expect(trigger(page)).toHaveText("Pick Banana");
+    await expect(trigger(page)).toBeFocused();
+    expect(await calls("value")).toEqual([["Banana"]]);
+    await page.keyboard.press("Enter");
+    await expect(lit(page)).toHaveText("Banana");
+    await walk([["ArrowDown", "Cherry"], ["Home", "Apple"], ["End", "Cherry"], ["ArrowDown", undefined], ["ArrowDown", "Apple"]]);
+    await page.keyboard.press("Escape");
+    await expect(at(page, "floating")).toBeHidden();
+    await expect(trigger(page)).toBeFocused();
+    await expect(trigger(page)).toHaveText("Pick Banana");
+    await page.keyboard.press("ArrowDown");
+    await expect(at(page, "floating")).toBeVisible();
+    await page.keyboard.press("Tab");
+    await expect(at(page, "floating")).toBeHidden();
+    expect(failed).toEqual([]);
+  });
+
+  test("chooses at a press and closes at a press outside", async ({ page, visit }) => {
+    await visit("popups/NoField");
+    await trigger(page).click();
+    await page.getByRole("option", { name: "Cherry" }).click();
+    await expect(at(page, "floating")).toBeHidden();
+    await expect(trigger(page)).toHaveText("Pick Cherry");
+    await trigger(page).click();
+    await expect(at(page, "floating")).toBeVisible();
+    await settled(page);
+    await page.mouse.click(700, 500);
+    await expect(at(page, "floating")).toBeHidden();
+  });
+
+  test("does not open when it is read only", async ({ page, visit }) => {
+    const failed = failures(page);
+    await visit("popups/NoFieldOff");
+    await trigger(page).click();
+    await settled(page);
+    await expect(at(page, "floating")).toBeHidden();
+    expect(failed).toEqual([]);
+  });
+
+  test("a list in the page takes a press and no Tab", async ({ page, visit, calls }) => {
+    const failed = failures(page);
+    await visit("popups/NoFieldInline");
+    await page.getByRole("option", { name: "Apple" }).click();
+    await expect(page.getByRole("option", { name: "Apple" })).toHaveAttribute("aria-selected", "true");
+    expect(await calls("value")).toEqual([["Apple"]]);
+    await page.keyboard.press("Tab");
+    await expect(page.locator("[role=combobox]:focus")).toHaveCount(0);
+    expect(failed).toEqual([]);
+  });
+
+  test("a Combobox with an input has that one alone", async ({ page, visit }) => {
+    for (const name of ["popups/SearchPlain", "popups/FieldAlone", "combobox/Inline"]) {
+      await visit(name);
+      await expect(page.locator("[data-input-of]"), name).toHaveCount(1);
+    }
+  });
+
+  test("an input after the list is the one that is used", async ({ page, visit }) => {
+    await visit("popups/LateField");
+    await page.getByRole("combobox", { name: "Fruit" }).pressSequentially("ban");
+    await expect(page.getByRole("option")).toHaveText(["Banana"]);
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("combobox", { name: "Fruit" })).toHaveValue("Banana");
+  });
+});

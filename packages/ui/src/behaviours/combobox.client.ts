@@ -33,7 +33,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
   const typing = typeahead();
   const collator = new Intl.Collator(locale ?? (document.documentElement.lang || undefined), { usage: "search", sensitivity: "base", ignorePunctuation: true });
   const list = inline ? popup : popup.querySelector<HTMLElement>("[role=listbox]")!;
-  const input = partsOf("data-input-of", id!)[0] as HTMLInputElement;
+  const input = partsOf("data-input-of", id!).at(-1) as HTMLInputElement;
   const store = document.getElementById(`${id}-store`) as HTMLSelectElement;
   const triggers = partsOf("popovertarget", id!) as HTMLButtonElement[];
   const clears = partsOf("data-clear-of", id!);
@@ -256,6 +256,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
       hide();
       return;
     } else if (key === "Home" || key === "End") {
+      if (!input.maxLength) point(visible().at(key === "Home" ? 0 : -1));
       const caret = key === "Home" ? 0 : input.value.length;
       input.setSelectionRange(caret, caret);
       input.scrollLeft = key === "Home" ? 0 : (isRtl(input) ? -1 : 1) * input.scrollWidth;

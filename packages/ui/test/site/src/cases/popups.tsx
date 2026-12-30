@@ -1,5 +1,5 @@
 import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogOverlay, AlertDialogPortal, AlertDialogTitle, AlertDialogTrigger } from "@statosphere/ui/alert-dialog";
-import { Combobox, ComboboxChipsInput, ComboboxContent, ComboboxInput, ComboboxItem, ComboboxList, ComboboxTrigger } from "@statosphere/ui/combobox";
+import { Combobox, ComboboxChipsInput, ComboboxContent, ComboboxInput, ComboboxItem, ComboboxList, ComboboxTrigger, ComboboxValue } from "@statosphere/ui/combobox";
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger } from "@statosphere/ui/context-menu";
 import { Dialog, DialogClose, DialogContent, DialogOverlay, DialogPortal, DialogTitle, DialogTrigger } from "@statosphere/ui/dialog";
 import { Drawer, DrawerContent, DrawerOverlay, DrawerPortal, DrawerTitle, DrawerTrigger } from "@statosphere/ui/drawer";
@@ -530,4 +530,42 @@ export const DrawnAlert = () => (
       <AlertDialogOverlay render={<div />} data-testid="overlay" />
     </AlertDialogPortal>
   </AlertDialog>
+);
+
+const three = [...fruits, "Cherry"];
+export const NoField = () => (
+  <div>
+    <Combobox items={three} onValueChange={(value) => record("value", value)}>
+      <ComboboxTrigger>
+        Pick <ComboboxValue />
+      </ComboboxTrigger>
+      <ComboboxContent data-testid="floating">
+        <Fruits />
+      </ComboboxContent>
+    </Combobox>
+    <button type="button">After</button>
+  </div>
+);
+export const NoFieldOff = () => (
+  <Combobox items={three} readOnly>
+    <ComboboxTrigger>
+      Pick <ComboboxValue />
+    </ComboboxTrigger>
+    <ComboboxContent data-testid="floating">
+      <Fruits />
+    </ComboboxContent>
+  </Combobox>
+);
+export const NoFieldInline = () => (
+  <Combobox items={three} inline onValueChange={(value) => record("value", value)}>
+    <Fruits />
+  </Combobox>
+);
+export const LateField = () => (
+  <Combobox items={three}>
+    <ComboboxContent data-testid="floating">
+      <Fruits />
+    </ComboboxContent>
+    <ComboboxInput aria-label="Fruit" />
+  </Combobox>
 );

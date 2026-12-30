@@ -12,11 +12,11 @@ for (const site of ["www", "cases"]) {
   lines.push(
     `## ${site}: ${found.pages} pages`,
     "",
-    `${found.same} the same, ${found.smaller.length} with a smaller script, ${found.larger.length} with a larger one, ${found.sameSize.length} with another script of the same size, ${found.gained.length} that had none, ${found.html.length} with other HTML (${visible.length} of them visible), ${found.missing.length} missing, ${found.added.length} added.`,
+    `${found.same} the same, ${found.smaller.length} with a smaller script, ${found.larger.length} with a larger one, ${found.renamed.length} larger by names alone, ${found.sameSize.length} with another script of the same size, ${found.gained.length} that had none, ${found.html.length} with other HTML (${visible.length} of them visible), ${found.missing.length} missing, ${found.added.length} added.`,
     `Script of all pages: ${found.bytes.join(" -> ")} B gzip.`,
     "",
     "```",
-    ...["smaller", "larger", "gained", "sameSize"].flatMap((kind) => found[kind].map(({ id, js, gz }) => `${kind} ${id} ${js} B, ${gz} B gzip`)),
+    ...["smaller", "larger", "renamed", "gained", "sameSize"].flatMap((kind) => found[kind].map(({ id, js, gz }) => `${kind} ${id} ${js} B, ${gz} B gzip`)),
     ...["missing", "added"].flatMap((kind) => found[kind].map((id) => `${kind} ${id}`)),
     ...found.html.map(({ id, visible: isVisible, what }) => `html${isVisible ? "" : " (markers, templates or script tags only)"} ${id} ${what}`),
     "```",

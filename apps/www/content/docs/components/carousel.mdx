@@ -50,6 +50,22 @@ Carousel
 └── CarouselNext
 ```
 
+## In a List
+
+Where a carousel stands in a list whose rows come and go in the browser, make its slides with `.map()` over an array. `Array.from()` with slides in it is refused there.
+
+```tsx showLineNumbers
+const slides = [1, 2, 3, 4, 5]
+```
+
+```tsx showLineNumbers
+<CarouselContent>
+  {slides.map((slide) => (
+    <CarouselItem key={slide}>{slide}</CarouselItem>
+  ))}
+</CarouselContent>
+```
+
 ## Sizes
 
 To set the size of the items, you can use the `basis` utility class on the `<CarouselItem />`.

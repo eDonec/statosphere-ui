@@ -38,6 +38,21 @@ HoverCard
 └── HoverCardContent
 ```
 
+## In a List
+
+A hover card is two elements, the trigger and the popup, and each row of a list is one. Where rows come and go in the browser, put the hover card into an element that has the `key`, also in a list inside such a row:
+
+```tsx showLineNumbers
+{sides.map((side) => (
+  <div key={side}>
+    <HoverCard>
+      <HoverCardTrigger>{side}</HoverCardTrigger>
+      <HoverCardContent side={side}>...</HoverCardContent>
+    </HoverCard>
+  </div>
+))}
+```
+
 ## Trigger Delays
 
 Use `delay` and `closeDelay` on the trigger to control when the card opens and

@@ -40,6 +40,21 @@ Tooltip
 
 A `TooltipProvider` around a group of tooltips is optional. In one, a tooltip opens at once when another of the group was open a moment before.
 
+## In a List
+
+A tooltip is two elements, the trigger and the popup, and each row of a list is one. Where rows come and go in the browser, put the tooltip into an element that has the `key`, also in a list inside such a row:
+
+```tsx showLineNumbers
+{sides.map((side) => (
+  <div key={side}>
+    <Tooltip>
+      <TooltipTrigger>{side}</TooltipTrigger>
+      <TooltipContent side={side}>Add to library</TooltipContent>
+    </Tooltip>
+  </div>
+))}
+```
+
 ## Side
 
 Use the `side` prop to change the position of the tooltip.

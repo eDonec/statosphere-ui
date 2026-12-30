@@ -46,6 +46,21 @@ Popover
 └── PopoverContent
 ```
 
+## In a List
+
+A popover is two elements, the trigger and the popup, and each row of a list is one. Where rows come and go in the browser, put the popover into an element that has the `key`, also in a list inside such a row:
+
+```tsx showLineNumbers
+{sides.map((side) => (
+  <div key={side}>
+    <Popover>
+      <PopoverTrigger>{side}</PopoverTrigger>
+      <PopoverContent side={side}>...</PopoverContent>
+    </Popover>
+  </div>
+))}
+```
+
 ## Basic
 
 A simple popover with a header, title, and description.

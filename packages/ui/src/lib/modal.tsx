@@ -1,7 +1,8 @@
 import { type Children, Slot } from "statosphere";
 import asButton from "../behaviours/as-button.client";
 import closeOnLeave from "../behaviours/close-on-leave.client";
-import behaviour, { type ModalOptions } from "../behaviours/modal.client";
+import behaviour from "../behaviours/modal.client";
+import openFirst from "../behaviours/open-first.client";
 import trapFocus from "../behaviours/trap-focus.client";
 import { type ClassValue, cn } from "./cn";
 import { FirstTrigger, Opening, type OpenProps } from "./opening";
@@ -15,11 +16,10 @@ interface Root {
   modal: boolean;
   dismissable: boolean;
   nested: boolean;
-  options: ModalOptions;
 }
 
 export const Modal = $context<Root>();
-const Outside = $context<Root | null>(null);
+const Outside = $context<Pick<Root, "id" | "modal"> | null>(null);
 const Inside = $context<boolean>(false);
 
 export interface ModalRootProps<Payload = unknown> extends OpenProps {
@@ -35,22 +35,16 @@ export function ModalRoot<Given>({ id: given, handle, modal = true, disablePoint
   const own = $id();
   const id = given ?? handle ?? own;
   const nested = $use(Inside);
-  const root = {
-    id,
-    modal: modal === true,
-    dismissable: !disablePointerDismissal,
-    nested,
-    options: { open: (open === undefined && defaultOpen) || undefined },
-  };
   return (
-    <Modal.Provider value={root}>
-      <Outside.Provider value={root}>
+    <Modal.Provider value={{ id, modal: modal === true, dismissable: !disablePointerDismissal, nested }}>
+      <Outside.Provider value={{ id, modal: modal === true }}>
         <Inside.Provider value={true}>{typeof children === "function" ? <Payload id={id}>{children}</Payload> : children}</Inside.Provider>
       </Outside.Provider>
       {modal === "trap-focus" && <span hidden use={trapFocus.with({ of: id })} />}
       {modal === false && !disablePointerDismissal && <span hidden use={closeOnLeave.with({ of: id })} />}
       {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id} open={open} triggerId={triggerId} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
-      {open === undefined && defaultOpen && defaultTriggerId && <FirstTrigger id={id} triggerId={defaultTriggerId} />}
+      {open === undefined && defaultOpen && <span hidden use={openFirst.with({ of: id })} />}
+      {open === undefined && defaultOpen && defaultTriggerId && <FirstTrigger id={id} triggerId={defaultTriggerId ?? ""} />}
     </Modal.Provider>
   );
 }
@@ -112,17 +106,17 @@ export interface ModalFocus {
 }
 
 export function ModalPortal({ initialFocus, finalFocus, children, ...props }: Props<"dialog"> & ModalFocus) {
-  const { id, modal, dismissable, nested, options } = $use(Modal);
+  const { id, modal, dismissable, nested } = $use(Modal);
   return (
     <dialog
       id={id}
       data-nested={nested || undefined}
       aria-labelledby={`${id}-title`}
       aria-describedby={`${id}-description`}
-      {...(modal ? {} : { popover: dismissable ? "auto" : "manual" })}
+      popover={modal ? undefined : dismissable ? "auto" : "manual"}
       {...(initialFocus === false ? { autofocus: true } : {})}
       {...props}
-      use={behaviour.with({ ...options, first: typeof initialFocus === "function" ? undefined : initialFocus, last: typeof finalFocus === "function" ? undefined : finalFocus })}
+      use={behaviour.with({ first: typeof initialFocus === "function" ? undefined : initialFocus, last: typeof finalFocus === "function" ? undefined : finalFocus })}
     >
       {children}
       {(typeof initialFocus === "function" || typeof finalFocus === "function") && <FocusBy id={id} first={typeof initialFocus === "function" ? initialFocus : undefined} last={typeof finalFocus === "function" ? finalFocus : undefined} />}

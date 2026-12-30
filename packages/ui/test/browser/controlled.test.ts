@@ -304,6 +304,19 @@ test.describe("Combobox from the page", () => {
     await expect(page.getByRole("combobox")).toHaveValue("Japan");
   });
 
+  test("a value that is in no list shows its own label when the page gives it again", async ({ page, visit }) => {
+    await visit("controlled/ComboboxUnknownAgain");
+    for (const label of ["Japan", "Canada", "Japan"]) {
+      await expect(page.getByRole("combobox")).toHaveValue(label);
+      await button(page, "Other").click();
+    }
+    await visit("controlled/SelectUnknownAgain");
+    for (const label of ["Japan", "Canada", "Japan"]) {
+      await expect(page.getByRole("combobox")).toHaveText(label);
+      await button(page, "Other").click();
+    }
+  });
+
   test("goes with the form that `form` names, one value or several", async ({ page, visit, calls }) => {
     await visit("controlled/ComboboxForms");
     await button(page, "Send").click();

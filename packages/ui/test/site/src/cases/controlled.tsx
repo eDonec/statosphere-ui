@@ -235,6 +235,36 @@ export const ComboboxUnknown = () => {
   );
 };
 
+const japan = { country: "Japan", code: "JP" };
+const canada = { country: "Canada", code: "CA" };
+type Country = typeof japan;
+
+export const ComboboxUnknownAgain = () => {
+  let held = $state<Country | null>(japan);
+  return (
+    <div>
+      <Combobox items={[canada]} value={held} itemToStringLabel={(one) => one.country} itemToStringValue={(one) => one.code}>
+        <ComboboxInput aria-label="Country" />
+        <ComboboxContent><ComboboxList><ComboboxItem value={canada}>Canada</ComboboxItem></ComboboxList></ComboboxContent>
+      </Combobox>
+      <button type="button" onClick={() => (held = held?.code === "JP" ? canada : japan)}>Other</button>
+    </div>
+  );
+};
+
+export const SelectUnknownAgain = () => {
+  let held = $state<Country | null>(japan);
+  return (
+    <div>
+      <Select value={held} itemToStringLabel={(one) => one.country} itemToStringValue={(one) => one.code}>
+        <SelectTrigger aria-label="Country"><SelectValue /></SelectTrigger>
+        <SelectContent><SelectItem value={canada}>Canada</SelectItem></SelectContent>
+      </Select>
+      <button type="button" onClick={() => (held = held?.code === "JP" ? canada : japan)}>Other</button>
+    </div>
+  );
+};
+
 export const ComboboxLimit = () => {
   let limit = $state(2);
   return (

@@ -76,7 +76,12 @@ export function choice({ store, list, signal, render, show, hide, isOpen, fixed,
     if (store.dataset.value === undefined) return;
     const wanted = JSON.parse(store.dataset.value) as unknown;
     const all = (store.multiple ? wanted : [wanted]) as unknown[];
-    write(all.map((one) => options().find((option) => (option.dataset.json ?? JSON.stringify(option.dataset.value)) === JSON.stringify(one))?.dataset.value ?? (one === null ? "" : String(one))));
+    write(
+      all.map((one) => {
+        const json = JSON.stringify(one);
+        return options().find((option) => (option.dataset.json ?? JSON.stringify(option.dataset.value)) === json)?.dataset.value ?? [...jsons].find(([, own]) => own === json)?.[0] ?? (one === null ? "" : String(one));
+      }),
+    );
   };
   const commit = (next: readonly string[]): boolean => {
     const values = next.map(valueOf);

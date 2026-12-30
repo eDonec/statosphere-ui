@@ -25,4 +25,4 @@ function reachLine(popup: HTMLElement, trigger: HTMLElement, at: Point | undefin
   popup.style.translate = lines[1] ? `${shift(line.left, line.right, box.left, box.right, x)}px ${shift(line.top, line.bottom, box.top, box.bottom, y)}px` : "";
 }
 
-export default (element: HTMLElement, options: HoverOptions) => startHover(element, options, reachLine);
+export default (element: HTMLElement, options: HoverOptions = {}) => startHover(element, options, reachLine);

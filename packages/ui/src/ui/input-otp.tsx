@@ -103,7 +103,7 @@ export function InputOTP({
       const index = Number(slot.dataset.index);
       const char = text.at(index) ?? (text ? "" : (placeholder.at(index) ?? ""));
       const active = focused && (start === end ? index === start : index >= start && index < end);
-      const place = slot.querySelector(":scope > span") ?? slot;
+      const place = slot.querySelector("span") ?? slot;
       if (place.firstChild?.nodeType !== 3) place.prepend("");
       place.firstChild!.nodeValue = char;
       slot.dataset.active = String(active);

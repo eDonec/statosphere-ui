@@ -4,7 +4,7 @@ import { resized } from "./place";
 import { clickedOutside, opener, reflect } from "./popup";
 import { seen, triggersOf, whileOpen } from "./while-open";
 
-export default (popup: HTMLElement, { open }: { open?: boolean }) => {
+export default (popup: HTMLElement) => {
   const stop = new AbortController();
   const { signal } = stop;
   const triggers = (): HTMLElement[] => [...triggersOf(popup)];
@@ -114,7 +114,7 @@ export default (popup: HTMLElement, { open }: { open?: boolean }) => {
       if ("modal" in popup.dataset) popup.dataset.modal = touched ? "touch" : "";
     });
   });
-  if (open) {
+  if ("begin" in popup.dataset) {
     popup.showPopover();
     resized(popup, mark, signal);
   } else if (isOpen()) begin();

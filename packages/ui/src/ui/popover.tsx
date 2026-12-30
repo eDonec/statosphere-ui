@@ -62,7 +62,7 @@ export function Popover<Given>({ id: given, handle, modal = false, open, default
       <PopoverTriggers.Provider value={all}>{typeof children === "function" ? <Payload id={id}>{children}</Payload> : children}</PopoverTriggers.Provider>
       <PopoverParts id={id} all={all} apart={!!handle} />
       {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id} open={open} triggerId={triggerId} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
-      {open === undefined && defaultOpen && defaultTriggerId && <FirstTrigger id={id} triggerId={defaultTriggerId} />}
+      {open === undefined && defaultOpen && defaultTriggerId && <FirstTrigger id={id} triggerId={defaultTriggerId ?? ""} />}
     </PopoverContext.Provider>
   );
 }
@@ -123,8 +123,9 @@ export function PopoverContent({ side = "bottom", align = "center", sideOffset, 
         data-unfocused={initialFocus === false ? "" : undefined}
         style={styled(offsets(`--${id}`, sideOffset ?? 4, alignOffset ?? 0), style)}
         {...props}
+        data-begin={open ? "" : undefined}
         class={cn(placed(side, align), "any-side cn-popover-content cn-popover-content-logical z-50 w-72 origin-(--transform-origin) outline-hidden", look)}
-        use={popover.with({ open: open || undefined })}
+        use={popover}
       >
         {children}
       </Slot>

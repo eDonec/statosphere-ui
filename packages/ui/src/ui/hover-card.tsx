@@ -25,7 +25,7 @@ export function HoverCard<Given>({ id: given, handle, open, defaultOpen = false,
     <HoverCardContext.Provider value={{ id, open: open === undefined && defaultOpen }}>
       {typeof children === "function" ? <Payload id={id}>{children}</Payload> : children}
       {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id} open={open} triggerId={triggerId} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
-      {open === undefined && defaultOpen && defaultTriggerId && <FirstTrigger id={id} triggerId={defaultTriggerId} />}
+      {open === undefined && defaultOpen && defaultTriggerId && <FirstTrigger id={id} triggerId={defaultTriggerId ?? ""} />}
     </HoverCardContext.Provider>
   );
 }
@@ -68,7 +68,8 @@ export function HoverCardContent({ side = "bottom", align = "center", sideOffset
         style={styled(offsets(`--${id}`, sideOffset ?? 4, alignOffset ?? 4), style)}
         {...props}
         class={cn(placed(side, align), "any-side cn-hover-card-content cn-hover-card-content-logical z-50 origin-(--transform-origin) outline-hidden", look)}
-        use={hover.with({ open: open || undefined })}
+        data-begin={open ? "" : undefined}
+        use={hover}
       >
         {children}
       </Slot>

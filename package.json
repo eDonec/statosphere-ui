@@ -28,6 +28,7 @@
     "parity:tests:self": "node --test \"parity/tests/src/*.test.ts\"",
     "bench": "npm run bench -w bench",
     "test:bench": "npm test -w bench",
+    "bench:www": "node bench/src/www.ts",
     "pictures": "node parity/pictures/run.ts",
     "reference": "node scripts/reference.ts"
   },

@@ -86,6 +86,53 @@ test.describe("the rest of the page for assistive technology", () => {
       await back(page, ["reference"]);
     });
 
+  for (const name of ["MenuAlone", "FieldAlone"]) {
+    const after = (page: Page, steps: ("open" | "close" | "remove")[]): Promise<number> =>
+      page.evaluate(async (steps) => {
+        const popup = document.querySelector<HTMLElement>("[data-testid=floating]")!;
+        const before = document.querySelector("[data-testid=btn-1]")!;
+        let times = 0;
+        new MutationObserver((all) => {
+          times += all.filter(({ oldValue }) => oldValue !== "true").length;
+        }).observe(before.closest("main")!, { subtree: true, attributeFilter: ["aria-hidden"], attributeOldValue: true });
+        const buttons = new MutationObserver((all) => {
+          times += all.flatMap(({ addedNodes }) => [...addedNodes]).filter((node) => (node as HTMLElement).ariaLabel === "Dismiss").length;
+        });
+        buttons.observe(document.body, { subtree: true, childList: true });
+        for (const step of steps) {
+          if (step === "open") popup.showPopover();
+          else if (step === "close") popup.hidePopover();
+          else popup.remove();
+        }
+        for (let frame = 0; frame < 5; frame += 1) await new Promise((done) => requestAnimationFrame(() => setTimeout(done)));
+        return times;
+      }, steps);
+
+    test(`${name}: nothing is hidden when it closes or goes before the next frame`, async ({ page, visit }) => {
+      await visit(`popups/${name}`);
+      expect(await after(page, ["open", "close"])).toBe(0);
+      expect(await hidden(at(page, "btn-1"))).toBe(false);
+      expect(await after(page, ["open", "remove"])).toBe(0);
+      expect(await hidden(at(page, "btn-1"))).toBe(false);
+      await expect(page.getByRole("button", { name: "Dismiss" })).toHaveCount(0);
+    });
+
+    test(`${name}: the page is hidden once when it opens, closes and opens before the next frame`, async ({ page, visit }) => {
+      await visit(`popups/${name}`);
+      const once = await after(page, ["open"]);
+      expect(once).toBeGreaterThan(0);
+      await expect.poll(() => hidden(at(page, "btn-1"))).toBe(true);
+      const exits = await page.getByRole("button", { name: "Dismiss" }).count();
+      await at(page, "floating").evaluate((popup) => popup.hidePopover());
+      await back(page, []);
+      await visit(`popups/${name}`);
+      expect(await after(page, ["open", "close", "open"])).toBe(once);
+      await expect(page.getByRole("button", { name: "Dismiss" })).toHaveCount(exits);
+      await at(page, "floating").evaluate((popup) => popup.hidePopover());
+      await back(page, []);
+    });
+  }
+
   for (const name of ["DropdownAround", "SelectAround", "PopoverAround", "SearchPlain"])
     test(`${name}: stays in reach, as in shadcn/ui`, async ({ page, visit }) => {
       await visit(`popups/${name}`);

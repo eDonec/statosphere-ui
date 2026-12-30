@@ -31,5 +31,5 @@ export function alone(popup: HTMLElement, signal: AbortSignal, close: () => void
       for (const button of exits) button.remove();
     });
   };
-  whileOpen(popup, signal, (signal) => setTimeout(() => signal.aborted || begin(signal)));
+  whileOpen(popup, signal, (signal) => requestAnimationFrame(() => setTimeout(() => signal.aborted || begin(signal))));
 }

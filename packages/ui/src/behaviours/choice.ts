@@ -4,8 +4,8 @@ import { partsOf } from "./parts";
 export interface Choice {
   options(): HTMLElement[];
   keys(): string[];
-  valueOf(key: string): unknown;
-  labelOf(key: string): string;
+  valueOf(key: string, option?: HTMLElement): unknown;
+  labelOf(key: string, option?: HTMLElement): string;
   report(name: string, detail: unknown): boolean;
   ask(open: boolean): boolean;
   commit(next: readonly string[]): boolean;
@@ -58,12 +58,11 @@ export function choice({ store, list, signal, render, show, hide, isOpen, fixed,
     store.toggleAttribute("data-picked", !!kept.join(""));
     render();
   };
-  const valueOf = (key: string): unknown => {
-    const json = optionOf(key)?.dataset.json ?? jsons.get(key);
-    return json ? JSON.parse(json) : key || (optionOf(key) ? "" : null);
+  const valueOf = (key: string, option = optionOf(key)): unknown => {
+    const json = option?.dataset.json ?? jsons.get(key);
+    return json ? JSON.parse(json) : key || (option ? "" : null);
   };
-  const labelOf = (key: string): string => {
-    const option = optionOf(key);
+  const labelOf = (key: string, option = optionOf(key)): string => {
     if (!option) return labels.get(key) || key;
     return option.dataset.label === "" ? option.textContent : (option.dataset.label ?? key);
   };
@@ -84,7 +83,7 @@ export function choice({ store, list, signal, render, show, hide, isOpen, fixed,
     );
   };
   const commit = (next: readonly string[]): boolean => {
-    const values = next.map(valueOf);
+    const values = next.map((key) => valueOf(key));
     const agreed = report("change", store.multiple ? values : (values[0] ?? null));
     if (agreed && store.dataset.value === undefined) write(next);
     else take();

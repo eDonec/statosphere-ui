@@ -80,15 +80,15 @@ export default (popup: HTMLElement, { plain, auto, still, quiet, whole, inline, 
       input.setAttribute("aria-activedescendant", option.id);
       if (!quietly) option.scrollIntoView({ block: "nearest" });
     } else input.removeAttribute("aria-activedescendant");
-    report("select", option ? valueOf(option.dataset.value!) : null);
+    report("select", option ? valueOf(option.dataset.value!, option) : null);
   };
   const sift = (): void => {
     const text = input.value.trim();
     const query = whole || (!typed && (store.multiple || text === labelOf(keys()[0] ?? ""))) ? "" : text;
     const { sieve } = store as Sieved;
-    const fits = (key: string): boolean => !query || (sieve ? sieve(valueOf(key), query) : contains(labelOf(key), query, collator));
+    const fits = (option: HTMLElement): boolean => !query || (sieve ? sieve(valueOf(option.dataset.value!, option), query) : contains(labelOf(option.dataset.value!, option), query, collator));
     let left = Number(store.dataset.limit ?? -1);
-    if (!whole || left >= 0) for (const option of options()) option.hidden = left === 0 || !(fits(option.dataset.value!) && left--);
+    if (!whole || left >= 0) for (const option of options()) option.hidden = left === 0 || !(fits(option) && left--);
     for (const group of list.querySelectorAll<HTMLElement>("[role=group]")) group.hidden = !group.querySelector("[role=option]:not([hidden])");
     const none = !visible().length;
     for (const part of [popup, list, input, ...triggers]) part.toggleAttribute("data-empty", none);
@@ -201,7 +201,7 @@ export default (popup: HTMLElement, { plain, auto, still, quiet, whole, inline, 
     if (!own) {
       const lower = text.toLowerCase();
       const all = options();
-      const found = all.find((option) => option.dataset.value!.toLowerCase() === lower) ?? all.find((option) => [labelOf(option.dataset.value!), nameOf(option)].some((name) => name.toLowerCase() === lower));
+      const found = all.find((option) => option.dataset.value!.toLowerCase() === lower) ?? all.find((option) => [labelOf(option.dataset.value!, option), nameOf(option)].some((name) => name.toLowerCase() === lower));
       if (found && !store.multiple && !inside) commit([found.dataset.value!]);
       return;
     }
@@ -352,7 +352,7 @@ export default (popup: HTMLElement, { plain, auto, still, quiet, whole, inline, 
         input.focus();
       } else if (isLetter(event) && !store.multiple && !isOpen() && !fixed() && (event.key !== " " || typing.active())) {
         const all = options();
-        const found = all[typing.seek(event.key, all.map((option) => (off(option) ? undefined : labelOf(option.dataset.value!))), all.findIndex((option) => option.dataset.value === keys()[0]))];
+        const found = all[typing.seek(event.key, all.map((option) => (off(option) ? undefined : labelOf(option.dataset.value!, option))), all.findIndex((option) => option.dataset.value === keys()[0]))];
         if (found) commit([found.dataset.value!]);
       } else return;
       event.preventDefault();

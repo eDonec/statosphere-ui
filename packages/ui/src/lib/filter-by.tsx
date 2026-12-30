@@ -1,17 +1,15 @@
-export type ItemFilter<Value> = (item: Value, query: string, itemToString: ((item: Value) => string) | undefined) => boolean;
-export type CommandFilter = (value: string, search: string, keywords?: string[]) => number;
+import type { CommandFilter, Sifted } from "./command";
 
-export type Sieve<Test> = CustomEvent<{ test: Test }>;
+export type ItemFilter<Value> = (item: Value, query: string, itemToString: ((item: Value) => string) | undefined) => boolean;
+
+export type Sieved = HTMLElement & { sieve?: (item: unknown, query: string) => boolean };
 
 export function FilterItems({ id, filter, itemToString }: { id: string; filter: ItemFilter<unknown>; itemToString?: (item: unknown) => string }) {
   $effect(() => {
-    const store = document.getElementById(id)!;
-    const give = ({ detail }: Sieve<(item: unknown, query: string) => boolean>) => {
-      detail.test = (item, query) => filter(item, query, itemToString);
-    };
-    store.addEventListener("filter", give as EventListener);
+    const store = document.getElementById(id) as Sieved;
+    store.sieve = (item, query) => filter(item, query, itemToString);
     store.dispatchEvent(new Event("sift"));
-    return () => store.removeEventListener("filter", give as EventListener);
+    return () => delete store.sieve;
   });
   return <span hidden />;
 }
@@ -19,13 +17,10 @@ export function FilterItems({ id, filter, itemToString }: { id: string; filter: 
 export function FilterCommand({ filter }: { filter: CommandFilter }) {
   const mark = $ref<HTMLSpanElement>();
   $effect(() => {
-    const root = mark.closest("[data-slot=command]")!;
-    const give = ({ detail }: Sieve<CommandFilter>) => {
-      detail.test = filter;
-    };
-    root.addEventListener("filter", give as EventListener);
+    const root = mark.closest<Sifted>("[data-slot=command]")!;
+    root.sieve = filter;
     mark.append("");
-    return () => root.removeEventListener("filter", give as EventListener);
+    return () => delete root.sieve;
   });
   return <span hidden ref={mark} />;
 }

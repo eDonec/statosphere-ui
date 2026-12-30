@@ -25,6 +25,7 @@ export default (root: HTMLElement, { delay, closeDelay, vertical, nested }: Navi
   const owned = new Map<HTMLElement, HTMLElement[]>();
   let active: HTMLElement | undefined;
   let ears: AbortController | undefined;
+  let openedAt = 0;
   let over: HTMLElement | undefined;
   let pending = false;
   let pinned = false;
@@ -123,7 +124,10 @@ export default (root: HTMLElement, { delay, closeDelay, vertical, nested }: Navi
     const next = [...nav.querySelectorAll<HTMLElement>(slot("-trigger"))].find((trigger) => mine(trigger) && trigger.dataset.value === nav.dataset.value);
     if (next === active) return;
     const last = active;
-    if (next) attend();
+    if (next) {
+      attend();
+      openedAt = new Event("").timeStamp;
+    }
     const contents = next ? contentsOf(next) : [];
     const from = isOpen() ? positioner.getBoundingClientRect() : undefined;
     const shown = [...viewport.children].filter(
@@ -312,7 +316,7 @@ export default (root: HTMLElement, { delay, closeDelay, vertical, nested }: Navi
       if (positioner.contains(target as Node) && (target as Element).closest("[aria-haspopup],[popovertarget],[commandfor]")) pinned = true;
     });
     hear(document, "click", (event) => {
-      if (active && !pressed && !nav.contains(event.target as Node)) ask(undefined, event);
+      if (active && !pressed && event.timeStamp > openedAt && !nav.contains(event.target as Node)) ask(undefined, event);
       pressed = false;
     });
     hear(document, "keydown", (event) => {

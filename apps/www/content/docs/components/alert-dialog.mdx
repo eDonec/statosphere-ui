@@ -113,12 +113,13 @@ The root. It renders no element. It opens and closes with the `command` attribut
 
 ### AlertDialogTrigger
 
-A `<button>`, or the element in `render`. One outside of its `AlertDialog` takes the same `handle`.
+A `<button>`, or the element in `render`. One outside of its `AlertDialog` takes the same `handle`. `payload` is for a popup that several triggers share: a function between the tags of the root gets the payload of the trigger that opened it, as in `{({ payload }) => <AlertDialogContent>…</AlertDialogContent>}`.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `render` | `Render` | - |
 | `handle` | `string` | - |
+| `payload` | `unknown` | - |
 
 ### AlertDialogContent
 

@@ -11,6 +11,7 @@ import { type Placement, offsets, placed } from "../lib/placement";
 import { FirstTrigger, Opening, type OpenProps } from "../lib/opening";
 import { FocusBy, type FocusWish } from "../lib/focus-by";
 import { OffsetBy } from "../lib/offset-by";
+import { Payload, type PayloadChildren, written } from "../lib/payload";
 import type { Props } from "../lib/props";
 import { styled } from "../lib/style";
 import type { ButtonPartProps, Render } from "../lib/slot";
@@ -23,11 +24,11 @@ interface Root {
 
 const PopoverContext = $context<Root>({ id: "", modal: false, open: false });
 
-export interface PopoverProps extends OpenProps {
+export interface PopoverProps<Payload = unknown> extends OpenProps {
   id?: string;
   handle?: string;
   modal?: boolean;
-  children?: Children;
+  children?: PayloadChildren<Payload>;
 }
 
 interface Triggers {
@@ -52,13 +53,13 @@ function PopoverParts({ id, all, apart }: { id: string; all: Triggers; apart: bo
   );
 }
 
-export function Popover({ id: given, handle, modal = false, open, defaultOpen = false, triggerId, defaultTriggerId, onOpenChange, onOpenChangeComplete, children }: PopoverProps) {
+export function Popover<Given>({ id: given, handle, modal = false, open, defaultOpen = false, triggerId, defaultTriggerId, onOpenChange, onOpenChangeComplete, children }: PopoverProps<Given>) {
   const own = $id();
   const id = given ?? handle ?? own;
   const all: Triggers = { hover: false, count: 0 };
   return (
     <PopoverContext.Provider value={{ id, modal, open: open === undefined && defaultOpen }}>
-      <PopoverTriggers.Provider value={all}>{children}</PopoverTriggers.Provider>
+      <PopoverTriggers.Provider value={all}>{typeof children === "function" ? <Payload id={id}>{children}</Payload> : children}</PopoverTriggers.Provider>
       <PopoverParts id={id} all={all} apart={!!handle} />
       {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id} open={open} triggerId={triggerId} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
       {open === undefined && defaultOpen && defaultTriggerId && <FirstTrigger id={id} triggerId={defaultTriggerId} />}
@@ -66,9 +67,9 @@ export function Popover({ id: given, handle, modal = false, open, defaultOpen = 
   );
 }
 
-export type PopoverTriggerProps = ButtonPartProps & { handle?: string; openOnHover?: boolean; delay?: number; closeDelay?: number };
+export type PopoverTriggerProps = ButtonPartProps & { payload?: unknown; handle?: string; openOnHover?: boolean; delay?: number; closeDelay?: number };
 
-export function PopoverTrigger({ handle, openOnHover = false, delay = 300, closeDelay = 0, nativeButton = true, disabled, "data-off": refused, "data-delay": wait, "data-close-delay": rest, render, style, children, ...props }: PopoverTriggerProps & { "data-off"?: string; "data-delay"?: number; "data-close-delay"?: number }) {
+export function PopoverTrigger({ handle, openOnHover = false, delay = 300, closeDelay = 0, nativeButton = true, payload, disabled, "data-off": refused, "data-delay": wait, "data-close-delay": rest, render, style, children, ...props }: PopoverTriggerProps & { "data-off"?: string; "data-delay"?: number; "data-close-delay"?: number }) {
   const root = $use(PopoverContext);
   const id = handle ?? root.id;
   if (!id) throw new Error("A trigger that stands outside its popover needs `handle`, the `handle` or `id` of the popover.");
@@ -86,6 +87,7 @@ export function PopoverTrigger({ handle, openOnHover = false, delay = 300, close
       use={nativeButton ? undefined : asButton}
       disabled={nativeButton && !!disabled}
       style={styled({ "--a-open": `--${id}` }, style)}
+      data-payload={written(payload)}
       data-popup={openOnHover ? id : undefined}
       aria-disabled={!nativeButton && disabled ? "true" : undefined}
       data-disabled={!nativeButton && disabled ? "" : undefined}

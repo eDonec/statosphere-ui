@@ -142,7 +142,7 @@ Models: `dialog.tsx` with `lib/modal.tsx` (a small behaviour beside the platform
 | `initialFocus={ref}`, `finalFocus={ref}` | the `id` of the element, or `false`. A function gets how the popup was opened or closed (`"mouse"`, `"touch"`, `"pen"`, `"keyboard"` or `""`) and gives an element, an `id`, `true` or `null` for what happens without it, or `false` or nothing for no move |
 | `sideOffset`, `alignOffset` with a function | the same |
 | `filter` of `Combobox` and `Command` with a function | the same |
-| `payload` on a trigger, and a function between the tags of the root | waits for `docs/upstream/function-child-given-state.md` |
+| `payload` on a trigger, and a function between the tags of the root | the same: the function writes one element, whose text follows `{ payload }`. State of the page goes in a component inside it |
 | `snapPoint`, `onSnapPointChange` of a drawer | the same: the popup sends `snap`, and `data-snap` holds the point of the page |
 | `defaultOpen` | the same: the behaviour opens it when the page has loaded |
 | `modal="trap-focus"` on a dialog | the same: not modal, and Tab goes round inside |

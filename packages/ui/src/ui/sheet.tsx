@@ -6,9 +6,9 @@ import type { Props } from "../lib/props";
 import type { ButtonPartProps, Render } from "../lib/slot";
 import { Button } from "./button";
 
-export type SheetProps = ModalRootProps;
+export type SheetProps<Payload = unknown> = ModalRootProps<Payload>;
 
-export function Sheet(props: SheetProps) {
+export function Sheet<Payload>(props: SheetProps<Payload>) {
   return <ModalRoot {...props} />;
 }
 

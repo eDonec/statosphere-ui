@@ -56,7 +56,7 @@ test.describe("rows that the page changes", () => {
     await expect.poll(async () => (await calls("highlight")).at(-1)).toEqual(["Zucchini"]);
   });
 
-  const load = (page: Page) => page.getByText("Load", { exact: true }).evaluate((button: HTMLElement) => button.click());
+  const load = (page: Page) => page.evaluate(() => dispatchEvent(new Event("change-rows")));
 
   test("a Combobox whose rows come after it opened compares only items that are there", async ({ page, visit, calls }) => {
     await visit("changing-rows/ComboboxLoaded");
@@ -91,7 +91,7 @@ test.describe("rows that the page changes", () => {
   test("an open Combobox whose rows all go says that there are none", async ({ page, visit }) => {
     await visit("changing-rows/ComboboxEmptied");
     await expect(page.getByRole("option")).toHaveCount(2);
-    await page.getByText("Empty", { exact: true }).evaluate((button: HTMLElement) => button.click());
+    await load(page);
     await expect(page.getByRole("option")).toHaveCount(0);
     await expect(page.getByText("None", { exact: true })).toBeVisible();
   });
@@ -105,5 +105,50 @@ test.describe("rows that the page changes", () => {
     await field.click();
     await expect(list(page)).toBeVisible();
     await expect(option(page, "Banana")).toBeVisible();
+  });
+
+  test("the text of a Combobox follows the new name of its value", async ({ page, visit }) => {
+    await visit("changing-rows/ComboboxRenamed");
+    const field = page.getByRole("combobox");
+    await expect(field).toHaveValue("Apple");
+    await button(page, "Rename").click();
+    await expect(field).toHaveValue("Apricot");
+    await button(page, "Rename again").click();
+    await expect(field).toHaveValue("Ambrosia");
+  });
+
+  test("the text of a trigger follows a new name of the row, a row that came later, and no value", async ({ page, visit }) => {
+    await visit("changing-rows/ComboboxRenamedInside");
+    const trigger = page.getByRole("combobox", { name: "Fruit" });
+    await expect(trigger).toHaveText("Apple");
+    await button(page, "Rename").click();
+    await expect(trigger).toHaveText("Apricot");
+    await button(page, "Choose c").click();
+    await expect(trigger).toHaveText("Cherry");
+    await button(page, "Clear").click();
+    await expect(trigger).toHaveText("");
+  });
+
+  test("a value that is its own text stays in the field while its rows come and go", async ({ page, visit }) => {
+    await visit("changing-rows/ComboboxTextLate");
+    const field = page.getByRole("combobox");
+    await expect(field).toHaveValue("banana");
+    for (const [press, count] of [["Load", 3], ["Load one", 1]] as const) {
+      await button(page, press).click();
+      await expect(page.locator("[role=option]")).toHaveCount(count);
+      await expect(field).toHaveValue("banana");
+    }
+  });
+
+  test("a Combobox that the page filters shows all rows again after a choice", async ({ page, visit }) => {
+    await visit("changing-rows/ComboboxFiltered");
+    const field = page.getByRole("combobox");
+    await field.click();
+    await page.keyboard.type("one");
+    await expect(option(page, "orange")).toHaveCount(0);
+    await option(page, "apple").click();
+    await expect(list(page)).toHaveCount(0);
+    await field.click();
+    await expect(option(page, "orange")).toBeVisible();
   });
 });

@@ -42,7 +42,6 @@ test.describe("an offset that the page works out", () => {
 
       test(`${name}: ${by.toLowerCase()}Offset reads the alignment that the popup took`, async ({ page, visit, calls }) => {
         await visit(`given-functions/${name}RightBy${by}`);
-        await restyle(page, "[data-testid=content]{height:120px!important}");
         await open(page, name, 100, 550);
         await expect.poll(async () => (await calls("data")).at(-1)).toEqual(["right", "end"]);
       });

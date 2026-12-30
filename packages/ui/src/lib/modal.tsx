@@ -6,6 +6,7 @@ import trapFocus from "../behaviours/trap-focus.client";
 import { type ClassValue, cn } from "./cn";
 import { FirstTrigger, Opening, type OpenProps } from "./opening";
 import { FocusBy, type FocusWish } from "./focus-by";
+import { Payload, type PayloadChildren, written } from "./payload";
 import type { Props } from "./props";
 import type { ButtonPartProps, Render } from "./slot";
 
@@ -21,16 +22,16 @@ export const Modal = $context<Root>();
 const Outside = $context<Root | null>(null);
 const Inside = $context<boolean>(false);
 
-export interface ModalRootProps extends OpenProps {
+export interface ModalRootProps<Payload = unknown> extends OpenProps {
   id?: string;
   handle?: string;
   defaultOpen?: boolean;
   modal?: boolean | "trap-focus";
   disablePointerDismissal?: boolean;
-  children?: Children;
+  children?: PayloadChildren<Payload>;
 }
 
-export function ModalRoot({ id: given, handle, modal = true, disablePointerDismissal = false, open, defaultOpen, triggerId, defaultTriggerId, onOpenChange, onOpenChangeComplete, children }: ModalRootProps) {
+export function ModalRoot<Given>({ id: given, handle, modal = true, disablePointerDismissal = false, open, defaultOpen, triggerId, defaultTriggerId, onOpenChange, onOpenChangeComplete, children }: ModalRootProps<Given>) {
   const own = $id();
   const id = given ?? handle ?? own;
   const nested = $use(Inside);
@@ -44,7 +45,7 @@ export function ModalRoot({ id: given, handle, modal = true, disablePointerDismi
   return (
     <Modal.Provider value={root}>
       <Outside.Provider value={root}>
-        <Inside.Provider value={true}>{children}</Inside.Provider>
+        <Inside.Provider value={true}>{typeof children === "function" ? <Payload id={id}>{children}</Payload> : children}</Inside.Provider>
       </Outside.Provider>
       {modal === "trap-focus" && <span hidden use={trapFocus.with({ of: id })} />}
       {modal === false && !disablePointerDismissal && <span hidden use={closeOnLeave.with({ of: id })} />}
@@ -54,9 +55,9 @@ export function ModalRoot({ id: given, handle, modal = true, disablePointerDismi
   );
 }
 
-export type ModalTriggerProps = ButtonPartProps & { handle?: string; modal?: boolean };
+export type ModalTriggerProps = ButtonPartProps & { payload?: unknown; handle?: string; modal?: boolean };
 
-export function ModalTrigger({ handle, modal, nativeButton = true, disabled, render, children, ...props }: ModalTriggerProps) {
+export function ModalTrigger({ handle, modal, nativeButton = true, payload, disabled, render, children, ...props }: ModalTriggerProps) {
   const root = $use(Outside);
   const id = handle ?? root?.id;
   if (!id) throw new Error("A trigger that stands outside its dialog needs `handle`, the `handle` or `id` of the dialog.");
@@ -73,6 +74,7 @@ export function ModalTrigger({ handle, modal, nativeButton = true, disabled, ren
       disabled={nativeButton && disabled}
       commandfor={id}
       command={command}
+      data-payload={written(payload)}
       aria-disabled={!nativeButton && disabled ? "true" : undefined}
       data-disabled={!nativeButton && disabled ? "" : undefined}
       tabindex={!nativeButton && disabled ? -1 : 0}

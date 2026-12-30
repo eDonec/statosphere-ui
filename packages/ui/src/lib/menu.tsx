@@ -7,6 +7,7 @@ import { type Placement, offsets, placed } from "./placement";
 import { FirstTrigger, Opening, type OpenProps } from "./opening";
 import { FocusBy, type FocusWish } from "./focus-by";
 import { OffsetBy } from "./offset-by";
+import { Payload, type PayloadChildren, written } from "./payload";
 import type { Props } from "./props";
 import { styled } from "./style";
 import type { ButtonPartProps, Render } from "./slot";
@@ -38,7 +39,7 @@ const RadioContext = $context.live<{ picked: Choice | null; asked: Choice | null
 
 const anchorOf = (id: string): string => `--${id}`;
 
-export interface MenuRootProps extends OpenProps {
+export interface MenuRootProps<Payload = unknown> extends OpenProps {
   id?: string;
   handle?: string;
   defaultOpen?: boolean;
@@ -48,10 +49,10 @@ export interface MenuRootProps extends OpenProps {
   highlightItemOnHover?: boolean;
   closeParentOnEsc?: boolean;
   orientation?: "horizontal" | "vertical";
-  children?: Children;
+  children?: PayloadChildren<Payload>;
 }
 
-export function MenuRoot({
+export function MenuRoot<Given>({
   id: given,
   handle,
   open,
@@ -68,7 +69,7 @@ export function MenuRoot({
   orientation = "vertical",
   atCursor = false,
   children,
-}: MenuRootProps & { atCursor?: boolean }) {
+}: MenuRootProps<Given> & { atCursor?: boolean }) {
   const own = $id();
   const id = given ?? handle ?? own;
   const bar = $use(MenuBar);
@@ -80,7 +81,7 @@ export function MenuRoot({
     >
       <Outside.Provider value={id}>
         <MenuTriggerId.Provider value={named}>
-          <MenuDisabled.Provider value={disabled || off}>{children}</MenuDisabled.Provider>
+          <MenuDisabled.Provider value={disabled || off}>{typeof children === "function" ? <Payload id={id}>{children}</Payload> : children}</MenuDisabled.Provider>
         </MenuTriggerId.Provider>
       </Outside.Provider>
       {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id} open={open} triggerId={triggerId} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
@@ -89,9 +90,9 @@ export function MenuRoot({
   );
 }
 
-export type MenuTriggerProps = ButtonPartProps & { handle?: string; openOnHover?: boolean; delay?: number; closeDelay?: number };
+export type MenuTriggerProps = ButtonPartProps & { payload?: unknown; handle?: string; openOnHover?: boolean; delay?: number; closeDelay?: number };
 
-export function MenuTrigger({ handle, nativeButton = true, openOnHover = false, delay, closeDelay, disabled = false, render, style, children, ...props }: MenuTriggerProps) {
+export function MenuTrigger({ handle, nativeButton = true, payload, openOnHover = false, delay, closeDelay, disabled = false, render, style, children, ...props }: MenuTriggerProps) {
   const around = $use(Outside);
   const id = handle ?? around;
   if (!id) throw new Error("A trigger that stands outside its menu needs `handle`, the `handle` or `id` of the menu.");
@@ -109,6 +110,7 @@ export function MenuTrigger({ handle, nativeButton = true, openOnHover = false, 
       aria-haspopup="menu"
       aria-expanded="false"
       popovertarget={id}
+      data-payload={written(payload)}
       style={styled({ "--a-open": anchorOf(id) }, style)}
       use={openOnHover ? menuHover.with({ of: id, delay, closeDelay }) : undefined}
       aria-disabled={!nativeButton && (disabled || off) ? "true" : undefined}

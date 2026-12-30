@@ -17,7 +17,7 @@
       "ported": "packages/ui/test/browser/hover-card.test.ts > Hover Card > a second trigger takes the open card over at once"
     },
     "<PreviewCard.Root /> > multiple triggers within Root > should set the payload and render content based on its value": {
-      "open": "docs/upstream/function-child-given-state.md"
+      "ported": "packages/ui/test/browser/payload.test.ts > HoverCardInside: shows the payload of the trigger under the pointer"
     },
     "<PreviewCard.Root /> > multiple triggers within Root > should close when the active trigger unmounts": {
       "ported": "packages/ui/test/browser/edges.test.ts > Hover Card closes when its trigger leaves the page"
@@ -54,7 +54,7 @@
       "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`."
     },
     "<PreviewCard.Root /> > multiple detached triggers > should set the payload and render content based on its value": {
-      "open": "docs/upstream/function-child-given-state.md"
+      "ported": "packages/ui/test/browser/payload.test.ts > HoverCardApart: shows the payload of the trigger under the pointer"
     },
     "<PreviewCard.Root /> > multiple detached triggers > should close when the active detached trigger unmounts": {
       "covered": [

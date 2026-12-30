@@ -8,7 +8,7 @@
       "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > a shared one moves to the trigger that is hovered or focused"
     },
     "<Tooltip.Root /> > multiple triggers within Root > should set the payload and render content based on its value": {
-      "open": "docs/upstream/function-child-given-state.md"
+      "ported": "packages/ui/test/browser/payload.test.ts > TooltipInside: shows the payload of the trigger under the pointer"
     },
     "<Tooltip.Root /> > multiple triggers within Root > should close when the active trigger unmounts": {
       "ported": "packages/ui/test/browser/edges.test.ts > Tooltip closes when its trigger leaves the page"
@@ -45,7 +45,7 @@
       "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`."
     },
     "<Tooltip.Root /> > multiple detached triggers > should set the payload and render content based on its value": {
-      "open": "docs/upstream/function-child-given-state.md"
+      "ported": "packages/ui/test/browser/payload.test.ts > TooltipApart: shows the payload of the trigger under the pointer"
     },
     "<Tooltip.Root /> > multiple detached triggers > should close when the active detached trigger unmounts": {
       "covered": [

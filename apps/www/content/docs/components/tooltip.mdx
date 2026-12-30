@@ -79,12 +79,13 @@ The root. It renders no element. `handle` is a name that triggers elsewhere on t
 
 ### TooltipTrigger
 
-A `<button>`, or the element in `render`. The delays are in milliseconds. In a `TooltipProvider` they are the ones of the provider, outside of one the tooltip waits 600. One outside of its `Tooltip` takes the same `handle`.
+A `<button>`, or the element in `render`. The delays are in milliseconds. In a `TooltipProvider` they are the ones of the provider, outside of one the tooltip waits 600. One outside of its `Tooltip` takes the same `handle`. `payload` is for a popup that several triggers share: a function between the tags of the root gets the payload of the trigger that opened it, as in `{({ payload }) => <TooltipContent>…</TooltipContent>}`.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `render` | `Render` | - |
 | `handle` | `string` | - |
+| `payload` | `unknown` | - |
 | `delay` | `number` | - |
 | `closeDelay` | `number` | - |
 | `closeOnClick` | `boolean` | `true` |

@@ -97,12 +97,13 @@ The root. It renders no element. It opens and closes with the `command` attribut
 
 ### DialogTrigger, DialogClose
 
-A `<button>`, or the element in `render`. A `DialogTrigger` outside of its `Dialog` takes the same `handle`.
+A `<button>`, or the element in `render`. A `DialogTrigger` outside of its `Dialog` takes the same `handle`. `payload` is for a popup that several triggers share: a function between the tags of the root gets the payload of the trigger that opened it, as in `{({ payload }) => <DialogContent>…</DialogContent>}`.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `render` | `Render` | - |
 | `handle` | `string` | - |
+| `payload` | `unknown` | - |
 
 ### DialogContent
 

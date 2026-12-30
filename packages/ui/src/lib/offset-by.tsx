@@ -32,9 +32,12 @@ export function OffsetBy({ id, side, align }: { id: string; side?: OffsetFunctio
     };
     const sizes = new ResizeObserver(place);
     const sides = new MutationObserver(place);
+    const soon = () => requestAnimationFrame(place);
+    popup.addEventListener("beforetoggle", soon);
     sizes.observe(popup);
     sides.observe(popup, { attributeFilter: ["data-side"] });
     return () => {
+      popup.removeEventListener("beforetoggle", soon);
       sizes.disconnect();
       sides.disconnect();
     };

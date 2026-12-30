@@ -5,9 +5,9 @@ import type { Props } from "../lib/props";
 import type { ButtonPartProps, Render } from "../lib/slot";
 import { Button, type ButtonProps, buttonVariants } from "./button";
 
-export type AlertDialogProps = Omit<ModalRootProps, "modal" | "disablePointerDismissal">;
+export type AlertDialogProps<Payload = unknown> = Omit<ModalRootProps<Payload>, "modal" | "disablePointerDismissal">;
 
-export function AlertDialog(props: AlertDialogProps) {
+export function AlertDialog<Payload>(props: AlertDialogProps<Payload>) {
   return <ModalRoot disablePointerDismissal {...props} />;
 }
 

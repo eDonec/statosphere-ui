@@ -27,7 +27,7 @@ import type { Render } from "../lib/slot";
 
 type Inset = { inset?: boolean };
 
-export function DropdownMenu(props: MenuRootProps) {
+export function DropdownMenu<Payload>(props: MenuRootProps<Payload>) {
   return <MenuRoot {...props} />;
 }
 

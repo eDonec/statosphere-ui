@@ -53,7 +53,7 @@ export default function HoverCardRtl() {
     <div class="grid gap-4">
       <div class="flex flex-wrap justify-center gap-2">
         {physicalSides.map((side) => (
-          <HoverCard>
+          <HoverCard key={side}>
             <HoverCardTrigger
               delay={10}
               closeDelay={100}
@@ -74,7 +74,7 @@ export default function HoverCardRtl() {
       </div>
       <div class="flex flex-wrap justify-center gap-2">
         {logicalSides.map((side) => (
-          <HoverCard>
+          <HoverCard key={side}>
             <HoverCardTrigger
               delay={10}
               closeDelay={100}

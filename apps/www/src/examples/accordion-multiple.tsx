@@ -25,7 +25,7 @@ export default function AccordionMultiple() {
   return (
     <Accordion multiple class="max-w-lg" defaultValue={["notifications"]}>
       {items.map((item) => (
-        <AccordionItem value={item.value}>
+        <AccordionItem key={item.value} value={item.value}>
           <AccordionTrigger>{item.trigger}</AccordionTrigger>
           <AccordionContent>{item.content}</AccordionContent>
         </AccordionItem>

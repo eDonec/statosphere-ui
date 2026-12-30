@@ -69,7 +69,7 @@ export default function SelectScrollable() {
         <SelectGroup>
           <SelectLabel>North America</SelectLabel>
           {northAmerica.map((item) => (
-            <SelectItem value={item.value}>
+            <SelectItem key={item.label} value={item.value}>
               {item.label}
             </SelectItem>
           ))}
@@ -77,7 +77,7 @@ export default function SelectScrollable() {
         <SelectGroup>
           <SelectLabel>Europe & Africa</SelectLabel>
           {europeAfrica.map((item) => (
-            <SelectItem value={item.value}>
+            <SelectItem key={item.label} value={item.value}>
               {item.label}
             </SelectItem>
           ))}
@@ -85,7 +85,7 @@ export default function SelectScrollable() {
         <SelectGroup>
           <SelectLabel>Asia</SelectLabel>
           {asia.map((item) => (
-            <SelectItem value={item.value}>
+            <SelectItem key={item.label} value={item.value}>
               {item.label}
             </SelectItem>
           ))}
@@ -93,7 +93,7 @@ export default function SelectScrollable() {
         <SelectGroup>
           <SelectLabel>Australia & Pacific</SelectLabel>
           {australiaPacific.map((item) => (
-            <SelectItem value={item.value}>
+            <SelectItem key={item.label} value={item.value}>
               {item.label}
             </SelectItem>
           ))}
@@ -101,7 +101,7 @@ export default function SelectScrollable() {
         <SelectGroup>
           <SelectLabel>South America</SelectLabel>
           {southAmerica.map((item) => (
-            <SelectItem value={item.value}>
+            <SelectItem key={item.label} value={item.value}>
               {item.label}
             </SelectItem>
           ))}

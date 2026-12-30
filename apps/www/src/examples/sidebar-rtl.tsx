@@ -254,7 +254,7 @@ export default function SidebarRtl() {
             <SidebarGroupLabel>{t.platform}</SidebarGroupLabel>
             <SidebarMenu>
               {navMain.map((item) => (
-                <Collapsible
+                <Collapsible key={item.title}
                   defaultOpen={item.isActive}
                   class="group/collapsible"
                 >
@@ -269,7 +269,7 @@ export default function SidebarRtl() {
                     <CollapsibleContent>
                       <SidebarMenuSub>
                         {item.items?.map((subItem) => (
-                          <SidebarMenuSubItem>
+                          <SidebarMenuSubItem key={subItem.title}>
                             <SidebarMenuSubButton
                               render={<a href={subItem.url} />}
                             >
@@ -288,7 +288,7 @@ export default function SidebarRtl() {
             <SidebarGroupLabel>{t.projects}</SidebarGroupLabel>
             <SidebarMenu>
               {projects.map((item) => (
-                <SidebarMenuItem>
+                <SidebarMenuItem key={item.name}>
                   <SidebarMenuButton render={<a href={item.url} />}>
                     <item.icon />
                     <span>{item.name}</span>

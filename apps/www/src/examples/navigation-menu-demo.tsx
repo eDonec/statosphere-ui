@@ -68,7 +68,7 @@ export default function NavigationMenuDemo() {
           <NavigationMenuContent>
             <ul class="grid w-[400px] gap-2 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
               {components.map((component) => (
-                <ListItem title={component.title} href={component.href}>
+                <ListItem key={component.title} title={component.title} href={component.href}>
                   {component.description}
                 </ListItem>
               ))}

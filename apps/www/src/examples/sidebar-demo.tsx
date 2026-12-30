@@ -242,7 +242,7 @@ function TeamSwitcher({
                 Teams
               </DropdownMenuLabel>
               {teams.map((team, index) => (
-                <DropdownMenuItem
+                <DropdownMenuItem key={team.name}
                   onClick={() => (active = index)}
                   class="gap-2 p-2"
                 >
@@ -291,7 +291,7 @@ function NavMain({
       <SidebarGroupLabel>Platform</SidebarGroupLabel>
       <SidebarMenu>
         {items.map((item) => (
-          <Collapsible
+          <Collapsible key={item.title}
             defaultOpen={item.isActive}
             class="group/collapsible"
           >
@@ -306,7 +306,7 @@ function NavMain({
               <CollapsibleContent>
                 <SidebarMenuSub>
                   {item.items?.map((subItem) => (
-                    <SidebarMenuSubItem>
+                    <SidebarMenuSubItem key={subItem.title}>
                       <SidebarMenuSubButton render={<a href={subItem.url} />}>
                         <span>{subItem.title}</span>
                       </SidebarMenuSubButton>
@@ -336,7 +336,7 @@ function NavProjects({
       <SidebarGroupLabel>Projects</SidebarGroupLabel>
       <SidebarMenu>
         {projects.map((item) => (
-          <SidebarMenuItem>
+          <SidebarMenuItem key={item.name}>
             <SidebarMenuButton render={<a href={item.url} />}>
               <item.icon />
               <span>{item.name}</span>

@@ -47,7 +47,7 @@ export default function TooltipRtl() {
     <div class="grid gap-4">
       <div class="flex flex-wrap justify-center gap-2">
         {physicalSides.map((side) => (
-          <Tooltip>
+          <Tooltip key={side}>
             <TooltipTrigger render={<Button variant="outline" />}>
               {t[side]}
             </TooltipTrigger>
@@ -59,7 +59,7 @@ export default function TooltipRtl() {
       </div>
       <div class="flex flex-wrap justify-center gap-2">
         {logicalSides.map((side) => (
-          <Tooltip>
+          <Tooltip key={side}>
             <TooltipTrigger render={<Button variant="outline" />}>
               {t[side]}
             </TooltipTrigger>

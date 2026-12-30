@@ -27,7 +27,7 @@ export default function SelectDemo() {
         <SelectGroup>
           <SelectLabel>Fruits</SelectLabel>
           {items.map((item) => (
-            <SelectItem value={item.value}>
+            <SelectItem key={item.label} value={item.value}>
               {item.label}
             </SelectItem>
           ))}

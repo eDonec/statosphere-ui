@@ -23,7 +23,7 @@ export default function DialogScrollableContent() {
         </DialogHeader>
         <div class="-mx-4 no-scrollbar max-h-[50vh] overflow-y-auto px-4">
           {Array.from({ length: 10 }).map((_, index) => (
-            <p class="mb-4 leading-normal">
+            <p key={index} class="mb-4 leading-normal">
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
               eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
               enim ad minim veniam, quis nostrud exercitation ullamco laboris

@@ -24,7 +24,7 @@ export default function FieldSelect() {
         <SelectContent>
           <SelectGroup>
             {items.map((item) => (
-              <SelectItem value={item.value}>{item.label}</SelectItem>
+              <SelectItem key={item.label} value={item.value}>{item.label}</SelectItem>
             ))}
           </SelectGroup>
         </SelectContent>

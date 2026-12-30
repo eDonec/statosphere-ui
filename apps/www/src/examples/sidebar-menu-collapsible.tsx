@@ -155,7 +155,7 @@ export default function AppSidebar() {
             <SidebarGroupContent>
               <SidebarMenu>
                 {items.map((item, index) => (
-                  <Collapsible
+                  <Collapsible key={index}
                     class="group/collapsible"
                     defaultOpen={index === 0}
                   >

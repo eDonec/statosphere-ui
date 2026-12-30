@@ -85,7 +85,7 @@ export default function SelectRtl() {
         <SelectGroup>
           <SelectLabel>{t.fruits}</SelectLabel>
           {fruits.map((item) => (
-            <SelectItem value={item.value}>
+            <SelectItem key={item.label} value={item.value}>
               {item.label}
             </SelectItem>
           ))}
@@ -94,7 +94,7 @@ export default function SelectRtl() {
         <SelectGroup>
           <SelectLabel>{t.vegetables}</SelectLabel>
           {vegetables.map((item) => (
-            <SelectItem value={item.value}>
+            <SelectItem key={item.label} value={item.value}>
               {item.label}
             </SelectItem>
           ))}

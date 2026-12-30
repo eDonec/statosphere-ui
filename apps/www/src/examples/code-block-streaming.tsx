@@ -110,7 +110,7 @@ async function StreamingBlock({ block }: { block: (typeof blocks)[number] }) {
       )}
       <CodeBlockContent lineNumbers={block.lineNumbers}>
         {lines.map((line, index) => (
-          <CodeBlockLine variant={getVariant(index)}>{line}</CodeBlockLine>
+          <CodeBlockLine key={index} variant={getVariant(index)}>{line}</CodeBlockLine>
         ))}
       </CodeBlockContent>
     </CodeBlock>

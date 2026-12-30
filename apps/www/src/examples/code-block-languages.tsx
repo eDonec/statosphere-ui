@@ -46,7 +46,7 @@ export default function CodeBlockLanguages() {
   return (
     <div class="flex w-full max-w-md flex-col gap-4">
       {samples.map((sample) => (
-        <CodeBlock>
+        <CodeBlock key={sample.language}>
           <CodeBlockHeader>
             <CodeBlockTitle>{sample.title}</CodeBlockTitle>
           </CodeBlockHeader>

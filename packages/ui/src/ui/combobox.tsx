@@ -223,7 +223,7 @@ export function ComboboxValue({ placeholder, children }: ComboboxValueProps) {
 
 export type ComboboxTriggerProps = ButtonPartProps;
 
-export function ComboboxTrigger({ class: look, id: own, disabled, nativeButton = true, render, children, type, ...props }: ComboboxTriggerProps) {
+export function ComboboxTrigger({ class: look, id: own, disabled, nativeButton = true, render, style, children, type, ...props }: ComboboxTriggerProps) {
   const { id, parts, picked } = $use(ComboboxContext);
   const { key } = $use(ComboboxText);
   const { disabled: off, readOnly, required } = $use(ComboboxField);
@@ -244,7 +244,7 @@ export function ComboboxTrigger({ class: look, id: own, disabled, nativeButton =
       popovertarget={id}
       use={nativeButton ? undefined : asButton}
       disabled={nativeButton && !!(disabled ?? off)}
-      style={parts.outside ? undefined : { "--a-open": `--${id}` }}
+      style={parts.outside ? style : styled({ "--a-open": `--${id}` }, style)}
       aria-disabled={!nativeButton && (disabled ?? off) ? "true" : undefined}
       data-disabled={!nativeButton && (disabled ?? off) ? "" : undefined}
       tabindex={parts.outside ? -1 : nativeButton ? undefined : (disabled ?? off) ? -1 : 0}
@@ -290,7 +290,7 @@ export function ComboboxClear({ class: look, disabled, tabindex = -1, ...props }
   );
 }
 
-function Control({ render, inside = false, id: own, disabled, ...props }: Omit<Props<"input">, "disabled" | "id"> & { render?: Render; inside?: boolean; id?: string; disabled?: boolean }) {
+function Control({ render, inside = false, id: own, disabled, style, ...props }: Omit<Props<"input">, "disabled" | "id"> & { render?: Render; inside?: boolean; id?: string; disabled?: boolean }) {
   const { id, parts, text } = $use(ComboboxContext);
   const { disabled: off, readOnly, required } = $use(ComboboxField);
   if (!inside) {
@@ -316,7 +316,7 @@ function Control({ render, inside = false, id: own, disabled, ...props }: Omit<P
       aria-readonly={readOnly || undefined}
       data-input-of={id}
       readonly={readOnly}
-      style={inside || parts.chips ? undefined : { "--a-open": `--${id}` }}
+      style={inside || parts.chips ? style : styled({ "--a-open": `--${id}` }, style)}
       {...props}
       disabled={disabled ?? off}
     />

@@ -137,6 +137,7 @@ export function ModalOverlay({ class: look, forceRender = false, render, childre
       hidden={!modal}
       commandfor={dismissable ? id : undefined}
       command={dismissable ? "close" : undefined}
+      use={render && dismissable ? asButton : undefined}
       {...props}
       class={cn("cursor-auto outline-none", look, nested && !forceRender && "opacity-0")}
     >

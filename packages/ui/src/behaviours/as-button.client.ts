@@ -2,6 +2,7 @@ import { command } from "./command";
 import refusePress from "./refuse-press.client";
 
 export default (element: HTMLElement) => {
+  if (element.localName === "button") return;
   const stop = new AbortController();
   const on = <Name extends "click" | "keydown" | "keyup" | "pointerdown">(type: Name, run: (event: HTMLElementEventMap[Name]) => void): void =>
     element.addEventListener(type, run, { signal: stop.signal });

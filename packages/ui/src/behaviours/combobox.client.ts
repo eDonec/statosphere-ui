@@ -91,7 +91,10 @@ export default (popup: HTMLElement, { plain, auto, still, quiet, whole, inline, 
     const { sieve } = store as Sieved;
     const fits = (option: HTMLElement): boolean => !query || (sieve ? sieve(valueOf(option.dataset.value!, option), query) : contains(labelOf(option.dataset.value!, option), query, sorter()));
     let left = Number(store.dataset.limit ?? -1);
-    if (!whole || left >= 0) for (const option of options()) option.hidden = left === 0 || !(fits(option) && left--);
+    if (!whole || left >= 0) for (const option of options()) {
+      const hide = left === 0 || !(fits(option) && left--);
+      if (option.hidden !== hide) option.hidden = hide;
+    }
     for (const group of list.querySelectorAll<HTMLElement>("[role=group]")) group.hidden = !group.querySelector("[role=option]:not([hidden])");
     const none = !visible().length;
     for (const part of [popup, list, input, ...triggers]) part.toggleAttribute("data-empty", none);

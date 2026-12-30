@@ -1,0 +1,160 @@
+name: Browser tests with another compiler
+
+# The commits stand in .github/full-sets/browser.json: a push that changes it starts the set.
+on:
+  push:
+    branches: [ci/full-sets]
+    paths: [.github/full-sets/browser*, .github/workflows/port-browser.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: port-browser-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      port: ${{ steps.refs.outputs.port }}
+      compiler: ${{ steps.refs.outputs.compiler }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: refs
+        run: node -p "const { port, compiler } = JSON.parse(fs.readFileSync('.github/full-sets/browser.json')); 'port=' + port + '\ncompiler=' + compiler" >> "$GITHUB_OUTPUT"
+      - id: plan
+        run: node .github/full-sets/browser-plan.mjs matrix >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ steps.refs.outputs.port }}
+          path: port
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+        working-directory: port
+      - run: |
+          .github/full-sets/pack.sh ${{ steps.refs.outputs.compiler }} "$PWD/packed"
+          .github/full-sets/use.sh port packed/statosphere.tgz
+      - run: npm run build:cases
+        working-directory: port
+      - run: tar czf packed/cases.tgz -C port packages/ui/test/site/dist packages/ui/test/site/src/cases/index.ts
+      - uses: actions/upload-artifact@v5
+        with:
+          name: packed
+          path: packed
+
+  site:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
+      options: --user 1001 --ipc=host --init
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.build.outputs.port }}
+          path: port
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/download-artifact@v5
+        with:
+          name: packed
+          path: packed
+      - run: npm ci --no-audit --no-fund && ../.github/full-sets/use.sh . ../packed/statosphere.tgz
+        working-directory: port
+      - run: npm run check
+        working-directory: port
+      - run: npm run build
+        working-directory: port
+      - if: always()
+        run: npm run test:unit
+        working-directory: port
+      - if: always()
+        run: npm run test:www -- --trace retain-on-failure
+        working-directory: port
+      - uses: actions/upload-artifact@v5
+        if: failure()
+        with:
+          name: site-traces
+          path: port/test-results/www
+
+  browser:
+    needs: build
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
+      options: --user 1001 --ipc=host --init
+    defaults:
+      run:
+        shell: bash
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.build.outputs.matrix) }}
+    env:
+      ENGINES: ${{ matrix.engine }}
+      MOTION: ${{ matrix.motion }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.build.outputs.port }}
+          path: port
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/download-artifact@v5
+        with:
+          name: packed
+          path: packed
+      - run: |
+          npm ci --no-audit --no-fund
+          ../.github/full-sets/use.sh . ../packed/statosphere.tgz
+          tar xzf ../packed/cases.tgz
+        working-directory: port
+      - id: first
+        working-directory: port
+        run: |
+          export PLAYWRIGHT_JSON_OUTPUT_FILE="$GITHUB_WORKSPACE/out/first.json"
+          npx playwright test -c packages/ui/playwright.config.ts --trace retain-on-failure --reporter=dot,json,$PWD/packages/ui/test/waiting.ts ${{ matrix.options }}
+      - if: failure() && steps.first.outcome == 'failure'
+        working-directory: port
+        run: |
+          cp -r test-results/browser "$GITHUB_WORKSPACE/out/traces"
+          export PLAYWRIGHT_JSON_OUTPUT_FILE="$GITHUB_WORKSPACE/out/alone.json"
+          npx playwright test -c packages/ui/playwright.config.ts --last-failed --workers=1 --trace retain-on-failure --reporter=list,json
+      - id: name
+        if: always()
+        run: echo "name=$(echo '${{ matrix.name }}' | tr ' ' '-')" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: browser-${{ steps.name.outputs.name }}
+          path: out
+
+  summary:
+    needs: [build, site, browser]
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          path: results
+          pattern: browser-*
+      - run: node .github/full-sets/browser-summary.mjs results "The port at ${{ needs.build.outputs.port }} with the compiler at ${{ needs.build.outputs.compiler }}; site job ${{ needs.site.result }}"

@@ -99,4 +99,42 @@ test.describe("parts whose value a row holds", () => {
     await expect(row(page, 1).getByRole("combobox")).toHaveValue("Rome");
     await expect(said(page, 0)).toHaveText("");
   });
+
+  test("a Select shows the value of its row and follows it", async ({ page, visit }) => {
+    await visit("holding-rows/SelectHeld");
+    await grow(page);
+    const box = (at: number): Locator => row(page, at).getByRole("combobox");
+    await expect(box(0)).toHaveText("Pick a city");
+    await expect(box(0)).toHaveAttribute("data-placeholder", "");
+    await expect(box(1)).toHaveText("Rome");
+    await expect(box(1)).not.toHaveAttribute("data-placeholder");
+    await box(1).click();
+    await expect(page.getByRole("option", { name: "Rome" })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByRole("option", { name: "Paris" })).toHaveAttribute("aria-selected", "false");
+    await page.getByRole("option", { name: "Paris" }).click();
+    await expect(said(page, 1)).toHaveText("p");
+    await expect(box(1)).toHaveText("Paris");
+    await expect(said(page, 0)).toHaveText("none");
+    await button(page, "Set all").click();
+    for (const at of [0, 1]) await expect(box(at)).toHaveText("Oslo");
+    await button(page, "Set all").click();
+    for (const at of [0, 1]) await expect(box(at)).toHaveText("Pick a city");
+    await button(page, "Add").click();
+    await expect(box(2)).toHaveText("Rome");
+  });
+
+  test("a Select of several values shows those of its row in their order", async ({ page, visit }) => {
+    await visit("holding-rows/SelectManyHeld");
+    await grow(page);
+    const box = (at: number): Locator => row(page, at).getByRole("combobox");
+    await expect(box(0)).toHaveText("Pick cities");
+    await expect(box(1)).toHaveText("Rome, Paris");
+    await box(1).click();
+    await page.getByRole("option", { name: "Oslo" }).click();
+    await expect(said(page, 1)).toHaveText("rpo");
+    await expect(box(1)).toHaveText("Rome, Paris, Oslo");
+    await page.keyboard.press("Escape");
+    await button(page, "Set all").click();
+    for (const at of [0, 1]) await expect(box(at)).toHaveText("Oslo");
+  });
 });

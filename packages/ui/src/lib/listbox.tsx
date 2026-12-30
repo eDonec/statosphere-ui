@@ -31,6 +31,10 @@ export function nameIn(value: unknown, names: Readonly<Record<string, string>>):
   return own === undefined ? names[keyOf(value)] : isText(own) ? `${own}` : "";
 }
 
+export type Held = string | number | boolean | null;
+
+export const listed = (value: unknown, multiple: boolean): readonly Held[] => (multiple ? ((value ?? []) as readonly Held[]) : value === null ? [] : [value as Held]);
+
 export const isText = (label: unknown): label is string | number => typeof label === "string" || typeof label === "number";
 
 export const jsonOf = (value: unknown): string | undefined =>
@@ -40,9 +44,11 @@ export const textOf = (label: unknown, key: string): string => (isText(label) ? 
 
 export type Change<Value> = (value: Value, event: Event) => void;
 
-interface StoreProps extends Pick<Props<"select">, "name" | "form" | "autocomplete" | "required" | "disabled" | "multiple"> {
+export type Stored = readonly { key: string; label: string; json?: string }[];
+
+export interface StoreProps extends Pick<Props<"select">, "name" | "form" | "autocomplete" | "required" | "disabled" | "multiple"> {
   id: string;
-  first: readonly { key: string; label: string; json?: string }[];
+  first: Stored;
   value?: string | null;
   open?: boolean | null;
   onValueChange?: Change<never>;
@@ -55,6 +61,7 @@ interface StoreProps extends Pick<Props<"select">, "name" | "form" | "autocomple
 }
 
 export function ChoiceStore({ first, value = null, open = null, onValueChange, onOpenChange, onOpenChangeComplete, input = null, limit, onInputValueChange, onItemHighlighted, ...props }: StoreProps) {
+  let once = $state(first);
   return (
     <select
       {...props}
@@ -71,7 +78,7 @@ export function ChoiceStore({ first, value = null, open = null, onValueChange, o
       onInput={(event) => onInputValueChange?.((event as unknown as CustomEvent<string>).detail, event)}
       onSelect={(event) => onItemHighlighted?.((event as unknown as CustomEvent<never>).detail, event)}
     >
-      {first.map((one) => (
+      {once.map((one) => (
         <option key={one.key} value={one.key} label={one.label} data-json={one.json} selected />
       ))}
     </select>

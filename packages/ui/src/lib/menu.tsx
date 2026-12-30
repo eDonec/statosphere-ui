@@ -77,7 +77,7 @@ export function MenuRoot<Given>({
   const named: Named = {};
   return (
     <MenuContext.Provider
-      value={{ id, apart: !!handle, modal: bar?.modal ?? modal, atCursor, lying: orientation === "horizontal", begin: open === undefined && defaultOpen, marks: { "data-still": loopFocus ? undefined : "", "data-plain": highlightItemOnHover ? undefined : "", "data-escape-all": closeParentOnEsc ? "" : undefined } }}
+      value={{ id, apart: !!handle, modal: bar?.modal ?? modal, atCursor, lying: orientation === "horizontal", begin: open === undefined && !!defaultOpen, marks: { "data-still": loopFocus ? undefined : "", "data-plain": highlightItemOnHover ? undefined : "", "data-escape-all": closeParentOnEsc ? "" : undefined } }}
     >
       <Outside.Provider value={id}>
         <MenuTriggerId.Provider value={named}>

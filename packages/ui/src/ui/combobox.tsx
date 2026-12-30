@@ -1,6 +1,7 @@
 import asButton from "../behaviours/as-button.client";
 import { type Children, Slot } from "statosphere";
 import combobox, { type ComboboxOptions } from "../behaviours/combobox.client";
+import noText from "../behaviours/no-text.client";
 import shield from "../behaviours/shield.client";
 import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
@@ -330,7 +331,7 @@ function Control({ render, inside = false, id: own, disabled, style, ...props }:
 function Keys() {
   const { parts, options } = $use(ComboboxContext);
   if (parts.field) return null;
-  return <Control inside class="sr-only" maxlength={0} tabindex={-1} aria-autocomplete="none" aria-labelledby={options.inline ? undefined : parts.control} />;
+  return <Control render={<input use={noText} />} inside class="sr-only" maxlength={0} tabindex={-1} aria-autocomplete="none" aria-labelledby={options.inline ? undefined : parts.control} />;
 }
 
 export type ComboboxInputProps = { render?: Render } & Omit<Props<"input">, "disabled" | "id"> & { id?: string; disabled?: boolean; showTrigger?: boolean; showClear?: boolean };

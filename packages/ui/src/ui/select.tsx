@@ -162,7 +162,8 @@ export function SelectTrigger({ class: look, size = "default", nativeButton = tr
   labels.trigger = String(own ?? labels.trigger);
   return (
     <Slot
-      of={render ?? <button type="button" />}
+      of={render ?? <button />}
+      type={render ? undefined : "button"}
       role="combobox"
       id={labels.trigger}
       aria-haspopup="listbox"

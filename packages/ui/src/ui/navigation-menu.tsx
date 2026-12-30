@@ -102,7 +102,8 @@ export function NavigationMenuTrigger({ class: look, disabled = false, nativeBut
   const value = $use(Item);
   return (
     <Slot
-      of={render ?? <button type="button" />}
+      of={render ?? <button />}
+      type={render ? undefined : "button"}
       data-slot="navigation-menu-trigger"
       data-value={value}
       role={nativeButton ? undefined : "button"}

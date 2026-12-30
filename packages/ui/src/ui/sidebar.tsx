@@ -259,7 +259,7 @@ const action =
 export function SidebarGroupAction({ class: look, render, children, ...props }: Props<"button"> & { render?: Render }) {
   const own = cn("cn-sidebar-group-action aspect-square", action, look);
   return (
-    <Slot of={render ?? <button type="button" />} data-slot="sidebar-group-action" data-sidebar="group-action" {...props} class={own}>
+    <Slot of={render ?? <button />} type={render ? undefined : "button"} data-slot="sidebar-group-action" data-sidebar="group-action" {...props} class={own}>
       {children}
     </Slot>
   );
@@ -324,7 +324,7 @@ function MenuButton({
 }: Omit<SidebarMenuButtonProps, "tooltip">) {
   const own = cn(base, look);
   return (
-    <Slot of={render ?? <button type="button" />} data-slot="sidebar-menu-button" data-sidebar="menu-button" data-size={size} {...props} data-active={isActive || undefined} class={`${own} ${looks.variant[variant]} ${looks.size[size]}`}>
+    <Slot of={render ?? <button />} type={render ? undefined : "button"} data-slot="sidebar-menu-button" data-sidebar="menu-button" data-size={size} {...props} data-active={isActive || undefined} class={`${own} ${looks.variant[variant]} ${looks.size[size]}`}>
       {children}
     </Slot>
   );
@@ -339,7 +339,7 @@ export function SidebarMenuAction({ class: look, render, showOnHover = false, ch
     look,
   );
   return (
-    <Slot of={render ?? <button type="button" />} data-slot="sidebar-menu-action" data-sidebar="menu-action" {...props} class={own}>
+    <Slot of={render ?? <button />} type={render ? undefined : "button"} data-slot="sidebar-menu-action" data-sidebar="menu-action" {...props} class={own}>
       {children}
     </Slot>
   );

@@ -230,7 +230,8 @@ export function ComboboxTrigger({ class: look, id: own, disabled, nativeButton =
   if (!parts.outside) parts.control = String(own ?? parts.control);
   return (
     <Slot
-      of={render ?? <button type="button" />}
+      of={render ?? <button />}
+      type={render ? undefined : "button"}
       id={(own as string | undefined) ?? (parts.outside ? undefined : parts.control)}
       role={parts.outside ? (nativeButton ? undefined : "button") : "combobox"}
       aria-expanded="false"

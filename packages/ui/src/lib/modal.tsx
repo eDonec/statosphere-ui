@@ -63,7 +63,8 @@ export function ModalTrigger({ handle, modal, nativeButton = true, disabled, ren
   const command = (modal ?? (handle ? true : root!.modal)) ? "show-modal" : "toggle-popover";
   return (
     <Slot
-      of={render ?? <button type="button" />}
+      of={render ?? <button />}
+      type={render ? undefined : "button"}
       aria-haspopup="dialog"
       aria-expanded="false"
       aria-controls={id}
@@ -86,7 +87,8 @@ export function ModalClose({ nativeButton = true, disabled, render, children, ..
   const { id, modal } = $use(Modal);
   return (
     <Slot
-      of={render ?? <button type="button" />}
+      of={render ?? <button />}
+      type={render ? undefined : "button"}
       role={nativeButton ? undefined : "button"}
       use={nativeButton ? undefined : asButton}
       disabled={nativeButton && disabled}
@@ -132,7 +134,8 @@ export function ModalOverlay({ class: look, forceRender = false, render, childre
   const { id, modal, dismissable, nested } = $use(Modal);
   return (
     <Slot
-      of={render ?? <button type="button" />}
+      of={render ?? <button />}
+      type={render ? undefined : "button"}
       tabindex={-1}
       aria-hidden="true"
       hidden={!modal}

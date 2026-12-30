@@ -74,4 +74,19 @@ describe("render", () => {
     const [button] = html.match(/<button[^>]*>/)!;
     for (const part of [/ popovertarget="/, / data-popup="/, /--a-over:--[^;]+,;/, /--a-open:--/]) assert.match(button, part);
   });
+
+  const buttons: Record<string, (given: { type?: "submit" }) => JSX.Element> = {
+    Button: (given) => <Button {...given}>Text</Button>,
+    DialogTrigger: (given) => <Dialog><DialogTrigger {...given}>Text</DialogTrigger></Dialog>,
+    DialogClose: (given) => <Dialog><DialogContent showCloseButton={false}><DialogClose {...given}>Text</DialogClose></DialogContent></Dialog>,
+    DropdownMenuTrigger: (given) => <DropdownMenu><DropdownMenuTrigger {...given}>Text</DropdownMenuTrigger></DropdownMenu>,
+    SidebarMenuButton: (given) => <SidebarProvider><SidebarMenuButton {...given}>Text</SidebarMenuButton></SidebarProvider>,
+    TooltipTrigger: (given) => <Tooltip><TooltipTrigger {...given}>Text</TooltipTrigger></Tooltip>,
+  };
+  for (const [name, part] of Object.entries(buttons))
+    test(`${name} is of type button, or of the type that the page gives`, async () => {
+      const typeOf = (html: string): string | undefined => /<button(?=[^>]*data-slot)[^>]* type="(\w+)"[^>]*>(?:<!--.*?-->)*Text/.exec(html)?.[1];
+      assert.equal(typeOf((await render(part({ type: "submit" }))).html), "submit");
+      assert.equal(typeOf((await render(part({}))).html), "button");
+    });
 });

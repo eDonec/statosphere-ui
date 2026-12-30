@@ -47,7 +47,8 @@ export function Toggle({
   const fixed = cn(base, look);
   return (
     <Slot
-      of={render ?? <button type="button" />}
+      of={render ?? <button />}
+      type={render ? undefined : "button"}
       data-slot="toggle"
       {...props}
       aria-pressed={on}

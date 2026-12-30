@@ -76,7 +76,8 @@ export function PopoverTrigger({ handle, openOnHover = false, delay = 300, close
   if (!handle) count(all, openOnHover);
   return (
     <Slot
-      of={render ?? <button type="button" />}
+      of={render ?? <button />}
+      type={render ? undefined : "button"}
       data-slot="popover-trigger"
       aria-haspopup="dialog"
       aria-expanded="false"

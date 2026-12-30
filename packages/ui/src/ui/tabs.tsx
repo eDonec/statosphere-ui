@@ -109,7 +109,8 @@ export function TabsTrigger({ class: look, value, disabled = false, nativeButton
   const leads = $derived(claim(first, value, disabled));
   return (
     <Slot
-      of={render ?? <button type="button" />}
+      of={render ?? <button />}
+      type={render ? undefined : "button"}
       role="tab"
       use={nativeButton ? undefined : asButton}
       id={idOf(id, "tab", value)}

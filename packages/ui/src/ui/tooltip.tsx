@@ -73,7 +73,8 @@ export function TooltipTrigger({ handle, delay, closeDelay, closeOnClick = true,
   const group = $use(TooltipGroup);
   return (
     <Slot
-      of={render ?? <button type="button" />}
+      of={render ?? <button />}
+      type={render ? undefined : "button"}
       data-slot="tooltip-trigger"
       data-popup={id}
       data-delay={delay ?? group?.delay ?? 600}

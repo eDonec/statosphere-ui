@@ -51,7 +51,8 @@ export function Button({
   const own = cn(base, look);
   return (
     <Slot
-      of={render ?? <button type="button" />}
+      of={render ?? <button />}
+      type={render ? undefined : "button"}
       data-slot="button"
       role={nativeButton ? undefined : "button"}
       use={nativeButton ? (focusableWhenDisabled ? refusePress : undefined) : asButton}

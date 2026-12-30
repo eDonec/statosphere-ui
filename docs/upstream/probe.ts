@@ -43,16 +43,6 @@ const shared: Record<string, string> = {
 
 const press = (on: Page, name: string) => on.getByRole("button", { name, exact: true }).first().click();
 
-const early = async (on: Page, address: string) => {
-  let release = () => {};
-  const held = new Promise<void>((done) => (release = done));
-  await on.route("**/*.js", (route) => held.then(() => route.continue()));
-  await on.goto(address, { waitUntil: "commit" });
-  await on.locator("input").click();
-  release();
-  await on.waitForTimeout(1000);
-};
-
 const slow = async (on: Page, address: string) => {
   await on.route("**/*.js", (route) => new Promise((done) => setTimeout(done, 150)).then(() => route.continue()));
   await on.goto(address);

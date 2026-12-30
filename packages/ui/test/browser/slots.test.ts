@@ -87,3 +87,23 @@ test.describe("a part that hands its attributes on", () => {
     await expect(page.getByRole("dialog")).toBeVisible();
   });
 });
+
+for (const name of ["TipOnPopover", "TipOnMenu", "TipOnDialog"])
+  test(`${name}: one button shows its tooltip under the pointer and opens its popup when it is pressed`, async ({ page, visit }) => {
+    await visit(`slots/${name}`);
+    const button = page.locator("[data-slot$=-trigger]");
+    const [tip, content] = [page.getByTestId("tip"), page.getByTestId("content")];
+    await expect(button).toHaveCount(1);
+    for (let round = 0; round < 2; round += 1) {
+      await button.hover();
+      await expect(tip).toBeVisible();
+      await expect(content).toBeHidden();
+      await button.click();
+      await expect(content).toBeVisible();
+      await expect(tip).toBeHidden();
+      await expect(button).toHaveAttribute("aria-expanded", "true");
+      await page.keyboard.press("Escape");
+      await expect(content).toBeHidden();
+      await page.mouse.move(0, 0);
+    }
+  });

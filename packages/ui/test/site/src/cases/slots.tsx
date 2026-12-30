@@ -1,6 +1,9 @@
 import { Button } from "@statosphere/ui/button";
 import { Combobox, ComboboxContent, ComboboxInput, ComboboxItem, ComboboxList, ComboboxTrigger } from "@statosphere/ui/combobox";
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@statosphere/ui/dialog";
 import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from "@statosphere/ui/drawer";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@statosphere/ui/dropdown-menu";
+import { Popover, PopoverContent, PopoverTrigger } from "@statosphere/ui/popover";
 import { ScrollArea } from "@statosphere/ui/scroll-area";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@statosphere/ui/tooltip";
 import { record } from "../record";
@@ -102,5 +105,31 @@ export const ComboboxPopupId = () => (
       <ComboboxTrigger aria-label="Fruit" />
       <ComboboxContent render={<div id="custom-render-id" />}><ComboboxInput showTrigger={false} aria-label="Search" /><ComboboxList><ComboboxItem value="Apple">Apple</ComboboxItem></ComboboxList></ComboboxContent>
     </Combobox>
+  </div>
+);
+
+const tip = <TooltipContent data-testid="tip">Tip</TooltipContent>;
+export const TipOnPopover = () => (
+  <div class="p-40">
+    <Popover>
+      <Tooltip><TooltipTrigger delay={0} render={<PopoverTrigger render={<Button />} />}>Open</TooltipTrigger>{tip}</Tooltip>
+      <PopoverContent data-testid="content">Content</PopoverContent>
+    </Popover>
+  </div>
+);
+export const TipOnMenu = () => (
+  <div class="p-40">
+    <DropdownMenu>
+      <Tooltip><TooltipTrigger delay={0} render={<DropdownMenuTrigger render={<Button />} />}>Open</TooltipTrigger>{tip}</Tooltip>
+      <DropdownMenuContent data-testid="content"><DropdownMenuItem>Item</DropdownMenuItem></DropdownMenuContent>
+    </DropdownMenu>
+  </div>
+);
+export const TipOnDialog = () => (
+  <div class="p-40">
+    <Dialog>
+      <Tooltip><TooltipTrigger delay={0} render={<DialogTrigger render={<Button />} />}>Open</TooltipTrigger>{tip}</Tooltip>
+      <DialogContent data-testid="content"><DialogTitle>Title</DialogTitle></DialogContent>
+    </Dialog>
   </div>
 );

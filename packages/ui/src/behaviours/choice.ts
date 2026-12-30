@@ -1,3 +1,4 @@
+import { write as patch } from "../lib/write";
 import { ended } from "./ended";
 import { partsOf } from "./parts";
 
@@ -161,9 +162,7 @@ export function choice({ store, list, signal, render, show, hide, isOpen, fixed,
         const nodes = template ? [...template.content.cloneNode(true).childNodes] : key === "" && !optionOf(key) ? empty.map((node) => node.cloneNode(true)) : [new Text(labelOf(key))];
         return at ? [new Text(", "), ...nodes] : nodes;
       });
-      const [old, more] = shown.childNodes;
-      if (old instanceof Text && !more && next.every((node) => node instanceof Text)) old.data = next.map((node) => node.data).join("");
-      else if (next.length !== shown.childNodes.length || next.some((node, at) => !node.isEqualNode(shown.childNodes[at]!))) shown.replaceChildren(...next);
+      patch(shown, next);
     },
   };
 }

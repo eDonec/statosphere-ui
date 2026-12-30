@@ -1,4 +1,4 @@
-import { Calendar, getDefaultClassNames } from "@statosphere/ui/calendar";
+import { Calendar, CalendarDayButton, type CalendarDayButtonProps, getDefaultClassNames } from "@statosphere/ui/calendar";
 import { record } from "../record";
 
 const range = { from: "2020-06-15", to: "2020-06-19" };
@@ -102,4 +102,34 @@ export function MonthChanged() {
 }
 export const Notes = () => (
   <Calendar mode="single" defaultMonth="2025-12-01" notes={{ Closed: "2025-12-25", $120: { dayOfWeek: [0, 6] }, $100: { dayOfWeek: [1, 2, 3, 4] } }} />
+);
+const PricedDay = ({ children, day, modifiers, ...props }: CalendarDayButtonProps) => (
+  <CalendarDayButton day={day} modifiers={modifiers} {...props}>
+    {children}
+    {!modifiers.outside && <span>{modifiers.weekend ? "$120" : "$100"}</span>}
+  </CalendarDayButton>
+);
+export const CustomDays = () => <Calendar mode="range" defaultMonth="2025-12-01" modifiers={{ weekend: { dayOfWeek: [0, 6] } }} dayButton={PricedDay} />;
+const Chosen = $context.live<{ selected: string }>();
+const DoubleClickDay = ({ day, modifiers, ...props }: CalendarDayButtonProps) => {
+  const chosen = $use(Chosen);
+  return <CalendarDayButton day={day} modifiers={modifiers} {...props} onClick={() => (chosen.selected = "")} onDblClick={() => (chosen.selected = day.date)} />;
+};
+export function CustomDayButton() {
+  let selected = $state("");
+  return (
+    <div>
+      <Chosen.Provider value={{ selected }}>
+        <Calendar mode="single" selected={selected} onSelect={(date) => (selected = date ?? "")} dayButton={DoubleClickDay}>
+          {selected || "Double click to select a date"}
+        </Calendar>
+      </Chosen.Provider>
+    </div>
+  );
+}
+export const DayLook = () => (
+  <div>
+    <Calendar mode="single" defaultMonth="2025-12-01" classNames={{ day_button: "text-primary" }} />
+    <Calendar mode="single" defaultMonth="2025-12-01" classNames={{ day_button: "text-primary" }} notes={{ Closed: "2025-12-25" }} />
+  </div>
 );

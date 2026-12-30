@@ -382,10 +382,12 @@ test("a Combobox makes its collator when the browser is idle after the first poi
   expect(await made()).toBe(1);
 });
 
+const limitOfTwentyWalksOnOnePage = 90_000;
 const widths = ["180px", "340px", "380px", "394px", "397px", "398px", "399px", "400px", "404px", "440px"];
 for (const [place, walked] of ["PlacedStart", "PlacedCenter", "PlacedEnd"].flatMap((place) => [...widths.map((width) => [place, [width]] as const), [place, widths] as const]))
   test(`a Combobox lands where all its positions would put it: ${place}, ${walked.length > 1 ? "one page for all widths" : walked[0]}`, async ({ page, visit }) => {
-    test.slow();
+    if (walked.length > 1) test.setTimeout(limitOfTwentyWalksOnOnePage);
+    else test.slow();
     const walk = async () => {
       const boxes: Record<string, number[]> = {};
       let held = 0;

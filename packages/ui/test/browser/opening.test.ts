@@ -23,7 +23,7 @@ const slowly = (page: Page) =>
     );
     document.adoptedStyleSheets.push(sheet);
   });
-const running = (page: Page, name: string) => page.evaluate((wanted) => document.getAnimations().some((one) => (one as CSSAnimation).animationName === wanted), name);
+const running = (page: Page, name: string) => page.evaluate((wanted) => document.getAnimations().some((one) => (one as CSSAnimation).animationName === wanted && one.playState !== "finished"), name);
 
 const finish = (page: Page, name: string) =>
   page.evaluate((wanted) => {

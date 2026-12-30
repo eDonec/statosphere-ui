@@ -157,13 +157,14 @@ export function choice({ store, list, signal, render, show, hide, isOpen, fixed,
     draw(shown, empty) {
       const templates = [...shown.parentElement!.querySelectorAll<HTMLTemplateElement>("template[data-for]")];
       const now = kept.length ? kept : [""];
-      shown.replaceChildren(
-        ...now.flatMap((key, at) => {
-          const template = templates.find((other) => other.dataset.for === key);
-          const nodes = template ? [...template.content.cloneNode(true).childNodes] : key === "" && !optionOf(key) ? empty.map((node) => node.cloneNode(true)) : [new Text(labelOf(key))];
-          return at ? [new Text(", "), ...nodes] : nodes;
-        }),
-      );
+      const next = now.flatMap((key, at): Node[] => {
+        const template = templates.find((other) => other.dataset.for === key);
+        const nodes = template ? [...template.content.cloneNode(true).childNodes] : key === "" && !optionOf(key) ? empty.map((node) => node.cloneNode(true)) : [new Text(labelOf(key))];
+        return at ? [new Text(", "), ...nodes] : nodes;
+      });
+      const [old, more] = shown.childNodes;
+      if (old instanceof Text && !more && next.every((node) => node instanceof Text)) old.data = next.map((node) => node.data).join("");
+      else if (next.length !== shown.childNodes.length || next.some((node, at) => !node.isEqualNode(shown.childNodes[at]!))) shown.replaceChildren(...next);
     },
   };
 }

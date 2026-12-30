@@ -56,7 +56,6 @@ test.describe("ten times as many items cost at most twelve times as many looks a
       await watch(page);
       const few = await measure("Few");
       const many = await measure("Many");
-      console.log(kind, JSON.stringify({ few, many }));
       for (const [step, { looked, read }] of Object.entries(many)) {
         expect.soft(looked, `${step}, ${few[step]!.looked} looks with 20 items`).toBeLessThanOrEqual(few[step]!.looked * 12);
         expect.soft(read, `${step}, ${few[step]!.read} labels with 20 items`).toBeLessThanOrEqual(few[step]!.read * 12);

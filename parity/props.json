@@ -1,14 +1,17 @@
 {
-  "waits": {
-    "button/Button.render": "docs/upstream/spread-object-hides-an-unset-prop.md",
-    "button/Button.nativeButton": "docs/upstream/spread-object-hides-an-unset-prop.md",
-    "calendar/Calendar.components": "docs/upstream/function-props.md",
-    "carousel/Carousel.setApi": "docs/upstream/function-props.md. It is `onApi` until then, because client code can call a function prop only if its name starts with `on`",
-    "collapsible/Collapsible.render": "docs/upstream/rest-props-through-context.md",
-    "popover/PopoverTrigger.nativeButton": "After Button, with Enter and Space: docs/upstream/spread-object-hides-an-unset-prop.md"
+  "waits": {},
+  "renamed": {
+    "carousel/Carousel.setApi": {
+      "to": "onApi",
+      "why": "The page keeps the API, or what it reads from it, in its state. StatoSphere lets a function that is given as a prop change state only if it is named for an event"
+    }
   },
   "never": {
     "button/Button.asChild": "An old name, in the page's text on moving from the Vaul or Radix version",
+    "calendar/Calendar.components": "Only the day button can be replaced, with `dayButton`. The docs and examples of shadcn replace no other part",
+    "calendar/CalendarDayButton.locale": "The day that the button gets already has its date in the language of the calendar, `day.stamp`",
+    "checkbox/Checkbox.nativeButton": "shadcn passes it on to Base UI but uses it nowhere. It turns the span that Base UI draws beside a hidden input into a button. The part is the native input itself, which needs neither. For the owner to confirm",
+    "checkbox/Checkbox.render": "shadcn passes it on to Base UI but uses it nowhere. The part is the native input itself, which holds the value, the label, the validity and the keys, also without a script. Another element could only stand beside a hidden input and be told the state by a script. A page styles the input with `class`, or draws an element of its own after it with `peer-checked:`. For the owner to confirm",
     "drawer/Drawer.direction": "An old name, in the page's text on moving from the Vaul or Radix version",
     "drawer/Drawer.dismissible": "An old name, in the page's text on moving from the Vaul or Radix version",
     "drawer/Drawer.handleOnly": "An old name, in the page's text on moving from the Vaul or Radix version",
@@ -19,6 +22,10 @@
     "drawer/DrawerTrigger.asChild": "An old name, in the page's text on moving from the Vaul or Radix version",
     "dropdown-menu/DropdownMenuItem.onSelect": "Base UI's item has no such prop: `onClick` does it",
     "field/FieldLabel.defaultChecked": "A slip in the example: a label has no such prop",
-    "select/SelectContent.position": "A prop of the Radix version, which the Base UI version passes nowhere"
+    "radio-group/RadioGroupItem.nativeButton": "shadcn passes it on to Base UI but uses it nowhere. It turns the span that Base UI draws beside a hidden input into a button. The part is the native input itself, which needs neither. For the owner to confirm",
+    "radio-group/RadioGroupItem.render": "shadcn passes it on to Base UI but uses it nowhere. The part is the native input itself, which holds the value, the label, the validity and the keys, also without a script. Another element could only stand beside a hidden input and be told the state by a script. A page styles the input with `class`, or draws an element of its own after it with `peer-checked:`. For the owner to confirm",
+    "select/SelectContent.position": "A prop of the Radix version, which the Base UI version passes nowhere",
+    "switch/Switch.nativeButton": "shadcn passes it on to Base UI but uses it nowhere. It turns the span that Base UI draws beside a hidden input into a button. The part is the native input itself, which needs neither. For the owner to confirm",
+    "switch/Switch.render": "shadcn passes it on to Base UI but uses it nowhere. The part is the native input itself, which holds the value, the label, the validity and the keys, also without a script. Another element could only stand beside a hidden input and be told the state by a script. A page styles the input with `class`, or draws an element of its own after it with `peer-checked:`. For the owner to confirm"
   }
 }

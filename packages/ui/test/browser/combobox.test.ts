@@ -892,21 +892,6 @@ test.describe("Combobox", () => {
   });
 
   test.describe("rows that change", () => {
-    test("the text follows a new name of the value, also when the row comes later", async ({ page, visit }) => {
-      await visit("combobox/Default");
-      await page.locator("[role=listbox]").evaluate((element) => {
-        element.querySelector("[data-value=Banana]")!.firstChild!.textContent = "Big banana";
-        element.append(element.querySelector("[data-value=Apple]")!);
-      });
-      await expect(field(page)).toHaveValue("Big banana");
-      await visit("combobox/PopupDefault");
-      await page.locator("[role=listbox]").evaluate((element) => {
-        element.querySelector("[data-value=Banana]")!.firstChild!.textContent = "Big banana";
-        element.append(element.querySelector("[data-value=Apple]")!);
-      });
-      await expect(field(page)).toHaveText("Big banana");
-    });
-
     test("a list that is written again keeps the choice", async ({ page, visit }) => {
       await visit("combobox/Basic");
       await field(page).click();

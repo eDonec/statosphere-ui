@@ -1,5 +1,7 @@
 # A list or a condition leaves an element among its siblings
 
+Open in the local build 456d2973b of 0.10.0: a question on the design. The guide now says what the `<template>` does to selectors.
+
 Severity: medium, a question on the design. StatoSphere 0.8.4, for after 0.9.1.
 
 ## Smallest code

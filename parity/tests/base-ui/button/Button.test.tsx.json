@@ -4,26 +4,42 @@
     "<Button /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
       "ported": "packages/ui/test/unit/conformance.tsx > Button > forwards custom props to the default element"
     },
-    "<Button /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Button /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
+    "<Button /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "ported": "packages/ui/test/unit/conformance.tsx > Button > forwards custom props to the element a function renders"
+    },
+    "<Button /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "ported": "packages/ui/test/unit/conformance.tsx > Button > forwards custom props to the component in render"
+    },
     "<Button /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
       "ported": "packages/ui/test/unit/conformance.tsx > Button > forwards the custom style defined on the component"
     },
-    "<Button /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Button /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Button /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "ported": "packages/ui/test/unit/conformance.tsx > Button > keeps the style of the element a function renders"
+    },
+    "<Button /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "ported": "packages/ui/test/unit/conformance.tsx > Button > keeps the style of the component in render"
+    },
     "<Button /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Button /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Button /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Button /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
+    "<Button /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "ported": "packages/ui/test/unit/conformance.tsx > Button > renders the root with a function"
+    },
+    "<Button /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "ported": "packages/ui/test/unit/conformance.tsx > Button > renders the root with a component"
+    },
+    "<Button /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "ported": "packages/ui/test/unit/conformance.tsx > Button > renders the root with a component that is given nothing"
+    },
     "<Button /> > Base UI component API > prop: render > should pass the ref to the custom component": {
       "excluded": "Tests the forwarding of a React ref."
     },
     "<Button /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Button /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
+    "<Button /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "ported": "packages/ui/test/unit/conformance.tsx > Button > merges the class of the part and of the component in render"
+    },
     "<Button /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
       "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
     },
@@ -34,13 +50,17 @@
       "ported": "packages/ui/test/browser/button.test.ts > Button > is a native disabled button that takes no focus and hears nothing",
       "difference": "No data-disabled: the data-disabled: variant also matches :disabled."
     },
-    "<Button /> > prop: disabled > custom element: applies aria-disabled and is not focusable": "open",
+    "<Button /> > prop: disabled > custom element: applies aria-disabled and is not focusable": {
+      "ported": "packages/ui/test/browser/as-button.test.ts > a Button that is no <button> > Disabled: says that it is disabled and refuses every press"
+    },
     "<Button /> > prop: focusableWhenDisabled > native button: prevents interactions but remains focusable": {
       "ported": "packages/ui/test/browser/button.test.ts > Button > focusableWhenDisabled takes the focus and refuses every press"
     },
     "<Button /> > prop: focusableWhenDisabled > native button: allows hover handlers while blocking activation": {
       "ported": "packages/ui/test/browser/button.test.ts > Button > focusableWhenDisabled hears the pointer move, and no press"
     },
-    "<Button /> > prop: focusableWhenDisabled > custom element: prevents interactions but remains focusable": "open"
+    "<Button /> > prop: focusableWhenDisabled > custom element: prevents interactions but remains focusable": {
+      "ported": "packages/ui/test/browser/as-button.test.ts > a Button that is no <button> > FocusableWhenDisabled: says that it is disabled and refuses every press"
+    }
   }
 }

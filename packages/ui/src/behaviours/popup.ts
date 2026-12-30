@@ -13,7 +13,7 @@ export function clickedOutside(popup: HTMLElement, parts: () => Iterable<Element
   );
 }
 
-const follows = (popup: HTMLElement, trigger: HTMLElement): boolean => trigger.style.getPropertyValue("anchor-name").includes(nameOf(popup));
+const follows = (popup: HTMLElement, trigger: HTMLElement): boolean => trigger.style.getPropertyValue("--a-now").includes(nameOf(popup));
 
 export const opener = (popup: HTMLElement): HTMLElement | undefined => {
   const triggers = [...triggersOf(popup)];

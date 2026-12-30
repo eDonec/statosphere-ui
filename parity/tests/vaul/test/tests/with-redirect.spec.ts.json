@@ -1,6 +1,8 @@
 {
   "source": "test/tests/with-redirect.spec.ts",
   "cases": {
-    "With redirect > should restore body position settings": "open"
+    "With redirect > should restore body position settings": {
+      "ported": "packages/ui/test/browser/drawer.test.ts > a page that a link in an open drawer leads to scrolls"
+    }
   }
 }

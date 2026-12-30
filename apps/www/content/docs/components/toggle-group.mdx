@@ -75,6 +75,8 @@ To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
 
 ## API Reference
 
+A part with `render` can be [another element](/docs/components#another-element).
+
 ### ToggleGroup
 
 The value is always an array. With `multiple` it can hold more than one item.
@@ -91,6 +93,7 @@ The value is always an array. With `multiple` it can hold more than one item.
 | `size` | `"default" \| "sm" \| "lg"` | - |
 | `disabled` | `boolean` | `false` |
 | `loopFocus` | `boolean` | `true` |
+| `render` | `Render` | - |
 
 ### ToggleGroupItem
 
@@ -101,5 +104,7 @@ Takes the `variant` and the `size` of the group, or its own.
 | `value` | `string` | - |
 | `disabled` | `boolean` | `false` |
 | `onPressedChange` | `(pressed: boolean, event: MouseEvent) => void` | - |
+| `variant` | `"default" \| "outline"` | That of the group |
+| `size` | `"default" \| "sm" \| "lg"` | That of the group |
 
 Every change handler gets the event of the browser as its second argument. `event.preventDefault()` refuses the change.

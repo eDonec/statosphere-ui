@@ -1,5 +1,7 @@
+import { Slot } from "statosphere";
 import { cn } from "../lib/cn";
 import type { Props } from "../lib/props";
+import type { Render } from "../lib/slot";
 import { variants, type VariantProps } from "../lib/variants";
 
 const base =
@@ -23,6 +25,7 @@ export type ToggleProps = Omit<Props<"button">, "onClick"> &
   VariantProps<typeof toggleVariants> & {
     pressed?: boolean | null;
     defaultPressed?: boolean;
+    render?: Render;
     onClick?: (event: MouseEvent) => void;
     onPressedChange?: (pressed: boolean, event: MouseEvent) => void;
   };
@@ -35,14 +38,18 @@ export function Toggle({
   defaultPressed = false,
   onClick,
   onPressedChange,
+  render,
+  children,
+  type = "button",
   ...props
 }: ToggleProps) {
   let own = $state(defaultPressed);
   const on = $derived(pressed ?? own);
   const fixed = cn(base, look);
   return (
-    <button
-      type="button"
+    <Slot
+      of={render ?? <button />}
+      type={type}
       data-slot="toggle"
       {...props}
       aria-pressed={on}
@@ -53,6 +60,8 @@ export function Toggle({
         if (!event.defaultPrevented) onPressedChange?.(next, event);
         if (!event.defaultPrevented) own = next;
       }}
-    />
+    >
+      {children}
+    </Slot>
   );
 }

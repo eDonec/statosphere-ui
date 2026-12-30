@@ -42,7 +42,7 @@ export default function ItemRtl() {
           </Button>
         </ItemActions>
       </Item>
-      <Item variant="outline" size="sm" render={(props) => <a href="#" {...props} />} dir={dir}>
+      <Item variant="outline" size="sm" render={<a href="#" />} dir={dir}>
         <ItemMedia>
           <BadgeCheckIcon class="size-5" />
         </ItemMedia>

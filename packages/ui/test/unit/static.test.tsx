@@ -1,11 +1,18 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
+import { Slot } from "statosphere";
 import { render } from "statosphere/test";
+import { Combobox, ComboboxClear } from "@statosphere/ui/combobox";
+import { RadioGroup } from "@statosphere/ui/radio-group";
+import { ToastAction, ToastClose } from "@statosphere/ui/toast";
+import { Toggle } from "@statosphere/ui/toggle";
+import { ToggleGroup } from "@statosphere/ui/toggle-group";
 import { Avatar, AvatarFallback, AvatarImage } from "@statosphere/ui/avatar";
 import { Badge } from "@statosphere/ui/badge";
 import { BreadcrumbLink } from "@statosphere/ui/breadcrumb";
 import { Button } from "@statosphere/ui/button";
 import { ButtonGroup, ButtonGroupText } from "@statosphere/ui/button-group";
+import { Collapsible } from "@statosphere/ui/collapsible";
 import { Direction, DirectionProvider } from "@statosphere/ui/direction";
 import { Field, FieldError, FieldSeparator } from "@statosphere/ui/field";
 import { Input } from "@statosphere/ui/input";
@@ -14,27 +21,33 @@ import { Label } from "@statosphere/ui/label";
 import { PaginationLink } from "@statosphere/ui/pagination";
 import { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from "@statosphere/ui/progress";
 import { Separator } from "@statosphere/ui/separator";
-import { Slot } from "@statosphere/ui/slot";
-import { conformance } from "./conformance";
+import type { PartProps } from "@statosphere/ui/slot";
+import { Box, conformance, Root, StyledRoot, WrappedRoot, Wrapper } from "./conformance";
 
 const inProgress = (part: JSX.Element) => <Progress value={40}>{part}</Progress>;
 const inAvatar = (part: JSX.Element) => <Avatar>{part}</Avatar>;
 
-conformance("Separator", Separator);
-conformance("Avatar", Avatar);
-conformance("AvatarImage", AvatarImage, { props: { src: "/test.png" }, wrap: inAvatar, render: false });
-conformance("AvatarFallback", AvatarFallback, { wrap: inAvatar, render: false });
-conformance("Input", Input, { render: false });
-conformance("Button", Button, { render: false });
-conformance("Badge", Badge);
-conformance("BreadcrumbLink", BreadcrumbLink);
-conformance("ButtonGroupText", ButtonGroupText);
-conformance("Item", Item);
-conformance("Progress", Progress, { state: ["aria-valuenow", "data-progressing"], props: { value: 50 }, render: false });
-conformance("ProgressTrack", ProgressTrack, { wrap: inProgress });
-conformance("ProgressIndicator", ProgressIndicator, { wrap: inProgress, render: false });
-conformance("ProgressLabel", ProgressLabel, { wrap: inProgress });
-conformance("ProgressValue", ProgressValue, { wrap: inProgress, render: false });
+conformance("Separator", Separator, { render: { box: (props, given) => <Separator {...props} render={<Box {...given} />} />, wrapper: (props, given) => <Separator {...props} render={<Wrapper {...given} />} />, call: (props) => <Separator {...props} render={Root} />, styled: (props) => <Separator {...props} render={StyledRoot} />, wrapped: (props) => <Separator {...props} render={WrappedRoot} /> } });
+conformance("Avatar", Avatar, { render: { box: (props, given) => <Avatar {...props} render={<Box {...given} />} />, wrapper: (props, given) => <Avatar {...props} render={<Wrapper {...given} />} />, call: (props) => <Avatar {...props} render={Root} />, styled: (props) => <Avatar {...props} render={StyledRoot} />, wrapped: (props) => <Avatar {...props} render={WrappedRoot} /> } });
+conformance("AvatarImage", AvatarImage, { props: { src: "/test.png" }, wrap: inAvatar, render: { box: (props, given) => <AvatarImage {...props} render={<Box {...given} />} />, wrapper: (props, given) => <AvatarImage {...props} render={<Wrapper {...given} />} />, call: (props) => <AvatarImage {...props} render={Root} />, styled: (props) => <AvatarImage {...props} render={StyledRoot} />, wrapped: (props) => <AvatarImage {...props} render={WrappedRoot} /> } });
+conformance("AvatarFallback", AvatarFallback, { wrap: inAvatar, render: { box: (props, given) => <AvatarFallback {...props} render={<Box {...given} />} />, wrapper: (props, given) => <AvatarFallback {...props} render={<Wrapper {...given} />} />, call: (props) => <AvatarFallback {...props} render={Root} />, styled: (props) => <AvatarFallback {...props} render={StyledRoot} />, wrapped: (props) => <AvatarFallback {...props} render={WrappedRoot} /> } });
+conformance("Input", Input, { render: { box: (props, given) => <Input {...props} render={<Box {...given} />} />, wrapper: (props, given) => <Input {...props} render={<Wrapper {...given} />} />, call: (props) => <Input {...props} render={Root} />, styled: (props) => <Input {...props} render={StyledRoot} />, wrapped: (props) => <Input {...props} render={WrappedRoot} /> } });
+conformance("Button", Button, { render: { box: (props, given) => <Button {...props} render={<Box {...given} />} />, wrapper: (props, given) => <Button {...props} render={<Wrapper {...given} />} />, call: (props) => <Button {...props} render={Root} />, styled: (props) => <Button {...props} render={StyledRoot} />, wrapped: (props) => <Button {...props} render={WrappedRoot} /> } });
+conformance("Toggle", Toggle, { state: ["aria-pressed"], render: { box: (props, given) => <Toggle {...props} render={<Box {...given} />} />, wrapper: (props, given) => <Toggle {...props} render={<Wrapper {...given} />} />, call: (props) => <Toggle {...props} render={Root} />, styled: (props) => <Toggle {...props} render={StyledRoot} />, wrapped: (props) => <Toggle {...props} render={WrappedRoot} /> } });
+conformance("ToggleGroup", ToggleGroup, { render: { box: (props, given) => <ToggleGroup {...props} render={<Box {...given} />} />, wrapper: (props, given) => <ToggleGroup {...props} render={<Wrapper {...given} />} />, call: (props) => <ToggleGroup {...props} render={Root} />, styled: (props) => <ToggleGroup {...props} render={StyledRoot} />, wrapped: (props) => <ToggleGroup {...props} render={WrappedRoot} /> } });
+conformance("RadioGroup", RadioGroup, { render: { box: (props, given) => <RadioGroup {...props} render={<Box {...given} />} />, wrapper: (props, given) => <RadioGroup {...props} render={<Wrapper {...given} />} />, call: (props) => <RadioGroup {...props} render={Root} />, styled: (props) => <RadioGroup {...props} render={StyledRoot} />, wrapped: (props) => <RadioGroup {...props} render={WrappedRoot} /> } });
+conformance("ToastAction", ToastAction, { render: { box: (props, given) => <ToastAction {...props} render={<Box {...given} />} />, wrapper: (props, given) => <ToastAction {...props} render={<Wrapper {...given} />} />, call: (props) => <ToastAction {...props} render={Root} />, styled: (props) => <ToastAction {...props} render={StyledRoot} />, wrapped: (props) => <ToastAction {...props} render={WrappedRoot} /> } });
+conformance("ToastClose", ToastClose, { render: { box: (props, given) => <ToastClose {...props} render={<Box {...given} />} />, wrapper: (props, given) => <ToastClose {...props} render={<Wrapper {...given} />} />, call: (props) => <ToastClose {...props} render={Root} />, styled: (props) => <ToastClose {...props} render={StyledRoot} />, wrapped: (props) => <ToastClose {...props} render={WrappedRoot} /> } });
+conformance("ComboboxClear", ComboboxClear, { wrap: (part) => <Combobox>{part}</Combobox>, render: { box: (props, given) => <ComboboxClear {...props} render={<Box {...given} />} />, wrapper: (props, given) => <ComboboxClear {...props} render={<Wrapper {...given} />} />, call: (props) => <ComboboxClear {...props} render={Root} />, styled: (props) => <ComboboxClear {...props} render={StyledRoot} />, wrapped: (props) => <ComboboxClear {...props} render={WrappedRoot} /> } });
+conformance("Badge", Badge, { render: { box: (props, given) => <Badge {...props} render={<Box {...given} />} />, wrapper: (props, given) => <Badge {...props} render={<Wrapper {...given} />} />, call: (props) => <Badge {...props} render={Root} />, styled: (props) => <Badge {...props} render={StyledRoot} />, wrapped: (props) => <Badge {...props} render={WrappedRoot} /> } });
+conformance("BreadcrumbLink", BreadcrumbLink, { render: { box: (props, given) => <BreadcrumbLink {...props} render={<Box {...given} />} />, wrapper: (props, given) => <BreadcrumbLink {...props} render={<Wrapper {...given} />} />, call: (props) => <BreadcrumbLink {...props} render={Root} />, styled: (props) => <BreadcrumbLink {...props} render={StyledRoot} />, wrapped: (props) => <BreadcrumbLink {...props} render={WrappedRoot} /> } });
+conformance("ButtonGroupText", ButtonGroupText, { render: { box: (props, given) => <ButtonGroupText {...props} render={<Box {...given} />} />, wrapper: (props, given) => <ButtonGroupText {...props} render={<Wrapper {...given} />} />, call: (props) => <ButtonGroupText {...props} render={Root} />, styled: (props) => <ButtonGroupText {...props} render={StyledRoot} />, wrapped: (props) => <ButtonGroupText {...props} render={WrappedRoot} /> } });
+conformance("Item", Item, { render: { box: (props, given) => <Item {...props} render={<Box {...given} />} />, wrapper: (props, given) => <Item {...props} render={<Wrapper {...given} />} />, call: (props) => <Item {...props} render={Root} />, styled: (props) => <Item {...props} render={StyledRoot} />, wrapped: (props) => <Item {...props} render={WrappedRoot} /> } });
+conformance("Progress", Progress, { state: ["aria-valuenow", "data-progressing"], props: { value: 50 }, render: { box: (props, given) => <Progress {...props} render={<Box {...given} />} />, wrapper: (props, given) => <Progress {...props} render={<Wrapper {...given} />} />, call: (props) => <Progress {...props} render={Root} />, styled: (props) => <Progress {...props} render={StyledRoot} />, wrapped: (props) => <Progress {...props} render={WrappedRoot} /> } });
+conformance("ProgressTrack", ProgressTrack, { wrap: inProgress, render: { box: (props, given) => <ProgressTrack {...props} render={<Box {...given} />} />, wrapper: (props, given) => <ProgressTrack {...props} render={<Wrapper {...given} />} />, call: (props) => <ProgressTrack {...props} render={Root} />, styled: (props) => <ProgressTrack {...props} render={StyledRoot} />, wrapped: (props) => <ProgressTrack {...props} render={WrappedRoot} /> } });
+conformance("ProgressIndicator", ProgressIndicator, { wrap: inProgress, render: { box: (props, given) => <ProgressIndicator {...props} render={<Box {...given} />} />, wrapper: (props, given) => <ProgressIndicator {...props} render={<Wrapper {...given} />} />, call: (props) => <ProgressIndicator {...props} render={Root} />, styled: (props) => <ProgressIndicator {...props} render={StyledRoot} />, wrapped: (props) => <ProgressIndicator {...props} render={WrappedRoot} /> } });
+conformance("ProgressLabel", ProgressLabel, { wrap: inProgress, render: { box: (props, given) => <ProgressLabel {...props} render={<Box {...given} />} />, wrapper: (props, given) => <ProgressLabel {...props} render={<Wrapper {...given} />} />, call: (props) => <ProgressLabel {...props} render={Root} />, styled: (props) => <ProgressLabel {...props} render={StyledRoot} />, wrapped: (props) => <ProgressLabel {...props} render={WrappedRoot} /> } });
+conformance("ProgressValue", ProgressValue, { wrap: inProgress, render: { box: (props, given) => <ProgressValue {...props} render={<Box {...given} />} />, wrapper: (props, given) => <ProgressValue {...props} render={<Wrapper {...given} />} />, call: (props) => <ProgressValue {...props} render={Root} />, styled: (props) => <ProgressValue {...props} render={StyledRoot} />, wrapped: (props) => <ProgressValue {...props} render={WrappedRoot} /> } });
 
 const show = async (element: JSX.Element) => (await render(element)).html;
 const attribute = (html: string, slot: string, name: string): string | undefined => {
@@ -44,13 +57,13 @@ const attribute = (html: string, slot: string, name: string): string | undefined
 const textOf = (html: string, slot: string): string => new RegExp(`data-slot="${slot}"[^>]*>(.*?)</`).exec(html)?.[1]?.replace(/<[^>]*>/g, "") ?? "";
 
 describe("render", () => {
-  test("an element that a function returns takes the look of the part", async () => {
+  test("an element in render takes the look of the part", async () => {
     const { html, live } = await render(
-      <Badge variant="outline" render={(props) => <a href="#link" {...props} />}>
+      <Badge variant="outline" render={<a href="#link" />}>
         Open
       </Badge>,
     );
-    assert.match(html, /^<a href="#link" data-slot="badge" data-variant="outline" class="[^"]*cn-badge-variant-outline[^"]*">Open<\/a>$/);
+    assert.match(html, /^<a(?=[^>]* href="#link")(?=[^>]* data-slot="badge")(?=[^>]* data-variant="outline")(?=[^>]* class="[^"]*cn-badge-variant-outline)[^>]*>Open<\/a>$/);
     assert.deepEqual(live, []);
   });
 
@@ -227,6 +240,12 @@ describe("classes", () => {
   });
 });
 
+const Trigger = ({ render, children, ...props }: PartProps) => (
+  <Slot of={render ?? <button type="button" />} aria-disabled="true" data-disabled="" disabled {...props}>
+    {children}
+  </Slot>
+);
+
 describe("Button", () => {
   const tag = async (element: JSX.Element) => (await show(element)).match(/<button[^>]*>/)?.[0].replace(/ class="[^"]*"/, "") ?? "";
 
@@ -248,9 +267,7 @@ describe("Button", () => {
 
   test("takes them from a trigger", async () => {
     const button = await tag(
-      <Slot.Provider value={{ attributes: { "aria-disabled": "true", "data-disabled": "", disabled: true } }}>
-        <Button>Save</Button>
-      </Slot.Provider>,
+      <Trigger render={<Button />}>Save</Trigger>,
     );
     assert.match(button, / aria-disabled="true"/);
     assert.match(button, / data-disabled(=""|[ >])/);

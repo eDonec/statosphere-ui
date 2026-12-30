@@ -1,7 +1,6 @@
 import { cn } from "../lib/cn";
 import type { Props } from "../lib/props";
-import { Slot } from "../lib/slot";
-import { styled } from "../lib/style";
+import type { Render } from "../lib/slot";
 import { variants, type VariantProps } from "../lib/variants";
 import focusControl from "../behaviours/focus-control.client";
 import { Button, type ButtonProps } from "./button";
@@ -33,21 +32,9 @@ const looks = {
 
 const inputGroupAddonVariants = variants(base, { variants: looks, defaults: { align: "inline-start" } });
 
-export function InputGroupAddon({ class: look, align = "inline-start", children, style, ...props }: Props<"div"> & VariantProps<typeof inputGroupAddonVariants>) {
-  const slot = $use(Slot);
+export function InputGroupAddon({ class: look, align = "inline-start", ...props }: Props<"div"> & VariantProps<typeof inputGroupAddonVariants>) {
   return (
-    <div
-      role="group"
-      data-slot="input-group-addon"
-      data-align={align}
-
-      {...slot?.attributes}
-      {...props}
-      style={slot?.attributes.style ? styled(slot.attributes.style, style) : style}
-      class={inputGroupAddonVariants({ align, class: [slot?.attributes.class, look] })}
-    >
-      <Slot.Provider value={null}>{children ?? slot?.children}</Slot.Provider>
-    </div>
+    <div role="group" data-slot="input-group-addon" data-align={align} {...props} class={inputGroupAddonVariants({ align, class: look })} />
   );
 }
 
@@ -78,7 +65,7 @@ export function InputGroupText({ class: look, ...props }: Props<"span">) {
   return <span class={cn("cn-input-group-text flex items-center [&_svg]:pointer-events-none", look)} {...props} />;
 }
 
-export function InputGroupInput({ class: look, ...props }: Props<"input">) {
+export function InputGroupInput({ class: look, ...props }: Props<"input"> & { render?: Render }) {
   return <Input data-slot="input-group-control" class={cn("cn-input-group-input flex-1", look)} {...props} />;
 }
 

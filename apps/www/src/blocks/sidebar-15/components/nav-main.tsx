@@ -21,7 +21,7 @@ export function NavMain({
         <SidebarMenuItem>
           <SidebarMenuButton
             isActive={item.isActive}
-            render={(props) => <a href={item.url} {...props} />}
+            render={<a href={item.url} />}
           >
             {item.icon}
             <span>{item.title}</span>

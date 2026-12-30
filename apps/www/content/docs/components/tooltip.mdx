@@ -64,9 +64,13 @@ To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
 
 ## API Reference
 
+A part with `render` can be [another element](/docs/components#another-element).
+
 ### Tooltip
 
 The root. It renders no element. `handle` is a name that triggers elsewhere on the page open it by. With `defaultOpen`, `defaultTriggerId` is the `id` of the trigger that counts as the one that opened it.
+
+With `open` the page says whether it is open, and `onOpenChange` is where it hears that the visitor wants it otherwise; `event.preventDefault()` in it refuses. `triggerId` is the `id` of the trigger it opens at then. `onOpenChangeComplete` comes when the animation has ended.
 
 | Prop | Type | Default |
 | --- | --- | --- |
@@ -76,15 +80,20 @@ The root. It renders no element. `handle` is a name that triggers elsewhere on t
 | `defaultTriggerId` | `string \| null` | - |
 | `disableHoverablePopup` | `boolean` | `false` |
 | `trackCursorAxis` | `"none" \| "x" \| "y" \| "both"` | `"none"` |
+| `open` | `boolean` | - |
+| `onOpenChange` | `(open: boolean, event: Event) => void` | - |
+| `onOpenChangeComplete` | `(open: boolean) => void` | - |
+| `triggerId` | `string \| null` | - |
 
 ### TooltipTrigger
 
-A `<button>`, or the element in `render`. The delays are in milliseconds. In a `TooltipProvider` they are the ones of the provider, outside of one the tooltip waits 600. One outside of its `Tooltip` takes the same `handle`.
+A `<button>`, or the element in `render`. The delays are in milliseconds. In a `TooltipProvider` they are the ones of the provider, outside of one the tooltip waits 600. One outside of its `Tooltip` takes the same `handle`. `payload` is for a popup that several triggers share: a function between the tags of the root gets the payload of the trigger that opened it, as in `{({ payload }) => <TooltipContent>…</TooltipContent>}`.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `render` | `Render` | - |
 | `handle` | `string` | - |
+| `payload` | `unknown` | - |
 | `delay` | `number` | - |
 | `closeDelay` | `number` | - |
 | `closeOnClick` | `boolean` | `true` |
@@ -92,14 +101,15 @@ A `<button>`, or the element in `render`. The delays are in milliseconds. In a `
 
 ### TooltipContent
 
-A `popover`, placed with CSS anchor positioning. It turns to the other side where there is no room.
+A `popover`, placed with CSS anchor positioning. It turns to the other side where there is no room. An offset can be a function of the side and the alignment that it took, and of the width and height of the trigger and of the popup.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `side` | `"top" \| "bottom" \| "left" \| "right" \| "inline-start" \| "inline-end"` | `"top"` |
 | `align` | `"start" \| "center" \| "end"` | `"center"` |
-| `sideOffset` | `number` | `4` |
-| `alignOffset` | `number` | `0` |
+| `sideOffset` | `number \| ((data: { side, align, anchor, positioner }) => number)` | `4` |
+| `alignOffset` | `number \| ((data: { side, align, anchor, positioner }) => number)` | `0` |
+| `render` | `Render` | - |
 | `class` | `string` | - |
 
 ### TooltipProvider

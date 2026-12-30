@@ -1,18 +1,21 @@
+import { Slot } from "statosphere";
+import asButton from "../behaviours/as-button.client";
 import { cn } from "../lib/cn";
 import { show } from "../lib/collapsible";
 import type { Props } from "../lib/props";
-import { ButtonPart, type PartProps } from "../lib/slot";
+import type { ButtonPartProps, Render } from "../lib/slot";
 
 const CollapsibleRoot = $context<{ id: string; open: boolean; disabled: boolean }>();
 
 export type CollapsibleProps = Props<"div"> & {
+  render?: Render;
   defaultOpen?: boolean;
   disabled?: boolean;
   onOpenChange?: (open: boolean, event: Event) => void;
   open?: boolean | null;
 };
 
-export function Collapsible({ open = null, defaultOpen = false, disabled = false, onClick, onOpenChange, children, ...props }: CollapsibleProps) {
+export function Collapsible({ open = null, defaultOpen = false, disabled = false, onClick, onOpenChange, render, children, ...props }: CollapsibleProps) {
   const id = $id();
   let first = $state(open ?? defaultOpen);
   let own = $state(defaultOpen);
@@ -42,7 +45,8 @@ export function Collapsible({ open = null, defaultOpen = false, disabled = false
     return () => root.removeEventListener("beforematch", match);
   });
   return (
-    <div
+    <Slot
+      of={render ?? <div />}
       ref={root}
       data-slot="collapsible"
       data-collapsible
@@ -56,35 +60,41 @@ export function Collapsible({ open = null, defaultOpen = false, disabled = false
       }}
     >
       <CollapsibleRoot.Provider value={{ id, open: first, disabled }}>{children}</CollapsibleRoot.Provider>
-    </div>
+    </Slot>
   );
 }
 
-export function CollapsibleTrigger({ disabled: own = false, ...props }: PartProps) {
+export function CollapsibleTrigger({ disabled: own = false, nativeButton = true, render, children, type, ...props }: ButtonPartProps) {
   const { id, open, disabled: off } = $use(CollapsibleRoot);
   const disabled = own || off;
   return (
-    <ButtonPart
-      attributes={{
-        "data-slot": "collapsible-trigger",
-        "data-collapsible-trigger": "",
-        "data-panel-open": open ? "" : undefined,
-        "data-disabled": disabled ? "" : undefined,
-        "aria-disabled": disabled || undefined,
-        "aria-expanded": open,
-        "aria-controls": open ? id : undefined,
-      }}
+    <Slot
+      of={render ?? <button />}
+      type={type ?? (nativeButton ? "button" : undefined)}
+      data-slot="collapsible-trigger"
+      data-collapsible-trigger=""
+      data-panel-open={open ? "" : undefined}
+      role={nativeButton ? undefined : "button"}
+      use={nativeButton ? undefined : asButton}
+      aria-expanded={open}
+      aria-controls={open ? id : undefined}
+      aria-disabled={disabled || undefined}
+      data-disabled={disabled ? "" : undefined}
+      tabindex={nativeButton ? undefined : disabled ? -1 : 0}
       {...props}
-    />
+    >
+      {children}
+    </Slot>
   );
 }
 
-export type CollapsibleContentProps = Props<"div"> & { hiddenUntilFound?: boolean };
+export type CollapsibleContentProps = { render?: Render } & Props<"div"> & { hiddenUntilFound?: boolean };
 
-export function CollapsibleContent({ class: look, hiddenUntilFound = false, ...props }: CollapsibleContentProps) {
+export function CollapsibleContent({ class: look, hiddenUntilFound = false, children, render, ...props }: CollapsibleContentProps) {
   const { id, open, disabled } = $use(CollapsibleRoot);
   return (
-    <div
+    <Slot
+      of={render ?? <div />}
       id={id}
       hidden={open ? undefined : hiddenUntilFound ? "until-found" : true}
       data-slot="collapsible-content"
@@ -94,8 +104,10 @@ export function CollapsibleContent({ class: look, hiddenUntilFound = false, ...p
       data-still={open ? "" : undefined}
       data-found={hiddenUntilFound ? "" : undefined}
       data-disabled={disabled ? "" : undefined}
-      class={cn("data-still:animate-none! data-still:transition-none!", look)}
       {...props}
-    />
+      class={cn("data-still:animate-none! data-still:transition-none!", look)}
+    >
+      {children}
+    </Slot>
   );
 }

@@ -95,7 +95,7 @@ function BreadcrumbWithLink() {
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
-            <BreadcrumbLink render={(props) => <a href="#" {...props}>Home</a>} />
+            <BreadcrumbLink render={<a href="#">Home</a>} />
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
@@ -103,7 +103,7 @@ function BreadcrumbWithLink() {
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbLink render={(props) => <a href="#" {...props}>Components</a>} />
+            <BreadcrumbLink render={<a href="#">Components</a>} />
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>

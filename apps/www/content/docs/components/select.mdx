@@ -110,6 +110,8 @@ To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
 
 ## API Reference
 
+A part with `render` can be [another element](/docs/components#another-element).
+
 ### Select
 
 The root. A value may be a text, a number or an object. `null` is no choice. Two objects with the same `value`, or without one the same content, are one item. Base UI compares with `Object.is`. Give `isItemEqualToValue` to decide otherwise.
@@ -134,14 +136,18 @@ The root. A value may be a text, a number or an object. `null` is no choice. Two
 | `required` | `boolean` | `false` |
 | `disabled` | `boolean` | `false` |
 | `readOnly` | `boolean` | `false` |
+| `onOpenChangeComplete` | `(open: boolean) => void` | - |
 
 ### SelectTrigger
 
-A `<button>`.
+A `<button>`, or the element in `render`. With `nativeButton={false}` the element in `render` need not be a `<button>`: it gets the role, the tab stop and the keys of one.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `size` | `"sm" \| "default"` | `"default"` |
+| `nativeButton` | `boolean` | `true` |
+| `disabled` | `boolean` | `false` |
+| `render` | `Render` | - |
 | `class` | `string` | - |
 
 ### SelectValue
@@ -152,18 +158,21 @@ The label of what is chosen. Its children may be a function of the value.
 | --- | --- | --- |
 | `placeholder` | `Children` | - |
 | `children` | `Children \| ((value) => Children)` | - |
+| `render` | `Render` | - |
 
 ### SelectContent
 
-A `popover`, placed with CSS anchor positioning. It turns to the other side where there is no room.
+A `popover`, placed with CSS anchor positioning. It turns to the other side where there is no room. An offset can be a function of the side and the alignment that it took, and of the width and height of the trigger and of the popup. `finalFocus` names the element that takes the focus when it closes, by its `id`. `false` leaves the focus where it is. A function gets how that was done (`"keyboard"`, `"mouse"`, `"touch"`, `"pen"`, or `""` when the page did it) and answers with an element, an `id`, `true` for what happens without it, or nothing to leave the focus.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `alignItemWithTrigger` | `boolean` | `true` |
 | `side` | `"top" \| "bottom" \| "left" \| "right" \| "inline-start" \| "inline-end"` | `"bottom"` |
 | `align` | `"start" \| "center" \| "end"` | `"center"` |
-| `sideOffset` | `number` | `4` |
-| `alignOffset` | `number` | `0` |
+| `sideOffset` | `number \| ((data: { side, align, anchor, positioner }) => number)` | `4` |
+| `alignOffset` | `number \| ((data: { side, align, anchor, positioner }) => number)` | `0` |
+| `finalFocus` | `string \| false \| ((interaction: string) => HTMLElement \| string \| boolean \| null \| void)` | - |
+| `render` | `Render` | - |
 | `class` | `string` | - |
 
 ### SelectItem
@@ -173,6 +182,7 @@ A `popover`, placed with CSS anchor positioning. It turns to the other side wher
 | `value` | `Value` | `null` |
 | `label` | `string` | - |
 | `disabled` | `boolean` | `false` |
+| `render` | `Render` | - |
 
 ### SelectGroup, SelectLabel, SelectSeparator
 
@@ -180,6 +190,15 @@ The label names the group for assistive technology.
 
 | Prop | Type | Default |
 | --- | --- | --- |
+| `render` | `Render` | - |
 | `class` | `string` | - |
 
 `event.preventDefault()` in a change handler refuses the change.
+
+### SelectScrollUpButton, SelectScrollDownButton
+
+The arrows at the ends of a list that is longer than its popup. The content brings them.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `Render` | - |

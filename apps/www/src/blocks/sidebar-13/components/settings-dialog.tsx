@@ -202,7 +202,7 @@ export function SettingsDialog() {
                         <SidebarMenuItem>
                           <SidebarMenuButton
                             isActive={item.name === "Messages & media"}
-                            render={(props) => <a href="#" {...props} />}
+                            render={<a href="#" />}
                           >
                             {item.icon}
                             <span>{item.name}</span>

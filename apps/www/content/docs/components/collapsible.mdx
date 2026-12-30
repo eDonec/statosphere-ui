@@ -86,6 +86,8 @@ To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
 
 ## API Reference
 
+A part with `render` can be [another element](/docs/components#another-element).
+
 ### Collapsible
 
 | Prop | Type | Default |
@@ -94,15 +96,17 @@ To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
 | `defaultOpen` | `boolean` | `false` |
 | `onOpenChange` | `(open: boolean, event: Event) => void` | - |
 | `disabled` | `boolean` | `false` |
+| `render` | `Render` | - |
 
 ### CollapsibleTrigger
 
-A `<button>`, or the element in `render`.
+A `<button>`, or the element in `render`. With `nativeButton={false}` the element in `render` need not be a `<button>`: it gets the role, the tab stop and the keys of one.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `render` | `Render` | - |
 | `disabled` | `boolean` | `false` |
+| `nativeButton` | `boolean` | `true` |
 
 ### CollapsibleContent
 
@@ -111,6 +115,7 @@ With `hiddenUntilFound`, a search in the page finds the text while it is closed,
 | Prop | Type | Default |
 | --- | --- | --- |
 | `hiddenUntilFound` | `boolean` | `false` |
+| `render` | `Render` | - |
 | `class` | `string` | - |
 
 `event.preventDefault()` in a change handler refuses the change.

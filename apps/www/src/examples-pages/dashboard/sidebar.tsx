@@ -88,7 +88,7 @@ const Documents = () => (
     <SidebarMenu>
       {documents.map(({ title, icon: Glyph }) => (
         <SidebarMenuItem>
-          <SidebarMenuButton render={(props) => <a href="#" {...props} />}>
+          <SidebarMenuButton render={<a href="#" />}>
             <Glyph />
             <span>{title}</span>
           </SidebarMenuButton>
@@ -131,7 +131,7 @@ const Tools = () => (
       <SidebarMenu>
         {tools.map(({ title, icon: Glyph }) => (
           <SidebarMenuItem>
-            <SidebarMenuButton render={(props) => <a href="#" {...props} />}>
+            <SidebarMenuButton render={<a href="#" />}>
               <Glyph />
               <span>{title}</span>
             </SidebarMenuButton>
@@ -206,7 +206,7 @@ export const DashboardSidebar = () => (
     <SidebarHeader class="border-b">
       <SidebarMenu>
         <SidebarMenuItem>
-          <SidebarMenuButton class="data-[slot=sidebar-menu-button]:p-1.5!" render={(props) => <a href="#" {...props} />}>
+          <SidebarMenuButton class="data-[slot=sidebar-menu-button]:p-1.5!" render={<a href="#" />}>
             <IconInnerShadowTop class="size-5!" />
             <span class="text-base font-semibold">Acme Inc.</span>
           </SidebarMenuButton>

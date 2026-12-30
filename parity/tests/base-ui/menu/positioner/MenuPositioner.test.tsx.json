@@ -4,26 +4,42 @@
     "<Menu.Positioner /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > forwards props, class and style to every part"
     },
-    "<Menu.Positioner /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Menu.Positioner /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
+    "<Menu.Positioner /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "excluded": "shadcn's DropdownMenuContent writes the Positioner itself and passes it the place and the offsets only, so a page cannot give it a `render`."
+    },
+    "<Menu.Positioner /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "excluded": "shadcn's DropdownMenuContent writes the Positioner itself and passes it the place and the offsets only, so a page cannot give it a `render`."
+    },
     "<Menu.Positioner /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > forwards props, class and style to every part"
     },
-    "<Menu.Positioner /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Menu.Positioner /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Menu.Positioner /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "excluded": "shadcn's DropdownMenuContent writes the Positioner itself and passes it the place and the offsets only, so a page cannot give it a `render`."
+    },
+    "<Menu.Positioner /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "excluded": "shadcn's DropdownMenuContent writes the Positioner itself and passes it the place and the offsets only, so a page cannot give it a `render`."
+    },
     "<Menu.Positioner /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Menu.Positioner /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Menu.Positioner /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Menu.Positioner /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
+    "<Menu.Positioner /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "excluded": "shadcn's DropdownMenuContent writes the Positioner itself and passes it the place and the offsets only, so a page cannot give it a `render`."
+    },
+    "<Menu.Positioner /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "excluded": "shadcn's DropdownMenuContent writes the Positioner itself and passes it the place and the offsets only, so a page cannot give it a `render`."
+    },
+    "<Menu.Positioner /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "excluded": "shadcn's DropdownMenuContent writes the Positioner itself and passes it the place and the offsets only, so a page cannot give it a `render`."
+    },
     "<Menu.Positioner /> > Base UI component API > prop: render > should pass the ref to the custom component": {
       "excluded": "Tests the forwarding of a React ref."
     },
     "<Menu.Positioner /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Menu.Positioner /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
+    "<Menu.Positioner /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "excluded": "shadcn's DropdownMenuContent writes the Positioner itself and passes it the place and the offsets only, so a page cannot give it a `render`."
+    },
     "<Menu.Positioner /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
       "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
     },
@@ -64,31 +80,31 @@
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > side, sideOffset and alignOffset place it"
     },
     "<Menu.Positioner /> > prop: sideOffset > offsets the side when a function is specified": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > DropdownMenu: sideOffset gets the sizes of the popup and its trigger"
     },
     "<Menu.Positioner /> > prop: sideOffset > can read the latest side inside sideOffset": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > DropdownMenu: sideOffset reads the side that the popup took"
     },
     "<Menu.Positioner /> > prop: sideOffset > can read the latest align inside sideOffset": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > DropdownMenu: sideOffset reads the alignment that the popup took"
     },
     "<Menu.Positioner /> > prop: sideOffset > reads logical side inside sideOffset": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > DropdownMenu: sideOffset reads a side of the writing direction"
     },
     "<Menu.Positioner /> > prop: alignOffset > offsets the align when a number is specified": {
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > side, sideOffset and alignOffset place it"
     },
     "<Menu.Positioner /> > prop: alignOffset > offsets the align when a function is specified": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > DropdownMenu: alignOffset gets them too"
     },
     "<Menu.Positioner /> > prop: alignOffset > can read the latest side inside alignOffset": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > DropdownMenu: alignOffset reads the side that the popup took"
     },
     "<Menu.Positioner /> > prop: alignOffset > can read the latest align inside alignOffset": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > DropdownMenu: alignOffset reads the alignment that the popup took"
     },
     "<Menu.Positioner /> > prop: alignOffset > reads logical side inside alignOffset": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > an offset that the page works out > DropdownMenu: alignOffset reads a side of the writing direction"
     }
   }
 }

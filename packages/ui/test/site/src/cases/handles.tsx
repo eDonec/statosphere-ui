@@ -45,6 +45,32 @@ export const PopoverApart = () => (
   </div>
 );
 
+export const PopoverPair = () => (
+  <Popover>
+    <div class="flex gap-40 p-40">
+      <PopoverTrigger>First</PopoverTrigger>
+      <PopoverTrigger>Second</PopoverTrigger>
+    </div>
+    <PopoverContent data-testid="content">
+      <PopoverTitle>Title</PopoverTitle>
+      <button type="button">Inside</button>
+    </PopoverContent>
+  </Popover>
+);
+
+export const PopoverSpans = () => (
+  <Popover>
+    <div class="flex gap-40 p-40">
+      <PopoverTrigger nativeButton={false} render={<span />}>One</PopoverTrigger>
+      <PopoverTrigger nativeButton={false} render={<span />}>Two</PopoverTrigger>
+    </div>
+    <PopoverContent data-testid="content">
+      <PopoverTitle>Title</PopoverTitle>
+      <button type="button">Inside</button>
+    </PopoverContent>
+  </Popover>
+);
+
 export const HoverCardApart = () => (
   <div class="flex gap-40 p-40">
     <HoverCardTrigger handle="far" href="#" delay={0} closeDelay={0}>

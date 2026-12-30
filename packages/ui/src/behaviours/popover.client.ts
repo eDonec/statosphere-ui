@@ -76,6 +76,14 @@ export default (popup: HTMLElement, { open }: { open?: boolean }) => {
     { signal },
   );
   popup.addEventListener("stay", enter, { signal });
+  popup.addEventListener(
+    "move",
+    (event) => {
+      source = (event as CustomEvent<HTMLElement>).detail;
+      mark();
+    },
+    { signal },
+  );
   whileOpen(popup, signal, (signal) =>
     document.addEventListener(
       "focusout",

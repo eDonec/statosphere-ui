@@ -14,7 +14,7 @@
       "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > waits 600 ms without a provider, and for the delays of the provider and the trigger"
     },
     "<Tooltip.Provider /> > prop: closeDelay > uses the latest closeDelay after the prop updates": {
-      "open": "docs/upstream/rest-props-through-context.md"
+      "ported": "packages/ui/test/browser/slots.test.ts > a part that hands its attributes on > a tooltip takes the closeDelay that its provider has when the pointer leaves"
     }
   }
 }

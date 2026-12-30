@@ -159,7 +159,7 @@ export function AppSidebar({ ...props }: SidebarProps) {
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton size="lg" render={(props) => <a href="#" {...props} />}>
+            <SidebarMenuButton size="lg" render={<a href="#" />}>
               <div class="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
                 <Icon
                   lucide="GalleryVerticalEndIcon"
@@ -184,13 +184,7 @@ export function AppSidebar({ ...props }: SidebarProps) {
             {data.navMain.map((item) => (
               <SidebarMenuItem>
                 <SidebarMenuButton
-                  render={(props) => (
-                    <a
-                      href={item.url}
-                      {...props}
-                      class={[props.class, "font-medium"]}
-                    />
-                  )}
+                  render={<a href={item.url} class="font-medium" />}
                 >
                   {item.title}
                 </SidebarMenuButton>
@@ -200,7 +194,7 @@ export function AppSidebar({ ...props }: SidebarProps) {
                       <SidebarMenuSubItem>
                         <SidebarMenuSubButton
                           isActive={item.isActive}
-                          render={(props) => <a href={item.url} {...props} />}
+                          render={<a href={item.url} />}
                         >
                           {item.title}
                         </SidebarMenuSubButton>

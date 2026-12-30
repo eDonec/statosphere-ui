@@ -67,7 +67,7 @@ export function Payments() {
       </CardHeader>
       <CardContent>
         <ItemGroup>
-          <Item variant="muted" render={(props) => <a href="#" {...props} />}>
+          <Item variant="muted" render={<a href="#" />}>
             <ItemMedia variant="icon">
               <Icon
                 lucide="GaugeIcon"
@@ -92,7 +92,7 @@ export function Payments() {
               class="size-4 shrink-0 text-muted-foreground"
             />
           </Item>
-          <Item variant="muted" render={(props) => <a href="#" {...props} />}>
+          <Item variant="muted" render={<a href="#" />}>
             <ItemMedia variant="icon">
               <Icon
                 lucide="CalendarIcon"
@@ -117,7 +117,7 @@ export function Payments() {
               class="size-4 shrink-0 text-muted-foreground"
             />
           </Item>
-          <Item variant="muted" render={(props) => <a href="#" {...props} />}>
+          <Item variant="muted" render={<a href="#" />}>
             <ItemMedia variant="icon">
               <Icon
                 lucide="RepeatIcon"
@@ -142,7 +142,7 @@ export function Payments() {
               class="size-4 shrink-0 text-muted-foreground"
             />
           </Item>
-          <Item variant="muted" render={(props) => <a href="#" {...props} />}>
+          <Item variant="muted" render={<a href="#" />}>
             <ItemMedia variant="icon">
               <Icon
                 lucide="RefreshCwIcon"

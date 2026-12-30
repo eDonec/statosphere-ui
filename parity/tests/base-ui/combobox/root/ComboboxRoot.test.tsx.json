@@ -50,7 +50,7 @@
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > a press beside the input closes"
     },
     "<Combobox.Root /> > does not cause infinite re-renders when items becomes undefined": {
-      "open": "docs/upstream/function-of-the-root-in-a-row.md"
+      "ported": "packages/ui/test/browser/changing-rows.test.ts > rows that the page changes > an open Combobox whose rows all go says that there are none"
     },
     "<Combobox.Root /> > hides the trigger when popup is open with input outside the popup": {
       "excluded": "Base UI hides the rest of the page from assistive technology while the list is open, so it adds hidden buttons to get out. The page stays in reach here, and nothing has to be added."
@@ -157,7 +157,9 @@
     "<Combobox.Root /> > aria attributes > points aria-controls at a custom popup id on the trigger": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > names and attributes > the root names its control, the content its popup"
     },
-    "<Combobox.Root /> > aria attributes > points aria-controls at a popup id supplied through the render prop": "open",
+    "<Combobox.Root /> > aria attributes > points aria-controls at a popup id supplied through the render prop": {
+      "ported": "packages/ui/test/browser/slots.test.ts > a part that hands its attributes on > the trigger of a combobox points at the id that the page gives its popup"
+    },
     "<Combobox.Root /> > should handle browser autofill": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > disabled, read-only and required > what the browser fills in is taken over"
     },
@@ -304,10 +306,10 @@
       "ported": "packages/ui/test/browser/controlled.test.ts > Combobox from the page > the text comes from the first value and follows it"
     },
     "<Combobox.Root /> > input value synchronization > re-derives input when items array changes": {
-      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > rows that change > the text follows a new name of the value, also when the row comes later"
+      "ported": "packages/ui/test/browser/changing-rows.test.ts > rows that the page changes > the text of a Combobox follows the new name of its value"
     },
     "<Combobox.Root /> > input value synchronization > restores derived input after items load asynchronously": {
-      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > rows that change > the text follows a new name of the value, also when the row comes later"
+      "ported": "packages/ui/test/browser/changing-rows.test.ts > rows that the page changes > a value that is its own text stays in the field while its rows come and go"
     },
     "<Combobox.Root /> > prop: grid > sets grid roles when grid is enabled and rows are used": {
       "excluded": "A grid needs `Combobox.Row`, which shadcn/ui does not export."
@@ -361,19 +363,22 @@
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > typing > filters without regard to case or accents, and says when nothing is left"
     },
     "<Combobox.Root /> > prop: filter > uses custom filter to narrow results": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > a filter that the page gives > Combobox: shows only what the filter keeps"
     },
     "<Combobox.Root /> > prop: filter > resets filtered results after selecting when using a custom search stringifier": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > a filter that the page gives > Combobox: a filter that reads more than the label, and all items again after a choice"
     },
     "<Combobox.Root /> > prop: filteredItems > resets external filteredItems when reopening after a selection": {
-      "open": "docs/upstream/function-of-the-root-in-a-row.md"
+      "ported": [
+        "packages/ui/test/browser/combobox-filtered.test.ts > a list that the page filters is whole again after a choice",
+        "packages/ui/test/browser/changing-rows.test.ts > rows that the page changes > a Combobox that the page filters shows all rows again after a choice"
+      ]
     },
     "<Combobox.Root /> > prop: filteredItems > uses filteredItems when items prop is omitted": {
-      "open": "docs/upstream/function-of-the-root-in-a-row.md"
+      "ported": "packages/ui/test/browser/changing-rows.test.ts > rows that the page changes > a Combobox with rows and no items shows them all again after a choice"
     },
     "<Combobox.Root /> > prop: filteredItems > highlights the externally filtered item order when filtering reorders items": {
-      "open": "docs/upstream/function-of-the-root-in-a-row.md"
+      "ported": "packages/ui/test/browser/changing-rows.test.ts > rows that the page changes > the first row of the new order is highlighted"
     },
     "<Combobox.Root /> > prop: openOnInputClick > opens on input click by default": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > opening > a click on the input or the button opens, the button closes"
@@ -645,10 +650,10 @@
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > values that are objects > are compared, named and sent by the functions of the page"
     },
     "<Combobox.Root /> > prop: isItemEqualToValue > does not call comparator with undefined when items load asynchronously after opening": {
-      "open": "docs/upstream/function-of-the-root-in-a-row.md"
+      "ported": "packages/ui/test/browser/changing-rows.test.ts > rows that the page changes > a Combobox whose rows come after it opened compares only items that are there"
     },
     "<Combobox.Root /> > prop: isItemEqualToValue > keeps showing items after selecting in controlled input-inside-popup async load flow": {
-      "open": "docs/upstream/function-of-the-root-in-a-row.md"
+      "ported": "packages/ui/test/browser/changing-rows.test.ts > rows that the page changes > a Combobox with its field inside keeps rows that came late after a choice"
     },
     "<Combobox.Root /> > prop: highlightItemOnHover > highlights an item on mouse move by default": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > choosing > the mouse highlights, unless told not to"

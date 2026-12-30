@@ -85,6 +85,8 @@ To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
 
 ## API Reference
 
+A part with `render` can be [another element](/docs/components#another-element).
+
 ### NavigationMenu
 
 A `<nav>`. The delays are in milliseconds.
@@ -99,6 +101,15 @@ A `<nav>`. The delays are in milliseconds.
 | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
 | `delay` | `number` | `50` |
 | `closeDelay` | `number` | `50` |
+| `render` | `Render` | - |
+
+### NavigationMenuList
+
+The `<ul>` that holds the items.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `Render` | - |
 
 ### NavigationMenuItem
 
@@ -109,12 +120,13 @@ A `<nav>`. The delays are in milliseconds.
 
 ### NavigationMenuTrigger
 
-A `<button>`, or the element in `render`. `navigationMenuTriggerStyle()` gives a link the same look.
+A `<button>`, or the element in `render`. With `nativeButton={false}` the element in `render` need not be a `<button>`: it gets the role, the tab stop and the keys of one. `navigationMenuTriggerStyle()` gives a link the same look.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `render` | `Render` | - |
 | `disabled` | `boolean` | `false` |
+| `nativeButton` | `boolean` | `true` |
 
 ### NavigationMenuContent
 

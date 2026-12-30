@@ -1,5 +1,7 @@
 # `speculation` can only fetch a linked page ahead, not draw it
 
+Open in the local build 456d2973b of 0.10.0: a wish. `speculation` still knows `prefetch` alone.
+
 StatoSphere 0.8.3. A wish, not a fault.
 
 ## What happens

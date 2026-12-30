@@ -4,26 +4,42 @@
     "<Popover.Popup /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
       "ported": "packages/ui/test/browser/popover.test.ts > forwards props, class and style to every part"
     },
-    "<Popover.Popup /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Popover.Popup /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
+    "<Popover.Popup /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "ported": "packages/ui/test/unit/conformance.tsx > PopoverContent > forwards custom props to the element a function renders"
+    },
+    "<Popover.Popup /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "ported": "packages/ui/test/unit/conformance.tsx > PopoverContent > forwards custom props to the component in render"
+    },
     "<Popover.Popup /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
       "ported": "packages/ui/test/browser/popover.test.ts > forwards props, class and style to every part"
     },
-    "<Popover.Popup /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Popover.Popup /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Popover.Popup /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "ported": "packages/ui/test/unit/conformance.tsx > PopoverContent > keeps the style of the element a function renders"
+    },
+    "<Popover.Popup /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "ported": "packages/ui/test/unit/conformance.tsx > PopoverContent > keeps the style of the component in render"
+    },
     "<Popover.Popup /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Popover.Popup /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Popover.Popup /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Popover.Popup /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
+    "<Popover.Popup /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "ported": "packages/ui/test/unit/conformance.tsx > PopoverContent > renders the root with a function"
+    },
+    "<Popover.Popup /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "ported": "packages/ui/test/unit/conformance.tsx > PopoverContent > renders the root with a component"
+    },
+    "<Popover.Popup /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "ported": "packages/ui/test/unit/conformance.tsx > PopoverContent > renders the root with a component that is given nothing"
+    },
     "<Popover.Popup /> > Base UI component API > prop: render > should pass the ref to the custom component": {
       "excluded": "Tests the forwarding of a React ref."
     },
     "<Popover.Popup /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Popover.Popup /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
+    "<Popover.Popup /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "ported": "packages/ui/test/unit/conformance.tsx > PopoverContent > merges the class of the part and of the component in render"
+    },
     "<Popover.Popup /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
       "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
     },
@@ -41,22 +57,22 @@
       "difference": "The element is chosen with the `autofocus` attribute, not with a React ref."
     },
     "<Popover.Popup /> > prop: initialFocus > should focus the element provided to `initialFocus` as a function when open": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > a focus that the page works out > Popover: initialFocus gives the element"
     },
     "<Popover.Popup /> > prop: initialFocus > should support element-returning function and no-op via false/void for initialFocus": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > a focus that the page works out > Popover: initialFocus gives an element or nothing by how it was opened"
     },
     "<Popover.Popup /> > prop: initialFocus > passes the latest interaction type to initialFocus after reopening": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > a focus that the page works out > Popover: initialFocus hears how it was opened, each time, and is not asked when it closes"
     },
     "<Popover.Popup /> > prop: initialFocus > should not move focus when initialFocus is false": {
       "ported": "packages/ui/test/browser/edges.test.ts > the focus of a Popover > `false` for both leaves it where it is"
     },
     "<Popover.Popup /> > prop: initialFocus > should default focus when initialFocus returns true": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > a focus that the page works out > Popover: initialFocus that answers true leaves the focus as it is without it"
     },
     "<Popover.Popup /> > prop: initialFocus > uses default behavior when initialFocus returns null": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > a focus that the page works out > Popover: initialFocus that answers null leaves the focus as it is without it"
     },
     "<Popover.Popup /> > focuses the popup when the active element becomes display:none": {
       "ported": "packages/ui/test/browser/edges.test.ts > the focus of a Popover > goes to the popup when the element that has it is hidden"
@@ -71,19 +87,19 @@
       "ported": "packages/ui/test/browser/edges.test.ts > the focus of a Popover > `initialFocus` and `finalFocus` name the elements that get it"
     },
     "<Popover.Popup /> > prop: finalFocus > should focus the element provided to `finalFocus` as a function when closed": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > a focus that the page works out > Popover: finalFocus gives the element"
     },
     "<Popover.Popup /> > prop: finalFocus > should not move focus when finalFocus is false": {
       "ported": "packages/ui/test/browser/edges.test.ts > the focus of a Popover > `false` for both leaves it where it is"
     },
     "<Popover.Popup /> > prop: finalFocus > should move focus to the trigger when finalFocus returns true": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > a focus that the page works out > Popover: finalFocus that answers true gives the focus to the trigger"
     },
     "<Popover.Popup /> > prop: finalFocus > should support element-returning function and default via true + no-op via void for finalFocus based on closeType": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > a focus that the page works out > Popover: finalFocus gives an element or the trigger by how it was closed"
     },
     "<Popover.Popup /> > prop: finalFocus > uses default behavior when finalFocus returns null": {
-      "open": "docs/upstream/function-props.md"
+      "ported": "packages/ui/test/browser/given-functions.test.ts > a focus that the page works out > Popover: finalFocus that answers null gives the focus to the trigger"
     }
   }
 }

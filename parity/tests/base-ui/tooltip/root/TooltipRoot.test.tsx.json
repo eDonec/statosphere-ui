@@ -80,7 +80,7 @@
       "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > does not open while disabled, not at the start and not on focus"
     },
     "<Tooltip.Root /> > when using contained triggers > prop: disabled > should close if open when becoming disabled": {
-      "open": "docs/upstream/rest-props-through-context.md"
+      "ported": "packages/ui/test/browser/slots.test.ts > a part that hands its attributes on > a tooltip that becomes disabled closes"
     },
     "<Tooltip.Root /> > when using contained triggers > prop: disabled > does not throw error when combined with defaultOpen": {
       "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > does not open while disabled, not at the start and not on focus"
@@ -265,7 +265,7 @@
       "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Tooltip.Root /> > when using detached triggers > prop: disabled > should close if open when becoming disabled": {
-      "open": "docs/upstream/rest-props-through-context.md"
+      "ported": "packages/ui/test/browser/slots.test.ts > a part that hands its attributes on > a tooltip whose triggers stand elsewhere closes when it becomes disabled, and opens at none of them"
     },
     "<Tooltip.Root /> > when using detached triggers > prop: disabled > does not throw error when combined with defaultOpen": {
       "covered": [
@@ -490,7 +490,7 @@
       "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Tooltip.Root /> > when using multiple detached triggers > prop: disabled > should close if open when becoming disabled": {
-      "open": "docs/upstream/rest-props-through-context.md"
+      "ported": "packages/ui/test/browser/slots.test.ts > a part that hands its attributes on > a tooltip whose triggers stand elsewhere closes when it becomes disabled, and opens at none of them"
     },
     "<Tooltip.Root /> > when using multiple detached triggers > prop: disabled > does not throw error when combined with defaultOpen": {
       "covered": [
@@ -572,7 +572,7 @@
       "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > trackCursorAxis follows the pointer, also the second time"
     },
     "<Tooltip.Root /> > stops tracking the cursor after trackCursorAxis is disabled while closed": {
-      "open": "docs/upstream/rest-props-through-context.md"
+      "ported": "packages/ui/test/browser/slots.test.ts > a part that hands its attributes on > a tooltip stops following the pointer when the page says so while it is closed"
     },
     "<Tooltip.Root /> > updates the tracked cursor position after closing and reopening": {
       "ported": "packages/ui/test/browser/tooltip.test.ts > Tooltip > trackCursorAxis follows the pointer, also the second time"

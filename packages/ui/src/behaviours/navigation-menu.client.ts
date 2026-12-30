@@ -157,8 +157,8 @@ export default (root: HTMLElement, { delay, closeDelay, vertical, nested }: Navi
       const [a, b] = [last.getBoundingClientRect(), next.getBoundingClientRect()];
       direction = vertical ? (b.top > a.top ? "down" : "up") : b.left > a.left ? "right" : "left";
     }
-    for (const trigger of owned.keys()) trigger.style.removeProperty("anchor-name");
-    next.style.setProperty("anchor-name", `--${popup.id}`);
+    for (const trigger of owned.keys()) trigger.style.removeProperty("--a-open");
+    next.style.setProperty("--a-open", `--${popup.id}`);
     positioner.inert = false;
     const fresh = last && from && !("endingStyle" in popup.dataset) ? contents : [popup, ...contents];
     for (const element of fresh) {

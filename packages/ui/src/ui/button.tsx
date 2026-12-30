@@ -1,9 +1,10 @@
+import { Slot } from "statosphere";
+import asButton from "../behaviours/as-button.client";
 import refusePress from "../behaviours/refuse-press.client";
 import type { Props } from "../lib/props";
 import { cn } from "../lib/cn";
-import { Slot } from "../lib/slot";
-import { styled } from "../lib/style";
 import { variants, type VariantProps } from "../lib/variants";
+import type { ButtonPartProps } from "../lib/slot";
 
 const base =
   "cn-button group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-all outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0";
@@ -31,39 +32,39 @@ const looks = {
 
 export const buttonVariants = variants(base, { variants: looks, defaults: { variant: "default", size: "default" } });
 
-export type ButtonProps = Props<"button"> & VariantProps<typeof buttonVariants>;
+export type ButtonProps = ButtonPartProps & VariantProps<typeof buttonVariants>;
 
 export function Button({
-  class: look = "",
+  class: look,
   variant = "default",
   size = "default",
   focusableWhenDisabled = false,
+  nativeButton = true,
   disabled,
-  "aria-disabled": ariaDisabled = null,
-  "data-disabled": dataDisabled = null,
+  render,
   children,
-  style,
+  "aria-disabled": told,
+  "data-disabled": marked,
+  tabindex: stop,
+  type,
   ...props
 }: ButtonProps & { focusableWhenDisabled?: boolean }) {
-  const slot = $use(Slot);
-  const own = cn(base, slot?.attributes.class, look);
-  const held = slot?.attributes.disabled === true;
-  const heldAria = slot?.attributes["aria-disabled"] ?? null;
-  const heldData = slot?.attributes["data-disabled"] ?? null;
+  const own = cn(base, look);
   return (
-    <button
-      type="button"
+    <Slot
+      of={render ?? <button />}
+      type={type ?? (nativeButton ? "button" : undefined)}
       data-slot="button"
-      {...slot?.attributes}
-      {...(focusableWhenDisabled ? { use: refusePress, tabindex: 0 } : {})}
+      role={nativeButton ? undefined : "button"}
+      use={nativeButton ? (focusableWhenDisabled ? refusePress : undefined) : asButton}
       {...props}
-      style={slot?.attributes.style ? styled(slot.attributes.style, style) : style}
-      disabled={!focusableWhenDisabled && (disabled || held)}
-      aria-disabled={focusableWhenDisabled && disabled ? "true" : (ariaDisabled ?? heldAria)}
-      data-disabled={focusableWhenDisabled && disabled ? "" : (dataDisabled ?? heldData)}
+      aria-disabled={(focusableWhenDisabled || !nativeButton) && disabled ? "true" : told}
+      data-disabled={(focusableWhenDisabled || !nativeButton) && disabled ? "" : marked}
+      tabindex={stop ?? (focusableWhenDisabled ? 0 : nativeButton ? undefined : disabled ? -1 : 0)}
+      disabled={nativeButton && !focusableWhenDisabled && disabled}
       class={`${own} ${looks.variant[variant]} ${looks.size[size]}`}
     >
-      <Slot.Provider value={null}>{children ?? slot?.children}</Slot.Provider>
-    </button>
+      {children}
+    </Slot>
   );
 }

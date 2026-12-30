@@ -152,9 +152,13 @@ You can combine the `Dialog` and `Drawer` components to create a responsive dial
 
 ## API Reference
 
+A part with `render` can be [another element](/docs/components#another-element).
+
 ### Drawer
 
 The root. It renders no element. `handle` is a name that triggers elsewhere on the page open it by. With `defaultOpen`, `defaultTriggerId` is the `id` of the trigger that counts as the one that opened it.
+
+With `open` the page says whether it is open, and `onOpenChange` is where it hears that the visitor wants it otherwise; `event.preventDefault()` in it refuses. `triggerId` is the `id` of the trigger it opens at then. `onOpenChangeComplete` comes when the animation has ended. `snapPoint` and `onSnapPointChange` do the same for the height it stands at.
 
 | Prop | Type | Default |
 | --- | --- | --- |
@@ -169,27 +173,47 @@ The root. It renders no element. `handle` is a name that triggers elsewhere on t
 | `defaultOpen` | `boolean` | `false` |
 | `handle` | `string` | - |
 | `defaultTriggerId` | `string \| null` | - |
+| `open` | `boolean` | - |
+| `onOpenChange` | `(open: boolean, event: Event) => void` | - |
+| `snapPoint` | `number \| string \| null` | - |
+| `onSnapPointChange` | `(point: number \| string \| null, event: Event) => void` | - |
+| `onOpenChangeComplete` | `(open: boolean) => void` | - |
+| `triggerId` | `string \| null` | - |
 
 ### DrawerTrigger, DrawerClose
 
-A `<button>`, or the element in `render`. They work without script, which only the swipe needs. A `DrawerTrigger` outside of its `Drawer` takes the same `handle`.
+A `<button>`, or the element in `render`. With `nativeButton={false}` the element in `render` need not be a `<button>`: it gets the role, the tab stop and the keys of one. They work without script, which only the swipe needs. A `DrawerTrigger` outside of its `Drawer` takes the same `handle`. `payload` is for a popup that several triggers share: a function between the tags of the root gets the payload of the trigger that opened it, as in `{({ payload }) => <DrawerContent>…</DrawerContent>}`.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `render` | `Render` | - |
 | `handle` | `string` | - |
+| `payload` | `unknown` | - |
+| `nativeButton` | `boolean` | `true` |
 
 ### DrawerContent
 
-The panel, inside a native `<dialog>`.
+The panel, inside a native `<dialog>`. `initialFocus` and `finalFocus` name the element that takes the focus when it opens and when it closes, by its `id`. `false` leaves the focus where it is. A function gets how that was done (`"keyboard"`, `"mouse"`, `"touch"`, `"pen"`, or `""` when the page did it) and answers with an element, an `id`, `true` for what happens without it, or nothing to leave the focus.
 
 | Prop | Type | Default |
 | --- | --- | --- |
+| `render` | `Render` | - |
+| `initialFocus` | `string \| false \| ((interaction: string) => HTMLElement \| string \| boolean \| null \| void)` | - |
+| `finalFocus` | `string \| false \| ((interaction: string) => HTMLElement \| string \| boolean \| null \| void)` | - |
 | `class` | `string` | - |
+
+### DrawerOverlay
+
+What covers the page behind the panel. The content brings one. In a drawer inside another it is not seen, unless `forceRender` is set.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `forceRender` | `boolean` | `false` |
+| `render` | `Render` | - |
 
 ### DrawerHeader, DrawerTitle, DrawerDescription, DrawerFooter
 
-The title and the description name the drawer for assistive technology.
+The title and the description name the drawer for assistive technology, and take `render`.
 
 | Prop | Type | Default |
 | --- | --- | --- |

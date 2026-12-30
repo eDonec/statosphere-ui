@@ -22,7 +22,7 @@
     "./*": "./src/ui/*.tsx"
   },
   "dependencies": { "cn": "^0.5.2", "tw-animate-css": "^1.5.0" },
-  "peerDependencies": { "statosphere": ">=0.9.0", "tailwindcss": "^4.3.0", "shiki": "^4.0.0" },
+  "peerDependencies": { "statosphere": ">=0.10.0", "tailwindcss": "^4.3.0", "shiki": "^4.0.0" },
   "peerDependenciesMeta": { "shiki": { "optional": true } },
   "devDependencies": {
     "@hugeicons/core-free-icons": "^1.2.1",

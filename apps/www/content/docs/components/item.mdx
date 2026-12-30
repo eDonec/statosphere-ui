@@ -110,7 +110,7 @@ Use the `render` prop to render the item as a link. The hover and focus states w
 <ComponentPreview name="item-link" />
 
 ```tsx showLineNumbers
-<Item render={(props) => <a href="/dashboard" {...props} />}>
+<Item render={<a href="/dashboard" />}>
   <ItemMedia variant="icon">
     <HomeIcon />
   </ItemMedia>
@@ -132,6 +132,8 @@ To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
 <ComponentPreview name="item-rtl" direction="rtl" />
 
 ## API Reference
+
+A part with `render` can be [another element](/docs/components#another-element).
 
 ### Item
 

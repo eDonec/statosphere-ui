@@ -39,7 +39,7 @@ You can render a spinner inside the badge. Remember to add the `data-icon="inlin
 
 ## Link
 
-Use the `render` prop to render a link as a badge. A plain element is given as a function, `render={(props) => <a href="/docs" {...props} />}`.
+Use the `render` prop to render a link as a badge. See [Another element](/docs/components#another-element).
 
 <ComponentPreview name="badge-link" />
 
@@ -57,6 +57,8 @@ To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
 
 ## API Reference
 
+A part with `render` can be [another element](/docs/components#another-element).
+
 ### Badge
 
 The `Badge` component displays a badge or a component that looks like a badge.
@@ -64,4 +66,5 @@ The `Badge` component displays a badge or a component that looks like a badge.
 | Prop        | Type                                                                          | Default     |
 | ----------- | ----------------------------------------------------------------------------- | ----------- |
 | `variant`   | `"default" \| "secondary" \| "destructive" \| "outline" \| "ghost" \| "link"` | `"default"` |
+| `render` | `Render` | - |
 | `class`     | `string`                                                                      | -           |

@@ -1,4 +1,5 @@
 import { choice, isOff as off, labelled, nameOf, optionAt } from "./choice";
+import type { Sieved } from "../lib/filter-by";
 import { partsOf } from "./parts";
 import { isRtl, resized } from "./place";
 import { clickedOutside, reflect } from "./popup";
@@ -84,8 +85,10 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
   const sift = (): void => {
     const text = input.value.trim();
     const query = whole || (!typed && (store.multiple || text === labelOf(keys()[0] ?? ""))) ? "" : text;
+    const { sieve } = store as Sieved;
+    const fits = (key: string): boolean => !query || (sieve ? sieve(valueOf(key), query) : contains(labelOf(key), query, collator));
     let left = Number(store.dataset.limit ?? -1);
-    if (!whole || left >= 0) for (const option of options()) option.hidden = left === 0 || !(contains(labelOf(option.dataset.value!), query, collator) && left--);
+    if (!whole || left >= 0) for (const option of options()) option.hidden = left === 0 || !(fits(option.dataset.value!) && left--);
     for (const group of list.querySelectorAll<HTMLElement>("[role=group]")) group.hidden = !group.querySelector("[role=option]:not([hidden])");
     const none = !visible().length;
     for (const part of [popup, list, input, ...triggers]) part.toggleAttribute("data-empty", none);
@@ -420,6 +423,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
       to.focus();
     });
   }
+  store.addEventListener("sift", () => isOpen() && sift(), { signal });
   labelled(button ?? input, list, id, signal);
   listen(store, "focus", () => setTimeout(() => (button ?? input).focus()));
   if (popup.id !== id && !inline)

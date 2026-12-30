@@ -35,7 +35,7 @@
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > ComboboxValue writes what is picked"
     },
     "<Combobox.Value /> > items array format > updates the label when value changes with items array": {
-      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > rows that change > the text follows a new name of the value, also when the row comes later"
+      "ported": "packages/ui/test/browser/changing-rows.test.ts > rows that the page changes > the text of a trigger follows a new name of the row, a row that came later, and no value"
     },
     "<Combobox.Value /> > items array format > supports ReactNode labels in items array": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > ComboboxValue writes what is picked"
@@ -44,7 +44,7 @@
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > ComboboxValue writes what is picked"
     },
     "<Combobox.Value /> > items array format > is not stale after items are updated": {
-      "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > rows that change > the text follows a new name of the value, also when the row comes later"
+      "ported": "packages/ui/test/browser/changing-rows.test.ts > rows that the page changes > the text of a trigger follows a new name of the row, a row that came later, and no value"
     },
     "<Combobox.Value /> > grouped items > handles grouped items correctly": {
       "ported": "packages/ui/test/browser/combobox.test.ts > Combobox > ComboboxValue writes what is picked"

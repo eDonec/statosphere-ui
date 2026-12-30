@@ -58,7 +58,7 @@ export function NavMain({
                 <SidebarMenuSub>
                   {item.items?.map((subItem) => (
                     <SidebarMenuSubItem>
-                      <SidebarMenuSubButton render={(props) => <a href={subItem.url} {...props} />}>
+                      <SidebarMenuSubButton render={<a href={subItem.url} />}>
                         <span>{subItem.title}</span>
                       </SidebarMenuSubButton>
                     </SidebarMenuSubItem>

@@ -95,11 +95,19 @@ async function readActualFile(filePath: string) {
   return fsActual.readFile(filePath, "utf-8")
 }
 
-async function withRealWrites<T>(callback: () => Promise<T>) {
-  const fsModuleActual = (await vi.importActual("node:fs")) as typeof import("node:fs")
+async function writesUnder(dir: string) {
+  const { writeFile } = (await vi.importActual(
+    "node:fs/promises"
+  )) as typeof import("node:fs/promises")
+  return async (...args: Parameters<typeof writeFile>) => {
+    if (path.resolve(String(args[0])).startsWith(dir + path.sep)) await writeFile(...args)
+  }
+}
+
+async function withRealWrites<T>(dir: string, callback: () => Promise<T>) {
   const writeFileMock = fs.writeFile as any
 
-  writeFileMock.mockImplementation(fsModuleActual.promises.writeFile as any)
+  writeFileMock.mockImplementation(await writesUnder(dir))
   try {
     return await callback()
   } finally {
@@ -1357,11 +1365,10 @@ return <div>Hello World</div>
     const fsActual = (await vi.importActual(
       "node:fs/promises"
     )) as typeof import("node:fs/promises")
-    const fsModuleActual = (await vi.importActual("node:fs")) as typeof import("node:fs")
     const writeFileMock = fs.writeFile as any
 
     try {
-      writeFileMock.mockImplementation(fsModuleActual.promises.writeFile as any)
+      writeFileMock.mockImplementation(await writesUnder(tempDir))
 
       await fsActual.rm(tempDir, { recursive: true, force: true })
       await fsActual.mkdir(path.join(tempDir, "src", "app"), {
@@ -1504,11 +1511,10 @@ export function ExampleCard() {
     const fsActual = (await vi.importActual(
       "node:fs/promises"
     )) as typeof import("node:fs/promises")
-    const fsModuleActual = (await vi.importActual("node:fs")) as typeof import("node:fs")
     const writeFileMock = fs.writeFile as any
 
     try {
-      writeFileMock.mockImplementation(fsModuleActual.promises.writeFile as any)
+      writeFileMock.mockImplementation(await writesUnder(tempDir))
 
       await fsActual.rm(tempDir, { recursive: true, force: true })
       await fsActual.mkdir(path.join(tempDir, "src", "components", "ui"), {
@@ -2713,7 +2719,7 @@ OTHER_KEY=value`,
 export type Thing = ReturnType<typeof useThing>
 `
 
-      const result = await withRealWrites(() =>
+      const result = await withRealWrites(tempDir, () =>
         updateFiles(
           [
             {
@@ -2868,7 +2874,7 @@ export type Thing = ReturnType<typeof useThing>
     try {
       const config = (await getConfig(tempDir))!
 
-      await withRealWrites(() =>
+      await withRealWrites(tempDir, () =>
         updateFiles(
           [
             {
@@ -2954,7 +2960,7 @@ export function LoginForm() {
 `
 
       expect(
-        await withRealWrites(() =>
+        await withRealWrites(tempDir, () =>
           updateFiles(
             [
               {

@@ -21,36 +21,35 @@ type Style = JSX.Style | undefined;
 const parts: Record<string, [slot: string, own: string, draw: (style: Style) => JSX.Element]> = {
   ContextMenuTrigger: ["context-menu-trigger", "-webkit-touch-callout", (style) => <ContextMenu><ContextMenuTrigger style={style}>Text</ContextMenuTrigger><ContextMenuContent>Text</ContextMenuContent></ContextMenu>],
   DropdownMenuContent: ["dropdown-menu-content", "position-anchor", (style) => <DropdownMenu><DropdownMenuTrigger>Text</DropdownMenuTrigger><DropdownMenuContent style={style}>Text</DropdownMenuContent></DropdownMenu>],
-  DropdownMenuTrigger: ["dropdown-menu-trigger", "anchor-name", (style) => <DropdownMenu><DropdownMenuTrigger style={style}>Text</DropdownMenuTrigger><DropdownMenuContent>Text</DropdownMenuContent></DropdownMenu>],
+  DropdownMenuTrigger: ["dropdown-menu-trigger", "--a-open", (style) => <DropdownMenu><DropdownMenuTrigger style={style}>Text</DropdownMenuTrigger><DropdownMenuContent>Text</DropdownMenuContent></DropdownMenu>],
   ComboboxContent: ["combobox-content", "position-anchor", (style) => <Combobox><ComboboxInput /><ComboboxContent style={style}><ComboboxList /></ComboboxContent></Combobox>],
-  ComboboxChips: ["combobox-chips", "anchor-name", (style) => <Combobox multiple><ComboboxChips style={style}><ComboboxChipsInput /></ComboboxChips><ComboboxContent><ComboboxList /></ComboboxContent></Combobox>],
-  HoverCardTrigger: ["hover-card-trigger", "anchor-name", (style) => <HoverCard><HoverCardTrigger style={style}>Text</HoverCardTrigger><HoverCardContent>Text</HoverCardContent></HoverCard>],
+  ComboboxChips: ["combobox-chips", "--a-open", (style) => <Combobox multiple><ComboboxChips style={style}><ComboboxChipsInput /></ComboboxChips><ComboboxContent><ComboboxList /></ComboboxContent></Combobox>],
+  HoverCardTrigger: ["hover-card-trigger", "--a-over", (style) => <HoverCard><HoverCardTrigger style={style}>Text</HoverCardTrigger><HoverCardContent>Text</HoverCardContent></HoverCard>],
   HoverCardContent: ["hover-card-content", "position-anchor", (style) => <HoverCard><HoverCardTrigger>Text</HoverCardTrigger><HoverCardContent style={style}>Text</HoverCardContent></HoverCard>],
   NavigationMenuPositioner: ["navigation-menu-positioner", "position-anchor", (style) => <NavigationMenuPositioner style={style} />],
-  PopoverTrigger: ["popover-trigger", "anchor-name", (style) => <Popover><PopoverTrigger style={style}>Text</PopoverTrigger><PopoverContent>Text</PopoverContent></Popover>],
+  PopoverTrigger: ["popover-trigger", "--a-open", (style) => <Popover><PopoverTrigger style={style}>Text</PopoverTrigger><PopoverContent>Text</PopoverContent></Popover>],
   PopoverContent: ["popover-content", "position-anchor", (style) => <Popover><PopoverTrigger>Text</PopoverTrigger><PopoverContent style={style}>Text</PopoverContent></Popover>],
-  SelectTrigger: ["select-trigger", "anchor-name", (style) => <Select><SelectTrigger style={style}>Text</SelectTrigger><SelectContent>Text</SelectContent></Select>],
+  SelectTrigger: ["select-trigger", "--a-open", (style) => <Select><SelectTrigger style={style}>Text</SelectTrigger><SelectContent>Text</SelectContent></Select>],
   SelectContent: ["select-content", "position-anchor", (style) => <Select><SelectTrigger>Text</SelectTrigger><SelectContent style={style}>Text</SelectContent></Select>],
   SidebarProvider: ["sidebar-wrapper", "--sidebar-width", (style) => <SidebarProvider style={style}>Text</SidebarProvider>],
-  TooltipTrigger: ["tooltip-trigger", "anchor-name", (style) => <Tooltip><TooltipTrigger style={style}>Text</TooltipTrigger><TooltipContent>Text</TooltipContent></Tooltip>],
+  TooltipTrigger: ["tooltip-trigger", "--a-over", (style) => <Tooltip><TooltipTrigger style={style}>Text</TooltipTrigger><TooltipContent>Text</TooltipContent></Tooltip>],
   TooltipContent: ["tooltip-content", "position-anchor", (style) => <Tooltip><TooltipTrigger>Text</TooltipTrigger><TooltipContent style={style}>Text</TooltipContent></Tooltip>],
 };
 
 const inside: Record<string, (style: Style) => JSX.Element> = {
-  Button: (style) => <Button style={style} />,
-  CardDescription: (style) => <CardDescription style={style} />,
-  CardTitle: (style) => <CardTitle style={style} />,
-  Input: (style) => <Input style={style} />,
-  InputGroupAddon: (style) => <InputGroupAddon style={style} />,
-  Label: (style) => <Label style={style} />,
-  SidebarGroupAction: (style) => <SidebarGroupAction style={style} />,
-  SidebarGroupLabel: (style) => <SidebarGroupLabel style={style} />,
-  SidebarMenuAction: (style) => <SidebarMenuAction style={style} />,
-  SidebarMenuButton: (style) => <SidebarMenuButton style={style} />,
-  SidebarMenuSubButton: (style) => <SidebarMenuSubButton style={style} />,
+  Button: (style) => <PopoverTrigger render={<Button style={style} />}>Text</PopoverTrigger>,
+  CardDescription: (style) => <PopoverTrigger render={<CardDescription style={style} />}>Text</PopoverTrigger>,
+  CardTitle: (style) => <PopoverTrigger render={<CardTitle style={style} />}>Text</PopoverTrigger>,
+  Input: (style) => <PopoverTrigger render={<Input style={style} />} />,
+  InputGroupAddon: (style) => <PopoverTrigger render={<InputGroupAddon style={style} />}>Text</PopoverTrigger>,
+  Label: (style) => <PopoverTrigger render={<Label style={style} />}>Text</PopoverTrigger>,
+  SidebarGroupAction: (style) => <PopoverTrigger render={<SidebarGroupAction style={style} />}>Text</PopoverTrigger>,
+  SidebarGroupLabel: (style) => <PopoverTrigger render={<SidebarGroupLabel style={style} />}>Text</PopoverTrigger>,
+  SidebarMenuAction: (style) => <PopoverTrigger render={<SidebarMenuAction style={style} />}>Text</PopoverTrigger>,
+  SidebarMenuButton: (style) => <PopoverTrigger render={<SidebarMenuButton style={style} />}>Text</PopoverTrigger>,
+  SidebarMenuSubButton: (style) => <PopoverTrigger render={<SidebarMenuSubButton style={style} />}>Text</PopoverTrigger>,
 };
-for (const [name, element] of Object.entries(inside))
-  parts[`PopoverTrigger with ${name}`] = ["popover-trigger", "anchor-name", (style) => <Popover><PopoverTrigger render={element(style)}>Text</PopoverTrigger><PopoverContent>Text</PopoverContent></Popover>];
+for (const [name, trigger] of Object.entries(inside)) parts[`PopoverTrigger with ${name}`] = ["popover-trigger", "--a-open", (style) => <Popover>{trigger(style)}<PopoverContent>Text</PopoverContent></Popover>];
 
 const styleOf = async (jsx: JSX.Element, slot: string): Promise<Record<string, string>> => {
   const { html } = await render(jsx);

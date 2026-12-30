@@ -4,32 +4,51 @@
     "<Accordion.Panel /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
       "ported": "packages/ui/test/browser/accordion.test.ts > forwards props, class and style to every part"
     },
-    "<Accordion.Panel /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Accordion.Panel /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
+    "<Accordion.Panel /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "ported": "packages/ui/test/unit/conformance.tsx > AccordionContent > forwards custom props to the element a function renders"
+    },
+    "<Accordion.Panel /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "ported": "packages/ui/test/unit/conformance.tsx > AccordionContent > forwards custom props to the component in render"
+    },
     "<Accordion.Panel /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
       "ported": "packages/ui/test/browser/accordion.test.ts > forwards props, class and style to every part"
     },
-    "<Accordion.Panel /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Accordion.Panel /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Accordion.Panel /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "ported": "packages/ui/test/unit/conformance.tsx > AccordionContent > keeps the style of the element a function renders"
+    },
+    "<Accordion.Panel /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "ported": "packages/ui/test/unit/conformance.tsx > AccordionContent > keeps the style of the component in render"
+    },
     "<Accordion.Panel /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Accordion.Panel /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Accordion.Panel /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Accordion.Panel /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
+    "<Accordion.Panel /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "ported": "packages/ui/test/unit/conformance.tsx > AccordionContent > renders the root with a function"
+    },
+    "<Accordion.Panel /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "ported": "packages/ui/test/unit/conformance.tsx > AccordionContent > renders the root with a component"
+    },
+    "<Accordion.Panel /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "ported": "packages/ui/test/unit/conformance.tsx > AccordionContent > renders the root with a component that is given nothing"
+    },
     "<Accordion.Panel /> > Base UI component API > prop: render > should pass the ref to the custom component": {
       "excluded": "Tests the forwarding of a React ref."
     },
     "<Accordion.Panel /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Accordion.Panel /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
-    "<Accordion.Panel /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": "open",
+    "<Accordion.Panel /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "ported": "packages/ui/test/unit/conformance.tsx > AccordionContent > merges the class of the part and of the component in render"
+    },
+    "<Accordion.Panel /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
+      "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
+    },
     "<Accordion.Panel /> > Base UI component API > prop: className > should apply the className when passed as a string": {
       "ported": "packages/ui/test/browser/accordion.test.ts > forwards props, class and style to every part"
     },
     "<Accordion.Panel /> > server-side rendering > suppresses the initial keyframe animation from inline styles when rendered open": {
-      "excluded": "Tests a keyframe animation that the page writes on the panel. Ours opens with a transition of the details element and has no script, so nothing holds back an animation of the page: it runs when CSS says so, also on the first paint."
+      "ported": "packages/ui/test/browser/accordion.test.ts > keyframes that the page writes on the panel > suppresses the initial keyframe animation from inline styles when rendered open",
+      "difference": "Base UI writes `animation-name: none` into the style of the panel. Ours holds the animation with a class and keeps the style of the page; the test reads what the browser computes, and that no animation runs."
     },
     "<Accordion.Panel /> > passes root keepMounted to closed panels": {
       "covered": "packages/ui/test/browser/accordion.test.ts > open state > uncontrolled",
@@ -43,7 +62,8 @@
       "ported": "packages/ui/test/browser/accordion.test.ts > animation > the panel opens and closes step by step, and the closing one stays until it is done"
     },
     "<Accordion.Panel /> > React.Activity > does not replay open keyframe animations from inline styles when revealing a panel opened by the user": {
-      "excluded": "Tests a keyframe animation that the page writes on the panel. Ours opens with a transition of the details element and has no script, so nothing holds back an animation of the page: it runs when CSS says so, also on the first paint."
+      "ported": "packages/ui/test/browser/accordion.test.ts > keyframes that the page writes on the panel > does not replay open keyframe animations from inline styles when revealing a panel opened by the user",
+      "difference": "React.Activity hides with display: none. The test hides what is around the panel and shows it again."
     }
   }
 }

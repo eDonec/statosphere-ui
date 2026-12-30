@@ -1,7 +1,8 @@
+import { Slot } from "statosphere";
 import scrollArea from "../behaviours/scroll-area.client";
 import { cn } from "../lib/cn";
 import type { Props } from "../lib/props";
-import { type Attributes, Part, type Render } from "../lib/slot";
+import type { Render } from "../lib/slot";
 
 type Threshold = number | { xStart?: number; xEnd?: number; yStart?: number; yEnd?: number };
 
@@ -12,8 +13,8 @@ export type ScrollAreaProps = Props<"div"> & { overflowEdgeThreshold?: Threshold
 
 export function ScrollArea({ class: look, children, overflowEdgeThreshold = 0, render, ...props }: ScrollAreaProps) {
   const own = cn("cn-scroll-area relative", look);
-  const parts = (
-    <>
+  return (
+    <Slot of={render ?? <div />} role="presentation" data-slot="scroll-area" data-scroll-area {...props} class={own}>
       <div
         use={scrollArea}
         role="presentation"
@@ -26,16 +27,7 @@ export function ScrollArea({ class: look, children, overflowEdgeThreshold = 0, r
       </div>
       <ScrollBar />
       <div hidden data-scroll-corner class="absolute end-0 bottom-0 h-(--scroll-area-corner-height) w-(--scroll-area-corner-width)" />
-    </>
-  );
-  return render ? (
-    <Part render={render} attributes={{ role: "presentation", "data-slot": "scroll-area", "data-scroll-area": "", ...(props as Attributes), class: own }}>
-      {parts}
-    </Part>
-  ) : (
-    <div role="presentation" data-slot="scroll-area" data-scroll-area class={own} {...props}>
-      {parts}
-    </div>
+    </Slot>
   );
 }
 
@@ -55,14 +47,18 @@ export function ScrollBar({ class: look, orientation = "vertical", keepMounted =
       class={cn("cn-scroll-area-thumb relative flex-1 bg-border", orientation === "vertical" ? "h-(--scroll-area-thumb-height)" : "w-(--scroll-area-thumb-width)")}
     />
   );
-  const attributes = { "data-slot": "scroll-area-scrollbar", "data-scrollbar": "", "data-orientation": orientation, "data-keep-mounted": keepMounted || undefined };
-  return render ? (
-    <Part render={render} attributes={{ ...attributes, ...(props as Attributes), class: own }}>
+  return (
+    <Slot
+      of={render ?? <div />}
+      hidden
+      data-slot="scroll-area-scrollbar"
+      data-scrollbar=""
+      data-orientation={orientation}
+      data-keep-mounted={keepMounted || undefined}
+      {...props}
+      class={own}
+    >
       {thumb}
-    </Part>
-  ) : (
-    <div hidden {...attributes} class={own} {...props}>
-      {thumb}
-    </div>
+    </Slot>
   );
 }

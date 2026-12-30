@@ -5,7 +5,7 @@
       "ported": "packages/ui/test/browser/drawer.test.ts > Drawer > follows the pointer, fades the overlay and returns after less than half its size"
     },
     "<Drawer.Root /> > supports detached triggers with handles": {
-      "open": "docs/upstream/function-child-given-state.md"
+      "ported": "packages/ui/test/browser/payload.test.ts > DrawerApart: shows the payload of the trigger that opened it"
     },
     "<Drawer.Root /> > synchronizes trigger aria-controls with the popup id": {
       "covered": "packages/ui/test/browser/drawer.test.ts > Drawer > opens from its trigger, named and described, with the focus on the popup",

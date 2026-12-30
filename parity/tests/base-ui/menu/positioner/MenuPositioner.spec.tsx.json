@@ -2,7 +2,7 @@
   "source": "packages/react/src/menu/positioner/MenuPositioner.spec.tsx",
   "cases": {
     "types": {
-      "open": "docs/upstream/function-props.md"
+      "covered": "packages/ui/test/browser/given-functions.test.ts > DropdownMenuContent has no keepMounted: the type check of the cases holds it, and the menu opens"
     }
   }
 }

@@ -4,26 +4,42 @@
     "<Menu.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > forwards props, class and style to every part"
     },
-    "<Menu.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Menu.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
+    "<Menu.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "ported": "packages/ui/test/unit/conformance.tsx > DropdownMenuTrigger > forwards custom props to the element a function renders"
+    },
+    "<Menu.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "ported": "packages/ui/test/unit/conformance.tsx > DropdownMenuTrigger > forwards custom props to the component in render"
+    },
     "<Menu.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > forwards props, class and style to every part"
     },
-    "<Menu.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Menu.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Menu.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "ported": "packages/ui/test/unit/conformance.tsx > DropdownMenuTrigger > keeps the style of the element a function renders"
+    },
+    "<Menu.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "ported": "packages/ui/test/unit/conformance.tsx > DropdownMenuTrigger > keeps the style of the component in render"
+    },
     "<Menu.Trigger /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Menu.Trigger /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Menu.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Menu.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
+    "<Menu.Trigger /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "ported": "packages/ui/test/unit/conformance.tsx > DropdownMenuTrigger > renders the root with a function"
+    },
+    "<Menu.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "ported": "packages/ui/test/unit/conformance.tsx > DropdownMenuTrigger > renders the root with a component"
+    },
+    "<Menu.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "ported": "packages/ui/test/unit/conformance.tsx > DropdownMenuTrigger > renders the root with a component that is given nothing"
+    },
     "<Menu.Trigger /> > Base UI component API > prop: render > should pass the ref to the custom component": {
       "excluded": "Tests the forwarding of a React ref."
     },
     "<Menu.Trigger /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Menu.Trigger /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
+    "<Menu.Trigger /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "ported": "packages/ui/test/unit/conformance.tsx > DropdownMenuTrigger > merges the class of the part and of the component in render"
+    },
     "<Menu.Trigger /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
       "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
     },
@@ -121,8 +137,13 @@
     "<Menu.Trigger /> > impatient clicks with `openOnHover=true` > should keep the menu open when re-hovered and clicked within the patient threshold": {
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > openOnHover and clicks > a click after the pointer left and came back keeps it open"
     },
-    "<Menu.Trigger /> > preventBaseUIHandler > prevents opening the menu with a mouse when `preventBaseUIHandler` is called in onMouseDown": "open",
-    "<Menu.Trigger /> > preventBaseUIHandler > prevents opening the menu with keyboard when `preventBaseUIHandler` is called in onClick": "open",
+    "<Menu.Trigger /> > preventBaseUIHandler > prevents opening the menu with a mouse when `preventBaseUIHandler` is called in onMouseDown": {
+      "ported": "packages/ui/test/browser/as-button.test.ts > a page that prevents the pointerdown of a trigger keeps its menu closed for the mouse",
+      "difference": "The menu opens on `pointerdown`, so `onPointerDown` with `preventDefault()` stops it."
+    },
+    "<Menu.Trigger /> > preventBaseUIHandler > prevents opening the menu with keyboard when `preventBaseUIHandler` is called in onClick": {
+      "ported": "packages/ui/test/browser/as-button.test.ts > a page that prevents the click of a trigger keeps its menu closed for Enter"
+    },
     "<Menu.Trigger /> > does not have role prop inside a Popover": {
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu parts > a native trigger opens by each key, and has no role in a popover"
     },

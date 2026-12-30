@@ -8,7 +8,6 @@ export interface HoverOptions {
   group?: string;
   timeout?: number;
   still?: boolean;
-  track?: "x" | "y" | "both";
   open?: boolean;
 }
 
@@ -20,7 +19,7 @@ interface Group {
 const groups = new Map<string, Group>();
 const layers = "[data-popup]:not([data-off]),[popover]";
 
-export const startHover = (element: HTMLElement, { for: id, group: name, timeout = 400, still, track, open }: HoverOptions, card?: (popup: HTMLElement, trigger: HTMLElement, at: Point | undefined) => void) => {
+export const startHover = (element: HTMLElement, { for: id, group: name, timeout = 400, still, open }: HoverOptions, card?: (popup: HTMLElement, trigger: HTMLElement, at: Point | undefined) => void) => {
   const stop = new AbortController();
   const { signal } = stop;
   const popup = id ? document.getElementById(id)! : element;
@@ -37,12 +36,14 @@ export const startHover = (element: HTMLElement, { for: id, group: name, timeout
   let hovered = 0;
   let apex: Point = [0, 0];
 
+  const off = (trigger: HTMLElement): boolean => trigger.dataset.off !== undefined || popup.dataset.off !== undefined;
   const isOpen = (): boolean => popup.matches(":popover-open");
   const on = <Name extends keyof HTMLElementEventMap>(to: EventTarget, type: Name, run: (event: HTMLElementEventMap[Name]) => void, capture = false): void =>
     to.addEventListener(type, run as EventListener, { signal, capture });
   const layer = (event: Event): Element | null => (event.target as Element).closest?.(layers) ?? null;
 
   const follow = ({ clientX, clientY }: PointerEvent): void => {
+    const { track } = popup.dataset;
     if (!track || !source) return;
     const box = source.getBoundingClientRect();
     const [x, y] = [clientX - box.left - box.width / 2, clientY - box.top - box.height / 2];
@@ -59,7 +60,7 @@ export const startHover = (element: HTMLElement, { for: id, group: name, timeout
   const attach = (trigger: HTMLElement, at?: Point): void => {
     const all = triggers();
     if (id) popup.dispatchEvent(new CustomEvent("move", { detail: trigger }));
-    else if (all.length > 1) for (const other of all) other.style.setProperty("anchor-name", other === trigger ? `--${popup.id}` : "none");
+    else if (all.length > 1) for (const other of all) other.style.setProperty("--a-over", other === trigger ? `--${popup.id},` : "");
     if (source !== trigger) source?.removeAttribute("data-popup-open");
     source = trigger;
     trigger.toggleAttribute("data-popup-open", true);
@@ -78,7 +79,7 @@ export const startHover = (element: HTMLElement, { for: id, group: name, timeout
   const show = (trigger: HTMLElement, at?: Point): void => {
     clearTimeout(wait);
     wait = undefined;
-    if (!trigger.isConnected || trigger.dataset.off !== undefined || (isOpen() && source === trigger)) return;
+    if (!trigger.isConnected || off(trigger) || (isOpen() && source === trigger)) return;
     popup.toggleAttribute("data-instant", warm());
     if (group?.close !== hide) group?.close?.();
     if (group) group.close = hide;
@@ -94,8 +95,8 @@ export const startHover = (element: HTMLElement, { for: id, group: name, timeout
   const warm = (): boolean => !!group && (!!group.close || performance.now() < group.until);
 
   const gone = new MutationObserver(() => {
-    if (!source || source.isConnected) return;
-    source = undefined;
+    if (!source || (source.isConnected && (id || !off(source)))) return;
+    if (!source.isConnected) source = undefined;
     hovered = 0;
     hide();
   });
@@ -105,7 +106,7 @@ export const startHover = (element: HTMLElement, { for: id, group: name, timeout
     if (event.target !== popup) return;
     gone.disconnect();
     if (isOpen()) {
-      gone.observe(document.body, { childList: true, subtree: true });
+      gone.observe(document.body, { childList: true, subtree: true, attributeFilter: ["data-off"] });
       if (!id && source && source.dataset.popupOpen === undefined) attach(named() ?? source);
       return;
     }

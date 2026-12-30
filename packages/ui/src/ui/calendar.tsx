@@ -33,6 +33,7 @@ import {
   turnMonth,
   type Weekday,
   weekdaysOf,
+  type Write,
   yearOptions,
 } from "../lib/calendar";
 import type { TurnNames } from "../lib/calendar-animation";
@@ -114,6 +115,12 @@ export type CalendarOptions = Omit<Props<"div">, "onSelect" | "hidden"> &
     styles?: Partial<ClassNames>;
     labels?: Labels;
     formatters?: Formatters;
+    formatMonthCaption?: Write;
+    formatDay?: Write;
+    formatWeekdayName?: Write;
+    formatWeekNumber?: Write<number>;
+    formatMonthDropdown?: Write;
+    formatYearDropdown?: Write;
     footer?: Children;
     onMonthChange?: (month: CalendarDate) => void;
     onNextClick?: (month: CalendarDate) => void;
@@ -187,6 +194,7 @@ interface MonthProps {
   styles: Partial<ClassNames>;
   labels: Required<Labels>;
   monthFormat: DateFormat;
+  formatMonthDropdown?: Write;
   interactive: boolean;
   noted: boolean;
   plain: boolean;
@@ -218,10 +226,10 @@ const dayClass = [buttonVariants({ variant: "ghost", size: "icon" }), dayBase];
 
 export type CalendarDayButtonProps = Props<"button"> & { day: Day; modifiers: Record<string, boolean> };
 
-export function CalendarDayButton({ day, modifiers, class: look, children, ...props }: CalendarDayButtonProps) {
+export function CalendarDayButton({ day, modifiers, class: look, children, type = "button", ...props }: CalendarDayButtonProps) {
   return (
     <button
-      type="button"
+      type={type}
       data-day={day.stamp}
       data-selected-single={day.single}
       data-range-start={day.start}
@@ -235,11 +243,11 @@ export function CalendarDayButton({ day, modifiers, class: look, children, ...pr
   );
 }
 
-function CalendarMonth({ index, last, days, heads, weekdays, years, bounds, system, previous, next, classes, styles, labels, monthFormat, interactive, noted, plain, dayLook, dayButton: DayButton = CalendarDayButton, many, captionLayout, navLayout, still, weekNumbers, weekdayRow, weekNumberHeader, animate, onTurn, onMonth, onYear, onPick, onEnter, onLeave, onKey, onOver, onOut }: MonthProps) {
+function CalendarMonth({ index, last, days, heads, weekdays, years, bounds, system, previous, next, classes, styles, labels, monthFormat, formatMonthDropdown, interactive, noted, plain, dayLook, dayButton: DayButton = CalendarDayButton, many, captionLayout, navLayout, still, weekNumbers, weekdayRow, weekNumberHeader, animate, onTurn, onMonth, onYear, onPick, onEnter, onLeave, onKey, onOver, onOut }: MonthProps) {
   const names = captionLayout === "dropdown" || captionLayout === "dropdown-months";
   const numbers = captionLayout === "dropdown" || captionLayout === "dropdown-years";
   const month = $derived(heads[index]!.month);
-  const options = $derived(monthOptions(month, bounds, system, monthFormat));
+  const options = $derived(monthOptions(month, bounds, system, monthFormat, formatMonthDropdown));
   const year = $derived(formatDate(month, { year: "numeric" }, { calendar: system.calendar }));
   return (
     <div data-animated-month={animate ? "true" : undefined} class={classes.month} style={styles.month} hidden={heads[index]!.rows === 0}>
@@ -462,6 +470,12 @@ export function Calendar({
   styles = {},
   labels: ownLabels = {},
   formatters: ownFormatters = {},
+  formatMonthCaption,
+  formatDay,
+  formatWeekdayName,
+  formatWeekNumber,
+  formatMonthDropdown,
+  formatYearDropdown,
   footer,
   children,
   locale = "en-US",
@@ -507,7 +521,7 @@ export function Calendar({
   const monthFormat = formatters.formatMonthDropdown ?? { month: "short" };
   const floating = $derived(!fixedToday && isRelative(given || defaultMonth || "today"));
   const system: System = { locale, calendar, numerals, weekStartsOn, firstWeekContainsDate, ISOWeek, broadcastCalendar };
-  const weekdays = weekdaysOf(system, formatters);
+  const weekdays = weekdaysOf(system, formatters, formatWeekdayName);
 
   const { start: earliest, end: latest } = boundsFrom({ fromMonth, toMonth, fromYear, toYear });
 
@@ -520,9 +534,9 @@ export function Calendar({
   const shown = $derived(given ? firstMonth(resolve(given, clock), paging) : first || firstMonth(resolve(defaultMonth || "today", clock), paging));
   const months = $derived(monthsFrom(shown, numberOfMonths, reverseMonths, calendar));
   const grid = $derived({ ...bounds, system, fixedWeeks, showOutsideDays, disabled, hidden, modifiers, notes });
-  const heads = $derived(headsOf(months, bounds, system, fixedWeeks, labels, captionFormat, monthFormat, numberText));
-  const days = $derived(daysOf(months, grid, choice ? chosen : null, now, focused, last, looks, dayStyles, labels, dayFormat));
-  const yearList = $derived(years ? yearOptions(bounds, system, yearFormat) : []);
+  const heads = $derived(headsOf(months, bounds, system, fixedWeeks, labels, captionFormat, monthFormat, numberText, formatMonthCaption, formatWeekNumber));
+  const days = $derived(daysOf(months, grid, choice ? chosen : null, now, focused, last, looks, dayStyles, labels, dayFormat, formatDay));
+  const yearList = $derived(years ? yearOptions(bounds, system, yearFormat, formatYearDropdown) : []);
   const previous = $derived(turnMonth(shown, -1, paging));
   const next = $derived(turnMonth(shown, 1, paging));
 
@@ -644,6 +658,7 @@ export function Calendar({
             styles={styles}
             labels={labels}
             monthFormat={monthFormat}
+            formatMonthDropdown={formatMonthDropdown}
             interactive={interactive}
             noted={noted}
             plain={!noted && !dayButton}

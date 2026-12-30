@@ -99,12 +99,13 @@ To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
 
 ### Command
 
-`value` is the item that is highlighted.
+`value` is the item that is highlighted. `filter` gives the rank of an item from 0, which hides it, to 1.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `label` | `string` | - |
 | `shouldFilter` | `boolean` | `true` |
+| `filter` | `(value: string, search: string, keywords?: string[]) => number` | - |
 | `value` | `string \| null` | `null` |
 | `defaultValue` | `string` | `""` |
 | `onValueChange` | `(value: string, event: Event) => void` | - |
@@ -157,4 +158,5 @@ Without a `value` its text is one. `keywords` are found too, and `forceMount` sh
 
 | Prop | Type | Default |
 | --- | --- | --- |
+| `label` | `string` | - |
 | `class` | `string` | - |

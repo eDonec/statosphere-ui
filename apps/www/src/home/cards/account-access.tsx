@@ -67,7 +67,7 @@ export function AccountAccess() {
           <SquareLock02Icon />
           Update Security
         </Button>
-        <Item variant="muted" render={(props) => <a href="#" {...props} />}>
+        <Item variant="muted" render={<a href="#" />}>
           <ItemMedia variant="icon">
             <AlertCircleIcon class="text-destructive" />
           </ItemMedia>

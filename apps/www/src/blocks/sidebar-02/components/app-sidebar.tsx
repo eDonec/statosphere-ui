@@ -199,7 +199,7 @@ export function AppSidebar({ ...props }: SidebarProps) {
                       <SidebarMenuItem>
                         <SidebarMenuButton
                           isActive={item.isActive}
-                          render={(props) => <a href={item.url} {...props} />}
+                          render={<a href={item.url} />}
                         >
                           {item.title}
                         </SidebarMenuButton>

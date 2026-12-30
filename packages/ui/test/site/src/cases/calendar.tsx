@@ -133,3 +133,41 @@ export const DayLook = () => (
     <Calendar mode="single" defaultMonth="2025-12-01" classNames={{ day_button: "text-primary" }} notes={{ Closed: "2025-12-25" }} />
   </div>
 );
+const Picked = $context.live<{ range: { from?: string; to?: string } | null }>();
+const ShiftDay = ({ day, modifiers, onClick, ...props }: CalendarDayButtonProps) => {
+  const picked = $use(Picked);
+  return (
+    <CalendarDayButton
+      day={day}
+      modifiers={modifiers}
+      {...props}
+      onClick={(event) => {
+        if (event.shiftKey || !picked.range?.from || picked.range.from === day.date) onClick?.(event);
+      }}
+    />
+  );
+};
+export function RangeShiftKey() {
+  let range = $state<{ from?: string; to?: string } | null>(null);
+  return (
+    <div>
+      <Picked.Provider value={{ range }}>
+        <Calendar mode="range" selected={range} onSelect={(next) => (range = next)} dayButton={ShiftDay} />
+      </Picked.Provider>
+    </div>
+  );
+}
+export const CustomDropdown = () => <Calendar captionLayout="dropdown" mode="single" />;
+const seasons = ["\u26c4\ufe0f", "\u{1f338}", "\u{1f33b}", "\u{1f342}"];
+const seasonCaption = (month: string) => `${seasons[Math.floor((Number(month.slice(5, 7)) - 1) / 3)]} ${new Date(month).toLocaleString("en-US", { month: "long", timeZone: "UTC" })}`;
+export const FormattedCaption = () => <Calendar fromYear={2020} toYear={2025} formatMonthCaption={seasonCaption} />;
+const barCaption = (month: string) => `bar ${month.slice(0, 4)}`;
+export const OwnMonthName = () => <Calendar month="2024-01-01" formatMonthCaption={barCaption} />;
+const twoDigits = (date: string) => `d${date.slice(8)}`;
+const letter = (date: string) => "SMTWTFS"[new Date(date).getUTCDay()]!;
+const week = (number: number) => `W${number}`;
+const monthNumber = (month: string) => `M${Number(month.slice(5, 7))}`;
+const shortYear = (year: string) => `'${year.slice(2, 4)}`;
+export const WrittenParts = () => (
+  <Calendar mode="single" showWeekNumber captionLayout="dropdown" startMonth="2020-01-01" endMonth="2022-12-01" formatDay={twoDigits} formatWeekdayName={letter} formatWeekNumber={week} formatMonthDropdown={monthNumber} formatYearDropdown={shortYear} />
+);

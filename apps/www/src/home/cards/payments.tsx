@@ -75,7 +75,7 @@ export function Payments() {
       <CardContent>
         <ItemGroup>
           <div role="listitem" class="w-full">
-            <Item variant="muted" render={(props) => <a href="#" {...props} />}>
+            <Item variant="muted" render={<a href="#" />}>
               <ItemMedia variant="icon">
                 <Settings01Icon />
               </ItemMedia>
@@ -89,7 +89,7 @@ export function Payments() {
             </Item>
           </div>
           <div role="listitem" class="w-full">
-            <Item variant="muted" render={(props) => <a href="#" {...props} />}>
+            <Item variant="muted" render={<a href="#" />}>
               <ItemMedia variant="icon">
                 <Calendar03Icon />
               </ItemMedia>
@@ -103,7 +103,7 @@ export function Payments() {
             </Item>
           </div>
           <div role="listitem" class="w-full">
-            <Item variant="muted" render={(props) => <a href="#" {...props} />}>
+            <Item variant="muted" render={<a href="#" />}>
               <ItemMedia variant="icon">
                 <RefreshIcon />
               </ItemMedia>

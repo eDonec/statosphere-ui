@@ -10,6 +10,7 @@ const fieldProps = /^(value|defaultValue|defaultChecked|checked|disabled)$/;
 
 interface Known {
   waits: Record<string, string>;
+  renamed: Record<string, { to: string; why: string }>;
   never: Record<string, string>;
 }
 
@@ -125,15 +126,25 @@ for (const [part, props] of used) {
   if (has(part)) for (const [prop, places] of props) if (!native.test(prop) && !takes(fileOf(component), name, prop)) missing.set(`${part}.${prop}`, places);
 }
 
-const reasons = { ...known.waits, ...known.never };
+const reasons = { ...known.waits, ...known.renamed, ...known.never };
 const found = new Map([...absent.map((part) => [part, "is not in our library"] as const), ...[...missing].map(([prop, places]) => [prop, `is not taken, and shadcn uses it in ${places.size} files, such as ${[...places][0]}`] as const)]);
+const untaken = Object.entries(known.renamed).filter(([name, { to }]) => {
+  const [component, part] = name.slice(0, name.lastIndexOf(".")).split("/") as [string, string];
+  return !takes(fileOf(component), part, to);
+});
+const takenNow = (name: string): boolean => {
+  const [component, part] = name.slice(0, name.lastIndexOf(".")).split("/") as [string, string];
+  return !has(`${component}/${part}`) || takes(fileOf(component), part, name.slice(name.lastIndexOf(".") + 1));
+};
 const wrong = [
+  ...untaken.map(([name, { to }]) => `${name} is said to be ${to} here, which is not taken`),
   ...[...found].filter(([name]) => !reasons[name]).map(([name, what]) => `${name} ${what}`),
-  ...Object.keys(reasons).filter((name) => !found.has(name)).map((name) => `${name} is taken now, or no longer used: take it out of parity/props.json`),
+  ...Object.keys(reasons).filter((name) => !found.has(name) && takenNow(name)).map((name) => `${name} is taken now, or its part is gone: take it out of parity/props.json`),
 ].sort();
 
 const count = [...used.values()].reduce((sum, props) => sum + props.size, 0);
-console.log(`${count} props on ${used.size} parts of shadcn. ${Object.keys(known.waits).length} still wait, ${Object.keys(known.never).length} are left out for good.\n`);
+console.log(`${count} props on ${used.size} parts of shadcn. ${Object.keys(known.waits).length} still wait, ${Object.keys(known.renamed).length} has another name here, ${Object.keys(known.never).length} are left out for good.\n`);
 for (const [name, reason] of Object.entries(known.waits)) console.log(`${name.padEnd(44)} ${reason}`);
+for (const [name, { to, why }] of Object.entries(known.renamed)) console.log(`${name.padEnd(44)} ${to}. ${why}`);
 for (const line of wrong) console.error(line);
 process.exitCode = wrong.length ? 1 : 0;

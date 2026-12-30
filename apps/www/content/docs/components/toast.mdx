@@ -118,6 +118,8 @@ Use `toast.promise` to update one toast as an asynchronous task moves through lo
 
 ## API Reference
 
+A part with `render` can be [another element](/docs/components#another-element).
+
 ### Toaster
 
 The viewport with its toasts. It stays above an open dialog and can be used there. The newest toast is in front, the stack opens under the pointer and with the focus, and F6 moves the focus to it.
@@ -139,6 +141,7 @@ Takes the props of `Toaster`, and:
 | Prop | Type | Default |
 | --- | --- | --- |
 | `onToasts` | `(toasts: ToastObject[]) => void` | - |
+| `render` | `Render` | - |
 
 ### Toast
 
@@ -146,6 +149,26 @@ Takes the props of `Toaster`, and:
 | --- | --- | --- |
 | `toast` | `ToastObject` | - |
 | `swipeDirection` | `"up" \| "down" \| "left" \| "right"`, or several | down, and to the end of the line |
+| `render` | `Render` | - |
+
+### ToastContent, ToastTitle, ToastDescription
+
+The parts of a toast that you write yourself.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `Render` | - |
+
+### ToastAction, ToastClose
+
+Two `Button`s. `ToastClose` closes the toast.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `ButtonProps["variant"]` | `"outline"`, and `"ghost"` to close |
+| `size` | `ButtonProps["size"]` | `"sm"`, and `"icon-sm"` to close |
+| `render` | `Render` | - |
+| `nativeButton` | `boolean` | `true` |
 
 ### toast
 

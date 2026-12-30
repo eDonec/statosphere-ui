@@ -24,7 +24,7 @@ export function NavSecondary({
         <SidebarMenu>
           {items.map((item) => (
             <SidebarMenuItem>
-              <SidebarMenuButton size="sm" render={(props) => <a href={item.url} {...props} />}>
+              <SidebarMenuButton size="sm" render={<a href={item.url} />}>
                 {item.icon}
                 <span>{item.title}</span>
               </SidebarMenuButton>

@@ -4,26 +4,42 @@
     "<Tabs.Panel /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
       "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > forwards props, class and style to every part"
     },
-    "<Tabs.Panel /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Tabs.Panel /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
+    "<Tabs.Panel /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "ported": "packages/ui/test/unit/conformance.tsx > TabsContent > forwards custom props to the element a function renders"
+    },
+    "<Tabs.Panel /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "ported": "packages/ui/test/unit/conformance.tsx > TabsContent > forwards custom props to the component in render"
+    },
     "<Tabs.Panel /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
       "ported": "packages/ui/test/browser/tabs.test.ts > Tabs > forwards props, class and style to every part"
     },
-    "<Tabs.Panel /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Tabs.Panel /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Tabs.Panel /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "ported": "packages/ui/test/unit/conformance.tsx > TabsContent > keeps the style of the element a function renders"
+    },
+    "<Tabs.Panel /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "ported": "packages/ui/test/unit/conformance.tsx > TabsContent > keeps the style of the component in render"
+    },
     "<Tabs.Panel /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Tabs.Panel /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Tabs.Panel /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Tabs.Panel /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
+    "<Tabs.Panel /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "ported": "packages/ui/test/unit/conformance.tsx > TabsContent > renders the root with a function"
+    },
+    "<Tabs.Panel /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "ported": "packages/ui/test/unit/conformance.tsx > TabsContent > renders the root with a component"
+    },
+    "<Tabs.Panel /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "ported": "packages/ui/test/unit/conformance.tsx > TabsContent > renders the root with a component that is given nothing"
+    },
     "<Tabs.Panel /> > Base UI component API > prop: render > should pass the ref to the custom component": {
       "excluded": "Tests the forwarding of a React ref."
     },
     "<Tabs.Panel /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Tabs.Panel /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
+    "<Tabs.Panel /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "ported": "packages/ui/test/unit/conformance.tsx > TabsContent > merges the class of the part and of the component in render"
+    },
     "<Tabs.Panel /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
       "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
     },
@@ -34,10 +50,12 @@
       "excluded": "Tests a panel that suspends, which is a mechanism of React."
     },
     "<Tabs.Panel /> > animations > triggers enter animation via data-starting-style when mounting": {
-      "excluded": "shadcn's TabsContent has no transition of its own, and its panels are not mounted and unmounted here: all are in the page and the hidden ones have the attribute hidden."
+      "ported": "packages/ui/test/browser/tabs.test.ts > panels that the page animates > triggers enter animation via data-starting-style when mounting",
+      "difference": "All panels are in the page and the ones that are not picked have the attribute hidden, where Base UI unmounts them."
     },
     "<Tabs.Panel /> > animations > applies data-ending-style before unmount": {
-      "excluded": "shadcn's TabsContent has no transition of its own, and its panels are not mounted and unmounted here: all are in the page and the hidden ones have the attribute hidden."
+      "ported": "packages/ui/test/browser/tabs.test.ts > panels that the page animates > applies data-ending-style before unmount",
+      "difference": "All panels are in the page and the ones that are not picked have the attribute hidden, where Base UI unmounts them."
     }
   }
 }

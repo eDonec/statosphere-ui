@@ -19,7 +19,7 @@ describe("a site with an older StatoSphere", () => {
     const output = stdout + stderr
     expect(exitCode).toBe(1)
     expect(output).toContain("has StatoSphere ^0.8.4")
-    expect(output).toContain("needs 0.9.0 or later")
+    expect(output).toContain("needs 0.10.0 or later")
     expect(output).toContain("npm install statosphere@latest")
     expect(output).not.toContain("Something went wrong")
     expect(await fs.readFile(manifest(), "utf8")).toBe(before)
@@ -37,7 +37,7 @@ describe("a site with an older StatoSphere", () => {
 
   it("is told so by add and apply, which change nothing", async () => {
     const packageJson = await fs.readJson(manifest())
-    packageJson.dependencies.statosphere = "^0.9.0"
+    packageJson.dependencies.statosphere = "^0.10.0"
     await fs.writeJson(manifest(), packageJson)
     expect((await npxStatoUi(site, ["init", "--defaults"])).exitCode).toBe(0)
     await lower()

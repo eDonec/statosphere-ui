@@ -139,9 +139,13 @@ Use `side="inline-end"` to place the menu on the logical right side of the trigg
 
 ## API Reference
 
+A part with `render` can be [another element](/docs/components#another-element).
+
 ### ContextMenu, ContextMenuSub
 
 The root. It renders no element.
+
+With `open` the page says whether it is open, and `onOpenChange` is where it hears that the visitor wants it otherwise; `event.preventDefault()` in it refuses. `onOpenChangeComplete` comes when the animation has ended.
 
 | Prop | Type | Default |
 | --- | --- | --- |
@@ -150,6 +154,10 @@ The root. It renders no element.
 | `highlightItemOnHover` | `boolean` | `true` |
 | `closeParentOnEsc` | `boolean` | `false` |
 | `orientation` | `"horizontal" \| "vertical"` | `"vertical"` |
+| `defaultOpen` | `boolean` | `false` |
+| `open` | `boolean` | - |
+| `onOpenChange` | `(open: boolean, event: Event) => void` | - |
+| `onOpenChangeComplete` | `(open: boolean) => void` | - |
 
 ### ContextMenuTrigger
 
@@ -161,14 +169,16 @@ The area that answers a right click, a long press and the menu key.
 
 ### ContextMenuContent, ContextMenuSubContent
 
-A `popover` at the pointer. A submenu is placed beside its trigger with CSS anchor positioning.
+A `popover` at the pointer. A submenu is placed beside its trigger with CSS anchor positioning. `finalFocus` names the element that takes the focus when it closes, by its `id`. `false` leaves the focus where it is. A function gets how that was done (`"keyboard"`, `"mouse"`, `"touch"`, `"pen"`, or `""` when the page did it) and answers with an element, an `id`, `true` for what happens without it, or nothing to leave the focus.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `side` | `"top" \| "bottom" \| "left" \| "right" \| "inline-start" \| "inline-end"` | `"right"` |
 | `align` | `"start" \| "center" \| "end"` | `"start"` |
-| `sideOffset` | `number` | `0` |
-| `alignOffset` | `number` | `4` |
+| `sideOffset` | `number \| ((data: { side, align, anchor, positioner }) => number)` | `0` |
+| `alignOffset` | `number \| ((data: { side, align, anchor, positioner }) => number)` | `4` |
+| `render` | `Render` | - |
+| `finalFocus` | `string \| false \| ((interaction: string) => HTMLElement \| string \| boolean \| null \| void)` | - |
 
 ### ContextMenuItem
 
@@ -181,6 +191,7 @@ Its `onClick` is where the action goes. `event.preventDefault()` in it keeps the
 | `disabled` | `boolean` | `false` |
 | `closeOnClick` | `boolean` | `true` |
 | `label` | `string` | - |
+| `render` | `Render` | - |
 
 ### ContextMenuCheckboxItem
 
@@ -200,6 +211,24 @@ Holds the choice of its `ContextMenuRadioItem`s, each of which has a `value`.
 | --- | --- | --- |
 | `defaultValue` | `string \| number \| null` | `null` |
 | `onValueChange` | `(value: string \| number, event: MouseEvent) => void` | - |
+| `value` | `string \| number \| null` | - |
+| `render` | `Render` | - |
+
+### ContextMenuRadioItem
+
+Takes the props of an item, with `closeOnClick` off, and:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `string \| number` | - |
+
+### ContextMenuGroup
+
+Items that belong together. A `ContextMenuLabel` in it names it for assistive technology.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `Render` | - |
 
 ### ContextMenuSubTrigger
 
@@ -212,7 +241,9 @@ The item that opens a submenu.
 | `openOnHover` | `boolean` | `true` |
 | `delay` | `number` | - |
 | `closeDelay` | `number` | - |
+| `label` | `string` | - |
+| `render` | `Render` | - |
 
 ### ContextMenuLabel, ContextMenuSeparator, ContextMenuShortcut
 
-A heading, a line and a key hint. The label takes `inset`. `event.preventDefault()` in a change handler refuses the change.
+A heading, a line and a key hint. The label takes `inset`, and it and the separator take `render`. `event.preventDefault()` in a change handler refuses the change.

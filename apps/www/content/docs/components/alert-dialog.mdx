@@ -101,33 +101,55 @@ To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
 
 ## API Reference
 
+A part with `render` can be [another element](/docs/components#another-element).
+
 ### AlertDialog
 
 The root. It renders no element. It opens and closes with the `command` attribute of its buttons, so it needs no script. A press outside does not close it. `handle` is a name that triggers elsewhere on the page open it by. With `defaultOpen`, `defaultTriggerId` is the `id` of the trigger that counts as the one that opened it.
+
+With `open` the page says whether it is open, and `onOpenChange` is where it hears that the visitor wants it otherwise; `event.preventDefault()` in it refuses. `triggerId` is the `id` of the trigger it opens at then. `onOpenChangeComplete` comes when the animation has ended.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `defaultOpen` | `boolean` | `false` |
 | `handle` | `string` | - |
 | `defaultTriggerId` | `string \| null` | - |
+| `open` | `boolean` | - |
+| `onOpenChange` | `(open: boolean, event: Event) => void` | - |
+| `onOpenChangeComplete` | `(open: boolean) => void` | - |
+| `triggerId` | `string \| null` | - |
 
 ### AlertDialogTrigger
 
-A `<button>`, or the element in `render`. One outside of its `AlertDialog` takes the same `handle`.
+A `<button>`, or the element in `render`. With `nativeButton={false}` the element in `render` need not be a `<button>`: it gets the role, the tab stop and the keys of one. One outside of its `AlertDialog` takes the same `handle`. `payload` is for a popup that several triggers share: a function between the tags of the root gets the payload of the trigger that opened it, as in `{({ payload }) => <AlertDialogContent>…</AlertDialogContent>}`.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `render` | `Render` | - |
 | `handle` | `string` | - |
+| `payload` | `unknown` | - |
+| `nativeButton` | `boolean` | `true` |
 
 ### AlertDialogContent
 
-The window, inside a native `<dialog>` with the role `alertdialog`.
+The window, inside a native `<dialog>` with the role `alertdialog`. `initialFocus` and `finalFocus` name the element that takes the focus when it opens and when it closes, by its `id`. `false` leaves the focus where it is. A function gets how that was done (`"keyboard"`, `"mouse"`, `"touch"`, `"pen"`, or `""` when the page did it) and answers with an element, an `id`, `true` for what happens without it, or nothing to leave the focus.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `size` | `"default" \| "sm"` | `"default"` |
+| `initialFocus` | `string \| false \| ((interaction: string) => HTMLElement \| string \| boolean \| null \| void)` | - |
+| `finalFocus` | `string \| false \| ((interaction: string) => HTMLElement \| string \| boolean \| null \| void)` | - |
+| `render` | `Render` | - |
 | `class` | `string` | - |
+
+### AlertDialogOverlay
+
+What covers the page behind the window. The content brings one. In a dialog inside another it is not seen, unless `forceRender` is set.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `forceRender` | `boolean` | `false` |
+| `render` | `Render` | - |
 
 ### AlertDialogAction
 
@@ -146,10 +168,12 @@ A `Button` that closes the dialog.
 | --- | --- | --- |
 | `variant` | `ButtonProps["variant"]` | `"outline"` |
 | `size` | `ButtonProps["size"]` | `"default"` |
+| `nativeButton` | `boolean` | `true` |
+| `render` | `Render` | - |
 
 ### AlertDialogHeader, AlertDialogMedia, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter
 
-The title and the description name the dialog for assistive technology.
+The title and the description name the dialog for assistive technology, and take `render`.
 
 | Prop | Type | Default |
 | --- | --- | --- |

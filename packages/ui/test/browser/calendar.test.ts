@@ -969,3 +969,56 @@ suite("Notes", "2025-12-10", () => {
     await expect(cell(page, "2026-01-25")).toHaveText("25$120");
   });
 });
+
+suite("RangeShiftKey", "2021-11-25", () => {
+  opened("RangeShiftKey");
+  test.beforeEach(({ page }) => dateButton(page, "2021-11-11").click());
+  test("the 11th day should have aria-selected true", ({ page }) => selected(page, ["2021-11-11"]));
+  test.describe("when clicking on the 13th", () => {
+    test.beforeEach(({ page }) => dateButton(page, "2021-11-13").click());
+    test("the 11th day should still have aria-selected true", ({ page }) => selected(page, ["2021-11-11"]));
+    test("the 13th day should not have aria-selected", ({ page }) => selected(page, ["2021-11-13"], false));
+  });
+  test("when pressing the Shift key, the 13th day should have aria-selected true", async ({ page }) => {
+    await dateButton(page, "2021-11-13").click({ modifiers: ["Shift"] });
+    await selected(page, ["2021-11-11", "2021-11-12", "2021-11-13"]);
+  });
+});
+
+suite("CustomDropdown", "2015-07-01", () => {
+  opened("CustomDropdown");
+  test("should display the month dropdown", ({ page }) => expect(monthDropdown(page)).toBeVisible());
+  test("should display the year dropdown", ({ page }) => expect(yearDropdown(page)).toBeVisible());
+  test("change month", async ({ page }) => {
+    await expect(grid(page, "July 2015")).toBeVisible();
+    await yearDropdown(page).selectOption("2000");
+    await monthDropdown(page).selectOption({ label: "Dec" });
+    await expect(grid(page, "December 2000")).toBeVisible();
+  });
+});
+
+suite("Formatters", "2021-11-25", () => {
+  test("should display the autumn emoji", async ({ page, visit }) => {
+    await visit("calendar/FormattedCaption");
+    await expect(page.getByText("\u{1f342} November")).toBeVisible();
+    for (const _ of [1, 2]) await nextButton(page).click();
+    await expect(page.getByText("\u26c4\ufe0f January")).toBeVisible();
+  });
+  test("a month name of the page names the grid", async ({ page, visit }) => {
+    await visit("calendar/OwnMonthName");
+    await expect(grid(page, "bar 2024")).toBeVisible();
+  });
+  test("a function writes the days, weekdays, week numbers, months and years, also after a turn", async ({ page, visit }) => {
+    await visit("calendar/WrittenParts");
+    const cell = (date: string) => page.locator(`td[data-day="${date}"]:not([data-outside])`);
+    await expect(cell("2021-11-05")).toHaveText("d05");
+    await expect(page.locator("thead th")).toHaveText(["", "S", "M", "T", "W", "T", "F", "S"]);
+    await expect(page.getByRole("rowheader").first()).toHaveText("W45");
+    await expect(monthDropdown(page).locator("option")).toHaveText(Array.from({ length: 12 }, (_, index) => `M${index + 1}`));
+    await expect(yearDropdown(page).locator("option")).toHaveText(["'20", "'21", "'22"]);
+    await nextButton(page).click();
+    await expect(cell("2021-12-05")).toHaveText("d05");
+    await expect(page.getByRole("rowheader").first()).toHaveText("W49");
+    await expect(monthDropdown(page)).toHaveValue("2021-12-01");
+  });
+});

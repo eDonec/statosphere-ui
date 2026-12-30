@@ -2,7 +2,8 @@ import type { Children } from "statosphere";
 import command from "../behaviours/command.client";
 import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
-import type {} from "../lib/command";
+import type { CommandFilter } from "../lib/command";
+import { FilterCommand } from "../lib/filter-by";
 import type { Props } from "../lib/props";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, type DialogProps, DialogTitle } from "./dialog";
 import { InputGroup, InputGroupAddon } from "./input-group";
@@ -12,6 +13,7 @@ const Root = $context<{ id: string; label: string | undefined }>();
 export type CommandProps = Props<"div"> & {
   label?: string;
   shouldFilter?: boolean;
+  filter?: CommandFilter;
   defaultValue?: string;
   value?: string | null;
   onValueChange?: (value: string, event: Event) => void;
@@ -24,6 +26,7 @@ export function Command({
   class: look,
   label,
   shouldFilter = true,
+  filter,
   defaultValue = "",
   value = null,
   onValueChange,
@@ -55,12 +58,13 @@ export function Command({
       >
         {label}
       </label>
+      {filter && <FilterCommand filter={filter} />}
       <Root.Provider value={{ id, label }}>{children}</Root.Provider>
     </div>
   );
 }
 
-export type CommandDialogProps = DialogProps & { title?: string; description?: string; class?: string; showCloseButton?: boolean };
+export type CommandDialogProps = Omit<DialogProps, "children"> & { children?: Children; title?: string; description?: string; class?: string; showCloseButton?: boolean };
 
 export function CommandDialog({
   title = "Command Palette",
@@ -214,7 +218,7 @@ export function CommandItem({ class: look, value, keywords, disabled = false, fo
       {...props}
       role="option"
       data-value={value?.trim()}
-      data-keywords={keywords?.join(" ")}
+      data-keywords={keywords?.join("\n")}
       data-force-mount={forceMount || undefined}
       aria-disabled={disabled || undefined}
       aria-selected="false"

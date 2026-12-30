@@ -1,5 +1,7 @@
 # Firefox puts an anchored popup at the wrong end when its parent has another direction than the page
 
+Open in the local build 456d2973b of 0.10.0: a fault of Firefox, not of StatoSphere. The CSS of this library answers it.
+
 Not a fault of StatoSphere but of Firefox, seen in the version of Playwright 1.66. Severity: medium. Answered in our CSS.
 
 ## Code

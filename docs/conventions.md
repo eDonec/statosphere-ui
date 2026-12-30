@@ -67,12 +67,35 @@ return <button {...props} class={`${own} ${looks.variant[variant]} ${looks.size[
 
 ## `render`: another element in place of ours
 
-Base UI's `render={<Button variant="outline" />}` stays. The outer part hands its attributes and children down in the context `Slot`, and the component in `render` takes them.
+A part that has `render` in shadcn or Base UI takes the same three things here: an element (`render={<a href="/docs/" />}`), a component (`render={<Button variant="outline" />}`) and a function (`render={(props) => <a {...props} />}`). `<Slot>` of StatoSphere does all three (`npx stato guide slot`):
 
-- A part that has `render` in shadcn returns `<Part render={render} attributes={…}>{children}</Part>` when `render` is given.
-- A component that may stand in a `render`, such as `Button`, reads `const slot = $use(Slot)`, spreads `{...slot?.attributes}` before `{...props}`, merges `slot?.attributes.class`, shows `children ?? slot?.children` and wraps its children in `<Slot.Provider value={null}>`.
-- A plain element cannot read a context, so it is a function: `render={(props) => <a href="/docs/" {...props} />}`. With a class of its own: `<span {...props} class={["inline-block", props.class]} />`. A plain element without a function (`render={<a href="/docs/" />}`) stops the build with an error that names the part: `Part` sees that nothing has read the slot. `docs/upstream/render-plain-element.md` asks for the form of Base UI.
-- In a function given to `render`, nothing may read state and no element may have a handler. Make it a component.
+```tsx
+export function ItemTitle({ class: look, render, children, ...props }: PartProps) {
+  return (
+    <Slot of={render ?? <div />} data-slot="item-title" {...props} class={cn("cn-item-title", look)}>
+      {children}
+    </Slot>
+  );
+}
+```
+
+- Let `{...props}` be the only spread. In a component that some page runs in the browser, a second one beside a live prop stops the build (SS1900). Write everything else out, with the condition inside the value: `tabindex={still ? 0 : undefined}`, `use={still ? refusePress : undefined}`.
+- What stands before `{...props}` is a default that the page can replace. What stands after it is ours, and has to join what the page gave: `class={cn("…", look)}`, `style={styled({ … }, style)}`, `onClick?.(event)` in the handler.
+- Classes and styles of the given element are joined with ours, its class first, as in Base UI. Both handlers run, the element's first. Its other attributes win.
+- `undefined` on the given element counts as not written. `undefined` on the part takes away a default that stands before `{...props}`, and what a given component writes by itself then stays.
+- Two parts may meet on one element, such as a tooltip around the trigger of a dialog. So a part never writes an attribute or a style that another part may need as well; see the anchors under "Positioning".
+- A function gets everything in `props`, and nothing is joined for it: `<a {...props} class={`mine ${props.class ?? ""}`} />`.
+- `ItemTitle` without `render` costs no byte more than a plain `<div>`.
+
+### `nativeButton={false}`
+
+A trigger, a close part, a tab or a `Button` whose `render` draws something other than a `<button>` takes `nativeButton={false}`, as in Base UI. It then has `role="button"`, a tab stop, `aria-disabled` and `data-disabled` in place of `disabled`, and the behaviour `as-button.client.ts`: Enter and Space press it, a disabled one refuses every press, and `popovertarget` and `commandfor` work, which the browser gives to buttons only. A link keeps its own Enter, and Space presses it without following it. A page that never writes the prop does not load the file.
+
+Menu triggers do without the behaviour, since a menu opens itself from any element. Items of a menu or a list and the native controls do not take the prop: `parity/exclusions.json` has the reasons.
+
+`AccordionTrigger` is the `<summary>` of a `<details>` and needs no script. With `render` the element of the page stands in the heading inside the summary, and `accordion-trigger.client.ts` hands its presses on to it, for a `<button>` too, which a summary would otherwise not hear. `AccordionItem` with `render` puts the `<details>` inside the element of the page and gives that one `data-open`.
+
+An attribute that follows state may stand before `{...props}`, so that the page can replace it. Where another part gives the same name with state (Button inside `ComboboxTrigger`, for one), take that name out of the props and write it after the spread.
 
 ## Icons
 
@@ -119,14 +142,17 @@ Models: `dialog.tsx` with `lib/modal.tsx` (a small behaviour beside the platform
 | Base UI | Here |
 | --- | --- |
 | `createHandle()`, `handle={menu}` on a root and its triggers | `id="menu"` on the root, `handle="menu"` on a trigger that stands elsewhere in the page |
-| `initialFocus={ref}`, `finalFocus={ref}` | the `id` of the element, or `false`. A function waits for `docs/upstream/function-props.md` |
-| `payload` on a trigger, and a function between the tags of the root | waits for `docs/upstream/function-child-given-state.md` |
+| `initialFocus={ref}`, `finalFocus={ref}` | the `id` of the element, or `false`. A function gets how the popup was opened or closed (`"mouse"`, `"touch"`, `"pen"`, `"keyboard"` or `""`) and gives an element, an `id`, `true` or `null` for what happens without it, or `false` or nothing for no move |
+| `sideOffset`, `alignOffset` with a function | the same |
+| `filter` of `Combobox` and `Command` with a function | the same |
+| `payload` on a trigger, and a function between the tags of the root | the same: the function writes one element, whose text follows `{ payload }`. State of the page goes in a component inside it |
 | `snapPoint`, `onSnapPointChange` of a drawer | the same: the popup sends `snap`, and `data-snap` holds the point of the page |
 | `defaultOpen` | the same: the behaviour opens it when the page has loaded |
 | `modal="trap-focus"` on a dialog | the same: not modal, and Tab goes round inside |
 
 - `id` on `Select` and `Combobox` is the `id` of the control, as in Base UI. An `id` on the content names the popup: the behaviour gets the first id as `of` and points the triggers at the new one.
 - Several triggers of one popup each need an `id` of their own when they stand inside the root. The one that was used is the anchor and gives the popup its name: `follow(popup, trigger)` in `behaviours/follow.ts`. `reflect()` marks that one alone as expanded.
+- A behaviour cannot take a function: its options are JSON. A part that takes one from the page adds a small component with an effect beside the popup, only when the function is given: `FocusBy`, `OffsetBy`, `FilterItems` and `FilterCommand` in `lib/`. A filter reaches the behaviour through an event `filter` whose `detail.test` the component replaces. Such a function cannot change state of the page: only one named for an event can.
 - `preventDefault()` in a handler of the page stops the part, where Base UI has `preventBaseUIHandler()`. The handler of the page runs first: a behaviour binds a trigger on first contact (`meet` in `behaviours/meet.ts`), which also finds a trigger that comes to the page later. A menu and a Select open on `pointerdown`, so that is the event to prevent there.
 - The trigger of a menu that is no `<button>` opens on `click`. Firefox and WebKit close at `pointerup` a popover that opened at `pointerdown`, unless a button opened it.
 - `tabbables()` in `lib/tabbable.ts` is what Tab reaches in a popup: of a group of radios the checked one, and nothing inert or hidden.
@@ -141,10 +167,9 @@ Models: `dialog.tsx` with `lib/modal.tsx` (a small behaviour beside the platform
 - `defaultChecked`, `defaultValue`: the component's own `$state`. `checked`, `value`: the page's. In one component: `checked = null`, then `const on = $derived(checked ?? own)`.
 - A change handler is `(value, event)`. `event.preventDefault()` refuses the change: it is Base UI's `details.cancel()`. There is no `details.reason`: the event tells it (`event.type`, `event.target`).
 - `event.preventDefault()` in the `onClick` of an item is Base UI's `preventBaseUIHandler()`: the menu stays open.
-- `open`, `onOpenChange`, `onOpenChangeComplete` and `triggerId` of a popup go to `Opening` in `src/lib/opening.tsx`, which every popup but `Select` and `Combobox` renders beside its children. It writes the wish of the page to the popup as `data-held` and `data-trigger`, asks the page at `cancel` or `beforetoggle`, and brings back a popup that the browser closed although the page keeps it open. When the page names another trigger while the popup is open, `refer` moves it there, and a popup with a place of its own (Hover Card, Drawer) hears a `follow` event for it. A file of `src/behaviours/` is a file of the site: what only some popups use stands in a file of its own (`follow`, `meet`, `ended`, `menu-hover`, `popover-focus`, `several-triggers`, `shield`), or every popup loads it. `Popover` counts its triggers while the page is built and brings `several-triggers` only where there is not exactly one.
+- `open`, `onOpenChange`, `onOpenChangeComplete` and `triggerId` of a popup go to `Opening` in `src/lib/opening.tsx`, which every popup but `Select` and `Combobox` renders beside its children. It writes the wish of the page to the popup as `data-held` and `data-trigger`, asks the page at `cancel` or `beforetoggle`, and brings back a popup that the browser closed although the page keeps it open. When the page names another trigger while the popup is open, `refer` moves it there, and a popup with a place of its own (Hover Card, Drawer) hears a `follow` event for it. A file of `src/behaviours/` is a file of the site: what only some popups use stands in a file of its own (`follow`, `meet`, `ended`, `menu-hover`, `popover-focus`, `several-triggers`, `shield`), or every popup loads it. `Popover` counts its triggers while the page is built and brings `several-triggers` only where there is not exactly one. A click on another trigger of an open Popover moves it there, as in Base UI; the browser alone would close it.
 - A modal `<dialog>` makes the rest of the page inert, and Chromium then computes the style of every element with a `var()` in it once more, at opening and at closing. The rule `* { border-color: var(--border) }` puts one in every element. A popup that opens with `showPopover()` does not pay this. What the page changes itself is not reported.
 - A first value taken from a prop that may follow the page is a `$state`: `let first = $state(value === undefined ? defaultValue : value)`. `disabled`, `readOnly` and `required` have a context of their own, so that the other fields stay values of the build.
-- A part that is given `render` gets no handlers yet and no props that follow state: `docs/upstream/rest-props-through-context.md`. In its other uses it takes both.
 
 ### Looks that follow state
 
@@ -178,7 +203,7 @@ An indicator that shows only when ticked is in the page from the start: `<span c
 
 ## Positioning
 
-CSS anchor positioning, no script. `placed(side, align)` gives the classes and `offsets(anchor, sideOffset, alignOffset)` the style, both from `lib/placement.ts`. The trigger has `style={{ "anchor-name": "--" + id }}`. shadcn's variables keep their names: `--anchor-width`, `--available-height`, `--transform-origin`. When the popup had to flip, `reflect()` of `behaviours/popup.ts` corrects `data-side`; it also sets `aria-expanded` and `data-popup-side` on the triggers.
+CSS anchor positioning, no script. `placed(side, align)` gives the classes and `offsets(anchor, sideOffset, alignOffset)` the style, both from `lib/placement.ts`. A trigger never writes `anchor-name` itself, because two parts on one element would take it from each other. Each kind has a property of its own, and one rule in `ui.css` joins them: `--a-open` for what opens on a press (`--${id}`), `--a-over` for Tooltip and Hover Card (`--${id},`, with the comma), and `--a-now`, which `follow()` sets on the trigger that opened the popup last (`--${id}-now,`). shadcn's variables keep their names: `--anchor-width`, `--available-height`, `--transform-origin`. When the popup had to flip, `reflect()` of `behaviours/popup.ts` corrects `data-side`; it also sets `aria-expanded` and `data-popup-side` on the triggers.
 
 Chromium looks at the first five entries of `position-try-fallbacks` and at no other; Firefox and WebKit look at all. Put what matters among the first five. When none fits, the browser pushes the popup back into the window, over its trigger. An `any-side` popup has `unsafe` in `align-self` and stays at its trigger, on the side with more room (`--near`), as in Base UI. With the same room on both it keeps the side that was asked for (`--nearer` is the strict form, for the far side). Beside its trigger a popup with `align` start or end moves along until all of it is in the window (`--beside-top`, `--beside-bottom`). For `align` start and end five entries are not enough, so `behaviours/quarter.client.ts` writes before each opening in which quarter of the window the trigger stands (`data-quarter`), and Chromium gets the five that can apply there; from 48rem on they include the places beside the trigger. The script notes it again when the page scrolls or the window changes its size while the popup is open. Every list of `position-try-fallbacks` has five entries or more, filled up with a repeat where need be, or is `none`; a test in `placement.test.ts` reads the built CSS for it.
 

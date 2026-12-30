@@ -9,7 +9,7 @@ export default function TooltipDisabled() {
   return (
     <>
       <Tooltip>
-        <TooltipTrigger render={(props) => <span {...props} class={["inline-block w-fit", props.class]} />}>
+        <TooltipTrigger render={<span class="inline-block w-fit" />}>
           <Button variant="outline" disabled>
             Disabled
           </Button>

@@ -70,9 +70,13 @@ To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
 
 ## API Reference
 
+A part with `render` can be [another element](/docs/components#another-element).
+
 ### Sheet
 
 The root. It renders no element. It opens and closes with the `command` attribute of its buttons, so it needs no script.
+
+With `open` the page says whether it is open, and `onOpenChange` is where it hears that the visitor wants it otherwise; `event.preventDefault()` in it refuses. `triggerId` is the `id` of the trigger it opens at then. `onOpenChangeComplete` comes when the animation has ended.
 
 | Prop | Type | Default |
 | --- | --- | --- |
@@ -81,31 +85,40 @@ The root. It renders no element. It opens and closes with the `command` attribut
 | `defaultOpen` | `boolean` | `false` |
 | `handle` | `string` | - |
 | `defaultTriggerId` | `string \| null` | - |
+| `open` | `boolean` | - |
+| `onOpenChange` | `(open: boolean, event: Event) => void` | - |
+| `onOpenChangeComplete` | `(open: boolean) => void` | - |
+| `triggerId` | `string \| null` | - |
 
 `handle` is a name that triggers elsewhere on the page open it by: a `SheetTrigger` outside of its `Sheet` takes the same `handle`. With `defaultOpen`, `defaultTriggerId` is the `id` of the trigger that counts as the one that opened it.
 
 ### SheetTrigger, SheetClose
 
-A `<button>`, or the element in `render`.
+A `<button>`, or the element in `render`. With `nativeButton={false}` the element in `render` need not be a `<button>`: it gets the role, the tab stop and the keys of one. `payload` is for a popup that several triggers share: a function between the tags of the root gets the payload of the trigger that opened it, as in `{({ payload }) => <SheetContent>…</SheetContent>}`.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `render` | `Render` | - |
 | `handle` | `string` | - |
+| `payload` | `unknown` | - |
+| `nativeButton` | `boolean` | `true` |
 
 ### SheetContent
 
-The panel, inside a native `<dialog>`. `left` and `right` stay where they are in right-to-left text.
+The panel, inside a native `<dialog>`. `left` and `right` stay where they are in right-to-left text. `initialFocus` and `finalFocus` name the element that takes the focus when it opens and when it closes, by its `id`. `false` leaves the focus where it is. A function gets how that was done (`"keyboard"`, `"mouse"`, `"touch"`, `"pen"`, or `""` when the page did it) and answers with an element, an `id`, `true` for what happens without it, or nothing to leave the focus.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `side` | `"top" \| "right" \| "bottom" \| "left"` | `"right"` |
 | `showCloseButton` | `boolean` | `true` |
+| `initialFocus` | `string \| false \| ((interaction: string) => HTMLElement \| string \| boolean \| null \| void)` | - |
+| `finalFocus` | `string \| false \| ((interaction: string) => HTMLElement \| string \| boolean \| null \| void)` | - |
+| `render` | `Render` | - |
 | `class` | `string` | - |
 
 ### SheetHeader, SheetTitle, SheetDescription, SheetFooter
 
-The title and the description name the sheet for assistive technology.
+The title and the description name the sheet for assistive technology, and take `render`.
 
 | Prop | Type | Default |
 | --- | --- | --- |

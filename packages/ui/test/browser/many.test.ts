@@ -80,6 +80,7 @@ test.describe("twice as many in a page search at most two and a half times as ma
         const first = page.locator("li").first().locator(part).first();
         await first.hover();
         await first.click({ button: kind === "ContextMenus" ? "right" : "left" });
+        if (kind === "HoverCards") await expect(page.locator("[data-slot=hover-card-content]:popover-open")).toHaveCount(1);
         await settled(page);
         const press = await searched(page);
         await page.keyboard.press("Escape");

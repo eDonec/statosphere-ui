@@ -235,6 +235,8 @@ export interface Formatters {
   formatYearCaption?: DateFormat;
 }
 
+export type Write<Given = CalendarDate> = (value: Given) => string;
+
 export const formattersOf = ({ formatMonthCaption, formatYearCaption, ...own }: Formatters): Formatters => ({
   formatCaption: formatMonthCaption,
   formatYearDropdown: formatYearCaption,
@@ -265,22 +267,24 @@ export interface Option {
   disabled: boolean;
 }
 
-export function monthOptions(month: CalendarDate, { startMonth, endMonth }: Bounds, system: System, options: DateFormat = { month: "long" }): Option[] {
+export function monthOptions(month: CalendarDate, { startMonth, endMonth }: Bounds, system: System, options: DateFormat = { month: "long" }, write?: Write): Option[] {
   const list: Option[] = [];
   const year = yearOf(month, system.calendar);
   for (let value = startOfYear(month, system.calendar); yearOf(value, system.calendar) === year; value = addMonths(value, 1, system.calendar)) {
     const disabled = Boolean((startMonth && value < startOfMonth(startMonth, system.calendar)) || (endMonth && value > endMonth));
-    list.push({ value, label: formatDate(value, options, system), disabled });
+    list.push({ value, label: write?.(value) ?? formatDate(value, options, system), disabled });
   }
   return list;
 }
 
-export function yearOptions({ startMonth, endMonth }: Bounds, system: System, options?: DateFormat | null): Option[] {
+export function yearOptions({ startMonth, endMonth }: Bounds, system: System, options?: DateFormat | null, write?: Write): Option[] {
   if (!startMonth || !endMonth) return [];
   const first = yearOf(startMonth, system.calendar);
   return Array.from({ length: yearOf(endMonth, system.calendar) - first + 1 }, (_, index) => ({
     value: `${first + index}`,
-    label: options ? formatDate(addMonths(startMonth, index * 12, system.calendar), options, system) : formatNumber(first + index, system.numerals),
+    label:
+      write?.(addMonths(startMonth, index * 12, system.calendar)) ??
+      (options ? formatDate(addMonths(startMonth, index * 12, system.calendar), options, system) : formatNumber(first + index, system.numerals)),
     disabled: false,
   }));
 }
@@ -377,17 +381,17 @@ export const monthsFrom = (first: CalendarDate, count: number, reverse: boolean,
   return reverse ? months.reverse() : months;
 };
 
-export const headsOf = (months: CalendarDate[], bounds: Bounds, system: System, fixedWeeks: boolean, labels: Required<Labels>, captionFormat: DateFormat | null, monthFormat: DateFormat, numberText = "{}"): Head[] =>
+export const headsOf = (months: CalendarDate[], bounds: Bounds, system: System, fixedWeeks: boolean, labels: Required<Labels>, captionFormat: DateFormat | null, monthFormat: DateFormat, numberText = "{}", writeMonth?: Write, writeNumber?: Write<number>): Head[] =>
   months.map((month) => {
     const dates = monthDates(month, { ...system, fixedWeeks });
     const numbers = rows.slice(0, dates.length / 7).map((row) => weekNumber(dates[row * 7] as string, system));
     return {
       month,
-      label: caption(month, system, captionFormat),
+      label: writeMonth?.(month) ?? caption(month, system, captionFormat),
       monthText: formatDate(month, monthFormat, system),
       yearText: formatDate(month, { year: "numeric" }, system),
       rows: away(month, bounds) ? 0 : numbers.length,
-      numbers: numbers.map((number) => fill(numberText, formatNumber(number, system.numerals, 2))),
+      numbers: numbers.map((number) => writeNumber?.(number) ?? fill(numberText, formatNumber(number, system.numerals, 2))),
       numberLabels: numbers.map((number) => fill(labels.labelWeekNumber, number)),
     };
   });
@@ -418,6 +422,7 @@ export const daysOf = (
   styles: Record<string, string>,
   labels: Required<Labels>,
   formatDay: DateFormat | null,
+  writeDay?: Write,
 ): Day[] => {
   const { system, notes = {} } = grid;
   const found = months.flatMap((month) => {
@@ -436,7 +441,7 @@ export const daysOf = (
       date,
       month,
       stamp: formatDate(date, {}, system),
-      text: formatDay ? formatDate(date, formatDay, system) : formatNumber(dayOf(date, system.calendar), system.numerals),
+      text: writeDay?.(date) ?? (formatDay ? formatDate(date, formatDay, system) : formatNumber(dayOf(date, system.calendar), system.numerals)),
       note: (!modifiers.outside && Object.keys(notes).find((name) => matches(date, notes[name], now))) || "",
       label: dayLabel(date, modifiers, system, labels),
       look: joined(["day", ...names], looks, " "),
@@ -457,10 +462,10 @@ export const daysOf = (
   });
 };
 
-export const weekdaysOf = (system: System, formatters: Formatters): Weekday[] =>
+export const weekdaysOf = (system: System, formatters: Formatters, write?: Write): Weekday[] =>
   columns.map((column) => {
     const date = addDays(startOfWeek("2024-01-07", system), column);
-    return { label: formatDate(date, { weekday: "long" }, system), text: weekdayName(date, system, formatters.formatWeekdayName) };
+    return { label: formatDate(date, { weekday: "long" }, system), text: write?.(date) ?? weekdayName(date, system, formatters.formatWeekdayName) };
   });
 
 export const boundsFrom = ({ fromMonth, toMonth, fromYear, toYear }: { fromMonth?: CalendarDate; toMonth?: CalendarDate; fromYear?: number; toYear?: number }) => ({

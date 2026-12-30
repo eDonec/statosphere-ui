@@ -17,7 +17,7 @@
       "ported": "packages/ui/test/browser/hover-card.test.ts > Hover Card > a second trigger takes the open card over at once"
     },
     "<PreviewCard.Root /> > multiple triggers within Root > should set the payload and render content based on its value": {
-      "open": "docs/upstream/function-child-given-state.md"
+      "ported": "packages/ui/test/browser/payload.test.ts > HoverCardInside: shows the payload of the trigger under the pointer"
     },
     "<PreviewCard.Root /> > multiple triggers within Root > should close when the active trigger unmounts": {
       "ported": "packages/ui/test/browser/edges.test.ts > Hover Card closes when its trigger leaves the page"
@@ -29,8 +29,10 @@
       "excluded": "Tests when React mounts and unmounts the popup. The element is always in the page here, hidden while closed."
     },
     "<PreviewCard.Root /> > multiple triggers within Root > should allow controlling the preview card state programmatically": {
-      "ported": "packages/ui/test/browser/opening.test.ts > Hover Card opened by the page goes to the trigger that `triggerId` names",
-      "difference": "Without the payload, which is `docs/upstream/function-child-given-state.md`."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Hover Card opened by the page goes to the trigger that `triggerId` names",
+        "packages/ui/test/browser/payload.test.ts > HoverCard: shows the payload of the trigger that the page names"
+      ]
     },
     "<PreviewCard.Root /> > multiple triggers within Root > allows setting an initially open preview card": {
       "ported": "packages/ui/test/browser/hover-card.test.ts > Hover Card > Escape and a press outside close it"
@@ -54,7 +56,7 @@
       "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`."
     },
     "<PreviewCard.Root /> > multiple detached triggers > should set the payload and render content based on its value": {
-      "open": "docs/upstream/function-child-given-state.md"
+      "ported": "packages/ui/test/browser/payload.test.ts > HoverCardApart: shows the payload of the trigger under the pointer"
     },
     "<PreviewCard.Root /> > multiple detached triggers > should close when the active detached trigger unmounts": {
       "covered": [
@@ -69,9 +71,10 @@
     "<PreviewCard.Root /> > multiple detached triggers > should allow controlling the preview card state programmatically": {
       "covered": [
         "packages/ui/test/browser/opening.test.ts > Hover Card opened by the page goes to the trigger that `triggerId` names",
-        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, several triggers"
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Hover Card, several triggers",
+        "packages/ui/test/browser/payload.test.ts > HoverCard: shows the payload of the trigger that the page names"
       ],
-      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it. Without the payload, which is `docs/upstream/function-child-given-state.md`."
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<PreviewCard.Root /> > multiple detached triggers > allows setting an initially open preview card": {
       "covered": [

@@ -4,26 +4,42 @@
     "<Tooltip.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the default element": {
       "ported": "packages/ui/test/browser/tooltip.test.ts > forwards props, class and style to every part"
     },
-    "<Tooltip.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": "open",
-    "<Tooltip.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": "open",
+    "<Tooltip.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined with a function": {
+      "ported": "packages/ui/test/unit/conformance.tsx > TooltipTrigger > forwards custom props to the element a function renders"
+    },
+    "<Tooltip.Trigger /> > Base UI component API > prop forwarding > forwards custom props to the customized element defined using JSX": {
+      "ported": "packages/ui/test/unit/conformance.tsx > TooltipTrigger > forwards custom props to the component in render"
+    },
     "<Tooltip.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the component": {
       "ported": "packages/ui/test/browser/tooltip.test.ts > forwards props, class and style to every part"
     },
-    "<Tooltip.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": "open",
-    "<Tooltip.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": "open",
+    "<Tooltip.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function": {
+      "ported": "packages/ui/test/unit/conformance.tsx > TooltipTrigger > keeps the style of the element a function renders"
+    },
+    "<Tooltip.Trigger /> > Base UI component API > prop forwarding > forwards the custom `style` attribute defined on the render function (2)": {
+      "ported": "packages/ui/test/unit/conformance.tsx > TooltipTrigger > keeps the style of the component in render"
+    },
     "<Tooltip.Trigger /> > Base UI component API > ref > attaches the ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Tooltip.Trigger /> > Base UI component API > prop: render > renders a customized root element with a function": "open",
-    "<Tooltip.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element": "open",
-    "<Tooltip.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element (2)": "open",
+    "<Tooltip.Trigger /> > Base UI component API > prop: render > renders a customized root element with a function": {
+      "ported": "packages/ui/test/unit/conformance.tsx > TooltipTrigger > renders the root with a function"
+    },
+    "<Tooltip.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element": {
+      "ported": "packages/ui/test/unit/conformance.tsx > TooltipTrigger > renders the root with a component"
+    },
+    "<Tooltip.Trigger /> > Base UI component API > prop: render > renders a customized root element with an element (2)": {
+      "ported": "packages/ui/test/unit/conformance.tsx > TooltipTrigger > renders the root with a component that is given nothing"
+    },
     "<Tooltip.Trigger /> > Base UI component API > prop: render > should pass the ref to the custom component": {
       "excluded": "Tests the forwarding of a React ref."
     },
     "<Tooltip.Trigger /> > Base UI component API > prop: render > should merge the rendering element ref with the custom component ref": {
       "excluded": "Tests the forwarding of a React ref."
     },
-    "<Tooltip.Trigger /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": "open",
+    "<Tooltip.Trigger /> > Base UI component API > prop: render > should merge the rendering element className with the custom component className": {
+      "ported": "packages/ui/test/unit/conformance.tsx > TooltipTrigger > merges the class of the part and of the component in render"
+    },
     "<Tooltip.Trigger /> > Base UI component API > prop: render > should merge the rendering element resolved className with the custom component className": {
       "excluded": "A className that is a function: shadcn passes className through cn(), which drops functions, so its component has no such option."
     },

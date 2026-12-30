@@ -5,7 +5,7 @@
       "ported": "packages/ui/test/browser/popover.test.ts > Popover > opens from any of its triggers"
     },
     "<Popover.Root /> > multiple triggers within Root > should set the payload and render content based on its value": {
-      "open": "docs/upstream/function-child-given-state.md"
+      "ported": "packages/ui/test/browser/payload.test.ts > PopoverInside: shows the payload of the trigger that opened it"
     },
     "<Popover.Root /> > multiple triggers within Root > synchronizes ARIA attributes in controlled mode": {
       "ported": "packages/ui/test/browser/opening.test.ts > Popover opened by the page > open from the start marks the trigger that `triggerId` names"
@@ -14,11 +14,14 @@
       "ported": "packages/ui/test/browser/opening.test.ts > Popover opened by the page > open from the start marks the trigger that `triggerId` names"
     },
     "<Popover.Root /> > multiple triggers within Root > should reuse the popup and positioner DOM nodes when switching triggers": {
-      "excluded": "Tests when React mounts and unmounts the popup. The element is always in the page here, hidden while closed."
+      "ported": "packages/ui/test/browser/handles.test.ts > PopoverPair: an open popover goes to the other trigger that is pressed, and closes at its own",
+      "difference": "`onOpenChange` is not told, since the popover stays open. In Base UI it is told `true` again."
     },
     "<Popover.Root /> > multiple triggers within Root > should allow controlling the popover state programmatically": {
-      "ported": "packages/ui/test/browser/opening.test.ts > Popover opened by the page > opens at the trigger that `triggerId` names and gives the focus back to where it was",
-      "difference": "Without the payload, which is `docs/upstream/function-child-given-state.md`."
+      "covered": [
+        "packages/ui/test/browser/opening.test.ts > Popover opened by the page > opens at the trigger that `triggerId` names and gives the focus back to where it was",
+        "packages/ui/test/browser/payload.test.ts > Popover: shows the payload of the trigger that the page names"
+      ]
     },
     "<Popover.Root /> > multiple triggers within Root > returns focus to the active trigger when opening programmatically from body focus": {
       "ported": "packages/ui/test/browser/opening.test.ts > Popover opened by the page > gives the focus to the trigger it names when nothing had it, not to the one used before"
@@ -37,7 +40,7 @@
       "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > multiple detached triggers > should set the payload and render content based on its value": {
-      "open": "docs/upstream/function-child-given-state.md"
+      "ported": "packages/ui/test/browser/payload.test.ts > PopoverApart: shows the payload of the trigger that opened it"
     },
     "<Popover.Root /> > multiple detached triggers > keeps detached triggers clickable when reparented (remove wrappers)": {
       "excluded": "Tests that React mounts, moves or replaces the trigger of a handle again. A trigger here is HTML that names its popup, and nothing registers it."
@@ -49,14 +52,16 @@
       "excluded": "Tests that React mounts, moves or replaces the trigger of a handle again. A trigger here is HTML that names its popup, and nothing registers it."
     },
     "<Popover.Root /> > multiple detached triggers > should reuse the popup and positioner DOM nodes when switching triggers": {
-      "excluded": "Tests when React mounts and unmounts the popup. The element is always in the page here, hidden while closed."
+      "ported": "packages/ui/test/browser/handles.test.ts > PopoverPair: an open popover goes to the other trigger that is pressed, and closes at its own",
+      "difference": "`onOpenChange` is not told, since the popover stays open. In Base UI it is told `true` again."
     },
     "<Popover.Root /> > multiple detached triggers > should allow controlling the popover state programmatically": {
       "covered": [
         "packages/ui/test/browser/opening.test.ts > Popover opened by the page > opens at the trigger that `triggerId` names and gives the focus back to where it was",
-        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers"
+        "packages/ui/test/unit/handles.test.tsx > a trigger that stands elsewhere is the same HTML as one inside its root > Popover, several triggers",
+        "packages/ui/test/browser/payload.test.ts > Popover: shows the payload of the trigger that the page names"
       ],
-      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it. Without the payload, which is `docs/upstream/function-child-given-state.md`."
+      "difference": "A trigger names its popup by `handle`, a string that both have, in place of an object from `createHandle()`. The page is the same HTML as with the trigger inside, so what the other test shows holds for it."
     },
     "<Popover.Root /> > multiple detached triggers > allows setting an initially open popover": {
       "covered": [

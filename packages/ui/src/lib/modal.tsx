@@ -1,11 +1,14 @@
-import type { Children } from "statosphere";
+import { type Children, Slot } from "statosphere";
+import asButton from "../behaviours/as-button.client";
 import closeOnLeave from "../behaviours/close-on-leave.client";
 import behaviour, { type ModalOptions } from "../behaviours/modal.client";
 import trapFocus from "../behaviours/trap-focus.client";
 import { type ClassValue, cn } from "./cn";
 import { FirstTrigger, Opening, type OpenProps } from "./opening";
+import { FocusBy, type FocusWish } from "./focus-by";
+import { Payload, type PayloadChildren, written } from "./payload";
 import type { Props } from "./props";
-import { ButtonPart, type PartProps } from "./slot";
+import type { ButtonPartProps, Render } from "./slot";
 
 interface Root {
   id: string;
@@ -19,16 +22,16 @@ export const Modal = $context<Root>();
 const Outside = $context<Root | null>(null);
 const Inside = $context<boolean>(false);
 
-export interface ModalRootProps extends OpenProps {
+export interface ModalRootProps<Payload = unknown> extends OpenProps {
   id?: string;
   handle?: string;
   defaultOpen?: boolean;
   modal?: boolean | "trap-focus";
   disablePointerDismissal?: boolean;
-  children?: Children;
+  children?: PayloadChildren<Payload>;
 }
 
-export function ModalRoot({ id: given, handle, modal = true, disablePointerDismissal = false, open, defaultOpen, triggerId, defaultTriggerId, onOpenChange, onOpenChangeComplete, children }: ModalRootProps) {
+export function ModalRoot<Given>({ id: given, handle, modal = true, disablePointerDismissal = false, open, defaultOpen, triggerId, defaultTriggerId, onOpenChange, onOpenChangeComplete, children }: ModalRootProps<Given>) {
   const own = $id();
   const id = given ?? handle ?? own;
   const nested = $use(Inside);
@@ -42,7 +45,7 @@ export function ModalRoot({ id: given, handle, modal = true, disablePointerDismi
   return (
     <Modal.Provider value={root}>
       <Outside.Provider value={root}>
-        <Inside.Provider value={true}>{children}</Inside.Provider>
+        <Inside.Provider value={true}>{typeof children === "function" ? <Payload id={id}>{children}</Payload> : children}</Inside.Provider>
       </Outside.Provider>
       {modal === "trap-focus" && <span hidden use={trapFocus.with({ of: id })} />}
       {modal === false && !disablePointerDismissal && <span hidden use={closeOnLeave.with({ of: id })} />}
@@ -52,24 +55,60 @@ export function ModalRoot({ id: given, handle, modal = true, disablePointerDismi
   );
 }
 
-export type ModalTriggerProps = PartProps & { handle?: string; modal?: boolean };
+export type ModalTriggerProps = ButtonPartProps & { payload?: unknown; handle?: string; modal?: boolean };
 
-export function ModalTrigger({ handle, modal, ...props }: ModalTriggerProps) {
+export function ModalTrigger({ handle, modal, nativeButton = true, payload, disabled, render, children, type, ...props }: ModalTriggerProps) {
   const root = $use(Outside);
   const id = handle ?? root?.id;
   if (!id) throw new Error("A trigger that stands outside its dialog needs `handle`, the `handle` or `id` of the dialog.");
   const command = (modal ?? (handle ? true : root!.modal)) ? "show-modal" : "toggle-popover";
-  return <ButtonPart attributes={{ "aria-haspopup": "dialog", "aria-expanded": "false", "aria-controls": id, tabindex: 0, commandfor: id, command }} {...props} />;
+  return (
+    <Slot
+      of={render ?? <button />}
+      type={type ?? (nativeButton ? "button" : undefined)}
+      aria-haspopup="dialog"
+      aria-expanded="false"
+      aria-controls={id}
+      role={nativeButton ? undefined : "button"}
+      use={nativeButton ? undefined : asButton}
+      disabled={nativeButton && disabled}
+      commandfor={id}
+      command={command}
+      data-payload={written(payload)}
+      aria-disabled={!nativeButton && disabled ? "true" : undefined}
+      data-disabled={!nativeButton && disabled ? "" : undefined}
+      tabindex={!nativeButton && disabled ? -1 : 0}
+      {...props}
+    >
+      {children}
+    </Slot>
+  );
 }
 
-export function ModalClose(props: PartProps) {
+export function ModalClose({ nativeButton = true, disabled, render, children, type, ...props }: ButtonPartProps) {
   const { id, modal } = $use(Modal);
-  return <ButtonPart attributes={{ commandfor: id, command: modal ? "close" : "hide-popover" }} {...props} />;
+  return (
+    <Slot
+      of={render ?? <button />}
+      type={type ?? (nativeButton ? "button" : undefined)}
+      role={nativeButton ? undefined : "button"}
+      use={nativeButton ? undefined : asButton}
+      disabled={nativeButton && disabled}
+      commandfor={id}
+      command={modal ? "close" : "hide-popover"}
+      aria-disabled={!nativeButton && disabled ? "true" : undefined}
+      data-disabled={!nativeButton && disabled ? "" : undefined}
+      tabindex={nativeButton ? undefined : disabled ? -1 : 0}
+      {...props}
+    >
+      {children}
+    </Slot>
+  );
 }
 
 export interface ModalFocus {
-  initialFocus?: string | false;
-  finalFocus?: string | false;
+  initialFocus?: FocusWish;
+  finalFocus?: FocusWish;
 }
 
 export function ModalPortal({ initialFocus, finalFocus, children, ...props }: Props<"dialog"> & ModalFocus) {
@@ -83,27 +122,32 @@ export function ModalPortal({ initialFocus, finalFocus, children, ...props }: Pr
       {...(modal ? {} : { popover: dismissable ? "auto" : "manual" })}
       {...(initialFocus === false ? { autofocus: true } : {})}
       {...props}
-      use={behaviour.with({ ...options, first: initialFocus, last: finalFocus })}
+      use={behaviour.with({ ...options, first: typeof initialFocus === "function" ? undefined : initialFocus, last: typeof finalFocus === "function" ? undefined : finalFocus })}
     >
       {children}
+      {(typeof initialFocus === "function" || typeof finalFocus === "function") && <FocusBy id={id} first={typeof initialFocus === "function" ? initialFocus : undefined} last={typeof finalFocus === "function" ? finalFocus : undefined} />}
     </dialog>
   );
 }
 
-export type OverlayProps = Props<"button"> & { forceRender?: boolean };
+export type OverlayProps = Props<"button"> & { forceRender?: boolean; render?: Render };
 
-export function ModalOverlay({ class: look, forceRender = false, ...props }: OverlayProps) {
+export function ModalOverlay({ class: look, forceRender = false, render, children, type, ...props }: OverlayProps) {
   const { id, modal, dismissable, nested } = $use(Modal);
   return (
-    <button
-      type="button"
+    <Slot
+      of={render ?? <button />}
+      type={type ?? (render ? undefined : "button")}
       tabindex={-1}
       aria-hidden="true"
       hidden={!modal}
-      {...(dismissable ? { commandfor: id, command: "close" } : {})}
-      class={cn("cursor-auto outline-none", look, nested && !forceRender && "opacity-0")}
+      commandfor={dismissable ? id : undefined}
+      command={dismissable ? "close" : undefined}
       {...props}
-    />
+      class={cn("cursor-auto outline-none", look, nested && !forceRender && "opacity-0")}
+    >
+      {children}
+    </Slot>
   );
 }
 
@@ -120,12 +164,20 @@ export function naming({ role, "aria-label": label, "aria-labelledby": labelledb
   };
 }
 
-export function ModalTitle(props: Props<"h2">) {
+export function ModalTitle({ render, children, ...props }: Props<"h2"> & { render?: Render }) {
   const { id } = $use(Modal);
-  return <h2 id={`${id}-title`} {...props} />;
+  return (
+    <Slot of={render ?? <h2 />} id={`${id}-title`} {...props}>
+      {children}
+    </Slot>
+  );
 }
 
-export function ModalDescription(props: Props<"p">) {
+export function ModalDescription({ render, children, ...props }: Props<"p"> & { render?: Render }) {
   const { id } = $use(Modal);
-  return <p id={`${id}-description`} {...props} />;
+  return (
+    <Slot of={render ?? <p />} id={`${id}-description`} {...props}>
+      {children}
+    </Slot>
+  );
 }

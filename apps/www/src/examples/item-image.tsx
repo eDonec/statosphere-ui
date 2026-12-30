@@ -26,7 +26,7 @@ export default function ItemImage() {
     <div class="flex w-full max-w-md flex-col gap-6">
       <ItemGroup class="gap-4">
         {music.map((song) => (
-          <Item key={song.title} variant="outline" render={(props) => <a href="#" {...props} />} role="listitem">
+          <Item key={song.title} variant="outline" render={<a href="#" />} role="listitem">
             <ItemMedia variant="image">
               <img
                 src={`https://avatar.vercel.sh/${song.title}`}

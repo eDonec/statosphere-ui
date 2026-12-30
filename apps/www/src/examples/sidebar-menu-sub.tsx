@@ -150,14 +150,14 @@ export default function AppSidebar() {
               <SidebarMenu>
                 {items.map((item) => (
                   <SidebarMenuItem>
-                    <SidebarMenuButton render={(props) => <a href={item.url} {...props} />}>
+                    <SidebarMenuButton render={<a href={item.url} />}>
                       <span>{item.title}</span>
                     </SidebarMenuButton>
                     <SidebarMenuSub>
                       {item.items.map((subItem) => (
                         <SidebarMenuSubItem>
                           <SidebarMenuSubButton
-                            render={(props) => <a href={subItem.url} {...props} />}
+                            render={<a href={subItem.url} />}
                           >
                             <span>{subItem.title}</span>
                           </SidebarMenuSubButton>

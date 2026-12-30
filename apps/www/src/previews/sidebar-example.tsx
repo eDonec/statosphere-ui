@@ -250,7 +250,7 @@ export default function SidebarExample() {
                   {item.items.map((subItem) => (
                     <SidebarMenuItem>
                       <SidebarMenuButton
-                        render={(props) => <a href={subItem.url} {...props} />}
+                        render={<a href={subItem.url} />}
                         isActive={subItem.isActive}
                       >
                         {subItem.title}

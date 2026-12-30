@@ -23,6 +23,14 @@ export function labelOf<Value>(value: Value, items: Items<Value> | undefined): C
   return (items as Readonly<Record<string, Children>> | undefined)?.[String(value)];
 }
 
+export const namesOf = (items: Items<unknown> | undefined): Readonly<Record<string, string>> =>
+  Object.fromEntries((Array.isArray(items) ? items.map(({ value, label }) => [keyOf(value), label]) : Object.entries(items ?? {}).map(([key, label]) => [key === "null" ? "" : key, label])).map(([key, label]) => [key, isText(label) ? `${label}` : ""]));
+
+export function nameIn(value: unknown, names: Readonly<Record<string, string>>): string | undefined {
+  const own = field(value, "label");
+  return own === undefined ? names[keyOf(value)] : isText(own) ? `${own}` : "";
+}
+
 export const isText = (label: unknown): label is string | number => typeof label === "string" || typeof label === "number";
 
 export const jsonOf = (value: unknown): string | undefined =>

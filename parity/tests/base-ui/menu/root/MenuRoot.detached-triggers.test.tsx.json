@@ -5,14 +5,16 @@
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with several triggers > each opens the one menu, under itself, named by itself, and gets the focus back"
     },
     "<MenuRoot /> > multiple triggers within Root > should set the payload and render content based on its value": {
-      "open": "docs/upstream/function-child-given-state.md"
+      "ported": "packages/ui/test/browser/payload.test.ts > DropdownMenuInside: shows the payload of the trigger that opened it"
     },
     "<MenuRoot /> > multiple triggers within Root > should reuse the popup and positioner DOM nodes when switching triggers": {
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with several triggers > each opens the one menu, under itself, named by itself, and gets the focus back"
     },
     "<MenuRoot /> > multiple triggers within Root > should allow controlling the menu state programmatically": {
-      "ported": "packages/ui/test/browser/edges.test.ts > a Dropdown Menu opened by the page goes to the trigger that `triggerId` names",
-      "difference": "Without the payload, which is `docs/upstream/function-child-given-state.md`."
+      "covered": [
+        "packages/ui/test/browser/edges.test.ts > a Dropdown Menu opened by the page goes to the trigger that `triggerId` names",
+        "packages/ui/test/browser/payload.test.ts > DropdownMenu: shows the payload of the trigger that the page names"
+      ]
     },
     "<MenuRoot /> > multiple triggers within Root > allows setting an initially open menu": {
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu > opened from the start > defaultOpen"
@@ -33,14 +35,16 @@
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with several triggers elsewhere > each opens the one menu, under itself, named by itself, and gets the focus back"
     },
     "<MenuRoot /> > multiple detached triggers > should set the payload and render content based on its value": {
-      "open": "docs/upstream/function-child-given-state.md"
+      "ported": "packages/ui/test/browser/payload.test.ts > DropdownMenuApart: shows the payload of the trigger that opened it"
     },
     "<MenuRoot /> > multiple detached triggers > should reuse the popup and positioner DOM nodes when switching triggers": {
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with several triggers elsewhere > each opens the one menu, under itself, named by itself, and gets the focus back"
     },
     "<MenuRoot /> > multiple detached triggers > should allow controlling the menu state programmatically": {
-      "ported": "packages/ui/test/browser/edges.test.ts > a Dropdown Menu with its triggers elsewhere opened by the page goes to the trigger that `triggerId` names",
-      "difference": "Without the payload, which is `docs/upstream/function-child-given-state.md`."
+      "covered": [
+        "packages/ui/test/browser/edges.test.ts > a Dropdown Menu with its triggers elsewhere opened by the page goes to the trigger that `triggerId` names",
+        "packages/ui/test/browser/payload.test.ts > DropdownMenu: shows the payload of the trigger that the page names"
+      ]
     },
     "<MenuRoot /> > multiple detached triggers > allows setting an initially open menu": {
       "ported": "packages/ui/test/browser/dropdown-menu.test.ts > Dropdown Menu with a trigger elsewhere > opened from the start > defaultOpen"

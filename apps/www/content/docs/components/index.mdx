@@ -11,6 +11,32 @@ description: Here you can find all the components available in the library. We a
 
 <ComponentsList />
 
+## Another element
+
+A part that takes `render` can be another element than its own, or another component. There are three ways to give one.
+
+```tsx
+<BreadcrumbLink render={<a href="/docs" rel="next" />}>Docs</BreadcrumbLink>
+<DialogTrigger render={<Button variant="outline" />}>Open</DialogTrigger>
+<Badge render={(props) => <a href="/docs" {...props} />}>Docs</Badge>
+```
+
+With an element or a component, the two are joined:
+
+- Classes and styles are joined.
+- Both handlers of an event run, first the one of the given element.
+- Any other attribute of the given element wins over the one of the part. `<Badge title="a" render={<a title="b" />}>` has the title `b`.
+- `undefined` on the given element counts as not written, so the part keeps what it has.
+- `undefined` on the part takes its default away. `<DialogTrigger aria-haspopup={undefined}>` has no `aria-haspopup`. What the given component writes by itself stays, and so does `type`.
+
+A function gets everything in `props` and puts it on its element itself. Nothing is joined for it: what it writes after `{...props}` takes the place of what it got.
+
+A part that is a `<button>` and is given something else needs `nativeButton={false}`, where it takes that prop. It then has the role, the tab stop and the keys of a button.
+
+```tsx
+<PopoverTrigger nativeButton={false} render={<div />}>Open</PopoverTrigger>
+```
+
 ---
 
 Every component has the name and the parts it has in [shadcn/ui](https://ui.shadcn.com/docs/components), where these come from.

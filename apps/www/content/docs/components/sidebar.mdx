@@ -329,6 +329,8 @@ To make a `SidebarGroup` collapsible, wrap it in a `Collapsible`.
 </Collapsible>
 ```
 
+The label and the action take `render`, to be [another element](/docs/components#another-element).
+
 ## SidebarMenu
 
 The `SidebarMenu` component is used for building a menu within a `SidebarGroup`.
@@ -352,7 +354,7 @@ The `SidebarMenu` component is used for building a menu within a `SidebarGroup`.
 <SidebarMenu>
   {projects.map((project) => (
     <SidebarMenuItem>
-      <SidebarMenuButton render={(props) => <a href={project.url} {...props} />}>
+      <SidebarMenuButton render={<a href={project.url} />}>
         <project.icon />
         <span>{project.name}</span>
       </SidebarMenuButton>
@@ -369,8 +371,16 @@ By default, the `SidebarMenuButton` renders a button but you can use the `render
 
 Use the `isActive` prop to mark a menu item as active.
 
+| Prop | Type | Default |
+| --- | --- | --- |
+| `isActive` | `boolean` | `false` |
+| `variant` | `"default" \| "outline"` | `"default"` |
+| `size` | `"default" \| "sm" \| "lg"` | `"default"` |
+| `tooltip` | `string \| TooltipContentProps` | - |
+| `render` | `Render` | - |
+
 ```tsx showLineNumbers
-<SidebarMenuButton render={(props) => <a href="#" {...props} />} isActive>
+<SidebarMenuButton render={<a href="#" />} isActive>
   Home
 </SidebarMenuButton>
 ```
@@ -394,7 +404,7 @@ The `SidebarMenuAction` component is used to render a menu action within a `Side
 
 ```tsx showLineNumbers
 <SidebarMenuItem>
-  <SidebarMenuButton render={(props) => <a href="#" {...props} />}>
+  <SidebarMenuButton render={<a href="#" />}>
     <HomeIcon />
     <span>Home</span>
   </SidebarMenuButton>
@@ -403,6 +413,8 @@ The `SidebarMenuAction` component is used to render a menu action within a `Side
   </SidebarMenuAction>
 </SidebarMenuItem>
 ```
+
+With `showOnHover` it is seen only while the pointer or the focus is on the item. It takes `render` too.
 
 ## SidebarMenuSub
 
@@ -418,6 +430,14 @@ The `SidebarMenuSub` component is used to render a submenu within a `SidebarMenu
   </SidebarMenuSub>
 </SidebarMenuItem>
 ```
+
+`SidebarMenuSubButton` is an `<a>`, or the element in `render`.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `isActive` | `boolean` | `false` |
+| `size` | `"sm" \| "md"` | `"md"` |
+| `render` | `Render` | - |
 
 ## SidebarMenuBadge
 
@@ -443,6 +463,8 @@ The `SidebarMenuSkeleton` component is used to render a skeleton for a `SidebarM
   ))}
 </SidebarMenu>
 ```
+
+With `showIcon` it has a place for an icon too.
 
 ## SidebarTrigger
 

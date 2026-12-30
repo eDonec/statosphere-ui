@@ -1,3 +1,4 @@
+import type { Locator } from "@playwright/test";
 import { expect, test } from "./support.ts";
 
 const clicked = ["Popover", "DropdownMenu"];
@@ -33,11 +34,27 @@ for (const form of ["Inside", "Apart"]) {
 for (const form of ["Inside", "Apart"])
   test(`Popover${form}: takes the payload of another trigger while it is open`, async ({ page, visit }) => {
     await visit(`payload/Popover${form}`);
-    await page.locator("[data-slot$=-trigger]", { hasText: "First" }).click();
+    const [first, second] = ["First", "Second"].map((hasText) => page.locator("[data-slot$=-trigger]", { hasText })) as [Locator, Locator];
+    const popup = page.getByRole("dialog");
+    await first.click();
     await expect(page.getByTestId("content")).toHaveText("1");
-    await page.locator("[data-slot$=-trigger]", { hasText: "Second" }).click();
+    await second.click();
     await expect(page.getByTestId("content")).toBeVisible();
     await expect(page.getByTestId("content")).toHaveText("2");
+    await expect(first).toHaveAttribute("aria-expanded", "false");
+    await expect(first).not.toHaveAttribute("data-popup-open");
+    await expect(second).toHaveAttribute("aria-expanded", "true");
+    await expect(second).toHaveAttribute("data-popup-open");
+    const middle = async (part: Locator): Promise<number> => part.boundingBox().then((box) => box!.x + box!.width / 2);
+    await expect.poll(async () => Math.abs((await middle(second)) - (await middle(popup)))).toBeLessThan(2);
+    await second.click();
+    await expect(popup).toBeHidden();
+    await first.click();
+    await second.click();
+    await popup.focus();
+    await page.keyboard.press("Escape");
+    await expect(popup).toBeHidden();
+    await expect(second).toBeFocused();
   });
 
 test("Dialog: shows the payload of the trigger that the page names", async ({ page, visit }) => {

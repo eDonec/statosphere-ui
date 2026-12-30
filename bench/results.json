@@ -87,9 +87,9 @@
       "name": "alert-dialog",
       "ours": {
         "script": {
-          "raw": 3119,
-          "gzip": 1704,
-          "brotli": 1457
+          "raw": 3426,
+          "gzip": 1835,
+          "brotli": 1581
         },
         "style": {
           "raw": 20410,
@@ -483,9 +483,9 @@
       "name": "combobox",
       "ours": {
         "script": {
-          "raw": 16898,
-          "gzip": 8159,
-          "brotli": 7265
+          "raw": 18092,
+          "gzip": 8868,
+          "brotli": 7874
         },
         "style": {
           "raw": 50914,
@@ -493,9 +493,9 @@
           "brotli": 5292
         },
         "html": {
-          "raw": 11316,
-          "gzip": 1802,
-          "brotli": 1491
+          "raw": 11317,
+          "gzip": 1803,
+          "brotli": 1470
         }
       },
       "theirs": {
@@ -549,9 +549,9 @@
       "name": "context-menu",
       "ours": {
         "script": {
-          "raw": 14770,
-          "gzip": 7936,
-          "brotli": 6992
+          "raw": 15870,
+          "gzip": 8603,
+          "brotli": 7547
         },
         "style": {
           "raw": 22668,
@@ -582,9 +582,9 @@
       "name": "dialog",
       "ours": {
         "script": {
-          "raw": 3119,
-          "gzip": 1704,
-          "brotli": 1457
+          "raw": 3426,
+          "gzip": 1835,
+          "brotli": 1581
         },
         "style": {
           "raw": 19320,
@@ -648,9 +648,9 @@
       "name": "drawer",
       "ours": {
         "script": {
-          "raw": 10063,
-          "gzip": 4896,
-          "brotli": 4366
+          "raw": 10370,
+          "gzip": 5027,
+          "brotli": 4490
         },
         "style": {
           "raw": 19972,
@@ -681,9 +681,9 @@
       "name": "dropdown-menu",
       "ours": {
         "script": {
-          "raw": 15418,
-          "gzip": 8375,
-          "brotli": 7375
+          "raw": 15595,
+          "gzip": 8488,
+          "brotli": 7478
         },
         "style": {
           "raw": 25667,
@@ -780,9 +780,9 @@
       "name": "hover-card",
       "ours": {
         "script": {
-          "raw": 8435,
-          "gzip": 4467,
-          "brotli": 3975
+          "raw": 8615,
+          "gzip": 4575,
+          "brotli": 4075
         },
         "style": {
           "raw": 13819,
@@ -1011,9 +1011,9 @@
       "name": "menubar",
       "ours": {
         "script": {
-          "raw": 17614,
-          "gzip": 9586,
-          "brotli": 8436
+          "raw": 17791,
+          "gzip": 9699,
+          "brotli": 8539
         },
         "style": {
           "raw": 37204,
@@ -1077,9 +1077,9 @@
       "name": "navigation-menu",
       "ours": {
         "script": {
-          "raw": 10640,
-          "gzip": 5340,
-          "brotli": 4714
+          "raw": 10821,
+          "gzip": 5449,
+          "brotli": 4809
         },
         "style": {
           "raw": 23884,
@@ -1143,9 +1143,9 @@
       "name": "popover",
       "ours": {
         "script": {
-          "raw": 6525,
-          "gzip": 3518,
-          "brotli": 3081
+          "raw": 6685,
+          "gzip": 3618,
+          "brotli": 3176
         },
         "style": {
           "raw": 14377,
@@ -1308,9 +1308,9 @@
       "name": "select",
       "ours": {
         "script": {
-          "raw": 17288,
-          "gzip": 8759,
-          "brotli": 7838
+          "raw": 17521,
+          "gzip": 8886,
+          "brotli": 7962
         },
         "style": {
           "raw": 24715,
@@ -1374,9 +1374,9 @@
       "name": "sheet",
       "ours": {
         "script": {
-          "raw": 3119,
-          "gzip": 1704,
-          "brotli": 1457
+          "raw": 3426,
+          "gzip": 1835,
+          "brotli": 1581
         },
         "style": {
           "raw": 20238,
@@ -1407,9 +1407,9 @@
       "name": "sidebar",
       "ours": {
         "script": {
-          "raw": 11797,
-          "gzip": 6216,
-          "brotli": 5480
+          "raw": 11977,
+          "gzip": 6325,
+          "brotli": 5581
         },
         "style": {
           "raw": 57721,
@@ -1803,9 +1803,9 @@
       "name": "tooltip",
       "ours": {
         "script": {
-          "raw": 7731,
-          "gzip": 4054,
-          "brotli": 3587
+          "raw": 7911,
+          "gzip": 4163,
+          "brotli": 3688
         },
         "style": {
           "raw": 14392,
@@ -1837,9 +1837,9 @@
     "name": "all",
     "ours": {
       "script": {
-        "raw": 178576,
-        "gzip": 84455,
-        "brotli": 75229
+        "raw": 180047,
+        "gzip": 85247,
+        "brotli": 75922
       },
       "style": {
         "raw": 328629,
@@ -1847,9 +1847,9 @@
         "brotli": 28561
       },
       "html": {
-        "raw": 384125,
-        "gzip": 45919,
-        "brotli": 33474
+        "raw": 384126,
+        "gzip": 45920,
+        "brotli": 33453
       }
     },
     "theirs": {

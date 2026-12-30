@@ -106,7 +106,7 @@ export default function NavigationMenuDemo() {
   );
 }
 
-function ListItem({ title, children, href, ...props }: Props<"li"> & { href: string }) {
+function ListItem({ title, children, href, ...props }: Props<"li"> & { title: string; href: string }) {
   return (
     <li {...props}>
       <NavigationMenuLink href={href}>

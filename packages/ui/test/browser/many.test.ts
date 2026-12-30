@@ -94,6 +94,44 @@ test.describe("twice as many in a page search at most two and a half times as ma
     });
 });
 
+test("twice as many Selects and Comboboxes beside each other search at most two and a half times as many elements at the start of a page", async ({ page, visit }) => {
+  await watch(page);
+  const start = async (size: "FixedFifty" | "FixedHundred"): Promise<number> => {
+    await visit(`many/${size}`);
+    await expect(page.locator("[data-c]:not([data-enhanced])")).toHaveCount(0);
+    await settled(page);
+    return searched(page);
+  };
+  const few = await start("FixedFifty");
+  expect(few).toBeGreaterThan(0);
+  expect(await start("FixedHundred"), `${few} elements searched with 50`).toBeLessThanOrEqual(few * 2.5);
+});
+
+test("a Select and a Combobox in a new row find their parts without a search of the whole page", async ({ page, visit }) => {
+  await page.addInitScript(() => {
+    const wide: string[] = [];
+    Object.assign(globalThis, { wide });
+    for (const name of ["querySelector", "querySelectorAll"] as const) {
+      const search = Document.prototype[name] as (this: Document, selector: string) => unknown;
+      Object.assign(Document.prototype, {
+        [name](this: Document, selector: string) {
+          if (/popovertarget|data-(popup|input-of|clear-of|chips-of|value-of)/.test(selector)) wide.push(selector);
+          return search.call(this, selector);
+        },
+      });
+    }
+  });
+  await visit("many/RowsApart");
+  for (let count = 1; count <= 3; count++) {
+    await page.getByRole("button", { name: "Add" }).click();
+    await expect(page.locator("li")).toHaveCount(count);
+    await expect(page.locator("[data-c]:not([data-enhanced])")).toHaveCount(0);
+  }
+  expect(await page.evaluate(() => (globalThis as unknown as { wide: string[] }).wide)).toEqual([]);
+  await page.getByRole("combobox").nth(4).click();
+  await expect(page.getByRole("option", { name: "Apple" })).toBeVisible();
+});
+
 test("parts that one press shows in several places find each its own trigger", async ({ page, visit }) => {
   await visit("many/ShownTogether");
   const turn = page.getByRole("button", { name: "Turn" });

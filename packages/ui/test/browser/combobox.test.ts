@@ -572,13 +572,28 @@ test.describe("Combobox", () => {
       await expect(list(page)).toBeVisible();
     });
 
+    for (const name of ["MultipleDisabled", "MultipleReadOnly"])
+      test(`the button of a chip that stays is marked, not disabled, and dims nothing (${name})`, async ({ page, visit }) => {
+        await visit(`combobox/${name}`);
+        const remove = chip(page).getByRole("button");
+        await expect(remove).toHaveAttribute("aria-disabled", "true");
+        await expect(remove).not.toHaveAttribute("disabled");
+        await expect(chip(page)).toHaveCSS("opacity", "1");
+        await remove.click({ force: true });
+        await expect(chip(page)).toHaveText(["Banana"]);
+        await remove.focus();
+        await page.keyboard.press("Enter");
+        await page.keyboard.press("Space");
+        await expect(chip(page)).toHaveText(["Banana"]);
+      });
+
     test("disabled and read-only chips stay", async ({ page, visit, calls }) => {
       await visit("combobox/MultipleDisabled");
       await expect(chip(page)).toHaveAttribute("aria-disabled", "true");
       await expect(chip(page).getByRole("button")).toBeDisabled();
       expect(await sent(page, calls)).toEqual([]);
       await visit("combobox/MultipleReadOnly");
-      await chip(page).getByRole("button").click();
+      await chip(page).getByRole("button").click({ force: true });
       await field(page, "Fruits").press("Backspace");
       await expect(chip(page)).toHaveText(["Banana"]);
       expect(await sent(page, calls)).toEqual([["fruit", "Banana"]]);

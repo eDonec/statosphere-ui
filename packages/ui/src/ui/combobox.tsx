@@ -559,7 +559,7 @@ export function ComboboxChip({ class: look, children, showRemove = true, render,
     >
       {children}
       {showRemove && (
-        <Button variant="ghost" size="icon-xs" tabindex={-1} disabled={disabled} class="cn-combobox-chip-remove" data-slot="combobox-chip-remove" data-chip-remove="">
+        <Button variant="ghost" size="icon-xs" tabindex={-1} aria-disabled={disabled || readOnly || undefined} data-disabled={disabled ? "" : undefined} class="cn-combobox-chip-remove" data-slot="combobox-chip-remove" data-chip-remove="">
           <Icon
             lucide="XIcon"
             tabler="IconX"

@@ -34,7 +34,7 @@ export default function SelectGroups() {
         <SelectGroup>
           <SelectLabel>Fruits</SelectLabel>
           {fruits.map((item) => (
-            <SelectItem value={item.value}>
+            <SelectItem key={item.label} value={item.value}>
               {item.label}
             </SelectItem>
           ))}
@@ -43,7 +43,7 @@ export default function SelectGroups() {
         <SelectGroup>
           <SelectLabel>Vegetables</SelectLabel>
           {vegetables.map((item) => (
-            <SelectItem value={item.value}>
+            <SelectItem key={item.label} value={item.value}>
               {item.label}
             </SelectItem>
           ))}

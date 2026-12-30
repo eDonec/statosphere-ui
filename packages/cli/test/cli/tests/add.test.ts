@@ -411,7 +411,7 @@ describe("shadcn add", () => {
       "utf-8"
     )
     expect(buttonContent).toContain('import { cn } from "#lib/utils.ts"')
-    expect(buttonContent).toContain('import { Slot } from "#lib/slot.tsx"')
+    expect(buttonContent).toContain('import type { ButtonPartProps } from "#lib/slot.tsx"')
     expect(
       await fs.pathExists(path.join(fixturePath, "packages/ui/src/lib/slot.tsx"))
     ).toBe(true)

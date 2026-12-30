@@ -28,7 +28,7 @@ export default function AccordionBorders() {
       defaultValue={["billing"]}
     >
       {items.map((item) => (
-        <AccordionItem
+        <AccordionItem key={item.value}
          
           value={item.value}
           class="border-b px-4 last:border-b-0"

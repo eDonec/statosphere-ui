@@ -52,7 +52,7 @@ export default function SelectAlignItem() {
           <SelectContent alignItemWithTrigger={alignItemWithTrigger}>
             <SelectGroup>
               {items.map((item) => (
-                <SelectItem value={item.value}>
+                <SelectItem key={item.label} value={item.value}>
                   {item.label}
                 </SelectItem>
               ))}

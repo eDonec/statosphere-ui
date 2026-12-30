@@ -26,7 +26,7 @@ export default function SelectInvalid() {
         <SelectContent>
           <SelectGroup>
             {items.map((item) => (
-              <SelectItem value={item.value}>
+              <SelectItem key={item.label} value={item.value}>
                 {item.label}
               </SelectItem>
             ))}

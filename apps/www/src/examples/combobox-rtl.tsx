@@ -87,7 +87,7 @@ export default function ComboboxRtl() {
           <ComboboxValue children={(values) => (
               <>
                 {values.map((value: string) => (
-                  <ComboboxChip>
+                  <ComboboxChip key={value}>
                     {categoryLabels[value] || value}
                   </ComboboxChip>
                 ))}

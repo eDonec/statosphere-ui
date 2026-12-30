@@ -170,7 +170,7 @@ export default function FieldRtl() {
                     <SelectContent dir={dir}>
                       <SelectGroup>
                         {months.map((item) => (
-                          <SelectItem value={item.value}>{getMonthLabel(item.value)}</SelectItem>
+                          <SelectItem key={item.label} value={item.value}>{getMonthLabel(item.value)}</SelectItem>
                         ))}
                       </SelectGroup>
                     </SelectContent>
@@ -185,7 +185,7 @@ export default function FieldRtl() {
                     <SelectContent dir={dir}>
                       <SelectGroup>
                         {years.map((item) => (
-                          <SelectItem value={item.value}>{item.label}</SelectItem>
+                          <SelectItem key={item.label} value={item.value}>{item.label}</SelectItem>
                         ))}
                       </SelectGroup>
                     </SelectContent>

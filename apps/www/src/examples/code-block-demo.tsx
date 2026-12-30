@@ -71,7 +71,7 @@ export default async function CodeBlockDemo() {
         </CodeBlockHeader>
         <CodeBlockContent wrap={wrap} lineNumbers>
           {lines.map((line, index) => (
-            <CodeBlockLine
+            <CodeBlockLine key={index}
               variant={index >= 5 && index <= 9 ? "highlighted" : "default"}
             >
               {line}

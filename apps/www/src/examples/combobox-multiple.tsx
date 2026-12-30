@@ -31,7 +31,7 @@ export default function ComboboxMultiple() {
         <ComboboxValue children={(values) => (
             <>
               {values.map((value: string) => (
-                <ComboboxChip>{value}</ComboboxChip>
+                <ComboboxChip key={value}>{value}</ComboboxChip>
               ))}
               <ComboboxChipsInput />
             </>

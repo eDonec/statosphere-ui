@@ -86,7 +86,7 @@ function NavProjects() {
       {allowed.value ? (
         <SidebarMenu>
           {projects.map((project) => (
-            <SidebarMenuItem>
+            <SidebarMenuItem key={project.name}>
               <SidebarMenuButton
                 render={<a href={project.url} />}
               >

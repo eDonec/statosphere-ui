@@ -22,7 +22,7 @@ export default function CodeBlockHighlightedLines() {
       <CodeBlock>
         <CodeBlockContent lineNumbers>
           {code.split("\n").map((line, index) => (
-            <CodeBlockLine
+            <CodeBlockLine key={index}
               variant={highlighted.includes(index) ? "highlighted" : "default"}
             >
               {line}

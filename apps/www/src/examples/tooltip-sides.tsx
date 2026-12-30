@@ -9,7 +9,7 @@ export default function TooltipSides() {
   return (
     <div class="flex flex-wrap gap-2">
       {(["left", "top", "bottom", "right"] as const).map((side) => (
-        <Tooltip>
+        <Tooltip key={side}>
           <TooltipTrigger
             render={<Button variant="outline" class="w-fit capitalize" />}
           >

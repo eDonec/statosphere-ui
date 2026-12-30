@@ -35,7 +35,7 @@ export default function AccordionCard() {
       <CardContent>
         <Accordion defaultValue={["plans"]}>
           {items.map((item) => (
-            <AccordionItem value={item.value}>
+            <AccordionItem key={item.value} value={item.value}>
               <AccordionTrigger>{item.trigger}</AccordionTrigger>
               <AccordionContent>{item.content}</AccordionContent>
             </AccordionItem>

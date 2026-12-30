@@ -25,7 +25,7 @@ export default function AccordionBasic() {
   return (
     <Accordion defaultValue={["item-1"]} class="max-w-lg">
       {items.map((item) => (
-        <AccordionItem value={item.value}>
+        <AccordionItem key={item.value} value={item.value}>
           <AccordionTrigger>{item.trigger}</AccordionTrigger>
           <AccordionContent>{item.content}</AccordionContent>
         </AccordionItem>

@@ -24,7 +24,7 @@ export default function SelectDisabled() {
       <SelectContent>
         <SelectGroup>
           {items.map((item) => (
-            <SelectItem
+            <SelectItem key={item.label}
               value={item.value}
               disabled={item.disabled}
             >

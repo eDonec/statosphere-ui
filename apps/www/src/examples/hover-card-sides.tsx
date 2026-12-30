@@ -11,7 +11,7 @@ export default function HoverCardSides() {
   return (
     <div class="flex flex-wrap justify-center gap-2">
       {HOVER_CARD_SIDES.map((side) => (
-        <HoverCard>
+        <HoverCard key={side}>
           <HoverCardTrigger
             delay={100}
             closeDelay={100}

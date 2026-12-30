@@ -53,7 +53,7 @@ export default function PopoverRtl() {
     <div class="grid gap-4">
       <div class="flex flex-wrap justify-center gap-2">
         {physicalSides.map((side) => (
-          <Popover>
+          <Popover key={side}>
             <PopoverTrigger render={<Button variant="outline" />}>
               {t[side]}
             </PopoverTrigger>
@@ -68,7 +68,7 @@ export default function PopoverRtl() {
       </div>
       <div class="flex flex-wrap justify-center gap-2">
         {logicalSides.map((side) => (
-          <Popover>
+          <Popover key={side}>
             <PopoverTrigger render={<Button variant="outline" />}>
               {t[side]}
             </PopoverTrigger>

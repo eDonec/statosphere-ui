@@ -156,7 +156,7 @@ export default function NavigationMenuRtl() {
           <NavigationMenuContent dir={dir} data-lang={dir === "rtl" ? language : undefined}>
             <ul class="grid w-[400px] gap-2 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
               {components.map((component) => (
-                <ListItem title={t[component.titleKey]} href={component.href}>
+                <ListItem key={component.titleKey} title={t[component.titleKey]} href={component.href}>
                   {t[component.descriptionKey]}
                 </ListItem>
               ))}
@@ -194,7 +194,7 @@ export default function NavigationMenuRtl() {
   );
 }
 
-function ListItem({ title, children, href, ...props }: Props<"li"> & { href: string }) {
+function ListItem({ title, children, href, ...props }: Props<"li"> & { title: string; href: string }) {
   return (
     <li {...props}>
       <NavigationMenuLink href={href}>

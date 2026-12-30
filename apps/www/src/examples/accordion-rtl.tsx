@@ -61,7 +61,7 @@ export default function AccordionRtl() {
   return (
     <Accordion defaultValue={["item-1"]} class="max-w-md">
       {items.map((item) => (
-        <AccordionItem value={item.value}>
+        <AccordionItem key={item.value} value={item.value}>
           <AccordionTrigger>{t[item.questionKey]}</AccordionTrigger>
           <AccordionContent>{t[item.answerKey]}</AccordionContent>
         </AccordionItem>

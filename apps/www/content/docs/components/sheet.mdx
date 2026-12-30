@@ -50,6 +50,21 @@ Sheet
     └── SheetFooter
 ```
 
+## In a List
+
+A sheet is two elements, the trigger and the popup, and each row of a list is one. Where rows come and go in the browser, put the sheet into an element that has the `key`, also in a list inside such a row:
+
+```tsx showLineNumbers
+{sides.map((side) => (
+  <div key={side}>
+    <Sheet>
+      <SheetTrigger>{side}</SheetTrigger>
+      <SheetContent side={side}>...</SheetContent>
+    </Sheet>
+  </div>
+))}
+```
+
 ## Side
 
 Use the `side` prop on `SheetContent` to set the edge of the screen where the sheet appears. Values are `top`, `right`, `bottom`, or `left`.

@@ -25,7 +25,7 @@ export default function ScrollAreaHorizontalDemo() {
     <ScrollArea class="w-96 rounded-md border whitespace-nowrap">
       <div class="flex w-max space-x-4 p-4">
         {works.map((artwork) => (
-          <figure class="shrink-0">
+          <figure key={artwork.artist} class="shrink-0">
             <div class="overflow-hidden rounded-md">
               <img
                 src={artwork.art}

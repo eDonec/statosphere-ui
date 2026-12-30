@@ -239,7 +239,8 @@
       "ported": "packages/ui/test/browser/select.test.ts > Select > names and attributes > the root names the trigger, the content the popup, and the field that is sent has a name of its own"
     },
     "<Select.Root /> > prop: id > does not set a hidden input id when name is provided": {
-      "excluded": "Base UI leaves out the id of its hidden input when there is a name, so that the browser fills in by the name. The script finds the field here by its id, and the name stands beside it."
+      "ported": "packages/ui/test/browser/select.test.ts > Select > names and attributes > the root names the trigger, the content the popup, and the field that is sent has a name of its own",
+      "difference": "Base UI leaves out the id of its hidden input when there is a name, so that the browser fills in by the name. The script of ours finds the field by an id, which it keeps: a browser takes the name for filling in also when there is an id, and the test asserts both."
     },
     "<Select.Root /> > with Field.Root parent > should receive disabled prop from Field.Root": {
       "excluded": "Belongs to Base UI's Field and Form. shadcn/ui does not use them: its Field is a div and its form is a form."

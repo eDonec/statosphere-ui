@@ -17,7 +17,7 @@
       "ported": "packages/cli/test/preset/config.test.ts > buildRegistryBase > normalizes a matching heading font back to inherit"
     },
     "buildRegistryBase > inherits the selected body font variable for non-sans body fonts": {
-      "excluded": "The port has one base library, so there is no base to choose or to infer."
+      "ported": "packages/cli/test/preset/config.test.ts > buildRegistryBase > inherits the selected body font variable for non-sans body fonts"
     },
     "buildRegistryBase > defaults chartColor to neutral when omitted": {
       "ported": "packages/cli/test/preset/config.test.ts > buildRegistryBase > defaults chartColor to neutral when omitted"

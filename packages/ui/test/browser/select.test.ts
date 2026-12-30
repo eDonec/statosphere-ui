@@ -793,6 +793,8 @@ test.describe("Select", () => {
       await option(page, "Banana").click();
       await expect(page.locator("#own-popup")).toBeHidden();
       await expect(trigger(page)).toHaveText("Banana");
+      await expect(store(page)).toHaveAttribute("name", "fruit");
+      await expect(store(page)).toHaveAttribute("id", /-store$/);
       await visit("select/Bare");
       await expect(store(page)).not.toHaveAttribute("name");
       await expect(store(page)).toHaveAttribute("id", /-store$/);

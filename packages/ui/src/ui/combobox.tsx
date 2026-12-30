@@ -334,7 +334,7 @@ export function ComboboxClear({ class: look, disabled, tabindex = -1, ...props }
   );
 }
 
-function Control({ render, inside = false, id: own, disabled, style, ...props }: Omit<Props<"input">, "disabled" | "id"> & { render?: Render; inside?: boolean; id?: string; disabled?: boolean }) {
+function Control({ render, inside = false, id: own, disabled, value, style, ...props }: Omit<Props<"input">, "disabled" | "id"> & { render?: Render; inside?: boolean; id?: string; disabled?: boolean }) {
   const { id, parts, text } = $use(ComboboxContext);
   const { disabled: off, readOnly, required } = $use(ComboboxField);
   parts.field = true;
@@ -362,7 +362,7 @@ function Control({ render, inside = false, id: own, disabled, style, ...props }:
       readonly={readOnly}
       style={inside || parts.chips ? style : styled({ "--a-open": `--${id}` }, style)}
       {...props}
-      value={inside ? "" : text}
+      value={value == null ? (inside ? "" : text) : `${value}`}
       disabled={disabled ?? off}
     />
   );

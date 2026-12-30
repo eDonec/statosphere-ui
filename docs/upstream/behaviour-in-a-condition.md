@@ -49,6 +49,8 @@ The element goes and the title stays `started`. The script of `Root` replaces th
 
 No test. Every popup in a condition keeps its listeners on the document after a page took it away, which costs work and memory, and no visitor sees it. The drawer did show it: taken away in the middle of a swipe it kept the marks of the swipe, and the drawer around it stayed scaled back. It now looks for this itself, with the `ResizeObserver` it has anyway, which also runs when its element leaves the page.
 
+The modal popups showed it too: taken away while open, a dialog left the one around it scaled back, and a menu left the page locked. `whileOpen` now looks for this itself with a `MutationObserver`, only while a popup is open.
+
 ## What the compiler's specification says today
 
 Read in `SPEC.md` of StatoSphere on `release/0.9.0`, 0bf8cd4b2. What happened above is what it states, in five places:

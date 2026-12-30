@@ -41,3 +41,23 @@ test.describe("a press on the text of a toast that is written again meanwhile is
       await expect.poll(() => calls("click")).toHaveLength(1);
     });
 });
+
+test.describe("a press on the text of a Toast that is written again meanwhile is a click", () => {
+  for (const part of ["title", "description", "action"])
+    test(part, async ({ page, visit, calls }) => {
+      await visit("toast/Untimed");
+      await page.evaluate(() => {
+        const said = (word: string) => ({ title: `Title ${word}`, description: `Description ${word}`, actionProps: { children: `Action ${word}` } });
+        const id = window.toasts.toast!.add(said("before"));
+        document.addEventListener("pointerdown", () => window.toasts.toast!.update(id, said("after")));
+        document.addEventListener("click", () => (((globalThis as { calls?: Record<string, unknown[][]> }).calls ??= {}).click ??= []).push([]));
+      });
+      const text = page.locator(`[data-slot=toast-${part}]`);
+      await expect(text).toContainText("before");
+      await page.evaluate(() => Promise.all(document.getAnimations().map((one) => one.finished)));
+      await press(page, text);
+      await expect(text).toContainText("after");
+      await page.mouse.up();
+      await expect.poll(() => calls("click")).toHaveLength(1);
+    });
+});

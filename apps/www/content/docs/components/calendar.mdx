@@ -137,6 +137,27 @@ Or use fixed values:
 
 With notes, the number of a day is in a `<b>` and the note in a `<span>`. Style the note through the button: `classNames={{ day_button: "[&>span]:text-primary" }}`. A screen reader hears the label of the day and not the note, so say what matters elsewhere too.
 
+## Custom Day Button
+
+`dayButton` takes a component of yours that draws each day. Build it on `CalendarDayButton`, and pass on what you are given. `modifiers` says what the day is: `outside`, `today`, `selected`, and the names of your own `modifiers`.
+
+```tsx showLineNumbers
+import { Calendar, CalendarDayButton, type CalendarDayButtonProps } from "@/components/ui/calendar"
+
+const PricedDay = ({ children, day, modifiers, ...props }: CalendarDayButtonProps) => (
+  <CalendarDayButton day={day} modifiers={modifiers} {...props}>
+    {children}
+    {!modifiers.outside && <span>{modifiers.weekend ? "$120" : "$100"}</span>}
+  </CalendarDayButton>
+)
+
+export const PricedCalendar = () => (
+  <Calendar mode="range" modifiers={{ weekend: { dayOfWeek: [0, 6] } }} dayButton={PricedDay} />
+)
+```
+
+Write the component where it is given, `dayButton={PricedDay}`: the compiler looks for it in the source. For a short text under some days, [`notes`](#notes-under-days) needs no component.
+
 ## Week Numbers
 
 Use `showWeekNumber` to show week numbers.
@@ -202,6 +223,7 @@ Pass the `locale` and the `dir`. The names of the months and days come from the 
 | `weekStartsOn` | `number` | - |
 | `ISOWeek` | `boolean` | `false` |
 | `notes` | `Record<string, DateRule \| DateRule[]>` | - |
+| `dayButton` | `(props: CalendarDayButtonProps) => JSX.Element` | `CalendarDayButton` |
 | `today` | `CalendarDate` | - |
 | `timeZone` | `string` | - |
 | `onDayClick` | `(date: CalendarDate, modifiers: Modifiers, event: MouseEvent) => void` | - |

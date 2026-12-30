@@ -30,7 +30,7 @@ It compiles as an `onPick` handler does: the function is written in place or nam
 
 ## Blocks
 
-`setApi` of the carousel and `components={{ DayButton }}` of the calendar, too: client code can call a function prop only if its name starts with `on`. The carousel has `onApi` until then.
+`setApi` of the carousel, too: client code can call a function prop only if its name starts with `on`. The carousel has `onApi` until then. `components={{ DayButton }}` of the calendar is no longer blocked: a component passed as a prop of its own, `dayButton={PricedDay}`, works in 0.9.0. Inside an object it is `SS1900`.
 
 Options that are functions in the originals: `disabled`, `hidden`, `modifiers`, `formatters` and `labels` of the calendar, `filter` and `itemToStringLabel` of combobox and select, `filter` of the command menu, `sortFn`, `filterFn` and `cell` of a data table, `format` of a chart axis. Until then the calendar takes data for these: `{ before: "2025-01-01" }`, `{ dayOfWeek: [0, 6] }`, options of `Intl`.
 

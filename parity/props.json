@@ -1,6 +1,5 @@
 {
   "waits": {
-    "calendar/CalendarDayButton": "docs/upstream/function-props.md",
     "calendar/Calendar.components": "docs/upstream/function-props.md"
   },
   "renamed": {

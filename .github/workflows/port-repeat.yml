@@ -28,7 +28,7 @@ jobs:
 
   repeat:
     needs: plan
-    name: part ${{ matrix.job }}
+    name: ${{ matrix.job.name }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     container:
@@ -42,7 +42,7 @@ jobs:
       matrix:
         job: ${{ fromJSON(needs.plan.outputs.all).jobs }}
     env:
-      ENGINES: ${{ fromJSON(needs.plan.outputs.all).engine }}
+      ENGINES: ${{ matrix.job.engine }}
       MOTION: reduced
     steps:
       - uses: actions/checkout@v5
@@ -64,12 +64,12 @@ jobs:
           npm ci --no-audit --no-fund
           ../.github/full-sets/use.sh . ../packed/statosphere.tgz
           tar xzf ../packed/cases.tgz
-          node ../.github/full-sets/${{ fromJSON(needs.plan.outputs.all).patch }}
+          if [ -n "${{ matrix.job.patch }}" ]; then node ../.github/full-sets/${{ matrix.job.patch }}; fi
         working-directory: port
       - working-directory: port
-        run: npx playwright test -c packages/ui/playwright.config.ts ${{ fromJSON(needs.plan.outputs.all).file }} -g "${{ fromJSON(needs.plan.outputs.all).test }}" --repeat-each ${{ fromJSON(needs.plan.outputs.all).times }} --trace retain-on-failure --reporter=list
+        run: npx playwright test -c packages/ui/playwright.config.ts ${{ matrix.job.options }} --workers 4 --trace retain-on-failure --reporter=list
       - uses: actions/upload-artifact@v5
         if: failure()
         with:
-          name: traces-${{ matrix.job }}
+          name: traces-${{ strategy.job-index }}
           path: port/test-results/browser

@@ -34,15 +34,6 @@ const translations = {
     save: "حفظ التغييرات",
     close: "إغلاق",
   },
-  he: {
-    open: "פתח",
-    editProfile: "עריכת פרופיל",
-    description: "בצע שינויים בפרופיל שלך כאן. לחץ שמור כשתסיים.",
-    name: "שם",
-    username: "שם משתמש",
-    save: "שמור שינויים",
-    close: "סגור",
-  },
 };
 
 export default function SheetRtl() {

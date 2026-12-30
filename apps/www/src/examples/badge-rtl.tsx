@@ -20,14 +20,6 @@ const translations = {
     verified: "متحقق",
     bookmark: "إشارة مرجعية",
   },
-  he: {
-    badge: "תג",
-    secondary: "משני",
-    destructive: "הרסני",
-    outline: "קווי מתאר",
-    verified: "מאומת",
-    bookmark: "סימנייה",
-  },
 };
 
 export default function BadgeRtl() {

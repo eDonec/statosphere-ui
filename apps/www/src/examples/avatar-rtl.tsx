@@ -15,9 +15,6 @@ const translations = {
   ar: {
     moreUsers: "+٣",
   },
-  he: {
-    moreUsers: "+3",
-  },
 };
 
 export default function AvatarRtl() {

@@ -8,9 +8,6 @@ const translations = {
   ar: {
     label: "تقدم الرفع",
   },
-  he: {
-    label: "התקדמות העלאה",
-  },
 };
 
 function toArabicNumerals(num: number): string {

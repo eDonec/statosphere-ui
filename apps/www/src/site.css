@@ -162,10 +162,6 @@
   [data-lang="ar"] {
     font-family: var(--font-ar);
   }
-
-  [data-lang="he"] {
-    font-family: var(--font-he);
-  }
 }
 
 @utility border-grid {

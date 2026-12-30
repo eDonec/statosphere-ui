@@ -12,11 +12,6 @@ const texts = {
     grid: "شبكة",
     cards: "بطاقات",
   },
-  he: {
-    list: "רשימה",
-    grid: "רשת",
-    cards: "כרטיסים",
-  },
 };
 
 export default function ToggleGroupRtl() {

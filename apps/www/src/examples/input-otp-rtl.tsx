@@ -9,9 +9,6 @@ const texts = {
   ar: {
     verificationCode: "رمز التحقق",
   },
-  he: {
-    verificationCode: "קוד אימות",
-  },
 };
 
 export default function InputOTPRtl() {

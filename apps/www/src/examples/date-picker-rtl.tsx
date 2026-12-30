@@ -5,8 +5,8 @@ import { ChevronDownIcon } from "@statosphere/ui/icons/lucide";
 import { formatDate } from "@statosphere/ui/lib/dates";
 import { Popover, PopoverContent, PopoverTrigger } from "@statosphere/ui/popover";
 
-const placeholders = { en: "Pick a date", ar: "اختر تاريخًا", he: "בחר תאריך" };
-const locales = { en: "en-US", ar: "ar-SA", he: "he" };
+const placeholders = { en: "Pick a date", ar: "اختر تاريخًا" };
+const locales = { en: "en-US", ar: "ar-SA" };
 
 function DatePicker({ dir, locale, placeholder }: { dir: "ltr" | "rtl"; locale: string; placeholder: string }) {
   let date = $state<string | null>(null);

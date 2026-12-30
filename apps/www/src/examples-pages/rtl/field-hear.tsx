@@ -1,4 +1,3 @@
-import { Translation } from "../../lib/language";
 import { Card, CardContent } from "@statosphere/ui/card";
 import { Checkbox } from "@statosphere/ui/checkbox";
 import {
@@ -11,54 +10,29 @@ import {
   FieldTitle,
 } from "@statosphere/ui/field";
 
-const translations = {
-  ar: {
-    dir: "rtl" as const,
-    legend: "كيف سمعت عنا؟",
-    description: "اختر الخيار الذي يصف أفضل طريقة سمعت عنا من خلالها.",
-    socialMedia: "التواصل الاجتماعي",
-    searchEngine: "البحث",
-    referral: "إحالة",
-    other: "أخرى",
-  },
-  he: {
-    dir: "rtl" as const,
-    legend: "איך שמעת עלינו?",
-    description: "בחר את האפשרות שמתארת בצורה הטובה ביותר כיצד שמעת עלינו.",
-    socialMedia: "חברתיות",
-    searchEngine: "חיפוש",
-    referral: "הפניה",
-    other: "אחר",
-  },
-};
-
 export function FieldHear() {
-  const { language } = $use(Translation);
-  const lang = language === "he" ? "he" : "ar";
-  const t = translations[lang];
-
   const options = [
-    { label: t.socialMedia, value: "social-media" },
-    { label: t.searchEngine, value: "search-engine" },
-    { label: t.referral, value: "referral" },
-    { label: t.other, value: "other" },
+    { label: "التواصل الاجتماعي", value: "social-media" },
+    { label: "البحث", value: "search-engine" },
+    { label: "إحالة", value: "referral" },
+    { label: "أخرى", value: "other" },
   ]
 
   return (
-    <div dir={t.dir}>
+    <div dir="rtl">
       <Card class="border-0 py-4 shadow-none">
         <CardContent class="px-4">
           <form>
             <FieldGroup>
               <FieldSet class="gap-4">
-                <FieldLegend>{t.legend}</FieldLegend>
+                <FieldLegend>كيف سمعت عنا؟</FieldLegend>
                 <FieldDescription class="line-clamp-1">
-                  {t.description}
+                  اختر الخيار الذي يصف أفضل طريقة سمعت عنا من خلالها.
                 </FieldDescription>
                 <FieldGroup class="flex flex-row flex-wrap gap-2 [--radius:9999rem]">
                   {options.map((option) => (
                     <FieldLabel
-                      for={`rtl-${option.value}-${lang}`}
+                      for={`rtl-${option.value}`}
                       class="w-fit!"
                     >
                       <Field
@@ -67,7 +41,7 @@ export function FieldHear() {
                       >
                         <Checkbox
                           value={option.value}
-                          id={`rtl-${option.value}-${lang}`}
+                          id={`rtl-${option.value}`}
                           defaultChecked={option.value === "social-media"}
                           class="-ms-6 translate-x-1 rounded-full transition-all duration-100 ease-linear data-checked:ms-0 data-checked:translate-x-0"
                         />

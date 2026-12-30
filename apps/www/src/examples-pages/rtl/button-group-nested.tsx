@@ -1,51 +1,31 @@
 import { ArrowLeftIcon, ArrowRightIcon } from "@statosphere/ui/icons/lucide";
 
-import { Translation } from "../../lib/language";
 import { Button } from "@statosphere/ui/button";
 import { ButtonGroup } from "@statosphere/ui/button-group";
 
-const translations = {
-  ar: {
-    dir: "rtl" as const,
-    locale: "ar-SA",
-    previous: "السابق",
-    next: "التالي",
-  },
-  he: {
-    dir: "rtl" as const,
-    locale: "he-IL",
-    previous: "הקודם",
-    next: "הבא",
-  },
-};
-
-function formatNumber(value: number, locale: string) {
-  return new Intl.NumberFormat(locale).format(value);
+function formatNumber(value: number) {
+  return new Intl.NumberFormat("ar-SA").format(value);
 };
 
 export function ButtonGroupNested() {
-  const { language } = $use(Translation);
-  const lang = language === "he" ? "he" : "ar";
-  const t = translations[lang];
-
   return (
-    <ButtonGroup dir={t.dir}>
+    <ButtonGroup dir="rtl">
       <ButtonGroup>
         <Button variant="outline" size="sm">
-          {formatNumber(1, t.locale)}
+          {formatNumber(1)}
         </Button>
         <Button variant="outline" size="sm">
-          {formatNumber(2, t.locale)}
+          {formatNumber(2)}
         </Button>
         <Button variant="outline" size="sm">
-          {formatNumber(3, t.locale)}
+          {formatNumber(3)}
         </Button>
       </ButtonGroup>
       <ButtonGroup>
-        <Button variant="outline" size="icon-sm" aria-label={t.previous}>
+        <Button variant="outline" size="icon-sm" aria-label="السابق">
           <ArrowLeftIcon class="rtl:rotate-180" />
         </Button>
-        <Button variant="outline" size="icon-sm" aria-label={t.next}>
+        <Button variant="outline" size="icon-sm" aria-label="التالي">
           <ArrowRightIcon class="rtl:rotate-180" />
         </Button>
       </ButtonGroup>

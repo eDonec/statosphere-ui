@@ -11,10 +11,6 @@ const translations = {
     title: "جاري معالجة الدفع...",
     amount: "١٠٠.٠٠ دولار",
   },
-  he: {
-    title: "מעבד תשלום...",
-    amount: "$100.00",
-  },
 };
 
 export default function SpinnerRtl() {

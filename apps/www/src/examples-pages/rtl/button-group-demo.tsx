@@ -10,7 +10,6 @@ import {
   Trash2Icon,
 } from "@statosphere/ui/icons/lucide";
 
-import { Translation } from "../../lib/language";
 import { Button } from "@statosphere/ui/button";
 import { ButtonGroup } from "@statosphere/ui/button-group";
 import {
@@ -28,65 +27,26 @@ import {
   DropdownMenuTrigger,
 } from "@statosphere/ui/dropdown-menu";
 
-const translations = {
-  ar: {
-    dir: "rtl" as const,
-    goBack: "رجوع",
-    archive: "أرشفة",
-    report: "إبلاغ",
-    snooze: "تأجيل",
-    moreOptions: "خيارات أخرى",
-    markAsRead: "تحديد كمقروء",
-    addToCalendar: "إضافة إلى التقويم",
-    addToList: "إضافة إلى القائمة",
-    labelAs: "تصنيف كـ...",
-    personal: "شخصي",
-    work: "عمل",
-    other: "أخرى",
-    trash: "حذف",
-  },
-  he: {
-    dir: "rtl" as const,
-    goBack: "חזור",
-    archive: "ארכיון",
-    report: "דווח",
-    snooze: "נודניק",
-    moreOptions: "אפשרויות נוספות",
-    markAsRead: "סמן כנקרא",
-    addToCalendar: "הוסף ליומן",
-    addToList: "הוסף לרשימה",
-    labelAs: "תייג כ...",
-    personal: "אישי",
-    work: "עבודה",
-    other: "אחר",
-    trash: "מחק",
-  },
-};
-
 export function ButtonGroupDemo() {
-  const { language } = $use(Translation);
-  const lang = language === "he" ? "he" : "ar";
-  const t = translations[lang];
-
   return (
-    <div dir={t.dir}>
+    <div dir="rtl">
       <ButtonGroup>
         <ButtonGroup class="hidden sm:flex">
-          <Button variant="outline" size="icon-sm" aria-label={t.goBack}>
+          <Button variant="outline" size="icon-sm" aria-label="رجوع">
             <ArrowLeftIcon class="rtl:rotate-180" />
           </Button>
         </ButtonGroup>
         <ButtonGroup>
           <Button variant="outline" size="sm">
-            {t.archive}
+            أرشفة
           </Button>
           <Button variant="outline" size="sm">
-            {t.report}
+            إبلاغ
           </Button>
         </ButtonGroup>
         <ButtonGroup>
           <Button variant="outline" size="sm">
-            {t.snooze}
+            تأجيل
           </Button>
           <DropdownMenu>
             <DropdownMenuTrigger
@@ -94,7 +54,7 @@ export function ButtonGroupDemo() {
                 <Button
                   variant="outline"
                   size="icon-sm"
-                  aria-label={t.moreOptions}
+                  aria-label="خيارات أخرى"
                 />
               }
             >
@@ -102,54 +62,54 @@ export function ButtonGroupDemo() {
             </DropdownMenuTrigger>
             <DropdownMenuContent
               align="start"
-              dir={t.dir}
-              data-lang={lang}
+              dir="rtl"
+              data-lang="ar"
               class="w-44"
             >
               <DropdownMenuGroup>
                 <DropdownMenuItem>
                   <MailCheckIcon />
-                  {t.markAsRead}
+                  تحديد كمقروء
                 </DropdownMenuItem>
                 <DropdownMenuItem>
                   <ArchiveIcon />
-                  {t.archive}
+                  أرشفة
                 </DropdownMenuItem>
               </DropdownMenuGroup>
               <DropdownMenuSeparator />
               <DropdownMenuGroup>
                 <DropdownMenuItem>
                   <ClockIcon />
-                  {t.snooze}
+                  تأجيل
                 </DropdownMenuItem>
                 <DropdownMenuItem>
                   <CalendarPlusIcon />
-                  {t.addToCalendar}
+                  إضافة إلى التقويم
                 </DropdownMenuItem>
                 <DropdownMenuItem>
                   <ListFilterIcon />
-                  {t.addToList}
+                  إضافة إلى القائمة
                 </DropdownMenuItem>
                 <DropdownMenuSub>
                   <DropdownMenuSubTrigger>
                     <TagIcon />
-                    {t.labelAs}
+                    تصنيف كـ...
                   </DropdownMenuSubTrigger>
                   <DropdownMenuPortal>
                     <DropdownMenuSubContent
                       side="left"
-                      dir={t.dir}
-                      data-lang={lang}
+                      dir="rtl"
+                      data-lang="ar"
                     >
                       <DropdownMenuRadioGroup defaultValue="personal">
                         <DropdownMenuRadioItem value="personal">
-                          {t.personal}
+                          شخصي
                         </DropdownMenuRadioItem>
                         <DropdownMenuRadioItem value="work">
-                          {t.work}
+                          عمل
                         </DropdownMenuRadioItem>
                         <DropdownMenuRadioItem value="other">
-                          {t.other}
+                          أخرى
                         </DropdownMenuRadioItem>
                       </DropdownMenuRadioGroup>
                     </DropdownMenuSubContent>
@@ -160,7 +120,7 @@ export function ButtonGroupDemo() {
               <DropdownMenuGroup>
                 <DropdownMenuItem variant="destructive">
                   <Trash2Icon />
-                  {t.trash}
+                  حذف
                 </DropdownMenuItem>
               </DropdownMenuGroup>
             </DropdownMenuContent>

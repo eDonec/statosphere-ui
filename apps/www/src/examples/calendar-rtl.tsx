@@ -1,7 +1,7 @@
 import { Translation } from "../lib/language";
 import { Calendar } from "@statosphere/ui/calendar";
 
-const locales = { en: "en-US", ar: "ar-SA", he: "he" };
+const locales = { en: "en-US", ar: "ar-SA" };
 
 export default function CalendarRtl() {
   const { language, dir } = $use(Translation);

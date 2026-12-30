@@ -1,6 +1,5 @@
 import { AudioLinesIcon, PlusIcon } from "@statosphere/ui/icons/lucide";
 
-import { Translation } from "../../lib/language";
 import { Button } from "@statosphere/ui/button";
 import { ButtonGroup } from "@statosphere/ui/button-group";
 import {
@@ -15,33 +14,13 @@ import {
   TooltipTrigger,
 } from "@statosphere/ui/tooltip";
 
-const translations = {
-  ar: {
-    dir: "rtl" as const,
-    add: "إضافة",
-    voicePlaceholder: "سجل وأرسل صوتًا...",
-    messagePlaceholder: "أرسل رسالة...",
-    voiceMode: "الوضع الصوتي",
-  },
-  he: {
-    dir: "rtl" as const,
-    add: "הוסף",
-    voicePlaceholder: "הקלט ושלח אודיו...",
-    messagePlaceholder: "שלח הודעה...",
-    voiceMode: "מצב קולי",
-  },
-};
-
 export function ButtonGroupInputGroup() {
-  const { language } = $use(Translation);
-  const lang = language === "he" ? "he" : "ar";
-  const t = translations[lang];
   let voice = $state(false);
 
   return (
-    <ButtonGroup dir={t.dir}>
+    <ButtonGroup dir="rtl">
       <ButtonGroup>
-        <Button variant="outline" size="icon" aria-label={t.add}>
+        <Button variant="outline" size="icon" aria-label="إضافة">
           <PlusIcon />
         </Button>
       </ButtonGroup>
@@ -49,7 +28,7 @@ export function ButtonGroupInputGroup() {
         <InputGroup>
           <InputGroupInput
             placeholder={
-              voice ? t.voicePlaceholder : t.messagePlaceholder
+              voice ? "سجل وأرسل صوتًا..." : "أرسل رسالة..."
             }
             disabled={voice}
           />
@@ -63,13 +42,13 @@ export function ButtonGroupInputGroup() {
                     class="data-[active=true]:bg-primary data-[active=true]:text-primary-foreground"
                     aria-pressed={voice}
                     size="icon-xs"
-                    aria-label={t.voiceMode}
+                    aria-label="الوضع الصوتي"
                   />
                 }
               >
                 <AudioLinesIcon />
               </TooltipTrigger>
-              <TooltipContent>{t.voiceMode}</TooltipContent>
+              <TooltipContent>الوضع الصوتي</TooltipContent>
             </Tooltip>
           </InputGroupAddon>
         </InputGroup>

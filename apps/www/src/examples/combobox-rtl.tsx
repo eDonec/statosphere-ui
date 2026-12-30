@@ -45,17 +45,6 @@ const texts = {
     education: "التعليم",
     health: "الصحة",
   },
-  he: {
-    label: "קטגוריות",
-    placeholder: "הוסף קטגוריות",
-    empty: "לא נמצאו קטגוריות.",
-    technology: "טכנולוגיה",
-    design: "עיצוב",
-    business: "עסקים",
-    marketing: "שיווק",
-    education: "חינוך",
-    health: "בריאות",
-  },
 };
 
 export default function ComboboxRtl() {

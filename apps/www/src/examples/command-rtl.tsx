@@ -25,17 +25,6 @@ const texts = {
     profile: "الملف الشخصي",
     billing: "الفوترة",
   },
-  he: {
-    placeholder: "הקלד פקודה או חפש...",
-    empty: "לא נמצאו תוצאות.",
-    suggestions: "הצעות",
-    calendar: "לוח שנה",
-    searchEmoji: "חפש אמוג'י",
-    calculator: "מחשבון",
-    settings: "הגדרות",
-    profile: "פרופיל",
-    billing: "חיוב",
-  },
 };
 
 export default function CommandRtl() {

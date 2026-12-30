@@ -19,14 +19,6 @@ const texts = {
     compact: "مضغوط",
     compactDescription: "تباعد أدنى للتخطيطات الكثيفة.",
   },
-  he: {
-    default: "ברירת מחדל",
-    defaultDescription: "ריווח סטנדרטי לרוב מקרי השימוש.",
-    comfortable: "נוח",
-    comfortableDescription: "יותר מקום בין האלמנטים.",
-    compact: "קומפקטי",
-    compactDescription: "ריווח מינימלי לפריסות צפופות.",
-  },
 };
 
 export default function RadioGroupRtl() {

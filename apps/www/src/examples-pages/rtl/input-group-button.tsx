@@ -1,6 +1,5 @@
 import { IconInfoCircle, IconStar } from "@statosphere/ui/icons/tabler";
 
-import { Translation } from "../../lib/language";
 import {
   InputGroup,
   InputGroupAddon,
@@ -14,40 +13,16 @@ import {
   PopoverTrigger,
 } from "@statosphere/ui/popover";
 
-const translations = {
-  ar: {
-    dir: "rtl" as const,
-    inputLabel: "السعر",
-    info: "معلومات",
-    priceInfo: "أدخل السعر بالريال السعودي.",
-    priceDescription: "سيتم تحويل السعر تلقائياً.",
-    favorite: "مفضل",
-    currency: "ر.س",
-  },
-  he: {
-    dir: "rtl" as const,
-    inputLabel: "מחיר",
-    info: "מידע",
-    priceInfo: "הזן את המחיר בשקלים.",
-    priceDescription: "המחיר יומר אוטומטית.",
-    favorite: "מועדף",
-    currency: "₪",
-  },
-};
-
 export function InputGroupButtonExample() {
-  const { language } = $use(Translation);
-  const lang = language === "he" ? "he" : "ar";
-  const t = translations[lang];
   let favorite = $state(false);
 
   return (
-    <div dir={t.dir} class="grid w-full max-w-sm gap-6">
-      <Label for={`input-secure-rtl-${lang}`} class="sr-only">
-        {t.inputLabel}
+    <div dir="rtl" class="grid w-full max-w-sm gap-6">
+      <Label for="input-secure-rtl" class="sr-only">
+        السعر
       </Label>
       <InputGroup class="[--radius:9999px]">
-        <InputGroupInput id={`input-secure-rtl-${lang}`} class="pe-0.5!" />
+        <InputGroupInput id="input-secure-rtl" class="pe-0.5!" />
         <InputGroupAddon>
           <Popover>
             <PopoverTrigger
@@ -55,7 +30,7 @@ export function InputGroupButtonExample() {
                 <InputGroupButton
                   variant="secondary"
                   size="icon-xs"
-                  aria-label={t.info}
+                  aria-label="معلومات"
                 />
               }
             >
@@ -65,16 +40,16 @@ export function InputGroupButtonExample() {
               align="end"
               alignOffset={10}
               class="flex flex-col gap-1 rounded-xl text-sm"
-              data-lang={lang}
-              dir={t.dir}
+              data-lang="ar"
+              dir="rtl"
             >
-              <p class="font-medium">{t.priceInfo}</p>
-              <p>{t.priceDescription}</p>
+              <p class="font-medium">أدخل السعر بالريال السعودي.</p>
+              <p>سيتم تحويل السعر تلقائياً.</p>
             </PopoverContent>
           </Popover>
         </InputGroupAddon>
         <InputGroupAddon class="text-muted-foreground">
-          {t.currency}
+          ر.س
         </InputGroupAddon>
         <InputGroupAddon align="inline-end">
           <InputGroupButton
@@ -82,7 +57,7 @@ export function InputGroupButtonExample() {
             aria-pressed={favorite}
             onClick={() => (favorite = !favorite)}
             size="icon-xs"
-            aria-label={t.favorite}
+            aria-label="مفضل"
           >
             <IconStar class="group-aria-pressed/favorite:fill-primary group-aria-pressed/favorite:stroke-primary" />
           </InputGroupButton>

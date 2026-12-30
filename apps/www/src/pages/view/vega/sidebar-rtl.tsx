@@ -7,7 +7,6 @@ import { Nova } from "../../../styles/nova";
 const shown = {
   en: "hidden group-data-[language=en]/language:block",
   ar: "hidden group-data-[language=ar]/language:block",
-  he: "hidden group-data-[language=he]/language:block",
 };
 
 export default function View() {

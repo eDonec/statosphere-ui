@@ -21,10 +21,6 @@ const texts = {
     description: "ثبّت الحزم، ثم شغّل خادم التطوير.",
     title: "الطرفية",
   },
-  he: {
-    description: "התקן את החבילות, ואז הפעל את שרת הפיתוח.",
-    title: "מסוף",
-  },
 }
 
 const code = `pnpm add ai @ai-sdk/react zod

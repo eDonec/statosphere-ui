@@ -22,15 +22,6 @@ const texts = {
     items: "العناصر",
     itemsDescription: "2x سماعات الاستوديو",
   },
-  he: {
-    orderNumber: "הזמנה #4189",
-    status: "סטטוס",
-    shipped: "נשלח",
-    shippingAddress: "כתובת משלוח",
-    address: "100 Market St, San Francisco",
-    items: "פריטים",
-    itemsDescription: "2x אוזניות סטודיו",
-  },
 };
 
 export default function CollapsibleRtl() {

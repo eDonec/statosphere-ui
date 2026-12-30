@@ -4,7 +4,6 @@ import { Skeleton } from "@statosphere/ui/skeleton";
 const translations = {
   en: {},
   ar: {},
-  he: {},
 };
 
 export default function SkeletonRtl() {

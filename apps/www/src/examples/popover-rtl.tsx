@@ -30,16 +30,6 @@ const texts = {
     right: "يمين",
     "inline-end": "نهاية السطر",
   },
-  he: {
-    title: "מימדים",
-    description: "הגדר את המימדים לשכבה.",
-    "inline-start": "תחילת השורה",
-    left: "שמאל",
-    top: "למעלה",
-    bottom: "למטה",
-    right: "ימין",
-    "inline-end": "סוף השורה",
-  },
 };
 
 const physicalSides = ["left", "top", "bottom", "right"] as const

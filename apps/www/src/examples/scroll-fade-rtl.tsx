@@ -25,18 +25,6 @@ const translations = {
     finance: "مالية",
     legal: "قانوني",
   },
-  he: {
-    design: "עיצוב",
-    engineering: "הנדסה",
-    marketing: "שיווק",
-    product: "מוצר",
-    research: "מחקר",
-    sales: "מכירות",
-    support: "תמיכה",
-    operations: "תפעול",
-    finance: "כספים",
-    legal: "משפטי",
-  },
 };
 
 export default function ScrollFadeRtl() {

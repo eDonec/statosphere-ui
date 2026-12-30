@@ -1,6 +1,5 @@
 import { IconMinus, IconPlus } from "@statosphere/ui/icons/tabler";
 
-import { Translation } from "../../lib/language";
 import { Button } from "@statosphere/ui/button";
 import { ButtonGroup } from "@statosphere/ui/button-group";
 import {
@@ -21,45 +20,7 @@ import {
 } from "@statosphere/ui/radio-group";
 import { Switch } from "@statosphere/ui/switch";
 
-const translations = {
-  ar: {
-    dir: "rtl" as const,
-    computeEnvironment: "بيئة الحوسبة",
-    computeDescription: "اختر بيئة الحوسبة لمجموعتك.",
-    kubernetes: "كوبرنيتس",
-    kubernetesDescription:
-      "تشغيل أحمال عمل GPU على مجموعة مُهيأة بـ K8s. هذا هو الافتراضي.",
-    virtualMachine: "جهاز افتراضي",
-    vmDescription: "الوصول إلى مجموعة VM مُهيأة لتشغيل أحمال العمل. (قريبًا)",
-    numberOfGpus: "عدد وحدات GPU",
-    gpuDescription: "يمكنك إضافة المزيد لاحقًا.",
-    decrement: "إنقاص",
-    increment: "زيادة",
-    wallpaperTinting: "تلوين الخلفية",
-    wallpaperDescription: "السماح بتلوين الخلفية.",
-  },
-  he: {
-    dir: "rtl" as const,
-    computeEnvironment: "סביבת מחשוב",
-    computeDescription: "בחר את סביבת המחשוב לאשכול שלך.",
-    kubernetes: "קוברנטיס",
-    kubernetesDescription:
-      "הפעל עומסי עבודה של GPU באשכול מוגדר K8s. זו ברירת המחדל.",
-    virtualMachine: "מכונה וירטואלית",
-    vmDescription: "גש לאשכול VM מוגדר להפעלת עומסי עבודה. (בקרוב)",
-    numberOfGpus: "מספר GPUs",
-    gpuDescription: "תוכל להוסיף עוד מאוחר יותר.",
-    decrement: "הפחת",
-    increment: "הגדל",
-    wallpaperTinting: "צביעת טפט",
-    wallpaperDescription: "אפשר לטפט להיצבע.",
-  },
-};
-
 export function AppearanceSettings() {
-  const { language } = $use(Translation);
-  const lang = language === "he" ? "he" : "ar";
-  const t = translations[lang];
   let gpus = $state(8);
 
   function type(event: Event & { currentTarget: HTMLInputElement }) {
@@ -69,38 +30,38 @@ export function AppearanceSettings() {
   }
 
   return (
-    <div dir={t.dir}>
+    <div dir="rtl">
       <FieldSet>
         <FieldGroup>
           <FieldSet>
-            <FieldLegend>{t.computeEnvironment}</FieldLegend>
-            <FieldDescription>{t.computeDescription}</FieldDescription>
+            <FieldLegend>بيئة الحوسبة</FieldLegend>
+            <FieldDescription>اختر بيئة الحوسبة لمجموعتك.</FieldDescription>
             <RadioGroup defaultValue="kubernetes">
-              <FieldLabel for={`rtl-kubernetes-${lang}`}>
+              <FieldLabel for="rtl-kubernetes">
                 <Field orientation="horizontal">
                   <FieldContent>
-                    <FieldTitle>{t.kubernetes}</FieldTitle>
+                    <FieldTitle>كوبرنيتس</FieldTitle>
                     <FieldDescription>
-                      {t.kubernetesDescription}
+                      تشغيل أحمال عمل GPU على مجموعة مُهيأة بـ K8s. هذا هو الافتراضي.
                     </FieldDescription>
                   </FieldContent>
                   <RadioGroupItem
                     value="kubernetes"
-                    id={`rtl-kubernetes-${lang}`}
-                    aria-label={t.kubernetes}
+                    id="rtl-kubernetes"
+                    aria-label="كوبرنيتس"
                   />
                 </Field>
               </FieldLabel>
-              <FieldLabel for={`rtl-vm-${lang}`}>
+              <FieldLabel for="rtl-vm">
                 <Field orientation="horizontal">
                   <FieldContent>
-                    <FieldTitle>{t.virtualMachine}</FieldTitle>
-                    <FieldDescription>{t.vmDescription}</FieldDescription>
+                    <FieldTitle>جهاز افتراضي</FieldTitle>
+                    <FieldDescription>الوصول إلى مجموعة VM مُهيأة لتشغيل أحمال العمل. (قريبًا)</FieldDescription>
                   </FieldContent>
                   <RadioGroupItem
                     value="vm"
-                    id={`rtl-vm-${lang}`}
-                    aria-label={t.virtualMachine}
+                    id="rtl-vm"
+                    aria-label="جهاز افتراضي"
                   />
                 </Field>
               </FieldLabel>
@@ -109,12 +70,12 @@ export function AppearanceSettings() {
           <FieldSeparator />
           <Field orientation="horizontal">
             <FieldContent>
-              <FieldLabel for={`rtl-gpu-count-${lang}`}>{t.numberOfGpus}</FieldLabel>
-              <FieldDescription>{t.gpuDescription}</FieldDescription>
+              <FieldLabel for="rtl-gpu-count">عدد وحدات GPU</FieldLabel>
+              <FieldDescription>يمكنك إضافة المزيد لاحقًا.</FieldDescription>
             </FieldContent>
             <ButtonGroup>
               <Input
-                id={`rtl-gpu-count-${lang}`}
+                id="rtl-gpu-count"
                 value={gpus}
                 onInput={type}
                 size={3}
@@ -125,7 +86,7 @@ export function AppearanceSettings() {
                 variant="outline"
                 size="icon-sm"
                 type="button"
-                aria-label={t.decrement}
+                aria-label="إنقاص"
                 onClick={() => (gpus -= 1)}
                 disabled={gpus <= 1}
               >
@@ -135,7 +96,7 @@ export function AppearanceSettings() {
                 variant="outline"
                 size="icon-sm"
                 type="button"
-                aria-label={t.increment}
+                aria-label="زيادة"
                 onClick={() => (gpus += 1)}
                 disabled={gpus >= 99}
               >
@@ -146,12 +107,12 @@ export function AppearanceSettings() {
           <FieldSeparator />
           <Field orientation="horizontal">
             <FieldContent>
-              <FieldLabel for={`rtl-tinting-${lang}`}>
-                {t.wallpaperTinting}
+              <FieldLabel for="rtl-tinting">
+                تلوين الخلفية
               </FieldLabel>
-              <FieldDescription>{t.wallpaperDescription}</FieldDescription>
+              <FieldDescription>السماح بتلوين الخلفية.</FieldDescription>
             </FieldContent>
-            <Switch id={`rtl-tinting-${lang}`} defaultChecked />
+            <Switch id="rtl-tinting" defaultChecked />
           </Field>
         </FieldGroup>
       </FieldSet>

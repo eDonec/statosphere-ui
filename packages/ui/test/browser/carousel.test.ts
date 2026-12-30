@@ -1,4 +1,5 @@
 import { type Page } from "@playwright/test";
+import type { CarouselApi } from "../../src/lib/carousel.ts";
 import { expect, test } from "./support.ts";
 
 const next = (page: Page) => page.getByRole("button", { name: "Next slide" });
@@ -81,6 +82,33 @@ test("a vertical carousel moves and is dragged up and down", async ({ page, visi
   await expectSlide(page, 2);
   await drag(page, 0, -90);
   await expectSlide(page, 3);
+});
+
+test("it swings past its slide and comes back when a frame falls right on it", async ({ page, visit }) => {
+  await visit("carousel/Held");
+  const [landed, off] = await content(page).evaluate((view) => {
+    const api = (globalThis as unknown as { calls: { api: [CarouselApi][] } }).calls.api[0]![0];
+    const { scrollBody: body, location, target, offsetLocation } = api.internalEngine();
+    const pace = 1000 / 60;
+    let frames: FrameRequestCallback[] = [];
+    let [now, rest, landed] = [1000, 0, false];
+    window.requestAnimationFrame = (run) => frames.push(run);
+    window.cancelAnimationFrame = () => void (frames = []);
+    api.scrollTo(2);
+    body.useDuration(15).useFriction(0.7);
+    for (let at = 0; at < 2000 && frames.length; at += 1) {
+      const gap = target.get() - location.get();
+      const step = (body.velocity() + gap / 15) * 0.7;
+      const share: number = at && !landed && gap / step > 0 && gap / step < 1 ? gap / step : 0;
+      if (at) now += pace * (1 + share) - rest + 1e-6;
+      rest = pace * share;
+      frames.shift()!(now);
+      landed ||= share > 0 && Math.abs(offsetLocation.get() - target.get()) < 0.001;
+    }
+    return [landed, new DOMMatrix((view.firstElementChild as HTMLElement).style.transform).e - target.get(), frames.length] as const;
+  });
+  expect(landed).toBe(true);
+  expect(Math.abs(off)).toBeLessThan(0.01);
 });
 
 test("right to left", async ({ page, visit }) => {

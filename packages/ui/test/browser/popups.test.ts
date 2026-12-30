@@ -184,6 +184,20 @@ test.describe("a dialog in a dialog that the page takes away", () => {
     await expect(at(page, "popup0")).not.toHaveAttribute("data-nested-drawer-open");
   });
 
+  test("decrements the count of the drawers when it goes in the step that opened it", async ({ page, visit }) => {
+    await visit("popups/NestedDrawerLeaves");
+    await page.getByRole("button", { name: "Trigger 0" }).click();
+    await expect(at(page, "popup0")).toBeVisible();
+    await settled(page);
+    await page.evaluate(() => {
+      for (const name of ["Trigger 1", "toggle"]) [...document.querySelectorAll("button")].find((one) => one.textContent === name)!.click();
+    });
+    await expect(at(page, "popup1")).toHaveCount(0);
+    await settled(page);
+    await expect(at(page, "popup0")).not.toHaveAttribute("data-nested-drawer-open");
+    expect(await at(page, "popup0").evaluate((element) => Number(element.style.getPropertyValue("--nested-drawers")))).toBe(0);
+  });
+
   test("does not change the count when it was closed", async ({ page, visit }) => {
     await visit("popups/NestedLeaves");
     await page.getByRole("button", { name: "Trigger 0" }).click();

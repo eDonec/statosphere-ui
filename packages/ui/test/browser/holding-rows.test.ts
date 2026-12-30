@@ -121,6 +121,10 @@ test.describe("parts whose value a row holds", () => {
     for (const at of [0, 1]) await expect(box(at)).toHaveText("Pick a city");
     await button(page, "Add").click();
     await expect(box(2)).toHaveText("Rome");
+    await expect(row(page, 2).locator("[popover]")).toBeHidden();
+    await button(page, "Add").press("Enter");
+    await expect(row(page, 3).locator("[popover]")).toBeVisible();
+    await expect(row(page, 2).locator("[popover]")).toBeHidden();
   });
 
   test("a Select of several values shows those of its row in their order", async ({ page, visit }) => {
@@ -136,5 +140,65 @@ test.describe("parts whose value a row holds", () => {
     await page.keyboard.press("Escape");
     await button(page, "Set all").click();
     for (const at of [0, 1]) await expect(box(at)).toHaveText("Oslo");
+  });
+
+  test("a Combobox shows the value of its row, follows it and starts open where the row says so", async ({ page, visit }) => {
+    await visit("holding-rows/ComboboxHeld");
+    await grow(page);
+    const field = (at: number): Locator => row(page, at).getByRole("combobox");
+    await expect(field(0)).toHaveValue("");
+    await expect(field(1)).toHaveValue("Rome");
+    await expect(row(page, 0).locator("[data-slot=combobox-clear]")).toBeHidden();
+    await expect(row(page, 1).locator("[data-slot=combobox-clear]")).toBeVisible();
+    await field(1).click();
+    await expect(page.getByRole("option", { name: "Rome" })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByRole("option", { name: "Paris" })).toHaveAttribute("aria-selected", "false");
+    await page.getByRole("option", { name: "Paris" }).click();
+    await expect(said(page, 1)).toHaveText("p");
+    await expect(field(1)).toHaveValue("Paris");
+    await expect(said(page, 0)).toHaveText("none");
+    await button(page, "Set all").click();
+    for (const at of [0, 1]) await expect(field(at)).toHaveValue("Oslo");
+    await button(page, "Set all").click();
+    for (const at of [0, 1]) await expect(field(at)).toHaveValue("");
+    await button(page, "Add").press("Enter");
+    await expect(row(page, 2).locator("[popover]")).toBeVisible();
+    await expect(field(2)).toHaveValue("Rome");
+    await expect(row(page, 1).locator("[popover]")).toBeHidden();
+  });
+
+  test("a Combobox with a button shows the text of its row and follows it", async ({ page, visit }) => {
+    await visit("holding-rows/ComboboxTextHeld");
+    await grow(page);
+    const box = (at: number): Locator => row(page, at).locator("[data-slot=combobox-trigger]");
+    await expect(box(0)).toHaveText("Pick a city");
+    await expect(box(0)).toHaveAttribute("data-placeholder", "");
+    await expect(box(1)).toHaveText("Rome");
+    await expect(box(1)).not.toHaveAttribute("data-placeholder");
+    await box(1).click();
+    await page.getByRole("option", { name: "Paris" }).click();
+    await expect(said(page, 1)).toHaveText("Paris");
+    await expect(box(1)).toHaveText("Paris");
+    await button(page, "Set all").click();
+    for (const at of [0, 1]) await expect(box(at)).toHaveText("Oslo");
+    await button(page, "Set all").click();
+    for (const at of [0, 1]) await expect(box(at)).toHaveText("Pick a city");
+  });
+
+  test("a Combobox in a row draws its chips", async ({ page, visit }) => {
+    await visit("holding-rows/ComboboxChipsBetween");
+    await grow(page);
+    const chips = (at: number): Locator => row(page, at).locator("[data-chip]");
+    for (const at of [0, 1]) await expect(chips(at)).toHaveText(["Rome"]);
+    await row(page, 1).getByRole("combobox").click();
+    await page.getByRole("option", { name: "Oslo" }).click();
+    await expect(said(page, 1)).toHaveText("Rome Oslo");
+    await expect(chips(1)).toHaveText(["Rome", "Oslo"]);
+    await expect(chips(0)).toHaveText(["Rome"]);
+    await page.keyboard.press("Escape");
+    await page.keyboard.press("ArrowLeft");
+    await expect(chips(1).last()).toBeFocused();
+    await page.keyboard.press("Delete");
+    await expect(chips(1)).toHaveText(["Rome"]);
   });
 });

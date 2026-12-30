@@ -247,7 +247,8 @@ export function SelectContent({ class: look, side = "bottom", sideOffset, align 
           aria-labelledby={labels.trigger}
           aria-multiselectable={multiple || undefined}
           class="outline-none"
-          use={select.with({ of: id, plain: plain || undefined, begin: begin || undefined, last: typeof finalFocus === "function" ? undefined : finalFocus })}
+          data-begin={begin ? "" : undefined}
+          use={select.with({ of: id, plain: plain || undefined, last: typeof finalFocus === "function" ? undefined : finalFocus })}
         >
           {children}
         </div>

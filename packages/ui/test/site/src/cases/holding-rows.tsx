@@ -1,6 +1,6 @@
 import type { Children } from "statosphere";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@statosphere/ui/collapsible";
-import { Combobox, ComboboxContent, ComboboxInput, ComboboxItem, ComboboxList } from "@statosphere/ui/combobox";
+import { Combobox, ComboboxChip, ComboboxChips, ComboboxChipsInput, ComboboxContent, ComboboxInput, ComboboxItem, ComboboxList, ComboboxTrigger, ComboboxValue } from "@statosphere/ui/combobox";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@statosphere/ui/input-otp";
 import { RadioGroup, RadioGroupItem } from "@statosphere/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@statosphere/ui/select";
@@ -157,14 +157,14 @@ const cities = [
 ];
 
 export const SelectHeld = () => {
-  let rows = $state<{ id: number; held: string | null }[]>([]);
+  let rows = $state<{ id: number; held: string | null; open: boolean }[]>([]);
   const hold = (id: number, held: string | null) => (rows = rows.map((row) => (row.id === id ? { ...row, held } : row)));
   return (
-    <Frame onAdd={() => (rows = [...rows, { id: rows.length, held: rows.length ? "r" : null }])} onSet={() => (rows = rows.map((row) => ({ ...row, held: row.held === "o" ? null : "o" })))}>
+    <Frame onAdd={() => (rows = [...rows, { id: rows.length, held: rows.length ? "r" : null, open: rows.length === 3 }])} onSet={() => (rows = rows.map((row) => ({ ...row, held: row.held === "o" ? null : "o" })))}>
       <ul>
         {rows.map((row) => (
           <li key={row.id}>
-            <Select items={cities} value={row.held} onValueChange={(held) => hold(row.id, held)}>
+            <Select items={cities} value={row.held} defaultOpen={row.open} onValueChange={(held) => hold(row.id, held)}>
               <SelectTrigger aria-label="City">
                 <SelectValue placeholder="Pick a city" />
               </SelectTrigger>
@@ -201,6 +201,93 @@ export const SelectManyHeld = () => {
               </SelectContent>
             </Select>
             <output>{row.held.join("")}</output>
+          </li>
+        ))}
+      </ul>
+    </Frame>
+  );
+};
+
+const places = [
+  { id: "p", name: "Paris" },
+  { id: "r", name: "Rome" },
+  { id: "o", name: "Oslo" },
+];
+type Place = (typeof places)[number];
+
+export const ComboboxHeld = () => {
+  let rows = $state<{ id: number; held: Place | null; open: boolean }[]>([]);
+  const hold = (id: number, held: Place | null) => (rows = rows.map((row) => (row.id === id ? { ...row, held } : row)));
+  return (
+    <Frame onAdd={() => (rows = [...rows, { id: rows.length, held: rows.length ? { id: "r", name: "Rome" } : null, open: rows.length === 2 }])} onSet={() => (rows = rows.map((row) => ({ ...row, held: row.held?.id === "o" ? null : { id: "o", name: "Oslo" } })))}>
+      <ul>
+        {rows.map((row) => (
+          <li key={row.id}>
+            <Combobox items={places} itemToStringLabel={(place) => place.name} itemToStringValue={(place) => place.id} value={row.held} defaultOpen={row.open} onValueChange={(held) => hold(row.id, held)}>
+              <ComboboxInput aria-label="City" showClear />
+              <ComboboxContent>
+                <ComboboxList>{(place) => <ComboboxItem key={place.id} value={place}>{place.name}</ComboboxItem>}</ComboboxList>
+              </ComboboxContent>
+            </Combobox>
+            <output>{row.held ? row.held.id : "none"}</output>
+          </li>
+        ))}
+      </ul>
+    </Frame>
+  );
+};
+
+export const ComboboxTextHeld = () => {
+  let rows = $state<{ id: number; held: string | null }[]>([]);
+  const hold = (id: number, held: string | null) => (rows = rows.map((row) => (row.id === id ? { ...row, held } : row)));
+  return (
+    <Frame onAdd={() => (rows = [...rows, { id: rows.length, held: rows.length ? "Rome" : null }])} onSet={() => (rows = rows.map((row) => ({ ...row, held: row.held === "Oslo" ? null : "Oslo" })))}>
+      <ul>
+        {rows.map((row) => (
+          <li key={row.id}>
+            <Combobox items={["Paris", "Rome", "Oslo"]} value={row.held} onValueChange={(held) => hold(row.id, held)}>
+              <ComboboxTrigger aria-label="City">
+                <ComboboxValue placeholder="Pick a city" />
+              </ComboboxTrigger>
+              <ComboboxContent>
+                <ComboboxInput aria-label="Search" />
+                <ComboboxList>{(item) => <ComboboxItem key={item} value={item}>{item}</ComboboxItem>}</ComboboxList>
+              </ComboboxContent>
+            </Combobox>
+            <output>{row.held ?? "none"}</output>
+          </li>
+        ))}
+      </ul>
+    </Frame>
+  );
+};
+
+export const ComboboxChipsBetween = () => {
+  let rows = $state<{ id: number; held: string[] }[]>([]);
+  const hold = (id: number, held: string[]) => (rows = rows.map((row) => (row.id === id ? { ...row, held } : row)));
+  return (
+    <Frame onAdd={() => (rows = [...rows, { id: rows.length, held: [] }])} onSet={() => (rows = [])}>
+      <ul>
+        {rows.map((row) => (
+          <li key={row.id}>
+            <Combobox multiple items={["Paris", "Rome", "Oslo"]} defaultValue={["Rome"]} onValueChange={(held) => hold(row.id, held)}>
+              <ComboboxChips>
+                <ComboboxValue>
+                  {(held) => (
+                    <>
+                      {held.map((one: string) => (
+                        <ComboboxChip key={one}>{one}</ComboboxChip>
+                      ))}
+                      <ComboboxChipsInput aria-label="City" />
+                    </>
+                  )}
+                </ComboboxValue>
+              </ComboboxChips>
+              <ComboboxContent>
+                <ComboboxList>{(item) => <ComboboxItem key={item} value={item}>{item}</ComboboxItem>}</ComboboxList>
+              </ComboboxContent>
+            </Combobox>
+            <output>{row.held.join(" ")}</output>
           </li>
         ))}
       </ul>

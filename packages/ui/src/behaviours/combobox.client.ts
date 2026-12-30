@@ -9,7 +9,6 @@ import { composing, seen, whileOpen } from "./while-open";
 
 export interface ComboboxOptions {
   plain?: boolean;
-  begin?: boolean;
   auto?: boolean | "always";
   still?: boolean;
   quiet?: boolean;
@@ -27,7 +26,7 @@ const contains = (text: string, query: string, { compare }: Intl.Collator): bool
   return letters.some((_, at) => compare(letters.slice(at, at + length).join(""), query) === 0);
 };
 
-export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, inline, locale, first, final, of: id }: ComboboxOptions) => {
+export default (popup: HTMLElement, { plain, auto, still, quiet, whole, inline, locale, first, final, of: id }: ComboboxOptions) => {
   const stop = new AbortController();
   const { signal } = stop;
   const typing = typeahead();
@@ -105,7 +104,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
   const render = (): void => {
     const now = keys();
     const some = !!now.join("");
-    for (const part of [...clears]) part.hidden = !some;
+    for (const part of clears) part.hidden = !some;
     for (const trigger of triggers) trigger.toggleAttribute("data-placeholder", !some);
     if (!inside && !store.multiple && !typed && store.dataset.input === undefined) type(some ? labelOf(now[0]!) : "");
     if (shown) draw(shown, empty);
@@ -436,7 +435,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
     }
   sift();
   if (inline) input.ariaExpanded = "true";
-  if (begin) {
+  if ("begin" in popup.dataset) {
     show(undefined, true);
     point();
     const settle = (): void => {

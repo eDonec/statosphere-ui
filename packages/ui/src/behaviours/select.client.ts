@@ -8,7 +8,6 @@ import { composing, leave, seen, whileOpen } from "./while-open";
 
 export interface SelectOptions {
   plain?: boolean;
-  begin?: boolean;
   last?: string | false;
   of: string;
 }
@@ -17,7 +16,7 @@ type Timer = ReturnType<typeof setTimeout> | undefined;
 
 const clamp = (value: number, from: number, to: number): number => Math.max(from, Math.min(value, to));
 
-export default (list: HTMLElement, { plain, begin, last, of: id }: SelectOptions) => {
+export default (list: HTMLElement, { plain, last, of: id }: SelectOptions) => {
   const stop = new AbortController();
   const { signal } = stop;
   const typing = typeahead();
@@ -300,7 +299,7 @@ export default (list: HTMLElement, { plain, begin, last, of: id }: SelectOptions
 
   listen(store, "focus", () => setTimeout(() => trigger.focus()));
   if (popup.id !== id) trigger.setAttribute("popovertarget", popup.id);
-  if (begin) {
+  if ("begin" in list.dataset) {
     show(undefined, true);
     resized(
       trigger,
@@ -313,7 +312,6 @@ export default (list: HTMLElement, { plain, begin, last, of: id }: SelectOptions
     );
     resized(popup, () => isOpen() && reach(), signal);
   }
-  begin = false;
   if (isOpen()) reflect(popup, true);
 
   return () => {

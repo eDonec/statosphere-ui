@@ -1,4 +1,4 @@
-import { MARK, direction } from "../lib/chart/polar";
+import { MARK, direction, lengthOf } from "../lib/chart/polar";
 import { webOf } from "../lib/chart/radar";
 import { Dot } from "./marks";
 import { ChartData, ChartParts, type Dotted } from "./parts";
@@ -14,7 +14,7 @@ export function RadarDots({ dataKey, dots }: { dataKey: string; dots: Dotted }) 
     <div class="contents">
       {points.map((point, i) => (
         <svg key={i} class={`${MARK} recharts-radar-dots`} style="--moves:var(--open)">
-          <g class="polar-spot" style={`--d:${point.far};${direction(point.angle)}`} visibility={point.empty ? "hidden" : undefined}>
+          <g class="polar-spot" style={`--d:${lengthOf(point.reach)};${direction(point.angle)}`} visibility={point.empty ? "hidden" : undefined}>
             <Dot class="recharts-radar-dot" {...dots} />
           </g>
         </svg>

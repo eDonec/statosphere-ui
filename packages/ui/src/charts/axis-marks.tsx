@@ -3,7 +3,7 @@ import { ChartParts, halfOf } from "./parts";
 export function AxisMarks({ cursor }: { cursor: boolean }) {
   const { kind, upright, series } = $use(ChartParts);
   const half = halfOf(kind);
-  const dots = series.flatMap(({ dot, color }) => (dot ? { size: `${(dot.r ?? 4) * 2}px`, fill: dot.fill ?? color, opacity: dot.fillOpacity ?? dot.opacity } : []));
+  const dots = series.flatMap(({ dot, color }) => (dot ? { size: (dot.r ?? 4) * 2, fill: dot.fill ?? color, opacity: dot.fillOpacity ?? dot.opacity } : []));
   return (
     <>
       {cursor && (
@@ -12,7 +12,7 @@ export function AxisMarks({ cursor }: { cursor: boolean }) {
         />
       )}
       {dots.map(({ size, fill, opacity }, i) => (
-        <span class="recharts-active-dot pointer-events-none absolute left-[calc(var(--n)*100%)] z-12 -translate-1/2 rounded-full forced-color-adjust-none" style={{ top: `var(--p${i})`, visibility: `var(--s${i}, inherit)`, width: size, height: size, background: fill, opacity }} />
+        <span class="recharts-active-dot pointer-events-none absolute left-[calc(var(--n)*100%)] z-12 -translate-1/2 rounded-full forced-color-adjust-none" style={{ top: `calc(var(--v${i}) * 1%)`, width: `calc(var(--v${i}) * 0px + ${size}px)`, height: `calc(var(--v${i}) * 0px + ${size}px)`, background: fill, opacity }} />
       ))}
     </>
   );

@@ -70,6 +70,11 @@ export const sideOf = (angle: number): "start" | "middle" | "end" => {
 
 export const levelOf = (angle: number): "start" | "middle" | "end" => (Math.abs(Math.cos(angle * RADIAN)) > Math.SQRT1_2 + 1e-9 ? "middle" : Math.sin(angle * RADIAN) > 0 ? "end" : "start");
 
-export const middleOf = (inner: Reach, outer: Reach): string => lengthOf(between(inner, outer, 0.5));
+export const MIDDLE = "--turn:var(--v0);--d:calc(var(--r) * var(--v1) + var(--v2) * 1px)";
+
+export const middleOf = (inner: Reach, outer: Reach): [share: number, px: number] => {
+  const { share, px } = between(inner, outer, 0.5);
+  return [tidy(share), tidy(px)];
+};
 
 export const zoneOf = (from: number, till: number, inner: Reach, outer: Reach): Zone => [Math.min(from, till), Math.abs(till - from), inner.share, inner.px, outer.share, outer.px];

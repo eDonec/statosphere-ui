@@ -7,28 +7,38 @@
     "selectRadarPoints > should return undefined when called with initial state": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectRadarPoints > should return radar points in a chart": "open",
-    "selectRadarPoints > should return new data after interaction": "open",
+    "selectRadarPoints > should return radar points in a chart": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadarChart > Render 8 dots when dot=true"
+    },
+    "selectRadarPoints > should return new data after interaction": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > slices, webs and rings glide from the old values to the new ones"
+    },
     "selectRadiusAxisForBandSize > should return undefined when called out of Recharts context": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
     "selectRadiusAxisForBandSize > should return undefined when called with initial state": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectRadiusAxisForBandSize > should return axis object in radar chart": "open",
+    "selectRadiusAxisForBandSize > should return axis object in radar chart": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What these settings draw is asserted by the ported cases of the same chart."
+    },
     "selectAngleAxisForBandSize > should return undefined when called out of Recharts context": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
     "selectAngleAxisForBandSize > should return undefined when called with initial state": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectAngleAxisForBandSize > should return axis object in radar chart": "open",
+    "selectAngleAxisForBandSize > should return axis object in radar chart": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What these settings draw is asserted by the ported cases of the same chart."
+    },
     "selectAngleAxisWithScaleAndViewport > should return undefined when called out of Recharts context": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
     "selectAngleAxisWithScaleAndViewport > should return undefined when called with initial state": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectAngleAxisWithScaleAndViewport > should return angle axis object": "open"
+    "selectAngleAxisWithScaleAndViewport > should return angle axis object": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What these settings draw is asserted by the ported cases of the same chart."
+    }
   }
 }

@@ -1,14 +1,35 @@
 {
   "source": "test/polar/PolarRadiusAxis.spec.tsx",
   "cases": {
-    "<PolarRadiusAxis /> > in RadarChart > with numerical dataKey > should select angle settings": "open",
-    "<PolarRadiusAxis /> > in RadarChart > with numerical dataKey > should select domain": "open",
-    "<PolarRadiusAxis /> > in RadarChart > with numerical dataKey > should select real scale type": "open",
-    "<PolarRadiusAxis /> > in RadarChart > with numerical dataKey > should select domain with nice ticks": "open",
-    "<PolarRadiusAxis /> > in RadarChart > with numerical dataKey > should select range": "open",
-    "<PolarRadiusAxis /> > in RadarChart > with numerical dataKey > should select scale": "open",
-    "<PolarRadiusAxis /> > in RadarChart > with numerical dataKey > should render ticks": "open",
-    "<PolarRadiusAxis /> > in RadarChart > with numerical dataKey > should render label": "open",
+    "<PolarRadiusAxis /> > in RadarChart > with numerical dataKey > should select angle settings": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What these settings draw is asserted by the ported cases of the same chart."
+    },
+    "<PolarRadiusAxis /> > in RadarChart > with numerical dataKey > should select domain": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarRadiusAxis > in RadarChart, with numerical dataKey, should render ticks",
+      "difference": "Recharts keeps these values in its store. Ours are asserted in the page, with the place of each."
+    },
+    "<PolarRadiusAxis /> > in RadarChart > with numerical dataKey > should select real scale type": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarRadiusAxis > in RadarChart, with numerical dataKey, should render ticks",
+      "difference": "Recharts keeps these values in its store. Ours are asserted in the page, with the place of each."
+    },
+    "<PolarRadiusAxis /> > in RadarChart > with numerical dataKey > should select domain with nice ticks": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarRadiusAxis > in RadarChart, with numerical dataKey, should render ticks",
+      "difference": "Recharts keeps these values in its store. Ours are asserted in the page, with the place of each."
+    },
+    "<PolarRadiusAxis /> > in RadarChart > with numerical dataKey > should select range": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarRadiusAxis > in RadarChart, with numerical dataKey, should render ticks",
+      "difference": "Recharts keeps these values in its store. Ours are asserted in the page, with the place of each."
+    },
+    "<PolarRadiusAxis /> > in RadarChart > with numerical dataKey > should select scale": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarRadiusAxis > in RadarChart, with numerical dataKey, should render ticks",
+      "difference": "Recharts keeps these values in its store. Ours are asserted in the page, with the place of each."
+    },
+    "<PolarRadiusAxis /> > in RadarChart > with numerical dataKey > should render ticks": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarRadiusAxis > in RadarChart, with numerical dataKey, should render ticks"
+    },
+    "<PolarRadiusAxis /> > in RadarChart > with numerical dataKey > should render label": {
+      "excluded": "The label prop of the axis. No chart of shadcn sets it, so PolarRadiusAxis has none. A text goes into <Label> inside the axis, as in shadcn. The ticks of the same chart are asserted by \"in RadarChart, with default axis, should render ticks\"."
+    },
     "<PolarRadiusAxis /> > in RadarChart > with categorical dataKey > should select angle settings": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -27,22 +48,64 @@
     "<PolarRadiusAxis /> > in RadarChart > with categorical dataKey > should render label": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<PolarRadiusAxis /> > in RadarChart > with default axis > should select axis settings": "open",
-    "<PolarRadiusAxis /> > in RadarChart > with default axis > should select domain": "open",
-    "<PolarRadiusAxis /> > in RadarChart > with default axis > should select real scale type": "open",
-    "<PolarRadiusAxis /> > in RadarChart > with default axis > should select domain with nice ticks": "open",
-    "<PolarRadiusAxis /> > in RadarChart > with default axis > should select range": "open",
-    "<PolarRadiusAxis /> > in RadarChart > with default axis > should select scale": "open",
-    "<PolarRadiusAxis /> > in RadarChart > with default axis > should render ticks": "open",
-    "<PolarRadiusAxis /> > in RadarChart > with default axis > should not render label": "open",
-    "<PolarRadiusAxis /> > in RadarChart > with implicit axis > should select angle settings": "open",
-    "<PolarRadiusAxis /> > in RadarChart > with implicit axis > should select domain": "open",
-    "<PolarRadiusAxis /> > in RadarChart > with implicit axis > should select real scale type": "open",
-    "<PolarRadiusAxis /> > in RadarChart > with implicit axis > should select domain with nice ticks": "open",
-    "<PolarRadiusAxis /> > in RadarChart > with implicit axis > should select range": "open",
-    "<PolarRadiusAxis /> > in RadarChart > with implicit axis > should select scale": "open",
-    "<PolarRadiusAxis /> > in RadarChart > with implicit axis > should not render ticks": "open",
-    "<PolarRadiusAxis /> > in RadarChart > with implicit axis > should not render label": "open",
+    "<PolarRadiusAxis /> > in RadarChart > with default axis > should select axis settings": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What these settings draw is asserted by the ported cases of the same chart."
+    },
+    "<PolarRadiusAxis /> > in RadarChart > with default axis > should select domain": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarRadiusAxis > in RadarChart, with default axis, should render ticks",
+      "difference": "Recharts keeps these values in its store. Ours are asserted in the page, with the place of each."
+    },
+    "<PolarRadiusAxis /> > in RadarChart > with default axis > should select real scale type": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarRadiusAxis > in RadarChart, with default axis, should render ticks",
+      "difference": "Recharts keeps these values in its store. Ours are asserted in the page, with the place of each."
+    },
+    "<PolarRadiusAxis /> > in RadarChart > with default axis > should select domain with nice ticks": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarRadiusAxis > in RadarChart, with default axis, should render ticks",
+      "difference": "Recharts keeps these values in its store. Ours are asserted in the page, with the place of each."
+    },
+    "<PolarRadiusAxis /> > in RadarChart > with default axis > should select range": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarRadiusAxis > in RadarChart, with default axis, should render ticks",
+      "difference": "Recharts keeps these values in its store. Ours are asserted in the page, with the place of each."
+    },
+    "<PolarRadiusAxis /> > in RadarChart > with default axis > should select scale": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarRadiusAxis > in RadarChart, with default axis, should render ticks",
+      "difference": "Recharts keeps these values in its store. Ours are asserted in the page, with the place of each."
+    },
+    "<PolarRadiusAxis /> > in RadarChart > with default axis > should render ticks": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarRadiusAxis > in RadarChart, with default axis, should render ticks"
+    },
+    "<PolarRadiusAxis /> > in RadarChart > with default axis > should not render label": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarRadiusAxis > in RadarChart, with default axis, should render ticks"
+    },
+    "<PolarRadiusAxis /> > in RadarChart > with implicit axis > should select angle settings": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What these settings draw is asserted by the ported cases of the same chart."
+    },
+    "<PolarRadiusAxis /> > in RadarChart > with implicit axis > should select domain": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > Radar > in simple chart with implicit axes, should render a polygon",
+      "difference": "Without an axis only the polygon shows the scale of the radius. Its corners are asserted."
+    },
+    "<PolarRadiusAxis /> > in RadarChart > with implicit axis > should select real scale type": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > Radar > in simple chart with implicit axes, should render a polygon",
+      "difference": "Without an axis only the polygon shows the scale of the radius. Its corners are asserted."
+    },
+    "<PolarRadiusAxis /> > in RadarChart > with implicit axis > should select domain with nice ticks": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > Radar > in simple chart with implicit axes, should render a polygon",
+      "difference": "Without an axis only the polygon shows the scale of the radius. Its corners are asserted."
+    },
+    "<PolarRadiusAxis /> > in RadarChart > with implicit axis > should select range": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > Radar > in simple chart with implicit axes, should render a polygon",
+      "difference": "Without an axis only the polygon shows the scale of the radius. Its corners are asserted."
+    },
+    "<PolarRadiusAxis /> > in RadarChart > with implicit axis > should select scale": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > Radar > in simple chart with implicit axes, should render a polygon",
+      "difference": "Without an axis only the polygon shows the scale of the radius. Its corners are asserted."
+    },
+    "<PolarRadiusAxis /> > in RadarChart > with implicit axis > should not render ticks": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarRadiusAxis > in RadarChart, with implicit axis, should not render ticks or a label"
+    },
+    "<PolarRadiusAxis /> > in RadarChart > with implicit axis > should not render label": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarRadiusAxis > in RadarChart, with implicit axis, should not render ticks or a label"
+    },
     "<PolarRadiusAxis /> > in RadarChart > Renders ticks when orientation=left": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -64,42 +127,123 @@
     "<PolarRadiusAxis /> > in RadarChart > don't render any ticks or label when dataKey is empty": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<PolarRadiusAxis /> > in RadarChart > Renders polar radius axis": "open",
+    "<PolarRadiusAxis /> > in RadarChart > Renders polar radius axis": {
+      "excluded": "The label prop of the axis. No chart of shadcn sets it, so PolarRadiusAxis has none. A text goes into <Label> inside the axis, as in shadcn. The ticks of the same chart are asserted by \"in RadarChart, with default axis, should render ticks\"."
+    },
     "<PolarRadiusAxis /> > in RadarChart > tickCount": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<PolarRadiusAxis /> > in RadialBarChart > with implicit axis > should select angle settings": "open",
-    "<PolarRadiusAxis /> > in RadialBarChart > with implicit axis > should select domain": "open",
-    "<PolarRadiusAxis /> > in RadialBarChart > with implicit axis > should select real scale type": "open",
-    "<PolarRadiusAxis /> > in RadialBarChart > with implicit axis > should select domain with nice ticks": "open",
-    "<PolarRadiusAxis /> > in RadialBarChart > with implicit axis > should select range": "open",
-    "<PolarRadiusAxis /> > in RadialBarChart > with implicit axis > should select scale": "open",
-    "<PolarRadiusAxis /> > in RadialBarChart > with implicit axis > should not render ticks": "open",
-    "<PolarRadiusAxis /> > in RadialBarChart > with implicit axis > should not render label": "open",
-    "<PolarRadiusAxis /> > in RadialBarChart > with default axis > should select angle settings": "open",
-    "<PolarRadiusAxis /> > in RadialBarChart > with default axis > should select domain": "open",
-    "<PolarRadiusAxis /> > in RadialBarChart > with default axis > should select real scale type": "open",
-    "<PolarRadiusAxis /> > in RadialBarChart > with default axis > should select domain with nice ticks": "open",
-    "<PolarRadiusAxis /> > in RadialBarChart > with default axis > should select range": "open",
-    "<PolarRadiusAxis /> > in RadialBarChart > with default axis > should select scale": "open",
-    "<PolarRadiusAxis /> > in RadialBarChart > with default axis > should render ticks": "open",
-    "<PolarRadiusAxis /> > in RadialBarChart > with default axis > should not render label": "open",
-    "<PolarRadiusAxis /> > in RadialBarChart > with numerical axis > should select angle settings": "open",
-    "<PolarRadiusAxis /> > in RadialBarChart > with numerical axis > should select domain": "open",
-    "<PolarRadiusAxis /> > in RadialBarChart > with numerical axis > should select real scale type": "open",
-    "<PolarRadiusAxis /> > in RadialBarChart > with numerical axis > should select domain with nice ticks": "open",
-    "<PolarRadiusAxis /> > in RadialBarChart > with numerical axis > should select range": "open",
-    "<PolarRadiusAxis /> > in RadialBarChart > with numerical axis > should select scale": "open",
-    "<PolarRadiusAxis /> > in RadialBarChart > with numerical axis > should render ticks": "open",
-    "<PolarRadiusAxis /> > in RadialBarChart > with numerical axis > should render label": "open",
-    "<PolarRadiusAxis /> > in RadialBarChart > axis alone without RadialBar sibling > should select angle settings": "open",
-    "<PolarRadiusAxis /> > in RadialBarChart > axis alone without RadialBar sibling > should select domain": "open",
-    "<PolarRadiusAxis /> > in RadialBarChart > axis alone without RadialBar sibling > should select real scale type": "open",
-    "<PolarRadiusAxis /> > in RadialBarChart > axis alone without RadialBar sibling > should select categorical domain": "open",
-    "<PolarRadiusAxis /> > in RadialBarChart > axis alone without RadialBar sibling > should select range": "open",
-    "<PolarRadiusAxis /> > in RadialBarChart > axis alone without RadialBar sibling > should select scale": "open",
-    "<PolarRadiusAxis /> > in RadialBarChart > axis alone without RadialBar sibling > should render ticks": "open",
-    "<PolarRadiusAxis /> > in RadialBarChart > axis alone without RadialBar sibling > should not render label": "open",
+    "<PolarRadiusAxis /> > in RadialBarChart > with implicit axis > should select angle settings": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What these settings draw is asserted by the ported cases of the same chart."
+    },
+    "<PolarRadiusAxis /> > in RadialBarChart > with implicit axis > should select domain": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBar > with implicit axes, should render sectors",
+      "difference": "Without an axis only the bars show the rings. Their radii are asserted."
+    },
+    "<PolarRadiusAxis /> > in RadialBarChart > with implicit axis > should select real scale type": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBar > with implicit axes, should render sectors",
+      "difference": "Without an axis only the bars show the rings. Their radii are asserted."
+    },
+    "<PolarRadiusAxis /> > in RadialBarChart > with implicit axis > should select domain with nice ticks": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBar > with implicit axes, should render sectors",
+      "difference": "Without an axis only the bars show the rings. Their radii are asserted."
+    },
+    "<PolarRadiusAxis /> > in RadialBarChart > with implicit axis > should select range": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBar > with implicit axes, should render sectors",
+      "difference": "Without an axis only the bars show the rings. Their radii are asserted."
+    },
+    "<PolarRadiusAxis /> > in RadialBarChart > with implicit axis > should select scale": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBar > with implicit axes, should render sectors",
+      "difference": "Without an axis only the bars show the rings. Their radii are asserted."
+    },
+    "<PolarRadiusAxis /> > in RadialBarChart > with implicit axis > should not render ticks": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarRadiusAxis > in RadialBarChart, with implicit axis, should not render ticks or a label"
+    },
+    "<PolarRadiusAxis /> > in RadialBarChart > with implicit axis > should not render label": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarRadiusAxis > in RadialBarChart, with implicit axis, should not render ticks or a label"
+    },
+    "<PolarRadiusAxis /> > in RadialBarChart > with default axis > should select angle settings": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What these settings draw is asserted by the ported cases of the same chart."
+    },
+    "<PolarRadiusAxis /> > in RadialBarChart > with default axis > should select domain": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarRadiusAxis > in RadialBarChart, with default axis, should render ticks",
+      "difference": "Recharts keeps these values in its store. Ours are asserted in the page, with the place of each."
+    },
+    "<PolarRadiusAxis /> > in RadialBarChart > with default axis > should select real scale type": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarRadiusAxis > in RadialBarChart, with default axis, should render ticks",
+      "difference": "Recharts keeps these values in its store. Ours are asserted in the page, with the place of each."
+    },
+    "<PolarRadiusAxis /> > in RadialBarChart > with default axis > should select domain with nice ticks": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarRadiusAxis > in RadialBarChart, with default axis, should render ticks",
+      "difference": "Recharts keeps these values in its store. Ours are asserted in the page, with the place of each."
+    },
+    "<PolarRadiusAxis /> > in RadialBarChart > with default axis > should select range": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarRadiusAxis > in RadialBarChart, with default axis, should render ticks",
+      "difference": "Recharts keeps these values in its store. Ours are asserted in the page, with the place of each."
+    },
+    "<PolarRadiusAxis /> > in RadialBarChart > with default axis > should select scale": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarRadiusAxis > in RadialBarChart, with default axis, should render ticks",
+      "difference": "Recharts keeps these values in its store. Ours are asserted in the page, with the place of each."
+    },
+    "<PolarRadiusAxis /> > in RadialBarChart > with default axis > should render ticks": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarRadiusAxis > in RadialBarChart, with default axis, should render ticks"
+    },
+    "<PolarRadiusAxis /> > in RadialBarChart > with default axis > should not render label": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarRadiusAxis > in RadialBarChart, with default axis, should render ticks"
+    },
+    "<PolarRadiusAxis /> > in RadialBarChart > with numerical axis > should select angle settings": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What these settings draw is asserted by the ported cases of the same chart."
+    },
+    "<PolarRadiusAxis /> > in RadialBarChart > with numerical axis > should select domain": {
+      "excluded": "An axis type that does not fit the chart. No chart of shadcn has one, and the build refuses it with a message, which \"the type of an axis that does not fit its chart is refused\" asserts."
+    },
+    "<PolarRadiusAxis /> > in RadialBarChart > with numerical axis > should select real scale type": {
+      "excluded": "An axis type that does not fit the chart. No chart of shadcn has one, and the build refuses it with a message, which \"the type of an axis that does not fit its chart is refused\" asserts."
+    },
+    "<PolarRadiusAxis /> > in RadialBarChart > with numerical axis > should select domain with nice ticks": {
+      "excluded": "An axis type that does not fit the chart. No chart of shadcn has one, and the build refuses it with a message, which \"the type of an axis that does not fit its chart is refused\" asserts."
+    },
+    "<PolarRadiusAxis /> > in RadialBarChart > with numerical axis > should select range": {
+      "excluded": "An axis type that does not fit the chart. No chart of shadcn has one, and the build refuses it with a message, which \"the type of an axis that does not fit its chart is refused\" asserts."
+    },
+    "<PolarRadiusAxis /> > in RadialBarChart > with numerical axis > should select scale": {
+      "excluded": "An axis type that does not fit the chart. No chart of shadcn has one, and the build refuses it with a message, which \"the type of an axis that does not fit its chart is refused\" asserts."
+    },
+    "<PolarRadiusAxis /> > in RadialBarChart > with numerical axis > should render ticks": {
+      "excluded": "An axis type that does not fit the chart. No chart of shadcn has one, and the build refuses it with a message, which \"the type of an axis that does not fit its chart is refused\" asserts."
+    },
+    "<PolarRadiusAxis /> > in RadialBarChart > with numerical axis > should render label": {
+      "excluded": "The label prop of the axis. No chart of shadcn sets it, so PolarRadiusAxis has none. A text goes into <Label> inside the axis, as in shadcn. The ticks of the same chart are asserted by \"in RadarChart, with default axis, should render ticks\"."
+    },
+    "<PolarRadiusAxis /> > in RadialBarChart > axis alone without RadialBar sibling > should select angle settings": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What these settings draw is asserted by the ported cases of the same chart."
+    },
+    "<PolarRadiusAxis /> > in RadialBarChart > axis alone without RadialBar sibling > should select domain": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarRadiusAxis > in RadialBarChart, axis alone without RadialBar sibling, should render ticks",
+      "difference": "Recharts keeps these values in its store. Ours are asserted in the page, with the place of each."
+    },
+    "<PolarRadiusAxis /> > in RadialBarChart > axis alone without RadialBar sibling > should select real scale type": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarRadiusAxis > in RadialBarChart, axis alone without RadialBar sibling, should render ticks",
+      "difference": "Recharts keeps these values in its store. Ours are asserted in the page, with the place of each."
+    },
+    "<PolarRadiusAxis /> > in RadialBarChart > axis alone without RadialBar sibling > should select categorical domain": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarRadiusAxis > in RadialBarChart, axis alone without RadialBar sibling, should render ticks",
+      "difference": "Recharts keeps these values in its store. Ours are asserted in the page, with the place of each."
+    },
+    "<PolarRadiusAxis /> > in RadialBarChart > axis alone without RadialBar sibling > should select range": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarRadiusAxis > in RadialBarChart, axis alone without RadialBar sibling, should render ticks",
+      "difference": "Recharts keeps these values in its store. Ours are asserted in the page, with the place of each."
+    },
+    "<PolarRadiusAxis /> > in RadialBarChart > axis alone without RadialBar sibling > should select scale": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarRadiusAxis > in RadialBarChart, axis alone without RadialBar sibling, should render ticks",
+      "difference": "Recharts keeps these values in its store. Ours are asserted in the page, with the place of each."
+    },
+    "<PolarRadiusAxis /> > in RadialBarChart > axis alone without RadialBar sibling > should render ticks": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarRadiusAxis > in RadialBarChart, axis alone without RadialBar sibling, should render ticks"
+    },
+    "<PolarRadiusAxis /> > in RadialBarChart > axis alone without RadialBar sibling > should not render label": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarRadiusAxis > in RadialBarChart, axis alone without RadialBar sibling, should render ticks"
+    },
     "<PolarRadiusAxis /> > in RadialBarChart > follows tickCount": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },

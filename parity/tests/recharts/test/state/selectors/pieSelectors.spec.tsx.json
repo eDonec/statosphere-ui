@@ -7,7 +7,11 @@
     "selectPieSectors > should return undefined when called with initial state": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectPieSectors > after interaction > should return new data": "open",
-    "PieSectorData and PieSectorDataItem type should include data properties > should include custom data properties in PieSectorDataItem": "open"
+    "selectPieSectors > after interaction > should return new data": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > slices, webs and rings glide from the old values to the new ones"
+    },
+    "PieSectorData and PieSectorDataItem type should include data properties > should include custom data properties in PieSectorDataItem": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > Pie > should pass props to the label function"
+    }
   }
 }

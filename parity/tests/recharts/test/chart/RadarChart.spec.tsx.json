@@ -1,45 +1,100 @@
 {
   "source": "test/chart/RadarChart.spec.tsx",
   "cases": {
-    "<RadarChart /> > with implicit axes > should select angle settings": "open",
-    "<RadarChart /> > with implicit axes > should select angle axis scale": "open",
-    "<RadarChart /> > with implicit axes > should select angle axis scale type": "open",
-    "<RadarChart /> > with implicit axes > should select radius axis settings": "open",
-    "<RadarChart /> > with implicit axes > should select max radius": "open",
-    "<RadarChart /> > with implicit axes > should select polar options": "open",
-    "<RadarChart /> > with implicit axes > should select outer radius": "open",
-    "<RadarChart /> > with implicit axes > should select radius axis range": "open",
-    "<RadarChart /> > with implicit axes > should select radius axis scale": "open",
-    "<RadarChart /> > with implicit axes > should select radius axis scale type": "open",
-    "<RadarChart /> > with implicit axes > should render polygon": "open",
-    "<RadarChart /> > Renders polygon with implicit axes": "open",
-    "<RadarChart /> > Renders polygon with default axes": "open",
-    "<RadarChart /> > innerRadius prop does not do anything": "open",
-    "<RadarChart /> > outerRadius prop does not do anything": "open",
+    "<RadarChart /> > with implicit axes > should select angle settings": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What these settings draw is asserted by the ported cases of the same chart."
+    },
+    "<RadarChart /> > with implicit axes > should select angle axis scale": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > Radar > in simple chart with implicit axes, should render a polygon"
+    },
+    "<RadarChart /> > with implicit axes > should select angle axis scale type": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > Radar > in simple chart with implicit axes, should render a polygon"
+    },
+    "<RadarChart /> > with implicit axes > should select radius axis settings": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What these settings draw is asserted by the ported cases of the same chart."
+    },
+    "<RadarChart /> > with implicit axes > should select max radius": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > the radius follows the smaller side while labels keep their size and distance"
+    },
+    "<RadarChart /> > with implicit axes > should select polar options": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What these settings draw is asserted by the ported cases of the same chart."
+    },
+    "<RadarChart /> > with implicit axes > should select outer radius": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > the radius follows the smaller side while labels keep their size and distance"
+    },
+    "<RadarChart /> > with implicit axes > should select radius axis range": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > Radar > in simple chart with implicit axes, should render a polygon"
+    },
+    "<RadarChart /> > with implicit axes > should select radius axis scale": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > Radar > in simple chart with implicit axes, should render a polygon"
+    },
+    "<RadarChart /> > with implicit axes > should select radius axis scale type": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > Radar > in simple chart with implicit axes, should render a polygon"
+    },
+    "<RadarChart /> > with implicit axes > should render polygon": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > Radar > in simple chart with implicit axes, should render a polygon"
+    },
+    "<RadarChart /> > Renders polygon with implicit axes": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > Radar > in simple chart with implicit axes, should render a polygon"
+    },
+    "<RadarChart /> > Renders polygon with default axes": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > Radar > in simple chart with implicit axes, should render a polygon"
+    },
+    "<RadarChart /> > innerRadius prop does not do anything": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadarChart > innerRadius, outerRadius, startAngle and endAngle place the polygon",
+      "difference": "The case asserts a polygon without size, because it looks before the animation has begun. The one that shows is asserted here."
+    },
+    "<RadarChart /> > outerRadius prop does not do anything": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadarChart > innerRadius, outerRadius, startAngle and endAngle place the polygon",
+      "difference": "The case asserts a polygon without size, because it looks before the animation has begun. The one that shows is asserted here."
+    },
     "<RadarChart /> > clockWise prop does not do anything": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<RadarChart /> > startAngle and endAngle props do not do anything": "open",
-    "<RadarChart /> > renders multiple polygons with different dataKeys": "open",
+    "<RadarChart /> > startAngle and endAngle props do not do anything": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadarChart > innerRadius, outerRadius, startAngle and endAngle place the polygon",
+      "difference": "The case asserts a polygon without size, because it looks before the animation has begun. The one that shows is asserted here."
+    },
+    "<RadarChart /> > renders multiple polygons with different dataKeys": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadarChart > renders multiple polygons with different dataKeys",
+      "difference": "The case asserts polygons without size, because it looks before the animation has begun. Those that show are asserted here."
+    },
     "<RadarChart /> > should move the polygons when cx and cy are percent string": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<RadarChart /> > should place the polygons in the middle by default when cx and cy are undefined": "open",
+    "<RadarChart /> > should place the polygons in the middle by default when cx and cy are undefined": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadarChart > renders multiple polygons with different dataKeys",
+      "difference": "The case asserts polygons without size, because it looks before the animation has begun. Those that show are asserted here."
+    },
     "<RadarChart /> > should move polygons when cx and cy and outerRadius are updated": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<RadarChart /> > Render 8 dots when dot=true": "open",
+    "<RadarChart /> > Render 8 dots when dot=true": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadarChart > Render 8 dots when dot=true"
+    },
     "<RadarChart /> > Render 8 labels when label=true": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<RadarChart /> > Render 1 PolarGrid 1 PolarAngleAxis and 1 PolarRadiusAxis in simple Radar": "open",
-    "<RadarChart /> > Render 8 angle grid angle line, 8 angle axis ticks, and 5 radius axis ticks": "open",
+    "<RadarChart /> > Render 1 PolarGrid 1 PolarAngleAxis and 1 PolarRadiusAxis in simple Radar": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadarChart > Render 1 PolarGrid 1 PolarAngleAxis and 1 PolarRadiusAxis in simple Radar"
+    },
+    "<RadarChart /> > Render 8 angle grid angle line, 8 angle axis ticks, and 5 radius axis ticks": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadarChart > Render 1 PolarGrid 1 PolarAngleAxis and 1 PolarRadiusAxis in simple Radar"
+    },
     "<RadarChart /> > click on Sector should invoke onClick callback": {
       "excluded": "Event handlers on chart elements, never used."
     },
-    "<RadarChart /> > RadarChart layout context > should provide viewBox": "open",
-    "<RadarChart /> > RadarChart layout context > should provide clipPathId": "open",
-    "<RadarChart /> > RadarChart layout context > should provide chart width": "open",
-    "<RadarChart /> > RadarChart layout context > should provide chart height": "open"
+    "<RadarChart /> > RadarChart layout context > should provide viewBox": {
+      "excluded": "A hook that hands the measured size of the chart to components of users. Here CSS computes every size, no script measures, and there is no such hook."
+    },
+    "<RadarChart /> > RadarChart layout context > should provide clipPathId": {
+      "excluded": "A hook that hands the measured size of the chart to components of users. Here CSS computes every size, no script measures, and there is no such hook."
+    },
+    "<RadarChart /> > RadarChart layout context > should provide chart width": {
+      "excluded": "A hook that hands the measured size of the chart to components of users. Here CSS computes every size, no script measures, and there is no such hook."
+    },
+    "<RadarChart /> > RadarChart layout context > should provide chart height": {
+      "excluded": "A hook that hands the measured size of the chart to components of users. Here CSS computes every size, no script measures, and there is no such hook."
+    }
   }
 }

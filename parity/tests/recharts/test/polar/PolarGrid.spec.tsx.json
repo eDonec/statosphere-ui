@@ -7,14 +7,19 @@
     "<PolarGrid /> > when polarAngles and polarRadius are specified explicitly, outside of any charts > Renders angle lines, polygons and background if fill provided": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<PolarGrid /> > when polarAngles and polarRadius are specified explicitly, outside of any charts > Don't render any lines or polygons when polarAngles and polarRadius are not specified": "open",
+    "<PolarGrid /> > when polarAngles and polarRadius are specified explicitly, outside of any charts > Don't render any lines or polygons when polarAngles and polarRadius are not specified": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarGrid > Don't render any lines or polygons without data",
+      "difference": "PolarGrid stands only inside a chart. One without data has no angles and no radii."
+    },
     "<PolarGrid /> > when polarAngles and polarRadius are specified explicitly, outside of any charts > Render circles when gridType is specified to be circle": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<PolarGrid /> > when polarAngles and polarRadius are specified explicitly, outside of any charts > Don't render any path when outerRadius is smaller than 0": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<PolarGrid /> > as a child of RadarChart > Renders polar radius axis with RadarChart": "open",
+    "<PolarGrid /> > as a child of RadarChart > Renders polar radius axis with RadarChart": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarGrid > Renders polar radius axis with RadarChart"
+    },
     "<PolarGrid /> > as a child of RadialBarChart with explicit axes > renders polygon and lines when gridType=polygon and radialLines=true": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -33,17 +38,45 @@
     "<PolarGrid /> > as a child of RadialBarChart with explicit axes > does not render lines when radialLines=false": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<PolarGrid /> > as a child of RadialBarChart with implicit axes > should select radius axis settings": "open",
-    "<PolarGrid /> > as a child of RadialBarChart with implicit axes > should select radius axis scale": "open",
-    "<PolarGrid /> > as a child of RadialBarChart with implicit axes > should select categorical domain": "open",
-    "<PolarGrid /> > as a child of RadialBarChart with implicit axes > should select all polar applied values": "open",
-    "<PolarGrid /> > as a child of RadialBarChart with implicit axes > should select radius axis ticks": "open",
-    "<PolarGrid /> > as a child of RadialBarChart with implicit axes > should render concentric circles": "open",
-    "<PolarGrid /> > as a child of RadialBarChart with implicit axes > should select scale": "open",
-    "<PolarGrid /> > as a child of RadialBarChart with implicit axes > should select angle axis settings": "open",
-    "<PolarGrid /> > as a child of RadialBarChart with implicit axes > should select angle ticks": "open",
-    "<PolarGrid /> > as a child of RadialBarChart with implicit axes > should select grid angles": "open",
-    "<PolarGrid /> > as a child of RadialBarChart with implicit axes > should render lines": "open",
+    "<PolarGrid /> > as a child of RadialBarChart with implicit axes > should select radius axis settings": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What these settings draw is asserted by the ported cases of the same chart."
+    },
+    "<PolarGrid /> > as a child of RadialBarChart with implicit axes > should select radius axis scale": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarGrid > as a child of RadialBarChart with implicit axes",
+      "difference": "Recharts keeps these values in its store. Ours are asserted in the page, with the place of each."
+    },
+    "<PolarGrid /> > as a child of RadialBarChart with implicit axes > should select categorical domain": {
+      "excluded": "Asserts that a selector of the store returns undefined. There is no store."
+    },
+    "<PolarGrid /> > as a child of RadialBarChart with implicit axes > should select all polar applied values": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarGrid > as a child of RadialBarChart with implicit axes",
+      "difference": "Recharts keeps these values in its store. Ours are asserted in the page, with the place of each."
+    },
+    "<PolarGrid /> > as a child of RadialBarChart with implicit axes > should select radius axis ticks": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarGrid > as a child of RadialBarChart with implicit axes",
+      "difference": "Recharts keeps these values in its store. Ours are asserted in the page, with the place of each."
+    },
+    "<PolarGrid /> > as a child of RadialBarChart with implicit axes > should render concentric circles": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarGrid > as a child of RadialBarChart with implicit axes"
+    },
+    "<PolarGrid /> > as a child of RadialBarChart with implicit axes > should select scale": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarGrid > as a child of RadialBarChart with implicit axes",
+      "difference": "Recharts keeps these values in its store. Ours are asserted in the page, with the place of each."
+    },
+    "<PolarGrid /> > as a child of RadialBarChart with implicit axes > should select angle axis settings": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What these settings draw is asserted by the ported cases of the same chart."
+    },
+    "<PolarGrid /> > as a child of RadialBarChart with implicit axes > should select angle ticks": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarGrid > as a child of RadialBarChart with implicit axes",
+      "difference": "Recharts keeps these values in its store. Ours are asserted in the page, with the place of each."
+    },
+    "<PolarGrid /> > as a child of RadialBarChart with implicit axes > should select grid angles": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarGrid > as a child of RadialBarChart with implicit axes",
+      "difference": "Recharts keeps these values in its store. Ours are asserted in the page, with the place of each."
+    },
+    "<PolarGrid /> > as a child of RadialBarChart with implicit axes > should render lines": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarGrid > as a child of RadialBarChart with implicit axes"
+    },
     "<PolarGrid /> > with multiple axes > when angleAxisId=undefined > should not render any lines or polygons or circles": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },

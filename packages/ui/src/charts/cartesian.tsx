@@ -7,7 +7,7 @@ import { ChartData, ChartNames, ChartParts, ChartPass, type Kind, type Margin, t
 
 export type CartesianChartProps = Omit<Props<"div">, "data" | "aria-label"> & {
   "aria-label"?: string;
-  data: readonly Row[];
+  data?: readonly Row[];
   margin?: Margin;
   layout?: "horizontal" | "vertical";
   stackOffset?: "none" | "expand";
@@ -16,7 +16,7 @@ export type CartesianChartProps = Omit<Props<"div">, "data" | "aria-label"> & {
   children?: Children;
 };
 
-function Cartesian({ kind, data, margin, layout = "horizontal", stackOffset = "none", barSize, "aria-label": label, children, ...props }: CartesianChartProps & { kind: Kind }) {
+function Cartesian({ kind, data = [], margin, layout = "horizontal", stackOffset = "none", barSize, "aria-label": label, children, ...props }: CartesianChartProps & { kind: Kind }) {
   const parts: Parts = {
     kind,
     upright: layout === "vertical",

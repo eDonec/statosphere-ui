@@ -356,3 +356,14 @@ A site that uses the library imports one of the eight style files and is done. O
 - A new block gets a line in `apps/www/src/blocks/index.ts` and its two pictures: `node apps/www/scripts/block-pictures.ts http://localhost:<port> <name>`, with the built site served there.
 - `preview`, `preview-02` and `preview-03` have no `block.json`: they are the cards of the create page, at `/preview/<name>/`. The class `style-*` on the outer element is the style. `data-design="style"`, `"font"`, `"heading"` and `"body"` mark the names that follow a chosen design.
 - The cards `assign-issue` and `bar-visualizer` are ported but on no page, as in shadcn's preview for Base UI.
+
+## Polar charts
+
+- The radius of a pie, a radar and radial bars follows the smaller side of the chart. CSS computes it from container units (`--r` in `chart-polar.css`), so no script measures and no text is scaled.
+- A radius is therefore pixels, a share of `--r`, or both. A function for `shape`, `label` or `content` gets it as one number that holds both: `outerRadius + 10` gives ten pixels more at every width, and `Sector` reads it. It is no number of pixels. Only a radius that the author gave in pixels is one.
+- `cx`, `cy`, `x` and `y` are 0 in these functions, because the group around them stands in its place already.
+- The registry holds what the build knows. A pie whose rows follow state takes them from `PieChart`: `<PieChart data={rows}><Pie dataKey="visitors" /></PieChart>`. Its legend keeps the rows of the build.
+- A function cannot close over state of the page. A pie with a picked slice takes `activeIndex`, and `shape` gets `isActive`. Both looks of each slice are in the page, one of them hidden. Text that follows state goes into `<Label>` as children.
+- A slice is the stroke of a circle, so that it can move in CSS. A gradient as its fill runs over the whole pie. With `cornerRadius` it is a path, and new values show at once.
+- A stack of radial bars is scaled to its sum. Recharts scales it to the largest single series and cuts the rest.
+- A share next to pixels in one path (a radar with `innerRadius` in pixels, round corners on a share) is drawn for a chart of 250 pixels and scaled from there.

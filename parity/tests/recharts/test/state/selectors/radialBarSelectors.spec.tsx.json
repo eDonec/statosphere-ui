@@ -1,6 +1,8 @@
 {
   "source": "test/state/selectors/radialBarSelectors.spec.tsx",
   "cases": {
-    "selectRadialBarSectors > should return the same instance on re-render if inputs are stable": "open"
+    "selectRadialBarSectors > should return the same instance on re-render if inputs are stable": {
+      "excluded": "Asserts that a selector keeps its object when React renders again. There is no store and no second render."
+    }
   }
 }

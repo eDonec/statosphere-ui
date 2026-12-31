@@ -1,5 +1,6 @@
 import { lengthOf, reach, resolve, sectorPath } from "../lib/chart/polar";
 import type { Row } from "../lib/chart/layout";
+import type { CellLook } from "./parts";
 
 export interface SectorProps {
   innerRadius?: number | string;
@@ -26,6 +27,8 @@ export interface SectorProps {
 const NOMINAL = 120;
 
 export const lined = (stroke: string | undefined): boolean => stroke !== undefined && stroke !== "none" && stroke !== "0" && stroke !== "#fff";
+
+export const colorOf = (row: Row | undefined, cell: CellLook | undefined, fill: string): string => cell?.fill ?? (typeof row?.fill === "string" ? row.fill : fill);
 
 const turnsOf = ({ startAngle = 0, endAngle = 0 }: SectorProps): string => `--a:${startAngle};--b:${endAngle}`;
 const radiiOf = ({ innerRadius, outerRadius }: SectorProps): string => `--i:${lengthOf(reach(innerRadius, 0))};--o:${lengthOf(reach(outerRadius, 0))}`;
@@ -54,8 +57,8 @@ export const Slab = ({ innerRadius, outerRadius, startAngle, endAngle, cornerRad
       <circle class="recharts-sector polar-slice" pathLength="360" stroke-opacity={fillOpacity} style={`${turnsOf({ startAngle, endAngle })};${radiiOf({ innerRadius, outerRadius })};--paint:${fill}`} />
       <circle class="polar-edge" pathLength="360" stroke={stroke} stroke-width={strokeWidth} style={`${turnsOf({ startAngle, endAngle })};--e:${lengthOf(reach(outerRadius, 0))}`} />
       <circle class="polar-edge" pathLength="360" stroke={stroke} stroke-width={strokeWidth} style={`${turnsOf({ startAngle, endAngle })};--e:${lengthOf(reach(innerRadius, 0))}`} />
-      <line class="polar-spoke" x2="1" stroke={stroke} stroke-width={strokeWidth} style={`--turn:${startAngle};${radiiOf({ innerRadius, outerRadius })}`} />
-      <line class="polar-spoke" x2="1" stroke={stroke} stroke-width={strokeWidth} style={`--turn:${endAngle};${radiiOf({ innerRadius, outerRadius })}`} />
+      <line class="polar-spoke" x2="1" stroke={startAngle === endAngle ? "none" : stroke} stroke-width={strokeWidth} style={`--turn:${startAngle};${radiiOf({ innerRadius, outerRadius })}`} />
+      <line class="polar-spoke" x2="1" stroke={startAngle === endAngle ? "none" : stroke} stroke-width={strokeWidth} style={`--turn:${endAngle};${radiiOf({ innerRadius, outerRadius })}`} />
     </g>
   ) : (
     <circle class={`recharts-sector polar-slice ${look}`} pathLength="360" stroke-opacity={fillOpacity} style={`${turnsOf({ startAngle, endAngle })};${radiiOf({ innerRadius, outerRadius })};--paint:${fill}`} />

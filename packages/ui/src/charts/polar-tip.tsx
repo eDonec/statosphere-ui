@@ -43,9 +43,11 @@ function PieTip({ defaultIndex, offset, children }: Omit<TipProps, "cursor">) {
   const whole = $derived(fixed.map((data, i) => cut(data ?? chart.data, looks[i]!)));
   const count = $derived(whole.reduce((sum, list) => sum + list.length, 0));
 
-  let index = $state(defaultIndex ?? -1);
-  let shown = $state(defaultIndex !== undefined);
-  let row = $state(Math.max(0, defaultIndex ?? 0));
+  const given = defaultIndex !== undefined && defaultIndex >= 0 ? defaultIndex : -1;
+
+  let index = $state(given);
+  let shown = $state(given >= 0);
+  let row = $state(Math.max(0, given));
   let quiet = $state(false);
   const area = $ref<HTMLDivElement>();
   const pane = $ref<HTMLDivElement>();
@@ -81,6 +83,7 @@ function PieTip({ defaultIndex, offset, children }: Omit<TipProps, "cursor">) {
   };
 
   const press = (event: KeyboardEvent) => {
+    row = Math.max(0, Math.min(row, count - 1));
     const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
     if (event.key === "Escape") shown = false;
     else if (event.key === "Enter") {
@@ -156,9 +159,11 @@ function RoundTip({ cursor, defaultIndex, offset, children }: TipProps) {
   const dots = radar ? series.flatMap(({ dot, color }, line) => (dot ? { line, size: (dot.r ?? 4) * 2, fill: dot.fill ?? color, opacity: dot.fillOpacity ?? dot.opacity } : [])) : [];
   const label = nameOf(parts, names);
 
-  let index = $state(defaultIndex ?? -1);
-  let shown = $state(defaultIndex !== undefined);
-  let row = $state(Math.max(0, defaultIndex ?? 0));
+  const given = defaultIndex !== undefined && defaultIndex >= 0 ? defaultIndex : -1;
+
+  let index = $state(given);
+  let shown = $state(given >= 0);
+  let row = $state(Math.max(0, given));
   let far = $state(-1);
   let turn = $state(0);
   const area = $ref<HTMLDivElement>();
@@ -197,6 +202,7 @@ function RoundTip({ cursor, defaultIndex, offset, children }: TipProps) {
   };
 
   const press = (event: KeyboardEvent) => {
+    row = Math.max(0, Math.min(row, data.length - 1));
     const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
     if (event.key === "Escape") shown = false;
     else if (event.key === "Enter") {

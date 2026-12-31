@@ -1,21 +1,70 @@
 {
   "source": "test/util/PolarUtils.spec.ts",
   "cases": {
-    "degreeToRadian > 0 degrees should be 0 rad": "open",
-    "degreeToRadian > 180 degrees should be 3.141592653589793 rad": "open",
-    "degreeToRadian > 360 degrees should be 6.283185307179586 rad": "open",
-    "degreeToRadian > 90 degrees should be 1.5707963267948966 rad": "open",
-    "polarToCartesian > should convert zero": "open",
-    "polarToCartesian > should convert (0, 0, 1, 0.008726646259971648) => {x: 1, y: 0}": "open",
-    "polarToCartesian > should convert (0, 0, 1, 0.017453292519943295) => {x: 1, y: 0}": "open",
-    "polarToCartesian > should convert (5, 7, 1, 0.017453292519943295) => {x: 6, y: 7}": "open",
-    "polarToCartesian > should convert (0, 0, 15, 0) => {x: 15, y: 0}": "open",
-    "getMaxRadius > should return 0 in trivial case": "open",
-    "getMaxRadius > w: 10 h: 10 => 5": "open",
-    "getMaxRadius > w: 4 h: 10 => 2": "open",
-    "getMaxRadius > w: 10 h: 6 => 3": "open",
-    "getMaxRadius > w: -10 h: 10 => 5": "open",
-    "getMaxRadius > w: -10 h: -10 => 5": "open",
-    "getMaxRadius > should include offset": "open"
+    "degreeToRadian > 0 degrees should be 0 rad": {
+      "covered": [
+        "packages/ui/test/unit/chart-polar.recharts.test.tsx > polarToCartesian > a quarter, a half and a whole turn"
+      ],
+      "difference": "There is no function for this alone. The points at the same angles are asserted."
+    },
+    "degreeToRadian > 180 degrees should be 3.141592653589793 rad": {
+      "covered": [
+        "packages/ui/test/unit/chart-polar.recharts.test.tsx > polarToCartesian > a quarter, a half and a whole turn"
+      ],
+      "difference": "There is no function for this alone. The points at the same angles are asserted."
+    },
+    "degreeToRadian > 360 degrees should be 6.283185307179586 rad": {
+      "covered": [
+        "packages/ui/test/unit/chart-polar.recharts.test.tsx > polarToCartesian > a quarter, a half and a whole turn"
+      ],
+      "difference": "There is no function for this alone. The points at the same angles are asserted."
+    },
+    "degreeToRadian > 90 degrees should be 1.5707963267948966 rad": {
+      "covered": [
+        "packages/ui/test/unit/chart-polar.recharts.test.tsx > polarToCartesian > a quarter, a half and a whole turn"
+      ],
+      "difference": "There is no function for this alone. The points at the same angles are asserted."
+    },
+    "polarToCartesian > should convert zero": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > polarToCartesian > the points of Recharts",
+      "difference": "Ours has no centre: every point is told from the middle of the chart."
+    },
+    "polarToCartesian > should convert (0, 0, 1, 0.008726646259971648) => {x: 1, y: 0}": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > polarToCartesian > the points of Recharts",
+      "difference": "Ours has no centre: every point is told from the middle of the chart."
+    },
+    "polarToCartesian > should convert (0, 0, 1, 0.017453292519943295) => {x: 1, y: 0}": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > polarToCartesian > the points of Recharts",
+      "difference": "Ours has no centre: every point is told from the middle of the chart."
+    },
+    "polarToCartesian > should convert (5, 7, 1, 0.017453292519943295) => {x: 6, y: 7}": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > polarToCartesian > the points of Recharts",
+      "difference": "Ours has no centre: every point is told from the middle of the chart."
+    },
+    "polarToCartesian > should convert (0, 0, 15, 0) => {x: 15, y: 0}": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > polarToCartesian > the points of Recharts",
+      "difference": "Ours has no centre: every point is told from the middle of the chart."
+    },
+    "getMaxRadius > should return 0 in trivial case": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts in pictures > without width or height nothing is painted"
+    },
+    "getMaxRadius > w: 10 h: 10 => 5": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > the radius follows the smaller side while labels keep their size and distance"
+    },
+    "getMaxRadius > w: 4 h: 10 => 2": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > the radius follows the smaller side while labels keep their size and distance"
+    },
+    "getMaxRadius > w: 10 h: 6 => 3": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > the radius follows the smaller side while labels keep their size and distance"
+    },
+    "getMaxRadius > w: -10 h: 10 => 5": {
+      "excluded": "A box has no negative size in CSS, which computes the radius here."
+    },
+    "getMaxRadius > w: -10 h: -10 => 5": {
+      "excluded": "A box has no negative size in CSS, which computes the radius here."
+    },
+    "getMaxRadius > should include offset": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > the radius follows the smaller side while labels keep their size and distance"
+    }
   }
 }

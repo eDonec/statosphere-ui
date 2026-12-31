@@ -1,9 +1,15 @@
 {
   "source": "test/polar/Radar.spec.tsx",
   "cases": {
-    "<Radar /> > in simple chart with implicit axes > should select radial axis settings": "open",
-    "<Radar /> > in simple chart with implicit axes > should render a polygon": "open",
-    "<Radar /> > should render Radar in a custom component": "open",
+    "<Radar /> > in simple chart with implicit axes > should select radial axis settings": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What these settings draw is asserted by the ported cases of the same chart."
+    },
+    "<Radar /> > in simple chart with implicit axes > should render a polygon": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > Radar > in simple chart with implicit axes, should render a polygon"
+    },
+    "<Radar /> > should render Radar in a custom component": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > Radar > should render Radar in a custom component"
+    },
     "<Radar /> > Render customized shape when shape is set to be a function": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -16,9 +22,16 @@
     "<Radar /> > Render customized label when label is set to be a react element": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<Radar /> > Render customized dot when dot is set to be a function": "open",
-    "<Radar /> > Render customized dot when dot is set to be a react element": "open",
-    "<Radar /> > Don't render polygon when data is empty": "open",
+    "<Radar /> > Render customized dot when dot is set to be a function": {
+      "excluded": "A dot of one's own on a radar. No chart of shadcn draws one, so dot takes true or the props of the circle."
+    },
+    "<Radar /> > Render customized dot when dot is set to be a react element": {
+      "excluded": "A dot of one's own on a radar. No chart of shadcn draws one, so dot takes true or the props of the circle."
+    },
+    "<Radar /> > Don't render polygon when data is empty": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > Radar > Don't render polygon when data is empty",
+      "difference": "The path stays in the page without a shape, because the data may come later."
+    },
     "<Radar /> > events > should fire onClick event when clicking on the radar polygon": {
       "excluded": "Event handlers on chart elements, never used."
     },
@@ -31,6 +44,8 @@
     "<Radar /> > events > should fire onTouchMove and onTouchEnd events when touching the radar polygon": {
       "excluded": "Event handlers on chart elements, never used."
     },
-    "<Radar /> > state integration > should report its settings to Redux state, and remove it when removed from DOM": "open"
+    "<Radar /> > state integration > should report its settings to Redux state, and remove it when removed from DOM": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What these settings draw is asserted by the ported cases of the same chart."
+    }
   }
 }

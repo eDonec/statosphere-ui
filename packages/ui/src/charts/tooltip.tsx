@@ -44,10 +44,12 @@ function Tip({ cursor, defaultIndex, offset, children }: { cursor: boolean; defa
   const keys = keysOf(series);
   const label = nameOf(parts, names);
 
-  let index = $state(defaultIndex ?? -1);
-  let shown = $state(defaultIndex !== undefined);
+  const given = defaultIndex !== undefined && defaultIndex >= 0 ? defaultIndex : -1;
+
+  let index = $state(given);
+  let shown = $state(given >= 0);
   let level = $state(-1);
-  let row = $state(Math.max(0, defaultIndex ?? 0));
+  let row = $state(Math.max(0, given));
   const area = $ref<HTMLDivElement>();
   const pane = $ref<HTMLDivElement>();
   const at = $derived(Math.max(0, Math.min(index, data.length - 1)));
@@ -77,6 +79,7 @@ function Tip({ cursor, defaultIndex, offset, children }: { cursor: boolean; defa
   };
 
   const press = (event: KeyboardEvent) => {
+    row = Math.max(0, Math.min(row, data.length - 1));
     const step = { ArrowLeft: mirrored ? 1 : -1, ArrowRight: mirrored ? -1 : 1 }[event.key];
     if (event.key === "Escape") shown = false;
     else if (event.key === "Enter") {

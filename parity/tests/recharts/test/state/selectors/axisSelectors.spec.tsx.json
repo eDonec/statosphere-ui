@@ -52,8 +52,12 @@
     "selectHasBar > should return true if there is a Bar in the chart": "open",
     "selectHasBar > should return false if there is no Bar in the chart": "open",
     "selectHasBar > should return true if there are two Bars in the chart and then I remove one": "open",
-    "selectHasBar > should return true if there is RadialBar in RadialChart": "open",
-    "selectHasBar > should return false if RadialBarChart has no RadialBar in it": "open",
+    "selectHasBar > should return true if there is RadialBar in RadialChart": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBar > with implicit axes, should render sectors"
+    },
+    "selectHasBar > should return false if RadialBarChart has no RadialBar in it": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBarChart > Don't renders any sectors when no RadialBar is added"
+    },
     "selectCalculatedPadding > should return undefined when called out of Recharts context": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
@@ -104,7 +108,9 @@
     "selectCartesianGraphicalItemsData > should return nothing for graphical items that do not have any explicit data prop on them": {
       "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
     },
-    "selectCartesianGraphicalItemsData > should not return any data defined on Pies - that one will have its own independent selector": "open",
+    "selectCartesianGraphicalItemsData > should not return any data defined on Pies - that one will have its own independent selector": {
+      "excluded": "Asserts that the store of the cartesian charts holds no data of a pie. There is no store."
+    },
     "selectAllAppliedValues > should return undefined when called out of Recharts context": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },

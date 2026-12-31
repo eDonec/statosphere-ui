@@ -1,11 +1,21 @@
 {
   "source": "test-vr/tests/www/RadarChartApiExamples.spec-vr.tsx",
   "cases": {
-    "RadarChartNavExample": "open",
+    "RadarChartNavExample": {
+      "covered": [
+        "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadarChart > renders multiple polygons with different dataKeys",
+        "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarGrid > Renders polar radius axis with RadarChart"
+      ]
+    },
     "SpecifiedDomainRadarChart": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "SimpleRadarChart": "open",
+    "SimpleRadarChart": {
+      "covered": [
+        "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadarChart > renders multiple polygons with different dataKeys",
+        "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarGrid > Renders polar radius axis with RadarChart"
+      ]
+    },
     "RadarChartExample": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     }

@@ -27,7 +27,7 @@
     clip-path: inset(-100% 100% -100% -100%);
   }
   to {
-    clip-path: inset(-100% -100% -100% -100%);
+    clip-path: inset(-100% 0% -100% -100%);
   }
 }
 
@@ -36,7 +36,7 @@
     clip-path: inset(-100% -100% -100% 100%);
   }
   to {
-    clip-path: inset(-100% -100% -100% -100%);
+    clip-path: inset(-100% -100% -100% 0%);
   }
 }
 
@@ -137,6 +137,16 @@
   }
 }
 
+@utility chart-move {
+  @supports (d: path("M0,0")) {
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        left 1500ms ease,
+        top 1500ms ease;
+    }
+  }
+}
+
 @utility chart-wait-bar {
   @media (prefers-reduced-motion: no-preference) {
     animation: chart-wait 400ms;
@@ -209,7 +219,7 @@
   --push: max(0px, var(--last) / 2 - var(--edge) - var(--half) * var(--step));
   --first: max(1, round(up, tan(atan2(var(--need) + var(--push), var(--step))) - 0.001, 1));
   --each: max(1, round(up, tan(atan2(var(--need), var(--step))) - 0.001, 1));
-  --fits: clamp(0, tan(atan2(var(--start) + (var(--at) + var(--half)) * var(--step) - var(--wide) / 2, 1px)) + 1, 1);
+  --fits: clamp(0, tan(atan2(var(--from) + var(--x) * 100cqw - var(--head) / 2, 1px)) + 1, 1);
   opacity: calc(max(1 - var(--rest), clamp(0, var(--rest) - var(--first) + 1, 1) * (1 - mod(var(--rest) - var(--first), var(--each)))) * var(--fits));
 }
 

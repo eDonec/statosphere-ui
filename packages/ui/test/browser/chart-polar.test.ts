@@ -408,6 +408,28 @@ test.describe("Polar charts", () => {
   });
 });
 
+const pixelsOf = async (page: Page, shots: Buffer[]): Promise<Buffer[]> => {
+  const blank = await page.context().newPage();
+  const read = await blank.evaluate(
+    async (list) => {
+      const all = [];
+      for (const one of list) {
+        const image = await createImageBitmap(await (await fetch(`data:image/png;base64,${one}`)).blob());
+        const canvas = new OffscreenCanvas(image.width, image.height).getContext("2d")!;
+        canvas.drawImage(image, 0, 0);
+        const { data } = canvas.getImageData(0, 0, image.width, image.height);
+        let text = "";
+        for (let i = 0; i < data.length; i += 8192) text += String.fromCharCode(...data.subarray(i, i + 8192));
+        all.push(btoa(text));
+      }
+      return all;
+    },
+    shots.map((shot) => shot.toString("base64")),
+  );
+  await blank.close();
+  return read.map((one) => Buffer.from(one, "base64"));
+};
+
 test.describe("Polar charts in pictures", () => {
   test.use({ bypassCSP: true });
 
@@ -425,23 +447,35 @@ test.describe("Polar charts in pictures", () => {
       }, time);
       shots.push(await chart.screenshot({ caret: "initial" }));
     }
-    const blank = await page.context().newPage();
-    const painted = await blank.evaluate(async (list) => {
-      const counts = [];
-      for (const one of list) {
-        const image = await createImageBitmap(await (await fetch(`data:image/png;base64,${one}`)).blob());
-        const canvas = new OffscreenCanvas(image.width, image.height).getContext("2d")!;
-        canvas.drawImage(image, 0, 0);
-        const { data } = canvas.getImageData(0, 0, image.width, image.height);
-        let count = 0;
-        for (let i = 0; i < data.length; i += 4) if (Math.abs(data[i]! - data[i + 2]!) > 60) count += 1;
-        counts.push(count);
-      }
-      return counts;
-    }, shots.map((shot) => shot.toString("base64")));
+    const painted = (await pixelsOf(page, shots)).map((data) => {
+      let count = 0;
+      for (let i = 0; i < data.length; i += 4) if (Math.abs(data[i]! - data[i + 2]!) > 60) count += 1;
+      return count;
+    });
     expect(painted[0]).toBe(0);
     expect(painted[1]).toBeGreaterThan(500);
     expect(painted[1]).toBeLessThan(painted[2]!);
+  });
+
+  test("a legend cuts nothing off the rest of the chart", async ({ page, visit }) => {
+    for (const name of ["WebWithLegend", "WebWithLegendAbove", "RingsOverLegend", "RingsUnderLegend"]) {
+      await visit(`chart-polar/${name}`);
+      const chart = page.locator("[data-slot=chart]");
+      const shot = await chart.screenshot({ caret: "initial" });
+      await page.addStyleTag({ content: "[data-slot=chart] * { clip-path: none !important; mask-image: none !important }" });
+      const [cut, whole] = await pixelsOf(page, [shot, await chart.screenshot({ caret: "initial" })]);
+      expect(cut!.length).toBe(whole!.length);
+      let gone = 0;
+      cut!.forEach((value, i) => (gone += Math.abs(value - whole![i]!) > 60 ? 1 : 0));
+      expect(gone, name).toBeLessThan(50);
+    }
+  });
+
+  test("the spokes lie over the rings and take the look of the grid", async ({ page, visit }) => {
+    await visit("chart-polar/RingsOverLegend");
+    const order = await page.locator(".recharts-polar-grid svg").evaluateAll((all) => all.map((one) => [one.classList.contains("recharts-polar-grid-angle"), getComputedStyle(one).opacity]));
+    expect(order[0]).toEqual([false, "0.2"]);
+    expect(order.at(-1)).toEqual([true, "0.2"]);
   });
 
   test("without width or height nothing is painted", async ({ page, visit }) => {

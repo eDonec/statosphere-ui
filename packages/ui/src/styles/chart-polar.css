@@ -71,7 +71,11 @@
 }
 
 @utility polar-cut {
-  clip-path: inset(calc(-1 * var(--top)) calc(-1 * var(--right)) calc(-1 * var(--bottom)) calc(-1 * var(--left)));
+  clip-path: inset(calc(-1 * var(--top)) calc(-1 * var(--right)) calc(100% + var(--top) - 2 * var(--middle-y)) calc(-1 * var(--left)));
+
+  .polar-plot:has(> .recharts-legend-wrapper.row-start-1) & {
+    clip-path: inset(calc(100% + var(--bottom) - 2 * var(--middle-y)) calc(-1 * var(--right)) calc(-1 * var(--bottom)) calc(-1 * var(--left)));
+  }
 }
 
 @utility polar-room {
@@ -154,17 +158,20 @@
 }
 
 @utility polar-sweeps {
+  --over: var(--top);
   position: absolute;
-  inset: 0;
+  inset: calc(-1 * var(--over)) calc(-1 * var(--right)) auto calc(-1 * var(--left));
+  height: calc(2 * var(--middle-y));
   mask-repeat: no-repeat;
-  mask-clip: no-clip;
-  mask-position: calc(-1 * var(--left)) calc(-1 * var(--top));
-  mask-size: calc(100% + var(--left) + var(--right)) calc(100% + var(--top) + var(--bottom));
   mask-image: conic-gradient(
-    from calc(90deg - 1deg * max(var(--a) + (var(--b) - var(--a)) * var(--open), var(--a))) at calc(var(--cx) + var(--left)) calc(var(--cy) + var(--top)),
+    from calc(90deg - 1deg * max(var(--a) + (var(--b) - var(--a)) * var(--open), var(--a))) at calc(var(--cx) + var(--left)) calc(var(--cy) + var(--over)),
     #000 calc(1deg * max(max(var(--a) - var(--b), var(--b) - var(--a)) * var(--open), (var(--open) - 0.999) * 360000)),
     #0000 0
   );
+
+  .polar-plot:has(> .recharts-legend-wrapper.row-start-1) & {
+    --over: calc(2 * var(--middle-y) - var(--bottom) - 100cqh);
+  }
 
   @media (prefers-reduced-motion: no-preference) {
     animation: polar-open 1500ms ease;
@@ -173,6 +180,12 @@
   @media print {
     animation: none;
   }
+}
+
+@utility polar-swept {
+  position: absolute;
+  top: var(--over);
+  left: var(--left);
 }
 
 @utility polar-waits {

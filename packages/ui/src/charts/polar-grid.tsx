@@ -51,13 +51,6 @@ function Net({ gridType = "polygon", radialLines = true, polarRadius, polarAngle
   const kindOf = scaled(own) ? "polar-scaled" : "";
   return (
     <Layer class="recharts-polar-grid polar-cut -z-1">
-      <div class="contents">
-        {lines.map((angle, i) => (
-          <svg key={i} class={`${MARK} recharts-polar-grid-angle`} stroke={line} stroke-width={strokeWidth}>
-            <line class="polar-spoke" x2="1" style={`--turn:${angle};--i:${lengthOf(inner)};--o:${lengthOf(outer)}`} />
-          </svg>
-        ))}
-      </div>
       {gridType === "circle" ? (
         <div class="recharts-polar-grid-concentric contents">
           {levels.map((level, i) => (
@@ -75,6 +68,13 @@ function Net({ gridType = "polygon", radialLines = true, polarRadius, polarAngle
           ))}
         </div>
       )}
+      <div class="contents">
+        {lines.map((angle, i) => (
+          <svg key={i} class={`${MARK} recharts-polar-grid-angle ${look}`} stroke={line} stroke-width={strokeWidth}>
+            <line class="polar-spoke" x2="1" style={`--turn:${angle};--i:${lengthOf(inner)};--o:${lengthOf(outer)}`} />
+          </svg>
+        ))}
+      </div>
     </Layer>
   );
 }

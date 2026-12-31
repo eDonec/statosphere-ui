@@ -763,7 +763,7 @@
 @utility cn-command-group {
   @layer components {
     &:where(.style-maia *) {
-      @apply text-foreground [&_:is([cmdk-group-heading])]:text-muted-foreground overflow-hidden p-1 [&_:is([cmdk-group-heading])]:px-3 [&_:is([cmdk-group-heading])]:py-2 [&_:is([cmdk-group-heading])]:text-xs [&_:is([cmdk-group-heading])]:font-medium;
+      @apply text-foreground [&_:is([data-slot=command-group-heading])]:text-muted-foreground overflow-hidden p-1 [&_:is([data-slot=command-group-heading])]:px-3 [&_:is([data-slot=command-group-heading])]:py-2 [&_:is([data-slot=command-group-heading])]:text-xs [&_:is([data-slot=command-group-heading])]:font-medium;
     }
   }
 }

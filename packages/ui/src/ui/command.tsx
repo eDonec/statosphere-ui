@@ -182,7 +182,7 @@ export function CommandGroup({ class: look, heading, value, forceMount, children
       data-force-mount={forceMount || undefined}
     >
       {heading && (
-        <div cmdk-group-heading="" aria-hidden="true" id={id}>
+        <div data-slot="command-group-heading" aria-hidden="true" id={id}>
           {heading}
         </div>
       )}

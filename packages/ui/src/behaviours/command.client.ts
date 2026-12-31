@@ -34,7 +34,7 @@ export default (label: HTMLElement, { id, filter, loop, still, vim }: CommandOpt
 
   const name = (element: HTMLElement): void => {
     if (element.dataset.value !== undefined && element.dataset.value !== derived.get(element)) return;
-    const text = (element.querySelector("[cmdk-group-heading]") ?? element).textContent.trim();
+    const text = (element.querySelector("[data-slot=command-group-heading]") ?? element).textContent.trim();
     derived.set(element, text);
     if (element.dataset.value !== text) element.dataset.value = text;
   };
@@ -61,7 +61,7 @@ export default (label: HTMLElement, { id, filter, loop, still, vim }: CommandOpt
 
   const reveal = (item: HTMLElement): void => {
     const at = shown.indexOf(item);
-    if (groupOf(shown[at - 1]) !== groupOf(item)) groupOf(item)?.querySelector("[cmdk-group-heading]")?.scrollIntoView({ block: "nearest" });
+    if (groupOf(shown[at - 1]) !== groupOf(item)) groupOf(item)?.querySelector("[data-slot=command-group-heading]")?.scrollIntoView({ block: "nearest" });
     item.scrollIntoView({ block: "nearest" });
   };
   const center = (): void => {

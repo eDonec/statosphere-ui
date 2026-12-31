@@ -747,7 +747,7 @@
 @utility cn-command-group {
   @layer components {
     &:where(.style-sera *) {
-      @apply text-foreground [&_:is([cmdk-group-heading])]:text-muted-foreground overflow-hidden p-1.5 [&_:is([cmdk-group-heading])]:px-3 [&_:is([cmdk-group-heading])]:py-2 [&_:is([cmdk-group-heading])]:text-xs [&_:is([cmdk-group-heading])]:font-semibold [&_:is([cmdk-group-heading])]:uppercase [&_:is([cmdk-group-heading])]:tracking-wider;
+      @apply text-foreground [&_:is([data-slot=command-group-heading])]:text-muted-foreground overflow-hidden p-1.5 [&_:is([data-slot=command-group-heading])]:px-3 [&_:is([data-slot=command-group-heading])]:py-2 [&_:is([data-slot=command-group-heading])]:text-xs [&_:is([data-slot=command-group-heading])]:font-semibold [&_:is([data-slot=command-group-heading])]:uppercase [&_:is([data-slot=command-group-heading])]:tracking-wider;
     }
   }
 }

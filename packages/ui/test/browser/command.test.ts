@@ -104,6 +104,12 @@ test.describe("Command", () => {
       await expect(group(page, "Letters")).toBeVisible();
     });
 
+    test("its heading is a part with a slot, and has a look", async ({ page }) => {
+      const heading = page.locator("[data-slot=command-group-heading]").first();
+      await expect(heading).toHaveCSS("font-size", "12px");
+      expect(await page.evaluate(() => [...document.querySelectorAll("*")].flatMap((element) => element.getAttributeNames()).filter((name) => name.startsWith("cmdk")))).toEqual([]);
+    });
+
     test("is named by its heading", async ({ page }) => {
       await expect(page.getByRole("group", { name: "Animals" }).getByRole("option")).toHaveCount(2);
     });

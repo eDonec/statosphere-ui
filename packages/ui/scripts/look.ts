@@ -42,6 +42,9 @@ const counted = (params: string): string =>
     .replaceAll(/(?<=has-\[>\w+):(first|last)-child\]:/g, (_, end: string) => `:nth-${end === "last" ? "last-" : ""}child(1_of_:where(:not(template,script)))]:`)
     .replaceAll("[[data-variant=legend]+&]:", "[:is([data-variant=legend],[data-variant=legend]+template)+&]:");
 
+
+const slotted = (params: string): string => params.replaceAll("[cmdk-group-heading]", "[data-slot=command-group-heading]");
+
 const logical = (params: string): string => params.split(/\s+/).flatMap(directed).join(" ");
 
 export function utilities(css: string, style: string, whose: "ours" | "shadcn"): string {
@@ -52,7 +55,7 @@ export function utilities(css: string, style: string, whose: "ours" | "shadcn"):
     if (!name) throw new Error(`${style}: ${rule.selector}`);
     const lines = rule.nodes
       .filter((node): node is AtRule => node.type === "atrule")
-      .map(({ params }) => `@apply ${logical(whose === "ours" ? counted(joined(starred(narrowed(fitted(name, params))))) : params)};`);
+      .map(({ params }) => `@apply ${logical(whose === "ours" ? slotted(counted(joined(starred(narrowed(fitted(name, params)))))) : params)};`);
     const start = whose === "ours" && !rest && !parts.has(name) && beneath.get(name);
     if (start) lines.unshift(`@apply ${start};`);
     const block = rest ? [`&${rest} {`, ...lines.map((line) => `  ${line}`), "}"] : lines;

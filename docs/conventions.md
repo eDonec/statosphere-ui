@@ -358,6 +358,14 @@ A site that uses the library imports one of the eight style files and is done. O
 - `preview`, `preview-02` and `preview-03` have no `block.json`: they are the cards of the create page, at `/preview/<name>/`. The class `style-*` on the outer element is the style. `data-design="style"`, `"font"`, `"heading"` and `"body"` mark the names that follow a chosen design.
 - The cards `assign-issue` and `bar-visualizer` are ported but on no page, as in shadcn's preview for Base UI.
 
+## The tooltip of a chart
+
+- One part with state serves every chart: `Tip` in `charts/tip.tsx`. It knows the number of rows, the active one and, for each row, bare numbers. It imports no scale and no geometry of a chart, so a page with fixed charts loads neither.
+- A part without state works the numbers out for each kind: `row-tip.tsx`, `dot-tip.tsx`, `pie-tip.tsx`, `radar-tip.tsx` and `radial-tip.tsx`. Each kind stands in a file of its own, because the live components of one file share one script.
+- They go to `Tip` through the context `TipPlaces` and not as props. The compiler writes the value of a fixed context into the page, and that of a changing one not, so a chart with changing data has no places in its HTML.
+- `Tip` sets `--at`, `--of` and `--v0`, `--v1` and so on. The CSS that makes places of them is written by the build. A `null` makes the size of a dot invalid, and the dot is then gone.
+- A closed tooltip has `display: none`. So it opens in its place and slides only from row to row, without a script for it.
+
 ## Polar charts
 
 - The radius of a pie, a radar and radial bars follows the smaller side of the chart. CSS computes it from container units (`--r` in `chart-polar.css`), so no script measures and no text is scaled.

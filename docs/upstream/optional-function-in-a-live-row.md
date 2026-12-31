@@ -1,6 +1,6 @@
 # A row with an optional function and a fallback is refused although the page gives the function
 
-Open in 0.12.0 and in the local build 96f417fee.
+Open in 0.12.0, closed in the local build 612ddb422. Delete this report with the version that brings it.
 
 Severity: high. It blocks `Pie` with `activeIndex`.
 

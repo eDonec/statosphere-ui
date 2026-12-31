@@ -56,7 +56,7 @@ A click counts only if it reaches the window: a handler that stops it keeps the 
 
 Playwright's WebKit 18.4 and its first 26.0 froze on pages with a Dropdown Menu or a Menubar. It took three things together: `anchor-size()`, `position-try` and a running animation or transition. Without any one of them 0 of 12 loads froze, otherwise about half. It happened with script switched off too. Later snapshots of 26.0 did not freeze. Whether the released Safari 26.0 and 26.1 do is not known.
 
-`ui.css` therefore shows popups without movement where a browser places by anchor but knows neither `flip-x` nor `overlay`. That is WebKit before 26.2. With the rule no page froze there: 9 pages, each loaded 6 times and opened 3 times, in every WebKit above. No current browser matches it, which `closing.test.ts` holds. Remove the rule once Safari 26.1 is below what we support.
+`platform.css` therefore shows popups without movement where a browser places by anchor but knows neither `flip-x` nor `overlay`. That is WebKit before 26.2. With the rule no page froze there: 9 pages, each loaded 6 times and opened 3 times, in every WebKit above. No current browser matches it, which `closing.test.ts` holds. Remove the rule once Safari 26.1 is below what we support.
 
 A Popover crashed that first 26.0 in 5 of 10 runs on one Windows machine. It did not happen on CI, and the cause is unknown.
 
@@ -79,8 +79,8 @@ Of 121 layouts at random, 12 still differ from Firefox. In most of them the popu
 | `:has()` | 105 | 121 | 15.4 | Styles of most components | No fallback. Not tried |
 | `field-sizing` | 123 | 152 | 26.2 | Textarea | It keeps its height and scrolls |
 | `::details-content` | 131 | 143 | 18.4 | Accordion | It opens without the movement |
-| `overlay` in a transition | 117 | none | none | Leaving of popups | Fallback in `ui.css` with `visibility` |
-| Scroll-driven animation | 115 | 159 | 26 | Fading edges, the gutter behind a modal popup | Fallback in `tailwind.css` and `ui.css` |
+| `overlay` in a transition | 117 | none | none | Leaving of popups | Fallback in `platform.css` with `visibility` |
+| Scroll-driven animation | 115 | 159 | 26 | Fading edges, the gutter behind a modal popup | Fallback in `tailwind.css` and `platform.css` |
 
 The effects given for `field-sizing` and `::details-content` follow from how they are used and were not looked at in an old browser.
 

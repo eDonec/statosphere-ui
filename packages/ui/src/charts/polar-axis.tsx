@@ -1,26 +1,18 @@
 import type { Children } from "statosphere";
-import { type Row } from "../lib/chart/layout";
-import { MARK, between, beyond, direction, lengthOf, levelOf, sideOf, spokes } from "../lib/chart/polar";
+import type { Row } from "../lib/chart/layout";
+import { MARK, between, direction, lengthOf } from "../lib/chart/polar";
 import { marksOf, shareOn } from "../lib/chart/radar";
-import { type Ends, linesOf } from "../lib/chart/radial";
-import { ChartData, ChartParts, ChartPass, keysOf } from "./parts";
+import type { Ends } from "../lib/chart/radial";
+import { ChartData, ChartParts, ChartPass } from "./parts";
 import { LabelBox, Layer } from "./polar";
 import { PolarChart } from "./polar-parts";
+import { type Format, type PolarTickProps, textOf } from "./polar-tick";
+import { WebAround } from "./radar-around";
+import { RingAround } from "./radial-around";
 
-const DROP = { start: "0.71em", middle: "0.355em", end: "0em" } as const;
-
-export interface PolarTickProps {
-  x: number;
-  y: number;
-  index: number;
-  value: string;
-  textAnchor: "start" | "middle" | "end";
-}
+export type { PolarTickProps };
 
 type Read = { type?: "category"; tickFormatter?: (value: string, index: number) => string } | { type: "number"; tickFormatter?: (value: number, index: number) => string };
-type Format = (value: never, index: number) => string;
-
-const textOf = (format: Format | undefined, counted: boolean, value: string | number, index: number): string => (format ? (format as (value: string | number, index: number) => string)(counted ? Number(value) : String(value), index) : String(value));
 
 const fit = (fits: boolean, axis: string): void => {
   if (!fits) throw new Error(`${axis}: in a RadarChart the angle axis has type="category" and the radius axis type="number". In a RadialBarChart it is the other way round.`);
@@ -47,41 +39,8 @@ export function PolarAngleAxis({ dataKey, domain, tick = true, tickSize = 8, str
     return <></>;
   }
   if (tick === false) return <></>;
-  return <Around dataKey={dataKey} draw={typeof tick === "function" ? tick : undefined} format={read.tickFormatter} counted={read.type === "number"} size={tickSize} color={stroke} />;
+  return parts.kind === "radial" ? <RingAround dataKey={dataKey} draw={typeof tick === "function" ? tick : undefined} format={read.tickFormatter} counted={read.type === "number"} size={tickSize} color={stroke} /> : <WebAround dataKey={dataKey} draw={typeof tick === "function" ? tick : undefined} format={read.tickFormatter} counted={read.type === "number"} size={tickSize} color={stroke} />;
 }
-
-function Around({ dataKey, draw, format, counted, size, color }: { dataKey?: string; draw?: (props: PolarTickProps) => JSX.Element; format?: Format; counted: boolean; size: number; color: string }) {
-  const { data } = $use(ChartData);
-  const { kind, series } = $use(ChartParts);
-  const { outer, wedge, domain } = $use(PolarChart);
-  const keys = keysOf(series);
-  const place = `--d:${lengthOf(beyond(outer, size))}`;
-  const ticks = $derived(
-    kind === "radial" ? linesOf(data, keys, wedge, domain).filter(({ angle }, i) => i === 0 || Math.abs(angle - wedge.start) < 360).map(({ value, angle }, i) => ({ angle, text: draw ? String(value) : textOf(format, counted, value, i) })) : spokes(data.length, wedge).map((angle, i) => {
-          const value = dataKey === undefined ? i : ((data[i]![dataKey] as string | number | undefined) ?? "");
-          return { angle, text: draw ? String(value) : textOf(format, counted, value, i) };
-        }),
-  );
-  return (
-    <Layer class="recharts-polar-angle-axis z-15">
-      {ticks.map((tick, i) => (
-        <Tick key={i} index={i} angle={tick.angle} text={tick.text} place={place} draw={draw} color={color} />
-      ))}
-    </Layer>
-  );
-}
-
-const Tick = ({ index, angle, text, place, draw, color }: { key?: number; index: number; angle: number; text: string; place: string; draw?: (props: PolarTickProps) => JSX.Element; color: string }) => (
-  <svg class={`${MARK} recharts-layer recharts-polar-angle-axis-tick`}>
-    <g class="polar-spot" style={`${place};${direction(angle)}`}>
-      {draw ? (
-        draw({ x: 0, y: 0, index, value: text, textAnchor: sideOf(angle) })
-      ) : (
-        <text class="recharts-text recharts-polar-angle-axis-tick-value" text-anchor={sideOf(angle)} dy={DROP[levelOf(angle)]} fill={color}>{text}</text>
-      )}
-    </g>
-  </svg>
-);
 
 export type PolarRadiusAxisProps = Read & {
   dataKey?: string;

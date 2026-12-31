@@ -1,3 +1,4 @@
+import type { Children } from "statosphere";
 import type { Row } from "../lib/chart/layout";
 import type { Reach, Wedge } from "../lib/chart/polar";
 
@@ -29,3 +30,21 @@ export interface Polar {
 }
 
 export const PolarChart = $context<Polar>();
+
+export interface TipProps {
+  cursor: boolean;
+  defaultIndex?: number;
+  offset: number;
+  children: Children;
+}
+
+export interface PolarGridProps {
+  gridType?: "polygon" | "circle";
+  radialLines?: boolean;
+  polarRadius?: readonly number[];
+  polarAngles?: readonly number[];
+  stroke?: string;
+  strokeWidth?: number;
+  fill?: string;
+  class?: string;
+}

@@ -1,6 +1,7 @@
 import type { Children } from "statosphere";
 import type { Row } from "../lib/chart/layout";
-import { MARK, type Wedge, pack, rings } from "../lib/chart/polar";
+import { MARK, type Wedge, pack } from "../lib/chart/polar";
+import { rings } from "../lib/chart/rings";
 import { columnsOf, turnsOf } from "../lib/chart/radial";
 import { ChartData, ChartParts, ChartPass, ChartSeries, keysOf } from "./parts";
 import { Layer } from "./polar";

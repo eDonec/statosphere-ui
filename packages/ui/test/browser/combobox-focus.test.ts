@@ -34,3 +34,13 @@ test("finalFocus moves on from an input that is outside the popup", async ({ pag
   await expect(list(page)).toBeHidden();
   await expect(page.getByRole("button", { name: "Elsewhere" })).toBeFocused();
 });
+
+test("initialFocus takes the focus from an input that is outside the popup", async ({ page, visit }) => {
+  await visit("combobox-focus/InitialOfInput");
+  await page.getByRole("combobox", { name: "Fruit" }).hover();
+  await page.mouse.down();
+  await expect(page.getByRole("button", { name: "Inside" })).toBeFocused();
+  await page.mouse.up();
+  await expect(page.getByRole("button", { name: "Inside" })).toBeFocused();
+  await expect(list(page)).toBeVisible();
+});

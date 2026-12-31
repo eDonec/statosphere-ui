@@ -448,7 +448,7 @@ export function ComboboxContent({ class: look, side = "bottom", sideOffset, alig
         </Inside.Provider>
       </Slot>
       {(typeof sideOffset === "function" || typeof alignOffset === "function") && <OffsetBy id={id} side={typeof sideOffset === "function" ? sideOffset : undefined} align={typeof alignOffset === "function" ? alignOffset : undefined} />}
-      {modal && <span hidden use={shield.with({ of: id })} />}
+      {modal && <span hidden use={shield.with({ of: id, field: true })} />}
     </div>
   );
 }

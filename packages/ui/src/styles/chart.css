@@ -1,0 +1,68 @@
+@utility chart-layer {
+  position: relative;
+  grid-area: 2 / 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: visible;
+  pointer-events: none;
+  container-type: size;
+}
+
+@utility chart-bar {
+  position: absolute;
+  height: 100%;
+  overflow: visible;
+  --room: calc(80% / var(--points));
+  --between: clamp(0px, (var(--room) - 4px * (var(--columns) - 1)) * 1000, 4px);
+  --even: calc((var(--room) - var(--between) * (var(--columns) - 1)) / var(--columns));
+  --size: max(round(down, var(--even), 1px), min(var(--even), 1px));
+  width: var(--size);
+  left: calc(100% / var(--points) * var(--at) + 10% / var(--points) + var(--column) * (var(--size) + var(--between)));
+}
+
+@utility chart-spaced-y {
+  --first: max(1, round(up, tan(atan2(var(--need) + var(--push), 100cqh / var(--gaps))) - 0.001, 1));
+  --each: max(1, round(up, tan(atan2(var(--need), 100cqh / var(--gaps))) - 0.001, 1));
+  opacity: max(1 - var(--rest), clamp(0, var(--rest) - var(--first) + 1, 1) * (1 - mod(var(--rest) - var(--first), var(--each))));
+}
+
+@utility chart-spaced-x {
+  --step: calc(100cqw / var(--gaps));
+  --need: max(var(--wide) + min(var(--gap), 5px), var(--usual) + var(--gap));
+  --push: max(0px, var(--last) / 2 - var(--till) - var(--half) * var(--step));
+  --first: max(1, round(up, tan(atan2(var(--need) + var(--push), var(--step))) - 0.001, 1));
+  --each: max(1, round(up, tan(atan2(var(--need), var(--step))) - 0.001, 1));
+  --fits: clamp(0, tan(atan2(var(--from) + (var(--at) + var(--half)) * var(--step) - var(--wide) / 2, 1px)) + 1, 1);
+  opacity: calc(max(1 - var(--rest), clamp(0, var(--rest) - var(--first) + 1, 1) * (1 - mod(var(--rest) - var(--first), var(--each)))) * var(--fits));
+}
+
+@utility chart-label {
+  position: absolute;
+  top: calc(100% + var(--top) - 0.12em);
+  line-height: 1;
+  white-space: nowrap;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: calc(0.12em - var(--top));
+    left: 50%;
+    width: 1px;
+    height: var(--line);
+    translate: -50%;
+    background: currentColor;
+  }
+
+  left: calc((var(--at) + var(--half)) / var(--gaps) * 100%);
+  translate: -50%;
+
+  &:nth-last-child(1 of .chart-label) {
+    left: auto;
+    right: calc(-1 * var(--till));
+    width: calc(2 * (var(--till) + var(--half) / var(--gaps) * 100%));
+    min-width: max-content;
+    text-align: center;
+    translate: none;
+  }
+}

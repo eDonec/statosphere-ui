@@ -17,6 +17,7 @@
     "./lib/highlight-code": "./src/lib/highlight-code.tsx",
     "./lib/menu": "./src/lib/menu.tsx",
     "./lib/*": "./src/lib/*.ts",
+    "./charts": "./src/charts/index.ts",
     "./hooks/*": "./src/hooks/*.ts",
     "./icons": "./src/icons/icon.tsx",
     "./icons/*": "./src/icons/*.tsx",

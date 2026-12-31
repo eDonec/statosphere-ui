@@ -175,7 +175,8 @@ test.describe("Polar charts", () => {
       near(grid.x + grid.width / 2, at.x);
       near(grid.y + grid.height / 2, at.y);
       const legend = (await page.locator(".recharts-legend-wrapper").boundingBox())!;
-      near(grid.height, ((name === "WebWithLegend" ? 300 : 240) - legend.height) * 0.8);
+      const height = await page.locator(".recharts-polar-grid-concentric-polygon path").last().evaluate((one) => (one as SVGPathElement).getBBox().height * Number(getComputedStyle(one).scale));
+      near(height, ((name === "WebWithLegend" ? 300 : 240) - legend.height) * 0.8);
     }
   });
 
@@ -289,5 +290,165 @@ test.describe("Polar charts", () => {
     await page.getByRole("button", { name: "Few" }).click();
     await expect(pie.locator(".recharts-sector")).toHaveCount(4);
     await expect(radar.locator(".recharts-radar-dot")).toHaveCount(6);
+  });
+
+  test("a tooltip with a defaultIndex is open from the start and follows the pointer and the keys", async ({ page, visit }) => {
+    await visit("chart-polar/Opened");
+    const charts = page.locator("[data-slot=chart]");
+    for (const [i, first, hover, next] of [[0, /Firefox\s*20/, /Chrome\s*40/, /Other\s*10/], [1, /Desktop\s*237/, /Desktop\s*305/, /Desktop\s*73/], [2, /Firefox\s*20/, /Safari\s*30/, /Other\s*10/]] as const) {
+      const chart = charts.nth(i);
+      const pane = chart.getByRole("status");
+      await expect(pane).toBeVisible();
+      await expect(pane).toHaveText(first, { useInnerText: true });
+      await chart.getByRole("application").focus();
+      await page.keyboard.press("ArrowRight");
+      await expect(pane).toHaveText(next, { useInnerText: true });
+      const box = (await chart.boundingBox())!;
+      await page.mouse.move(box.x + 125 + 36 * Math.cos(Math.PI / 6), box.y + 125 - 36 * Math.sin(Math.PI / 6));
+      await expect(pane).toHaveText(hover, { useInnerText: true });
+    }
+  });
+
+  test("the cursor of radial bars runs along the middle of the ring", async ({ page, visit }) => {
+    await visit("chart-polar/Opened");
+    const cursor = page.locator("[data-slot=chart]").nth(2).locator(".recharts-tooltip-cursor");
+    await expect(cursor).toBeVisible();
+    const { r, dash } = await cursor.evaluate((one) => ({ r: Number.parseFloat(getComputedStyle(one).r), dash: Number.parseFloat(getComputedStyle(one).strokeDasharray) }));
+    expect(r).toBeCloseTo(60, 1);
+    expect(dash).toBe(360);
+  });
+
+  test("a finger opens the tooltip of a slice and nothing opens beside it", async ({ page, visit }) => {
+    await visit("chart-polar/Donut");
+    const { x, y } = await middle(page);
+    const touch = (type: string, right: number, down: number) => plot(page).dispatchEvent(type, { pointerType: "touch", pointerId: 7, isPrimary: true, clientX: x + right, clientY: y + down, bubbles: true });
+    await touch("pointermove", 5, 5);
+    await expect(tip(page)).toBeHidden();
+    await touch("pointerdown", 40, -69);
+    await expect(tip(page)).toHaveText(/Chrome\s*40/, { useInnerText: true });
+    await touch("pointermove", -78, 10);
+    await expect(tip(page)).toHaveText(/Safari\s*30/, { useInnerText: true });
+    await touch("pointerleave", -78, 10);
+    await expect(tip(page)).toBeVisible();
+    await page.waitForTimeout(500);
+    const [pane, chart] = [(await tip(page).boundingBox())!, (await page.locator("[data-slot=chart]").boundingBox())!];
+    near(pane.x - chart.x, 125 + 78 * Math.cos(1.1 * Math.PI) + 10);
+    near(pane.y - chart.y, 125 - 78 * Math.sin(1.1 * Math.PI) + 10);
+  });
+
+  test("slices, webs and rings glide from the old values to the new ones", async ({ page, visit }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await visit("chart-polar/Gliding");
+    await page.waitForFunction(() => document.getAnimations().length === 0);
+    const long = (nth: number) => page.locator("[data-slot=chart]").nth(nth).locator(".recharts-sector").first().evaluate((one) => Number.parseFloat(getComputedStyle(one).strokeDasharray));
+    expect([await long(0), await long(2)]).toEqual([180, 180]);
+    const halfway = await page.getByRole("button", { name: "Next" }).evaluate(async (button) => {
+      (button as HTMLElement).click();
+      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      const all = document.getAnimations();
+      for (const one of all) {
+        one.pause();
+        one.currentTime = 100;
+      }
+      const seen = [...document.querySelectorAll("[data-slot=chart]")].flatMap((chart) => [...chart.querySelectorAll(".recharts-sector")].slice(0, 1)).map((one) => Number.parseFloat(getComputedStyle(one).strokeDasharray));
+      for (const one of all) one.play();
+      return seen;
+    });
+    for (const seen of halfway) {
+      expect(seen).toBeLessThan(180);
+      expect(seen).toBeGreaterThan(90);
+    }
+    await expect.poll(async () => [await long(0), await long(2)]).toEqual([90, 90]);
+    await page.getByRole("button", { name: "Next" }).click();
+    await expect(page.locator("[data-slot=chart]").first().locator(".recharts-sector")).toHaveCount(3);
+    await expect.poll(() => long(0)).toBe(45);
+    await expect(page.locator(".recharts-radar-dot")).toHaveCount(3);
+  });
+
+  test("a chart that comes back opens from the beginning", async ({ page, visit }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await visit("chart-polar/Gliding");
+    const opening = () => page.evaluate(() => document.getAnimations().filter((one) => (one as CSSAnimation).animationName === "polar-open").length);
+    expect(await opening()).toBeGreaterThanOrEqual(3);
+    await page.getByRole("button", { name: "Toggle" }).click();
+    await expect(page.locator("[data-slot=chart]")).toHaveCount(0);
+    expect(await opening()).toBe(0);
+    await page.getByRole("button", { name: "Toggle" }).click();
+    await expect(page.locator("[data-slot=chart]")).toHaveCount(3);
+    expect(await opening()).toBeGreaterThanOrEqual(3);
+    await page.waitForFunction(() => document.getAnimations().length === 0);
+    expect((await rings(page, ".recharts-sector")).slice(0, 2).map(({ long }) => long)).toEqual([180, 180]);
+  });
+
+  test("opening starts with nothing and grows to the values", async ({ page, visit }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await visit("chart-polar/Gliding");
+    const seen = await page.evaluate(() => {
+      const at = (time: number) => {
+        for (const one of document.getAnimations()) {
+          one.pause();
+          one.currentTime = time;
+        }
+        const long = [...document.querySelectorAll(".recharts-sector")].map((one) => Number.parseFloat(getComputedStyle(one).strokeDasharray));
+        const web = Number(getComputedStyle(document.querySelector(".recharts-polygon")!).scale);
+        return { long, web };
+      };
+      return [at(0), at(900), at(1900)];
+    });
+    expect(seen[0]!.long.every((one) => one === 0)).toBe(true);
+    expect(seen[0]!.web).toBe(0);
+    seen[1]!.long.forEach((one, i) => {
+      expect(one).toBeGreaterThan(0);
+      expect(one).toBeLessThan(seen[2]!.long[i]!);
+    });
+    expect(seen[1]!.web).toBeGreaterThan(0);
+    expect(seen[1]!.web).toBeLessThan(seen[2]!.web);
+    expect(seen[2]!.web).toBeCloseTo(0.12, 4);
+    expect(seen[2]!.long).toEqual([180, 180, 180, 180]);
+  });
+});
+
+test.describe("Polar charts in pictures", () => {
+  test.use({ bypassCSP: true });
+
+  test("radial bars with round corners open too", async ({ page, visit }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await visit("chart-polar/StackedRings");
+    const chart = page.locator("[data-slot=chart]");
+    const shots = [];
+    for (const time of [0, 750, 1500]) {
+      await page.evaluate((now) => {
+        for (const one of document.getAnimations()) {
+          one.pause();
+          one.currentTime = now;
+        }
+      }, time);
+      shots.push(await chart.screenshot({ caret: "initial" }));
+    }
+    const blank = await page.context().newPage();
+    const painted = await blank.evaluate(async (list) => {
+      const counts = [];
+      for (const one of list) {
+        const image = await createImageBitmap(await (await fetch(`data:image/png;base64,${one}`)).blob());
+        const canvas = new OffscreenCanvas(image.width, image.height).getContext("2d")!;
+        canvas.drawImage(image, 0, 0);
+        const { data } = canvas.getImageData(0, 0, image.width, image.height);
+        let count = 0;
+        for (let i = 0; i < data.length; i += 4) if (Math.abs(data[i]! - data[i + 2]!) > 60) count += 1;
+        counts.push(count);
+      }
+      return counts;
+    }, shots.map((shot) => shot.toString("base64")));
+    expect(painted[0]).toBe(0);
+    expect(painted[1]).toBeGreaterThan(500);
+    expect(painted[1]).toBeLessThan(painted[2]!);
+  });
+
+  test("without width or height nothing is painted", async ({ page, visit }) => {
+    await visit("chart-polar/Squeezed");
+    const room = page.locator("#room");
+    const shot = await room.screenshot({ caret: "initial" });
+    await room.evaluate((one) => one.querySelectorAll("svg").forEach((svg) => svg.remove()));
+    expect(shot.equals(await room.screenshot({ caret: "initial" }))).toBe(true);
   });
 });

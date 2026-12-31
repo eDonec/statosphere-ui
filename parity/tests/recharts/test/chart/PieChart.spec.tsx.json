@@ -1,9 +1,15 @@
 {
   "source": "test/chart/PieChart.spec.tsx",
   "cases": {
-    "<PieChart /> > Renders 1 sector in simple PieChart": "open",
-    "<PieChart /> > render 4 equal sectors in PieChart with 4 data points": "open",
-    "<PieChart /> > Renders 6 sectors circles in simple PieChart": "open",
+    "<PieChart /> > Renders 1 sector in simple PieChart": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PieChart > Renders 1 sector in simple PieChart"
+    },
+    "<PieChart /> > render 4 equal sectors in PieChart with 4 data points": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PieChart > render 4 equal sectors in PieChart with 4 data points"
+    },
+    "<PieChart /> > Renders 6 sectors circles in simple PieChart": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PieChart > Renders 6 sectors circles in simple PieChart"
+    },
     "<PieChart /> > active shape interactions > With Tooltip render customized active sector when activeShape is set to be an element": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -16,15 +22,34 @@
     "<PieChart /> > active shape interactions > With Tooltip render customized active sector when activeShape is set to be a truthy boolean": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<PieChart /> > Renders 6 sectors circles when add Cell to specified props of each slice": "open",
-    "<PieChart /> > when all values are zero > selectDisplayedData": "open",
-    "<PieChart /> > when all values are zero > selectPieLegend": "open",
-    "<PieChart /> > when all values are zero > Renders legend when all the values are 0": "open",
-    "<PieChart /> > Don't renders any sectors when width or height is smaller than 0": "open",
-    "<PieChart /> > with Legend > selectDisplayedData": "open",
-    "<PieChart /> > with Legend > selectPieLegend": "open",
-    "<PieChart /> > with Legend > Renders 6 legend items": "open",
-    "<PieChart /> > Renders tooltip when add a Tooltip element": "open",
+    "<PieChart /> > Renders 6 sectors circles when add Cell to specified props of each slice": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PieChart > Renders 6 sectors circles when add Cell to specified props of each slice"
+    },
+    "<PieChart /> > when all values are zero > selectDisplayedData": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PieChart > when all values are zero, renders the legend and no slice"
+    },
+    "<PieChart /> > when all values are zero > selectPieLegend": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PieChart > when all values are zero, renders the legend and no slice"
+    },
+    "<PieChart /> > when all values are zero > Renders legend when all the values are 0": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PieChart > when all values are zero, renders the legend and no slice"
+    },
+    "<PieChart /> > Don't renders any sectors when width or height is smaller than 0": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts in pictures > without width or height nothing is painted",
+      "difference": "A box has no negative width in CSS. The slices are in the page, because its size may change. Nothing of them is painted."
+    },
+    "<PieChart /> > with Legend > selectDisplayedData": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PieChart > Renders 6 legend items"
+    },
+    "<PieChart /> > with Legend > selectPieLegend": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PieChart > Renders 6 legend items"
+    },
+    "<PieChart /> > with Legend > Renders 6 legend items": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PieChart > Renders 6 legend items"
+    },
+    "<PieChart /> > Renders tooltip when add a Tooltip element": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > the pointer shows the slice below it and nothing in the hole"
+    },
     "<PieChart /> > mouse events > click on Sector should invoke onClick callback": {
       "excluded": "Event handlers on chart elements, never used."
     },
@@ -34,13 +59,29 @@
     "<PieChart /> > mouse events > onMouseLeave Sector should invoke onMouseLeave callback": {
       "excluded": "Event handlers on chart elements, never used."
     },
-    "<PieChart /> > PieChart layout context > should provide viewBox": "open",
-    "<PieChart /> > PieChart layout context > should provide clipPathId": "open",
-    "<PieChart /> > PieChart layout context > should provide chart width": "open",
-    "<PieChart /> > PieChart layout context > should provide chart height": "open",
-    "<PieChart /> > classNames can be given to label and labelLine.": "open",
-    "<PieChart /> > PieChart sector radius rendering > renders sectors with a constant radius": "open",
-    "<PieChart /> > PieChart sector radius rendering > renders sectors with radius based on outerRadius function": "open",
-    "<PieChart /> > without dataKey > should default to dataKey = value": "open"
+    "<PieChart /> > PieChart layout context > should provide viewBox": {
+      "excluded": "A hook that hands the measured size of the chart to components of users. Here CSS computes every size, no script measures, and there is no such hook."
+    },
+    "<PieChart /> > PieChart layout context > should provide clipPathId": {
+      "excluded": "A hook that hands the measured size of the chart to components of users. Here CSS computes every size, no script measures, and there is no such hook."
+    },
+    "<PieChart /> > PieChart layout context > should provide chart width": {
+      "excluded": "A hook that hands the measured size of the chart to components of users. Here CSS computes every size, no script measures, and there is no such hook."
+    },
+    "<PieChart /> > PieChart layout context > should provide chart height": {
+      "excluded": "A hook that hands the measured size of the chart to components of users. Here CSS computes every size, no script measures, and there is no such hook."
+    },
+    "<PieChart /> > classNames can be given to label and labelLine.": {
+      "excluded": "Props for the text and the line of a label. No chart of shadcn passes them: label takes true or a function that draws the text with any class."
+    },
+    "<PieChart /> > PieChart sector radius rendering > renders sectors with a constant radius": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PieChart > renders sectors with a constant radius"
+    },
+    "<PieChart /> > PieChart sector radius rendering > renders sectors with radius based on outerRadius function": {
+      "excluded": "An outerRadius for each row. No chart of shadcn has one. shape draws a slice with a radius of its own, as chart-pie-donut-active does."
+    },
+    "<PieChart /> > without dataKey > should default to dataKey = value": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PieChart > without dataKey, should default to dataKey = value"
+    }
   }
 }

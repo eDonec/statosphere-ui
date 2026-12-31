@@ -224,3 +224,87 @@ export function Changing() {
     </div>
   );
 }
+
+export const Opened = () => (
+  <div>
+    <ChartContainer config={config} class="size-[250px]">
+      <PieChart>
+        <ChartTooltip defaultIndex={2} content={<ChartTooltipContent hideLabel />} />
+        <Pie data={browsers} dataKey="visitors" nameKey="browser" />
+      </PieChart>
+    </ChartContainer>
+    <ChartContainer config={config} class="size-[250px]">
+      <RadarChart data={months}>
+        <ChartTooltip defaultIndex={2} content={<ChartTooltipContent />} />
+        <Radar dataKey="desktop" fill="var(--color-desktop)" />
+      </RadarChart>
+    </ChartContainer>
+    <ChartContainer config={config} class="size-[250px]">
+      <RadialBarChart data={browsers}>
+        <ChartTooltip defaultIndex={2} content={<ChartTooltipContent hideLabel nameKey="browser" />} />
+        <RadialBar dataKey="visitors" />
+      </RadialBarChart>
+    </ChartContainer>
+  </div>
+);
+
+const halves = [
+  { browser: "chrome", visitors: 50, fill: "rgb(255, 0, 0)" },
+  { browser: "safari", visitors: 50, fill: "rgb(0, 128, 0)" },
+];
+const quarters = [
+  { browser: "chrome", visitors: 25, fill: "rgb(255, 0, 0)" },
+  { browser: "safari", visitors: 75, fill: "rgb(0, 128, 0)" },
+];
+const thirds = [...quarters, { browser: "firefox", visitors: 100, fill: "rgb(0, 0, 255)" }];
+
+export function Gliding() {
+  let shown = $state(true);
+  let step = $state(0);
+  const shares = $derived(step === 0 ? halves : step === 1 ? quarters : thirds);
+  return (
+    <div>
+      <button type="button" onClick={() => (step += 1)}>
+        Next
+      </button>
+      <button type="button" onClick={() => (shown = !shown)}>
+        Toggle
+      </button>
+      {shown && (
+        <div>
+          <ChartContainer config={config} class="size-[250px]">
+            <PieChart data={shares}>
+              <Pie dataKey="visitors" nameKey="browser" />
+            </PieChart>
+          </ChartContainer>
+          <ChartContainer config={config} class="size-[250px]">
+            <RadarChart data={shares}>
+              <Radar dataKey="visitors" fill="red" dot />
+            </RadarChart>
+          </ChartContainer>
+          <ChartContainer config={config} class="size-[250px]">
+            <RadialBarChart data={shares}>
+              <PolarAngleAxis type="number" domain={[0, 100]} tick={false} />
+              <RadialBar dataKey="visitors" />
+            </RadialBarChart>
+          </ChartContainer>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export const Squeezed = () => (
+  <div id="room" class="w-[250px]">
+    <div class="h-0 w-[250px]">
+      <PieChart>
+        <Pie data={browsers} dataKey="visitors" nameKey="browser" innerRadius={20} outerRadius={80} />
+      </PieChart>
+    </div>
+    <div class="h-[250px] w-0">
+      <RadialBarChart data={browsers} innerRadius={20} outerRadius={140}>
+        <RadialBar dataKey="visitors" background />
+      </RadialBarChart>
+    </div>
+  </div>
+);

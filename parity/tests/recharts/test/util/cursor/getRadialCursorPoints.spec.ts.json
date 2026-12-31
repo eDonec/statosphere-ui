@@ -1,6 +1,8 @@
 {
   "source": "test/util/cursor/getRadialCursorPoints.spec.ts",
   "cases": {
-    "getRadialCursorPoints > should add startPoint and endPoint to activeCoordinate": "open"
+    "getRadialCursorPoints > should add startPoint and endPoint to activeCoordinate": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > the cursor of radial bars runs along the middle of the ring"
+    }
   }
 }

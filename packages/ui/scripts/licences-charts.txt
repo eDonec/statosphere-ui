@@ -3,7 +3,7 @@
 recharts 3.8.0, MIT
 https://recharts.org
 
-The ticks in src/lib/chart/ticks.ts are adapted from its src/util/scale/getNiceTickValues.ts. The place of the bars and the choice of labels in src/styles/chart.css follow its combineAllBarPositions.ts and getTicks.ts.
+The ticks in src/lib/chart/ticks.ts are adapted from its src/util/scale/getNiceTickValues.ts. The place of the bars and the choice of labels in src/styles/chart.css follow its combineAllBarPositions.ts and getTicks.ts. The sectors and slices in src/lib/chart/polar.ts are adapted from its src/shape/Sector.tsx, src/polar/Pie.tsx and src/util/PolarUtils.ts.
 
 The MIT License (MIT)
 

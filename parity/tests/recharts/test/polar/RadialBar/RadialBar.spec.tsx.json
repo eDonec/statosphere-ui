@@ -1,22 +1,62 @@
 {
   "source": "test/polar/RadialBar/RadialBar.spec.tsx",
   "cases": {
-    "<RadialBar /> > with implicit axes > should select polar items": "open",
-    "<RadialBar /> > with implicit axes > should select angle axis settings": "open",
-    "<RadialBar /> > with implicit axes > should select angle axis scale": "open",
-    "<RadialBar /> > with implicit axes > should select radius axis settings": "open",
-    "<RadialBar /> > with implicit axes > should select radius axis scale": "open",
-    "<RadialBar /> > with implicit axes > should select radius axis ticks": "open",
-    "<RadialBar /> > with implicit axes > should select barBandSize": "open",
-    "<RadialBar /> > with implicit axes > should pick childMaxBarSize": "open",
-    "<RadialBar /> > with implicit axes > should select selectRootMaxBarSize": "open",
-    "<RadialBar /> > with implicit axes > should select bar size list": "open",
-    "<RadialBar /> > with implicit axes > should select barGap": "open",
-    "<RadialBar /> > with implicit axes > should select barCategoryGap": "open",
-    "<RadialBar /> > with implicit axes > should select bandSize": "open",
-    "<RadialBar /> > with implicit axes > should select bar position and offset": "open",
-    "<RadialBar /> > with implicit axes > should select radial bar sectors": "open",
-    "<RadialBar /> > with implicit axes > should render sectors": "open",
+    "<RadialBar /> > with implicit axes > should select polar items": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What these settings draw is asserted by the ported cases of the same chart."
+    },
+    "<RadialBar /> > with implicit axes > should select angle axis settings": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What these settings draw is asserted by the ported cases of the same chart."
+    },
+    "<RadialBar /> > with implicit axes > should select angle axis scale": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBar > with implicit axes, should render sectors",
+      "difference": "The width of a ring is not rounded down to whole pixels, so it is wider by less than one pixel."
+    },
+    "<RadialBar /> > with implicit axes > should select radius axis settings": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What these settings draw is asserted by the ported cases of the same chart."
+    },
+    "<RadialBar /> > with implicit axes > should select radius axis scale": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBar > with implicit axes, should render sectors",
+      "difference": "The width of a ring is not rounded down to whole pixels, so it is wider by less than one pixel."
+    },
+    "<RadialBar /> > with implicit axes > should select radius axis ticks": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBar > with implicit axes, should render sectors",
+      "difference": "The width of a ring is not rounded down to whole pixels, so it is wider by less than one pixel."
+    },
+    "<RadialBar /> > with implicit axes > should select barBandSize": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBar > with implicit axes, should render sectors",
+      "difference": "The width of a ring is not rounded down to whole pixels, so it is wider by less than one pixel."
+    },
+    "<RadialBar /> > with implicit axes > should pick childMaxBarSize": {
+      "excluded": "A selector of the store for a value of the chart that nobody has set. There is no store. The radii that follow from the usual gaps are asserted by \"with implicit axes, should render sectors\"."
+    },
+    "<RadialBar /> > with implicit axes > should select selectRootMaxBarSize": {
+      "excluded": "A selector of the store for a value of the chart that nobody has set. There is no store. The radii that follow from the usual gaps are asserted by \"with implicit axes, should render sectors\"."
+    },
+    "<RadialBar /> > with implicit axes > should select bar size list": {
+      "excluded": "A selector of the store for a value of the chart that nobody has set. There is no store. The radii that follow from the usual gaps are asserted by \"with implicit axes, should render sectors\"."
+    },
+    "<RadialBar /> > with implicit axes > should select barGap": {
+      "excluded": "A selector of the store for a value of the chart that nobody has set. There is no store. The radii that follow from the usual gaps are asserted by \"with implicit axes, should render sectors\"."
+    },
+    "<RadialBar /> > with implicit axes > should select barCategoryGap": {
+      "excluded": "A selector of the store for a value of the chart that nobody has set. There is no store. The radii that follow from the usual gaps are asserted by \"with implicit axes, should render sectors\"."
+    },
+    "<RadialBar /> > with implicit axes > should select bandSize": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBar > with implicit axes, should render sectors",
+      "difference": "The width of a ring is not rounded down to whole pixels, so it is wider by less than one pixel."
+    },
+    "<RadialBar /> > with implicit axes > should select bar position and offset": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBar > with implicit axes, should render sectors",
+      "difference": "The width of a ring is not rounded down to whole pixels, so it is wider by less than one pixel."
+    },
+    "<RadialBar /> > with implicit axes > should select radial bar sectors": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBar > with implicit axes, should render sectors",
+      "difference": "The width of a ring is not rounded down to whole pixels, so it is wider by less than one pixel."
+    },
+    "<RadialBar /> > with implicit axes > should render sectors": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBar > with implicit axes, should render sectors",
+      "difference": "Recharts rounds the width of a ring down to whole pixels, 26 in place of 26.13. Ours is a share of the room, so it follows the width of the chart without script, and is wider by less than one pixel."
+    },
     "<RadialBar /> > with configured axes > should select polar items": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -50,8 +90,12 @@
     "<RadialBar /> > with configured axes > should select bar size list": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<RadialBar /> > with configured axes > should select barGap": "open",
-    "<RadialBar /> > with configured axes > should select barCategoryGap": "open",
+    "<RadialBar /> > with configured axes > should select barGap": {
+      "excluded": "A selector of the store for a value of the chart that nobody has set. There is no store. The radii that follow from the usual gaps are asserted by \"with implicit axes, should render sectors\"."
+    },
+    "<RadialBar /> > with configured axes > should select barCategoryGap": {
+      "excluded": "A selector of the store for a value of the chart that nobody has set. There is no store. The radii that follow from the usual gaps are asserted by \"with implicit axes, should render sectors\"."
+    },
     "<RadialBar /> > with configured axes > should select radial bar sectors": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -91,30 +135,59 @@
     "<RadialBar /> > RingsWithTypes > should render sectors": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<RadialBar /> > Don't render any sector when data is empty": "open",
-    "<RadialBar /> > Should render RadialBar in a custom component": "open",
+    "<RadialBar /> > Don't render any sector when data is empty": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBar > Don't render any sector when data is empty"
+    },
+    "<RadialBar /> > Should render RadialBar in a custom component": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBar > Should render RadialBar in a custom component"
+    },
     "<RadialBar /> > calls mouse handler events": {
       "excluded": "Event handlers on chart elements, never used."
     },
     "<RadialBar /> > calls touch handler events": {
       "excluded": "Event handlers on chart elements, never used."
     },
-    "<RadialBar /> > state integration > should report its settings to Redux state, and remove it when removed from DOM": "open",
-    "RadialBar background zIndex > should render background with default zIndex when background prop is true": "open",
-    "RadialBar background zIndex > should render background with default zIndex when background prop is an object without zIndex": "open",
+    "<RadialBar /> > state integration > should report its settings to Redux state, and remove it when removed from DOM": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What these settings draw is asserted by the ported cases of the same chart."
+    },
+    "RadialBar background zIndex > should render background with default zIndex when background prop is true": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBar > should handle background prop when it is true",
+      "difference": "The background has no zIndex: it always stands behind the bars."
+    },
+    "RadialBar background zIndex > should render background with default zIndex when background prop is an object without zIndex": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBar > should handle background prop when it is an object"
+    },
     "RadialBar background zIndex > should render background with custom zIndex when background prop includes zIndex": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "RadialBar background zIndex > should handle background with zIndex as 0": "open",
+    "RadialBar background zIndex > should handle background with zIndex as 0": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBar > should handle background prop when it is true",
+      "difference": "The background has no zIndex: it always stands behind the bars."
+    },
     "RadialBar background zIndex > should handle negative zIndex values in background prop": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "RadialBar background zIndex > should ignore non-number zIndex values and use default": "open",
-    "RadialBar background zIndex > should handle background prop when it is undefined": "open",
-    "RadialBar background zIndex > should handle background prop when it is false": "open",
-    "RadialBar background zIndex > should not render any background when background=null": "open",
-    "RadialBar background zIndex > should not render any background when background=false": "open",
-    "RadialBar background zIndex > should not render any background when background=undefined": "open",
-    "RadialBar background zIndex > should render backgrounds with non-object values - typescript says it will not but it does!": "open"
+    "RadialBar background zIndex > should ignore non-number zIndex values and use default": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBar > should handle background prop when it is true",
+      "difference": "The background has no zIndex: it always stands behind the bars."
+    },
+    "RadialBar background zIndex > should handle background prop when it is undefined": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBar > should handle background prop when it is undefined"
+    },
+    "RadialBar background zIndex > should handle background prop when it is false": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBar > should handle background prop when it is false"
+    },
+    "RadialBar background zIndex > should not render any background when background=null": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBar > should handle background prop when it is undefined"
+    },
+    "RadialBar background zIndex > should not render any background when background=false": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBar > should handle background prop when it is false"
+    },
+    "RadialBar background zIndex > should not render any background when background=undefined": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBar > should handle background prop when it is undefined"
+    },
+    "RadialBar background zIndex > should render backgrounds with non-object values - typescript says it will not but it does!": {
+      "excluded": "Passes a text as background, which the types of Recharts and ours refuse."
+    }
   }
 }

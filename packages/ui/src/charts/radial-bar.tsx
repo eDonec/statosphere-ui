@@ -1,11 +1,11 @@
 import type { Children } from "statosphere";
 import type { Row } from "../lib/chart/layout";
-import { MARK, pack, rings } from "../lib/chart/polar";
+import { MARK, type Wedge, pack, rings } from "../lib/chart/polar";
 import { columnsOf, turnsOf } from "../lib/chart/radial";
 import { ChartData, ChartParts, ChartPass, ChartSeries, keysOf } from "./parts";
 import { Layer } from "./polar";
 import { PolarChart } from "./polar-parts";
-import { Slab, lined } from "./sector";
+import { Slab, colorOf, lined } from "./sector";
 
 export interface RadialBarProps {
   dataKey: string;
@@ -50,6 +50,13 @@ function Behind({ at, corner, fill }: { at: number; corner: number; fill: string
   );
 }
 
+const sweepOf = (turns: readonly Wedge[]): string => {
+  const [first] = turns;
+  if (!first) return "";
+  const far = turns.reduce((most, one) => (Math.abs(one.end - first.start) > Math.abs(most - first.start) ? one.end : most), first.end);
+  return `--a:${first.start};--b:${far}`;
+};
+
 function Rings({ at, corner, fill, stroke, width, look }: { at: number; corner: number; fill: string; stroke?: string; width?: number; look?: string }) {
   const { data } = $use(ChartData);
   const { series } = $use(ChartParts);
@@ -60,14 +67,17 @@ function Rings({ at, corner, fill, stroke, width, look }: { at: number; corner: 
   const { columns, column } = columnsOf(keys);
   const bands = $derived(rings(data.length, columns, inner, outer, gap, size)[column[at]!]!);
   const turns = $derived(turnsOf(data, keys, wedge, domain)[at]!);
-  const colors = $derived(data.map((row: Row, i) => cells[i]?.fill ?? (typeof row.fill === "string" ? row.fill : fill)));
+  const swept = $derived(corner > 0 ? sweepOf(turns) : "");
+  const colors = $derived(data.map((row: Row, i) => colorOf(row, cells[i], fill)));
   return (
     <Layer class={`recharts-radial-bar polar-cut polar-opens z-3 ${look ?? ""}`} style={`--from:${wedge.start}`}>
-      {bands.map((band, i) => (
-        <svg key={i} class={MARK}>
-          <Slab class="recharts-radial-bar-sector" innerRadius={pack(band.inner)} outerRadius={pack(band.outer)} startAngle={turns[i]!.start} endAngle={turns[i]!.end} cornerRadius={corner} fill={colors[i]} stroke={cells[i]?.stroke ?? stroke} strokeWidth={cells[i]?.strokeWidth ?? width} edged={edged} />
-        </svg>
-      ))}
+      <div class={corner > 0 ? "polar-room polar-sweeps" : "contents"} style={swept}>
+        {bands.map((band, i) => (
+          <svg key={i} class={MARK}>
+            <Slab class="recharts-radial-bar-sector" innerRadius={pack(band.inner)} outerRadius={pack(band.outer)} startAngle={turns[i]!.start} endAngle={turns[i]!.end} cornerRadius={corner} fill={colors[i]} stroke={cells[i]?.stroke ?? stroke} strokeWidth={cells[i]?.strokeWidth ?? width} edged={edged} />
+          </svg>
+        ))}
+      </div>
     </Layer>
   );
 }

@@ -4,7 +4,7 @@ import { MARK, type Reach, type Slice, type Wedge, along, beyond, direction, len
 import { type CellLook, ChartData, ChartParts, ChartPass, ChartSeries } from "./parts";
 import { LabelBox, Layer } from "./polar";
 import { PolarChart } from "./polar-parts";
-import { Slab, lined } from "./sector";
+import { Slab, colorOf, lined } from "./sector";
 
 export interface PieSectorShapeProps {
   cx: number;
@@ -35,7 +35,7 @@ export interface PieLabelProps extends Omit<PieSectorShapeProps, "isActive"> {
 
 export interface PieProps {
   data?: readonly Row[];
-  dataKey: string;
+  dataKey?: string;
   nameKey?: string;
   name?: string;
   innerRadius?: number | string;
@@ -71,9 +71,7 @@ interface Look {
   cells: CellLook[];
 }
 
-const colorOf = (row: Row | undefined, cell: CellLook | undefined, fill: string): string => cell?.fill ?? (typeof row?.fill === "string" ? row.fill : fill);
-
-export function Pie({ data, dataKey, nameKey = "name", name = dataKey, innerRadius, outerRadius, startAngle = 0, endAngle = 360, paddingAngle = 0, minAngle = 0, cornerRadius, fill = "#808080", stroke, strokeWidth, activeIndex, shape, label = false, labelLine = true, class: look, children }: PieProps) {
+export function Pie({ data, dataKey = "value", nameKey = "name", name = dataKey, innerRadius, outerRadius, startAngle = 0, endAngle = 360, paddingAngle = 0, minAngle = 0, cornerRadius, fill = "#808080", stroke, strokeWidth, activeIndex, shape, label = false, labelLine = true, class: look, children }: PieProps) {
   const { draws } = $use(ChartPass);
   const parts = $use(ChartParts);
   const polar = $use(PolarChart);

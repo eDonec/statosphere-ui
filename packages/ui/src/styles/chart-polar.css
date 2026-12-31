@@ -40,16 +40,6 @@
   }
 }
 
-@keyframes polar-sweep {
-  from {
-    --open: 0;
-    mask-image: var(--sweep);
-  }
-  to {
-    mask-image: var(--sweep);
-  }
-}
-
 @utility polar-frame {
   position: relative;
   container-type: size;
@@ -74,6 +64,10 @@
   container-type: size;
   pointer-events: none;
   direction: ltr;
+
+  @container (width < 1px) or (height < 1px) {
+    visibility: hidden;
+  }
 }
 
 @utility polar-cut {
@@ -162,10 +156,18 @@
 @utility polar-sweeps {
   position: absolute;
   inset: 0;
-  --sweep: conic-gradient(from calc(90deg - 1deg * max(var(--a) + (var(--b) - var(--a)) * var(--open), var(--a))) at var(--cx) var(--cy), #000 calc(1deg * max(var(--a) - var(--b), var(--b) - var(--a)) * var(--open)), #0000 0);
+  mask-repeat: no-repeat;
+  mask-clip: no-clip;
+  mask-position: calc(-1 * var(--left)) calc(-1 * var(--top));
+  mask-size: calc(100% + var(--left) + var(--right)) calc(100% + var(--top) + var(--bottom));
+  mask-image: conic-gradient(
+    from calc(90deg - 1deg * max(var(--a) + (var(--b) - var(--a)) * var(--open), var(--a))) at calc(var(--cx) + var(--left)) calc(var(--cy) + var(--top)),
+    #000 calc(1deg * max(max(var(--a) - var(--b), var(--b) - var(--a)) * var(--open), (var(--open) - 0.999) * 360000)),
+    #0000 0
+  );
 
   @media (prefers-reduced-motion: no-preference) {
-    animation: polar-sweep 1500ms ease;
+    animation: polar-open 1500ms ease;
   }
 
   @media print {

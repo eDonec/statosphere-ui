@@ -289,12 +289,16 @@ ENGINES=chromium,firefox,webkit npm run test:browser  # before you call it done
 ## Bench
 
 ```sh
-npm run bench        # sizes, written to bench/results.json
-npm run test:bench   # fails when ours is not strictly smaller
-npm run bench:www    # script of each page of apps/www/dist, written to bench/www.json
+npm ci --prefix bench/shadcn --ignore-scripts   # once: the packages of shadcn's side
+npm run bench             # sizes, written to bench/results.json
+npm run speed -w bench    # speed, written to bench/speed.json: more than an hour, on a quiet machine
+npm run test:bench        # fails when ours is not strictly smaller
+npm run bench:www         # script of each page of apps/www/dist, written to bench/www.json
 ```
 
-A component joins the bench with a page `bench/site/src/pages/<name>.tsx` that uses every part of it, in a `<main>`. The script and the CSS of that page stand against shadcn's file, bundled for production with everything it imports except React. Script alone and script with CSS must be smaller, minified, with gzip and with Brotli, for each component and for all together. A chunk that holds the class merger fails: see Classes. shadcn's side keeps its `cn-*` names, which makes it smaller than what its users ship.
+`bench/README.md` says what is measured and how. A component joins the bench by itself once it is in `packages/ui/src/ui`. It needs its example twice: ours at `apps/www/src/examples/<name>-demo.tsx`, or in `bench/src/examples` when the website's does not fit, and shadcn's at `bench/shadcn/src/examples/<name>-demo.tsx`, with its component file from shadcn's CLI in `bench/shadcn/src/components/ui`. Both must show the same. It also needs an entry in `bench/src/speed/scenarios.ts`: an interaction to time, or the reason why there is none. Script alone, script with CSS and the whole page must be smaller, minified, with gzip and with Brotli, for each component; script alone and script with CSS also for all together. A chunk that holds the class merger fails: see Classes.
+
+Measure sizes and speed again after a change of version of StatoSphere, of the components or of shadcn's side: a test fails when `speed.json` and `results.json` were made with different versions.
 
 The bench measures each component by itself, and cannot see what parts cost beside each other on one site. For that, `bench/www.json` holds the script of all pages of the website together, of the page in the middle, and of a page with buttons alone, with what loads later counted in. `apps/www/test/sizes.test.ts` fails when the average, the middle or the buttons grow by more than 2%. `npm run bench:www -- <dist> <dist before>` compares two builds, lists the pages that grew the most, and writes nothing. Write a larger number only with the reason in the commit.
 

@@ -1,4 +1,5 @@
 import { site } from "../config";
+import { Benchmark } from "../compare/benchmark";
 import { Cards } from "../home/cards";
 import { Meta } from "../shell/meta";
 import { Hero } from "../shell/page-header";
@@ -37,6 +38,7 @@ export default function Home() {
           <Cards />
         </div>
       </div>
+      <Benchmark />
     </div>
   );
 }

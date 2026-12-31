@@ -4,7 +4,9 @@
   "type": "module",
   "scripts": {
     "bench": "node src/run.ts",
-    "test": "node --test --test-reporter=spec src/bench.test.ts"
+    "speed": "node src/speed/run.ts",
+    "speed:verify": "node src/speed/verify.ts",
+    "test": "node --test --test-reporter=spec src/bench.test.ts src/speed/speed.test.ts"
   },
   "devDependencies": {
     "@base-ui/react": "1.6.0",

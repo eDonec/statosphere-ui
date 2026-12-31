@@ -59,7 +59,7 @@ const copied = (text: string): string =>
     .replaceAll(/"@statosphere\/ui\/(lib|hooks)\//g, '"@/$1/')
     .replaceAll(/"@statosphere\/ui\/([\w-]+)"/g, '"@/components/ui/$1"');
 
-function source({ file, ours, toasts }: Example, filled: boolean): string {
+export function source({ file, ours, toasts }: Example, filled: boolean): string {
   const text = readFileSync(ours, "utf8");
   const tips = needsTips(text);
   const shown = `<main${filled ? ' class="flex w-full justify-center"' : ""}>\n        <Example />\n      </main>`;
@@ -76,7 +76,7 @@ export default function Page() {
 `;
 }
 
-const layout = `import { Head, type LayoutProps } from "statosphere";
+export const layout = `import { Head, type LayoutProps } from "statosphere";
 import "../styles.css";
 
 export default function Root({ children }: LayoutProps) {

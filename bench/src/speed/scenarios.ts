@@ -32,9 +32,12 @@ const looks = (...properties: string[]): Seen => ({ kind: "styled", selector: "@
 const key = (name: string): Act & Ready => ({ do: "key", key: name });
 const again = (target: Target): Ready[] => [{ do: "press", ...target }, { do: "away" }];
 
+const inert = "On our side the browser itself keeps the rest of the page out of use while this is open, and works out the styles of the whole page again when it closes.";
+const placed = "On our side the browser places the popup, with CSS anchor positioning, and tries its places again while it closes.";
+
 const open = (what: string, target: Target, content: string, from: Step["from"] = "click"): Step => ({ id: "open", action: `Open the ${what}`, input: "mouse press", from, act: press(target), seen: shown(slot(content)) });
-const escape = (what: string, content: string): Step => ({ id: "close", action: `Close the ${what}`, input: "Escape", from: "keydown", act: key("Escape"), seen: leaving(slot(content)) });
-const cancel = (what: string, content: string, name: string): Step => ({ id: "close", action: `Close the ${what}`, input: "mouse press", from: "click", act: press({ on: `${slot(content)} button`, name }), seen: leaving(slot(content)) });
+const escape = (what: string, content: string): Step => ({ id: "close", action: `Close the ${what}`, input: "Escape", from: "keydown", act: key("Escape"), seen: leaving(slot(content)), note: placed });
+const cancel = (what: string, content: string, name: string): Step => ({ id: "close", action: `Close the ${what}`, input: "mouse press", from: "click", act: press({ on: `${slot(content)} button`, name }), seen: leaving(slot(content)), note: inert });
 const section = (target: Target, content: string, text: string): Step[] => [
   { id: "open", action: "Open a section", input: "mouse press", from: "click", act: press(target), seen: { kind: "unfolded", selector: slot(content), text } },
   { id: "close", action: "Close it again", input: "mouse press", from: "click", act: press(target), seen: { kind: "moved", selector: "[data-below]" } },

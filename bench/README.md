@@ -34,7 +34,9 @@ The numbers of single components cannot be added up, because components share co
 
 Two things are larger on our side. Our stylesheet is larger in total, and so is our HTML, because the content of a closed popup is already in the page, where shadcn's side creates it with script. Both are counted in the page.
 
-`everything` is the stylesheet of a site that scans every component. Its `package` line is for a site that uses our npm package with the `@source` line from the documentation, in place of the CLI.
+`everything` is the stylesheet of a site that scans every component.
+
+`package` is the whole stylesheet, base included, of a site that uses our npm package in place of the CLI, set up as its README says and built with `stato build`: with the dialog's example alone (`dialog`), and with every example (`all`). `full` is what a site gets that still has the `@source` line of version 0.1.1 and before: the styles of the whole package.
 
 ## Speed
 

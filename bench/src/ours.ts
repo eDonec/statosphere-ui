@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { stylesheet } from "./css.ts";
-import { type Example, library } from "./examples.ts";
+import type { Example } from "./examples.ts";
 import { dist, site, styles } from "./site.ts";
 
 export interface Page {
@@ -47,9 +47,4 @@ export const siteStyle = (): string => {
   const file = readdirSync(`${dist}/_stato`).find((name) => /^styles-\w+\.css$/.test(name));
   if (!file) throw new Error("the bench site has no stylesheet");
   return readFileSync(`${dist}/_stato/${file}`, "utf8");
-};
-
-export const packageStyle = (): Promise<string> => {
-  const from = `${library}/packages/ui/src`;
-  return stylesheet(`@import "tailwindcss" source(none);\n@import "${from}/styles/ui.css";\n@import "${from}/styles/style-nova.css";\n@source "${from}";`, `${import.meta.dirname}/package.css`);
 };

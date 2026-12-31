@@ -1,6 +1,7 @@
 import { shadcn, today, versions } from "./conditions.ts";
 import { example, ownOnly, ported } from "./examples.ts";
-import { packageStyle, page, siteStyle, sources, style } from "./ours.ts";
+import { page, siteStyle, sources, style } from "./ours.ts";
+import { fullPackageStyle, packageStyle } from "./package.ts";
 import { buildSite } from "./site.ts";
 import { add, minus, none, type Size, sizeOf } from "./size.ts";
 import { shell, theirs, theirStyle, together } from "./theirs.ts";
@@ -29,7 +30,8 @@ export interface Report {
   base: { ours: Size; theirs: Size };
   rows: Row[];
   all: { ours: Omit<Weight, "page">; theirs: Omit<Weight, "page"> };
-  everything: { ours: Size; theirs: Size; package: Size };
+  everything: { ours: Size; theirs: Size };
+  package: { dialog: Size; all: Size; full: Size };
   missing: string[];
   ownOnly: string[];
 }
@@ -81,7 +83,8 @@ export async function measure(): Promise<Report> {
       ours: { script: add(total(chunks.values()), inline), style: minus(sizeOf(await style([...used.ours])), base.ours), html: html("ours") },
       theirs: { script: sizeOf(await together(list)), style: minus(sizeOf(await theirStyle([...used.theirs])), base.theirs), html: html("theirs") },
     },
-    everything: { ours: sizeOf(siteStyle()), theirs: sizeOf(await theirStyle("all")), package: sizeOf(await packageStyle()) },
+    everything: { ours: sizeOf(siteStyle()), theirs: sizeOf(await theirStyle("all")) },
+    package: { dialog: sizeOf(packageStyle([example("dialog")])), all: sizeOf(packageStyle(list)), full: sizeOf(await fullPackageStyle()) },
     missing: ported().filter((name) => !rows.some((row) => row.name === name)),
     ownOnly,
   };

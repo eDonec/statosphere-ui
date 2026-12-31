@@ -7,6 +7,7 @@
     "check": "stato check",
     "build": "stato build",
     "preview": "stato preview",
+    "deploy": "wrangler deploy",
     "test": "node --import statosphere/register --test \"docs-engine/test/*.test.ts\" \"src/**/*.test.ts\""
   },
   "dependencies": {
@@ -60,6 +61,7 @@
     "tailwindcss": "^4.3.5",
     "unified": "^11.0.5",
     "valibot": "^1.6.0",
+    "wrangler": "^4.177.0",
     "yaml": "^2.9.1"
   }
 }

@@ -1,8 +1,9 @@
 import { type Key, type Row, type Scale, layout, percent } from "../lib/chart/layout";
 import { barStyle, bandOf } from "./bar";
+import { PolarLabels } from "./polar-labels";
 import { ChartData, ChartParts, ChartPass, ChartSeries, keysOf } from "./parts";
 
-export type LabelPosition = "top" | "bottom" | "left" | "right" | "center" | "insideTop" | "insideBottom" | "insideLeft" | "insideRight";
+export type LabelPosition = "top" | "bottom" | "left" | "right" | "center" | "insideTop" | "insideBottom" | "insideLeft" | "insideRight" | "insideStart" | "insideEnd" | "end" | "outside";
 
 type Format = (value: string | number, index: number) => string | number | undefined;
 
@@ -22,9 +23,9 @@ const LabelGiven = $context<{ format?: Format }>();
 
 export function LabelList({ dataKey, position = "center", offset = 5, formatter, fill, fillOpacity, stroke, fontSize, class: look }: LabelListProps) {
   const { draws } = $use(ChartPass);
-  const { series } = $use(ChartParts);
+  const { kind, series } = $use(ChartParts);
   const { at } = $use(ChartSeries);
-  return <LabelGiven.Provider value={{ format: formatter as Format | undefined }}>{draws && <Labels at={at} keys={keysOf(series)} dataKey={dataKey} position={position} offset={offset} fill={fill} opacity={fillOpacity} stroke={stroke} size={fontSize} look={look} />}</LabelGiven.Provider>;
+  return <LabelGiven.Provider value={{ format: formatter as Format | undefined }}>{draws && (kind === "pie" || kind === "radial") ? <PolarLabels at={at} dataKey={dataKey} position={position} offset={offset} format={formatter as Format | undefined} fill={fill} opacity={fillOpacity} stroke={stroke} size={fontSize} look={look} /> : draws && <Labels at={at} keys={keysOf(series)} dataKey={dataKey} position={position} offset={offset} fill={fill} opacity={fillOpacity} stroke={stroke} size={fontSize} look={look} />}</LabelGiven.Provider>;
 }
 
 const VERTICAL = { start: "0.71em", middle: "0.355em", end: "0em" } as const;

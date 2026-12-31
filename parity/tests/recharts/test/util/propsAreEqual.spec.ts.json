@@ -1,19 +1,38 @@
 {
   "source": "test/util/propsAreEqual.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "propsAreEqual > should return true for identical props",
-    "propsAreEqual > should return false for different props",
-    "propsAreEqual > should return false for different nested props",
-    "propsAreEqual > should return true for same reference nested props",
-    "propsAreEqual > should return true for same value, different reference, allowlisted nested props",
-    "propsAreEqual > should return false for different value, different reference, allowlisted nested props",
-    "propsAreEqual > should treat undefined and null as if they were equal",
-    "propsAreEqual > should treat positive and negative zero as equal",
-    "propsAreEqual > should treat NaN values as equal",
-    "propsAreEqual > should not attempt to shallow compare prop data",
-    "propsAreEqual > should not attempt to shallow compare prop points"
-  ]
+  "cases": {
+    "propsAreEqual > should return true for identical props": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "propsAreEqual > should return false for different props": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "propsAreEqual > should return false for different nested props": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "propsAreEqual > should return true for same reference nested props": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "propsAreEqual > should return true for same value, different reference, allowlisted nested props": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "propsAreEqual > should return false for different value, different reference, allowlisted nested props": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "propsAreEqual > should treat undefined and null as if they were equal": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "propsAreEqual > should treat positive and negative zero as equal": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "propsAreEqual > should treat NaN values as equal": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "propsAreEqual > should not attempt to shallow compare prop data": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "propsAreEqual > should not attempt to shallow compare prop points": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    }
+  }
 }

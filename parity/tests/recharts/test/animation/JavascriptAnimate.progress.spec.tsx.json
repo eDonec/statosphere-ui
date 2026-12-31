@@ -1,10 +1,7 @@
 {
   "source": "test/animation/JavascriptAnimate.progress.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "JavascriptAnimate progress > should call the function child with the current time",
-    "JavascriptAnimate progress > when easing changes in the middle of the animation > should update the child with the new time and unfortunately it jumps in the middle"
-  ]
+  "cases": {
+    "JavascriptAnimate progress > should call the function child with the current time": "open",
+    "JavascriptAnimate progress > when easing changes in the middle of the animation > should update the child with the new time and unfortunately it jumps in the middle": "open"
+  }
 }

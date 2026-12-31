@@ -1,38 +1,95 @@
 {
   "source": "www/test/routes/index.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "routes > index view > should render IndexView at /",
-    "routes > index view > should render IndexView at",
-    "routes > index view > should render IndexView at /en-US",
-    "routes > index view > should render IndexView at /en-US/",
-    "routes > default guide > should render Installation guide at /guide",
-    "routes > default guide > should render Installation guide at /guide/",
-    "routes > default guide > should render Installation guide at /guide/installation",
-    "routes > default guide > should render Installation guide at /guide/installation/",
-    "routes > default guide > should render Installation guide at /en-US/guide/",
-    "routes > default guide > should render Installation guide at /en-US/guide",
-    "routes > default guide > should render Installation guide at /en-US/guide/installation",
-    "routes > default guide > should render Installation guide at /en-US/guide/installation/",
-    "routes > specific guide > should render Getting Started guide at /guide/getting-started",
-    "routes > specific guide > should render Getting Started guide at /guide/getting-started/",
-    "routes > specific guide > should render Getting Started guide at /en-US/guide/getting-started",
-    "routes > specific guide > should render Getting Started guide at /en-US/guide/getting-started/",
-    "routes > routes without locale prefix > should render Installation guide at /guide/installation/",
-    "routes > routes without locale prefix > should render GuideView with optional name parameter",
-    "routes > routes without locale prefix > should render first API chart docs for /api path",
-    "routes > routes without locale prefix > should render APIView with optional name parameter",
-    "routes > routes without locale prefix > should render ExamplesIndexView for /examples path",
-    "routes > routes without locale prefix > should render ExamplesView for /examples/:name path",
-    "routes > routes without locale prefix > should render Storybook for /storybook path",
-    "routes > routes with locale prefix > should render GuideView with optional name parameter",
-    "routes > routes with locale prefix > should render first API chart docs for /api path",
-    "routes > routes with locale prefix > should render APIView with optional name parameter",
-    "routes > routes with locale prefix > should render ExamplesIndexView for /:locale/examples path",
-    "routes > routes with locale prefix > should render ExamplesView for /:locale/examples/:name path",
-    "routes > routes with locale prefix > should render Storybook for /:locale/storybook path",
-    "routes > catch-all route > should render NotFoundView for deeply nested unmatched paths"
-  ]
+  "cases": {
+    "routes > index view > should render IndexView at /": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "routes > index view > should render IndexView at": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "routes > index view > should render IndexView at /en-US": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "routes > index view > should render IndexView at /en-US/": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "routes > default guide > should render Installation guide at /guide": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "routes > default guide > should render Installation guide at /guide/": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "routes > default guide > should render Installation guide at /guide/installation": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "routes > default guide > should render Installation guide at /guide/installation/": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "routes > default guide > should render Installation guide at /en-US/guide/": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "routes > default guide > should render Installation guide at /en-US/guide": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "routes > default guide > should render Installation guide at /en-US/guide/installation": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "routes > default guide > should render Installation guide at /en-US/guide/installation/": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "routes > specific guide > should render Getting Started guide at /guide/getting-started": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "routes > specific guide > should render Getting Started guide at /guide/getting-started/": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "routes > specific guide > should render Getting Started guide at /en-US/guide/getting-started": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "routes > specific guide > should render Getting Started guide at /en-US/guide/getting-started/": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "routes > routes without locale prefix > should render Installation guide at /guide/installation/": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "routes > routes without locale prefix > should render GuideView with optional name parameter": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "routes > routes without locale prefix > should render first API chart docs for /api path": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "routes > routes without locale prefix > should render APIView with optional name parameter": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "routes > routes without locale prefix > should render ExamplesIndexView for /examples path": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "routes > routes without locale prefix > should render ExamplesView for /examples/:name path": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "routes > routes without locale prefix > should render Storybook for /storybook path": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "routes > routes with locale prefix > should render GuideView with optional name parameter": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "routes > routes with locale prefix > should render first API chart docs for /api path": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "routes > routes with locale prefix > should render APIView with optional name parameter": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "routes > routes with locale prefix > should render ExamplesIndexView for /:locale/examples path": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "routes > routes with locale prefix > should render ExamplesView for /:locale/examples/:name path": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "routes > routes with locale prefix > should render Storybook for /:locale/storybook path": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    },
+    "routes > catch-all route > should render NotFoundView for deeply nested unmatched paths": {
+      "excluded": "Tests Recharts' website: routes, navigation, colour mode, sitemap, or that every example there has a name and source code and does not throw."
+    }
+  }
 }

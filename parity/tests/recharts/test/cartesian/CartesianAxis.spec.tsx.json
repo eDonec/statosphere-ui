@@ -1,26 +1,25 @@
 {
   "source": "test/cartesian/CartesianAxis.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "<CartesianAxis /> > Renders 5 ticks in simple CartesianAxis",
-    "<CartesianAxis /> > Renders no ticks in simple CartesianAxis",
-    "<CartesianAxis /> > Renders ticks when interval=\"preserveStartEnd\"",
-    "<CartesianAxis /> > gets font states from its ComputedStyle",
-    "<CartesianAxis /> > Renders ticks when interval=\"preserveStart\"",
-    "<CartesianAxis /> > Renders 5 ticks in a CartesianAxis which has orientation top",
-    "<CartesianAxis /> > Renders 5 ticks in a CartesianAxis which has orientation left",
-    "<CartesianAxis /> > Renders 5 ticks in a CartesianAxis which has orientation right",
-    "<CartesianAxis /> > Renders label when label is a function",
-    "<CartesianAxis /> > Renders label when label is a react element",
-    "<CartesianAxis /> > Render customized ticks when tick is set to be a ReactElement",
-    "<CartesianAxis /> > Render customized ticks when ticks is an array of strings and interval is 0",
-    "<CartesianAxis /> > Render customized ticks when tick is set to be a function",
-    "<CartesianAxis /> > Renders no ticks when tick is set to false",
-    "<CartesianAxis /> > Renders additional classname when passed via tick options",
-    "<CartesianAxis /> > Renders with merged className when customized tick is provided",
-    "<CartesianAxis /> > Respects user-provided textAnchor prop on horizontal axis",
-    "<CartesianAxis /> > Uses default textAnchor when not provided"
-  ]
+  "cases": {
+    "<CartesianAxis /> > Renders 5 ticks in simple CartesianAxis": "open",
+    "<CartesianAxis /> > Renders no ticks in simple CartesianAxis": "open",
+    "<CartesianAxis /> > Renders ticks when interval=\"preserveStartEnd\"": "open",
+    "<CartesianAxis /> > gets font states from its ComputedStyle": "open",
+    "<CartesianAxis /> > Renders ticks when interval=\"preserveStart\"": "open",
+    "<CartesianAxis /> > Renders 5 ticks in a CartesianAxis which has orientation top": "open",
+    "<CartesianAxis /> > Renders 5 ticks in a CartesianAxis which has orientation left": "open",
+    "<CartesianAxis /> > Renders 5 ticks in a CartesianAxis which has orientation right": "open",
+    "<CartesianAxis /> > Renders label when label is a function": "open",
+    "<CartesianAxis /> > Renders label when label is a react element": "open",
+    "<CartesianAxis /> > Render customized ticks when tick is set to be a ReactElement": "open",
+    "<CartesianAxis /> > Render customized ticks when ticks is an array of strings and interval is 0": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<CartesianAxis /> > Render customized ticks when tick is set to be a function": "open",
+    "<CartesianAxis /> > Renders no ticks when tick is set to false": "open",
+    "<CartesianAxis /> > Renders additional classname when passed via tick options": "open",
+    "<CartesianAxis /> > Renders with merged className when customized tick is provided": "open",
+    "<CartesianAxis /> > Respects user-provided textAnchor prop on horizontal axis": "open",
+    "<CartesianAxis /> > Uses default textAnchor when not provided": "open"
+  }
 }

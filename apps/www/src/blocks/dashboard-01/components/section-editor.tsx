@@ -1,3 +1,4 @@
+import { SectionChart } from "./section-chart"
 import { Button } from "@statosphere/ui/button"
 import {
   DrawerClose,
@@ -87,6 +88,7 @@ export function SectionEditor({ item }: { item: Section }) {
         </DrawerDescription>
       </DrawerHeader>
       <div class="flex flex-col gap-4 overflow-y-auto px-4 text-sm">
+        <SectionChart />
         <form
           class="flex flex-col gap-4"
           onSubmit={(event) => event.preventDefault()}

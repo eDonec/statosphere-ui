@@ -1,26 +1,51 @@
 {
   "source": "test-vr/tests/www/LineChartApiExamples.spec-vr.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "LineChartNegativeValuesWithReferenceLines",
-    "LineChartAxisInterval",
-    "LineChartHasMultiSeries",
-    "HighlightAndZoomLineChart",
-    "SynchronizedLineChart",
-    "CustomizedLabelLineChart",
-    "CustomizedDotLineChart",
-    "LineChartWithReferenceLines",
-    "LineChartWithXAxisPadding",
-    "LineChartConnectNulls",
-    "VerticalLineChartWithSpecifiedDomain",
-    "BiaxialLineChart",
-    "VerticalLineChart",
-    "DashedLineChart",
-    "TinyLineChart",
-    "LineChartExample",
-    "SimpleLineChart",
-    "LineChartNavExample"
-  ]
+  "cases": {
+    "LineChartNegativeValuesWithReferenceLines": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "LineChartAxisInterval": "open",
+    "LineChartHasMultiSeries": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "HighlightAndZoomLineChart": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "SynchronizedLineChart": {
+      "excluded": "Synchronised charts (syncId), never used."
+    },
+    "CustomizedLabelLineChart": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "CustomizedDotLineChart": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "LineChartWithReferenceLines": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "LineChartWithXAxisPadding": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "LineChartConnectNulls": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "VerticalLineChartWithSpecifiedDomain": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "BiaxialLineChart": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "VerticalLineChart": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "DashedLineChart": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "TinyLineChart": "open",
+    "LineChartExample": "open",
+    "SimpleLineChart": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "LineChartNavExample": "open"
+  }
 }

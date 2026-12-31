@@ -1,9 +1,8 @@
 {
   "source": "test/state/legendSlice.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "legendSlice > should add and remove legend payload from state"
-  ]
+  "cases": {
+    "legendSlice > should add and remove legend payload from state": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    }
+  }
 }

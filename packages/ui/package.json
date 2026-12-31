@@ -18,6 +18,8 @@
     "./lib/menu": "./src/lib/menu.tsx",
     "./lib/*": "./src/lib/*.ts",
     "./charts": "./src/charts/index.ts",
+    "./charts/parts": "./src/charts/parts.ts",
+    "./charts/*": "./src/charts/*.tsx",
     "./hooks/*": "./src/hooks/*.ts",
     "./icons": "./src/icons/icon.tsx",
     "./icons/*": "./src/icons/*.tsx",

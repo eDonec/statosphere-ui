@@ -1,69 +1,106 @@
 {
   "source": "test/polar/Pie/Pie.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "<Pie /> > rendering > Render sectors in a simple Pie",
-    "<Pie /> > rendering > Render Pie in a custom component",
-    "<Pie /> > rendering > Renders nothing if hide=true",
-    "<Pie /> > rendering > Render customized active sector when activeShape is set to be an element",
-    "<Pie /> > rendering > Render customized active sector when shape is set to be a function and isActive is used",
-    "<Pie /> > rendering > should use per-sector fill for tooltip item color when shape is customized",
-    "<Pie /> > rendering > should use active shape fill for tooltip item color when activeShape provides fill",
-    "<Pie /> > rendering > Render customized active sector when activeShape is set to be an object",
-    "<Pie /> > rendering > Render customized active sector when inactiveShape is set to be an element",
-    "<Pie /> > rendering > Render customized inactive sector when inactiveShape is set to be a function",
-    "<Pie /> > rendering > Render customized inactive sector when inactiveShape is set to be an object",
-    "<Pie /> > rendering > when data is undefined then activeShape function does not receive payload",
-    "<Pie /> > rendering > when data is [] then activeShape function does not receive payload",
-    "<Pie /> > rendering > when data is defined and matching dataKey then activeShape receives payload prop",
-    "<Pie /> > rendering > when data is defined but dataKey does not match anything then activeShape is never called",
-    "<Pie /> > rendering > should not render customized inactive sectors if there is no active index",
-    "<Pie /> > rendering > Don't render any sector when data is empty",
-    "<Pie /> > label > Render customized label when label is set to be a react element",
-    "<Pie /> > label > should pass props to the label function",
-    "<Pie /> > label > Render customized label when label is a function",
-    "<Pie /> > label > Render customized label when label is a React component",
-    "<Pie /> > label > Render customized label line when labelLine is set to be a react element",
-    "<Pie /> > label > Render customized label line when labelLine is set to be a function",
-    "<Pie /> > label > should render label with position=center",
-    "<Pie /> > label > should shift the label left and right with dx and dy",
-    "<Pie /> > Tooltip integration > with default tooltip > should start with empty tooltip state",
-    "<Pie /> > Tooltip integration > with default tooltip > should update tooltip state after hovering over a sector",
-    "<Pie /> > Tooltip integration > with default tooltip > should not display tooltip when touchMove is triggered without touching an element",
-    "<Pie /> > Tooltip integration > with default tooltip > should provide touch attributes on sectors",
-    "<Pie /> > Tooltip integration > with default tooltip > should select tooltip payload configuration",
-    "<Pie /> > Tooltip integration > with default tooltip > should show tooltip after touchMove",
-    "<Pie /> > Tooltip integration > with default tooltip > should set active index after touchMove",
-    "<Pie /> > Tooltip integration > with default tooltip > should select active index after touch",
-    "<Pie /> > Tooltip integration > with default tooltip > should select coordinate after touch",
-    "<Pie /> > Tooltip integration > with default tooltip > should select tooltip data",
-    "<Pie /> > Tooltip integration > with default tooltip > should select payload after touching a sector",
-    "<Pie /> > Tooltip integration > with defaultIndex=number > should select tooltip axis",
-    "<Pie /> > Tooltip integration > with defaultIndex=number > should select tooltip axis type",
-    "<Pie /> > Tooltip integration > with defaultIndex=number > should select tooltip axis ID",
-    "<Pie /> > Tooltip integration > with defaultIndex=number > should select unfiltered graphical items",
-    "<Pie /> > Tooltip integration > with defaultIndex=number > should select filtered graphical items",
-    "<Pie /> > Tooltip integration > with defaultIndex=number > should select displayed data",
-    "<Pie /> > Tooltip integration > with defaultIndex=number > should select tooltip axis domain",
-    "<Pie /> > Tooltip integration > with defaultIndex=number > should select tooltip axis domain with nice ticks",
-    "<Pie /> > Tooltip integration > with defaultIndex=number > should select tooltip axis scale",
-    "<Pie /> > Tooltip integration > with defaultIndex=number > should select tooltip ticks",
-    "<Pie /> > Tooltip integration > with defaultIndex=number > should start with tooltip visible",
-    "<Pie /> > Tooltip integration > with defaultIndex=number > should update tooltip state after hovering over a sector",
-    "<Pie /> > keyboard interaction > Tab can focus in and out of the pie chart",
-    "<Pie /> > keyboard interaction > Tab can not focus in and out of the pie chart",
-    "<Pie /> > keyboard interaction > Arrows move between sectors, and show tooltip information with accessibilityLayer",
-    "<Pie /> > keyboard interaction > Arrows move between sectors, wrap around, and escape blurs",
-    "<Pie /> > when data.length <= 1 set force paddingAngle to zero",
-    "<Pie /> > state integration > should publish graphical item settings to the state, and update once props change",
-    "<Pie /> > state integration > should report default props with autogenerated ID",
-    "<Pie /> > events > Pie event handlers > should call external handlers",
-    "<Pie /> > events > should fire onClick event when clicking on a pie sector",
-    "<Pie /> > events > should fire onMouseOver and onMouseOut events when hovering over a pie sector",
-    "<Pie /> > events > should fire onTouchMove and onTouchEnd events when touching a pie sector",
-    "<Pie /> > Coordinates > should allow outerRadius callback to return string",
-    "<Pie /> > Coordinates > should allow outerRadius callback to return number"
-  ]
+  "cases": {
+    "<Pie /> > rendering > Render sectors in a simple Pie": "open",
+    "<Pie /> > rendering > Render Pie in a custom component": "open",
+    "<Pie /> > rendering > Renders nothing if hide=true": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Pie /> > rendering > Render customized active sector when activeShape is set to be an element": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Pie /> > rendering > Render customized active sector when shape is set to be a function and isActive is used": "open",
+    "<Pie /> > rendering > should use per-sector fill for tooltip item color when shape is customized": "open",
+    "<Pie /> > rendering > should use active shape fill for tooltip item color when activeShape provides fill": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Pie /> > rendering > Render customized active sector when activeShape is set to be an object": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Pie /> > rendering > Render customized active sector when inactiveShape is set to be an element": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Pie /> > rendering > Render customized inactive sector when inactiveShape is set to be a function": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Pie /> > rendering > Render customized inactive sector when inactiveShape is set to be an object": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Pie /> > rendering > when data is undefined then activeShape function does not receive payload": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Pie /> > rendering > when data is [] then activeShape function does not receive payload": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Pie /> > rendering > when data is defined and matching dataKey then activeShape receives payload prop": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Pie /> > rendering > when data is defined but dataKey does not match anything then activeShape is never called": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Pie /> > rendering > should not render customized inactive sectors if there is no active index": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Pie /> > rendering > Don't render any sector when data is empty": "open",
+    "<Pie /> > label > Render customized label when label is set to be a react element": "open",
+    "<Pie /> > label > should pass props to the label function": "open",
+    "<Pie /> > label > Render customized label when label is a function": "open",
+    "<Pie /> > label > Render customized label when label is a React component": "open",
+    "<Pie /> > label > Render customized label line when labelLine is set to be a react element": "open",
+    "<Pie /> > label > Render customized label line when labelLine is set to be a function": "open",
+    "<Pie /> > label > should render label with position=center": "open",
+    "<Pie /> > label > should shift the label left and right with dx and dy": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Pie /> > Tooltip integration > with default tooltip > should start with empty tooltip state": "open",
+    "<Pie /> > Tooltip integration > with default tooltip > should update tooltip state after hovering over a sector": "open",
+    "<Pie /> > Tooltip integration > with default tooltip > should not display tooltip when touchMove is triggered without touching an element": "open",
+    "<Pie /> > Tooltip integration > with default tooltip > should provide touch attributes on sectors": "open",
+    "<Pie /> > Tooltip integration > with default tooltip > should select tooltip payload configuration": "open",
+    "<Pie /> > Tooltip integration > with default tooltip > should show tooltip after touchMove": "open",
+    "<Pie /> > Tooltip integration > with default tooltip > should set active index after touchMove": "open",
+    "<Pie /> > Tooltip integration > with default tooltip > should select active index after touch": "open",
+    "<Pie /> > Tooltip integration > with default tooltip > should select coordinate after touch": "open",
+    "<Pie /> > Tooltip integration > with default tooltip > should select tooltip data": "open",
+    "<Pie /> > Tooltip integration > with default tooltip > should select payload after touching a sector": "open",
+    "<Pie /> > Tooltip integration > with defaultIndex=number > should select tooltip axis": "open",
+    "<Pie /> > Tooltip integration > with defaultIndex=number > should select tooltip axis type": "open",
+    "<Pie /> > Tooltip integration > with defaultIndex=number > should select tooltip axis ID": "open",
+    "<Pie /> > Tooltip integration > with defaultIndex=number > should select unfiltered graphical items": "open",
+    "<Pie /> > Tooltip integration > with defaultIndex=number > should select filtered graphical items": "open",
+    "<Pie /> > Tooltip integration > with defaultIndex=number > should select displayed data": "open",
+    "<Pie /> > Tooltip integration > with defaultIndex=number > should select tooltip axis domain": "open",
+    "<Pie /> > Tooltip integration > with defaultIndex=number > should select tooltip axis domain with nice ticks": "open",
+    "<Pie /> > Tooltip integration > with defaultIndex=number > should select tooltip axis scale": "open",
+    "<Pie /> > Tooltip integration > with defaultIndex=number > should select tooltip ticks": "open",
+    "<Pie /> > Tooltip integration > with defaultIndex=number > should start with tooltip visible": "open",
+    "<Pie /> > Tooltip integration > with defaultIndex=number > should update tooltip state after hovering over a sector": "open",
+    "<Pie /> > keyboard interaction > Tab can focus in and out of the pie chart": "open",
+    "<Pie /> > keyboard interaction > Tab can not focus in and out of the pie chart": "open",
+    "<Pie /> > keyboard interaction > Arrows move between sectors, and show tooltip information with accessibilityLayer": "open",
+    "<Pie /> > keyboard interaction > Arrows move between sectors, wrap around, and escape blurs": "open",
+    "<Pie /> > when data.length <= 1 set force paddingAngle to zero": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Pie /> > state integration > should publish graphical item settings to the state, and update once props change": "open",
+    "<Pie /> > state integration > should report default props with autogenerated ID": "open",
+    "<Pie /> > events > Pie event handlers > should call external handlers": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "<Pie /> > events > should fire onClick event when clicking on a pie sector": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "<Pie /> > events > should fire onMouseOver and onMouseOut events when hovering over a pie sector": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "<Pie /> > events > should fire onTouchMove and onTouchEnd events when touching a pie sector": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "<Pie /> > Coordinates > should allow outerRadius callback to return string": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "<Pie /> > Coordinates > should allow outerRadius callback to return number": {
+      "excluded": "Event handlers on chart elements, never used."
+    }
+  }
 }

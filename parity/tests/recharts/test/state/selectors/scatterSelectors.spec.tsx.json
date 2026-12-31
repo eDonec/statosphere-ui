@@ -1,12 +1,17 @@
 {
   "source": "test/state/selectors/scatterSelectors.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "selectScatterPoints > should return undefined when called out of Recharts context",
-    "selectScatterPoints > should return undefined when called with initial state",
-    "selectScatterPoints > in a chart that does not support Scatter > should return undefined",
-    "selectScatterPoints > when data is defined on Scatter child > should return computed scatter points"
-  ]
+  "cases": {
+    "selectScatterPoints > should return undefined when called out of Recharts context": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "selectScatterPoints > should return undefined when called with initial state": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "selectScatterPoints > in a chart that does not support Scatter > should return undefined": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "selectScatterPoints > when data is defined on Scatter child > should return computed scatter points": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    }
+  }
 }

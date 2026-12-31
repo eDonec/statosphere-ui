@@ -1,3 +1,5 @@
+import { Bar, BarChart, XAxis } from "@statosphere/ui/charts"
+
 import { Badge } from "@statosphere/ui/badge"
 import { Button } from "@statosphere/ui/button"
 import {
@@ -6,6 +8,34 @@ import {
   CardDescription,
   CardTitle,
 } from "@statosphere/ui/card"
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "@statosphere/ui/chart"
+
+const activityData = [
+  { month: "Jan", amount: 40 },
+  { month: "Feb", amount: 55 },
+  { month: "Mar", amount: 35 },
+  { month: "Apr", amount: 60 },
+  { month: "May", amount: 45 },
+  { month: "Jun", amount: 50 },
+  { month: "Jul", amount: 65 },
+  { month: "Aug", amount: 40 },
+  { month: "Sep", amount: 55 },
+  { month: "Oct", amount: 70 },
+  { month: "Nov", amount: 45 },
+  { month: "Dec", amount: 80 },
+]
+
+const chartConfig = {
+  amount: {
+    label: "Activity",
+    color: "var(--chart-2)",
+  },
+} satisfies ChartConfig
 
 export function CardOverview() {
   return (
@@ -31,9 +61,35 @@ export function CardOverview() {
         </CardContent>
       </Card>
       <Card class="col-span-2">
-        <CardContent class="flex items-center justify-between">
-          <CardDescription>Yearly Activity</CardDescription>
-          <Badge variant="secondary">+US$0.25 Daily Cash</Badge>
+        <CardContent class="flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <CardDescription>Yearly Activity</CardDescription>
+            <Badge variant="secondary">+US$0.25 Daily Cash</Badge>
+          </div>
+          <ChartContainer config={chartConfig} class="h-20 w-full">
+            <BarChart
+              data={activityData}
+              margin={{ top: 4, right: 0, bottom: 0, left: 0 }}
+            >
+              <XAxis
+                dataKey="month"
+                tickLine={false}
+                tickMargin={4}
+                axisLine={false}
+                tickFormatter={(v) => String(v).slice(0, 1)}
+                class="text-[10px]"
+              />
+              <ChartTooltip
+                cursor={false}
+                content={<ChartTooltipContent hideLabel />}
+              />
+              <Bar
+                dataKey="amount"
+                fill="var(--color-amount)"
+                radius={[3, 3, 0, 0]}
+              />
+            </BarChart>
+          </ChartContainer>
         </CardContent>
       </Card>
     </div>

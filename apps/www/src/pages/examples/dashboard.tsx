@@ -1,4 +1,5 @@
 import { SidebarInset, SidebarProvider } from "@statosphere/ui/sidebar";
+import { ChartAreaInteractive } from "../../examples-pages/dashboard/chart";
 import { DashboardHeader } from "../../examples-pages/dashboard/header";
 import { SectionCards } from "../../examples-pages/dashboard/section-cards";
 import { DashboardSidebar } from "../../examples-pages/dashboard/sidebar";
@@ -26,6 +27,9 @@ export default function Dashboard() {
               <div class="@container/main flex flex-1 flex-col gap-2">
                 <div class="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
                   <SectionCards />
+                  <div class="px-4 lg:px-6">
+                    <ChartAreaInteractive />
+                  </div>
                   <SectionsTable />
                 </div>
               </div>

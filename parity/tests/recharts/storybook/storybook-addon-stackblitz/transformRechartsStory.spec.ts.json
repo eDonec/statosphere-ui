@@ -1,14 +1,23 @@
 {
   "source": "storybook/storybook-addon-stackblitz/transformRechartsStory.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "transformRechartsStory > should extract the render function from the code snippet and strip the type",
-    "transformRechartsStory > should extract the render function from the code snippet even if the code snippet has } in it",
-    "transformRechartsStory > should remove the play function from the code snippet",
-    "transformRechartsStory > should return the original code if no render function is found",
-    "transformRechartsStory > should split recharts hook inspector component, if it is present",
-    "transformRechartsStory > should transform Brush example"
-  ]
+  "cases": {
+    "transformRechartsStory > should extract the render function from the code snippet and strip the type": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "transformRechartsStory > should extract the render function from the code snippet even if the code snippet has } in it": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "transformRechartsStory > should remove the play function from the code snippet": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "transformRechartsStory > should return the original code if no render function is found": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "transformRechartsStory > should split recharts hook inspector component, if it is present": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "transformRechartsStory > should transform Brush example": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    }
+  }
 }

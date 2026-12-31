@@ -1,29 +1,42 @@
 {
   "source": "test/animation/configUpdate.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "animationFunction > with linear easing > should return function",
-    "animationFunction > with linear easing > should not call render before animation starts",
-    "animationFunction > with linear easing > should not queue any animation frames before start",
-    "animationFunction > with linear easing > should queue an animation frame after starting",
-    "animationFunction > with linear easing > should call render with initial values on first frame, and queue another frame",
-    "animationFunction > with linear easing > should call render with updated values on subsequent frames",
-    "animationFunction > with linear easing > should call render with updated values on subsequent frames when the last tick is not exactly after the animationDuration",
-    "animationFunction > with linear easing > should stop animation when requested",
-    "animationFunction > with spring easing > should return function",
-    "animationFunction > with spring easing > should not call render before animation starts",
-    "animationFunction > with spring easing > should not queue any animation frames before start",
-    "animationFunction > with spring easing > should queue an animation frame after starting",
-    "animationFunction > with spring easing > should call render with initial values on first frame, and queue another frame",
-    "animationFunction > with spring easing > should call render with updated values on subsequent frames",
-    "animationFunction > with spring easing > should call render with updated values on subsequent frames when the last tick is not exactly after the animationDuration",
-    "animationFunction > with spring easing > should stop animation when requested",
-    "animationFunction > linear easing with mocked requestAnimationFrame > should return a function that starts and stops animation",
-    "animationFunction > linear easing with mocked requestAnimationFrame > should use stepperUpdate if easing.isStepper is true",
-    "animationFunction > linear easing with mocked requestAnimationFrame > should use timingUpdate if easing.isStepper is false",
-    "animationFunction > linear easing with mocked requestAnimationFrame > should stop animation when requested",
-    "animationFunction > linear easing with mocked requestAnimationFrame > should call render with correct values"
-  ]
+  "cases": {
+    "animationFunction > with linear easing > should return function": "open",
+    "animationFunction > with linear easing > should not call render before animation starts": "open",
+    "animationFunction > with linear easing > should not queue any animation frames before start": "open",
+    "animationFunction > with linear easing > should queue an animation frame after starting": "open",
+    "animationFunction > with linear easing > should call render with initial values on first frame, and queue another frame": "open",
+    "animationFunction > with linear easing > should call render with updated values on subsequent frames": "open",
+    "animationFunction > with linear easing > should call render with updated values on subsequent frames when the last tick is not exactly after the animationDuration": "open",
+    "animationFunction > with linear easing > should stop animation when requested": "open",
+    "animationFunction > with spring easing > should return function": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "animationFunction > with spring easing > should not call render before animation starts": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "animationFunction > with spring easing > should not queue any animation frames before start": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "animationFunction > with spring easing > should queue an animation frame after starting": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "animationFunction > with spring easing > should call render with initial values on first frame, and queue another frame": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "animationFunction > with spring easing > should call render with updated values on subsequent frames": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "animationFunction > with spring easing > should call render with updated values on subsequent frames when the last tick is not exactly after the animationDuration": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "animationFunction > with spring easing > should stop animation when requested": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "animationFunction > linear easing with mocked requestAnimationFrame > should return a function that starts and stops animation": "open",
+    "animationFunction > linear easing with mocked requestAnimationFrame > should use stepperUpdate if easing.isStepper is true": "open",
+    "animationFunction > linear easing with mocked requestAnimationFrame > should use timingUpdate if easing.isStepper is false": "open",
+    "animationFunction > linear easing with mocked requestAnimationFrame > should stop animation when requested": "open",
+    "animationFunction > linear easing with mocked requestAnimationFrame > should call render with correct values": "open"
+  }
 }

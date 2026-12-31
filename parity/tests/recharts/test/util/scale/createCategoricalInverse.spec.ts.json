@@ -1,18 +1,15 @@
 {
   "source": "test/util/scale/createCategoricalInverse.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "bisect > should return the correct insertion index in an ascending array",
-    "bisect > should return the correct insertion index in a descending array",
-    "bisect > should return 0 when the haystack has two identical elements",
-    "bisect > should return 0 for an empty array",
-    "bisect > should return 0 for a single-element array",
-    "createCategoricalInverse > should return undefined when scale is undefined",
-    "createCategoricalInverse > should return undefined when domain is empty",
-    "createCategoricalInverse > should return undefined when range has less than two elements",
-    "createCategoricalInverse > should return a function that maps pixel values to domain values",
-    "createCategoricalInverse > should use allDataPointsOnAxis if provided"
-  ]
+  "cases": {
+    "bisect > should return the correct insertion index in an ascending array": "open",
+    "bisect > should return the correct insertion index in a descending array": "open",
+    "bisect > should return 0 when the haystack has two identical elements": "open",
+    "bisect > should return 0 for an empty array": "open",
+    "bisect > should return 0 for a single-element array": "open",
+    "createCategoricalInverse > should return undefined when scale is undefined": "open",
+    "createCategoricalInverse > should return undefined when domain is empty": "open",
+    "createCategoricalInverse > should return undefined when range has less than two elements": "open",
+    "createCategoricalInverse > should return a function that maps pixel values to domain values": "open",
+    "createCategoricalInverse > should use allDataPointsOnAxis if provided": "open"
+  }
 }

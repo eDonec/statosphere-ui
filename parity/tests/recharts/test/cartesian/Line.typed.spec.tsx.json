@@ -1,23 +1,50 @@
 {
   "source": "test/cartesian/Line.typed.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "Line with strong typing > with all implicit types > should render Line with correct data and correct dataKey",
-    "Line with strong typing > with all implicit types > should allow using incorrect type dataKey",
-    "Line with strong typing > with all implicit types > should allow using non-existent dataKey",
-    "Line with strong typing > with all implicit types > should allow using dataKey function that returns wrong value",
-    "Line with strong typing > with all implicit types > should allow using dataKey function that accesses non-existent property",
-    "Line with strong typing > with all implicit types > should allow when Line data is matching Line dataKey as string",
-    "Line with strong typing > with all implicit types > should allow when Line data is matching Line dataKey as function",
-    "Line with strong typing > with all implicit types > should allow when Line data is not matching Line dataKey",
-    "Line with strong typing > with explicit Line type parameters > should allow correct dataKey when I type the Line to my data type",
-    "Line with strong typing > with explicit Line type parameters > should allow correct dataKey function when I inline type the dataKey function",
-    "Line with strong typing > with explicit Line type parameters > should allow correct dataKey function when I type the dataKey function",
-    "Line with strong typing > with explicit Line type parameters > should show error if I type the Line explicitly but use wrong dataKey",
-    "Line with strong typing > with explicit Line type parameters > should show error when dataKey is inline typed to return wrong value",
-    "Line with strong typing > with explicit Line type parameters > should show error when dataKey is const typed to return wrong value",
-    "Line event handlers > should allow calling getRelativeCoordinate with the type provided by Recharts event handler"
-  ]
+  "cases": {
+    "Line with strong typing > with all implicit types > should render Line with correct data and correct dataKey": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "Line with strong typing > with all implicit types > should allow using incorrect type dataKey": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "Line with strong typing > with all implicit types > should allow using non-existent dataKey": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "Line with strong typing > with all implicit types > should allow using dataKey function that returns wrong value": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "Line with strong typing > with all implicit types > should allow using dataKey function that accesses non-existent property": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "Line with strong typing > with all implicit types > should allow when Line data is matching Line dataKey as string": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "Line with strong typing > with all implicit types > should allow when Line data is matching Line dataKey as function": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "Line with strong typing > with all implicit types > should allow when Line data is not matching Line dataKey": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "Line with strong typing > with explicit Line type parameters > should allow correct dataKey when I type the Line to my data type": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "Line with strong typing > with explicit Line type parameters > should allow correct dataKey function when I inline type the dataKey function": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "Line with strong typing > with explicit Line type parameters > should allow correct dataKey function when I type the dataKey function": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "Line with strong typing > with explicit Line type parameters > should show error if I type the Line explicitly but use wrong dataKey": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "Line with strong typing > with explicit Line type parameters > should show error when dataKey is inline typed to return wrong value": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "Line with strong typing > with explicit Line type parameters > should show error when dataKey is const typed to return wrong value": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "Line event handlers > should allow calling getRelativeCoordinate with the type provided by Recharts event handler": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    }
+  }
 }

@@ -1,32 +1,71 @@
 {
   "source": "test/state/selectors/selectBarRectangles.stackOffset.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=none > should render bars",
-    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=none > should select rectangles for first bar",
-    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=none > should select rectangles for second bar",
-    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=none > should select rectangles for third bar",
-    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=none > selectBarPosition",
-    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=none > selectStackedDataOfItem",
-    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=none > selectDisplayedStackedData",
-    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=none > getStackedData",
-    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=sign > should render bars",
-    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=sign > should select rectangles for first bar",
-    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=sign > should select rectangles for second bar",
-    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=sign > should select rectangles for third bar",
-    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=sign > selectBarPosition",
-    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=sign > selectStackedDataOfItem",
-    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=sign > selectDisplayedStackedData",
-    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=sign > getStackedData",
-    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=positive > should render bars",
-    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=positive > should select rectangles for first bar",
-    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=positive > should select rectangles for second bar",
-    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=positive > should select rectangles for third bar",
-    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=positive > selectBarPosition",
-    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=positive > selectStackedDataOfItem",
-    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=positive > selectDisplayedStackedData",
-    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=positive > getStackedData"
-  ]
+  "cases": {
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=none > should render bars": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=none > should select rectangles for first bar": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=none > should select rectangles for second bar": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=none > should select rectangles for third bar": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=none > selectBarPosition": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=none > selectStackedDataOfItem": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=none > selectDisplayedStackedData": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=none > getStackedData": "open",
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=sign > should render bars": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=sign > should select rectangles for first bar": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=sign > should select rectangles for second bar": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=sign > should select rectangles for third bar": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=sign > selectBarPosition": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=sign > selectStackedDataOfItem": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=sign > selectDisplayedStackedData": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=sign > getStackedData": "open",
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=positive > should render bars": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=positive > should select rectangles for first bar": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=positive > should select rectangles for second bar": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=positive > should select rectangles for third bar": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=positive > selectBarPosition": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=positive > selectStackedDataOfItem": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=positive > selectDisplayedStackedData": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "stackOffset=sign with all positive numbers should behave the same as stackOffset=none > in chart with stackOffset=positive > getStackedData": "open"
+  }
 }

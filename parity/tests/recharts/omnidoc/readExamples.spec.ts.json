@@ -1,15 +1,26 @@
 {
   "source": "omnidoc/readExamples.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "ExampleReader > should find examples for AreaChart",
-    "ExampleReader > should find examples for a prop",
-    "ExampleReader > should find examples for YAxis",
-    "ExampleReader > should find examples for YAxis width prop",
-    "ExampleReader > should find examples for LineChart from API examples",
-    "ExampleReader > should find examples for useChartWidth",
-    "ExampleReader > should find examples for a type"
-  ]
+  "cases": {
+    "ExampleReader > should find examples for AreaChart": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "ExampleReader > should find examples for a prop": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "ExampleReader > should find examples for YAxis": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "ExampleReader > should find examples for YAxis width prop": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "ExampleReader > should find examples for LineChart from API examples": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "ExampleReader > should find examples for useChartWidth": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "ExampleReader > should find examples for a type": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    }
+  }
 }

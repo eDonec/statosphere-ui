@@ -1,11 +1,14 @@
 {
   "source": "test/util/payload/getUniqPayload.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "getUniqPayload > should return payload as-is if iteratee is false",
-    "getUniqPayload > should use defaultUniqBy parameter if iteratee is true",
-    "getUniqPayload > should use iteratee if it is a function"
-  ]
+  "cases": {
+    "getUniqPayload > should return payload as-is if iteratee is false": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "getUniqPayload > should use defaultUniqBy parameter if iteratee is true": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "getUniqPayload > should use iteratee if it is a function": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    }
+  }
 }

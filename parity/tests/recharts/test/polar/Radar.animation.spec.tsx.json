@@ -1,27 +1,26 @@
 {
   "source": "test/polar/Radar.animation.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "Radar animation > with isAnimationActive=false > should render one path without animation",
-    "Radar animation > with isAnimationActive=false > should render dots without animation",
-    "Radar animation > with isAnimationActive=false > should render path at the final radius",
-    "Radar animation > with isAnimationActive=false > should not call animation start or end callbacks",
-    "Radar animation > initial animation with simple props > should render dots with initial animation",
-    "Radar animation > initial animation with simple props > should render points radii with animation",
-    "Radar animation > initial animation with simple props > should render polygons with animation",
-    "Radar animation > when changing dataKey prop > should animate the radar radii",
-    "Radar animation > when changing dataKey prop > should animate the radar polygons",
-    "Radar animation > when changing dataKey prop > should animate the radar dots",
-    "Radar animation > when the Radar has a key prop to force re-animation > should re-run the initial radii animation from the beginning",
-    "Radar animation > when the Radar has a key prop to force re-animation > should re-run the initial polygon animation from the beginning",
-    "Radar animation > when the Radar has a key prop to force re-animation > should re-run the initial dot animation from the beginning",
-    "Radar animation > tests that change data array > should animate radii from 3 to 2 points",
-    "Radar animation > tests that change data array > should animate polygons from 3 to 2 points",
-    "Radar animation > tests that change data array > should animate dots from 3 to 2 points",
-    "Radar animation > when the radar element hides during the animation > should animate polygons from the start again",
-    "Radar animation > when the radar element hides during the animation > should animate dots from the start again",
-    "Radar animation > when the radar element hides during the animation > should animate radii from the start again"
-  ]
+  "cases": {
+    "Radar animation > with isAnimationActive=false > should render one path without animation": "open",
+    "Radar animation > with isAnimationActive=false > should render dots without animation": "open",
+    "Radar animation > with isAnimationActive=false > should render path at the final radius": "open",
+    "Radar animation > with isAnimationActive=false > should not call animation start or end callbacks": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "Radar animation > initial animation with simple props > should render dots with initial animation": "open",
+    "Radar animation > initial animation with simple props > should render points radii with animation": "open",
+    "Radar animation > initial animation with simple props > should render polygons with animation": "open",
+    "Radar animation > when changing dataKey prop > should animate the radar radii": "open",
+    "Radar animation > when changing dataKey prop > should animate the radar polygons": "open",
+    "Radar animation > when changing dataKey prop > should animate the radar dots": "open",
+    "Radar animation > when the Radar has a key prop to force re-animation > should re-run the initial radii animation from the beginning": "open",
+    "Radar animation > when the Radar has a key prop to force re-animation > should re-run the initial polygon animation from the beginning": "open",
+    "Radar animation > when the Radar has a key prop to force re-animation > should re-run the initial dot animation from the beginning": "open",
+    "Radar animation > tests that change data array > should animate radii from 3 to 2 points": "open",
+    "Radar animation > tests that change data array > should animate polygons from 3 to 2 points": "open",
+    "Radar animation > tests that change data array > should animate dots from 3 to 2 points": "open",
+    "Radar animation > when the radar element hides during the animation > should animate polygons from the start again": "open",
+    "Radar animation > when the radar element hides during the animation > should animate dots from the start again": "open",
+    "Radar animation > when the radar element hides during the animation > should animate radii from the start again": "open"
+  }
 }

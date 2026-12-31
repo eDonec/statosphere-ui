@@ -56,7 +56,7 @@ function* tags(text: string): Generator<[name: string, props: string[]]> {
   }
 }
 
-const excluded = new Set(["message", "message-scroller", "bubble", "attachment", "marker", "trace", "questionnaire", "chart"]);
+const excluded = new Set(["message", "message-scroller", "bubble", "attachment", "marker", "trace", "questionnaire"]);
 const theirs = new Map<string, string[]>();
 for (const file of files(`${shadcn}registry/bases/base/ui`, ".tsx")) {
   const component = file.split("/").at(-1)!.slice(0, -4);

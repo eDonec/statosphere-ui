@@ -1,18 +1,23 @@
 {
   "source": "test-vr/tests/Label.spec-vr.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "XAxis > Label",
-    "YAxis > Label",
-    "ReferenceArea > Label",
-    "ReferenceDot > Label",
-    "ReferenceLine > Label",
-    "RadarChart > Label",
-    "PolarRadiusAxis > Label",
-    "PolarAngleAxis > Label",
-    "PieChart > Label",
-    "Pie > Label"
-  ]
+  "cases": {
+    "XAxis > Label": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "YAxis > Label": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "ReferenceArea > Label": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "ReferenceDot > Label": "open",
+    "ReferenceLine > Label": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "RadarChart > Label": "open",
+    "PolarRadiusAxis > Label": "open",
+    "PolarAngleAxis > Label": "open",
+    "PieChart > Label": "open",
+    "Pie > Label": "open"
+  }
 }

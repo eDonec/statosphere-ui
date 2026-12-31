@@ -1,32 +1,43 @@
 {
   "source": "test/chart/RadialBarChart.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "<RadialBarChart /> > Renders sectors in simple RadialBarChart",
-    "<RadialBarChart /> > Renders bigger sectors with larger barSize",
-    "<RadialBarChart /> > re-renders when barSize prop changes",
-    "<RadialBarChart /> > Adds className when set on radial bar and radial bar background",
-    "<RadialBarChart /> > Don't renders any sectors when no RadialBar is added",
-    "<RadialBarChart /> > Don't renders any sectors when width is 0",
-    "<RadialBarChart /> > Don't renders any sectors when height is 0",
-    "<RadialBarChart /> > Renders sectors when barSize is not specified",
-    "<RadialBarChart /> > Renders 7 sectors in simple RadialBarChart",
-    "<RadialBarChart /> > Renders 7 customized shape when shape is set to be a react element",
-    "<RadialBarChart /> > Renders 7 customized shape when shape is set to be a function",
-    "<RadialBarChart /> > Renders 7 legend item when add a Legend element",
-    "<RadialBarChart /> > Renders tooltip when add a Tooltip element",
-    "<RadialBarChart /> > Renders Cell children component className prop",
-    "<RadialBarChart /> > Renders customized active shape when activeShape set to be a function",
-    "<RadialBarChart /> > Renders customized active bar when activeBar set to be a ReactElement",
-    "<RadialBarChart /> > Renders customized active bar when activeBar is set to be a truthy boolean",
-    "<RadialBarChart /> > Does not render customized active bar when activeBar set to be a falsy boolean",
-    "<RadialBarChart /> > Renders customized active bar when activeBar set to be an object",
-    "<RadialBarChart /> > RadialBarChart layout context > should provide viewBox",
-    "<RadialBarChart /> > RadialBarChart layout context > should provide clipPathId",
-    "<RadialBarChart /> > RadialBarChart layout context > should provide width",
-    "<RadialBarChart /> > RadialBarChart layout context > should provide height",
-    "<RadialBarChart /> > RadialBarChart layout context > renders background in the exact same position as foreground"
-  ]
+  "cases": {
+    "<RadialBarChart /> > Renders sectors in simple RadialBarChart": "open",
+    "<RadialBarChart /> > Renders bigger sectors with larger barSize": "open",
+    "<RadialBarChart /> > re-renders when barSize prop changes": "open",
+    "<RadialBarChart /> > Adds className when set on radial bar and radial bar background": "open",
+    "<RadialBarChart /> > Don't renders any sectors when no RadialBar is added": "open",
+    "<RadialBarChart /> > Don't renders any sectors when width is 0": "open",
+    "<RadialBarChart /> > Don't renders any sectors when height is 0": "open",
+    "<RadialBarChart /> > Renders sectors when barSize is not specified": "open",
+    "<RadialBarChart /> > Renders 7 sectors in simple RadialBarChart": "open",
+    "<RadialBarChart /> > Renders 7 customized shape when shape is set to be a react element": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<RadialBarChart /> > Renders 7 customized shape when shape is set to be a function": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<RadialBarChart /> > Renders 7 legend item when add a Legend element": "open",
+    "<RadialBarChart /> > Renders tooltip when add a Tooltip element": "open",
+    "<RadialBarChart /> > Renders Cell children component className prop": "open",
+    "<RadialBarChart /> > Renders customized active shape when activeShape set to be a function": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<RadialBarChart /> > Renders customized active bar when activeBar set to be a ReactElement": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<RadialBarChart /> > Renders customized active bar when activeBar is set to be a truthy boolean": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<RadialBarChart /> > Does not render customized active bar when activeBar set to be a falsy boolean": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<RadialBarChart /> > Renders customized active bar when activeBar set to be an object": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<RadialBarChart /> > RadialBarChart layout context > should provide viewBox": "open",
+    "<RadialBarChart /> > RadialBarChart layout context > should provide clipPathId": "open",
+    "<RadialBarChart /> > RadialBarChart layout context > should provide width": "open",
+    "<RadialBarChart /> > RadialBarChart layout context > should provide height": "open",
+    "<RadialBarChart /> > RadialBarChart layout context > renders background in the exact same position as foreground": "open"
+  }
 }

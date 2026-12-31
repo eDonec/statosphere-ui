@@ -1,12 +1,17 @@
 {
   "source": "test/helper/consoleWarningToError.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "consoleWarningToError > should throw on console.warn if it is not included in IGNORE list",
-    "consoleWarningToError > should suppress warnings that match IGNORE_WARNINGS substring",
-    "consoleWarningToError > should allow RegExp patterns",
-    "consoleWarningToError > should handle console.error similarly"
-  ]
+  "cases": {
+    "consoleWarningToError > should throw on console.warn if it is not included in IGNORE list": {
+      "excluded": "Tests a helper of Recharts' own test suite."
+    },
+    "consoleWarningToError > should suppress warnings that match IGNORE_WARNINGS substring": {
+      "excluded": "Tests a helper of Recharts' own test suite."
+    },
+    "consoleWarningToError > should allow RegExp patterns": {
+      "excluded": "Tests a helper of Recharts' own test suite."
+    },
+    "consoleWarningToError > should handle console.error similarly": {
+      "excluded": "Tests a helper of Recharts' own test suite."
+    }
+  }
 }

@@ -1,12 +1,13 @@
 {
   "source": "test/state/selectors/pieSelectors.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "selectPieSectors > should return undefined when called out of Recharts context",
-    "selectPieSectors > should return undefined when called with initial state",
-    "selectPieSectors > after interaction > should return new data",
-    "PieSectorData and PieSectorDataItem type should include data properties > should include custom data properties in PieSectorDataItem"
-  ]
+  "cases": {
+    "selectPieSectors > should return undefined when called out of Recharts context": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectPieSectors > should return undefined when called with initial state": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectPieSectors > after interaction > should return new data": "open",
+    "PieSectorData and PieSectorDataItem type should include data properties > should include custom data properties in PieSectorDataItem": "open"
+  }
 }

@@ -1,12 +1,13 @@
 {
   "source": "test/state/selectors/areaSelectors.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "selectArea > should return undefined when called out of Recharts context",
-    "selectArea > should return undefined when called with initial state",
-    "selectArea > when in Area chart > should return points and baseline and inRange, and stay stable after re-render",
-    "selectArea > after re-render with different dataKey > should select one more time"
-  ]
+  "cases": {
+    "selectArea > should return undefined when called out of Recharts context": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectArea > should return undefined when called with initial state": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectArea > when in Area chart > should return points and baseline and inRange, and stay stable after re-render": "open",
+    "selectArea > after re-render with different dataKey > should select one more time": "open"
+  }
 }

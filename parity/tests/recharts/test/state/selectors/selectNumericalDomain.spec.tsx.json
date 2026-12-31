@@ -1,11 +1,12 @@
 {
   "source": "test/state/selectors/selectNumericalDomain.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "selectNumericalDomain > should return undefined when called out of Recharts context",
-    "selectNumericalDomain > should return undefined when called with initial state",
-    "selectNumericalDomain > should be stable between renders"
-  ]
+  "cases": {
+    "selectNumericalDomain > should return undefined when called out of Recharts context": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectNumericalDomain > should return undefined when called with initial state": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectNumericalDomain > should be stable between renders": "open"
+  }
 }

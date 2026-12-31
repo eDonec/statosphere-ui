@@ -1,25 +1,56 @@
 {
   "source": "test/cartesian/Scatter.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "<Scatter /> > Render symbols in a simple Scatter",
-    "<Scatter /> > Can render in custom component",
-    "<Scatter /> > Don't render any symbols when data is empty",
-    "<Scatter /> > Render customized symbols when shape is set to be a ReactElement",
-    "<Scatter /> > Render customized symbols when shape is set to be a function",
-    "<Scatter /> > Render customized line when line is set to be a ReactElement",
-    "<Scatter /> > Render customized line when line is set to be a function",
-    "<Scatter /> > mouse enter or mouse leave a symbol",
-    "<Scatter /> > should implicitly read `fill` property from the data array but not `name`",
-    "<Scatter /> > with explicit ID prop > should pass id prop to an element in the DOM",
-    "<Scatter /> > with explicit ID prop > should set the ID on the clipPath, if it needs clipping",
-    "<Scatter /> > state integration > should publish its configuration to redux store, and update it when the props change",
-    "<Scatter /> > events > should fire onClick event when clicking on a scatter point",
-    "<Scatter /> > events > should fire onMouseOver and onMouseOut events when hovering over a scatter point",
-    "<Scatter /> > events > should fire onTouchMove and onTouchEnd events when touching a scatter point",
-    "<Scatter /> > Tooltip integration > should return tooltip payload",
-    "<Scatter /> > Tooltip integration > Multiple Scatter components tooltip filtering > should only show tooltip data from the hovered Scatter component"
-  ]
+  "cases": {
+    "<Scatter /> > Render symbols in a simple Scatter": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "<Scatter /> > Can render in custom component": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "<Scatter /> > Don't render any symbols when data is empty": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "<Scatter /> > Render customized symbols when shape is set to be a ReactElement": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "<Scatter /> > Render customized symbols when shape is set to be a function": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "<Scatter /> > Render customized line when line is set to be a ReactElement": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "<Scatter /> > Render customized line when line is set to be a function": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "<Scatter /> > mouse enter or mouse leave a symbol": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "<Scatter /> > should implicitly read `fill` property from the data array but not `name`": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "<Scatter /> > with explicit ID prop > should pass id prop to an element in the DOM": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "<Scatter /> > with explicit ID prop > should set the ID on the clipPath, if it needs clipping": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "<Scatter /> > state integration > should publish its configuration to redux store, and update it when the props change": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "<Scatter /> > events > should fire onClick event when clicking on a scatter point": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "<Scatter /> > events > should fire onMouseOver and onMouseOut events when hovering over a scatter point": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "<Scatter /> > events > should fire onTouchMove and onTouchEnd events when touching a scatter point": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "<Scatter /> > Tooltip integration > should return tooltip payload": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "<Scatter /> > Tooltip integration > Multiple Scatter components tooltip filtering > should only show tooltip data from the hovered Scatter component": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    }
+  }
 }

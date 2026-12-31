@@ -1,9 +1,8 @@
 {
   "source": "test-vr/tests/Bar.6192.spec-vr.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "ComposedChart with stacked Area and Bar"
-  ]
+  "cases": {
+    "ComposedChart with stacked Area and Bar": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

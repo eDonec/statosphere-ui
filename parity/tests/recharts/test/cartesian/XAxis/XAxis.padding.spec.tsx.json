@@ -1,38 +1,95 @@
 {
   "source": "test/cartesian/XAxis/XAxis.padding.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "XAxis padding > Render Bars with gap",
-    "XAxis padding > Render Bars with gap in 10000 width chart",
-    "XAxis padding > Render Bars with no gap",
-    "XAxis padding > Render Bars with custom gap",
-    "XAxis padding > Render Bars with padding on the left",
-    "XAxis padding > Render Bars with padding on the right",
-    "XAxis padding > padding: gap > renders 3 ticks when tickCount=3",
-    "XAxis padding > padding: gap > renders 5 ticks when tickCount=5",
-    "XAxis padding > padding: gap > renders 7 ticks when tickCount=7",
-    "XAxis padding > padding: gap > renders 11 ticks when tickCount=11",
-    "XAxis padding > padding: gap > renders 13 ticks when tickCount=13",
-    "XAxis padding > padding: gap > renders 17 ticks when tickCount=17",
-    "XAxis padding > padding: gap > renders 17 ticks when tickCount=19",
-    "XAxis padding > padding: gap > renders 28 ticks when tickCount=29",
-    "XAxis padding > padding: no-gap > renders 3 ticks when tickCount=3",
-    "XAxis padding > padding: no-gap > renders 5 ticks when tickCount=5",
-    "XAxis padding > padding: no-gap > renders 7 ticks when tickCount=7",
-    "XAxis padding > padding: no-gap > renders 11 ticks when tickCount=11",
-    "XAxis padding > padding: no-gap > renders 13 ticks when tickCount=13",
-    "XAxis padding > padding: no-gap > renders 17 ticks when tickCount=17",
-    "XAxis padding > padding: no-gap > renders 17 ticks when tickCount=19",
-    "XAxis padding > padding: no-gap > renders 28 ticks when tickCount=29",
-    "XAxis padding > padding: { left: 3, right: 5 } > renders 3 ticks when tickCount=3",
-    "XAxis padding > padding: { left: 3, right: 5 } > renders 5 ticks when tickCount=5",
-    "XAxis padding > padding: { left: 3, right: 5 } > renders 7 ticks when tickCount=7",
-    "XAxis padding > padding: { left: 3, right: 5 } > renders 11 ticks when tickCount=11",
-    "XAxis padding > padding: { left: 3, right: 5 } > renders 13 ticks when tickCount=13",
-    "XAxis padding > padding: { left: 3, right: 5 } > renders 17 ticks when tickCount=17",
-    "XAxis padding > padding: { left: 3, right: 5 } > renders 17 ticks when tickCount=19",
-    "XAxis padding > padding: { left: 3, right: 5 } > renders 28 ticks when tickCount=29"
-  ]
+  "cases": {
+    "XAxis padding > Render Bars with gap": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "XAxis padding > Render Bars with gap in 10000 width chart": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "XAxis padding > Render Bars with no gap": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "XAxis padding > Render Bars with custom gap": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "XAxis padding > Render Bars with padding on the left": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "XAxis padding > Render Bars with padding on the right": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "XAxis padding > padding: gap > renders 3 ticks when tickCount=3": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "XAxis padding > padding: gap > renders 5 ticks when tickCount=5": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "XAxis padding > padding: gap > renders 7 ticks when tickCount=7": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "XAxis padding > padding: gap > renders 11 ticks when tickCount=11": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "XAxis padding > padding: gap > renders 13 ticks when tickCount=13": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "XAxis padding > padding: gap > renders 17 ticks when tickCount=17": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "XAxis padding > padding: gap > renders 17 ticks when tickCount=19": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "XAxis padding > padding: gap > renders 28 ticks when tickCount=29": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "XAxis padding > padding: no-gap > renders 3 ticks when tickCount=3": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "XAxis padding > padding: no-gap > renders 5 ticks when tickCount=5": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "XAxis padding > padding: no-gap > renders 7 ticks when tickCount=7": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "XAxis padding > padding: no-gap > renders 11 ticks when tickCount=11": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "XAxis padding > padding: no-gap > renders 13 ticks when tickCount=13": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "XAxis padding > padding: no-gap > renders 17 ticks when tickCount=17": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "XAxis padding > padding: no-gap > renders 17 ticks when tickCount=19": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "XAxis padding > padding: no-gap > renders 28 ticks when tickCount=29": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "XAxis padding > padding: { left: 3, right: 5 } > renders 3 ticks when tickCount=3": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "XAxis padding > padding: { left: 3, right: 5 } > renders 5 ticks when tickCount=5": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "XAxis padding > padding: { left: 3, right: 5 } > renders 7 ticks when tickCount=7": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "XAxis padding > padding: { left: 3, right: 5 } > renders 11 ticks when tickCount=11": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "XAxis padding > padding: { left: 3, right: 5 } > renders 13 ticks when tickCount=13": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "XAxis padding > padding: { left: 3, right: 5 } > renders 17 ticks when tickCount=17": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "XAxis padding > padding: { left: 3, right: 5 } > renders 17 ticks when tickCount=19": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "XAxis padding > padding: { left: 3, right: 5 } > renders 28 ticks when tickCount=29": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

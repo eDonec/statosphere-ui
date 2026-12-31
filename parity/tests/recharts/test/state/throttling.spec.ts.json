@@ -1,17 +1,16 @@
 {
   "source": "test/state/throttling.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "Throttling Middleware > mouseMoveMiddleware > should use RAF by default",
-    "Throttling Middleware > mouseMoveMiddleware > should use setTimeout when throttleDelay is a number",
-    "Throttling Middleware > mouseMoveMiddleware > should run synchronously when throttledEvents does not include mousemove",
-    "Throttling Middleware > mouseMoveMiddleware > should run synchronously when throttledEvents is empty",
-    "Throttling Middleware > mouseMoveMiddleware > should throttle mousemove events (not debounce) when throttleDelay is a number",
-    "Throttling Middleware > keyboardEventsMiddleware > should throttle keydown events (not debounce) when throttleDelay is a number",
-    "Throttling Middleware > externalEventsMiddleware > should execute first event immediately (leading edge) when throttleDelay is a number",
-    "Throttling Middleware > externalEventsMiddleware > should throttle click event (leading + trailing) when configured",
-    "Throttling Middleware > externalEventsMiddleware > should NOT throttle click event when not in allowlist"
-  ]
+  "cases": {
+    "Throttling Middleware > mouseMoveMiddleware > should use RAF by default": "open",
+    "Throttling Middleware > mouseMoveMiddleware > should use setTimeout when throttleDelay is a number": "open",
+    "Throttling Middleware > mouseMoveMiddleware > should run synchronously when throttledEvents does not include mousemove": "open",
+    "Throttling Middleware > mouseMoveMiddleware > should run synchronously when throttledEvents is empty": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "Throttling Middleware > mouseMoveMiddleware > should throttle mousemove events (not debounce) when throttleDelay is a number": "open",
+    "Throttling Middleware > keyboardEventsMiddleware > should throttle keydown events (not debounce) when throttleDelay is a number": "open",
+    "Throttling Middleware > externalEventsMiddleware > should execute first event immediately (leading edge) when throttleDelay is a number": "open",
+    "Throttling Middleware > externalEventsMiddleware > should throttle click event (leading + trailing) when configured": "open",
+    "Throttling Middleware > externalEventsMiddleware > should NOT throttle click event when not in allowlist": "open"
+  }
 }

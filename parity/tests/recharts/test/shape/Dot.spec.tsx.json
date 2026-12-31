@@ -1,13 +1,12 @@
 {
   "source": "test/shape/Dot.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "<Dot /> > Render 1 circle in simple Dot",
-    "<Dot /> > Don't Render any circle when cx is invalid",
-    "<Dot /> > Don't Render any circle when cy is invalid",
-    "<Dot /> > Don't Render any circle when r is invalid",
-    "<Dot /> > does not pass event handler props to circle"
-  ]
+  "cases": {
+    "<Dot /> > Render 1 circle in simple Dot": "open",
+    "<Dot /> > Don't Render any circle when cx is invalid": "open",
+    "<Dot /> > Don't Render any circle when cy is invalid": "open",
+    "<Dot /> > Don't Render any circle when r is invalid": "open",
+    "<Dot /> > does not pass event handler props to circle": {
+      "excluded": "Event handlers on chart elements, never used."
+    }
+  }
 }

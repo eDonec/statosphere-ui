@@ -1,12 +1,17 @@
 {
   "source": "test/cartesian/ReferenceArea.typed.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "ReferenceArea with strong typing > with all implicit types > should render ReferenceArea with implicit coordinate types",
-    "ReferenceArea with strong typing > with explicit ReferenceArea type parameters > should allow matching explicit coordinate types",
-    "ReferenceArea with strong typing > with explicit ReferenceArea type parameters > should show errors when explicit coordinate types do not match",
-    "ReferenceArea event handlers > should allow calling getRelativeCoordinate with the type provided by Recharts event handler"
-  ]
+  "cases": {
+    "ReferenceArea with strong typing > with all implicit types > should render ReferenceArea with implicit coordinate types": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "ReferenceArea with strong typing > with explicit ReferenceArea type parameters > should allow matching explicit coordinate types": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "ReferenceArea with strong typing > with explicit ReferenceArea type parameters > should show errors when explicit coordinate types do not match": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "ReferenceArea event handlers > should allow calling getRelativeCoordinate with the type provided by Recharts event handler": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    }
+  }
 }

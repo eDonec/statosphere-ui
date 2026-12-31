@@ -1,28 +1,31 @@
 {
   "source": "test/animation/easing.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "configBezier > should return a cubic-bezier function when given four numbers",
-    "configBezier > should create bezier function from string input",
-    "configBezier > should create bezier function from string input with spaces",
-    "configBezier > should create linear bezier function",
-    "configBezier > should create ease bezier function",
-    "configBezier > should create ease-in bezier function",
-    "configBezier > should create ease-out bezier function",
-    "configBezier > should create ease-in-out bezier function",
-    "configBezier > should handle extreme bezier curves requiring value clamping",
-    "configBezier > should handle bezier curves with numerical instability requiring value clamping",
-    "configBezier > should handle bezier curves with negative values during calculation",
-    "configBezier > should return linear easing function if the input is not a known function",
-    "configSpring > should return a stepper function with default config",
-    "configSpring > should handle custom config",
-    "configSpring > should settle at destination with zero velocity",
-    "configEasing > should return the correct bezier function for named easing",
-    "configEasing > should return stepper function",
-    "configEasing > should handle cubic-bezier input",
-    "configEasing > should return null for invalid inputs",
-    "configEasing > should handle function inputs"
-  ]
+  "cases": {
+    "configBezier > should return a cubic-bezier function when given four numbers": "open",
+    "configBezier > should create bezier function from string input": "open",
+    "configBezier > should create bezier function from string input with spaces": "open",
+    "configBezier > should create linear bezier function": "open",
+    "configBezier > should create ease bezier function": "open",
+    "configBezier > should create ease-in bezier function": "open",
+    "configBezier > should create ease-out bezier function": "open",
+    "configBezier > should create ease-in-out bezier function": "open",
+    "configBezier > should handle extreme bezier curves requiring value clamping": "open",
+    "configBezier > should handle bezier curves with numerical instability requiring value clamping": "open",
+    "configBezier > should handle bezier curves with negative values during calculation": "open",
+    "configBezier > should return linear easing function if the input is not a known function": "open",
+    "configSpring > should return a stepper function with default config": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "configSpring > should handle custom config": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "configSpring > should settle at destination with zero velocity": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "configEasing > should return the correct bezier function for named easing": "open",
+    "configEasing > should return stepper function": "open",
+    "configEasing > should handle cubic-bezier input": "open",
+    "configEasing > should return null for invalid inputs": "open",
+    "configEasing > should handle function inputs": "open"
+  }
 }

@@ -1,33 +1,80 @@
 {
   "source": "omnidoc/generateApiDoc.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "simplifyOneType > should return basic types as is",
-    "simplifyOneType > should preserve capitalized types (custom interfaces/types)",
-    "simplifyOneType > should simplify complex object types to Object when not inline",
-    "simplifyOneType > should preserve inline object types when isInline is true",
-    "simplifyOneType > should simplify arrays",
-    "simplifyOneType > should simplify functions",
-    "simplifyOneType > should simplify React types",
-    "simplifyOneType > should handle import types by extracting the name",
-    "simplifyOneType > should remove readonly modifier",
-    "simplifyOneType > should remove outer parentheses",
-    "processInlineLinks > should convert {@link url} to HTML anchor tag",
-    "processInlineLinks > should convert {@link url text} to HTML anchor tag with custom text",
-    "processInlineLinks > should handle {@ link} with space after @ symbol",
-    "processInlineLinks > should convert multiple inline links",
-    "processInlineLinks > should leave text without links unchanged",
-    "processInlineLinks > should convert {@link ComponentName} to LinkToApi for known Recharts components",
-    "processInlineLinks > should handle multiple component links in the same text",
-    "processInlineLinks > should not convert {@link ComponentName} if it is not a Recharts component",
-    "generateApiDoc > should include component-level links from @see tags",
-    "generateApiDoc > should not include links for components without @see or @link tags",
-    "generateApiDoc > should convert inline {@link} tags to HTML anchor tags in component description",
-    "generateApiDoc > should convert inline {@link} tags to HTML anchor tags in prop description",
-    "generateApiDoc > should include return value in API doc for hooks",
-    "generateApiDoc > should include arguments as props for useXAxisDomain",
-    "generateApiDoc > should include examples from ExampleReader"
-  ]
+  "cases": {
+    "simplifyOneType > should return basic types as is": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "simplifyOneType > should preserve capitalized types (custom interfaces/types)": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "simplifyOneType > should simplify complex object types to Object when not inline": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "simplifyOneType > should preserve inline object types when isInline is true": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "simplifyOneType > should simplify arrays": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "simplifyOneType > should simplify functions": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "simplifyOneType > should simplify React types": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "simplifyOneType > should handle import types by extracting the name": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "simplifyOneType > should remove readonly modifier": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "simplifyOneType > should remove outer parentheses": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "processInlineLinks > should convert {@link url} to HTML anchor tag": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "processInlineLinks > should convert {@link url text} to HTML anchor tag with custom text": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "processInlineLinks > should handle {@ link} with space after @ symbol": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "processInlineLinks > should convert multiple inline links": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "processInlineLinks > should leave text without links unchanged": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "processInlineLinks > should convert {@link ComponentName} to LinkToApi for known Recharts components": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "processInlineLinks > should handle multiple component links in the same text": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "processInlineLinks > should not convert {@link ComponentName} if it is not a Recharts component": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "generateApiDoc > should include component-level links from @see tags": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "generateApiDoc > should not include links for components without @see or @link tags": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "generateApiDoc > should convert inline {@link} tags to HTML anchor tags in component description": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "generateApiDoc > should convert inline {@link} tags to HTML anchor tags in prop description": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "generateApiDoc > should include return value in API doc for hooks": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "generateApiDoc > should include arguments as props for useXAxisDomain": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "generateApiDoc > should include examples from ExampleReader": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    }
+  }
 }

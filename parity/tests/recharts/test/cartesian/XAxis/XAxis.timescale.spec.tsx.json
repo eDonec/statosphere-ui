@@ -1,10 +1,11 @@
 {
   "source": "test/cartesian/XAxis/XAxis.timescale.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "time scale > should render ticks of when XAxis.scale=time",
-    "time scale > should render ticks of when the scale of XAxis is a function"
-  ]
+  "cases": {
+    "time scale > should render ticks of when XAxis.scale=time": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "time scale > should render ticks of when the scale of XAxis is a function": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

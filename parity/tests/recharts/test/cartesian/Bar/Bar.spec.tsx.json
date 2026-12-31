@@ -1,127 +1,262 @@
 {
   "source": "test/cartesian/Bar/Bar.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "<Bar /> as a child of ComposedChart > should render rectangles in horizontal Bar",
-    "<Bar /> as a child of ComposedChart > should render rectangles when wrapped in custom Component",
-    "<Bar /> as a child of ComposedChart > should render rectangles in vertical Bar",
-    "<Bar /> as a child of ComposedChart > Don't render any rectangle when data is empty",
-    "<Bar /> as a child of ComposedChart > with explicit ID prop > should pass id prop to an element in the DOM",
-    "<Bar /> as a child of ComposedChart > with explicit ID prop > should set the ID on the clipPath, if it needs clipping",
-    "<Bar /> as a child of ComposedChart > barSize > should make bars wider in horizontal chart",
-    "<Bar /> as a child of ComposedChart > barSize > should make bars narrower in horizontal chart",
-    "<Bar /> as a child of ComposedChart > barSize > should make bars taller in vertical chart",
-    "<Bar /> as a child of ComposedChart > barSize > should make bars shorter in vertical chart",
-    "<Bar /> as a child of ComposedChart > maxBarSize > should do nothing if bars are already smaller than the maxBarSize",
-    "<Bar /> as a child of ComposedChart > maxBarSize > should change all bars width when bars are larger than the maxBarSize",
-    "<Bar /> as a child of ComposedChart > maxBarSize > should do nothing if barSize is set",
-    "<Bar /> as a child of ComposedChart > maxBarSize > should do nothing in vertical chart if all bars are smaller than the maxBarSize",
-    "<Bar /> as a child of ComposedChart > maxBarSize > should change all bars height in vertical chart if all bars are larger than the maxBarSize",
-    "<Bar /> as a child of ComposedChart > maxBarSize > should do nothing if barSize is set in vertical chart",
-    "<Bar /> as a child of ComposedChart > With background > Will create a background Rectangle with the passed in props",
-    "<Bar /> as a child of ComposedChart > With background > Will accept a function for the background prop",
-    "<Bar /> as a child of ComposedChart > With background > should pass props to the custom background function",
-    "<Bar /> as a child of ComposedChart > label > as boolean > should draw default labels when label = true",
-    "<Bar /> as a child of ComposedChart > label > as boolean > should not draw labels while animating",
-    "<Bar /> as a child of ComposedChart > label > as boolean > should not draw labels when label = false",
-    "<Bar /> as a child of ComposedChart > label > as svg properties object > should draw labels and add extra props from the object",
-    "<Bar /> as a child of ComposedChart > label > as svg properties object > should overwrite the recharts-label className but keep recharts-text className",
-    "<Bar /> as a child of ComposedChart > label > as function > should pass props to the label function",
-    "<Bar /> as a child of ComposedChart > label > as function > should render what the label function returned",
-    "<Bar /> as a child of ComposedChart > label > as a custom Element > should render what the function returned, and then inject extra sneaky props in it - but not all of them, and not the same as in the other ways of rendering labels",
-    "<Bar /> as a child of ComposedChart > minPointSize > should pass props to the minPointSize function",
-    "<Bar /> as a child of ComposedChart > minPointSize > should ignore 0 value bars when minPointSize is undefined, and render the small bars really really small",
-    "<Bar /> as a child of ComposedChart > minPointSize > should assign minimum height to low value bars if minPointSize is a number",
-    "<Bar /> as a child of ComposedChart > minPointSize > should assign minimum width, in a vertical chart",
-    "<Bar /> as a child of ComposedChart > minPointSize > should render with varying minPointSize as per function results",
-    "<Bar /> as a child of ComposedChart > state integration > should report its props to redux state, and remove them when removed from DOM",
-    "<Bar /> as a child of ComposedChart > state integration > should report default props to redux state",
-    "<Bar /> as a child of BarChart > should render rectangles in horizontal Bar",
-    "<Bar /> as a child of BarChart > should render rectangles when wrapped in custom Component",
-    "<Bar /> as a child of BarChart > should render rectangles in vertical Bar",
-    "<Bar /> as a child of BarChart > Don't render any rectangle when data is empty",
-    "<Bar /> as a child of BarChart > with explicit ID prop > should pass id prop to an element in the DOM",
-    "<Bar /> as a child of BarChart > with explicit ID prop > should set the ID on the clipPath, if it needs clipping",
-    "<Bar /> as a child of BarChart > barSize > should make bars wider in horizontal chart",
-    "<Bar /> as a child of BarChart > barSize > should make bars narrower in horizontal chart",
-    "<Bar /> as a child of BarChart > barSize > should make bars taller in vertical chart",
-    "<Bar /> as a child of BarChart > barSize > should make bars shorter in vertical chart",
-    "<Bar /> as a child of BarChart > maxBarSize > should do nothing if bars are already smaller than the maxBarSize",
-    "<Bar /> as a child of BarChart > maxBarSize > should change all bars width when bars are larger than the maxBarSize",
-    "<Bar /> as a child of BarChart > maxBarSize > should do nothing if barSize is set",
-    "<Bar /> as a child of BarChart > maxBarSize > should do nothing in vertical chart if all bars are smaller than the maxBarSize",
-    "<Bar /> as a child of BarChart > maxBarSize > should change all bars height in vertical chart if all bars are larger than the maxBarSize",
-    "<Bar /> as a child of BarChart > maxBarSize > should do nothing if barSize is set in vertical chart",
-    "<Bar /> as a child of BarChart > With background > Will create a background Rectangle with the passed in props",
-    "<Bar /> as a child of BarChart > With background > Will accept a function for the background prop",
-    "<Bar /> as a child of BarChart > With background > should pass props to the custom background function",
-    "<Bar /> as a child of BarChart > label > as boolean > should draw default labels when label = true",
-    "<Bar /> as a child of BarChart > label > as boolean > should not draw labels while animating",
-    "<Bar /> as a child of BarChart > label > as boolean > should not draw labels when label = false",
-    "<Bar /> as a child of BarChart > label > as svg properties object > should draw labels and add extra props from the object",
-    "<Bar /> as a child of BarChart > label > as svg properties object > should overwrite the recharts-label className but keep recharts-text className",
-    "<Bar /> as a child of BarChart > label > as function > should pass props to the label function",
-    "<Bar /> as a child of BarChart > label > as function > should render what the label function returned",
-    "<Bar /> as a child of BarChart > label > as a custom Element > should render what the function returned, and then inject extra sneaky props in it - but not all of them, and not the same as in the other ways of rendering labels",
-    "<Bar /> as a child of BarChart > minPointSize > should pass props to the minPointSize function",
-    "<Bar /> as a child of BarChart > minPointSize > should ignore 0 value bars when minPointSize is undefined, and render the small bars really really small",
-    "<Bar /> as a child of BarChart > minPointSize > should assign minimum height to low value bars if minPointSize is a number",
-    "<Bar /> as a child of BarChart > minPointSize > should assign minimum width, in a vertical chart",
-    "<Bar /> as a child of BarChart > minPointSize > should render with varying minPointSize as per function results",
-    "<Bar /> as a child of BarChart > state integration > should report its props to redux state, and remove them when removed from DOM",
-    "<Bar /> as a child of BarChart > state integration > should report default props to redux state",
-    "<Bar /> as a child of ComposedChart > legendType > should render legendType circle",
-    "<Bar /> as a child of ComposedChart > legendType > should render legendType cross",
-    "<Bar /> as a child of ComposedChart > legendType > should render legendType diamond",
-    "<Bar /> as a child of ComposedChart > legendType > should render legendType line",
-    "<Bar /> as a child of ComposedChart > legendType > should render legendType plainline",
-    "<Bar /> as a child of ComposedChart > legendType > should render legendType rect",
-    "<Bar /> as a child of ComposedChart > legendType > should render legendType square",
-    "<Bar /> as a child of ComposedChart > legendType > should render legendType star",
-    "<Bar /> as a child of ComposedChart > legendType > should render legendType triangle",
-    "<Bar /> as a child of ComposedChart > legendType > should render legendType wye",
-    "<Bar /> as a child of ComposedChart > legendType > should not render any legend if legendType = none",
-    "<Bar /> as a child of BarChart > legendType > should render legendType circle",
-    "<Bar /> as a child of BarChart > legendType > should render legendType cross",
-    "<Bar /> as a child of BarChart > legendType > should render legendType diamond",
-    "<Bar /> as a child of BarChart > legendType > should render legendType line",
-    "<Bar /> as a child of BarChart > legendType > should render legendType plainline",
-    "<Bar /> as a child of BarChart > legendType > should render legendType rect",
-    "<Bar /> as a child of BarChart > legendType > should render legendType square",
-    "<Bar /> as a child of BarChart > legendType > should render legendType star",
-    "<Bar /> as a child of BarChart > legendType > should render legendType triangle",
-    "<Bar /> as a child of BarChart > legendType > should render legendType wye",
-    "<Bar /> as a child of BarChart > legendType > should not render any legend if legendType = none",
-    "<Bar /> as a child of ScatterChart > should not render anything",
-    "<Bar /> as a child of compact ScatterChart > should not render anything",
-    "mouse interactions in stacked bar: https://github.com/recharts/recharts/issues/5124 > with Tooltip shared=true > should render two bars on the same index",
-    "mouse interactions in stacked bar: https://github.com/recharts/recharts/issues/5124 > with Tooltip shared=true > should render all bars inactive before user interaction",
-    "mouse interactions in stacked bar: https://github.com/recharts/recharts/issues/5124 > with Tooltip shared=true > should show tooltip when hovering over a chart",
-    "mouse interactions in stacked bar: https://github.com/recharts/recharts/issues/5124 > with Tooltip shared=true > should show tooltip somewhere close to the mouse cursor",
-    "mouse interactions in stacked bar: https://github.com/recharts/recharts/issues/5124 > with Tooltip shared=true > should make both bars active when hovering over the chart",
-    "mouse interactions in stacked bar: https://github.com/recharts/recharts/issues/5124 > with Tooltip shared=false > should render two bars on the same index",
-    "mouse interactions in stacked bar: https://github.com/recharts/recharts/issues/5124 > with Tooltip shared=false > should render all bars inactive before user interaction",
-    "mouse interactions in stacked bar: https://github.com/recharts/recharts/issues/5124 > with Tooltip shared=false > should show tooltip when hovering over a bar",
-    "mouse interactions in stacked bar: https://github.com/recharts/recharts/issues/5124 > with Tooltip shared=false > should select tooltip axis ticks",
-    "mouse interactions in stacked bar: https://github.com/recharts/recharts/issues/5124 > with Tooltip shared=false > should update tooltip interaction state after mouse hover",
-    "mouse interactions in stacked bar: https://github.com/recharts/recharts/issues/5124 > with Tooltip shared=false > should show tooltip somewhere close to the mouse cursor",
-    "mouse interactions in stacked bar: https://github.com/recharts/recharts/issues/5124 > with Tooltip shared=false > should make the first bar active - but not the second one - when hovering over it",
-    "mouse interactions in stacked bar: https://github.com/recharts/recharts/issues/5124 > events > should fire onClick event when clicking on a bar",
-    "mouse interactions in stacked bar: https://github.com/recharts/recharts/issues/5124 > events > should fire onMouseOver and onMouseOut events when hovering over a bar",
-    "mouse interactions in stacked bar: https://github.com/recharts/recharts/issues/5124 > events > should fire onTouchMove and onTouchEnd events when touching a bar",
-    "Bar background zIndex > should use default barBackground zIndex when background prop is true",
-    "Bar background zIndex > should use default barBackground zIndex when background prop is an object without zIndex",
-    "Bar background zIndex > should use custom zIndex when background prop is an object with zIndex",
-    "Bar background zIndex > should handle background prop with zIndex as 0",
-    "Bar background zIndex > should handle negative zIndex values in background prop",
-    "Bar background zIndex > should ignore non-number zIndex values in background prop",
-    "Bar background zIndex > should handle background prop when it is a function",
-    "Bar background zIndex > should not render any background elements when background=null",
-    "Bar background zIndex > should not render any background elements when background=false",
-    "Bar background zIndex > should not render any background elements when background=undefined",
-    "activeBar with missing data > should highlight the correct bar when data has null values",
-    "activeBar with missing data > should highlight the correct bar when hovering over middle bar with surrounding nulls"
-  ]
+  "cases": {
+    "<Bar /> as a child of ComposedChart > should render rectangles in horizontal Bar": "open",
+    "<Bar /> as a child of ComposedChart > should render rectangles when wrapped in custom Component": "open",
+    "<Bar /> as a child of ComposedChart > should render rectangles in vertical Bar": "open",
+    "<Bar /> as a child of ComposedChart > Don't render any rectangle when data is empty": "open",
+    "<Bar /> as a child of ComposedChart > with explicit ID prop > should pass id prop to an element in the DOM": "open",
+    "<Bar /> as a child of ComposedChart > with explicit ID prop > should set the ID on the clipPath, if it needs clipping": "open",
+    "<Bar /> as a child of ComposedChart > barSize > should make bars wider in horizontal chart": "open",
+    "<Bar /> as a child of ComposedChart > barSize > should make bars narrower in horizontal chart": "open",
+    "<Bar /> as a child of ComposedChart > barSize > should make bars taller in vertical chart": "open",
+    "<Bar /> as a child of ComposedChart > barSize > should make bars shorter in vertical chart": "open",
+    "<Bar /> as a child of ComposedChart > maxBarSize > should do nothing if bars are already smaller than the maxBarSize": "open",
+    "<Bar /> as a child of ComposedChart > maxBarSize > should change all bars width when bars are larger than the maxBarSize": "open",
+    "<Bar /> as a child of ComposedChart > maxBarSize > should do nothing if barSize is set": "open",
+    "<Bar /> as a child of ComposedChart > maxBarSize > should do nothing in vertical chart if all bars are smaller than the maxBarSize": "open",
+    "<Bar /> as a child of ComposedChart > maxBarSize > should change all bars height in vertical chart if all bars are larger than the maxBarSize": "open",
+    "<Bar /> as a child of ComposedChart > maxBarSize > should do nothing if barSize is set in vertical chart": "open",
+    "<Bar /> as a child of ComposedChart > With background > Will create a background Rectangle with the passed in props": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Bar /> as a child of ComposedChart > With background > Will accept a function for the background prop": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Bar /> as a child of ComposedChart > With background > should pass props to the custom background function": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Bar /> as a child of ComposedChart > label > as boolean > should draw default labels when label = true": "open",
+    "<Bar /> as a child of ComposedChart > label > as boolean > should not draw labels while animating": "open",
+    "<Bar /> as a child of ComposedChart > label > as boolean > should not draw labels when label = false": "open",
+    "<Bar /> as a child of ComposedChart > label > as svg properties object > should draw labels and add extra props from the object": "open",
+    "<Bar /> as a child of ComposedChart > label > as svg properties object > should overwrite the recharts-label className but keep recharts-text className": "open",
+    "<Bar /> as a child of ComposedChart > label > as function > should pass props to the label function": "open",
+    "<Bar /> as a child of ComposedChart > label > as function > should render what the label function returned": "open",
+    "<Bar /> as a child of ComposedChart > label > as a custom Element > should render what the function returned, and then inject extra sneaky props in it - but not all of them, and not the same as in the other ways of rendering labels": "open",
+    "<Bar /> as a child of ComposedChart > minPointSize > should pass props to the minPointSize function": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Bar /> as a child of ComposedChart > minPointSize > should ignore 0 value bars when minPointSize is undefined, and render the small bars really really small": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Bar /> as a child of ComposedChart > minPointSize > should assign minimum height to low value bars if minPointSize is a number": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Bar /> as a child of ComposedChart > minPointSize > should assign minimum width, in a vertical chart": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Bar /> as a child of ComposedChart > minPointSize > should render with varying minPointSize as per function results": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Bar /> as a child of ComposedChart > state integration > should report its props to redux state, and remove them when removed from DOM": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Bar /> as a child of ComposedChart > state integration > should report default props to redux state": "open",
+    "<Bar /> as a child of BarChart > should render rectangles in horizontal Bar": "open",
+    "<Bar /> as a child of BarChart > should render rectangles when wrapped in custom Component": "open",
+    "<Bar /> as a child of BarChart > should render rectangles in vertical Bar": "open",
+    "<Bar /> as a child of BarChart > Don't render any rectangle when data is empty": "open",
+    "<Bar /> as a child of BarChart > with explicit ID prop > should pass id prop to an element in the DOM": "open",
+    "<Bar /> as a child of BarChart > with explicit ID prop > should set the ID on the clipPath, if it needs clipping": "open",
+    "<Bar /> as a child of BarChart > barSize > should make bars wider in horizontal chart": "open",
+    "<Bar /> as a child of BarChart > barSize > should make bars narrower in horizontal chart": "open",
+    "<Bar /> as a child of BarChart > barSize > should make bars taller in vertical chart": "open",
+    "<Bar /> as a child of BarChart > barSize > should make bars shorter in vertical chart": "open",
+    "<Bar /> as a child of BarChart > maxBarSize > should do nothing if bars are already smaller than the maxBarSize": "open",
+    "<Bar /> as a child of BarChart > maxBarSize > should change all bars width when bars are larger than the maxBarSize": "open",
+    "<Bar /> as a child of BarChart > maxBarSize > should do nothing if barSize is set": "open",
+    "<Bar /> as a child of BarChart > maxBarSize > should do nothing in vertical chart if all bars are smaller than the maxBarSize": "open",
+    "<Bar /> as a child of BarChart > maxBarSize > should change all bars height in vertical chart if all bars are larger than the maxBarSize": "open",
+    "<Bar /> as a child of BarChart > maxBarSize > should do nothing if barSize is set in vertical chart": "open",
+    "<Bar /> as a child of BarChart > With background > Will create a background Rectangle with the passed in props": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Bar /> as a child of BarChart > With background > Will accept a function for the background prop": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Bar /> as a child of BarChart > With background > should pass props to the custom background function": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Bar /> as a child of BarChart > label > as boolean > should draw default labels when label = true": "open",
+    "<Bar /> as a child of BarChart > label > as boolean > should not draw labels while animating": "open",
+    "<Bar /> as a child of BarChart > label > as boolean > should not draw labels when label = false": "open",
+    "<Bar /> as a child of BarChart > label > as svg properties object > should draw labels and add extra props from the object": "open",
+    "<Bar /> as a child of BarChart > label > as svg properties object > should overwrite the recharts-label className but keep recharts-text className": "open",
+    "<Bar /> as a child of BarChart > label > as function > should pass props to the label function": "open",
+    "<Bar /> as a child of BarChart > label > as function > should render what the label function returned": "open",
+    "<Bar /> as a child of BarChart > label > as a custom Element > should render what the function returned, and then inject extra sneaky props in it - but not all of them, and not the same as in the other ways of rendering labels": "open",
+    "<Bar /> as a child of BarChart > minPointSize > should pass props to the minPointSize function": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Bar /> as a child of BarChart > minPointSize > should ignore 0 value bars when minPointSize is undefined, and render the small bars really really small": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Bar /> as a child of BarChart > minPointSize > should assign minimum height to low value bars if minPointSize is a number": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Bar /> as a child of BarChart > minPointSize > should assign minimum width, in a vertical chart": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Bar /> as a child of BarChart > minPointSize > should render with varying minPointSize as per function results": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Bar /> as a child of BarChart > state integration > should report its props to redux state, and remove them when removed from DOM": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Bar /> as a child of BarChart > state integration > should report default props to redux state": "open",
+    "<Bar /> as a child of ComposedChart > legendType > should render legendType circle": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "<Bar /> as a child of ComposedChart > legendType > should render legendType cross": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "<Bar /> as a child of ComposedChart > legendType > should render legendType diamond": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "<Bar /> as a child of ComposedChart > legendType > should render legendType line": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "<Bar /> as a child of ComposedChart > legendType > should render legendType plainline": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "<Bar /> as a child of ComposedChart > legendType > should render legendType rect": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "<Bar /> as a child of ComposedChart > legendType > should render legendType square": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "<Bar /> as a child of ComposedChart > legendType > should render legendType star": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "<Bar /> as a child of ComposedChart > legendType > should render legendType triangle": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "<Bar /> as a child of ComposedChart > legendType > should render legendType wye": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "<Bar /> as a child of ComposedChart > legendType > should not render any legend if legendType = none": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "<Bar /> as a child of BarChart > legendType > should render legendType circle": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "<Bar /> as a child of BarChart > legendType > should render legendType cross": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "<Bar /> as a child of BarChart > legendType > should render legendType diamond": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "<Bar /> as a child of BarChart > legendType > should render legendType line": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "<Bar /> as a child of BarChart > legendType > should render legendType plainline": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "<Bar /> as a child of BarChart > legendType > should render legendType rect": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "<Bar /> as a child of BarChart > legendType > should render legendType square": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "<Bar /> as a child of BarChart > legendType > should render legendType star": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "<Bar /> as a child of BarChart > legendType > should render legendType triangle": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "<Bar /> as a child of BarChart > legendType > should render legendType wye": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "<Bar /> as a child of BarChart > legendType > should not render any legend if legendType = none": {
+      "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
+    },
+    "<Bar /> as a child of ScatterChart > should not render anything": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "<Bar /> as a child of compact ScatterChart > should not render anything": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "mouse interactions in stacked bar: https://github.com/recharts/recharts/issues/5124 > with Tooltip shared=true > should render two bars on the same index": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "mouse interactions in stacked bar: https://github.com/recharts/recharts/issues/5124 > with Tooltip shared=true > should render all bars inactive before user interaction": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "mouse interactions in stacked bar: https://github.com/recharts/recharts/issues/5124 > with Tooltip shared=true > should show tooltip when hovering over a chart": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "mouse interactions in stacked bar: https://github.com/recharts/recharts/issues/5124 > with Tooltip shared=true > should show tooltip somewhere close to the mouse cursor": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "mouse interactions in stacked bar: https://github.com/recharts/recharts/issues/5124 > with Tooltip shared=true > should make both bars active when hovering over the chart": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "mouse interactions in stacked bar: https://github.com/recharts/recharts/issues/5124 > with Tooltip shared=false > should render two bars on the same index": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "mouse interactions in stacked bar: https://github.com/recharts/recharts/issues/5124 > with Tooltip shared=false > should render all bars inactive before user interaction": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "mouse interactions in stacked bar: https://github.com/recharts/recharts/issues/5124 > with Tooltip shared=false > should show tooltip when hovering over a bar": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "mouse interactions in stacked bar: https://github.com/recharts/recharts/issues/5124 > with Tooltip shared=false > should select tooltip axis ticks": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "mouse interactions in stacked bar: https://github.com/recharts/recharts/issues/5124 > with Tooltip shared=false > should update tooltip interaction state after mouse hover": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "mouse interactions in stacked bar: https://github.com/recharts/recharts/issues/5124 > with Tooltip shared=false > should show tooltip somewhere close to the mouse cursor": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "mouse interactions in stacked bar: https://github.com/recharts/recharts/issues/5124 > with Tooltip shared=false > should make the first bar active - but not the second one - when hovering over it": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "mouse interactions in stacked bar: https://github.com/recharts/recharts/issues/5124 > events > should fire onClick event when clicking on a bar": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "mouse interactions in stacked bar: https://github.com/recharts/recharts/issues/5124 > events > should fire onMouseOver and onMouseOut events when hovering over a bar": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "mouse interactions in stacked bar: https://github.com/recharts/recharts/issues/5124 > events > should fire onTouchMove and onTouchEnd events when touching a bar": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "Bar background zIndex > should use default barBackground zIndex when background prop is true": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Bar background zIndex > should use default barBackground zIndex when background prop is an object without zIndex": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Bar background zIndex > should use custom zIndex when background prop is an object with zIndex": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Bar background zIndex > should handle background prop with zIndex as 0": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Bar background zIndex > should handle negative zIndex values in background prop": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Bar background zIndex > should ignore non-number zIndex values in background prop": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Bar background zIndex > should handle background prop when it is a function": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Bar background zIndex > should not render any background elements when background=null": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Bar background zIndex > should not render any background elements when background=false": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Bar background zIndex > should not render any background elements when background=undefined": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "activeBar with missing data > should highlight the correct bar when data has null values": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "activeBar with missing data > should highlight the correct bar when hovering over middle bar with surrounding nulls": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

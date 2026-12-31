@@ -1,19 +1,38 @@
 {
   "source": "test/cartesian/YAxis/YAxis.label.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "<YAxis /> Label > label prop > should not render any label with default props",
-    "<YAxis /> Label > label prop > should render label if label prop is a string",
-    "<YAxis /> Label > label prop > should render label if label prop is a number",
-    "<YAxis /> Label > label prop > should render label if label prop is a function",
-    "<YAxis /> Label > label prop > should render label if label prop is a React component",
-    "<YAxis /> Label > label prop > should render label if label prop is a React element",
-    "<YAxis /> Label > label prop > should render label if label props is an object, and it should pass the object as props to the label component",
-    "<YAxis /> Label > <Label /> as a child > should render label if <Label /> is used as a child of <YAxis>",
-    "<YAxis /> Label > <Label /> as a child > renders nonsense if <Label /> itself has element children",
-    "<YAxis /> Label > <Label /> as a child > should render child content if <Label /> itself has string children - and ignore the value prop",
-    "<YAxis /> Label > mix of label prop and <Label /> as a child > should render both labels!"
-  ]
+  "cases": {
+    "<YAxis /> Label > label prop > should not render any label with default props": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<YAxis /> Label > label prop > should render label if label prop is a string": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<YAxis /> Label > label prop > should render label if label prop is a number": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<YAxis /> Label > label prop > should render label if label prop is a function": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<YAxis /> Label > label prop > should render label if label prop is a React component": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<YAxis /> Label > label prop > should render label if label prop is a React element": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<YAxis /> Label > label prop > should render label if label props is an object, and it should pass the object as props to the label component": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<YAxis /> Label > <Label /> as a child > should render label if <Label /> is used as a child of <YAxis>": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<YAxis /> Label > <Label /> as a child > renders nonsense if <Label /> itself has element children": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<YAxis /> Label > <Label /> as a child > should render child content if <Label /> itself has string children - and ignore the value prop": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<YAxis /> Label > mix of label prop and <Label /> as a child > should render both labels!": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

@@ -1,14 +1,23 @@
 {
   "source": "test/cartesian/XAxis/XAxis.state.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "state integration > should publish its configuration to redux store",
-    "state integration > should remove the configuration from store when DOM element is removed",
-    "state integration > should remove old ID configuration when the ID changes",
-    "state integration > should return stable reference when chart re-renders",
-    "state integration > should not render anything when attempting to render outside of Chart",
-    "state integration > should publish rendered ticks to the store"
-  ]
+  "cases": {
+    "state integration > should publish its configuration to redux store": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "state integration > should remove the configuration from store when DOM element is removed": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "state integration > should remove old ID configuration when the ID changes": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "state integration > should return stable reference when chart re-renders": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "state integration > should not render anything when attempting to render outside of Chart": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "state integration > should publish rendered ticks to the store": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

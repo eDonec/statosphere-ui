@@ -1,10 +1,11 @@
 {
   "source": "test/cartesian/ZAxis.typed.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "ZAxis with strong typing > should allow implicit dataKey typing",
-    "ZAxis with strong typing > should allow explicit dataKey typing and reject invalid values"
-  ]
+  "cases": {
+    "ZAxis with strong typing > should allow implicit dataKey typing": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "ZAxis with strong typing > should allow explicit dataKey typing and reject invalid values": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    }
+  }
 }

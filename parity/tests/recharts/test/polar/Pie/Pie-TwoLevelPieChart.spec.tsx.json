@@ -1,10 +1,11 @@
 {
   "source": "test/polar/Pie/Pie-TwoLevelPieChart.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "TwoLevelPieChart with activeShape > should only show active shape for the hovered pie component",
-    "TwoLevelPieChart with activeShape > should correctly identify sectors from different pies when they have different dataKeys"
-  ]
+  "cases": {
+    "TwoLevelPieChart with activeShape > should only show active shape for the hovered pie component": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "TwoLevelPieChart with activeShape > should correctly identify sectors from different pies when they have different dataKeys": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

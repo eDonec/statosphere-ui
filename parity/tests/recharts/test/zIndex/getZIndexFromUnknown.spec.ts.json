@@ -1,33 +1,80 @@
 {
   "source": "test/zIndex/getZIndexFromUnknown.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "getZIndexFromUnknown > should return default zIndex when input is undefined",
-    "getZIndexFromUnknown > should return default zIndex when input is null",
-    "getZIndexFromUnknown > should return default zIndex when input is true",
-    "getZIndexFromUnknown > should return default zIndex when input is false",
-    "getZIndexFromUnknown > should return default zIndex when input is invalid",
-    "getZIndexFromUnknown > should return default zIndex when input is 42",
-    "getZIndexFromUnknown > should return default zIndex when input is { fill: '#000' }",
-    "getZIndexFromUnknown > should return custom zIndex for object with numeric zIndex",
-    "getZIndexFromUnknown > should return custom zIndex of 0 when explicitly set",
-    "getZIndexFromUnknown > should return default zIndex for input={zIndex: 100}",
-    "getZIndexFromUnknown > should return default zIndex for input={zIndex: null}",
-    "getZIndexFromUnknown > should return default zIndex for input={zIndex: undefined}",
-    "getZIndexFromUnknown > should return default zIndex for input={zIndex: NaN}",
-    "getZIndexFromUnknown > should return default zIndex for input={zIndex: Infinity}",
-    "getZIndexFromUnknown > should return default zIndex for input={zIndex: -Infinity}",
-    "getZIndexFromUnknown > should return default zIndex for input={zIndex: function}",
-    "getZIndexFromUnknown > should return default zIndex for input={zIndex: %s}",
-    "getZIndexFromUnknown > should return default zIndex for input={zIndex: %s} (2)",
-    "getZIndexFromUnknown > should handle edge case zIndex values: 0",
-    "getZIndexFromUnknown > should handle edge case zIndex values: -0",
-    "getZIndexFromUnknown > should handle edge case zIndex values: -100",
-    "getZIndexFromUnknown > should handle edge case zIndex values: 5000",
-    "getZIndexFromUnknown > should handle edge case zIndex values: 123.456",
-    "getZIndexFromUnknown > should handle edge case zIndex values: 3.141592653589793",
-    "getZIndexFromUnknown > should handle edge case zIndex values: -50"
-  ]
+  "cases": {
+    "getZIndexFromUnknown > should return default zIndex when input is undefined": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "getZIndexFromUnknown > should return default zIndex when input is null": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "getZIndexFromUnknown > should return default zIndex when input is true": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "getZIndexFromUnknown > should return default zIndex when input is false": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "getZIndexFromUnknown > should return default zIndex when input is invalid": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "getZIndexFromUnknown > should return default zIndex when input is 42": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "getZIndexFromUnknown > should return default zIndex when input is { fill: '#000' }": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "getZIndexFromUnknown > should return custom zIndex for object with numeric zIndex": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "getZIndexFromUnknown > should return custom zIndex of 0 when explicitly set": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "getZIndexFromUnknown > should return default zIndex for input={zIndex: 100}": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "getZIndexFromUnknown > should return default zIndex for input={zIndex: null}": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "getZIndexFromUnknown > should return default zIndex for input={zIndex: undefined}": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "getZIndexFromUnknown > should return default zIndex for input={zIndex: NaN}": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "getZIndexFromUnknown > should return default zIndex for input={zIndex: Infinity}": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "getZIndexFromUnknown > should return default zIndex for input={zIndex: -Infinity}": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "getZIndexFromUnknown > should return default zIndex for input={zIndex: function}": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "getZIndexFromUnknown > should return default zIndex for input={zIndex: %s}": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "getZIndexFromUnknown > should return default zIndex for input={zIndex: %s} (2)": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "getZIndexFromUnknown > should handle edge case zIndex values: 0": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "getZIndexFromUnknown > should handle edge case zIndex values: -0": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "getZIndexFromUnknown > should handle edge case zIndex values: -100": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "getZIndexFromUnknown > should handle edge case zIndex values: 5000": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "getZIndexFromUnknown > should handle edge case zIndex values: 123.456": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "getZIndexFromUnknown > should handle edge case zIndex values: 3.141592653589793": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    },
+    "getZIndexFromUnknown > should handle edge case zIndex values: -50": {
+      "excluded": "Tests a helper that exists only because of React: comparing or filtering props, children, ids, defaults."
+    }
+  }
 }

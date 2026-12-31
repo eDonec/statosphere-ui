@@ -1,10 +1,11 @@
 {
   "source": "test/util/Global.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "Global util > is an object",
-    "Global util > has property isSsr"
-  ]
+  "cases": {
+    "Global util > is an object": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    },
+    "Global util > has property isSsr": {
+      "excluded": "Tests an internal helper that the used props never reach, or need only for a fixed value (the 0.71em of an axis label, cache, log, timers)."
+    }
+  }
 }

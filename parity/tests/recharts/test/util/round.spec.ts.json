@@ -1,27 +1,24 @@
 {
   "source": "test/util/round.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "round > should round a number to default precision of 4",
-    "round > should round a number to specified precision",
-    "round > should handle negative numbers",
-    "round > should convert -0 to 0",
-    "round > should handle zero",
-    "round > should handle integers",
-    "round > should handle very small numbers",
-    "round > should handle very large numbers",
-    "round > should handle edge case rounding",
-    "roundTemplateLiteral > should round values in template literal",
-    "roundTemplateLiteral > should handle template with no values",
-    "roundTemplateLiteral > should handle template with single value",
-    "roundTemplateLiteral > should handle negative values",
-    "roundTemplateLiteral > should handle zero values",
-    "roundTemplateLiteral > should handle integers",
-    "roundTemplateLiteral > should handle SVG path with multiple commands",
-    "roundTemplateLiteral > should handle empty string parts",
-    "roundTemplateLiteral > should preserve spacing and formatting",
-    "roundTemplateLiteral > should allow string values without rounding"
-  ]
+  "cases": {
+    "round > should round a number to default precision of 4": "open",
+    "round > should round a number to specified precision": "open",
+    "round > should handle negative numbers": "open",
+    "round > should convert -0 to 0": "open",
+    "round > should handle zero": "open",
+    "round > should handle integers": "open",
+    "round > should handle very small numbers": "open",
+    "round > should handle very large numbers": "open",
+    "round > should handle edge case rounding": "open",
+    "roundTemplateLiteral > should round values in template literal": "open",
+    "roundTemplateLiteral > should handle template with no values": "open",
+    "roundTemplateLiteral > should handle template with single value": "open",
+    "roundTemplateLiteral > should handle negative values": "open",
+    "roundTemplateLiteral > should handle zero values": "open",
+    "roundTemplateLiteral > should handle integers": "open",
+    "roundTemplateLiteral > should handle SVG path with multiple commands": "open",
+    "roundTemplateLiteral > should handle empty string parts": "open",
+    "roundTemplateLiteral > should preserve spacing and formatting": "open",
+    "roundTemplateLiteral > should allow string values without rounding": "open"
+  }
 }

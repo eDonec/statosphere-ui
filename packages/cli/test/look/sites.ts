@@ -26,13 +26,13 @@ function getOwnImport(site: string, name: string) {
   }
   const file = name === "lib/cn" ? "utils" : name.replace(/^(?:lib|behaviours)\//, "");
   const folder = /^(?:lib|behaviours)\//.test(name) || name === "slot" ? "lib" : "components/ui";
-  const end = ["", "-behaviour", ".client"].find((candidate) =>
+  const end = ["", "-behaviour", ".client", "/index"].find((candidate) =>
     [".ts", ".tsx"].some((extension) => existsSync(path.join(site, "src", folder, `${file}${candidate}${extension}`))),
   );
   if (end === undefined) {
     throw new Error(`An example imports ${name}, and no item of the registry gives it.`);
   }
-  return `@/${folder}/${file}${end}`;
+  return `@/${folder}/${file}${end === "/index" ? "" : end}`;
 }
 
 async function writePages(site: string, name: SiteName, isTwin: boolean) {
@@ -61,6 +61,12 @@ export default () => (
 );
 `;
     await writeFile(path.join(site, "src/pages/look", `${example}.tsx`), convert(page));
+  }
+  if (!isTwin) {
+    await writeFile(
+      path.join(site, "src/pages/look", "installed-chart.tsx"),
+      'import Chart from "@/components/chart-area-interactive";\n\nexport default () => <Chart />;\n',
+    );
   }
   const config = path.join(site, "stato.config.ts");
   await writeFile(config, (await readFile(config, "utf8")).replace("defineConfig({", '$&\n  links: "warn",'));
@@ -117,6 +123,7 @@ export async function makeSites(folder: string) {
   await buildRegistry({
     components: path.join(ROOT, "packages/ui"),
     blocks: path.join(ROOT, "apps/www/src/blocks"),
+    charts: path.join(ROOT, "apps/www/src/charts"),
     output: path.join(folder, "r"),
     styles: Object.values(SITES).map(({ style }) => style),
   });
@@ -141,7 +148,7 @@ export async function makeSites(folder: string) {
       const site = path.join(folder, name);
       const direction = rtl ? "--rtl" : "--no-rtl";
       await cli(CLI, folder, "init", "--name", name, "--preset", style, direction, "--no-monorepo", "-y");
-      for (const wanted of [["--all"], ["sonner", "data-table", "highlight-code", "natural-date"]]) {
+      for (const wanted of [["--all"], ["sonner", "data-table", "highlight-code", "natural-date", "chart-area-interactive"]]) {
         await cli(path.join(site, "node_modules/@statosphere/ui-cli"), site, "add", ...wanted, "-y");
       }
       const added = new Set(readdirSync(path.join(site, "src/components/ui")));

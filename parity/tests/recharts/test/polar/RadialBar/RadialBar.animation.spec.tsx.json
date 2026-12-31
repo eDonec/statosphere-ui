@@ -1,15 +1,12 @@
 {
   "source": "test/polar/RadialBar/RadialBar.animation.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "RadialBar animation > with isAnimationActive=false > should render all bars without animation",
-    "RadialBar animation > initial animation with simple props > should render paths with animation",
-    "RadialBar animation > when changing dataKey prop > should animate the bar paths",
-    "RadialBar animation > when the RadialBar has a key prop to force re-animation > should re-run the initial animation from the beginning",
-    "RadialBar animation > tests that change data array > should animate from 2 to 3 bars",
-    "RadialBar animation > when the radial bar element hides during the animation > should not crash when the bar hides during the animation",
-    "RadialBar animation > when the radial bar element hides during the animation > should restart the animation from the beginning when the bar appears again"
-  ]
+  "cases": {
+    "RadialBar animation > with isAnimationActive=false > should render all bars without animation": "open",
+    "RadialBar animation > initial animation with simple props > should render paths with animation": "open",
+    "RadialBar animation > when changing dataKey prop > should animate the bar paths": "open",
+    "RadialBar animation > when the RadialBar has a key prop to force re-animation > should re-run the initial animation from the beginning": "open",
+    "RadialBar animation > tests that change data array > should animate from 2 to 3 bars": "open",
+    "RadialBar animation > when the radial bar element hides during the animation > should not crash when the bar hides during the animation": "open",
+    "RadialBar animation > when the radial bar element hides during the animation > should restart the animation from the beginning when the bar appears again": "open"
+  }
 }

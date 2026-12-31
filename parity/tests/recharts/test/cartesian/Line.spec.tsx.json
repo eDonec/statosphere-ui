@@ -1,26 +1,47 @@
 {
   "source": "test/cartesian/Line.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "<Line /> > Renders a path in a simple Line",
-    "<Line /> > Does not fall into infinite loop if strokeDasharray is 0",
-    "<Line /> > Can be rendered in custom component",
-    "<Line /> > Does not throw when dot is null",
-    "<Line /> > Does not render clip dot when clipDot is false",
-    "<Line /> > Does render clip dot when clipDot is true",
-    "<Line /> > with explicit ID prop > should pass id prop to an element in the DOM",
-    "<Line /> > with explicit ID prop > should set the ID on the clipPath, if it needs clipping",
-    "<Line /> > Don't render any path when data is empty",
-    "<Line /> > should report its ErrorBars to state",
-    "<Line /> > should report its ErrorBars to state in vertical chart",
-    "<Line /> > activeDot > Renders active dot when activeDot=true",
-    "<Line /> > activeDot > Renders no active dot when activeDot=false",
-    "<Line /> > activeDot > passes props to activeDot function",
-    "<Line /> > events > should fire onClick event when clicking on the line",
-    "<Line /> > events > should fire onMouseOver and onMouseOut events when hovering over the line",
-    "<Line /> > events > should fire onTouchMove and onTouchEnd events when touching the line",
-    "<Line /> > Tooltip integration > should select tooltip payload"
-  ]
+  "cases": {
+    "<Line /> > Renders a path in a simple Line": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Line /> > Does not fall into infinite loop if strokeDasharray is 0": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Line /> > Can be rendered in custom component": "open",
+    "<Line /> > Does not throw when dot is null": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Line /> > Does not render clip dot when clipDot is false": "open",
+    "<Line /> > Does render clip dot when clipDot is true": "open",
+    "<Line /> > with explicit ID prop > should pass id prop to an element in the DOM": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Line /> > with explicit ID prop > should set the ID on the clipPath, if it needs clipping": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Line /> > Don't render any path when data is empty": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "<Line /> > should report its ErrorBars to state": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<Line /> > should report its ErrorBars to state in vertical chart": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "<Line /> > activeDot > Renders active dot when activeDot=true": "open",
+    "<Line /> > activeDot > Renders no active dot when activeDot=false": "open",
+    "<Line /> > activeDot > passes props to activeDot function": "open",
+    "<Line /> > events > should fire onClick event when clicking on the line": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "<Line /> > events > should fire onMouseOver and onMouseOut events when hovering over the line": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "<Line /> > events > should fire onTouchMove and onTouchEnd events when touching the line": {
+      "excluded": "Event handlers on chart elements, never used."
+    },
+    "<Line /> > Tooltip integration > should select tooltip payload": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

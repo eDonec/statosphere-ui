@@ -1,21 +1,18 @@
 {
   "source": "test/hooks/useOffset.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "useOffset > should return undefined when used outside of chart",
-    "useOffset > should return default offset in an empty chart",
-    "useOffset > should add chart margin",
-    "useOffset > should include default Brush height (40) in bottom property",
-    "useOffset > should include explicit brush height in bottom property",
-    "useOffset > should include default width of YAxis",
-    "useOffset > should include explicit width of YAxis",
-    "useOffset > should exclude hidden YAxis dimensions",
-    "useOffset > should include default height of XAxis",
-    "useOffset > should include explicit height of XAxis",
-    "useOffset > should exclude hidden XAxis height",
-    "useOffset > should include computed width and height on Legend - see appendOffsetOfLegend for detailed behaviour",
-    "useOffset > should render when used in the same component as XAxis"
-  ]
+  "cases": {
+    "useOffset > should return undefined when used outside of chart": "open",
+    "useOffset > should return default offset in an empty chart": "open",
+    "useOffset > should add chart margin": "open",
+    "useOffset > should include default Brush height (40) in bottom property": "open",
+    "useOffset > should include explicit brush height in bottom property": "open",
+    "useOffset > should include default width of YAxis": "open",
+    "useOffset > should include explicit width of YAxis": "open",
+    "useOffset > should exclude hidden YAxis dimensions": "open",
+    "useOffset > should include default height of XAxis": "open",
+    "useOffset > should include explicit height of XAxis": "open",
+    "useOffset > should exclude hidden XAxis height": "open",
+    "useOffset > should include computed width and height on Legend - see appendOffsetOfLegend for detailed behaviour": "open",
+    "useOffset > should render when used in the same component as XAxis": "open"
+  }
 }

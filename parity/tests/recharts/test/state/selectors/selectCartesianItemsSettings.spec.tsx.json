@@ -1,12 +1,17 @@
 {
   "source": "test/state/selectors/selectCartesianItemsSettings.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "selectCartesianItemsSettings > should return undefined when called out of Recharts context",
-    "selectCartesianItemsSettings > should return [] when called with initial state",
-    "selectCartesianItemsSettings > should be stable between renders",
-    "selectCartesianItemsSettings > should return one item from a simple chart"
-  ]
+  "cases": {
+    "selectCartesianItemsSettings > should return undefined when called out of Recharts context": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectCartesianItemsSettings > should return [] when called with initial state": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectCartesianItemsSettings > should be stable between renders": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "selectCartesianItemsSettings > should return one item from a simple chart": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    }
+  }
 }

@@ -1,49 +1,128 @@
 {
   "source": "omnidoc/readProject.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "readProject > should identify all exported symbols",
-    "readProject > should identify all components",
-    "readProject > should identify all runtime exports",
-    "readProject > should filter symbols by kind",
-    "readProject > should return Recharts props of Bar",
-    "readProject > should return all props of Bar including SVG",
-    "readProject > should return props of ReferenceLine",
-    "readProject > should return prop meta when recharts overwrites DOM prop",
-    "readProject > should return prop meta where recharts has default value from JSDoc",
-    "readProject > should read Area props",
-    "readProject > should read Area onAnimationStart comment",
-    "readProject > should read BarStack.radius prop",
-    "readProject > should read BarStack.radius prop type",
-    "readProject > should read Curve type prop as inline and expanded",
-    "readProject > should return SVG component that this component extends",
-    "readProject > should get default value of a prop",
-    "readProject > should get integer default value",
-    "readProject > should return none for default value of a prop without default",
-    "readProject > should get comment of a Recharts prop",
-    "readProject > should get comment of a function argument",
-    "readProject > should return undefined for comment of unknown component",
-    "readProject > should return undefined for comment of unknown prop",
-    "readProject > should return the Recharts description if the prop shadows a DOM prop",
-    "readProject > should read @example tags",
-    "readProject > should not add double pointy brackets in simplified type",
-    "readProject > should say that children type is ReactNode, and not attempt to explain the union",
-    "readProject > should say that boolean type is boolean, not true | false. Also it should exclude undefined",
-    "readProject > should return \"readonly\" modifier in props if they are defined in Readonly<>",
-    "readProject > should return comment for component itself",
-    "readProject > should read @deprecated tag from component",
-    "readProject > should read @deprecated tag from prop",
-    "readProject > should read known primitive default value types as primitives without the string wrapper",
-    "readProject > should read ResponsiveContainer description",
-    "readProject > should read ReferenceArea description",
-    "readProject > should read JSDoc tags of Scatter",
-    "readProject > should deduplicate links if both the child and parent components point to the same example",
-    "readProject > should get links from jsdoc tags",
-    "readProject > should consider props defined with Partial as optional",
-    "readProject > should get return type of useChartHeight",
-    "readProject > should get returns tag description of useChartHeight",
-    "readProject > should read useXAxisDomain arguments as props"
-  ]
+  "cases": {
+    "readProject > should identify all exported symbols": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should identify all components": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should identify all runtime exports": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should filter symbols by kind": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should return Recharts props of Bar": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should return all props of Bar including SVG": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should return props of ReferenceLine": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should return prop meta when recharts overwrites DOM prop": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should return prop meta where recharts has default value from JSDoc": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should read Area props": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should read Area onAnimationStart comment": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should read BarStack.radius prop": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should read BarStack.radius prop type": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should read Curve type prop as inline and expanded": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should return SVG component that this component extends": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should get default value of a prop": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should get integer default value": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should return none for default value of a prop without default": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should get comment of a Recharts prop": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should get comment of a function argument": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should return undefined for comment of unknown component": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should return undefined for comment of unknown prop": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should return the Recharts description if the prop shadows a DOM prop": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should read @example tags": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should not add double pointy brackets in simplified type": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should say that children type is ReactNode, and not attempt to explain the union": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should say that boolean type is boolean, not true | false. Also it should exclude undefined": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should return \"readonly\" modifier in props if they are defined in Readonly<>": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should return comment for component itself": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should read @deprecated tag from component": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should read @deprecated tag from prop": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should read known primitive default value types as primitives without the string wrapper": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should read ResponsiveContainer description": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should read ReferenceArea description": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should read JSDoc tags of Scatter": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should deduplicate links if both the child and parent components point to the same example": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should get links from jsdoc tags": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should consider props defined with Partial as optional": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should get return type of useChartHeight": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should get returns tag description of useChartHeight": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    },
+    "readProject > should read useXAxisDomain arguments as props": {
+      "excluded": "Tests Recharts' own documentation generator, build, packaging or Storybook add-ons, not a chart."
+    }
+  }
 }

@@ -26,6 +26,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     options: {
       components: { type: "string", default: join(root, "packages/ui") },
       blocks: { type: "string", default: join(root, "apps/www/src/blocks") },
+      charts: { type: "string", default: join(root, "apps/www/src/charts") },
       output: { type: "string", short: "o", default: join(root, ".tmp/r") },
       style: { type: "string", multiple: true },
     },
@@ -33,6 +34,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const result = await buildRegistry({
     components: resolve(values.components),
     blocks: resolve(values.blocks),
+    charts: resolve(values.charts),
     output: resolve(values.output),
     styles: values.style,
   });

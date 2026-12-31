@@ -1,0 +1,207 @@
+@property --r {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --middle-x {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --middle-y {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --open {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+@property --a {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --b {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes polar-open {
+  from {
+    --open: 0;
+  }
+}
+
+@keyframes polar-sweep {
+  from {
+    --open: 0;
+    mask-image: var(--sweep);
+  }
+  to {
+    mask-image: var(--sweep);
+  }
+}
+
+@utility polar-frame {
+  position: relative;
+  container-type: size;
+  forced-color-adjust: auto;
+  print-color-adjust: exact;
+}
+
+@utility polar-plot {
+  position: absolute;
+  inset: var(--top) var(--right) var(--bottom) var(--left);
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  --margin: 0;
+  --middle-x: 50cqw;
+  --middle-y: 50cqh;
+}
+
+@utility polar-layer {
+  position: relative;
+  grid-area: 2 / 1;
+  min-height: 0;
+  container-type: size;
+  pointer-events: none;
+  direction: ltr;
+}
+
+@utility polar-cut {
+  clip-path: inset(calc(-1 * var(--top)) calc(-1 * var(--right)) calc(-1 * var(--bottom)) calc(-1 * var(--left)));
+}
+
+@utility polar-room {
+  --r: 50cqmin;
+  --cx: 50cqw;
+  --cy: 50cqh;
+
+  .polar-whole & {
+    --cx: calc(var(--middle-x) - var(--left));
+    --cy: calc(var(--middle-y) - var(--top));
+  }
+
+  .polar-whole:has(> .recharts-legend-wrapper.row-start-1) & {
+    --cy: calc(100cqh - var(--middle-y) + var(--bottom));
+  }
+}
+
+@utility polar-origin {
+  position: absolute;
+  left: var(--cx);
+  top: var(--cy);
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+}
+
+@utility polar-scaled {
+  scale: calc(tan(atan2(var(--r), 1000px)) * var(--grown, 1));
+  vector-effect: non-scaling-stroke;
+}
+
+@utility polar-grown {
+  scale: var(--open);
+}
+
+@utility polar-spoke {
+  transform: rotate(calc(-1deg * var(--turn))) translate(var(--i)) scale(tan(atan2(var(--o) - var(--i), 1px)), 1);
+  vector-effect: non-scaling-stroke;
+}
+
+@utility polar-spot {
+  transform: translate(calc((var(--d)) * var(--dx) * var(--moves, 1)), calc((var(--d)) * var(--dy) * var(--moves, 1)));
+}
+
+@utility polar-circle {
+  r: var(--o);
+}
+
+@utility polar-slice {
+  fill: none;
+  stroke: var(--paint);
+  forced-color-adjust: none;
+  r: calc((var(--o) + var(--i)) / 2);
+  stroke-width: max(0px, var(--o) - var(--i));
+  stroke-dasharray: calc(max(var(--a) - var(--b), var(--b) - var(--a)) * var(--open) * 1px) 360px;
+  rotate: calc(-1deg * (var(--from, 0) + (max(var(--a), var(--b)) - var(--from, 0)) * var(--open)));
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      --a 400ms ease,
+      --b 400ms ease;
+  }
+}
+
+@utility polar-edge {
+  fill: none;
+  r: var(--e);
+  stroke-dasharray: calc(max(var(--a) - var(--b), var(--b) - var(--a)) * var(--open) * 1px) 360px;
+  rotate: calc(-1deg * (var(--from, 0) + (max(var(--a), var(--b)) - var(--from, 0)) * var(--open)));
+}
+
+@utility polar-opens {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: polar-open 1500ms ease var(--delay, 0ms) backwards;
+  }
+
+  @media print {
+    animation: none;
+  }
+}
+
+@utility polar-sweeps {
+  position: absolute;
+  inset: 0;
+  --sweep: conic-gradient(from calc(90deg - 1deg * max(var(--a) + (var(--b) - var(--a)) * var(--open), var(--a))) at var(--cx) var(--cy), #000 calc(1deg * max(var(--a) - var(--b), var(--b) - var(--a)) * var(--open)), #0000 0);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: polar-sweep 1500ms ease;
+  }
+
+  @media print {
+    animation: none;
+  }
+}
+
+@utility polar-waits {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: chart-wait calc(1500ms + var(--delay, 0ms));
+  }
+
+  @media print {
+    animation: none;
+  }
+}
+
+@utility polar-tip {
+  grid-area: 2 / 1;
+  container-type: size;
+  direction: ltr;
+}
+
+@utility polar-pane {
+  --r: 50cqmin;
+  --cx: 50cqw;
+  --cy: 50cqh;
+  --x: calc(var(--cx) + (var(--d)) * var(--dx));
+  --y: calc(var(--cy) + (var(--d)) * var(--dy));
+
+  .polar-whole & {
+    --cx: calc(var(--middle-x) - var(--left));
+    --cy: calc(var(--middle-y) - var(--top));
+  }
+
+  .polar-whole:has(> .recharts-legend-wrapper.row-start-1) & {
+    --cy: calc(100cqh - var(--middle-y) + var(--bottom));
+  }
+}

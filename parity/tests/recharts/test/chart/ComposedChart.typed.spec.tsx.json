@@ -1,11 +1,14 @@
 {
   "source": "test/chart/ComposedChart.typed.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "ComposedChart with strong typing > should allow implicit chart typing",
-    "ComposedChart with strong typing > should allow explicit chart typing",
-    "ComposedChart with strong typing > should show error when chart data shape does not match explicit generic type"
-  ]
+  "cases": {
+    "ComposedChart with strong typing > should allow implicit chart typing": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "ComposedChart with strong typing > should allow explicit chart typing": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    },
+    "ComposedChart with strong typing > should show error when chart data shape does not match explicit generic type": {
+      "excluded": "Tests the TypeScript generics of the React components."
+    }
+  }
 }

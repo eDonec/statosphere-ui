@@ -1,93 +1,142 @@
 {
   "source": "test/state/selectors/selectors.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "useTooltipEventType > should return undefined when outside of Redux context",
-    "useTooltipEventType > default case should return item",
-    "useTooltipEventType > shared and axis type is allowed should return axis",
-    "useTooltipEventType > shared but axis type is not allowed should return item",
-    "useTooltipEventType > not shared and item type is allowed should return item",
-    "useTooltipEventType > not shared but item type is not allowed should return axis",
-    "selectTooltipPayload > should return undefined when outside of Redux context for axis hover",
-    "selectTooltipPayload > should return undefined when outside of Redux context for axis click",
-    "selectTooltipPayload > should return undefined when outside of Redux context for item hover",
-    "selectTooltipPayload > should return undefined when outside of Redux context for item click",
-    "selectTooltipPayload > initial state should return undefined for axis hover",
-    "selectTooltipPayload > initial state should return undefined for axis click",
-    "selectTooltipPayload > initial state should return undefined for item hover",
-    "selectTooltipPayload > initial state should return undefined for item click",
-    "selectTooltipPayload > should return settings and data from axis hover, if activeIndex is set for the item",
-    "selectTooltipPayload > should return settings and data if defaultIndex is provided",
-    "selectTooltipPayload > should fill in chartData, if it is not defined on the item for item hover",
-    "selectTooltipPayload > should return sliced data if set by Brush for item hover",
-    "selectTooltipPayload > should return array of payloads for Scatter because Scatter naturally does its own special thing",
-    "selectTooltipPayload > should use dataKey from tooltipAxis, if item dataKey is undefined",
-    "selectTooltipPayload > should do something - not quite sure what exactly yet - with tooltipAxis.allowDuplicatedCategory",
-    "selectActiveIndex > should return null for initial state",
-    "selectActiveIndex > should return defaultIndex if it is defined",
-    "selectActiveIndex > should ignore defaultIndex if item hover index is set and active",
-    "selectActiveIndex > should return item hover index",
-    "selectActiveIndex > should return item click index",
-    "selectActiveIndex > should return axis hover index",
-    "selectActiveIndex > should return axis click index",
-    "selectActiveCoordinate > should return undefined for initial state",
-    "selectActiveCoordinate > should return coordinates when mouseOverAxisIndex is fired and stop returning them after mouseLeaveChart",
-    "selectActiveCoordinate > should return coordinates when mouseClickAxisIndex is fired and keep them after mouseLeaveChart",
-    "selectActiveCoordinate > should return coordinates when mouseOverItemIndex is fired and keep them after mouseLeaveItem",
-    "selectActiveCoordinate > should return coordinates when mouseClickItemIndex is fired and keep them after mouseLeaveItem",
-    "selectTooltipPayloadConfigurations > tooltipEventType: axis tooltipTrigger: hover > should return undefined when outside of Redux context",
-    "selectTooltipPayloadConfigurations > tooltipEventType: axis tooltipTrigger: hover > should return empty array from empty state",
-    "selectTooltipPayloadConfigurations > tooltipEventType: axis tooltipTrigger: click > should return undefined when outside of Redux context",
-    "selectTooltipPayloadConfigurations > tooltipEventType: axis tooltipTrigger: click > should return empty array from empty state",
-    "selectTooltipPayloadConfigurations > tooltipEventType: item tooltipTrigger: hover > should return undefined when outside of Redux context",
-    "selectTooltipPayloadConfigurations > tooltipEventType: item tooltipTrigger: hover > should return empty array from empty state",
-    "selectTooltipPayloadConfigurations > tooltipEventType: item tooltipTrigger: click > should return undefined when outside of Redux context",
-    "selectTooltipPayloadConfigurations > tooltipEventType: item tooltipTrigger: click > should return empty array from empty state",
-    "selectTooltipPayloadConfigurations > tooltipEventType: \"axis\" tooltipTrigger: hover > should return unfiltered configurations with tooltipEventType: axis",
-    "selectTooltipPayloadConfigurations > tooltipEventType: \"axis\" tooltipTrigger: click > should return unfiltered configurations with tooltipEventType: axis",
-    "selectTooltipPayloadConfigurations > should filter by dataKey with tooltipEventType: item and trigger: hover",
-    "selectTooltipPayloadConfigurations > should return nothing if the tooltipEventType is hover but the only interactions are clicks",
-    "selectTooltipPayloadConfigurations > should return nothing if the tooltipEventType is click but the only interactions are hovers",
-    "selectTooltipPayloadConfigurations > with defaultIndex > should return the first configuration if the tooltipEventType is item and the defaultIndex is set, before user started interacting with the chart",
-    "selectTooltipPayloadConfigurations > with defaultIndex > should return configuration that matches the dataKey after user has started interacting",
-    "selectTooltipPayloadConfigurations > with defaultIndex > should return empty array if user interacted with a an item that is not represented in the tooltip payloads",
-    "selectIsTooltipActive > tooltipEventType: axis tooltipTrigger: hover > should return undefined when outside of Redux state",
-    "selectIsTooltipActive > tooltipEventType: axis tooltipTrigger: hover > should return false from initial state",
-    "selectIsTooltipActive > tooltipEventType: axis tooltipTrigger: hover > should return true if a defaultIndex has been set",
-    "selectIsTooltipActive > tooltipEventType: axis tooltipTrigger: click > should return undefined when outside of Redux state",
-    "selectIsTooltipActive > tooltipEventType: axis tooltipTrigger: click > should return false from initial state",
-    "selectIsTooltipActive > tooltipEventType: axis tooltipTrigger: click > should return true if a defaultIndex has been set",
-    "selectIsTooltipActive > tooltipEventType: item tooltipTrigger: hover > should return undefined when outside of Redux state",
-    "selectIsTooltipActive > tooltipEventType: item tooltipTrigger: hover > should return false from initial state",
-    "selectIsTooltipActive > tooltipEventType: item tooltipTrigger: hover > should return true if a defaultIndex has been set",
-    "selectIsTooltipActive > tooltipEventType: item tooltipTrigger: click > should return undefined when outside of Redux state",
-    "selectIsTooltipActive > tooltipEventType: item tooltipTrigger: click > should return false from initial state",
-    "selectIsTooltipActive > tooltipEventType: item tooltipTrigger: click > should return true if a defaultIndex has been set",
-    "selectIsTooltipActive > trigger: hover > tooltipEventType: axis > should return false if user is clicking on a graphical item",
-    "selectIsTooltipActive > trigger: hover > tooltipEventType: axis > should return false if user is clicking on an axis",
-    "selectIsTooltipActive > trigger: hover > tooltipEventType: item > should return false if user is clicking on a graphical item",
-    "selectIsTooltipActive > trigger: hover > tooltipEventType: item > should return false if user is clicking on an axis",
-    "selectIsTooltipActive > trigger: hover > tooltipEventType: item > should return true if user is hovering over a graphical item but not axis",
-    "selectIsTooltipActive > trigger: hover > tooltipEventType: item > should return false after mouse leaves the chart element",
-    "selectIsTooltipActive > trigger: hover > tooltipEventType: axis > should return true if user is hovering over an axis, and then continue returning true when user hovers over and then leaves a graphical item",
-    "selectIsTooltipActive > trigger: hover > tooltipEventType: axis > should return false after mouse leaves the chart element",
-    "selectIsTooltipActive > trigger: click > tooltipEventType: axis > should return false if user is hovering over a graphical item",
-    "selectIsTooltipActive > trigger: click > tooltipEventType: axis > should return false if user is hovering over an axis",
-    "selectIsTooltipActive > trigger: click > tooltipEventType: item > should return false if user is hovering over a graphical item",
-    "selectIsTooltipActive > trigger: click > tooltipEventType: item > should return false if user is hovering over an axis",
-    "selectIsTooltipActive > trigger: click > tooltipEventType: item > should return true if user is clicking a graphical item and continue returning true forever, because recharts does not allow ever turning off a tooltip that was triggered by a click",
-    "selectIsTooltipActive > trigger: click > tooltipEventType: item > should return false if user is clicking on an axis",
-    "selectIsTooltipActive > trigger: click > tooltipEventType: axis > should return true if user is clicking on an axis, and continue returning true forever",
-    "selectActiveIndexFromChartPointer > should return undefined when called out of Recharts context",
-    "selectActiveIndexFromChartPointer > should return undefined when called with initial state",
-    "selectActiveIndexFromChartPointer > should return active props after mouse hover",
-    "selectActiveIndexFromChartPointer > should be stable",
-    "selectTooltipState.tooltipItemPayloads > should return undefined when called outside of Redux context",
-    "selectTooltipState.tooltipItemPayloads > should return empty array for initial state",
-    "selectTooltipState.tooltipItemPayloads > should return empty array in an empty chart",
-    "selectTooltipState.tooltipItemPayloads > should return all tooltip payloads defined on graphical items in ComposedChart",
-    "selectTooltipState.tooltipItemPayloads > should return all payloads in PieChart"
-  ]
+  "cases": {
+    "useTooltipEventType > should return undefined when outside of Redux context": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "useTooltipEventType > default case should return item": "open",
+    "useTooltipEventType > shared and axis type is allowed should return axis": "open",
+    "useTooltipEventType > shared but axis type is not allowed should return item": "open",
+    "useTooltipEventType > not shared and item type is allowed should return item": "open",
+    "useTooltipEventType > not shared but item type is not allowed should return axis": "open",
+    "selectTooltipPayload > should return undefined when outside of Redux context for axis hover": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectTooltipPayload > should return undefined when outside of Redux context for axis click": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectTooltipPayload > should return undefined when outside of Redux context for item hover": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectTooltipPayload > should return undefined when outside of Redux context for item click": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectTooltipPayload > initial state should return undefined for axis hover": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectTooltipPayload > initial state should return undefined for axis click": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectTooltipPayload > initial state should return undefined for item hover": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectTooltipPayload > initial state should return undefined for item click": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectTooltipPayload > should return settings and data from axis hover, if activeIndex is set for the item": "open",
+    "selectTooltipPayload > should return settings and data if defaultIndex is provided": "open",
+    "selectTooltipPayload > should fill in chartData, if it is not defined on the item for item hover": "open",
+    "selectTooltipPayload > should return sliced data if set by Brush for item hover": {
+      "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
+    },
+    "selectTooltipPayload > should return array of payloads for Scatter because Scatter naturally does its own special thing": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "selectTooltipPayload > should use dataKey from tooltipAxis, if item dataKey is undefined": "open",
+    "selectTooltipPayload > should do something - not quite sure what exactly yet - with tooltipAxis.allowDuplicatedCategory": "open",
+    "selectActiveIndex > should return null for initial state": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectActiveIndex > should return defaultIndex if it is defined": "open",
+    "selectActiveIndex > should ignore defaultIndex if item hover index is set and active": "open",
+    "selectActiveIndex > should return item hover index": "open",
+    "selectActiveIndex > should return item click index": "open",
+    "selectActiveIndex > should return axis hover index": "open",
+    "selectActiveIndex > should return axis click index": "open",
+    "selectActiveCoordinate > should return undefined for initial state": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectActiveCoordinate > should return coordinates when mouseOverAxisIndex is fired and stop returning them after mouseLeaveChart": "open",
+    "selectActiveCoordinate > should return coordinates when mouseClickAxisIndex is fired and keep them after mouseLeaveChart": "open",
+    "selectActiveCoordinate > should return coordinates when mouseOverItemIndex is fired and keep them after mouseLeaveItem": "open",
+    "selectActiveCoordinate > should return coordinates when mouseClickItemIndex is fired and keep them after mouseLeaveItem": "open",
+    "selectTooltipPayloadConfigurations > tooltipEventType: axis tooltipTrigger: hover > should return undefined when outside of Redux context": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectTooltipPayloadConfigurations > tooltipEventType: axis tooltipTrigger: hover > should return empty array from empty state": "open",
+    "selectTooltipPayloadConfigurations > tooltipEventType: axis tooltipTrigger: click > should return undefined when outside of Redux context": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectTooltipPayloadConfigurations > tooltipEventType: axis tooltipTrigger: click > should return empty array from empty state": "open",
+    "selectTooltipPayloadConfigurations > tooltipEventType: item tooltipTrigger: hover > should return undefined when outside of Redux context": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectTooltipPayloadConfigurations > tooltipEventType: item tooltipTrigger: hover > should return empty array from empty state": "open",
+    "selectTooltipPayloadConfigurations > tooltipEventType: item tooltipTrigger: click > should return undefined when outside of Redux context": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectTooltipPayloadConfigurations > tooltipEventType: item tooltipTrigger: click > should return empty array from empty state": "open",
+    "selectTooltipPayloadConfigurations > tooltipEventType: \"axis\" tooltipTrigger: hover > should return unfiltered configurations with tooltipEventType: axis": "open",
+    "selectTooltipPayloadConfigurations > tooltipEventType: \"axis\" tooltipTrigger: click > should return unfiltered configurations with tooltipEventType: axis": "open",
+    "selectTooltipPayloadConfigurations > should filter by dataKey with tooltipEventType: item and trigger: hover": "open",
+    "selectTooltipPayloadConfigurations > should return nothing if the tooltipEventType is hover but the only interactions are clicks": "open",
+    "selectTooltipPayloadConfigurations > should return nothing if the tooltipEventType is click but the only interactions are hovers": "open",
+    "selectTooltipPayloadConfigurations > with defaultIndex > should return the first configuration if the tooltipEventType is item and the defaultIndex is set, before user started interacting with the chart": "open",
+    "selectTooltipPayloadConfigurations > with defaultIndex > should return configuration that matches the dataKey after user has started interacting": "open",
+    "selectTooltipPayloadConfigurations > with defaultIndex > should return empty array if user interacted with a an item that is not represented in the tooltip payloads": "open",
+    "selectIsTooltipActive > tooltipEventType: axis tooltipTrigger: hover > should return undefined when outside of Redux state": "open",
+    "selectIsTooltipActive > tooltipEventType: axis tooltipTrigger: hover > should return false from initial state": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectIsTooltipActive > tooltipEventType: axis tooltipTrigger: hover > should return true if a defaultIndex has been set": "open",
+    "selectIsTooltipActive > tooltipEventType: axis tooltipTrigger: click > should return undefined when outside of Redux state": "open",
+    "selectIsTooltipActive > tooltipEventType: axis tooltipTrigger: click > should return false from initial state": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectIsTooltipActive > tooltipEventType: axis tooltipTrigger: click > should return true if a defaultIndex has been set": "open",
+    "selectIsTooltipActive > tooltipEventType: item tooltipTrigger: hover > should return undefined when outside of Redux state": "open",
+    "selectIsTooltipActive > tooltipEventType: item tooltipTrigger: hover > should return false from initial state": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectIsTooltipActive > tooltipEventType: item tooltipTrigger: hover > should return true if a defaultIndex has been set": "open",
+    "selectIsTooltipActive > tooltipEventType: item tooltipTrigger: click > should return undefined when outside of Redux state": "open",
+    "selectIsTooltipActive > tooltipEventType: item tooltipTrigger: click > should return false from initial state": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectIsTooltipActive > tooltipEventType: item tooltipTrigger: click > should return true if a defaultIndex has been set": "open",
+    "selectIsTooltipActive > trigger: hover > tooltipEventType: axis > should return false if user is clicking on a graphical item": "open",
+    "selectIsTooltipActive > trigger: hover > tooltipEventType: axis > should return false if user is clicking on an axis": "open",
+    "selectIsTooltipActive > trigger: hover > tooltipEventType: item > should return false if user is clicking on a graphical item": "open",
+    "selectIsTooltipActive > trigger: hover > tooltipEventType: item > should return false if user is clicking on an axis": "open",
+    "selectIsTooltipActive > trigger: hover > tooltipEventType: item > should return true if user is hovering over a graphical item but not axis": "open",
+    "selectIsTooltipActive > trigger: hover > tooltipEventType: item > should return false after mouse leaves the chart element": "open",
+    "selectIsTooltipActive > trigger: hover > tooltipEventType: axis > should return true if user is hovering over an axis, and then continue returning true when user hovers over and then leaves a graphical item": "open",
+    "selectIsTooltipActive > trigger: hover > tooltipEventType: axis > should return false after mouse leaves the chart element": "open",
+    "selectIsTooltipActive > trigger: click > tooltipEventType: axis > should return false if user is hovering over a graphical item": "open",
+    "selectIsTooltipActive > trigger: click > tooltipEventType: axis > should return false if user is hovering over an axis": "open",
+    "selectIsTooltipActive > trigger: click > tooltipEventType: item > should return false if user is hovering over a graphical item": "open",
+    "selectIsTooltipActive > trigger: click > tooltipEventType: item > should return false if user is hovering over an axis": "open",
+    "selectIsTooltipActive > trigger: click > tooltipEventType: item > should return true if user is clicking a graphical item and continue returning true forever, because recharts does not allow ever turning off a tooltip that was triggered by a click": "open",
+    "selectIsTooltipActive > trigger: click > tooltipEventType: item > should return false if user is clicking on an axis": "open",
+    "selectIsTooltipActive > trigger: click > tooltipEventType: axis > should return true if user is clicking on an axis, and continue returning true forever": "open",
+    "selectActiveIndexFromChartPointer > should return undefined when called out of Recharts context": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectActiveIndexFromChartPointer > should return undefined when called with initial state": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectActiveIndexFromChartPointer > should return active props after mouse hover": "open",
+    "selectActiveIndexFromChartPointer > should be stable": "open",
+    "selectTooltipState.tooltipItemPayloads > should return undefined when called outside of Redux context": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectTooltipState.tooltipItemPayloads > should return empty array for initial state": {
+      "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
+    },
+    "selectTooltipState.tooltipItemPayloads > should return empty array in an empty chart": "open",
+    "selectTooltipState.tooltipItemPayloads > should return all tooltip payloads defined on graphical items in ComposedChart": {
+      "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
+    },
+    "selectTooltipState.tooltipItemPayloads > should return all payloads in PieChart": "open"
+  }
 }

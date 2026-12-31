@@ -1,11 +1,10 @@
 {
   "source": "test/component/Tooltip/Tooltip.state.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "Tooltip state integration > with explicit settings > should publish its settings to Redux store",
-    "Tooltip state integration > with default settings > should publish its settings to Redux store",
-    "Tooltip state integration > with implicit settings > should read initial settings from Redux store"
-  ]
+  "cases": {
+    "Tooltip state integration > with explicit settings > should publish its settings to Redux store": {
+      "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
+    },
+    "Tooltip state integration > with default settings > should publish its settings to Redux store": "open",
+    "Tooltip state integration > with implicit settings > should read initial settings from Redux store": "open"
+  }
 }

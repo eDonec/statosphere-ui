@@ -64,6 +64,9 @@ describe("a StatoSphere site", () => {
 
     const site = path.join(folder, "site-pnpm")
     expect(await fs.pathExists(path.join(site, "pnpm-lock.yaml"))).toBe(true)
+    const styles = await fs.readFile(path.join(site, "src/styles.css"), "utf8")
+    expect(styles).toContain("--color-destructive-foreground: var(--destructive-foreground);")
+    expect(styles.match(/^ +--destructive-foreground: oklch/gm)).toHaveLength(2)
     const added = await npxStatoUi(site, ["add", "card", "-y"], { timeout: 300000 })
     expect(added.exitCode, added.stderr).toBe(0)
     await fs.writeFile(

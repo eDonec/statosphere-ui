@@ -88,9 +88,20 @@ describe("a StatoSphere site", () => {
       'import Visitors from "@/components/chart-area-interactive";\n\nexport default () => <Visitors />;\n'
     )
 
+    const others = ["bar-interactive", "line-default", "pie-interactive", "pie-simple", "radar-default", "radial-simple", "tooltip-default"].map((name) => `chart-${name}`)
+    const more = await npxStatoUi(site, ["add", ...others, "-y"], { timeout: 300000 })
+    expect(more.exitCode, more.stderr).toBe(0)
+    for (const other of others)
+      await fs.writeFile(
+        path.join(site, `src/pages/${other}.tsx`),
+        `import Shown from "@/components/${other}";\n\nexport default () => <Shown />;\n`
+      )
+
     const stato = path.join(site, "node_modules/statosphere/dist/cli/main.js")
     run(site, stato, "check")
     run(site, stato, "build")
+    for (const other of others)
+      expect(await fs.readFile(path.join(site, `dist/${other}/index.html`), "utf8"), other).toContain('data-slot="chart"')
     const page = await fs.readFile(path.join(site, "dist/visitors/index.html"), "utf8")
     expect(page).toContain('data-slot="chart"')
     expect(page).not.toContain("cn-")

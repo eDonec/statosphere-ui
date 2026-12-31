@@ -149,6 +149,12 @@ const probes: Probe[] = [
     see: (on) => on.locator("li").allTextContents(),
     closed: ["other", "second"],
   },
+  {
+    report: "derived-list-beside-a-live-prop",
+    files: ([list = "", index = ""]) => ({ "src/list.tsx": list, "src/pages/index.tsx": index }),
+    see: (on) => press(on, "Next").then(() => on.locator("li:visible").allTextContents()),
+    closed: ["4"],
+  },
 ];
 
 const codeOf = (report: string) => [...readFileSync(join(reports, `${report}.md`), "utf8").replaceAll("\r\n", "\n").matchAll(/^```(?:tsx?|css)[^\n]*\n([\s\S]*?)^```/gm)].map(([, code = ""]) => code);

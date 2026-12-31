@@ -84,6 +84,8 @@ jobs:
         working-directory: port
       - if: always()
         run: npm run test:www -- --trace retain-on-failure
+        env:
+          PORT: 21707
         working-directory: port
       - uses: actions/upload-artifact@v5
         if: failure()
@@ -108,6 +110,7 @@ jobs:
     env:
       ENGINES: ${{ matrix.engine }}
       MOTION: ${{ matrix.motion }}
+      PORT: 21706
     steps:
       - uses: actions/checkout@v5
       - uses: actions/checkout@v5

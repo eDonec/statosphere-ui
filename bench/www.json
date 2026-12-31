@@ -14,5 +14,13 @@
     "raw": 0,
     "gzip": 0,
     "brotli": 0
+  },
+  "whole": {
+    "pages": 217,
+    "sum": {
+      "raw": 7262612,
+      "gzip": 3232100,
+      "brotli": 2835918
+    }
   }
 }

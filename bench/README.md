@@ -106,6 +106,10 @@ Without the card, the blurred background behind a dialog or a sheet takes most o
 - Touch, other browsers, and real phones. A slowed desktop processor is not a phone.
 - Components that do not react to a visitor, or leave the work to the browser. `speed.json` gives the reason for each.
 
+## The script of the website
+
+`www.json` holds the script of all pages of this website. The files that a page loads and the scripts written into the page have a limit each, so that nothing can move from one to the other unseen, and pages with a chart have limits of their own.
+
 ## Running it
 
 ```sh

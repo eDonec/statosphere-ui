@@ -6,7 +6,9 @@ const drawn = new Map([
   ["cn-checkbox-indicator", "checkbox"],
   ["cn-radio-group-indicator-icon", "radio-group-item"],
 ]);
-const stoodOn = /^cn-(?:(?:button|toggle)(?:-(?:variant|size)-.+)?|input|textarea|label|separator|badge|dropdown-menu-.+)$/;
+const stoodOn = /^cn-(?:(?:button|toggle)(?:-(?:variant|size)-.+)?|input|input-group-button|textarea|label|separator|skeleton|badge|dropdown-menu-.+)$/;
+const lowest = /^cn-(?:button(?:-(?:variant|size)-.+)?|toggle(?:-variant-.+)?)$/;
+const layerOf = (name: string): string => (lowest.test(name) ? "components.base.lowest" : stoodOn.test(name) ? "components.base" : "components");
 const fitted = (name: string, params: string): string => {
   if (name === "cn-drawer-swipe-handle") params = params.replaceAll(/group-data-(\[[^\]]*\])\/drawer-popup:/g, (_, state: string) => `[[data-${state.slice(1)}>&]:`);
   const group = drawn.get(name);
@@ -54,7 +56,7 @@ export function utilities(css: string, style: string, whose: "ours" | "shadcn"):
   return [...parts]
     .map(
       ([name, lines]) =>
-        `@utility ${name} {\n  @layer ${stoodOn.test(name) ? "components.base" : "components"} {\n    &:where(.${style} *) {\n${lines.map((line) => `      ${line}`).join("\n")}\n    }\n  }\n}\n`,
+        `@utility ${name} {\n  @layer ${layerOf(name)} {\n    &:where(.${style} *) {\n${lines.map((line) => `      ${line}`).join("\n")}\n    }\n  }\n}\n`,
     )
     .join("\n");
 }

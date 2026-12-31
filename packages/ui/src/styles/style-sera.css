@@ -271,7 +271,7 @@
 }
 
 @utility cn-button {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-sera *) {
       @apply focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-none border border-transparent bg-clip-padding text-xs font-semibold uppercase tracking-widest focus-visible:ring-2 aria-invalid:ring-2 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-3.5;
     }
@@ -279,7 +279,7 @@
 }
 
 @utility cn-button-variant-default {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-sera *) {
       @apply bg-primary text-primary-foreground hover:bg-primary/80;
     }
@@ -287,7 +287,7 @@
 }
 
 @utility cn-button-variant-outline {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-sera *) {
       @apply border-border bg-transparent hover:bg-muted hover:text-foreground dark:hover:bg-input/30 aria-expanded:bg-muted aria-expanded:text-foreground;
     }
@@ -295,7 +295,7 @@
 }
 
 @utility cn-button-variant-secondary {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-sera *) {
       @apply bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground;
     }
@@ -303,7 +303,7 @@
 }
 
 @utility cn-button-variant-ghost {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-sera *) {
       @apply hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground;
     }
@@ -311,7 +311,7 @@
 }
 
 @utility cn-button-variant-destructive {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-sera *) {
       @apply bg-destructive/10 hover:bg-destructive/20 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/20 text-destructive focus-visible:border-destructive/40 dark:hover:bg-destructive/30;
     }
@@ -319,7 +319,7 @@
 }
 
 @utility cn-button-variant-link {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-sera *) {
       @apply text-primary underline-offset-4 hover:underline underline;
     }
@@ -327,7 +327,7 @@
 }
 
 @utility cn-button-size-xs {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-sera *) {
       @apply h-7 gap-1 px-3 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 [&_svg:not([class*='size-'])]:size-3;
     }
@@ -335,7 +335,7 @@
 }
 
 @utility cn-button-size-sm {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-sera *) {
       @apply h-9 gap-1 px-4 has-data-[icon=inline-end]:pe-3 has-data-[icon=inline-start]:ps-3;
     }
@@ -343,7 +343,7 @@
 }
 
 @utility cn-button-size-default {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-sera *) {
       @apply h-10 gap-1.5 px-6 has-data-[icon=inline-end]:pe-4 has-data-[icon=inline-start]:ps-4;
     }
@@ -351,7 +351,7 @@
 }
 
 @utility cn-button-size-lg {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-sera *) {
       @apply h-11 gap-1.5 px-8 has-data-[icon=inline-end]:pe-5 has-data-[icon=inline-start]:ps-5;
     }
@@ -359,7 +359,7 @@
 }
 
 @utility cn-button-size-icon-xs {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-sera *) {
       @apply size-7 [&_svg:not([class*='size-'])]:size-3;
     }
@@ -367,7 +367,7 @@
 }
 
 @utility cn-button-size-icon-sm {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-sera *) {
       @apply size-9;
     }
@@ -375,7 +375,7 @@
 }
 
 @utility cn-button-size-icon {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-sera *) {
       @apply size-10;
     }
@@ -383,7 +383,7 @@
 }
 
 @utility cn-button-size-icon-lg {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-sera *) {
       @apply size-11;
     }
@@ -2385,7 +2385,7 @@
 }
 
 @utility cn-skeleton {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply bg-muted;
     }
@@ -2601,7 +2601,7 @@
 }
 
 @utility cn-toggle {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-sera *) {
       @apply hover:text-foreground aria-pressed:bg-muted focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive gap-1.5 rounded-none text-xs font-semibold uppercase tracking-widest transition-colors [&_svg:not([class*='size-'])]:size-3.5;
     }
@@ -2617,7 +2617,7 @@
 }
 
 @utility cn-toggle-variant-default {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-sera *) {
       @apply bg-transparent;
     }
@@ -2625,7 +2625,7 @@
 }
 
 @utility cn-toggle-variant-outline {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-sera *) {
       @apply border-input hover:bg-muted border bg-transparent;
     }
@@ -2737,7 +2737,7 @@
 }
 
 @utility cn-input-group-button {
-  @layer components {
+  @layer components.base {
     &:where(.style-sera *) {
       @apply gap-2 rounded-none text-sm;
     }

@@ -61,3 +61,16 @@ for (const [name, spots] of [
     expect(met.length).toBeGreaterThan(0);
     expect(met.filter((one) => one !== "tooltip")).toEqual([]);
   });
+
+test("the closed select of ChartPieInteractive shows the label of the month", async ({ page, visit }) => {
+  await visit("chart-polar-gallery/ChartPieInteractive");
+  const select = page.getByRole("combobox", { name: "Select a value" });
+  await expect(select).toHaveText("January");
+  await select.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("option", { name: "February" })).toBeVisible();
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await expect(select).toHaveText("February");
+  await expect(page.locator(".recharts-label-layer")).toContainText("305");
+});

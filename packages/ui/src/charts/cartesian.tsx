@@ -60,6 +60,7 @@ function Frame({ accessibilityLayer: _, class: look, style, children, ...props }
   );
 }
 
+
 export const AreaChart = (props: CartesianChartProps) => <Cartesian kind="area" {...props} />;
 export const BarChart = (props: CartesianChartProps) => <Cartesian kind="bar" {...props} />;
 export const LineChart = (props: CartesianChartProps) => <Cartesian kind="line" {...props} />;

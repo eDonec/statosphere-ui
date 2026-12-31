@@ -251,6 +251,22 @@ export function Visitors() {
 }
 ```
 
+### Drawing a part yourself
+
+A `formatter` of the tooltip gets one object, where Recharts gives five arguments:
+
+```tsx showLineNumbers {3}
+<ChartTooltipContent
+  hideLabel
+  formatter={({ value, name }) => (
+    <div class="flex min-w-[130px] items-center text-xs text-muted-foreground">
+      {name}
+      <span class="ml-auto font-mono font-medium text-foreground">{value} kcal</span>
+    </div>
+  )}
+/>
+```
+
 ### Dates
 
 `new Date("2024-04-01")` is midnight in UTC. The build writes the labels of the axis, so a build machine west of Greenwich would write the day before. Name the time zone:
@@ -432,4 +448,134 @@ A chart does not turn by itself, since many are read from left to right in every
 
 ## API Reference
 
-PENDING
+Where a type names `Row`, it is one entry of your data.
+
+### ChartContainer
+
+Takes every attribute of a `<div>`, and:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `config` | `ChartConfig` | - |
+
+### ChartTooltip
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `content` | `JSX.Element` | - | What it shows, usually `<ChartTooltipContent />`. |
+| `cursor` | `boolean` | `true` | Marks the point in the chart. |
+| `defaultIndex` | `number` | - | The point whose tooltip is open at first. |
+| `offset` | `number` | `10` | The pixels between the point and the tooltip. |
+
+### ChartTooltipContent
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `labelKey` | `string` | - | The key of the config or the data for the label. |
+| `nameKey` | `string` | - | The key of the config or the data for the names. |
+| `indicator` | `"dot" \| "line" \| "dashed"` | `"dot"` | The form of the indicator. |
+| `hideLabel` | `boolean` | `false` | Leaves the label out. A screen reader still hears it. |
+| `hideIndicator` | `boolean` | `false` | Leaves the indicators out. |
+| `labelFormatter` | `(value: string, items) => string` | - | Writes the label. |
+| `formatter` | `(props) => JSX.Element` | - | Draws a line of the tooltip. It gets one object with `value`, `name`, `item`, `index` and `payload`, the `Row`. |
+| `color` | `string` | - | One color for all indicators. |
+| `labelClass` | `string` | - | Classes for the label. |
+| `class` | `string` | - | Classes for the box. |
+
+### ChartLegend
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `content` | `JSX.Element` | - |
+| `verticalAlign` | `"top" \| "bottom"` | `"bottom"` |
+| `class` | `string` | - |
+
+### ChartLegendContent
+
+Takes every attribute of a `<div>`, and:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `nameKey` | `string` | - |
+| `hideIcon` | `boolean` | `false` |
+
+### AreaChart, BarChart, LineChart
+
+Take every attribute of a `<div>`, and:
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `data` | `Row[]` | - | The data. It can change in the browser. |
+| `margin` | `{ top?, right?, bottom?, left? }` | `5` on each side | The space around the chart, in pixels. A side that you leave out of the object is `0`. |
+| `layout` | `"horizontal" \| "vertical"` | `"horizontal"` | `"vertical"` draws the bars from left to right. |
+| `stackOffset` | `"none" \| "expand"` | `"none"` | `"expand"` draws each stack as shares of the whole. |
+| `barSize` | `number` | - | The width of the bars. |
+| `aria-label` | `string` | The names of the series | The name for a screen reader. |
+
+### Area, Bar, Line
+
+| Prop | Type | Default | Of |
+| --- | --- | --- | --- |
+| `dataKey` | `string` | - | All |
+| `name` | `string` | The `dataKey` | All |
+| `stroke` | `string` | `"#3182bd"`, none for `Bar` | All |
+| `strokeWidth` | `number` | `1` | All |
+| `fill` | `string` | - | `Area`, `Bar` |
+| `fillOpacity` | `number` | `0.6` for `Area` | `Area`, `Bar` |
+| `stackId` | `string \| number` | - | `Area`, `Bar` |
+| `type` | `"linear" \| "natural" \| "monotone" \| "step" \| "stepBefore" \| "stepAfter"` | `"linear"` | `Area`, `Line` |
+| `dot` | `boolean`, the look of a `Dot`, or for `Line` a function that draws it | `true` for `Line` | `Area`, `Line` |
+| `activeDot` | `boolean`, or the look of a `Dot` | `true` | `Area`, `Line` |
+| `strokeOpacity`, `strokeDasharray` | `number`, `string` | - | `Line` |
+| `radius` | `number \| [number, number, number, number]` | `0` | `Bar` |
+| `barSize`, `maxBarSize` | `number` | - | `Bar` |
+| `shape` | `(props: BarShapeProps) => JSX.Element` | - | `Bar` |
+
+A `Cell` in a `Bar` gives one bar its own `fill`.
+
+### XAxis, YAxis
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `dataKey` | `string` | - |
+| `type` | `"category" \| "number"` | `"category"` for `XAxis`, `"number"` for `YAxis` |
+| `hide` | `boolean` | `false` |
+| `height`, for `XAxis` | `number` | `30` |
+| `width`, for `YAxis` | `number` | `60` |
+| `orientation` | `"bottom" \| "top"`, or `"left" \| "right"` | `"bottom"`, `"left"` |
+| `tickLine`, `axisLine` | `boolean` | `true` |
+| `tickMargin` | `number` | `2` |
+| `tickSize` | `number` | `6` |
+| `tickFormatter` | `(value, index: number) => string` | - |
+| `minTickGap` | `number` | `5` |
+| `interval` | `"preserveEnd" \| "preserveStartEnd"` | `"preserveEnd"` |
+| `reversed` | `boolean` | `false` |
+| `domain`, `ticks`, `tickCount`, for numbers | `[from, to]`, `number[]`, `number` | From the data |
+
+### CartesianGrid
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `horizontal`, `vertical` | `boolean` | `true` |
+| `stroke` | `string` | `"#ccc"` |
+| `strokeDasharray` | `string` | - |
+
+### LabelList
+
+Goes into a series.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `dataKey` | `string` | The value of the series |
+| `position` | `"top" \| "bottom" \| "left" \| "right" \| "center"`, `"insideTop"` and so on | `"center"` |
+| `offset` | `number` | `5` |
+| `formatter` | `(value: string) => string` | - |
+| `fill`, `fontSize`, `class` | `string`, `number`, `string` | - |
+
+### ReferenceDot
+
+Marks a place in the chart: `x` is a value of the axis, `y` a number. It takes the look of a `Dot`: `r`, `fill`, `stroke`, `strokeWidth`, `fillOpacity` and `opacity`.
+
+### Dot, Rectangle
+
+What a function for `dot` or `shape` draws with. They take the SVG attributes in the names of Recharts, such as `fillOpacity`.

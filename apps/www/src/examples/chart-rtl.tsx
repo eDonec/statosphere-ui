@@ -42,7 +42,7 @@ const chartData = [
 ];
 
 export default function ChartRtl() {
-  const { language } = $use(Translation);
+  const { language, dir } = $use(Translation);
   const t = texts[language];
 
   const chartConfig = {
@@ -66,6 +66,7 @@ export default function ChartRtl() {
           tickMargin={10}
           axisLine={false}
           tickFormatter={(value) => t[value as keyof typeof t].slice(0, 3)}
+          reversed={dir === "rtl"}
         />
         <ChartTooltip content={<ChartTooltipContent labelFormatter={(value) => t[value as keyof typeof t]} />} />
         <ChartLegend content={<ChartLegendContent />} />

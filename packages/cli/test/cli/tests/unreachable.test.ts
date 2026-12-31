@@ -105,7 +105,7 @@ describe("a registry that cannot be reached", () => {
     const { stdout, stderr, exitCode } = await run(ready, ["add", "./note.json", "-y"])
     await fs.remove(item)
     expect(exitCode, stdout + stderr).toBe(0)
-    expect(Object.keys(await read(ready)).some((file) => file.endsWith("ui/note.tsx"))).toBe(true)
+    expect(Object.keys(await read(ready)).some((file) => file.endsWith(path.join("ui", "note.tsx")))).toBe(true)
   })
 
   it("points to components.json when the registry is not ours", async () => {

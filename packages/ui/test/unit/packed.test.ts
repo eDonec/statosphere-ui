@@ -70,7 +70,7 @@ describe("the packed files in a site of a user", () => {
   it("miss only shiki in a site that highlights code without it", () => {
     const { status, output } = check(names);
     assert.notEqual(status, 0);
-    const faults = output.split("\n").filter((line) => /: (TS|SS)\d+: /.test(line));
+    const faults = output.replaceAll("\\", "/").split("\n").filter((line) => /: (TS|SS)\d+: /.test(line));
     assert.ok(faults.some((line) => line.includes("'shiki/core'")), output);
     assert.deepEqual(faults.filter((line) => !line.includes("/src/lib/highlighter.ts:")), []);
   });

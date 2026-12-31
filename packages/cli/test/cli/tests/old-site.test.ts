@@ -20,7 +20,7 @@ describe("a site with an older StatoSphere", () => {
     expect(exitCode).toBe(1)
     expect(output).toContain("has StatoSphere ^0.8.4")
     expect(output).toContain("needs 0.11.0 or later")
-    expect(output).toContain("npm install statosphere@latest")
+    expect(output).toContain('npm install "statosphere@^0.11.0"')
     expect(output).not.toContain("Something went wrong")
     expect(await fs.readFile(manifest(), "utf8")).toBe(before)
   }

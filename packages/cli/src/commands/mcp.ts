@@ -10,6 +10,7 @@ import { getPackageManager } from "../get-package-manager.ts";
 import { highlighter } from "../highlighter.ts";
 import { logger } from "../logger.ts";
 import { createServer } from "../mcp/index.ts";
+import { withNeededVersion } from "../needed-versions.ts";
 import { execa } from "../run.ts";
 import { z } from "../schema/z.ts";
 import { spinner } from "../spinner.ts";
@@ -84,7 +85,7 @@ args = ["@statosphere/ui-cli@${MCP_VERSION}", "mcp"]
   },
 ] as const;
 
-const DEPENDENCIES = [`@statosphere/ui-cli@${MCP_VERSION}`];
+const DEPENDENCIES = [withNeededVersion("@statosphere/ui-cli")];
 
 export const mcp = new Command()
   .name("mcp")

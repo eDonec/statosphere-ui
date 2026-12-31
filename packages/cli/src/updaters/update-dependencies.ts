@@ -3,6 +3,7 @@ import fsExtra from "../fs.ts";
 import type { Config } from "../get-config.ts";
 import { getPackageInfo } from "../get-package-info.ts";
 import { getPackageManager } from "../get-package-manager.ts";
+import { withNeededVersion } from "../needed-versions.ts";
 import { execa } from "../run.ts";
 import type { RegistryItem } from "../schema/schema.ts";
 import { spinner } from "../spinner.ts";
@@ -125,7 +126,7 @@ function normalizeDependencyRequests(
     }
   }
 
-  return Array.from(installRequests.values()).map(({ dependency }) => dependency);
+  return Array.from(installRequests.values()).map(({ dependency }) => withNeededVersion(dependency));
 }
 
 function parsePackageRequest(dependency: string) {

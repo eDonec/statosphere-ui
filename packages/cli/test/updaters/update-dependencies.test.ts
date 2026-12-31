@@ -1,6 +1,8 @@
 import type { Config } from "../../src/get-config.ts"
 import { getFixturesDir } from "../test-helpers/index.ts"
 import { execa } from "../../src/run.ts"
+import packageJson from "../../package.json" with { type: "json" }
+import { NEEDED_STATOSPHERE } from "../../src/registry/constants.ts"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import {
@@ -15,6 +17,27 @@ vi.mock("../../src/run.ts")
 describe("updateDependencies", () => {
   afterEach(() => {
     vi.restoreAllMocks()
+  })
+
+  it("asks for the packages of its own release by a range, since pnpm keeps a new version from who asks for none", async () => {
+    const cwd = getFixturesDir("project-pnpm")
+    await updateDependencies(
+      ["cn", "@statosphere/ui", "statosphere"],
+      ["tw-animate-css", "@statosphere/ui-cli", "@statosphere/ui-cli@0.0.9"],
+      { resolvedPaths: { cwd } } as Config,
+      { silent: true }
+    )
+
+    expect(execa).toHaveBeenCalledWith(
+      "pnpm",
+      ["add", "--", "cn", `@statosphere/ui@^${packageJson.version}`, `statosphere@^${NEEDED_STATOSPHERE}`],
+      { cwd }
+    )
+    expect(execa).toHaveBeenCalledWith(
+      "pnpm",
+      ["add", "-D", "--", "tw-animate-css", "@statosphere/ui-cli@0.0.9"],
+      { cwd }
+    )
   })
 
   it.each([

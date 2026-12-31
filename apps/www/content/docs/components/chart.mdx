@@ -297,6 +297,14 @@ export function Visitors() {
 
 A text that stays the same can come from the `content` function of `Label`, as in Recharts.
 
+When the data of a pie change in the browser, give them to `PieChart`. Data on `Pie` itself are fixed when the site is built. The legend keeps the names of the first data.
+
+```tsx fragment
+<PieChart data={rows}>
+  <Pie dataKey="visitors" nameKey="browser" />
+</PieChart>
+```
+
 ### Dates
 
 `new Date("2024-04-01")` is midnight in UTC. The build writes the labels of the axis, so a build machine west of Greenwich would write the day before. Name the time zone:
@@ -619,7 +627,7 @@ Take every attribute of a `<div>`, and:
 
 | Prop | Type | Default |
 | --- | --- | --- |
-| `data` | `Row[]` | - |
+| `data` | `Row[]`, fixed. Changing data go on `PieChart` | The data of the chart |
 | `dataKey`, `nameKey` | `string` | `"value"`, `"name"` |
 | `innerRadius`, `outerRadius` | `number \| string` | `0`, `"80%"` |
 | `startAngle`, `endAngle` | `number` | `0`, `360` |

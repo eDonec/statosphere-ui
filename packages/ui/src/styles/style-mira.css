@@ -17,6 +17,7 @@
 @utility cn-accordion-trigger {
   @layer components {
     &:where(.style-mira *) {
+      @apply border-transparent;
       @apply [&_*[data-slot=accordion-trigger-icon]]:text-muted-foreground gap-6 p-2 text-start text-xs/relaxed font-medium hover:underline [&_*[data-slot=accordion-trigger-icon]]:ms-auto [&_*[data-slot=accordion-trigger-icon]]:size-4;
     }
   }
@@ -177,6 +178,7 @@
 @utility cn-badge {
   @layer components.base {
     &:where(.style-mira *) {
+      @apply focus-visible:ring-ring/50;
       @apply h-5 gap-1 rounded-full border border-transparent px-2 py-0.5 text-[0.625rem] font-medium transition-all has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&>svg]:size-2.5!;
     }
   }

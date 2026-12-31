@@ -9,6 +9,7 @@
 @utility cn-accordion-trigger {
   @layer components {
     &:where(.style-lyra *) {
+      @apply border-transparent;
       @apply focus-visible:ring-ring/50 focus-visible:border-ring focus-visible:after:border-ring [&_*[data-slot=accordion-trigger-icon]]:text-muted-foreground rounded-none py-2.5 text-start text-xs font-medium hover:underline focus-visible:ring-1 [&_*[data-slot=accordion-trigger-icon]]:ms-auto [&_*[data-slot=accordion-trigger-icon]]:size-4;
     }
   }
@@ -169,6 +170,7 @@
 @utility cn-badge {
   @layer components.base {
     &:where(.style-lyra *) {
+      @apply focus-visible:ring-ring/50;
       @apply h-5 gap-1 rounded-none border border-transparent px-2 py-0.5 text-xs font-medium transition-all has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&>svg]:size-3!;
     }
   }

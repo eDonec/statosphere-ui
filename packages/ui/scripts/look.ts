@@ -6,6 +6,10 @@ const drawn = new Map([
   ["cn-checkbox-indicator", "checkbox"],
   ["cn-radio-group-indicator-icon", "radio-group-item"],
 ]);
+const beneath = new Map([
+  ["cn-accordion-trigger", "border-transparent"],
+  ["cn-badge", "focus-visible:ring-ring/50"],
+]);
 const stoodOn = /^cn-(?:(?:button|toggle)(?:-(?:variant|size)-.+)?|input|input-group-button|textarea|label|separator|skeleton|badge|dropdown-menu-.+)$/;
 const lowest = /^cn-(?:button(?:-(?:variant|size)-.+)?|toggle(?:-variant-.+)?)$/;
 const layerOf = (name: string): string => (lowest.test(name) ? "components.base.lowest" : stoodOn.test(name) ? "components.base" : "components");
@@ -49,6 +53,8 @@ export function utilities(css: string, style: string, whose: "ours" | "shadcn"):
     const lines = rule.nodes
       .filter((node): node is AtRule => node.type === "atrule")
       .map(({ params }) => `@apply ${logical(whose === "ours" ? counted(joined(starred(narrowed(fitted(name, params))))) : params)};`);
+    const start = whose === "ours" && !rest && !parts.has(name) && beneath.get(name);
+    if (start) lines.unshift(`@apply ${start};`);
     const block = rest ? [`&${rest} {`, ...lines.map((line) => `  ${line}`), "}"] : lines;
     parts.set(name, [...(parts.get(name) ?? []), ...block]);
     if (whose === "ours" && name === "cn-sheet-overlay") parts.set("cn-sheet-backdrop", ["&::backdrop {", ...lines.map((line) => `  ${line}`), "}"]);

@@ -162,7 +162,7 @@ export function AccordionTrigger({ class: look, children, disabled: own = false,
     "aria-disabled": disabled || undefined,
     "data-disabled": disabled || undefined,
     class: cn(
-      "cn-accordion-trigger group/accordion-trigger relative flex flex-1 cursor-default items-start justify-between border border-transparent transition-all outline-none aria-disabled:pointer-events-none aria-disabled:opacity-50 [&::-webkit-details-marker]:hidden",
+      "cn-accordion-trigger group/accordion-trigger relative flex flex-1 cursor-default items-start justify-between border transition-all outline-none aria-disabled:pointer-events-none aria-disabled:opacity-50 [&::-webkit-details-marker]:hidden",
       look,
     ),
   } as const;

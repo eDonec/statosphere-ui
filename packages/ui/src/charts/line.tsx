@@ -1,6 +1,6 @@
 import type { Children } from "statosphere";
 import { type CurveType, SIZE, curve } from "../lib/chart/curve";
-import { type Key, type Row, layout, percent } from "../lib/chart/layout";
+import { type Key, type Row, along, layout, percent } from "../lib/chart/layout";
 import { Dot, Spot } from "./marks";
 import { ChartData, ChartParts, ChartPass, ChartSeries, type Dotted, keysOf } from "./parts";
 
@@ -58,13 +58,11 @@ export function Dots({ at, keys, shown, look, draw }: { at: number; keys: Key[];
   const { scale, mirrored } = $use(ChartParts);
   const spans = $derived(layout(data, keys, scale).spans[at]!);
   const key = keys[at]!.dataKey;
-  const gaps = $derived(Math.max(1, data.length - 1));
   const alone = $derived(data.length === 1);
-  const along = $derived(data.map((_, i) => (alone ? 0.5 : mirrored ? 1 - i / gaps : i / gaps)));
   return (
     <div class="chart-layer recharts-line-dots z-4" hidden={!shown && !alone} aria-hidden="true">
       {data.map((row, i) => (
-        <Place key={i} left={percent(along[i]!)} top={percent(spans[i]?.[1] ?? 0)} empty={!spans[i]} look={look} draw={draw} index={i} value={Number(row[key])} row={row} />
+        <Place key={i} left={percent(along(i, data.length, 0, mirrored))} top={percent(spans[i]?.[1] ?? 0)} empty={!spans[i]} look={look} draw={draw} index={i} value={Number(row[key])} row={row} />
       ))}
     </div>
   );

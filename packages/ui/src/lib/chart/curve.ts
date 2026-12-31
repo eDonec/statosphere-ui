@@ -1,4 +1,4 @@
-import type { Span } from "./layout";
+import { type Span, along } from "./layout";
 
 export type CurveType = "linear" | "natural" | "monotone" | "step" | "stepBefore" | "stepAfter";
 
@@ -39,7 +39,7 @@ function slopes(points: readonly Point[]): number[] {
   return inner;
 }
 
-function along(points: readonly Point[], type: CurveType): string {
+function drawn(points: readonly Point[], type: CurveType): string {
   if (type.startsWith("step")) {
     const share = type === "step" ? 0.5 : type === "stepAfter" ? 1 : 0;
     return points.map(([x, y], i) => {
@@ -67,17 +67,16 @@ function along(points: readonly Point[], type: CurveType): string {
 export function curve(spans: readonly Span[], type: CurveType, filled: boolean, back = false): string {
   const runs: [Point, Point][][] = [[]];
   spans.forEach((span, i) => {
-    const share = spans.length > 1 ? i / (spans.length - 1) : 0.5;
-    const x = (back ? 1 - share : share) * SIZE;
+    const x = along(i, spans.length, 0, back) * SIZE;
     if (span) runs.at(-1)!.push([[x, span[1] * SIZE], [x, span[0] * SIZE]]);
     else runs.push([]);
   });
   return runs
     .filter(({ length }) => length)
     .map((run) => {
-      const line = `M${along(run.map(([end]) => end), type)}`;
+      const line = `M${drawn(run.map(([end]) => end), type)}`;
       const home = type === "stepBefore" ? "stepAfter" : type === "stepAfter" ? "stepBefore" : type;
-      return filled ? `${line}L${along(run.map(([, start]) => start).reverse(), home)}Z` : line;
+      return filled ? `${line}L${drawn(run.map(([, start]) => start).reverse(), home)}Z` : line;
     })
     .join("");
 }

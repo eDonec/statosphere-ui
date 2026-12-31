@@ -1,4 +1,4 @@
-import { type Key, type Row, type Scale, layout, percent } from "../lib/chart/layout";
+import { type Key, type Row, type Scale, along, layout, percent } from "../lib/chart/layout";
 import { barStyle, bandOf } from "./bar";
 import { ChartData, ChartParts, ChartPass, ChartSeries, keysOf } from "./parts";
 
@@ -57,13 +57,13 @@ const place = (data: readonly Row[], { at, keys, scale, bar, upright, mirrored, 
     const deep = upright || !bar || !less ? 1 : -1;
     const wide = upright && less ? -1 : 1;
     const level = side === "top" ? start : side === "bottom" ? end : middle;
-    const along = side === "left" ? start : side === "right" ? end : middle;
+    const beside = side === "left" ? start : side === "right" ? end : middle;
     const down = (side === "top" ? -1 : side === "bottom" ? 1 : 0) * (inside ? -1 : 1) * deep;
     const right = (side === "left" ? -1 : side === "right" ? 1 : 0) * (inside ? -1 : 1) * wide;
-    const flat = !bar ? (mirrored ? 1 - i / Math.max(1, points - 1) : points === 1 ? 0.5 : i / Math.max(1, points - 1)) : 0;
+    const flat = bar ? 0 : along(i, points, 0, mirrored);
     const value = dataKey === undefined ? ends[at]![i] : row[dataKey];
     return {
-      x: percent(!bar ? 0 : upright ? along : side === "left" ? 0 : side === "right" ? 1 : 0.5),
+      x: percent(!bar ? 0 : upright ? beside : side === "left" ? 0 : side === "right" ? 1 : 0.5),
       y: percent(!bar ? 0 : upright ? (side === "top" ? 0 : side === "bottom" ? 1 : 0.5) : level),
       left: percent(flat),
       top: percent(bar ? 0 : till),

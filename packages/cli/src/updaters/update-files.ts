@@ -413,25 +413,34 @@ export async function rewriteResolvedImportsInContent({
     return content;
   }
 
-  return rewriteImportDeclarationSources(content, async (moduleSpecifier) => {
-    if (!isLocalAliasImport(moduleSpecifier, projectInfo.aliasPrefix ?? null)) {
-      return undefined;
-    }
+  return rewriteImportDeclarationSources(
+    content,
+    async (moduleSpecifier) => {
+      if (!isLocalAliasImport(moduleSpecifier, projectInfo.aliasPrefix ?? null)) {
+        return undefined;
+      }
 
-    const resolvedImportFilePath = await resolveImportFilePathForRewrite(moduleSpecifier, filePaths, config, tsConfig);
+      const resolvedImportFilePath = await resolveImportFilePathForRewrite(
+        moduleSpecifier,
+        filePaths,
+        config,
+        tsConfig,
+      );
 
-    if (!resolvedImportFilePath) {
-      return undefined;
-    }
+      if (!resolvedImportFilePath) {
+        return undefined;
+      }
 
-    const newImport = toAliasedImport(resolvedImportFilePath, config, projectInfo, resolvedPath, tsConfig);
+      const newImport = toAliasedImport(resolvedImportFilePath, config, projectInfo, resolvedPath, tsConfig);
 
-    if (!newImport || newImport === moduleSpecifier) {
-      return undefined;
-    }
+      if (!newImport || newImport === moduleSpecifier) {
+        return undefined;
+      }
 
-    return newImport;
-  });
+      return newImport;
+    },
+    (moduleSpecifier) => moduleSpecifier.startsWith("#"),
+  );
 }
 
 async function resolveImportFilePathForRewrite(
@@ -471,13 +480,16 @@ export function resolveModuleByProbablePath(
   const fileSet = new Set(relativeFiles);
 
   const extInPath = path.extname(probableImportFilePath);
-  const hasExt = extInPath !== "";
+  const isCode = CODE_EXTENSIONS.includes(extInPath);
+  const isFile = (file: string) => fileSet.has(path.posix.normalize(relativePath(cwd, file))) || existsSync(file);
+  const hasExt = extInPath !== "" && !extensions.some((extension) => isFile(probableImportFilePath + extension));
   const absBase = hasExt ? probableImportFilePath.slice(0, -extInPath.length) : probableImportFilePath;
 
   const relBaseRaw = path.relative(cwd, absBase);
   const relBase = relBaseRaw.split(path.sep).join(path.posix.sep);
 
-  const tryExts = hasExt ? [extInPath] : extensions;
+  const others = isCode ? extensions.filter((extension) => CODE_EXTENSIONS.includes(extension)) : [];
+  const tryExts = hasExt ? [...new Set([extInPath, ...others])] : extensions;
 
   const candidates = new Set<string>();
 
@@ -639,6 +651,11 @@ function toPackageImport(
   const ext = path.posix.extname(relativePath);
   const keepExt = CODE_EXTENSIONS.includes(ext) && packageImport.emitMode === "strip_extension" ? "" : ext;
   const normalizedRelativePath = relativePath ? relativePath.slice(0, relativePath.length - ext.length) + keepExt : "";
+
+  const written = path.posix.extname(packageImport.matchedTarget);
+  if (packageImport.matchedTarget.includes("*") && CODE_EXTENSIONS.includes(written) && written !== ext) {
+    return null;
+  }
 
   if (!packageImport.matchedAlias.includes("*")) {
     return normalizedRelativePath === "" || normalizedRelativePath === "index" ? aliasBase : null;

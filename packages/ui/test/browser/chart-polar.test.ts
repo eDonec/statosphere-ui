@@ -406,6 +406,10 @@ test.describe("Polar charts", () => {
     expect(seen[2]!.web).toBeCloseTo(0.12, 4);
     expect(seen[2]!.long).toEqual([180, 180, 180, 180]);
   });
+});
+
+test.describe("Polar charts in pictures", () => {
+  test.use({ bypassCSP: true });
 
   test("radial bars with round corners open too", async ({ page, visit }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -419,7 +423,7 @@ test.describe("Polar charts", () => {
           one.currentTime = now;
         }
       }, time);
-      shots.push(await chart.screenshot());
+      shots.push(await chart.screenshot({ caret: "initial" }));
     }
     const blank = await page.context().newPage();
     const painted = await blank.evaluate(async (list) => {
@@ -443,8 +447,8 @@ test.describe("Polar charts", () => {
   test("without width or height nothing is painted", async ({ page, visit }) => {
     await visit("chart-polar/Squeezed");
     const room = page.locator("#room");
-    const shot = await room.screenshot();
+    const shot = await room.screenshot({ caret: "initial" });
     await room.evaluate((one) => one.querySelectorAll("svg").forEach((svg) => svg.remove()));
-    expect(shot.equals(await room.screenshot())).toBe(true);
+    expect(shot.equals(await room.screenshot({ caret: "initial" }))).toBe(true);
   });
 });

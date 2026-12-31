@@ -93,7 +93,6 @@ export default function ChartTooltipAdvanced() {
                           kcal
                         </span>
                       </div>
-                      {/* Add this after the last item */}
                       {index === 1 && (
                         <div class="mt-1.5 flex basis-full items-center border-t pt-1.5 text-xs font-medium text-foreground">
                           Total

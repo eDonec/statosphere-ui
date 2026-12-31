@@ -408,6 +408,30 @@ test.describe("Polar charts", () => {
     expect(seen[2]!.web).toBeCloseTo(0.12, 4);
     expect(seen[2]!.long).toEqual([180, 180, 180, 180]);
   });
+  test("a picked slice changes its look, the middle follows, and the select works by keyboard", async ({ page, visit }) => {
+    await visit("chart-polar/PickedSlice");
+    const seen = () =>
+      page.locator(".recharts-pie-sector").evaluateAll((all) =>
+        all.map((one) => [...one.querySelectorAll("[data-look]")].filter((look) => getComputedStyle(look).visibility === "visible").map((look) => look.getAttribute("data-look"))),
+      );
+    const spoken = async () => await page.locator("[data-slot=chart]").ariaSnapshot();
+    await expect.poll(seen).toEqual([["picked"], ["plain"], ["plain"], ["plain"]]);
+    await expect(page.getByTestId("total")).toHaveText("40");
+    expect(await spoken()).not.toMatch(/chrome|safari/);
+    const outer = async (nth: number) => (await rings(page, `.recharts-pie-sector:nth-child(${nth}) [data-look=picked] .recharts-sector`)).map((one) => Math.round(one.outer));
+    expect(await outer(1)).toEqual([106, 121]);
+    await page.getByRole("combobox", { name: "Browser" }).focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("option", { name: "firefox" })).toBeVisible();
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
+    await expect.poll(seen).toEqual([["plain"], ["plain"], ["picked"], ["plain"]]);
+    await expect(page.getByTestId("total")).toHaveText("20");
+    expect(await spoken()).toContain("20");
+    expect(await spoken()).not.toContain("40");
+    await expect(page.locator(".recharts-pie")).toHaveAttribute("aria-hidden", "true");
+  });
 });
 
 const pixelsOf = async (page: Page, shots: Buffer[]): Promise<Buffer[]> => {

@@ -120,7 +120,11 @@ export const sources: Record<string, Source> = {
   recharts: {
     folder: "libs/recharts",
     tests: /\.(?:test|spec|spec-vr)\.tsx?$/,
-    rules: [{ files: /./, component: "chart", standing: { excluded: "Charts are not part of this port (owner, 2026-12-29)" } }],
+    rules: [
+      { files: /(?:^test\/polar\/.*|^test\/chart\/(?:Pie|Radar|RadialBar)Chart|\/(?:pie|radar|radialBar)Selectors|\/Sector|\/PolarUtils|\/getRadialCursorPoints)\.spec\.tsx?$|^test-vr\/tests\/(?:RadialBarChart|www\/(?:Pie|Radar)ChartApiExamples)\./, component: "chart" },
+      { files: /\/(?:ActiveIndex|axisSelectors|DefaultZIndexes)\./, cases: /./, component: "chart", standing: { excluded: "Charts are not part of this port (owner, 2026-12-29)" } },
+      { files: /./, component: "chart", standing: { excluded: "Charts are not part of this port (owner, 2026-12-29)" } },
+    ],
   },
 };
 

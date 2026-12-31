@@ -1,32 +1,85 @@
 {
   "source": "test/chart/RadialBarChart.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "<RadialBarChart /> > Renders sectors in simple RadialBarChart",
-    "<RadialBarChart /> > Renders bigger sectors with larger barSize",
-    "<RadialBarChart /> > re-renders when barSize prop changes",
-    "<RadialBarChart /> > Adds className when set on radial bar and radial bar background",
-    "<RadialBarChart /> > Don't renders any sectors when no RadialBar is added",
-    "<RadialBarChart /> > Don't renders any sectors when width is 0",
-    "<RadialBarChart /> > Don't renders any sectors when height is 0",
-    "<RadialBarChart /> > Renders sectors when barSize is not specified",
-    "<RadialBarChart /> > Renders 7 sectors in simple RadialBarChart",
-    "<RadialBarChart /> > Renders 7 customized shape when shape is set to be a react element",
-    "<RadialBarChart /> > Renders 7 customized shape when shape is set to be a function",
-    "<RadialBarChart /> > Renders 7 legend item when add a Legend element",
-    "<RadialBarChart /> > Renders tooltip when add a Tooltip element",
-    "<RadialBarChart /> > Renders Cell children component className prop",
-    "<RadialBarChart /> > Renders customized active shape when activeShape set to be a function",
-    "<RadialBarChart /> > Renders customized active bar when activeBar set to be a ReactElement",
-    "<RadialBarChart /> > Renders customized active bar when activeBar is set to be a truthy boolean",
-    "<RadialBarChart /> > Does not render customized active bar when activeBar set to be a falsy boolean",
-    "<RadialBarChart /> > Renders customized active bar when activeBar set to be an object",
-    "<RadialBarChart /> > RadialBarChart layout context > should provide viewBox",
-    "<RadialBarChart /> > RadialBarChart layout context > should provide clipPathId",
-    "<RadialBarChart /> > RadialBarChart layout context > should provide width",
-    "<RadialBarChart /> > RadialBarChart layout context > should provide height",
-    "<RadialBarChart /> > RadialBarChart layout context > renders background in the exact same position as foreground"
-  ]
+  "cases": {
+    "<RadialBarChart /> > Renders sectors in simple RadialBarChart": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBarChart > Renders sectors in simple RadialBarChart"
+    },
+    "<RadialBarChart /> > Renders bigger sectors with larger barSize": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBarChart > Renders bigger sectors with larger barSize"
+    },
+    "<RadialBarChart /> > re-renders when barSize prop changes": {
+      "covered": [
+        "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBarChart > Renders sectors in simple RadialBarChart",
+        "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBarChart > Renders bigger sectors with larger barSize"
+      ],
+      "difference": "barSize is fixed when the page is built. Both sizes are asserted."
+    },
+    "<RadialBarChart /> > Adds className when set on radial bar and radial bar background": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBarChart > Adds a class to the radial bar",
+      "difference": "The background takes a colour and no class. No chart of shadcn gives it one."
+    },
+    "<RadialBarChart /> > Don't renders any sectors when no RadialBar is added": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBarChart > Don't renders any sectors when no RadialBar is added"
+    },
+    "<RadialBarChart /> > Don't renders any sectors when width is 0": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > without width or height nothing is painted",
+      "difference": "The bars are in the page, because its size may change. Nothing of them is painted."
+    },
+    "<RadialBarChart /> > Don't renders any sectors when height is 0": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > without width or height nothing is painted",
+      "difference": "The bars are in the page, because its size may change. Nothing of them is painted."
+    },
+    "<RadialBarChart /> > Renders sectors when barSize is not specified": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBarChart > Renders sectors when barSize is not specified"
+    },
+    "<RadialBarChart /> > Renders 7 sectors in simple RadialBarChart": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBarChart > Renders sectors in simple RadialBarChart"
+    },
+    "<RadialBarChart /> > Renders 7 customized shape when shape is set to be a react element": {
+      "excluded": "It is about RadialBar.shape=<Shape />, which no chart of shadcn uses."
+    },
+    "<RadialBarChart /> > Renders 7 customized shape when shape is set to be a function": {
+      "excluded": "It is about RadialBar.shape=renderShape, which no chart of shadcn uses."
+    },
+    "<RadialBarChart /> > Renders 7 legend item when add a Legend element": {
+      "excluded": "A legend with an entry for each row of a radial chart. No radial chart of shadcn has a legend. Ours has an entry for each series there, as in the other charts."
+    },
+    "<RadialBarChart /> > Renders tooltip when add a Tooltip element": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > radial bars share the rings and turn with their value"
+    },
+    "<RadialBarChart /> > Renders Cell children component className prop": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBarChart > Renders Cell children",
+      "difference": "Cell takes the look of a bar and no class. No chart of shadcn gives it one."
+    },
+    "<RadialBarChart /> > Renders customized active shape when activeShape set to be a function": {
+      "excluded": "It is about RadialBar.activeShape=(props: SectorProps) => <Sector {...props} fill=\"red\" />, which no chart of shadcn uses."
+    },
+    "<RadialBarChart /> > Renders customized active bar when activeBar set to be a ReactElement": {
+      "excluded": "It is about RadialBar.activeShape=<Sector fill=\"red\" />, which no chart of shadcn uses."
+    },
+    "<RadialBarChart /> > Renders customized active bar when activeBar is set to be a truthy boolean": {
+      "excluded": "It is about RadialBar.activeShape=true, which no chart of shadcn uses."
+    },
+    "<RadialBarChart /> > Does not render customized active bar when activeBar set to be a falsy boolean": {
+      "excluded": "It is about RadialBar.activeShape=false, which no chart of shadcn uses."
+    },
+    "<RadialBarChart /> > Renders customized active bar when activeBar set to be an object": {
+      "excluded": "It is about RadialBar.activeShape={ fill: 'red' }, which no chart of shadcn uses."
+    },
+    "<RadialBarChart /> > RadialBarChart layout context > should provide viewBox": {
+      "excluded": "A hook that hands the measured size of the chart to components of users. Here CSS computes every size, no script measures, and there is no such hook."
+    },
+    "<RadialBarChart /> > RadialBarChart layout context > should provide clipPathId": {
+      "excluded": "A hook that hands the measured size of the chart to components of users. Here CSS computes every size, no script measures, and there is no such hook."
+    },
+    "<RadialBarChart /> > RadialBarChart layout context > should provide width": {
+      "excluded": "A hook that hands the measured size of the chart to components of users. Here CSS computes every size, no script measures, and there is no such hook."
+    },
+    "<RadialBarChart /> > RadialBarChart layout context > should provide height": {
+      "excluded": "A hook that hands the measured size of the chart to components of users. Here CSS computes every size, no script measures, and there is no such hook."
+    },
+    "<RadialBarChart /> > RadialBarChart layout context > renders background in the exact same position as foreground": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBarChart > renders background in the exact same position as foreground"
+    }
+  }
 }

@@ -1,17 +1,32 @@
 {
   "source": "test/zIndex/DefaultZIndexes.spec.ts",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "DefaultZIndexes > zIndex ordering > should have barBackground below grid",
-    "DefaultZIndexes > zIndex ordering > should have barBackground below all other elements",
-    "DefaultZIndexes > zIndex ordering > should maintain correct ordering of all zIndex values",
-    "DefaultZIndexes > value types > should have all values as numbers",
-    "DefaultZIndexes > value types > should not have any NaN values",
-    "DefaultZIndexes > value types > should have integer values only",
-    "DefaultZIndexes > specific use cases > should provide appropriate zIndex for Bar and RadialBar backgrounds",
-    "DefaultZIndexes > specific use cases > should ensure active elements appear on top",
-    "DefaultZIndexes > specific use cases > should ensure grid appears behind all chart elements"
-  ]
+  "cases": {
+    "DefaultZIndexes > zIndex ordering > should have barBackground below grid": {
+      "excluded": "Charts are not part of this port (owner, 2026-12-29)"
+    },
+    "DefaultZIndexes > zIndex ordering > should have barBackground below all other elements": {
+      "excluded": "Charts are not part of this port (owner, 2026-12-29)"
+    },
+    "DefaultZIndexes > zIndex ordering > should maintain correct ordering of all zIndex values": {
+      "excluded": "Charts are not part of this port (owner, 2026-12-29)"
+    },
+    "DefaultZIndexes > value types > should have all values as numbers": {
+      "excluded": "Charts are not part of this port (owner, 2026-12-29)"
+    },
+    "DefaultZIndexes > value types > should not have any NaN values": {
+      "excluded": "Charts are not part of this port (owner, 2026-12-29)"
+    },
+    "DefaultZIndexes > value types > should have integer values only": {
+      "excluded": "Charts are not part of this port (owner, 2026-12-29)"
+    },
+    "DefaultZIndexes > specific use cases > should provide appropriate zIndex for Bar and RadialBar backgrounds": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBar > should handle background prop when it is true"
+    },
+    "DefaultZIndexes > specific use cases > should ensure active elements appear on top": {
+      "excluded": "Charts are not part of this port (owner, 2026-12-29)"
+    },
+    "DefaultZIndexes > specific use cases > should ensure grid appears behind all chart elements": {
+      "excluded": "Charts are not part of this port (owner, 2026-12-29)"
+    }
+  }
 }

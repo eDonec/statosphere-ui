@@ -1,12 +1,17 @@
 {
   "source": "test/state/selectors/pieSelectors.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "selectPieSectors > should return undefined when called out of Recharts context",
-    "selectPieSectors > should return undefined when called with initial state",
-    "selectPieSectors > after interaction > should return new data",
-    "PieSectorData and PieSectorDataItem type should include data properties > should include custom data properties in PieSectorDataItem"
-  ]
+  "cases": {
+    "selectPieSectors > should return undefined when called out of Recharts context": {
+      "excluded": "Reads the store of Recharts without a chart. There is no store."
+    },
+    "selectPieSectors > should return undefined when called with initial state": {
+      "excluded": "Reads the store of Recharts without a chart. There is no store."
+    },
+    "selectPieSectors > after interaction > should return new data": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > slices, webs and rings glide from the old values to the new ones"
+    },
+    "PieSectorData and PieSectorDataItem type should include data properties > should include custom data properties in PieSectorDataItem": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > Pie > should pass props to the label function"
+    }
+  }
 }

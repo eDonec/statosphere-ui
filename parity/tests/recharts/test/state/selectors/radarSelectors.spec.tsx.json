@@ -1,21 +1,44 @@
 {
   "source": "test/state/selectors/radarSelectors.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "selectRadarPoints > should return undefined when called out of Recharts context",
-    "selectRadarPoints > should return undefined when called with initial state",
-    "selectRadarPoints > should return radar points in a chart",
-    "selectRadarPoints > should return new data after interaction",
-    "selectRadiusAxisForBandSize > should return undefined when called out of Recharts context",
-    "selectRadiusAxisForBandSize > should return undefined when called with initial state",
-    "selectRadiusAxisForBandSize > should return axis object in radar chart",
-    "selectAngleAxisForBandSize > should return undefined when called out of Recharts context",
-    "selectAngleAxisForBandSize > should return undefined when called with initial state",
-    "selectAngleAxisForBandSize > should return axis object in radar chart",
-    "selectAngleAxisWithScaleAndViewport > should return undefined when called out of Recharts context",
-    "selectAngleAxisWithScaleAndViewport > should return undefined when called with initial state",
-    "selectAngleAxisWithScaleAndViewport > should return angle axis object"
-  ]
+  "cases": {
+    "selectRadarPoints > should return undefined when called out of Recharts context": {
+      "excluded": "Reads the store of Recharts without a chart. There is no store."
+    },
+    "selectRadarPoints > should return undefined when called with initial state": {
+      "excluded": "Reads the store of Recharts without a chart. There is no store."
+    },
+    "selectRadarPoints > should return radar points in a chart": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadarChart > Render 8 dots when dot=true"
+    },
+    "selectRadarPoints > should return new data after interaction": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > slices, webs and rings glide from the old values to the new ones"
+    },
+    "selectRadiusAxisForBandSize > should return undefined when called out of Recharts context": {
+      "excluded": "Reads the store of Recharts without a chart. There is no store."
+    },
+    "selectRadiusAxisForBandSize > should return undefined when called with initial state": {
+      "excluded": "Reads the store of Recharts without a chart. There is no store."
+    },
+    "selectRadiusAxisForBandSize > should return axis object in radar chart": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What these settings draw is asserted by the ported cases of the same chart."
+    },
+    "selectAngleAxisForBandSize > should return undefined when called out of Recharts context": {
+      "excluded": "Reads the store of Recharts without a chart. There is no store."
+    },
+    "selectAngleAxisForBandSize > should return undefined when called with initial state": {
+      "excluded": "Reads the store of Recharts without a chart. There is no store."
+    },
+    "selectAngleAxisForBandSize > should return axis object in radar chart": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What these settings draw is asserted by the ported cases of the same chart."
+    },
+    "selectAngleAxisWithScaleAndViewport > should return undefined when called out of Recharts context": {
+      "excluded": "Reads the store of Recharts without a chart. There is no store."
+    },
+    "selectAngleAxisWithScaleAndViewport > should return undefined when called with initial state": {
+      "excluded": "Reads the store of Recharts without a chart. There is no store."
+    },
+    "selectAngleAxisWithScaleAndViewport > should return angle axis object": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What these settings draw is asserted by the ported cases of the same chart."
+    }
+  }
 }

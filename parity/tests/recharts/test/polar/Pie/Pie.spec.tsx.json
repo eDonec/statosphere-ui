@@ -1,69 +1,198 @@
 {
   "source": "test/polar/Pie/Pie.spec.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "<Pie /> > rendering > Render sectors in a simple Pie",
-    "<Pie /> > rendering > Render Pie in a custom component",
-    "<Pie /> > rendering > Renders nothing if hide=true",
-    "<Pie /> > rendering > Render customized active sector when activeShape is set to be an element",
-    "<Pie /> > rendering > Render customized active sector when shape is set to be a function and isActive is used",
-    "<Pie /> > rendering > should use per-sector fill for tooltip item color when shape is customized",
-    "<Pie /> > rendering > should use active shape fill for tooltip item color when activeShape provides fill",
-    "<Pie /> > rendering > Render customized active sector when activeShape is set to be an object",
-    "<Pie /> > rendering > Render customized active sector when inactiveShape is set to be an element",
-    "<Pie /> > rendering > Render customized inactive sector when inactiveShape is set to be a function",
-    "<Pie /> > rendering > Render customized inactive sector when inactiveShape is set to be an object",
-    "<Pie /> > rendering > when data is undefined then activeShape function does not receive payload",
-    "<Pie /> > rendering > when data is [] then activeShape function does not receive payload",
-    "<Pie /> > rendering > when data is defined and matching dataKey then activeShape receives payload prop",
-    "<Pie /> > rendering > when data is defined but dataKey does not match anything then activeShape is never called",
-    "<Pie /> > rendering > should not render customized inactive sectors if there is no active index",
-    "<Pie /> > rendering > Don't render any sector when data is empty",
-    "<Pie /> > label > Render customized label when label is set to be a react element",
-    "<Pie /> > label > should pass props to the label function",
-    "<Pie /> > label > Render customized label when label is a function",
-    "<Pie /> > label > Render customized label when label is a React component",
-    "<Pie /> > label > Render customized label line when labelLine is set to be a react element",
-    "<Pie /> > label > Render customized label line when labelLine is set to be a function",
-    "<Pie /> > label > should render label with position=center",
-    "<Pie /> > label > should shift the label left and right with dx and dy",
-    "<Pie /> > Tooltip integration > with default tooltip > should start with empty tooltip state",
-    "<Pie /> > Tooltip integration > with default tooltip > should update tooltip state after hovering over a sector",
-    "<Pie /> > Tooltip integration > with default tooltip > should not display tooltip when touchMove is triggered without touching an element",
-    "<Pie /> > Tooltip integration > with default tooltip > should provide touch attributes on sectors",
-    "<Pie /> > Tooltip integration > with default tooltip > should select tooltip payload configuration",
-    "<Pie /> > Tooltip integration > with default tooltip > should show tooltip after touchMove",
-    "<Pie /> > Tooltip integration > with default tooltip > should set active index after touchMove",
-    "<Pie /> > Tooltip integration > with default tooltip > should select active index after touch",
-    "<Pie /> > Tooltip integration > with default tooltip > should select coordinate after touch",
-    "<Pie /> > Tooltip integration > with default tooltip > should select tooltip data",
-    "<Pie /> > Tooltip integration > with default tooltip > should select payload after touching a sector",
-    "<Pie /> > Tooltip integration > with defaultIndex=number > should select tooltip axis",
-    "<Pie /> > Tooltip integration > with defaultIndex=number > should select tooltip axis type",
-    "<Pie /> > Tooltip integration > with defaultIndex=number > should select tooltip axis ID",
-    "<Pie /> > Tooltip integration > with defaultIndex=number > should select unfiltered graphical items",
-    "<Pie /> > Tooltip integration > with defaultIndex=number > should select filtered graphical items",
-    "<Pie /> > Tooltip integration > with defaultIndex=number > should select displayed data",
-    "<Pie /> > Tooltip integration > with defaultIndex=number > should select tooltip axis domain",
-    "<Pie /> > Tooltip integration > with defaultIndex=number > should select tooltip axis domain with nice ticks",
-    "<Pie /> > Tooltip integration > with defaultIndex=number > should select tooltip axis scale",
-    "<Pie /> > Tooltip integration > with defaultIndex=number > should select tooltip ticks",
-    "<Pie /> > Tooltip integration > with defaultIndex=number > should start with tooltip visible",
-    "<Pie /> > Tooltip integration > with defaultIndex=number > should update tooltip state after hovering over a sector",
-    "<Pie /> > keyboard interaction > Tab can focus in and out of the pie chart",
-    "<Pie /> > keyboard interaction > Tab can not focus in and out of the pie chart",
-    "<Pie /> > keyboard interaction > Arrows move between sectors, and show tooltip information with accessibilityLayer",
-    "<Pie /> > keyboard interaction > Arrows move between sectors, wrap around, and escape blurs",
-    "<Pie /> > when data.length <= 1 set force paddingAngle to zero",
-    "<Pie /> > state integration > should publish graphical item settings to the state, and update once props change",
-    "<Pie /> > state integration > should report default props with autogenerated ID",
-    "<Pie /> > events > Pie event handlers > should call external handlers",
-    "<Pie /> > events > should fire onClick event when clicking on a pie sector",
-    "<Pie /> > events > should fire onMouseOver and onMouseOut events when hovering over a pie sector",
-    "<Pie /> > events > should fire onTouchMove and onTouchEnd events when touching a pie sector",
-    "<Pie /> > Coordinates > should allow outerRadius callback to return string",
-    "<Pie /> > Coordinates > should allow outerRadius callback to return number"
-  ]
+  "cases": {
+    "<Pie /> > rendering > Render sectors in a simple Pie": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > Pie > Render sectors in a simple Pie"
+    },
+    "<Pie /> > rendering > Render Pie in a custom component": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > Pie > Render Pie in a custom component"
+    },
+    "<Pie /> > rendering > Renders nothing if hide=true": {
+      "excluded": "It is about Pie.hide, which no chart of shadcn uses."
+    },
+    "<Pie /> > rendering > Render customized active sector when activeShape is set to be an element": {
+      "excluded": "It is about Pie.activeShape=<Sector fill=\"#ff7300\" className=\"customized-active-shape\" />, which no chart of shadcn uses."
+    },
+    "<Pie /> > rendering > Render customized active sector when shape is set to be a function and isActive is used": {
+      "open": "docs/upstream/derived-list-beside-a-live-prop.md"
+    },
+    "<Pie /> > rendering > should use per-sector fill for tooltip item color when shape is customized": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > the pointer shows the slice below it and nothing in the hole",
+      "difference": "ChartTooltipContent takes the colour from the row, whatever shape draws."
+    },
+    "<Pie /> > rendering > should use active shape fill for tooltip item color when activeShape provides fill": {
+      "excluded": "It is about Pie.activeShape={ fill: '#ff0000' }, which no chart of shadcn uses."
+    },
+    "<Pie /> > rendering > Render customized active sector when activeShape is set to be an object": {
+      "excluded": "It is about Pie.activeShape={ fill: '#ff7300', className: 'customized-active-shape' }, which no chart of shadcn uses."
+    },
+    "<Pie /> > rendering > Render customized active sector when inactiveShape is set to be an element": {
+      "excluded": "It is about Pie.activeShape=<Sector fill=\"#ff7300\" className=\"customized-active-shape\" />, which no chart of shadcn uses."
+    },
+    "<Pie /> > rendering > Render customized inactive sector when inactiveShape is set to be a function": {
+      "excluded": "It is about Pie.activeShape=renderActiveShape, which no chart of shadcn uses."
+    },
+    "<Pie /> > rendering > Render customized inactive sector when inactiveShape is set to be an object": {
+      "excluded": "It is about Pie.activeShape={ fill: 'green' }, which no chart of shadcn uses."
+    },
+    "<Pie /> > rendering > when data is undefined then activeShape function does not receive payload": {
+      "excluded": "It is about Pie.activeShape=activeShape, which no chart of shadcn uses."
+    },
+    "<Pie /> > rendering > when data is [] then activeShape function does not receive payload": {
+      "excluded": "It is about Pie.activeShape=activeShape, which no chart of shadcn uses."
+    },
+    "<Pie /> > rendering > when data is defined and matching dataKey then activeShape receives payload prop": {
+      "excluded": "It is about Pie.activeShape=activeShape, which no chart of shadcn uses."
+    },
+    "<Pie /> > rendering > when data is defined but dataKey does not match anything then activeShape is never called": {
+      "excluded": "It is about Pie.activeShape=activeShape, which no chart of shadcn uses."
+    },
+    "<Pie /> > rendering > should not render customized inactive sectors if there is no active index": {
+      "excluded": "It is about Pie.activeShape=renderActiveShape, which no chart of shadcn uses."
+    },
+    "<Pie /> > rendering > Don't render any sector when data is empty": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > Pie > Don't render any sector when data is empty"
+    },
+    "<Pie /> > label > Render customized label when label is set to be a react element": {
+      "excluded": "Recharts clones a React element and adds props to it. Here the prop takes a function that gets the values."
+    },
+    "<Pie /> > label > should pass props to the label function": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > Pie > should pass props to the label function",
+      "difference": "x and y are 0, because the group around the label has its place from CSS and so follows the width without script. The place of the group is asserted."
+    },
+    "<Pie /> > label > Render customized label when label is a function": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > Pie > Render customized label when label is a function"
+    },
+    "<Pie /> > label > Render customized label when label is a React component": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > Pie > Render customized label when label is a function"
+    },
+    "<Pie /> > label > Render customized label line when labelLine is set to be a react element": {
+      "excluded": "Recharts clones a React element and adds props to it. Here the prop takes a function that gets the values."
+    },
+    "<Pie /> > label > Render customized label line when labelLine is set to be a function": {
+      "excluded": "A line of one's own to the label. No chart of shadcn draws one. labelLine takes true or false."
+    },
+    "<Pie /> > label > should render label with position=center": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > Pie > should render label with position=center",
+      "difference": "The text is drawn by content or children of Label, as in shadcn. Label has no value and no position."
+    },
+    "<Pie /> > label > should shift the label left and right with dx and dy": {
+      "excluded": "It is about Label.dx=50, which no chart of shadcn uses."
+    },
+    "<Pie /> > Tooltip integration > with default tooltip > should start with empty tooltip state": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > a finger opens the tooltip of a slice and nothing opens beside it"
+    },
+    "<Pie /> > Tooltip integration > with default tooltip > should update tooltip state after hovering over a sector": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > the pointer shows the slice below it and nothing in the hole"
+    },
+    "<Pie /> > Tooltip integration > with default tooltip > should not display tooltip when touchMove is triggered without touching an element": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > a finger opens the tooltip of a slice and nothing opens beside it",
+      "difference": "Recharts finds the slice by data attributes of the element under the finger. Ours computes it from the place of the finger."
+    },
+    "<Pie /> > Tooltip integration > with default tooltip > should provide touch attributes on sectors": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > a finger opens the tooltip of a slice and nothing opens beside it",
+      "difference": "Recharts finds the slice by data attributes of the element under the finger. Ours computes it from the place of the finger."
+    },
+    "<Pie /> > Tooltip integration > with default tooltip > should select tooltip payload configuration": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > the pointer shows the slice below it and nothing in the hole"
+    },
+    "<Pie /> > Tooltip integration > with default tooltip > should show tooltip after touchMove": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > a finger opens the tooltip of a slice and nothing opens beside it",
+      "difference": "Recharts finds the slice by data attributes of the element under the finger. Ours computes it from the place of the finger."
+    },
+    "<Pie /> > Tooltip integration > with default tooltip > should set active index after touchMove": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > a finger opens the tooltip of a slice and nothing opens beside it",
+      "difference": "Recharts finds the slice by data attributes of the element under the finger. Ours computes it from the place of the finger."
+    },
+    "<Pie /> > Tooltip integration > with default tooltip > should select active index after touch": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > a finger opens the tooltip of a slice and nothing opens beside it",
+      "difference": "Recharts finds the slice by data attributes of the element under the finger. Ours computes it from the place of the finger."
+    },
+    "<Pie /> > Tooltip integration > with default tooltip > should select coordinate after touch": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > a finger opens the tooltip of a slice and nothing opens beside it",
+      "difference": "Recharts finds the slice by data attributes of the element under the finger. Ours computes it from the place of the finger."
+    },
+    "<Pie /> > Tooltip integration > with default tooltip > should select tooltip data": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > the pointer shows the slice below it and nothing in the hole"
+    },
+    "<Pie /> > Tooltip integration > with default tooltip > should select payload after touching a sector": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > a finger opens the tooltip of a slice and nothing opens beside it",
+      "difference": "Recharts finds the slice by data attributes of the element under the finger. Ours computes it from the place of the finger."
+    },
+    "<Pie /> > Tooltip integration > with defaultIndex=number > should select tooltip axis": {
+      "excluded": "Reads the axis that the store of Recharts makes up for the tooltip of a pie, or its lists of items. There is no store, and a pie has no axis."
+    },
+    "<Pie /> > Tooltip integration > with defaultIndex=number > should select tooltip axis type": {
+      "excluded": "Reads the axis that the store of Recharts makes up for the tooltip of a pie, or its lists of items. There is no store, and a pie has no axis."
+    },
+    "<Pie /> > Tooltip integration > with defaultIndex=number > should select tooltip axis ID": {
+      "excluded": "Reads the axis that the store of Recharts makes up for the tooltip of a pie, or its lists of items. There is no store, and a pie has no axis."
+    },
+    "<Pie /> > Tooltip integration > with defaultIndex=number > should select unfiltered graphical items": {
+      "excluded": "Reads the axis that the store of Recharts makes up for the tooltip of a pie, or its lists of items. There is no store, and a pie has no axis."
+    },
+    "<Pie /> > Tooltip integration > with defaultIndex=number > should select filtered graphical items": {
+      "excluded": "Reads the axis that the store of Recharts makes up for the tooltip of a pie, or its lists of items. There is no store, and a pie has no axis."
+    },
+    "<Pie /> > Tooltip integration > with defaultIndex=number > should select displayed data": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > a tooltip with a defaultIndex is open from the start and follows the pointer and the keys"
+    },
+    "<Pie /> > Tooltip integration > with defaultIndex=number > should select tooltip axis domain": {
+      "excluded": "Reads the axis that the store of Recharts makes up for the tooltip of a pie, or its lists of items. There is no store, and a pie has no axis."
+    },
+    "<Pie /> > Tooltip integration > with defaultIndex=number > should select tooltip axis domain with nice ticks": {
+      "excluded": "Reads the axis that the store of Recharts makes up for the tooltip of a pie, or its lists of items. There is no store, and a pie has no axis."
+    },
+    "<Pie /> > Tooltip integration > with defaultIndex=number > should select tooltip axis scale": {
+      "excluded": "Reads the axis that the store of Recharts makes up for the tooltip of a pie, or its lists of items. There is no store, and a pie has no axis."
+    },
+    "<Pie /> > Tooltip integration > with defaultIndex=number > should select tooltip ticks": {
+      "excluded": "Reads the axis that the store of Recharts makes up for the tooltip of a pie, or its lists of items. There is no store, and a pie has no axis."
+    },
+    "<Pie /> > Tooltip integration > with defaultIndex=number > should start with tooltip visible": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > a tooltip with a defaultIndex is open from the start and follows the pointer and the keys"
+    },
+    "<Pie /> > Tooltip integration > with defaultIndex=number > should update tooltip state after hovering over a sector": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > a tooltip with a defaultIndex is open from the start and follows the pointer and the keys"
+    },
+    "<Pie /> > keyboard interaction > Tab can focus in and out of the pie chart": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > the arrow keys walk the slices of every pie"
+    },
+    "<Pie /> > keyboard interaction > Tab can not focus in and out of the pie chart": {
+      "excluded": "rootTabIndex takes the pie out of the order of focus. No chart of shadcn sets it, and a chart with a tooltip has to be within reach of the keyboard."
+    },
+    "<Pie /> > keyboard interaction > Arrows move between sectors, and show tooltip information with accessibilityLayer": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > the arrow keys walk the slices of every pie"
+    },
+    "<Pie /> > keyboard interaction > Arrows move between sectors, wrap around, and escape blurs": {
+      "excluded": "The source marks this case as failing: Recharts does not do it. Ours stops at both ends, as the other charts of Recharts do, which \"new data move the slices, the web, the rings and their tooltips\" asserts."
+    },
+    "<Pie /> > when data.length <= 1 set force paddingAngle to zero": {
+      "excluded": "It is about Pie.paddingAngle=360, which no chart of shadcn uses."
+    },
+    "<Pie /> > state integration > should publish graphical item settings to the state, and update once props change": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What these settings draw is asserted by the ported cases of the same chart."
+    },
+    "<Pie /> > state integration > should report default props with autogenerated ID": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What these settings draw is asserted by the ported cases of the same chart."
+    },
+    "<Pie /> > events > Pie event handlers > should call external handlers": {
+      "excluded": "It is about event handler, which no chart of shadcn uses."
+    },
+    "<Pie /> > events > should fire onClick event when clicking on a pie sector": {
+      "excluded": "It is about onClick, which no chart of shadcn uses."
+    },
+    "<Pie /> > events > should fire onMouseOver and onMouseOut events when hovering over a pie sector": {
+      "excluded": "It is about onMouseOver, which no chart of shadcn uses."
+    },
+    "<Pie /> > events > should fire onTouchMove and onTouchEnd events when touching a pie sector": {
+      "excluded": "It is about onTouchMove, which no chart of shadcn uses."
+    },
+    "<Pie /> > Coordinates > should allow outerRadius callback to return string": {
+      "excluded": "It is about callback, which no chart of shadcn uses."
+    },
+    "<Pie /> > Coordinates > should allow outerRadius callback to return number": {
+      "excluded": "It is about callback, which no chart of shadcn uses."
+    }
+  }
 }

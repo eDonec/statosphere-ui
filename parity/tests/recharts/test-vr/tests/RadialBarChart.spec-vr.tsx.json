@@ -1,22 +1,58 @@
 {
   "source": "test-vr/tests/RadialBarChart.spec-vr.tsx",
-  "standing": {
-    "excluded": "Charts are not part of this port (owner, 2026-12-29)"
-  },
-  "cases": [
-    "Stacked RadialBar Chart",
-    "Rings With Implicit Axes",
-    "Rings With Default Axes",
-    "Rings With Data Keys",
-    "Rings With Types",
-    "Rings With Data Keys And Types",
-    "Rings With Custom Domain",
-    "Rings With Radius Axis Vertically",
-    "Reversed Angle Axis",
-    "Reversed Radius Axis",
-    "Reversed Both Axes",
-    "Angled",
-    "Chart Reversed By Angles",
-    "Chart Reversed By Both Angles And Reverse Axis"
-  ]
+  "cases": {
+    "Stacked RadialBar Chart": {
+      "covered": [
+        "packages/ui/test/browser/chart-polar.test.ts > Polar charts > a stack of radial bars shows the true shares",
+        "packages/ui/test/browser/chart-polar.test.ts > Polar charts > the cursor of radial bars runs along the middle of the ring"
+      ],
+      "difference": "Recharts scales a stack to its largest single series, cuts what goes beyond, and so shows wrong shares. Ours scales it to the sum."
+    },
+    "Rings With Implicit Axes": {
+      "covered": [
+        "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBar > with implicit axes, should render sectors",
+        "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarGrid > as a child of RadialBarChart with implicit axes"
+      ]
+    },
+    "Rings With Default Axes": {
+      "covered": [
+        "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarAngleAxis > in RadialBarChart, with default axis, should render labels",
+        "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarRadiusAxis > in RadialBarChart, with default axis, should render ticks",
+        "packages/ui/test/unit/chart-polar.recharts.test.tsx > PolarGrid > as a child of RadialBarChart with implicit axes"
+      ]
+    },
+    "Rings With Data Keys": {
+      "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > the examples of Recharts' website > a radius axis with a dataKey names the rings"
+    },
+    "Rings With Types": {
+      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+    },
+    "Rings With Data Keys And Types": {
+      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+    },
+    "Rings With Custom Domain": {
+      "excluded": "It is about PolarAngleAxis.domain=[0, totalCountOfRings], which no chart of shadcn uses."
+    },
+    "Rings With Radius Axis Vertically": {
+      "excluded": "It is about PolarAngleAxis.domain=[0, totalCountOfRings], which no chart of shadcn uses."
+    },
+    "Reversed Angle Axis": {
+      "excluded": "It is about PolarAngleAxis.reversed=true, which no chart of shadcn uses."
+    },
+    "Reversed Radius Axis": {
+      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+    },
+    "Reversed Both Axes": {
+      "excluded": "It is about PolarAngleAxis.reversed=true, which no chart of shadcn uses."
+    },
+    "Angled": {
+      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+    },
+    "Chart Reversed By Angles": {
+      "excluded": "It is about PolarRadiusAxis.type=\"category\", which no chart of shadcn uses."
+    },
+    "Chart Reversed By Both Angles And Reverse Axis": {
+      "excluded": "It is about PolarAngleAxis.reversed=true, which no chart of shadcn uses."
+    }
+  }
 }

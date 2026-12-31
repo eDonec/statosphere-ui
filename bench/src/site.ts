@@ -4,7 +4,7 @@ import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { resolve } from "node:path";
 import { promisify } from "node:util";
-import { bench, type Example, library, root } from "./examples.ts";
+import { bench, type Example, library, root, rowOf } from "./examples.ts";
 
 export const site = `${bench}/.site`;
 export const dist = `${site}/dist`;
@@ -59,10 +59,11 @@ const copied = (text: string): string =>
     .replaceAll(/"@statosphere\/ui\/(lib|hooks)\//g, '"@/$1/')
     .replaceAll(/"@statosphere\/ui\/([\w-]+)"/g, '"@/components/ui/$1"');
 
-export function source({ file, ours, toasts }: Example, filled: boolean): string {
+export function source(example: Example, filled: boolean): string {
+  const { file, ours, toasts } = example;
   const text = readFileSync(ours, "utf8");
   const tips = needsTips(text);
-  const shown = `<main${filled ? ' class="flex w-full justify-center"' : ""}>\n        <Example />\n      </main>`;
+  const shown = `<main${filled ? ` class="${rowOf(example)}"` : ""}>\n        <Example />\n      </main>`;
   const inside = filled ? `<Above />\n      <div data-example="" class="mx-auto max-w-5xl px-6 py-10">${shown}</div>\n      <Below />` : shown;
   return `import Example from "@/examples/${file}";
 ${filled ? `import { Above, Below } from "@/filler";\n` : ""}${tips ? 'import { TooltipProvider } from "@/components/ui/tooltip";\n' : ""}${toasts ? `import { Toaster } from "@/components/ui/${toasts}";\n` : ""}

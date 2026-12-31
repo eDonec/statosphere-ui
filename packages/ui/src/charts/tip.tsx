@@ -99,7 +99,7 @@ export function Tip({ half = 0, mirrored = false, base, way, label, defaultIndex
             </div>
           )}
           <div
-            class={`recharts-tooltip-wrapper chart-pane pointer-events-none absolute top-0 left-0 z-20 w-max transition-[translate] duration-400 motion-reduce:transition-none ${round ? "polar-turn polar-pane" : ""}`}
+            class={`recharts-tooltip-wrapper chart-pane pointer-events-none absolute top-0 left-0 z-30 w-max transition-[translate] duration-400 motion-reduce:transition-none ${round ? "polar-turn polar-pane" : ""}`}
             style={pointed}
             role="status"
             aria-atomic="true"

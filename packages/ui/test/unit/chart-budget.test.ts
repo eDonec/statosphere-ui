@@ -21,6 +21,14 @@ const kinds: Record<string, { fixed: string; parts: string; chart: string }> = {
   radial: { fixed: "chart-radial-simple", parts: "RadialBar, RadialBarChart", chart: '<RadialBarChart data={rows} innerRadius={30} outerRadius={110}>TIP<RadialBar dataKey="value" background /></RadialBarChart>' },
 };
 
+const interactive = { "chart-bar-interactive": false, "chart-line-interactive": false, "chart-area-interactive": true, "chart-pie-interactive": true };
+const select = `import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@statosphere/ui/select";
+export default function Page() {
+  let range = $state("90d");
+  return <main><Select value={range} onValueChange={(value) => (range = value ?? "90d")}><SelectTrigger aria-label="Range"><SelectValue placeholder="Last 3 months" /></SelectTrigger><SelectContent><SelectItem value="90d">Last 3 months</SelectItem><SelectItem value="30d">Last 30 days</SelectItem></SelectContent></Select><p>{range}</p></main>;
+}
+`;
+
 const layout = `import { Head, type LayoutProps } from "statosphere";
 export default ({ children }: LayoutProps) => <html lang="en"><head><meta charset="utf-8" /><Head><title>Chart</title></Head></head><body>{children}</body></html>;
 `;
@@ -88,9 +96,14 @@ describe("the script of a page that holds one chart and nothing else", { concurr
         check(t, `${kind} ${way} alone`, index!, limits[way]);
       });
 
-  test("the same pages in one site keep the same limits", async (t) => {
+  test("the same pages in one site keep the same limits, and so do the interactive charts of shadcn", async (t) => {
     const all = Object.keys(kinds).flatMap((kind) => ways.map((way) => ({ kind, way, path: `${kind}-${way}` })));
-    const sizes = await build("together", Object.fromEntries(all.map(({ kind, way, path }) => [path, pageOf(kind, way)])));
+    const shown = Object.fromEntries(Object.keys(interactive).map((name) => [name, fixed(name)]));
+    const sizes = await build("together", { ...Object.fromEntries(all.map(({ kind, way, path }) => [path, pageOf(kind, way)])), ...shown, select });
     for (const { kind, way, path } of all) await t.test(`${kind}, ${way}`, (t) => check(t, `${kind} ${way} together`, sizes[path]!, limits[way]));
+    const { once, later } = sizes.select!;
+    t.diagnostic(`a Select alone: ${once} at once, ${later} later, ${once + later} in all`);
+    for (const [name, beside] of Object.entries(interactive))
+      await t.test(`${name}${beside ? ", above a page with its Select alone" : ""}`, (t) => check(t, name, sizes[name]!, limits.changing + (beside ? once + later : 0)));
   });
 });

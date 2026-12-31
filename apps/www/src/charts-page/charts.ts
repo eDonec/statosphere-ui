@@ -11,6 +11,7 @@ import areaStep from "../charts/chart-area-step";
 import barActive from "../charts/chart-bar-active";
 import barDefault from "../charts/chart-bar-default";
 import barHorizontal from "../charts/chart-bar-horizontal";
+import barInteractive from "../charts/chart-bar-interactive";
 import barLabel from "../charts/chart-bar-label";
 import barLabelCustom from "../charts/chart-bar-label-custom";
 import barMixed from "../charts/chart-bar-mixed";
@@ -21,6 +22,7 @@ import lineDefault from "../charts/chart-line-default";
 import lineDots from "../charts/chart-line-dots";
 import lineDotsColors from "../charts/chart-line-dots-colors";
 import lineDotsCustom from "../charts/chart-line-dots-custom";
+import lineInteractive from "../charts/chart-line-interactive";
 import lineLabel from "../charts/chart-line-label";
 import lineLabelCustom from "../charts/chart-line-label-custom";
 import lineLinear from "../charts/chart-line-linear";
@@ -56,6 +58,7 @@ export const charts = {
     { name: "chart-area-axes", Shown: areaAxes },
   ],
   bar: [
+    { name: "chart-bar-interactive", Shown: barInteractive, wide: true },
     { name: "chart-bar-default", Shown: barDefault },
     { name: "chart-bar-horizontal", Shown: barHorizontal },
     { name: "chart-bar-multiple", Shown: barMultiple },
@@ -67,6 +70,7 @@ export const charts = {
     { name: "chart-bar-negative", Shown: barNegative },
   ],
   line: [
+    { name: "chart-line-interactive", Shown: lineInteractive, wide: true },
     { name: "chart-line-default", Shown: lineDefault },
     { name: "chart-line-linear", Shown: lineLinear },
     { name: "chart-line-step", Shown: lineStep },

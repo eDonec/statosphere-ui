@@ -14,7 +14,8 @@
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<Pie /> > rendering > Render customized active sector when shape is set to be a function and isActive is used": {
-      "open": "docs/upstream/derived-list-beside-a-live-prop.md"
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > a picked slice changes its look, the middle follows, and the select works by keyboard",
+      "difference": "In Recharts the slice under the pointer or with the keys on it is the active one. Here isActive follows activeIndex, which the page sets. Pointer and keys open the tooltip and leave the look of the slices alone."
     },
     "<Pie /> > rendering > should use per-sector fill for tooltip item color when shape is customized": {
       "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > the pointer shows the slice below it and nothing in the hole",

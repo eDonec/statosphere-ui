@@ -99,6 +99,9 @@ export function YAxis({ dataKey, type = "number", hide = false, width = 60, orie
 const gapsOf = (count: number, half: number, marks?: readonly number[] | null | undefined): number =>
   marks && marks.length > 1 ? 1 / Math.min(...marks.slice(1).map((mark, at) => Math.abs(mark - marks[at]!))) : Math.max(1, count - 1 + 2 * half);
 
+const spread = (widths: readonly number[], gaps: number): string =>
+  `--gaps:${gaps};--wide:${Math.max(0, ...widths)}ch;--usual:${widths.reduce((sum, width) => sum + width, 0) / Math.max(1, widths.length)}ch;--head:${widths[0] ?? 0}ch;--last:${widths.at(-1) ?? 0}ch`;
+
 const colour = "text-muted-foreground z-5 select-none";
 
 function Across({ category, dataKey, offset, gap, line, axis, both, far, look }: TickProps) {
@@ -109,16 +112,15 @@ function Across({ category, dataKey, offset, gap, line, axis, both, far, look }:
   const keys = keysOf(series);
   const measure = $derived(category ? null : layout(data, keys, scale));
   const labels = $derived(measure ? amounts(measure.ticks, tickFormatter) : categories(data, dataKey, tickFormatter));
-  const widths = $derived(labels.map(textWidth));
-  const gaps = $derived(gapsOf(labels.length, half, scale.ticks && measure?.marks));
   const places = $derived(labels.map((_, at) => (measure ? 1 - measure.marks[at]! : along(at, labels.length, half, mirrored))));
-  const last = $derived(labels.length - 1);
+  const fixed = `--half:${half};--gap:${gap}px;--offset:${offset}px;--line:${line}px;--edge:var(${mirrored ? "--from" : "--till"})`;
+  const tick = `recharts-cartesian-axis-tick chart-tick-x ${both ? "chart-spaced-both" : "chart-spaced-x"} ${far ? "chart-tick-far" : ""}`;
   return (
-    <div class={`chart-layer recharts-cartesian-axis recharts-xAxis ${colour} ${look ?? ""}`} style={{ "--gaps": gaps, "--half": half, "--wide": `${Math.max(0, ...widths)}ch`, "--usual": `${widths.reduce((sum, width) => sum + width, 0) / Math.max(1, widths.length)}ch`, "--head": `${widths[0] ?? 0}ch`, "--last": `${widths.at(-1) ?? 0}ch`, "--gap": `${gap}px`, "--offset": `${offset}px`, "--line": `${line}px`, "--edge": mirrored ? "var(--from)" : "var(--till)" }} aria-hidden="true">
+    <div class={`chart-layer recharts-cartesian-axis recharts-xAxis ${colour} ${look ?? ""}`} style={`${spread(labels.map(textWidth), gapsOf(labels.length, half, scale.ticks && measure?.marks))};${fixed}`} aria-hidden="true">
       {axis && <span class={`absolute inset-x-0 h-px bg-current ${far ? "top-0 -translate-y-1/2" : "top-full -translate-y-1/2"}`} />}
       {labels.map((label, at) => (
-        <span key={at} hidden={!label} class={`recharts-cartesian-axis-tick chart-tick-x ${both ? "chart-spaced-both" : "chart-spaced-x"} ${far ? "chart-tick-far" : ""}`} style={{ "--at": at, "--rest": last - at, left: percent(places[at] ?? 0), "--x": places[at] ?? 0 }}>
-          <span class={`recharts-cartesian-axis-tick-value ${at === last || (both && at === 0) ? "chart-kept-x" : ""}`}>{label}</span>
+        <span key={at} hidden={!label} class={tick} style={`--at:${at};--rest:${labels.length - 1 - at};--x:${places[at] ?? 0}`}>
+          <span class="recharts-cartesian-axis-tick-value">{label}</span>
         </span>
       ))}
     </div>

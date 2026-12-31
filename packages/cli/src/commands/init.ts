@@ -45,6 +45,7 @@ import { createFileBackup, deleteFileBackup, FILE_BACKUP_SUFFIX, restoreFileBack
 import { handleError } from "../utils/handle-error.ts";
 import { ensureRegistriesInConfig } from "../utils/registries.ts";
 import { getRegistryStyles } from "../utils/registry-api.ts";
+import { requireItems } from "../utils/require-items.ts";
 
 export const initOptionsSchema = z.object({
   cwd: z.string(),
@@ -415,6 +416,9 @@ export async function runInit(
       })
     : undefined;
 
+  const wanted = [...(options.installStyleIndex ? ["index"] : []), ...(options.components ?? [])];
+  const wantedConfig = { style: getStyle(options.registryBaseConfig) ?? getStyle(options.existingConfig) };
+
   const hasExplicitMonorepoInit =
     options.monorepo && resolvedTemplateConfig?.init && fsExtra.existsSync(path.resolve(options.cwd, "package.json"));
 
@@ -423,6 +427,7 @@ export async function runInit(
   } else if (!options.skipPreflight) {
     const preflight = await preFlightInit(options);
     if (preflight.errors[ERRORS.MISSING_DIR_OR_EMPTY_PROJECT]) {
+      await requireItems([...wanted, "button"], wantedConfig);
       const { projectPath, template } = await createProject(options);
       if (!projectPath) {
         process.exit(1);
@@ -447,11 +452,8 @@ export async function runInit(
     ? resolveTemplate(templates[templateKey], { monorepo: options.monorepo })
     : undefined;
 
-  const components = [
-    ...(options.installStyleIndex ? ["index"] : []),
-    ...(options.components ?? []),
-    ...(selectedTemplate ? ["button"] : []),
-  ];
+  const components = [...wanted, ...(selectedTemplate ? ["button"] : [])];
+  await requireItems(components, wantedConfig);
   const templatePostInit = newProjectTemplate ? selectedTemplate?.postInit : undefined;
 
   if (selectedTemplate?.init) {
@@ -592,6 +594,10 @@ export async function runInit(
   }
 
   return fullConfig;
+}
+
+function getStyle(config: Record<string, unknown> | undefined) {
+  return typeof config?.style === "string" ? config.style : undefined;
 }
 
 async function promptForConfig(defaultConfig: Config | null = null) {

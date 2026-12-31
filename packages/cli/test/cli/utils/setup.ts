@@ -53,7 +53,7 @@ export default async function setup() {
 
   const registry = await serveRegistry(output)
   const npm = await serveNpm(
-    [path.join(ROOT_DIR, "packages/ui"), CLI_DIR],
+    [path.join(ROOT_DIR, "packages/ui"), CLI_DIR, path.join(ROOT_DIR, "node_modules/statosphere")],
     path.join(WORK_DIR, "packages")
   )
   process.env.REGISTRY_URL = `${registry.url}/r`

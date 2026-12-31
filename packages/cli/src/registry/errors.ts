@@ -1,5 +1,5 @@
 import { z } from "../schema/z.ts";
-import { SITE_URL } from "./constants.ts";
+import { REGISTRY_URL, SITE_URL } from "./constants.ts";
 
 export const RegistryErrorCode = {
   NETWORK_ERROR: "NETWORK_ERROR",
@@ -66,6 +66,31 @@ export class RegistryError extends Error {
       timestamp: this.timestamp,
       stack: this.stack,
     };
+  }
+}
+
+export class RegistryUnreachableError extends RegistryError {
+  readonly url: string;
+
+  constructor(url: string, reason: string, cause?: unknown) {
+    const ours = url.startsWith(`${REGISTRY_URL}/`);
+    const address = ours ? REGISTRY_URL : url;
+
+    super(`No registry answers at ${address}: ${reason}.`, {
+      code: RegistryErrorCode.NETWORK_ERROR,
+      cause,
+      context: { url },
+      suggestion: ours
+        ? [
+            "Check your network connection, or try again later.",
+            `If the registry is at another address, name it: REGISTRY_URL=https://example.com/r`,
+            "The components are also an npm package, which needs no registry: npm install @statosphere/ui",
+            "Its README says how to set it up: https://www.npmjs.com/package/@statosphere/ui",
+          ].join("\n")
+        : "Check your network connection, and the address of the registry in components.json.",
+    });
+    this.url = url;
+    this.name = "RegistryUnreachableError";
   }
 }
 

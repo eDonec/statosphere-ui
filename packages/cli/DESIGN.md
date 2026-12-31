@@ -39,6 +39,8 @@ shadcn's CLI installs 31 packages directly. Here each is replaced by a small mod
 - **Dark mode** is a script in `<head>` and a behaviour on `<body>` (the `d` key), where shadcn has a React provider.
 - **`$schema`** in a written `components.json` is always the public address, also when `REGISTRY_URL` points elsewhere.
 
+- **A registry that does not answer** is an error of its own, `RegistryUnreachableError`: the address, the reason and what to do, without the advice to open an issue. An answer that is not JSON counts too. `init`, `add` and `apply` fetch the items they need before they make a folder or write `components.json`.
+
 ## Environment
 
 `REGISTRY_URL` changes the registry, `STATO_UI_TEMPLATE_DIR` the folder of templates.
@@ -74,7 +76,7 @@ login-01/
 
 ## Tests
 
-`npm test` runs the tests of the engine and the commands, `npm run test:cli` builds the package and runs it as a user would, against a registry built from `packages/ui` and an npm server that serves the packages of this repository. Vitest is used, which the rest of the repository does not: shadcn's 120 test files are written for it, and porting them with their mocks and snapshots unchanged is what keeps them as strict as they were. `test/reporter.ts` writes the results that `parity/tests` checks.
+`npm test` runs the tests of the engine and the commands, `npm run test:cli` builds the package and runs it as a user would, against a registry built from `packages/ui` and an npm server that serves the packages of this repository and the installed `statosphere`. Vitest is used, which the rest of the repository does not: shadcn's 120 test files are written for it, and porting them with their mocks and snapshots unchanged is what keeps them as strict as they were. `test/reporter.ts` writes the results that `parity/tests` checks.
 
 The expected files of the corpus tests come from running shadcn's own code on the same input.
 

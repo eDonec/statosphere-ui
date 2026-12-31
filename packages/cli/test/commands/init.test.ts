@@ -20,6 +20,10 @@ vi.mock("../../src/preflights/preflight-init.ts", () => ({
   preFlightInit: vi.fn(),
 }))
 
+vi.mock("../../src/utils/require-items.ts", () => ({
+  requireItems: vi.fn(),
+}))
+
 vi.mock("../../src/utils/create-project.ts", () => ({
   createProject: vi.fn(),
 }))

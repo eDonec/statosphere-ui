@@ -603,3 +603,13 @@ Options:
   -s, --silent     mute output. (default: false)
   -h, --help       display help for command
 ```
+
+## Another registry address
+
+The commands that read our components take them from `https://ui.statosphere.dev/r`. When nothing answers there, they say so and change nothing. Set `REGISTRY_URL` in your shell to use a copy at another address:
+
+```bash
+REGISTRY_URL=http://localhost:3000/r npx @statosphere/ui-cli@latest add button
+```
+
+`preset`, `eject`, `build`, `registry validate` and `migrate rtl` need no registry.

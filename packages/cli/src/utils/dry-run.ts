@@ -136,7 +136,9 @@ async function processFiles(
 
   const [projectInfo, baseColor] = await Promise.all([
     getProjectInfo(config.resolvedPaths.cwd),
-    config.tailwind.baseColor ? getRegistryBaseColor(config.tailwind.baseColor) : Promise.resolve(undefined),
+    config.tailwind.baseColor && !config.tailwind.cssVariables
+      ? getRegistryBaseColor(config.tailwind.baseColor)
+      : Promise.resolve(undefined),
   ]);
   let tsConfig: ReturnType<typeof loadConfig>;
   try {

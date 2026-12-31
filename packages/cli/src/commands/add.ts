@@ -23,6 +23,7 @@ import { formatDryRunResult } from "../utils/dry-run-formatter.ts";
 import * as ERRORS from "../utils/errors.ts";
 import { handleError } from "../utils/handle-error.ts";
 import { ensureRegistriesInConfig } from "../utils/registries.ts";
+import { requireItems } from "../utils/require-items.ts";
 import { runInit } from "./init.ts";
 
 export const addOptionsSchema = z.object({
@@ -185,6 +186,7 @@ export const add = new Command()
       if (errors[ERRORS.MISSING_DIR_OR_EMPTY_PROJECT]) {
         warnForDeprecatedComponents(options.components ?? []);
 
+        await requireItems(["index", "button"]);
         const { projectPath, template } = await createProject({
           cwd: options.cwd,
           force: options.overwrite,

@@ -76,7 +76,9 @@ export async function updateFiles(
 
   const [projectInfo, baseColor] = await Promise.all([
     getProjectInfo(config.resolvedPaths.cwd),
-    config.tailwind.baseColor ? getRegistryBaseColor(config.tailwind.baseColor) : Promise.resolve(undefined),
+    config.tailwind.baseColor && !config.tailwind.cssVariables
+      ? getRegistryBaseColor(config.tailwind.baseColor)
+      : Promise.resolve(undefined),
   ]);
   const tsConfig = loadConfig(config.resolvedPaths.cwd);
   const plannedFilePaths = getPlannedFilePaths(options.plannedFiles ?? files, config, {

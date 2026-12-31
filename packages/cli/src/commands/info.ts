@@ -8,6 +8,7 @@ import { highlighter } from "../highlighter.ts";
 import { logger } from "../logger.ts";
 import { resolveProjectPreset } from "../preset/resolve.ts";
 import { SITE_URL } from "../registry/constants.ts";
+import { RegistryUnreachableError } from "../registry/errors.ts";
 import { handleError } from "../utils/handle-error.ts";
 
 const CODE_BASE = "https://raw.githubusercontent.com/eDonec/statosphere-ui/master";
@@ -45,7 +46,13 @@ export const info = new Command()
 
       const projectInfo = await getProjectInfo(cwd);
       const config = await getConfig(cwd);
-      const components = await getProjectComponents(cwd);
+      const components = await getProjectComponents(cwd).catch((error: unknown) => {
+        if (error instanceof RegistryUnreachableError) {
+          console.error(`${error.message} So the installed components are not known.`);
+          return null;
+        }
+        throw error;
+      });
       const data = await collectInfo(projectInfo, config, components);
 
       if (opts.json) {
@@ -74,7 +81,7 @@ function getRegistries(registries: Record<string, string | { url: string }> | un
 export async function collectInfo(
   projectInfo: ProjectInfo | null,
   config: Awaited<ReturnType<typeof getConfig>>,
-  components: string[],
+  components: string[] | null,
 ) {
   const preset = config ? await resolveProjectPreset(config) : null;
 
@@ -194,7 +201,9 @@ export function printInfo(data: Awaited<ReturnType<typeof collectInfo>>) {
 
   logger.break();
   logger.log(highlighter.info("Installed Components"));
-  if (data.components.length > 0) {
+  if (!data.components) {
+    logger.log("  Not known without the registry.");
+  } else if (data.components.length > 0) {
     logger.log(`  ${data.components.join(", ")}`);
   } else {
     logger.log("  No components installed.");

@@ -37,7 +37,9 @@
     "Scatter > explicit LabelList": {
       "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
     },
-    "Pie > implicit LabelList": "open",
+    "Pie > implicit LabelList": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > the radius follows the smaller side while labels keep their size and distance"
+    },
     "Pie > explicit LabelList": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -47,7 +49,10 @@
     "Radar > explicit LabelList": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "RadialBar > implicit LabelList": "open",
+    "RadialBar > implicit LabelList": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > radial bars share the rings and turn with their value",
+      "difference": "RadialBar has no label prop here. shadcn writes <LabelList> inside it, and those labels are asserted."
+    },
     "RadialBar > explicit LabelList": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },

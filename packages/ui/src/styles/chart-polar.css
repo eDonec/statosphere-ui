@@ -120,6 +120,11 @@
   transform: translate(calc((var(--d)) * var(--dx) * var(--moves, 1)), calc((var(--d)) * var(--dy) * var(--moves, 1)));
 }
 
+@utility polar-turn {
+  --dx: cos(var(--turn) * 1deg);
+  --dy: calc(-1 * sin(var(--turn) * 1deg));
+}
+
 @utility polar-circle {
   r: var(--o);
 }

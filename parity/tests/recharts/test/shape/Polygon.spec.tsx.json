@@ -1,11 +1,21 @@
 {
   "source": "test/shape/Polygon.spec.tsx",
   "cases": {
-    "<Polygon /> > Render 1 path in simple Polygon": "open",
-    "<Polygon /> > Don't render any path when points is empty or null": "open",
-    "<Polygon /> > Renders null when points array has no valid points": "open",
-    "<Polygon /> > Filters out points with only one valid coordinate": "open",
-    "<Polygon /> > Render multi paths in simple Polygon when connectNulls is false": "open",
+    "<Polygon /> > Render 1 path in simple Polygon": {
+      "excluded": "Polygon is a shape that Recharts exports for drawings of users, and no chart of shadcn has one of its own. There is no such part here. The web of a radar is asserted by \"Radar\" and \"RadarChart\" in chart-polar.recharts.test.tsx."
+    },
+    "<Polygon /> > Don't render any path when points is empty or null": {
+      "excluded": "Polygon is a shape that Recharts exports for drawings of users, and no chart of shadcn has one of its own. There is no such part here. The web of a radar is asserted by \"Radar\" and \"RadarChart\" in chart-polar.recharts.test.tsx."
+    },
+    "<Polygon /> > Renders null when points array has no valid points": {
+      "excluded": "Polygon is a shape that Recharts exports for drawings of users, and no chart of shadcn has one of its own. There is no such part here. The web of a radar is asserted by \"Radar\" and \"RadarChart\" in chart-polar.recharts.test.tsx."
+    },
+    "<Polygon /> > Filters out points with only one valid coordinate": {
+      "excluded": "Polygon is a shape that Recharts exports for drawings of users, and no chart of shadcn has one of its own. There is no such part here. The web of a radar is asserted by \"Radar\" and \"RadarChart\" in chart-polar.recharts.test.tsx."
+    },
+    "<Polygon /> > Render multi paths in simple Polygon when connectNulls is false": {
+      "excluded": "Polygon is a shape that Recharts exports for drawings of users, and no chart of shadcn has one of its own. There is no such part here. The web of a radar is asserted by \"Radar\" and \"RadarChart\" in chart-polar.recharts.test.tsx."
+    },
     "<Polygon /> > Render 1 path in simple Polygon when connectNulls is true": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -21,9 +31,17 @@
     "<Polygon /> > Render range polygon without stroke": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<Polygon /> > Handles events correctly": "open",
-    "<Polygon /> > Renders standard polygon with custom className": "open",
-    "<Polygon /> > Handles single point correctly": "open",
-    "<Polygon /> > Correctly handles last invalid point if it causes empty segment": "open"
+    "<Polygon /> > Handles events correctly": {
+      "excluded": "Polygon is a shape that Recharts exports for drawings of users, and no chart of shadcn has one of its own. There is no such part here. The web of a radar is asserted by \"Radar\" and \"RadarChart\" in chart-polar.recharts.test.tsx."
+    },
+    "<Polygon /> > Renders standard polygon with custom className": {
+      "excluded": "Polygon is a shape that Recharts exports for drawings of users, and no chart of shadcn has one of its own. There is no such part here. The web of a radar is asserted by \"Radar\" and \"RadarChart\" in chart-polar.recharts.test.tsx."
+    },
+    "<Polygon /> > Handles single point correctly": {
+      "excluded": "Polygon is a shape that Recharts exports for drawings of users, and no chart of shadcn has one of its own. There is no such part here. The web of a radar is asserted by \"Radar\" and \"RadarChart\" in chart-polar.recharts.test.tsx."
+    },
+    "<Polygon /> > Correctly handles last invalid point if it causes empty segment": {
+      "excluded": "Polygon is a shape that Recharts exports for drawings of users, and no chart of shadcn has one of its own. There is no such part here. The web of a radar is asserted by \"Radar\" and \"RadarChart\" in chart-polar.recharts.test.tsx."
+    }
   }
 }

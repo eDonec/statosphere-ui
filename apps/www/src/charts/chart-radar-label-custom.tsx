@@ -76,6 +76,7 @@ export default function ChartRadarLabelCustom() {
                     text-anchor={textAnchor}
                     font-size={13}
                     font-weight={500}
+                    class="fill-foreground"
                   >
                     <tspan>{data.desktop}</tspan>
                     <tspan class="fill-muted-foreground">/</tspan>

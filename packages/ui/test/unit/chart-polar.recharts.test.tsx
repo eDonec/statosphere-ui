@@ -636,3 +636,47 @@ describe("Sector", () => {
     assert.ok(sectors("recharts-sector").every(({ start, end, inner, outer }) => start === end || outer <= inner));
   });
 });
+
+const legendOf = async (chart: Parameters<typeof board>[0]): Promise<[string, string][]> => {
+  const { html } = await board(chart);
+  const legend = html.slice(html.indexOf("recharts-legend-wrapper"));
+  return [...legend.matchAll(/background-color:\s*([^;"]+)[^>]*><\/div>([^<]*)/g)].map(([, color = "", text = ""]) => [plainText(text).trim(), color.trim()]);
+};
+
+describe("Legend", () => {
+  const parts = [
+    { value: "Luck", percent: 10 },
+    { value: "Skill", percent: 20 },
+    { value: "Concentrated power of will", percent: 15 },
+    { value: "Pleasure", percent: 50 },
+    { value: "Pain", percent: 50 },
+    { value: "Reason to remember the name", percent: 100 },
+  ];
+  const labels = Object.fromEntries([...parts.map(({ value }) => value), "name1", "name2", "name3", "name4", "percent", "%", "unknown", "value"].map((name) => [name, { label: name }]));
+  const special = [
+    { name: "name4", fill: "fill4", value: 14 },
+    { name: "name2", fill: "fill2", value: 24 },
+    { name: "name1", fill: "fill1", value: 34 },
+    { name: "name3", fill: "fill3", value: 56 },
+  ];
+
+  test("as a child of PieChart, one item for each segment under its nameKey, sorted by name", async () => {
+    const seen = await legendOf(<ChartContainer config={labels}><PieChart><Pie data={parts} dataKey="percent" nameKey="value" /><ChartLegend content={<ChartLegendContent nameKey="value" />} /></PieChart></ChartContainer>);
+    assert.deepEqual(seen, ["Concentrated power of will", "Luck", "Pain", "Pleasure", "Reason to remember the name", "Skill"].map((name) => [name, "#808080"]));
+  });
+
+  test("as a child of PieChart, an item for each row even if the dataKey is in none", async () => {
+    const seen = await legendOf(<ChartContainer config={labels}><PieChart><Pie data={parts} dataKey="unknown" nameKey="value" /><ChartLegend content={<ChartLegendContent nameKey="value" />} /></PieChart></ChartContainer>);
+    assert.equal(seen.length, 6);
+  });
+
+  test("as a child of PieChart, name and fill of the rows are its labels and colours", async () => {
+    const seen = await legendOf(<ChartContainer config={labels}><PieChart><Pie data={special} dataKey="value" /><ChartLegend content={<ChartLegendContent nameKey="name" />} /></PieChart></ChartContainer>);
+    assert.deepEqual(seen, [["name1", "fill1"], ["name2", "fill2"], ["name3", "fill3"], ["name4", "fill4"]]);
+  });
+
+  test("as a child of RadarChart, one item for each Radar and none for a row", async () => {
+    const seen = await legendOf(<ChartContainer config={labels}><RadarChart data={special}><Radar dataKey="value" fill="red" /><Radar dataKey="percent" name="%" stroke="gold" fill="green" /><Radar dataKey="unknown" stroke="none" fill="blue" /><ChartLegend content={<ChartLegendContent />} /></RadarChart></ChartContainer>);
+    assert.deepEqual(new Map(seen), new Map([["value", "red"], ["percent", "gold"], ["unknown", "blue"]]));
+  });
+});

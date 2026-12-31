@@ -34,7 +34,12 @@
     "ActiveDot > as a child of ComposedChart with Line > should render custom Dot component, give it props, and render what it returned": {
       "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
     },
-    "ActiveDot > as a child of RadarChart > should render default activeDot and give it props": "open",
+    "ActiveDot > as a child of RadarChart > should render default activeDot and give it props": {
+      "covered": [
+        "packages/ui/test/browser/chart-polar.test.ts > Polar charts > a radar shows the nearest row with its cursor and a dot on each web",
+        "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it"
+      ]
+    },
     "ActiveDot > as a child of RadarChart > should clone custom Dot element and inject extra sneaky props": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },

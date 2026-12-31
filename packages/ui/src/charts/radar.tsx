@@ -1,5 +1,6 @@
 import { MARK, direction } from "../lib/chart/polar";
-import { type Room, scaled, webOf } from "../lib/chart/radar";
+import { webOf } from "../lib/chart/radar";
+import { type Room, scaled } from "../lib/chart/room";
 import { Dot } from "./marks";
 import { ChartData, ChartParts, ChartPass, type Dotted } from "./parts";
 import { Layer } from "./polar";

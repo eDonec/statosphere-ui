@@ -1,4 +1,5 @@
-import { lengthOf, reach, resolve, sectorPath } from "../lib/chart/polar";
+import { lengthOf, reach, resolve } from "../lib/chart/polar";
+import { sectorPath } from "../lib/chart/sector";
 import type { Row } from "../lib/chart/layout";
 import type { CellLook } from "./parts";
 

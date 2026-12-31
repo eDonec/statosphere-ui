@@ -603,20 +603,37 @@
     "<Legend /> > as a child of ComposedChart > legendType symbols for Line > should prefer Legend.iconType over Line.legendType": {
       "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
     },
-    "<Legend /> > as a child of PieChart > should render one legend item for each segment, and it should use nameKey as its label": "open",
-    "<Legend /> > as a child of PieChart > should render a legend item even if the dataKey does not match anything from the data": "open",
-    "<Legend /> > as a child of PieChart > should implicitly use special `name` and `fill` properties from data as legend labels and colors": "open",
-    "<Legend /> > as a child of PieChart > itemSorter > should sort items by the special name property by default": "open",
+    "<Legend /> > as a child of PieChart > should render one legend item for each segment, and it should use nameKey as its label": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > Legend > as a child of PieChart, one item for each segment under its nameKey, sorted by name"
+    },
+    "<Legend /> > as a child of PieChart > should render a legend item even if the dataKey does not match anything from the data": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > Legend > as a child of PieChart, an item for each row even if the dataKey is in none",
+      "difference": "The text comes from the config, as in shadcn."
+    },
+    "<Legend /> > as a child of PieChart > should implicitly use special `name` and `fill` properties from data as legend labels and colors": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > Legend > as a child of PieChart, name and fill of the rows are its labels and colours"
+    },
+    "<Legend /> > as a child of PieChart > itemSorter > should sort items by the special name property by default": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > Legend > as a child of PieChart, one item for each segment under its nameKey, sorted by name"
+    },
     "<Legend /> > as a child of PieChart > itemSorter > should leave items in the original data order when itemSorter=dataKey": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<Legend /> > as a child of PieChart > itemSorter > should leave items in the original data order when itemSorter=null": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<Legend /> > as a child of PieChart > should disappear after Pie data is removed": "open",
-    "<Legend /> > as a child of PieChart > should disappear after Pie itself is removed": "open",
-    "<Legend /> > as a child of PieChart > should update legend if Pie data changes": "open",
-    "<Legend /> > as a child of PieChart > should update legend if nameKey changes": "open",
+    "<Legend /> > as a child of PieChart > should disappear after Pie data is removed": {
+      "excluded": "Asserts what React does when a part leaves the tree or changes its props. Which parts a chart has is fixed when the page is built. That a chart follows new rows is asserted by \"new data move the slices, the web, the rings and their tooltips\"."
+    },
+    "<Legend /> > as a child of PieChart > should disappear after Pie itself is removed": {
+      "excluded": "Asserts what React does when a part leaves the tree or changes its props. Which parts a chart has is fixed when the page is built. That a chart follows new rows is asserted by \"new data move the slices, the web, the rings and their tooltips\"."
+    },
+    "<Legend /> > as a child of PieChart > should update legend if Pie data changes": {
+      "excluded": "The legend of a pie keeps the rows that the page was built with, because it is written by the build. The slices and the tooltip follow new rows, and \"new data move the slices, the web, the rings and their tooltips\" asserts that. No pie of shadcn has a legend and rows that follow state."
+    },
+    "<Legend /> > as a child of PieChart > should update legend if nameKey changes": {
+      "excluded": "Asserts what React does when a part leaves the tree or changes its props. Which parts a chart has is fixed when the page is built. That a chart follows new rows is asserted by \"new data move the slices, the web, the rings and their tooltips\"."
+    },
     "<Legend /> > as a child of PieChart > legendType symbols > should render element path.recharts-symbols for legendType circle": {
       "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
     },
@@ -650,8 +667,12 @@
     "<Legend /> > as a child of PieChart > legendType symbols > should prefer Legend.iconType over Pie.legendType": {
       "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
     },
-    "<Legend /> > as a child of RadarChart > should render one rect legend item for each Radar, with default class and style attributes": "open",
-    "<Legend /> > as a child of RadarChart > should render a legend item even if the dataKey does not match anything from the data": "open",
+    "<Legend /> > as a child of RadarChart > should render one rect legend item for each Radar, with default class and style attributes": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > Legend > as a child of RadarChart, one item for each Radar and none for a row"
+    },
+    "<Legend /> > as a child of RadarChart > should render a legend item even if the dataKey does not match anything from the data": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > Legend > as a child of RadarChart, one item for each Radar and none for a row"
+    },
     "<Legend /> > as a child of RadarChart > should change color and className of hidden Radar": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -659,12 +680,20 @@
       "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
     },
     "<Legend /> > as a child of RadarChart > should render one empty legend item if Radar has no dataKey": {
-      "excluded": "`dataKey` is required, and the types say so."
+      "excluded": "A part without dataKey. The types here require one, as every chart of shadcn has it."
     },
-    "<Legend /> > as a child of RadarChart > should set legend item from `name` prop on Radar, and update it after rerender": "open",
-    "<Legend /> > as a child of RadarChart > should not implicitly read `name` and `fill` properties from the data array": "open",
-    "<Legend /> > as a child of RadarChart > should disappear after Radar element is removed": "open",
-    "<Legend /> > as a child of RadarChart > should update legend if Radar data changes": "open",
+    "<Legend /> > as a child of RadarChart > should set legend item from `name` prop on Radar, and update it after rerender": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > Legend > as a child of RadarChart, one item for each Radar and none for a row"
+    },
+    "<Legend /> > as a child of RadarChart > should not implicitly read `name` and `fill` properties from the data array": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > Legend > as a child of RadarChart, one item for each Radar and none for a row"
+    },
+    "<Legend /> > as a child of RadarChart > should disappear after Radar element is removed": {
+      "excluded": "Asserts what React does when a part leaves the tree or changes its props. Which parts a chart has is fixed when the page is built. That a chart follows new rows is asserted by \"new data move the slices, the web, the rings and their tooltips\"."
+    },
+    "<Legend /> > as a child of RadarChart > should update legend if Radar data changes": {
+      "excluded": "Asserts what React does when a part leaves the tree or changes its props. Which parts a chart has is fixed when the page is built. That a chart follows new rows is asserted by \"new data move the slices, the web, the rings and their tooltips\"."
+    },
     "<Legend /> > as a child of RadarChart > legendType symbols without color > should render element path.recharts-symbols for legendType circle": {
       "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
     },
@@ -818,14 +847,24 @@
     "<Legend /> > as a child of RadarChart > legendType symbols with stroke = none > should render legend colors for path.recharts-symbols for legendType wye": {
       "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
     },
-    "<Legend /> > as a child of RadialBarChart > should render one legend item for each segment, with no label text, and rect icon with no color, by default": "open",
+    "<Legend /> > as a child of RadialBarChart > should render one legend item for each segment, with no label text, and rect icon with no color, by default": {
+      "excluded": "The legend of radial bars has an entry for each RadialBar and none for each row. ChartLegend knows only what the build knows, and the rows of this chart may follow state. No chart of shadcn has a legend beside radial bars."
+    },
     "<Legend /> > as a child of RadialBarChart > should render a legend item even if the dataKey does not match anything from the data": {
       "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartLegend > shows content of any kind, and a series whose data are not there"
     },
-    "<Legend /> > as a child of RadialBarChart > should use special `name` and `fill` properties from data as legend labels and colors": "open",
-    "<Legend /> > as a child of RadialBarChart > should use special `name` and `fill` properties from data as legend labels and colors, even if the dataKey does not match": "open",
-    "<Legend /> > as a child of RadialBarChart > should disappear after RadialBar itself is removed": "open",
-    "<Legend /> > as a child of RadialBarChart > should update legend if RadialBarChart data changes": "open",
+    "<Legend /> > as a child of RadialBarChart > should use special `name` and `fill` properties from data as legend labels and colors": {
+      "excluded": "The legend of radial bars has an entry for each RadialBar and none for each row. ChartLegend knows only what the build knows, and the rows of this chart may follow state. No chart of shadcn has a legend beside radial bars."
+    },
+    "<Legend /> > as a child of RadialBarChart > should use special `name` and `fill` properties from data as legend labels and colors, even if the dataKey does not match": {
+      "excluded": "The legend of radial bars has an entry for each RadialBar and none for each row. ChartLegend knows only what the build knows, and the rows of this chart may follow state. No chart of shadcn has a legend beside radial bars."
+    },
+    "<Legend /> > as a child of RadialBarChart > should disappear after RadialBar itself is removed": {
+      "excluded": "Asserts what React does when a part leaves the tree or changes its props. Which parts a chart has is fixed when the page is built. That a chart follows new rows is asserted by \"new data move the slices, the web, the rings and their tooltips\"."
+    },
+    "<Legend /> > as a child of RadialBarChart > should update legend if RadialBarChart data changes": {
+      "excluded": "The legend of radial bars has an entry for each RadialBar and none for each row. ChartLegend knows only what the build knows, and the rows of this chart may follow state. No chart of shadcn has a legend beside radial bars."
+    },
     "<Legend /> > as a child of RadialBarChart > legendType symbols > should render element path.recharts-symbols for legendType circle": {
       "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
     },

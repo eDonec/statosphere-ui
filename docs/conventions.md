@@ -124,6 +124,7 @@ export default function ButtonRtl() {
 ### Slips of shadcn that we do not copy
 
 - The versions in the menu of `apps/www/src/previews/sidebar-example.tsx` have `onClick`. shadcn writes `onSelect`, a prop of the Radix item that the Base UI one does not have, so a version cannot be chosen there.
+- The numbers at the corners of `chart-radar-label-custom` have no colour in shadcn, so they are black on black in the dark theme. Ours have `fill-foreground`.
 
 ## Names that change from React
 

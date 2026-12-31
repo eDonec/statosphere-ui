@@ -18,11 +18,20 @@
     "getCursorPoints > centric layout > should return undefined if cx or cy is not defined": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "getCursorPoints > centric layout > should return cartesian coordinates": "open",
-    "getCursorPoints > centric layout > should ignore offset": "open",
+    "getCursorPoints > centric layout > should return cartesian coordinates": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > a radar shows the nearest row with its cursor and a dot on each web",
+      "difference": "The cursor starts in the middle and ends at the rim. CSS places it, so no function has the two points."
+    },
+    "getCursorPoints > centric layout > should ignore offset": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > a radar shows the nearest row with its cursor and a dot on each web",
+      "difference": "The cursor starts in the middle and ends at the rim. CSS places it, so no function has the two points."
+    },
     "getCursorPoints > radial layout > should return undefineds if cx or cy is not defined": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "getCursorPoints > radial layout > should call getRadialCursorPoints": "open"
+    "getCursorPoints > radial layout > should call getRadialCursorPoints": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > the cursor of radial bars runs along the middle of the ring",
+      "difference": "The function that is called is inside. The arc that it draws is asserted."
+    }
   }
 }

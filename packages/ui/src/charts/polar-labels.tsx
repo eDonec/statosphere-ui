@@ -1,6 +1,9 @@
-import { MARK, type Reach, type Wedge, arcPath, between, beyond, direction, lengthOf, resolve, rings, sideOf, slices } from "../lib/chart/polar";
+import { MARK, type Reach, type Wedge, between, beyond, direction, lengthOf, resolve, sideOf } from "../lib/chart/polar";
+import { rings } from "../lib/chart/rings";
+import { arcPath } from "../lib/chart/sector";
+import { slices } from "../lib/chart/slices";
 import { columnsOf, turnsOf } from "../lib/chart/radial";
-import { NOMINAL } from "../lib/chart/radar";
+import { NOMINAL } from "../lib/chart/room";
 import { type Row, amount } from "../lib/chart/layout";
 import { ChartData, ChartParts, keysOf } from "./parts";
 import { Layer } from "./polar";

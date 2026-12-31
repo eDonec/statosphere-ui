@@ -1,6 +1,7 @@
 import type { Children } from "statosphere";
 import { type Row, amount } from "../lib/chart/layout";
-import { MARK, type Reach, type Slice, type Wedge, along, beyond, direction, lengthOf, pack, reach, sideOf, slices } from "../lib/chart/polar";
+import { MARK, type Reach, type Wedge, along, beyond, direction, lengthOf, pack, reach, sideOf } from "../lib/chart/polar";
+import { type Slice, slices } from "../lib/chart/slices";
 import { type CellLook, ChartData, ChartParts, ChartPass, ChartSeries } from "./parts";
 import { LabelBox, Layer } from "./polar";
 import { PolarChart } from "./polar-parts";

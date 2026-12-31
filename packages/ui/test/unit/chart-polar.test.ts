@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { along, between, beyond, lengthOf, levelOf, nearest, pack, pointed, polygon, reach, resolve, rings, sectorPath, sideOf, sliceAt, slices, spokes, unpack } from "../../src/lib/chart/polar.ts";
+import { along, between, beyond, lengthOf, levelOf, pack, polygon, reach, resolve, sideOf, spokes, unpack } from "../../src/lib/chart/polar.ts";
+import { rings } from "../../src/lib/chart/rings.ts";
+import { sectorPath } from "../../src/lib/chart/sector.ts";
+import { slices } from "../../src/lib/chart/slices.ts";
+import { type Zone, zoneAt } from "../../src/lib/chart/zone.ts";
 
 const near = (real: number, wanted: number, by = 0.01) => assert.ok(Math.abs(real - wanted) <= by, `${real} is not ${wanted}`);
 
@@ -50,14 +54,17 @@ test("a radar goes round clockwise from the top", () => {
 });
 
 test("a pointer finds its slice and its spoke", () => {
-  const list = slices([1, 1, 2]);
-  assert.equal(sliceAt(list, 50, -50, 0, 96), 0);
-  assert.equal(sliceAt(list, -50, -50, 0, 96), 1);
-  assert.equal(sliceAt(list, 0, 50, 0, 96), 2);
-  assert.equal(sliceAt(list, 0, 50, 60, 96), -1);
-  assert.equal(nearest(spokes(6), 95, 360), 0);
-  assert.equal(nearest(spokes(6), 175, 360), 5);
-  assert.equal(pointed(-50, -1, { start: 0, end: 90 }), undefined);
+  const pie = (inner: number) => slices([1, 1, 2]).map(({ start, end }): Zone => [start, end - start, 0, inner, 0, 96]);
+  assert.equal(zoneAt(pie(0), 50, -50, 100), 0);
+  assert.equal(zoneAt(pie(0), -50, -50, 100), 1);
+  assert.equal(zoneAt(pie(0), 0, 50, 100), 2);
+  assert.equal(zoneAt(pie(60), 0, 50, 100), -1);
+  const web = spokes(6).map((turn): Zone => [turn - 30, 60, 0, 0, 0.8, 0]);
+  const at = (angle: number) => zoneAt(web, along(50, angle).x, along(50, angle).y, 100);
+  assert.equal(at(95), 0);
+  assert.equal(at(175), 5);
+  assert.equal(zoneAt([[0, 90, 0, 0, 0, 96]], -50, -1, 100), -1);
+  assert.equal(zoneAt([[0, -1, 0, 0, 0, 0]], 0, 0, 100), -1);
 });
 
 test("a ring with round corners never cuts deeper than half its width", () => {

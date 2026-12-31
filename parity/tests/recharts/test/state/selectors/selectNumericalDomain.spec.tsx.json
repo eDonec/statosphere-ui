@@ -7,6 +7,8 @@
     "selectNumericalDomain > should return undefined when called with initial state": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectNumericalDomain > should be stable between renders": "open"
+    "selectNumericalDomain > should be stable between renders": {
+      "excluded": "Asserts that a selector returns the same object when React renders again. There is no store and no second render."
+    }
   }
 }

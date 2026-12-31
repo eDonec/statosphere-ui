@@ -1,8 +1,14 @@
 {
   "source": "test/cartesian/XAxis/XAxis.numberdomain.spec.tsx",
   "cases": {
-    "numerical domain > when data defined on chart root > should start from 0 and calculate domain max by default": "open",
-    "numerical domain > when data defined on chart root > should reverse ticks": "open",
+    "numerical domain > when data defined on chart root > should start from 0 and calculate domain max by default": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > numerical domain > should start from 0 and calculate domain max by default",
+      "difference": "In Recharts the number axis lies below upright bars. Ours has layout=\"vertical\", as shadcn uses it. The ticks and their places are those of Recharts."
+    },
+    "numerical domain > when data defined on chart root > should reverse ticks": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > numerical domain > should reverse ticks",
+      "difference": "In Recharts the number axis lies below upright bars. Ours has layout=\"vertical\", as shadcn uses it. The ticks and their places are those of Recharts."
+    },
     "numerical domain > when data defined on chart root > auto domain with allowDataOverflow = true > should render ticks from domain auto, auto": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -21,25 +27,46 @@
     "numerical domain > when data defined on chart root > auto domain with allowDataOverflow = false > should render ticks from auto, number": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "numerical domain > when data defined on chart root > auto domain with allowDataOverflow = undefined > should render ticks from domain auto, auto": "open",
-    "numerical domain > when data defined on chart root > auto domain with allowDataOverflow = undefined > should render ticks from number, auto": "open",
+    "numerical domain > when data defined on chart root > auto domain with allowDataOverflow = undefined > should render ticks from domain auto, auto": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > numerical domain > should render ticks from domain auto, auto",
+      "difference": "In Recharts the number axis lies below upright bars. Ours has layout=\"vertical\", as shadcn uses it. The ticks and their places are those of Recharts."
+    },
+    "numerical domain > when data defined on chart root > auto domain with allowDataOverflow = undefined > should render ticks from number, auto": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > numerical domain > should render ticks from number, auto",
+      "difference": "In Recharts the number axis lies below upright bars. Ours has layout=\"vertical\", as shadcn uses it. The ticks and their places are those of Recharts."
+    },
     "numerical domain > when data defined on chart root > auto domain with allowDataOverflow = undefined > should render ticks from auto, number": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "numerical domain > when data defined on chart root > should allow to expand the domain": "open",
-    "numerical domain > when data defined on chart root > should shrink down, but respect the data domain, if the provided domain is smaller than the data": "open",
+    "numerical domain > when data defined on chart root > should allow to expand the domain": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > numerical domain > should allow to expand the domain",
+      "difference": "In Recharts the number axis lies below upright bars. Ours has layout=\"vertical\", as shadcn uses it. The ticks and their places are those of Recharts."
+    },
+    "numerical domain > when data defined on chart root > should shrink down, but respect the data domain, if the provided domain is smaller than the data": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > numerical domain > should shrink down, but respect the data domain, if the provided domain is smaller than the data",
+      "difference": "In Recharts the number axis lies below upright bars. Ours has layout=\"vertical\", as shadcn uses it. The ticks and their places are those of Recharts."
+    },
     "numerical domain > when data defined on chart root > should default to dataMin, dataMax for domain where the larger number is first": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "numerical domain > when data defined on chart root > should reverse domain where the larger number is first, and allowDataOverflow is true": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "numerical domain > when data defined on chart root > should render one tick for domain that does not have any gap": "open",
+    "numerical domain > when data defined on chart root > should render one tick for domain that does not have any gap": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > numerical domain > should render one tick for domain that does not have any gap",
+      "difference": "In Recharts the number axis lies below upright bars. Ours has layout=\"vertical\", as shadcn uses it. The ticks and their places are those of Recharts."
+    },
     "numerical domain > when data defined on chart root > should shrink properly when allowDataOverflow = true": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "numerical domain > when data defined on chart root > should allow providing more tickCount": "open",
-    "numerical domain > when data defined on chart root > should allow providing less tickCount": "open",
+    "numerical domain > when data defined on chart root > should allow providing more tickCount": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > numerical domain > should allow providing more tickCount",
+      "difference": "In Recharts the number axis lies below upright bars. Ours has layout=\"vertical\", as shadcn uses it. The ticks and their places are those of Recharts."
+    },
+    "numerical domain > when data defined on chart root > should allow providing less tickCount": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > numerical domain > should allow providing less tickCount",
+      "difference": "In Recharts the number axis lies below upright bars. Ours has layout=\"vertical\", as shadcn uses it. The ticks and their places are those of Recharts."
+    },
     "numerical domain > when data defined on chart root > should make ticks from dataMin, dataMax": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -55,8 +82,12 @@
     "numerical domain > when data defined on chart root > should allow mixing numbers and functions": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "numerical domain > when data defined on graphical element > should start from 0 and calculate domain max by default": "open",
-    "numerical domain > when data defined on graphical element > should reverse ticks": "open",
+    "numerical domain > when data defined on graphical element > should start from 0 and calculate domain max by default": {
+      "excluded": "Gives each Area, Bar or Line data of its own. No chart of shadcn does: the rows belong to the chart, and the parts take no data."
+    },
+    "numerical domain > when data defined on graphical element > should reverse ticks": {
+      "excluded": "Gives each Area, Bar or Line data of its own. No chart of shadcn does: the rows belong to the chart, and the parts take no data."
+    },
     "numerical domain > when data defined on graphical element > auto domain with allowDataOverflow = true > should render ticks from domain auto, auto": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -75,25 +106,39 @@
     "numerical domain > when data defined on graphical element > auto domain with allowDataOverflow = false > should render ticks from auto, number": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "numerical domain > when data defined on graphical element > auto domain with allowDataOverflow = undefined > should render ticks from domain auto, auto": "open",
-    "numerical domain > when data defined on graphical element > auto domain with allowDataOverflow = undefined > should render ticks from number, auto": "open",
+    "numerical domain > when data defined on graphical element > auto domain with allowDataOverflow = undefined > should render ticks from domain auto, auto": {
+      "excluded": "Gives each Area, Bar or Line data of its own. No chart of shadcn does: the rows belong to the chart, and the parts take no data."
+    },
+    "numerical domain > when data defined on graphical element > auto domain with allowDataOverflow = undefined > should render ticks from number, auto": {
+      "excluded": "Gives each Area, Bar or Line data of its own. No chart of shadcn does: the rows belong to the chart, and the parts take no data."
+    },
     "numerical domain > when data defined on graphical element > auto domain with allowDataOverflow = undefined > should render ticks from auto, number": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "numerical domain > when data defined on graphical element > should allow to expand the domain": "open",
-    "numerical domain > when data defined on graphical element > should shrink down, but respect the data domain, if the provided domain is smaller than the data": "open",
+    "numerical domain > when data defined on graphical element > should allow to expand the domain": {
+      "excluded": "Gives each Area, Bar or Line data of its own. No chart of shadcn does: the rows belong to the chart, and the parts take no data."
+    },
+    "numerical domain > when data defined on graphical element > should shrink down, but respect the data domain, if the provided domain is smaller than the data": {
+      "excluded": "Gives each Area, Bar or Line data of its own. No chart of shadcn does: the rows belong to the chart, and the parts take no data."
+    },
     "numerical domain > when data defined on graphical element > should default to dataMin, dataMax for domain where the larger number is first": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "numerical domain > when data defined on graphical element > should reverse domain where the larger number is first, and allowDataOverflow is true": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "numerical domain > when data defined on graphical element > should render one tick for domain that does not have any gap": "open",
+    "numerical domain > when data defined on graphical element > should render one tick for domain that does not have any gap": {
+      "excluded": "Gives each Area, Bar or Line data of its own. No chart of shadcn does: the rows belong to the chart, and the parts take no data."
+    },
     "numerical domain > when data defined on graphical element > should shrink properly when allowDataOverflow = true": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "numerical domain > when data defined on graphical element > should allow providing more tickCount": "open",
-    "numerical domain > when data defined on graphical element > should allow providing less tickCount": "open",
+    "numerical domain > when data defined on graphical element > should allow providing more tickCount": {
+      "excluded": "Gives each Area, Bar or Line data of its own. No chart of shadcn does: the rows belong to the chart, and the parts take no data."
+    },
+    "numerical domain > when data defined on graphical element > should allow providing less tickCount": {
+      "excluded": "Gives each Area, Bar or Line data of its own. No chart of shadcn does: the rows belong to the chart, and the parts take no data."
+    },
     "numerical domain > when data defined on graphical element > should make ticks from dataMin, dataMax": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -121,15 +166,24 @@
     "numerical domain > when data is defined on multiple graphical elements > should only display domain of data with matching xAxisId, and dataMin dataMax domains": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "numerical domain > allowDecimals > should show decimals in small numbers by default": "open",
+    "numerical domain > allowDecimals > should show decimals in small numbers by default": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > numerical domain > should show decimals in small numbers by default",
+      "difference": "In Recharts the number axis lies below upright bars. Ours has layout=\"vertical\", as shadcn uses it. The ticks and their places are those of Recharts."
+    },
     "numerical domain > allowDecimals > should not allow decimals in small numbers if allowDecimals is false": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "numerical domain > allowDecimals > should generate nice rounded ticks even if the data has decimals in it with allowDecimals=true": "open",
+    "numerical domain > allowDecimals > should generate nice rounded ticks even if the data has decimals in it with allowDecimals=true": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > numerical domain > should generate nice rounded ticks even if the data has decimals in it",
+      "difference": "In Recharts the number axis lies below upright bars. Ours has layout=\"vertical\", as shadcn uses it. The ticks and their places are those of Recharts."
+    },
     "numerical domain > allowDecimals > should generate nice rounded ticks even if the data has decimals in it with allowDecimals=false": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "numerical domain > allowDecimals > should generate nice rounded ticks even if the data has decimals in it with allowDecimals=undefined": "open",
+    "numerical domain > allowDecimals > should generate nice rounded ticks even if the data has decimals in it with allowDecimals=undefined": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > numerical domain > should generate nice rounded ticks even if the data has decimals in it",
+      "difference": "In Recharts the number axis lies below upright bars. Ours has layout=\"vertical\", as shadcn uses it. The ticks and their places are those of Recharts."
+    },
     "numerical domain > interval > should display all ticks with interval = 0": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -145,8 +199,14 @@
     "numerical domain > interval > should attempt to show the ticks start with interval = preserveStart": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "numerical domain > interval > should attempt to show the ticks end with interval = preserveEnd": "open",
-    "numerical domain > interval > should attempt to show the ticks start and end with interval = preserveStartEnd": "open",
+    "numerical domain > interval > should attempt to show the ticks end with interval = preserveEnd": {
+      "covered": "packages/ui/test/browser/chart-rest.test.ts > getTicks > should attempt to show the ticks end with interval = preserveEnd",
+      "difference": "Asserted on a category axis with real widths. A number axis below upright bars is refused, and both kinds share the rule."
+    },
+    "numerical domain > interval > should attempt to show the ticks start and end with interval = preserveStartEnd": {
+      "covered": "packages/ui/test/browser/chart-rest.test.ts > getTicks > should attempt to show the ticks start and end with interval = preserveStartEnd",
+      "difference": "Asserted on a category axis with real widths. A number axis below upright bars is refused, and both kinds share the rule."
+    },
     "numerical domain > interval > should do ... same thing as preserveStart? with interval = equidistantPreserveStart": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     }

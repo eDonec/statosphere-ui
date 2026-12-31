@@ -1,8 +1,20 @@
 {
   "source": "test/util/cursor/getCursorPoints.spec.ts",
   "cases": {
-    "getCursorPoints > horizontal layout > should return coordinates based on X dimension": "open",
-    "getCursorPoints > vertical layout > should return coordinates based on Y dimension": "open",
+    "getCursorPoints > horizontal layout > should return coordinates based on X dimension": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of AreaChart > should display cursor inside of the chart",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of horizontal LineChart > should display cursor inside of the chart"
+      ],
+      "difference": "The cursor is an element placed by CSS. Its place is asserted."
+    },
+    "getCursorPoints > vertical layout > should return coordinates based on Y dimension": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of AreaChart > should display cursor inside of the chart",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of horizontal LineChart > should display cursor inside of the chart"
+      ],
+      "difference": "The cursor is an element placed by CSS. Its place is asserted."
+    },
     "getCursorPoints > centric layout > should return undefined if cx or cy is not defined": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },

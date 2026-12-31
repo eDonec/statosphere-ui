@@ -23,25 +23,25 @@
       "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > fills its place in a grid"
     },
     "should handle mixed fixed and percentage sizing": {
-      "excluded": "The size of ChartContainer is that of its classes. It has no props for a size, a ratio or a delay, and nothing is measured in the browser."
+      "excluded": "The props of ResponsiveContainer (aspect, width, height, their limits, id, style, ref, warnings). ChartContainer of shadcn passes none of them: it has the class aspect-video and takes any other by class, and laying those out is the browser's work."
     },
     "should calculate height based on aspect ratio": {
       "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > is 16 to 9 and as wide as its parent without a class"
     },
     "should respect width in a tall container when aspect is set": {
-      "excluded": "The size of ChartContainer is that of its classes. It has no props for a size, a ratio or a delay, and nothing is measured in the browser."
+      "excluded": "The props of ResponsiveContainer (aspect, width, height, their limits, id, style, ref, warnings). ChartContainer of shadcn passes none of them: it has the class aspect-video and takes any other by class, and laying those out is the browser's work."
     },
     "aspect ratio should be overridden by maxHeight": {
       "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > stays square under the greatest height"
     },
     "should respect minWidth with aspect ratio": {
-      "excluded": "The size of ChartContainer is that of its classes. It has no props for a size, a ratio or a delay, and nothing is measured in the browser."
+      "excluded": "The props of ResponsiveContainer (aspect, width, height, their limits, id, style, ref, warnings). ChartContainer of shadcn passes none of them: it has the class aspect-video and takes any other by class, and laying those out is the browser's work."
     },
     "should create a square chart that overflows a wide screen": {
-      "excluded": "The size of ChartContainer is that of its classes. It has no props for a size, a ratio or a delay, and nothing is measured in the browser."
+      "excluded": "The props of ResponsiveContainer (aspect, width, height, their limits, id, style, ref, warnings). ChartContainer of shadcn passes none of them: it has the class aspect-video and takes any other by class, and laying those out is the browser's work."
     },
     "should create a square chart without width or height specified": {
-      "excluded": "The size of ChartContainer is that of its classes. It has no props for a size, a ratio or a delay, and nothing is measured in the browser."
+      "excluded": "The props of ResponsiveContainer (aspect, width, height, their limits, id, style, ref, warnings). ChartContainer of shadcn passes none of them: it has the class aspect-video and takes any other by class, and laying those out is the browser's work."
     }
   }
 }

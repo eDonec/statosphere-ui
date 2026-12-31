@@ -1,54 +1,150 @@
 {
   "source": "test/util/CartesianUtils/CartesianUtils.spec.ts",
   "cases": {
-    "ScaleHelper > with linear scales and position start > map > should map scaled value for both axes on position %s": "open",
-    "ScaleHelper > with linear scales and position start > map > should map values outside the domain, to outside the range": "open",
-    "ScaleHelper > with linear scales and position start > mapWithFallback > should map scaled value for both axes": "open",
-    "ScaleHelper > with linear scales and position start > mapWithFallback > should use fallback for x when x is undefined": "open",
-    "ScaleHelper > with linear scales and position start > mapWithFallback > should use fallback for y when y is undefined": "open",
-    "ScaleHelper > with linear scales and position start > mapWithFallback > should use both fallbacks if x and y are undefined": "open",
-    "ScaleHelper > with linear scales and position start > mapWithFallback > should map values from outside of domain, to outside of range, and ignore fallback": "open",
-    "ScaleHelper > with linear scales and position start > isInRange > should return true for a value in range": "open",
-    "ScaleHelper > with linear scales and position start > isInRange > should return false for a value out of range on x axis": "open",
-    "ScaleHelper > with linear scales and position start > isInRange > should return false for a value out of range on y axis": "open",
-    "ScaleHelper > with linear scales and position start > isInRange > should return false for a value out of range on both axes": "open",
-    "ScaleHelper > with linear scales and position start > isInRange > should return true if one coordinate is missing or null and the other is in range": "open",
-    "ScaleHelper > with linear scales and position start > isInRange > should return false if one coordinate is missing or null and the other is out of range": "open",
-    "ScaleHelper > with linear scales and position middle > map > should map scaled value for both axes on position %s": "open",
-    "ScaleHelper > with linear scales and position middle > map > should map values outside the domain, to outside the range": "open",
-    "ScaleHelper > with linear scales and position middle > mapWithFallback > should map scaled value for both axes": "open",
-    "ScaleHelper > with linear scales and position middle > mapWithFallback > should use fallback for x when x is undefined": "open",
-    "ScaleHelper > with linear scales and position middle > mapWithFallback > should use fallback for y when y is undefined": "open",
-    "ScaleHelper > with linear scales and position middle > mapWithFallback > should use both fallbacks if x and y are undefined": "open",
-    "ScaleHelper > with linear scales and position middle > mapWithFallback > should map values from outside of domain, to outside of range, and ignore fallback": "open",
-    "ScaleHelper > with linear scales and position middle > isInRange > should return true for a value in range": "open",
-    "ScaleHelper > with linear scales and position middle > isInRange > should return false for a value out of range on x axis": "open",
-    "ScaleHelper > with linear scales and position middle > isInRange > should return false for a value out of range on y axis": "open",
-    "ScaleHelper > with linear scales and position middle > isInRange > should return false for a value out of range on both axes": "open",
-    "ScaleHelper > with linear scales and position middle > isInRange > should return true if one coordinate is missing or null and the other is in range": "open",
-    "ScaleHelper > with linear scales and position middle > isInRange > should return false if one coordinate is missing or null and the other is out of range": "open",
-    "ScaleHelper > with linear scales and position end > map > should map scaled value for both axes on position %s": "open",
-    "ScaleHelper > with linear scales and position end > map > should map values outside the domain, to outside the range": "open",
-    "ScaleHelper > with linear scales and position end > mapWithFallback > should map scaled value for both axes": "open",
-    "ScaleHelper > with linear scales and position end > mapWithFallback > should use fallback for x when x is undefined": "open",
-    "ScaleHelper > with linear scales and position end > mapWithFallback > should use fallback for y when y is undefined": "open",
-    "ScaleHelper > with linear scales and position end > mapWithFallback > should use both fallbacks if x and y are undefined": "open",
-    "ScaleHelper > with linear scales and position end > mapWithFallback > should map values from outside of domain, to outside of range, and ignore fallback": "open",
-    "ScaleHelper > with linear scales and position end > isInRange > should return true for a value in range": "open",
-    "ScaleHelper > with linear scales and position end > isInRange > should return false for a value out of range on x axis": "open",
-    "ScaleHelper > with linear scales and position end > isInRange > should return false for a value out of range on y axis": "open",
-    "ScaleHelper > with linear scales and position end > isInRange > should return false for a value out of range on both axes": "open",
-    "ScaleHelper > with linear scales and position end > isInRange > should return true if one coordinate is missing or null and the other is in range": "open",
-    "ScaleHelper > with linear scales and position end > isInRange > should return false if one coordinate is missing or null and the other is out of range": "open",
-    "ScaleHelper > with band scales > map > should map scaled value for both axes on position start": "open",
-    "ScaleHelper > with band scales > map > should map scaled value for both axes on position middle": "open",
-    "ScaleHelper > with band scales > map > should map scaled value for both axes on position end": "open",
-    "ScaleHelper > with band scales > map > should return 0 for unmapped values": "open",
-    "ScaleHelper > with band scales > mapWithFallback > should map scaled value for both axes": "open",
-    "ScaleHelper > with band scales > mapWithFallback > should use fallback for x when x is undefined": "open",
-    "ScaleHelper > with band scales > mapWithFallback > should use fallback for y when y is undefined": "open",
-    "ScaleHelper > with band scales > mapWithFallback > should use both fallbacks if x and y are undefined": "open",
-    "ScaleHelper > with band scales > mapWithFallback > should use fallback for unmapped values": "open",
+    "ScaleHelper > with linear scales and position start > map > should map scaled value for both axes on position %s": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position start > map > should map values outside the domain, to outside the range": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position start > mapWithFallback > should map scaled value for both axes": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position start > mapWithFallback > should use fallback for x when x is undefined": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position start > mapWithFallback > should use fallback for y when y is undefined": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position start > mapWithFallback > should use both fallbacks if x and y are undefined": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position start > mapWithFallback > should map values from outside of domain, to outside of range, and ignore fallback": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position start > isInRange > should return true for a value in range": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position start > isInRange > should return false for a value out of range on x axis": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position start > isInRange > should return false for a value out of range on y axis": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position start > isInRange > should return false for a value out of range on both axes": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position start > isInRange > should return true if one coordinate is missing or null and the other is in range": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position start > isInRange > should return false if one coordinate is missing or null and the other is out of range": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position middle > map > should map scaled value for both axes on position %s": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position middle > map > should map values outside the domain, to outside the range": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position middle > mapWithFallback > should map scaled value for both axes": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position middle > mapWithFallback > should use fallback for x when x is undefined": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position middle > mapWithFallback > should use fallback for y when y is undefined": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position middle > mapWithFallback > should use both fallbacks if x and y are undefined": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position middle > mapWithFallback > should map values from outside of domain, to outside of range, and ignore fallback": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position middle > isInRange > should return true for a value in range": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position middle > isInRange > should return false for a value out of range on x axis": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position middle > isInRange > should return false for a value out of range on y axis": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position middle > isInRange > should return false for a value out of range on both axes": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position middle > isInRange > should return true if one coordinate is missing or null and the other is in range": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position middle > isInRange > should return false if one coordinate is missing or null and the other is out of range": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position end > map > should map scaled value for both axes on position %s": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position end > map > should map values outside the domain, to outside the range": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position end > mapWithFallback > should map scaled value for both axes": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position end > mapWithFallback > should use fallback for x when x is undefined": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position end > mapWithFallback > should use fallback for y when y is undefined": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position end > mapWithFallback > should use both fallbacks if x and y are undefined": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position end > mapWithFallback > should map values from outside of domain, to outside of range, and ignore fallback": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position end > isInRange > should return true for a value in range": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position end > isInRange > should return false for a value out of range on x axis": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position end > isInRange > should return false for a value out of range on y axis": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position end > isInRange > should return false for a value out of range on both axes": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position end > isInRange > should return true if one coordinate is missing or null and the other is in range": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with linear scales and position end > isInRange > should return false if one coordinate is missing or null and the other is out of range": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with band scales > map > should map scaled value for both axes on position start": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with band scales > map > should map scaled value for both axes on position middle": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with band scales > map > should map scaled value for both axes on position end": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with band scales > map > should return 0 for unmapped values": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with band scales > mapWithFallback > should map scaled value for both axes": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with band scales > mapWithFallback > should use fallback for x when x is undefined": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with band scales > mapWithFallback > should use fallback for y when y is undefined": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with band scales > mapWithFallback > should use both fallbacks if x and y are undefined": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
+    "ScaleHelper > with band scales > mapWithFallback > should use fallback for unmapped values": {
+      "excluded": "Calls ScaleHelper, a function inside Recharts, by itself. There is no such function here. It serves the reference elements. The one of them that is used is asserted by \"a reference dot stands on its row and value\" and \"a reference dot outside should not extend domain\"."
+    },
     "normalizeAngle > normalizes angles correctly": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },

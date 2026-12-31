@@ -1,18 +1,44 @@
 {
   "source": "test/hooks/useAxisScale.spec.tsx",
   "cases": {
-    "axis scale hooks > useXAxisScale > in simple chart > should return the X-axis scale function": "open",
-    "axis scale hooks > useXAxisScale > in simple chart > should map data values to pixel coordinates": "open",
-    "axis scale hooks > useXAxisScale > with explicit axis ID > should return a scale function even when called with default ID (uses fallback)": "open",
-    "axis scale hooks > useXAxisScale > with numerical axis > should return scale that can map numerical values": "open",
-    "axis scale hooks > useYAxisScale > in simple chart > should return the Y-axis scale function": "open",
-    "axis scale hooks > useYAxisScale > in simple chart > should map data values to pixel coordinates": "open",
-    "axis scale hooks > useXAxisInverseScale > in simple chart with categorical x-axis > should return an inverse scale function": "open",
-    "axis scale hooks > useXAxisInverseScale > in simple chart with categorical x-axis > should convert pixel coordinates back to data values": "open",
-    "axis scale hooks > useYAxisInverseScale > in simple chart > should return an inverse scale function": "open",
-    "axis scale hooks > useCartesianScale > in simple chart with categorical x-axis > should convert data coordinates to pixel coordinates": "open",
-    "axis scale hooks > useCartesianScale > in simple chart with categorical x-axis > should return different pixel values for different data values": "open",
-    "axis scale hooks > useCartesianScale > in chart with numerical x-axis > should convert numerical x value to pixel coordinates": "open",
-    "axis scale hooks > useCartesianScale > with brush filtering data > should work with filtered data from brush": "open"
+    "axis scale hooks > useXAxisScale > in simple chart > should return the X-axis scale function": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis scale hooks > useXAxisScale > in simple chart > should map data values to pixel coordinates": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis scale hooks > useXAxisScale > with explicit axis ID > should return a scale function even when called with default ID (uses fallback)": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis scale hooks > useXAxisScale > with numerical axis > should return scale that can map numerical values": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis scale hooks > useYAxisScale > in simple chart > should return the Y-axis scale function": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis scale hooks > useYAxisScale > in simple chart > should map data values to pixel coordinates": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis scale hooks > useXAxisInverseScale > in simple chart with categorical x-axis > should return an inverse scale function": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis scale hooks > useXAxisInverseScale > in simple chart with categorical x-axis > should convert pixel coordinates back to data values": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis scale hooks > useYAxisInverseScale > in simple chart > should return an inverse scale function": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis scale hooks > useCartesianScale > in simple chart with categorical x-axis > should convert data coordinates to pixel coordinates": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis scale hooks > useCartesianScale > in simple chart with categorical x-axis > should return different pixel values for different data values": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis scale hooks > useCartesianScale > in chart with numerical x-axis > should convert numerical x value to pixel coordinates": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    },
+    "axis scale hooks > useCartesianScale > with brush filtering data > should work with filtered data from brush": {
+      "excluded": "A hook that gives the state of the tooltip, a domain, a scale or ticks to components of users inside the chart. shadcn never calls it, and nothing here can be called in the browser for it."
+    }
   }
 }

@@ -4,6 +4,9 @@
     "CellPieExample": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "CellBarExample": "open"
+    "CellBarExample": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > should not filter out zero-height bars that have a custom shape (BoxPlot use case)",
+      "difference": "Recharts compares pictures of its own look. The places and paths are asserted by number, and the charts of the gallery were compared with real Recharts in the same browser."
+    }
   }
 }

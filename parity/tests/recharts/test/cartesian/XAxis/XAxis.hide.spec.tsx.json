@@ -1,7 +1,9 @@
 {
   "source": "test/cartesian/XAxis/XAxis.hide.spec.tsx",
   "cases": {
-    "XAxis hide > Don't render x-axis when hide is set to be true": "open",
+    "XAxis hide > Don't render x-axis when hide is set to be true": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > Don't render x-axis when hide is set to be true"
+    },
     "XAxis hide > should not leave space for hidden axes": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     }

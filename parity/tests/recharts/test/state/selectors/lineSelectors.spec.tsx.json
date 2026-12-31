@@ -7,7 +7,11 @@
     "selectLinePoints > should return undefined when called with initial state": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectLinePoints > when in Line chart > should call one more time after re-render with different dataKey": "open",
-    "selectLinePoints > when in Line chart > should return the same points after rendering the same chart": "open"
+    "selectLinePoints > when in Line chart > should call one more time after re-render with different dataKey": {
+      "excluded": "Asserts that a selector returns the same object when React renders again. There is no store and no second render."
+    },
+    "selectLinePoints > when in Line chart > should return the same points after rendering the same chart": {
+      "excluded": "Asserts that a selector returns the same object when React renders again. There is no store and no second render."
+    }
   }
 }

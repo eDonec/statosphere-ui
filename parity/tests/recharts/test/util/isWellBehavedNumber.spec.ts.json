@@ -1,47 +1,119 @@
 {
   "source": "test/util/isWellBehavedNumber.spec.ts",
   "cases": {
-    "isWellBehavedNumber > should return false when the input is null": "open",
-    "isWellBehavedNumber > should return false when the input is undefined": "open",
-    "isWellBehavedNumber > should return false when the input is a": "open",
-    "isWellBehavedNumber > should return false when the input is 1": "open",
-    "isWellBehavedNumber > should return false when the input is NaN": "open",
+    "isWellBehavedNumber > should return false when the input is null": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    },
+    "isWellBehavedNumber > should return false when the input is undefined": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    },
+    "isWellBehavedNumber > should return false when the input is a": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    },
+    "isWellBehavedNumber > should return false when the input is 1": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    },
+    "isWellBehavedNumber > should return false when the input is NaN": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    },
     "isWellBehavedNumber > should return false when the input is ${Symbol('a')}": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "isWellBehavedNumber > should return false when the input is []": "open",
-    "isWellBehavedNumber > should return false when the input is {}": "open",
-    "isWellBehavedNumber > should return false when the input is function": "open",
-    "isWellBehavedNumber > should return false when the input is ${new Date()}": "open",
-    "isWellBehavedNumber > should return false when the input is Map(0) {}": "open",
-    "isWellBehavedNumber > should return false when the input is Set(0) {}": "open",
-    "isWellBehavedNumber > should return false when the input is Infinity": "open",
-    "isWellBehavedNumber > should return false when the input is -Infinity": "open",
-    "isWellBehavedNumber > should return true when the input is -0": "open",
-    "isWellBehavedNumber > should return true when the input is 3": "open",
-    "isWellBehavedNumber > should return true when the input is -3": "open",
-    "isWellBehavedNumber > should return true when the input is -3.1": "open",
-    "isWellBehavedNumber > should return true when the input is 0.1": "open",
-    "isPositiveNumber > should return false when the input is null": "open",
-    "isPositiveNumber > should return false when the input is undefined": "open",
-    "isPositiveNumber > should return false when the input is a": "open",
-    "isPositiveNumber > should return false when the input is 1": "open",
-    "isPositiveNumber > should return false when the input is NaN": "open",
+    "isWellBehavedNumber > should return false when the input is []": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    },
+    "isWellBehavedNumber > should return false when the input is {}": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    },
+    "isWellBehavedNumber > should return false when the input is function": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    },
+    "isWellBehavedNumber > should return false when the input is ${new Date()}": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    },
+    "isWellBehavedNumber > should return false when the input is Map(0) {}": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    },
+    "isWellBehavedNumber > should return false when the input is Set(0) {}": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    },
+    "isWellBehavedNumber > should return false when the input is Infinity": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    },
+    "isWellBehavedNumber > should return false when the input is -Infinity": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    },
+    "isWellBehavedNumber > should return true when the input is -0": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    },
+    "isWellBehavedNumber > should return true when the input is 3": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    },
+    "isWellBehavedNumber > should return true when the input is -3": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    },
+    "isWellBehavedNumber > should return true when the input is -3.1": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    },
+    "isWellBehavedNumber > should return true when the input is 0.1": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    },
+    "isPositiveNumber > should return false when the input is null": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    },
+    "isPositiveNumber > should return false when the input is undefined": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    },
+    "isPositiveNumber > should return false when the input is a": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    },
+    "isPositiveNumber > should return false when the input is 1": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    },
+    "isPositiveNumber > should return false when the input is NaN": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    },
     "isPositiveNumber > should return false when the input is ${Symbol('a')}": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "isPositiveNumber > should return false when the input is []": "open",
-    "isPositiveNumber > should return false when the input is {}": "open",
-    "isPositiveNumber > should return false when the input is function": "open",
-    "isPositiveNumber > should return false when the input is ${new Date()}": "open",
-    "isPositiveNumber > should return false when the input is Map(0) {}": "open",
-    "isPositiveNumber > should return false when the input is Set(0) {}": "open",
-    "isPositiveNumber > should return false when the input is -Infinity": "open",
-    "isPositiveNumber > should return false when the input is 0": "open",
-    "isPositiveNumber > should return false when the input is -0": "open",
-    "isPositiveNumber > should return false when the input is -3.1": "open",
-    "isPositiveNumber > should return false when the input is -0.1": "open",
-    "isPositiveNumber > should return true when the input is 3": "open",
-    "isPositiveNumber > should return true when the input is 3.1": "open"
+    "isPositiveNumber > should return false when the input is []": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    },
+    "isPositiveNumber > should return false when the input is {}": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    },
+    "isPositiveNumber > should return false when the input is function": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    },
+    "isPositiveNumber > should return false when the input is ${new Date()}": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    },
+    "isPositiveNumber > should return false when the input is Map(0) {}": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    },
+    "isPositiveNumber > should return false when the input is Set(0) {}": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    },
+    "isPositiveNumber > should return false when the input is -Infinity": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    },
+    "isPositiveNumber > should return false when the input is 0": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    },
+    "isPositiveNumber > should return false when the input is -0": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    },
+    "isPositiveNumber > should return false when the input is -3.1": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    },
+    "isPositiveNumber > should return false when the input is -0.1": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    },
+    "isPositiveNumber > should return true when the input is 3": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    },
+    "isPositiveNumber > should return true when the input is 3.1": {
+      "excluded": "Calls isWellBehavedNumber or isPositiveNumber, a function inside Recharts, by itself. There is no such function here. A value is checked in the one place that works out the spans; that missing, infinite and unreadable ones are left out is asserted by \"infinite values are left out like missing ones\" and \"stacking strings that are not numbers counts them as nothing\"."
+    }
   }
 }

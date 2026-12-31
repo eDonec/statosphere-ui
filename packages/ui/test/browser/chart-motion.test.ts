@@ -95,6 +95,44 @@ test.describe("Chart animation", () => {
     expect(after[0]).toBeLessThan(before[0]! / 2);
   });
 
+  test("labels of bars wait for the end, and new rows grow beside the old ones", async ({ page, visit }) => {
+    await visit("chart-rest/More");
+    const labels = page.locator(".recharts-label");
+    const seen = () => labels.evaluateAll((all) => all.map((one) => getComputedStyle(one).visibility));
+    const bars = () => page.locator(".recharts-rectangle").evaluateAll((all) => all.map((bar) => bar.getBoundingClientRect().height));
+    await hold(page, 200);
+    expect(await seen()).toEqual(["hidden", "hidden"]);
+    await finish(page);
+    expect(await seen()).toEqual(["visible", "visible"]);
+    await page.getByRole("button", { name: "More" }).click();
+    await hold(page, 200);
+    const middle = await bars();
+    await finish(page);
+    const end = await bars();
+    expect(end).toHaveLength(6);
+    for (const at of [2, 3, 4, 5]) expect(middle[at]).toBeCloseTo(end[at]! * ease(0.5), 0);
+    await expect(labels).toHaveText(["200", "100", "300", "250", "400", "280"]);
+  });
+
+  test("the tooltip glides to the next row and opens in its place", async ({ page, visit }) => {
+    await visit("chart-rest/Kinds");
+    await finish(page);
+    const chart = page.locator("[data-slot=chart]").nth(1);
+    const area = (await chart.getByRole("application").boundingBox())!;
+    const pane = chart.getByRole("status", { includeHidden: true });
+    const gliding = () => pane.evaluate((one) => one.getAnimations().filter((animation) => (animation as CSSTransition).transitionProperty === "translate").length);
+    await page.mouse.move(area.x + area.width * 0.25, area.y + 20);
+    await expect(pane).toBeVisible();
+    expect(await gliding()).toBe(0);
+    const from = (await pane.boundingBox())!.x;
+    await page.mouse.move(area.x + area.width * 0.42, area.y + 20);
+    await expect.poll(gliding).toBe(1);
+    await hold(page, 0);
+    expect((await pane.boundingBox())!.x).toBeCloseTo(from, 0);
+    await finish(page);
+    expect((await pane.boundingBox())!.x - from).toBeCloseTo(area.width / 6, 0);
+  });
+
   test("nothing moves with reduced motion or on paper", async ({ page, visit }) => {
     const moving = () => page.evaluate(() => document.getAnimations().length);
     await page.emulateMedia({ reducedMotion: "reduce" });

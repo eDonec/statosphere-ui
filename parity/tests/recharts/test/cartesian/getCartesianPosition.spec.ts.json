@@ -4,15 +4,21 @@
     "useCartesianPosition > in a rectangle > should return correct attributes for position \"insideTop\"": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "useCartesianPosition > in a rectangle > should return correct attributes for position \"top\"": "open",
+    "useCartesianPosition > in a rectangle > should return correct attributes for position \"top\"": {
+      "ported": "packages/ui/test/browser/chart-rest.test.ts > LabelList > should return correct attributes for position top"
+    },
     "useCartesianPosition > in a rectangle > should return correct attributes for position \"bottom\"": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "useCartesianPosition > in a rectangle > should return correct attributes for position \"left\"": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "useCartesianPosition > in a rectangle > should return correct attributes for position \"right\"": "open",
-    "useCartesianPosition > in a rectangle > should return correct attributes for position \"insideLeft\"": "open",
+    "useCartesianPosition > in a rectangle > should return correct attributes for position \"right\"": {
+      "ported": "packages/ui/test/browser/chart-rest.test.ts > LabelList > should return correct attributes for position right"
+    },
+    "useCartesianPosition > in a rectangle > should return correct attributes for position \"insideLeft\"": {
+      "ported": "packages/ui/test/browser/chart-rest.test.ts > LabelList > should return correct attributes for position insideLeft"
+    },
     "useCartesianPosition > in a rectangle > should return correct attributes for position \"insideRight\"": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -31,9 +37,15 @@
     "useCartesianPosition > in a rectangle > should return correct attributes for position \"insideBottomRight\"": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "useCartesianPosition > in a rectangle > should return correct attributes for position as an object with number coordinates": "open",
-    "useCartesianPosition > in a rectangle > should return correct attributes for position as an object with percentage coordinates": "open",
-    "useCartesianPosition > in a rectangle > should return correct attributes for position \"center\"": "open",
+    "useCartesianPosition > in a rectangle > should return correct attributes for position as an object with number coordinates": {
+      "excluded": "position as an object, or labels held inside a parent box. No chart of shadcn passes them, and LabelList takes only the names of the positions."
+    },
+    "useCartesianPosition > in a rectangle > should return correct attributes for position as an object with percentage coordinates": {
+      "excluded": "position as an object, or labels held inside a parent box. No chart of shadcn passes them, and LabelList takes only the names of the positions."
+    },
+    "useCartesianPosition > in a rectangle > should return correct attributes for position \"center\"": {
+      "ported": "packages/ui/test/browser/chart-rest.test.ts > LabelList > should return correct attributes for position center"
+    },
     "useCartesianPosition > in regular Funnel (wide on top, narrow on bottom) > should return correct attributes for position \"insideTop\"": {
       "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
     },
@@ -79,13 +91,21 @@
     "useCartesianPosition > in regular Funnel (wide on top, narrow on bottom) > should return correct attributes for position \"center\"": {
       "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
     },
-    "useCartesianPosition > with negative height > should return correct attributes for position \"top\"": "open",
+    "useCartesianPosition > with negative height > should return correct attributes for position \"top\"": {
+      "ported": "packages/ui/test/browser/chart-rest.test.ts > LabelList > should return correct attributes for position top"
+    },
     "useCartesianPosition > with negative width > should return correct attributes for position \"left\"": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "useCartesianPosition > with parentViewBox and clamp=true > should return correct attributes for position \"top\"": "open",
-    "useCartesianPosition > with parentViewBox and clamp=true > should return correct attributes for position \"insideLeft\"": "open",
-    "useCartesianPosition > with parentViewBox and clamp=false > should NOT clamp attributes for position \"top\"": "open",
+    "useCartesianPosition > with parentViewBox and clamp=true > should return correct attributes for position \"top\"": {
+      "excluded": "position as an object, or labels held inside a parent box. No chart of shadcn passes them, and LabelList takes only the names of the positions."
+    },
+    "useCartesianPosition > with parentViewBox and clamp=true > should return correct attributes for position \"insideLeft\"": {
+      "excluded": "position as an object, or labels held inside a parent box. No chart of shadcn passes them, and LabelList takes only the names of the positions."
+    },
+    "useCartesianPosition > with parentViewBox and clamp=false > should NOT clamp attributes for position \"top\"": {
+      "excluded": "position as an object, or labels held inside a parent box. No chart of shadcn passes them, and LabelList takes only the names of the positions."
+    },
     "useCartesianPosition > in reversed Funnel (narrow on top, wide on bottom > should return correct attributes for position \"insideTop\"": {
       "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
     },

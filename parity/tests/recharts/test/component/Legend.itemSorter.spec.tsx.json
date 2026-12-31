@@ -2,13 +2,13 @@
   "source": "test/component/Legend.itemSorter.spec.tsx",
   "cases": {
     "Legend.itemSorter > with default content > sorts legend items by label value by default": {
-      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartLegend > names each series by its label, sorted, in its colour or with its icon"
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should render one legend item for each Bar, sorted by name, with its colour"
     },
     "Legend.itemSorter > with default content > sorts legend items when itemSorter=dataKey": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "Legend.itemSorter > when Legend content is a function > should pass legend items sorted by label value by default": {
-      "excluded": "`content` of ChartLegend is an element, as in shadcn/ui, and gets nothing passed. ChartLegendContent reads the series of the chart itself."
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should render one legend item for each Bar, sorted by name, with its colour"
     },
     "Legend.itemSorter > when Legend content is a function > should pass legend items sorted by dataKey when itemSorter is set": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."

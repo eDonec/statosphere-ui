@@ -1,15 +1,21 @@
 {
   "source": "test-vr/tests/Text.spec-vr.tsx",
   "cases": {
-    "Text with default props": "open",
-    "Text with verticalAnchor": "open",
+    "Text with default props": {
+      "excluded": "The Text part of Recharts, which shadcn never uses by itself. Labels of ours are HTML or an SVG text whose place \"should return correct attributes for position\" asserts."
+    },
+    "Text with verticalAnchor": {
+      "excluded": "The Text part of Recharts, which shadcn never uses by itself. Labels of ours are HTML or an SVG text whose place \"should return correct attributes for position\" asserts."
+    },
     "Text with maxLines": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "Text with maxLines + width": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "Text with width + verticalAnchor": "open",
+    "Text with width + verticalAnchor": {
+      "excluded": "Text of Recharts breaks and shortens SVG text by measuring words. No label of a chart of shadcn has a width, so none is broken, and labels of an axis stand in HTML on one line."
+    },
     "Text with scaleToFit and width": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -31,10 +37,19 @@
     "Text with breakAll character breaking": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "Text with different textAnchor alignments": "open",
-    "Text with undefined and null children": "open",
-    "Text with numeric children": "open",
-    "Text with complex style and lineHeight combinations": "open",
+    "Text with different textAnchor alignments": {
+      "excluded": "The Text part of Recharts, which shadcn never uses by itself. Labels of ours are HTML or an SVG text whose place \"should return correct attributes for position\" asserts."
+    },
+    "Text with undefined and null children": {
+      "excluded": "The Text part of Recharts, which shadcn never uses by itself. Labels of ours are HTML or an SVG text whose place \"should return correct attributes for position\" asserts."
+    },
+    "Text with numeric children": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > Should render 5 ticks",
+      "difference": "Labels are elements of the page. A number, also 0, is written as it is."
+    },
+    "Text with complex style and lineHeight combinations": {
+      "excluded": "The Text part of Recharts, which shadcn never uses by itself. Labels of ours are HTML or an SVG text whose place \"should return correct attributes for position\" asserts."
+    },
     "Text with angle and textAnchor combinations": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },

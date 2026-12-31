@@ -1,13 +1,35 @@
 {
   "source": "test/cartesian/XAxis/XAxis.type.spec.tsx",
   "cases": {
-    "XAxis type > in vertical chart > with default type > should default to \"category\" type": "open",
-    "XAxis type > in vertical chart > with explicit \"number\" type > should set type to \"number\"": "open",
-    "XAxis type > in vertical chart > with explicit \"category\" type > should set type to \"category\"": "open",
-    "XAxis type > in vertical chart > with type=\"auto\" > should infer type as \"number\"": "open",
-    "XAxis type > in horizontal chart > with default type > should default to \"category\" type": "open",
-    "XAxis type > in horizontal chart > with explicit \"number\" type > should set type to \"number\"": "open",
-    "XAxis type > in horizontal chart > with explicit \"category\" type > should set type to \"category\"": "open",
-    "XAxis type > in horizontal chart > with type=\"auto\" > should infer type as \"category\"": "open"
+    "XAxis type > in vertical chart > with default type > should default to \"category\" type": {
+      "covered": "packages/ui/test/unit/chart-axis.test.tsx > an axis that does not fit the layout is refused",
+      "difference": "Recharts draws a number axis below upright bars and a category axis beside them. No chart of shadcn has one. The build refuses it with a message in place of a wrong chart."
+    },
+    "XAxis type > in vertical chart > with explicit \"number\" type > should set type to \"number\"": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > numerical domain > should start from 0 and calculate domain max by default",
+      "difference": "A setting in the store of Recharts. The axis that it makes is asserted in the page."
+    },
+    "XAxis type > in vertical chart > with explicit \"category\" type > should set type to \"category\"": {
+      "covered": "packages/ui/test/unit/chart-axis.test.tsx > an axis that does not fit the layout is refused",
+      "difference": "Recharts draws a number axis below upright bars and a category axis beside them. No chart of shadcn has one. The build refuses it with a message in place of a wrong chart."
+    },
+    "XAxis type > in vertical chart > with type=\"auto\" > should infer type as \"number\"": {
+      "excluded": "type=\"auto\", which shadcn never sets. The axis takes \"number\" or \"category\", and one that does not fit the layout is refused."
+    },
+    "XAxis type > in horizontal chart > with default type > should default to \"category\" type": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should list items as literals and do not sort",
+      "difference": "A setting in the store of Recharts. The axis that it makes is asserted in the page."
+    },
+    "XAxis type > in horizontal chart > with explicit \"number\" type > should set type to \"number\"": {
+      "covered": "packages/ui/test/unit/chart-axis.test.tsx > an axis that does not fit the layout is refused",
+      "difference": "Recharts draws a number axis below upright bars and a category axis beside them. No chart of shadcn has one. The build refuses it with a message in place of a wrong chart."
+    },
+    "XAxis type > in horizontal chart > with explicit \"category\" type > should set type to \"category\"": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should list items as literals and do not sort",
+      "difference": "A setting in the store of Recharts. The axis that it makes is asserted in the page."
+    },
+    "XAxis type > in horizontal chart > with type=\"auto\" > should infer type as \"category\"": {
+      "excluded": "type=\"auto\", which shadcn never sets. The axis takes \"number\" or \"category\", and one that does not fit the layout is refused."
+    }
   }
 }

@@ -7,7 +7,9 @@
     "selectRootMaxBarSize > should return undefined when called with initial state": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectRootMaxBarSize > should return undefined in an empty chart": "open",
+    "selectRootMaxBarSize > should return undefined in an empty chart": {
+      "excluded": "Reads an option that nobody has set from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
     "selectRootMaxBarSize > should return and update maxBarSize defined on chart root": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -17,7 +19,13 @@
     "selectBarGap > should return 4 when called with initial state": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectBarGap > should return default value in a chart without barGap prop": "open",
+    "selectBarGap > should return default value in a chart without barGap prop": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > Renders BarChart with two Bars",
+        "packages/ui/test/browser/chart.test.ts > Chart > bars have whole widths and stand 4 px apart"
+      ],
+      "difference": "Defaults in the store of Recharts. The gaps that they make are asserted in the page."
+    },
     "selectBarGap > should return and update barGap defined on chart root": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -33,7 +41,13 @@
     "selectBarCategoryGap > should return default value for initial state": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectBarCategoryGap > should return default value in an empty chart": "open",
+    "selectBarCategoryGap > should return default value in an empty chart": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > Renders BarChart with two Bars",
+        "packages/ui/test/browser/chart.test.ts > Chart > bars have whole widths and stand 4 px apart"
+      ],
+      "difference": "Defaults in the store of Recharts. The gaps that they make are asserted in the page."
+    },
     "selectBarCategoryGap > should return and update barCategoryGap defined on chart root": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -43,9 +57,16 @@
     "selectRootBarSize > should return undefined when called with initial state": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectRootBarSize > should return undefined in an empty chart": "open",
-    "selectRootBarSize > should return and update barSize defined on chart root": "open",
-    "selectSyncMethod > should return \"index\" by default": "open",
+    "selectRootBarSize > should return undefined in an empty chart": {
+      "excluded": "Reads an option that nobody has set from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
+    "selectRootBarSize > should return and update barSize defined on chart root": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > a bar takes the size of the chart",
+      "difference": "barSize is fixed when the page is built, so it is asserted once and not after a change."
+    },
+    "selectSyncMethod > should return \"index\" by default": {
+      "excluded": "Reads an option that nobody has set from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
     "selectSyncMethod > should return and update syncMethod defined on chart root": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     }

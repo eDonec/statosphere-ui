@@ -1,12 +1,26 @@
 {
   "source": "test/util/DomUtils.spec.tsx",
   "cases": {
-    "DOMUtils > getStringSize() returns 0": "open",
-    "DOMUtils > getStringSize() with value returns mocked getBoundingClientRect values": "open",
-    "DOMUtils > cache should store and retrieve values correctly": "open",
-    "DOMUtils > clearStringCache should clear the cache": "open",
-    "DOMUtils > cache should handle different styles separately": "open",
-    "DOMUtils > configureTextMeasurement should update configuration": "open",
-    "DOMUtils > should not cache when caching is disabled": "open"
+    "DOMUtils > getStringSize() returns 0": {
+      "excluded": "Measures text in the browser and keeps the sizes. No script measures text here: the build knows the widths of the letters, and \"labels keep their gap without script\" asserts the outcome."
+    },
+    "DOMUtils > getStringSize() with value returns mocked getBoundingClientRect values": {
+      "excluded": "Measures text in the browser and keeps the sizes. No script measures text here: the build knows the widths of the letters, and \"labels keep their gap without script\" asserts the outcome."
+    },
+    "DOMUtils > cache should store and retrieve values correctly": {
+      "excluded": "Measures text in the browser and keeps the sizes. No script measures text here: the build knows the widths of the letters, and \"labels keep their gap without script\" asserts the outcome."
+    },
+    "DOMUtils > clearStringCache should clear the cache": {
+      "excluded": "Measures text in the browser and keeps the sizes. No script measures text here: the build knows the widths of the letters, and \"labels keep their gap without script\" asserts the outcome."
+    },
+    "DOMUtils > cache should handle different styles separately": {
+      "excluded": "Measures text in the browser and keeps the sizes. No script measures text here: the build knows the widths of the letters, and \"labels keep their gap without script\" asserts the outcome."
+    },
+    "DOMUtils > configureTextMeasurement should update configuration": {
+      "excluded": "Measures text in the browser and keeps the sizes. No script measures text here: the build knows the widths of the letters, and \"labels keep their gap without script\" asserts the outcome."
+    },
+    "DOMUtils > should not cache when caching is disabled": {
+      "excluded": "Measures text in the browser and keeps the sizes. No script measures text here: the build knows the widths of the letters, and \"labels keep their gap without script\" asserts the outcome."
+    }
   }
 }

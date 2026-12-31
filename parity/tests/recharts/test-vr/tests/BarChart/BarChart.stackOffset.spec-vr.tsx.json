@@ -1,12 +1,24 @@
 {
   "source": "test-vr/tests/BarChart/BarChart.stackOffset.spec-vr.tsx",
   "cases": {
-    "BarChart with default stackOffset": "open",
-    "BarChart with stackOffset=expand": "open",
+    "BarChart with default stackOffset": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > Renders 8 bars in a stacked BarChart",
+      "difference": "Recharts compares pictures of its own look. The places and paths are asserted by number, and the charts of the gallery were compared with real Recharts in the same browser."
+    },
+    "BarChart with stackOffset=expand": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > should render ticks between 0 and 1 with stackOffset = \"expand\"",
+        "packages/ui/test/unit/chart.test.ts > getStackedData > with offset expand > should stack numerical data"
+      ],
+      "difference": "Recharts compares pictures of its own look. The places and paths are asserted by number, and the charts of the gallery were compared with real Recharts in the same browser."
+    },
     "BarChart with stackOffset=sign": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "BarChart with stackOffset=none": "open",
+    "BarChart with stackOffset=none": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > Renders 8 bars in a stacked BarChart",
+      "difference": "Recharts compares pictures of its own look. The places and paths are asserted by number, and the charts of the gallery were compared with real Recharts in the same browser."
+    },
     "BarChart with stackOffset=wiggle": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },

@@ -1,18 +1,42 @@
 {
   "source": "test/animation/easing.spec.ts",
   "cases": {
-    "configBezier > should return a cubic-bezier function when given four numbers": "open",
-    "configBezier > should create bezier function from string input": "open",
-    "configBezier > should create bezier function from string input with spaces": "open",
-    "configBezier > should create linear bezier function": "open",
-    "configBezier > should create ease bezier function": "open",
-    "configBezier > should create ease-in bezier function": "open",
-    "configBezier > should create ease-out bezier function": "open",
-    "configBezier > should create ease-in-out bezier function": "open",
-    "configBezier > should handle extreme bezier curves requiring value clamping": "open",
-    "configBezier > should handle bezier curves with numerical instability requiring value clamping": "open",
-    "configBezier > should handle bezier curves with negative values during calculation": "open",
-    "configBezier > should return linear easing function if the input is not a known function": "open",
+    "configBezier > should return a cubic-bezier function when given four numbers": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "configBezier > should create bezier function from string input": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "configBezier > should create bezier function from string input with spaces": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "configBezier > should create linear bezier function": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "configBezier > should create ease bezier function": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "configBezier > should create ease-in bezier function": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "configBezier > should create ease-out bezier function": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "configBezier > should create ease-in-out bezier function": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "configBezier > should handle extreme bezier curves requiring value clamping": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "configBezier > should handle bezier curves with numerical instability requiring value clamping": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "configBezier > should handle bezier curves with negative values during calculation": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "configBezier > should return linear easing function if the input is not a known function": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
     "configSpring > should return a stepper function with default config": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -22,10 +46,20 @@
     "configSpring > should settle at destination with zero velocity": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "configEasing > should return the correct bezier function for named easing": "open",
-    "configEasing > should return stepper function": "open",
-    "configEasing > should handle cubic-bezier input": "open",
-    "configEasing > should return null for invalid inputs": "open",
-    "configEasing > should handle function inputs": "open"
+    "configEasing > should return the correct bezier function for named easing": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "configEasing > should return stepper function": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "configEasing > should handle cubic-bezier input": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "configEasing > should return null for invalid inputs": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "configEasing > should handle function inputs": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    }
   }
 }

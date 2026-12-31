@@ -1,7 +1,17 @@
 {
   "source": "test/component/Tooltip/Tooltip.content.spec.tsx",
   "cases": {
-    "Tooltip.content > should be called and receive payload before any user interactions": "open",
-    "Tooltip.content > should be called and receive payload on hover": "open"
+    "Tooltip.content > should be called and receive payload before any user interactions": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > defaultIndex > should render tooltip before user interaction",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip parts > own content, no cursor, and dots of their own"
+      ]
+    },
+    "Tooltip.content > should be called and receive payload on hover": {
+      "covered": [
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip parts > own content, no cursor, and dots of their own",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of AreaChart > Mouse over the chart renders content"
+      ]
+    }
   }
 }

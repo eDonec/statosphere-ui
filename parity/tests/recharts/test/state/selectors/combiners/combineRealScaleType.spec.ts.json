@@ -1,17 +1,35 @@
 {
   "source": "test/state/selectors/combiners/combineRealScaleType.spec.ts",
   "cases": {
-    "combineRealScaleType > returns undefined when axis config is missing": "open",
-    "combineRealScaleType > returns point for auto + category in LineChart/AreaChart": "open",
-    "combineRealScaleType > returns point for auto + category in ComposedChart without bars, but band with bars": "open",
-    "combineRealScaleType > returns band for auto + category in non-line-like charts": "open",
-    "combineRealScaleType > returns linear for auto + number axes": "open",
+    "combineRealScaleType > returns undefined when axis config is missing": {
+      "excluded": "Calls combineRealScaleType, a function inside Recharts, by itself. There is no such function here. A bar chart has bands and the others points, which the places of the ticks assert in every case of \"Chart geometry\"."
+    },
+    "combineRealScaleType > returns point for auto + category in LineChart/AreaChart": {
+      "excluded": "Calls combineRealScaleType, a function inside Recharts, by itself. There is no such function here. A bar chart has bands and the others points, which the places of the ticks assert in every case of \"Chart geometry\"."
+    },
+    "combineRealScaleType > returns point for auto + category in ComposedChart without bars, but band with bars": {
+      "excluded": "Calls combineRealScaleType, a function inside Recharts, by itself. There is no such function here. A bar chart has bands and the others points, which the places of the ticks assert in every case of \"Chart geometry\"."
+    },
+    "combineRealScaleType > returns band for auto + category in non-line-like charts": {
+      "excluded": "Calls combineRealScaleType, a function inside Recharts, by itself. There is no such function here. A bar chart has bands and the others points, which the places of the ticks assert in every case of \"Chart geometry\"."
+    },
+    "combineRealScaleType > returns linear for auto + number axes": {
+      "excluded": "Calls combineRealScaleType, a function inside Recharts, by itself. There is no such function here. A bar chart has bands and the others points, which the places of the ticks assert in every case of \"Chart geometry\"."
+    },
     "combineRealScaleType > returns short names for log and symlog scales": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "combineRealScaleType > returns supported short scale names as-is": "open",
-    "combineRealScaleType > falls back to point for already-prefixed names like scaleLog": "open",
-    "combineRealScaleType > falls back to point for unknown string scales": "open",
-    "combineRealScaleType > returns undefined for function scales": "open"
+    "combineRealScaleType > returns supported short scale names as-is": {
+      "excluded": "Calls combineRealScaleType, a function inside Recharts, by itself. There is no such function here. A bar chart has bands and the others points, which the places of the ticks assert in every case of \"Chart geometry\"."
+    },
+    "combineRealScaleType > falls back to point for already-prefixed names like scaleLog": {
+      "excluded": "Calls combineRealScaleType, a function inside Recharts, by itself. There is no such function here. A bar chart has bands and the others points, which the places of the ticks assert in every case of \"Chart geometry\"."
+    },
+    "combineRealScaleType > falls back to point for unknown string scales": {
+      "excluded": "Calls combineRealScaleType, a function inside Recharts, by itself. There is no such function here. A bar chart has bands and the others points, which the places of the ticks assert in every case of \"Chart geometry\"."
+    },
+    "combineRealScaleType > returns undefined for function scales": {
+      "excluded": "Calls combineRealScaleType, a function inside Recharts, by itself. There is no such function here. A bar chart has bands and the others points, which the places of the ticks assert in every case of \"Chart geometry\"."
+    }
   }
 }

@@ -1,10 +1,20 @@
 {
   "source": "test-vr/tests/www/DomainAndTicks.spec-vr.tsx",
   "cases": {
-    "MassBarChart": "open",
-    "MassBarChartCategoricalY": "open",
-    "MassBarChartCustomYDomain": "open",
-    "MassBarChartLogScale": "open",
-    "MassBarChartCustomTicks": "open"
+    "MassBarChart": {
+      "excluded": "The label prop of an axis, a unit, a logarithmic scale, a category axis for values or allowDataOverflow. No chart of shadcn uses them."
+    },
+    "MassBarChartCategoricalY": {
+      "excluded": "The label prop of an axis, a unit, a logarithmic scale, a category axis for values or allowDataOverflow. No chart of shadcn uses them."
+    },
+    "MassBarChartCustomYDomain": {
+      "excluded": "The label prop of an axis, a unit, a logarithmic scale, a category axis for values or allowDataOverflow. No chart of shadcn uses them."
+    },
+    "MassBarChartLogScale": {
+      "excluded": "The label prop of an axis, a unit, a logarithmic scale, a category axis for values or allowDataOverflow. No chart of shadcn uses them."
+    },
+    "MassBarChartCustomTicks": {
+      "excluded": "The label prop of an axis, a unit, a logarithmic scale, a category axis for values or allowDataOverflow. No chart of shadcn uses them."
+    }
   }
 }

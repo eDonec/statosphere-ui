@@ -4,6 +4,8 @@
     "PieChartDefaultIndex": {
       "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > a tooltip with a defaultIndex is open from the start and follows the pointer and the keys"
     },
-    "BarChartClickable": "open"
+    "BarChartClickable": {
+      "excluded": "trigger=\"click\" and activeBar, which shadcn never uses."
+    }
   }
 }

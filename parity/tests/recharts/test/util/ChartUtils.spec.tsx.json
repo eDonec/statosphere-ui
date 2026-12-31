@@ -1,38 +1,96 @@
 {
   "source": "test/util/ChartUtils.spec.tsx",
   "cases": {
-    "getTicksForAxis > Returns null for null": "open",
+    "getTicksForAxis > Returns null for null": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
     "getTicksForAxis > Ticks without a valid coordinate are filtered out, such as with a PointScale and an active Brush, filtering the domain.": {
       "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
     },
-    "getTicksForAxis > Works for yAxis": "open",
-    "getTicksForAxis > Tick coordinates depend on scale": "open",
-    "getBandSizeOfAxis > DataUtils.getBandSizeOfAxis() should return 0": "open",
-    "getBandSizeOfAxis > should return band size of scale, if available": "open",
-    "getBandSizeOfAxis > should compute band size from data if scale does not return explicit band size": "open",
-    "getValueByDataKey > should call dataKey if it is a function": "open",
-    "getValueByDataKey > should return data from object root": "open",
-    "getValueByDataKey > should return data nested in the object": "open",
-    "getValueByDataKey > should return data nested in the object inside array": "open",
-    "getValueByDataKey > should read numeric keys": "open",
-    "getValueByDataKey > should return default value if the data object path is not defined": "open",
-    "getValueByDataKey > should return default value if the data object path exists but contains undefined": "open",
-    "getValueByDataKey > should return default value if the data object path exists but contains null": "open",
-    "getValueByDataKey > should return NaN if the data object path exists and contains NaN": "open",
-    "getValueByDataKey > should return defaultValue if dataKey is undefined": "open",
-    "getValueByDataKey > should return undefined if both dataKey and defaultValue are undefined": "open",
-    "getValueByDataKey > should return defaultValue if data object is null": "open",
-    "getValueByDataKey > should return defaultValue if data object is undefined": "open",
-    "getValueByDataKey > should return result of function getter if data object is NaN": "open",
-    "getValueByDataKey > should return result of function getter if data object is %s": "open",
-    "getValueByDataKey > should return result of function getter if data object is {}": "open",
-    "getValueByDataKey > should return result of function getter if data object is anon": "open",
-    "calculateActiveTickIndex > calculateActiveTickIndex(12, ticks) should return 1": "open",
-    "calculateActiveTickIndex > calculateActiveTickIndex(-1, ticks) should return 0": "open",
-    "calculateActiveTickIndex > calculateActiveTickIndex(16, ticks) should return 3": "open",
-    "getDomainOfStackGroups > correctly calculates the highest and lowest values in a stack of many values": "open",
-    "getDomainOfStackGroups > deals with a null value without assuming it should be === 0": "open",
-    "getDomainOfStackGroups > domain of all nulls should return [0, 0]": "open",
+    "getTicksForAxis > Works for yAxis": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "getTicksForAxis > Tick coordinates depend on scale": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "getBandSizeOfAxis > DataUtils.getBandSizeOfAxis() should return 0": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "getBandSizeOfAxis > should return band size of scale, if available": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "getBandSizeOfAxis > should compute band size from data if scale does not return explicit band size": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "getValueByDataKey > should call dataKey if it is a function": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "getValueByDataKey > should return data from object root": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "getValueByDataKey > should return data nested in the object": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "getValueByDataKey > should return data nested in the object inside array": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "getValueByDataKey > should read numeric keys": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "getValueByDataKey > should return default value if the data object path is not defined": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "getValueByDataKey > should return default value if the data object path exists but contains undefined": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "getValueByDataKey > should return default value if the data object path exists but contains null": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "getValueByDataKey > should return NaN if the data object path exists and contains NaN": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "getValueByDataKey > should return defaultValue if dataKey is undefined": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "getValueByDataKey > should return undefined if both dataKey and defaultValue are undefined": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "getValueByDataKey > should return defaultValue if data object is null": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "getValueByDataKey > should return defaultValue if data object is undefined": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "getValueByDataKey > should return result of function getter if data object is NaN": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "getValueByDataKey > should return result of function getter if data object is %s": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "getValueByDataKey > should return result of function getter if data object is {}": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "getValueByDataKey > should return result of function getter if data object is anon": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "calculateActiveTickIndex > calculateActiveTickIndex(12, ticks) should return 1": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "calculateActiveTickIndex > calculateActiveTickIndex(-1, ticks) should return 0": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "calculateActiveTickIndex > calculateActiveTickIndex(16, ticks) should return 3": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "getDomainOfStackGroups > correctly calculates the highest and lowest values in a stack of many values": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getDomainOfStackGroups > correctly calculates the highest and lowest values in a stack of many values"
+    },
+    "getDomainOfStackGroups > deals with a null value without assuming it should be === 0": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getDomainOfStackGroups > deals with a null value without assuming it should be === 0"
+    },
+    "getDomainOfStackGroups > domain of all nulls should return [0, 0]": {
+      "ported": "packages/ui/test/unit/chart.test.ts > getDomainOfStackGroups > domain of all nulls should return [0, 0]"
+    },
     "MIN_VALUE_REG > .exec(\"dataMin - 0.233\") is true": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -51,19 +109,47 @@
     "MAX_VALUE_REG > .exec(\"dataMax + 233,\") is false": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "isCategoricalAxis > it should return true for xAxis axis in horizontal chart": "open",
-    "isCategoricalAxis > it should return true for yAxis axis in vertical chart": "open",
-    "isCategoricalAxis > it should return true for angleAxis axis in centric chart": "open",
-    "isCategoricalAxis > it should return true for radiusAxis axis in radial chart": "open",
-    "isCategoricalAxis > it should return false for xAxis axis in vertical chart": "open",
-    "isCategoricalAxis > it should return false for yAxis axis in horizontal chart": "open",
-    "isCategoricalAxis > it should return false for angleAxis axis in radial chart": "open",
-    "isCategoricalAxis > it should return false for radiusAxis axis in centric chart": "open",
-    "isCategoricalAxis > it should return false for xAxis axis in radial chart": "open",
-    "isCategoricalAxis > it should return false for yAxis axis in centric chart": "open",
-    "isCategoricalAxis > it should return false for angleAxis axis in horizontal chart": "open",
-    "isCategoricalAxis > it should return false for radiusAxis axis in vertical chart": "open",
-    "isCategoricalAxis > it should return false for xAxis axis in centric chart": "open",
-    "isCategoricalAxis > it should return false for yAxis axis in radial chart": "open"
+    "isCategoricalAxis > it should return true for xAxis axis in horizontal chart": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "isCategoricalAxis > it should return true for yAxis axis in vertical chart": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "isCategoricalAxis > it should return true for angleAxis axis in centric chart": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "isCategoricalAxis > it should return true for radiusAxis axis in radial chart": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "isCategoricalAxis > it should return false for xAxis axis in vertical chart": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "isCategoricalAxis > it should return false for yAxis axis in horizontal chart": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "isCategoricalAxis > it should return false for angleAxis axis in radial chart": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "isCategoricalAxis > it should return false for radiusAxis axis in centric chart": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "isCategoricalAxis > it should return false for xAxis axis in radial chart": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "isCategoricalAxis > it should return false for yAxis axis in centric chart": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "isCategoricalAxis > it should return false for angleAxis axis in horizontal chart": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "isCategoricalAxis > it should return false for radiusAxis axis in vertical chart": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "isCategoricalAxis > it should return false for xAxis axis in centric chart": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    },
+    "isCategoricalAxis > it should return false for yAxis axis in radial chart": {
+      "excluded": "Calls a step of the layout, a function inside Recharts, by itself. There is no such function here. The ticks, bands, rows and values that come out are asserted in \"Chart geometry\" and \"Tooltip visibility\"."
+    }
   }
 }

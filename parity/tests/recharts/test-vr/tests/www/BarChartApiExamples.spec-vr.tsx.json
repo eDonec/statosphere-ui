@@ -10,7 +10,14 @@
     "PopulationPyramidExample": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "BarChartNavExample": "open",
+    "BarChartNavExample": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > Renders BarChart with two Bars",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should push away Bars to make space",
+        "packages/ui/test/browser/chart-rest.test.ts > Rectangle > Should render 1 rectangle with one radius and with four, and turn them below zero"
+      ],
+      "difference": "Recharts compares pictures of its own look. The places and paths are asserted by number, and the charts of the gallery were compared with real Recharts in the same browser."
+    },
     "BarChartWithMultiXAxis": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -44,10 +51,33 @@
     "StackedBarChart": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "SimpleBarChart": "open",
-    "TinyBarChart": "open",
-    "BarChartExample": "open",
-    "BarChartRangeExample": "open",
+    "SimpleBarChart": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > Renders BarChart with two Bars",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should push away Bars to make space",
+        "packages/ui/test/browser/chart-rest.test.ts > Rectangle > Should render 1 rectangle with one radius and with four, and turn them below zero"
+      ],
+      "difference": "Recharts compares pictures of its own look. The places and paths are asserted by number, and the charts of the gallery were compared with real Recharts in the same browser."
+    },
+    "TinyBarChart": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > Renders BarChart with two Bars",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should push away Bars to make space",
+        "packages/ui/test/browser/chart-rest.test.ts > Rectangle > Should render 1 rectangle with one radius and with four, and turn them below zero"
+      ],
+      "difference": "Recharts compares pictures of its own look. The places and paths are asserted by number, and the charts of the gallery were compared with real Recharts in the same browser."
+    },
+    "BarChartExample": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > Renders BarChart with two Bars",
+        "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should push away Bars to make space",
+        "packages/ui/test/browser/chart-rest.test.ts > Rectangle > Should render 1 rectangle with one radius and with four, and turn them below zero"
+      ],
+      "difference": "Recharts compares pictures of its own look. The places and paths are asserted by number, and the charts of the gallery were compared with real Recharts in the same browser."
+    },
+    "BarChartRangeExample": {
+      "excluded": "Bars from one value to another, given as pairs. No chart of shadcn has one: a part reads one number of each row."
+    },
     "RangedStackedBarChart": {
       "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
     },

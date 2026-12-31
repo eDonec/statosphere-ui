@@ -4,13 +4,23 @@
     "selectAxisScale > should return undefined when called out of Recharts context": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectAxisScale > should return implicit scale if there is no XAxis with this ID": "open",
-    "selectAxisScale > should return scale if there is an Axis in the chart": "open",
-    "selectAxisScale > should be stable between renders": "open",
-    "selectAxisScale > should be stable even when there are calls in-between to another axis": "open",
+    "selectAxisScale > should return implicit scale if there is no XAxis with this ID": {
+      "excluded": "Reads the scale of an axis from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
+    "selectAxisScale > should return scale if there is an Axis in the chart": {
+      "excluded": "Reads the scale of an axis from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
+    "selectAxisScale > should be stable between renders": {
+      "excluded": "Asserts that a selector returns the same object when React renders again. There is no store and no second render."
+    },
+    "selectAxisScale > should be stable even when there are calls in-between to another axis": {
+      "excluded": "Asserts that a selector returns the same object when React renders again. There is no store and no second render."
+    },
     "selectAxisScale > should not recompute when an irrelevant property in the state changes": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectAxisScale > should set the scale domain and range based on the axis type, and data": "open"
+    "selectAxisScale > should set the scale domain and range based on the axis type, and data": {
+      "excluded": "Reads the scale of an axis from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    }
   }
 }

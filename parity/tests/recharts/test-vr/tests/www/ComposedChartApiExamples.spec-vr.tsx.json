@@ -4,7 +4,9 @@
     "TargetPriceChart": {
       "excluded": "Event handlers on chart elements, never used."
     },
-    "ComposedChartNavExample": "open",
+    "ComposedChartNavExample": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
     "BandedChart": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -23,6 +25,8 @@
     "LineBarAreaComposedChart": {
       "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
     },
-    "ComposedChartExample": "open"
+    "ComposedChartExample": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    }
   }
 }

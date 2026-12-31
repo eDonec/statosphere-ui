@@ -1,8 +1,20 @@
 {
   "source": "test-vr/tests/YAxis.spec-vr.tsx",
   "cases": {
-    "YAxis with default width": "open",
-    "YAxis with width={80}": "open",
+    "YAxis with default width": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > Should render 5 ticks",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > should render the y-axis with given width in the prop"
+      ],
+      "difference": "Recharts compares pictures of its own look. The places and paths are asserted by number, and the charts of the gallery were compared with real Recharts in the same browser."
+    },
+    "YAxis with width={80}": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > Should render 5 ticks",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > should render the y-axis with given width in the prop"
+      ],
+      "difference": "Recharts compares pictures of its own look. The places and paths are asserted by number, and the charts of the gallery were compared with real Recharts in the same browser."
+    },
     "YAxis with width=\"auto\"": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -27,7 +39,9 @@
     "YAxis with width=\"auto\" and two-line ticks": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "YAxis with default width and two-line ticks": "open",
+    "YAxis with default width and two-line ticks": {
+      "excluded": "Labels of two lines, broken by measuring. The axis writes one line; tickFormatter shortens the text, as shadcn does."
+    },
     "YAxis with width=\"auto\" and long ticks": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },

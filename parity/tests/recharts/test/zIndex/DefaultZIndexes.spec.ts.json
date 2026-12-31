@@ -1,16 +1,32 @@
 {
   "source": "test/zIndex/DefaultZIndexes.spec.ts",
   "cases": {
-    "DefaultZIndexes > zIndex ordering > should have barBackground below grid": "open",
-    "DefaultZIndexes > zIndex ordering > should have barBackground below all other elements": "open",
-    "DefaultZIndexes > zIndex ordering > should maintain correct ordering of all zIndex values": "open",
-    "DefaultZIndexes > value types > should have all values as numbers": "open",
-    "DefaultZIndexes > value types > should not have any NaN values": "open",
-    "DefaultZIndexes > value types > should have integer values only": "open",
+    "DefaultZIndexes > zIndex ordering > should have barBackground below grid": {
+      "excluded": "The numbers by which Recharts sorts its layers through portals into one SVG. Here the layers are elements with fixed z-index classes, and nothing takes a number from the author."
+    },
+    "DefaultZIndexes > zIndex ordering > should have barBackground below all other elements": {
+      "excluded": "The numbers by which Recharts sorts its layers through portals into one SVG. Here the layers are elements with fixed z-index classes, and nothing takes a number from the author."
+    },
+    "DefaultZIndexes > zIndex ordering > should maintain correct ordering of all zIndex values": {
+      "excluded": "The numbers by which Recharts sorts its layers through portals into one SVG. Here the layers are elements with fixed z-index classes, and nothing takes a number from the author."
+    },
+    "DefaultZIndexes > value types > should have all values as numbers": {
+      "excluded": "The numbers by which Recharts sorts its layers through portals into one SVG. Here the layers are elements with fixed z-index classes, and nothing takes a number from the author."
+    },
+    "DefaultZIndexes > value types > should not have any NaN values": {
+      "excluded": "The numbers by which Recharts sorts its layers through portals into one SVG. Here the layers are elements with fixed z-index classes, and nothing takes a number from the author."
+    },
+    "DefaultZIndexes > value types > should have integer values only": {
+      "excluded": "The numbers by which Recharts sorts its layers through portals into one SVG. Here the layers are elements with fixed z-index classes, and nothing takes a number from the author."
+    },
     "DefaultZIndexes > specific use cases > should provide appropriate zIndex for Bar and RadialBar backgrounds": {
       "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBar > should handle background prop when it is true"
     },
-    "DefaultZIndexes > specific use cases > should ensure active elements appear on top": "open",
-    "DefaultZIndexes > specific use cases > should ensure grid appears behind all chart elements": "open"
+    "DefaultZIndexes > specific use cases > should ensure active elements appear on top": {
+      "excluded": "The numbers by which Recharts sorts its layers through portals into one SVG. Here the layers are elements with fixed z-index classes, and nothing takes a number from the author."
+    },
+    "DefaultZIndexes > specific use cases > should ensure grid appears behind all chart elements": {
+      "excluded": "The numbers by which Recharts sorts its layers through portals into one SVG. Here the layers are elements with fixed z-index classes, and nothing takes a number from the author."
+    }
   }
 }

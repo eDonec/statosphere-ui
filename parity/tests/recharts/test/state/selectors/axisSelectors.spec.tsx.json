@@ -1,7 +1,9 @@
 {
   "source": "test/state/selectors/axisSelectors.spec.tsx",
   "cases": {
-    "selectAxisDomain > should return undefined if there is no data in the chart": "open",
+    "selectAxisDomain > should return undefined if there is no data in the chart": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > Render no ticks if type is category and data is empty"
+    },
     "selectAxisDomain > should gather data from all graphical items that match the axis ID": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -14,44 +16,104 @@
     "selectAxisDomain > should return array indexes if there are multiple graphical items, and no explicit dataKey on the matching XAxis": {
       "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
     },
-    "selectAxisDomain > XAxis with type = number > should return highest and lowest number of the chart root data based on the axis dataKey": "open",
-    "selectAxisDomain > XAxis with type = number > should return undefined if the data is not numerical": "open",
+    "selectAxisDomain > XAxis with type = number > should return highest and lowest number of the chart root data based on the axis dataKey": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > numerical domain > should start from 0 and calculate domain max by default"
+    },
+    "selectAxisDomain > XAxis with type = number > should return undefined if the data is not numerical": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > Renders no ticks when dataKey is \"noExist\"",
+      "difference": "An axis whose rows have no number has no ticks. Asserted in the page."
+    },
     "selectAxisDomain > XAxis with type = number > should not throw an error when the data includes a Symbol": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "selectAxisDomain > XAxis with type = number > should parse strings, and ignore values that are not numbers": "open",
-    "selectAxisDomain > XAxis with type = number > should squish all data defined on all items, ignore chart root data, compute min, max of the combination, and then readjust it based on nice ticks": "open",
-    "selectAxisDomain > XAxis with type = category > should return all strings": "open",
-    "selectAxisDomain > XAxis with type = category > should return domain as array indexes when allowDuplicatedCategory = true": "open",
-    "selectAxisDomain > XAxis with type = category > should return domain as array indexes when allowDuplicatedCategory = undefined": "open",
-    "selectAxisDomain > XAxis with type = category > should filter out duplicates when allowDuplicatedCategory = false": "open",
-    "selectAxisDomain > XAxis with type = category > with allowDuplicatedCategory=true, and the data has duplicates, it should return domain as array indexes": "open",
-    "selectAxisDomain > XAxis with type = category > with allowDuplicatedCategory=true, and the data has duplicates that are not strings, it should return domain of values": "open",
-    "selectAxisDomain > XAxis with type = category > with allowDuplicatedCategory=true, but the data has no duplicates, it should return domain as strings": "open",
+    "selectAxisDomain > XAxis with type = number > should parse strings, and ignore values that are not numbers": {
+      "covered": [
+        "packages/ui/test/unit/chart.test.ts > getStackedData > stacking numbers encoded as strings produces numbers",
+        "packages/ui/test/unit/chart.test.ts > getStackedData > stacking strings that are not numbers counts them as nothing"
+      ]
+    },
+    "selectAxisDomain > XAxis with type = number > should squish all data defined on all items, ignore chart root data, compute min, max of the combination, and then readjust it based on nice ticks": {
+      "excluded": "Gives each Area, Bar or Line data of its own. No chart of shadcn does: the rows belong to the chart, and the parts take no data."
+    },
+    "selectAxisDomain > XAxis with type = category > should return all strings": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should list items as literals and do not sort"
+    },
+    "selectAxisDomain > XAxis with type = category > should return domain as array indexes when allowDuplicatedCategory = true": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should replace domain of duplicates with array indexes",
+      "difference": "Recharts keeps a list of indexes in its store. Every row keeps its own tick, which is asserted."
+    },
+    "selectAxisDomain > XAxis with type = category > should return domain as array indexes when allowDuplicatedCategory = undefined": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should replace domain of duplicates with array indexes",
+      "difference": "Recharts keeps a list of indexes in its store. Every row keeps its own tick, which is asserted."
+    },
+    "selectAxisDomain > XAxis with type = category > should filter out duplicates when allowDuplicatedCategory = false": {
+      "excluded": "allowDuplicatedCategory={false}, which shadcn never sets. The axis does not take it."
+    },
+    "selectAxisDomain > XAxis with type = category > with allowDuplicatedCategory=true, and the data has duplicates, it should return domain as array indexes": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should replace domain of duplicates with array indexes",
+      "difference": "Recharts keeps a list of indexes in its store. Every row keeps its own tick, which is asserted."
+    },
+    "selectAxisDomain > XAxis with type = category > with allowDuplicatedCategory=true, and the data has duplicates that are not strings, it should return domain of values": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should replace domain of duplicates with array indexes",
+      "difference": "Recharts keeps a list of indexes in its store. Every row keeps its own tick, which is asserted."
+    },
+    "selectAxisDomain > XAxis with type = category > with allowDuplicatedCategory=true, but the data has no duplicates, it should return domain as strings": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should replace domain of duplicates with array indexes",
+      "difference": "Recharts keeps a list of indexes in its store. Every row keeps its own tick, which is asserted."
+    },
     "selectAxisDomain > XAxis with type = category > with allowDuplicatedCategory=false, should return domain as deduplicated strings": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "selectAxisDomain > XAxis with type = category > should return array indexes if dataKey is undefined": "open",
-    "selectAxisDomain > XAxis with type = undefined > should return all strings": "open",
-    "selectAxisDomain > XAxis with type = undefined > should return domain as array indexes when allowDuplicatedCategory = true": "open",
-    "selectAxisDomain > XAxis with type = undefined > should return domain as array indexes when allowDuplicatedCategory = undefined": "open",
-    "selectAxisDomain > XAxis with type = undefined > should filter out duplicates when allowDuplicatedCategory = false": "open",
-    "selectAxisDomain > XAxis with type = undefined > with allowDuplicatedCategory=true, and the data has duplicates, it should return domain as array indexes": "open",
-    "selectAxisDomain > XAxis with type = undefined > with allowDuplicatedCategory=true, and the data has duplicates that are not strings, it should return domain of values": "open",
-    "selectAxisDomain > XAxis with type = undefined > with allowDuplicatedCategory=true, but the data has no duplicates, it should return domain as strings": "open",
+    "selectAxisDomain > XAxis with type = category > should return array indexes if dataKey is undefined": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should render array indexes when dataKey is not specified"
+    },
+    "selectAxisDomain > XAxis with type = undefined > should return all strings": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should list items as literals and do not sort"
+    },
+    "selectAxisDomain > XAxis with type = undefined > should return domain as array indexes when allowDuplicatedCategory = true": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should replace domain of duplicates with array indexes",
+      "difference": "Recharts keeps a list of indexes in its store. Every row keeps its own tick, which is asserted."
+    },
+    "selectAxisDomain > XAxis with type = undefined > should return domain as array indexes when allowDuplicatedCategory = undefined": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should replace domain of duplicates with array indexes",
+      "difference": "Recharts keeps a list of indexes in its store. Every row keeps its own tick, which is asserted."
+    },
+    "selectAxisDomain > XAxis with type = undefined > should filter out duplicates when allowDuplicatedCategory = false": {
+      "excluded": "allowDuplicatedCategory={false}, which shadcn never sets. The axis does not take it."
+    },
+    "selectAxisDomain > XAxis with type = undefined > with allowDuplicatedCategory=true, and the data has duplicates, it should return domain as array indexes": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should replace domain of duplicates with array indexes",
+      "difference": "Recharts keeps a list of indexes in its store. Every row keeps its own tick, which is asserted."
+    },
+    "selectAxisDomain > XAxis with type = undefined > with allowDuplicatedCategory=true, and the data has duplicates that are not strings, it should return domain of values": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should replace domain of duplicates with array indexes",
+      "difference": "Recharts keeps a list of indexes in its store. Every row keeps its own tick, which is asserted."
+    },
+    "selectAxisDomain > XAxis with type = undefined > with allowDuplicatedCategory=true, but the data has no duplicates, it should return domain as strings": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should replace domain of duplicates with array indexes",
+      "difference": "Recharts keeps a list of indexes in its store. Every row keeps its own tick, which is asserted."
+    },
     "selectAxisDomain > XAxis with type = undefined > with allowDuplicatedCategory=false, should return domain as deduplicated strings": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "selectAxisDomain > XAxis with type = undefined > should return array indexes if dataKey is undefined": "open",
+    "selectAxisDomain > XAxis with type = undefined > should return array indexes if dataKey is undefined": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should render array indexes when dataKey is not specified"
+    },
     "selectHasBar > should return undefined when called out of Recharts context": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
     "selectHasBar > should return false when called with initial state": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectHasBar > should return true if there is a Bar in the chart": "open",
-    "selectHasBar > should return false if there is no Bar in the chart": "open",
-    "selectHasBar > should return true if there are two Bars in the chart and then I remove one": "open",
+    "selectHasBar > should return true if there is a Bar in the chart": {
+      "excluded": "Reads whether the chart has bars from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
+    "selectHasBar > should return false if there is no Bar in the chart": {
+      "excluded": "Reads whether the chart has bars from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
+    "selectHasBar > should return true if there are two Bars in the chart and then I remove one": {
+      "excluded": "Reads whether the chart has bars from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
     "selectHasBar > should return true if there is RadialBar in RadialChart": {
       "covered": "packages/ui/test/unit/chart-polar.recharts.test.tsx > RadialBar > with implicit axes, should render sectors"
     },
@@ -85,23 +147,45 @@
     "selectSmallestDistanceBetweenValues > should return undefined when called with initial state": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectSmallestDistanceBetweenValues > should return undefined if there is no data in the chart": "open",
-    "selectSmallestDistanceBetweenValues > should return undefined if XAxis type=undefined": "open",
-    "selectSmallestDistanceBetweenValues > should return undefined if XAxis type=category": "open",
-    "selectSmallestDistanceBetweenValues > should return the smallest distance, in percent, between values if type=number": "open",
-    "selectSmallestDistanceBetweenValues > should return the smallest distance, in percent, between values if type=number (2)": "open",
-    "selectSmallestDistanceBetweenValues > should return Infinity, if the data is an empty array": "open",
-    "selectSmallestDistanceBetweenValues > should return Infinity, if the data has only one entry": "open",
-    "selectSmallestDistanceBetweenValues > should return 0 if the data has two items with the same value": "open",
+    "selectSmallestDistanceBetweenValues > should return undefined if there is no data in the chart": {
+      "excluded": "The distance between the values of a number axis below bars. No chart of shadcn has one, and the build refuses it with a message."
+    },
+    "selectSmallestDistanceBetweenValues > should return undefined if XAxis type=undefined": {
+      "excluded": "The distance between the values of a number axis below bars. No chart of shadcn has one, and the build refuses it with a message."
+    },
+    "selectSmallestDistanceBetweenValues > should return undefined if XAxis type=category": {
+      "excluded": "The distance between the values of a number axis below bars. No chart of shadcn has one, and the build refuses it with a message."
+    },
+    "selectSmallestDistanceBetweenValues > should return the smallest distance, in percent, between values if type=number": {
+      "excluded": "The distance between the values of a number axis below bars. No chart of shadcn has one, and the build refuses it with a message."
+    },
+    "selectSmallestDistanceBetweenValues > should return the smallest distance, in percent, between values if type=number (2)": {
+      "excluded": "The distance between the values of a number axis below bars. No chart of shadcn has one, and the build refuses it with a message."
+    },
+    "selectSmallestDistanceBetweenValues > should return Infinity, if the data is an empty array": {
+      "excluded": "The distance between the values of a number axis below bars. No chart of shadcn has one, and the build refuses it with a message."
+    },
+    "selectSmallestDistanceBetweenValues > should return Infinity, if the data has only one entry": {
+      "excluded": "The distance between the values of a number axis below bars. No chart of shadcn has one, and the build refuses it with a message."
+    },
+    "selectSmallestDistanceBetweenValues > should return 0 if the data has two items with the same value": {
+      "excluded": "The distance between the values of a number axis below bars. No chart of shadcn has one, and the build refuses it with a message."
+    },
     "selectCartesianGraphicalItemsData > should return undefined when called out of Recharts context": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
     "selectCartesianGraphicalItemsData > should return [] when called with initial state": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectCartesianGraphicalItemsData > should be stable": "open",
-    "selectCartesianGraphicalItemsData > should return empty array in an empty chart": "open",
-    "selectCartesianGraphicalItemsData > should return empty array in a chart with root data": "open",
+    "selectCartesianGraphicalItemsData > should be stable": {
+      "excluded": "Asserts that a selector returns the same object when React renders again. There is no store and no second render."
+    },
+    "selectCartesianGraphicalItemsData > should return empty array in an empty chart": {
+      "excluded": "Reads axes, items and values from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
+    "selectCartesianGraphicalItemsData > should return empty array in a chart with root data": {
+      "excluded": "Reads axes, items and values from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
     "selectCartesianGraphicalItemsData > should return all data defined on graphical items": {
       "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
     },
@@ -117,20 +201,30 @@
     "selectAllAppliedValues > should return [] when called with initial state": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectAllAppliedValues > should return empty array in an empty chart": "open",
-    "selectAllAppliedValues > should return empty array if there is no axis with matching ID": "open",
+    "selectAllAppliedValues > should return empty array in an empty chart": {
+      "excluded": "Reads axes, items and values from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
+    "selectAllAppliedValues > should return empty array if there is no axis with matching ID": {
+      "excluded": "Reads axes, items and values from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
     "selectAllAppliedValues > should return all data defined in all graphical items based on the input dataKey, and default axis ID": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "selectAllAppliedValues > should return data defined in the chart root": "open",
-    "selectAllAppliedValues > should return values as full input objects if the axis ID does not match anything in the data": "open",
+    "selectAllAppliedValues > should return data defined in the chart root": {
+      "excluded": "Reads axes, items and values from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
+    "selectAllAppliedValues > should return values as full input objects if the axis ID does not match anything in the data": {
+      "excluded": "Reads axes, items and values from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
     "selectErrorBarsSettings > should return undefined when called out of Recharts context": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
     "selectErrorBarsSettings > should return [] when called with initial state": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectErrorBarsSettings > should return empty array in a chart with no ErrorBars": "open",
+    "selectErrorBarsSettings > should return empty array in a chart with no ErrorBars": {
+      "excluded": "ErrorBar, which shadcn never uses."
+    },
     "selectErrorBarsSettings > should return empty array if there is no axis with matching ID": {
       "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
     },
@@ -179,23 +273,59 @@
     "selectErrorBarsSettings > error bars settings > in ComposedChart > should return YAxis error bars": {
       "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
     },
-    "selectErrorBarsSettings > should be stable when empty": "open",
-    "selectErrorBarsSettings > should be stable with data": "open",
+    "selectErrorBarsSettings > should be stable when empty": {
+      "excluded": "Asserts that a selector returns the same object when React renders again. There is no store and no second render."
+    },
+    "selectErrorBarsSettings > should be stable with data": {
+      "excluded": "Asserts that a selector returns the same object when React renders again. There is no store and no second render."
+    },
     "selectNiceTicks > should return undefined when called out of Recharts context": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
     "selectNiceTicks > should return undefined when called with initial state": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectNiceTicks > should return undefined in a chart with no XAxis": "open",
-    "selectNiceTicks > should return undefined if there is no axis with matching ID": "open",
+    "selectNiceTicks > should return undefined in a chart with no XAxis": {
+      "excluded": "Reads axes, items and values from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
+    "selectNiceTicks > should return undefined if there is no axis with matching ID": {
+      "excluded": "Reads axes, items and values from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
     "selectNiceTicks > should return undefined followed by a well-formed domain in vertical orientation with a single datapoint": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "selectNiceTicks > should return nice ticks when domain={ domain: undefined, expectedTicks: [ 0, 100, 200, 300, 400 ] }": "open",
-    "selectNiceTicks > should return nice ticks when domain={ domain: [ 'auto', 'auto' ], expectedTicks: [ 180, 240, 300, 360, 420 ] }": "open",
-    "selectNiceTicks > should return nice ticks when domain={ domain: [ -500, 'auto' ], expectedTicks: [ -500, -250, 0, 250, 500 ] }": "open",
-    "selectNiceTicks > should return nice ticks when domain={ domain: [ 'auto', 3000 ], expectedTicks: [ 0, 750, 1500, 2250, 3000 ] }": "open",
+    "selectNiceTicks > should return nice ticks when domain={ domain: undefined, expectedTicks: [ 0, 100, 200, 300, 400 ] }": {
+      "covered": [
+        "packages/ui/test/unit/chart.test.ts > parsing axis domain provided by user > a number at one end and auto at the other",
+        "packages/ui/test/unit/chart.test.ts > parsing axis domain provided by user > auto at both ends, and the ends of the data",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > numerical domain > should render ticks from domain auto, auto",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > numerical domain > should render ticks from number, auto"
+      ]
+    },
+    "selectNiceTicks > should return nice ticks when domain={ domain: [ 'auto', 'auto' ], expectedTicks: [ 180, 240, 300, 360, 420 ] }": {
+      "covered": [
+        "packages/ui/test/unit/chart.test.ts > parsing axis domain provided by user > a number at one end and auto at the other",
+        "packages/ui/test/unit/chart.test.ts > parsing axis domain provided by user > auto at both ends, and the ends of the data",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > numerical domain > should render ticks from domain auto, auto",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > numerical domain > should render ticks from number, auto"
+      ]
+    },
+    "selectNiceTicks > should return nice ticks when domain={ domain: [ -500, 'auto' ], expectedTicks: [ -500, -250, 0, 250, 500 ] }": {
+      "covered": [
+        "packages/ui/test/unit/chart.test.ts > parsing axis domain provided by user > a number at one end and auto at the other",
+        "packages/ui/test/unit/chart.test.ts > parsing axis domain provided by user > auto at both ends, and the ends of the data",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > numerical domain > should render ticks from domain auto, auto",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > numerical domain > should render ticks from number, auto"
+      ]
+    },
+    "selectNiceTicks > should return nice ticks when domain={ domain: [ 'auto', 3000 ], expectedTicks: [ 0, 750, 1500, 2250, 3000 ] }": {
+      "covered": [
+        "packages/ui/test/unit/chart.test.ts > parsing axis domain provided by user > a number at one end and auto at the other",
+        "packages/ui/test/unit/chart.test.ts > parsing axis domain provided by user > auto at both ends, and the ends of the data",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > numerical domain > should render ticks from domain auto, auto",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > numerical domain > should render ticks from number, auto"
+      ]
+    },
     "selectNiceTicks > should return undefined when niceTicks=\"none\", ignoring domain type": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -205,25 +335,53 @@
     "selectNiceTicks > should return round-number snap125 ticks (algorithm B) when niceTicks=\"snap125\"": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "mergeDomains > should return undefined when called without domains": "open",
-    "mergeDomains > should return the same domain when called with a single domain": "open",
-    "mergeDomains > should find min, max when called with multiple domains": "open",
-    "mergeDomains > should ignore domains that are undefined": "open",
+    "mergeDomains > should return undefined when called without domains": {
+      "excluded": "Calls mergeDomains, a function inside Recharts, by itself. There is no such function here. The highest and the lowest value of all series are found in one step, which \"getDomainOfStackGroups\" and the ticks in \"value axis\" assert."
+    },
+    "mergeDomains > should return the same domain when called with a single domain": {
+      "excluded": "Calls mergeDomains, a function inside Recharts, by itself. There is no such function here. The highest and the lowest value of all series are found in one step, which \"getDomainOfStackGroups\" and the ticks in \"value axis\" assert."
+    },
+    "mergeDomains > should find min, max when called with multiple domains": {
+      "excluded": "Calls mergeDomains, a function inside Recharts, by itself. There is no such function here. The highest and the lowest value of all series are found in one step, which \"getDomainOfStackGroups\" and the ticks in \"value axis\" assert."
+    },
+    "mergeDomains > should ignore domains that are undefined": {
+      "excluded": "Calls mergeDomains, a function inside Recharts, by itself. There is no such function here. The highest and the lowest value of all series are found in one step, which \"getDomainOfStackGroups\" and the ticks in \"value axis\" assert."
+    },
     "selectAxisWithScale > should return undefined when called out of Recharts context": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
     "selectAxisWithScale > should return undefined when called with initial state": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectAxisWithScale > should return undefined in a chart with no data": "open",
-    "selectAxisWithScale > should return implicit XAxis if there is no axis with matching ID, but undefined YAxis": "open",
-    "selectAxisWithScale > in chart with explicit axes > should select XAxis settings": "open",
-    "selectAxisWithScale > in chart with explicit axes > selectNumericalDomain": "open",
-    "selectAxisWithScale > in chart with explicit axes > selectAxisDomain": "open",
-    "selectAxisWithScale > in chart with explicit axes > selectNumericalDomain (2)": "open",
-    "selectAxisWithScale > in chart with explicit axes > should select YAxis settings": "open",
-    "selectAxisWithScale > should be stable between different renders": "open",
-    "selectAxisWithScale > may call the selector again when unrelated props change but it should keep passing the same instance": "open",
-    "selectXAxisSettings > should be stable": "open"
+    "selectAxisWithScale > should return undefined in a chart with no data": {
+      "excluded": "Reads axes, items and values from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
+    "selectAxisWithScale > should return implicit XAxis if there is no axis with matching ID, but undefined YAxis": {
+      "excluded": "Reads axes, items and values from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
+    "selectAxisWithScale > in chart with explicit axes > should select XAxis settings": {
+      "excluded": "Reads axes, items and values from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
+    "selectAxisWithScale > in chart with explicit axes > selectNumericalDomain": {
+      "excluded": "Reads axes, items and values from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
+    "selectAxisWithScale > in chart with explicit axes > selectAxisDomain": {
+      "excluded": "Reads axes, items and values from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
+    "selectAxisWithScale > in chart with explicit axes > selectNumericalDomain (2)": {
+      "excluded": "Reads axes, items and values from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
+    "selectAxisWithScale > in chart with explicit axes > should select YAxis settings": {
+      "excluded": "Reads axes, items and values from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
+    "selectAxisWithScale > should be stable between different renders": {
+      "excluded": "Asserts that a selector returns the same object when React renders again. There is no store and no second render."
+    },
+    "selectAxisWithScale > may call the selector again when unrelated props change but it should keep passing the same instance": {
+      "excluded": "Asserts that a selector returns the same object when React renders again. There is no store and no second render."
+    },
+    "selectXAxisSettings > should be stable": {
+      "excluded": "Asserts that a selector returns the same object when React renders again. There is no store and no second render."
+    }
   }
 }

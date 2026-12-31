@@ -1,14 +1,30 @@
 {
   "source": "test/animation/configUpdate.spec.ts",
   "cases": {
-    "animationFunction > with linear easing > should return function": "open",
-    "animationFunction > with linear easing > should not call render before animation starts": "open",
-    "animationFunction > with linear easing > should not queue any animation frames before start": "open",
-    "animationFunction > with linear easing > should queue an animation frame after starting": "open",
-    "animationFunction > with linear easing > should call render with initial values on first frame, and queue another frame": "open",
-    "animationFunction > with linear easing > should call render with updated values on subsequent frames": "open",
-    "animationFunction > with linear easing > should call render with updated values on subsequent frames when the last tick is not exactly after the animationDuration": "open",
-    "animationFunction > with linear easing > should stop animation when requested": "open",
+    "animationFunction > with linear easing > should return function": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "animationFunction > with linear easing > should not call render before animation starts": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "animationFunction > with linear easing > should not queue any animation frames before start": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "animationFunction > with linear easing > should queue an animation frame after starting": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "animationFunction > with linear easing > should call render with initial values on first frame, and queue another frame": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "animationFunction > with linear easing > should call render with updated values on subsequent frames": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "animationFunction > with linear easing > should call render with updated values on subsequent frames when the last tick is not exactly after the animationDuration": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "animationFunction > with linear easing > should stop animation when requested": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
     "animationFunction > with spring easing > should return function": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -33,10 +49,20 @@
     "animationFunction > with spring easing > should stop animation when requested": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "animationFunction > linear easing with mocked requestAnimationFrame > should return a function that starts and stops animation": "open",
-    "animationFunction > linear easing with mocked requestAnimationFrame > should use stepperUpdate if easing.isStepper is true": "open",
-    "animationFunction > linear easing with mocked requestAnimationFrame > should use timingUpdate if easing.isStepper is false": "open",
-    "animationFunction > linear easing with mocked requestAnimationFrame > should stop animation when requested": "open",
-    "animationFunction > linear easing with mocked requestAnimationFrame > should call render with correct values": "open"
+    "animationFunction > linear easing with mocked requestAnimationFrame > should return a function that starts and stops animation": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "animationFunction > linear easing with mocked requestAnimationFrame > should use stepperUpdate if easing.isStepper is true": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "animationFunction > linear easing with mocked requestAnimationFrame > should use timingUpdate if easing.isStepper is false": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "animationFunction > linear easing with mocked requestAnimationFrame > should stop animation when requested": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    },
+    "animationFunction > linear easing with mocked requestAnimationFrame > should call render with correct values": {
+      "excluded": "The engine that Recharts drives its animations with, frame by frame in script. Here CSS runs them, so there is no engine to test. What a reader sees of them is asserted under \"Chart animation\"."
+    }
   }
 }

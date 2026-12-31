@@ -1,15 +1,35 @@
 {
   "source": "test/util/scale/createCategoricalInverse.spec.ts",
   "cases": {
-    "bisect > should return the correct insertion index in an ascending array": "open",
-    "bisect > should return the correct insertion index in a descending array": "open",
-    "bisect > should return 0 when the haystack has two identical elements": "open",
-    "bisect > should return 0 for an empty array": "open",
-    "bisect > should return 0 for a single-element array": "open",
-    "createCategoricalInverse > should return undefined when scale is undefined": "open",
-    "createCategoricalInverse > should return undefined when domain is empty": "open",
-    "createCategoricalInverse > should return undefined when range has less than two elements": "open",
-    "createCategoricalInverse > should return a function that maps pixel values to domain values": "open",
-    "createCategoricalInverse > should use allDataPointsOnAxis if provided": "open"
+    "bisect > should return the correct insertion index in an ascending array": {
+      "excluded": "Calls createCategoricalInverse, a function inside Recharts, by itself. There is no such function here. The row under the pointer is asserted by \"Should move when the mouse moves\"."
+    },
+    "bisect > should return the correct insertion index in a descending array": {
+      "excluded": "Calls createCategoricalInverse, a function inside Recharts, by itself. There is no such function here. The row under the pointer is asserted by \"Should move when the mouse moves\"."
+    },
+    "bisect > should return 0 when the haystack has two identical elements": {
+      "excluded": "Calls createCategoricalInverse, a function inside Recharts, by itself. There is no such function here. The row under the pointer is asserted by \"Should move when the mouse moves\"."
+    },
+    "bisect > should return 0 for an empty array": {
+      "excluded": "Calls createCategoricalInverse, a function inside Recharts, by itself. There is no such function here. The row under the pointer is asserted by \"Should move when the mouse moves\"."
+    },
+    "bisect > should return 0 for a single-element array": {
+      "excluded": "Calls createCategoricalInverse, a function inside Recharts, by itself. There is no such function here. The row under the pointer is asserted by \"Should move when the mouse moves\"."
+    },
+    "createCategoricalInverse > should return undefined when scale is undefined": {
+      "excluded": "Calls createCategoricalInverse, a function inside Recharts, by itself. There is no such function here. The row under the pointer is asserted by \"Should move when the mouse moves\"."
+    },
+    "createCategoricalInverse > should return undefined when domain is empty": {
+      "excluded": "Calls createCategoricalInverse, a function inside Recharts, by itself. There is no such function here. The row under the pointer is asserted by \"Should move when the mouse moves\"."
+    },
+    "createCategoricalInverse > should return undefined when range has less than two elements": {
+      "excluded": "Calls createCategoricalInverse, a function inside Recharts, by itself. There is no such function here. The row under the pointer is asserted by \"Should move when the mouse moves\"."
+    },
+    "createCategoricalInverse > should return a function that maps pixel values to domain values": {
+      "excluded": "Calls createCategoricalInverse, a function inside Recharts, by itself. There is no such function here. The row under the pointer is asserted by \"Should move when the mouse moves\"."
+    },
+    "createCategoricalInverse > should use allDataPointsOnAxis if provided": {
+      "excluded": "Calls createCategoricalInverse, a function inside Recharts, by itself. There is no such function here. The row under the pointer is asserted by \"Should move when the mouse moves\"."
+    }
   }
 }

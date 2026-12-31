@@ -7,6 +7,8 @@
     "selectChartOffset > should return {\"bottom\":5,\"brushBottom\":5,\"height\":0,\"left\":5,\"right\":5,\"top\":5,\"width\":0} when called with initial state": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectChartOffset > should be stable": "open"
+    "selectChartOffset > should be stable": {
+      "excluded": "Asserts that a selector returns the same object when React renders again. There is no store and no second render."
+    }
   }
 }

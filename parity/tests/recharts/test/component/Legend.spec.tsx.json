@@ -8,19 +8,24 @@
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<Legend /> > custom content as a react element > should render a custom component wrapped legend": {
-      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartLegend > shows content of any kind, and a series whose data are not there"
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should render own content",
+      "difference": "Recharts clones the content or calls it with its payload. Here content is JSX, drawn as it stands. ChartLegendContent reads the series of the chart around it."
     },
     "<Legend /> > custom content as a react element > should inject extra sneaky props - but none of them are actual HTML props so they get ignored by React": {
-      "excluded": "`content` of ChartLegend is an element, as in shadcn/ui, and gets nothing passed. ChartLegendContent reads the series of the chart itself."
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should render own content",
+      "difference": "Recharts clones the content or calls it with its payload. Here content is JSX, drawn as it stands. ChartLegendContent reads the series of the chart around it."
     },
     "<Legend /> > content as a function > should render result": {
-      "excluded": "`content` of ChartLegend is an element, as in shadcn/ui, and gets nothing passed. ChartLegendContent reads the series of the chart itself."
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should render own content",
+      "difference": "Recharts clones the content or calls it with its payload. Here content is JSX, drawn as it stands. ChartLegendContent reads the series of the chart around it."
     },
     "<Legend /> > content as a function > should pass parameters to the function": {
-      "excluded": "`content` of ChartLegend is an element, as in shadcn/ui, and gets nothing passed. ChartLegendContent reads the series of the chart itself."
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should render own content",
+      "difference": "Recharts clones the content or calls it with its payload. Here content is JSX, drawn as it stands. ChartLegendContent reads the series of the chart around it."
     },
     "<Legend /> > content as a React Component > should render result": {
-      "excluded": "`content` of ChartLegend is an element, as in shadcn/ui, and gets nothing passed. ChartLegendContent reads the series of the chart itself."
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should render own content",
+      "difference": "Recharts clones the content or calls it with its payload. Here content is JSX, drawn as it stands. ChartLegendContent reads the series of the chart around it."
     },
     "<Legend /> > as a child of LineChart > Renders `strokeDasharray` (if present) in Legend when iconType is set to `plainline`": {
       "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
@@ -32,15 +37,15 @@
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<Legend /> > as a child of LineChart > Legend defaults are read correctly": {
-      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+      "excluded": "Reads the settings and entries of the legend from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
     },
     "<Legend /> > as a child of LineChart > should render one line legend item for each Line, with default class and style attributes": {
-      "covered": [
-        "packages/ui/test/browser/chart-wrapper.test.ts > ChartLegend > names each series by its label, sorted, in its colour or with its icon",
-        "packages/ui/test/browser/chart-wrapper.test.ts > ChartLegend > stands above with verticalAlign, takes the classes of both parts, and leaves icons out with hideIcon"
-      ]
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should render one legend item for each Bar, sorted by name, with its colour",
+      "difference": "The names and colours come from the parts and the config, never from the rows, and all kinds of charts share the legend."
     },
-    "<Legend /> > as a child of LineChart > should render a legend item even if the dataKey does not match anything from the data": "open",
+    "<Legend /> > as a child of LineChart > should render a legend item even if the dataKey does not match anything from the data": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should render a legend item even if the dataKey does not match anything from the data"
+    },
     "<Legend /> > as a child of LineChart > should change color and className of hidden Line": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -48,16 +53,25 @@
       "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
     },
     "<Legend /> > as a child of LineChart > should render one empty legend item if Line has no dataKey": {
-      "excluded": "`dataKey` is required, and the types say so."
+      "excluded": "A part without dataKey. The types here require one, as every chart of shadcn has it."
     },
-    "<Legend /> > as a child of LineChart > should set legend item from `name` prop on Line, and update it after rerender": "open",
-    "<Legend /> > as a child of LineChart > should not implicitly read `name` and `fill` properties from the data array": "open",
+    "<Legend /> > as a child of LineChart > should set legend item from `name` prop on Line, and update it after rerender": {
+      "excluded": "Asserts what React does when a part leaves the tree or changes its props. Which parts a chart has is fixed when the page is built. That a chart follows new rows is asserted under \"New data\"."
+    },
+    "<Legend /> > as a child of LineChart > should not implicitly read `name` and `fill` properties from the data array": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should render one legend item for each Bar, sorted by name, with its colour",
+      "difference": "The names and colours come from the parts and the config, never from the rows, and all kinds of charts share the legend."
+    },
     "<Legend /> > as a child of LineChart > should disappear after Line element is removed": {
-      "excluded": "The series of a chart are fixed when the site is built."
+      "excluded": "Asserts what React does when a part leaves the tree or changes its props. Which parts a chart has is fixed when the page is built. That a chart follows new rows is asserted under \"New data\"."
     },
-    "<Legend /> > as a child of LineChart > should update legend if Line data changes": "open",
+    "<Legend /> > as a child of LineChart > should update legend if Line data changes": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should render one legend item for each Bar, sorted by name, with its colour",
+      "difference": "The names and colours come from the parts and the config, never from the rows, and all kinds of charts share the legend."
+    },
     "<Legend /> > as a child of LineChart > should pass parameters to the Component": {
-      "excluded": "`content` of ChartLegend is an element, as in shadcn/ui, and gets nothing passed. ChartLegendContent reads the series of the chart itself."
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should render own content",
+      "difference": "Recharts clones the content or calls it with its payload. Here content is JSX, drawn as it stands. ChartLegendContent reads the series of the chart around it."
     },
     "<Legend /> > as a child of LineChart > should render legend labels": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
@@ -105,19 +119,17 @@
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<Legend /> > as a child of BarChart > should render one rect legend item for each Bar, with default class and style attributes": {
-      "covered": [
-        "packages/ui/test/browser/chart-wrapper.test.ts > ChartLegend > names each series by its label, sorted, in its colour or with its icon",
-        "packages/ui/test/browser/chart-wrapper.test.ts > ChartLegend > stands above with verticalAlign, takes the classes of both parts, and leaves icons out with hideIcon"
-      ]
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should render one legend item for each Bar, sorted by name, with its colour",
+      "difference": "The names and colours come from the parts and the config, never from the rows, and all kinds of charts share the legend."
     },
     "<Legend /> > as a child of BarChart > should not render items with a type of `none`": {
-      "excluded": "No series has `legendType`. shadcn/ui names it nowhere."
+      "excluded": "legendType=\"none\", which shadcn never sets. The parts do not take it."
     },
     "<Legend /> > as a child of BarChart > should push away Bars to make space": {
-      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartLegend > stands below the plot and takes its room from it"
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should push away Bars to make space"
     },
     "<Legend /> > as a child of BarChart > should render a legend item even if the dataKey does not match anything from the data": {
-      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartLegend > shows content of any kind, and a series whose data are not there"
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should render a legend item even if the dataKey does not match anything from the data"
     },
     "<Legend /> > as a child of BarChart > should change color and className of hidden Bar": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
@@ -126,24 +138,30 @@
       "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
     },
     "<Legend /> > as a child of BarChart > should render one empty legend item if Bar has no dataKey": {
-      "excluded": "`dataKey` is required, and the types say so."
+      "excluded": "A part without dataKey. The types here require one, as every chart of shadcn has it."
     },
-    "<Legend /> > as a child of BarChart > should set legend item from `name` prop on Bar, and update it after rerender": "open",
+    "<Legend /> > as a child of BarChart > should set legend item from `name` prop on Bar, and update it after rerender": {
+      "excluded": "Asserts what React does when a part leaves the tree or changes its props. Which parts a chart has is fixed when the page is built. That a chart follows new rows is asserted under \"New data\"."
+    },
     "<Legend /> > as a child of BarChart > should not implicitly read `name` and `fill` properties from the data array": {
-      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartLegend > does not read name and fill from the rows of a bar chart"
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should render one legend item for each Bar, sorted by name, with its colour",
+      "difference": "The names and colours come from the parts and the config, never from the rows, and all kinds of charts share the legend."
     },
     "<Legend /> > as a child of BarChart > should disappear after Bar element is removed": {
-      "excluded": "The series of a chart are fixed when the site is built."
+      "excluded": "Asserts what React does when a part leaves the tree or changes its props. Which parts a chart has is fixed when the page is built. That a chart follows new rows is asserted under \"New data\"."
     },
-    "<Legend /> > as a child of BarChart > should update legend if Bar data changes": "open",
+    "<Legend /> > as a child of BarChart > should update legend if Bar data changes": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should render one legend item for each Bar, sorted by name, with its colour",
+      "difference": "The names and colours come from the parts and the config, never from the rows, and all kinds of charts share the legend."
+    },
     "<Legend /> > as a child of BarChart > wrapper props > should provide default props": {
-      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+      "excluded": "The width, height and wrapperStyle of the legend, and its measured size in the store. shadcn passes none, and CSS gives the legend its row, which \"should push away Bars to make space\" asserts."
     },
     "<Legend /> > as a child of BarChart > wrapper props > should change width and height based on chart width and height and margin and bounding box size": {
       "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartLegend > stands below the plot and takes its room from it"
     },
     "<Legend /> > as a child of BarChart > wrapper props > should change width and height based on explicit Legend props": {
-      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+      "excluded": "The width, height and wrapperStyle of the legend, and its measured size in the store. shadcn passes none, and CSS gives the legend its row, which \"should push away Bars to make space\" asserts."
     },
     "<Legend /> > as a child of BarChart > wrapper props > should append wrapperStyle": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
@@ -173,64 +191,64 @@
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<Legend /> > as a child of BarChart > wrapper props > test cases should be complete and unique": {
-      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+      "excluded": "Counts the table of cases in the test file of Recharts itself."
     },
     "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=center, verticalAlign=top, layout=horizontal": {
-      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartLegend > stands above with verticalAlign, takes the classes of both parts, and leaves icons out with hideIcon"
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should push away Bars to make space"
     },
     "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=left, verticalAlign=top, layout=horizontal": {
-      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+      "excluded": "A legend at the left or right side, in the middle or upright. ChartLegend of shadcn stands above or below the chart and takes only verticalAlign \"top\" and \"bottom\"."
     },
     "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=right, verticalAlign=top, layout=horizontal": {
-      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+      "excluded": "A legend at the left or right side, in the middle or upright. ChartLegend of shadcn stands above or below the chart and takes only verticalAlign \"top\" and \"bottom\"."
     },
     "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=center, verticalAlign=bottom, layout=horizontal": {
-      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartLegend > stands below the plot and takes its room from it"
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should push away Bars to make space"
     },
     "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=left, verticalAlign=bottom, layout=horizontal": {
-      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+      "excluded": "A legend at the left or right side, in the middle or upright. ChartLegend of shadcn stands above or below the chart and takes only verticalAlign \"top\" and \"bottom\"."
     },
     "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=right, verticalAlign=bottom, layout=horizontal": {
-      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+      "excluded": "A legend at the left or right side, in the middle or upright. ChartLegend of shadcn stands above or below the chart and takes only verticalAlign \"top\" and \"bottom\"."
     },
     "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=center, verticalAlign=middle, layout=horizontal": {
-      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+      "excluded": "A legend at the left or right side, in the middle or upright. ChartLegend of shadcn stands above or below the chart and takes only verticalAlign \"top\" and \"bottom\"."
     },
     "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=left, verticalAlign=middle, layout=horizontal": {
-      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+      "excluded": "A legend at the left or right side, in the middle or upright. ChartLegend of shadcn stands above or below the chart and takes only verticalAlign \"top\" and \"bottom\"."
     },
     "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=right, verticalAlign=middle, layout=horizontal": {
-      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+      "excluded": "A legend at the left or right side, in the middle or upright. ChartLegend of shadcn stands above or below the chart and takes only verticalAlign \"top\" and \"bottom\"."
     },
     "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=center, verticalAlign=top, layout=vertical": {
-      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+      "excluded": "A legend at the left or right side, in the middle or upright. ChartLegend of shadcn stands above or below the chart and takes only verticalAlign \"top\" and \"bottom\"."
     },
     "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=left, verticalAlign=top, layout=vertical": {
-      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+      "excluded": "A legend at the left or right side, in the middle or upright. ChartLegend of shadcn stands above or below the chart and takes only verticalAlign \"top\" and \"bottom\"."
     },
     "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=right, verticalAlign=top, layout=vertical": {
-      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+      "excluded": "A legend at the left or right side, in the middle or upright. ChartLegend of shadcn stands above or below the chart and takes only verticalAlign \"top\" and \"bottom\"."
     },
     "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=center, verticalAlign=bottom, layout=vertical": {
-      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+      "excluded": "A legend at the left or right side, in the middle or upright. ChartLegend of shadcn stands above or below the chart and takes only verticalAlign \"top\" and \"bottom\"."
     },
     "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=left, verticalAlign=bottom, layout=vertical": {
-      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+      "excluded": "A legend at the left or right side, in the middle or upright. ChartLegend of shadcn stands above or below the chart and takes only verticalAlign \"top\" and \"bottom\"."
     },
     "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=right, verticalAlign=bottom, layout=vertical": {
-      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+      "excluded": "A legend at the left or right side, in the middle or upright. ChartLegend of shadcn stands above or below the chart and takes only verticalAlign \"top\" and \"bottom\"."
     },
     "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=center, verticalAlign=middle, layout=vertical": {
-      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+      "excluded": "A legend at the left or right side, in the middle or upright. ChartLegend of shadcn stands above or below the chart and takes only verticalAlign \"top\" and \"bottom\"."
     },
     "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=left, verticalAlign=middle, layout=vertical": {
-      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+      "excluded": "A legend at the left or right side, in the middle or upright. ChartLegend of shadcn stands above or below the chart and takes only verticalAlign \"top\" and \"bottom\"."
     },
     "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=right, verticalAlign=middle, layout=vertical": {
-      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+      "excluded": "A legend at the left or right side, in the middle or upright. ChartLegend of shadcn stands above or below the chart and takes only verticalAlign \"top\" and \"bottom\"."
     },
     "<Legend /> > as a child of BarChart > offset calculation > should reduce vertical offset by the height of legend": {
-      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartLegend > stands below the plot and takes its room from it"
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should push away Bars to make space"
     },
     "<Legend /> > as a child of BarChart > offset calculation > should ignore height of legend if it has verticalAlign == middle": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
@@ -274,12 +292,20 @@
     "<Legend /> > as a child of BarChart > legendType symbols > should prefer Legend.iconType over Bar.legendType": {
       "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
     },
-    "<Legend /> > as a child of AreaChart > with two Areas > should render one legend item for each Area": "open",
-    "<Legend /> > as a child of AreaChart > with two Areas > should add class and style attributes to each element": "open",
+    "<Legend /> > as a child of AreaChart > with two Areas > should render one legend item for each Area": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should render one legend item for each Bar, sorted by name, with its colour",
+      "difference": "The names and colours come from the parts and the config, never from the rows, and all kinds of charts share the legend."
+    },
+    "<Legend /> > as a child of AreaChart > with two Areas > should add class and style attributes to each element": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should render one legend item for each Bar, sorted by name, with its colour",
+      "difference": "The names and colours come from the parts and the config, never from the rows, and all kinds of charts share the legend."
+    },
     "<Legend /> > as a child of AreaChart > with two Areas > should render Line symbols and colors in absence of explicit legendType": {
       "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
     },
-    "<Legend /> > as a child of AreaChart > should render a legend item even if the dataKey does not match anything from the data": "open",
+    "<Legend /> > as a child of AreaChart > should render a legend item even if the dataKey does not match anything from the data": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should render a legend item even if the dataKey does not match anything from the data"
+    },
     "<Legend /> > as a child of AreaChart > should change color and className of hidden Area": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -287,17 +313,25 @@
       "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
     },
     "<Legend /> > as a child of AreaChart > should render one empty legend item if Area has no dataKey": {
-      "excluded": "`dataKey` is required, and the types say so."
+      "excluded": "A part without dataKey. The types here require one, as every chart of shadcn has it."
     },
-    "<Legend /> > as a child of AreaChart > with `name` prop on Area > should set legend item from `name` prop on Area, and update it after rerender": "open",
+    "<Legend /> > as a child of AreaChart > with `name` prop on Area > should set legend item from `name` prop on Area, and update it after rerender": {
+      "excluded": "Asserts what React does when a part leaves the tree or changes its props. Which parts a chart has is fixed when the page is built. That a chart follows new rows is asserted under \"New data\"."
+    },
     "<Legend /> > as a child of AreaChart > with `name` prop on Area > should select legend payload": {
-      "excluded": "There is no store in the browser. The legend is part of the layout of the page."
+      "excluded": "Reads the settings and entries of the legend from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
     },
-    "<Legend /> > as a child of AreaChart > should not implicitly read `name` and `fill` properties from the data array": "open",
+    "<Legend /> > as a child of AreaChart > should not implicitly read `name` and `fill` properties from the data array": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should render one legend item for each Bar, sorted by name, with its colour",
+      "difference": "The names and colours come from the parts and the config, never from the rows, and all kinds of charts share the legend."
+    },
     "<Legend /> > as a child of AreaChart > should disappear after Area element is removed": {
-      "excluded": "The series of a chart are fixed when the site is built."
+      "excluded": "Asserts what React does when a part leaves the tree or changes its props. Which parts a chart has is fixed when the page is built. That a chart follows new rows is asserted under \"New data\"."
     },
-    "<Legend /> > as a child of AreaChart > should update legend if Area data changes": "open",
+    "<Legend /> > as a child of AreaChart > should update legend if Area data changes": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should render one legend item for each Bar, sorted by name, with its colour",
+      "difference": "The names and colours come from the parts and the config, never from the rows, and all kinds of charts share the legend."
+    },
     "<Legend /> > as a child of AreaChart > legendType symbols > with default color > should render element path.recharts-symbols for legendType circle": {
       "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
     },
@@ -451,16 +485,25 @@
     "<Legend /> > as a child of AreaChart > legendType symbols > should prefer Legend.iconType over Area.legendType": {
       "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
     },
-    "<Legend /> > as a child of AreaChart > should render legend": "open",
+    "<Legend /> > as a child of AreaChart > should render legend": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Legend > should render one legend item for each Bar, sorted by name, with its colour",
+      "difference": "The names and colours come from the parts and the config, never from the rows, and all kinds of charts share the legend."
+    },
     "<Legend /> > as a child of AreaChart when data is defined on graphical item > should render legend": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<Legend /> > as a child of ComposedChart > should render one legend item for each allowed graphical element, even if their dataKey does not match the data or is undefined": "open",
-    "<Legend /> > as a child of ComposedChart > should not render legend of unsupported graphical element": "open",
+    "<Legend /> > as a child of ComposedChart > should render one legend item for each allowed graphical element, even if their dataKey does not match the data or is undefined": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<Legend /> > as a child of ComposedChart > should not render legend of unsupported graphical element": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
     "<Legend /> > as a child of ComposedChart > should render legend of Scatter even though it is not a supported graphical element inside ComposedChart": {
       "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
     },
-    "<Legend /> > as a child of ComposedChart > should not implicitly read `name` and `fill` properties from the data array": "open",
+    "<Legend /> > as a child of ComposedChart > should not implicitly read `name` and `fill` properties from the data array": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
     "<Legend /> > as a child of ComposedChart > legendType symbols for Area > should render element path.recharts-symbols for legendType circle": {
       "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
     },
@@ -901,7 +944,7 @@
       "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
     },
     "<Legend /> > state integration > should publish its size, and then update it when removed from DOM": {
-      "excluded": "There is no store in the browser. The legend is part of the layout of the page."
+      "excluded": "The width, height and wrapperStyle of the legend, and its measured size in the store. shadcn passes none, and CSS gives the legend its row, which \"should push away Bars to make space\" asserts."
     }
   }
 }

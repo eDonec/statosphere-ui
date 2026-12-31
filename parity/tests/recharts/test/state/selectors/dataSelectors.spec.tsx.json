@@ -7,11 +7,15 @@
     "selectChartDataWithIndexes > should return {\"dataEndIndex\":0,\"dataStartIndex\":0} when called with initial state": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "selectChartDataWithIndexes > should return undefined in an empty chart": "open",
+    "selectChartDataWithIndexes > should return undefined in an empty chart": {
+      "excluded": "Reads the rows of the chart or the points of a part from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
     "selectChartDataWithIndexes > should return none of the data defined on graphical items": {
       "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
     },
-    "selectChartDataWithIndexes > should return all data defined on the root chart element, and set default endIndex based on the data length": "open",
+    "selectChartDataWithIndexes > should return all data defined on the root chart element, and set default endIndex based on the data length": {
+      "excluded": "Reads the rows of the chart or the points of a part from the store of Recharts. There is no store: the parts are told apart while the page is built, and what they draw is asserted in the page."
+    },
     "selectChartDataWithIndexes > should return indexes from Brush element": {
       "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
     }

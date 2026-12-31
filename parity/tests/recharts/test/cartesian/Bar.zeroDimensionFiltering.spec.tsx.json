@@ -7,12 +7,31 @@
     "Bar zero-dimension filtering > should keep BarStack clip-path indices aligned after filtering sparse rectangles": {
       "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
     },
-    "Bar zero-dimension filtering > should filter out zero-dimension rectangles from selectBarRectangles": "open",
-    "Bar zero-dimension filtering > should render only non-zero rectangles as DOM elements": "open",
-    "Bar zero-dimension filtering > should reduce component tree size proportionally to sparsity": "open",
-    "Bar zero-dimension filtering > should reduce rectangle count at selector level": "open",
-    "Bar zero-dimension filtering > should handle sparse dashboard data efficiently": "open",
-    "Bar zero-dimension filtering > should handle extreme sparsity efficiently": "open",
-    "Bar zero-dimension filtering > should not filter out zero-height bars that have a custom shape (BoxPlot use case)": "open"
+    "Bar zero-dimension filtering > should filter out zero-dimension rectangles from selectBarRectangles": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > should render only non-zero rectangles as DOM elements",
+      "difference": "Recharts counts entries of its store and React components. The bars in the page are asserted."
+    },
+    "Bar zero-dimension filtering > should render only non-zero rectangles as DOM elements": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > should render only non-zero rectangles as DOM elements"
+    },
+    "Bar zero-dimension filtering > should reduce component tree size proportionally to sparsity": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > should render only non-zero rectangles as DOM elements",
+      "difference": "Recharts counts entries of its store and React components. The bars in the page are asserted."
+    },
+    "Bar zero-dimension filtering > should reduce rectangle count at selector level": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > should render only non-zero rectangles as DOM elements",
+      "difference": "Recharts counts entries of its store and React components. The bars in the page are asserted."
+    },
+    "Bar zero-dimension filtering > should handle sparse dashboard data efficiently": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > should render only non-zero rectangles as DOM elements",
+      "difference": "Recharts counts entries of its store and React components. The bars in the page are asserted."
+    },
+    "Bar zero-dimension filtering > should handle extreme sparsity efficiently": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > should render only non-zero rectangles as DOM elements",
+      "difference": "Recharts counts entries of its store and React components. The bars in the page are asserted."
+    },
+    "Bar zero-dimension filtering > should not filter out zero-height bars that have a custom shape (BoxPlot use case)": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > bars > should not filter out zero-height bars that have a custom shape (BoxPlot use case)"
+    }
   }
 }

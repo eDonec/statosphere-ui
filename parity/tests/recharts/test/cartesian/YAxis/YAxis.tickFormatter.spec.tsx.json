@@ -1,7 +1,15 @@
 {
   "source": "test/cartesian/YAxis/YAxis.tickFormatter.spec.tsx",
   "cases": {
-    "YAxis with custom tickFormatter > should render ticks formatted with tickFormatter": "open",
-    "YAxis with custom tickFormatter > should call the tickFormatter with the correct parameters": "open"
+    "YAxis with custom tickFormatter > should render ticks formatted with tickFormatter": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > should render ticks formatted with tickFormatter"
+    },
+    "YAxis with custom tickFormatter > should call the tickFormatter with the correct parameters": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > categorical domain > should render ticks formatted with tickFormatter",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > value axis > should render ticks formatted with tickFormatter"
+      ],
+      "difference": "How often React calls the function is left out. That it gets the value and the index is seen in the text."
+    }
   }
 }

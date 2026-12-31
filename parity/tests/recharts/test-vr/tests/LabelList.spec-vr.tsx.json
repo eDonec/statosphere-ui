@@ -1,15 +1,33 @@
 {
   "source": "test-vr/tests/LabelList.spec-vr.tsx",
   "cases": {
-    "Area > implicit LabelList": "open",
+    "Area > implicit LabelList": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 6 labels when label = true",
+        "packages/ui/test/browser/chart-rest.test.ts > LabelList > should return correct attributes for position center"
+      ],
+      "difference": "Recharts compares pictures of its own look. The places and paths are asserted by number, and the charts of the gallery were compared with real Recharts in the same browser."
+    },
     "Area > explicit LabelList": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "Bar > implicit LabelList": "open",
+    "Bar > implicit LabelList": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 6 labels when label = true",
+        "packages/ui/test/browser/chart-rest.test.ts > LabelList > should return correct attributes for position center"
+      ],
+      "difference": "Recharts compares pictures of its own look. The places and paths are asserted by number, and the charts of the gallery were compared with real Recharts in the same browser."
+    },
     "Bar > explicit LabelList": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "Line > implicit LabelList": "open",
+    "Line > implicit LabelList": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 6 labels when label = true",
+        "packages/ui/test/browser/chart-rest.test.ts > LabelList > should return correct attributes for position center"
+      ],
+      "difference": "Recharts compares pictures of its own look. The places and paths are asserted by number, and the charts of the gallery were compared with real Recharts in the same browser."
+    },
     "Line > explicit LabelList": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },

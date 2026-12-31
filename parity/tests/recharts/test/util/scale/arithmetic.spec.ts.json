@@ -1,15 +1,35 @@
 {
   "source": "test/util/scale/arithmetic.spec.ts",
   "cases": {
-    "arithmetic > getDigitCount > should return 1 for value equals 0)": "open",
-    "arithmetic > getDigitCount > should return 0 for value in [0.1, 1)": "open",
-    "arithmetic > getDigitCount > should return -1 for value in [0,01, 0.1)": "open",
-    "arithmetic > getDigitCount > should return -2 for value in [0.001, 0.01)": "open",
-    "arithmetic > getDigitCount > should return 2 for value in [10, 100)": "open",
-    "arithmetic > getDigitCount > should return correct digit count for large numbers": "open",
-    "arithmetic > getDigitCount > should return correct digit count for small numbers": "open",
-    "arithmetic > rangeStep > should generate correct range steps": "open",
-    "arithmetic > rangeStep > should generate correct decimal range steps": "open",
-    "arithmetic > rangeStep > should generate correct decimal range steps with small values": "open"
+    "arithmetic > getDigitCount > should return 1 for value equals 0)": {
+      "excluded": "Calls getDigitCount or rangeStep, a function inside Recharts, by itself. There is no such function here. The ticks that come out are asserted with the numbers of Recharts by all cases under \"getNiceTickValues\"."
+    },
+    "arithmetic > getDigitCount > should return 0 for value in [0.1, 1)": {
+      "excluded": "Calls getDigitCount or rangeStep, a function inside Recharts, by itself. There is no such function here. The ticks that come out are asserted with the numbers of Recharts by all cases under \"getNiceTickValues\"."
+    },
+    "arithmetic > getDigitCount > should return -1 for value in [0,01, 0.1)": {
+      "excluded": "Calls getDigitCount or rangeStep, a function inside Recharts, by itself. There is no such function here. The ticks that come out are asserted with the numbers of Recharts by all cases under \"getNiceTickValues\"."
+    },
+    "arithmetic > getDigitCount > should return -2 for value in [0.001, 0.01)": {
+      "excluded": "Calls getDigitCount or rangeStep, a function inside Recharts, by itself. There is no such function here. The ticks that come out are asserted with the numbers of Recharts by all cases under \"getNiceTickValues\"."
+    },
+    "arithmetic > getDigitCount > should return 2 for value in [10, 100)": {
+      "excluded": "Calls getDigitCount or rangeStep, a function inside Recharts, by itself. There is no such function here. The ticks that come out are asserted with the numbers of Recharts by all cases under \"getNiceTickValues\"."
+    },
+    "arithmetic > getDigitCount > should return correct digit count for large numbers": {
+      "excluded": "Calls getDigitCount or rangeStep, a function inside Recharts, by itself. There is no such function here. The ticks that come out are asserted with the numbers of Recharts by all cases under \"getNiceTickValues\"."
+    },
+    "arithmetic > getDigitCount > should return correct digit count for small numbers": {
+      "excluded": "Calls getDigitCount or rangeStep, a function inside Recharts, by itself. There is no such function here. The ticks that come out are asserted with the numbers of Recharts by all cases under \"getNiceTickValues\"."
+    },
+    "arithmetic > rangeStep > should generate correct range steps": {
+      "excluded": "Calls getDigitCount or rangeStep, a function inside Recharts, by itself. There is no such function here. The ticks that come out are asserted with the numbers of Recharts by all cases under \"getNiceTickValues\"."
+    },
+    "arithmetic > rangeStep > should generate correct decimal range steps": {
+      "excluded": "Calls getDigitCount or rangeStep, a function inside Recharts, by itself. There is no such function here. The ticks that come out are asserted with the numbers of Recharts by all cases under \"getNiceTickValues\"."
+    },
+    "arithmetic > rangeStep > should generate correct decimal range steps with small values": {
+      "excluded": "Calls getDigitCount or rangeStep, a function inside Recharts, by itself. There is no such function here. The ticks that come out are asserted with the numbers of Recharts by all cases under \"getNiceTickValues\"."
+    }
   }
 }

@@ -1,9 +1,15 @@
 {
   "source": "test/cartesian/CartesianGrid.spec.tsx",
   "cases": {
-    "CartesianGrid > renders 2 grid lines in an empty chart": "open",
-    "CartesianGrid > renders more grid lines when the chart has data": "open",
-    "CartesianGrid > renders as many grid lines as the axis has ticks": "open",
+    "CartesianGrid > renders 2 grid lines in an empty chart": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > renders 2 grid lines in an empty chart"
+    },
+    "CartesianGrid > renders more grid lines when the chart has data": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > renders more grid lines when the chart has data"
+    },
+    "CartesianGrid > renders as many grid lines as the axis has ticks": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > renders as many grid lines as the axis has ticks"
+    },
     "CartesianGrid > should render fewer ticks when clipped by a Brush": {
       "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
     },
@@ -13,34 +19,92 @@
     "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > layout and size when set explicitly in $testName > should put x, y, width and height as coordinates to the background": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > layout and size when set explicitly in $testName > should put x, y, width and height as coordinates to all lines": "open",
+    "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > layout and size when set explicitly in $testName > should put x, y, width and height as coordinates to all lines": {
+      "excluded": "A width, a height or a place given to the grid. No chart of shadcn gives one: the grid takes the plot, whose size \"lines have the size of the plot\" asserts."
+    },
     "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > layout and size when set explicitly in $testName > should put x, y, width and height as coordinates to all stripes": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > layout and size when inherited from parent chart > should put x, y, width and height as coordinates to the background": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > layout and size when inherited from parent chart > should put x, y, width and height as coordinates to all lines": "open",
+    "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > layout and size when inherited from parent chart > should put x, y, width and height as coordinates to all lines": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > lines have the size of the plot"
+    },
     "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > layout and size when inherited from parent chart > should put x, y, width and height as coordinates to all stripes": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > should render on its own, outside of Recharts": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Render 5 horizontal lines and 4 vertical lines in simple CartesianGrid": "open",
-    "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when width is 0": "open",
-    "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when width is -1": "open",
-    "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when width is -Infinity": "open",
-    "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > uses offset.width and offset.height when width and height are NaN": "open",
-    "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when height is 0": "open",
-    "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when height is -1": "open",
-    "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when height is -Infinity": "open",
-    "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > grid > horizontalPoints without generator > should not render any lines if horizontal=false": "open",
-    "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > grid > horizontalPoints without generator > should render all lines if horizontal=true": "open",
-    "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > grid > horizontalPoints without generator > should render all lines if horizontal is undefined": "open",
-    "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > grid > verticalPoints without generator > should not render any lines if vertical=false": "open",
-    "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > grid > verticalPoints without generator > should render all lines if vertical=true": "open",
-    "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > grid > verticalPoints without generator > should render all lines if vertical is undefined": "open",
+    "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Render 5 horizontal lines and 4 vertical lines in simple CartesianGrid": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > renders as many grid lines as the axis has ticks",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > lines have the size of the plot"
+      ],
+      "difference": "The lines follow the ticks. horizontalPoints and verticalPoints are not taken, because no chart of shadcn gives them."
+    },
+    "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when width is 0": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > Don't render any lines without room",
+      "difference": "The size of the grid is that of the plot, which has no room when the box has none."
+    },
+    "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when width is -1": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > Don't render any lines without room",
+      "difference": "The size of the grid is that of the plot, which has no room when the box has none."
+    },
+    "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when width is -Infinity": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > Don't render any lines without room",
+      "difference": "The size of the grid is that of the plot, which has no room when the box has none."
+    },
+    "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > uses offset.width and offset.height when width and height are NaN": {
+      "excluded": "A width, a height or a place given to the grid. No chart of shadcn gives one: the grid takes the plot, whose size \"lines have the size of the plot\" asserts."
+    },
+    "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when height is 0": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > Don't render any lines without room",
+      "difference": "The size of the grid is that of the plot, which has no room when the box has none."
+    },
+    "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when height is -1": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > Don't render any lines without room",
+      "difference": "The size of the grid is that of the plot, which has no room when the box has none."
+    },
+    "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when height is -Infinity": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > Don't render any lines without room",
+      "difference": "The size of the grid is that of the plot, which has no room when the box has none."
+    },
+    "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > grid > horizontalPoints without generator > should not render any lines if horizontal=false": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > should not render any lines if horizontal=false"
+    },
+    "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > grid > horizontalPoints without generator > should render all lines if horizontal=true": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > renders as many grid lines as the axis has ticks",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > lines have the size of the plot"
+      ],
+      "difference": "The lines follow the ticks. horizontalPoints and verticalPoints are not taken, because no chart of shadcn gives them."
+    },
+    "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > grid > horizontalPoints without generator > should render all lines if horizontal is undefined": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > renders as many grid lines as the axis has ticks",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > lines have the size of the plot"
+      ],
+      "difference": "The lines follow the ticks. horizontalPoints and verticalPoints are not taken, because no chart of shadcn gives them."
+    },
+    "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > grid > verticalPoints without generator > should not render any lines if vertical=false": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > should not render any lines if vertical=false"
+    },
+    "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > grid > verticalPoints without generator > should render all lines if vertical=true": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > renders as many grid lines as the axis has ticks",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > lines have the size of the plot"
+      ],
+      "difference": "The lines follow the ticks. horizontalPoints and verticalPoints are not taken, because no chart of shadcn gives them."
+    },
+    "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > grid > verticalPoints without generator > should render all lines if vertical is undefined": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > renders as many grid lines as the axis has ticks",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > lines have the size of the plot"
+      ],
+      "difference": "The lines follow the ticks. horizontalPoints and verticalPoints are not taken, because no chart of shadcn gives them."
+    },
     "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > grid > horizontalCoordinatesGenerator > should render lines that the generator returns": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -221,38 +285,72 @@
     "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > stripes > vertical stripes > should ignore stripes that have computed width 0": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > offset prop > should not pass the offset prop anywhere": "open",
+    "<CartesianGrid /> when child of AreaElement > when horizontalPoints and verticalPoints are set explicitly > offset prop > should not pass the offset prop anywhere": {
+      "excluded": "Asserts that React passes an unknown prop to no element. TypeScript refuses it here."
+    },
     "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > layout and size when set explicitly in $testName > should put x, y, width and height as coordinates to the background": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > layout and size when set explicitly in $testName > should put x, y, width and height as coordinates to all lines": "open",
+    "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > layout and size when set explicitly in $testName > should put x, y, width and height as coordinates to all lines": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
     "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > layout and size when set explicitly in $testName > should put x, y, width and height as coordinates to all stripes": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > layout and size when inherited from parent chart > should put x, y, width and height as coordinates to the background": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > layout and size when inherited from parent chart > should put x, y, width and height as coordinates to all lines": "open",
+    "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > layout and size when inherited from parent chart > should put x, y, width and height as coordinates to all lines": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
     "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > layout and size when inherited from parent chart > should put x, y, width and height as coordinates to all stripes": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > should render on its own, outside of Recharts": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Render 5 horizontal lines and 4 vertical lines in simple CartesianGrid": "open",
-    "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when width is 0": "open",
-    "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when width is -1": "open",
-    "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when width is -Infinity": "open",
-    "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > uses offset.width and offset.height when width and height are NaN": "open",
-    "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when height is 0": "open",
-    "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when height is -1": "open",
-    "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when height is -Infinity": "open",
-    "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > grid > horizontalPoints without generator > should not render any lines if horizontal=false": "open",
-    "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > grid > horizontalPoints without generator > should render all lines if horizontal=true": "open",
-    "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > grid > horizontalPoints without generator > should render all lines if horizontal is undefined": "open",
-    "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > grid > verticalPoints without generator > should not render any lines if vertical=false": "open",
-    "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > grid > verticalPoints without generator > should render all lines if vertical=true": "open",
-    "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > grid > verticalPoints without generator > should render all lines if vertical is undefined": "open",
+    "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Render 5 horizontal lines and 4 vertical lines in simple CartesianGrid": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when width is 0": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when width is -1": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when width is -Infinity": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > uses offset.width and offset.height when width and height are NaN": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when height is 0": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when height is -1": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when height is -Infinity": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > grid > horizontalPoints without generator > should not render any lines if horizontal=false": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > grid > horizontalPoints without generator > should render all lines if horizontal=true": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > grid > horizontalPoints without generator > should render all lines if horizontal is undefined": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > grid > verticalPoints without generator > should not render any lines if vertical=false": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > grid > verticalPoints without generator > should render all lines if vertical=true": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
+    "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > grid > verticalPoints without generator > should render all lines if vertical is undefined": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
     "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > grid > horizontalCoordinatesGenerator > should render lines that the generator returns": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -433,38 +531,98 @@
     "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > stripes > vertical stripes > should ignore stripes that have computed width 0": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > offset prop > should not pass the offset prop anywhere": "open",
+    "<CartesianGrid /> when child of ComposedChart > when horizontalPoints and verticalPoints are set explicitly > offset prop > should not pass the offset prop anywhere": {
+      "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
+    },
     "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > layout and size when set explicitly in $testName > should put x, y, width and height as coordinates to the background": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > layout and size when set explicitly in $testName > should put x, y, width and height as coordinates to all lines": "open",
+    "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > layout and size when set explicitly in $testName > should put x, y, width and height as coordinates to all lines": {
+      "excluded": "A width, a height or a place given to the grid. No chart of shadcn gives one: the grid takes the plot, whose size \"lines have the size of the plot\" asserts."
+    },
     "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > layout and size when set explicitly in $testName > should put x, y, width and height as coordinates to all stripes": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > layout and size when inherited from parent chart > should put x, y, width and height as coordinates to the background": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > layout and size when inherited from parent chart > should put x, y, width and height as coordinates to all lines": "open",
+    "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > layout and size when inherited from parent chart > should put x, y, width and height as coordinates to all lines": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > lines have the size of the plot"
+    },
     "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > layout and size when inherited from parent chart > should put x, y, width and height as coordinates to all stripes": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > should render on its own, outside of Recharts": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Render 5 horizontal lines and 4 vertical lines in simple CartesianGrid": "open",
-    "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when width is 0": "open",
-    "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when width is -1": "open",
-    "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when width is -Infinity": "open",
-    "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > uses offset.width and offset.height when width and height are NaN": "open",
-    "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when height is 0": "open",
-    "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when height is -1": "open",
-    "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when height is -Infinity": "open",
-    "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > grid > horizontalPoints without generator > should not render any lines if horizontal=false": "open",
-    "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > grid > horizontalPoints without generator > should render all lines if horizontal=true": "open",
-    "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > grid > horizontalPoints without generator > should render all lines if horizontal is undefined": "open",
-    "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > grid > verticalPoints without generator > should not render any lines if vertical=false": "open",
-    "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > grid > verticalPoints without generator > should render all lines if vertical=true": "open",
-    "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > grid > verticalPoints without generator > should render all lines if vertical is undefined": "open",
+    "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Render 5 horizontal lines and 4 vertical lines in simple CartesianGrid": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > renders as many grid lines as the axis has ticks",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > lines have the size of the plot"
+      ],
+      "difference": "The lines follow the ticks. horizontalPoints and verticalPoints are not taken, because no chart of shadcn gives them."
+    },
+    "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when width is 0": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > Don't render any lines without room",
+      "difference": "The size of the grid is that of the plot, which has no room when the box has none."
+    },
+    "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when width is -1": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > Don't render any lines without room",
+      "difference": "The size of the grid is that of the plot, which has no room when the box has none."
+    },
+    "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when width is -Infinity": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > Don't render any lines without room",
+      "difference": "The size of the grid is that of the plot, which has no room when the box has none."
+    },
+    "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > uses offset.width and offset.height when width and height are NaN": {
+      "excluded": "A width, a height or a place given to the grid. No chart of shadcn gives one: the grid takes the plot, whose size \"lines have the size of the plot\" asserts."
+    },
+    "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when height is 0": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > Don't render any lines without room",
+      "difference": "The size of the grid is that of the plot, which has no room when the box has none."
+    },
+    "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when height is -1": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > Don't render any lines without room",
+      "difference": "The size of the grid is that of the plot, which has no room when the box has none."
+    },
+    "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when height is -Infinity": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > Don't render any lines without room",
+      "difference": "The size of the grid is that of the plot, which has no room when the box has none."
+    },
+    "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > grid > horizontalPoints without generator > should not render any lines if horizontal=false": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > should not render any lines if horizontal=false"
+    },
+    "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > grid > horizontalPoints without generator > should render all lines if horizontal=true": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > renders as many grid lines as the axis has ticks",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > lines have the size of the plot"
+      ],
+      "difference": "The lines follow the ticks. horizontalPoints and verticalPoints are not taken, because no chart of shadcn gives them."
+    },
+    "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > grid > horizontalPoints without generator > should render all lines if horizontal is undefined": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > renders as many grid lines as the axis has ticks",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > lines have the size of the plot"
+      ],
+      "difference": "The lines follow the ticks. horizontalPoints and verticalPoints are not taken, because no chart of shadcn gives them."
+    },
+    "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > grid > verticalPoints without generator > should not render any lines if vertical=false": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > should not render any lines if vertical=false"
+    },
+    "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > grid > verticalPoints without generator > should render all lines if vertical=true": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > renders as many grid lines as the axis has ticks",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > lines have the size of the plot"
+      ],
+      "difference": "The lines follow the ticks. horizontalPoints and verticalPoints are not taken, because no chart of shadcn gives them."
+    },
+    "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > grid > verticalPoints without generator > should render all lines if vertical is undefined": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > renders as many grid lines as the axis has ticks",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > lines have the size of the plot"
+      ],
+      "difference": "The lines follow the ticks. horizontalPoints and verticalPoints are not taken, because no chart of shadcn gives them."
+    },
     "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > grid > horizontalCoordinatesGenerator > should render lines that the generator returns": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -645,38 +803,98 @@
     "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > stripes > vertical stripes > should ignore stripes that have computed width 0": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > offset prop > should not pass the offset prop anywhere": "open",
+    "<CartesianGrid /> when child of BarChart > when horizontalPoints and verticalPoints are set explicitly > offset prop > should not pass the offset prop anywhere": {
+      "excluded": "Asserts that React passes an unknown prop to no element. TypeScript refuses it here."
+    },
     "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > layout and size when set explicitly in $testName > should put x, y, width and height as coordinates to the background": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > layout and size when set explicitly in $testName > should put x, y, width and height as coordinates to all lines": "open",
+    "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > layout and size when set explicitly in $testName > should put x, y, width and height as coordinates to all lines": {
+      "excluded": "A width, a height or a place given to the grid. No chart of shadcn gives one: the grid takes the plot, whose size \"lines have the size of the plot\" asserts."
+    },
     "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > layout and size when set explicitly in $testName > should put x, y, width and height as coordinates to all stripes": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > layout and size when inherited from parent chart > should put x, y, width and height as coordinates to the background": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > layout and size when inherited from parent chart > should put x, y, width and height as coordinates to all lines": "open",
+    "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > layout and size when inherited from parent chart > should put x, y, width and height as coordinates to all lines": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > lines have the size of the plot"
+    },
     "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > layout and size when inherited from parent chart > should put x, y, width and height as coordinates to all stripes": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > should render on its own, outside of Recharts": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Render 5 horizontal lines and 4 vertical lines in simple CartesianGrid": "open",
-    "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when width is 0": "open",
-    "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when width is -1": "open",
-    "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when width is -Infinity": "open",
-    "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > uses offset.width and offset.height when width and height are NaN": "open",
-    "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when height is 0": "open",
-    "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when height is -1": "open",
-    "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when height is -Infinity": "open",
-    "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > grid > horizontalPoints without generator > should not render any lines if horizontal=false": "open",
-    "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > grid > horizontalPoints without generator > should render all lines if horizontal=true": "open",
-    "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > grid > horizontalPoints without generator > should render all lines if horizontal is undefined": "open",
-    "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > grid > verticalPoints without generator > should not render any lines if vertical=false": "open",
-    "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > grid > verticalPoints without generator > should render all lines if vertical=true": "open",
-    "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > grid > verticalPoints without generator > should render all lines if vertical is undefined": "open",
+    "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Render 5 horizontal lines and 4 vertical lines in simple CartesianGrid": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > renders as many grid lines as the axis has ticks",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > lines have the size of the plot"
+      ],
+      "difference": "The lines follow the ticks. horizontalPoints and verticalPoints are not taken, because no chart of shadcn gives them."
+    },
+    "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when width is 0": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > Don't render any lines without room",
+      "difference": "The size of the grid is that of the plot, which has no room when the box has none."
+    },
+    "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when width is -1": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > Don't render any lines without room",
+      "difference": "The size of the grid is that of the plot, which has no room when the box has none."
+    },
+    "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when width is -Infinity": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > Don't render any lines without room",
+      "difference": "The size of the grid is that of the plot, which has no room when the box has none."
+    },
+    "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > uses offset.width and offset.height when width and height are NaN": {
+      "excluded": "A width, a height or a place given to the grid. No chart of shadcn gives one: the grid takes the plot, whose size \"lines have the size of the plot\" asserts."
+    },
+    "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when height is 0": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > Don't render any lines without room",
+      "difference": "The size of the grid is that of the plot, which has no room when the box has none."
+    },
+    "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when height is -1": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > Don't render any lines without room",
+      "difference": "The size of the grid is that of the plot, which has no room when the box has none."
+    },
+    "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > grid > basic features > Don't render any lines when height is -Infinity": {
+      "covered": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > Don't render any lines without room",
+      "difference": "The size of the grid is that of the plot, which has no room when the box has none."
+    },
+    "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > grid > horizontalPoints without generator > should not render any lines if horizontal=false": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > should not render any lines if horizontal=false"
+    },
+    "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > grid > horizontalPoints without generator > should render all lines if horizontal=true": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > renders as many grid lines as the axis has ticks",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > lines have the size of the plot"
+      ],
+      "difference": "The lines follow the ticks. horizontalPoints and verticalPoints are not taken, because no chart of shadcn gives them."
+    },
+    "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > grid > horizontalPoints without generator > should render all lines if horizontal is undefined": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > renders as many grid lines as the axis has ticks",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > lines have the size of the plot"
+      ],
+      "difference": "The lines follow the ticks. horizontalPoints and verticalPoints are not taken, because no chart of shadcn gives them."
+    },
+    "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > grid > verticalPoints without generator > should not render any lines if vertical=false": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > should not render any lines if vertical=false"
+    },
+    "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > grid > verticalPoints without generator > should render all lines if vertical=true": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > renders as many grid lines as the axis has ticks",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > lines have the size of the plot"
+      ],
+      "difference": "The lines follow the ticks. horizontalPoints and verticalPoints are not taken, because no chart of shadcn gives them."
+    },
+    "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > grid > verticalPoints without generator > should render all lines if vertical is undefined": {
+      "covered": [
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > renders as many grid lines as the axis has ticks",
+        "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > CartesianGrid > lines have the size of the plot"
+      ],
+      "difference": "The lines follow the ticks. horizontalPoints and verticalPoints are not taken, because no chart of shadcn gives them."
+    },
     "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > grid > horizontalCoordinatesGenerator > should render lines that the generator returns": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -857,7 +1075,9 @@
     "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > stripes > vertical stripes > should ignore stripes that have computed width 0": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > offset prop > should not pass the offset prop anywhere": "open",
+    "<CartesianGrid /> when child of LineChart > when horizontalPoints and verticalPoints are set explicitly > offset prop > should not pass the offset prop anywhere": {
+      "excluded": "Asserts that React passes an unknown prop to no element. TypeScript refuses it here."
+    },
     "<CartesianGrid /> when child of ScatterChart > when horizontalPoints and verticalPoints are set explicitly > layout and size when set explicitly in $testName > should put x, y, width and height as coordinates to the background": {
       "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
     },

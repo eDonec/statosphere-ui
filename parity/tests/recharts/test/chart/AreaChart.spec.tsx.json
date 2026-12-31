@@ -1,20 +1,36 @@
 {
   "source": "test/chart/AreaChart.spec.tsx",
   "cases": {
-    "AreaChart > Renders 2 path in simple AreaChart": "open",
-    "AreaChart > Renders 1 dot when data only have one element": "open",
-    "AreaChart > Renders no path when dataKey does not match the source data": "open",
-    "AreaChart > Renders customized active dot when activeDot is set to be a ReactElement": "open",
-    "AreaChart > Renders customized active dot when activeDot is set to be a function": "open",
-    "AreaChart > Renders 4 path in a stacked AreaChart": "open",
+    "AreaChart > Renders 2 path in simple AreaChart": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 2 path in simple AreaChart"
+    },
+    "AreaChart > Renders 1 dot when data only have one element": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 1 dot when data only have one element"
+    },
+    "AreaChart > Renders no path when dataKey does not match the source data": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders no path when dataKey does not match the source data"
+    },
+    "AreaChart > Renders customized active dot when activeDot is set to be a ReactElement": {
+      "excluded": "An element as activeDot, which Recharts clones. No chart of shadcn has one: activeDot takes true, false or the look of the circle."
+    },
+    "AreaChart > Renders customized active dot when activeDot is set to be a function": {
+      "excluded": "A function as activeDot. No chart of shadcn has one: activeDot takes true, false or the look of the circle."
+    },
+    "AreaChart > Renders 4 path in a stacked AreaChart": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > Renders 4 path in a stacked AreaChart"
+    },
     "AreaChart > Renders a path in a vertical AreaChart": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "AreaChart > renders a stacked percentage chart": "open",
+    "AreaChart > renders a stacked percentage chart": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > renders a stacked percentage chart"
+    },
     "AreaChart > renders a stacked chart when x-axis is of type number": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "AreaChart > renders a stacked chart when stackId is a number": "open",
+    "AreaChart > renders a stacked chart when stackId is a number": {
+      "ported": "packages/ui/test/browser/chart-geometry.test.ts > Chart geometry > curves > renders a stacked chart when stackId is a number"
+    },
     "AreaChart > Renders dots and labels when dot is set to true": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -33,10 +49,18 @@
     "AreaChart > <AreaChart /> + Brush > should only show the first data when the brush travelers all moved to the left": {
       "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
     },
-    "AreaChart > AreaChart layout context > should provide viewBox": "open",
-    "AreaChart > AreaChart layout context > should provide clipPathId": "open",
-    "AreaChart > AreaChart layout context > should provide width": "open",
-    "AreaChart > AreaChart layout context > should provide height": "open",
+    "AreaChart > AreaChart layout context > should provide viewBox": {
+      "excluded": "The place of the plot, the size, the margin or the SVG root, handed to components of users by a hook or a ref. There is no hook and no SVG root. The place of the plot is asserted by \"lines have the size of the plot\"."
+    },
+    "AreaChart > AreaChart layout context > should provide clipPathId": {
+      "excluded": "Asserts an id that React makes up or passes on for a clip path. There is no clip path with an id here."
+    },
+    "AreaChart > AreaChart layout context > should provide width": {
+      "excluded": "The place of the plot, the size, the margin or the SVG root, handed to components of users by a hook or a ref. There is no hook and no SVG root. The place of the plot is asserted by \"lines have the size of the plot\"."
+    },
+    "AreaChart > AreaChart layout context > should provide height": {
+      "excluded": "The place of the plot, the size, the margin or the SVG root, handed to components of users by a hook or a ref. There is no hook and no SVG root. The place of the plot is asserted by \"lines have the size of the plot\"."
+    },
     "AreaChart > Renders null points as 0 if stacked and connectNulls is true": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },

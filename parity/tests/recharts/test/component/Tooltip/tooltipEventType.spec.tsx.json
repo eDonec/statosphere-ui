@@ -1,16 +1,24 @@
 {
   "source": "test/component/Tooltip/tooltipEventType.spec.tsx",
   "cases": {
-    "tooltipEventType > basic assumptions in BarChart > trigger=hover > should not display any tooltip before user interaction": "open",
-    "tooltipEventType > basic assumptions in BarChart > trigger=hover > should render chart area": "open",
+    "tooltipEventType > basic assumptions in BarChart > trigger=hover > should not display any tooltip before user interaction": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > Without an event, the tooltip wrapper is rendered but not visible"
+    },
+    "tooltipEventType > basic assumptions in BarChart > trigger=hover > should render chart area": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > should display cursor inside of the chart"
+    },
     "tooltipEventType > basic assumptions in BarChart > trigger=click > should not display any tooltip before user interaction": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "tooltipEventType > basic assumptions in BarChart > trigger=click > should render chart area": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "tooltipEventType > basic assumptions in BarChart > trigger=undefined > should not display any tooltip before user interaction": "open",
-    "tooltipEventType > basic assumptions in BarChart > trigger=undefined > should render chart area": "open",
+    "tooltipEventType > basic assumptions in BarChart > trigger=undefined > should not display any tooltip before user interaction": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > Without an event, the tooltip wrapper is rendered but not visible"
+    },
+    "tooltipEventType > basic assumptions in BarChart > trigger=undefined > should render chart area": {
+      "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > should display cursor inside of the chart"
+    },
     "tooltipEventType > basic assumptions in RadialBarChart > trigger=hover > should not display any tooltip before user interaction": "open",
     "tooltipEventType > basic assumptions in RadialBarChart > trigger=hover > should render chart area": "open",
     "tooltipEventType > basic assumptions in RadialBarChart > trigger=click > should not display any tooltip before user interaction": {
@@ -121,10 +129,18 @@
     "tooltipEventType > basic assumptions in RadialBarChart with shared=false > trigger=undefined > should render chart area": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "tooltipEventType > axis in BarChart > trigger=hover > should display tooltip when hovering over chart area, and hide it on mouse out": "open",
-    "tooltipEventType > axis in BarChart > trigger=hover > should not react to mouse clicks": "open",
-    "tooltipEventType > axis in BarChart > trigger=undefined > should display tooltip when hovering over chart area, and hide it on mouse out": "open",
-    "tooltipEventType > axis in BarChart > trigger=undefined > should not react to mouse clicks": "open",
+    "tooltipEventType > axis in BarChart > trigger=hover > should display tooltip when hovering over chart area, and hide it on mouse out": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > should render the Tooltip only while in the chart"
+    },
+    "tooltipEventType > axis in BarChart > trigger=hover > should not react to mouse clicks": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > should not react to mouse clicks"
+    },
+    "tooltipEventType > axis in BarChart > trigger=undefined > should display tooltip when hovering over chart area, and hide it on mouse out": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > should render the Tooltip only while in the chart"
+    },
+    "tooltipEventType > axis in BarChart > trigger=undefined > should not react to mouse clicks": {
+      "ported": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > should not react to mouse clicks"
+    },
     "tooltipEventType > axis in BarChart > trigger=click > should display tooltip when clicking anywhere on the chart, and keep it there when clicking again": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },

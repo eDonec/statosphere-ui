@@ -1,7 +1,11 @@
 {
   "source": "test-vr/tests/www/BarAlign.spec-vr.tsx",
   "cases": {
-    "CustomBandScaleExample": "open",
-    "CustomBandScaleExample - left aligned": "open"
+    "CustomBandScaleExample": {
+      "excluded": "A scale of the author's own. No chart of shadcn has one."
+    },
+    "CustomBandScaleExample - left aligned": {
+      "excluded": "A scale of the author's own. No chart of shadcn has one."
+    }
   }
 }

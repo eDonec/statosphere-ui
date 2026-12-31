@@ -2,6 +2,7 @@ export { default as ChartPieDonutActive } from "../../../../../../apps/www/src/c
 export { default as ChartPieDonutText } from "../../../../../../apps/www/src/charts/chart-pie-donut-text";
 export { default as ChartPieDonut } from "../../../../../../apps/www/src/charts/chart-pie-donut";
 export { default as ChartPieInteractive } from "../../../../../../apps/www/src/charts/chart-pie-interactive";
+export { default as ChartPieLabelCustom } from "../../../../../../apps/www/src/charts/chart-pie-label-custom";
 export { default as ChartPieLabelList } from "../../../../../../apps/www/src/charts/chart-pie-label-list";
 export { default as ChartPieLabel } from "../../../../../../apps/www/src/charts/chart-pie-label";
 export { default as ChartPieLegend } from "../../../../../../apps/www/src/charts/chart-pie-legend";

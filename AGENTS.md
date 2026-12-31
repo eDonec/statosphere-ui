@@ -18,7 +18,7 @@ shadcn/ui for StatoSphere: the same components, looks and names, as HTML and CSS
 | Path | Holds |
 | --- | --- |
 | `docs/conventions.md` | How a component is written. Read it before you write one |
-| `docs/plan.md`, `docs/exclusions/`, `docs/tests.md`, `docs/parallel.md`, `docs/release.md` | What is built, what is not, how tests are ported, how several work at once, how the packages are published |
+| `docs/plan.md`, `docs/exclusions/`, `docs/tests.md`, `docs/parallel.md`, `docs/release.md` | What is built, what is not, how tests are ported, how several work at once, how the packages and the website are published |
 | `packages/ui` | `@statosphere/ui`: components, behaviours, icons, styles. Browser tests in `test/` |
 | `packages/cli`, `packages/helpers` | The command line and the helpers |
 | `apps/www` | The website, with the examples |

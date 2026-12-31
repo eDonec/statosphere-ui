@@ -1,7 +1,7 @@
-import { type SonnerAction, type SonnerClassNames, type SonnerContent, type SonnerPosition, type SonnerRoom, type SonnerSettings, type SonnerToast, ended, enter } from "./sonner.ts";
-import { styleText } from "./style.ts";
-import { keepOnTop } from "./top-layer.ts";
-import { write } from "./write.ts";
+import { type SonnerAction, type SonnerClassNames, type SonnerContent, type SonnerPosition, type SonnerRoom, type SonnerSettings, type SonnerToast, ended, enter } from "./sonner";
+import { styleText } from "./style";
+import { keepOnTop } from "./top-layer";
+import { write } from "./write";
 
 export interface SonnerRow extends Omit<SonnerToast, "style" | "cancelButtonStyle" | "actionButtonStyle"> {
   style: string;

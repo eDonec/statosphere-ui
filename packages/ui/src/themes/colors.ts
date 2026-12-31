@@ -1,4 +1,4 @@
-import { type Shade, tailwindColors } from "./tailwind-colors.ts";
+import { type Shade, tailwindColors } from "./tailwind-colors";
 
 export const colorFormats = ["className", "hex", "rgb", "hsl", "oklch", "var"] as const;
 export type ColorFormat = (typeof colorFormats)[number];

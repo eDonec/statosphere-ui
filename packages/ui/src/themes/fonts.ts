@@ -1,4 +1,4 @@
-import { FONT_DEFINITIONS, type FontDefinition } from "./font-definitions.ts";
+import { FONT_DEFINITIONS, type FontDefinition } from "./font-definitions";
 
 const item = (role: "body" | "heading") => (definition: FontDefinition) => ({
   name: role === "body" ? `font-${definition.name}` : `font-heading-${definition.name}`,

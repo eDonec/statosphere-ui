@@ -1,5 +1,5 @@
-import { type ToastObject, type ToastRoom, type ToastUpdate, enter } from "./toast.ts";
-import { keepOnTop } from "./top-layer.ts";
+import { type ToastObject, type ToastRoom, type ToastUpdate, enter } from "./toast";
+import { keepOnTop } from "./top-layer";
 
 interface Timer {
   run?: ReturnType<typeof setTimeout> | undefined;

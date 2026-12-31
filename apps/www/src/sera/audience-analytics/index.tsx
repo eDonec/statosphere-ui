@@ -4,6 +4,7 @@ import { Demographics } from "./demographics"
 import { MetricsGrid } from "./metrics-grid"
 import { PreviewHeader } from "./preview-header"
 import { TopEditorial } from "./top-editorial"
+import { TrafficOverview } from "./traffic-overview"
 
 export function AudienceAnalytics() {
   return (
@@ -12,7 +13,8 @@ export function AudienceAnalytics() {
       <Separator class="hidden sm:block" />
       <div class="container grid grid-cols-12 gap-(--gap) py-(--gap)">
         <MetricsGrid />
-        <Demographics class="col-span-full" />
+        <TrafficOverview class="col-span-full md:col-span-6 lg:col-span-8" />
+        <Demographics class="col-span-full md:col-span-6 lg:col-span-4" />
         <TopEditorial class="col-span-full" />
       </div>
     </div>

@@ -30,7 +30,7 @@ export function Demographics({ ...props }: Props<"div">) {
         <CardTitle class="text-2xl">Demographics</CardTitle>
         <CardDescription>Reader Profile</CardDescription>
       </CardHeader>
-      <CardContent class="grid gap-10 md:grid-cols-2">
+      <CardContent class="flex flex-col gap-10">
         {DEMOGRAPHIC_DATA.map((item) => (
           <Progress
             key={item.age}

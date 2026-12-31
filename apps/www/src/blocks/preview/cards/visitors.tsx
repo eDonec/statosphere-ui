@@ -1,11 +1,20 @@
+import { Area, AreaChart, XAxis } from "@statosphere/ui/charts"
+
 import { Badge } from "@statosphere/ui/badge"
 import {
   Card,
   CardAction,
+  CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
 } from "@statosphere/ui/card"
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "@statosphere/ui/chart"
 
 const areaChartData = [
   { month: "January", desktop: 186 },
@@ -15,6 +24,13 @@ const areaChartData = [
   { month: "May", desktop: 209 },
   { month: "June", desktop: 214 },
 ]
+
+const areaChartConfig = {
+  desktop: {
+    label: "Desktop",
+    color: "var(--chart-1)",
+  },
+} satisfies ChartConfig
 
 const latestVisitors = areaChartData[areaChartData.length - 1]?.desktop ?? 0
 const previousVisitors =
@@ -27,7 +43,7 @@ const trendPrefix = trendPercent > 0 ? "+" : ""
 
 export function Visitors() {
   return (
-    <Card>
+    <Card class="pb-0">
       <CardHeader>
         <CardTitle>Visitors</CardTitle>
         <CardDescription>Last 6 months </CardDescription>
@@ -38,6 +54,36 @@ export function Visitors() {
           </Badge>
         </CardAction>
       </CardHeader>
+      <CardContent class="px-0">
+        <ChartContainer config={areaChartConfig} class="h-48 w-full">
+          <AreaChart
+            accessibilityLayer
+            data={areaChartData}
+            margin={{ left: 0, right: 0, top: 6, bottom: 0 }}
+          >
+            <XAxis
+              dataKey="month"
+              tickLine={false}
+              hide
+              axisLine={false}
+              tickMargin={6}
+              tickFormatter={(value) => String(value).slice(0, 3)}
+            />
+            <ChartTooltip
+              cursor={false}
+              content={<ChartTooltipContent indicator="line" />}
+            />
+            <Area
+              dataKey="desktop"
+              type="natural"
+              fill="var(--color-desktop)"
+              fillOpacity={0.15}
+              stroke="var(--color-desktop)"
+              strokeWidth={2}
+            />
+          </AreaChart>
+        </ChartContainer>
+      </CardContent>
     </Card>
   )
 }

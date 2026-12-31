@@ -132,3 +132,26 @@ jobs:
       - run: npm ci
       - run: node scripts/reference.ts ui
       - run: npm run test:bench
+
+  cli-look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
+      options: --user 1001 --ipc=host --init
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run test:look -w @statosphere/ui-cli
+      - uses: actions/upload-artifact@v5
+        if: failure()
+        with:
+          name: results-cli-look
+          path: test-results/look

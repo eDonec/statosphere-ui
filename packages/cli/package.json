@@ -78,6 +78,7 @@
     "lint": "biome check",
     "test": "vitest run",
     "test:cli": "npm run build && vitest run --config vitest.cli.config.ts",
+    "test:look": "npm run build && playwright test",
     "prepack": "npm run build"
   },
   "devDependencies": {

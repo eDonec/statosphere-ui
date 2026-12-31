@@ -34,6 +34,8 @@ npm run check -w @statosphere/ui-cli
 npm run lint -w @statosphere/ui-cli
 npm test -w @statosphere/ui-cli
 npm run test:cli -w @statosphere/ui-cli
+npx playwright install chromium
+npm run test:look -w @statosphere/ui-cli
 ```
 
 `test:cli` needs `pnpm`, and no `package.json` with another `packageManager` in a folder above.

@@ -255,6 +255,22 @@ describe("applyRtlMapping", () => {
     )
   })
 
+  it("leaves the left of an arrow whose place is measured from the left", () => {
+    const arrow = "left-[calc(var(--arrow-x,50%)-5px)] data-[side=inline-end]:left-auto data-[side=inline-start]:-right-1"
+    expect(applyRtlMapping(arrow)).toBe(arrow)
+  })
+
+  it("leaves the sides of a drawer, which goes where its swipe goes", () => {
+    for (const name of [
+      "data-[swipe-direction=left]:left-0",
+      "data-[swipe-direction=right]:right-0",
+      "data-[swipe-direction=right]:origin-right",
+      "data-[swipe-direction=left]:after:right-full",
+    ]) {
+      expect(applyRtlMapping(name)).toBe(name)
+    }
+  })
+
   it("does not transform positioning classes inside physical side variants", () => {
     expect(applyRtlMapping("data-[side=left]:-right-1")).toBe(
       "data-[side=left]:-right-1"

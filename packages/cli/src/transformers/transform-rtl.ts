@@ -91,6 +91,7 @@ function getSideMappings(style?: string) {
   return style?.startsWith("ui-sdk-") ? RTL_SIDE_PROP_MAPPINGS_UI_SDK : RTL_SIDE_PROP_MAPPINGS;
 }
 
+const PHYSICAL_SWIPE = /data-\[swipe-direction=(?:left|right)\]/;
 const POSITIONING_PREFIXES = ["-left-", "-right-", "left-", "right-"];
 
 export const transformRtl: Transformer = (code, { config }) =>
@@ -110,6 +111,7 @@ function stripQuotes(str: string) {
 }
 
 export function applyRtlMapping(input: string) {
+  const isMeasuredFromLeft = input.includes("var(--arrow-x");
   return input
     .split(" ")
     .flatMap((className) => {
@@ -122,7 +124,7 @@ export function applyRtlMapping(input: string) {
       }
       const [variant, value, modifier] = splitClassName(className);
 
-      if (!value) {
+      if (!value || (variant && PHYSICAL_SWIPE.test(variant))) {
         return [className];
       }
 
@@ -162,7 +164,7 @@ export function applyRtlMapping(input: string) {
 
       let mappedValue = value;
       for (const [physical, logical] of RTL_MAPPINGS) {
-        if (isPhysicalSideVariant && POSITIONING_PREFIXES.some((p) => physical.startsWith(p))) {
+        if ((isPhysicalSideVariant || isMeasuredFromLeft) && POSITIONING_PREFIXES.some((p) => physical.startsWith(p))) {
           continue;
         }
 

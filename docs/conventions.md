@@ -205,6 +205,7 @@ An indicator that shows only when ticked is in the page from the start: `<span c
 - `whileOpen` also ends when an open popup leaves the page, because StatoSphere does not run the cleanup of a behaviour then (`docs/upstream/behaviour-in-a-condition.md`).
 - `composing` in `behaviours/while-open.ts` tells a key that belongs to an input method. Every handler of Escape asks it first.
 - A closed popup stays in the page for the duration on the popup itself, 150 ms without one, as in `tw-animate`. A `<dialog>` animates its children, so `lasting()` hands their duration on to it. With reduced motion a popup goes at once, which shadcn's does not.
+- Known limit: a Tooltip or Hover Card whose trigger lies under the pointer while the page loads can stay closed until the pointer leaves and comes back. Firefox sends `pointerover` before the script listens, and `pointermove` in `behaviours/hover.ts` acts only while a wait runs. shadcn's does not open under a pointer at rest either (9 of 9 loads in three engines), but the next movement opened it in 8 of them. To mend it, let the first `pointermove` over a trigger that is closed, not blocked and has had no `pointerover` do what `pointerover` does.
 - The platform gives Escape, the way back of the focus and the order of closing. Check them in the test, do not write them again.
 
 ## Positioning

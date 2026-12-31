@@ -14,6 +14,11 @@ for (const file of readdirSync(folder).filter((name) => name.endsWith(".css")))
   });
 
 for (const file of readdirSync(folder).filter((name) => name.startsWith("style-")))
+  test(`${file} has no rule without a declaration, of which Tailwind warns`, () => {
+    assert.deepEqual([...readFileSync(new URL(file, folder), "utf8").matchAll(/@utility (\S+) \{([\s\S]*?)\n\}/g)].filter(([, , block]) => !/;/.test(block!)).map(([, name]) => name), []);
+  });
+
+for (const file of readdirSync(folder).filter((name) => name.startsWith("style-")))
   test(`${file} has the line heights that a site of shadcn/ui has`, () => {
     const css = readFileSync(new URL(file, folder), "utf8");
     for (const [, name, block] of css.matchAll(/@utility (\S+) \{([\s\S]*?)\n\}/g)) {

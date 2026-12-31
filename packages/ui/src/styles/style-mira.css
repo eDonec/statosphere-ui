@@ -3362,14 +3362,6 @@
   }
 }
 
-@utility cn-code-block-copy-button {
-  @layer components {
-    &:where(.style-mira *) {
-
-    }
-  }
-}
-
 @utility cn-code-block-content {
   @layer components {
     &:where(.style-mira *) {

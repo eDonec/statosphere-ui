@@ -68,6 +68,7 @@ export function utilities(css: string, style: string, whose: "ours" | "shadcn"):
     if (whose === "ours" && name === "cn-sheet-overlay") parts.set("cn-sheet-backdrop", ["&::backdrop {", ...lines.map((line) => `  ${line}`), "}"]);
   });
   return [...parts]
+    .filter(([, lines]) => lines.length > 0)
     .map(
       ([name, lines]) =>
         `@utility ${name} {\n  @layer ${layerOf(name)} {\n    &:where(.${style} *) {\n${lines.map((line) => `      ${line}`).join("\n")}\n    }\n  }\n}\n`,

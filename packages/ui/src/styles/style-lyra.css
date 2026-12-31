@@ -3298,14 +3298,6 @@
   }
 }
 
-@utility cn-code-block-copy-button {
-  @layer components {
-    &:where(.style-lyra *) {
-
-    }
-  }
-}
-
 @utility cn-code-block-content {
   @layer components {
     &:where(.style-lyra *) {

@@ -57,7 +57,7 @@ test("a swatch copies its colour in the chosen format, and both are kept", async
   test.slow();
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/colors/");
-  const values = { className: "red-500", hex: "#ef4444", rgb: "239 68 68", hsl: "0 84.2% 60.2%", oklch: "oklch(0.64 0.21 25)", var: "--color-red-500" };
+  const values = { class: "red-500", hex: "#ef4444", rgb: "239 68 68", hsl: "0 84.2% 60.2%", oklch: "oklch(0.64 0.21 25)", var: "--color-red-500" };
   for (const [format, value] of Object.entries(values)) {
     await page.locator("#red").getByRole("combobox", { name: "Format" }).click();
     await choose(page.getByRole("option", { name: new RegExp(`^${format} `) }));

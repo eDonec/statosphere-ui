@@ -79,11 +79,12 @@ const ACCEPTED: { places: RegExp; expected: RegExp; found: RegExp; reason: strin
   },
 ]
 
-const GIVEN_BY_THE_AUTHOR = /: (?:look|extra|dayLook|containerClassName|labelClass|own\.\w+|names\.\w+|classes\.\w+|classNames\??\.\w+|toast\..+)$/
+const GIVEN_BY_THE_AUTHOR = /: (?:look|extra|dayLook|containerClassName|labelClass|given|own\.\w+|names\.\w+|classes\.\w+|classNames\??\.\w+|toast\..+)$/
 const WITHOUT_A_LOOK = [
   "lib/modal: cn(...looks).match(/\\S*duration-\\S+/g)",
   'lib/placement: (side === "top" || side === "bottom" ? across : down)[align]',
   "ui/calendar.tsx: days[at]",
+  "ui/charts/bar.tsx: box.class",
 ]
 
 const used = new Set<number>()

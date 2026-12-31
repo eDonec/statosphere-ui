@@ -1,17 +1,47 @@
 {
   "source": "test-vr/tests/ResponsiveContainer.spec-vr.tsx",
   "cases": {
-    "ResponsiveContainer with hardcoded width and height": "open",
-    "should render at 100% width and height of a fixed-size parent": "open",
-    "should render at 50% width and height of a fixed-size parent": "open",
-    "should respect dimensions of a flexbox parent": "open",
-    "should respect dimensions of a grid parent": "open",
-    "should handle mixed fixed and percentage sizing": "open",
-    "should calculate height based on aspect ratio": "open",
-    "should respect width in a tall container when aspect is set": "open",
-    "aspect ratio should be overridden by maxHeight": "open",
-    "should respect minWidth with aspect ratio": "open",
-    "should create a square chart that overflows a wide screen": "open",
-    "should create a square chart without width or height specified": "open"
+    "ResponsiveContainer with hardcoded width and height": {
+      "covered": [
+        "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > takes a fixed width and height",
+        "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > is 16 to 9 and as wide as its parent without a class"
+      ]
+    },
+    "should render at 100% width and height of a fixed-size parent": {
+      "covered": [
+        "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > takes a fixed width and height",
+        "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > is 16 to 9 and as wide as its parent without a class"
+      ]
+    },
+    "should render at 50% width and height of a fixed-size parent": {
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > takes a share of a parent with a size"
+    },
+    "should respect dimensions of a flexbox parent": {
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > fills what a flex row leaves"
+    },
+    "should respect dimensions of a grid parent": {
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > fills its place in a grid"
+    },
+    "should handle mixed fixed and percentage sizing": {
+      "excluded": "The size of ChartContainer is that of its classes. It has no props for a size, a ratio or a delay, and nothing is measured in the browser."
+    },
+    "should calculate height based on aspect ratio": {
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > is 16 to 9 and as wide as its parent without a class"
+    },
+    "should respect width in a tall container when aspect is set": {
+      "excluded": "The size of ChartContainer is that of its classes. It has no props for a size, a ratio or a delay, and nothing is measured in the browser."
+    },
+    "aspect ratio should be overridden by maxHeight": {
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > stays square under the greatest height"
+    },
+    "should respect minWidth with aspect ratio": {
+      "excluded": "The size of ChartContainer is that of its classes. It has no props for a size, a ratio or a delay, and nothing is measured in the browser."
+    },
+    "should create a square chart that overflows a wide screen": {
+      "excluded": "The size of ChartContainer is that of its classes. It has no props for a size, a ratio or a delay, and nothing is measured in the browser."
+    },
+    "should create a square chart without width or height specified": {
+      "excluded": "The size of ChartContainer is that of its classes. It has no props for a size, a ratio or a delay, and nothing is measured in the browser."
+    }
   }
 }

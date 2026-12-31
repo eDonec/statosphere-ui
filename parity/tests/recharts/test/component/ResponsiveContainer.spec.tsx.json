@@ -1,37 +1,89 @@
 {
   "source": "test/component/ResponsiveContainer.spec.tsx",
   "cases": {
-    "<ResponsiveContainer /> > Render a wrapper container in ResponsiveContainer": "open",
-    "<ResponsiveContainer /> > Renders with minHeight and minWidth when provided": "open",
-    "<ResponsiveContainer /> > Renders the component inside": "open",
-    "<ResponsiveContainer /> > should ignore height completely if aspect+width are defined": "open",
-    "<ResponsiveContainer /> > should calculate width from aspect+height if width=0": "open",
-    "<ResponsiveContainer /> > Preserves aspect ratio when oversized": "open",
-    "<ResponsiveContainer /> > Preserves aspect ratio when undersized": "open",
-    "<ResponsiveContainer /> > Renders without an id attribute when not passed": "open",
-    "<ResponsiveContainer /> > Renders with id attribute when passed": "open",
-    "<ResponsiveContainer /> > should resize when ResizeObserver notify a change": "open",
-    "<ResponsiveContainer /> > should resize when debounced": "open",
+    "<ResponsiveContainer /> > Render a wrapper container in ResponsiveContainer": {
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > is 16 to 9 and as wide as its parent without a class"
+    },
+    "<ResponsiveContainer /> > Renders with minHeight and minWidth when provided": {
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > is never less than the least width and height"
+    },
+    "<ResponsiveContainer /> > Renders the component inside": {
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > is 16 to 9 and as wide as its parent without a class"
+    },
+    "<ResponsiveContainer /> > should ignore height completely if aspect+width are defined": {
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > is 16 to 9 and as wide as its parent without a class"
+    },
+    "<ResponsiveContainer /> > should calculate width from aspect+height if width=0": {
+      "excluded": "The size of ChartContainer is that of its classes. It has no props for a size, a ratio or a delay, and nothing is measured in the browser."
+    },
+    "<ResponsiveContainer /> > Preserves aspect ratio when oversized": {
+      "covered": [
+        "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > is 16 to 9 and as wide as its parent without a class",
+        "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > follows its parent without a script of its own"
+      ]
+    },
+    "<ResponsiveContainer /> > Preserves aspect ratio when undersized": {
+      "covered": [
+        "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > is 16 to 9 and as wide as its parent without a class",
+        "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > follows its parent without a script of its own"
+      ]
+    },
+    "<ResponsiveContainer /> > Renders without an id attribute when not passed": {
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > names its colours after the id, or a name of its own, and passes class, style and other attributes on"
+    },
+    "<ResponsiveContainer /> > Renders with id attribute when passed": {
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > names its colours after the id, or a name of its own, and passes class, style and other attributes on"
+    },
+    "<ResponsiveContainer /> > should resize when ResizeObserver notify a change": {
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > follows its parent without a script of its own"
+    },
+    "<ResponsiveContainer /> > should resize when debounced": {
+      "excluded": "The size of ChartContainer is that of its classes. It has no props for a size, a ratio or a delay, and nothing is measured in the browser."
+    },
     "<ResponsiveContainer /> > should call onResize when ResizeObserver notifies one or many changes": {
       "excluded": "Event handlers on chart elements, never used."
     },
-    "<ResponsiveContainer /> > should have a min-width of 0 when no minWidth is set": "open",
-    "<ResponsiveContainer /> > should accept and render the style prop if it is set": "open",
-    "<ResponsiveContainer /> > should accept and render the style prop and any other specified outside of it": "open",
-    "<ResponsiveContainer /> > should have a min-width of 200px when minWidth is 200": "open",
-    "<ResponsiveContainer /> > should render multiple children, even when nested": "open",
+    "<ResponsiveContainer /> > should have a min-width of 0 when no minWidth is set": {
+      "excluded": "The size of ChartContainer is that of its classes. It has no props for a size, a ratio or a delay, and nothing is measured in the browser."
+    },
+    "<ResponsiveContainer /> > should accept and render the style prop if it is set": {
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > names its colours after the id, or a name of its own, and passes class, style and other attributes on"
+    },
+    "<ResponsiveContainer /> > should accept and render the style prop and any other specified outside of it": {
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > names its colours after the id, or a name of its own, and passes class, style and other attributes on"
+    },
+    "<ResponsiveContainer /> > should have a min-width of 200px when minWidth is 200": {
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > is never less than the least width and height"
+    },
+    "<ResponsiveContainer /> > should render multiple children, even when nested": {
+      "excluded": "ChartContainer holds one chart, as in shadcn/ui."
+    },
     "<ResponsiveContainer /> > should not re-create ResizeObserver when onResize function instance changes": {
       "excluded": "Event handlers on chart elements, never used."
     },
-    "<ResponsiveContainer /> > should render children straight, without any detector divs, when width and height are both fixed numbers": "open",
-    "<ResponsiveContainer /> > should warn when aspect is not greater than zero": "open",
-    "<ResponsiveContainer /> > should respect maxHeight when aspect ratio is used": "open",
+    "<ResponsiveContainer /> > should render children straight, without any detector divs, when width and height are both fixed numbers": {
+      "excluded": "The size of ChartContainer is that of its classes. It has no props for a size, a ratio or a delay, and nothing is measured in the browser."
+    },
+    "<ResponsiveContainer /> > should warn when aspect is not greater than zero": {
+      "excluded": "The size of ChartContainer is that of its classes. It has no props for a size, a ratio or a delay, and nothing is measured in the browser."
+    },
+    "<ResponsiveContainer /> > should respect maxHeight when aspect ratio is used": {
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > stays square under the greatest height"
+    },
     "<ResponsiveContainer /> > should not re-render child if container size has not changed": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
     },
-    "<ResponsiveContainer /> > should expose container div via forwardRef": "open",
-    "<ResponsiveContainer /> > Renders with id attribute when passed as a number": "open",
-    "<ResponsiveContainer /> > Renders with minHeight and minWidth as percentages when provided": "open",
-    "<ResponsiveContainer /> > should render with custom className": "open"
+    "<ResponsiveContainer /> > should expose container div via forwardRef": {
+      "excluded": "A ref is `$ref` with the attribute `ref` of the element, for every component. `ChartContainer` passes it on like any other attribute."
+    },
+    "<ResponsiveContainer /> > Renders with id attribute when passed as a number": {
+      "excluded": "The size of ChartContainer is that of its classes. It has no props for a size, a ratio or a delay, and nothing is measured in the browser."
+    },
+    "<ResponsiveContainer /> > Renders with minHeight and minWidth as percentages when provided": {
+      "excluded": "The size of ChartContainer is that of its classes. It has no props for a size, a ratio or a delay, and nothing is measured in the browser."
+    },
+    "<ResponsiveContainer /> > should render with custom className": {
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > names its colours after the id, or a name of its own, and passes class, style and other attributes on"
+    }
   }
 }

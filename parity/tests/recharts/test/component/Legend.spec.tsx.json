@@ -7,11 +7,21 @@
     "<Legend /> > custom content as a react element > should render result in a portal": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<Legend /> > custom content as a react element > should render a custom component wrapped legend": "open",
-    "<Legend /> > custom content as a react element > should inject extra sneaky props - but none of them are actual HTML props so they get ignored by React": "open",
-    "<Legend /> > content as a function > should render result": "open",
-    "<Legend /> > content as a function > should pass parameters to the function": "open",
-    "<Legend /> > content as a React Component > should render result": "open",
+    "<Legend /> > custom content as a react element > should render a custom component wrapped legend": {
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartLegend > shows content of any kind, and a series whose data are not there"
+    },
+    "<Legend /> > custom content as a react element > should inject extra sneaky props - but none of them are actual HTML props so they get ignored by React": {
+      "excluded": "`content` of ChartLegend is an element, as in shadcn/ui, and gets nothing passed. ChartLegendContent reads the series of the chart itself."
+    },
+    "<Legend /> > content as a function > should render result": {
+      "excluded": "`content` of ChartLegend is an element, as in shadcn/ui, and gets nothing passed. ChartLegendContent reads the series of the chart itself."
+    },
+    "<Legend /> > content as a function > should pass parameters to the function": {
+      "excluded": "`content` of ChartLegend is an element, as in shadcn/ui, and gets nothing passed. ChartLegendContent reads the series of the chart itself."
+    },
+    "<Legend /> > content as a React Component > should render result": {
+      "excluded": "`content` of ChartLegend is an element, as in shadcn/ui, and gets nothing passed. ChartLegendContent reads the series of the chart itself."
+    },
     "<Legend /> > as a child of LineChart > Renders `strokeDasharray` (if present) in Legend when iconType is set to `plainline`": {
       "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
     },
@@ -21,8 +31,15 @@
     "<Legend /> > as a child of LineChart > Renders name value of siblings when dataKey is a function": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<Legend /> > as a child of LineChart > Legend defaults are read correctly": "open",
-    "<Legend /> > as a child of LineChart > should render one line legend item for each Line, with default class and style attributes": "open",
+    "<Legend /> > as a child of LineChart > Legend defaults are read correctly": {
+      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+    },
+    "<Legend /> > as a child of LineChart > should render one line legend item for each Line, with default class and style attributes": {
+      "covered": [
+        "packages/ui/test/browser/chart-wrapper.test.ts > ChartLegend > names each series by its label, sorted, in its colour or with its icon",
+        "packages/ui/test/browser/chart-wrapper.test.ts > ChartLegend > stands above with verticalAlign, takes the classes of both parts, and leaves icons out with hideIcon"
+      ]
+    },
     "<Legend /> > as a child of LineChart > should render a legend item even if the dataKey does not match anything from the data": "open",
     "<Legend /> > as a child of LineChart > should change color and className of hidden Line": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
@@ -30,12 +47,18 @@
     "<Legend /> > as a child of LineChart > should have a default inactive Line legend color": {
       "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
     },
-    "<Legend /> > as a child of LineChart > should render one empty legend item if Line has no dataKey": "open",
+    "<Legend /> > as a child of LineChart > should render one empty legend item if Line has no dataKey": {
+      "excluded": "`dataKey` is required, and the types say so."
+    },
     "<Legend /> > as a child of LineChart > should set legend item from `name` prop on Line, and update it after rerender": "open",
     "<Legend /> > as a child of LineChart > should not implicitly read `name` and `fill` properties from the data array": "open",
-    "<Legend /> > as a child of LineChart > should disappear after Line element is removed": "open",
+    "<Legend /> > as a child of LineChart > should disappear after Line element is removed": {
+      "excluded": "The series of a chart are fixed when the site is built."
+    },
     "<Legend /> > as a child of LineChart > should update legend if Line data changes": "open",
-    "<Legend /> > as a child of LineChart > should pass parameters to the Component": "open",
+    "<Legend /> > as a child of LineChart > should pass parameters to the Component": {
+      "excluded": "`content` of ChartLegend is an element, as in shadcn/ui, and gets nothing passed. ChartLegendContent reads the series of the chart itself."
+    },
     "<Legend /> > as a child of LineChart > should render legend labels": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -81,24 +104,47 @@
     "<Legend /> > as a child of LineChart when data is passed to Line child instead of the root > should render labels": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<Legend /> > as a child of BarChart > should render one rect legend item for each Bar, with default class and style attributes": "open",
-    "<Legend /> > as a child of BarChart > should not render items with a type of `none`": "open",
-    "<Legend /> > as a child of BarChart > should push away Bars to make space": "open",
-    "<Legend /> > as a child of BarChart > should render a legend item even if the dataKey does not match anything from the data": "open",
+    "<Legend /> > as a child of BarChart > should render one rect legend item for each Bar, with default class and style attributes": {
+      "covered": [
+        "packages/ui/test/browser/chart-wrapper.test.ts > ChartLegend > names each series by its label, sorted, in its colour or with its icon",
+        "packages/ui/test/browser/chart-wrapper.test.ts > ChartLegend > stands above with verticalAlign, takes the classes of both parts, and leaves icons out with hideIcon"
+      ]
+    },
+    "<Legend /> > as a child of BarChart > should not render items with a type of `none`": {
+      "excluded": "No series has `legendType`. shadcn/ui names it nowhere."
+    },
+    "<Legend /> > as a child of BarChart > should push away Bars to make space": {
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartLegend > stands below the plot and takes its room from it"
+    },
+    "<Legend /> > as a child of BarChart > should render a legend item even if the dataKey does not match anything from the data": {
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartLegend > shows content of any kind, and a series whose data are not there"
+    },
     "<Legend /> > as a child of BarChart > should change color and className of hidden Bar": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "<Legend /> > as a child of BarChart > should have a default inactive Bar legend color": {
       "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
     },
-    "<Legend /> > as a child of BarChart > should render one empty legend item if Bar has no dataKey": "open",
+    "<Legend /> > as a child of BarChart > should render one empty legend item if Bar has no dataKey": {
+      "excluded": "`dataKey` is required, and the types say so."
+    },
     "<Legend /> > as a child of BarChart > should set legend item from `name` prop on Bar, and update it after rerender": "open",
-    "<Legend /> > as a child of BarChart > should not implicitly read `name` and `fill` properties from the data array": "open",
-    "<Legend /> > as a child of BarChart > should disappear after Bar element is removed": "open",
+    "<Legend /> > as a child of BarChart > should not implicitly read `name` and `fill` properties from the data array": {
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartLegend > does not read name and fill from the rows of a bar chart"
+    },
+    "<Legend /> > as a child of BarChart > should disappear after Bar element is removed": {
+      "excluded": "The series of a chart are fixed when the site is built."
+    },
     "<Legend /> > as a child of BarChart > should update legend if Bar data changes": "open",
-    "<Legend /> > as a child of BarChart > wrapper props > should provide default props": "open",
-    "<Legend /> > as a child of BarChart > wrapper props > should change width and height based on chart width and height and margin and bounding box size": "open",
-    "<Legend /> > as a child of BarChart > wrapper props > should change width and height based on explicit Legend props": "open",
+    "<Legend /> > as a child of BarChart > wrapper props > should provide default props": {
+      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+    },
+    "<Legend /> > as a child of BarChart > wrapper props > should change width and height based on chart width and height and margin and bounding box size": {
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartLegend > stands below the plot and takes its room from it"
+    },
+    "<Legend /> > as a child of BarChart > wrapper props > should change width and height based on explicit Legend props": {
+      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+    },
     "<Legend /> > as a child of BarChart > wrapper props > should append wrapperStyle": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -126,26 +172,66 @@
     "<Legend /> > as a child of BarChart > wrapper props > should calculate position if wrapperStyle is missing left and right": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<Legend /> > as a child of BarChart > wrapper props > test cases should be complete and unique": "open",
-    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=center, verticalAlign=top, layout=horizontal": "open",
-    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=left, verticalAlign=top, layout=horizontal": "open",
-    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=right, verticalAlign=top, layout=horizontal": "open",
-    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=center, verticalAlign=bottom, layout=horizontal": "open",
-    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=left, verticalAlign=bottom, layout=horizontal": "open",
-    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=right, verticalAlign=bottom, layout=horizontal": "open",
-    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=center, verticalAlign=middle, layout=horizontal": "open",
-    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=left, verticalAlign=middle, layout=horizontal": "open",
-    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=right, verticalAlign=middle, layout=horizontal": "open",
-    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=center, verticalAlign=top, layout=vertical": "open",
-    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=left, verticalAlign=top, layout=vertical": "open",
-    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=right, verticalAlign=top, layout=vertical": "open",
-    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=center, verticalAlign=bottom, layout=vertical": "open",
-    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=left, verticalAlign=bottom, layout=vertical": "open",
-    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=right, verticalAlign=bottom, layout=vertical": "open",
-    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=center, verticalAlign=middle, layout=vertical": "open",
-    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=left, verticalAlign=middle, layout=vertical": "open",
-    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=right, verticalAlign=middle, layout=vertical": "open",
-    "<Legend /> > as a child of BarChart > offset calculation > should reduce vertical offset by the height of legend": "open",
+    "<Legend /> > as a child of BarChart > wrapper props > test cases should be complete and unique": {
+      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+    },
+    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=center, verticalAlign=top, layout=horizontal": {
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartLegend > stands above with verticalAlign, takes the classes of both parts, and leaves icons out with hideIcon"
+    },
+    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=left, verticalAlign=top, layout=horizontal": {
+      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+    },
+    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=right, verticalAlign=top, layout=horizontal": {
+      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+    },
+    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=center, verticalAlign=bottom, layout=horizontal": {
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartLegend > stands below the plot and takes its room from it"
+    },
+    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=left, verticalAlign=bottom, layout=horizontal": {
+      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+    },
+    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=right, verticalAlign=bottom, layout=horizontal": {
+      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+    },
+    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=center, verticalAlign=middle, layout=horizontal": {
+      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+    },
+    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=left, verticalAlign=middle, layout=horizontal": {
+      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+    },
+    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=right, verticalAlign=middle, layout=horizontal": {
+      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+    },
+    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=center, verticalAlign=top, layout=vertical": {
+      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+    },
+    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=left, verticalAlign=top, layout=vertical": {
+      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+    },
+    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=right, verticalAlign=top, layout=vertical": {
+      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+    },
+    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=center, verticalAlign=bottom, layout=vertical": {
+      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+    },
+    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=left, verticalAlign=bottom, layout=vertical": {
+      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+    },
+    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=right, verticalAlign=bottom, layout=vertical": {
+      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+    },
+    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=center, verticalAlign=middle, layout=vertical": {
+      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+    },
+    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=left, verticalAlign=middle, layout=vertical": {
+      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+    },
+    "<Legend /> > as a child of BarChart > wrapper props > should calculate position for align=right, verticalAlign=middle, layout=vertical": {
+      "excluded": "ChartLegend has `verticalAlign` with top and bottom. The legend is as wide as the chart and in its middle, as each legend of shadcn/ui is."
+    },
+    "<Legend /> > as a child of BarChart > offset calculation > should reduce vertical offset by the height of legend": {
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartLegend > stands below the plot and takes its room from it"
+    },
     "<Legend /> > as a child of BarChart > offset calculation > should ignore height of legend if it has verticalAlign == middle": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -200,11 +286,17 @@
     "<Legend /> > as a child of AreaChart > should have a default inactive Area legend color": {
       "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
     },
-    "<Legend /> > as a child of AreaChart > should render one empty legend item if Area has no dataKey": "open",
+    "<Legend /> > as a child of AreaChart > should render one empty legend item if Area has no dataKey": {
+      "excluded": "`dataKey` is required, and the types say so."
+    },
     "<Legend /> > as a child of AreaChart > with `name` prop on Area > should set legend item from `name` prop on Area, and update it after rerender": "open",
-    "<Legend /> > as a child of AreaChart > with `name` prop on Area > should select legend payload": "open",
+    "<Legend /> > as a child of AreaChart > with `name` prop on Area > should select legend payload": {
+      "excluded": "There is no store in the browser. The legend is part of the layout of the page."
+    },
     "<Legend /> > as a child of AreaChart > should not implicitly read `name` and `fill` properties from the data array": "open",
-    "<Legend /> > as a child of AreaChart > should disappear after Area element is removed": "open",
+    "<Legend /> > as a child of AreaChart > should disappear after Area element is removed": {
+      "excluded": "The series of a chart are fixed when the site is built."
+    },
     "<Legend /> > as a child of AreaChart > should update legend if Area data changes": "open",
     "<Legend /> > as a child of AreaChart > legendType symbols > with default color > should render element path.recharts-symbols for legendType circle": {
       "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
@@ -523,7 +615,9 @@
     "<Legend /> > as a child of RadarChart > should have a default inactive Radar legend color": {
       "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
     },
-    "<Legend /> > as a child of RadarChart > should render one empty legend item if Radar has no dataKey": "open",
+    "<Legend /> > as a child of RadarChart > should render one empty legend item if Radar has no dataKey": {
+      "excluded": "`dataKey` is required, and the types say so."
+    },
     "<Legend /> > as a child of RadarChart > should set legend item from `name` prop on Radar, and update it after rerender": "open",
     "<Legend /> > as a child of RadarChart > should not implicitly read `name` and `fill` properties from the data array": "open",
     "<Legend /> > as a child of RadarChart > should disappear after Radar element is removed": "open",
@@ -682,7 +776,9 @@
       "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
     },
     "<Legend /> > as a child of RadialBarChart > should render one legend item for each segment, with no label text, and rect icon with no color, by default": "open",
-    "<Legend /> > as a child of RadialBarChart > should render a legend item even if the dataKey does not match anything from the data": "open",
+    "<Legend /> > as a child of RadialBarChart > should render a legend item even if the dataKey does not match anything from the data": {
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartLegend > shows content of any kind, and a series whose data are not there"
+    },
     "<Legend /> > as a child of RadialBarChart > should use special `name` and `fill` properties from data as legend labels and colors": "open",
     "<Legend /> > as a child of RadialBarChart > should use special `name` and `fill` properties from data as legend labels and colors, even if the dataKey does not match": "open",
     "<Legend /> > as a child of RadialBarChart > should disappear after RadialBar itself is removed": "open",
@@ -804,6 +900,8 @@
     "<Legend /> > legend portal > should render in a custom portal if \"portal\" prop is set": {
       "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
     },
-    "<Legend /> > state integration > should publish its size, and then update it when removed from DOM": "open"
+    "<Legend /> > state integration > should publish its size, and then update it when removed from DOM": {
+      "excluded": "There is no store in the browser. The legend is part of the layout of the page."
+    }
   }
 }

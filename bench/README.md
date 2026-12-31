@@ -77,7 +77,7 @@ The file holds the median and the 95th percentile of each side. `difference` is 
 
 `npm run speed:verify -w bench` records a trace of the browser beside the benchmark, for six components that open something. It prints the benchmark's number, the moment the trace says that frame was handed on for display, and the first picture in which the place of the popup looks different. Run it after `npm run speed`, which builds the pages.
 
-On 31 December 2026, in 60 samples of the first opening on the slowed processor, the frame was handed on 0.4 to 6.2 ms after the benchmark's number, on both sides.
+On 31 December 2026, right after the published run and in the same conditions, 60 samples of the first opening on the slowed processor were traced. The frame was handed on 1.2 to 4.9 ms after the benchmark's number on our side (2.4 in the middle), and 1.0 to 3.9 ms on shadcn's (2.2). An earlier check, drawn by the processor, gave 0.4 to 6.2 ms.
 
 The picture of a dialog or a sheet comes later than the number on both sides, because they fade or slide in and the first frames are faint or at the edge.
 
@@ -116,7 +116,7 @@ npm run bench -w bench
 npm run speed -w bench
 ```
 
-The whole speed run takes one to three hours and needs Linux, because it reads the load from `/proc`. Close everything else: it waits while other programs use more than half a core. Each component is saved in `.tmp/speed-raw` as soon as it is measured.
+The whole speed run takes about an hour and a half and needs Linux, because it reads the load from `/proc`. Close everything else: it waits while other programs use more than half a core. Each component is saved in `.tmp/speed-raw` as soon as it is measured.
 
 | | |
 | --- | --- |

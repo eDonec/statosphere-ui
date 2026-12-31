@@ -1,6 +1,6 @@
 # A fixed list with a function is refused because a live one leaves the function out
 
-Open in 0.12.0, and in the local build 96f417fee.
+Open in 0.12.0, closed in the local build 612ddb422. Delete this report with the version that brings it.
 
 Severity: high. One page decides whether another one builds.
 

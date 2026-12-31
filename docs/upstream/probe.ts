@@ -161,6 +161,32 @@ const probes: Probe[] = [
     see: (on) => on.locator("li b").allTextContents(),
     closed: ["0", "1"],
   },
+  {
+    report: "optional-function-in-a-live-row",
+    files: ([list = "", index = ""]) => ({ "src/list.tsx": list, "src/pages/index.tsx": index }),
+    see: async (on) => {
+      const before = await on.locator("li:not([hidden]) b").allTextContents();
+      await press(on, "Next");
+      return [before, await on.locator("li:not([hidden]) b").allTextContents()];
+    },
+    closed: [["1"], ["2"]],
+  },
+  {
+    report: "passed-on-before-it-arrives",
+    files: ([list = "", index = "", live = ""]) => ({ "src/parts/list.tsx": list, "src/pages/index.tsx": index, "src/pages/live.tsx": live }),
+    see: async (on) => {
+      const before = await on.locator("p").innerText();
+      await press(on, "First");
+      return [before, await on.locator("p").innerText()];
+    },
+    closed: ["1 of 2", "0 of 2"],
+  },
+  {
+    report: "chosen-function-called-with-a-spread",
+    files: ([list = "", index = "", live = ""]) => ({ "src/parts/list.tsx": list, "src/pages/index.tsx": index, "src/pages/live.tsx": live }),
+    see: (on) => on.locator("li b").allTextContents(),
+    closed: ["1", "2"],
+  },
 ];
 
 const codeOf = (report: string) => [...readFileSync(join(reports, `${report}.md`), "utf8").replaceAll("\r\n", "\n").matchAll(/^```(?:tsx?|css)[^\n]*\n([\s\S]*?)^```/gm)].map(([, code = ""]) => code);

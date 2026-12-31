@@ -1,6 +1,6 @@
 # A part between two others passes a prop on before it has received it
 
-Open in the local build 612ddb422.
+Open in the local build 612ddb422, closed in the local build 36ea952ce. Delete this report with the version that brings it.
 
 Severity: high. It blocks `Pie` with `activeIndex` (`chart-pie-interactive`).
 

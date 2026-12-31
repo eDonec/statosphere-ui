@@ -36,6 +36,7 @@ function Tip({ cursor, defaultIndex, offset, children }: { cursor: boolean; defa
   let index = $state(defaultIndex ?? -1);
   let shown = $state(defaultIndex !== undefined);
   let level = $state(-1);
+  let row = $state(Math.max(0, defaultIndex ?? 0));
   const area = $ref<HTMLDivElement>();
   const pane = $ref<HTMLDivElement>();
   const at = $derived(Math.max(0, Math.min(index, data.length - 1)));
@@ -63,12 +64,13 @@ function Tip({ cursor, defaultIndex, offset, children }: { cursor: boolean; defa
     const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
     if (event.key === "Escape") shown = false;
     else if (event.key === "Enter") {
+      index = row;
       level = -1;
       shown = !shown;
     } else if (step) {
       event.preventDefault();
-      if (index + step < 0 || index + step >= data.length) return;
-      index += step;
+      if (row + step < 0 || row + step >= data.length) return;
+      index = row += step;
       level = -1;
       shown = true;
     }
@@ -86,8 +88,9 @@ function Tip({ cursor, defaultIndex, offset, children }: { cursor: boolean; defa
       onPointerLeave={() => (shown = false)}
       onKeyDown={press}
       onFocus={() => {
-        if (index >= 0 || !area.matches(":focus-visible")) return;
-        index = 0;
+        if (!area.matches(":focus-visible")) return;
+        index = row = Math.min(row, data.length - 1);
+        level = -1;
         shown = true;
       }}
       onBlur={() => (shown = false)}

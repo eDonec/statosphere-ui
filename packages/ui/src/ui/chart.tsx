@@ -61,7 +61,7 @@ export type ChartTooltipContentProps = {
   hideLabel?: boolean;
   hideIndicator?: boolean;
   labelClass?: string;
-  labelFormatter?: (value: any, row: Row) => string;
+  labelFormatter?: (value: string, row: Row) => string;
   color?: string;
   nameKey?: string;
   labelKey?: string;
@@ -72,7 +72,7 @@ export function ChartTooltipContent({ class: look, indicator = "dot", hideLabel 
   const { series, labelKey: axisKey = "" } = $use(ChartParts);
   const { data } = $use(ChartData);
   const { index } = $use(ChartPoint);
-  const rows = series.toSorted(byName).map((one) => {
+  const rows = series.map((one) => {
     const item = config[nameKey ?? one.name];
     return { key: one.dataKey, name: item?.label ?? one.name, Icon: item?.icon, color: color ?? one.color };
   });
@@ -81,7 +81,7 @@ export function ChartTooltipContent({ class: look, indicator = "dot", hideLabel 
   const fixed = labelKey === undefined ? null : (config[labelKey]?.label ?? labelKey);
   const row = $derived(data[index] ?? {});
   const value = $derived(fixed ?? names.find(([key]) => key === row[axisKey])?.[1] ?? row[axisKey]);
-  const label = $derived(labelFormatter ? labelFormatter(value, row) : plain(value));
+  const label = $derived(labelFormatter ? labelFormatter(String(value ?? ""), row) : plain(value));
   return (
     <div class={cn("cn-chart-tooltip grid min-w-32 items-start", look)}>
       {!nested && <div class={cn("font-medium", labelClass, hideLabel && "sr-only")}>{label}</div>}

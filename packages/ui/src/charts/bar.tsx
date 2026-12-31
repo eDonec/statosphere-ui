@@ -29,12 +29,14 @@ export function Bar({ dataKey, name = dataKey, stackId, fill = "#000", fillOpaci
 
 const percent = (share: number): string => `${Math.round(share * 1e5) / 1e3}%`;
 
+const clip = ([a, b, c, d]: [number, number, number, number]): string => `clip-path:inset(${a || b ? 0 : "-1px"} 0 ${c || d ? 0 : "-1px"} round ${a}px ${b}px ${c}px ${d}px)`;
+
 function Shape({ at, keys, column, columns, fill, opacity, radius }: { at: number; keys: Key[]; column: number; columns: number; fill: string; opacity?: number; radius: Radius }) {
   const { data } = $use(ChartData);
   const spans = $derived(layout(data, keys).spans[at]!);
   const points = $derived(data.length);
   const even = typeof radius === "number";
-  const cut = even ? undefined : `clip-path:inset(0 round ${radius.map((size) => `${size}px`).join(" ")})`;
+  const cut = even ? undefined : clip(radius);
   return (
     <div class="chart-layer recharts-bar z-3" style={{ "--points": points, "--columns": columns, "--column": column }} aria-hidden="true">
       {spans.map((span, i) => (

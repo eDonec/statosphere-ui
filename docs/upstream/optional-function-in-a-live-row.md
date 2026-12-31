@@ -1,6 +1,6 @@
 # A row with an optional function and a fallback is refused although the page gives the function
 
-Open in the local build 96f417fee.
+Open in 0.12.0 and in the local build 96f417fee.
 
 Severity: high. It blocks `Pie` with `activeIndex`.
 
@@ -35,7 +35,7 @@ The page builds. The list is fixed, `draw` is known at build, and only `hidden` 
 
 SS1001 at `draw({ n })`: "`Item` is a live component and returns what `draw` makes, and the compiler cannot find a function that is given for it. […] No page or component of the site gives it one that it can see." The page does give it one, through `List`.
 
-It makes no difference whether the list is a prop or a `$derived`, or whether the function returns one element or a choice of two.
+The list is not needed: `<Item n={1} on={active === 0} draw={…} />` written in the page is refused too. It makes no difference whether the list is a prop or a `$derived`, or whether the function returns one element or a choice of two.
 
 ## What it blocks
 

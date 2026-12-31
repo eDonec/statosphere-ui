@@ -72,11 +72,13 @@ function Rings({ at, corner, fill, stroke, width, look }: { at: number; corner: 
   return (
     <Layer class={`recharts-radial-bar polar-cut polar-opens z-3 ${look ?? ""}`} style={`--from:${wedge.start}`}>
       <div class={corner > 0 ? "polar-room polar-sweeps" : "contents"} style={swept}>
-        {bands.map((band, i) => (
-          <svg key={i} class={MARK}>
-            <Slab class="recharts-radial-bar-sector" innerRadius={pack(band.inner)} outerRadius={pack(band.outer)} startAngle={turns[i]!.start} endAngle={turns[i]!.end} cornerRadius={corner} fill={colors[i]} stroke={cells[i]?.stroke ?? stroke} strokeWidth={cells[i]?.strokeWidth ?? width} edged={edged} />
-          </svg>
-        ))}
+        <div class={corner > 0 ? "polar-swept" : "contents"}>
+          {bands.map((band, i) => (
+            <svg key={i} class={MARK}>
+              <Slab class="recharts-radial-bar-sector" innerRadius={pack(band.inner)} outerRadius={pack(band.outer)} startAngle={turns[i]!.start} endAngle={turns[i]!.end} cornerRadius={corner} fill={colors[i]} stroke={cells[i]?.stroke ?? stroke} strokeWidth={cells[i]?.strokeWidth ?? width} edged={edged} />
+            </svg>
+          ))}
+        </div>
       </div>
     </Layer>
   );

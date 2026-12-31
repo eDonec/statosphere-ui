@@ -5,8 +5,14 @@ import { variants, type VariantProps } from "../lib/variants";
 import { Separator, type SeparatorProps } from "./separator";
 import type { Render } from "../lib/slot";
 
-export function ItemGroup({ class: look, ...props }: Props<"div">) {
-  return <div role="list" data-slot="item-group" class={cn("cn-item-group group/item-group flex w-full flex-col", look)} {...props} />;
+const Listed = $context(false);
+
+export function ItemGroup({ class: look, children, ...props }: Props<"div">) {
+  return (
+    <div role="list" data-slot="item-group" class={cn("cn-item-group group/item-group flex w-full flex-col", look)} {...props}>
+      <Listed.Provider value={true}>{children}</Listed.Provider>
+    </div>
+  );
 }
 
 export function ItemSeparator({ class: look, ...props }: SeparatorProps) {
@@ -40,9 +46,19 @@ export function Item({
   ...props
 }: Props<"div"> & VariantProps<typeof itemVariants> & { render?: Render }) {
   const own = cn(base, look);
+  const listed = $use(Listed);
+  const role = listed && props.role === undefined ? "listitem" : undefined;
+  if (render && role)
+    return (
+      <div role={role} class="contents">
+        <Slot of={render} data-slot="item" data-variant={variant} data-size={size} {...props} class={`${own} ${looks.variant[variant]} ${looks.size[size]}`}>
+          <Listed.Provider value={false}>{children}</Listed.Provider>
+        </Slot>
+      </div>
+    );
   return (
-    <Slot of={render ?? <div />} data-slot="item" data-variant={variant} data-size={size} {...props} class={`${own} ${looks.variant[variant]} ${looks.size[size]}`}>
-      {children}
+    <Slot of={render ?? <div />} data-slot="item" data-variant={variant} data-size={size} role={role} {...props} class={`${own} ${looks.variant[variant]} ${looks.size[size]}`}>
+      <Listed.Provider value={false}>{children}</Listed.Provider>
     </Slot>
   );
 }

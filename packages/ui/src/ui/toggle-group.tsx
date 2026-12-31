@@ -141,7 +141,7 @@ export function ToggleGroupItem({
       data-spacing={group.spacing}
       {...props}
       value={value || unnamed(id, group.valued)}
-      aria-pressed={group.value.includes(own)}
+      aria-pressed={(group.value ?? []).includes(own)}
       disabled={disabled || group.disabled}
       data-disabled={disabled || undefined}
       class={cn(

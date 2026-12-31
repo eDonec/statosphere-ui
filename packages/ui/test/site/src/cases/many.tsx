@@ -420,3 +420,43 @@ export function ShownTogether() {
     </div>
   );
 }
+
+function Neighbours({ count }: { count: number }) {
+  return (
+    <div>
+      {Array.from({ length: count }, (_, at) => (
+        <>
+          <Label for={`fruit-${at}`}>Fruit {at}</Label>
+          <Select items={choices}><SelectTrigger id={`fruit-${at}`}><SelectValue placeholder="Fruit" /></SelectTrigger><SelectContent><SelectItem value="Apple">Apple</SelectItem></SelectContent></Select>
+          <Label for={`other-${at}`}>Other {at}</Label>
+          <Combobox items={fruits}><ComboboxInput id={`other-${at}`} /><ComboboxContent><ComboboxList><ComboboxItem value="Apple">Apple</ComboboxItem></ComboboxList></ComboboxContent></Combobox>
+        </>
+      ))}
+    </div>
+  );
+}
+
+export function FixedFifty() {
+  return <Neighbours count={50} />;
+}
+
+export function FixedHundred() {
+  return <Neighbours count={100} />;
+}
+
+export function RowsApart() {
+  let rows = $state<number[]>([]);
+  return (
+    <div>
+      <button type="button" onClick={() => (rows = [...rows, rows.length])}>Add</button>
+      <ul>
+        {rows.map((row) => (
+          <li key={row}>
+            <Combobox items={fruits} name={`fruit-${row}`}><ComboboxInput /><ComboboxContent><ComboboxList><ComboboxItem value="Apple">Apple</ComboboxItem></ComboboxList></ComboboxContent></Combobox>
+            <Select items={choices} name={`other-${row}`}><SelectTrigger><SelectValue placeholder="Fruit" /></SelectTrigger><SelectContent><SelectItem value="Apple">Apple</SelectItem></SelectContent></Select>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

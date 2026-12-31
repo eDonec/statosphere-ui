@@ -56,7 +56,12 @@ writeFileSync(
   `${["tailwind.css", "checks.css"].map((file) => readFileSync(join(styles, file), "utf8").trim()).join("\n\n")}\n`,
 );
 cpSync(join(root, "schema"), join(dist, "schema"), { recursive: true });
-writeFileSync(join(dist, "THIRD-PARTY-LICENSES.txt"), collectLicenses(metafile));
+writeFileSync(
+  join(dist, "THIRD-PARTY-LICENSES.txt"),
+  [collectLicenses(metafile), readFileSync(join(root, "../ui/THIRD-PARTY-LICENSES.txt"), "utf8")].join(
+    `\n${"-".repeat(72)}\n\n`,
+  ),
+);
 
 const types = join(dist, "types");
 execFileSync(process.execPath, [findBinary("typescript", "tsc"), "-p", "tsconfig.build.json"], {

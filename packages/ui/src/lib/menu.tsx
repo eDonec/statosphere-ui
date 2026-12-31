@@ -17,7 +17,7 @@ interface Root {
   modal: boolean;
   atCursor: boolean;
   lying: boolean;
-  options: MenuOptions;
+  begin: boolean;
   marks: { [name: `data-${string}` | `aria-${string}`]: string | number | boolean | undefined };
   apart: boolean;
 }
@@ -77,7 +77,7 @@ export function MenuRoot<Given>({
   const named: Named = {};
   return (
     <MenuContext.Provider
-      value={{ id, apart: !!handle, modal: bar?.modal ?? modal, atCursor, lying: orientation === "horizontal", options: { open: (open === undefined && defaultOpen) || undefined }, marks: { "data-still": loopFocus ? undefined : "", "data-plain": highlightItemOnHover ? undefined : "", "data-escape-all": closeParentOnEsc ? "" : undefined } }}
+      value={{ id, apart: !!handle, modal: bar?.modal ?? modal, atCursor, lying: orientation === "horizontal", begin: open === undefined && !!defaultOpen, marks: { "data-still": loopFocus ? undefined : "", "data-plain": highlightItemOnHover ? undefined : "", "data-escape-all": closeParentOnEsc ? "" : undefined } }}
     >
       <Outside.Provider value={id}>
         <MenuTriggerId.Provider value={named}>
@@ -85,7 +85,7 @@ export function MenuRoot<Given>({
         </MenuTriggerId.Provider>
       </Outside.Provider>
       {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id} open={open} triggerId={triggerId} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
-      {open === undefined && defaultOpen && defaultTriggerId && <FirstTrigger id={id} triggerId={defaultTriggerId} />}
+      {open === undefined && defaultOpen && defaultTriggerId && <FirstTrigger id={id} triggerId={defaultTriggerId ?? ""} />}
     </MenuContext.Provider>
   );
 }
@@ -137,7 +137,7 @@ export function MenuArea({ render, style, children, ...props }: MenuAreaProps) {
 export type MenuPopupProps = Props<"div"> & Placement & { sub?: boolean; gap?: number; shift?: number; finalFocus?: FocusWish; render?: Render };
 
 export function MenuPopup({ sub = false, finalFocus, side = "bottom", align = "start", gap = 0, shift = 0, sideOffset, alignOffset, class: look, style, render, children, ...props }: MenuPopupProps) {
-  const { id, apart, modal, atCursor, lying, options, marks } = $use(MenuContext);
+  const { id, apart, modal, atCursor, lying, begin, marks } = $use(MenuContext);
   const disabled = $use(MenuDisabled);
   const named = $use(MenuTriggerId);
   const attributes = {
@@ -161,11 +161,11 @@ export function MenuPopup({ sub = false, finalFocus, side = "bottom", align = "s
           {children}
         </Slot>
       ) : atCursor ? (
-        <Slot of={render ?? <div />} {...attributes} data-modal="" {...props} use={contextMenu.with({ ...options, last: typeof finalFocus === "function" ? undefined : finalFocus })}>
+        <Slot of={render ?? <div />} {...attributes} data-modal="" {...props} data-begin={begin ? "" : undefined} use={contextMenu.with({ last: typeof finalFocus === "function" ? undefined : finalFocus })}>
           {children}
         </Slot>
       ) : (
-        <Slot of={render ?? <div />} {...attributes} data-modal={modal || undefined} {...props} use={menu.with({ ...options, last: typeof finalFocus === "function" ? undefined : finalFocus })}>
+        <Slot of={render ?? <div />} {...attributes} data-modal={modal || undefined} {...props} data-begin={begin ? "" : undefined} use={menu.with({ last: typeof finalFocus === "function" ? undefined : finalFocus })}>
           {children}
         </Slot>
       )}

@@ -31,6 +31,14 @@ export const Rtl = () => (
 );
 const follow = (made: CarouselApi) => made.on("select", () => record("select", made.selectedScrollSnap() + 1));
 
+export function Held() {
+  return (
+    <div>
+      <Slides onApi={(made: CarouselApi) => record("api", made)} />
+    </div>
+  );
+}
+
 export function Autoplay() {
   return (
     <div>

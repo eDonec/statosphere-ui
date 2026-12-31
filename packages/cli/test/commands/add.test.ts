@@ -35,6 +35,10 @@ vi.mock("../../src/commands/init.ts", () => ({
   runInit: vi.fn(),
 }))
 
+vi.mock("../../src/utils/require-items.ts", () => ({
+  requireItems: vi.fn(),
+}))
+
 vi.mock("../../src/utils/create-project.ts", () => ({
   createProject: vi.fn(),
 }))

@@ -318,6 +318,8 @@ For code that arrives in the browser, call [`useHighlightedCode`](#usehighlighte
 
 <ComponentPreview name="code-block-streaming" previewClassName="h-auto" />
 
+In a list whose rows come and go in the browser, put the block with its `use` into a component of its own and write that in the row. Each row then starts the script for itself.
+
 ```ts title="src/behaviours/stream.client.ts" showLineNumbers
 import { useHighlightedCode } from "@statosphere/ui/hooks/use-highlighted-code"
 

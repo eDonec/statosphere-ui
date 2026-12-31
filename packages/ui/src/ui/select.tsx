@@ -3,7 +3,10 @@ import { type Children, Slot } from "statosphere";
 import select from "../behaviours/select.client";
 import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
-import { type Change, ChoiceStore, flat, type Groups, type Items, isText, jsonOf, keyOf, labelOf, nameIn, namesOf, textOf } from "../lib/listbox";
+import { type Change, ChoiceStore, flat, type Groups, type Items, jsonOf, labelOf, listed, namesOf, type Stored, type StoreProps } from "../lib/listbox";
+import { inNewRow, Late } from "../lib/late";
+import { NameValues } from "../lib/name-by";
+import { isText, keyOf, nameIn } from "../lib/value";
 import { MenuGroup, MenuLabel } from "../lib/menu";
 import { colored, MenuColor } from "../lib/menu-color";
 import { type Placement, offsets, placed } from "../lib/placement";
@@ -17,16 +20,16 @@ interface Root {
   id: string;
   labels: { trigger: string };
   picked: readonly unknown[];
-  items: Items<unknown> | undefined;
-  label(value: unknown): Children | undefined;
   multiple: boolean;
   modal: boolean;
   plain: boolean;
   begin: boolean;
+  stored: Stored;
 }
 
 const SelectContext = $context<Root>();
 const SelectText = $context<{ key(value: unknown): string; name(value: unknown): string | undefined; same(item: unknown, value: unknown): boolean }>();
+const SelectNodes = $context<{ nodes: readonly (readonly [string, Children, unknown])[]; nothing?: Children }>({ nodes: [] });
 const SelectField = $context<{ disabled: boolean; readOnly: boolean; required: boolean }>();
 
 export interface SelectProps<Value, Multiple extends boolean = boolean> {
@@ -80,39 +83,43 @@ export function Select<Value, Multiple extends boolean = false>({
 }: SelectProps<Value, Multiple>) {
   const id = $id();
   const multiple: boolean = many ?? false;
-  let first = $state(value === undefined ? defaultValue : value);
+  let picked = $state(listed(value === undefined ? defaultValue : value, multiple));
   let begin = $state(open ?? defaultOpen);
-  const picked: readonly unknown[] = multiple ? ((first ?? []) as readonly unknown[]) : first === null ? [] : [first];
   const key = (one: unknown): string => (one !== null && itemToStringValue ? itemToStringValue(one as Value) : keyOf(one));
   const list = flat(items as Items<unknown> | Groups<unknown> | undefined);
   const label = (one: unknown): Children | undefined => (one !== null && itemToStringLabel ? itemToStringLabel(one as Value) : labelOf(one, list));
+  const known: readonly unknown[] = Array.isArray(list) ? list.map((item) => item.value) : Object.keys(list ?? {});
   const names = namesOf(list);
   const name = (one: unknown): string | undefined => (one !== null && itemToStringLabel ? itemToStringLabel(one as Value) : nameIn(one, names));
   const same = (item: unknown, one: unknown): boolean => (isItemEqualToValue && item !== null ? isItemEqualToValue(item as Value, one as Value) : key(item) === key(one));
-  const root: Root = { id, labels: { trigger: own ?? `${id}-trigger` }, picked, items: list, label, multiple, modal, plain: !highlightItemOnHover, begin };
-  const stored = picked.length || multiple ? picked.map((one) => ({ key: key(one), label: textOf(label(one), key(one)), json: jsonOf(one) })) : [{ key: "", label: "", json: "null" }];
   return (
-    <SelectContext.Provider value={root}>
-      <SelectText.Provider value={{ key, name, same }}>
-        <SelectField.Provider value={{ disabled, readOnly, required }}>{children}</SelectField.Provider>
+    <SelectContext.Provider value={{ id, labels: { trigger: own ?? `${id}-trigger` }, picked, multiple, modal, plain: !highlightItemOnHover, begin, stored: picked.length || multiple ? picked.map((one) => ({ key: key(one), label: name(one) || key(one), json: jsonOf(one) })) : [{ key: "", label: "", json: "null" }] }}>
+      <SelectText.Provider value={{ key: (one) => key(one), name: (one) => name(one), same: (item, one) => same(item, one) }}>
+        <SelectNodes.Provider value={{ nodes: known.map((one) => [key(one), label(one), one]), nothing: label(null) }}>
+          <SelectField.Provider value={{ disabled, readOnly, required }}>{children}</SelectField.Provider>
+        </SelectNodes.Provider>
       </SelectText.Provider>
-      <ChoiceStore
+      <Store
         id={`${id}-store`}
-        first={stored}
         name={field}
         form={form}
         autocomplete={autoComplete as "off" | undefined}
         required={required}
         disabled={disabled}
-        multiple={multiple}
         value={value === undefined ? null : JSON.stringify(value)}
         open={open}
         onValueChange={onValueChange}
         onOpenChange={onOpenChange}
         onOpenChangeComplete={onOpenChangeComplete}
       />
+      {(itemToStringLabel || itemToStringValue) && <NameValues id={`${id}-store`} toLabel={itemToStringLabel as ((value: unknown) => string) | undefined} toKey={itemToStringValue as ((value: unknown) => string) | undefined} />}
     </SelectContext.Provider>
   );
+}
+
+function Store(props: Omit<StoreProps, "first">) {
+  const { stored, multiple } = $use(SelectContext);
+  return <ChoiceStore first={stored} {...props} multiple={multiple} />;
 }
 
 export type SelectGroupProps = { render?: Render } & Props<"div">;
@@ -126,30 +133,39 @@ type Written = any;
 export type SelectValueProps = { render?: Render } & Omit<Props<"span">, "children"> & { placeholder?: Children; children?: Children | ((value: Written) => Children) };
 
 export function SelectValue({ class: look, placeholder, children, render, ...props }: SelectValueProps) {
-  const root = $use(SelectContext);
-  const { picked, items, multiple, label } = root;
-  const { key } = $use(SelectText);
+  const { multiple } = $use(SelectContext);
+  const { nodes, nothing } = $use(SelectNodes);
   const write = typeof children === "function" ? (children as (value: unknown) => Children) : undefined;
-  const none = label(null) ?? placeholder;
-  const known: readonly unknown[] = Array.isArray(items) ? items.map((item) => item.value) : Object.keys(items ?? {});
-  const drawn = known.map((one) => [key(one), write ? write(one) : label(one)] as const).filter(([, node]) => write || !isText(node));
-  const templates = picked.length && !write && none !== undefined && !drawn.some(([one]) => one === "") ? [...drawn, ["", none] as const] : drawn;
+  const none = nothing ?? placeholder;
+  const drawn: Readonly<Record<string, Children>> = write ? Object.fromEntries(nodes.map(([one, , item]) => [one, write(item)])) : Object.fromEntries(nodes.filter(([, node]) => !isText(node)));
+  const rich = Object.keys(drawn).length > 0 || !(none === undefined || isText(none));
+  const all = { ...props, class: cn("cn-select-value", look) };
   return (
     <>
-      <Slot of={render ?? <span />} data-slot="select-value" data-shown={children !== undefined && !write ? "fixed" : ""} {...props} class={cn("cn-select-value", look)}>
-        {write
-          ? write(multiple ? picked : (picked[0] ?? null))
-          : ((children as Children) ?? (picked.length ? picked.map((one, at) => (
-              <>
-                {at ? ", " : ""}
-                {label(one) ?? key(one)}
-              </>
-            )) : none))}
-      </Slot>
-      {templates.map(([one, node]) => (
+      {children !== undefined && !write ? (
+        <Slot of={render ?? <span />} data-slot="select-value" data-shown="fixed" {...all}>{children as Children}</Slot>
+      ) : write ? (
+        <Shown render={render} none="" {...all}>{(picked) => <>{write(multiple ? picked : (picked[0] ?? null))}</>}</Shown>
+      ) : rich ? (
+        <Shown render={render} none="" {...all}>{(picked, stored) => <>{picked.length ? picked.map((one, at) => <>{at ? ", " : ""}{drawn[stored[at]!.key] ?? labelOf(one, undefined) ?? stored[at]!.label}</>) : none}</>}</Shown>
+      ) : (
+        <Shown render={render} none={none === undefined ? "" : `${none}`} {...all} />
+      )}
+      {Object.entries(drawn).map(([one, node]) => (
         <template data-for={one}>{node}</template>
       ))}
+      {!write && none !== undefined && !("" in drawn) && <template data-for="">{none}</template>}
     </>
+  );
+}
+
+function Shown({ render, none, children, ...props }: { render?: Render; none: string; children?: (picked: readonly unknown[], stored: Stored) => JSX.Element } & Omit<Props<"span">, "children">) {
+  const { picked, stored } = $use(SelectContext);
+  const text = $derived(picked.length ? stored.map((one) => one.label).join(", ") : none);
+  return (
+    <Slot of={render ?? <span />} data-slot="select-value" data-shown="" {...props}>
+      {children ? children(picked, stored) : text}
+    </Slot>
   );
 }
 
@@ -235,9 +251,10 @@ export function SelectContent({ class: look, side = "bottom", sideOffset, align 
           aria-labelledby={labels.trigger}
           aria-multiselectable={multiple || undefined}
           class="outline-none"
-          use={select.with({ of: id, plain: plain || undefined, begin: begin || undefined, last: typeof finalFocus === "function" ? undefined : finalFocus })}
+          data-begin={begin ? "" : undefined}
+          use={select.with({ of: id, plain: plain || undefined, last: typeof finalFocus === "function" ? undefined : finalFocus })}
         >
-          {children}
+          {inNewRow(id) ? <Late>{children}</Late> : children}
         </div>
         <SelectScrollDownButton />
       </Slot>

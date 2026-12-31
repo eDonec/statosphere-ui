@@ -1,4 +1,4 @@
-import { THEMES } from "./themes.ts";
+import { THEMES } from "./themes";
 
 const names = new Set(["neutral", "stone", "zinc", "mauve", "olive", "mist", "taupe"]);
 

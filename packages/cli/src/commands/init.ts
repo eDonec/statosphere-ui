@@ -45,6 +45,7 @@ import { createFileBackup, deleteFileBackup, FILE_BACKUP_SUFFIX, restoreFileBack
 import { handleError } from "../utils/handle-error.ts";
 import { ensureRegistriesInConfig } from "../utils/registries.ts";
 import { getRegistryStyles } from "../utils/registry-api.ts";
+import { requireItems } from "../utils/require-items.ts";
 
 export const initOptionsSchema = z.object({
   cwd: z.string(),
@@ -166,6 +167,21 @@ export const init = new Command()
             formatMonorepoMessage("init", targets);
             process.exit(1);
           }
+        }
+      }
+
+      if (!process.stdin.isTTY) {
+        const answers = getMissingAnswers(options, components, hasExistingConfig);
+        if (answers.length > 0) {
+          logger.error(
+            `${highlighter.info("init")} has questions, and there is no terminal to ask them in. Nothing was written.`,
+          );
+          logger.error("Answer them with these options:");
+          for (const answer of answers) {
+            logger.error(`  ${answer}`);
+          }
+          logger.break();
+          process.exit(1);
         }
       }
 
@@ -415,6 +431,9 @@ export async function runInit(
       })
     : undefined;
 
+  const wanted = [...(options.installStyleIndex ? ["index"] : []), ...(options.components ?? [])];
+  const wantedConfig = { style: getStyle(options.registryBaseConfig) ?? getStyle(options.existingConfig) };
+
   const hasExplicitMonorepoInit =
     options.monorepo && resolvedTemplateConfig?.init && fsExtra.existsSync(path.resolve(options.cwd, "package.json"));
 
@@ -423,6 +442,7 @@ export async function runInit(
   } else if (!options.skipPreflight) {
     const preflight = await preFlightInit(options);
     if (preflight.errors[ERRORS.MISSING_DIR_OR_EMPTY_PROJECT]) {
+      await requireItems([...wanted, "button"], wantedConfig);
       const { projectPath, template } = await createProject(options);
       if (!projectPath) {
         process.exit(1);
@@ -447,11 +467,8 @@ export async function runInit(
     ? resolveTemplate(templates[templateKey], { monorepo: options.monorepo })
     : undefined;
 
-  const components = [
-    ...(options.installStyleIndex ? ["index"] : []),
-    ...(options.components ?? []),
-    ...(selectedTemplate ? ["button"] : []),
-  ];
+  const components = [...wanted, ...(selectedTemplate ? ["button"] : [])];
+  await requireItems(components, wantedConfig);
   const templatePostInit = newProjectTemplate ? selectedTemplate?.postInit : undefined;
 
   if (selectedTemplate?.init) {
@@ -592,6 +609,33 @@ export async function runInit(
   }
 
   return fullConfig;
+}
+
+function getMissingAnswers(
+  options: Pick<z.infer<typeof initOptionsSchema>, "cwd" | "defaults" | "force" | "name" | "preset" | "reinstall">,
+  components: string[],
+  hasExistingConfig: boolean,
+) {
+  const answers: string[] = [];
+  const option = (name: string, text: string) => answers.push(`${highlighter.info(name)}: ${text}`);
+  if (options.preset === true || (options.preset === undefined && components.length === 0 && !options.defaults)) {
+    option("--defaults", "the site template with the preset nova");
+    option("--preset <name>", `another preset, in place of --defaults (${Object.keys(DEFAULT_PRESETS).join(", ")})`);
+  }
+  if (!options.name && !options.force && !fsExtra.existsSync(path.resolve(options.cwd, "package.json"))) {
+    option("--name <name>", "the folder and the name of the new site");
+  }
+  if (hasExistingConfig && !options.force) {
+    option("--force", "overwrites the components.json that is there");
+  }
+  if (hasExistingConfig && options.reinstall === undefined) {
+    option("--reinstall or --no-reinstall", "whether the components that are there are installed again");
+  }
+  return answers;
+}
+
+function getStyle(config: Record<string, unknown> | undefined) {
+  return typeof config?.style === "string" ? config.style : undefined;
 }
 
 async function promptForConfig(defaultConfig: Config | null = null) {

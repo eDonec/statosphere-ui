@@ -205,3 +205,11 @@ describe("ComboboxEmpty", () => {
     assert.equal(html.match(/role="status"/g)?.length, 1);
   });
 });
+
+test("an input of a Combobox takes the value given, and keeps its own text where that is null or undefined", async () => {
+  const valueWith = async (value?: string | null): Promise<string | undefined> => {
+    const { html } = await render(<Combobox defaultValue="Rome"><ComboboxInput {...({ value } as { value?: string })} /></Combobox>);
+    return /<input (?=[^>]*role="combobox")[^>]* value="([^"]*)"/.exec(html)?.[1];
+  };
+  assert.deepEqual([await valueWith("Oslo"), await valueWith(""), await valueWith(undefined), await valueWith(null)], ["Oslo", "", "Rome", "Rome"]);
+});

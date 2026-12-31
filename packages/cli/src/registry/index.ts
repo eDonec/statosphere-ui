@@ -21,6 +21,7 @@ export {
   RegistryNotFoundError,
   RegistryParseError,
   RegistryUnauthorizedError,
+  RegistryUnreachableError,
   RegistryValidationError,
 } from "./errors.ts";
 

@@ -8,7 +8,6 @@ export interface HoverOptions {
   group?: string;
   timeout?: number;
   still?: boolean;
-  open?: boolean;
 }
 
 interface Group {
@@ -19,7 +18,7 @@ interface Group {
 const groups = new Map<string, Group>();
 const layers = "[data-popup]:not([data-off]),[popover]";
 
-export const startHover = (element: HTMLElement, { for: id, group: name, timeout = 400, still, open }: HoverOptions, card?: (popup: HTMLElement, trigger: HTMLElement, at: Point | undefined) => void) => {
+export const startHover = (element: HTMLElement, { for: id, group: name, timeout = 400, still }: HoverOptions, card?: (popup: HTMLElement, trigger: HTMLElement, at: Point | undefined) => void) => {
   const stop = new AbortController();
   const { signal } = stop;
   const popup = id ? document.getElementById(id)! : element;
@@ -248,7 +247,7 @@ export const startHover = (element: HTMLElement, { for: id, group: name, timeout
   if (id) return () => stop.abort();
   on(popup, "focusout", blur);
 
-  if (open && source) {
+  if ("begin" in popup.dataset && source) {
     show(source);
     resized(popup, () => source && isOpen() && !hovered && place(source), signal);
   }

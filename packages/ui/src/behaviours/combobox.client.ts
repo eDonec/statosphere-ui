@@ -1,7 +1,8 @@
+import type { Naming } from "../lib/name-by";
 import { alone } from "./alone";
-import { choice, isOff as off, labelled, nameOf, optionAt } from "./choice";
+import { choice, idle, isOff as off, labelled, nameOf, optionAt } from "./choice";
 import type { Sieved } from "../lib/filter-by";
-import { partsOf } from "./parts";
+import { homeOf, partsOf } from "./parts";
 import { isRtl, resized } from "./place";
 import { clickedOutside, reflect } from "./popup";
 import { isLetter, typeahead } from "./typeahead";
@@ -9,7 +10,6 @@ import { composing, seen, whileOpen } from "./while-open";
 
 export interface ComboboxOptions {
   plain?: boolean;
-  begin?: boolean;
   auto?: boolean | "always";
   still?: boolean;
   quiet?: boolean;
@@ -27,32 +27,36 @@ const contains = (text: string, query: string, { compare }: Intl.Collator): bool
   return letters.some((_, at) => compare(letters.slice(at, at + length).join(""), query) === 0);
 };
 
-export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, inline, locale, first, final, of: id }: ComboboxOptions) => {
+export default (popup: HTMLElement, { plain, auto, still, quiet, whole, inline, locale, first, final, of: id }: ComboboxOptions) => {
   const stop = new AbortController();
   const { signal } = stop;
   const typing = typeahead();
-  const collator = new Intl.Collator(locale ?? (document.documentElement.lang || undefined), { usage: "search", sensitivity: "base", ignorePunctuation: true });
+  let collator: Intl.Collator | undefined;
+  const sorter = (): Intl.Collator => (collator ??= new Intl.Collator(locale ?? (document.documentElement.lang || undefined), { usage: "search", sensitivity: "base", ignorePunctuation: true }));
   const list = inline ? popup : popup.querySelector<HTMLElement>("[role=listbox]")!;
-  const input = partsOf("data-input-of", id!).at(-1) as HTMLInputElement;
-  const store = document.getElementById(`${id}-store`) as HTMLSelectElement;
-  const triggers = partsOf("popovertarget", id!) as HTMLButtonElement[];
-  const clears = partsOf("data-clear-of", id!);
-  const chips = partsOf("data-chips-of", id!)[0];
-  const shown = partsOf("data-value-of", id!)[0];
+  const store = document.getElementById(`${id}-store`) as Naming;
+  const home = homeOf(store, "data-input-of", id!);
+  const input = partsOf("data-input-of", id!, home).at(-1) as HTMLInputElement;
+  const triggers = partsOf("popovertarget", id!, home) as HTMLButtonElement[];
+  const clears = partsOf("data-clear-of", id!, home);
+  const chips = partsOf("data-chips-of", id!, home)[0];
+  const shown = partsOf("data-value-of", id!, home)[0];
   const spare = new Map<string, HTMLElement>();
   const inside = popup.contains(input) || (!!inline && !!input.closest("dialog"));
   const button = inside ? triggers[0] : undefined;
   let active: HTMLElement | undefined;
   let left: HTMLElement | undefined;
   let typed = false;
+  let heard = false;
   let last = input.value;
   let pressed = 0;
   let moved = false;
+  let fits = !CSS.supports("overlay", "auto");
 
   const isOpen = (): boolean => inline || popup.matches(":popover-open");
   const fixed = (): boolean => input.matches(":disabled, :read-only");
   const empty = shown && !store.selectedOptions[0]?.value ? [...shown.childNodes] : [];
-  const { options, keys, valueOf, labelOf, report, ask, commit, draw } = choice({
+  const { options, keys, valueOf, labelOf, report, ask, commit, waits, ready, draw } = choice({
     store,
     list,
     signal,
@@ -81,18 +85,22 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
       input.setAttribute("aria-activedescendant", option.id);
       if (!quietly) option.scrollIntoView({ block: "nearest" });
     } else input.removeAttribute("aria-activedescendant");
-    report("select", option ? valueOf(option.dataset.value!) : null);
+    report("select", option ? valueOf(option.dataset.value!, option) : null);
   };
   const sift = (): void => {
     const text = input.value.trim();
     const query = whole || (!typed && (store.multiple || text === labelOf(keys()[0] ?? ""))) ? "" : text;
     const { sieve } = store as Sieved;
-    const fits = (key: string): boolean => !query || (sieve ? sieve(valueOf(key), query) : contains(labelOf(key), query, collator));
+    const fits = (option: HTMLElement): boolean => !query || (sieve ? sieve(valueOf(option.dataset.value!, option), query) : contains(labelOf(option.dataset.value!, option), query, sorter()));
     let left = Number(store.dataset.limit ?? -1);
-    if (!whole || left >= 0) for (const option of options()) option.hidden = left === 0 || !(fits(option.dataset.value!) && left--);
+    if (!whole || left >= 0) for (const option of options()) {
+      const hide = left === 0 || !(fits(option) && left--);
+      if (option.hidden !== hide) option.hidden = hide;
+    }
     for (const group of list.querySelectorAll<HTMLElement>("[role=group]")) group.hidden = !group.querySelector("[role=option]:not([hidden])");
     const none = !visible().length;
     for (const part of [popup, list, input, ...triggers]) part.toggleAttribute("data-empty", none);
+    if (isOpen()) loosen();
     if (active?.hidden || !active?.isConnected) point();
   };
   const type = (text: string): boolean => {
@@ -105,9 +113,9 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
   const render = (): void => {
     const now = keys();
     const some = !!now.join("");
-    for (const part of [...clears]) part.hidden = !some;
+    for (const part of clears) part.hidden = !some;
     for (const trigger of triggers) trigger.toggleAttribute("data-placeholder", !some);
-    if (!inside && !store.multiple && !typed && store.dataset.input === undefined) type(some ? labelOf(now[0]!) : "");
+    if (!inside && !store.multiple && !typed && !heard && store.dataset.input === undefined) type(some ? labelOf(now[0]!) : "");
     if (shown) draw(shown, empty);
     if (isOpen()) sift();
     if (!chips) return;
@@ -123,15 +131,29 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
     else chips.removeAttribute("role");
   };
 
+  const hold = (): void => {
+    const { marginLeft, marginRight } = getComputedStyle(popup);
+    const room = document.documentElement.clientWidth;
+    const name = popup.style.getPropertyValue("position-anchor");
+    const anchor = [chips, ...triggers, input].map((part) => part?.closest<HTMLElement>("[style*='--a-open']")).find((part) => part?.style.getPropertyValue("--a-open").trim() === name);
+    const { left = -1, right = 0 } = anchor?.getBoundingClientRect() ?? {};
+    const wide = (popup.offsetWidth + parseFloat(marginLeft) + parseFloat(marginRight)) * (popup.currentCSSZoom ?? 1);
+    fits ||= left < 0 || right > room || wide < room + 1;
+    popup.style.positionTryFallbacks = fits ? "" : "none";
+  };
+  const loosen = (): void => {
+    if (popup.style.positionTryFallbacks) hold();
+  };
   const turn = (): void => {
     reflect(popup, true);
     input.dataset.popupSide = popup.dataset.side;
   };
-  const show = (at?: number, told = false): void => {
+  const open = (at?: number, told = false): void => {
     if (isOpen() || fixed() || !(told || ask(true))) return;
     sift();
     popup.showPopover();
     if (!isOpen()) return;
+    if (!fits) hold();
     if (popup.dataset.modal && popup.offsetWidth >= innerWidth - 20) popup.dataset.modal = "";
     turn();
     input.ariaExpanded = "true";
@@ -141,6 +163,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
     start?.scrollIntoView({ block: "nearest" });
     if (!typed) point(start ?? (at === undefined ? (auto === "always" ? visible()[0] : undefined) : visible().at(at)));
   };
+  const show = (at?: number, told?: boolean): void => ready(() => open(at, told));
   const settle = (): void => {
     point();
     typed = false;
@@ -202,7 +225,7 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
     if (!own) {
       const lower = text.toLowerCase();
       const all = options();
-      const found = all.find((option) => option.dataset.value!.toLowerCase() === lower) ?? all.find((option) => [labelOf(option.dataset.value!), nameOf(option)].some((name) => name.toLowerCase() === lower));
+      const found = all.find((option) => option.dataset.value!.toLowerCase() === lower) ?? all.find((option) => [labelOf(option.dataset.value!, option), nameOf(option)].some((name) => name.toLowerCase() === lower));
       if (found && !store.multiple && !inside) commit([found.dataset.value!]);
       return;
     }
@@ -218,8 +241,15 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
     sift();
     if (auto && (text.trim() || auto === "always" || active)) point(visible()[0]);
   };
-  listen(input, "input", (event) => typedIn(event as InputEvent));
-  listen(input, "compositionend", typedIn);
+  const hear = (event: Event): void => {
+    heard = true;
+    ready(() => {
+      heard = false;
+      typedIn(event as InputEvent | CompositionEvent);
+    });
+  };
+  listen(input, "input", hear);
+  listen(input, "compositionend", hear);
 
   const move = (way: 1 | -1): void => {
     const all = visible();
@@ -266,6 +296,13 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
     event.preventDefault();
     event.stopPropagation();
   });
+  const warm = (): void => {
+    if (!collator && !whole) idle(sorter);
+  };
+  for (const part of [input, ...triggers]) {
+    listen(part, "pointerenter", warm);
+    listen(part, "focus", warm);
+  }
   const touched = (event: PointerEvent): void => {
     const touch = event.pointerType === "touch";
     popup.toggleAttribute("data-touch", touch);
@@ -352,9 +389,11 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
         show(event.key === "ArrowDown" ? 0 : -1);
         input.focus();
       } else if (isLetter(event) && !store.multiple && !isOpen() && !fixed() && (event.key !== " " || typing.active())) {
-        const all = options();
-        const found = all[typing.seek(event.key, all.map((option) => (off(option) ? undefined : labelOf(option.dataset.value!))), all.findIndex((option) => option.dataset.value === keys()[0]))];
-        if (found) commit([found.dataset.value!]);
+        ready(() => {
+          const all = options();
+          const found = all[typing.seek(event.key, all.map((option) => (off(option) ? undefined : labelOf(option.dataset.value!, option))), all.findIndex((option) => option.dataset.value === keys()[0]))];
+          if (found) commit([found.dataset.value!]);
+        });
       } else return;
       event.preventDefault();
       event.stopPropagation();
@@ -367,7 +406,11 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
     if (inside && !isOpen()) document.addEventListener("pointerup", () => document.activeElement === document.body && button?.focus({ preventScroll: true }), { signal, once: true });
   };
   if (!inline) {
-    whileOpen(popup, signal, (signal) => document.addEventListener("pointerdown", away, { signal, capture: true }));
+    whileOpen(popup, signal, (signal) => {
+      document.addEventListener("pointerdown", away, { signal, capture: true });
+      addEventListener("resize", loosen, { signal });
+      addEventListener("scroll", loosen, { signal, capture: true });
+    });
     clickedOutside(popup, parts, signal, hide);
     if (!inside || "modal" in popup.dataset) alone(popup, signal, hide, input);
   }
@@ -434,11 +477,11 @@ export default (popup: HTMLElement, { plain, begin, auto, still, quiet, whole, i
       trigger.setAttribute("aria-controls", popup.id);
       trigger.setAttribute("popovertarget", popup.id);
     }
-  sift();
+  if (!waits()) ready(sift);
   if (inline) input.ariaExpanded = "true";
-  if (begin) {
+  if ("begin" in popup.dataset) {
     show(undefined, true);
-    point();
+    ready(() => point());
     const settle = (): void => {
       if (!isOpen() || inline || typed) return;
       turn();

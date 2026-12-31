@@ -17,7 +17,7 @@ interface Group {
 }
 
 const TooltipGroup = $context<Group | null>(null);
-const TooltipContext = $context<{ id: string; disabled: boolean; track?: string; options: HoverOptions }>({ id: "", disabled: false, options: {} });
+const TooltipContext = $context<{ id: string; disabled: boolean; track?: string; begin?: boolean; options: HoverOptions }>({ id: "", disabled: false, options: {} });
 
 export interface TooltipProviderProps {
   delay?: number;
@@ -43,24 +43,23 @@ export function Tooltip<Given>({ id: given, handle, disabled = false, open, defa
   const own = $id();
   const id = given ?? handle ?? own;
   const group = $use(TooltipGroup);
-  let begin = $state(open === undefined && defaultOpen && !disabled);
   return (
     <TooltipContext.Provider
       value={{
         id,
         disabled,
+        begin: open === undefined && defaultOpen && !disabled,
         track: trackCursorAxis === "none" ? undefined : trackCursorAxis,
         options: {
           group: group?.id,
           timeout: group && group.timeout !== 400 ? group.timeout : undefined,
           still: disableHoverablePopup || undefined,
-          open: begin || undefined,
         },
       }}
     >
       {typeof children === "function" ? <Payload id={id}>{children}</Payload> : children}
       {(open !== undefined || onOpenChange || onOpenChangeComplete) && <Opening id={id} open={open === undefined ? undefined : open && !disabled} triggerId={triggerId} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete} />}
-      {open === undefined && defaultOpen && defaultTriggerId && <FirstTrigger id={id} triggerId={defaultTriggerId} />}
+      {open === undefined && defaultOpen && defaultTriggerId && <FirstTrigger id={id} triggerId={defaultTriggerId ?? ""} />}
     </TooltipContext.Provider>
   );
 }
@@ -105,7 +104,7 @@ function TooltipPopup({ children, options, render, ...props }: Props<"div"> & { 
 }
 
 export function TooltipContent({ side = "top", align = "center", sideOffset, alignOffset, class: look, style, children, ...props }: TooltipContentProps) {
-  const { id, disabled, track, options } = $use(TooltipContext);
+  const { id, disabled, track, begin, options } = $use(TooltipContext);
   return (
     <TooltipPopup
       id={id}
@@ -122,6 +121,7 @@ export function TooltipContent({ side = "top", align = "center", sideOffset, ali
       {...props}
       data-off={disabled ? "" : undefined}
       data-track={track}
+      data-begin={begin ? "" : undefined}
     >
       {children}
       <div

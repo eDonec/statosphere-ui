@@ -1,3 +1,5 @@
+import { whileOpen } from "./while-open";
+
 export interface DrawerOptions {
   points?: readonly (number | string)[];
   start?: number | string | null;
@@ -327,10 +329,11 @@ export default (popup: HTMLElement, { points = [], start = points[0], step }: Dr
     { signal },
   );
   on("beforetoggle", (event) => event.target === dialog && turn((event as ToggleEvent).newState === "open"));
-  const sizes = new ResizeObserver(() => (dialog.isConnected ? measure() : turn(false)));
+  const sizes = new ResizeObserver(measure);
   sizes.observe(popup);
   sizes.observe(viewport);
   turn(dialog.matches("[open],:popover-open"));
+  whileOpen(dialog, signal, (signal) => signal.addEventListener("abort", () => dialog.isConnected || turn(false)));
 
   return () => {
     stop.abort();

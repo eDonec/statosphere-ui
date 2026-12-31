@@ -121,6 +121,7 @@ test.describe("Tooltip", () => {
     expect(await opened(tip(page, "One"))).toBe(false);
     await expect(tip(page, "Two")).toHaveAttribute("data-instant", "");
     expect(await timed(page, "Other", "pointerover", "Other")).toBeGreaterThanOrEqual(295);
+    await away(page);
     await visit("tooltip/Group");
     await button(page, "One").hover();
     await expect(tip(page, "One")).toBeVisible();

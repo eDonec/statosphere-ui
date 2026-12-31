@@ -29,6 +29,26 @@ Set up the components:
 npx @statosphere/ui-cli@latest init --cwd app
 ```
 
+### Use the colors of the theme
+
+The starter of `create-stato-site` has a dark layout with colors of its own, and `init` leaves it as it is. Give the page the colors of your theme:
+
+```tsx title="app/src/pages/_layout.tsx" fragment
+<body class="flex min-h-screen flex-col bg-background font-sans leading-relaxed text-foreground">
+```
+
+In the CSS file, `color-scheme` is `dark` for the starter. Make it `light`:
+
+```css title="app/src/styles.css" {3}
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+}
+```
+
+The header and the footer are the starter's too. Take them out, or write `text-muted-foreground` for `text-quiet`, `text-foreground` for `text-ink` and `border-border` for `border-line`.
+
 ### Build it into the output of Astro
 
 ```ts {5-6} title="app/stato.config.ts" showLineNumbers fragment

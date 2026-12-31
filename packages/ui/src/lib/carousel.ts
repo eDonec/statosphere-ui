@@ -361,7 +361,7 @@ const engineOf = (root: HTMLElement, container: HTMLElement, slides: HTMLElement
       rawPrevious = raw;
       return scrollBody;
     },
-    settled: () => abs(target.get() - offsetLocation.get()) < 0.001,
+    settled: () => [offsetLocation, location, previousLocation].every((place) => abs(target.get() - place.get()) < 0.001),
     useBaseFriction: () => scrollBody.useFriction(0.68),
     useBaseDuration: () => scrollBody.useDuration(baseDuration),
     useFriction: (n: number) => {

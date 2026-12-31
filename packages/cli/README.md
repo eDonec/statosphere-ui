@@ -31,6 +31,20 @@ Installed in a project, the command is `stato-ui`. It needs Node 22.18 or later.
 
 `stato-ui <command> --help` lists every flag.
 
+## The registry
+
+`init`, `add`, `apply`, `search`, `view`, `docs`, `registry add` and the migrations of icons and base color read components from `https://ui.statosphere.dev/r`. When nothing answers there, they say so with the address and stop before they write: no folder is made and no file changes. `info` leaves out the list of installed components. `preset`, `eject`, `build`, `registry validate` and `migrate rtl` need no registry, and neither do items from a file, another registry or GitHub in a project that is set up.
+
+Set `REGISTRY_URL` in the shell to use another address. A `.env` file does not change it.
+
+```sh
+REGISTRY_URL=http://localhost:3000/r npx @statosphere/ui-cli add button
+```
+
+`npm run registry -w @statosphere/ui-cli` in [the repository](https://github.com/eDonec/statosphere-ui) writes the whole registry to `.tmp/r`. Any server of static files can serve it: serve `.tmp`, and the address ends in `/r`.
+
+The same components are in the npm package [`@statosphere/ui`](https://www.npmjs.com/package/@statosphere/ui), which needs neither this tool nor a registry.
+
 ## In code
 
 | Import                              | Gives                                                                                             |

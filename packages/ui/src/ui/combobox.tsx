@@ -5,7 +5,10 @@ import noText from "../behaviours/no-text.client";
 import shield from "../behaviours/shield.client";
 import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
-import { type Change, ChoiceStore, isText, jsonOf, keyOf, labelOf, textOf } from "../lib/listbox";
+import { type Change, ChoiceStore, jsonOf, labelOf, listed, type Stored, type StoreProps } from "../lib/listbox";
+import { inNewRow, Late } from "../lib/late";
+import { NameValues } from "../lib/name-by";
+import { isText, keyOf, wordsOf } from "../lib/value";
 import { MenuGroup, MenuLabel } from "../lib/menu";
 import { colored, MenuColor } from "../lib/menu-color";
 import { type Placement, offsets, placed } from "../lib/placement";
@@ -29,12 +32,16 @@ interface Root {
   text: string;
   multiple: boolean;
   modal: boolean;
+  begin: boolean;
   options: ComboboxOptions;
+  stored: Stored;
 }
 
 const ComboboxContext = $context<Root>();
 
 const ComboboxText = $context<{ key(value: unknown): string; label(value: unknown): string; same(item: unknown, value: unknown): boolean }>();
+
+const ComboboxNodes = $context<readonly { key: string; label: string; item: unknown }[]>([]);
 
 interface Field {
   disabled: boolean;
@@ -45,7 +52,7 @@ interface Field {
 const ComboboxField = $context<Field>();
 const Inside = $context(false);
 const Collection = $context<readonly unknown[]>([]);
-const Turn = $context<{ values: readonly unknown[]; next: number } | null>(null);
+const Turn = $context<{ keys: readonly string[]; next: number } | null>(null);
 
 export interface ComboboxProps<Value, Multiple extends boolean = boolean> {
   id?: string;
@@ -122,45 +129,48 @@ export function Combobox<Value, Multiple extends boolean = false>({
 }: ComboboxProps<Value, Multiple>) {
   const id = $id();
   const multiple: boolean = many ?? false;
-  let first = $state(value === undefined ? defaultValue : value);
+  let picked = $state(listed(value === undefined ? defaultValue : value, multiple));
   let typed = $state(inputValue ?? defaultInputValue);
   let begin = $state(open ?? defaultOpen);
-  const picked: readonly unknown[] = multiple ? ((first ?? []) as readonly unknown[]) : first === null ? [] : [first];
   const key = (one: unknown): string => (one !== null && itemToStringValue ? itemToStringValue(one as Value) : keyOf(one));
-  const label = (one: unknown): string => (one === null ? "" : itemToStringLabel ? itemToStringLabel(one as Value) : textOf(labelOf(one, undefined), keyOf(one)));
+  const label = (one: unknown): string => (one === null ? "" : itemToStringLabel ? itemToStringLabel(one as Value) : wordsOf(one));
   const same = (item: unknown, one: unknown): boolean => (isItemEqualToValue && item !== null ? isItemEqualToValue(item as Value, one as Value) : key(item) === key(one));
-  const root: Root = {
-    id,
-    parts: { control: own ?? `${id}-input`, field: false, outside: false, chips: false },
-    items,
-    picked,
-    text: typed ?? (multiple || !picked.length ? "" : label(picked[0])),
-    multiple,
-    modal,
-    options: {
-      plain: !highlightItemOnHover || undefined,
-      begin: begin || undefined,
-      auto: autoHighlight || undefined,
-      still: !loopFocus || undefined,
-      quiet: !openOnInputClick || undefined,
-      whole: filter === null || undefined,
-      inline: inline || undefined,
-      locale,
-      of: id,
-    },
+  const nodes = (items as readonly unknown[]).flatMap((item) => (isGroup(item) ? item.items : [item])).map((one) => ({ key: key(one), label: label(one), item: one }));
+  const options: ComboboxOptions = {
+    plain: !highlightItemOnHover || undefined,
+    auto: autoHighlight || undefined,
+    still: !loopFocus || undefined,
+    quiet: !openOnInputClick || undefined,
+    whole: filter === null || undefined,
+    inline: inline || undefined,
+    locale,
+    of: id,
   };
-  const stored = picked.length || multiple ? picked.map((one) => ({ key: key(one), label: label(one), json: jsonOf(one) })) : [{ key: "", label: "", json: "null" }];
   return (
-    <ComboboxContext.Provider value={root}>
-      <ComboboxText.Provider value={{ key, label, same }}>
+    <ComboboxContext.Provider
+      value={{
+        id,
+        parts: { control: own ?? `${id}-input`, field: false, outside: false, chips: false },
+        items,
+        picked,
+        text: typed ?? (multiple || !picked.length ? "" : label(picked[0])),
+        multiple,
+        modal,
+        begin,
+        options,
+        stored: picked.length || multiple ? picked.map((one) => ({ key: key(one), label: label(one), json: jsonOf(one) })) : [{ key: "", label: "", json: "null" }],
+      }}
+    >
+      <ComboboxText.Provider value={{ key: (one) => key(one), label: (one) => label(one), same: (item, one) => same(item, one) }}>
+        <ComboboxNodes.Provider value={nodes}>
         <ComboboxField.Provider value={{ disabled, readOnly, required }}>
           {children}
           {inline && <Keys />}
         </ComboboxField.Provider>
+        </ComboboxNodes.Provider>
       </ComboboxText.Provider>
-      <ChoiceStore
+      <Store
         id={`${id}-store`}
-        first={stored}
         name={name}
         form={form}
         autocomplete={autoComplete as "off" | undefined}
@@ -177,9 +187,15 @@ export function Combobox<Value, Multiple extends boolean = false>({
         onInputValueChange={onInputValueChange}
         onItemHighlighted={onItemHighlighted}
       />
+      {(itemToStringLabel || itemToStringValue) && <NameValues id={`${id}-store`} toLabel={itemToStringLabel as ((value: unknown) => string) | undefined} toKey={itemToStringValue as ((value: unknown) => string) | undefined} />}
       {filter && <FilterItems id={`${id}-store`} filter={filter as ItemFilter<unknown>} itemToString={itemToStringLabel as ((item: unknown) => string) | undefined} />}
     </ComboboxContext.Provider>
   );
+}
+
+function Store(props: Omit<StoreProps, "first">) {
+  const { stored } = $use(ComboboxContext);
+  return <ChoiceStore first={stored} {...props} />;
 }
 
 export interface ComboboxValueProps {
@@ -187,41 +203,69 @@ export interface ComboboxValueProps {
   children?: Children | ((value: Item) => Children);
 }
 
+const nodeOf = (one: unknown): Children | undefined => {
+  const node = labelOf(one, undefined) ?? undefined;
+  return isText(node) ? undefined : node;
+};
+
 export function ComboboxValue({ placeholder, children }: ComboboxValueProps) {
-  const { id, items, picked, multiple, parts } = $use(ComboboxContext);
-  const { key, label } = $use(ComboboxText);
+  const { multiple, parts } = $use(ComboboxContext);
+  const nodes = $use(ComboboxNodes);
   const write = typeof children === "function" ? (children as (value: unknown) => Children) : undefined;
-  const known = items.flatMap((item) => (isGroup(item) ? item.items : [item]));
-  const rest = known.filter((item) => !picked.some((one) => key(one) === key(item)));
   if (parts.chips && write)
     return (
-      <>
-        <Turn.Provider value={{ values: picked, next: 0 }}>{write(picked)}</Turn.Provider>
-        <template data-chips>
-          <Turn.Provider value={{ values: rest, next: 0 }}>{write(rest)}</Turn.Provider>
-        </template>
-      </>
+      <Drawn>
+        {(picked, stored) => (
+          <>
+            <Turn.Provider value={{ keys: stored.map((one) => one.key), next: 0 }}>{write(picked)}</Turn.Provider>
+            <template data-chips>
+              <Turn.Provider value={{ keys: nodes.map((one) => one.key).filter((one) => !stored.some((other) => other.key === one)), next: 0 }}>
+                {write(nodes.filter((one) => !stored.some((other) => other.key === one.key)).map((one) => one.item))}
+              </Turn.Provider>
+            </template>
+          </>
+        )}
+      </Drawn>
     );
-  const value = multiple ? picked : (picked[0] ?? null);
-  const nodeOf = (one: unknown): Children | undefined => {
-    const node = labelOf(one, undefined) ?? undefined;
-    return isText(node) ? undefined : node;
-  };
-  const nothing = known.find((one) => key(one) === "" && label(one)) ?? null;
-  const none = nothing === null ? placeholder : (nodeOf(nothing) ?? label(nothing));
+  const nothing = nodes.find((one) => one.key === "" && one.label);
+  const none = nothing ? (nodeOf(nothing.item) ?? nothing.label) : placeholder;
+  const drawn = nodes.flatMap((one) => (one.key === "" || nodeOf(one.item) === undefined ? [] : [[one.key, nodeOf(one.item)] as const]));
   return (
     <>
-      <span data-slot="combobox-value" class="contents" data-value-of={children !== undefined && !write ? undefined : id}>
-        {write ? write(value) : ((children as Children) ?? (picked.length ? picked.map((one, at) => (<>{at ? ", " : ""}{nodeOf(one) ?? label(one)}</>)) : none))}
-      </span>
+      {children !== undefined && !write ? (
+        <span data-slot="combobox-value" class="contents">{children as Children}</span>
+      ) : write ? (
+        <Shown none="">{(picked) => <>{write(multiple ? picked : (picked[0] ?? null))}</>}</Shown>
+      ) : drawn.length || !(none === undefined || isText(none)) ? (
+        <Shown none="">{(picked, stored) => <>{picked.length ? picked.map((one, at) => <>{at ? ", " : ""}{nodeOf(one) ?? stored[at]!.label}</>) : none}</>}</Shown>
+      ) : (
+        <Shown none={none === undefined ? "" : `${none}`} />
+      )}
       {write && !multiple
-        ? [null, ...known].map((item) => (
-            <template data-for={key(item)}>{write(item)}</template>
+        ? [{ key: "", item: null as unknown }, ...nodes].map((one) => (
+            <template data-for={one.key}>{write(one.item)}</template>
           ))
         : null}
-      {write ? null : known.map((one) => (nodeOf(one) === undefined || key(one) === "" ? null : <template data-for={key(one)}>{nodeOf(one)}</template>))}
-      {!write && none !== undefined && (picked.length || nothing === null) ? <template data-for="">{none}</template> : null}
+      {write ? null : drawn.map(([one, node]) => <template data-for={one}>{node}</template>)}
+      {!write && none !== undefined ? <template data-for="">{none}</template> : null}
     </>
+  );
+}
+
+type Draw = (picked: readonly unknown[], stored: Stored) => JSX.Element;
+
+function Drawn({ children }: { children: Draw }) {
+  const { picked, stored } = $use(ComboboxContext);
+  return <span class="contents">{children(picked, stored)}</span>;
+}
+
+function Shown({ none, children }: { none: string; children?: Draw }) {
+  const { id, picked, stored } = $use(ComboboxContext);
+  const text = $derived(picked.length ? stored.map((one) => one.label).join(", ") : none);
+  return (
+    <span data-slot="combobox-value" class="contents" data-value-of={id}>
+      {children ? children(picked, stored) : text}
+    </span>
   );
 }
 
@@ -294,7 +338,7 @@ export function ComboboxClear({ class: look, disabled, tabindex = -1, ...props }
   );
 }
 
-function Control({ render, inside = false, id: own, disabled, style, ...props }: Omit<Props<"input">, "disabled" | "id"> & { render?: Render; inside?: boolean; id?: string; disabled?: boolean }) {
+function Control({ render, inside = false, id: own, disabled, value, style, ...props }: Omit<Props<"input">, "disabled" | "id"> & { render?: Render; inside?: boolean; id?: string; disabled?: boolean }) {
   const { id, parts, text } = $use(ComboboxContext);
   const { disabled: off, readOnly, required } = $use(ComboboxField);
   parts.field = true;
@@ -308,7 +352,6 @@ function Control({ render, inside = false, id: own, disabled, style, ...props }:
       type="text"
       id={own ?? (inside ? `${id}-search` : parts.control)}
       role="combobox"
-      value={inside ? "" : text}
       autocomplete="off"
       autocorrect="off"
       autocapitalize="none"
@@ -323,6 +366,7 @@ function Control({ render, inside = false, id: own, disabled, style, ...props }:
       readonly={readOnly}
       style={inside || parts.chips ? style : styled({ "--a-open": `--${id}` }, style)}
       {...props}
+      value={value == null ? (inside ? "" : text) : `${value}`}
       disabled={disabled ?? off}
     />
   );
@@ -370,7 +414,7 @@ export function ComboboxInput({ class: look, children, disabled, render, showTri
 export type ComboboxContentProps = { render?: Render } & Props<"div"> & Placement & { anchor?: string; initialFocus?: string | false; finalFocus?: string | false };
 
 export function ComboboxContent({ class: look, side = "bottom", sideOffset, align = "start", alignOffset, anchor, initialFocus, finalFocus, style, children, render, ...props }: ComboboxContentProps) {
-  const { id, parts, modal, options } = $use(ComboboxContext);
+  const { id, parts, modal, begin, options } = $use(ComboboxContext);
   const color = $use(MenuColor);
   return (
     <div class="anchoring">
@@ -395,6 +439,7 @@ export function ComboboxContent({ class: look, side = "bottom", sideOffset, alig
           "cn-combobox-content cn-combobox-content-logical cn-menu-target cn-menu-translucent group/combobox-content max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] origin-(--transform-origin) data-[chips=true]:min-w-(--anchor-width)",
           look,
         )}
+        data-begin={begin ? "" : undefined}
         use={combobox.with({ ...options, first: initialFocus, final: finalFocus })}
       >
         <Inside.Provider value={true}>
@@ -417,7 +462,7 @@ const rows = (children: Rows | undefined, items: readonly unknown[]): Children =
 export type ComboboxListProps = Omit<Props<"div">, "children"> & { children?: Rows; render?: Render };
 
 export function ComboboxList({ class: look, render, children, ...props }: ComboboxListProps) {
-  const { id, items, multiple, parts, options } = $use(ComboboxContext);
+  const { id, items, multiple, parts, begin, options } = $use(ComboboxContext);
   const inside = $use(Inside);
   const attributes = {
     role: "listbox",
@@ -430,13 +475,13 @@ export function ComboboxList({ class: look, render, children, ...props }: Combob
   } as const;
   if (options.inline && !inside)
     return (
-      <Slot of={render ?? <div />} {...attributes} {...props} use={combobox.with(options)}>
+      <Slot of={render ?? <div />} {...attributes} {...props} data-begin={begin ? "" : undefined} use={combobox.with(options)}>
         {rows(children, items)}
       </Slot>
     );
   return (
     <Slot of={render ?? <div />} {...attributes} {...props}>
-      {rows(children, items)}
+      {inNewRow(id) && !options.inline ? <Late>{rows(children, items)}</Late> : rows(children, items)}
     </Slot>
   );
 }
@@ -544,7 +589,6 @@ export function ComboboxChips({ class: look, style, children, render, ...props }
 export type ComboboxChipProps = { render?: Render } & Props<"div"> & { showRemove?: boolean };
 
 export function ComboboxChip({ class: look, children, showRemove = true, render, ...props }: ComboboxChipProps) {
-  const { key } = $use(ComboboxText);
   const { disabled, readOnly } = $use(ComboboxField);
   const turn = $use(Turn);
   return (
@@ -552,7 +596,7 @@ export function ComboboxChip({ class: look, children, showRemove = true, render,
       of={render ?? <div />}
       tabindex={-1}
       data-slot="combobox-chip"
-      data-chip={turn ? key(turn.values[turn.next++]) : undefined}
+      data-chip={turn ? turn.keys[turn.next++] : undefined}
       aria-disabled={disabled || undefined}
       aria-readonly={readOnly || undefined}
       {...props}

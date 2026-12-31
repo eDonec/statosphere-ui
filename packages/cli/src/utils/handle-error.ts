@@ -2,11 +2,19 @@ import packageJson from "../../package.json" with { type: "json" };
 import { getPackageManagerFromUserAgent, getPackageRunnerCommand } from "../get-package-manager.ts";
 import { highlighter } from "../highlighter.ts";
 import { logger } from "../logger.ts";
-import { RegistryError } from "../registry/errors.ts";
+import { RegistryError, RegistryUnreachableError } from "../registry/errors.ts";
 import { z } from "../schema/z.ts";
 
 export function handleError(error: unknown) {
   logger.break();
+  if (error instanceof RegistryUnreachableError) {
+    logger.error(error.message);
+    logger.error("");
+    logger.error(error.suggestion);
+    logger.break();
+    process.exit(1);
+  }
+
   logger.error(`Something went wrong. Please check the error below for more details.`);
   logger.error(`If the problem persists, please open an issue on GitHub.`);
   logger.error("");
@@ -59,7 +67,7 @@ export function getPreviousMinorVersion(version: string) {
   const major = Number.parseInt(match[1], 10);
   const minor = Number.parseInt(match[2], 10);
 
-  if (minor === 0) {
+  if (minor === 0 || (major === 0 && minor === 1)) {
     return null;
   }
 

@@ -138,6 +138,10 @@ The root. A value may be a text, a number or an object. `null` is no choice. Two
 | `readOnly` | `boolean` | `false` |
 | `onOpenChangeComplete` | `(open: boolean) => void` | - |
 
+`itemToStringLabel` and `itemToStringValue` are also asked in the browser, for a value that the page gives and no list has: a page that passes one of them loads about 0.7 kB more script with gzip.
+
+A `value` or `defaultValue` may come from a row that is added in the browser. Pages of the site where a Select takes its value from state then load about 2.5 kB more script with gzip, because they share it, and pages with a fixed value or none at most 0.2 kB more. The items of a new row are put into the page when they are first needed: when the list opens, at a letter on the closed trigger, or, with a `name`, when the browser is idle. So a long list costs the new row little. Such a row is [one element](/docs#rows-of-a-list) with the Select in it, `<li key={row.id}><Select>…</Select></li>`: a `<Select key={row.id}>` straight in the list is refused. Keep the array of the items outside the row: `items={row.names.map(…)}` is refused.
+
 ### SelectTrigger
 
 A `<button>`, or the element in `render`. With `nativeButton={false}` the element in `render` need not be a `<button>`: it gets the role, the tab stop and the keys of one.
@@ -159,6 +163,8 @@ The label of what is chosen. Its children may be a function of the value.
 | `placeholder` | `Children` | - |
 | `children` | `Children \| ((value) => Children)` | - |
 | `render` | `Render` | - |
+
+A function here, or an item whose label has elements in it, does not go with a value that comes from a row added in the browser: the build stops with `SS2070`.
 
 ### SelectContent
 

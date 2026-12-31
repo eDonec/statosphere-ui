@@ -363,6 +363,21 @@ The `SidebarMenu` component is used for building a menu within a `SidebarGroup`.
 </SidebarMenu>
 ```
 
+Where the items come and go in the browser, write the choice of an icon as a condition and give each item a `key`. An icon taken from the item, `<project.icon />`, is refused there:
+
+```tsx showLineNumbers
+{projects.map((project) => (
+  <SidebarMenuItem key={project.id}>
+    <SidebarMenuButton render={<a href={project.url} />}>
+      {project.shared ? <UsersIcon /> : <FolderIcon />}
+      <span>{project.name}</span>
+    </SidebarMenuButton>
+  </SidebarMenuItem>
+))}
+```
+
+A menu that is the same in every row, also one with collapsible groups, goes into a component of its own that takes nothing from the row.
+
 ## SidebarMenuButton
 
 The `SidebarMenuButton` component is used to render a menu button within a `SidebarMenuItem`.

@@ -16,6 +16,7 @@ import {
   RegistryNotFoundError,
   RegistryParseError,
   RegistryUnauthorizedError,
+  RegistryUnreachableError,
 } from "./errors.ts";
 import { fetchWithProxy } from "./proxy.ts";
 
@@ -61,6 +62,8 @@ export async function fetchRegistry(paths: string[], options: { useCache?: boole
 
         const response = await fetchWithProxy(url, {
           headers: requestHeaders,
+        }).catch((error: unknown) => {
+          throw new RegistryUnreachableError(url, getReason(error), error);
         });
 
         if (!response.ok) {
@@ -105,7 +108,11 @@ export async function fetchRegistry(paths: string[], options: { useCache?: boole
           throw new RegistryFetchError(url, response.status, messageFromServer);
         }
 
-        return response.json();
+        try {
+          return await response.json();
+        } catch (error) {
+          throw new RegistryUnreachableError(url, "what came back is not JSON", error);
+        }
       })();
 
       if (options.useCache) {
@@ -116,6 +123,11 @@ export async function fetchRegistry(paths: string[], options: { useCache?: boole
   );
 
   return results;
+}
+
+function getReason(error: unknown) {
+  const { message } = error instanceof Error ? error : new Error(String(error));
+  return `the request failed, reason: ${message.replace(/^Request to \S+ failed, reason: /, "")}`;
 }
 
 function getRegistryCacheKey(url: string, headers: Record<string, string>): string {

@@ -1,6 +1,7 @@
-import { type SonnerAction, type SonnerClassNames, type SonnerContent, type SonnerPosition, type SonnerRoom, type SonnerSettings, type SonnerToast, ended, enter } from "./sonner.ts";
-import { styleText } from "./style.ts";
-import { keepOnTop } from "./top-layer.ts";
+import { type SonnerAction, type SonnerClassNames, type SonnerContent, type SonnerPosition, type SonnerRoom, type SonnerSettings, type SonnerToast, ended, enter } from "./sonner";
+import { styleText } from "./style";
+import { keepOnTop } from "./top-layer";
+import { write } from "./write";
 
 export interface SonnerRow extends Omit<SonnerToast, "style" | "cancelButtonStyle" | "actionButtonStyle"> {
   style: string;
@@ -106,7 +107,7 @@ export function runSonner(section: HTMLElement, show: (places: SonnerPlace[]) =>
     const value = typeof content === "function" ? content() : content;
     if (value instanceof Node) {
       if (into.firstChild !== value || into.childNodes.length !== 1) into.replaceChildren(value);
-    } else if (into.textContent !== `${value ?? ""}` || into.firstElementChild) into.textContent = `${value ?? ""}`;
+    } else write(into, value === undefined || value === null || value === "" ? [] : [new Text(`${value}`)]);
   };
   const pictureOf = (name: string): Node[] =>
     [...(section.querySelector("template")!.content.querySelector(`[data-for=${name}]`)?.childNodes ?? [])].map((node) => node.cloneNode(true));

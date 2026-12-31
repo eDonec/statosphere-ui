@@ -1,19 +1,38 @@
 ---
 title: December 2026 - StatoSphere UI
-description: The components, the CLI and the documentation of shadcn/ui, ported to StatoSphere.
-date: 2026-12-28
+description: The first release of the components, the CLI and the documentation of shadcn/ui for StatoSphere.
+date: 2026-12-31
 ---
 
-shadcn/ui now has a port for [StatoSphere](https://www.statosphere.dev). The components become plain HTML in your build, and the browser gets script only for what they do.
+This is version 0.1.0, the first release of StatoSphere UI, a port of shadcn/ui to [StatoSphere](https://www.statosphere.dev). The components become plain HTML in your build, and the browser gets script only for what they do.
 
-- **Components.** The same names, parts, variants and `data-slot` attributes as in shadcn/ui, in all eight styles. One set of components in place of three bases, written on `<dialog>`, `popover`, `<details>` and the form controls of the browser.
-- **Attributes.** What a part sets by default gives way to what you write yourself. Until 30 December 2026 four parts kept their own value: `data-size` on Avatar and Item, `data-variant` on Badge, Item and ItemMedia, and the orientation on Separator.
-- **CLI.** `npx @statosphere/ui-cli@latest` with the commands and the registry format you know.
-- **Two ways to use it.** Import from [`@statosphere/ui`](/docs/installation/manual), or let the CLI put the source in your project.
-- **Documentation.** These pages, with every example live.
+### Components
+
+- The names, parts, variants and `data-slot` attributes are those of shadcn/ui, and so are the eight styles, light and dark, and right-to-left.
+- There is one set of components in place of three bases. It is written on `<dialog>`, `popover`, `<details>` and the form controls of the browser. Carousel, Command, Drawer, Sonner, Calendar and the others that rest on a library in shadcn/ui are written anew.
+- What a part sets by default gives way to what you write on it yourself.
+- `className`, `htmlFor` and `onChange` on a text field are `class`, `for` and `onInput` here, and `setApi` of Carousel is `onApi`. The [introduction](/docs) lists what else is different.
+
+### Size
+
+22 of the 55 components that we measure ship no script. Each of the others ships less than its counterpart in shadcn/ui, with React left out of the count. All of them together ship less than a third. The measurement is in [`bench`](https://github.com/eDonec/statosphere-ui/tree/master/bench), so you can run it yourself.
+
+### Two ways to use it
+
+- Import the components from `@statosphere/ui`, as in the [manual installation](/docs/installation/manual).
+- Or let the [CLI](/docs/cli) put their source in your project: `npx @statosphere/ui-cli@latest init`, then `add`. It has the registry format of shadcn/ui and most of its commands.
+
+### Website
+
+These pages have every example live. There are also [blocks](/blocks), [colors](/colors) and [create](/create), where you put a style together and take it with you.
+
+### Good to know
+
+- The components need Chrome or Edge 135, Firefox 147, or Safari 26.2. An optional script makes the dialogs work in older ones, see [Browsers](/docs#browsers).
+- We test in Chromium, Firefox and WebKit. WebKit is the engine of Safari. Safari itself was not tried yet.
+- In a list whose rows are added in the browser, a few forms of Select, Combobox and Carousel are refused by the build, with a message that names the place. Their pages say which.
+- Charts, the registry directory, and the components for chat and AI are left out. The whole list, with the reasons, is in [`docs/exclusions`](https://github.com/eDonec/statosphere-ui/tree/master/docs/exclusions). For charts, see [what shadcn/ui offers](https://ui.shadcn.com/charts/area).
 
 Everything below this entry is the changelog of shadcn/ui, written by its team. We keep it because it is the history of these components too. Where an entry names a React feature or a package that is not part of this port, the entry says what happened there and not here.
-
-What is left out, and why, is in the [`docs/exclusions`](https://github.com/eDonec/statosphere-ui/tree/master/docs/exclusions) folder of the repository. The largest parts are the charts, the registry directory, and the components for chat and AI. For charts, see [what shadcn/ui offers](https://ui.shadcn.com/charts/area).
 
 <Button href="/docs/installation" size="sm" className="mt-6">Get started</Button>

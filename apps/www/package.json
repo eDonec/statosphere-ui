@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@statosphere/ui": "*",
-    "statosphere": "^0.10.0"
+    "statosphere": "^0.11.0"
   },
   "devDependencies": {
     "@fontsource-variable/dm-sans": "^6.0.1",

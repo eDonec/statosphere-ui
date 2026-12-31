@@ -304,6 +304,50 @@ test.describe("Combobox from the page", () => {
     await expect(page.getByRole("combobox")).toHaveValue("Japan");
   });
 
+  test("a value that is in no list shows its own label when the page gives it again", async ({ page, visit }) => {
+    await visit("controlled/ComboboxUnknownAgain");
+    for (const label of ["Japan", "Canada", "Japan"]) {
+      await expect(page.getByRole("combobox")).toHaveValue(label);
+      await button(page, "Other").click();
+    }
+    await visit("controlled/SelectUnknownAgain");
+    for (const label of ["Japan", "Canada", "Japan"]) {
+      await expect(page.getByRole("combobox")).toHaveText(label);
+      await button(page, "Other").click();
+    }
+  });
+
+  test("a value from the page that is in no list is written and sent as Base UI does", async ({ page, visit, calls }) => {
+    const strangers = [["Japan", "jp"], ["no", '{"value":"no"}'], ['{"code":"PE"}', '{"code":"PE"}'], ['{"code":"CL"}', '{"code":"CL"}'], ["7", "7"], ["", ""], ["Japan", "jp"]] as const;
+    for (const name of ["SelectStrangers", "ComboboxStrangers"]) {
+      await visit(`controlled/${name}`);
+      const shown = page.getByRole("combobox");
+      for (const [at, [text, sent]] of strangers.entries()) {
+        if (name === "SelectStrangers") await expect(shown).toHaveText(text);
+        else await expect(shown).toHaveValue(text);
+        await button(page, "Send").click();
+        expect((await calls("submit"))[at]).toEqual([[sent]]);
+        await button(page, "Other").click();
+      }
+    }
+    await visit("controlled/SelectSeveralStrangers");
+    await button(page, "Other").click();
+    await expect(page.getByRole("combobox")).toHaveText('{"code":"PE"}, {"code":"CL"}');
+    await button(page, "Send").click();
+    expect(await calls("submit")).toEqual([[['{"code":"PE"}', '{"code":"CL"}']]]);
+  });
+
+  test("a value from the page that is in no list is named by the functions of the page", async ({ page, visit, calls }) => {
+    for (const name of ["SelectNamedStranger", "ComboboxNamedStranger"]) {
+      await visit(`controlled/${name}`);
+      await button(page, "Other").click();
+      if (name === "SelectNamedStranger") await expect(page.getByRole("combobox")).toHaveText("Peru");
+      else await expect(page.getByRole("combobox")).toHaveValue("Peru");
+      await button(page, "Send").click();
+      expect(await calls("submit")).toEqual([[["PE"]]]);
+    }
+  });
+
   test("goes with the form that `form` names, one value or several", async ({ page, visit, calls }) => {
     await visit("controlled/ComboboxForms");
     await button(page, "Send").click();

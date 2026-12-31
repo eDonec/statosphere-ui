@@ -4,7 +4,6 @@ import { shield } from "./shield";
 import { composing, leave, seen, triggersOf } from "./while-open";
 
 export interface MenuOptions {
-  open?: boolean;
   last?: string | false;
 }
 
@@ -20,7 +19,7 @@ export type Openers = (
 
 export type Timer = ReturnType<typeof setTimeout> | undefined;
 
-export function startMenu(menu: HTMLElement, { open, last }: MenuOptions, openers: Openers): () => void {
+export function startMenu(menu: HTMLElement, { last }: MenuOptions, openers: Openers): () => void {
   const stop = new AbortController();
   const { signal } = stop;
   let typed = "";
@@ -214,7 +213,7 @@ export function startMenu(menu: HTMLElement, { open, last }: MenuOptions, opener
   shield(menu, signal);
   openers(show, isOpen, itemOf, listen, signal);
   const settle = (): void => reflect(menu, isOpen(menu));
-  if (open) {
+  if ("begin" in menu.dataset) {
     show(menu);
     resized(menu, settle, signal);
   }

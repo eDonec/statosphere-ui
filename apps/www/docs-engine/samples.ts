@@ -29,7 +29,6 @@ writeFileSync(join(target, "tsconfig.json"), JSON.stringify({ extends: relative(
 
 let count = 0;
 for (const page of globSync("content/docs/**/*.mdx", { cwd: site }).map((path) => path.replaceAll("\\", "/")).sort()) {
-  if (page.includes("/changelog/2") && !page.includes("statosphere")) continue;
   if (wanted.length > 0 && !wanted.some((part) => page.includes(part))) continue;
   const name = page.slice("content/docs/".length, -".mdx".length).replace(/[()]/g, "").replaceAll("/", "-");
   let version = 1;

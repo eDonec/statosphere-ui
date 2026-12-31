@@ -97,14 +97,14 @@ The value is always an array. With `multiple` it can hold more than one item.
 
 ### ToggleGroupItem
 
-Takes the `variant` and the `size` of the group, or its own.
+Takes the `variant` and the `size` of the group. Its own count when the group sets none.
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `value` | `string` | - |
 | `disabled` | `boolean` | `false` |
 | `onPressedChange` | `(pressed: boolean, event: MouseEvent) => void` | - |
-| `variant` | `"default" \| "outline"` | That of the group |
-| `size` | `"default" \| "sm" \| "lg"` | That of the group |
+| `variant` | `"default" \| "outline"` | `"default"` |
+| `size` | `"default" \| "sm" \| "lg"` | `"default"` |
 
 Every change handler gets the event of the browser as its second argument. `event.preventDefault()` refuses the change.

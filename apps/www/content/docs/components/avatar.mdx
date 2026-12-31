@@ -128,7 +128,7 @@ The `Avatar` component is the root component that wraps the avatar image and fal
 
 ### AvatarImage
 
-The `AvatarImage` component displays the avatar image. It takes every attribute of an `<img>`. While the image loads and when it fails, it has `data-status`, which is what shows the fallback.
+The `AvatarImage` component displays the avatar image. It takes every attribute of an `<img>`. Its `data-status` is `loading`, `loaded` or `error`. The fallback shows until it is `loaded`.
 
 | Prop        | Type     | Default |
 | ----------- | -------- | ------- |

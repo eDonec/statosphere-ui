@@ -41,7 +41,7 @@ ${picked.map((font) => `  --font-${font.name}: ${font.family};`).join("\n")}
     imports,
     preset: `/* styles.css */\n${importTypeset}\n\n${rule}`,
     usage,
-    prompt: `Install shadcn/typeset in this StatoSphere project.
+    prompt: `Install the typeset stylesheet of StatoSphere UI in this StatoSphere project.
 
 Typeset is a single stylesheet that styles rendered markdown: wrap the output in a \`typeset\` container and everything inside (headings, lists, tables, code, blockquotes, math) is styled. Everything outside is untouched.
 

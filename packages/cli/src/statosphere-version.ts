@@ -10,7 +10,7 @@ const UI_PACKAGE = "@statosphere/ui";
 
 const UPGRADES: Record<PackageManager, string> = {
   npm: "npm install statosphere@latest",
-  pnpm: "pnpm add statosphere@latest",
+  pnpm: `pnpm add "statosphere@^${NEEDED_STATOSPHERE}"`,
   yarn: "yarn add statosphere@latest",
   bun: "bun add statosphere@latest",
   deno: "deno add npm:statosphere@latest",
@@ -47,7 +47,7 @@ export async function findOldStatosphere(cwd: string) {
   const installed = getInstalledVersion(cwd);
   return {
     version: installed && isTooOld(installed) ? installed : range,
-    command: isDev ? command.replace(/ (npm:)?statosphere/, " -D $1statosphere") : command,
+    command: isDev ? command.replace(/ (?="?(?:npm:)?statosphere)/, " -D ") : command,
   };
 }
 

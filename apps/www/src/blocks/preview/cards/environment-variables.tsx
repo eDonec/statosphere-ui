@@ -18,7 +18,7 @@ export function EnvironmentVariables() {
       <CardContent class="flex flex-col gap-2">
         {[
           { key: "DATABASE_URL", masked: true },
-          { key: "NEXT_PUBLIC_API", masked: false },
+          { key: "PUBLIC_API", masked: false },
           { key: "STRIPE_SECRET", masked: true },
         ].map((env) => (
           <div

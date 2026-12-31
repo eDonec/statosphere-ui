@@ -61,6 +61,18 @@ test("a command is written for each package manager", () => {
     pnpm: "pnpm dlx stato-ui add button",
     bun: "bunx --bun stato-ui add button",
   });
+  assert.deepEqual(commands("npx create-stato-site@latest site --style tailwind"), {
+    npm: "npx create-stato-site@latest site --style tailwind",
+    yarn: "npx create-stato-site@latest site --style tailwind --pm yarn",
+    pnpm: "pnpm create stato-site@latest site --style tailwind",
+    bun: "bunx --bun create-stato-site@latest site --style tailwind",
+  });
+  assert.deepEqual(commands("npx statosphere check\nnpm run build --prefix site\nnpm run build"), {
+    npm: "npx statosphere check\nnpm run build --prefix site\nnpm run build",
+    yarn: "yarn statosphere check\nyarn --cwd site build\nyarn build",
+    pnpm: "pnpm exec statosphere check\npnpm --dir site build\npnpm build",
+    bun: "bunx statosphere check\nbun run --cwd site build\nbun run build",
+  });
   assert.equal(commands("git status"), undefined);
 });
 

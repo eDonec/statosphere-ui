@@ -53,15 +53,19 @@ function CollapsibleFileTree() {
       ],
     },
     {
+      name: "pages",
+      items: [{ name: "index.tsx" }, { name: "about.tsx" }, { name: "_layout.tsx" }],
+    },
+    {
       name: "lib",
       items: [{ name: "utils.ts" }, { name: "cn.ts" }, { name: "api.ts" }],
     },
     {
-      name: "hooks",
+      name: "behaviours",
       items: [
-        { name: "use-media-query.ts" },
-        { name: "use-debounce.ts" },
-        { name: "use-local-storage.ts" },
+        { name: "copy.client.ts" },
+        { name: "lazy-video.client.ts" },
+        { name: "share.client.ts" },
       ],
     },
     {
@@ -76,9 +80,7 @@ function CollapsibleFileTree() {
         { name: "images" },
       ],
     },
-    { name: "app.tsx" },
-    { name: "layout.tsx" },
-    { name: "globals.css" },
+    { name: "styles.css" },
     { name: "package.json" },
     { name: "tsconfig.json" },
     { name: "README.md" },

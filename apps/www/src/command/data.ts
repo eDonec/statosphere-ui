@@ -1,6 +1,7 @@
 import { STYLES } from "@statosphere/ui/themes/styles";
 import { colorPalettes } from "@statosphere/ui/themes/colors";
 import { groups } from "docs:content";
+import { registryPaths } from "../../docs-engine/registry";
 import { block } from "../blocks-page/data";
 import { blocks } from "../blocks/index";
 import { navigation } from "../config";
@@ -23,6 +24,7 @@ export interface CommandGroup {
 }
 
 const capital = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
+const installable = new Set(registryPaths(/^styles\/nova\/(?<name>[^/]+)\.json$/).map(({ params }) => params.name));
 const add = (name: string) => `npx @statosphere/ui-cli@latest add ${name}`;
 
 const docs = groups.flatMap(({ title, pages }): CommandGroup[] => {
@@ -30,7 +32,14 @@ const docs = groups.flatMap(({ title, pages }): CommandGroup[] => {
   const others = pages.filter((page) => !components.includes(page));
   return [
     { heading: title, kind: "page" as const, items: others.map(({ title: label, url: href }) => ({ label, href })) },
-    { heading: title, kind: "component" as const, items: components.map(({ title: label, url: href }) => ({ label, href, copy: add(href.split("/").at(-2)!) })) },
+    {
+      heading: title,
+      kind: "component" as const,
+      items: components.map(({ title: label, url: href }) => {
+        const name = href.split("/").at(-2)!;
+        return installable.has(name) ? { label, href, copy: add(name) } : { label, href };
+      }),
+    },
   ].filter(({ items }) => items.length > 0);
 });
 

@@ -30,6 +30,24 @@ The paths are those of a file in `src/`. The styles are `nova`, `vega`, `maia`, 
 <html lang="en" class="style-nova">
 ```
 
+A site from `create-stato-site` has a dark layout with colors of its own. Give the page the colors of the theme, in the same file:
+
+```tsx
+<body class="flex min-h-screen flex-col bg-background font-sans leading-relaxed text-foreground">
+```
+
+In the CSS file, `color-scheme` is `dark` for the starter. Make it `light`:
+
+```css
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+}
+```
+
+The header and the footer are the starter's too. Take them out, or write `text-muted-foreground` for `text-quiet`, `text-foreground` for `text-ink` and `border-border` for `border-line`.
+
 Then use a component in a page:
 
 ```tsx
@@ -72,7 +90,7 @@ The build warns with SS2060 when a component has more than 2 kB of script. Combo
 
 ## Or own the files
 
-[`@statosphere/ui-cli`](https://www.npmjs.com/package/@statosphere/ui-cli) copies components into your project as files you edit, in the way of shadcn's CLI. Both can stand side by side.
+[`@statosphere/ui-cli`](https://www.npmjs.com/package/@statosphere/ui-cli) copies components into your project as files you edit, in the way of shadcn's CLI. Both can be used in one site: [what each needs](https://github.com/eDonec/statosphere-ui/blob/master/apps/www/content/docs/installation/manual.mdx#use-both-ways).
 
 ## Browsers
 

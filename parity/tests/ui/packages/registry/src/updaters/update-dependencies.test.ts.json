@@ -2,16 +2,16 @@
   "source": "packages/registry/src/updaters/update-dependencies.test.ts",
   "cases": {
     "updateDependencies > npm without react-day-picker v8 includes no additional flags": {
-      "ported": "packages/cli/test/updaters/update-dependencies.test.ts > updateDependencies > 'npm without react-day-picker v8 inclu…'"
+      "ported": "packages/cli/test/updaters/update-dependencies.test.ts > updateDependencies > 'npm uses npm without audit or fund'"
     },
     "updateDependencies > npm with react-day-picker v8 applies force prompt when silent": {
-      "ported": "packages/cli/test/updaters/update-dependencies.test.ts > updateDependencies > 'npm with react-day-picker v8 applies …'"
+      "excluded": "The flags are for the peer dependencies of React 19 and react-day-picker 8. The components here depend on neither"
     },
     "updateDependencies > npm with react-day-picker v8 applies force when non-interactive": {
-      "ported": "packages/cli/test/updaters/update-dependencies.test.ts > updateDependencies > 'npm with react-day-picker v8 applies …'"
+      "excluded": "The flags are for the peer dependencies of React 19 and react-day-picker 8. The components here depend on neither"
     },
     "updateDependencies > npm with react-day-picker v8 prompts for flag when not silent": {
-      "ported": "packages/cli/test/updaters/update-dependencies.test.ts > updateDependencies > 'npm with react-day-picker v8 prompts …'"
+      "excluded": "The flags are for the peer dependencies of React 19 and react-day-picker 8. The components here depend on neither"
     },
     "updateDependencies > deno uses npm: package prefix": {
       "ported": "packages/cli/test/updaters/update-dependencies.test.ts > updateDependencies > 'deno uses npm: package prefix'"

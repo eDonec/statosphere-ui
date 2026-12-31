@@ -66,7 +66,7 @@ describe("the version of StatoSphere", () => {
     writeFileSync(path.join(site, "pnpm-lock.yaml"), "")
     expect(await findOldStatosphere(site)).toEqual({
       version: "0.8.6",
-      command: "pnpm add statosphere@latest",
+      command: `pnpm add "statosphere@^${NEEDED_STATOSPHERE}"`,
     })
   })
 
@@ -74,6 +74,10 @@ describe("the version of StatoSphere", () => {
     write("package.json", { devDependencies: { statosphere: "^0.8.4" } })
     expect((await findOldStatosphere(site))?.command).toBe(
       "npm install -D statosphere@latest"
+    )
+    writeFileSync(path.join(site, "pnpm-lock.yaml"), "")
+    expect((await findOldStatosphere(site))?.command).toBe(
+      `pnpm add -D "statosphere@^${NEEDED_STATOSPHERE}"`
     )
   })
 

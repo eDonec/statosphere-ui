@@ -32,7 +32,7 @@ import {
       <DrawerTitle>Are you absolutely sure?</DrawerTitle>
       <DrawerDescription>This action cannot be undone.</DrawerDescription>
     </DrawerHeader>
-    <div class="p-4">{/* Content here */}</div>
+    <div class="p-4">...</div>
     <DrawerFooter>
       <Button>Submit</Button>
       <DrawerClose render={<Button variant="outline" />}>Cancel</DrawerClose>
@@ -55,7 +55,7 @@ Drawer
     └── DrawerFooter
 ```
 
-`DrawerContent` composes the portal, overlay, viewport, and popup. For lower-level control, `DrawerPortal`, `DrawerOverlay`, and `DrawerSwipeHandle` are also exported.
+`DrawerContent` brings the `<dialog>`, the overlay and the popup. For lower-level control, `DrawerPortal`, `DrawerOverlay`, and `DrawerSwipeHandle` are also exported.
 
 ## Custom Sizes
 
@@ -84,7 +84,7 @@ To make a region of the drawer scrollable, make the scroll container a flex item
 ```tsx
 <DrawerContent>
   <DrawerHeader>...</DrawerHeader>
-  <div class="flex-1 overflow-y-auto p-4">{/* Scrollable content */}</div>
+  <div class="flex-1 overflow-y-auto p-4">...</div>
   <DrawerFooter>...</DrawerFooter>
 </DrawerContent>
 ```
@@ -126,13 +126,13 @@ Use `showSwipeHandle` on `Drawer` to render a swipe handle.
 
 ## Nested
 
-Open drawers from inside another drawer. Parent drawers stay mounted and stack behind the frontmost drawer.
+Open drawers from inside another drawer. Parent drawers stay open and stack behind the frontmost drawer.
 
 <ComponentPreview name="drawer-nested" />
 
 ## Non Modal
 
-Set `modal={false}` to allow interaction with the rest of the page while the drawer is open. Combine with `disablePointerDismissal` to prevent the drawer from closing on outside presses. 
+Set `modal={false}` to allow interaction with the rest of the page while the drawer is open. Combine with `disablePointerDismissal` to prevent the drawer from closing on outside presses.
 
 <ComponentPreview name="drawer-non-modal" />
 
@@ -168,7 +168,7 @@ With `open` the page says whether it is open, and `onOpenChange` is where it hea
 | `defaultSnapPoint` | `number \| string \| null` | - |
 | `snapToSequentialPoints` | `boolean` | `false` |
 | `shouldScaleBackground` | `boolean` | `false` |
-| `modal` | `boolean` | `true` |
+| `modal` | `boolean \| "trap-focus"` | `true` |
 | `disablePointerDismissal` | `boolean` | `false` |
 | `defaultOpen` | `boolean` | `false` |
 | `handle` | `string` | - |
@@ -182,7 +182,7 @@ With `open` the page says whether it is open, and `onOpenChange` is where it hea
 
 ### DrawerTrigger, DrawerClose
 
-A `<button>`, or the element in `render`. With `nativeButton={false}` the element in `render` need not be a `<button>`: it gets the role, the tab stop and the keys of one. They work without script, which only the swipe needs. A `DrawerTrigger` outside of its `Drawer` takes the same `handle`. `payload` is for a popup that several triggers share: a function between the tags of the root gets the payload of the trigger that opened it, as in `{({ payload }) => <DrawerContent>…</DrawerContent>}`.
+A `<button>`, or the element in `render`. With `nativeButton={false}` the element in `render` need not be a `<button>`: it gets the role, the tab stop and the keys of one. Opening and closing work without script. The swipe needs it. A `DrawerTrigger` outside of its `Drawer` takes the same `handle`. `payload` is for a popup that several triggers share: a function between the tags of the root gets the payload of the trigger that opened it, as in `{({ payload }) => <DrawerContent>…</DrawerContent>}`.
 
 | Prop | Type | Default |
 | --- | --- | --- |

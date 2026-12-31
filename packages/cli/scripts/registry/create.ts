@@ -64,7 +64,7 @@ export function createRegistry({ components: folder, blocks, styles }: RegistryO
       name: "@statosphere",
       homepage: "https://ui.statosphere.dev",
       url: "https://ui.statosphere.dev/r/styles/{style}/{name}.json",
-      description: "The components of shadcn/ui, ported to StatoSphere.",
+      description: "Accessible, styled components for websites made with StatoSphere. Ported from shadcn/ui.",
     },
   ]);
   put("config.json", () => ({

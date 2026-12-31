@@ -8,6 +8,12 @@ const fence = (source: Source | undefined) => {
   return `\`\`\`${file.split(".").at(-1)}\n${code.trimEnd()}\n\`\`\``;
 };
 
+const plain = (text: string): string =>
+  text
+    .split(/(^```[\s\S]*?^```$)/m)
+    .map((piece, index) => (index % 2 ? piece : piece.replace(/(<[A-Za-z][^<>]*?)\s+className="[^"]*"/g, "$1")))
+    .join("");
+
 export async function markdown(raw: string, context: Context): Promise<string> {
   const pieces: string[] = [];
   let at = 0;
@@ -15,12 +21,12 @@ export async function markdown(raw: string, context: Context): Promise<string> {
     const [tag, part] = match;
     const name = attribute(tag, "name");
     const src = attribute(tag, "src");
-    pieces.push(raw.slice(at, match.index));
+    pieces.push(plain(raw.slice(at, match.index)));
     at = match.index + tag.length;
     if (attribute(tag, "type") === "block") pieces.push(`[${name}](${context.site}/view/vega/${name}/)`);
     else if (part === "ComponentPreview") pieces.push(fence(await context.example(name ?? "")));
     else pieces.push(fence(await context.source({ name, src })));
   }
-  pieces.push(raw.slice(at));
+  pieces.push(plain(raw.slice(at)));
   return pieces.join("").replace(/\]\((\/[^)\s]*)\)/g, (_, path: string) => `](${context.site}${address(path)})`);
 }

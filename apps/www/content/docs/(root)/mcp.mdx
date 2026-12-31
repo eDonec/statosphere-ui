@@ -21,7 +21,7 @@ Registries are configured in your project's `components.json` file.
 
 ## Quick Start
 
-Select your MCP client and follow the instructions to configure the StatoSphere UI MCP server. If you'd like to do it manually, see the [Configuration](#configuration) section.
+Select your MCP client and follow the instructions to configure the StatoSphere UI MCP server. `mcp init` writes the configuration, or prints it for Codex, and adds `@statosphere/ui-cli` to your dev dependencies. If you'd like to do it manually, see the [Configuration](#configuration) section.
 
 <Tabs defaultValue="claude">
   <TabsList>
@@ -117,7 +117,7 @@ Select your MCP client and follow the instructions to configure the StatoSphere 
 
 [Model Context Protocol (MCP)](https://modelcontextprotocol.io) is an open protocol that enables AI assistants to securely connect to external data sources and tools. With the StatoSphere UI MCP server, your AI assistant gains direct access to:
 
-- **Browse Components** - List all available components, blocks, and templates from any configured registry
+- **Browse Components** - List all available components and blocks from any configured registry
 - **Search Across Registries** - Find specific components by name or functionality across multiple sources
 - **Install with Natural Language** - Add components using simple conversational prompts like "add a login form"
 - **Support for Multiple Registries** - Access public registries, private company libraries, and third-party sources
@@ -129,9 +129,9 @@ Select your MCP client and follow the instructions to configure the StatoSphere 
 The MCP server acts as a bridge between your AI assistant, component registries and the CLI.
 
 1. **Registry Connection** - MCP connects to configured registries (StatoSphere UI, private registries, third-party sources)
-2. **Natural Language** - You describe what you need in plain English
+2. **Natural Language** - You describe what you need in your own words
 3. **AI Processing** - The assistant translates your request into registry commands
-4. **Component Delivery** - Resources are fetched and installed in your project
+4. **Component Delivery** - The assistant runs the `add` command that the server gives it
 
 ---
 
@@ -148,7 +148,7 @@ The StatoSphere UI MCP server works out of the box with any shadcn-compatible re
 
 ## Configuration
 
-You can use any MCP client to interact with the StatoSphere UI MCP server. Here are the instructions for the most popular ones.
+You can use any MCP client to interact with the StatoSphere UI MCP server. Here are the instructions for the ones that `mcp init` knows.
 
 ### Claude Code
 
@@ -165,7 +165,7 @@ To use the StatoSphere UI MCP server with Claude Code, add the following configu
 }
 ```
 
-After adding the configuration, restart Claude Code and run `/mcp` to see the StatoSphere UI MCP server in the list. If you see `Connected`, you're good to go.
+After adding the configuration, restart Claude Code and run `/mcp` to see the StatoSphere UI MCP server in the list. It should say `Connected`.
 
 See the [Claude Code MCP documentation](https://code.claude.com/docs/en/mcp) for more details.
 
@@ -225,6 +225,25 @@ args = ["@statosphere/ui-cli@latest", "mcp"]
 ```
 
 After adding the configuration, restart Codex to load the MCP server.
+
+### OpenCode
+
+To configure MCP in OpenCode, add the server to your project's `opencode.json` file:
+
+```json title="opencode.json" showLineNumbers
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "statosphere-ui": {
+      "type": "local",
+      "command": ["npx", "@statosphere/ui-cli@latest", "mcp"],
+      "enabled": true
+    }
+  }
+}
+```
+
+After adding the configuration, restart OpenCode.
 
 ---
 

@@ -44,6 +44,8 @@ Then import it from the package. There is nothing to copy.
 import { ${first} } from "@statosphere/ui/${name}"
 \`\`\`
 
+The examples on this page import from \`@/components/ui/…\`, where the CLI puts the files. With the package, write \`@statosphere/ui/…\` instead.
+
 </TabsContent>
 
 <TabsContent value="manual">

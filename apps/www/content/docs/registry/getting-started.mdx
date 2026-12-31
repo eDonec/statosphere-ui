@@ -1,6 +1,6 @@
 ---
 title: Getting Started
-description: Learn how to get setup and run your own component registry.
+description: Learn how to set up and run your own component registry.
 ---
 
 This guide will walk you through the process of setting up your own registry. It assumes you already have a project with components, utilities or other files you would like to distribute.
@@ -394,7 +394,8 @@ app.get("/", (req, res) => {
   res.vary("User-Agent")
 
   // Check if the client prefers the vendor type of the registry format.
-  if (req.accepts("application/vnd.shadcn.v1+json")) {
+  const type = "application/vnd.shadcn.v1+json"
+  if (req.accepts(["html", type]) === type) {
     return res.json(registryData)
   }
 

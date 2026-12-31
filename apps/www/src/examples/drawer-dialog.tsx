@@ -67,11 +67,11 @@ function ProfileForm({ id, class: look }: { id: string; class?: string }) {
     <form class={cn("grid items-start gap-6", look)}>
       <div class="grid gap-3">
         <Label for={`${id}-email`}>Email</Label>
-        <Input type="email" id={`${id}-email`} value="shadcn@example.com" />
+        <Input type="email" id={`${id}-email`} value="olivia@example.com" />
       </div>
       <div class="grid gap-3">
         <Label for={`${id}-username`}>Username</Label>
-        <Input id={`${id}-username`} value="@shadcn" />
+        <Input id={`${id}-username`} value="@olivia" />
       </div>
       <Button type="submit">Save changes</Button>
     </form>

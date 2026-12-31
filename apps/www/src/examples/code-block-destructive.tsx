@@ -8,8 +8,8 @@ import {
 } from "@statosphere/ui/code-block"
 
 const error = `TypeError: Cannot read properties of undefined (reading 'map')
-    at MessageList (components/message-list.tsx:18:22)
-    at renderWithHooks (react-dom.development.js:16305:18)`
+    at toItems (src/data/posts.ts:18:22)
+    at feed (src/pages/feed.json.ts:5:17)`
 
 export default function CodeBlockDestructive() {
   return (

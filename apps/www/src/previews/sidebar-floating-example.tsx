@@ -126,7 +126,7 @@ export default function SidebarFloatingExample() {
             url: "#",
           },
           {
-            title: "next.config.js Options",
+            title: "stato.config.ts Options",
             url: "#",
           },
           {
@@ -134,7 +134,7 @@ export default function SidebarFloatingExample() {
             url: "#",
           },
           {
-            title: "Edge Runtime",
+            title: "Error Codes",
             url: "#",
           },
         ],
@@ -148,11 +148,11 @@ export default function SidebarFloatingExample() {
             url: "#",
           },
           {
-            title: "Fast Refresh",
+            title: "Scripts",
             url: "#",
           },
           {
-            title: "Next.js Compiler",
+            title: "Compiler",
             url: "#",
           },
           {
@@ -160,7 +160,7 @@ export default function SidebarFloatingExample() {
             url: "#",
           },
           {
-            title: "Turbopack",
+            title: "Security Policy",
             url: "#",
           },
         ],

@@ -1,7 +1,6 @@
 import type { Config } from "../../src/get-config.ts"
 import { getFixturesDir } from "../test-helpers/index.ts"
 import { execa } from "../../src/run.ts"
-import prompts from "prompts"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import {
@@ -12,7 +11,6 @@ import {
 } from "../../src/updaters/update-dependencies.ts"
 
 vi.mock("../../src/run.ts")
-vi.mock("prompts")
 
 describe("updateDependencies", () => {
   afterEach(() => {
@@ -21,8 +19,7 @@ describe("updateDependencies", () => {
 
   it.each([
     {
-      description:
-        "npm without react-day-picker v8 includes no additional flags",
+      description: "npm uses npm without audit or fund",
       options: { silent: true },
       dependencies: ["first", "second", "third"],
       devDependencies: ["fourth"],
@@ -45,102 +42,6 @@ describe("updateDependencies", () => {
         "install",
         "--no-audit",
         "--no-fund",
-        "-D",
-        "--",
-        "fourth",
-      ],
-    },
-    {
-      description:
-        "npm with react-day-picker v8 applies force prompt when silent",
-      options: { silent: true },
-      dependencies: ["first", "second", "third"],
-      devDependencies: ["fourth"],
-      config: {
-        resolvedPaths: {
-          cwd: getFixturesDir("project-npm-react19"),
-        },
-      },
-      expectedPackageManager: "npm",
-      expectedArgs: [
-        "install",
-        "--no-audit",
-        "--no-fund",
-        "--force",
-        "--",
-        "first",
-        "second",
-        "third",
-      ],
-      expectedDevArgs: [
-        "install",
-        "--no-audit",
-        "--no-fund",
-        "--force",
-        "-D",
-        "--",
-        "fourth",
-      ],
-    },
-    {
-      description:
-        "npm with react-day-picker v8 applies force when non-interactive",
-      options: { interactive: false },
-      dependencies: ["first", "second", "third"],
-      devDependencies: ["fourth"],
-      config: {
-        resolvedPaths: {
-          cwd: getFixturesDir("project-npm-react19"),
-        },
-      },
-      expectedPackageManager: "npm",
-      expectedArgs: [
-        "install",
-        "--no-audit",
-        "--no-fund",
-        "--force",
-        "--",
-        "first",
-        "second",
-        "third",
-      ],
-      expectedDevArgs: [
-        "install",
-        "--no-audit",
-        "--no-fund",
-        "--force",
-        "-D",
-        "--",
-        "fourth",
-      ],
-    },
-    {
-      description:
-        "npm with react-day-picker v8 prompts for flag when not silent",
-      flagPrompt: "legacy-peer-deps",
-      dependencies: ["first", "second", "third"],
-      devDependencies: ["fourth"],
-      config: {
-        resolvedPaths: {
-          cwd: getFixturesDir("project-npm-react19"),
-        },
-      },
-      expectedPackageManager: "npm",
-      expectedArgs: [
-        "install",
-        "--no-audit",
-        "--no-fund",
-        "--legacy-peer-deps",
-        "--",
-        "first",
-        "second",
-        "third",
-      ],
-      expectedDevArgs: [
-        "install",
-        "--no-audit",
-        "--no-fund",
-        "--legacy-peer-deps",
         "-D",
         "--",
         "fourth",
@@ -210,7 +111,6 @@ describe("updateDependencies", () => {
     "$description",
     async ({
       options,
-      flagPrompt,
       config,
       dependencies,
       devDependencies,
@@ -218,20 +118,12 @@ describe("updateDependencies", () => {
       expectedArgs,
       expectedDevArgs,
     }) => {
-      vi.mocked(prompts).mockResolvedValue({ flag: flagPrompt })
-
       await updateDependencies(
         dependencies,
         devDependencies,
         config as Config,
         options ?? {}
       )
-
-      if (flagPrompt) {
-        expect(prompts).toHaveBeenCalled()
-      } else {
-        expect(prompts).not.toHaveBeenCalled()
-      }
 
       expect(execa).toHaveBeenCalledWith(expectedPackageManager, expectedArgs, {
         cwd: config?.resolvedPaths.cwd,

@@ -87,13 +87,13 @@ A part with `render` can be [another element](/docs/components#another-element).
 
 ### Dialog
 
-The root. It renders no element. It opens and closes with the `command` attribute of its buttons, so a dialog needs no script. `handle` is a name that triggers elsewhere on the page open it by. With `defaultOpen`, `defaultTriggerId` is the `id` of the trigger that counts as the one that opened it.
+The root. It renders no element. It opens and closes with the `command` attribute of its buttons, so opening and closing work without script. With `modal="trap-focus"` the page can still be used with the pointer, while Tab stays inside. `handle` is a name that triggers elsewhere on the page open it by. With `defaultOpen`, `defaultTriggerId` is the `id` of the trigger that counts as the one that opened it.
 
 With `open` the page says whether it is open, and `onOpenChange` is where it hears that the visitor wants it otherwise; `event.preventDefault()` in it refuses. `triggerId` is the `id` of the trigger it opens at then. `onOpenChangeComplete` comes when the animation has ended.
 
 | Prop | Type | Default |
 | --- | --- | --- |
-| `modal` | `boolean` | `true` |
+| `modal` | `boolean \| "trap-focus"` | `true` |
 | `disablePointerDismissal` | `boolean` | `false` |
 | `defaultOpen` | `boolean` | `false` |
 | `handle` | `string` | - |

@@ -25,7 +25,7 @@ Components reference semantic CSS variable tokens. Change the variables to chang
 
 ## Color Variables
 
-Every color follows the `name` / `name-foreground` convention. The base variable is for backgrounds, `-foreground` is for text/icons on that background.
+Most colors follow the `name` / `name-foreground` convention. The base variable is for backgrounds, `-foreground` is for text/icons on that background.
 
 | Variable                                     | Purpose                          |
 | -------------------------------------------- | -------------------------------- |
@@ -35,13 +35,13 @@ Every color follows the `name` / `name-foreground` convention. The base variable
 | `--secondary` / `--secondary-foreground`     | Secondary actions                |
 | `--muted` / `--muted-foreground`             | Muted/disabled states            |
 | `--accent` / `--accent-foreground`           | Hover and accent states          |
-| `--destructive` / `--destructive-foreground` | Error and destructive actions    |
+| `--popover` / `--popover-foreground`         | Menus, popovers and dialogs      |
+| `--destructive`                              | Error and destructive actions    |
 | `--border`                                   | Default border color             |
 | `--input`                                    | Form input borders               |
 | `--ring`                                     | Focus ring color                 |
 | `--chart-1` through `--chart-5`              | Chart/data visualization         |
 | `--sidebar-*`                                | Sidebar-specific colors          |
-| `--surface` / `--surface-foreground`         | Secondary surface                |
 
 Colors use OKLCH: `--primary: oklch(0.205 0 0)` where values are lightness (0–1), chroma (0 = gray), and hue (0–360).
 
@@ -135,7 +135,7 @@ Add variables to the file at `project.tailwindCss` from `npx @statosphere/ui-cli
 
 ## Border Radius
 
-`--radius` controls border radius globally. Components derive values from it (`rounded-lg` = `var(--radius)`, `rounded-md` = `calc(var(--radius) - 2px)`).
+`--radius` controls border radius globally. Components derive values from it (`rounded-lg` = `var(--radius)`, `rounded-md` = `calc(var(--radius) * 0.8)`, `rounded-xl` = `calc(var(--radius) * 1.4)`).
 
 When a brand spec defines its own radius scale, pin each step in `@theme inline` (`--radius-sm` … `--radius-4xl`) instead of deriving from `--radius`. See [design-system.md](./design-system.md#radius).
 

@@ -1,6 +1,6 @@
 # Documentation pages that are left out
 
-Every page of shadcn's `content/docs` is here at its own address, except these. A link to one of them in the changelog, which is shadcn's own text, leads to ui.shadcn.com.
+Every page of shadcn's `content/docs` is here at its own address, except these.
 
 | Page | Why |
 | --- | --- |
@@ -20,7 +20,8 @@ Every page of shadcn's `content/docs` is here at its own address, except these. 
 
 | Section | Why |
 | --- | --- |
-| Changelog: the live previews of React and chat components | The entries are history. Previews that this port has stay |
+| Changelog: the entries of shadcn/ui | They are the history of another product. The changelog here has the releases of this port and one link to theirs |
+| `figma`: the lists Free and Paid | Kits made for shadcn/ui, most of them with React code. The page links to the list that shadcn/ui keeps |
 | `cli`: `migrate cn` and `migrate radix` | They move a React project from one npm package to another. This port never had the old ones |
 | `registry/getting-started`: the template project, the rewrite for Next.js, the registry index | The template and the index are for React registries. The example for a server stays |
 | `rtl`: Open in v0, Supported Styles | v0 as above. Every style here has RTL support |

@@ -15,12 +15,12 @@ import {
 
 const items = [
   {
-    name: "Edge Requests",
+    name: "Requests",
     value: "$1.83K",
     percentage: 67.34,
   },
   {
-    name: "Fast Data Transfer",
+    name: "Data Transfer",
     percentage: 52.18,
     value: "$952.51",
   },
@@ -35,7 +35,7 @@ const items = [
     value: "$603.71",
   },
   {
-    name: "ISR Writes",
+    name: "Cache Writes",
     percentage: 26.23,
     value: "524.52K / 2M",
   },

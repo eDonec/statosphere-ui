@@ -55,7 +55,7 @@ export function DatePickerDemo() {
 }
 ```
 
-The calendar follows [React DayPicker](https://react-day-picker.js.org), whose documentation explains the modes and the matchers in depth. A date is a text such as `"2026-12-29"`. See [Dates](/docs/components/calendar#dates) for what goes with it.
+The [Calendar](/docs/components/calendar) page explains the modes and the matchers. A date is a text such as `"2026-12-29"`. See [Dates](/docs/components/calendar#dates) for what goes with it.
 
 ## Composition
 
@@ -82,7 +82,7 @@ A date picker component for selecting a range of dates.
 
 ## Date of Birth
 
-A date picker component for selecting a date of birth. This component includes a dropdown caption layout for date and month selection.
+A date picker component for selecting a date of birth. This component includes a dropdown caption layout to choose the month and the year.
 
 <ComponentPreview name="date-picker-dob" />
 
@@ -106,7 +106,7 @@ A date picker component with a time input field for selecting a time.
 npx @statosphere/ui-cli@latest add natural-date
 ```
 
-It does for this picker what [`chrono-node`](https://github.com/wanasit/chrono) does in shadcn/ui, and no more: the first date in an English text, as a day. For hours, ranges or other languages, use `chrono-node` itself and hand its `Date` to `fromDate` of `lib/dates`.
+It returns the first date in an English text, as a day. For hours, ranges or other languages, use a library such as [`chrono-node`](https://github.com/wanasit/chrono) and hand its `Date` to `fromDate` of `lib/dates`.
 
 <ComponentPreview name="date-picker-natural-language" />
 

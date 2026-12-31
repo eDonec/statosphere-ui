@@ -1,15 +1,20 @@
 ---
-title: December 2026 - StatoSphere UI
-description: The first release of the components, the CLI and the documentation of shadcn/ui for StatoSphere.
+title: December 2026 - Version 0.1.0
+description: The first release of StatoSphere UI, accessible components for StatoSphere sites.
 date: 2026-12-31
 ---
 
-This is version 0.1.0, the first release of StatoSphere UI, a port of shadcn/ui to [StatoSphere](https://www.statosphere.dev). The components become plain HTML in your build, and the browser gets script only for what they do.
+This is version 0.1.0, the first release of StatoSphere UI: accessible, styled components for sites built with [StatoSphere](https://www.statosphere.dev), a compiler that turns JSX and TypeScript into plain HTML. The components become HTML in your build, and the browser gets script only for what they do. They are a port of [shadcn/ui](https://ui.shadcn.com), a collection of React components.
+
+Both packages are on npm. The components need StatoSphere 0.11.0 or later:
+
+- [`@statosphere/ui`](https://www.npmjs.com/package/@statosphere/ui) 0.1.0, the components
+- [`@statosphere/ui-cli`](https://www.npmjs.com/package/@statosphere/ui-cli) 0.1.0, the CLI
 
 ### Components
 
 - The names, parts, variants and `data-slot` attributes are those of shadcn/ui, and so are the eight styles, light and dark, and right-to-left.
-- There is one set of components in place of three bases. It is written on `<dialog>`, `popover`, `<details>` and the form controls of the browser. Carousel, Command, Drawer, Sonner, Calendar and the others that rest on a library in shadcn/ui are written anew.
+- shadcn/ui has its components three times, on three libraries of React. Here is one set, written on `<dialog>`, `popover`, `<details>` and the form controls of the browser. Carousel, Command, Drawer, Sonner, Calendar and the others that rest on a library in shadcn/ui are written anew.
 - What a part sets by default gives way to what you write on it yourself.
 - `className`, `htmlFor` and `onChange` on a text field are `class`, `for` and `onInput` here, and `setApi` of Carousel is `onApi`. The [introduction](/docs) lists what else is different.
 
@@ -19,8 +24,10 @@ This is version 0.1.0, the first release of StatoSphere UI, a port of shadcn/ui 
 
 ### Two ways to use it
 
-- Import the components from `@statosphere/ui`, as in the [manual installation](/docs/installation/manual).
-- Or let the [CLI](/docs/cli) put their source in your project: `npx @statosphere/ui-cli@latest init`, then `add`. It has the registry format of shadcn/ui and most of its commands.
+- Let the [CLI](/docs/cli) put their source in your project, where you can change it: `npx @statosphere/ui-cli@latest init`, then `add`. It has the registry format of shadcn/ui and most of its commands.
+- Or import the components from `@statosphere/ui`, as in the [manual installation](/docs/installation/manual).
+
+[Installation](/docs/installation) compares the two.
 
 ### Website
 
@@ -31,8 +38,8 @@ These pages have every example live. There are also [blocks](/blocks), [colors](
 - The components need Chrome or Edge 135, Firefox 147, or Safari 26.2. An optional script makes the dialogs work in older ones, see [Browsers](/docs#browsers).
 - We test in Chromium, Firefox and WebKit. WebKit is the engine of Safari. Safari itself was not tried yet.
 - In a list whose rows are added in the browser, a few forms of Select, Combobox and Carousel are refused by the build, with a message that names the place. Their pages say which.
-- Charts, the registry directory, and the components for chat and AI are left out. The whole list, with the reasons, is in [`docs/exclusions`](https://github.com/eDonec/statosphere-ui/tree/master/docs/exclusions). For charts, see [what shadcn/ui offers](https://ui.shadcn.com/charts/area).
+- Charts, the registry directory, and the components for chat and AI are left out. The whole list, with the reasons, is in [`docs/exclusions`](https://github.com/eDonec/statosphere-ui/tree/master/docs/exclusions).
 
-Everything below this entry is the changelog of shadcn/ui, written by its team. We keep it because it is the history of these components too. Where an entry names a React feature or a package that is not part of this port, the entry says what happened there and not here.
+The changes of shadcn/ui itself are in [its own changelog](https://ui.shadcn.com/docs/changelog).
 
 <Button href="/docs/installation" size="sm" className="mt-6">Get started</Button>

@@ -24,7 +24,7 @@ function Code({ text }: { text: string }) {
     <figure class="relative mt-2 overflow-hidden rounded-xl bg-code text-code-foreground">
       <figcaption class="flex items-center gap-2 border-b border-border/50 px-4 py-2.5 font-mono text-sm">
         <FileCss />
-        app/globals.css
+        src/styles.css
       </figcaption>
       <Button
         size="icon"

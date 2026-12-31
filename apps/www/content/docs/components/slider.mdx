@@ -82,4 +82,4 @@ Each thumb is a native `<input type="range">`, so a form sends its value.
 | `thumbCollisionBehavior` | `"push" \| "swap" \| "none"` | `"push"` |
 | `render` | `Render` | - |
 
-Every change handler gets the event of the browser as its second argument. `event.preventDefault()` refuses the change.
+`onValueChange` and `onValueCommitted` get the event of the browser as their second argument. `event.preventDefault()` in `onValueChange` refuses the change.

@@ -31,32 +31,35 @@ This will create a `components.json` file with the `rtl: true` flag.
 }
 ```
 
-### Add DirectionProvider
+### Set the direction
 
-Add the `dir="rtl"` and `lang="ar"` attributes to the `html` tag in your root layout. Update `lang="ar"` to your target language. Then wrap your pages with the `DirectionProvider` component, for the components that have to know the direction in their code, such as a menu that opens to the side.
+Add the `dir="rtl"` and `lang="ar"` attributes to the `html` tag in your root layout. Update `lang="ar"` to your target language. The components read the direction from there.
 
-```tsx title="src/pages/_layout.tsx" showLineNumbers {9,14}
+```tsx title="src/pages/_layout.tsx" showLineNumbers fragment {9}
 import type { LayoutProps } from "statosphere"
 
+import themeHotkey from "../theme/hotkey.client"
+import { themeScript } from "../theme/script"
 import "../styles.css"
-import { DirectionProvider } from "@/components/ui/direction"
 
 export default function Root({ children }: LayoutProps) {
   return (
-    <html lang="ar" dir="rtl" class="style-nova">
+    <html lang="ar" dir="rtl">
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="icon" href="/favicon.svg" />
+        <script>{themeScript}</script>
       </head>
-      <body>
-        <DirectionProvider direction="rtl">{children}</DirectionProvider>
+      <body use={themeHotkey}>
+        {children}
       </body>
     </html>
   )
 }
 ```
 
-The provider is a value of the build. It adds nothing to the page.
+A component of your own that has to know the direction can read it from the [Direction](/docs/components/direction) context. The components of the library do not need that.
 
 ### Add Font
 
@@ -66,12 +69,9 @@ Install a font that has the letters of your language, for example from [Fontsour
 npm install @fontsource-variable/noto-sans-arabic
 ```
 
-Import the font in your CSS:
+Import the font at the top of your CSS file, next to the other imports. `init` has set `--font-sans` to the font of your preset. Replace that value:
 
-```css title="src/styles.css" showLineNumbers {4,7}
-@import "tailwindcss" source("./");
-@import "@statosphere/ui/styles/ui.css";
-@import "@statosphere/ui/styles/style-nova.css";
+```css title="src/styles.css" fragment
 @import "@fontsource-variable/noto-sans-arabic";
 
 @theme inline {
@@ -93,13 +93,12 @@ npx @statosphere/ui-cli@latest add item
 
 ## A site in two directions
 
-A site is rendered once for each page, so each page can have a direction of its own. Take it from the address in the root layout:
+A site is rendered once for each page, so each page can have a direction of its own. Take it from the address in the root layout. This is the layout of a site that uses the npm package. In a site made by the CLI, leave out `class="style-nova"`, and keep the theme script and the hotkey as above:
 
-```tsx title="src/pages/_layout.tsx" showLineNumbers {7-8,11,17}
+```tsx title="src/pages/_layout.tsx" showLineNumbers fragment {6-7,10}
 import type { LayoutProps } from "statosphere"
 
 import "../styles.css"
-import { DirectionProvider } from "@/components/ui/direction"
 
 export default function Root({ children, url }: LayoutProps) {
   const language = url.pathname.startsWith("/ar/") ? "ar" : "en"
@@ -112,7 +111,7 @@ export default function Root({ children, url }: LayoutProps) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </head>
       <body>
-        <DirectionProvider direction={direction}>{children}</DirectionProvider>
+        {children}
       </body>
     </html>
   )
@@ -136,13 +135,13 @@ When you add components with `rtl: true` set in your `components.json`, the CLI 
 
 ## Font Recommendations
 
-For the best RTL experience, we recommend using fonts that have proper support for your target language. [Noto](https://fonts.google.com/noto) is a great font family for this and it pairs well with Inter and Geist.
+For the best RTL experience, use a font that has the letters of your target language. The [Noto](https://fonts.google.com/noto) family covers many of them, and goes well with Inter and Geist.
 
 ## Animations
 
-The CLI also handles animation classes, automatically transforming physical directional animations to their logical equivalents. For example, `slide-in-from-right` becomes `slide-in-from-end`.
+The CLI also handles the slide animations of popups that open to a logical side. For example, `data-[side=inline-start]:slide-in-from-right` becomes `data-[side=inline-start]:slide-in-from-end`.
 
-This ensures animations like dropdowns, popovers, and tooltips animate in the correct direction based on the document's text direction.
+So a dropdown, popover or tooltip moves in the right direction for the text direction of the document.
 
 **A note on tw-animate-css:**
 
@@ -185,6 +184,7 @@ npx @statosphere/ui-cli@latest migrate rtl [path]
 The following components need the side or the language as well. See their RTL sections.
 
 - [Calendar](/docs/components/calendar#rtl)
+- [Carousel](/docs/components/carousel#rtl)
 - [Sidebar](/docs/components/sidebar#rtl)
 
 ### Migrate Icons
@@ -195,12 +195,8 @@ Some icons like `ArrowRightIcon` or `ChevronLeftIcon` might need the `rtl:rotate
 <ArrowRightIcon class="rtl:rotate-180" />
 ```
 
-### Add direction component
+### Set the direction of the page
 
-Add the direction component to your project, and the `DirectionProvider` to your root layout as in [Get Started](#get-started).
-
-```bash
-npx @statosphere/ui-cli@latest add direction
-```
+Set `dir` and `lang` on the `html` tag of your root layout, as in [Get Started](#get-started).
 
 </Steps>

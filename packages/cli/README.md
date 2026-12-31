@@ -24,7 +24,7 @@ Installed in a project, the command is `stato-ui`. It needs Node 22.18 or later.
 | `info`           | Describes the project                                                                                                             |
 | `migrate`        | Moves a project to another icon library or base color, or to classes for right-to-left text                                       |
 | `eject`          | Puts `@statosphere/ui-cli/tailwind.css` into your own CSS and removes the package                                                 |
-| `preset`         | `decode`, `url` and `open` a preset code                                                                                          |
+| `preset`         | `decode`, `url` and `open` a preset code, `resolve` that of a project                                                             |
 | `registry`       | `add` registries to a project, `validate` your own                                                                                |
 | `build`          | Builds the JSON files of a registry                                                                                               |
 | `mcp`            | The MCP server for coding agents, and `mcp init` to set one up                                                                    |

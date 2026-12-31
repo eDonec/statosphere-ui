@@ -67,8 +67,8 @@ Menubar
 │       ├── MenubarGroup
 │       │   ├── MenubarLabel
 │       │   └── MenubarRadioGroup
-│       │       ├── MenubarRadioGroupItem
-│       │       └── MenubarRadioGroupItem
+│       │       ├── MenubarRadioItem
+│       │       └── MenubarRadioItem
 │       └── MenubarSub
 │           ├── MenubarSubTrigger
 │           └── MenubarSubContent
@@ -93,7 +93,7 @@ Use `MenubarCheckboxItem` for toggleable options.
 
 ## Radio
 
-Use `MenubarRadioGroup` and `MenubarRadioGroupItem` for single-select options.
+Use `MenubarRadioGroup` and `MenubarRadioItem` for single-select options.
 
 <ComponentPreview name="menubar-radio" />
 
@@ -167,7 +167,7 @@ Its `onClick` is where the action goes. `event.preventDefault()` in it keeps the
 
 ### MenubarCheckboxItem
 
-Takes the props of an item, with `closeOnClick` off, and:
+Takes the props of an item except `variant`, with `closeOnClick` off, and:
 
 | Prop | Type | Default |
 | --- | --- | --- |
@@ -181,12 +181,13 @@ Holds the choice of its `MenubarRadioItem`s, each of which has a `value`.
 
 | Prop | Type | Default |
 | --- | --- | --- |
+| `value` | `string \| number \| null` | - |
 | `defaultValue` | `string \| number \| null` | `null` |
 | `onValueChange` | `(value: string \| number, event: MouseEvent) => void` | - |
 
 ### MenubarRadioItem
 
-Takes the props of an item, with `closeOnClick` off, and:
+Takes the props of an item except `variant`, with `closeOnClick` off, and:
 
 | Prop | Type | Default |
 | --- | --- | --- |

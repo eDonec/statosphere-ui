@@ -18,7 +18,7 @@ You configure `imports` in your `package.json`:
 {
   "imports": {
     "#components/*": "./src/components/*.tsx",
-    "#lib/*": "./src/lib/*.ts",
+    "#lib/*": "./src/lib/*",
     "#hooks/*": "./src/hooks/*.ts"
   }
 }
@@ -28,7 +28,7 @@ Then import generated components using `#...` specifiers:
 
 ```tsx
 import { Button } from "#components/ui/button"
-import { cn } from "#lib/utils"
+import { cn } from "#lib/utils.ts"
 ```
 
 <Callout className="mt-6">
@@ -50,7 +50,7 @@ Add imports for the install targets.
 {
   "imports": {
     "#components/*": "./src/components/*.tsx",
-    "#lib/*": "./src/lib/*.ts",
+    "#lib/*": "./src/lib/*",
     "#hooks/*": "./src/hooks/*.ts"
   }
 }
@@ -64,12 +64,15 @@ Enable package import resolution.
 {
   "compilerOptions": {
     "moduleResolution": "bundler",
-    "resolvePackageJsonImports": true
+    "resolvePackageJsonImports": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true
   }
 }
 ```
 
-You do not need `compilerOptions.paths` for these aliases.
+You do not need `compilerOptions.paths` for these aliases. The last two options
+let an import end in `.ts` or `.tsx`, as those of `#lib` do.
 
 ### Configure `components.json`
 
@@ -108,7 +111,7 @@ For an app workspace:
   "private": true,
   "imports": {
     "#components/*": "./src/components/*.tsx",
-    "#lib/*": "./src/lib/*.ts",
+    "#lib/*": "./src/lib/*",
     "#hooks/*": "./src/hooks/*.ts"
   },
   "dependencies": {
@@ -129,6 +132,8 @@ For an app workspace:
 }
 ```
 
+`workspace:*` is for pnpm, Yarn and Bun. With npm, write `*`.
+
 For the shared UI package:
 
 ```json title="packages/ui/package.json" showLineNumbers
@@ -137,13 +142,14 @@ For the shared UI package:
   "private": true,
   "imports": {
     "#components/*": "./src/components/*.tsx",
-    "#lib/*": "./src/lib/*.ts",
+    "#lib/*": "./src/lib/*",
     "#hooks/*": "./src/hooks/*.ts"
   },
   "exports": {
     "./globals.css": "./src/styles/globals.css",
     "./components/*": "./src/components/*.tsx",
-    "./lib/*": "./src/lib/*.ts",
+    "./lib/*.client": "./src/lib/*.client.ts",
+    "./lib/*": ["./src/lib/*.ts", "./src/lib/*.tsx"],
     "./hooks/*": "./src/hooks/*.ts"
   }
 }
@@ -204,7 +210,9 @@ The generated import keeps the source extension:
 import { Button } from "#components/ui/button.tsx"
 ```
 
-For most apps, use the extension in the target pattern.
+Use the extension in the target pattern for `#components` and `#hooks`, where all
+files have the same one. Leave it out for `#lib`: the CLI places `.ts` and `.tsx`
+files there.
 
 ## Troubleshooting
 

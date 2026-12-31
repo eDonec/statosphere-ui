@@ -52,25 +52,25 @@ const items = await getRegistryItems(["@acme/login-form"], {
 ### useCache
 
 - **Type:** `boolean`
-- **Default:** `true`
+- **Default:** `false`, and `true` for `getRegistries`, `getRegistriesIndex` and `getRegistriesConfig`
 
-Registry responses are cached **in memory for the lifetime of the process**,
+With `useCache: true`, registry responses are cached **in memory for the lifetime of the process**,
 keyed by the resolved URL. Because the in-flight promise is cached, concurrent
 requests for the same URL are de-duplicated into a single fetch.
 
-Leave this enabled for one-off scripts and CLI runs. Set it to `false` in
+Turn it on for one-off scripts. Leave it off in
 long-running processes (servers, watchers, the MCP server) where the registry
 can change between requests and you need fresh data each time.
 
 ```ts
-const fresh = await getRegistry("@statosphere", { useCache: false })
+const cached = await getRegistry("@statosphere", { useCache: true })
 ```
 
 ### getRegistriesConfig
 
 Load registry configuration from a project directory. The function reads
-`components.json` when present; otherwise it reads the top-level `registries`
-field from `package.json`.
+the `registries` of `components.json` and the top-level `registries` field of
+`package.json`. Where both name a registry, `components.json` wins.
 
 ```ts showLineNumbers
 import { getRegistriesConfig } from "@statosphere/ui-cli/registry"
@@ -188,7 +188,7 @@ await addRegistryItems(["@acme/agent"], {
 result of [`getRegistriesConfig`](#getregistriesconfig), or provide `config`
 directly. A config containing only `registries` is enough when every requested
 item and dependency is universal: a `registry:item` or `registry:file` whose
-files all declare explicit targets. Other items require a full resolved project
+files all declare explicit targets and have one of these two types. Other items require a full resolved project
 config, including its aliases and `resolvedPaths`. Every custom registry
 namespace referenced by an item or dependency must be present in `config`.
 
@@ -218,6 +218,16 @@ Returns an array of registry entries:
 ]
 ```
 
+### getRegistriesIndex
+
+Fetch the same directory as an object from namespace to URL.
+
+```ts showLineNumbers
+import { getRegistriesIndex } from "@statosphere/ui-cli/registry"
+
+const index = await getRegistriesIndex()
+```
+
 ### searchRegistries
 
 Search across one or more registries with fuzzy matching.
@@ -227,7 +237,7 @@ import { searchRegistries } from "@statosphere/ui-cli/registry"
 
 const results = await searchRegistries(["@statosphere"], {
   query: "button",
-  types: ["registry:component"],
+  types: ["registry:ui"],
   limit: 100,
   offset: 0,
   config,
@@ -337,6 +347,7 @@ Available error classes:
 - `RegistryUnauthorizedError`
 - `RegistryForbiddenError`
 - `RegistryFetchError`
+- `RegistryUnreachableError`
 - `RegistryNotConfiguredError`
 - `RegistryLocalFileError`
 - `RegistryParseError`
@@ -451,12 +462,12 @@ Additional functions for validating codes and generating random presets:
 - `isValidPreset`
 - `generateRandomConfig`
 - `generateRandomPreset`
+- `parsePresetStyle`
 - `toBase62`
 - `fromBase62`
 
 Constants:
 
-- `PRESET_BASES`
 - `PRESET_STYLES`
 - `PRESET_BASE_COLORS`
 - `PRESET_THEMES`
@@ -468,3 +479,4 @@ Constants:
 - `PRESET_MENU_COLORS`
 - `PRESET_CHART_COLORS`
 - `DEFAULT_PRESET_CONFIG`
+- `V1_CHART_COLOR_MAP`

@@ -21,7 +21,7 @@ export function AnomalyAlert() {
             </EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
-            <Button>Upgrade to Observability Plus</Button>
+            <Button>Upgrade to Insights Plus</Button>
           </EmptyContent>
         </Empty>
       </CardContent>

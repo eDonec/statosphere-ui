@@ -7,7 +7,7 @@ description: Command menu for search and quick actions.
 
 ## About
 
-The `<Command />` component follows [`cmdk`](https://github.com/dip/cmdk) by [Dip](https://www.dip.org/): it has its parts, its props and its way of ranking, and is written for this port.
+The parts, the props and the ranking of `<Command />` follow [`cmdk`](https://github.com/dip/cmdk). The code is this port's own.
 
 ## Installation
 
@@ -115,7 +115,7 @@ To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
 
 ### CommandDialog
 
-A [Dialog](/docs/components/dialog) around a `Command`. The title and the description are read aloud and not shown.
+A [Dialog](/docs/components/dialog) for a `Command`, which you write inside it. The title and the description are read aloud and not shown.
 
 | Prop | Type | Default |
 | --- | --- | --- |
@@ -154,7 +154,7 @@ Without a `value` its text is one. `keywords` are found too, and `forceMount` sh
 
 ### CommandList, CommandEmpty, CommandLoading, CommandSeparator, CommandShortcut
 
-`CommandLoading` takes `progress` and a `label`, `CommandSeparator` `alwaysRender`.
+`CommandList` takes a `label`, `"Suggestions"` unless you set it. `CommandLoading` takes `progress` and a `label`, `"Loading..."` unless you set it. `CommandSeparator` takes `alwaysRender`.
 
 | Prop | Type | Default |
 | --- | --- | --- |

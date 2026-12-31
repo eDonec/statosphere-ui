@@ -7,16 +7,16 @@ import {
   CodeBlockTitle,
 } from "@statosphere/ui/code-block"
 
-const code = `  if (!session) {
-    redirect("/login")
-  }
+const code = `  const films = await loadFilms()
+  const recent = films
+    .filter((film) => film.year >= 2020)
+    .toSorted((a, b) => b.year - a.year)
 
-  const projects = await db.project.findMany({
-    where: { ownerId: session.user.id },
-    orderBy: { updatedAt: "desc" },
-  })
-
-  return <ProjectList projects={projects} />
+  return (
+    <main>
+      <FilmList films={recent} />
+    </main>
+  )
 }`
 
 export default async function CodeBlockStartLine() {
@@ -26,7 +26,7 @@ export default async function CodeBlockStartLine() {
     <div class="w-full max-w-md">
       <CodeBlock>
         <CodeBlockHeader>
-          <CodeBlockTitle>app/dashboard/page.tsx</CodeBlockTitle>
+          <CodeBlockTitle>src/pages/films/index.tsx</CodeBlockTitle>
         </CodeBlockHeader>
         <CodeBlockContent lineNumbers startLine={995}>
           {lines.map((line) => (

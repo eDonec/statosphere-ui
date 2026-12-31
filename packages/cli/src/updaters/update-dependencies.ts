@@ -1,11 +1,8 @@
 import path from "node:path";
-import prompts from "prompts";
 import fsExtra from "../fs.ts";
 import type { Config } from "../get-config.ts";
 import { getPackageInfo } from "../get-package-info.ts";
 import { getPackageManager } from "../get-package-manager.ts";
-import { logger } from "../logger.ts";
-import { SITE_URL } from "../registry/constants.ts";
 import { execa } from "../run.ts";
 import type { RegistryItem } from "../schema/schema.ts";
 import { spinner } from "../spinner.ts";
@@ -18,7 +15,6 @@ export async function updateDependencies(
   config: Config,
   options: {
     silent?: boolean;
-    interactive?: boolean;
   },
 ) {
   const packageInfo = getPackageInfo(config.resolvedPaths.cwd, false);
@@ -38,7 +34,6 @@ export async function updateDependencies(
 
   options = {
     silent: false,
-    interactive: true,
     ...options,
   };
 
@@ -46,36 +41,7 @@ export async function updateDependencies(
     silent: options.silent,
   })?.start();
 
-  let flag = "";
-  if (shouldPromptForNpmFlag(config) && packageManager === "npm") {
-    if (options.silent || !options.interactive) {
-      flag = "force";
-    } else {
-      dependenciesSpinner.stopAndPersist();
-      logger.warn(
-        `\nIt looks like you are using React 19. \nSome packages may fail to install due to peer dependency issues in npm (see ${SITE_URL}/react-19).\n`,
-      );
-      const confirmation = await prompts([
-        {
-          type: "select",
-          name: "flag",
-          message: "How would you like to proceed?",
-          choices: [
-            { title: "Use --force", value: "force" },
-            { title: "Use --legacy-peer-deps", value: "legacy-peer-deps" },
-          ],
-        },
-      ]);
-
-      if (confirmation) {
-        flag = confirmation.flag;
-      }
-    }
-  }
-
-  dependenciesSpinner?.start();
-
-  await installWithPackageManager(packageManager, dependencies, devDependencies, config.resolvedPaths.cwd, flag);
+  await installWithPackageManager(packageManager, dependencies, devDependencies, config.resolvedPaths.cwd);
 
   dependenciesSpinner?.succeed();
 }
@@ -190,19 +156,6 @@ function hasDeclaredDependency(packageInfo: ReturnType<typeof getPackageInfo>, d
   );
 }
 
-function shouldPromptForNpmFlag(config: Config) {
-  const packageInfo = getPackageInfo(config.resolvedPaths.cwd, false);
-
-  if (!packageInfo?.dependencies?.react) {
-    return false;
-  }
-
-  const hasReact19 = /^(?:\^|~)?19(?:\.\d+)*(?:-.*)?$/.test(packageInfo.dependencies.react);
-  const hasReactDayPicker8 = packageInfo.dependencies["react-day-picker"]?.startsWith("8");
-
-  return hasReact19 && hasReactDayPicker8;
-}
-
 async function getUpdateDependenciesPackageManager(config: Config) {
   const expoVersion = getPackageInfo(config.resolvedPaths.cwd, false)?.dependencies?.expo;
 
@@ -226,10 +179,9 @@ async function installWithPackageManager(
   dependencies: string[],
   devDependencies: string[],
   cwd: string,
-  flag?: string,
 ) {
   if (packageManager === "npm") {
-    return installWithNpm(dependencies, devDependencies, cwd, flag);
+    return installWithNpm(dependencies, devDependencies, cwd);
   }
 
   if (packageManager === "deno") {
@@ -256,16 +208,16 @@ async function installWithPackageManager(
   }
 }
 
-async function installWithNpm(dependencies: string[], devDependencies: string[], cwd: string, flag?: string) {
+async function installWithNpm(dependencies: string[], devDependencies: string[], cwd: string) {
   assertSafeDependencies(dependencies);
   assertSafeDependencies(devDependencies);
 
   if (dependencies.length) {
-    await execa("npm", ["install", ...NPM_FLAGS, ...(flag ? [`--${flag}`] : []), "--", ...dependencies], { cwd });
+    await execa("npm", ["install", ...NPM_FLAGS, "--", ...dependencies], { cwd });
   }
 
   if (devDependencies.length) {
-    await execa("npm", ["install", ...NPM_FLAGS, ...(flag ? [`--${flag}`] : []), "-D", "--", ...devDependencies], {
+    await execa("npm", ["install", ...NPM_FLAGS, "-D", "--", ...devDependencies], {
       cwd,
     });
   }

@@ -41,7 +41,7 @@ correct files to the correct path.
 
 For example, if you run `npx @statosphere/ui-cli@latest add button`, the CLI will install the button component under `packages/ui` and write imports of it in `apps/web` as `@workspace/ui`.
 
-If you run `npx @statosphere/ui-cli@latest add login-01`, the CLI will install the `button`, `label`, `input` and `card` components under `packages/ui` and the `login-form` component under `apps/web/src/components`.
+If you run `npx @statosphere/ui-cli@latest add login-01`, the CLI will install the `button`, `card`, `field` and `input` components, and what they need, under `packages/ui` and the `login-form` component under `apps/web/src/components`.
 
 ### Importing components
 
@@ -87,6 +87,7 @@ packages
     ├── components.json
     └── package.json
 package.json
+pnpm-workspace.yaml
 ```
 
 `packages/ui` is a source package: `"statosphere": true` in its `package.json` tells StatoSphere to compile its files with the site. It needs no build of its own.
@@ -97,13 +98,23 @@ package.json
   "private": true,
   "type": "module",
   "statosphere": true,
-  "peerDependencies": { "statosphere": "*" }
+  "exports": {
+    "./globals.css": "./src/styles/globals.css",
+    "./lib/*.client": "./src/lib/*.client.ts",
+    "./lib/*": ["./src/lib/*.ts", "./src/lib/*.tsx"],
+    "./components/*": "./src/components/*.tsx",
+    "./hooks/*": "./src/hooks/*.ts"
+  },
+  "dependencies": {
+    "statosphere": "^0.11.0",
+    "tailwindcss": "^4.3.5"
+  }
 }
 ```
 
 ## Requirements
 
-1. Every workspace must have a `components.json` file. A `package.json` file tells npm how to install the dependencies. A `components.json` file tells the CLI how and where to install components.
+1. Every workspace must have a `components.json` file. A `package.json` file tells your package manager how to install the dependencies. A `components.json` file tells the CLI how and where to install components.
 
 2. The `components.json` file must properly define aliases for the workspace. This tells the CLI how to import components, hooks, utilities, etc.
 
@@ -184,7 +195,7 @@ For example, an app workspace can use local package imports:
   "type": "module",
   "imports": {
     "#components/*": "./src/components/*.tsx",
-    "#lib/*": "./src/lib/*.ts",
+    "#lib/*": "./src/lib/*",
     "#hooks/*": "./src/hooks/*.ts"
   },
   "dependencies": {
@@ -205,6 +216,8 @@ For example, an app workspace can use local package imports:
 }
 ```
 
+`workspace:*` is for pnpm, Yarn and Bun. With npm, write `*`.
+
 And the shared UI package can expose its install targets with `exports`:
 
 ```json showLineNumbers title="packages/ui/package.json"
@@ -215,13 +228,14 @@ And the shared UI package can expose its install targets with `exports`:
   "statosphere": true,
   "imports": {
     "#components/*": "./src/components/*.tsx",
-    "#lib/*": "./src/lib/*.ts",
+    "#lib/*": "./src/lib/*",
     "#hooks/*": "./src/hooks/*.ts"
   },
   "exports": {
     "./globals.css": "./src/styles/globals.css",
     "./components/*": "./src/components/*.tsx",
-    "./lib/*": "./src/lib/*.ts",
+    "./lib/*.client": "./src/lib/*.client.ts",
+    "./lib/*": ["./src/lib/*.ts", "./src/lib/*.tsx"],
     "./hooks/*": "./src/hooks/*.ts"
   }
 }
@@ -244,6 +258,8 @@ In this setup:
 - files added from the app to the shared UI package are routed through
   `@workspace/ui/...`
 - files added inside `packages/ui` use the package-local `#...` aliases
+- imports of `#lib` keep their extension, which needs
+  `allowImportingTsExtensions` and `noEmit` in `tsconfig.json`
 - the shared package must export any path referenced by another workspace
 
 For package imports by themselves, see the [package imports guide](/docs/package-imports).

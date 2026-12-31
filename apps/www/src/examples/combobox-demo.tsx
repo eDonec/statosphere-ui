@@ -7,18 +7,18 @@ import {
   ComboboxList,
 } from "@statosphere/ui/combobox";
 
-const frameworks = [
-  "Next.js",
-  "SvelteKit",
-  "Nuxt.js",
-  "Remix",
-  "Astro",
+const fruits = [
+  "Apple",
+  "Banana",
+  "Blueberry",
+  "Grapes",
+  "Pineapple",
 ] as const;
 
-export default function ComboboxBasic() {
+export default function ComboboxDemo() {
   return (
-    <Combobox items={frameworks}>
-      <ComboboxInput placeholder="Select a framework" />
+    <Combobox items={fruits}>
+      <ComboboxInput placeholder="Select a fruit" />
       <ComboboxContent>
         <ComboboxEmpty>No items found.</ComboboxEmpty>
         <ComboboxList children={(item) => (

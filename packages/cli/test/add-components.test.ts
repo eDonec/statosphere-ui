@@ -170,7 +170,7 @@ describe("addComponents", () => {
       ["example"],
       [],
       expect.any(Object),
-      expect.objectContaining({ interactive: false })
+      { silent: true }
     )
     expect(mockUpdateFiles).toHaveBeenCalledWith(
       expect.any(Array),

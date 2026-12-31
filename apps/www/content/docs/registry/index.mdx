@@ -11,27 +11,9 @@ You can use the CLI to run your own code registry. Running your own registry all
   description of your registry that yours are for StatoSphere.
 </Callout>
 
-<figure className="flex flex-col gap-4">
-  <Image
-    src="/images/registry-light.png"
-    width="1432"
-    height="960"
-    alt="Registry"
-    className="mt-6 w-full overflow-hidden rounded-2xl border dark:hidden"
-  />
-  <Image
-    src="/images/registry-dark.png"
-    width="1432"
-    height="960"
-    alt="Registry"
-    className="mt-6 hidden w-full overflow-hidden rounded-2xl border shadow-sm dark:block"
-  />
-  <figcaption className="text-center text-sm text-gray-500">
-    A distribution system for code
-  </figcaption>
-</figure>
+A registry is a list of items, served as JSON or kept in a GitHub repository. Each item names its files, the npm packages it needs and the other items it builds on. When someone runs `add` with the address of an item, the CLI reads it, places its files in the project and installs what it needs.
 
-Ready to create your own registry? In the next section, we'll walk you through setting up your own custom registry step-by-step, from creating your first component to publishing it for others to use.
+Ready to create your own registry? [Getting Started](/docs/registry/getting-started) goes from the first component to a published registry.
 
 <div className="mt-6 grid gap-4 sm:grid-cols-2">
 <LinkedCard

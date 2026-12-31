@@ -12,18 +12,18 @@ import {
   CodeBlockTitle,
 } from "@statosphere/ui/code-block"
 
-const code = `import { streamText } from "ai"
+const code = `import { posts } from "../data/posts"
 
-export async function POST(request: Request) {
-  const { messages } = await request.json()
+export default function feed({ site }: { site: string }) {
+  const recent = posts.slice(0, 20)
 
-  const result = streamText({
-    model: "anthropic/claude-sonnet-4.5",
-    system: "You are a helpful assistant. Answer in one short paragraph.",
-    messages,
-  })
+  const items = recent.map((post) => ({
+    url: new URL("/posts/" + post.slug + "/", site).href,
+    summary: post.summary ?? "No summary yet. Open the post to read all of it.",
+    title: post.title,
+  }))
 
-  return result.toUIMessageStreamResponse()
+  return JSON.stringify({ title: "Posts", items })
 }`
 
 function download(value: string, filename: string) {
@@ -45,7 +45,7 @@ export default async function CodeBlockDemo() {
         <CodeBlockHeader>
           <CodeBlockTitle>
             <FileCodeIcon />
-            app/api/chat/route.ts
+            src/pages/feed.json.ts
           </CodeBlockTitle>
           <CodeBlockActions>
             <Button
@@ -62,7 +62,7 @@ export default async function CodeBlockDemo() {
               variant="ghost"
               size="icon-xs"
               aria-label="Download"
-              onClick={() => download(code, "route.ts")}
+              onClick={() => download(code, "feed.json.ts")}
             >
               <DownloadIcon />
             </Button>

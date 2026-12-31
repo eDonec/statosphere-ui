@@ -1,15 +1,12 @@
 import { CodeBlock, CodeBlockContent } from "@statosphere/ui/code-block"
 
 const output = `$ pnpm build
-> next build
+> stato build
 
- ✓ Compiled successfully in 4.2s
- ✓ Generating static pages (12/12)
-
-Route (app)                Size  First Load JS
-┌ ○ /                    1.9 kB         112 kB
-├ ○ /_not-found           993 B         103 kB
-└ ƒ /api/chat             141 B         102 kB`
+index.html        4210 B HTML     0 B script
+about/index.html  3154 B HTML     0 B script
+films/index.html  9874 B HTML  1630 B script (812 B gzip)
+  chunks    _stato/films-K4XQ7TBN.js`
 
 export default function CodeBlockBasic() {
   return (

@@ -7,6 +7,13 @@ The dark theme is a second set of the same [CSS variables](/docs/theming). It is
 
 A static page is the same file for everyone, so the choice cannot come from a server. It is kept in the visitor's browser, and a few lines at the top of the page read it. There is no provider.
 
+<Callout className="mt-6">
+  A site that `npx @statosphere/ui-cli@latest init` created has the script
+  already, in `src/theme/script.ts`, and its layout puts it in the head. The key
+  `d` switches the theme there. For a button, add only the type `Theme` and
+  `setTheme` from below, and continue with [the toggle](#add-a-mode-toggle).
+</Callout>
+
 ## Create the theme script
 
 `themeScript` runs in the head of each page, before anything shows, so a page never flashes in the wrong theme. It also follows the system when the visitor has chosen nothing, and other tabs when the choice changes there.
@@ -57,6 +64,8 @@ export default function Root({ children }: LayoutProps) {
   )
 }
 ```
+
+`class="style-nova"` is for the npm package. A site whose components come from the CLI does not need it.
 
 StatoSphere adds the hash of this script to the security policy of the page, so nothing else has to be allowed.
 
@@ -161,4 +170,4 @@ If your site should only follow the system, you need no script at all. Redefine 
 }
 ```
 
-Copy the rest of the values from `.dark` in [Theming](/docs/theming#default-theme-css).
+Copy the rest of the values from `.dark` in [Theming](/docs/theming#default-theme-css). In a site made by the CLI, the variables are in this file already: change its `@custom-variant dark`, and move what stands in `.dark` to the media query.

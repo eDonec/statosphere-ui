@@ -13,36 +13,38 @@ import {
   CodeBlockTitle,
 } from "@statosphere/ui/code-block"
 
-const code = `"use client"
-
-import * as React from "react"
-import { useChat } from "@ai-sdk/react"
-
-import { Button } from "@/components/ui/button"
+const code = `import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 
+interface Message {
+  id: number
+  text: string
+}
+
 export function Chat() {
-  const [input, setInput] = React.useState("")
-  const { messages, sendMessage, status } = useChat()
+  let input = $state("")
+  let messages = $state<Message[]>([])
+
+  function send(event: SubmitEvent) {
+    event.preventDefault()
+    messages = [...messages, { id: messages.length, text: input }]
+    input = ""
+  }
 
   return (
-    <div className="flex flex-col gap-4">
+    <div class="flex flex-col gap-4">
       {messages.map((message) => (
-        <div key={message.id}>
-          {message.parts.map((part, index) =>
-            part.type === "text" ? <p key={index}>{part.text}</p> : null
-          )}
-        </div>
+        <p key={message.id}>{message.text}</p>
       ))}
-      <form
-        onSubmit={(event) => {
-          event.preventDefault()
-          sendMessage({ text: input })
-          setInput("")
-        }}
-      >
-        <Input value={input} onChange={(event) => setInput(event.target.value)} />
-        <Button disabled={status !== "ready"}>Send</Button>
+      <form class="flex gap-2" onSubmit={send}>
+        <Input
+          aria-label="Message"
+          value={input}
+          onInput={(event) => (input = event.currentTarget.value)}
+        />
+        <Button type="submit" disabled={input.trim() === ""}>
+          Send
+        </Button>
       </form>
     </div>
   )
@@ -57,7 +59,7 @@ export default async function CodeBlockShowMoreScroll() {
     <div class="w-full max-w-md" data-expanded={expanded}>
       <CodeBlock>
         <CodeBlockHeader>
-          <CodeBlockTitle>components/chat.tsx</CodeBlockTitle>
+          <CodeBlockTitle>src/components/chat.tsx</CodeBlockTitle>
           <CodeBlockActions>
             <CodeBlockCopyButton value={code} />
           </CodeBlockActions>

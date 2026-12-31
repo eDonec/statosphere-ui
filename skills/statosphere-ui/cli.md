@@ -2,13 +2,13 @@
 
 Configuration is read from `components.json`.
 
-> **IMPORTANT:** Always run commands using the project's package runner: `npx @statosphere/ui-cli@latest`, `pnpm dlx shadcn@latest`, or `bunx --bun shadcn@latest`. Check the project's lockfile to choose the right one. Examples below use `npx @statosphere/ui-cli@latest` but substitute the correct runner for the project.
+> **IMPORTANT:** Always run commands using the project's package runner: `npx @statosphere/ui-cli@latest`, `pnpm dlx @statosphere/ui-cli@latest`, or `bunx --bun @statosphere/ui-cli@latest`. Check the project's lockfile to choose the right one. Examples below use `npx @statosphere/ui-cli@latest` but substitute the correct runner for the project.
 
 > **IMPORTANT:** Only use the flags documented below. Do not invent or guess flags — if a flag isn't listed here, it doesn't exist. The CLI auto-detects the package manager from the project's lockfile; there is no `--package-manager` flag.
 
 ## Contents
 
-- Commands: init, apply, add (dry-run, smart merge), search, view, docs, diff, info, build, registry, migrate, eject, mcp
+- Commands: init, apply, preset, add (dry-run, smart merge), search, view, docs, diff, info, build, registry, migrate, eject, mcp
 - Environment variables
 - Template: site
 - Presets: named, code, URL formats and fields
@@ -43,6 +43,8 @@ Initializes StatoSphere UI in an existing StatoSphere site or creates a new one 
 | `--monorepo`            |       | Scaffold a monorepo project                               | —       |
 | `--no-monorepo`         |       | Skip the monorepo prompt                                  | —       |
 
+Without a terminal `init` asks nothing: it stops, writes nothing and lists the options that answer its questions. A new site needs `--name` and either `--preset` or `--defaults`. A project that has a `components.json` needs `--force`, and `--reinstall` or `--no-reinstall`.
+
 `npx @statosphere/ui-cli@latest create` is an alias for `npx @statosphere/ui-cli@latest init`.
 
 ### `apply` — Apply a preset to an existing project
@@ -63,6 +65,17 @@ Applies a preset to an existing project, overwriting preset-driven config, fonts
 
 `[preset]` is a shorthand for `--preset <preset>`. If both are provided, they must match.
 If no preset is provided, the CLI offers to open the custom preset builder on `ui.statosphere.dev/create`.
+
+### `preset` — Inspect preset codes
+
+```bash
+npx @statosphere/ui-cli@latest preset decode <code> [--json]
+npx @statosphere/ui-cli@latest preset url <code>
+npx @statosphere/ui-cli@latest preset open <code>
+npx @statosphere/ui-cli@latest preset resolve [--json] [-c <cwd>]
+```
+
+`decode` prints the values of a code, `url` its address in the preset builder, and `open` opens that in the browser. `resolve` prints the preset of the project.
 
 ### `add` — Add components
 
@@ -157,7 +170,7 @@ passed, searches every registry configured in `components.json`.
 npx @statosphere/ui-cli@latest view <items...> [options]
 ```
 
-Displays item info including file contents. Examples:
+Prints items as JSON, with the contents of their files. The only flag is `--cwd` (`-c`). Examples:
 `npx @statosphere/ui-cli@latest view @statosphere/button`,
 `npx @statosphere/ui-cli@latest view owner/repo/item`.
 
@@ -192,7 +205,7 @@ Displays project info and `components.json` configuration. Run this first to dis
 | ------------------ | --------- | -------------------------------------------------------------------- |
 | `framework`        | `string`  | `StatoSphere`, or `Manual` when the project does not depend on it    |
 | `frameworkName`    | `string`  | `statosphere` or `manual`                                            |
-| `frameworkVersion` | `string`  | Framework version (e.g. `0.4.0`)                                     |
+| `frameworkVersion` | `string`  | Framework version (e.g. `0.11.0`)                                    |
 | `srcDirectory`     | `boolean` | Whether the project uses a `src/` directory                          |
 | `tailwindVersion`  | `string`  | `"v3"` or `"v4"`. Components need `"v4"`                             |
 | `tailwindConfig`   | `string`  | Path to the Tailwind config file, usually `null`                     |
@@ -215,7 +228,7 @@ Displays project info and `components.json` configuration. Run this first to dis
 | `resolvedPaths`            | `object`  | Absolute file-system paths for each alias                                    |
 | `registries`               | `object`  | Configured custom registries                                                 |
 
-**`preset`** holds the preset code and its values, **`components`** the names of the installed components.
+**`preset`** holds the preset code and its values, **`components`** the names of the installed components, or `null` when the registry does not answer.
 
 **`links` fields:**
 
@@ -244,19 +257,28 @@ npx @statosphere/ui-cli@latest registry add @acme=https://acme.com/r/{name}.json
 npx @statosphere/ui-cli@latest registry validate ./registry.json
 ```
 
-`add` writes a registry to `components.json`. `validate` checks a source registry on disk or at `owner/repo`.
+`add` writes a registry to `components.json`, and takes `--cwd` (`-c`) and `--silent` (`-s`). Give the URL: there is no directory of registries to look a name up in. `validate` checks a source registry on disk or at `owner/repo`, and takes `--cwd` (`-c`).
 
 ### `migrate` — Run a migration
 
 ```bash
 npx @statosphere/ui-cli@latest migrate --list
 npx @statosphere/ui-cli@latest migrate icons --from lucide --to tabler
+npx @statosphere/ui-cli@latest migrate base-color --from neutral --to zinc
 npx @statosphere/ui-cli@latest migrate rtl "src/components/ui/**"
 ```
 
+| Flag            | Short | Description                                   | Default |
+| --------------- | ----- | --------------------------------------------- | ------- |
+| `--list`        | `-l`  | List all migrations                           | `false` |
+| `--from <name>` | `-f`  | Base color or icon library to migrate from    | —       |
+| `--to <name>`   | `-t`  | Base color or icon library to migrate to      | —       |
+| `--yes`         | `-y`  | Skip confirmation prompt                      | `false` |
+| `--cwd <cwd>`   | `-c`  | Working directory                             | current |
+
 ### `eject` — Drop the dependency on the CLI
 
-Copies `@statosphere/ui-cli/tailwind.css` into the global CSS file and removes the package.
+Copies `@statosphere/ui-cli/tailwind.css` into the global CSS file and removes the package. This cannot be undone. Flags: `--yes` (`-y`), `--cwd` (`-c`), `--silent` (`-s`).
 
 ### `mcp` — MCP server
 
@@ -269,8 +291,8 @@ See [mcp.md](./mcp.md).
 | Name           | Meaning                                                                         |
 | -------------- | ------------------------------------------------------------------------------- |
 | `REGISTRY_URL` | Another address for the `@statosphere` registry, for tests and offline work     |
-| `GH_TOKEN`     | A token with read access, for a private GitHub registry                         |
-| `https_proxy`  | The proxy for every request                                                     |
+| `GH_TOKEN`     | A token with read access, for a private GitHub registry. `GITHUB_TOKEN` works too |
+| `HTTPS_PROXY`  | The proxy for every request. `HTTP_PROXY`, `ALL_PROXY` and lower case work too  |
 
 ---
 
@@ -280,7 +302,7 @@ See [mcp.md](./mcp.md).
 | ------ | -------------------------------------------------------------------------- | ---------------- |
 | `site` | A StatoSphere site with Tailwind CSS, a layout, one page and a `button`    | Yes              |
 
-With `--monorepo` the site is in `apps/web` and its components in `packages/ui`. When neither `--monorepo` nor `--no-monorepo` is passed, the CLI prompts interactively. In a monorepo run every command with `-c apps/web`.
+With `--monorepo` the site is in `apps/web` and its components in `packages/ui`. For a new project without a preset, `--defaults`, `--monorepo` or `--no-monorepo`, the CLI asks whether to set up a monorepo. With a preset it makes a single site unless `--monorepo` is passed. In a monorepo run every command with `-c apps/web`.
 
 ---
 

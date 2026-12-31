@@ -13,7 +13,7 @@ export default defineConfig({
   budgets: { component: 4096 },
   redirects: { ...docsRedirects("content/docs"), "/themes/": "/create/" },
   esbuildPlugins: [
-    docs({ site, docs: "content/docs", examples: ["src/examples"], source: (name) => `../../packages/ui/src/ui/${name}.tsx`, strict: true, fresh: ["components/code-block", "components/toast"] }),
+    docs({ site, docs: "content/docs", examples: ["src/examples"], source: (name) => `../../packages/ui/src/ui/${name}.tsx`, strict: true }),
     sheets(resolve("src/styles.css")),
   ],
 });

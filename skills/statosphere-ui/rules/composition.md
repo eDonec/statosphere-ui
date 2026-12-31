@@ -84,10 +84,10 @@ This applies to all group-based components:
 
 ## Notifications use toast
 
-Render `Toaster` once, in the root layout, and call `toast.add()` from the same component:
+Render `<Toaster load="idle" />` from `@/components/ui/toast` once, in the root layout. Call `toast.add()` in any handler:
 
 ```tsx
-import { toast } from "@/components/ui/toast"
+import { toast } from "@/lib/toast"
 
 toast.add({
   title: "Changes saved.",

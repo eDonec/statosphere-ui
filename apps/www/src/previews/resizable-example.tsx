@@ -1,9 +1,9 @@
-import type { Layout } from "react-resizable-panels";
 import {
   Example,
   ExampleWrapper,
 } from "./example";
 import {
+  type Layout,
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,

@@ -17,35 +17,38 @@ import {
 
 const files = [
   {
-    id: "route",
-    title: "app/api/chat/route.ts",
+    id: "feed",
+    title: "src/pages/feed.json.ts",
     language: "ts",
-    code: `import { streamText } from "ai"
+    code: `import { posts } from "../data/posts"
 
-export async function POST(request: Request) {
-  const { messages } = await request.json()
-  const result = streamText({ model: "anthropic/claude-sonnet-4.5", messages })
+export default function feed() {
+  const items = posts.map((post) => ({ title: post.title, date: post.date }))
 
-  return result.toUIMessageStreamResponse()
+  return JSON.stringify({ title: "Posts", items })
 }`,
   },
   {
-    id: "chat",
-    title: "components/chat.tsx",
+    id: "posts",
+    title: "src/components/posts.tsx",
     language: "tsx",
-    code: `import { useChat } from "@ai-sdk/react"
+    code: `import { posts } from "../data/posts"
 
-export default function Chat() {
-  const { messages } = useChat()
+export function Posts() {
+  const recent = posts.slice(0, 5)
 
-  return <MessageList messages={messages} />
+  return <PostList posts={recent} />
 }`,
   },
   {
-    id: "env",
-    title: ".env.local",
-    language: "bash",
-    code: "AI_GATEWAY_API_KEY=your-api-key",
+    id: "config",
+    title: "stato.config.ts",
+    language: "ts",
+    code: `import { defineConfig } from "statosphere"
+
+export default defineConfig({
+  site: "https://example.com",
+})`,
   },
 ]
 
@@ -63,7 +66,7 @@ async function FileCode({ code, language }: { code: string; language: string }) 
 
 export default function CodeBlockTabs() {
   return (
-    <Tabs defaultValue="route" class="w-full max-w-md">
+    <Tabs defaultValue="feed" class="w-full max-w-md">
       <TabsList>
         {files.map((file) => (
           <TabsTrigger key={file.id} value={file.id}>

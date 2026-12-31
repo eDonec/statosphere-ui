@@ -4,8 +4,8 @@ const code = `{
   "name": "chat",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build"
+    "dev": "stato dev",
+    "build": "stato build"
   }
 }`
 

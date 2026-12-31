@@ -41,7 +41,20 @@ The style for your components. **To change it later, run `npx @statosphere/ui-cl
 }
 ```
 
-The styles are `nova`, `vega`, `maia`, `lyra`, `mira`, `luma`, `rhea` and `sera`. Each is a CSS file: `<html class="style-nova">` and an import choose it, and the code of a component is the same in all of them.
+The styles are `nova`, `vega`, `maia`, `lyra`, `mira`, `luma`, `rhea` and `sera`. The registry has each component once for every style, with the classes of the style written into the file, so `add` gives you the version for this value.
+
+| Style  | What it looks like                                                                          |
+| ------ | ------------------------------------------------------------------------------------------- |
+| `nova` | Rounded corners, small controls and little padding.                                         |
+| `vega` | The proportions of the classic shadcn/ui look, a little larger than `nova`.                 |
+| `maia` | Fully rounded buttons and inputs, with generous spacing.                                    |
+| `lyra` | Square corners and small text. It goes well with a mono font.                               |
+| `mira` | The smallest controls and text, for dense interfaces.                                       |
+| `luma` | Fully rounded controls, soft shadows and open spacing.                                      |
+| `rhea` | `luma` with smaller controls and tighter spacing.                                           |
+| `sera` | Square corners, uppercase buttons and underlined inputs. It goes well with a serif heading. |
+
+With the npm package `@statosphere/ui` the style is a CSS file and a class on the document instead. See [Manual Installation](/docs/installation/manual#configure-styles).
 
 ## tailwind
 
@@ -75,7 +88,7 @@ Path to the CSS file that imports Tailwind CSS into your project.
 
 ### tailwind.baseColor
 
-This is used to generate the default theme tokens for your components. **This cannot be changed after initialization.**
+This is used to generate the default theme tokens for your components. Editing it here does not change your CSS file. To move a project to another base color, run [`migrate base-color`](/docs/cli#migrate-base-color) or [`apply`](/docs/cli#apply).
 
 ```json title="components.json"
 {
@@ -86,8 +99,6 @@ This is used to generate the default theme tokens for your components. **This ca
 ```
 
 ### tailwind.cssVariables
-
-We use and recommend CSS variables for theming.
 
 Set `tailwind.cssVariables` to `true` to generate semantic theme tokens like `background`, `foreground`, and `primary`. Set it to `false` to generate inline Tailwind color utilities instead.
 
@@ -135,6 +146,48 @@ The components are TypeScript, so this stays `true`. See [JavaScript](/docs/java
 }
 ```
 
+## iconLibrary
+
+The icon library of the components that the CLI adds.
+
+```json title="components.json"
+{
+  "iconLibrary": "lucide" | "tabler" | "hugeicons" | "phosphor" | "remixicon"
+}
+```
+
+To change it in a project that has components, run [`migrate icons`](/docs/cli#migrate-icons).
+
+## rtl
+
+Set it to `true` to have the CLI turn physical classes such as `ml-4` into logical ones such as `ms-4` when it adds a component. See [RTL](/docs/rtl#how-it-works).
+
+```json title="components.json"
+{
+  "rtl": `true` | `false`
+}
+```
+
+## menuColor
+
+The colors of menus and other lists that open over the page. It comes from your preset.
+
+```json title="components.json"
+{
+  "menuColor": "default" | "inverted" | "default-translucent" | "inverted-translucent"
+}
+```
+
+## menuAccent
+
+How strong the highlighted item of a menu is. It comes from your preset, which writes the colors into your CSS file.
+
+```json title="components.json"
+{
+  "menuAccent": "subtle" | "bold"
+}
+```
+
 ## aliases
 
 The CLI uses these values to place generated components in the correct location and rewrite imports.
@@ -173,7 +226,7 @@ Recommended setup for a single-package app:
 {
   "imports": {
     "#components/*": "./src/components/*.tsx",
-    "#lib/*": "./src/lib/*.ts",
+    "#lib/*": "./src/lib/*",
     "#hooks/*": "./src/hooks/*.ts"
   }
 }
@@ -183,7 +236,9 @@ Recommended setup for a single-package app:
 {
   "compilerOptions": {
     "moduleResolution": "bundler",
-    "resolvePackageJsonImports": true
+    "resolvePackageJsonImports": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true
   }
 }
 ```
@@ -202,7 +257,7 @@ Recommended setup for a single-package app:
 
 The aliases in `components.json` still tell the CLI where to place
 `components`, `ui`, `lib`, `hooks`, and `utils`. `package.json#imports`
-provides the runtime and TypeScript resolution for those `#...` specifiers.
+provides the resolution for the compiler and TypeScript for those `#...` specifiers.
 
 The matched `imports` target also controls whether generated `#...` imports keep
 file extensions:
@@ -213,6 +268,10 @@ file extensions:
 - `"#components/*": "./src/components/*.tsx"` strips source extensions and
   generates imports like
   `#components/button`
+
+The `lib` folder holds `.ts` and `.tsx` files, so its target has no extension. An
+import that ends in `.ts` or `.tsx` needs `allowImportingTsExtensions` and
+`noEmit`.
 
 For monorepos, see the <a href="/docs/monorepo">monorepo docs</a>. Local
 workspace aliases can use `package.json#imports`, while shared workspace
@@ -296,7 +355,6 @@ Configure registries with URL templates:
 ```json title="components.json"
 {
   "registries": {
-    "@v0": "https://v0.dev/chat/b/{name}",
     "@acme": "https://registry.acme.com/{name}.json",
     "@internal": "https://internal.company.com/{name}.json"
   }
@@ -334,7 +392,7 @@ Once configured, install resources using the namespace syntax:
 
 ```bash
 # Install from a configured registry
-npx @statosphere/ui-cli@latest add @v0/dashboard
+npx @statosphere/ui-cli@latest add @acme/dashboard
 
 # Install from private registry
 npx @statosphere/ui-cli@latest add @private/button

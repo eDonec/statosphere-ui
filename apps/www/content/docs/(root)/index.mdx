@@ -1,15 +1,22 @@
 ---
 title: Introduction
-description: The components of shadcn/ui, ported to StatoSphere. Beautifully-designed, accessible components that ship plain HTML and only the script they need. Open Source. Open Code.
+description: Accessible, styled components for StatoSphere sites. They become plain HTML, with only the script they need.
 ---
 
-**This is not a component library. It is how you build your component library.**
+StatoSphere UI is a set of components for websites: buttons, dialogs, menus, forms, tables and more, with eight styles, light and dark. You write them in JSX, and they are made for sites built with [StatoSphere](https://www.statosphere.dev), a compiler that turns JSX and TypeScript into plain HTML with one small script for each component that needs one.
 
-StatoSphere UI is a port of [shadcn/ui](https://ui.shadcn.com) to [StatoSphere](https://www.statosphere.dev), a compiler that turns JSX and TypeScript into plain HTML with one small script for each component that needs one. The design, the styles, the anatomy of the components, the registry format and most of the text of these pages are the work of [shadcn](https://twitter.com/shadcn) and the contributors of [shadcn/ui](https://github.com/shadcn-ui/ui). This port changes how the components are built, not what they are.
+There are two ways to use them:
 
-You know how most traditional component libraries work: you install a package from NPM, import the components, and use them in your app.
+- **With the CLI**, which copies the source of each component into your project. The files are yours to change. Take this way if you are not sure.
+- **From the npm package** `@statosphere/ui`, which you import and update like any other package.
 
-This approach works well until you need to customize a component to fit your design system or require one that isn’t included in the library. **Often, you end up wrapping library components, writing workarounds to override styles, or mixing components from different libraries with incompatible APIs.**
+[Installation](/docs/installation) has the steps for both, for a new site and for one you already have.
+
+## Where it comes from
+
+StatoSphere UI is a port of [shadcn/ui](https://ui.shadcn.com), a collection of React components. The design, the styles, the anatomy of the components, the registry format and most of the text of these pages are the work of [shadcn](https://twitter.com/shadcn) and the contributors of [shadcn/ui](https://github.com/shadcn-ui/ui). This port changes how the components are built, not what they are.
+
+With most component libraries you install a package from npm, import the components, and use them in your app. This works well until you need to customize a component to fit your design system or require one that isn’t included in the library. **Often, you end up wrapping library components, writing workarounds to override styles, or mixing components from different libraries with incompatible APIs.**
 
 This is what shadcn/ui aims to solve, and what this port keeps. It is built around the following principles:
 
@@ -20,6 +27,8 @@ This is what shadcn/ui aims to solve, and what this port keeps. It is built arou
 - **AI-Ready:** Open code for LLMs to read, understand, and improve.
 
 ## What is different here
+
+This section is for people who know shadcn/ui. If you do not, go on to [Browsers](#browsers).
 
 If you know shadcn/ui, you know these components. The names, the parts, the variants, the `data-slot` attributes and the CSS variables are the same. These things are not:
 
@@ -70,13 +79,13 @@ npx statosphere explain Dialog
 
 We measure the script of each component against its shadcn/ui counterpart, with React left out of the comparison, and a component that is not smaller does not pass. The measurement is in [`bench`](https://github.com/eDonec/statosphere-ui/tree/master/bench), so you can run it yourself.
 
-### Browsers
+## Browsers
 
 The components use what current browsers bring, so they need Chrome or Edge 135, Firefox 147, or Safari 26.2. In older ones the triggers of Dialog, Alert Dialog, Sheet and Drawer do nothing, or popups open in the wrong place.
 
 An optional script, 0.7 kB with gzip, makes those dialogs work in older browsers too, and takes the minimum to Chrome 129 and Safari 26.0. It does not move popups, so Firefox stays at 147. Put it on one element of your layout:
 
-```tsx
+```tsx fragment
 import olderBrowsers from "@statosphere/ui/behaviours/older-browsers";
 
 <main use={olderBrowsers}>{children}</main>
@@ -86,7 +95,7 @@ What a visitor gets in each version, with it and without it, is in [`docs/browse
 
 ## Open Code
 
-StatoSphere UI hands you the actual component code. You have full control to customize and extend the components to your needs. This means:
+With the CLI, StatoSphere UI hands you the actual component code. You have full control to customize and extend the components to your needs. This means:
 
 - **Full Transparency:** You see exactly how each component is built.
 - **Easy Customization:** Modify any part of a component to fit your design and functionality requirements.
@@ -106,8 +115,8 @@ _In a typical library, if you need to change a button’s behavior, you have to 
         Add it to your project with the CLI, and the file is yours.
       </p>
       <p>
-        For a file that is yours, the CLI shows what changed upstream before it
-        writes anything: run its add command with --diff.
+        For a file that is yours, run the add command of the CLI with --diff. It
+        shows how your file differs from the current one, and writes nothing.
       </p>
     </AccordionContent>
   </AccordionItem>
@@ -115,13 +124,13 @@ _In a typical library, if you need to change a button’s behavior, you have to 
 
 ## Composition
 
-Every component shares a common, composable interface. **If a component does not exist, we bring it in, make it composable, and adjust its style to match and work with the rest of the design system.**
+Every component shares a common, composable interface. **The parts of a component are components too, and they take the same props and classes everywhere.**
 
-_A shared, composable interface means it's predictable for both your team and LLMs. You are not learning different APIs for every new component._
+_So you do not learn another API for every component, and neither does an LLM._
 
 ## Distribution
 
-shadcn/ui is also a code distribution system. It defines a schema for components and a CLI to distribute them. This port speaks the same schema.
+You can also distribute components of your own, in a [registry](/docs/registry). The format is that of shadcn/ui.
 
 - **Schema:** A flat-file structure that defines the components, their dependencies, and properties.
 - **CLI:** A command-line tool to distribute and install components across projects.

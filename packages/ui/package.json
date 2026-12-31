@@ -1,7 +1,7 @@
 {
   "name": "@statosphere/ui",
   "version": "0.1.0",
-  "description": "The components of shadcn/ui, ported to StatoSphere: plain HTML and CSS, and a small script only where one is needed.",
+  "description": "Accessible, styled components for websites made with StatoSphere: plain HTML and CSS, with a script only where one is needed. Ported from shadcn/ui.",
   "keywords": ["statosphere", "components", "ui", "tailwind", "shadcn", "accessibility", "html"],
   "homepage": "https://github.com/eDonec/statosphere-ui/tree/master/packages/ui#readme",
   "bugs": "https://github.com/eDonec/statosphere-ui/issues",

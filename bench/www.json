@@ -1,14 +1,14 @@
 {
-  "pages": 272,
+  "pages": 215,
   "sum": {
-    "raw": 7524134,
-    "gzip": 3440605,
-    "brotli": 3016670
+    "raw": 6387106,
+    "gzip": 2845260,
+    "brotli": 2495717
   },
   "median": {
-    "raw": 18253,
-    "gzip": 9809,
-    "brotli": 8560
+    "raw": 20055,
+    "gzip": 10742,
+    "brotli": 9378
   },
   "button": {
     "raw": 0,

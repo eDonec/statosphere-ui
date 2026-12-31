@@ -1,6 +1,6 @@
 ---
 title: Sidebar
-description: A composable, themeable and customizable sidebar component.
+description: A sidebar that collapses, with parts for groups, menus and submenus.
 ---
 
 <ComponentPreview
@@ -9,13 +9,7 @@ description: A composable, themeable and customizable sidebar component.
   caption="A sidebar that collapses to icons."
 />
 
-Sidebars are one of the most complex components to build. They are central
-to any application and often contain a lot of moving parts.
-
-We now have a solid foundation to build on top of. Composable. Themeable.
-Customizable.
-
-[Browse the Blocks Library](/blocks/).
+For complete sidebars to start from, see the [blocks](/blocks/).
 
 ## Installation
 
@@ -83,21 +77,22 @@ SidebarProvider
 │   │   ├── SidebarGroup
 │   │   │   ├── SidebarGroupLabel
 │   │   │   ├── SidebarGroupAction
-│   │   │   ├── SidebarGroupContent
-│   │   │   └── SidebarMenu
-│   │   │       ├── SidebarMenuItem
-│   │   │       │   ├── SidebarMenuButton
-│   │   │       │   ├── SidebarMenuAction
-│   │   │       │   └── SidebarMenuBadge
-│   │   │       └── SidebarMenuItem
-│   │   │           ├── SidebarMenuButton
-│   │   │           └── SidebarMenuSub
-│   │   │               ├── SidebarMenuSubItem
-│   │   │               └── SidebarMenuSubItem
+│   │   │   └── SidebarGroupContent
+│   │   │       └── SidebarMenu
+│   │   │           ├── SidebarMenuItem
+│   │   │           │   ├── SidebarMenuButton
+│   │   │           │   ├── SidebarMenuAction
+│   │   │           │   └── SidebarMenuBadge
+│   │   │           └── SidebarMenuItem
+│   │   │               ├── SidebarMenuButton
+│   │   │               └── SidebarMenuSub
+│   │   │                   └── SidebarMenuSubItem
+│   │   │                       └── SidebarMenuSubButton
 │   │   └── SidebarGroup
-│   │       └── SidebarMenu
-│   │           ├── SidebarMenuItem
-│   │           └── SidebarMenuItem
+│   │       └── SidebarGroupContent
+│   │           └── SidebarMenu
+│   │               ├── SidebarMenuItem
+│   │               └── SidebarMenuItem
 │   ├── SidebarFooter
 │   └── SidebarRail
 ├── SidebarInset
@@ -180,13 +175,13 @@ The main `Sidebar` component used to render a collapsible sidebar.
 
 ### Props
 
-| Property      | Type                              | Description                       |
-| ------------- | --------------------------------- | --------------------------------- |
-| `side`        | `left` or `right`                 | The side of the sidebar.          |
-| `variant`     | `sidebar`, `floating`, or `inset` | The variant of the sidebar.       |
-| `collapsible` | `offcanvas`, `icon`, or `none`    | Collapsible state of the sidebar. |
+| Property      | Type                                | Default       | Description                  |
+| ------------- | ----------------------------------- | ------------- | ---------------------------- |
+| `side`        | `"left" \| "right"`                 | `"left"`      | The side of the sidebar.     |
+| `variant`     | `"sidebar" \| "floating" \| "inset"` | `"sidebar"`   | The variant of the sidebar.  |
+| `collapsible` | `"offcanvas" \| "icon" \| "none"`   | `"offcanvas"` | How the sidebar collapses.   |
 
-| Prop        | Description                                                  |
+| `collapsible` | Description                                                |
 | ----------- | ------------------------------------------------------------ |
 | `offcanvas` | A collapsible sidebar that slides in from the left or right. |
 | `icon`      | A sidebar that collapses to icons.                           |
@@ -194,15 +189,13 @@ The main `Sidebar` component used to render a collapsible sidebar.
 
 <Callout>
   **Note:** If you use the `inset` variant, remember to wrap your main content
-  in a `SidebarInset` component.
+  in a `SidebarInset` component. It is the `<main>` of the page.
 </Callout>
 
 ```tsx showLineNumbers
 <SidebarProvider>
   <Sidebar variant="inset" />
-  <SidebarInset>
-    <main>{children}</main>
-  </SidebarInset>
+  <SidebarInset>{children}</SidebarInset>
 </SidebarProvider>
 ```
 
@@ -216,7 +209,7 @@ Below `48rem` the sidebar is a dialog that slides in: the trigger, the rail and 
 
 ## SidebarContext
 
-What `useSidebar` is in React. Use it in a component that reads or changes the sidebar with script.
+The state of the sidebar. Use it in a component that reads or changes the sidebar with script.
 
 ```tsx showLineNumbers
 import { SidebarContext } from "@/components/ui/sidebar"
@@ -382,7 +375,7 @@ A menu that is the same in every row, also one with collapsible groups, goes int
 
 The `SidebarMenuButton` component is used to render a menu button within a `SidebarMenuItem`.
 
-By default, the `SidebarMenuButton` renders a button but you can use the `render` prop to render a different component such as a `Link` or an `a` tag.
+By default, the `SidebarMenuButton` renders a `<button>`. Use the `render` prop to make it an `<a>` or another component.
 
 Use the `isActive` prop to mark a menu item as active.
 
@@ -584,7 +577,7 @@ Here are some tips for styling the sidebar based on different states.
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
 
 <Button href="/view/vega/sidebar-rtl/" size="sm" target="_blank" className="mt-6">View RTL Sidebar</Button>
 
@@ -592,6 +585,6 @@ Give the sidebar the side it should stand on, and `dir` when it is not that of t
 
 ```tsx
 <Sidebar dir="rtl" side="right">
-  {/* ... */}
+  ...
 </Sidebar>
 ```

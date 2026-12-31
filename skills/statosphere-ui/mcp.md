@@ -9,7 +9,10 @@ The CLI includes an MCP server that lets AI assistants search, browse, view, and
 ```bash
 npx @statosphere/ui-cli@latest mcp        # start the MCP server (stdio)
 npx @statosphere/ui-cli@latest mcp init   # write config for your editor
+npx @statosphere/ui-cli@latest mcp init --client claude   # the same without a question
 ```
+
+`--client` takes `claude`, `cursor`, `vscode`, `codex` or `opencode`. `mcp init` also adds `@statosphere/ui-cli` to the dev dependencies.
 
 Editor config files:
 
@@ -102,4 +105,5 @@ directly as `owner/repo` registry sources when the repository has a root
 - URLs must contain `{name}`.
 - `${VAR}` references are resolved from environment variables.
 
-Community registry index: `https://ui.statosphere.dev/r/registries.json`
+There is no directory of community registries. Add one by its URL:
+`npx @statosphere/ui-cli@latest registry add @acme=https://acme.com/r/{name}.json`.

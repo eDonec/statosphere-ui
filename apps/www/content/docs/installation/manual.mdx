@@ -56,6 +56,8 @@ Add the components to your project:
 npm install @statosphere/ui
 ```
 
+It needs StatoSphere 0.11.0 or later. With pnpm, a new site can start with an older one: see [what to do then](/docs/installation#if-pnpm-gives-an-older-statosphere).
+
 ### Configure import aliases
 
 You need an alias only if you add components with the CLI. A site made with `create-stato-site` 0.10.0 or later has the first of these setups already.
@@ -78,13 +80,13 @@ You need an alias only if you add components with the CLI. A site made with `cre
 {
   "imports": {
     "#components/*": "./src/components/*.tsx",
-    "#lib/*": "./src/lib/*.ts",
+    "#lib/*": "./src/lib/*",
     "#hooks/*": "./src/hooks/*.ts"
   }
 }
 ```
 
-The `@` alias is a preference. You can use other aliases if you want. If you use `package.json#imports`, keep the matching alias roots in `components.json`. See the [package imports guide](/docs/package-imports).
+The `@` alias is a preference. You can use other aliases if you want. If you use `package.json#imports`, keep the matching alias roots in `components.json`. The [package imports guide](/docs/package-imports) says what `tsconfig.json` needs for them.
 
 ### Configure styles
 
@@ -118,6 +120,10 @@ export default function Root({ children }: LayoutProps) {
 }
 ```
 
+### Use the colors of the theme
+
+A site from `create-stato-site` has a dark page with colors of its own. Give it those of the theme: on the `<body>` of the layout, write `bg-background text-foreground` for `bg-ground text-ink`, and in the CSS file make `color-scheme` `light`. The code, and what to do with the header and the footer, is in [Use the colors of the theme](/docs/installation#use-the-colors-of-the-theme).
+
 ### Use a component
 
 ```tsx title="src/pages/index.tsx"
@@ -130,7 +136,7 @@ export default function Home() {
 
 ### Create a components.json file
 
-This is for the CLI only. With the file below, `npx @statosphere/ui-cli@latest add` copies components into your project instead, and you import them from `@/components/ui`.
+You need this only to add components with the CLI too. With the file below, `npx @statosphere/ui-cli@latest add` copies a component into your project, and you import it from `@/components/ui`.
 
 ```json showLineNumbers title="components.json"
 {
@@ -158,6 +164,13 @@ This is for the CLI only. With the file below, `npx @statosphere/ui-cli@latest a
 
 ### That's it
 
-You can now start adding components to your project. Both ways work side by side: a component from the package here, a file of your own there.
+You can now use the components in your pages.
 
 </Steps>
+
+## Use both ways
+
+A component from the package and one that the CLI copied can stand on the same page. What you have to add depends on where you started:
+
+- **From the package:** create the `components.json` above, then `add` what you want to change. The CSS stays as it is.
+- **From the CLI:** its CSS file has no styles for the package. Install `@statosphere/ui`, put the lines for `ui.css`, the style and `@source` of [Configure styles](#configure-styles) after the other imports, and the class of the style on `<html>`. Without them, a component from the package has no look. Your own colors stay.

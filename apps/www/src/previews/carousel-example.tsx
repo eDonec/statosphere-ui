@@ -78,9 +78,9 @@ function CarouselWithGap() {
   return (
     <Example title="With Gap">
       <Carousel class="mx-auto max-w-xs sm:max-w-sm">
-        <CarouselContent class="-ml-1">
+        <CarouselContent class="-ms-1">
           {Array.from({ length: 5 }).map((_, index) => (
-            <CarouselItem class="pl-1 md:basis-1/2">
+            <CarouselItem class="ps-1 md:basis-1/2">
               <div class="p-1 style-luma:p-2.5">
                 <Card>
                   <CardContent class="flex aspect-square items-center justify-center p-6">

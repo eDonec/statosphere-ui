@@ -172,8 +172,8 @@ type DeprecatedComponent = {
 export const DEPRECATED_COMPONENTS: DeprecatedComponent[] = [
   {
     name: "toaster",
-    deprecatedBy: "sonner",
-    message: "The toaster component is deprecated. Use the sonner component instead.",
+    deprecatedBy: "toast",
+    message: "There is no toaster component. Add toast or sonner instead: each has its own Toaster.",
   },
 ];
 

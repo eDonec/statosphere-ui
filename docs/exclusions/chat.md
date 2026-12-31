@@ -9,4 +9,4 @@ The owner took these out of the port on 2026-12-28. Nothing else in shadcn's lib
 
 Kept: CodeBlock, and the utilities `scroll-fade` and `shimmer`.
 
-Entries of shadcn's changelog about them stay, since they are its history, with no live preview. What was built before is on the branch `parked-chat`.
+What was built before is on the branch `parked-chat`.

@@ -21,8 +21,8 @@ const docs = /^\/docs\//;
 const soft = /^\/(blocks|examples)\//;
 const styledByPage = /^\/(|404\/|(colors|examples|blocks|create|typeset|sera)\/.*)$/;
 const withSonner =
-  /^\/(colors|examples\/(dashboard|playground)|preview\/(combobox|input-group|sonner)-example|docs\/(changelog\/2023-12-new-components|components\/(drawer|sonner))|view\/[^/]+\/dashboard-01)\//;
-const withToasts = /^\/(preview\/toast-example|docs\/(changelog\/2026-07-toast|components\/toast))\//;
+  /^\/(colors|examples\/(dashboard|playground)|preview\/(combobox|input-group|sonner)-example|docs\/components\/(drawer|sonner)|view\/[^/]+\/dashboard-01)\//;
+const withToasts = /^\/(preview\/toast-example|docs\/components\/toast)\//;
 
 export default function Root({ children, url }: LayoutProps) {
   return (

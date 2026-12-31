@@ -53,8 +53,8 @@ ContextMenu
     ├── ContextMenuGroup
     │   ├── ContextMenuLabel
     │   └── ContextMenuRadioGroup
-    │       ├── ContextMenuRadioGroupItem
-    │       └── ContextMenuRadioGroupItem
+    │       ├── ContextMenuRadioItem
+    │       └── ContextMenuRadioItem
     └── ContextMenuSub
         ├── ContextMenuSubTrigger
         └── ContextMenuSubContent
@@ -101,7 +101,7 @@ Use `ContextMenuCheckboxItem` for toggles.
 
 ## Radio
 
-Use `ContextMenuRadioGroupItem` for exclusive choices.
+Use `ContextMenuRadioItem` for exclusive choices.
 
 <ComponentPreview name="context-menu-radio" />
 
@@ -113,7 +113,7 @@ Use `variant="destructive"` to style the menu item as destructive.
 
 ## Sides
 
-Control submenu placement with side and align props.
+Use the `side` and `align` props of `ContextMenuContent` to place the menu at the pointer.
 
 <ComponentPreview name="context-menu-sides" />
 
@@ -123,7 +123,7 @@ To set up right-to-left text, see the [RTL configuration guide](/docs/rtl).
 
 <ComponentPreview name="context-menu-rtl" direction="rtl" />
 
-Use `side="inline-end"` to place the menu on the logical right side of the trigger.
+Use `side="inline-end"` to place the menu on the side where a line ends: the right in left-to-right text, the left in right-to-left text.
 
 ```tsx showLineNumbers
 <ContextMenu>
@@ -195,7 +195,7 @@ Its `onClick` is where the action goes. `event.preventDefault()` in it keeps the
 
 ### ContextMenuCheckboxItem
 
-Takes the props of an item, with `closeOnClick` off, and:
+Takes the props of an item except `variant`, with `closeOnClick` off, and:
 
 | Prop | Type | Default |
 | --- | --- | --- |
@@ -216,7 +216,7 @@ Holds the choice of its `ContextMenuRadioItem`s, each of which has a `value`.
 
 ### ContextMenuRadioItem
 
-Takes the props of an item, with `closeOnClick` off, and:
+Takes the props of an item except `variant`, with `closeOnClick` off, and:
 
 | Prop | Type | Default |
 | --- | --- | --- |

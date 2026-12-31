@@ -21,12 +21,12 @@ import {
   ComboboxList,
 } from "@/components/ui/combobox"
 
-const frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"]
+const fruits = ["Apple", "Banana", "Blueberry", "Grapes", "Pineapple"]
 
 export function ExampleCombobox() {
   return (
-    <Combobox items={frameworks}>
-      <ComboboxInput placeholder="Select a framework" />
+    <Combobox items={fruits}>
+      <ComboboxInput placeholder="Select a fruit" />
       <ComboboxContent>
         <ComboboxEmpty>No items found.</ComboboxEmpty>
         <ComboboxList
@@ -100,7 +100,7 @@ Combobox
 
 ## Custom Items
 
-Use `itemToStringValue` when your items are objects.
+Objects with a `label` and a `value` need nothing more: the input shows the `label` and a form sends the `value`. For other objects, `itemToStringLabel` gives the text to show and `itemToStringValue` the text for the form.
 
 ```tsx showLineNumbers
 import {
@@ -113,21 +113,22 @@ import {
 } from "@/components/ui/combobox"
 
 type Framework = {
-  label: string
-  value: string
+  id: string
+  name: string
 }
 
 const frameworks: Framework[] = [
-  { label: "Next.js", value: "next" },
-  { label: "SvelteKit", value: "sveltekit" },
-  { label: "Nuxt", value: "nuxt" },
+  { id: "next", name: "Next.js" },
+  { id: "sveltekit", name: "SvelteKit" },
+  { id: "nuxt", name: "Nuxt" },
 ]
 
 export function ExampleComboboxCustomItems() {
   return (
     <Combobox
       items={frameworks}
-      itemToStringValue={(framework) => framework.label}
+      itemToStringLabel={(framework) => framework.name}
+      itemToStringValue={(framework) => framework.id}
     >
       <ComboboxInput placeholder="Select a framework" />
       <ComboboxContent>
@@ -135,7 +136,7 @@ export function ExampleComboboxCustomItems() {
         <ComboboxList
           children={(framework) => (
             <ComboboxItem value={framework}>
-              {framework.label}
+              {framework.name}
             </ComboboxItem>
           )}
         />
@@ -221,9 +222,9 @@ Use `ComboboxGroup` and `ComboboxSeparator` to group items.
 
 <ComponentPreview name="combobox-groups" />
 
-## Custom Items
+## Item Content
 
-You can render a custom component inside `ComboboxItem`.
+You can render other components inside `ComboboxItem`.
 
 <ComponentPreview name="combobox-custom" />
 
@@ -269,7 +270,7 @@ A part with `render` can be [another element](/docs/components#another-element).
 
 ### Combobox
 
-The root. `items` is the list, or a list of groups `{ items }`. With `limit` no more than so many are shown, a function in `filter` decides which items match, and `filter={null}` leaves the filtering to you. Two objects with the same `value`, or without one the same content, are one item. Base UI compares with `Object.is`. Give `isItemEqualToValue` to decide otherwise.
+The root. `items` is the list, or a list of groups `{ items }`. With `limit` no more than so many are shown, a function in `filter` decides which items match, and `filter={null}` leaves the filtering to you. Two objects with the same `value`, or without one the same content, are one item. Give `isItemEqualToValue` to decide otherwise. With `inline` the list stands in the page, without a `ComboboxContent`.
 
 | Prop | Type | Default |
 | --- | --- | --- |
@@ -301,6 +302,7 @@ The root. `items` is the list, or a list of groups `{ items }`. With `limit` no 
 | `disabled` | `boolean` | `false` |
 | `readOnly` | `boolean` | `false` |
 | `inline` | `boolean` | `false` |
+| `autoComplete` | `string` | - |
 | `onOpenChangeComplete` | `(open: boolean) => void` | - |
 | `highlightItemOnHover` | `boolean` | `true` |
 
@@ -321,7 +323,7 @@ Takes every attribute of an `<input>`, and:
 
 ### ComboboxContent
 
-A `popover`, placed with CSS anchor positioning. It turns to the other side where there is no room. `anchor` is the name of another anchor to stand at. `initialFocus` and `finalFocus` are the `id` of the element that takes the focus when it opens and when it closes, and `false` leaves the focus where it is.
+A `popover`, placed with CSS anchor positioning. It turns to the other side where there is no room. `anchor` is the CSS `anchor-name` of another element to stand at, such as `--field`. `initialFocus` and `finalFocus` are the `id` of the element that takes the focus when it opens and when it closes, and `false` leaves the focus where it is.
 
 | Prop | Type | Default |
 | --- | --- | --- |
@@ -358,7 +360,7 @@ Its child is a function that writes one item. A list is filled in the browser fr
 | `placeholder` | `Children` | - |
 | `children` | `Children \| ((value) => Children)` | - |
 
-The chips or the text that a function returns stand in a `<span>` with `display: contents`, which React does not have. A function here, or an item whose label has elements in it, does not go with a value that comes from a row added in the browser: the build stops with `SS2070`.
+The chips or the text that a function returns stand in a `<span>` with `display: contents`. A function here, or an item whose label has elements in it, does not go with a value that comes from a row added in the browser: the build stops with `SS2070`.
 
 ### ComboboxGroup, ComboboxLabel, ComboboxSeparator, ComboboxEmpty
 
@@ -381,7 +383,7 @@ Two buttons, for a popup with the input inside and for one more way to clear. `r
 
 ### ComboboxChips, ComboboxChip, ComboboxChipsInput
 
-The choices of a `multiple` combobox. Backspace takes the last one away.
+The choices of a `multiple` combobox. Backspace takes the last one away. `showRemove` is for the chip, `disabled` for the input.
 
 | Prop | Type | Default |
 | --- | --- | --- |

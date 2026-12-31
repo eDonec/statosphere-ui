@@ -83,7 +83,7 @@ test("no page has an element whose style is not in its stylesheet", async ({ pag
   await page.goto("/404.html");
   const paths = [...(await (await page.request.get("/sitemap.xml")).text()).matchAll(/<loc>[^<]*?:\/\/[^/<]+([^<]*)<\/loc>/g)].map(([, path]) => path!);
   const every = [...new Set([...paths, ...Object.values(kinds).flatMap(({ pages }) => pages)])].filter((path) => !path.startsWith("/preview/"));
-  expect(every.length).toBeGreaterThan(150);
+  expect(every.length).toBeGreaterThan(120);
   const known = new Map<string, Promise<Styles>>();
   const lost: string[] = [];
   for (const path of every) {

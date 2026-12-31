@@ -9,9 +9,9 @@ The [MCP server](/docs/mcp) works out of the box with any shadcn-compatible regi
 
 ## Prerequisites
 
-The MCP server works by requesting your registry index. Make sure you have a registry item file at the root of your registry named `registry`.
+The MCP server reads the catalog of your registry. It asks for it as an item with the name `registry`, so the catalog has to answer at that address.
 
-For example, if your registry is hosted at `https://acme.com/r/[name].json`, you should have a file at `https://acme.com/r/registry.json` or `https://acme.com/r/registry` if you're using a JSON file extension.
+For example, if your registry is at `https://acme.com/r/{name}.json`, the catalog must be at `https://acme.com/r/registry.json`. If it is at `https://acme.com/r/{name}`, the catalog must be at `https://acme.com/r/registry`.
 
 This file must be a valid JSON file that conforms to the [registry schema](/docs/registry/registry-json).
 

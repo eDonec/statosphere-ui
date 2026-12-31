@@ -30,7 +30,7 @@ export default function DialogCloseButton() {
             </Label>
             <Input
               id="link"
-              value="https://ui.shadcn.com/docs/installation"
+              value="https://ui.statosphere.dev/docs/installation/"
               readonly
             />
           </div>

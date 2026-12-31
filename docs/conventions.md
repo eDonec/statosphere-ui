@@ -358,6 +358,16 @@ A site that uses the library imports one of the eight style files and is done. O
 - `preview`, `preview-02` and `preview-03` have no `block.json`: they are the cards of the create page, at `/preview/<name>/`. The class `style-*` on the outer element is the style. `data-design="style"`, `"font"`, `"heading"` and `"body"` mark the names that follow a chosen design.
 - The cards `assign-issue` and `bar-visualizer` are ported but on no page, as in shadcn's preview for Base UI.
 
+## The labels of an axis
+
+A label hides when it would come too close to its neighbour. The stylesheet decides that (`chart-spaced-x` and `chart-spaced-both` in `styles/chart.css`), so it works without a script and at every width.
+
+- The build estimates the width of each label in `ch` (`lib/chart/text-width.ts`). The estimate fits Geist and Inter and is too small for many other fonts, monospaced ones above all.
+- `chart-measure` holds all labels as one hidden text, a line each, from `data-labels`. Its width is the width of the widest label in the font that is really used. `chart-measured` makes that width a container width, which the ticks inside read as `--chart-label`. The width of the plot reaches them as `--chart-plot`.
+- The measured width counts once it exceeds the estimate by more than 3 px (`--over`). Below that the gap of 5 px takes it up, and the labels shown stay those of the estimate.
+
+`test/browser/chart-labels.test.ts` checks every font of `/create` at three widths.
+
 ## The tooltip of a chart
 
 - One part with state serves every chart: `Tip` in `charts/tip.tsx`. It knows the number of rows, the active one and, for each row, bare numbers. It imports no scale and no geometry of a chart, so a page with fixed charts loads neither.

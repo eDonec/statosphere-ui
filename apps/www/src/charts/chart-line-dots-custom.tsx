@@ -70,11 +70,7 @@ export default function ChartLineDotsCustom() {
               type="natural"
               stroke="var(--color-desktop)"
               strokeWidth={2}
-              dot={({ cx, cy, payload }) => {
-                if (cx == null || cy == null) {
-                  return null
-                }
-
+              dot={({ cx, cy }) => {
                 const r = 24
 
                 return (

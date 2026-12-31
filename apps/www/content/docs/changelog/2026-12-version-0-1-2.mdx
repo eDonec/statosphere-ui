@@ -13,9 +13,17 @@ With version 0.1.2 of `@statosphere/ui`, `stato build` puts the styles of the co
 
 This is all CSS of the site in the style `nova`, with gzip. The same site without the package has 2.7 kB.
 
+Both packages need StatoSphere 0.12.0 or later. It builds a large site much faster. `stato build` now ends with a summary, and `stato build --verbose` prints every page and every warning in full. `stato preview` serves a site with a `base` below that path.
+
 ### Update a site of the npm package
 
-Update the package, and remove the line with `@source` from your CSS file:
+Update both packages:
+
+```bash
+npm install statosphere@^0.12.0 @statosphere/ui@^0.1.2
+```
+
+Then remove the line with `@source` from your CSS file:
 
 ```diff title="src/styles.css"
   @import "tailwindcss" source("./");
@@ -29,7 +37,13 @@ If you leave the line, all is as before. There is no list of components to keep:
 
 ### Update a site made with the CLI
 
-These sites had only the styles of their own components already. Add the components again that you use:
+These sites had only the styles of their own components already. Update StatoSphere and the CLI package:
+
+```bash
+npm install statosphere@^0.12.0 @statosphere/ui-cli@^0.1.2
+```
+
+Then add the components below again. Name only those that you use:
 
 ```bash
 npx @statosphere/ui-cli@latest add command field input-otp item hover-card tooltip code-block --overwrite

@@ -1,5 +1,23 @@
-import { type Key, layout } from "../lib/chart/layout";
-import { ChartData, ChartParts, ChartPass, type Radius, type Series, keysOf } from "./parts";
+import type { Children } from "statosphere";
+import { type Key, type Row, layout, percent } from "../lib/chart/layout";
+import { Rectangle } from "./marks";
+import { type CellLook, ChartData, ChartParts, ChartPass, ChartSeries, type Radius, type Series, keysOf } from "./parts";
+
+export interface BarShapeProps {
+  index: number;
+  value: number | null;
+  payload: Row;
+  x: string;
+  y: string;
+  width: string;
+  height: string;
+  radius: Radius;
+  fill: string;
+  fillOpacity?: number;
+  stroke?: string;
+  strokeWidth?: number;
+  class: string;
+}
 
 export interface BarProps {
   dataKey: string;
@@ -7,7 +25,13 @@ export interface BarProps {
   stackId?: string | number;
   fill?: string;
   fillOpacity?: number;
+  stroke?: string;
+  strokeWidth?: number;
   radius?: Radius;
+  barSize?: number;
+  maxBarSize?: number;
+  shape?: (props: BarShapeProps) => JSX.Element;
+  children?: Children;
 }
 
 function columnsOf(series: readonly Series[]): string[] {
@@ -15,35 +39,85 @@ function columnsOf(series: readonly Series[]): string[] {
   return [...new Set([...names.filter((name) => name.startsWith("=")), ...names.filter(Boolean)])];
 }
 
-export function Bar({ dataKey, name = dataKey, stackId, fill = "#000", fillOpacity, radius = 0 }: BarProps) {
+export const bandOf = (series: readonly Series[], at: number): { column: number; columns: number } => {
+  const columns = columnsOf(series);
+  const id = series[at]?.stackId;
+  return { column: columns.indexOf(id === undefined ? `#${at}` : `=${id}`), columns: columns.length };
+};
+
+export function Bar({ dataKey, name = dataKey, stackId, fill = "#000", fillOpacity, stroke, strokeWidth, radius = 0, barSize, maxBarSize, shape, children }: BarProps) {
   const { draws } = $use(ChartPass);
   const parts = $use(ChartParts);
-  if (!draws) {
-    parts.series.push({ shape: "bar", dataKey, name, stackId, color: fill, dot: false });
-    return <></>;
-  }
-  const at = parts.drawn++;
-  const columns = columnsOf(parts.series);
-  return <Shape at={at} keys={keysOf(parts.series)} column={columns.indexOf(stackId === undefined ? `#${at}` : `=${stackId}`)} columns={columns.length} fill={fill} opacity={fillOpacity} radius={radius} />;
+  const at = draws ? parts.drawn++ : parts.series.push({ shape: "bar", dataKey, name, stackId, color: fill, dot: false, cells: [], size: barSize ?? parts.barSize, most: maxBarSize }) - 1;
+  return (
+    <ChartSeries.Provider value={{ at }}>
+      {draws && <Bars at={at} keys={keysOf(parts.series)} {...bandOf(parts.series, at)} cells={parts.series[at]!.cells} radius={radius} fill={fill} opacity={fillOpacity} stroke={stroke} width={strokeWidth} shape={shape} />}
+      {children}
+    </ChartSeries.Provider>
+  );
 }
 
-const percent = (share: number): string => `${Math.round(share * 1e5) / 1e3}%`;
+export const barStyle = ({ size, most }: { size?: number; most?: number }): string => `${size === undefined ? "" : `--bar:${size}px;`}${most === undefined ? "" : `--most:${most}px;`}`;
 
-const clip = ([a, b, c, d]: [number, number, number, number]): string => `clip-path:inset(${a || b ? 0 : "-1px"} 0 ${c || d ? 0 : "-1px"} round ${a}px ${b}px ${c}px ${d}px)`;
+const turn = (radius: Radius, less: boolean, upright: boolean): Radius => {
+  if (typeof radius === "number" || !less) return radius;
+  const [a, b, c, d] = radius;
+  return upright ? [b, a, d, c] : [d, c, b, a];
+};
 
-function Shape({ at, keys, column, columns, fill, opacity, radius }: { at: number; keys: Key[]; column: number; columns: number; fill: string; opacity?: number; radius: Radius }) {
+function Bars({ at, keys, column, columns, cells, radius, fill, opacity, stroke, width, shape }: { at: number; keys: Key[]; column: number; columns: number; cells: CellLook[]; radius: Radius; fill: string; opacity?: number; stroke?: string; width?: number; shape?: BarProps["shape"] }) {
   const { data } = $use(ChartData);
-  const spans = $derived(layout(data, keys).spans[at]!);
+  const { upright, mirrored, scale, series } = $use(ChartParts);
+  const key = keys[at]!.dataKey;
   const points = $derived(data.length);
-  const even = typeof radius === "number";
-  const cut = even ? undefined : clip(radius);
+  const boxes = $derived(
+    layout(data, keys, scale).spans[at]!.map((span, i) => {
+      const [from, till] = span ?? [0, 0];
+      const less = till > from;
+      const [start, size] = [percent(upright ? 1 - Math.max(from, till) : Math.min(from, till)), percent(Math.abs(from - till))];
+      const { fill: own, fillOpacity = opacity, stroke: edge = stroke, strokeWidth = width } = cells[i] ?? {};
+      return {
+        x: upright ? start : "0",
+        y: upright ? "0" : start,
+        width: upright ? size : "100%",
+        height: upright ? "100%" : size,
+        radius: turn(radius, less, upright),
+        fill: own ?? String(data[i]!.fill ?? fill),
+        fillOpacity,
+        stroke: edge,
+        strokeWidth,
+        class: `${upright ? "chart-grow-x" : "chart-grow-y"}${less ? " chart-less" : ""}`,
+        empty: from === till,
+      };
+    }),
+  );
   return (
-    <div class="chart-layer recharts-bar z-3" style={{ "--points": points, "--columns": columns, "--column": column }} aria-hidden="true">
-      {spans.map((span, i) => (
-        <svg key={i} class="recharts-bar-rectangle chart-bar" style={{ "--at": i }}>
-          <rect class="recharts-rectangle" width="100%" y={percent(span ? Math.min(...span) : 0)} height={percent(span ? Math.abs(span[0] - span[1]) : 0)} rx={even ? radius : undefined} fill={fill} fill-opacity={opacity} style={cut} />
-        </svg>
+    <div class="chart-layer recharts-bar z-3" style={`--points:${points};--columns:${columns};--column:${column};${barStyle(series[at]!)}`} aria-hidden="true">
+      {boxes.map((box, i) => (
+        <Slot key={i} box={box} place={mirrored ? points - 1 - i : i} look={`${upright ? "chart-bar-side" : "chart-bar"} ${series[at]!.size === undefined ? "" : "chart-bar-sized"}`} shape={shape} index={i} value={Number(data[i]![key])} row={data[i]!} />
       ))}
     </div>
   );
+}
+
+type Box = Omit<BarShapeProps, "index" | "value" | "payload"> & { empty: boolean };
+
+function Slot({ box, place, look, shape, index, value, row }: { key?: number; box: Box; place: number; look: string; shape?: BarProps["shape"]; index: number; value: number; row: Row }) {
+  return shape ? (
+    <svg class={`recharts-bar-rectangle ${look}`} style={{ "--at": place }} hidden={box.empty}>
+      {shape({ index, value, payload: row, x: box.x, y: box.y, width: box.width, height: box.height, radius: box.radius, fill: box.fill, fillOpacity: box.fillOpacity, stroke: box.stroke, strokeWidth: box.strokeWidth, class: box.class })}
+    </svg>
+  ) : (
+    <svg class={`recharts-bar-rectangle ${look}`} style={{ "--at": place }} hidden={box.empty}>
+      <Rectangle x={box.x} y={box.y} width={box.width} height={box.height} radius={box.radius} fill={box.fill} fillOpacity={box.fillOpacity} stroke={box.stroke} strokeWidth={box.strokeWidth} class={box.class} />
+    </svg>
+  );
+}
+
+export function Cell(look: CellLook & { key?: string | number }) {
+  const { draws } = $use(ChartPass);
+  const { series } = $use(ChartParts);
+  const { at } = $use(ChartSeries);
+  if (!draws) series[at]!.cells.push({ fill: look.fill, fillOpacity: look.fillOpacity, stroke: look.stroke, strokeWidth: look.strokeWidth });
+  return <></>;
 }

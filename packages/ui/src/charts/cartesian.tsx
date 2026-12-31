@@ -9,12 +9,30 @@ export type CartesianChartProps = Omit<Props<"div">, "data" | "aria-label"> & {
   "aria-label"?: string;
   data: readonly Row[];
   margin?: Margin;
+  layout?: "horizontal" | "vertical";
+  stackOffset?: "none" | "expand";
+  barSize?: number;
   accessibilityLayer?: boolean;
   children?: Children;
 };
 
-function Cartesian({ kind, data, margin, "aria-label": label, children, ...props }: CartesianChartProps & { kind: Kind }) {
-  const parts: Parts = { kind, label, told: false, margin: { top: 5, right: 5, bottom: 5, left: 5, ...margin }, below: 0, series: [], drawn: 0 };
+function Cartesian({ kind, data, margin, layout = "horizontal", stackOffset = "none", barSize, "aria-label": label, children, ...props }: CartesianChartProps & { kind: Kind }) {
+  const parts: Parts = {
+    kind,
+    upright: layout === "vertical",
+    margin: margin ? { top: 0, right: 0, bottom: 0, left: 0, ...margin } : { top: 5, right: 5, bottom: 5, left: 5 },
+    left: 0,
+    right: 0,
+    above: 0,
+    below: 0,
+    label,
+    told: false,
+    mirrored: false,
+    scale: stackOffset === "expand" ? { expand: true } : {},
+    barSize,
+    series: [],
+    drawn: 0,
+  };
   return (
     <ChartData.Provider value={{ data }}>
       <ChartParts.Provider value={parts}>
@@ -25,14 +43,15 @@ function Cartesian({ kind, data, margin, "aria-label": label, children, ...props
   );
 }
 
-function Frame({ accessibilityLayer: _, class: look, style, children, ...props }: Omit<CartesianChartProps, "data" | "margin">) {
+function Frame({ accessibilityLayer: _, class: look, style, children, ...props }: Omit<CartesianChartProps, "data" | "margin" | "layout" | "stackOffset" | "barSize">) {
   const parts = $use(ChartParts);
   const { names } = $use(ChartNames);
-  const { margin, below, told } = parts;
+  const { margin, left, right, above, below, told } = parts;
+  const [from, till] = [margin.left + left, margin.right + right];
   return (
     <div
-      class={cn("recharts-wrapper isolate grid size-full grid-cols-[minmax(0,1fr)]", look)}
-      style={`padding:${margin.top}px ${margin.right}px ${margin.bottom}px ${margin.left}px;grid-template-rows:auto minmax(0,1fr) ${below}px auto;--from:${margin.left}px;--till:${margin.right}px;${styleText(style as JSX.Style)}`}
+      class={cn("recharts-wrapper chart-frame isolate grid size-full", look)}
+      style={`padding:${margin.top}px 0 ${margin.bottom}px;grid-template:auto ${above}px minmax(0,1fr) ${below}px auto/${from}px minmax(0,1fr) ${till}px;--from:${from}px;--till:${till}px;--over:${margin.top + above}px;--under:${margin.bottom + below}px;--margin:0 ${margin.right}px 0 ${margin.left}px;${styleText(style as JSX.Style)}`}
       {...(told ? {} : { role: "img", "aria-label": nameOf(parts, names) })}
       {...props}
     >
@@ -43,6 +62,7 @@ function Frame({ accessibilityLayer: _, class: look, style, children, ...props }
 
 export const AreaChart = (props: CartesianChartProps) => <Cartesian kind="area" {...props} />;
 export const BarChart = (props: CartesianChartProps) => <Cartesian kind="bar" {...props} />;
+export const LineChart = (props: CartesianChartProps) => <Cartesian kind="line" {...props} />;
 
 export function Defs({ children }: { children: Children }) {
   const { draws } = $use(ChartPass);

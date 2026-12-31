@@ -39,3 +39,9 @@ export function niceTicks(min: number, max: number, tickCount = 5, decimals = tr
     return Array.from({ length: below + above + 1 }, (_, at) => tidy(middle + (at - below) * step));
   }
 }
+
+export function fixedTicks(min: number, max: number, tickCount = 5, decimals = true): number[] {
+  if (min === max) return [min];
+  const step = niceStep(tidy((max - min) / (Math.max(tickCount, 2) - 1)), decimals, 0);
+  return [...Array.from({ length: Math.ceil(tidy((max - min) / step)) }, (_, at) => tidy(min + at * step)), max];
+}

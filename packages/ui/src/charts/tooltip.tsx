@@ -48,7 +48,7 @@ function Tip({ cursor, defaultIndex, offset, children }: { cursor: boolean; defa
   $effect(() => {
     if (!open) return;
     const x = ((at + half) / gaps) * area.clientWidth;
-    const y = level < 0 ? (area.clientHeight - top) / 2 : level;
+    const y = level < 0 ? (area.parentElement!.clientHeight - top) / 2 : level;
     pane.style.translate = `${fit(x, pane.offsetWidth, area.clientWidth, offset)}px ${fit(y, pane.offsetHeight, area.clientHeight, offset)}px`;
   });
 

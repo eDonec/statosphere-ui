@@ -138,6 +138,7 @@ function lastDays(days: number) {
 }
 
 export default function ChartAreaInteractive() {
+  const id = $id();
   let timeRange = $state("90d")
 
   const filteredData = $derived(lastDays(timeRange === "30d" ? 30 : timeRange === "7d" ? 7 : 90))
@@ -178,7 +179,7 @@ export default function ChartAreaInteractive() {
         >
           <AreaChart data={filteredData}>
             <Defs>
-              <linearGradient id="fillDesktop" x1="0" y1="0" x2="0" y2="1">
+              <linearGradient id={`${id}-fillDesktop`} x1="0" y1="0" x2="0" y2="1">
                 <stop
                   offset="5%"
                   stop-color="var(--color-desktop)"
@@ -190,7 +191,7 @@ export default function ChartAreaInteractive() {
                   stop-opacity={0.1}
                 />
               </linearGradient>
-              <linearGradient id="fillMobile" x1="0" y1="0" x2="0" y2="1">
+              <linearGradient id={`${id}-fillMobile`} x1="0" y1="0" x2="0" y2="1">
                 <stop
                   offset="5%"
                   stop-color="var(--color-mobile)"
@@ -237,14 +238,14 @@ export default function ChartAreaInteractive() {
             <Area
               dataKey="mobile"
               type="natural"
-              fill="url(#fillMobile)"
+              fill={`url(#${id}-fillMobile)`}
               stroke="var(--color-mobile)"
               stackId="a"
             />
             <Area
               dataKey="desktop"
               type="natural"
-              fill="url(#fillDesktop)"
+              fill={`url(#${id}-fillDesktop)`}
               stroke="var(--color-desktop)"
               stackId="a"
             />

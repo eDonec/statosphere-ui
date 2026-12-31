@@ -1,5 +1,6 @@
 import type { Children } from "statosphere";
-import { type Row, amount } from "../lib/chart/layout";
+import type { Row } from "../lib/chart/layout";
+import { amount } from "../lib/chart/place";
 import { MARK, type Reach, type Wedge, along, beyond, direction, lengthOf, pack, reach, sideOf } from "../lib/chart/polar";
 import { type Slice, slices } from "../lib/chart/slices";
 import { type CellLook, ChartData, ChartParts, ChartPass, ChartSeries } from "./parts";

@@ -1,8 +1,8 @@
 import { ChartParts } from "./parts";
 import { PieTip } from "./pie-tip";
-import type { TipProps } from "./polar-parts";
 import { WebTip } from "./radar-tip";
 import { RingTip } from "./radial-tip";
+import type { TipProps } from "./tip";
 
 export function PolarTip({ children, ...props }: TipProps) {
   const { kind } = $use(ChartParts);

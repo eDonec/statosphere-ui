@@ -1,4 +1,5 @@
-import { type Key, type Row, amount } from "./layout";
+import type { Key, Row } from "./layout";
+import { amount } from "./place";
 import type { Wedge } from "./polar";
 
 export type Ends = readonly [number | "auto", number | "auto"];

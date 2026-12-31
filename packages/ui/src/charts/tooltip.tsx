@@ -1,9 +1,9 @@
 import type { Children } from "statosphere";
-import { layout } from "../lib/chart/layout";
-import { PolarTip } from "./polar-tip";
+import { DotTip } from "./dot-tip";
+import { ChartParts, ChartPass } from "./parts";
 import { ChartPoint } from "./point";
-import { ChartData, ChartParts, ChartPass, keysOf } from "./parts";
-import { Tip, type TipProps } from "./tip";
+import { PolarTip } from "./polar-tip";
+import { RowTip } from "./row-tip";
 
 export { ChartPoint };
 
@@ -27,17 +27,10 @@ export function Tooltip({ content, cursor = true, defaultIndex, offset = 10 }: C
         {content}
       </PolarTip>
     );
-  const Placed = parts.series.some(({ dot }) => dot) ? Dotted : Tip;
+  const Placed = parts.series.some(({ dot }) => dot) ? DotTip : RowTip;
   return (
     <Placed cursor={cursor} defaultIndex={defaultIndex} offset={offset}>
       {content}
     </Placed>
   );
-}
-
-function Dotted(props: TipProps) {
-  const { series, scale } = $use(ChartParts);
-  const { data } = $use(ChartData);
-  const keys = keysOf(series);
-  return <Tip {...props} ends={layout(data, keys, scale).spans.map((spans) => spans.map((span) => span && span[1]))} />;
 }

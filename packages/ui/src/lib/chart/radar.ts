@@ -1,4 +1,5 @@
-import { type Row, amount } from "./layout";
+import type { Row } from "./layout";
+import { amount } from "./place";
 import { between, lengthOf, polygon, spokes } from "./polar";
 import { type Room, sizeOf } from "./room";
 import { niceTicks } from "./ticks";

@@ -1,8 +1,6 @@
 import { amount, placeOn } from "./place";
 import { fixedTicks, niceTicks } from "./ticks";
 
-export { amount };
-
 export type Row = Record<string, string | number | boolean | null>;
 
 export interface Key {

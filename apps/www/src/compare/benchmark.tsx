@@ -11,11 +11,14 @@ import { code, compared, count, larger, page, speed } from "./data";
 import { time, weight } from "./format";
 import { Pair } from "./pair";
 import { base, measured, npm, react, shadcn, together, versions } from "./sizes";
-import { headline, isMeasured, tally } from "./speed";
+import { byChance, headline, isMeasured, losses, tally, verdictsOf } from "./speed";
 
 const all = compared.length;
 const scale = Math.max(...compared.map(({ script }) => Math.max(script.ours, script.theirs)));
-const verdicts = speed && tally(speed, compared.map(({ name }) => name));
+const timed = compared.flatMap((row) => (isMeasured(row.speed) ? [row.speed] : []));
+const verdicts = tally(timed.map(({ interactions }) => headline(interactions[0]!).verdict));
+const comparisons = timed.flatMap(verdictsOf);
+const overall = tally(comparisons);
 const both = code(together);
 const smaller = count((row) => row.page.ours < row.page.theirs);
 const htmlLarger = count((row) => larger(row.html));
@@ -79,9 +82,9 @@ export const Benchmark = () => (
         <Total name="Whole page with one component" ours={weight(page.ours)} theirs={weight(page.theirs)}>
           The median of {all} example pages: HTML, all styles and all script, React included. Ours is smaller in {smaller === all ? `all ${all}` : `${smaller} of ${all}`}.
         </Total>
-        {verdicts && speed ? (
+        {speed ? (
           <Total name="First use of a component" ours={`${verdicts.faster} faster`} theirs={`${verdicts.slower} faster`}>
-            {verdicts.tie} tie. The {verdicts.faster + verdicts.slower + verdicts.tie} components whose use we timed, on a processor slowed {speed.conditions.slowdown} times.
+            {verdicts.tie} tie. The {timed.length} components whose use we timed, on a processor slowed {speed.conditions.slowdown} times. All {comparisons.length} timings, of first and later uses, slowed and at full speed: {overall.faster} faster, {overall.tie} tie, {overall.slower} slower.
           </Total>
         ) : null}
       </dl>
@@ -95,9 +98,9 @@ export const Benchmark = () => (
               <NativeSelectOption value="larger">With larger styles than shadcn/ui</NativeSelectOption>
               {speed ? (
                 <>
-                  <NativeSelectOption value="faster">Faster than shadcn/ui</NativeSelectOption>
-                  <NativeSelectOption value="tie">As fast as shadcn/ui</NativeSelectOption>
-                  <NativeSelectOption value="slower">Slower than shadcn/ui</NativeSelectOption>
+                  <NativeSelectOption value="faster">Faster at first use</NativeSelectOption>
+                  <NativeSelectOption value="tie">A tie at first use</NativeSelectOption>
+                  <NativeSelectOption value="slower">Slower in any timing</NativeSelectOption>
                 </>
               ) : null}
             </NativeSelect>
@@ -130,8 +133,9 @@ export const Benchmark = () => (
               {compared.map((row) => {
                 const main = isMeasured(row.speed) ? row.speed.interactions[0] : undefined;
                 const result = main && headline(main);
+                const lost = losses(row.speed);
                 return (
-                  <TableRow data-name={row.name} data-script={row.script.ours} data-style={row.style.ours} data-speed={result?.ours.median} data-kinds={[row.script.ours ? "" : "still", larger(row.style) ? "larger" : "", result?.verdict].filter(Boolean).join(" ")}>
+                  <TableRow data-name={row.name} data-script={row.script.ours} data-style={row.style.ours} data-speed={result?.ours.median} data-kinds={[row.script.ours ? "" : "still", larger(row.style) ? "larger" : "", result && result.verdict !== "slower" ? result.verdict : "", lost ? "slower" : ""].filter(Boolean).join(" ")}>
                     <th scope="row" class="p-2 text-start align-middle font-medium">
                       <a href={row.href} class="underline-offset-4 hover:underline">
                         {row.title}
@@ -152,6 +156,11 @@ export const Benchmark = () => (
                               {main.action}: {result.verdict}
                               {main.note ? `. ${main.note}` : ""}
                             </span>
+                            {lost ? (
+                              <a href={`${row.href}#compared`} class="w-fit text-xs font-medium underline underline-offset-4">
+                                {`${lost[0]!.toUpperCase()}${lost.slice(1)}`}
+                              </a>
+                            ) : null}
                           </span>
                         ) : (
                           <span class="text-muted-foreground">Not timed</span>
@@ -178,9 +187,10 @@ export const Benchmark = () => (
               <Condition name="Browser">
                 {speed.conditions.browser.name} {speed.conditions.browser.version}, {speed.conditions.browser.mode}, {speed.conditions.viewport.width} × {speed.conditions.viewport.height}
               </Condition>
+              <Condition name="Graphics card">{speed.conditions.browser.graphics}</Condition>
               <Condition name="Samples">{speed.conditions.samples} on each side</Condition>
               <Condition name="Other programs">
-                Used at most {speed.conditions.load.highest} processor cores while we measured
+                Used at most {speed.conditions.load.highest} processor cores while we measured. {speed.conditions.load.repeated} {speed.conditions.load.repeated === 1 ? "part" : "parts"} measured again, because other programs were too busy.
               </Condition>
             </>
           ) : null}
@@ -227,7 +237,7 @@ export const Benchmark = () => (
             <li>
               With the npm package, a site gets the styles of the components that it uses. Its whole stylesheet, base included, is {weight(npm.dialog)} with the dialog alone and {weight(npm.all)} with all examples. A site that still has the <code class="font-mono text-[0.9em]">@source</code> line of version 0.1.1 and before gets the styles of the whole package: {weight(npm.full)}.
             </li>
-            {speed ? <li>The page of each component has the times of later uses and at full speed too. Painting itself is not in the times.</li> : null}
+            {speed ? <li>The page of each component has the times of later uses and at full speed too. Painting itself is not in the times. With {comparisons.length} comparisons at {speed.conditions.confidence * 100}%, {byChance(comparisons.length, speed.conditions.confidence)} of them can be wrong by chance.</li> : null}
           </ul>
         </details>
       </div>

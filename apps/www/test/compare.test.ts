@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
-import type { Report, Result } from "../../../bench/src/speed/shape";
+import type { Measured, Report, Result } from "../../../bench/src/speed/shape";
 
 const bench = (name: string) => resolve(import.meta.dirname, "../../../bench", name);
 const sizes = JSON.parse(readFileSync(bench("results.json"), "utf8"));
@@ -17,11 +17,17 @@ const median = (values: number[]) => {
   const sorted = values.toSorted((a, b) => a - b);
   return (sorted[Math.floor((sorted.length - 1) / 2)]! + sorted[Math.ceil((sorted.length - 1) / 2)]!) / 2;
 };
-const time = (ms: number) => `${round(ms)} ms`;
+const time = (ms: number) => `${ms.toFixed(1)} ms`;
 const both = (ours: string, theirs: string) => `StatoSphere UI: ${ours}shadcn/ui: ${theirs}`;
 const main = (name: string) => {
   const found = speed?.components[name];
   return found && "interactions" in found ? found.interactions[0] : undefined;
+};
+
+const timings = (found: Measured) => found.interactions.flatMap(({ results }) => [results.slowed.first, results.slowed.later, results.full.first, results.full.later]);
+const slower = (name: string) => {
+  const found = speed?.components[name];
+  return found && "interactions" in found ? timings(found).filter(({ verdict }) => verdict === "slower").length : 0;
 };
 
 const section = (page: Page) => page.locator("#benchmark");
@@ -45,6 +51,8 @@ test.describe("without script", () => {
       if (!measured || !result) return expect(first, name).toBe("Not timed");
       expect(first, name).toContain(both(time(result.ours.median), time(result.theirs.median)));
       expect(first, name).toContain(`${measured.action}: ${result.verdict}`);
+      if (slower(name)) expect(first, name).toContain(`Slower in ${slower(name)} of ${timings(speed.components[name] as Measured).length} timings`);
+      else expect(first, name).not.toContain("Slower in");
     });
     await expect(section(page).getByRole("searchbox")).toBeHidden();
     await expect(section(page).getByRole("button")).toHaveCount(0);
@@ -80,8 +88,13 @@ test.describe("without script", () => {
     const verdicts = sizes.rows.map(({ name }: { name: string }) => main(name)?.results.slowed.first.verdict);
     const of = (wanted: string) => verdicts.filter((verdict: string) => verdict === wanted).length;
     await expect(total("First use")).toContainText(`${of("faster")} fastershadcn/ui: ${of("slower")} faster${of("tie")} tie`);
+    const every = Object.values(speed.components).flatMap((found) => ("interactions" in found ? timings(found) : []));
+    const all = (wanted: string) => every.filter(({ verdict }) => verdict === wanted).length;
+    await expect(total("First use")).toContainText(`All ${every.length} timings, of first and later uses, slowed and at full speed: ${all("faster")} faster, ${all("tie")} tie, ${all("slower")} slower.`);
+    const chance = every.length * (1 - speed.conditions.confidence);
+    await expect(section(page)).toContainText(`With ${every.length} comparisons at ${speed.conditions.confidence * 100}%, ${Math.floor(chance)} or ${Math.ceil(chance)} of them can be wrong by chance.`);
     const { machine, browser, samples, load } = speed.conditions;
-    for (const said of [machine.processor, machine.memory, machine.system, `${browser.name} ${browser.version}`, `${samples} on each side`, `Used at most ${load.highest} processor cores`, speed.date.slice(0, 10)]) await expect(section(page)).toContainText(said);
+    for (const said of [machine.processor, machine.memory, machine.system, `${browser.name} ${browser.version}`, `${samples} on each side`, `Used at most ${load.highest} processor cores`, `${load.repeated} parts measured again`, browser.graphics, speed.date.slice(0, 10)]) await expect(section(page)).toContainText(said);
   });
 
   test("the page of each component has its own numbers", async ({ page }) => {
@@ -100,11 +113,13 @@ test.describe("without script", () => {
         await expect(strip, name).toContainText(found.none);
         continue;
       }
+      if (slower(name)) await expect(strip.locator("summary"), name).toHaveText(`All numbers, slower in ${slower(name)} of ${timings(found).length} timings`);
+      else await expect(strip.locator("summary"), name).toHaveText("All numbers");
       const headline = found.interactions[0]!.results.slowed.first;
       await expect(strip, name).toContainText(`${time(headline.ours.median)}, shadcn/ui ${time(headline.theirs.median)} (${headline.verdict})`);
       const written = await strip.locator("tbody tr").evaluateAll((all) => all.slice(6).map((row) => [...row.querySelectorAll("td")].map((cell) => cell.textContent)));
-      const line = ({ ours: own, theirs: other, difference, verdict }: Result) => [time(own.median), time(other.median), `${time(difference.low)} to ${time(difference.high)}`, verdict === "tie" ? "a tie" : verdict];
-      expect(written, name).toEqual(found.interactions.flatMap(({ results }) => [results.slowed.first, results.slowed.later, results.full.first, results.full.later].map(line)));
+      const line = ({ ours: own, theirs: other, difference, verdict }: Result) => [time(own.median), time(other.median), verdict === "tie" ? "a tie" : verdict, `${time(difference.low)} to ${time(difference.high)}`];
+      expect(written, name).toEqual(timings(found).map(line));
     }
   });
 
@@ -129,6 +144,12 @@ test("the table is filtered by name and by kind", async ({ page }) => {
   const still = sizes.rows.filter((row: any) => row.ours.script.gzip === 0).map((row: any) => row.name);
   expect(await names(page)).toEqual(still);
   await expect(status).toHaveText(`${still.length} components`);
+  if (!speed) return;
+  const all: string[] = sizes.rows.map((row: any) => row.name);
+  await section(page).getByRole("combobox").selectOption("slower");
+  expect(await names(page)).toEqual(all.filter((name) => slower(name)));
+  await section(page).getByRole("combobox").selectOption("faster");
+  expect(await names(page)).toEqual(all.filter((name) => main(name)?.results.slowed.first.verdict === "faster"));
 });
 
 test("the table is sorted with the keyboard", async ({ page }) => {

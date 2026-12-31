@@ -22,11 +22,24 @@ export const isMeasured = (found: Measured | Unmeasured | undefined): found is M
 
 export const headline = ({ results }: Interaction) => results.slowed.first;
 
-export const tally = (report: Report, names: readonly string[]): Record<Verdict, number> => {
+export type Tally = Readonly<Record<Verdict, number>>;
+
+export const tally = (verdicts: readonly Verdict[]): Tally => {
   const all = { faster: 0, tie: 0, slower: 0 };
-  for (const name of names) {
-    const found = report.components[name];
-    if (isMeasured(found)) all[headline(found.interactions[0]!).verdict] += 1;
-  }
+  for (const verdict of verdicts) all[verdict] += 1;
   return all;
+};
+
+export const verdictsOf = ({ interactions }: Measured): Verdict[] => interactions.flatMap(({ results }) => Object.values(results).flatMap((turns) => Object.values(turns).map(({ verdict }) => verdict)));
+
+export const losses = (found: Measured | Unmeasured | undefined): string | undefined => {
+  if (!isMeasured(found)) return undefined;
+  const verdicts = verdictsOf(found);
+  const { slower } = tally(verdicts);
+  return slower ? `slower in ${slower} of ${verdicts.length} timings` : undefined;
+};
+
+export const byChance = (comparisons: number, confidence: number): string => {
+  const expected = Number((comparisons * (1 - confidence)).toFixed(6));
+  return Number.isInteger(expected) ? `about ${expected}` : `${Math.floor(expected)} or ${Math.ceil(expected)}`;
 };

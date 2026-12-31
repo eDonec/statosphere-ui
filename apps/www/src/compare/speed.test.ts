@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
 import type { Report } from "../../../../bench/src/speed/shape";
-import { checked } from "./speed";
+import { byChance, checked, losses } from "./speed";
 
 const root = resolve(import.meta.dirname, "../..");
 const example = JSON.parse(readFileSync(resolve(root, "../../bench/speed.example.json"), "utf8")) as Report;
@@ -39,4 +39,14 @@ test("nothing of the site reads the example file", () => {
   );
   assert.ok(files.length > 20);
   assert.deepEqual(files.filter((file) => readFileSync(file, "utf8").includes("speed.example")), []);
+});
+
+test("the share that chance can turn is computed", () => {
+  assert.equal(byChance(180, 0.99), "1 or 2");
+  assert.equal(byChance(200, 0.99), "about 2");
+});
+
+test("losses are counted over all timings", () => {
+  assert.equal(losses({ none: "no" }), undefined);
+  assert.match(losses(example.components.accordion) ?? "", /^slower in \d+ of 8 timings$/);
 });

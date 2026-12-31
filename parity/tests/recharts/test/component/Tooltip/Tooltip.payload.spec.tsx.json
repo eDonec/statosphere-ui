@@ -43,11 +43,26 @@
     "Tooltip payload > as a child of FunnelChart with nameKey > should render expected tooltip payload": {
       "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
     },
-    "Tooltip payload > as a child of PieChart > should render expected tooltip payload": "open",
-    "Tooltip payload > as a child of PieChart with custom nameKey > should render expected tooltip payload": "open",
-    "Tooltip payload > as a child of RadarChart > should render expected tooltip payload": "open",
-    "Tooltip payload > as a child of RadarChart with PolarAngleAxis > should render expected tooltip payload": "open",
-    "Tooltip payload > as a child of RadialBarChart > should render expected tooltip payload": "open",
+    "Tooltip payload > as a child of PieChart > should render expected tooltip payload": {
+      "ported": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of PieChart > nothing shows before the pointer comes, the content follows it, and leaving hides it",
+      "difference": "Row by row and value by value, in the order of the parts, as shadcn draws them."
+    },
+    "Tooltip payload > as a child of PieChart with custom nameKey > should render expected tooltip payload": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > the pointer shows the slice below it and nothing in the hole",
+      "difference": "The name of a slice comes from nameKey, here browser. The state that Recharts selects is asserted as the text of the tooltip that it opens."
+    },
+    "Tooltip payload > as a child of RadarChart > should render expected tooltip payload": {
+      "ported": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it",
+      "difference": "Row by row and value by value, in the order of the parts, as shadcn draws them."
+    },
+    "Tooltip payload > as a child of RadarChart with PolarAngleAxis > should render expected tooltip payload": {
+      "ported": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it",
+      "difference": "Row by row and value by value, in the order of the parts, as shadcn draws them."
+    },
+    "Tooltip payload > as a child of RadialBarChart > should render expected tooltip payload": {
+      "ported": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadialBarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it",
+      "difference": "Row by row and value by value, in the order of the parts, as shadcn draws them."
+    },
     "Tooltip payload > as a child of Sankey Node hover > should render expected tooltip payload": {
       "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
     },

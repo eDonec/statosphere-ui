@@ -38,7 +38,9 @@
     "AccessibilityLayer with accessibilityLayer=true > AreaChart horizontal > AccessibilityLayer respects dynamic changes to the XAxis orientation": {
       "excluded": "Asserts what React does when a part leaves the tree or changes its props. Which parts a chart has is fixed when the page is built. That a chart follows new rows is asserted under \"New data\"."
     },
-    "AccessibilityLayer with accessibilityLayer=true > PieChart > Add tabindex and role to the svg element": "open",
+    "AccessibilityLayer with accessibilityLayer=true > PieChart > Add tabindex and role to the svg element": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of PieChart > Static scanning for accessibility markup issues"
+    },
     "AccessibilityLayer with accessibilityLayer=true > PieChart > does not show tooltip using keyboard": {
       "excluded": "Event handlers on chart elements, never used."
     },
@@ -88,7 +90,9 @@
     "AccessibilityLayer with accessibilityLayer=undefined > AreaChart horizontal > AccessibilityLayer respects dynamic changes to the XAxis orientation": {
       "excluded": "Asserts what React does when a part leaves the tree or changes its props. Which parts a chart has is fixed when the page is built. That a chart follows new rows is asserted under \"New data\"."
     },
-    "AccessibilityLayer with accessibilityLayer=undefined > PieChart > Add tabindex and role to the svg element": "open",
+    "AccessibilityLayer with accessibilityLayer=undefined > PieChart > Add tabindex and role to the svg element": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of PieChart > Static scanning for accessibility markup issues"
+    },
     "AccessibilityLayer with accessibilityLayer=undefined > PieChart > does not show tooltip using keyboard": {
       "excluded": "Event handlers on chart elements, never used."
     },

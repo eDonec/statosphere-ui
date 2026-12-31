@@ -16,10 +16,20 @@
     "ReferenceLine > Label": {
       "excluded": "Uses an element that shadcn never uses: Brush, ErrorBar, ReferenceLine, ReferenceArea, BarStack, ZAxis, Customized content."
     },
-    "RadarChart > Label": "open",
-    "PolarRadiusAxis > Label": "open",
-    "PolarAngleAxis > Label": "open",
-    "PieChart > Label": "open",
-    "Pie > Label": "open"
+    "RadarChart > Label": {
+      "excluded": "A picture of eighteen positions of Label in one chart. shadcn uses Label without position inside a pie, a radius axis or a chart, where it stands in the middle. The other positions do not exist here."
+    },
+    "PolarRadiusAxis > Label": {
+      "excluded": "A picture of eighteen positions of Label in one chart. shadcn uses Label without position inside a pie, a radius axis or a chart, where it stands in the middle. The other positions do not exist here."
+    },
+    "PolarAngleAxis > Label": {
+      "excluded": "A picture of eighteen positions of Label in one chart. shadcn uses Label without position inside a pie, a radius axis or a chart, where it stands in the middle. The other positions do not exist here."
+    },
+    "PieChart > Label": {
+      "excluded": "A picture of eighteen positions of Label in one chart. shadcn uses Label without position inside a pie, a radius axis or a chart, where it stands in the middle. The other positions do not exist here."
+    },
+    "Pie > Label": {
+      "excluded": "A picture of eighteen positions of Label in one chart. shadcn uses Label without position inside a pie, a radius axis or a chart, where it stands in the middle. The other positions do not exist here."
+    }
   }
 }

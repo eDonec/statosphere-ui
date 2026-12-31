@@ -361,13 +361,28 @@
     "Tooltip visibility > as a child of FunnelChart > defaultIndex prop > should show the last item when defaultIndex is same or larger than the data.length": {
       "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
     },
-    "Tooltip visibility > as a child of PieChart > Without an event, the tooltip wrapper is rendered but not visible": "open",
-    "Tooltip visibility > as a child of PieChart > No content is rendered without an explicit event": "open",
-    "Tooltip visibility > as a child of PieChart > Mouse over element .recharts-pie-sector renders content": "open",
-    "Tooltip visibility > as a child of PieChart > Should move when the mouse moves": "open",
-    "Tooltip visibility > as a child of PieChart > should move tooltip onTouchMove with active tooltip index 0": "open",
-    "Tooltip visibility > as a child of PieChart > should render customized tooltip when content is set to be a react element": "open",
-    "Tooltip visibility > as a child of PieChart > portal prop > should render outside of SVG, as a direct child of recharts-wrapper by default": "open",
+    "Tooltip visibility > as a child of PieChart > Without an event, the tooltip wrapper is rendered but not visible": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of PieChart > nothing shows before the pointer comes, the content follows it, and leaving hides it"
+    },
+    "Tooltip visibility > as a child of PieChart > No content is rendered without an explicit event": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of PieChart > nothing shows before the pointer comes, the content follows it, and leaving hides it"
+    },
+    "Tooltip visibility > as a child of PieChart > Mouse over element .recharts-pie-sector renders content": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of PieChart > nothing shows before the pointer comes, the content follows it, and leaving hides it"
+    },
+    "Tooltip visibility > as a child of PieChart > Should move when the mouse moves": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of PieChart > nothing shows before the pointer comes, the content follows it, and leaving hides it"
+    },
+    "Tooltip visibility > as a child of PieChart > should move tooltip onTouchMove with active tooltip index 0": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > a finger opens the tooltip of a slice and nothing opens beside it",
+      "difference": "The finger is asserted on a pie. All polar charts hear the same pointer events."
+    },
+    "Tooltip visibility > as a child of PieChart > should render customized tooltip when content is set to be a react element": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of PieChart > own content, and no cursor"
+    },
+    "Tooltip visibility > as a child of PieChart > portal prop > should render outside of SVG, as a direct child of recharts-wrapper by default": {
+      "excluded": "Where the tooltip hangs beside the SVG root of Recharts. There is no SVG root and no portal: the plot is an element of the page and the tooltip lies in it."
+    },
     "Tooltip visibility > as a child of PieChart > portal prop > should render in a custom portal if \"portal\" prop is set": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -380,17 +395,40 @@
     "Tooltip visibility > as a child of PieChart > active prop > with active=false it should never render tooltip": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "Tooltip visibility > as a child of PieChart > active prop > with active=undefined it should render the Tooltip only while in the chart": "open",
-    "Tooltip visibility > as a child of PieChart > defaultIndex prop > should show tooltip from the beginning if defaultIndex is set to a valid value": "open",
-    "Tooltip visibility > as a child of PieChart > defaultIndex prop > should ignore invalid defaultIndex value": "open",
-    "Tooltip visibility > as a child of PieChart > defaultIndex prop > should show the last item when defaultIndex is same or larger than the data.length": "open",
-    "Tooltip visibility > as a child of RadarChart > Without an event, the tooltip wrapper is rendered but not visible": "open",
-    "Tooltip visibility > as a child of RadarChart > No content is rendered without an explicit event": "open",
-    "Tooltip visibility > as a child of RadarChart > Mouse over element .recharts-wrapper renders content": "open",
-    "Tooltip visibility > as a child of RadarChart > Should move when the mouse moves": "open",
-    "Tooltip visibility > as a child of RadarChart > should move tooltip onTouchMove with active tooltip index 0": "open",
-    "Tooltip visibility > as a child of RadarChart > should render customized tooltip when content is set to be a react element": "open",
-    "Tooltip visibility > as a child of RadarChart > portal prop > should render outside of SVG, as a direct child of recharts-wrapper by default": "open",
+    "Tooltip visibility > as a child of PieChart > active prop > with active=undefined it should render the Tooltip only while in the chart": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of PieChart > nothing shows before the pointer comes, the content follows it, and leaving hides it"
+    },
+    "Tooltip visibility > as a child of PieChart > defaultIndex prop > should show tooltip from the beginning if defaultIndex is set to a valid value": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of PieChart > a defaultIndex shows its row, the last one when it is too large, and nothing when it is below zero"
+    },
+    "Tooltip visibility > as a child of PieChart > defaultIndex prop > should ignore invalid defaultIndex value": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of PieChart > a defaultIndex shows its row, the last one when it is too large, and nothing when it is below zero"
+    },
+    "Tooltip visibility > as a child of PieChart > defaultIndex prop > should show the last item when defaultIndex is same or larger than the data.length": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of PieChart > a defaultIndex shows its row, the last one when it is too large, and nothing when it is below zero"
+    },
+    "Tooltip visibility > as a child of RadarChart > Without an event, the tooltip wrapper is rendered but not visible": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it"
+    },
+    "Tooltip visibility > as a child of RadarChart > No content is rendered without an explicit event": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it"
+    },
+    "Tooltip visibility > as a child of RadarChart > Mouse over element .recharts-wrapper renders content": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it"
+    },
+    "Tooltip visibility > as a child of RadarChart > Should move when the mouse moves": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it"
+    },
+    "Tooltip visibility > as a child of RadarChart > should move tooltip onTouchMove with active tooltip index 0": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > a finger opens the tooltip of a slice and nothing opens beside it",
+      "difference": "The finger is asserted on a pie. All polar charts hear the same pointer events."
+    },
+    "Tooltip visibility > as a child of RadarChart > should render customized tooltip when content is set to be a react element": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadarChart > own content, and no cursor"
+    },
+    "Tooltip visibility > as a child of RadarChart > portal prop > should render outside of SVG, as a direct child of recharts-wrapper by default": {
+      "excluded": "Where the tooltip hangs beside the SVG root of Recharts. There is no SVG root and no portal: the plot is an element of the page and the tooltip lies in it."
+    },
     "Tooltip visibility > as a child of RadarChart > portal prop > should render in a custom portal if \"portal\" prop is set": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -403,17 +441,40 @@
     "Tooltip visibility > as a child of RadarChart > active prop > with active=false it should never render tooltip": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "Tooltip visibility > as a child of RadarChart > active prop > with active=undefined it should render the Tooltip only while in the chart": "open",
-    "Tooltip visibility > as a child of RadarChart > defaultIndex prop > should show tooltip from the beginning if defaultIndex is set to a valid value": "open",
-    "Tooltip visibility > as a child of RadarChart > defaultIndex prop > should ignore invalid defaultIndex value": "open",
-    "Tooltip visibility > as a child of RadarChart > defaultIndex prop > should show the last item when defaultIndex is same or larger than the data.length": "open",
-    "Tooltip visibility > as a child of RadialBarChart > Without an event, the tooltip wrapper is rendered but not visible": "open",
-    "Tooltip visibility > as a child of RadialBarChart > No content is rendered without an explicit event": "open",
-    "Tooltip visibility > as a child of RadialBarChart > Mouse over element .recharts-wrapper renders content": "open",
-    "Tooltip visibility > as a child of RadialBarChart > Should move when the mouse moves": "open",
-    "Tooltip visibility > as a child of RadialBarChart > should move tooltip onTouchMove with active tooltip index 0": "open",
-    "Tooltip visibility > as a child of RadialBarChart > should render customized tooltip when content is set to be a react element": "open",
-    "Tooltip visibility > as a child of RadialBarChart > portal prop > should render outside of SVG, as a direct child of recharts-wrapper by default": "open",
+    "Tooltip visibility > as a child of RadarChart > active prop > with active=undefined it should render the Tooltip only while in the chart": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it"
+    },
+    "Tooltip visibility > as a child of RadarChart > defaultIndex prop > should show tooltip from the beginning if defaultIndex is set to a valid value": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadarChart > a defaultIndex shows its row, the last one when it is too large, and nothing when it is below zero"
+    },
+    "Tooltip visibility > as a child of RadarChart > defaultIndex prop > should ignore invalid defaultIndex value": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadarChart > a defaultIndex shows its row, the last one when it is too large, and nothing when it is below zero"
+    },
+    "Tooltip visibility > as a child of RadarChart > defaultIndex prop > should show the last item when defaultIndex is same or larger than the data.length": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadarChart > a defaultIndex shows its row, the last one when it is too large, and nothing when it is below zero"
+    },
+    "Tooltip visibility > as a child of RadialBarChart > Without an event, the tooltip wrapper is rendered but not visible": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadialBarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it"
+    },
+    "Tooltip visibility > as a child of RadialBarChart > No content is rendered without an explicit event": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadialBarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it"
+    },
+    "Tooltip visibility > as a child of RadialBarChart > Mouse over element .recharts-wrapper renders content": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadialBarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it"
+    },
+    "Tooltip visibility > as a child of RadialBarChart > Should move when the mouse moves": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadialBarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it"
+    },
+    "Tooltip visibility > as a child of RadialBarChart > should move tooltip onTouchMove with active tooltip index 0": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > a finger opens the tooltip of a slice and nothing opens beside it",
+      "difference": "The finger is asserted on a pie. All polar charts hear the same pointer events."
+    },
+    "Tooltip visibility > as a child of RadialBarChart > should render customized tooltip when content is set to be a react element": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadialBarChart > own content, and no cursor"
+    },
+    "Tooltip visibility > as a child of RadialBarChart > portal prop > should render outside of SVG, as a direct child of recharts-wrapper by default": {
+      "excluded": "Where the tooltip hangs beside the SVG root of Recharts. There is no SVG root and no portal: the plot is an element of the page and the tooltip lies in it."
+    },
     "Tooltip visibility > as a child of RadialBarChart > portal prop > should render in a custom portal if \"portal\" prop is set": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -426,10 +487,18 @@
     "Tooltip visibility > as a child of RadialBarChart > active prop > with active=false it should never render tooltip": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "Tooltip visibility > as a child of RadialBarChart > active prop > with active=undefined it should render the Tooltip only while in the chart": "open",
-    "Tooltip visibility > as a child of RadialBarChart > defaultIndex prop > should show tooltip from the beginning if defaultIndex is set to a valid value": "open",
-    "Tooltip visibility > as a child of RadialBarChart > defaultIndex prop > should ignore invalid defaultIndex value": "open",
-    "Tooltip visibility > as a child of RadialBarChart > defaultIndex prop > should show the last item when defaultIndex is same or larger than the data.length": "open",
+    "Tooltip visibility > as a child of RadialBarChart > active prop > with active=undefined it should render the Tooltip only while in the chart": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadialBarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it"
+    },
+    "Tooltip visibility > as a child of RadialBarChart > defaultIndex prop > should show tooltip from the beginning if defaultIndex is set to a valid value": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadialBarChart > a defaultIndex shows its row, the last one when it is too large, and nothing when it is below zero"
+    },
+    "Tooltip visibility > as a child of RadialBarChart > defaultIndex prop > should ignore invalid defaultIndex value": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadialBarChart > a defaultIndex shows its row, the last one when it is too large, and nothing when it is below zero"
+    },
+    "Tooltip visibility > as a child of RadialBarChart > defaultIndex prop > should show the last item when defaultIndex is same or larger than the data.length": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadialBarChart > a defaultIndex shows its row, the last one when it is too large, and nothing when it is below zero"
+    },
     "Tooltip visibility > as a child of Sankey > Without an event, the tooltip wrapper is rendered but not visible": {
       "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
     },
@@ -655,26 +724,66 @@
     "Tooltip visibility > as a child of vertical LineChart > should select isActive and activeIndex, and update it after mouse hover": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "Tooltip visibility > as a child of RadarChart > should select tooltip axis type": "open",
-    "Tooltip visibility > as a child of RadarChart > should select tooltip axis ID": "open",
-    "Tooltip visibility > as a child of RadarChart > should select tooltip axis settings": "open",
-    "Tooltip visibility > as a child of RadarChart > should select tooltip axis range": "open",
-    "Tooltip visibility > as a child of RadarChart > should select tooltip axis scale": "open",
-    "Tooltip visibility > as a child of RadarChart > should select tooltip axis ticks": "open",
-    "Tooltip visibility > as a child of RadarChart > should select tooltip state before & after hover": "open",
-    "Tooltip visibility > as a child of RadarChart > should select active label": "open",
-    "Tooltip visibility > as a child of RadarChart > should select active coordinate": "open",
-    "Tooltip visibility > as a child of RadialBarChart > should select chart layout": "open",
-    "Tooltip visibility > as a child of RadialBarChart > should select tooltip axis type": "open",
-    "Tooltip visibility > as a child of RadialBarChart > should select tooltip axis ID": "open",
-    "Tooltip visibility > as a child of RadialBarChart > should select tooltip axis settings": "open",
-    "Tooltip visibility > as a child of RadialBarChart > should select tooltip axis range": "open",
-    "Tooltip visibility > as a child of RadialBarChart > selectTooltipAxisDomainIncludingNiceTicks": "open",
-    "Tooltip visibility > as a child of RadialBarChart > selectTooltipAxisDomain": "open",
-    "Tooltip visibility > as a child of RadialBarChart > should select tooltip axis scale": "open",
-    "Tooltip visibility > as a child of RadialBarChart > should select categoricalDomain = undefined": "open",
-    "Tooltip visibility > as a child of RadialBarChart > should select tooltip axis ticks": "open",
-    "Tooltip visibility > as a child of RadialBarChart > should move when the mouse moves": "open",
+    "Tooltip visibility > as a child of RadarChart > should select tooltip axis type": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What the reader gets from these settings, the row and its values under the pointer, is asserted by the ported cases of the same chart."
+    },
+    "Tooltip visibility > as a child of RadarChart > should select tooltip axis ID": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What the reader gets from these settings, the row and its values under the pointer, is asserted by the ported cases of the same chart."
+    },
+    "Tooltip visibility > as a child of RadarChart > should select tooltip axis settings": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What the reader gets from these settings, the row and its values under the pointer, is asserted by the ported cases of the same chart."
+    },
+    "Tooltip visibility > as a child of RadarChart > should select tooltip axis range": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What the reader gets from these settings, the row and its values under the pointer, is asserted by the ported cases of the same chart."
+    },
+    "Tooltip visibility > as a child of RadarChart > should select tooltip axis scale": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What the reader gets from these settings, the row and its values under the pointer, is asserted by the ported cases of the same chart."
+    },
+    "Tooltip visibility > as a child of RadarChart > should select tooltip axis ticks": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What the reader gets from these settings, the row and its values under the pointer, is asserted by the ported cases of the same chart."
+    },
+    "Tooltip visibility > as a child of RadarChart > should select tooltip state before & after hover": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What the reader gets from these settings, the row and its values under the pointer, is asserted by the ported cases of the same chart."
+    },
+    "Tooltip visibility > as a child of RadarChart > should select active label": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What the reader gets from these settings, the row and its values under the pointer, is asserted by the ported cases of the same chart."
+    },
+    "Tooltip visibility > as a child of RadarChart > should select active coordinate": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What the reader gets from these settings, the row and its values under the pointer, is asserted by the ported cases of the same chart."
+    },
+    "Tooltip visibility > as a child of RadialBarChart > should select chart layout": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What the reader gets from these settings, the row and its values under the pointer, is asserted by the ported cases of the same chart."
+    },
+    "Tooltip visibility > as a child of RadialBarChart > should select tooltip axis type": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What the reader gets from these settings, the row and its values under the pointer, is asserted by the ported cases of the same chart."
+    },
+    "Tooltip visibility > as a child of RadialBarChart > should select tooltip axis ID": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What the reader gets from these settings, the row and its values under the pointer, is asserted by the ported cases of the same chart."
+    },
+    "Tooltip visibility > as a child of RadialBarChart > should select tooltip axis settings": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What the reader gets from these settings, the row and its values under the pointer, is asserted by the ported cases of the same chart."
+    },
+    "Tooltip visibility > as a child of RadialBarChart > should select tooltip axis range": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What the reader gets from these settings, the row and its values under the pointer, is asserted by the ported cases of the same chart."
+    },
+    "Tooltip visibility > as a child of RadialBarChart > selectTooltipAxisDomainIncludingNiceTicks": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What the reader gets from these settings, the row and its values under the pointer, is asserted by the ported cases of the same chart."
+    },
+    "Tooltip visibility > as a child of RadialBarChart > selectTooltipAxisDomain": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What the reader gets from these settings, the row and its values under the pointer, is asserted by the ported cases of the same chart."
+    },
+    "Tooltip visibility > as a child of RadialBarChart > should select tooltip axis scale": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What the reader gets from these settings, the row and its values under the pointer, is asserted by the ported cases of the same chart."
+    },
+    "Tooltip visibility > as a child of RadialBarChart > should select categoricalDomain = undefined": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What the reader gets from these settings, the row and its values under the pointer, is asserted by the ported cases of the same chart."
+    },
+    "Tooltip visibility > as a child of RadialBarChart > should select tooltip axis ticks": {
+      "excluded": "Reads an object of the store in which Recharts keeps its settings. Here a part writes into the page at build time and there is no store. What the reader gets from these settings, the row and its values under the pointer, is asserted by the ported cases of the same chart."
+    },
+    "Tooltip visibility > as a child of RadialBarChart > should move when the mouse moves": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadialBarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it"
+    },
     "Tooltip visibility > as a child of RadialBarChart > should move onTouchMove": {
       "excluded": "Event handlers on chart elements, never used."
     },
@@ -732,15 +841,21 @@
     "Active element visibility > as a child of ComposedChart with Line > should display activeDot": {
       "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
     },
-    "Active element visibility > as a child of RadarChart > should display activeDot": "open",
+    "Active element visibility > as a child of RadarChart > should display activeDot": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it"
+    },
     "Active element visibility > as a child of BarChart > should not display activeDot": {
       "ported": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > should not display activeDot"
     },
     "Active element visibility > as a child of ComposedChart with Bar > should not display activeDot": {
       "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
     },
-    "Active element visibility > as a child of PieChart > should not display activeDot": "open",
-    "Active element visibility > as a child of RadialBarChart > should not display activeDot": "open",
+    "Active element visibility > as a child of PieChart > should not display activeDot": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of PieChart > nothing shows before the pointer comes, the content follows it, and leaving hides it"
+    },
+    "Active element visibility > as a child of RadialBarChart > should not display activeDot": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadialBarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it"
+    },
     "Active element visibility > as a child of Sankey > should not display activeDot": {
       "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
     },
@@ -789,7 +904,11 @@
     "Cursor visibility > as a child of ComposedChart with Line > should not display cursor when cursor=false": {
       "excluded": "shadcn has no ComposedChart, and there is none here. What its parts draw is closed under the charts that shadcn uses: AreaChart, BarChart and LineChart."
     },
-    "Cursor visibility > as a child of RadarChart > should display cursor inside of the SVG": "open",
-    "Cursor visibility > as a child of RadarChart > should not display cursor when cursor=false": "open"
+    "Cursor visibility > as a child of RadarChart > should display cursor inside of the SVG": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it"
+    },
+    "Cursor visibility > as a child of RadarChart > should not display cursor when cursor=false": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadarChart > own content, and no cursor"
+    }
   }
 }

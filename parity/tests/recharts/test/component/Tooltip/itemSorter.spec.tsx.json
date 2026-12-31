@@ -46,10 +46,20 @@
     "itemSorter in ComposedChart > with name prop > when itemSorter is a function > should call the function once for every payload item, and pass the item as an argument": {
       "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
     },
-    "itemSorter in PieChart > when itemSorter is undefined > should render only one item in the Tooltip so there is nothing to sort": "open",
-    "itemSorter in PieChart > when itemSorter is undefined > should select payload with only one item so there is nothing to sort": "open",
-    "itemSorter in RadarChart > without name prop > when itemSorter is undefined > should render payload sorted by name": "open",
-    "itemSorter in RadarChart > without name prop > when itemSorter is undefined > should select payload sorted by name": "open",
+    "itemSorter in PieChart > when itemSorter is undefined > should render only one item in the Tooltip so there is nothing to sort": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of PieChart > nothing shows before the pointer comes, the content follows it, and leaving hides it"
+    },
+    "itemSorter in PieChart > when itemSorter is undefined > should select payload with only one item so there is nothing to sort": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of PieChart > nothing shows before the pointer comes, the content follows it, and leaving hides it"
+    },
+    "itemSorter in RadarChart > without name prop > when itemSorter is undefined > should render payload sorted by name": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it",
+      "difference": "Recharts' own tooltip sorts its entries by name. ChartTooltipContent of shadcn draws them in the order of the parts, and so does ours. The values are the same."
+    },
+    "itemSorter in RadarChart > without name prop > when itemSorter is undefined > should select payload sorted by name": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it",
+      "difference": "Recharts' own tooltip sorts its entries by name. ChartTooltipContent of shadcn draws them in the order of the parts, and so does ours. The values are the same."
+    },
     "itemSorter in RadarChart > without name prop > when itemSorter=`dataKey` > should render sorted payload": {
       "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
     },
@@ -65,8 +75,14 @@
     "itemSorter in RadarChart > without name prop > when itemSorter is a function > should call the function once for every payload item, and pass the item as an argument": {
       "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
     },
-    "itemSorter in RadarChart > with name prop > when itemSorter is undefined > should render payload sorted by name": "open",
-    "itemSorter in RadarChart > with name prop > when itemSorter is undefined > should select payload sorted by name": "open",
+    "itemSorter in RadarChart > with name prop > when itemSorter is undefined > should render payload sorted by name": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it",
+      "difference": "Recharts' own tooltip sorts its entries by name. ChartTooltipContent of shadcn draws them in the order of the parts, and so does ours. The values are the same."
+    },
+    "itemSorter in RadarChart > with name prop > when itemSorter is undefined > should select payload sorted by name": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it",
+      "difference": "Recharts' own tooltip sorts its entries by name. ChartTooltipContent of shadcn draws them in the order of the parts, and so does ours. The values are the same."
+    },
     "itemSorter in RadarChart > with name prop > when itemSorter=`dataKey` > should render sorted payload": {
       "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
     },
@@ -76,8 +92,14 @@
     "itemSorter in RadarChart > with name prop > when itemSorter=`name` > should render sorted payload": {
       "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
     },
-    "itemSorter in RadialBarChart > without name prop > when itemSorter is undefined > should render payload sorted by name": "open",
-    "itemSorter in RadialBarChart > without name prop > when itemSorter is undefined > should select payload sorted by name": "open",
+    "itemSorter in RadialBarChart > without name prop > when itemSorter is undefined > should render payload sorted by name": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadialBarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it",
+      "difference": "Recharts' own tooltip sorts its entries by name. ChartTooltipContent of shadcn draws them in the order of the parts, and so does ours. The values are the same."
+    },
+    "itemSorter in RadialBarChart > without name prop > when itemSorter is undefined > should select payload sorted by name": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadialBarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it",
+      "difference": "Recharts' own tooltip sorts its entries by name. ChartTooltipContent of shadcn draws them in the order of the parts, and so does ours. The values are the same."
+    },
     "itemSorter in RadialBarChart > without name prop > when itemSorter=`dataKey` > should render sorted payload": {
       "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
     },
@@ -93,8 +115,14 @@
     "itemSorter in RadialBarChart > without name prop > when itemSorter is a function > should call the function once for every payload item, and pass the item as an argument": {
       "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
     },
-    "itemSorter in RadialBarChart > with name prop > when itemSorter is undefined > should render payload sorted by name": "open",
-    "itemSorter in RadialBarChart > with name prop > when itemSorter is undefined > should select payload sorted by name": "open",
+    "itemSorter in RadialBarChart > with name prop > when itemSorter is undefined > should render payload sorted by name": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadialBarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it",
+      "difference": "Recharts' own tooltip sorts its entries by name. ChartTooltipContent of shadcn draws them in the order of the parts, and so does ours. The values are the same."
+    },
+    "itemSorter in RadialBarChart > with name prop > when itemSorter is undefined > should select payload sorted by name": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadialBarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it",
+      "difference": "Recharts' own tooltip sorts its entries by name. ChartTooltipContent of shadcn draws them in the order of the parts, and so does ours. The values are the same."
+    },
     "itemSorter in RadialBarChart > with name prop > when itemSorter=`dataKey` > should render sorted payload": {
       "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
     },

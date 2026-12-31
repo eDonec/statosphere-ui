@@ -19,16 +19,26 @@
     "tooltipEventType > basic assumptions in BarChart > trigger=undefined > should render chart area": {
       "covered": "packages/ui/test/browser/chart-tooltip.test.ts > Tooltip visibility as a child of BarChart > should display cursor inside of the chart"
     },
-    "tooltipEventType > basic assumptions in RadialBarChart > trigger=hover > should not display any tooltip before user interaction": "open",
-    "tooltipEventType > basic assumptions in RadialBarChart > trigger=hover > should render chart area": "open",
+    "tooltipEventType > basic assumptions in RadialBarChart > trigger=hover > should not display any tooltip before user interaction": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadialBarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it",
+      "difference": "The option trigger=hover is the only way there is, so the chart has no option."
+    },
+    "tooltipEventType > basic assumptions in RadialBarChart > trigger=hover > should render chart area": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadialBarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it",
+      "difference": "The option trigger=hover is the only way there is, so the chart has no option."
+    },
     "tooltipEventType > basic assumptions in RadialBarChart > trigger=click > should not display any tooltip before user interaction": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "tooltipEventType > basic assumptions in RadialBarChart > trigger=click > should render chart area": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "tooltipEventType > basic assumptions in RadialBarChart > trigger=undefined > should not display any tooltip before user interaction": "open",
-    "tooltipEventType > basic assumptions in RadialBarChart > trigger=undefined > should render chart area": "open",
+    "tooltipEventType > basic assumptions in RadialBarChart > trigger=undefined > should not display any tooltip before user interaction": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadialBarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it"
+    },
+    "tooltipEventType > basic assumptions in RadialBarChart > trigger=undefined > should render chart area": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadialBarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it"
+    },
     "tooltipEventType > basic assumptions in BarChart Bar with tooltip.shared=false > trigger=hover > should not display any tooltip before user interaction": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -83,16 +93,26 @@
     "tooltipEventType > basic assumptions in FunnelChart > trigger=undefined > should render chart area": {
       "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
     },
-    "tooltipEventType > basic assumptions in PieChart > trigger=hover > should not display any tooltip before user interaction": "open",
-    "tooltipEventType > basic assumptions in PieChart > trigger=hover > should render chart area": "open",
+    "tooltipEventType > basic assumptions in PieChart > trigger=hover > should not display any tooltip before user interaction": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of PieChart > nothing shows before the pointer comes, the content follows it, and leaving hides it",
+      "difference": "The option trigger=hover is the only way there is, so the chart has no option."
+    },
+    "tooltipEventType > basic assumptions in PieChart > trigger=hover > should render chart area": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of PieChart > nothing shows before the pointer comes, the content follows it, and leaving hides it",
+      "difference": "The option trigger=hover is the only way there is, so the chart has no option."
+    },
     "tooltipEventType > basic assumptions in PieChart > trigger=click > should not display any tooltip before user interaction": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "tooltipEventType > basic assumptions in PieChart > trigger=click > should render chart area": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "tooltipEventType > basic assumptions in PieChart > trigger=undefined > should not display any tooltip before user interaction": "open",
-    "tooltipEventType > basic assumptions in PieChart > trigger=undefined > should render chart area": "open",
+    "tooltipEventType > basic assumptions in PieChart > trigger=undefined > should not display any tooltip before user interaction": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of PieChart > nothing shows before the pointer comes, the content follows it, and leaving hides it"
+    },
+    "tooltipEventType > basic assumptions in PieChart > trigger=undefined > should render chart area": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of PieChart > nothing shows before the pointer comes, the content follows it, and leaving hides it"
+    },
     "tooltipEventType > basic assumptions in ScatterChart > trigger=hover > should not display any tooltip before user interaction": {
       "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
     },
@@ -147,10 +167,20 @@
     "tooltipEventType > axis in BarChart > trigger=click > should not react to mouse over": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "tooltipEventType > axis in RadialBarChart > trigger=hover > should display tooltip when hovering over chart area, and hide it on mouse out": "open",
-    "tooltipEventType > axis in RadialBarChart > trigger=hover > should not react to mouse clicks": "open",
-    "tooltipEventType > axis in RadialBarChart > trigger=undefined > should display tooltip when hovering over chart area, and hide it on mouse out": "open",
-    "tooltipEventType > axis in RadialBarChart > trigger=undefined > should not react to mouse clicks": "open",
+    "tooltipEventType > axis in RadialBarChart > trigger=hover > should display tooltip when hovering over chart area, and hide it on mouse out": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadialBarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it",
+      "difference": "The option trigger=hover is the only way there is, so the chart has no option."
+    },
+    "tooltipEventType > axis in RadialBarChart > trigger=hover > should not react to mouse clicks": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadialBarChart > does not react to clicks",
+      "difference": "The option trigger=hover is the only way there is, so the chart has no option."
+    },
+    "tooltipEventType > axis in RadialBarChart > trigger=undefined > should display tooltip when hovering over chart area, and hide it on mouse out": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadialBarChart > nothing shows before the pointer comes, the content follows it, and leaving hides it"
+    },
+    "tooltipEventType > axis in RadialBarChart > trigger=undefined > should not react to mouse clicks": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of RadialBarChart > does not react to clicks"
+    },
     "tooltipEventType > axis in RadialBarChart > trigger=click > should display tooltip when clicking anywhere on the chart, and keep it there when clicking again": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -265,20 +295,46 @@
     "tooltipEventType > item in FunnelChart > trigger=click > should not react to mouse hover on the item": {
       "excluded": "Chart type that shadcn never uses: scatter, funnel, sankey, treemap or sunburst."
     },
-    "tooltipEventType > item in PieChart > trigger=hover > should render some items with given selector": "open",
-    "tooltipEventType > item in PieChart > trigger=hover > should not react to mouse clicks or hovers on chart area": "open",
+    "tooltipEventType > item in PieChart > trigger=hover > should render some items with given selector": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of PieChart > nothing shows before the pointer comes, the content follows it, and leaving hides it",
+      "difference": "The option trigger=hover is the only way there is, so the chart has no option."
+    },
+    "tooltipEventType > item in PieChart > trigger=hover > should not react to mouse clicks or hovers on chart area": {
+      "covered": [
+        "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of PieChart > does not react to clicks",
+        "packages/ui/test/browser/chart-polar.test.ts > Polar charts > the pointer shows the slice below it and nothing in the hole"
+      ],
+      "difference": "The option trigger=hover is the only way there is, so the chart has no option."
+    },
     "tooltipEventType > item in PieChart > trigger=click > should render some items with given selector": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
     "tooltipEventType > item in PieChart > trigger=click > should not react to mouse clicks or hovers on chart area": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "tooltipEventType > item in PieChart > trigger=undefined > should render some items with given selector": "open",
-    "tooltipEventType > item in PieChart > trigger=undefined > should not react to mouse clicks or hovers on chart area": "open",
-    "tooltipEventType > item in PieChart > trigger=hover > should display tooltip when hovering over the item element": "open",
-    "tooltipEventType > item in PieChart > trigger=hover > should not react to mouse clicks on the item": "open",
-    "tooltipEventType > item in PieChart > trigger=undefined > should display tooltip when hovering over the item element": "open",
-    "tooltipEventType > item in PieChart > trigger=undefined > should not react to mouse clicks on the item": "open",
+    "tooltipEventType > item in PieChart > trigger=undefined > should render some items with given selector": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of PieChart > nothing shows before the pointer comes, the content follows it, and leaving hides it"
+    },
+    "tooltipEventType > item in PieChart > trigger=undefined > should not react to mouse clicks or hovers on chart area": {
+      "covered": [
+        "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of PieChart > does not react to clicks",
+        "packages/ui/test/browser/chart-polar.test.ts > Polar charts > the pointer shows the slice below it and nothing in the hole"
+      ]
+    },
+    "tooltipEventType > item in PieChart > trigger=hover > should display tooltip when hovering over the item element": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of PieChart > nothing shows before the pointer comes, the content follows it, and leaving hides it",
+      "difference": "The option trigger=hover is the only way there is, so the chart has no option."
+    },
+    "tooltipEventType > item in PieChart > trigger=hover > should not react to mouse clicks on the item": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of PieChart > does not react to clicks",
+      "difference": "The option trigger=hover is the only way there is, so the chart has no option."
+    },
+    "tooltipEventType > item in PieChart > trigger=undefined > should display tooltip when hovering over the item element": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of PieChart > nothing shows before the pointer comes, the content follows it, and leaving hides it"
+    },
+    "tooltipEventType > item in PieChart > trigger=undefined > should not react to mouse clicks on the item": {
+      "covered": "packages/ui/test/browser/chart-polar-shared.test.ts > Tooltip visibility as a child of PieChart > does not react to clicks"
+    },
     "tooltipEventType > item in PieChart > trigger=click > should display tooltip when clicking on the item element, and keep it there on second click too, and after mouse over too": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },

@@ -1,11 +1,16 @@
 {
   "source": "test/component/Label.spec.tsx",
   "cases": {
-    "<Label /> > Render polar labels (position=\"center\")": "open",
+    "<Label /> > Render polar labels (position=\"center\")": {
+      "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > Pie > should render label with position=center"
+    },
     "<Label /> > Render polar labels (position=\"outside\")": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
-    "<Label /> > Render radial labels (position=\"insideStart\")": "open",
+    "<Label /> > Render radial labels (position=\"insideStart\")": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > radial bars share the rings and turn with their value",
+      "difference": "shadcn has this position on LabelList inside RadialBar. The label of each ring is asserted."
+    },
     "<Label /> > Render radial labels (position=\"insideEnd\")": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },
@@ -117,7 +122,9 @@
     "<Label /> > Renders label by label props with animation enabled": {
       "excluded": "The Label of a cartesian chart, or one with value, a function or a list as content. shadcn uses Label only in the middle of a pie or on a radius axis, where it takes children or content as JSX, and those are asserted with the polar charts."
     },
-    "<Label /> > in PieChart > with custom content function > should pass the correct props to the content function when position=center": "open",
+    "<Label /> > in PieChart > with custom content function > should pass the correct props to the content function when position=center": {
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > a label function gets the middle of the pie"
+    },
     "<Label /> > in PieChart > with custom content function > should pass the correct props to the content function when position=insideEnd": {
       "excluded": "Tests or depends on a prop, or a value of a prop, that shadcn never uses."
     },

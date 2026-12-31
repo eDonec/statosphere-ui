@@ -1,22 +1,5 @@
-{ "run": "52841923582", "jobs": [
-  { "name": "delay of an animation webkit", "engine": "webkit", "options": "opening -g 'the end waits for the delay of an animation' --repeat-each 200" },
-  { "name": "walks of all widths webkit 1/10", "engine": "webkit", "options": "unopened-rows -g 'one page for all widths' --repeat-each 20" },
-  { "name": "walks of all widths webkit 2/10", "engine": "webkit", "options": "unopened-rows -g 'one page for all widths' --repeat-each 20" },
-  { "name": "walks of all widths webkit 3/10", "engine": "webkit", "options": "unopened-rows -g 'one page for all widths' --repeat-each 20" },
-  { "name": "walks of all widths webkit 4/10", "engine": "webkit", "options": "unopened-rows -g 'one page for all widths' --repeat-each 20" },
-  { "name": "walks of all widths webkit 5/10", "engine": "webkit", "options": "unopened-rows -g 'one page for all widths' --repeat-each 20" },
-  { "name": "walks of all widths webkit 6/10", "engine": "webkit", "options": "unopened-rows -g 'one page for all widths' --repeat-each 20" },
-  { "name": "walks of all widths webkit 7/10", "engine": "webkit", "options": "unopened-rows -g 'one page for all widths' --repeat-each 20" },
-  { "name": "walks of all widths webkit 8/10", "engine": "webkit", "options": "unopened-rows -g 'one page for all widths' --repeat-each 20" },
-  { "name": "walks of all widths webkit 9/10", "engine": "webkit", "options": "unopened-rows -g 'one page for all widths' --repeat-each 20" },
-  { "name": "walks of all widths webkit 10/10", "engine": "webkit", "options": "unopened-rows -g 'one page for all widths' --repeat-each 20" },
-  { "name": "many and rows firefox 1/5", "engine": "firefox", "options": "many unopened-rows --repeat-each 20 --shard 1/5" },
-  { "name": "many and rows firefox 2/5", "engine": "firefox", "options": "many unopened-rows --repeat-each 20 --shard 2/5" },
-  { "name": "many and rows firefox 3/5", "engine": "firefox", "options": "many unopened-rows --repeat-each 20 --shard 3/5" },
-  { "name": "many and rows firefox 4/5", "engine": "firefox", "options": "many unopened-rows --repeat-each 20 --shard 4/5" },
-  { "name": "many and rows firefox 5/5", "engine": "firefox", "options": "many unopened-rows --repeat-each 20 --shard 5/5" },
-  { "name": "many and rows webkit 1/4", "engine": "webkit", "options": "many unopened-rows --repeat-each 20 --shard 1/4" },
-  { "name": "many and rows webkit 2/4", "engine": "webkit", "options": "many unopened-rows --repeat-each 20 --shard 2/4" },
-  { "name": "many and rows webkit 3/4", "engine": "webkit", "options": "many unopened-rows --repeat-each 20 --shard 3/4" },
-  { "name": "many and rows webkit 4/4", "engine": "webkit", "options": "many unopened-rows --repeat-each 20 --shard 4/4" }
+{ "run": "52902146973", "jobs": [
+  { "name": "webkit normal 1-2", "engine": "webkit", "motion": "normal", "workers": 2, "options": "--shard=1/2 alert-dialog combobox context-menu dialog drawer dropdown-menu hover-card menubar navigation-menu popover select sheet tooltip" },
+  { "name": "nested drawer chromium", "engine": "chromium", "options": "drawer -g 'the one behind shrinks, counts' --repeat-each 200" },
+  { "name": "popover on hover firefox", "engine": "firefox", "options": "shared -g 'a click on the trigger keeps it open' --repeat-each 100" }
 ] }

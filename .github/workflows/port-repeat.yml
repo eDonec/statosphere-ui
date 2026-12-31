@@ -43,7 +43,8 @@ jobs:
         job: ${{ fromJSON(needs.plan.outputs.all).jobs }}
     env:
       ENGINES: ${{ matrix.job.engine }}
-      MOTION: reduced
+      MOTION: ${{ matrix.job.motion || 'reduced' }}
+      PORT: 21706
     steps:
       - uses: actions/checkout@v5
       - uses: actions/checkout@v5
@@ -67,7 +68,7 @@ jobs:
           if [ -n "${{ matrix.job.patch }}" ]; then node ../.github/full-sets/${{ matrix.job.patch }}; fi
         working-directory: port
       - working-directory: port
-        run: npx playwright test -c packages/ui/playwright.config.ts ${{ matrix.job.options }} --workers 4 --trace retain-on-failure --reporter=list
+        run: npx playwright test -c packages/ui/playwright.config.ts ${{ matrix.job.options }} --workers ${{ matrix.job.workers || 4 }} --trace retain-on-failure --reporter=list
       - uses: actions/upload-artifact@v5
         if: failure()
         with:

@@ -90,15 +90,20 @@ function Columns({ stroke, dashes, look }: LineProps) {
   const half = upright ? 0 : halfOf(kind);
   const keys = keysOf(series);
   const rules = $derived(edged(upright ? amounts(layout(data, keys, scale), true) : bands(data, labelKey, half, mirrored)));
-  const widths = $derived(rules.filter(({ text }) => text).map(({ text }) => textWidth(text)));
+  const labels = $derived(rules.map(({ text }) => text).filter(Boolean));
+  const widths = $derived(labels.map(textWidth));
   const gaps = $derived(Math.max(1, widths.length - 1 + 2 * half));
   return (
     <div class={`chart-layer recharts-cartesian-grid recharts-cartesian-grid-vertical text-base ${look ?? ""}`} aria-hidden="true" style={{ "--gaps": gaps, "--half": half, "--wide": `${Math.max(0, ...widths)}ch`, "--usual": `${widths.reduce((sum, width) => sum + width, 0) / Math.max(1, widths.length)}ch`, "--head": `${widths[0] ?? 0}ch`, "--last": `${widths.at(-1) ?? 0}ch`, "--gap": `${TICK_GAP}px`, "--edge": "var(--till)" }}>
-      {rules.map(({ at, rest, place, edge }, i) => (
-        <svg key={i} class={`absolute inset-y-0 h-full w-px overflow-visible ${edge ? "" : "chart-spaced-x"}`} style={{ "--at": at, "--rest": rest, "--x": place, left: percent(place) }}>
-          <line class="recharts-cartesian-grid-line" stroke={stroke} stroke-dasharray={dashes} y2="100%" />
-        </svg>
-      ))}
+      <div class="chart-measure" data-labels={labels.join("\n")}>
+        <div class="chart-measured">
+          {rules.map(({ at, rest, place, edge }, i) => (
+            <svg key={i} class={`absolute inset-y-0 left-[calc(var(--x)*var(--chart-plot))] h-full w-px overflow-visible ${edge ? "" : "chart-spaced-x"}`} style={{ "--at": at, "--rest": rest, "--x": place }}>
+              <line class="recharts-cartesian-grid-line" stroke={stroke} stroke-dasharray={dashes} y2="100%" />
+            </svg>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

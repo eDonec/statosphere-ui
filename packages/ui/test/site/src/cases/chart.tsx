@@ -30,6 +30,15 @@ export const Grouped = () => (
   </div>
 );
 
+export const Named = () => (
+  <ChartContainer config={config} class="h-[200px] w-[410px]">
+    <BarChart data={rows} aria-label="Visitors">
+      <ChartTooltip content={<ChartTooltipContent />} />
+      <Bar dataKey="desktop" fill="var(--color-desktop)" />
+    </BarChart>
+  </ChartContainer>
+);
+
 export const Stacked = () => (
   <ChartContainer config={config} class="h-[200px] w-[410px]">
     <BarChart data={rows}>

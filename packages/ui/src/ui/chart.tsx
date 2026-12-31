@@ -1,9 +1,10 @@
-import { ChartData, ChartParts, type Series } from "../charts/parts";
+import { ChartData, ChartNames, ChartParts, type Series } from "../charts/parts";
 import { LegendPlace } from "../charts/legend";
 import { ChartPoint } from "../charts/tooltip";
 import type { Row } from "../lib/chart/layout";
 import { cn } from "../lib/cn";
 import type { Props } from "../lib/props";
+import { styleText } from "../lib/style";
 
 export { Legend as ChartLegend } from "../charts/legend";
 export { Tooltip as ChartTooltip } from "../charts/tooltip";
@@ -19,23 +20,26 @@ const ChartContext = $context<{ config: ChartConfig }>();
 
 export type ChartContainerProps = Props<"div"> & { config: ChartConfig };
 
-export function ChartContainer({ id, class: look, config, children, ...props }: ChartContainerProps) {
+export function ChartContainer({ id, class: look, style, config, children, ...props }: ChartContainerProps) {
   const own = $id();
   const chart = `chart-${id ?? own}`;
   return (
     <ChartContext.Provider value={{ config }}>
-      <div
-        data-slot="chart"
-        data-chart={chart}
-        class={cn(
-          "cn-chart flex aspect-video justify-center text-xs [&_.recharts-cartesian-axis-tick]:text-muted-foreground [&_.recharts-cartesian-grid-line[stroke='#ccc']]:stroke-border/50",
-          look,
-        )}
-        {...props}
-      >
-        <ChartStyle id={chart} config={config} />
-        {children}
-      </div>
+      <ChartNames.Provider value={{ names: Object.fromEntries(Object.entries(config).map(([key, item]) => [key, item.label])) }}>
+        <div
+          data-slot="chart"
+          data-chart={chart}
+          class={cn(
+            "cn-chart flex aspect-video justify-center text-xs [&_.recharts-cartesian-axis-tick]:text-muted-foreground [&_.recharts-cartesian-grid-line[stroke='#ccc']]:stroke-border/50",
+            look,
+          )}
+          {...props}
+          style={styleText(style as JSX.Style)}
+        >
+          <ChartStyle id={chart} config={config} />
+          {children}
+        </div>
+      </ChartNames.Provider>
     </ChartContext.Provider>
   );
 }

@@ -1,6 +1,6 @@
 import type { Children } from "statosphere";
 import { layout } from "../lib/chart/layout";
-import { ChartData, ChartParts, ChartPass, keysOf } from "./parts";
+import { ChartData, ChartNames, ChartParts, ChartPass, keysOf, nameOf } from "./parts";
 
 export const ChartPoint = $context<{ index: number }>();
 
@@ -13,7 +13,11 @@ export interface ChartTooltipProps {
 
 export function Tooltip({ content, cursor = true, defaultIndex, offset = 10 }: ChartTooltipProps) {
   const { draws } = $use(ChartPass);
-  if (!draws) return <></>;
+  const parts = $use(ChartParts);
+  if (!draws) {
+    parts.told = true;
+    return <></>;
+  }
   return (
     <Tip cursor={cursor} defaultIndex={defaultIndex} offset={offset}>
       {content}
@@ -24,14 +28,16 @@ export function Tooltip({ content, cursor = true, defaultIndex, offset = 10 }: C
 const fit = (at: number, size: number, room: number, offset: number): number => Math.max(at + offset + size > room ? at - size - offset : at + offset, 0);
 
 function Tip({ cursor, defaultIndex, offset, children }: { cursor: boolean; defaultIndex?: number; offset: number; children: Children }) {
-  const { kind, series, margin } = $use(ChartParts);
+  const parts = $use(ChartParts);
+  const { names } = $use(ChartNames);
+  const { kind, series, margin } = parts;
   const { data } = $use(ChartData);
   const bar = kind === "bar";
   const half = bar ? 0.5 : 0;
   const top = margin.top;
   const dots = series.flatMap(({ dot, color }, at) => (dot ? { at, color } : []));
   const keys = keysOf(series);
-  const label = series.map(({ name }) => name).join(", ");
+  const label = nameOf(parts, names);
 
   let index = $state(defaultIndex ?? -1);
   let shown = $state(defaultIndex !== undefined);
@@ -46,10 +52,15 @@ function Tip({ cursor, defaultIndex, offset, children }: { cursor: boolean; defa
   const points = $derived(dots.length ? layout(data, keys).spans.map((spans) => spans[at]?.[1]) : []);
 
   $effect(() => {
-    if (!open) return;
+    if (!open) {
+      pane.style.transitionDuration = "0s";
+      return;
+    }
     const x = ((at + half) / gaps) * area.clientWidth;
     const y = level < 0 ? (area.parentElement!.clientHeight - top) / 2 : level;
     pane.style.translate = `${fit(x, pane.offsetWidth, area.clientWidth, offset)}px ${fit(y, pane.offsetHeight, area.clientHeight, offset)}px`;
+    pane.getBoundingClientRect();
+    pane.style.transitionDuration = "";
   });
 
   const point = (event: PointerEvent) => {
@@ -105,7 +116,7 @@ function Tip({ cursor, defaultIndex, offset, children }: { cursor: boolean; defa
       ))}
       <div
         ref={pane}
-        class={`recharts-tooltip-wrapper pointer-events-none absolute top-0 left-0 z-20 w-max ${open ? "transition-[translate] duration-400 motion-reduce:transition-none" : "invisible"}`}
+        class={`recharts-tooltip-wrapper pointer-events-none absolute top-0 left-0 z-20 w-max transition-[translate] duration-400 motion-reduce:transition-none ${open ? "" : "invisible"}`}
         role="status"
         aria-atomic="true"
         aria-live={level < 0 ? "polite" : "off"}

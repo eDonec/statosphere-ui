@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test";
 import { expect, test } from "./support.ts";
 
-const plot = (page: Page) => page.getByRole("application", { name: "desktop, mobile" });
+const plot = (page: Page) => page.getByRole("application", { name: "Desktop, Mobile" });
 const tip = (page: Page) => page.getByRole("status", { includeHidden: true });
 const labels = (page: Page) => page.locator(".recharts-cartesian-axis-tick").evaluateAll((all) => all.filter((one) => +getComputedStyle(one).opacity > 0.5).map((one) => one.textContent));
 
@@ -64,6 +64,28 @@ test.describe("Chart", () => {
     await expect(tip(page)).toBeHidden();
     await page.keyboard.press("Shift+Tab");
     await expect(tip(page)).toHaveText(/March/);
+  });
+
+  test("a chart has the name it is given, and without a tooltip is a picture", async ({ page, visit }) => {
+    await visit("chart/Named");
+    await expect(page.getByRole("application", { name: "Visitors" })).toHaveCount(1);
+    await visit("chart/WithoutTooltip");
+    await expect(page.getByRole("img", { name: "Desktop" })).toHaveCount(1);
+  });
+
+  test("a tooltip that opens again does not come from its old place", async ({ page, visit }) => {
+    await visit("chart/Grouped");
+    const box = (await plot(page).boundingBox())!;
+    const place = () => tip(page).evaluate((one) => one.getBoundingClientRect().x);
+    await page.mouse.move(box.x + 20, box.y + 40);
+    await expect(tip(page)).toBeVisible();
+    await page.waitForTimeout(500);
+    await page.mouse.move(0, 0);
+    await expect(tip(page)).toBeHidden();
+    await page.mouse.move(box.x + 250, box.y + 40);
+    const first = await place();
+    await page.waitForTimeout(500);
+    expect(Math.abs((await place()) - first)).toBeLessThan(1);
   });
 
   test("labels keep their gap without script", async ({ browser, baseURL }) => {

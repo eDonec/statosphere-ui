@@ -470,6 +470,18 @@ export const Grids = () => (
         <CartesianGrid />
       </AreaChart>
     </Box>
+    <Box id="only zeros" w={500} h={500}>
+      <BarChart data={[{ v: 0 }, { v: 0 }]}>
+        <Bar dataKey="v" />
+        <CartesianGrid vertical={false} />
+      </BarChart>
+    </Box>
+    <Box id="no values" w={500} h={500}>
+      <BarChart data={[{ v: null }, { v: null }]}>
+        <Bar dataKey="v" />
+        <CartesianGrid vertical={false} />
+      </BarChart>
+    </Box>
     <Box id="lines" w={500} h={500}>
       <AreaChart data={visits}>
         <Area dataKey="pv" />

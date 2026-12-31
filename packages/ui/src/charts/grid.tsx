@@ -1,5 +1,5 @@
 import { type Row, layout } from "../lib/chart/layout";
-import { along, amount, percent } from "../lib/chart/place";
+import { along, percent } from "../lib/chart/place";
 import { textWidth } from "../lib/chart/text-width";
 import { ChartData, ChartParts, ChartPass, halfOf, keysOf } from "./parts";
 
@@ -34,16 +34,14 @@ export function CartesianGrid({ horizontal = true, vertical = true, stroke = "#c
 
 
 function Levels({ stroke, dashes, look }: LineProps) {
-  const { scale, series } = $use(ChartParts);
-  const { data } = $use(ChartData);
-  const known = $derived(data.some((row) => series.some(({ dataKey }) => amount(row, dataKey) !== null)));
+  const { scale } = $use(ChartParts);
   const count = Math.max(2, scale.count ?? 5);
   const levels = Array.from({ length: count }, (_, at) => ({ at, y: percent(scale.flip ? 1 - at / (count - 1) : at / (count - 1)) }));
   return (
     <div class={`chart-layer recharts-cartesian-grid recharts-cartesian-grid-horizontal ${look ?? ""}`} aria-hidden="true" style={`--gaps:${count - 1};--need:${LINE_HEIGHT + TICK_GAP}px;--push:max(0px, ${LINE_HEIGHT / 2}px - var(${scale.flip ? "--under" : "--over"}))`}>
       <svg class="size-full overflow-visible">
         {levels.map(({ at, y }) => (
-          <line hidden={at > 0 && at < count - 1 && !known} class={`recharts-cartesian-grid-line ${at === count - 1 ? "" : "chart-spaced-y"}`} stroke={stroke} stroke-dasharray={dashes} x1="0" x2="100%" y1={y} y2={y} style={`--rest:${at}`} />
+          <line class={`recharts-cartesian-grid-line ${at === count - 1 ? "" : "chart-spaced-y"} ${at > 0 && at < count - 1 ? "chart-level" : ""}`} stroke={stroke} stroke-dasharray={dashes} x1="0" x2="100%" y1={y} y2={y} style={`--rest:${at}`} />
         ))}
       </svg>
     </div>

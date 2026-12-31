@@ -90,7 +90,7 @@ for (const name of Object.keys(SITES) as SiteName[]) {
         for (const { width, height } of await drawn.evaluateAll((all) => all.map((one) => one.getBoundingClientRect().toJSON()))) expect(width + height, mark).toBeGreaterThan(1);
       }
       const box = (await page.locator('[data-slot="chart"]').boundingBox())!;
-      await page.mouse.move(box.x + box.width * 0.42, box.y + box.height * 0.35);
+      await page.mouse.move(box.x + box.width * 0.5, box.y + box.height * 0.2);
       await expect(page.locator(".recharts-tooltip-wrapper")).toBeVisible();
       await expect(page.locator(".recharts-tooltip-wrapper")).toContainText(/\d/);
       expect(faults).toEqual([]);

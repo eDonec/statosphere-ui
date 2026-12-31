@@ -8,7 +8,7 @@
     "RadialBar animation > initial animation with simple props > should render paths with animation": {
       "covered": [
         "packages/ui/test/browser/chart-polar.test.ts > Polar charts > opening starts with nothing and grows to the values",
-        "packages/ui/test/browser/chart-polar.test.ts > Polar charts > radial bars with round corners open too"
+        "packages/ui/test/browser/chart-polar.test.ts > Polar charts in pictures > radial bars with round corners open too"
       ]
     },
     "RadialBar animation > when changing dataKey prop > should animate the bar paths": {

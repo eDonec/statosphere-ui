@@ -35,7 +35,7 @@
       "ported": "packages/ui/test/unit/chart-polar.recharts.test.tsx > PieChart > when all values are zero, renders the legend and no slice"
     },
     "<PieChart /> > Don't renders any sectors when width or height is smaller than 0": {
-      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > without width or height nothing is painted",
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts in pictures > without width or height nothing is painted",
       "difference": "A box has no negative width in CSS. The slices are in the page, because its size may change. Nothing of them is painted."
     },
     "<PieChart /> > with Legend > selectDisplayedData": {

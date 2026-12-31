@@ -46,7 +46,7 @@
       "difference": "Ours has no centre: every point is told from the middle of the chart."
     },
     "getMaxRadius > should return 0 in trivial case": {
-      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > without width or height nothing is painted"
+      "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts in pictures > without width or height nothing is painted"
     },
     "getMaxRadius > w: 10 h: 10 => 5": {
       "covered": "packages/ui/test/browser/chart-polar.test.ts > Polar charts > the radius follows the smaller side while labels keep their size and distance"

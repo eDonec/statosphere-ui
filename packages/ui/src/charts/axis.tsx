@@ -113,16 +113,20 @@ function Across({ category, dataKey, offset, gap, line, axis, both, far, look }:
   const measure = $derived(category ? null : layout(data, keys, scale));
   const labels = $derived(measure ? amounts(measure.ticks, tickFormatter) : categories(data, dataKey, tickFormatter));
   const places = $derived(labels.map((_, at) => (measure ? 1 - measure.marks[at]! : along(at, labels.length, half, mirrored))));
-  const fixed = `--half:${half};--gap:${gap}px;--offset:${offset}px;--line:${line}px;--edge:var(${mirrored ? "--from" : "--till"})`;
+  const fixed = `--half:${half};--gap:${gap}px;--offset:${offset}px;--line:${line}px;--edge:var(${mirrored ? "--from" : "--till"});--start:var(${mirrored ? "--till" : "--from"})`;
   const tick = `recharts-cartesian-axis-tick chart-tick-x ${both ? "chart-spaced-both" : "chart-spaced-x"} ${far ? "chart-tick-far" : ""}`;
   return (
     <div class={`chart-layer recharts-cartesian-axis recharts-xAxis ${colour} ${look ?? ""}`} style={`${spread(labels.map(textWidth), gapsOf(labels.length, half, scale.ticks && measure?.marks))};${fixed}`} aria-hidden="true">
       {axis && <span class={`absolute inset-x-0 h-px bg-current ${far ? "top-0 -translate-y-1/2" : "top-full -translate-y-1/2"}`} />}
-      {labels.map((label, at) => (
-        <span key={at} hidden={!label} class={tick} style={`--at:${at};--rest:${labels.length - 1 - at};--x:${places[at] ?? 0}`}>
-          <span class="recharts-cartesian-axis-tick-value">{label}</span>
-        </span>
-      ))}
+      <div class="chart-measure" data-labels={labels.join("\n")}>
+        <div class="chart-measured">
+          {labels.map((label, at) => (
+            <span key={at} hidden={!label} class={tick} style={`--at:${at};--rest:${labels.length - 1 - at};--x:${places[at] ?? 0}`}>
+              <span class="recharts-cartesian-axis-tick-value">{label}</span>
+            </span>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

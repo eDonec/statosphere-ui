@@ -8,7 +8,7 @@ const named = (at: number) => `Page ${"ABCDEF"[at]}`;
 const kinds = [
   { at: 0, name: "PieChart", label: "uv", text: (row: number) => ["uv", named(row), `${pages[row]![0]}`], near: [80, 50], far: [80, -10] },
   { at: 1, name: "RadarChart", label: "uv, My custom name, amt", text: (row: number) => [named(row), "uv", `${pages[row]![0]}`, "My custom name", pages[row]![1].toLocaleString("en"), "amt", "2,400"], near: [60, 90], far: [60, 30] },
-  { at: 2, name: "RadialBarChart", label: "uv, My custom name, amt", text: (row: number) => ["uv", "uv", `${pages[row]![0]}`, "My custom name", pages[row]![1].toLocaleString("en"), "amt", "2,400"], near: [10, 45], far: [108, 45] },
+  { at: 2, name: "RadialBarChart", label: "uv, My custom name, amt", text: (row: number) => ["uv", `${pages[row]![0]}`, "My custom name", pages[row]![1].toLocaleString("en"), "amt", "2,400"], near: [10, 45], far: [108, 45] },
 ] as const;
 const rows = [[0, 5], [0, 1], [0, 5]] as const;
 

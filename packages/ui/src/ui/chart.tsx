@@ -105,20 +105,21 @@ const Told = ({ formatter, item, name, index, row }: { formatter: NonNullable<Ch
 
 export function ChartTooltipContent({ class: look, indicator = "dot", hideLabel = false, hideIndicator = false, labelClass, labelFormatter, formatter, color, nameKey, labelKey }: ChartTooltipContentProps) {
   const { config } = $use(ChartContext);
-  const { series, labelKey: axisKey } = $use(ChartParts);
+  const { kind, series, labelKey: axisKey } = $use(ChartParts);
   const { data } = $use(ChartData);
   const { index } = $use(ChartPoint);
   const lines = series.map(({ dataKey, name, color: own }, at) => ({ at, dataKey, name, own, key: nameKey ?? name }));
   const nested = lines.length === 1 && indicator !== "dot";
   const names = Object.entries(config).flatMap(([key, { label }]): [string, string][] => (label ? [[key, label]] : []));
   const first = labelKey ?? series[0]?.dataKey ?? "value";
+  const repeats = hideLabel && kind !== "pie" && [axisKey, labelKey, nameKey, labelFormatter].every((given) => given === undefined);
   const row = $derived(data[index] ?? {});
   const items = $derived(lines.map(({ dataKey, name, own }): ChartTooltipItem => ({ dataKey, name, value: row[dataKey], color: color ?? String(row.fill ?? own), payload: row })));
   const said = $derived(labelKey === undefined && axisKey !== undefined && typeof row[axisKey] === "string" ? (names.find(([key]) => key === row[axisKey])?.[1] ?? String(row[axisKey])) : (textOf(names, row, first) ?? ""));
   const label = $derived(labelFormatter ? labelFormatter(said, items) : said);
   return (
     <div class={cn("cn-chart-tooltip grid min-w-32 items-start", look)}>
-      {!nested && <div class={cn("font-medium empty:hidden", labelClass, hideLabel && "sr-only")}>{label}</div>}
+      {!nested && !repeats && <div class={cn("font-medium empty:hidden", labelClass, hideLabel && "sr-only")}>{label}</div>}
       <div class="grid gap-1.5">
         {lines.map((one) => (
           <div class={cn("flex w-full flex-wrap items-stretch gap-2 [&>svg]:h-2.5 [&>svg]:w-2.5 [&>svg]:text-muted-foreground", indicator === "dot" && "items-center")}>
@@ -144,7 +145,7 @@ export function ChartTooltipContent({ class: look, indicator = "dot", hideLabel 
                 )}
                 <div class={cn("flex flex-1 justify-between leading-none", nested ? "items-end" : "items-center")}>
                   <div class="grid gap-1.5">
-                    {nested && <div class={cn("font-medium empty:hidden", labelClass, hideLabel && "sr-only")}>{label}</div>}
+                    {nested && !repeats && <div class={cn("font-medium empty:hidden", labelClass, hideLabel && "sr-only")}>{label}</div>}
                     <span class="text-muted-foreground">{textOf(names, row, one.key) ?? (typeof row[one.key] === "string" ? String(row[one.key]) : one.name)}</span>
                   </div>
                   <span class="font-mono font-medium text-foreground tabular-nums">{plain(items[one.at]!.value)}</span>

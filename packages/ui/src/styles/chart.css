@@ -22,6 +22,12 @@
   initial-value: 0px;
 }
 
+@property --chart-near {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
 @property --chart-need {
   syntax: "<length>";
   inherits: true;
@@ -29,6 +35,18 @@
 }
 
 @property --chart-head {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --chart-plot {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --chart-label {
   syntax: "<length>";
   inherits: true;
   initial-value: 0px;
@@ -240,34 +258,63 @@
   opacity: max(1 - var(--rest), clamp(0, var(--rest) - var(--first) + 1, 1) * (1 - mod(var(--rest) - var(--first), var(--each))));
 }
 
+@utility chart-measure {
+  --chart-plot: 100cqw;
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: max-content;
+
+  &::before {
+    content: attr(data-labels);
+    display: block;
+    height: 0;
+    overflow: clip;
+    visibility: hidden;
+    white-space: pre;
+  }
+}
+
+@utility chart-measured {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+}
+
 @utility chart-spaced-x {
-  --chart-step: calc(100cqw / var(--gaps));
-  --need: max(var(--wide) + min(var(--gap), 5px), var(--usual) + var(--gap));
-  --push: max(0px, var(--last) / 2 - var(--edge) - var(--half) * var(--chart-step));
+  --chart-label: 100cqw;
+  --chart-step: calc(var(--chart-plot) / var(--gaps));
+  --over: clamp(0px, (var(--chart-label) - var(--wide) - min(var(--gap), 5px) + 2px) * 1000, var(--chart-label));
+  --need: max(max(var(--wide), var(--over)) + min(var(--gap), 5px), var(--usual) + var(--gap));
+  --push: max(0px, max(var(--last), var(--over)) / 2 - var(--edge) - var(--half) * var(--chart-step));
   --chart-need: var(--need);
   --chart-far: calc(var(--need) + var(--push));
   --first: max(1, round(up, tan(atan2(var(--chart-far), var(--chart-step))) - 0.001, 1));
   --each: max(1, round(up, tan(atan2(var(--chart-need), var(--chart-step))) - 0.001, 1));
-  --chart-head: calc(var(--from) + var(--x) * 100cqw - var(--head) / 2);
+  --chart-head: calc(var(--from) + var(--x) * var(--chart-plot) - max(var(--head), var(--over)) / 2);
   --fits: clamp(0, tan(atan2(var(--chart-head), 1px)) + 1, 1);
   opacity: calc(max(1 - var(--rest), clamp(0, var(--rest) - var(--first) + 1, 1) * (1 - mod(var(--rest) - var(--first), var(--each)))) * var(--fits));
 }
 
 @utility chart-spaced-both {
-  --chart-step: calc(100cqw / var(--gaps));
-  --need: max(var(--wide) + min(var(--gap), 5px), var(--usual) + var(--gap));
-  --push: max(0px, var(--last) / 2 - var(--edge) - var(--half) * var(--chart-step));
+  --chart-label: 100cqw;
+  --chart-step: calc(var(--chart-plot) / var(--gaps));
+  --over: clamp(0px, (var(--chart-label) - var(--wide) - min(var(--gap), 5px) + 2px) * 1000, var(--chart-label));
+  --need: max(max(var(--wide), var(--over)) + min(var(--gap), 5px), var(--usual) + var(--gap));
+  --push: max(0px, max(var(--last), var(--over)) / 2 - var(--edge) - var(--half) * var(--chart-step));
   --chart-need: var(--need);
   --chart-far: calc(var(--need) + var(--push));
+  --chart-near: max(var(--need), min(max(var(--head), var(--over)), var(--chart-label)) + var(--chart-label) / 2 + min(var(--gap), 5px) - var(--start) - var(--half) * var(--chart-step));
+  --front: max(1, round(up, tan(atan2(var(--chart-near), var(--chart-step))) - 0.001, 1));
   --back: max(1, round(up, tan(atan2(var(--chart-far), var(--chart-step))) - 0.001, 1));
   --each: max(1, round(up, tan(atan2(var(--chart-need), var(--chart-step))) - 0.001, 1));
-  opacity: max(1 - var(--rest), clamp(0, var(--rest) - var(--back) + 1, 1) * (1 - mod(var(--at), var(--each))));
+  opacity: max(1 - var(--rest), clamp(0, var(--rest) - var(--back) + 1, 1) * max(1 - var(--at), clamp(0, var(--at) - var(--front) + 1, 1) * (1 - mod(var(--at) - var(--front), var(--each)))));
 }
 
 @utility chart-tick-x {
   position: absolute;
   top: 100%;
-  left: calc(var(--x) * 100%);
+  left: calc(var(--x) * var(--chart-plot));
   width: 0;
   line-height: 1;
   white-space: nowrap;
@@ -290,7 +337,7 @@
 
   &:last-of-type > *,
   &.chart-spaced-both:not(.chart-tick-x ~ .chart-tick-x) > * {
-    translate: calc(-50% - max(0px, var(--x) * 100cqw + 50% - 100cqw - var(--till)) + max(0px, 50% - var(--x) * 100cqw - var(--from)));
+    translate: calc(-50% - max(0px, var(--x) * var(--chart-plot) + 50% - var(--chart-plot) - var(--till)) + max(0px, 50% - var(--x) * var(--chart-plot) - var(--from)));
   }
 
   &.chart-tick-far {

@@ -11,6 +11,8 @@ const gone = (page: Page, name = "Drawer"): Promise<void> => expect(page.getByRo
 const place = (at: Locator, name: string): Promise<string> => at.evaluate((element, key) => getComputedStyle(element).getPropertyValue(key), name);
 const top = async (at: Locator): Promise<number> => Math.round((await at.boundingBox())!.y);
 
+const still = (at: Locator): Promise<void> => expect.poll(() => at.evaluate((element) => element.getAnimations().filter(({ playState }) => playState === "running").length)).toBe(0);
+
 const middle = async (at: Locator): Promise<[number, number]> => {
   const box = (await at.boundingBox())!;
   return [box.x + box.width / 2, box.y + box.height / 2];
@@ -341,8 +343,9 @@ test.describe("Drawer nested", () => {
     await expect(first).not.toHaveAttribute("data-nested-drawer-open");
     await settled(page);
     expect(await place(first, "--nested-drawers")).toBe("0");
-    expect((await first.boundingBox())!.height).toBe(natural);
     await expect.poll(() => place(first, "--drawer-height")).toBe("");
+    await still(first);
+    expect((await first.boundingBox())!.height).toBe(natural);
     await expect(first.locator("> [data-slot=drawer-content]")).toHaveCSS("opacity", "1");
   });
 

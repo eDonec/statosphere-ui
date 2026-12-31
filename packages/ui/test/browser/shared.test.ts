@@ -217,14 +217,36 @@ test.describe("a Popover that opens on hover", () => {
     await expect(button(page, "Open")).toBeFocused();
   });
 
+  const held = async (page: Page): Promise<(time: number) => Promise<void>> => {
+    await page.addInitScript(() => {
+      const clock = { now: 1000 };
+      Object.assign(window, { clock });
+      performance.now = () => clock.now;
+      Object.defineProperty(Event.prototype, "timeStamp", { get: () => clock.now });
+    });
+    return (time) => page.evaluate((more) => void ((window as unknown as { clock: { now: number } }).clock.now += more), time);
+  };
+
   test("a click on the trigger keeps it open and moves the focus into it", async ({ page, visit }) => {
+    const pass = await held(page);
     await visit("shared/PopsOnHover");
     await button(page, "Open").hover();
     await expect(popup(page)).toBeVisible();
     await expect(button(page, "Inside")).not.toBeFocused();
+    await pass(499);
     await button(page, "Open").click();
     await expect(button(page, "Inside")).toBeFocused();
     await expect(popup(page)).toBeVisible();
+  });
+
+  test("a click on the trigger half a second after it opened closes it", async ({ page, visit }) => {
+    const pass = await held(page);
+    await visit("shared/PopsOnHover");
+    await button(page, "Open").hover();
+    await expect(popup(page)).toBeVisible();
+    await pass(500);
+    await button(page, "Open").click();
+    await expect(popup(page)).toHaveCount(0);
   });
 });
 

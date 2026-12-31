@@ -58,7 +58,7 @@ Some registries use API keys in headers:
 
 ### Query Parameter Authentication
 
-For simpler setups, use query parameters:
+For simpler setups, use query parameters. The token is then part of the address, which servers and proxies write to their logs, so prefer a header:
 
 ```json title="components.json"
 {
@@ -88,13 +88,14 @@ export async function GET(
 ) {
   // Get token from Authorization header.
   const authHeader = request.headers.get("authorization")
-  const token = authHeader?.replace("Bearer ", "")
+  const headerToken = authHeader?.replace("Bearer ", "")
 
   // Or from query parameters.
   const queryToken = new URL(request.url).searchParams.get("token")
 
   // Check if token is valid.
-  if (!isValidToken(token || queryToken)) {
+  const token = headerToken ?? queryToken
+  if (!token || !isValidToken(token)) {
     return Response.json({ error: "Unauthorized" }, { status: 401 })
   }
 
@@ -108,7 +109,7 @@ export async function GET(
   return Response.json(component)
 }
 
-function isValidToken(token: string | null) {
+function isValidToken(token: string) {
   // Add your token validation logic here.
   // Check against database, JWT validation, etc.
   return token === process.env.VALID_TOKEN
@@ -147,7 +148,7 @@ app.get("/registry/:name.json", (req, res) => {
 Give different teams different components:
 
 ```typescript title="api/registry.ts"
-async function GET(request: Request) {
+export async function GET(request: Request) {
   const token = extractToken(request)
   const team = await getTeamFromToken(token)
 
@@ -161,11 +162,14 @@ async function GET(request: Request) {
 
 Give users components based on their preferences:
 
-```typescript
-async function GET(request: Request) {
+```typescript title="api/registry/[name].ts"
+export async function GET(
+  request: Request,
+  { params }: { params: { name: string } }
+) {
   const user = await authenticateUser(request)
 
-  // Get user's style and framework preferences.
+  // Get the preferences of the user, such as a style.
   const preferences = await getUserPreferences(user.id)
 
   // Get personalized component version.
@@ -258,8 +262,9 @@ Always use HTTPS URLs for registries to protect your tokens in transit:
 
 ```json
 {
-  "@secure": "https://registry.company.com/{name}.json" // ✅
-  "@insecure": "http://registry.company.com/{name}.json" // ❌
+  "registries": {
+    "@secure": "https://registry.company.com/{name}.json"
+  }
 }
 ```
 
@@ -268,7 +273,7 @@ Always use HTTPS URLs for registries to protect your tokens in transit:
 Protect your registry from abuse:
 
 ```typescript
-import rateLimit from "express-rate-limit"
+import { rateLimit } from "express-rate-limit"
 
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
@@ -283,6 +288,8 @@ app.use("/registry", limiter)
 Change access tokens regularly:
 
 ```typescript
+import crypto from "node:crypto"
+
 // Create new token with expiration.
 function generateToken() {
   const token = crypto.randomBytes(32).toString("hex")
@@ -302,8 +309,7 @@ async function logAccess(request: Request, component: string, userId: string) {
     timestamp: new Date(),
     userId,
     component,
-    ip: request.ip,
-    userAgent: request.headers["user-agent"],
+    userAgent: request.headers.get("user-agent"),
   })
 }
 ```
@@ -323,7 +329,7 @@ REGISTRY_TOKEN=your_token npx @statosphere/ui-cli@latest add @private/button
 
 ## Error Handling
 
-The CLI handles authentication errors gracefully:
+The CLI stops and prints a message when your server answers with one of these:
 
 - **401 Unauthorized**: Token is invalid or missing
 - **403 Forbidden**: Token lacks permission for this resource
@@ -345,10 +351,11 @@ return Response.json(
 )
 ```
 
-The user will see:
+The user will see, among other lines:
 
 ```txt
-Your subscription has expired. Please renew at company.com/billing
+Message:
+[Unauthorized] Your subscription has expired. Please renew at company.com/billing
 ```
 
 This helps provide context-specific guidance:

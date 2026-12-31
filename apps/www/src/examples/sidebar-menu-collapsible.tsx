@@ -105,7 +105,7 @@ const items = [
         url: "#",
       },
       {
-        title: "next.config.js Options",
+        title: "stato.config.ts Options",
         url: "#",
       },
       {
@@ -113,7 +113,7 @@ const items = [
         url: "#",
       },
       {
-        title: "Edge Runtime",
+        title: "Error Codes",
         url: "#",
       },
     ],
@@ -127,11 +127,11 @@ const items = [
         url: "#",
       },
       {
-        title: "Fast Refresh",
+        title: "Scripts",
         url: "#",
       },
       {
-        title: "Next.js Compiler",
+        title: "Compiler",
         url: "#",
       },
       {
@@ -139,7 +139,7 @@ const items = [
         url: "#",
       },
       {
-        title: "Turbopack",
+        title: "Security Policy",
         url: "#",
       },
     ],

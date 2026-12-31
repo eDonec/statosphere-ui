@@ -9,7 +9,7 @@ import {
   CodeBlockTitle,
 } from "@statosphere/ui/code-block"
 
-const command = "pnpm add ai @ai-sdk/react zod"
+const command = "pnpm add statosphere @statosphere/ui shiki"
 
 const output = `$ ${command}
 Packages: +14

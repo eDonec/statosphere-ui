@@ -81,7 +81,7 @@ Use just the previous and next buttons without page numbers. This is useful for 
 
 ## Links
 
-`<PaginationLink />` is an `<a>`. StatoSphere has no link component: a page asks for the next one the way the web does, and `prefetch` in `stato.config.ts` makes it fast.
+`<PaginationLink />` is an `<a>`. StatoSphere has no link component. With `speculation: true` in `stato.config.ts`, browsers that support it prefetch the links of your site.
 
 ## RTL
 

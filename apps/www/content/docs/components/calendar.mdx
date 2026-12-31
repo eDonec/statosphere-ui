@@ -43,7 +43,7 @@ The page is built once and read on another day. `"today"` is therefore the day o
 
 ## About
 
-The `Calendar` component follows [React DayPicker](https://react-day-picker.js.org): it has its modes, its props and its keyboard, and is written for this port on the `Intl` of the browser, without a date library.
+The modes, most of the props and the keyboard of `Calendar` follow [React DayPicker](https://react-day-picker.js.org). The code is this port's own: it uses the `Intl` of the browser and no date library.
 
 ## Date Picker
 
@@ -158,13 +158,15 @@ export const PricedCalendar = () => (
 
 Write the component where it is given, `dayButton={PricedDay}`: the compiler looks for it in the source. For a short text under some days, [`notes`](#notes-under-days) needs no component.
 
-The day is the only part that you can replace: there is no `components`. The other parts take `classNames`, `styles`, `labels`, `formatters` and `footer`.
+The day is the only part that you can replace. The other parts take `classNames`, `styles`, `labels`, `formatters` and `footer`.
 
 ## Text of the Parts
 
 `formatters` takes `Intl` options. Where they are not enough, give a function:
 
 ```tsx showLineNumbers
+import { Calendar } from "@/components/ui/calendar"
+
 const seasons = ["Winter", "Spring", "Summer", "Autumn"]
 const caption = (month: string) => `${seasons[Math.floor((Number(month.slice(5, 7)) - 1) / 3)]} ${month.slice(0, 4)}`
 
@@ -272,7 +274,7 @@ Pass the `locale` and the `dir`. The names of the months and days come from the 
 
 ### Looks
 
-`classNames` and `styles` have the names of React DayPicker, such as `day_button` and `month_caption`.
+`classNames` and `styles` take an entry for each part, such as `day_button` and `month_caption`.
 
 | Prop | Type | Default |
 | --- | --- | --- |

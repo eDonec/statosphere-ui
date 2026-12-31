@@ -10,7 +10,7 @@ import {
 
 const patch = ` export function Greeting({ name }: { name: string }) {
 -  return <p>Hello, {name}</p>
-+  return <p className="text-sm text-muted-foreground">
++  return <p class="text-sm text-muted-foreground">
 +    Hello, {name}!
 +  </p>
  }`
@@ -32,7 +32,7 @@ export default function CodeBlockDiff() {
     <div class="w-full max-w-md">
       <CodeBlock>
         <CodeBlockHeader>
-          <CodeBlockTitle>components/greeting.tsx</CodeBlockTitle>
+          <CodeBlockTitle>src/components/greeting.tsx</CodeBlockTitle>
           <CodeBlockActions>
             <CodeBlockCopyButton value={patch} />
           </CodeBlockActions>

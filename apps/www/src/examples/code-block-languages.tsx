@@ -10,7 +10,7 @@ import {
 const samples = [
   {
     language: "css",
-    title: "app/globals.css",
+    title: "src/styles.css",
     code: `@import "tailwindcss";
 
 :root {

@@ -38,76 +38,74 @@ import {
 import { Icon } from "@statosphere/ui/icons";
 
 const build = `$ pnpm build
-> next build
+> stato build
 
-   ▲ Next.js 16.0.0
-   Creating an optimized production build ...
- ✓ Compiled successfully in 4.2s
- ✓ Generating static pages (12/12)
+index.html        4210 B HTML     0 B script
+about/index.html  3154 B HTML     0 B script
+films/index.html  9874 B HTML  1630 B script (812 B gzip)
+  chunks    _stato/films-K4XQ7TBN.js`
 
-Route (app)                Size  First Load JS
-┌ ○ /                    1.9 kB         112 kB
-├ ○ /_not-found           993 B         103 kB
-└ ƒ /api/chat             141 B         102 kB`
-
-const install = `$ pnpm add ai @ai-sdk/react zod
+const install = `$ pnpm add statosphere @statosphere/ui shiki
 Progress: resolved 412, reused 398, downloaded 14, added 14, done
 dependencies:
-+ @ai-sdk/react 3.0.12
-+ ai 6.0.12
-+ zod 4.1.12
++ @statosphere/ui 0.1.0
++ shiki 4.0.0
++ statosphere 0.11.0
 Done in 2.8s using pnpm v10.18.0`
 
 const error = `TypeError: Cannot read properties of undefined (reading 'map')
-    at MessageList (components/message-list.tsx:18:22)
-    at renderWithHooks (react-dom.development.js:16305:18)
-    at mountIndeterminateComponent (react-dom.development.js:20069:13)`
+    at toItems (src/data/posts.ts:18:22)
+    at feed (src/pages/feed.json.ts:5:17)
+    at renderPage (src/data/render.ts:42:13)`
 
-const source = `import { streamText } from "ai"
+const source = `import { posts } from "../data/posts"
 
-export async function POST(request: Request) {
-  const { messages } = await request.json()
+export default function feed({ site }: { site: string }) {
+  const recent = posts.slice(0, 20)
 
-  const result = streamText({
-    model: "anthropic/claude-sonnet-4.5",
-    messages,
-  })
+  const items = recent.map((post) => ({
+    url: new URL("/posts/" + post.slug + "/", site).href,
+    title: post.title,
+  }))
 
-  return result.toUIMessageStreamResponse()
+  return JSON.stringify({ title: "Posts", items })
 }`
 
-const chat = `"use client"
+const chat = `import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
 
-import * as React from "react";
-import { useChat } from "@ai-sdk/react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+interface Message {
+  id: number
+  text: string
+}
 
-export default function Chat() {
-  let input = $state("");
-  const { messages, sendMessage, status } = useChat()
+export function Chat() {
+  let input = $state("")
+  let messages = $state<Message[]>([])
+
+  function send(event: SubmitEvent) {
+    event.preventDefault()
+    messages = [...messages, { id: messages.length, text: input }]
+    input = ""
+  }
 
   return (
     <div class="flex flex-col gap-4">
       {messages.map((message) => (
-        <div>
-          {message.parts.map((part, index) =>
-            part.type === "text" ? <p>{part.text}</p> : null
-          )}
-        </div>
+        <p key={message.id}>{message.text}</p>
       ))}
-      <form
-        onSubmit={(event) => {
-          event.preventDefault()
-          sendMessage({ text: input })
-          (input = "")
-        }}
-      >
-        <Input value={input} onChange={(event) => (input = event.target.value)} placeholder="Ask anything" />
-        <Button disabled={status !== "ready"}>Send</Button>
+      <form class="flex gap-2" onSubmit={send}>
+        <Input
+          aria-label="Message"
+          value={input}
+          onInput={(event) => (input = event.currentTarget.value)}
+        />
+        <Button type="submit" disabled={input.trim() === ""}>
+          Send
+        </Button>
       </form>
     </div>
-  );
+  )
 }`
 
 const diff = [
@@ -246,7 +244,7 @@ async function CodeBlockDiff() {
     <Example title="Diff">
       <CodeBlock>
         <CodeBlockHeader>
-          <CodeBlockTitle>components/greeting.tsx</CodeBlockTitle>
+          <CodeBlockTitle>src/components/greeting.tsx</CodeBlockTitle>
         </CodeBlockHeader>
         <CodeBlockContent lineNumbers>
           {lines.map((line, index) => (
@@ -313,7 +311,7 @@ async function CodeBlockHighlighted() {
               phosphor="FileCodeIcon"
               remixicon="RiFileCodeLine"
             />
-            app/api/chat/route.ts
+            src/pages/feed.json.ts
           </CodeBlockTitle>
           <CodeBlockActions>
             <CodeBlockCopyButton value={source} />
@@ -352,7 +350,7 @@ function CodeBlockSmall() {
               phosphor="TerminalIcon"
               remixicon="RiTerminalBoxLine"
             />
-            pnpm add ai @ai-sdk/react zod
+            pnpm add statosphere @statosphere/ui shiki
           </CodeBlockTitle>
           <CodeBlockActions>
             <CodeBlockCopyButton value={install} />
@@ -376,16 +374,16 @@ function CodeBlockSmallDestructive() {
 
 async function CodeBlockTypeset() {
   const lines = await highlightCode(source, "ts")
-  const command = await highlightCode("pnpm add ai @ai-sdk/react zod", "bash")
+  const command = await highlightCode("npx statosphere build", "bash")
 
   return (
     <Example title="Typeset">
       <div class="typeset max-w-2xl">
-        <h3>Stream a response</h3>
+        <h3>Publish a feed</h3>
         <p>
-          Create a route handler that calls <code>streamText</code> and returns
-          the stream to the client. The <code>useChat</code> hook reads it on
-          the other side.
+          Create a file in <code>src/pages</code> with a second ending. Its
+          default export returns the text of the file, and the build writes it
+          to <code>/feed.json</code>.
         </p>
         <CodeBlock>
           <CodeBlockHeader>
@@ -397,7 +395,7 @@ async function CodeBlockTypeset() {
                 phosphor="FileCodeIcon"
                 remixicon="RiFileCodeLine"
               />
-              app/api/chat/route.ts
+              src/pages/feed.json.ts
             </CodeBlockTitle>
             <CodeBlockActions>
               <CodeBlockCopyButton value={source} />
@@ -409,7 +407,7 @@ async function CodeBlockTypeset() {
             ))}
           </CodeBlockContent>
         </CodeBlock>
-        <p>Then install the packages the route uses.</p>
+        <p>Then build the site.</p>
         <CodeBlock>
           <CodeBlockContent>
             {command.map((line, index) => (
@@ -418,8 +416,7 @@ async function CodeBlockTypeset() {
           </CodeBlockContent>
         </CodeBlock>
         <p>
-          The model streams text parts as they arrive, so the answer renders
-          while it is written.
+          The feed is a plain file, so any static host can serve it.
         </p>
       </div>
     </Example>
@@ -434,7 +431,7 @@ async function CodeBlockWithActions() {
     <Example title="Actions">
       <CodeBlock>
         <CodeBlockHeader>
-          <CodeBlockTitle>app/api/chat/route.ts</CodeBlockTitle>
+          <CodeBlockTitle>src/pages/feed.json.ts</CodeBlockTitle>
           <CodeBlockActions>
             <Button
               variant="ghost"
@@ -456,7 +453,7 @@ async function CodeBlockWithActions() {
               variant="ghost"
               size="icon-xs"
               aria-label="Download"
-              onClick={() => download(source, "route.ts")}
+              onClick={() => download(source, "feed.json.ts")}
             >
               <Icon
                 lucide="DownloadIcon"
@@ -497,7 +494,7 @@ async function CodeBlockShowMore() {
     <Example title="Show More" data-expanded={expanded}>
       <CodeBlock>
         <CodeBlockHeader>
-          <CodeBlockTitle>components/chat.tsx</CodeBlockTitle>
+          <CodeBlockTitle>src/components/chat.tsx</CodeBlockTitle>
           <CodeBlockActions>
             <CodeBlockCopyButton value={chat} />
           </CodeBlockActions>
@@ -544,7 +541,7 @@ async function CodeBlockShowMoreScroll() {
     <Example title="Show More with Max Height" data-expanded={expanded}>
       <CodeBlock>
         <CodeBlockHeader>
-          <CodeBlockTitle>components/chat.tsx</CodeBlockTitle>
+          <CodeBlockTitle>src/components/chat.tsx</CodeBlockTitle>
           <CodeBlockActions>
             <CodeBlockCopyButton value={chat} />
           </CodeBlockActions>
@@ -582,35 +579,35 @@ async function CodeBlockShowMoreScroll() {
   );
 }
 
-const middle = `  if (!session) {
-    redirect("/login")
-  }
+const middle = `  const films = await loadFilms()
+  const recent = films
+    .filter((film) => film.year >= 2020)
+    .toSorted((a, b) => b.year - a.year)
 
-  const projects = await db.project.findMany({
-    where: { ownerId: session.user.id },
-    orderBy: { updatedAt: "desc" },
-  })
-
-  return <ProjectList projects={projects} />;
+  return (
+    <main>
+      <FilmList films={recent} />
+    </main>
+  )
 }`
 
 const longDiff = [
-  { variant: "default", text: "export async function GET(request: Request) {" },
+  { variant: "default", text: "export default function projects({ site }: { site: string }) {" },
   {
     variant: "removed",
-    text: '  const { searchParams } = new URL(request.url, "http://localhost:3000/api/projects?include=owner,members")',
+    text: '  const items = all.map((project) => ({ name: project.name, url: "https://example.com/projects/" + project.slug + "/" }))',
   },
   {
     variant: "added",
-    text: '  const { searchParams } = new URL(request.url, process.env.NEXT_PUBLIC_APP_URL ?? request.headers.get("origin") ?? undefined)',
+    text: '  const items = all.map((project) => ({ name: project.name, url: new URL("/projects/" + project.slug + "/", site).href }))',
   },
   {
     variant: "added",
-    text: '  const include = searchParams.get("include")?.split(",") ?? []',
+    text: '  const owners = [...new Set(all.map((project) => project.owner))]',
   },
   {
     variant: "default",
-    text: "  return Response.json(await getProjects({ include }))",
+    text: "  return JSON.stringify({ items, owners })",
   },
   { variant: "default", text: "}" },
 ] as const
@@ -620,14 +617,14 @@ const samples = [
     language: "json",
     title: "package.json",
     code: `{
-  "name": "acme-chat",
-  "scripts": { "dev": "next dev --turbopack" },
-  "dependencies": { "ai": "^6.0.12", "zod": "^4.1.12" }
+  "name": "acme-site",
+  "scripts": { "dev": "stato dev --port 3000" },
+  "dependencies": { "statosphere": "^0.11.0", "@statosphere/ui": "^0.1.0" }
 }`,
   },
   {
     language: "css",
-    title: "app/globals.css",
+    title: "src/styles.css",
     code: `@import "tailwindcss";
 
 :root {
@@ -654,13 +651,17 @@ const ansi = `$ pnpm test
 Tests  \x1b[31m1 failed\x1b[39m | \x1b[32m6 passed\x1b[39m (7)`
 
 const files = [
-  { id: "route", title: "app/api/chat/route.ts", language: "ts", code: source },
-  { id: "chat", title: "components/chat.tsx", language: "tsx", code: chat },
+  { id: "feed", title: "src/pages/feed.json.ts", language: "ts", code: source },
+  { id: "chat", title: "src/components/chat.tsx", language: "tsx", code: chat },
   {
-    id: "env",
-    title: ".env.local",
-    language: "bash",
-    code: "AI_GATEWAY_API_KEY=your-api-key",
+    id: "config",
+    title: "stato.config.ts",
+    language: "ts",
+    code: `import { defineConfig } from "statosphere"
+
+export default defineConfig({
+  site: "https://example.com",
+})`,
   },
 ]
 
@@ -688,7 +689,7 @@ function CodeBlockWrapLineNumbers() {
     <Example title="Wrap and Line Numbers">
       <CodeBlock>
         <CodeBlockHeader>
-          <CodeBlockTitle>components/chat.tsx</CodeBlockTitle>
+          <CodeBlockTitle>src/components/chat.tsx</CodeBlockTitle>
         </CodeBlockHeader>
         <Highlighted code={chat} language="tsx" wrap lineNumbers />
       </CodeBlock>
@@ -701,7 +702,7 @@ function CodeBlockStartLine() {
     <Example title="Start Line">
       <CodeBlock>
         <CodeBlockHeader>
-          <CodeBlockTitle>app/dashboard/page.tsx</CodeBlockTitle>
+          <CodeBlockTitle>src/pages/films/index.tsx</CodeBlockTitle>
         </CodeBlockHeader>
         <Highlighted code={middle} language="tsx" lineNumbers startLine={995} />
       </CodeBlock>
@@ -719,7 +720,7 @@ async function CodeBlockDiffWrap() {
     <Example title="Diff, Wrap and Highlighting">
       <CodeBlock>
         <CodeBlockHeader>
-          <CodeBlockTitle>app/api/projects/route.ts</CodeBlockTitle>
+          <CodeBlockTitle>src/pages/projects.json.ts</CodeBlockTitle>
         </CodeBlockHeader>
         <CodeBlockContent wrap lineNumbers startLine={12}>
           {lines.map((line, index) => (
@@ -761,7 +762,7 @@ function CodeBlockHeaderEdges() {
                 phosphor="FileCodeIcon"
                 remixicon="RiFileCodeLine"
               />
-              apps/web/app/(dashboard)/settings/organizations/[organizationId]/members/invitations/page.tsx
+              apps/web/src/pages/dashboard/settings/organizations/[organization]/members/invitations/index.tsx
             </CodeBlockTitle>
             <CodeBlockActions>
               <CodeBlockCopyButton value={source} />
@@ -784,11 +785,11 @@ function CodeBlockSmallest() {
           <CodeBlockHeader>
             <CodeBlockTitle>Install</CodeBlockTitle>
             <CodeBlockActions>
-              <CodeBlockCopyButton value="pnpm dlx shadcn@latest add code-block" />
+              <CodeBlockCopyButton value="npx @statosphere/ui-cli@latest add code-block" />
             </CodeBlockActions>
           </CodeBlockHeader>
           <Highlighted
-            code="pnpm dlx shadcn@latest add code-block"
+            code="npx @statosphere/ui-cli@latest add code-block"
             language="bash"
           />
         </CodeBlock>
@@ -817,7 +818,7 @@ async function CodeBlockSmallCombinations() {
       <div class="flex flex-col gap-4">
         <CodeBlock size="sm">
           <CodeBlockHeader>
-            <CodeBlockTitle>components/greeting.tsx</CodeBlockTitle>
+            <CodeBlockTitle>src/components/greeting.tsx</CodeBlockTitle>
             <CodeBlockActions>
               <CodeBlockCopyButton value={source} />
             </CodeBlockActions>
@@ -878,7 +879,7 @@ function CodeBlockInCard() {
       <div class="flex flex-col items-start gap-4">
         <Card class="w-full">
           <CardHeader>
-            <CardTitle>Install the AI SDK</CardTitle>
+            <CardTitle>Install the components</CardTitle>
             <CardDescription>Add the packages to your project.</CardDescription>
           </CardHeader>
           <CardContent>
@@ -886,11 +887,11 @@ function CodeBlockInCard() {
               <CodeBlockHeader>
                 <CodeBlockTitle>Terminal</CodeBlockTitle>
                 <CodeBlockActions>
-                  <CodeBlockCopyButton value="pnpm add ai @ai-sdk/react zod" />
+                  <CodeBlockCopyButton value="pnpm add statosphere @statosphere/ui shiki" />
                 </CodeBlockActions>
               </CodeBlockHeader>
               <Highlighted
-                code="pnpm add ai @ai-sdk/react zod"
+                code="pnpm add statosphere @statosphere/ui shiki"
                 language="bash"
               />
             </CodeBlock>
@@ -898,13 +899,13 @@ function CodeBlockInCard() {
         </Card>
         <Dialog>
           <DialogTrigger render={<Button variant="outline" />}>
-            View route
+            View file
           </DialogTrigger>
           <DialogContent class="sm:max-w-xl">
             <DialogHeader>
-              <DialogTitle>app/api/chat/route.ts</DialogTitle>
+              <DialogTitle>src/pages/feed.json.ts</DialogTitle>
               <DialogDescription>
-                The route that streams the answer.
+                The file that writes the feed.
               </DialogDescription>
             </DialogHeader>
             <CodeBlock>
@@ -920,7 +921,7 @@ function CodeBlockInCard() {
 function CodeBlockTabs() {
   return (
     <Example title="Tabs">
-      <Tabs defaultValue="route">
+      <Tabs defaultValue="feed">
         <TabsList>
           {files.map((file) => (
             <TabsTrigger value={file.id}>
@@ -954,10 +955,10 @@ function CodeBlockRtl() {
   return (
     <Example title="RTL">
       <div dir="rtl" class="flex flex-col gap-3 text-sm">
-        <p>أنشئ ملف المسار وأعد البث إلى العميل.</p>
+        <p>أنشئ ملف الخلاصة وأعد نصها.</p>
         <CodeBlock>
           <CodeBlockHeader>
-            <CodeBlockTitle>app/api/chat/route.ts</CodeBlockTitle>
+            <CodeBlockTitle>src/pages/feed.json.ts</CodeBlockTitle>
             <CodeBlockActions>
               <CodeBlockCopyButton value={source} />
             </CodeBlockActions>

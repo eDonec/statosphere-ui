@@ -22,60 +22,59 @@ const blocks: {
   diff?: boolean
 }[] = [
   {
-    title: "hooks/use-debounce.ts",
+    title: "src/lib/matching.ts",
     language: "ts",
     lineNumbers: true,
-    code: `export function useDebounce<T>(value: T, delay = 300) {
-  const [debounced, setDebounced] = React.useState(value)
+    code: `export function matching(films: Film[], query: string) {
+  const word = query.toLowerCase()
 
-  React.useEffect(() => {
-    const timeout = setTimeout(() => setDebounced(value), delay)
-    return () => clearTimeout(timeout)
-  }, [value, delay])
+  if (word === "") {
+    return films
+  }
 
-  return debounced
+  return films.filter((film) => film.title.toLowerCase().includes(word))
 }`,
   },
   {
     language: "bash",
-    code: "pnpm dlx shadcn@latest add code-block",
+    code: "npx @statosphere/ui-cli@latest add code-block",
   },
   {
-    title: "components/search.tsx",
+    title: "src/components/search.tsx",
     language: "tsx",
     lineNumbers: true,
     diff: true,
-    code: ` export function Search() {
-   const [query, setQuery] = React.useState("")
--  const results = useSearch(query)
-+  const debounced = useDebounce(query, 300)
-+  const results = useSearch(debounced)
+    code: ` export function Search({ films }: { films: Film[] }) {
+   let query = $state("")
+-  const results = $derived(films.filter((film) => film.title === query))
++  const word = $derived(query.trim())
++  const results = $derived(matching(films, word))
 
    return <SearchResults results={results} />
  }`,
   },
   {
-    title: "app/api/chat/route.ts",
+    title: "src/pages/feed.json.ts",
     language: "ts",
     lineNumbers: true,
     highlight: [5, 6, 7, 8],
-    code: `import { streamText } from "ai"
+    code: `import { posts } from "../data/posts"
 
-export async function POST(request: Request) {
-  const { messages } = await request.json()
+export default function feed() {
+  const recent = posts.slice(0, 20)
 
-  const result = streamText({
-    model: "anthropic/claude-sonnet-4.5",
-    messages,
-  })
+  const items = recent.map((post) => ({
+    title: post.title,
+    date: post.date,
+  }))
 
-  return result.toUIMessageStreamResponse()
+  return JSON.stringify({ title: "Posts", items })
 }`,
   },
   {
-    title: ".env.local",
     language: "bash",
-    code: "AI_GATEWAY_API_KEY=your-api-key",
+    title: "Terminal",
+    code: "npx statosphere build",
   },
 ]
 

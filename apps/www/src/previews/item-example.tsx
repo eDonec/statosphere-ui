@@ -1172,7 +1172,7 @@ function MutedVariantItemsExtraSmall() {
 
 function DefaultLinkItems() {
   return (
-    <Example title="asChild">
+    <Example title="render">
       <ItemGroup>
         <Item render={<a href="#" />}>
           <ItemContent>
@@ -1238,7 +1238,7 @@ function DefaultLinkItems() {
 
 function OutlineLinkItems() {
   return (
-    <Example title="Outline - asChild">
+    <Example title="Outline - render">
       <ItemGroup>
         <Item variant="outline" render={<a href="#" />}>
           <ItemContent>
@@ -1304,7 +1304,7 @@ function OutlineLinkItems() {
 
 function MutedLinkItems() {
   return (
-    <Example title="Muted - asChild">
+    <Example title="Muted - render">
       <ItemGroup>
         <Item variant="muted" render={<a href="#" />}>
           <ItemContent>
@@ -1681,7 +1681,7 @@ function ItemHeaderAndFooterExamples() {
           <ItemTitle>Mobile App Development</ItemTitle>
           <ItemDescription>
             Building a cross-platform mobile application for iOS and Android
-            with React Native.
+            from one codebase.
           </ItemDescription>
         </ItemContent>
         <ItemFooter>

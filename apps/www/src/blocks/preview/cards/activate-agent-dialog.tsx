@@ -44,7 +44,7 @@ const agentFeatures = [
         <strong>Root-cause analysis</strong> for production issues with
         deployment context.{" "}
         <Badge variant="secondary" class="bg-chart-1 text-chart-5">
-          Requires Observability Plus
+          Requires Insights Plus
         </Badge>
       </>
     ),
@@ -55,9 +55,9 @@ export function ActivateAgentDialog() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Ship faster & safer with Vercel Agent</CardTitle>
+        <CardTitle>Ship faster & safer with Acme Agent</CardTitle>
         <CardDescription>
-          Your use is subject to Vercel&apos;s{" "}
+          Your use is subject to Acme&apos;s{" "}
           <a href="#">Public Beta Agreement</a> and{" "}
           <a href="#">AI Product Terms</a>.
         </CardDescription>
@@ -86,7 +86,7 @@ export function ActivateAgentDialog() {
         </ItemGroup>
         <Alert>
           <AlertDescription>
-            Pro teams get $100 in Vercel Agent trial credit for 2 weeks after
+            Pro teams get $100 in Acme Agent trial credit for 2 weeks after
             activation.
           </AlertDescription>
         </Alert>

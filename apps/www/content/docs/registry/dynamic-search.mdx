@@ -104,7 +104,7 @@ Here's an example of a function that answers a `Request`:
 
 ```typescript title="api/registry.ts"
 export async function GET(request: Request) {
-  const { searchParams } = request.nextUrl
+  const { searchParams } = new URL(request.url)
 
   const query = searchParams.get("q")
   const types = searchParams.get("type")?.split(",")

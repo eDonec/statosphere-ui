@@ -65,8 +65,8 @@ DropdownMenu
     ├── DropdownMenuGroup
     │   ├── DropdownMenuLabel
     │   └── DropdownMenuRadioGroup
-    │       ├── DropdownMenuRadioGroupItem
-    │       └── DropdownMenuRadioGroupItem
+    │       ├── DropdownMenuRadioItem
+    │       └── DropdownMenuRadioItem
     └── DropdownMenuSub
         ├── DropdownMenuSubTrigger
         └── DropdownMenuSubContent
@@ -176,7 +176,7 @@ With `open` the page says whether it is open, and `onOpenChange` is where it hea
 
 ### DropdownMenuTrigger
 
-A `<button>`, or the element in `render`. With `nativeButton={false}` the element in `render` need not be a `<button>`: it gets the role, the tab stop and the keys of one. One outside of its `DropdownMenu` takes the same `handle`. `payload` is for a popup that several triggers share: a function between the tags of the root gets the payload of the trigger that opened it, as in `{({ payload }) => <DropdownMenuContent>…</DropdownMenuContent>}`.
+A `<button>`, or the element in `render`. With `nativeButton={false}` the element in `render` need not be a `<button>`: it gets the role, the tab stop and the keys of one. One outside of its `DropdownMenu` takes the same `handle`. `payload` is for a popup that several triggers share: a function between the tags of the root gets the payload of the trigger that opened it, as in `{({ payload }) => <DropdownMenuContent>…</DropdownMenuContent>}`. `delay` and `closeDelay` are in milliseconds and go with `openOnHover`.
 
 | Prop | Type | Default |
 | --- | --- | --- |
@@ -184,14 +184,14 @@ A `<button>`, or the element in `render`. With `nativeButton={false}` the elemen
 | `handle` | `string` | - |
 | `payload` | `unknown` | - |
 | `openOnHover` | `boolean` | `false` |
-| `delay` | `number` | - |
-| `closeDelay` | `number` | - |
+| `delay` | `number` | `100` |
+| `closeDelay` | `number` | `0` |
 | `nativeButton` | `boolean` | `true` |
 | `disabled` | `boolean` | `false` |
 
 ### DropdownMenuContent, DropdownMenuSubContent
 
-A `popover`, placed with CSS anchor positioning. It turns to the other side where there is no room. An offset can be a function of the side and the alignment that it took, and of the width and height of the trigger and of the popup. `finalFocus` names the element that takes the focus when it closes, by its `id`. `false` leaves the focus where it is. A function gets how that was done (`"keyboard"`, `"mouse"`, `"touch"`, `"pen"`, or `""` when the page did it) and answers with an element, an `id`, `true` for what happens without it, or nothing to leave the focus.
+A `popover`, placed with CSS anchor positioning. The defaults in the table are those of `DropdownMenuContent`. `DropdownMenuSubContent` starts with `side="right"`, a `sideOffset` of `0` and an `alignOffset` of `-3`. It turns to the other side where there is no room. An offset can be a function of the side and the alignment that it took, and of the width and height of the trigger and of the popup. `finalFocus` names the element that takes the focus when it closes, by its `id`. `false` leaves the focus where it is. A function gets how that was done (`"keyboard"`, `"mouse"`, `"touch"`, `"pen"`, or `""` when the page did it) and answers with an element, an `id`, `true` for what happens without it, or nothing to leave the focus.
 
 | Prop | Type | Default |
 | --- | --- | --- |
@@ -217,7 +217,7 @@ Its `onClick` is where the action goes. `event.preventDefault()` in it keeps the
 
 ### DropdownMenuCheckboxItem
 
-Takes the props of an item, with `closeOnClick` off, and:
+Takes the props of an item except `variant`, with `closeOnClick` off, and:
 
 | Prop | Type | Default |
 | --- | --- | --- |
@@ -238,7 +238,7 @@ Holds the choice of its `DropdownMenuRadioItem`s, each of which has a `value`.
 
 ### DropdownMenuRadioItem
 
-Takes the props of an item, with `closeOnClick` off, and:
+Takes the props of an item except `variant`, with `closeOnClick` off, and:
 
 | Prop | Type | Default |
 | --- | --- | --- |

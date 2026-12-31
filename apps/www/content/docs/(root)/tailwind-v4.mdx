@@ -12,8 +12,8 @@ This is what the components rely on, for those who come from a shadcn/ui project
 - The `@theme inline` directive maps the CSS variables of your theme to utilities.
 - Every part has a `data-slot` attribute for styling.
 - Colors are OKLCH.
-- Animations come from `tw-animate-css`, which `@statosphere/ui` brings with it.
-- The look of a component is in a class such as `cn-button`, which a style file fills in. Utilities you write always win over it.
+- Animations come from `tw-animate-css`. `@statosphere/ui` brings it with it, and the CLI installs it.
+- In the npm package, the look of a component is in a class such as `cn-button`, which a style file fills in. Utilities you write always win over it. A component that the CLI adds has the utilities of its style in the file.
 
 ## Try It Out
 
@@ -33,7 +33,7 @@ If you import the components from the package, name it as a source too, so that 
 
 ## First and Last Children
 
-A condition that is off keeps its place in the page with a `<template>`, and so may a list. CSS counts it as a child. `@statosphere/ui` defines `first:`, `last:`, `only:`, `odd:` and `even:` so that they skip it, also inside `group-last:` and `not-last:`. Write them as you would anywhere:
+A condition that is off keeps its place in the page with a `<template>`, and so may a list. CSS counts it as a child. `@statosphere/ui/styles/ui.css`, and `@statosphere/ui-cli/tailwind.css` for a site made by the CLI, define `first:`, `last:`, `only:`, `odd:` and `even:` so that they skip it, also inside `group-last:` and `not-last:`. Write them as you would anywhere:
 
 ```tsx showLineNumbers
 <ul>
@@ -80,7 +80,7 @@ A theme for Tailwind v3 holds bare HSL values:
 
 1. Move `:root` and `.dark` out of the `@layer` base.
 2. Wrap the color values in `hsl()`.
-3. Leave out what you did not change: `@statosphere/ui/styles/ui.css` holds a default for each variable.
+3. Leave out what you did not change: `@statosphere/ui/styles/ui.css` holds a default for each variable. In a site made by the CLI, change the values that `init` wrote.
 
 ```css showLineNumbers title="src/styles.css"
 @import "tailwindcss" source("./");

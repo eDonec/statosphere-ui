@@ -10,12 +10,13 @@ import {
   CodeBlockTitle,
 } from "@statosphere/ui/code-block"
 
-const output = `$ pnpm lint
-apps/web/components/message-list.tsx
-  18:22  error  'messages' is possibly 'undefined'. Add a guard before calling map  @typescript-eslint/no-unsafe-call
-  42:7   warning  React Hook React.useEffect has a missing dependency: 'scrollToBottom'  react-hooks/exhaustive-deps
+const output = `$ pnpm check
+SS1102  src/components/message-list.tsx:18:22
 
-✖ 2 problems (1 error, 1 warning)`
+  State \`messages\` is changed in place by \`push\`.
+  The page is updated when a state variable is assigned; a change inside its value is not seen.
+
+  Fix:  messages = [...messages, message];`
 
 function download(value: string, filename: string) {
   const url = URL.createObjectURL(new Blob([value], { type: "text/plain" }))
@@ -52,7 +53,7 @@ export default function CodeBlockActionsExample() {
               variant="ghost"
               size="icon-xs"
               aria-label="Download"
-              onClick={() => download(output, "lint.log")}
+              onClick={() => download(output, "check.log")}
             >
               <DownloadIcon />
             </Button>

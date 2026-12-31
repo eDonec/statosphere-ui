@@ -1,11 +1,11 @@
 import { site } from "../config";
 
 export const texts = {
-  site: { title: site.name, description: "The components of shadcn/ui, ported to StatoSphere." },
+  site: { title: site.name, description: "Accessible, styled components for websites made with StatoSphere." },
   home: {
     title: "The Foundation for your Design System",
     description:
-      "The components of shadcn/ui, ported to StatoSphere. Composable, accessible, with thoughtful defaults, and no React. Build your own component library with code you can customize, extend, and make your own.",
+      "Accessible, styled components for websites made with StatoSphere. They become plain HTML, with a script only where one is needed. Ported from shadcn/ui, and yours to change.",
   },
   colors: {
     title: "Tailwind Colors in Every Format",
@@ -13,10 +13,10 @@ export const texts = {
   },
   examples: {
     title: "The Foundation for your Design System",
-    description: "A set of beautifully designed components that you can customize, extend, and build on. Start here then make it your own. Open Source. Open Code.",
+    description: "Whole pages made with the components: a dashboard, a list of tasks, a login.",
   },
   blocks: {
     title: "Building Blocks for the Web",
-    description: "Clean, modern building blocks. Copy and paste into your sites. Plain HTML, with script only where a block needs it. Open Source. Free forever.",
+    description: "Sidebars, login and sign-up pages and a dashboard to copy into your site. Plain HTML, with a script only where a block needs one.",
   },
 } as const;

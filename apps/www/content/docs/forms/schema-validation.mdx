@@ -197,7 +197,7 @@ This runs in the build only, and nothing of it is sent.
 
 ## Displaying Errors
 
-`FieldError` takes one text as its content, or a list in `errors`. To show every issue of a field and not only the first, keep the lists apart in `validate` and pass them on:
+`FieldError` takes one text as its content, or a list in `errors`. To show every issue of a field and not only the first, let `validate` keep a list of `{ message }` for each field, and pass that on:
 
 ```tsx showLineNumbers
 <FieldError errors={errors["title"]} />

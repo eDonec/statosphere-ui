@@ -16,14 +16,14 @@ export default function InputGroupButtonExample() {
   return (
     <div class="grid w-full max-w-sm gap-6">
       <InputGroup>
-        <InputGroupInput placeholder="https://x.com/shadcn" readonly />
+        <InputGroupInput placeholder="https://ui.statosphere.dev" readonly />
         <InputGroupAddon align="inline-end">
           <InputGroupButton
             aria-label="Copy"
             title="Copy"
             size="icon-xs"
             onClick={async () => {
-              await navigator.clipboard.writeText("https://x.com/shadcn");
+              await navigator.clipboard.writeText("https://ui.statosphere.dev");
               isCopied = true;
             }}
           >

@@ -7,7 +7,7 @@ description: Accessible one-time password component with copy-paste functionalit
 
 ## About
 
-Input OTP follows [input-otp](https://github.com/guilhermerodz/input-otp) by [@guilherme_rodz](https://twitter.com/guilherme_rodz): one real input under the slots, so that paste, autofill and one-time codes from a message work. It is written for this port.
+There is one real input under the slots, so that paste, autofill and one-time codes from a message work. The props follow [input-otp](https://github.com/guilhermerodz/input-otp). The code is this port's own.
 
 ## Installation
 
@@ -65,14 +65,25 @@ InputOTP
 
 Use the `pattern` prop to define a custom pattern for the OTP input.
 
-```tsx showLineNumbers {2,7}
+```tsx showLineNumbers {5,10}
 import {
-  REGEXP_ONLY_DIGITS_AND_CHARS,
   InputOTP,
+  InputOTPGroup,
+  InputOTPSlot,
+  REGEXP_ONLY_DIGITS,
 } from "@/components/ui/input-otp"
 
 export function Example() {
-  return <InputOTP maxLength={6} pattern={REGEXP_ONLY_DIGITS_AND_CHARS} />
+  return (
+    <InputOTP maxLength={4} pattern={REGEXP_ONLY_DIGITS}>
+      <InputOTPGroup>
+        <InputOTPSlot index={0} />
+        <InputOTPSlot index={1} />
+        <InputOTPSlot index={2} />
+        <InputOTPSlot index={3} />
+      </InputOTPGroup>
+    </InputOTP>
+  )
 }
 ```
 
@@ -110,7 +121,7 @@ A common pattern for PIN codes. This uses the `pattern={REGEXP_ONLY_DIGITS}` pro
 
 ## Alphanumeric
 
-Use `REGEXP_ONLY_DIGITS_AND_CHARS` to accept both letters and numbers.
+Use `REGEXP_ONLY_DIGITS_AND_CHARS` to accept both letters and numbers, and set `inputmode="text"`: without it a phone shows the keyboard for numbers.
 
 <ComponentPreview name="input-otp-alphanumeric" />
 

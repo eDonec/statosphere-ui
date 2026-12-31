@@ -23,7 +23,7 @@ const texts = {
   },
 }
 
-const code = `pnpm add ai @ai-sdk/react zod
+const code = `pnpm add statosphere @statosphere/ui shiki
 pnpm dev`
 
 export default async function CodeBlockRtl() {

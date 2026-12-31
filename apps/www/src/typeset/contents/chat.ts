@@ -1,14 +1,14 @@
 export const CHAT_QUESTION =
-  "My Next.js dev server takes forever to start. How do I figure out what's actually slow?"
+  "One page of my StatoSphere site loads more script than I expected. How do I find out what it is?"
 
 export const CHAT_HTML = `
-<p>Slow dev startup in Next.js almost always comes down to one of three things: module count, heavy config work at boot, or something outside the compiler entirely. Here's how to narrow it down fast.</p>
+<p>Script on a StatoSphere page almost always comes from one of three things: a component with state, a package that client code imports, or data that a handler reads. Here's how to narrow it down fast.</p>
 <h3>1. Get a baseline</h3>
-<p>Start the server with profiling on and note the two numbers it prints:</p>
-<pre><code>NEXT_TURBOPACK_TRACING=1 next dev</code></pre>
+<p>Build the site and note the two numbers it prints for each page:</p>
+<pre><code>npx statosphere build</code></pre>
 <ul>
-<li><strong>Startup time</strong>: everything before "Ready". Config loading, env files, plugins.</li>
-<li><strong>First compile</strong>: the time after you hit a route. Module graph size lives here.</li>
+<li><strong>HTML</strong>: the whole document. Data that the script needs is written here.</li>
+<li><strong>Script</strong>: what the components of the page need in the browser. A page without live components shows 0.</li>
 </ul>
 <h3>2. Check the usual suspects</h3>
 <table>
@@ -16,23 +16,22 @@ export const CHAT_HTML = `
 <tr><th>Symptom</th><th>Likely cause</th></tr>
 </thead>
 <tbody>
-<tr><td>Slow before "Ready"</td><td>Heavy <code>next.config</code>, sync I/O in config, large <code>.env</code> cascade</td></tr>
-<tr><td>Slow first page</td><td>Barrel files pulling in whole icon or UI libraries</td></tr>
-<tr><td>Slow every save</td><td>Type checking or lint running in the dev loop</td></tr>
+<tr><td>One large component</td><td>A package or a <code>.json</code> file imported by a handler or an effect</td></tr>
+<tr><td>Large HTML</td><td>A whole array read in the browser where one field would do</td></tr>
+<tr><td>Many scripts at once</td><td>Components far down the page without <code>load</code></td></tr>
 </tbody>
 </table>
-<p>The barrel-file one is the classic. A single <code>import { Check } from "lucide-react"</code> through a barrel can pull thousands of modules into the graph. Fix it with:</p>
-<pre><code>// next.config.ts
-const nextConfig = {
-  experimental: {
-    optimizePackageImports: ["lucide-react", "@acme/ui"],
-  },
-}</code></pre>
+<p>The last one is the classic. A component below the fold can wait until it comes near the screen. Fix it with:</p>
+<pre><code>// src/pages/index.tsx
+&lt;Comments
+  load="visible"
+  thread={thread.id}
+/&gt;</code></pre>
 <h3>3. Measure, don't guess</h3>
-<p>If neither jumps out, generate a trace and look at the actual spans:</p>
-<pre><code>next dev
-# reproduce the slow start, then:
-next internal trace .next/trace</code></pre>
-<blockquote><p>Compare against a bare <code>create-next-app</code> on the same machine first. If that's also slow, the problem is your machine or antivirus scanning <code>node_modules</code>, not your app.</p></blockquote>
-<p>Want to paste the first few lines of your trace output? I can point at the exact span that's eating the time.</p>
+<p>If neither jumps out, ask the compiler what a component ships and which data it holds:</p>
+<pre><code>npx statosphere explain Comments
+# the same numbers for every page, as JSON:
+npx statosphere build --report json > report.json</code></pre>
+<blockquote><p>Look for <code>SS2060</code> in the output of the build first. It warns when the script of one component is larger than 2 kB after gzip, and it names the component.</p></blockquote>
+<p>Want to paste what <code>explain</code> prints? I can point at the exact part that adds the weight.</p>
 `

@@ -25,8 +25,6 @@ Tailwind v4 [switched](https://tailwindcss.com/docs/upgrade-guide#buttons-use-th
 
 If you want to keep the `cursor: pointer` behavior, add the following code to your CSS file:
 
-You can also enable this during project setup with `npx @statosphere/ui-cli@latest init --pointer`.
-
 ```css showLineNumbers title="styles.css"
 @layer base {
   button:not(:disabled),
@@ -35,6 +33,8 @@ You can also enable this during project setup with `npx @statosphere/ui-cli@late
   }
 }
 ```
+
+You can also enable this during project setup with `npx @statosphere/ui-cli@latest init --pointer`.
 
 ## Size
 
@@ -98,7 +98,7 @@ To create a button group, use the `ButtonGroup` component. See the [Button Group
 
 You can use the `buttonVariants` helper to make a link look like a button.
 
-`Button` is always a `<button>`. A link that looks like one is an `<a>` with the classes of `buttonVariants`, and keeps the role of a link. `buttonVariants` is meant for the build: call it with values that do not follow state.
+Write an `<a>` with the classes of `buttonVariants`, and it keeps the role of a link. A `Button` with `nativeButton={false}` and an `<a>` in `render` gets the role of a button instead. `buttonVariants` is meant for the build: call it with values that do not follow state.
 
 <ComponentPreview name="button-render" />
 

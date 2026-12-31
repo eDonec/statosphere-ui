@@ -11,13 +11,12 @@ import {
   CodeBlockTitle,
 } from "@statosphere/ui/code-block"
 
-const code = `import { streamText } from "ai"
+const code = `import { posts } from "../data/posts"
 
-export async function POST(request: Request) {
-  const { messages } = await request.json()
-  const result = streamText({ model: "anthropic/claude-sonnet-4.5", messages })
+export default function feed() {
+  const items = posts.map((post) => ({ title: post.title, date: post.date }))
 
-  return result.toUIMessageStreamResponse()
+  return JSON.stringify({ title: "Posts", items })
 }`
 
 export default async function CodeBlockTypeset() {
@@ -25,16 +24,16 @@ export default async function CodeBlockTypeset() {
 
   return (
     <div class="typeset w-full max-w-md">
-      <h3>Stream a response</h3>
+      <h3>Publish a feed</h3>
       <p>
-        Create a route handler that calls <code>streamText</code> and returns
-        the stream to the client.
+        Create a file in <code>src/pages</code> with a second ending. Its
+        default export returns the text of the file.
       </p>
       <CodeBlock>
         <CodeBlockHeader>
           <CodeBlockTitle>
             <FileCodeIcon />
-            app/api/chat/route.ts
+            src/pages/feed.json.ts
           </CodeBlockTitle>
           <CodeBlockActions>
             <CodeBlockCopyButton value={code} />
@@ -47,8 +46,8 @@ export default async function CodeBlockTypeset() {
         </CodeBlockContent>
       </CodeBlock>
       <p>
-        The <code>useChat</code> hook reads the stream on the client and renders
-        the answer while it is written.
+        The build calls <code>feed</code> once and writes the result to{" "}
+        <code>/feed.json</code>.
       </p>
     </div>
   )

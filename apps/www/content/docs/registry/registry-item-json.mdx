@@ -110,11 +110,11 @@ The following types are supported:
 | `registry:component` | Use for simple components.                        |
 | `registry:font`      | Use for fonts.                                    |
 | `registry:lib`       | Use for lib and utils.                            |
-| `registry:hook`      | Use for hooks.                                    |
+| `registry:hook`      | Use for shared state and behaviours.              |
 | `registry:ui`        | Use for UI components and single-file primitives. |
 | `registry:page`      | Use for page or file-based routes.                |
 | `registry:file`      | Use for miscellaneous files.                      |
-| `registry:style`     | Use for registry styles. eg. `new-york`.          |
+| `registry:style`     | Use for registry styles. eg. `nova`.              |
 | `registry:theme`     | Use for themes.                                   |
 | `registry:item`      | Use for universal registry items.                 |
 
@@ -134,7 +134,7 @@ It can be unique to the registry item or the same as the author of the registry.
 
 The `dependencies` property is used to specify the dependencies of your registry item. This is for `npm` packages.
 
-Use `@version` to specify the version of your registry item.
+Use `@version` to specify the version of the package.
 
 ```json title="registry-item.json" showLineNumbers
 {
@@ -181,8 +181,7 @@ Used for registry dependencies. Each entry is an item address.
 }
 ```
 
-Note: Bare names keep their existing behavior. `button` means the built-in
-built-in `button` item, not an item from the same GitHub repository. For
+Note: A bare name such as `button` means the built-in `button` item, not an item from the same GitHub repository. For
 same-repository GitHub dependencies, use the full GitHub item address.
 
 Refs are not inherited across dependencies. If a GitHub dependency should be
@@ -315,9 +314,7 @@ Unknown placeholders are treated as regular target paths. For example,
 
 **DEPRECATED:** Use `cssVars.theme` instead for Tailwind v4 projects.
 
-The `tailwind` property is used for tailwind configuration such as `theme`, `plugins` and `content`.
-
-You can use the `tailwind.config` property to add colors, animations and plugins to your registry item.
+The `tailwind` property is part of the registry format for items made for Tailwind v3. From `tailwind.config`, the CLI writes `plugins`, `theme.extend.keyframes` and `theme.extend.animation` into the CSS file, and nothing else. For colors, use `cssVars`.
 
 ```json title="registry-item.json" showLineNumbers
 {
@@ -325,9 +322,6 @@ You can use the `tailwind.config` property to add colors, animations and plugins
     "config": {
       "theme": {
         "extend": {
-          "colors": {
-            "brand": "hsl(var(--brand))"
-          },
           "keyframes": {
             "wiggle": {
               "0%, 100%": { "transform": "rotate(-3deg)" },
@@ -381,7 +375,7 @@ Use `css` to add new rules to the project's CSS file eg. `@layer base`, `@layer 
       }
     },
     "@layer components": {
-      "button": {
+      ".promo": {
         "background-color": "var(--color-primary)",
         "color": "var(--color-white)"
       }
@@ -409,7 +403,7 @@ Use `envVars` to add environment variables to your registry item.
 ```json title="registry-item.json" showLineNumbers
 {
   "envVars": {
-    "NEXT_PUBLIC_APP_URL": "http://localhost:4000",
+    "APP_URL": "http://localhost:4000",
     "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
     "OPENAI_API_KEY": ""
   }
@@ -445,12 +439,12 @@ The `font` property is required for `registry:font` items. It configures the fon
 | ------------ | ---------- | -------- | ----------------------------------------------------------------------------------------- |
 | `family`     | `string`   | Yes      | The CSS font-family value.                                                                |
 | `provider`   | `string`   | Yes      | The font provider. Currently only `google` is supported.                                  |
-| `import`     | `string`   | Yes      | The import name for the font from `next/font/google`.                                     |
+| `import`     | `string`   | Yes      | The name of the font with underscores (e.g., `JetBrains_Mono`). Part of the format.       |
 | `variable`   | `string`   | Yes      | The CSS variable name for the font (e.g., `--font-sans`, `--font-mono`).                  |
 | `weight`     | `string[]` | No       | Array of font weights to include.                                                         |
 | `subsets`    | `string[]` | No       | Array of font subsets to include.                                                         |
-| `selector`   | `string`   | No       | CSS selector to apply the font to. Defaults to `html`.                                    |
-| `dependency` | `string`   | No       | The npm package to install (e.g., `@fontsource-variable/inter`). |
+| `selector`   | `string`   | No       | CSS selector to apply the font to. Defaults to `html` for `--font-sans`, `--font-serif` and `--font-mono`. |
+| `dependency` | `string`   | No       | The npm package to install. Defaults to the Fontsource package of the font (e.g., `@fontsource-variable/inter`). |
 
 ### docs
 
@@ -474,7 +468,7 @@ Use `categories` to organize your registry item.
 
 ### meta
 
-Use `meta` to add additional metadata to your registry item. You can add any key/value pair that you want to be available to the registry item.
+Use `meta` to add additional metadata to your registry item. You can add any key/value pair that you want. The CLI does not use it.
 
 ```json title="registry-item.json" showLineNumbers
 {

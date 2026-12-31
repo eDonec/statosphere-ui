@@ -1,8 +1,8 @@
 import { IconCheck, IconChevronDown, IconCopy } from "@statosphere/ui/icons/tabler";
-import { ChatGpt, Claude, Markdown, Scira, V0 } from "./icons";
+import { ChatGpt, Claude, Markdown, Scira } from "./icons";
 
 const prompt = (base: string, url: string) =>
-  `${base}?q=${encodeURIComponent(`I'm looking at this StatoSphere UI documentation: ${url}.\nHelp me understand how to use it. Be ready to explain concepts, give examples, or help debug based on it.\n`)}`;
+  `${base}?q=${encodeURIComponent(`I'm looking at this StatoSphere UI documentation: ${url}.\nThe components are for StatoSphere, a compiler that turns JSX into plain HTML. They are not React components.\nHelp me understand how to use it. Be ready to explain concepts, give examples, or help debug based on it.\n`)}`;
 
 const item = "flex items-center gap-2 rounded-md px-2 py-1.5 text-sm text-foreground outline-none hover:bg-accent focus-visible:bg-accent [&_svg]:size-4 [&_svg]:text-muted-foreground";
 
@@ -35,9 +35,6 @@ export function CopyPage({ url, file }: { url: string; file: string }) {
       <div id={menu} popover="auto" class="inset-auto m-0 mt-1 w-52 rounded-lg border bg-popover p-1 text-popover-foreground [position-area:block-end_span-inline-start]">
         <a class={item} href={file} target="_blank" rel="noopener">
           <Markdown /> View as Markdown
-        </a>
-        <a class={item} href={prompt("https://v0.dev", url)} target="_blank" rel="noopener noreferrer">
-          <V0 /> Open in v0
         </a>
         <a class={item} href={prompt("https://chatgpt.com", url)} target="_blank" rel="noopener noreferrer">
           <ChatGpt /> Open in ChatGPT

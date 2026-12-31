@@ -220,7 +220,7 @@ function BadgeWithSpinner() {
 
 function BadgeAsLink() {
   return (
-    <Example title="asChild">
+    <Example title="render">
       <div class="flex flex-wrap gap-2 style-sera:gap-6">
         <Badge
           render={<a href="#">

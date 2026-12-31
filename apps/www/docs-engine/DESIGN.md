@@ -40,7 +40,7 @@ Parsed pages are kept in `node_modules/.cache/docs-engine/`. The key covers the 
 
 ## Writing a page
 
-Front matter needs `title` and `description`, a changelog entry also `date`, and `origin: shadcn/ui` when it is theirs. Add the page to the `meta.json` of its folder: a page that is missing there stops the build.
+Front matter needs `title` and `description`, and a changelog entry also `date`. Add the page to the `meta.json` of its folder: a page that is missing there stops the build.
 
 Parts: `Callout`, `Steps`, `Step`, `Tabs`, `CodeTabs`, `TabsList`, `TabsTrigger`, `TabsContent`, `LinkedCard`, `Image`, `Kbd`, `Button`, `Accordion` and its parts, `ComponentsList`, `ComponentPreview`, `ComponentSource`, `Install`.
 
@@ -48,7 +48,7 @@ Code blocks take `title="…"`, `showLineNumbers`, `{1,4-6}`, `/word/`, `collaps
 
 ## Checking the samples
 
-`node docs-engine/samples.ts [part of an address]`, in `apps/www`, writes every `ts` and `tsx` block that has an `import` or an `export` to a site of its own and runs `stato check` on it. `@/components/ui/x` is read as `@statosphere/ui/x`. A block that is not a whole module says `fragment` after its language. shadcn's changelog is left out, because its code is React.
+`node docs-engine/samples.ts [part of an address]`, in `apps/www`, writes every `ts` and `tsx` block that has an `import` or an `export` to a site of its own and runs `stato check` on it. `@/components/ui/x` is read as `@statosphere/ui/x`. A block that is not a whole module says `fragment` after its language.
 
 ## Markdown copies and pictures
 

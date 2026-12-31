@@ -1,15 +1,15 @@
 ---
 title: Typeset
-description: A styling system for HTML and rendered markdown, from blog posts to documentation. One CSS file you own.
+description: A styling system for HTML and rendered markdown, from blog posts to documentation, in one CSS file.
 ---
 
 You render markdown and get back plain unstyled HTML: headings, paragraphs, lists, and tables. So you style the elements one by one: font sizes, line heights, spacing.
 
-You do it for your blog. Then you do it again for the docs. Then again for the help center. Every time you're fighting the same thing: sizing and spacing.
+The blog, the docs and the help center each need it again, with other sizes and spacing.
 
-To fix this, shadcn created **shadcn/typeset**, and this is the same file. It's one CSS file that styles everything inside a `typeset` container. The file lives in your project, so you can change it directly when you need to.
+**Typeset** is one CSS file that styles everything inside a `typeset` container. It is the file of [shadcn/typeset](https://ui.shadcn.com/docs/typeset). Import it from the package, or copy it into your project to change it.
 
-A typeset is just a small preset class. You can have multiple typesets in your app, for different contexts.
+A typeset is a small preset class. You can have several in one site, for different contexts.
 
 ```css
 .typeset-docs {
@@ -22,22 +22,22 @@ A typeset is just a small preset class. You can have multiple typesets in your a
 }
 ```
 
+`--font-geist` and `--font-geist-mono` stand for fonts that you define yourself. The builder writes them for the fonts you pick.
+
 <Button href="/typeset" size="sm" className="mt-6">Build your typeset</Button>
 
 ---
 
 ## Principles
 
-These are shadcn's words, and we have nothing to add. We read a lot about type: scale ratios, tracking, kerning, optical sizing, measure, leading, the space above and below every element. We tried exposing all of it, and it was too much. Nobody wants to set a dozen variables to make markdown look right.
-
-So we sat down and condensed everything into three controls: size, leading, and flow. Everything else, heading sizes, list indents, the gap under a heading, the space around a rule, derives from them. Three controls. We called it rhythm.
+Typeset has three controls: size, leading and flow. Everything else derives from them: heading sizes, list indents, the gap under a heading, the space around a rule. Together they are the rhythm of the text.
 
 ---
 
 ## Features
 
 - **It fits its container.** Put it in a card and it follows the smaller type around it. Put it in an article and it scales up with the page. On smaller screens, it gets a small bump for readability.
-- **It uses your theme.** Colors, fonts, and radius come from your app. Dark mode follows the same tokens.
+- **It uses your theme.** Colors, fonts, and radius come from your site. Dark mode follows the same tokens.
 - **It's easy to tune.** Three values control the base size, line height, and space between blocks. Change them in a preset and the whole document follows.
 - **It works well with streaming.** When a new block arrives, Typeset doesn't make earlier blocks switch margins, borders, or styles.
 
@@ -93,7 +93,7 @@ The file includes defaults, so you can use `typeset` by itself. Most of the read
 - **`--typeset-leading`** sets the space between lines.
 - **`--typeset-flow`** sets the space between blocks. Headings and other elements derive their spacing from it.
 
-The font variables tell Typeset which families to use. Leave them alone and it follows your app. Colors and radius come from your theme too.
+The font variables tell Typeset which families to use. Leave them alone and it follows your site. Colors and radius come from your theme too.
 
 Typeset doesn't set a maximum width. Your layout owns that. The Measure control in the builder adds a `max-width` to the wrapper instead of hiding it in the stylesheet.
 
@@ -229,7 +229,7 @@ Text that is still streaming can grow and wrap normally. Typeset just avoids res
 
 ## Prior Art
 
-The `prose` class from `@tailwindcss/typography` is excellent at what it was built for: adding beautiful typographic defaults to plain HTML, including content rendered from Markdown or a CMS.
+The `prose` class from `@tailwindcss/typography` adds typographic defaults to plain HTML, including content rendered from Markdown or a CMS.
 
 Typeset takes a different approach with container-aware sizing, app theme tokens, presets for different contexts, and streaming stability. Here's where they differ:
 
@@ -240,6 +240,6 @@ Typeset takes a different approach with container-aware sizing, app theme tokens
 | Theming      | Prose color variables; scale baked in        | Your theme tokens, plus font and rhythm controls |
 | Overrides    | `prose-a:`, `prose-headings:` modifier API   | Plain utilities and CSS win                      |
 | Streaming    | No append-stability contract                 | Designed for stable appends                      |
-| Distribution | npm plugin, generated CSS                    | One CSS file you own                             |
+| Distribution | npm plugin, generated CSS                    | One CSS file, from the package or copied         |
 
 Typeset borrows the two best ideas from the plugin: the zero-specificity `:where()` guard pattern, and the escape-hatch class (`not-typeset`, in the spirit of `not-prose`).

@@ -4,17 +4,16 @@ import {
   CodeBlockLine,
 } from "@statosphere/ui/code-block"
 
-const code = `export default {
-  experimental: {
-    reactCompiler: true,
-    viewTransition: true,
-  },
-  images: {
-    remotePatterns: [{ hostname: "avatars.githubusercontent.com" }],
-  },
-}`
+const code = `import { defineConfig } from "statosphere"
 
-const highlighted = [2, 3]
+export default defineConfig({
+  site: "https://example.com",
+  speculation: true,
+  redirects: { "/movies/": "/films/" },
+  budgets: { component: 3000 },
+})`
+
+const highlighted = [3, 4]
 
 export default function CodeBlockHighlightedLines() {
   return (

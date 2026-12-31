@@ -1,9 +1,21 @@
 ---
 title: CLI
-description: Use the CLI to add components to your project.
+description: Use the CLI to set up a project and add components to it.
 ---
 
-The CLI is a port of the `shadcn` CLI: the same commands, the same flags and the same registry format, for a StatoSphere site. The package is `@statosphere/ui-cli`, and the program it installs is `stato-ui`.
+The CLI sets up a StatoSphere site for the components, and copies the source of each component into your project. Most projects need two commands:
+
+```bash
+npx @statosphere/ui-cli@latest init
+```
+
+```bash
+npx @statosphere/ui-cli@latest add button
+```
+
+If you import the components from the npm package `@statosphere/ui`, you do not need the CLI. [Installation](/docs/installation) compares the two ways.
+
+The package is `@statosphere/ui-cli`, and the program it installs is `stato-ui`. A registry is a place that the CLI takes components from. Without another one named, that is this site. The CLI is a port of the `shadcn` CLI, with most of its commands and flags and the same registry format.
 
 ## init
 
@@ -29,6 +41,8 @@ Arguments:
 
 Options:
   -t, --template <template>  the template to use. (site)
+  --monorepo                 scaffold a monorepo project.
+  --no-monorepo              skip the monorepo prompt.
   -p, --preset [name]        use a preset configuration
   -y, --yes                  skip confirmation prompt. (default: true)
   -d, --defaults             use default configuration: --template=site --preset=nova (default: false)
@@ -38,8 +52,6 @@ Options:
   -s, --silent               mute output. (default: false)
   --css-variables            use css variables for theming. (default: true)
   --no-css-variables         do not use css variables for theming.
-  --monorepo                 scaffold a monorepo project.
-  --no-monorepo              skip the monorepo prompt.
   --rtl                      enable RTL support.
   --no-rtl                   disable RTL support.
   --pointer                  enable pointer cursor for buttons.
@@ -54,6 +66,8 @@ The `create` command is an alias for `init`:
 ```bash
 npx @statosphere/ui-cli@latest create
 ```
+
+`--pointer` adds a rule to your CSS file that gives buttons the hand cursor. Neither `--pointer` nor `--rtl` is part of a preset code.
 
 ---
 
@@ -73,7 +87,7 @@ Usage: stato-ui add [options] [components...]
 add a component to your project
 
 Arguments:
-  components           name, url or local path to component
+  components           item addresses to add
 
 Options:
   -y, --yes            skip confirmation prompt. (default: false)
@@ -88,11 +102,15 @@ Options:
   -h, --help           display help for command
 ```
 
+An item address is the name of a component, a name in a [namespace](/docs/registry/namespace) such as `@acme/button`, a [GitHub address](/docs/registry/github), a URL or the path of a local JSON file.
+
+`add button --diff` shows how the file in your project differs from the one in the registry, and writes nothing. Your own changes show up too. The older `diff` command is deprecated.
+
 ---
 
 ## apply
 
-Use the `apply` command to apply a preset to an existing project.
+Use the `apply` command to apply a preset to an existing project. A preset is a style with its colors, fonts, icons and radius, written as a short code. You get one on the [create page](/create). It installs your UI components again in the style of the preset, and updates the theme, the fonts and the icons. Changes that you made in those components are overwritten. The RTL setting of the project stays as it is.
 
 ```bash
 npx @statosphere/ui-cli@latest apply a2r6bw
@@ -259,7 +277,7 @@ Usage: stato-ui view [options] <items...>
 view items from the registry
 
 Arguments:
-  items            the item names or URLs to view
+  items            item addresses to view
 
 Options:
   -c, --cwd <cwd>  the working directory. defaults to the current directory.
@@ -288,6 +306,12 @@ Or search multiple registries at once:
 npx @statosphere/ui-cli@latest search @statosphere @acme
 ```
 
+Without a registry, it searches the ones in your `components.json`:
+
+```bash
+npx @statosphere/ui-cli@latest search -q "button"
+```
+
 The `list` command is an alias for `search`:
 
 ```bash
@@ -297,19 +321,20 @@ npx @statosphere/ui-cli@latest list @acme
 **Options**
 
 ```bash
-Usage: stato-ui search|list [options] <registries...>
+Usage: stato-ui search|list [options] [registries...]
 
 search items from registries
 
 Arguments:
-  registries             the registry names or urls to search items from. Names
-                         must be prefixed with @.
+  registries             the registry addresses to search. Supports namespaces,
+                         GitHub sources and URLs. When omitted, searches all
+                         registries configured in components.json.
 
 Options:
   -c, --cwd <cwd>        the working directory. defaults to the current directory.
   -q, --query <query>    query string
   -t, --type <type>      filter by item type, e.g. ui, block, hook. Comma-separated for multiple.
-  -l, --limit <number>   maximum number of items to display per registry (default: "100")
+  -l, --limit <number>   maximum number of items to display (default: "100")
   -o, --offset <number>  number of items to skip (default: "0")
   --json                 output as JSON. (default: false)
   -h, --help             display help for command
@@ -347,6 +372,58 @@ To customize the output directory, use the `--output` option.
 
 ```bash
 npx @statosphere/ui-cli@latest build --output ./public/registry
+```
+
+---
+
+## registry add
+
+Use the `registry add` command to write registries into your `components.json`.
+
+```bash
+npx @statosphere/ui-cli@latest registry add @acme=https://acme.com/r/{name}.json
+```
+
+**Options**
+
+```bash
+Usage: stato-ui registry add [options] [registries...]
+
+add registries to your project
+
+Arguments:
+  registries       registries (@namespace) or registry URLs (@namespace=url)
+
+Options:
+  -c, --cwd <cwd>  the working directory. defaults to the current directory.
+  -s, --silent     mute output. (default: false)
+  -h, --help       display help for command
+```
+
+---
+
+## registry validate
+
+Use the `registry validate` command to check a registry of your own before you publish it. It reads the source files, so you do not have to run `build` first.
+
+```bash
+npx @statosphere/ui-cli@latest registry validate
+```
+
+**Options**
+
+```bash
+Usage: stato-ui registry validate [options] [registry]
+
+validate a stato-ui registry
+
+Arguments:
+  registry         registry address to validate. Supports registry.json paths and
+                   GitHub sources. (default: "./registry.json")
+
+Options:
+  -c, --cwd <cwd>  the working directory. defaults to the current directory.
+  -h, --help       display help for command
 ```
 
 ---
@@ -527,9 +604,31 @@ If no path is provided, the migration will transform all files in your `ui` dire
 
 ---
 
+## mcp
+
+Use the `mcp init` command to connect an AI assistant to the [MCP server](/docs/mcp). `mcp` alone starts the server. That is for the assistant to run.
+
+```bash
+npx @statosphere/ui-cli@latest mcp init --client claude
+```
+
+**Options**
+
+```bash
+Usage: stato-ui mcp init [options]
+
+Initialize MCP configuration for your client
+
+Options:
+  --client <client>  MCP client (claude, cursor, vscode, codex, opencode)
+  -h, --help         display help for command
+```
+
+---
+
 ## eject
 
-When you run `init`, the CLI adds `@import "@statosphere/ui-cli/tailwind.css"` to your global CSS file. This import provides shared Tailwind v4 utilities such as custom variants (`data-open:`, `data-closed:`, etc.) and accordion animations.
+When you run `init`, the CLI adds `@import "@statosphere/ui-cli/tailwind.css"` to your global CSS file. This import provides shared Tailwind v4 utilities such as custom variants (`data-open:`, `data-closed:`, etc.), the accordion animations, and the [scroll-fade](/docs/utils/scroll-fade) and [shimmer](/docs/utils/shimmer) utilities.
 
 Use the `eject` command to inline `@statosphere/ui-cli/tailwind.css` into your global CSS file and remove the `@statosphere/ui-cli` dependency from your project.
 
@@ -550,26 +649,28 @@ npx @statosphere/ui-cli@latest eject
 @import "@statosphere/ui-cli/tailwind.css";
 ```
 
-**After**
+**After**, shortened:
 
 ```css
 @import "tailwindcss";
 @import "tw-animate-css";
-/* ejected from @statosphere/ui-cli@1.0.0 */
+/* ejected from @statosphere/ui-cli@0.1.0 */
 @theme inline {
   @keyframes accordion-down {
     from {
       height: 0;
     }
     to {
-      height: var(--accordion-panel-height, auto);
+      height: var(
+        --radix-accordion-content-height,
+        var(--accordion-panel-height, auto)
+      );
     }
   }
 }
 
-@custom-variant data-open {
-  &:where([data-state="open"]),
-  &:where([data-open]:not([data-open="false"])) {
+@custom-variant data-checked {
+  &:where([data-state="checked"], [data-checked]:not([data-checked="false"]), [aria-checked="true"], [aria-checked="mixed"], input:checked:not(:indeterminate)) {
     @slot;
   }
 }
@@ -608,7 +709,7 @@ Options:
 
 ## Another registry address
 
-The commands that read our components take them from `https://ui.statosphere.dev/r`. When nothing answers there, they say so and change nothing. Set `REGISTRY_URL` in your shell to use a copy at another address:
+The commands that read the components of this site take them from `https://ui.statosphere.dev/r`. When nothing answers there, they say so and change nothing. Set `REGISTRY_URL` in your shell to use a copy at another address:
 
 ```bash
 REGISTRY_URL=http://localhost:3000/r npx @statosphere/ui-cli@latest add button

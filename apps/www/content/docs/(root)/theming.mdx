@@ -9,9 +9,9 @@ Want to build your theme visually? Use the [create page](/create) to preview col
 
 </Callout>
 
-We use and recommend CSS variables for theming.
+The components are themed with CSS variables.
 
-This gives you semantic theme tokens like `background`, `foreground`, and `primary` that components use by default. Override those tokens in your CSS to change the look of your app without rewriting component classes.
+This gives you semantic theme tokens like `background`, `foreground`, and `primary` that components use by default. Override those tokens in your CSS to change the look of your site without rewriting component classes.
 
 ```tsx /bg-background/ /text-foreground/
 <div class="bg-background text-foreground" />
@@ -37,7 +37,7 @@ Dark mode works by overriding the same tokens inside a `.dark` selector. See the
 
 ## Token Convention
 
-We use semantic background and foreground pairs. The base token controls the surface color and the `-foreground` token controls the text and icon color that sits on that surface.
+The tokens are semantic background and foreground pairs. The base token controls the surface color and the `-foreground` token controls the text and icon color that sits on that surface.
 
 <Callout className="mt-4">
 
@@ -87,7 +87,7 @@ These tokens live in your CSS file under `:root` and `.dark`.
 
 `--radius` is the base radius token for your theme.
 
-We derive a small radius scale from it so components can use consistent corner sizes while still sharing a single source of truth.
+A small radius scale is derived from it, so components can use consistent corner sizes while still sharing a single source of truth.
 
 ```css title="src/styles.css" showLineNumbers
 @theme inline {
@@ -143,13 +143,9 @@ The available base colors are: **Neutral**, **Stone**, **Zinc**, **Mauve**, **Ol
 
 ## Default Theme CSS
 
-`@statosphere/ui/styles/ui.css` holds the default `neutral` theme. The following is the whole of it. Copy what you want to change into your CSS file, after the import.
+This is the default `neutral` theme. With the npm package, `@statosphere/ui/styles/ui.css` holds it: copy only the variables you want to change into your CSS file, after the imports. With the CLI, `init` writes the values of your preset into your CSS file, and you change them there.
 
 ```css showLineNumbers collapsible title="src/styles.css"
-@import "tailwindcss";
-@import "@statosphere/ui/styles/ui.css";
-@import "@statosphere/ui/styles/style-nova.css";
-
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -213,11 +209,11 @@ The available base colors are: **Neutral**, **Stone**, **Zinc**, **Mauve**, **Ol
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -247,11 +243,11 @@ The available base colors are: **Neutral**, **Stone**, **Zinc**, **Mauve**, **Ol
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
   --sidebar: oklch(0.205 0 0);
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.488 0.243 264.376);

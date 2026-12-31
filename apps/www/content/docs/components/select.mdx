@@ -94,9 +94,12 @@ Add the `data-invalid` attribute to the `Field` component and the `aria-invalid`
 ```tsx showLineNumbers /data-invalid/ /aria-invalid/
 <Field data-invalid>
   <FieldLabel>Fruit</FieldLabel>
-  <SelectTrigger aria-invalid>
-    <SelectValue />
-  </SelectTrigger>
+  <Select items={items}>
+    <SelectTrigger aria-invalid>
+      <SelectValue />
+    </SelectTrigger>
+    <SelectContent>...</SelectContent>
+  </Select>
 </Field>
 ```
 
@@ -114,11 +117,11 @@ A part with `render` can be [another element](/docs/components#another-element).
 
 ### Select
 
-The root. A value may be a text, a number or an object. `null` is no choice. Two objects with the same `value`, or without one the same content, are one item. Base UI compares with `Object.is`. Give `isItemEqualToValue` to decide otherwise.
+The root. A value may be a text, a number or an object. `null` is no choice. Two objects with the same `value`, or without one the same content, are one item. Give `isItemEqualToValue` to decide otherwise.
 
 | Prop | Type | Default |
 | --- | --- | --- |
-| `items` | `{ label, value }[] \| Record<string, Children>` | - |
+| `items` | `{ label, value }[] \| Record<string, Children> \| { items: { label, value }[] }[]` | - |
 | `value` | `Value \| Value[] \| null` | - |
 | `defaultValue` | `Value \| Value[] \| null` | `null` |
 | `onValueChange` | `(value, event: Event) => void` | - |

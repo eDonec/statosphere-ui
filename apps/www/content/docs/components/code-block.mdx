@@ -109,8 +109,8 @@ A long title truncates. To link the title to a file, wrap `CodeBlockTitle` in an
 
 ```tsx showLineNumbers
 <CodeBlockHeader>
-  <a href="/files/route.ts">
-    <CodeBlockTitle>app/api/chat/route.ts</CodeBlockTitle>
+  <a href="/files/feed.json.ts">
+    <CodeBlockTitle>src/pages/feed.json.ts</CodeBlockTitle>
   </a>
 </CodeBlockHeader>
 ```
@@ -290,14 +290,14 @@ Pass `"ansi"` as the language to render the colors in terminal output. Without i
 
 ANSI colors do not carry from one line to the next.
 
-### Server Rendering
+### In a Component
 
-`highlightCode` is async and runs in the build, in any component without state of its own or with it.
+`highlightCode` is async and runs in the build. Any component can wait for it.
 
 ```tsx showLineNumbers fragment
 import { highlightCode } from "@statosphere/ui/lib/highlight-code"
 
-export async function ServerCode({ code }: { code: string }) {
+export async function HighlightedCode({ code }: { code: string }) {
   const lines = await highlightCode(code, "tsx")
 
   return (
@@ -334,7 +334,15 @@ export default (code: HTMLElement) => {
     for (const [index, tokens] of (lines ?? []).entries()) {
       if (tokens === shown?.[index]) continue
       const line = code.children[index] ?? code.appendChild(document.createElement("div"))
-      line.textContent = tokens.map((token) => token.content).join("")
+      line.replaceChildren(
+        ...tokens.map(({ content, style }) => {
+          const token = document.createElement("span")
+          token.className = "text-(--shiki-light) dark:text-(--shiki-dark)"
+          for (const [name, value] of Object.entries(style)) token.style.setProperty(name, value)
+          token.textContent = content
+          return token
+        }),
+      )
     }
     shown = lines
   }
@@ -393,7 +401,7 @@ Holds buttons at the end of the header. As a direct child of `CodeBlock`, it flo
 
 ### CodeBlockCopyButton
 
-A ghost icon button that copies `value` to the clipboard. It accepts the props of `Button`.
+A ghost icon button that copies `value` to the clipboard. It takes every attribute of a `<button>`, and:
 
 | Prop        | Type     | Default | Description                                |
 | ----------- | -------- | ------- | ------------------------------------------ |

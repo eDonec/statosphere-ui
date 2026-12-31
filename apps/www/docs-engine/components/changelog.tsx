@@ -2,7 +2,6 @@ import { changes, list } from "../changelog";
 import { Body } from "./body";
 import { IconRss } from "@statosphere/ui/icons/tabler";
 import { PageHead } from "./meta";
-import { Origin } from "./origin";
 import { Frame } from "./page";
 
 const latest = changes.slice(0, 5);
@@ -17,9 +16,11 @@ const Aside = () => (
         {meta.title}
       </a>
     ))}
-    <a href="#more-updates" class={link}>
-      More Updates
-    </a>
+    {older.length > 0 ? (
+      <a href="#more-updates" class={link}>
+        More Updates
+      </a>
+    ) : null}
   </nav>
 );
 
@@ -34,33 +35,34 @@ export const Changelog = () => (
         </a>
       </div>
       <p class="text-[1.05rem] text-muted-foreground sm:text-base sm:text-balance md:max-w-[80%]">
-        Latest updates and announcements. Entries marked shadcn/ui are the history of the original project, written by its team.
+        Latest updates and announcements.
       </p>
     </div>
     <div class="w-full flex-1 pb-16 sm:pb-0">
       {latest.map((page) => (
         <article class="mb-12 border-b pb-12">
           <h2 class="font-heading text-xl font-semibold tracking-tight">{page.meta.title}</h2>
-          <Origin page={page} />
           <div class="typeset mt-6 [&>*]:first:mt-0">
             <Body content={page.body} />
           </div>
         </article>
       ))}
-      <div id="more-updates" class="mb-24 scroll-mt-24">
-        <h2 class="mb-6 font-heading text-xl font-semibold tracking-tight">More Updates</h2>
-        <div class="grid auto-rows-fr gap-3 sm:grid-cols-2">
-          {older.map(({ url, meta }) => {
-            const [date, ...title] = meta.title.split(" - ");
-            return (
-              <a href={url} class="flex w-full flex-col rounded-2xl bg-surface px-4 py-3 text-surface-foreground transition-colors hover:bg-surface/80">
-                <span class="text-xs text-muted-foreground">{date}</span>
-                <span class="text-sm font-medium">{title.join(" - ")}</span>
-              </a>
-            );
-          })}
+      {older.length > 0 ? (
+        <div id="more-updates" class="mb-24 scroll-mt-24">
+          <h2 class="mb-6 font-heading text-xl font-semibold tracking-tight">More Updates</h2>
+          <div class="grid auto-rows-fr gap-3 sm:grid-cols-2">
+            {older.map(({ url, meta }) => {
+              const [date, ...title] = meta.title.split(" - ");
+              return (
+                <a href={url} class="flex w-full flex-col rounded-2xl bg-surface px-4 py-3 text-surface-foreground transition-colors hover:bg-surface/80">
+                  <span class="text-xs text-muted-foreground">{date}</span>
+                  <span class="text-sm font-medium">{title.join(" - ")}</span>
+                </a>
+              );
+            })}
+          </div>
         </div>
-      </div>
+      ) : null}
     </div>
   </Frame>
 );

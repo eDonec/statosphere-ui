@@ -1,6 +1,6 @@
 ---
 title: Skills
-description: Give your AI assistant deep knowledge of StatoSphere UI components, patterns, and best practices.
+description: Give your AI assistant the components, patterns and rules of StatoSphere UI.
 ---
 
 Skills give AI assistants like Claude Code project-aware context about StatoSphere UI. When installed, your AI assistant knows how to find, install, compose, and customize components using the correct APIs and patterns for your project.
@@ -13,7 +13,7 @@ For example, you can ask your AI assistant to:
 - _"Switch to --preset [CODE]"_
 - _"Can you add a hero from @acme?"_
 
-The skill reads your project's `components.json` and provides the assistant with your aliases, style, installed components and icon library so it can generate correct code on the first try.
+The skill reads your project's `components.json` and provides the assistant with your aliases, style, installed components and icon library so it can write code that fits your project.
 
 ---
 
@@ -35,11 +35,11 @@ The skill provides your AI assistant with the following knowledge:
 
 ### Project Context
 
-On every interaction, the skill runs `npx @statosphere/ui-cli info --json` to get your project's configuration: framework, Tailwind version, aliases, style, icon library, installed components, and resolved file paths.
+On every interaction, the skill runs `npx @statosphere/ui-cli@latest info --json` to get your project's configuration: framework, Tailwind version, aliases, style, icon library, installed components, and resolved file paths.
 
 ### CLI Commands
 
-Full reference for all CLI commands: `init`, `add`, `search`, `view`, `docs`, `diff`, `info`, and `build`. Includes flags, dry-run mode, smart merge workflows, presets, and templates.
+Full reference for the CLI commands, such as `init`, `add`, `apply`, `search`, `view`, `docs`, `info`, `build` and `migrate`. Includes flags, dry-run mode, smart merge workflows, presets, and templates.
 
 ### Theming and Customization
 
@@ -58,9 +58,9 @@ Setup and tools for the StatoSphere UI MCP server, which lets AI assistants sear
 ## How It Works
 
 1. **Project detection**: The skill activates when it finds a `components.json` file in your project.
-2. **Context injection**: It runs `npx @statosphere/ui-cli info --json` to read your project configuration and injects the result into the assistant's context.
+2. **Context injection**: It runs `npx @statosphere/ui-cli@latest info --json` to read your project configuration and injects the result into the assistant's context.
 3. **Pattern enforcement**: The assistant follows the composition rules: `FieldGroup` for forms, `ToggleGroup` for option sets, semantic colors, and `$state` where React code would have hooks.
-4. **Component discovery**: The assistant uses `npx @statosphere/ui-cli docs`, `npx @statosphere/ui-cli search`, or MCP tools to find components and their documentation before generating code.
+4. **Component discovery**: The assistant uses the `docs` and `search` commands of the CLI, or MCP tools to find components and their documentation before generating code.
 
 For StatoSphere itself there is nothing to install: `npx statosphere guide` prints its documentation in the terminal, and an assistant can read it there.
 

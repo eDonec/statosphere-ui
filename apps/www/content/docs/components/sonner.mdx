@@ -1,13 +1,13 @@
 ---
 title: Sonner
-description: An opinionated toast component, after the one of Emil Kowalski.
+description: A toast component with the look and the API of Sonner.
 ---
 
 <ComponentPreview name="sonner-demo" />
 
 ## About
 
-Sonner is built and maintained by [emilkowalski](https://twitter.com/emilkowalski). This is a port of [his library](https://sonner.emilkowal.ski) and of its styles, with the same API, and does not load it.
+The look and the API follow [Sonner](https://sonner.emilkowal.ski) by Emil Kowalski. The code is this port's own and does not load that library.
 
 ## Installation
 
@@ -89,8 +89,6 @@ export function CustomToast() {
 
 ## API Reference
 
-The names and the defaults are those of the [Sonner API Reference](https://sonner.emilkowal.ski/getting-started). `className` is `class` here, and `descriptionClassName` is `descriptionClass`.
-
 ### Toaster
 
 | Prop | Type | Default |
@@ -131,6 +129,6 @@ The names and the defaults are those of the [Sonner API Reference](https://sonne
 | `action`, `cancel` | `{ label, onClick }`, or an element |
 | `icon` | An element |
 | `closeButton`, `dismissible`, `richColors`, `invert`, `unstyled` | `boolean` |
-| `class`, `classNames`, `style` | The look of the toast and of its parts |
+| `class`, `descriptionClass`, `classNames`, `style` | The look of the toast and of its parts |
 | `toasterId` | The `id` of the `Toaster` that shows it |
 | `onDismiss`, `onAutoClose` | `(toast) => void` |

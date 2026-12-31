@@ -38,7 +38,7 @@ Tooltip
 └── TooltipContent
 ```
 
-A `TooltipProvider` around a group of tooltips is optional. In one, a tooltip opens at once when another of the group was open a moment before.
+A `TooltipProvider` around a group of tooltips is optional. It sets the delays for all of them, and opens them at once unless you give it a `delay`. With a `delay`, a tooltip still opens at once when another of the group was open a moment before.
 
 ## In a List
 
@@ -102,7 +102,7 @@ With `open` the page says whether it is open, and `onOpenChange` is where it hea
 
 ### TooltipTrigger
 
-A `<button>`, or the element in `render`. The delays are in milliseconds. In a `TooltipProvider` they are the ones of the provider, outside of one the tooltip waits 600. One outside of its `Tooltip` takes the same `handle`. `payload` is for a popup that several triggers share: a function between the tags of the root gets the payload of the trigger that opened it, as in `{({ payload }) => <TooltipContent>…</TooltipContent>}`.
+A `<button>`, or the element in `render`. The delays are in milliseconds. Without a `delay` of its own, a trigger takes the one of its `TooltipProvider`, or waits 600 outside of one. One outside of its `Tooltip` takes the same `handle`. `payload` is for a popup that several triggers share: a function between the tags of the root gets the payload of the trigger that opened it, as in `{({ payload }) => <TooltipContent>…</TooltipContent>}`.
 
 | Prop | Type | Default |
 | --- | --- | --- |

@@ -18,7 +18,6 @@ export interface Meta {
   title: string;
   description: string;
   date?: string;
-  origin?: string;
   links?: { doc?: string; api?: string };
 }
 

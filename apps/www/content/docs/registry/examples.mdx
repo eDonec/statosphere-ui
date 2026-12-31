@@ -401,7 +401,7 @@ file `type`.
 
 ### Custom font
 
-A `registry:font` item installs a Google Font. The `font` field is required and configures the font family, provider, import name, and CSS variable.
+A `registry:font` item installs a font from its [Fontsource](https://fontsource.org) npm package. The `font` field is required and configures the font family, provider, import name, and CSS variable.
 
 ```json title="font-inter.json" showLineNumbers
 {
@@ -491,12 +491,12 @@ The `config` field accepts the following properties (all optional):
 | -------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------- |
 | `style`              | `string`                                                                     | The style name for the base.                                    |
 | `iconLibrary`        | `string`                                                                     | The icon library to use (e.g. `lucide`).                        |
-| `rsc`                | `boolean`                                                                    | Read for compatibility. There are no server components here.     |
-| `tsx`                | `boolean`                                                                    | Whether to use TypeScript. Defaults to `true`.                  |
+| `rsc`                | `boolean`                                                                    | Part of the shared format. It changes nothing here.              |
+| `tsx`                | `boolean`                                                                    | Leave it `true`: the components are TypeScript.                  |
 | `rtl`                | `boolean`                                                                    | Whether to enable right-to-left support. Defaults to `false`.   |
 | `menuColor`          | `"default" \| "inverted" \| "default-translucent" \| "inverted-translucent"` | The menu color scheme. Defaults to `"default"`.                 |
 | `menuAccent`         | `"subtle" \| "bold"`                                                         | The menu accent style. Defaults to `"subtle"`.                  |
-| `tailwind.baseColor` | `string`                                                                     | The base color name (e.g. `neutral`, `slate`, `zinc`).          |
+| `tailwind.baseColor` | `string`                                                                     | The base color name (e.g. `neutral`, `stone`, `zinc`).          |
 | `tailwind.css`       | `string`                                                                     | Path to the Tailwind CSS file.                                  |
 | `tailwind.prefix`    | `string`                                                                     | A prefix to add to all Tailwind classes.                        |
 | `aliases.components` | `string`                                                                     | Import alias for components.                                    |
@@ -518,7 +518,7 @@ The `config` field accepts the following properties (all optional):
       "baseColor": "neutral"
     }
   },
-  "dependencies": ["@statosphere/ui", "tw-animate-css"],
+  "dependencies": ["cn", "tw-animate-css"],
   "registryDependencies": ["utils", "font-inter"],
   "cssVars": {
     "light": {
@@ -562,7 +562,7 @@ Use `extends: none` to create a base that doesn't extend StatoSphere UI defaults
     "style": "my-design-system",
     "iconLibrary": "lucide",
     "tailwind": {
-      "baseColor": "slate"
+      "baseColor": "stone"
     }
   },
   "dependencies": ["cn", "tw-animate-css"],
@@ -716,10 +716,10 @@ Add custom theme variables to the `theme` object.
   "type": "registry:component",
   "css": {
     "@layer components": {
-      "card": {
+      ".custom-card": {
         "background-color": "var(--color-white)",
-        "border-radius": "var(--rounded-lg)",
-        "padding": "var(--spacing-6)",
+        "border-radius": "var(--radius-lg)",
+        "padding": "calc(var(--spacing) * 6)",
         "box-shadow": "var(--shadow-xl)"
       }
     }
@@ -753,10 +753,8 @@ Add custom theme variables to the `theme` object.
   "type": "registry:component",
   "css": {
     "@utility scrollbar-hidden": {
-      "scrollbar-hidden": {
-        "&::-webkit-scrollbar": {
-          "display": "none"
-        }
+      "&::-webkit-scrollbar": {
+        "display": "none"
       }
     }
   }
@@ -891,13 +889,11 @@ When you add multiple plugins, they are automatically grouped together and dedup
   "type": "registry:item",
   "dependencies": [
     "@tailwindcss/typography",
-    "@tailwindcss/forms",
-    "tw-animate-css"
+    "@tailwindcss/forms"
   ],
   "css": {
     "@plugin \"@tailwindcss/typography\"": {},
-    "@plugin \"@tailwindcss/forms\"": {},
-    "@plugin \"tw-animate-css\"": {}
+    "@plugin \"@tailwindcss/forms\"": {}
   }
 }
 ```
@@ -913,10 +909,9 @@ When using both `@import` and `@plugin` directives, imports are placed first, fo
   "type": "registry:item",
   "dependencies": ["@tailwindcss/typography", "tw-animate-css"],
   "css": {
-    "@import \"tailwindcss\"": {},
+    "@import \"tw-animate-css\"": {},
     "@import url(\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap\")": {},
     "@plugin \"@tailwindcss/typography\"": {},
-    "@plugin \"tw-animate-css\"": {},
     "@layer base": {
       "body": {
         "font-family": "Inter, sans-serif"
@@ -966,7 +961,7 @@ You can add environment variables using the `envVars` field.
   "name": "custom-item",
   "type": "registry:item",
   "envVars": {
-    "NEXT_PUBLIC_APP_URL": "http://localhost:4000",
+    "APP_URL": "http://localhost:4000",
     "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
     "OPENAI_API_KEY": ""
   }
@@ -983,13 +978,13 @@ Environment variables are added to the `.env.local` or `.env` file. Existing var
 
 ## Universal Items
 
-As of `2.9.0`, you can create universal items that can be installed without framework detection or components.json.
+You can create universal items that can be installed without framework detection or components.json.
 
-To make an item universal i.e framework agnostic, all the files in the item must have an explicit target.
+An item is universal when its type is `registry:item` or `registry:file`, and every file in it has an explicit `target` and one of these two types.
 
 Here's an example of a registry item that installs custom Cursor rules for _python_:
 
-```json title=".cursor/rules/custom-python.mdc" showLineNumbers {9}
+```json title="python-rules.json" showLineNumbers {9}
 {
   "$schema": "https://ui.statosphere.dev/schema/registry-item.json",
   "name": "python-rules",
@@ -1005,18 +1000,18 @@ Here's an example of a registry item that installs custom Cursor rules for _pyth
 }
 ```
 
-Here's another example for installing a custom ESLint config:
+Here's another example for installing an editor config:
 
-```json title=".eslintrc.json" showLineNumbers {9}
+```json title="my-editor-config.json" showLineNumbers {9}
 {
   "$schema": "https://ui.statosphere.dev/schema/registry-item.json",
-  "name": "my-eslint-config",
+  "name": "my-editor-config",
   "type": "registry:item",
   "files": [
     {
-      "path": "/path/to/your/registry/custom-eslint.json",
+      "path": "/path/to/your/registry/editorconfig",
       "type": "registry:file",
-      "target": "~/.eslintrc.json",
+      "target": "~/.editorconfig",
       "content": "..."
     }
   ]
@@ -1039,9 +1034,9 @@ You can also have a universal item that installs multiple files:
       "content": "..."
     },
     {
-      "path": "/path/to/file-02.vue",
+      "path": "/path/to/file-02.md",
       "type": "registry:file",
-      "target": "~/pages/file-02.vue",
+      "target": "~/docs/file-02.md",
       "content": "..."
     }
   ]

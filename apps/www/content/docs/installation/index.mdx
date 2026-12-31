@@ -1,9 +1,25 @@
 ---
 title: Installation
-description: How to install dependencies and structure your app.
+description: Add the components to a new site or to one you already have.
 ---
 
-Choose the setup that matches your starting point.
+The components are for sites built with [StatoSphere](https://www.statosphere.dev), a compiler that turns JSX and TypeScript into plain HTML. For a React app, use [shadcn/ui](https://ui.shadcn.com/docs/installation), the project that these components are ported from.
+
+## CLI or package
+
+There are two ways to use the components. If you are not sure, take the CLI.
+
+| | CLI | npm package |
+| --- | --- | --- |
+| Where the components are | Files in your project, in `src/components/ui` | In `node_modules` |
+| To change one | Edit its file | Pass classes and props, or wrap it |
+| To update | `add` with `--diff` shows the differences, and you decide | Update the package |
+| Import | `@/components/ui/button` | `@statosphere/ui/button` |
+| How to start | `npx @statosphere/ui-cli@latest init` | [Manual Installation](/docs/installation/manual) |
+
+The two are set up differently in your CSS file, so start with the steps of one of them. You can [use both in one site](/docs/installation/manual#use-both-ways) later.
+
+The steps below are for the CLI. Choose the one that matches your starting point.
 
 <div className="mt-6 grid gap-4 sm:grid-cols-3 sm:gap-6">
   <LinkedCard
@@ -12,7 +28,7 @@ Choose the setup that matches your starting point.
   >
     <div className="font-medium">Use the create page</div>
     <div className="leading-relaxed text-muted-foreground">
-      Build your preset visually and generate a setup command.
+      Choose the look on a page, and copy a setup command.
     </div>
   </LinkedCard>
   <LinkedCard href="#use-cli" className="items-start gap-1 p-6 text-sm md:p-6">
@@ -32,12 +48,12 @@ Choose the setup that matches your starting point.
   </LinkedCard>
 </div>
 
-You need Node 22 or later.
+You need Node 22.18 or later.
 
 <div id="use-create" className="scroll-mt-24" />
 ## Use the create page
 
-Build your preset visually, preview your choices, and generate a setup command.
+A preset is a style with its colors, fonts, icons and radius. Choose one on the create page, see it on real components, and copy the command that sets up your site with it.
 
 <Button href="/create" size="sm" className="mt-6">Open the create page</Button>
 
@@ -73,8 +89,6 @@ In a StatoSphere site with Tailwind CSS, run the same command. It finds your CSS
 npx @statosphere/ui-cli@latest init
 ```
 
-To set everything up by hand, or to use the components from the npm package without copying them, follow [Manual Installation](/docs/installation/manual).
-
 ### Use the colors of the theme
 
 If the site comes from `create-stato-site` with Tailwind CSS, it has a dark layout with colors of its own, and `init` leaves it as it is. Give the page the colors of your theme:
@@ -95,7 +109,19 @@ In the CSS file, `color-scheme` is `dark` for the starter. Make it `light`:
 
 The header and the footer are the starter's too. Take them out, or write `text-muted-foreground` for `text-quiet`, `text-foreground` for `text-ink` and `border-border` for `border-line`.
 
-## Choose Your Framework
+### If pnpm gives an older StatoSphere
+
+pnpm does not take a version that is younger than a day while an older one fits. On the day of a release, a site from `create-stato-site` can therefore start with the StatoSphere before it, and `init` stops and says that `@statosphere/ui` needs a later one. `@latest` does not help there. Name the version, in the folder of the site, and run `init` again:
+
+```bash
+pnpm add "statosphere@^0.11.0"
+```
+
+### By hand
+
+To set everything up by hand, or to use the components from the npm package without copying them, follow [Manual Installation](/docs/installation/manual).
+
+## Beside another framework
 
 The components are StatoSphere source code. They cannot be imported into a React, Vue or Svelte component. But what a StatoSphere site builds is plain files, and those can stand beside any app: the marketing pages, the docs or the blog of a product whose app is made with something else.
 
@@ -118,4 +144,4 @@ The components are StatoSphere source code. They cannot be imported into a React
   </LinkedCard>
 </div>
 
-For Vite, React Router, TanStack Start, Remix or Gatsby, use [shadcn/ui](https://ui.shadcn.com/docs/installation) itself. It is made for them.
+For components inside a React app, made with Vite, React Router, TanStack Start, Remix or Gatsby for example, use [shadcn/ui](https://ui.shadcn.com/docs/installation).

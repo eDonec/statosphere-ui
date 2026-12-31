@@ -3,12 +3,12 @@ import { Separator } from "@statosphere/ui/separator";
 
 const translations = {
   en: {
-    title: "shadcn/ui",
+    title: "StatoSphere UI",
     subtitle: "The Foundation for your Design System",
     description: "A set of beautifully designed components that you can customize, extend, and build on.",
   },
   ar: {
-    title: "shadcn/ui",
+    title: "StatoSphere UI",
     subtitle: "الأساس لنظام التصميم الخاص بك",
     description: "مجموعة من المكونات المصممة بشكل جميل يمكنك تخصيصها وتوسيعها والبناء عليها.",
   },

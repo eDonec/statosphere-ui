@@ -7,7 +7,7 @@ description: A carousel with motion and swipe.
 
 ## About
 
-The carousel follows the [Embla Carousel](https://www.embla-carousel.com/): it has the options, the events and the methods of its API, and is written for this port. Without script the slides are a row that scrolls and snaps.
+The options, the methods and the events of the carousel follow [Embla Carousel](https://www.embla-carousel.com/). The code is this port's own. Without script the slides are a row that scrolls and snaps.
 
 ## Installation
 
@@ -72,7 +72,7 @@ To set the size of the items, you can use the `basis` utility class on the `<Car
 
 <ComponentPreview name="carousel-size" />
 
-```tsx showLineNumbers {4-6}
+```tsx showLineNumbers {3-5}
 <Carousel>
   <CarouselContent>
     <CarouselItem class="basis-1/3">...</CarouselItem>
@@ -82,7 +82,7 @@ To set the size of the items, you can use the `basis` utility class on the `<Car
 </Carousel>
 ```
 
-```tsx showLineNumbers {4-6}
+```tsx showLineNumbers {3-5}
 <Carousel>
   <CarouselContent>
     <CarouselItem class="md:basis-1/2 lg:basis-1/3">...</CarouselItem>
@@ -94,26 +94,26 @@ To set the size of the items, you can use the `basis` utility class on the `<Car
 
 ## Spacing
 
-To set the spacing between the items, we use a `pl-[VALUE]` utility on the `<CarouselItem />` and a negative `-ml-[VALUE]` on the `<CarouselContent />`.
+To set the spacing between the items, use a `ps-[VALUE]` utility on the `<CarouselItem />` and a negative `-ms-[VALUE]` on the `<CarouselContent />`. The default is `4`.
 
 <ComponentPreview name="carousel-spacing" />
 
-```tsx showLineNumbers /-ml-4/ /pl-4/
+```tsx showLineNumbers /-ms-2/ /ps-2/
 <Carousel>
-  <CarouselContent class="-ml-4">
-    <CarouselItem class="pl-4">...</CarouselItem>
-    <CarouselItem class="pl-4">...</CarouselItem>
-    <CarouselItem class="pl-4">...</CarouselItem>
+  <CarouselContent class="-ms-2">
+    <CarouselItem class="ps-2">...</CarouselItem>
+    <CarouselItem class="ps-2">...</CarouselItem>
+    <CarouselItem class="ps-2">...</CarouselItem>
   </CarouselContent>
 </Carousel>
 ```
 
-```tsx showLineNumbers /-ml-2/ /pl-2/ /md:-ml-4/ /md:pl-4/
+```tsx showLineNumbers /-ms-2/ /ps-2/ /md:-ms-4/ /md:ps-4/
 <Carousel>
-  <CarouselContent class="-ml-2 md:-ml-4">
-    <CarouselItem class="pl-2 md:pl-4">...</CarouselItem>
-    <CarouselItem class="pl-2 md:pl-4">...</CarouselItem>
-    <CarouselItem class="pl-2 md:pl-4">...</CarouselItem>
+  <CarouselContent class="-ms-2 md:-ms-4">
+    <CarouselItem class="ps-2 md:ps-4">...</CarouselItem>
+    <CarouselItem class="ps-2 md:ps-4">...</CarouselItem>
+    <CarouselItem class="ps-2 md:ps-4">...</CarouselItem>
   </CarouselContent>
 </Carousel>
 ```
@@ -136,7 +136,7 @@ Use the `orientation` prop to set the orientation of the carousel.
 
 ## Options
 
-You can pass options to the carousel using the `opts` prop. See the [Embla Carousel docs](https://www.embla-carousel.com/api/options/) for more information.
+You can pass options to the carousel using the `opts` prop. See [Options](#carousel-options) for the list.
 
 ```tsx showLineNumbers {2-5}
 <Carousel
@@ -157,11 +157,9 @@ You can pass options to the carousel using the `opts` prop. See the [Embla Carou
 
 Use the `onApi` prop to get an instance of the carousel API. It is called once, when the carousel has started.
 
-It is `setApi` in shadcn/ui. The name is another one here because the function changes the state of your page, and StatoSphere allows that only for a function named for an event.
-
 <ComponentPreview name="carousel-api" previewClassName="sm:h-[32rem]" />
 
-```tsx showLineNumbers {1-5,12-19}
+```tsx showLineNumbers {1-5,13-19}
 import {
   Carousel,
   CarouselContent,
@@ -199,11 +197,11 @@ export function Example() {
 
 You can listen to events using the api instance from `onApi`.
 
-```tsx showLineNumbers {4-8}
+```tsx showLineNumbers {2-6}
 <Carousel
   onApi={(api) => {
     api.on("select", () => {
-      // Do something on select.
+      console.log(api.selectedScrollSnap())
     })
   }}
 >
@@ -215,7 +213,7 @@ You can listen to events using the api instance from `onApi`.
 </Carousel>
 ```
 
-See the [Embla Carousel docs](https://www.embla-carousel.com/api/events/) for more information on using events.
+See [Events](#carousel-events) for the list.
 
 ## Plugins
 
@@ -241,7 +239,17 @@ export function Example() {
 }
 ```
 
-A plugin is a [behaviour](https://www.statosphere.dev/docs/) with its options. The code of a plugin is in the page only when you use it.
+A plugin is a [behaviour](https://www.statosphere.dev/docs/) with its options. The code of a plugin is in the page only when you use it. `autoplay` takes:
+
+| Option | Type | Default |
+| --- | --- | --- |
+| `delay` | `number`, in milliseconds | `4000` |
+| `jump` | `boolean` | `false` |
+| `playOnInit` | `boolean` | `true` |
+| `stopOnFocusIn` | `boolean` | `true` |
+| `stopOnInteraction` | `boolean` | `true` |
+| `stopOnMouseEnter` | `boolean` | `false` |
+| `stopOnLastSnap` | `boolean` | `false` |
 
 <ComponentPreview name="carousel-plugin" previewClassName="sm:h-[32rem]" />
 
@@ -295,6 +303,62 @@ Take the props of [Button](/docs/components/button). They are disabled at the fi
 | `size` | `ButtonProps["size"]` | `"icon-sm"` |
 | `disabled` | `boolean \| null` | `null` |
 
-### Options and methods
+### Carousel options
 
-See the [Embla Carousel docs](https://www.embla-carousel.com/api/) for what each option and method does. `opts` is written into the page, so its values are numbers, strings, booleans and arrays, and not functions.
+`opts` is written into the page, so its values are numbers, strings, booleans and arrays, and not functions. The axis follows `orientation`.
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `active` | `boolean` | `true` | `false` turns the carousel off. |
+| `align` | `"start" \| "center" \| "end"` | `"center"` | Where a slide stops in the view. |
+| `breakpoints` | `Record<string, options>` | `{}` | Options for a media query, such as `{ "(min-width: 768px)": { loop: false } }`. |
+| `container` | `string` | - | A selector for the element that holds the slides. |
+| `containScroll` | `false \| "trimSnaps" \| "keepSnaps"` | `"trimSnaps"` | Leaves no empty space before the first slide and after the last. `"keepSnaps"` keeps the stops that this makes equal. |
+| `direction` | `"ltr" \| "rtl"` | `"ltr"` | The direction of the text. |
+| `dragFree` | `boolean` | `false` | Lets the slides glide on after a drag, without a stop at one of them. |
+| `dragThreshold` | `number` | `10` | The pixels after which a press is a drag and not a click. |
+| `duration` | `number` | `25` | How long a scroll takes. A smaller number is faster. It is not in milliseconds. |
+| `inViewThreshold` | `number \| number[]` | `0` | The share of a slide that has to be seen for `slidesInView`, from `0` to `1`. |
+| `loop` | `boolean` | `false` | Goes on with the first slide after the last. |
+| `skipSnaps` | `boolean` | `false` | Lets a strong swipe pass more than one stop. |
+| `slides` | `string` | - | A selector for the slides. |
+| `slidesToScroll` | `number \| "auto"` | `1` | The slides of one step. `"auto"` takes as many as fit in the view. |
+| `startIndex` | `number` | `0` | The stop to start at. |
+| `watchDrag` | `boolean` | `true` | Answers the pointer. |
+| `watchFocus` | `boolean` | `true` | Scrolls to a slide that gets the focus with Tab. |
+| `watchResize` | `boolean` | `true` | Measures again when a size changes. |
+| `watchSlides` | `boolean` | `true` | Measures again when slides come or go. |
+
+### Carousel methods
+
+The `api` that `onApi` gets. A stop is a place where the carousel comes to rest, counted from `0`.
+
+| Method | What it does |
+| --- | --- |
+| `scrollNext(jump?)`, `scrollPrev(jump?)` | Scrolls one step. With `true` it goes there at once |
+| `scrollTo(index, jump?)` | Scrolls to a stop |
+| `canScrollNext()`, `canScrollPrev()` | Whether there is a stop to scroll to |
+| `selectedScrollSnap()`, `previousScrollSnap()` | The index of the stop now, and of the one before |
+| `scrollSnapList()` | The places of all stops |
+| `scrollProgress()` | How far it is scrolled, from `0` to `1` |
+| `slidesInView()`, `slidesNotInView()` | The indexes of the slides that are seen, and of the others |
+| `rootNode()`, `containerNode()`, `slideNodes()` | The elements |
+| `on(event, listener)`, `off(event, listener)` | Adds and removes a listener. It gets the `api` and the name of the event |
+| `emit(event)` | Calls the listeners of an event |
+| `plugins()` | The plugins by name |
+| `reInit(options?, plugins?)` | Starts again, with changed options |
+| `destroy()` | Ends the carousel |
+
+### Carousel events
+
+| Event | When |
+| --- | --- |
+| `init`, `reInit`, `destroy` | The carousel has started, started again or ended |
+| `select` | Another stop is chosen |
+| `scroll` | The carousel moves |
+| `settle` | It has come to rest |
+| `slidesInView` | The slides that are seen have changed |
+| `slidesChanged` | Slides came or went |
+| `resize` | A size has changed |
+| `pointerDown`, `pointerUp` | A press on the carousel begins and ends |
+| `slideFocusStart`, `slideFocus` | A slide gets the focus with Tab, before and after the scroll to it |

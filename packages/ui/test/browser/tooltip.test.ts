@@ -32,6 +32,21 @@ test.describe("Tooltip", () => {
     await expect(button(page, "Tip")).not.toHaveAttribute("data-popup-open");
   });
 
+  test("opens under a pointer that came to its trigger before the script", async ({ page }) => {
+    let arrive = (): void => {};
+    const here = new Promise<void>((done) => (arrive = done));
+    await page.route("**/*.js", async (route) => {
+      await here;
+      await route.continue();
+    });
+    await page.goto("/tooltip/Basic/", { waitUntil: "commit" });
+    await button(page, "Tip").hover();
+    arrive();
+    await expect(tip(page)).toBeVisible();
+    await away(page);
+    await expect(tip(page)).toBeHidden();
+  });
+
   test("opens at once on focus from the keyboard and closes on blur", async ({ page, visit, browserName }) => {
     await visit("tooltip/Alone");
     await page.keyboard.press(tab(browserName));

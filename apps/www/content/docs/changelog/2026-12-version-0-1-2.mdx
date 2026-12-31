@@ -59,7 +59,7 @@ In the style `sera`, add `label` as well.
 
 - **Item:** in an `ItemGroup` it is an item of the list for a screen reader, also when it is a link. If you wrote a `<div role="listitem">` around it, remove that.
 - **InputOTP:** with a `pattern` that takes letters, a phone shows the keyboard with letters. An `inputmode` of your own wins.
-- **Combobox:** a mouse opens the list when its button goes down on the input, not when it comes up. A press on the input can go on to an item and choose it on release. With `modal`, the input stays in reach while the list is open. If your page keeps the list closed with `preventDefault()` in `onClick` of the input, move that to `onMouseDown`. `element.click()` from a script no longer opens the list.
+- **Combobox:** a mouse opens the list when its button goes down on the input, not when it comes up. A press on the input can go on to an item and choose it on release. Firefox keeps such a drag in the input, here as with shadcn/ui. With `modal`, the input stays in reach while the list is open. If your page keeps the list closed with `preventDefault()` in `onClick` of the input, move that to `onMouseDown`. `element.click()` from a script no longer opens the list.
 - **Tooltip, Hover Card:** they open when the pointer came to the trigger before the script of the page had started.
 - **FieldError:** `errors` takes a list that is `readonly`, such as the issues of a schema library.
 - **CodeBlockCopyButton:** it takes `render` and `nativeButton`, as `Button` does.

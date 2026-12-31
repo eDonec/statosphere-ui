@@ -4,10 +4,10 @@ import { createRequire } from "node:module";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build, type Metafile } from "esbuild";
+import { readTailwindCss } from "./tailwind.ts";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const dist = join(root, "dist");
-const styles = join(root, "../ui/src/styles");
 const BROWSER_ENTRIES = ["preset", "schema"];
 const entries = ["index", "icons", "mcp", "preset", "registry", "schema", "utils"];
 
@@ -51,10 +51,7 @@ for (const name of BROWSER_ENTRIES) {
   });
 }
 
-writeFileSync(
-  join(dist, "tailwind.css"),
-  `${["tailwind.css", "checks.css"].map((file) => readFileSync(join(styles, file), "utf8").trim()).join("\n\n")}\n`,
-);
+writeFileSync(join(dist, "tailwind.css"), readTailwindCss());
 cpSync(join(root, "schema"), join(dist, "schema"), { recursive: true });
 writeFileSync(
   join(dist, "THIRD-PARTY-LICENSES.txt"),

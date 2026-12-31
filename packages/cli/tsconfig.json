@@ -15,5 +15,5 @@
     "noEmit": true
   },
   "include": ["src", "test", "scripts"],
-  "exclude": ["test/fixtures", "test/cli/fixtures"]
+  "exclude": ["test/fixtures", "test/cli/fixtures", "test/look/pages"]
 }

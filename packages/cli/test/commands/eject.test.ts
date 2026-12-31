@@ -10,6 +10,7 @@ import { getPackageManager } from "../../src/get-package-manager.ts"
 import { execa } from "../../src/run.ts"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
+import { readTailwindCss } from "../../scripts/tailwind.ts"
 import { runEject, TAILWIND_IMPORT } from "../../src/commands/eject.ts"
 
 vi.mock("../../src/run.ts", () => ({
@@ -72,6 +73,8 @@ const fixtureConfig = {
   },
 }
 
+const tailwindCss = readTailwindCss()
+
 const fixtureTsconfig = {
   compilerOptions: {
     baseUrl: ".",
@@ -123,6 +126,9 @@ describe("runEject", () => {
       JSON.stringify(fixtureTsconfig, null, 2)
     )
     await mkdir(path.join(tempDir, "app"), { recursive: true })
+    const installed = path.join(tempDir, "node_modules/@statosphere/ui-cli/dist")
+    await mkdir(installed, { recursive: true })
+    await writeFile(path.join(installed, "tailwind.css"), tailwindCss)
     await writeFile(path.join(tempDir, "app", "globals.css"), cssContent)
     await writeFile(
       path.join(tempDir, "package.json"),
@@ -143,16 +149,12 @@ describe("runEject", () => {
       path.join(tempDir, "app", "globals.css"),
       "utf8"
     )
-    const tailwindCss = await readFile(
-      path.join(process.cwd(), "../ui/src/styles/tailwind.css"),
-      "utf8"
-    )
-
     expect(output).not.toMatch(TAILWIND_IMPORT)
     expect(output).toContain('@import "tailwindcss";')
     expect(output).toContain('@import "tw-animate-css";')
     expect(output).toContain("/* ejected from @statosphere/ui-cli@4.8.3 */")
     expect(output).toContain(tailwindCss.trim())
+    expect(output).toContain("@utility anchored {")
     expect(output).toContain("@layer base")
     expect(output).toContain("@apply bg-background text-foreground;")
     expect(execa).toHaveBeenCalledWith("pnpm", ["remove", "@statosphere/ui-cli"], {

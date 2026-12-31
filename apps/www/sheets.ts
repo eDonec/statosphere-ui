@@ -8,7 +8,7 @@ type Kept = Map<string, string[] | undefined>;
 
 const scope = /[.:]cn-([\w-]+):where\(\.style-(\w+) \*\)/;
 const command = /^@styles\s+([^;]+);/;
-const styled = /^components(\.base)?$/;
+const styled = /^components(\.base(\.lowest)?)?$/;
 
 const read = (list: string): Kept => new Map([...list.matchAll(/(\w+)(?:\(([^)]*)\))?/g)].map(([, style, names]) => [style!, names?.trim().split(/\s+/)]));
 
@@ -22,7 +22,7 @@ const holds = (kept: Kept, selector: string): boolean => {
 const isStyled = (rule: Rule): boolean => {
   const layers: string[] = [];
   for (let box = rule.parent; box && box.type !== "root"; box = box.parent) if (box.type === "atrule" && (box as AtRule).name === "layer") layers.unshift((box as AtRule).params);
-  return /^utilities\.components(\.base)?$/.test(layers.join("."));
+  return /^utilities\.components(\.base(\.lowest)?)?$/.test(layers.join("."));
 };
 
 const drop = (node: ChildNode): void => {

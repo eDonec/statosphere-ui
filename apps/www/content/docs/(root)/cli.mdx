@@ -628,13 +628,14 @@ Options:
 
 ## eject
 
-When you run `init`, the CLI adds `@import "@statosphere/ui-cli/tailwind.css"` to your global CSS file. This import provides shared Tailwind v4 utilities such as custom variants (`data-open:`, `data-closed:`, etc.), the accordion animations, and the [scroll-fade](/docs/utils/scroll-fade) and [shimmer](/docs/utils/shimmer) utilities.
+When you run `init`, the CLI adds `@import "@statosphere/ui-cli/tailwind.css"` to your global CSS file. This import provides what the components need besides the classes in their own files: the rules that put a popup at its trigger and a dialog in its place, custom variants (`data-open:`, `data-closed:`, etc.), the accordion animations, and the [scroll-fade](/docs/utils/scroll-fade) and [shimmer](/docs/utils/shimmer) utilities.
 
 Use the `eject` command to inline `@statosphere/ui-cli/tailwind.css` into your global CSS file and remove the `@statosphere/ui-cli` dependency from your project.
 
 <Callout icon="warning">
   **Note: This action is irreversible.** After ejecting, future
   updates of `@statosphere/ui-cli/tailwind.css` will not apply automatically.
+  To take one in, replace the ejected block with the content of the new file.
 </Callout>
 
 ```bash
@@ -654,7 +655,7 @@ npx @statosphere/ui-cli@latest eject
 ```css
 @import "tailwindcss";
 @import "tw-animate-css";
-/* ejected from @statosphere/ui-cli@0.1.0 */
+/* ejected from @statosphere/ui-cli@0.1.1 */
 @theme inline {
   @keyframes accordion-down {
     from {

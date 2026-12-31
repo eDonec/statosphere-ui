@@ -7,9 +7,9 @@ import { STYLES } from "../../src/preset/design-system.ts";
 import { fonts } from "../../src/preset/fonts.ts";
 import { BASE_COLORS, THEMES } from "../../src/preset/themes.ts";
 import { type RegistryItem, registryItemSchema } from "../../src/schema/schema.ts";
-import { transformStyleMap } from "../../src/styles/transform-style-map.ts";
 import { mergeClassTemplates } from "./classes.ts";
 import { describe, getBlockItems, getComponentItems, type SourceItem, styleItems } from "./items.ts";
+import { writeLooks } from "./looks.ts";
 import { readBlocks, readComponents } from "./source.ts";
 import { readStyleMap } from "./styles.ts";
 
@@ -21,15 +21,25 @@ export interface RegistryOptions {
 
 const ITEM_SCHEMA = "https://ui.statosphere.dev/schema/registry-item.json";
 
+function transformer(folder: string, codeOf: (path: string) => string) {
+  const sourceOf = once((path: string) => mergeClassTemplates(codeOf(path), path));
+  const styleMapOf = once((style: string) =>
+    readStyleMap(readFileSync(join(folder, "src/styles", `style-${style}.css`), "utf8")),
+  );
+  return { sourceOf, transform: (path: string, style: string) => writeLooks(sourceOf(path), styleMapOf(style)) };
+}
+
+export function readLooks(folder: string) {
+  const sources = readComponents(folder);
+  return { files: new Set(sources.keys()), ...transformer(folder, (path) => sources.get(path)!.code) };
+}
+
 export function createRegistry({ components: folder, blocks, styles }: RegistryOptions) {
   const files = readComponents(folder);
   const componentItems = getComponentItems(files);
   const items = [...componentItems, ...(blocks ? getBlockItems(readBlocks(blocks, files), componentItems) : [])];
   const sources = new Map(items.flatMap((source) => source.files).map((file) => [file.path, file]));
-  const mergedOf = once((path: string) => mergeClassTemplates(sources.get(path)!.code, path));
-  const styleMapOf = once((style: string) =>
-    readStyleMap(readFileSync(join(folder, "src/styles", `style-${style}.css`), "utf8")),
-  );
+  const { transform } = transformer(folder, (path) => sources.get(path)!.code);
   const written = new Map<string, () => string>();
   const put = (path: string, value: () => unknown) => written.set(path, () => `${JSON.stringify(value(), null, 2)}\n`);
   const fixed: RegistryItem[] = [...fonts, ...THEMES];
@@ -48,9 +58,7 @@ export function createRegistry({ components: folder, blocks, styles }: RegistryO
       putItem(item.name, () => item);
     }
     for (const source of items) {
-      putItem(source.item.name, () =>
-        withFiles(source, name, (path) => transformStyleMap(mergedOf(path), styleMapOf(name))),
-      );
+      putItem(source.item.name, () => withFiles(source, name, (path) => transform(path, name)));
     }
     for (const item of fixed) {
       putItem(item.name, () => item);
@@ -114,18 +122,13 @@ function withFiles({ item, files }: SourceItem, style: string, contentOf?: (path
     files: files.map(({ path, type, target }) => ({
       path: `registry/${style}/${path}`,
       ...(contentOf && {
-        content: dropUnstyled(contentOf(path)).replaceAll("@/registry/{style}/", `@/registry/${style}/`),
+        content: contentOf(path).replaceAll("@/registry/{style}/", `@/registry/${style}/`),
       }),
       type,
       ...(target && { target }),
     })) as RegistryItem["files"],
   } as RegistryItem;
 }
-
-const KEPT_MARKER = /^cn-(?:menu-target|menu-translucent|logical-sides|rtl-flip|font-heading|check-\w+)$/;
-
-const dropUnstyled = (code: string) =>
-  code.replace(/(?<=["'`\s])cn-[a-z0-9-]+ ?/g, (marker) => (KEPT_MARKER.test(marker.trim()) ? marker : ""));
 
 const withoutContent = (item: RegistryItem) =>
   ({ ...item, files: item.files?.map(({ content, ...file }) => file) }) as RegistryItem;

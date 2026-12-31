@@ -60,7 +60,7 @@ describe("the version of StatoSphere", () => {
     write("package.json", { dependencies: { statosphere: "^0.8.4" } })
     expect(await findOldStatosphere(site)).toEqual({
       version: "^0.8.4",
-      command: "npm install statosphere@latest",
+      command: `npm install "statosphere@^${NEEDED_STATOSPHERE}"`,
     })
     write("node_modules/statosphere/package.json", { version: "0.8.6" })
     writeFileSync(path.join(site, "pnpm-lock.yaml"), "")
@@ -73,11 +73,23 @@ describe("the version of StatoSphere", () => {
   it("stays among the development dependencies", async () => {
     write("package.json", { devDependencies: { statosphere: "^0.8.4" } })
     expect((await findOldStatosphere(site))?.command).toBe(
-      "npm install -D statosphere@latest"
+      `npm install -D "statosphere@^${NEEDED_STATOSPHERE}"`
     )
     writeFileSync(path.join(site, "pnpm-lock.yaml"), "")
     expect((await findOldStatosphere(site))?.command).toBe(
       `pnpm add -D "statosphere@^${NEEDED_STATOSPHERE}"`
+    )
+  })
+
+  it.each([
+    ["yarn.lock", "yarn add -D", ""],
+    ["bun.lock", "bun add -D", ""],
+    ["deno.lock", "deno add -D", "npm:"],
+  ])("is raised by a range, which finds a version of today too (%s)", async (lock, command, from) => {
+    write("package.json", { devDependencies: { statosphere: "^0.8.4" } })
+    writeFileSync(path.join(site, lock), "")
+    expect((await findOldStatosphere(site))?.command).toBe(
+      `${command} "${from}statosphere@^${NEEDED_STATOSPHERE}"`
     )
   })
 

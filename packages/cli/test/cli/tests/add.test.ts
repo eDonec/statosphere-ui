@@ -677,6 +677,8 @@ describe("shadcn add", () => {
 
     const buttonContent = await fs.readFile(buttonPath, "utf-8")
     expect(buttonContent).toContain('import { cn } from "#utils"')
+    expect(buttonContent).toContain('import type { ButtonPartProps } from "../../lib/slot"')
+    expect(await fs.pathExists(path.join(fixturePath, "src/lib/slot.tsx"))).toBe(true)
     expect(buttonContent).not.toContain("@/lib/utils")
     expect(buttonContent).not.toContain("@/registry/")
   })

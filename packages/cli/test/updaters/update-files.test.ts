@@ -3954,6 +3954,69 @@ import { cn } from "@/lib/utils"
     expect(await rewrite(unchanged)).toBe(unchanged)
   })
 
+  it("reaches a file whose extension the target of a package import does not have", async () => {
+    const importsCwd = getFixturesDir("config-imports-extensions")
+    const options = {
+      filePaths: [
+        "src/components/ui/button.tsx",
+        "src/components/ui/marks.ts",
+        "src/lib/as-button.client.ts",
+        "src/lib/slot.tsx",
+        "src/lib/utils.ts",
+      ],
+      config: (await getConfig(importsCwd))!,
+      projectInfo: { aliasPrefix: "#" } as ProjectInfo,
+      tsConfig: loadConfig(importsCwd),
+    }
+
+    expect(
+      await rewrite(
+        `import asButton from "#lib/as-button.client"
+import { Slot } from "#lib/slot"
+import { cn } from "#lib/utils"
+import { marks } from "#components/ui/marks"
+import { Button } from "#components/ui/button"
+`,
+        { ...options, resolvedPath: path.join(importsCwd, "src/components/ui/card.tsx") }
+      )
+    ).toBe(`import asButton from "#lib/as-button.client"
+import { Slot } from "../../lib/slot"
+import { cn } from "#lib/utils"
+import { marks } from "./marks"
+import { Button } from "#components/ui/button"
+`)
+    expect(
+      await rewrite(`import { Slot } from "#lib/slot"\n`, {
+        ...options,
+        resolvedPath: path.join(importsCwd, "src/lib/menu.tsx"),
+      })
+    ).toBe(`import { Slot } from "./slot"\n`)
+    expect(
+      await rewrite(
+        `export { Slot } from "#lib/slot"
+export const load = () => import("#lib/slot")
+`,
+        { ...options, resolvedPath: path.join(importsCwd, "src/components/ui/card.tsx") }
+      )
+    ).toBe(`export { Slot } from "../../lib/slot"
+export const load = () => import("../../lib/slot")
+`)
+  })
+
+  it("adds the extension of a client file where the target of a package import has none", async () => {
+    const importsCwd = getFixturesDir("config-imports")
+
+    expect(
+      await rewrite(`import asButton from "#lib/as-button.client"\n`, {
+        resolvedPath: path.join(importsCwd, "src/components/example-card.tsx"),
+        filePaths: ["src/lib/as-button.client.ts"],
+        config: (await getConfig(importsCwd))!,
+        projectInfo: { aliasPrefix: "#" } as ProjectInfo,
+        tsConfig: loadConfig(importsCwd),
+      })
+    ).toBe(`import asButton from "#lib/as-button.client.ts"\n`)
+  })
+
   it("rewrites package-import aliases", async () => {
     const importsCwd = getFixturesDir("config-imports")
     const importsConfig = (await getConfig(importsCwd))!

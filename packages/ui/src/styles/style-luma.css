@@ -127,7 +127,7 @@
 }
 
 @utility cn-button {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-luma *) {
       @apply focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-4xl border border-transparent bg-clip-padding text-sm font-medium focus-visible:ring-3 aria-invalid:ring-3 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4;
     }
@@ -135,7 +135,7 @@
 }
 
 @utility cn-button-variant-default {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-luma *) {
       @apply bg-primary text-primary-foreground hover:bg-primary/80;
     }
@@ -143,7 +143,7 @@
 }
 
 @utility cn-button-variant-outline {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-luma *) {
       @apply border-border bg-background dark:bg-transparent hover:bg-muted hover:text-foreground dark:hover:bg-input/30 aria-expanded:bg-muted aria-expanded:text-foreground;
     }
@@ -151,7 +151,7 @@
 }
 
 @utility cn-button-variant-secondary {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-luma *) {
       @apply bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground;
     }
@@ -159,7 +159,7 @@
 }
 
 @utility cn-button-variant-ghost {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-luma *) {
       @apply hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground;
     }
@@ -167,7 +167,7 @@
 }
 
 @utility cn-button-variant-destructive {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-luma *) {
       @apply bg-destructive/10 hover:bg-destructive/20 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/20 text-destructive focus-visible:border-destructive/40 dark:hover:bg-destructive/30;
     }
@@ -175,7 +175,7 @@
 }
 
 @utility cn-button-variant-link {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-luma *) {
       @apply text-primary underline-offset-4 hover:underline;
     }
@@ -183,7 +183,7 @@
 }
 
 @utility cn-button-size-xs {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-luma *) {
       @apply h-6 gap-1 px-2.5 text-xs has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 [&_svg:not([class*='size-'])]:size-3;
     }
@@ -191,7 +191,7 @@
 }
 
 @utility cn-button-size-sm {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-luma *) {
       @apply h-8 gap-1 px-3 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2;
     }
@@ -199,7 +199,7 @@
 }
 
 @utility cn-button-size-default {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-luma *) {
       @apply h-9 gap-1.5 px-3 has-data-[icon=inline-end]:pe-2.5 has-data-[icon=inline-start]:ps-2.5;
     }
@@ -207,7 +207,7 @@
 }
 
 @utility cn-button-size-lg {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-luma *) {
       @apply h-10 gap-1.5 px-4 has-data-[icon=inline-end]:pe-3 has-data-[icon=inline-start]:ps-3;
     }
@@ -215,7 +215,7 @@
 }
 
 @utility cn-button-size-icon-xs {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-luma *) {
       @apply size-6 [&_svg:not([class*='size-'])]:size-3;
     }
@@ -223,7 +223,7 @@
 }
 
 @utility cn-button-size-icon-sm {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-luma *) {
       @apply size-8;
     }
@@ -231,7 +231,7 @@
 }
 
 @utility cn-button-size-icon {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-luma *) {
       @apply size-9;
     }
@@ -239,7 +239,7 @@
 }
 
 @utility cn-button-size-icon-lg {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-luma *) {
       @apply size-10;
     }
@@ -631,7 +631,7 @@
 }
 
 @utility cn-input-group-button {
-  @layer components {
+  @layer components.base {
     &:where(.style-luma *) {
       @apply gap-2 rounded-4xl text-sm;
     }
@@ -921,6 +921,7 @@
 @utility cn-accordion-trigger {
   @layer components {
     &:where(.style-luma *) {
+      @apply border-transparent;
       @apply [&_*[data-slot=accordion-trigger-icon]]:text-muted-foreground gap-6 p-4 text-start text-sm font-medium hover:underline [&_*[data-slot=accordion-trigger-icon]]:ms-auto [&_*[data-slot=accordion-trigger-icon]]:size-4;
     }
   }
@@ -1081,6 +1082,7 @@
 @utility cn-badge {
   @layer components.base {
     &:where(.style-luma *) {
+      @apply focus-visible:ring-ring/50;
       @apply h-5 gap-1 rounded-3xl border border-transparent px-2 py-0.5 text-xs font-medium transition-all has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&>svg]:size-3!;
     }
   }
@@ -2481,7 +2483,7 @@
 }
 
 @utility cn-skeleton {
-  @layer components {
+  @layer components.base {
     &:where(.style-luma *) {
       @apply bg-muted rounded-2xl;
     }
@@ -2593,7 +2595,7 @@
 }
 
 @utility cn-toggle {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-luma *) {
       @apply hover:text-foreground aria-pressed:bg-muted focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive gap-1 rounded-3xl text-sm font-medium transition-colors [&_svg:not([class*='size-'])]:size-4;
     }
@@ -2609,7 +2611,7 @@
 }
 
 @utility cn-toggle-variant-default {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-luma *) {
       @apply bg-transparent;
     }
@@ -2617,7 +2619,7 @@
 }
 
 @utility cn-toggle-variant-outline {
-  @layer components.base {
+  @layer components.base.lowest {
     &:where(.style-luma *) {
       @apply border-input hover:bg-muted border bg-transparent;
     }

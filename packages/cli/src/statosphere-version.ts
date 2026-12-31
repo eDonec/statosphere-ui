@@ -4,16 +4,17 @@ import { getPackageInfo } from "./get-package-info.ts";
 import { getPackageManager, type PackageManager } from "./get-package-manager.ts";
 import { highlighter } from "./highlighter.ts";
 import { logger } from "./logger.ts";
+import { withNeededVersion } from "./needed-versions.ts";
 import { NEEDED_STATOSPHERE } from "./registry/constants.ts";
 
 const UI_PACKAGE = "@statosphere/ui";
 
 const UPGRADES: Record<PackageManager, string> = {
-  npm: "npm install statosphere@latest",
-  pnpm: `pnpm add "statosphere@^${NEEDED_STATOSPHERE}"`,
-  yarn: "yarn add statosphere@latest",
-  bun: "bun add statosphere@latest",
-  deno: "deno add npm:statosphere@latest",
+  npm: "npm install",
+  pnpm: "pnpm add",
+  yarn: "yarn add",
+  bun: "bun add",
+  deno: "deno add",
 };
 
 export function isTooOld(range: string, needed = NEEDED_STATOSPHERE) {
@@ -43,11 +44,12 @@ export async function findOldStatosphere(cwd: string) {
     return null;
   }
 
-  const command = UPGRADES[await getPackageManager(cwd)];
+  const manager = await getPackageManager(cwd);
+  const wanted = `"${manager === "deno" ? "npm:" : ""}${withNeededVersion("statosphere")}"`;
   const installed = getInstalledVersion(cwd);
   return {
     version: installed && isTooOld(installed) ? installed : range,
-    command: isDev ? command.replace(/ (?="?(?:npm:)?statosphere)/, " -D ") : command,
+    command: [UPGRADES[manager], ...(isDev ? ["-D"] : []), wanted].join(" "),
   };
 }
 

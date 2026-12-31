@@ -1,6 +1,7 @@
 import { type Key, type Row, type Scale, layout } from "../lib/chart/layout";
 import { along, percent } from "../lib/chart/place";
-import { barStyle, bandOf } from "./bar";
+import { bandOf } from "./bar";
+import { barStyle } from "./bar-box";
 import { PolarLabels } from "./polar-labels";
 import { ChartData, ChartParts, ChartPass, ChartSeries, keysOf } from "./parts";
 

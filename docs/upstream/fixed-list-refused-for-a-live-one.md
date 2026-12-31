@@ -31,6 +31,27 @@ export default function Live() {
 }
 ```
 
+## Still refused in the local build 612ddb422
+
+The code above passes there. These two pages with the charts of this repository, as of df597d10, do not:
+
+```text
+import { Bar, BarChart } from "@statosphere/ui/charts";
+
+export default () => <main><BarChart data={[{ a: 1 }, { a: 2 }]}><Bar dataKey="a" shape={({ index }) => (index === 1 ? <circle r="1" /> : <rect />)} /></BarChart></main>;
+```
+
+```text
+import { Bar, BarChart } from "@statosphere/ui/charts";
+
+export default function Live() {
+  let data = $state([{ a: 1 }]);
+  return <main><button type="button" onClick={() => (data = [{ a: 2 }])}>Change</button><BarChart data={data}><Bar dataKey="a" /></BarChart></main>;
+}
+```
+
+SS1900 for `shape` in the first page, whose data are fixed. The second page gives no `shape`. The first page builds if the second is gone, if the second has a chart without a `<Bar>`, or if `shape` returns one root. The parts are `Bar` in `src/charts/bar.tsx` and `ShapedBars` and `Slot` in `src/charts/bar-shape.tsx`. Copies of them with contexts, two passes over the children, a frame, a spread and an optional `shape` all build, so what makes the difference is not found.
+
 ## Expected
 
 The first page holds no state, so the build calls its function and writes "other" and "second". It does so once the second page is taken away. The guide says that the uses without state stay static.

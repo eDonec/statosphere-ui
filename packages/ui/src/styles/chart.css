@@ -10,6 +10,30 @@
   initial-value: 0px;
 }
 
+@property --chart-step {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 1px;
+}
+
+@property --chart-far {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --chart-need {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --chart-head {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
 @keyframes chart-grow-x {
   from {
     transform: scaleX(0);
@@ -208,33 +232,42 @@
 }
 
 @utility chart-spaced-y {
-  --first: max(1, round(up, tan(atan2(var(--need) + var(--push), 100cqh / var(--gaps))) - 0.001, 1));
-  --each: max(1, round(up, tan(atan2(var(--need), 100cqh / var(--gaps))) - 0.001, 1));
+  --chart-step: calc(100cqh / var(--gaps));
+  --chart-need: var(--need);
+  --chart-far: calc(var(--need) + var(--push));
+  --first: max(1, round(up, tan(atan2(var(--chart-far), var(--chart-step))) - 0.001, 1));
+  --each: max(1, round(up, tan(atan2(var(--chart-need), var(--chart-step))) - 0.001, 1));
   opacity: max(1 - var(--rest), clamp(0, var(--rest) - var(--first) + 1, 1) * (1 - mod(var(--rest) - var(--first), var(--each))));
 }
 
 @utility chart-spaced-x {
-  --step: calc(100cqw / var(--gaps));
+  --chart-step: calc(100cqw / var(--gaps));
   --need: max(var(--wide) + min(var(--gap), 5px), var(--usual) + var(--gap));
-  --push: max(0px, var(--last) / 2 - var(--edge) - var(--half) * var(--step));
-  --first: max(1, round(up, tan(atan2(var(--need) + var(--push), var(--step))) - 0.001, 1));
-  --each: max(1, round(up, tan(atan2(var(--need), var(--step))) - 0.001, 1));
-  --fits: clamp(0, tan(atan2(var(--from) + var(--x) * 100cqw - var(--head) / 2, 1px)) + 1, 1);
+  --push: max(0px, var(--last) / 2 - var(--edge) - var(--half) * var(--chart-step));
+  --chart-need: var(--need);
+  --chart-far: calc(var(--need) + var(--push));
+  --first: max(1, round(up, tan(atan2(var(--chart-far), var(--chart-step))) - 0.001, 1));
+  --each: max(1, round(up, tan(atan2(var(--chart-need), var(--chart-step))) - 0.001, 1));
+  --chart-head: calc(var(--from) + var(--x) * 100cqw - var(--head) / 2);
+  --fits: clamp(0, tan(atan2(var(--chart-head), 1px)) + 1, 1);
   opacity: calc(max(1 - var(--rest), clamp(0, var(--rest) - var(--first) + 1, 1) * (1 - mod(var(--rest) - var(--first), var(--each)))) * var(--fits));
 }
 
 @utility chart-spaced-both {
-  --step: calc(100cqw / var(--gaps));
+  --chart-step: calc(100cqw / var(--gaps));
   --need: max(var(--wide) + min(var(--gap), 5px), var(--usual) + var(--gap));
-  --push: max(0px, var(--last) / 2 - var(--edge) - var(--half) * var(--step));
-  --back: max(1, round(up, tan(atan2(var(--need) + var(--push), var(--step))) - 0.001, 1));
-  --each: max(1, round(up, tan(atan2(var(--need), var(--step))) - 0.001, 1));
+  --push: max(0px, var(--last) / 2 - var(--edge) - var(--half) * var(--chart-step));
+  --chart-need: var(--need);
+  --chart-far: calc(var(--need) + var(--push));
+  --back: max(1, round(up, tan(atan2(var(--chart-far), var(--chart-step))) - 0.001, 1));
+  --each: max(1, round(up, tan(atan2(var(--chart-need), var(--chart-step))) - 0.001, 1));
   opacity: max(1 - var(--rest), clamp(0, var(--rest) - var(--back) + 1, 1) * (1 - mod(var(--at), var(--each))));
 }
 
 @utility chart-tick-x {
   position: absolute;
   top: 100%;
+  left: calc(var(--x) * 100%);
   width: 0;
   line-height: 1;
   white-space: nowrap;
@@ -255,6 +288,11 @@
     translate: -50%;
   }
 
+  &:last-of-type > *,
+  &.chart-spaced-both:not(.chart-tick-x ~ .chart-tick-x) > * {
+    translate: calc(-50% - max(0px, var(--x) * 100cqw + 50% - 100cqw - var(--till)) + max(0px, 50% - var(--x) * 100cqw - var(--from)));
+  }
+
   &.chart-tick-far {
     top: 0;
 
@@ -268,10 +306,6 @@
       bottom: calc(var(--offset) - 0.15em);
     }
   }
-}
-
-@utility chart-kept-x {
-  translate: calc(-50% - max(0px, var(--x) * 100cqw + 50% - 100cqw - var(--till)) + max(0px, 50% - var(--x) * 100cqw - var(--from)));
 }
 
 @utility chart-tick-y {

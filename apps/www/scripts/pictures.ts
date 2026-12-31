@@ -8,7 +8,7 @@ mkdirSync(to, { recursive: true });
 const heights: Record<string, number> = { playground: 975, tasks: 1062 };
 const browser = await chromium.launch({ channel: "chrome" });
 for (const colorScheme of ["light", "dark"] as const) {
-  const page = await browser.newPage({ viewport: { width: 1362, height: 1000 }, colorScheme });
+  const page = await browser.newPage({ viewport: { width: 1362, height: 1000 }, colorScheme, reducedMotion: "reduce" });
   for (const name of names) {
     await page.goto(`${base}/examples/${name}/`);
     await page.evaluate(() => document.fonts.ready);

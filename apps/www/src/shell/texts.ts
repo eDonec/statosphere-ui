@@ -19,4 +19,8 @@ export const texts = {
     title: "Building Blocks for the Web",
     description: "Sidebars, login and sign-up pages and a dashboard to copy into your site. Plain HTML, with a script only where a block needs one.",
   },
+  charts: {
+    title: "Beautiful Charts & Graphs",
+    description: "Ready-to-use charts to copy into your site. They are drawn while the site is built, with a small script for the tooltip and for what a visitor changes.",
+  },
 } as const;

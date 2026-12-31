@@ -17,6 +17,7 @@ export const navigation = [
   { href: "/docs/installation/", label: "Docs" },
   { href: "/docs/components/", label: "Components" },
   { href: "/blocks/", label: "Blocks" },
+  { href: "/charts/area/", label: "Charts" },
   { href: "/typeset/", label: "Typeset" },
   { href: "/create/", label: "Create" },
 ] as const;

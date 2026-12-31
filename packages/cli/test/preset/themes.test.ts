@@ -16,6 +16,14 @@ describe("the themes of the CLI are the ones of packages/ui", () => {
     expect(THEMES).toEqual(themes)
   })
 
+  it("a theme with a destructive color has the color that stands on it", () => {
+    for (const { cssVars } of THEMES) {
+      for (const values of [cssVars?.light, cssVars?.dark]) {
+        expect("destructive-foreground" in (values ?? {})).toBe("destructive" in (values ?? {}))
+      }
+    }
+  })
+
   it("fonts", () => {
     expect(FONT_DEFINITIONS).toEqual(definitions)
     expect(fonts).toEqual(items)

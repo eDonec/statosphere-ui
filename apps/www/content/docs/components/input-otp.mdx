@@ -121,7 +121,7 @@ A common pattern for PIN codes. This uses the `pattern={REGEXP_ONLY_DIGITS}` pro
 
 ## Alphanumeric
 
-Use `REGEXP_ONLY_DIGITS_AND_CHARS` to accept both letters and numbers, and set `inputmode="text"`: without it a phone shows the keyboard for numbers.
+Use `REGEXP_ONLY_DIGITS_AND_CHARS` to accept both letters and numbers. A phone shows the keyboard for numbers only when the pattern takes nothing else, or when there is no pattern. An `inputmode` of your own wins.
 
 <ComponentPreview name="input-otp-alphanumeric" />
 

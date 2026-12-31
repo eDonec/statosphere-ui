@@ -14,14 +14,12 @@ cd my-site
 npm install statosphere@latest @statosphere/ui
 ```
 
-Import the theme and one style at the top of your CSS file, and tell Tailwind that the components have class names too:
+Import the theme and one style at the top of your CSS file:
 
 ```css
 @import "tailwindcss" source("./");
 @import "@statosphere/ui/styles/ui.css";
 @import "@statosphere/ui/styles/style-nova.css";
-
-@source "../node_modules/@statosphere/ui/src";
 ```
 
 The paths are those of a file in `src/`. The styles are `nova`, `vega`, `maia`, `lyra`, `mira`, `luma`, `rhea` and `sera`. The class of the same name turns one on, in `src/pages/_layout.tsx`:
@@ -70,6 +68,8 @@ export default function Home() {
 ```
 
 Dark mode is the class `dark` on `<html>`.
+
+`stato build` puts the styles of the components that you import into your CSS, and of what those import. `stato dev` has those of all components. When the build cannot tell which ones you use, it takes all of them and says why: [the guide](https://github.com/eDonec/statosphere-ui/blob/master/apps/www/content/docs/installation/manual.mdx#styles-of-the-components-you-use) has the cases. A site from version 0.1.0 or 0.1.1 has the line `@source "../node_modules/@statosphere/ui/src";`. Remove it to get the smaller CSS.
 
 A site without Tailwind needs its plugin first: [the guide](https://github.com/eDonec/statosphere-ui/blob/master/apps/www/content/docs/installation/manual.mdx) has the config.
 

@@ -54,7 +54,7 @@ export async function style(list: readonly string[]): Promise<string> {
   const own = [...sources].flatMap((path) => [...readFileSync(path, "utf8").matchAll(/^import "(\.[^"]+\.css)"/gm)].map(([, to]) => resolve(dirname(path), to!)));
   return stylesheet(
     `@import "tailwindcss" source(none);
-@import "../../packages/ui/src/styles/ui.css";
+@import "../../packages/ui/src/styles/base.css";
 @import "../../packages/ui/src/styles/style-nova.css";
 ${own.map((path) => `@import "${path.replaceAll("\\", "/")}";\n`).join("")}${[...sources].map((path) => `@source "${path.replaceAll("\\", "/")}";`).join("\n")}`,
     `${import.meta.dirname.replaceAll("\\", "/")}/ours.css`,

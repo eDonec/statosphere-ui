@@ -12,6 +12,7 @@ const weight = (bytes: number) => {
   if (bytes === 0) return "none";
   return Math.abs(bytes) < 10 ? `${bytes} B` : `${round(bytes / 1000)} kB`;
 };
+const share = (part: number) => (part === sizes.rows.length ? `all ${part}` : `${part} of ${sizes.rows.length}`);
 const median = (values: number[]) => {
   const sorted = values.toSorted((a, b) => a - b);
   return (sorted[Math.floor((sorted.length - 1) / 2)]! + sorted[Math.ceil((sorted.length - 1) / 2)]!) / 2;
@@ -61,12 +62,14 @@ test.describe("without script", () => {
     await expect(total("Styles of all")).toContainText(`Ours are ${largerStyles ? "" : "not "}larger, and so are those of ${count((row) => row.ours.style.gzip > row.theirs.style.gzip === largerStyles)} single`);
     await expect(total("Styles of all")).toContainText(`With the script: ${weight(ours.script.gzip + ours.style.gzip)}, shadcn/ui ${weight(theirs.script.gzip + theirs.style.gzip)}.`);
     await expect(total("Whole page")).toContainText(`${weight(median(sizes.rows.map((row: any) => row.ours.page.gzip)))}shadcn/ui: ${weight(median(sizes.rows.map((row: any) => row.theirs.page.gzip)))}`);
-    await expect(total("Whole page")).toContainText(`Ours is smaller in ${count((row) => row.ours.page.gzip < row.theirs.page.gzip)} of them`);
+    await expect(total("Whole page")).toContainText(`Ours is smaller in ${share(count((row) => row.ours.page.gzip < row.theirs.page.gzip))}.`);
     const { base, react, versions, shadcn, date } = sizes;
     for (const said of [
       `React stands apart: ${weight(react.gzip)} on each page`,
       `the base styles, which every page has: ${weight(base.ours.gzip)}, shadcn/ui ${weight(base.theirs.gzip)}.`,
-      `The HTML of all examples: ${weight(ours.html.gzip)}, shadcn/ui ${weight(theirs.html.gzip)}. Ours is larger in ${count((row) => row.ours.html.gzip > row.theirs.html.gzip)} of ${sizes.rows.length}.`,
+      `The HTML of all examples: ${weight(ours.html.gzip)}, shadcn/ui ${weight(theirs.html.gzip)}. Ours is larger in ${share(count((row) => row.ours.html.gzip > row.theirs.html.gzip))}.`,
+      `base included, is ${weight(sizes.package.dialog.gzip)} with the dialog alone and ${weight(sizes.package.all.gzip)} with all examples.`,
+      `the styles of the whole package: ${weight(sizes.package.full.gzip)}.`,
       Object.entries(versions).map((pair) => pair.join(" ")).join(", "),
       `CLI ${shadcn.cli}, registry of ${shadcn.registry}`,
       date,
@@ -77,8 +80,8 @@ test.describe("without script", () => {
     const verdicts = sizes.rows.map(({ name }: { name: string }) => main(name)?.results.slowed.first.verdict);
     const of = (wanted: string) => verdicts.filter((verdict: string) => verdict === wanted).length;
     await expect(total("First use")).toContainText(`${of("faster")} fastershadcn/ui: ${of("slower")} faster${of("tie")} tie`);
-    const { machine, browser, samples } = speed.conditions;
-    for (const said of [machine.processor, machine.memory, machine.system, `${browser.name} ${browser.version}`, `${samples} on each side`, speed.date.slice(0, 10)]) await expect(section(page)).toContainText(said);
+    const { machine, browser, samples, load } = speed.conditions;
+    for (const said of [machine.processor, machine.memory, machine.system, `${browser.name} ${browser.version}`, `${samples} on each side`, `Used at most ${load.highest} processor cores`, speed.date.slice(0, 10)]) await expect(section(page)).toContainText(said);
   });
 
   test("the page of each component has its own numbers", async ({ page }) => {

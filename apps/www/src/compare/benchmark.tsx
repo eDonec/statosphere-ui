@@ -5,11 +5,12 @@ import { ArrowDownIcon, ArrowUpIcon } from "@statosphere/ui/icons/lucide";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@statosphere/ui/table";
 import { cn } from "@statosphere/ui/lib/cn";
 import compare from "../behaviours/compare.client";
+import { smallest } from "../../../../bench/src/speed/stats";
 import { site } from "../config";
 import { code, compared, count, larger, page, speed } from "./data";
 import { time, weight } from "./format";
 import { Pair } from "./pair";
-import { base, measured, react, shadcn, together, versions } from "./sizes";
+import { base, measured, npm, react, shadcn, together, versions } from "./sizes";
 import { headline, isMeasured, tally } from "./speed";
 
 const all = compared.length;
@@ -17,6 +18,8 @@ const scale = Math.max(...compared.map(({ script }) => Math.max(script.ours, scr
 const verdicts = speed && tally(speed, compared.map(({ name }) => name));
 const both = code(together);
 const smaller = count((row) => row.page.ours < row.page.theirs);
+const htmlLarger = count((row) => larger(row.html));
+const notes = "flex list-disc flex-col gap-1.5 ps-5";
 const source = `${site.links.github}/blob/master/bench/README.md`;
 
 const Total = ({ name, ours, theirs, children }: { name: string; ours: string; theirs: string; children: Children }) => (
@@ -41,6 +44,10 @@ const Sorter = ({ by, class: look, children }: { by: string; class?: string; chi
   </TableHead>
 );
 
+const Command = ({ children }: { children: string }) => <code class="rounded-md bg-muted px-1.5 py-0.5 font-mono text-[0.85em] whitespace-nowrap">{children}</code>;
+
+const Day = ({ children }: { children: string }) => <span class="whitespace-nowrap">{children}</span>;
+
 const Condition = ({ name, class: look, children }: { name: string; class?: string; children: Children }) => (
   <div class={look}>
     <dt class="font-medium text-foreground">{name}</dt>
@@ -56,7 +63,7 @@ export const Benchmark = () => (
           TMBB: the Trust Me Bro Benchmark
         </h2>
         <p class="max-w-2xl text-balance sm:text-lg">
-          Or don't: <a href={source} class="underline underline-offset-4">run it yourself</a> with <code class="rounded-md bg-muted px-1.5 py-0.5 font-mono text-[0.85em]">npm run bench</code>.
+          Or don't: <a href={source} class="underline underline-offset-4">run it yourself</a> with <Command>npm run bench</Command>{speed ? <> and <Command>npm run speed -w bench</Command></> : null}.
         </p>
         <p class="max-w-2xl text-sm text-balance text-muted-foreground">
           Every component beside its counterpart in shadcn/ui on Base UI, its default. Sizes are minified, with gzip.
@@ -70,7 +77,7 @@ export const Benchmark = () => (
           {larger(together.style) ? "Ours are larger" : "Ours are not larger"}, and so are those of {larger(together.style) ? count((row) => larger(row.style)) : count((row) => !larger(row.style))} single components. With the script: {weight(both.ours)}, shadcn/ui {weight(both.theirs)}.
         </Total>
         <Total name="Whole page with one component" ours={weight(page.ours)} theirs={weight(page.theirs)}>
-          The median of {all} example pages: HTML, all styles and all script, React included. Ours is smaller in {smaller} of them.
+          The median of {all} example pages: HTML, all styles and all script, React included. Ours is smaller in {smaller === all ? `all ${all}` : `${smaller} of ${all}`}.
         </Total>
         {verdicts && speed ? (
           <Total name="First use of a component" ours={`${verdicts.faster} faster`} theirs={`${verdicts.slower} faster`}>
@@ -172,14 +179,22 @@ export const Benchmark = () => (
                 {speed.conditions.browser.name} {speed.conditions.browser.version}, {speed.conditions.browser.mode}, {speed.conditions.viewport.width} × {speed.conditions.viewport.height}
               </Condition>
               <Condition name="Samples">{speed.conditions.samples} on each side</Condition>
-              <Condition name="Load of the machine">
-                {speed.conditions.load.start} at the start, {speed.conditions.load.end} at the end
+              <Condition name="Other programs">
+                Used at most {speed.conditions.load.highest} processor cores while we measured
               </Condition>
             </>
           ) : null}
-          <Condition name="Date">{speed && speed.date.slice(0, 10) !== measured ? `Sizes ${measured}, times ${speed.date.slice(0, 10)}` : measured}</Condition>
+          <Condition name="Date">
+            {speed && speed.date.slice(0, 10) !== measured ? (
+              <>
+                Sizes <Day>{measured}</Day>, times <Day>{speed.date.slice(0, 10)}</Day>
+              </>
+            ) : (
+              <Day>{measured}</Day>
+            )}
+          </Condition>
           <Condition name="shadcn/ui">
-            CLI {shadcn.cli}, registry of {shadcn.registry}, documentation at commit{" "}
+            CLI {shadcn.cli}, registry of <Day>{shadcn.registry}</Day>, documentation at commit{" "}
             <a href={`${shadcn.repository}/commit/${shadcn.commit}`} class="underline underline-offset-4">
               {shadcn.commit.slice(0, 8)}
             </a>
@@ -190,22 +205,31 @@ export const Benchmark = () => (
               .join(", ")}
           </Condition>
         </dl>
-        <ul class="flex list-disc flex-col gap-1.5 ps-5">
-          <li>Each row is the same example, built once with our component and once with that of shadcn/ui. Our CLI installed ours, the CLI of shadcn/ui theirs. A row has the script and the styles that the component adds to a page.</li>
-          <li>
-            React stands apart: {weight(react)} on each page of shadcn/ui. So do the base styles, which every page has: {weight(base.ours)}, shadcn/ui {weight(base.theirs)}.
-          </li>
-          <li>
-            The HTML of all examples: {weight(together.html.ours)}, shadcn/ui {weight(together.html.theirs)}. Ours is larger in {count((row) => larger(row.html))} of {all}. What opens, such as a dialog or a menu, is in our page while it is still closed.
-          </li>
-          <li>What several components share counts in each row, but once in the totals of script and styles.</li>
+        <ul class={notes}>
+          <li>Each row is the same example, built once with our component and once with that of shadcn/ui. Our CLI installed ours, the CLI of shadcn/ui theirs.</li>
           {speed ? (
             <>
-              <li>A time runs from the input to the first frame that shows it is ready to paint. The table has the median of the first use, with the processor slowed {speed.conditions.slowdown} times. The page of each component has the later uses and the full speed too.</li>
-              <li>Faster and slower mean that the {speed.conditions.confidence * 100}% interval of the difference does not hold 0. Everything else is a tie.</li>
+              <li>A time runs from the input until the first frame that shows the result is ready to paint. The table has the median of the first use, with the processor slowed {speed.conditions.slowdown} times.</li>
+              <li>Faster and slower mean that the {speed.conditions.confidence * 100}% interval of the difference does not hold 0, and that the difference is at least {smallest} ms. Everything else is a tie.</li>
             </>
           ) : null}
         </ul>
+        <details>
+          <summary class="w-fit cursor-pointer rounded-sm outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">How to read the numbers</summary>
+          <ul class={[notes, "pt-3"]}>
+            <li>A row has the script and the styles that the component adds to a page. What several components share counts in each row, but once in the totals of script and styles.</li>
+            <li>
+              React stands apart: {weight(react)} on each page of shadcn/ui. So do the base styles, which every page has: {weight(base.ours)}, shadcn/ui {weight(base.theirs)}.
+            </li>
+            <li>
+              The HTML of all examples: {weight(together.html.ours)}, shadcn/ui {weight(together.html.theirs)}. Ours is larger in {htmlLarger === all ? `all ${all}` : `${htmlLarger} of ${all}`}. What opens, such as a dialog or a menu, is in our page while it is still closed.
+            </li>
+            <li>
+              With the npm package, a site gets the styles of the components that it uses. Its whole stylesheet, base included, is {weight(npm.dialog)} with the dialog alone and {weight(npm.all)} with all examples. A site that still has the <code class="font-mono text-[0.9em]">@source</code> line of version 0.1.1 and before gets the styles of the whole package: {weight(npm.full)}.
+            </li>
+            {speed ? <li>The page of each component has the times of later uses and at full speed too. Painting itself is not in the times.</li> : null}
+          </ul>
+        </details>
       </div>
     </div>
   </section>

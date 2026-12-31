@@ -27,6 +27,7 @@ const { ours, theirs } = results.all;
 
 export const together: Omit<Sizes, "page"> = { script: pair(ours.script, theirs.script), style: pair(ours.style, theirs.style), html: pair(ours.html, theirs.html) };
 export const base = pair(results.base.ours, results.base.theirs);
+export const npm = { dialog: results.package.dialog.gzip, all: results.package.all.gzip, full: results.package.full.gzip } as const;
 export const react = results.react.gzip;
 export const measured = results.date;
 export const versions: Readonly<Record<string, string>> = results.versions;

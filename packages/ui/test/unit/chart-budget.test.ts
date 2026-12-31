@@ -60,9 +60,10 @@ const build = async (name: string, pages: Record<string, string>): Promise<Recor
   };
   const measure = (path: string): Script => {
     const html = readFileSync(join(site, "dist", path === "index" ? "" : path, "index.html"), "utf8");
-    const once = reached([...html.matchAll(/<(?:script|link)[^>]*(?:src|href)="?\/_stato\/([\w.-]+\.js)/g)].map(([, file]) => file!), /(?:from|import)\s*["']\.\/([\w.-]+\.js)["']/g);
+    const inline = [...html.matchAll(/<script(?![^>]*(?:\bsrc=|ld\+json))[^>]*>([\s\S]+?)<\/script>/g)].map(([, code]) => code!).join("");
+    const linked = [...html.matchAll(/<(?:script|link)[^>]*(?:src|href)="?\/_stato\/([\w.-]+\.js)/g), ...inline.matchAll(/(?:from|import)\s*["']\/_stato\/([\w.-]+\.js)["']/g)];
+    const once = reached(linked.map(([, file]) => file!), /(?:from|import)\s*["']\.\/([\w.-]+\.js)["']/g);
     const all = reached([...once, ...[...html.matchAll(/_stato\/([\w.-]+\.js)/g)].map(([, file]) => file!)], /([\w.-]+\.js)["'`]/g);
-    const inline = [...html.matchAll(/<script(?![^>]*(?:\bsrc=|type="?application\/))[^>]*>([\s\S]+?)<\/script>/g)].map(([, code]) => code!).join("");
     const sum = (files: Iterable<string>): number => [...files].reduce((bytes, file) => bytes + size(text(file)), 0);
     return { once: sum(once) + (inline ? size(inline) : 0), later: sum([...all].filter((file) => !once.has(file))) };
   };

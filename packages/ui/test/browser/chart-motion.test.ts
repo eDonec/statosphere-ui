@@ -95,6 +95,25 @@ test.describe("Chart animation", () => {
     expect(after[0]).toBeLessThan(before[0]! / 2);
   });
 
+  test("labels of bars wait for the end, and new rows grow beside the old ones", async ({ page, visit }) => {
+    await visit("chart-rest/More");
+    const labels = page.locator(".recharts-label");
+    const seen = () => labels.evaluateAll((all) => all.map((one) => getComputedStyle(one).visibility));
+    const bars = () => page.locator(".recharts-rectangle").evaluateAll((all) => all.map((bar) => bar.getBoundingClientRect().height));
+    await hold(page, 200);
+    expect(await seen()).toEqual(["hidden", "hidden"]);
+    await finish(page);
+    expect(await seen()).toEqual(["visible", "visible"]);
+    await page.getByRole("button", { name: "More" }).click();
+    await hold(page, 200);
+    const middle = await bars();
+    await finish(page);
+    const end = await bars();
+    expect(end).toHaveLength(6);
+    for (const at of [2, 3, 4, 5]) expect(middle[at]).toBeCloseTo(end[at]! * ease(0.5), 0);
+    await expect(labels).toHaveText(["200", "100", "300", "250", "400", "280"]);
+  });
+
   test("nothing moves with reduced motion or on paper", async ({ page, visit }) => {
     const moving = () => page.evaluate(() => document.getAnimations().length);
     await page.emulateMedia({ reducedMotion: "reduce" });

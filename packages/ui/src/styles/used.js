@@ -293,6 +293,7 @@ function usedBy(site) {
   return uses;
 }
 
+const plain = new Set(["--sourcemap", "--verbose"]);
 const valued = new Set(["--config", "--report", "--level", "--emit"]);
 
 const isStatosphere = (script) => {
@@ -309,7 +310,7 @@ export function siteOf(argv, cwd) {
   if (command !== "build" || rest.some((flag) => /^--watch(?:=|$)/.test(flag)) || !isStatosphere(script)) return undefined;
   let config = "stato.config.ts";
   for (let i = 0; i < rest.length; i++) {
-    if (rest[i] === "--sourcemap") continue;
+    if (plain.has(rest[i])) continue;
     const [flag, value] = rest[i].split(/=(.*)/s);
     if (!valued.has(flag)) throw new Unsure(`it does not know "${rest[i]}" of "stato build"`);
     const given = value ?? rest[++i];

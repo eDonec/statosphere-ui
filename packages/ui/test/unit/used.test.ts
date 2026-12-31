@@ -170,7 +170,7 @@ test("only a single build of StatoSphere is a build", () => {
   write(folder, { "stato.config.ts": config, "deep/stato.config.ts": config, "deep/my.config.ts": config, "node_modules/statosphere/package.json": '{ "name": "statosphere", "bin": { "stato": "run/start.js" } }', "node_modules/statosphere/run/start.js": "", "node_modules/statosphere/run/other.js": "" });
   const of = (...rest: string[]) => siteOf(["node", main, ...rest], folder);
   assert.equal(of("build"), folder);
-  assert.equal(of("build", "--level", "1", "--emit=headers", "--sourcemap", "--report", "json"), folder);
+  assert.equal(of("build", "--level", "1", "--emit=headers", "--sourcemap", "--verbose", "--report", "json"), folder);
   assert.equal(of("build", "--config", "deep/my.config.ts"), join(folder, "deep"));
   assert.equal(of("build", "--config=deep/stato.config.ts"), join(folder, "deep"));
   for (const rest of [[], ["dev"], ["look", "/"], ["build", "--watch"], ["build", "--watch", "x"], ["build", "--new", "--watch"], ["--config", "x", "build"]]) assert.equal(of(...rest), undefined, rest.join(" "));

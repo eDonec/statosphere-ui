@@ -4,7 +4,7 @@ import { along, between, beyond, lengthOf, levelOf, pack, polygon, reach, resolv
 import { rings } from "../../src/lib/chart/rings.ts";
 import { sectorPath } from "../../src/lib/chart/sector.ts";
 import { slices } from "../../src/lib/chart/slices.ts";
-import { type Zone, zoneAt } from "../../src/lib/chart/zone.ts";
+import { type Zone, zoneAt as placeAt } from "../../src/lib/chart/zone.ts";
 
 const near = (real: number, wanted: number, by = 0.01) => assert.ok(Math.abs(real - wanted) <= by, `${real} is not ${wanted}`);
 
@@ -52,6 +52,8 @@ test("a radar goes round clockwise from the top", () => {
   assert.deepEqual([90, 30, -30, -90, -150, -210].map((angle) => sideOf(angle)), ["middle", "start", "start", "middle", "end", "end"]);
   assert.deepEqual([90, 30, -30, -90, -150, -210].map((angle) => levelOf(angle)), ["end", "middle", "middle", "start", "middle", "middle"]);
 });
+
+const zoneAt = (zones: readonly Zone[], x: number, y: number, half: number): number => placeAt(zones.map((zone) => ({ zone })), x, y, half);
 
 test("a pointer finds its slice and its spoke", () => {
   const pie = (inner: number) => slices([1, 1, 2]).map(({ start, end }): Zone => [start, end - start, 0, inner, 0, 96]);

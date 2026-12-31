@@ -21,7 +21,7 @@ The JSON above contains the project config and installed components. Use `npx @s
 
 ## Principles
 
-1. **Use existing components first.** Use `npx @statosphere/ui-cli@latest search` to check registries before writing custom UI. Check community registries too.
+1. **Use existing components first.** Use `npx @statosphere/ui-cli@latest search` to check registries before writing custom UI. Without a registry it searches all that `components.json` has.
 2. **Compose, don't reinvent.** Settings page = Tabs + Card + form controls. Dashboard = Sidebar + Card + Table.
 3. **Use built-in variants before custom styles.** `variant="outline"`, `size="sm"`, etc.
 4. **Use semantic colors.** `bg-primary`, `text-muted-foreground`. Never raw values like `bg-blue-500`.
@@ -37,8 +37,8 @@ These rules are **always enforced**. Each links to a file with Incorrect/Correct
 - **`class` and `for`**, never `className` or `htmlFor`. A text field uses `onInput`, not `onChange`.
 - **State is a variable.** `let open = $state(false)`, then `open = true`. No hooks, no setters, no `"use client"`, no imports from `react`.
 - **A value made from state is `$derived(…)`.** The component body runs once, at build time.
-- **Custom triggers use `render`.** `<DialogTrigger render={<Button variant="outline" />}>`. There is no `asChild` and no `nativeButton`.
-- **A link that looks like a button is an `<a>` with `buttonVariants()`.** `Button` is always a `<button>`.
+- **Custom triggers use `render`.** `<DialogTrigger render={<Button variant="outline" />}>`. There is no `asChild`.
+- **A link that looks like a button is an `<a>` with `buttonVariants()`.** An `<a>` in a `Button` gets the role of a button.
 - **Run `npx statosphere check` after each change.** It reports type and compiler errors together.
 
 ### Styling & Tailwind → [styling.md](./rules/styling.md)
@@ -143,7 +143,7 @@ These are the most common patterns that differentiate correct StatoSphere UI cod
 | Navigation                 | `Sidebar`, `NavigationMenu`, `Breadcrumb`, `Tabs`, `Pagination`                                     |
 | Overlays                   | `Dialog` (modal), `Sheet` (side panel), `Drawer` (bottom sheet), `AlertDialog` (confirmation)       |
 | Feedback                   | `toast`, `Alert`, `Progress`, `Skeleton`, `Spinner`                                                 |
-| Command palette            | `Command` inside `Dialog`                                                                           |
+| Command palette            | `CommandDialog` with `Command` in it                                                                |
 | Layout                     | `Card`, `Separator`, `Resizable`, `ScrollArea`, `Accordion`, `Collapsible`                          |
 | Empty states               | `Empty`                                                                                             |
 | Menus                      | `DropdownMenu`, `ContextMenu`, `Menubar`                                                            |

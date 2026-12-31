@@ -87,17 +87,25 @@ A trigger renders a `<button>`. To give it the look of another component, pass t
 <DialogTrigger render={<Button variant="outline" />}>Open</DialogTrigger>
 ```
 
-A plain element is a function, because an element cannot read what the trigger hands down:
+A plain element works the same way. Its classes, styles and handlers are joined with those of the part:
 
 ```tsx
-<BreadcrumbLink render={(props) => <a href="/docs/" {...props} />}>Docs</BreadcrumbLink>
+<Badge render={<a href="/docs/" />}>Docs</Badge>
+```
+
+A function gets everything in `props` and puts it on its element itself: `render={(props) => <a href="/docs/" {...props} />}`.
+
+A trigger that is given something else than a button needs `nativeButton={false}`. It then has the role, the tab stop and the keys of a button:
+
+```tsx
+<PopoverTrigger nativeButton={false} render={<div />}>Open</PopoverTrigger>
 ```
 
 ---
 
 ## A link that looks like a button
 
-`Button` is always a `<button>`. A link stays an `<a>`, so that it keeps its role, its menu and its middle click.
+A link stays an `<a>`, so that it keeps the role of a link. A `Button` with `nativeButton={false}` and an `<a>` in `render` gets the role of a button.
 
 **Incorrect:**
 
@@ -198,7 +206,7 @@ Leave state away when nobody reads it: `<Switch name="notify" defaultChecked />`
 
 ## Dark mode and providers
 
-There is no `ThemeProvider` and no `TooltipProvider` to wrap the app in for its own sake. A theme is the class `dark` on `<html>`, set by a script in `<head>` that the template of `init` has. See [customization.md](../customization.md#dark-mode).
+There is no `ThemeProvider`, and the app needs no `TooltipProvider` around it: that one only sets the delays of the tooltips in it. A theme is the class `dark` on `<html>`, set by a script in `<head>` that the template of `init` has. See [customization.md](../customization.md#dark-mode).
 
 ---
 
@@ -206,7 +214,7 @@ There is no `ThemeProvider` and no `TooltipProvider` to wrap the app in for its 
 
 1. Change the names in the table above.
 2. Turn hooks into runes. `npx statosphere guide react` has the pairs.
-3. `asChild` and `render={<a />}` become the forms on this page.
+3. `asChild` becomes `render`. A link that looks like a button becomes an `<a>` with `buttonVariants()`.
 4. Replace React libraries. `next-themes`, `react-hook-form`, `cmdk`, `vaul`, `recharts` and `embla-carousel-react` do not run here. See `npx @statosphere/ui-cli@latest docs <component>` for what stands in their place. There is no chart component.
 5. Give a live component one root element, one `return`, and a name at the top level of its module.
 6. Run `npx statosphere check` and fix what it reports. Each error names the form to use.

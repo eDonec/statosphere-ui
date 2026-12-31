@@ -51,7 +51,7 @@ cd <site>
 npx @statosphere/ui-cli@latest info --json
 ```
 
-Without `--no-monorepo` the command stops at an interactive prompt, even with `-y`. Always pass it, and a preset.
+Without a preset the command asks for one, even with `-y`, and also asks about a monorepo. Always pass a preset.
 
 Run `npx statosphere guide` in the new site and read [rules/statosphere.md](./rules/statosphere.md) before writing any code.
 
@@ -61,7 +61,7 @@ The theme gets replaced by the DESIGN.md anyway. The style decides geometry the 
 
 | Style  | Character                                             | Pick when the DESIGN.md has                                            |
 | ------ | ----------------------------------------------------- | ---------------------------------------------------------------------- |
-| `vega` | The classic shadcn/ui look.                             | Neutral, conventional SaaS geometry; nothing extreme.                  |
+| `vega` | The classic shadcn/ui look.                           | Neutral, conventional SaaS geometry; nothing extreme.                  |
 | `nova` | Reduced padding and margins for compact layouts.      | 32–36px controls, 6–8px radius, hairlines over shadows.                |
 | `maia` | Soft and rounded, with generous spacing.              | 40px+ controls, 12px+ card radius, generous padding, editorial pacing. |
 | `lyra` | Boxy and sharp.                                       | 0–4px radius, hard edges, mono or technical type.                      |
@@ -81,7 +81,7 @@ ls <resolvedPaths.ui>/*.tsx | wc -l
 
 Count the component files on disk. Never quote a component count from memory.
 
-Then render `<Toaster />` from the `toast` component once, in `src/pages/_layout.tsx`. Nothing else needs a provider.
+Then render `<Toaster load="idle" />` from the `toast` component once, in `src/pages/_layout.tsx`. Nothing else needs a provider.
 
 Then check the site:
 
@@ -192,7 +192,7 @@ grep -ohE "rounded-(\[[^ \"]+\]|[a-z0-9]+)" <ui>/*.tsx | sort | uniq -c
 
 ### Elevation
 
-Override Tailwind's shadow scale in `@theme`, not `@theme inline`. Copy multi-layer shadows verbatim. Set `--shadow-xs` to `0 0 #0000` when the system is hairline-only, because inputs and outline buttons use it.
+Override Tailwind's shadow scale in `@theme`, not `@theme inline`. Copy multi-layer shadows verbatim. Set `--shadow-xs` to `0 0 #0000` when the system is hairline-only and the style is `vega`, whose inputs and outline buttons use it.
 
 ```css
 @theme {
@@ -343,7 +343,7 @@ Copy the helpers from `assets/showcase/` (`preview-states.css`, `state-matrix.ts
 | `Sidebar`           | Default sidebar is `fixed` and escapes the preview frame.                 | `<SidebarProvider class="min-h-0">` + `<Sidebar collapsible="none">`.               |
 | `DirectionProvider` | The provider alone doesn't flip layout.                                   | Also set `dir="rtl"` on the wrapper.                                                |
 | `NavigationMenu`    | The content is clipped by the example frame.                              | Leave bottom padding in that frame.                                                 |
-| Header nav links    | `Button` is always a `<button>`.                                          | `<a href="#colors" class={buttonVariants({ variant: "ghost", size: "sm" })}>`.      |
+| Header nav links    | An `<a>` in a `Button` gets the role of a button.                         | `<a href="#colors" class={buttonVariants({ variant: "ghost", size: "sm" })}>`.      |
 | `StateMatrix`       | A cell with a handler or state is an error inside a render function.      | Put such a cell in a component of its own.                                          |
 
 ### Coverage check
@@ -352,7 +352,7 @@ Copy the helpers from `assets/showcase/` (`preview-states.css`, `state-matrix.ts
 node <skill-dir>/scripts/showcase-coverage.mjs src/components/ui src
 ```
 
-It lists every component file that no showcase file imports. Fix the list until it's empty. When `add --all` installed both `toast` and `sonner`, show `sonner` in Feedback next to `toast` so the list can reach zero.
+It lists every component file that no showcase file imports. Fix the list until it's empty. `add --all` leaves `sonner` out. When the site has it, show it in Feedback next to `toast`.
 
 ---
 

@@ -119,6 +119,24 @@ const probes: Probe[] = [
     },
     closed: "2",
   },
+  {
+    report: "fixed-part-with-a-function-ships-script",
+    files: ([parts = "", fixed = "", live = ""]) => ({ "src/parts.tsx": parts, "src/pages/index.tsx": fixed, "src/pages/live.tsx": live }),
+    see: (on) => on.locator('script[type="module"]').count(),
+    closed: 0,
+  },
+  {
+    report: "component-in-a-pattern-of-a-list",
+    files: ([code = ""]) => ({ "src/pages/index.tsx": code }),
+    see: (on) => on.locator("ul").click().then(() => on.locator("i").allTextContents()),
+    closed: ["a1", "b1"],
+  },
+  {
+    report: "part-that-returns-only-null",
+    files: ([code = ""]) => ({ "src/pages/index.tsx": code }),
+    see: (on) => on.locator("main").count(),
+    closed: 1,
+  },
 ];
 
 const codeOf = (report: string) => [...readFileSync(join(reports, `${report}.md`), "utf8").replaceAll("\r\n", "\n").matchAll(/^```(?:tsx?|css)[^\n]*\n([\s\S]*?)^```/gm)].map(([, code = ""]) => code);

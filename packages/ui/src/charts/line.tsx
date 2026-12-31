@@ -1,7 +1,8 @@
 import type { Children } from "statosphere";
 import { type CurveType, SIZE, curve } from "../lib/chart/curve";
-import { type Key, type Row, along, layout, percent } from "../lib/chart/layout";
-import { Dot, Spot } from "./marks";
+import { type Key, type Row, layout } from "../lib/chart/layout";
+import { along, percent } from "../lib/chart/place";
+import { Dot } from "./marks";
 import { ChartData, ChartParts, ChartPass, ChartSeries, type Dotted, keysOf } from "./parts";
 
 export interface LineDotProps {
@@ -36,7 +37,8 @@ export function Line({ dataKey, name = dataKey, type = "linear", stroke = "#3182
   return (
     <ChartSeries.Provider value={{ at }}>
       {draws && <Stroke at={at} keys={keysOf(parts.series)} type={type} stroke={stroke} width={strokeWidth} opacity={strokeOpacity} dashes={strokeDasharray} />}
-      {draws && <Dots at={at} keys={keysOf(parts.series)} shown={dot !== false} look={{ r: 3, fill: "#fff", stroke, strokeWidth, ...(typeof dot === "object" && dot) }} draw={typeof dot === "function" ? dot : undefined} />}
+      {draws && dot !== false && <Dots at={at} keys={keysOf(parts.series)} look={{ r: 3, fill: "#fff", stroke, strokeWidth, ...(typeof dot === "object" && dot) }} draw={typeof dot === "function" ? dot : undefined} />}
+      {draws && dot === false && <Lone at={at} keys={keysOf(parts.series)} look={{ r: 3, fill: "#fff", stroke, strokeWidth }} />}
       {children}
     </ChartSeries.Provider>
   );
@@ -53,17 +55,29 @@ function Stroke({ at, keys, type, stroke, width, opacity, dashes }: { at: number
   );
 }
 
-export function Dots({ at, keys, shown, look, draw, covered = false }: { at: number; keys: Key[]; shown: boolean; look: Dotted; draw?: Draw; covered?: boolean }) {
+export function Dots({ at, keys, look, draw, covered = false }: { at: number; keys: Key[]; look: Dotted; draw?: Draw; covered?: boolean }) {
   const { data } = $use(ChartData);
   const { scale, mirrored } = $use(ChartParts);
   const spans = $derived(layout(data, keys, scale).spans[at]!);
   const key = keys[at]!.dataKey;
-  const alone = $derived(data.length === 1);
   return (
-    <div class={`chart-layer recharts-line-dots z-4 ${covered ? (mirrored ? "chart-unveil-back" : "chart-unveil") : ""}`} hidden={!shown && !alone} aria-hidden="true">
+    <div class={`chart-layer recharts-line-dots z-4 ${covered ? (mirrored ? "chart-unveil-back" : "chart-unveil") : ""}`} aria-hidden="true">
       {data.map((row, i) => (
         <Place key={i} left={percent(along(i, data.length, 0, mirrored))} top={percent(spans[i]?.[1] ?? 0)} empty={!spans[i]} look={look} draw={draw} index={i} value={Number(row[key])} row={row} />
       ))}
+    </div>
+  );
+}
+
+export function Lone({ at, keys, look }: { at: number; keys: Key[]; look: Dotted }) {
+  const { data } = $use(ChartData);
+  const { scale } = $use(ChartParts);
+  const end = $derived(data.length === 1 ? (layout(data, keys, scale).spans[at]![0]?.[1] ?? null) : null);
+  return (
+    <div class="chart-layer recharts-line-dots z-4" hidden={end === null} aria-hidden="true">
+      <svg class="absolute left-1/2 size-px overflow-visible" style={{ top: percent(end ?? 0) }}>
+        <Dot class="recharts-line-dot" {...look} />
+      </svg>
     </div>
   );
 }

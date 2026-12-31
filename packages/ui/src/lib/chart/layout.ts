@@ -1,4 +1,7 @@
+import { amount, placeOn } from "./place";
 import { fixedTicks, niceTicks } from "./ticks";
+
+export { amount };
 
 export type Row = Record<string, string | number | boolean | null>;
 
@@ -26,13 +29,6 @@ export interface Layout {
   spans: Span[][];
   ends: (number | null)[][];
 }
-
-export const amount = (row: Row | undefined, key: string): number | null => {
-  const value = row?.[key];
-  return value === null || value === undefined || value === "" || !Number.isFinite(+value) ? null : +value;
-};
-
-export const placeOn = ([low, high]: readonly [number, number], value: number): number => (high === low ? 0.5 : (high - value) / (high - low));
 
 export function layout(data: readonly Row[], keys: readonly Key[], { count = 5, ticks: given, domain: [least, most] = given ? [Math.min(...given), Math.max(...given)] : [0, "auto"], expand = false, flip = false }: Scale = {}): Layout {
   const stacks: Record<string, number[]> = {};
@@ -69,12 +65,4 @@ export function layout(data: readonly Row[], keys: readonly Key[], { count = 5, 
     spans: values.map((list, line) => list.map((span) => span && [place(keys[line]!.stackId === undefined ? base : span[0]), place(span[1])])),
     ends: values.map((list) => list.map((span) => span && span[1])),
   };
-}
-
-export const percent = (share: number): string => `${Math.round(share * 1e5) / 1e3}%`;
-
-export function along(at: number, count: number, half: number, back = false): number {
-  const gaps = count - 1 + 2 * half;
-  const share = gaps > 0 ? (at + half) / gaps : 0.5;
-  return back ? 1 - share : share;
 }

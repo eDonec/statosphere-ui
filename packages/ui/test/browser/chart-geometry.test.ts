@@ -34,7 +34,12 @@ const rectsOf = (page: Page, id: string, selector = ".recharts-rectangle"): Prom
     const from = box.getBoundingClientRect();
     return [...box.querySelectorAll(wanted)]
       .filter((one) => one.checkVisibility())
-      .map((one) => one.getBoundingClientRect())
+      .map((one) => {
+        if (!(one instanceof SVGGeometryElement)) return one.getBoundingClientRect();
+        const [box, matrix] = [one.getBBox(), one.getScreenCTM()!];
+        const [start, end] = [new DOMPoint(box.x, box.y).matrixTransform(matrix), new DOMPoint(box.x + box.width, box.y + box.height).matrixTransform(matrix)];
+        return new DOMRect(start.x, start.y, end.x - start.x, end.y - start.y);
+      })
       .map(({ x, y, width, height }): [number, number, number, number] => [x - from.x, y - from.y, width, height]);
   }, selector);
 
@@ -71,6 +76,7 @@ const expectCurves = async (page: Page, id: string, selector: string, wanted: st
 };
 
 test.describe("Chart geometry", () => {
+  test.use({ contextOptions: { reducedMotion: "reduce" } });
 
   test.describe("categorical domain", () => {
     test.beforeEach(({ visit }) => visit("chart-geometry/Categories"));

@@ -1,6 +1,6 @@
 # A part that returns only `null` gets a message about something else
 
-Open in 0.12.0.
+Answered: a component is told by its JSX, so this stays refused. Since the local build 612ddb422 the message says so and names `return <></>`.
 
 Severity: low, a message. StatoSphere 0.12.0.
 

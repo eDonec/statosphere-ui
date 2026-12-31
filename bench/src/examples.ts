@@ -29,3 +29,7 @@ export const ported = (): string[] =>
     .map((file) => file.slice(0, -4))
     .filter((name) => !ownOnly.includes(name))
     .sort();
+
+const wide = new Set(["chart"]);
+
+export const rowOf = ({ name }: Example): string => (wide.has(name) ? "w-full" : "flex w-full justify-center");

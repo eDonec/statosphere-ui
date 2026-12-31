@@ -158,7 +158,7 @@
       "excluded": "The width, height and wrapperStyle of the legend, and its measured size in the store. shadcn passes none, and CSS gives the legend its row, which \"should push away Bars to make space\" asserts."
     },
     "<Legend /> > as a child of BarChart > wrapper props > should change width and height based on chart width and height and margin and bounding box size": {
-      "excluded": "The width, height and wrapperStyle of the legend, and its measured size in the store. shadcn passes none, and CSS gives the legend its row, which \"should push away Bars to make space\" asserts."
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartLegend > stands below the plot and takes its room from it"
     },
     "<Legend /> > as a child of BarChart > wrapper props > should change width and height based on explicit Legend props": {
       "excluded": "The width, height and wrapperStyle of the legend, and its measured size in the store. shadcn passes none, and CSS gives the legend its row, which \"should push away Bars to make space\" asserts."
@@ -851,7 +851,7 @@
       "excluded": "The legend of radial bars has an entry for each RadialBar and none for each row. ChartLegend knows only what the build knows, and the rows of this chart may follow state. No chart of shadcn has a legend beside radial bars."
     },
     "<Legend /> > as a child of RadialBarChart > should render a legend item even if the dataKey does not match anything from the data": {
-      "excluded": "The legend of radial bars has an entry for each RadialBar and none for each row. ChartLegend knows only what the build knows, and the rows of this chart may follow state. No chart of shadcn has a legend beside radial bars."
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartLegend > shows content of any kind, and a series whose data are not there"
     },
     "<Legend /> > as a child of RadialBarChart > should use special `name` and `fill` properties from data as legend labels and colors": {
       "excluded": "The legend of radial bars has an entry for each RadialBar and none for each row. ChartLegend knows only what the build knows, and the rows of this chart may follow state. No chart of shadcn has a legend beside radial bars."

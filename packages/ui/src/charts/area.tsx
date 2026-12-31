@@ -1,7 +1,7 @@
 import type { Children } from "statosphere";
 import { type CurveType, SIZE, curve } from "../lib/chart/curve";
 import { type Key, layout } from "../lib/chart/layout";
-import { Dots, activeOf } from "./line";
+import { Dots, Lone, activeOf } from "./line";
 import { ChartData, ChartParts, ChartPass, ChartSeries, type Dotted, keysOf } from "./parts";
 
 export interface AreaProps {
@@ -25,7 +25,8 @@ export function Area({ dataKey, name = dataKey, type = "linear", stackId, fill =
   return (
     <ChartSeries.Provider value={{ at }}>
       {draws && <Shape at={at} keys={keysOf(parts.series)} type={type} fill={fill} opacity={fillOpacity} stroke={stroke} width={strokeWidth} />}
-      {draws && <Dots covered at={at} keys={keysOf(parts.series)} shown={dot !== false} look={{ r: 3, fill, stroke, strokeWidth, ...(typeof dot === "object" && dot) }} />}
+      {draws && dot !== false && <Dots covered at={at} keys={keysOf(parts.series)} look={{ r: 3, fill, stroke, strokeWidth, ...(typeof dot === "object" && dot) }} />}
+      {draws && dot === false && <Lone at={at} keys={keysOf(parts.series)} look={{ r: 3, fill, stroke, strokeWidth }} />}
       {children}
     </ChartSeries.Provider>
   );

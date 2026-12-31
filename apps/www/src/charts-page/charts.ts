@@ -28,6 +28,37 @@ import lineLabelCustom from "../charts/chart-line-label-custom";
 import lineLinear from "../charts/chart-line-linear";
 import lineMultiple from "../charts/chart-line-multiple";
 import lineStep from "../charts/chart-line-step";
+import pieDonut from "../charts/chart-pie-donut";
+import pieDonutActive from "../charts/chart-pie-donut-active";
+import pieDonutText from "../charts/chart-pie-donut-text";
+import pieInteractive from "../charts/chart-pie-interactive";
+import pieLabel from "../charts/chart-pie-label";
+import pieLabelCustom from "../charts/chart-pie-label-custom";
+import pieLabelList from "../charts/chart-pie-label-list";
+import pieLegend from "../charts/chart-pie-legend";
+import pieSeparatorNone from "../charts/chart-pie-separator-none";
+import pieSimple from "../charts/chart-pie-simple";
+import pieStacked from "../charts/chart-pie-stacked";
+import radarDefault from "../charts/chart-radar-default";
+import radarDots from "../charts/chart-radar-dots";
+import radarGridCircle from "../charts/chart-radar-grid-circle";
+import radarGridCircleFill from "../charts/chart-radar-grid-circle-fill";
+import radarGridCircleNoLines from "../charts/chart-radar-grid-circle-no-lines";
+import radarGridCustom from "../charts/chart-radar-grid-custom";
+import radarGridFill from "../charts/chart-radar-grid-fill";
+import radarGridNone from "../charts/chart-radar-grid-none";
+import radarIcons from "../charts/chart-radar-icons";
+import radarLabelCustom from "../charts/chart-radar-label-custom";
+import radarLegend from "../charts/chart-radar-legend";
+import radarLinesOnly from "../charts/chart-radar-lines-only";
+import radarMultiple from "../charts/chart-radar-multiple";
+import radarRadius from "../charts/chart-radar-radius";
+import radialGrid from "../charts/chart-radial-grid";
+import radialLabel from "../charts/chart-radial-label";
+import radialShape from "../charts/chart-radial-shape";
+import radialSimple from "../charts/chart-radial-simple";
+import radialStacked from "../charts/chart-radial-stacked";
+import radialText from "../charts/chart-radial-text";
 import tooltipAdvanced from "../charts/chart-tooltip-advanced";
 import tooltipDefault from "../charts/chart-tooltip-default";
 import tooltipFormatter from "../charts/chart-tooltip-formatter";
@@ -81,9 +112,43 @@ export const charts = {
     { name: "chart-line-label", Shown: lineLabel },
     { name: "chart-line-label-custom", Shown: lineLabelCustom },
   ],
-  pie: [],
-  radar: [],
-  radial: [],
+  pie: [
+    { name: "chart-pie-simple", Shown: pieSimple },
+    { name: "chart-pie-separator-none", Shown: pieSeparatorNone },
+    { name: "chart-pie-label", Shown: pieLabel },
+    { name: "chart-pie-label-custom", Shown: pieLabelCustom },
+    { name: "chart-pie-label-list", Shown: pieLabelList },
+    { name: "chart-pie-legend", Shown: pieLegend },
+    { name: "chart-pie-donut", Shown: pieDonut },
+    { name: "chart-pie-donut-active", Shown: pieDonutActive },
+    { name: "chart-pie-donut-text", Shown: pieDonutText },
+    { name: "chart-pie-stacked", Shown: pieStacked },
+    { name: "chart-pie-interactive", Shown: pieInteractive },
+  ],
+  radar: [
+    { name: "chart-radar-default", Shown: radarDefault },
+    { name: "chart-radar-dots", Shown: radarDots },
+    { name: "chart-radar-lines-only", Shown: radarLinesOnly },
+    { name: "chart-radar-label-custom", Shown: radarLabelCustom },
+    { name: "chart-radar-grid-custom", Shown: radarGridCustom },
+    { name: "chart-radar-grid-none", Shown: radarGridNone },
+    { name: "chart-radar-grid-circle", Shown: radarGridCircle },
+    { name: "chart-radar-grid-circle-no-lines", Shown: radarGridCircleNoLines },
+    { name: "chart-radar-grid-circle-fill", Shown: radarGridCircleFill },
+    { name: "chart-radar-grid-fill", Shown: radarGridFill },
+    { name: "chart-radar-multiple", Shown: radarMultiple },
+    { name: "chart-radar-legend", Shown: radarLegend },
+    { name: "chart-radar-icons", Shown: radarIcons },
+    { name: "chart-radar-radius", Shown: radarRadius },
+  ],
+  radial: [
+    { name: "chart-radial-simple", Shown: radialSimple },
+    { name: "chart-radial-label", Shown: radialLabel },
+    { name: "chart-radial-grid", Shown: radialGrid },
+    { name: "chart-radial-text", Shown: radialText },
+    { name: "chart-radial-shape", Shown: radialShape },
+    { name: "chart-radial-stacked", Shown: radialStacked },
+  ],
   tooltip: [
     { name: "chart-tooltip-default", Shown: tooltipDefault },
     { name: "chart-tooltip-indicator-line", Shown: tooltipIndicatorLine },

@@ -164,6 +164,21 @@ export const StackedRings = () => (
   </Box>
 );
 
+const RoundRings = ({ above = false }: { above?: boolean }) => (
+  <Box>
+    <RadialBarChart data={[{ mobile: 570, desktop: 1260 }]} innerRadius={80} outerRadius={118}>
+      <ChartLegend verticalAlign={above ? "top" : "bottom"} content={<ChartLegendContent />} class="py-8" />
+      <PolarGrid gridType="circle" class="opacity-20" />
+      <RadialBar dataKey="mobile" stackId="a" cornerRadius={5} fill="var(--color-mobile)" />
+      <RadialBar dataKey="desktop" stackId="a" cornerRadius={5} fill="var(--color-desktop)" />
+    </RadialBarChart>
+  </Box>
+);
+
+export const RingsOverLegend = () => <RoundRings />;
+
+export const RingsUnderLegend = () => <RoundRings above />;
+
 export const Gauge = () => (
   <Box>
     <RadialBarChart data={[{ visitors: 25 }]}>

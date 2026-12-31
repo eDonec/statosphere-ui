@@ -209,7 +209,7 @@
   --push: max(0px, var(--last) / 2 - var(--edge) - var(--half) * var(--step));
   --first: max(1, round(up, tan(atan2(var(--need) + var(--push), var(--step))) - 0.001, 1));
   --each: max(1, round(up, tan(atan2(var(--need), var(--step))) - 0.001, 1));
-  --fits: clamp(0, tan(atan2(var(--start) + (var(--at) + var(--half)) * var(--step) - var(--wide) / 2, 1px)) + 1, 1);
+  --fits: clamp(0, tan(atan2(var(--from) + var(--x) * 100cqw - var(--head) / 2, 1px)) + 1, 1);
   opacity: calc(max(1 - var(--rest), clamp(0, var(--rest) - var(--first) + 1, 1) * (1 - mod(var(--rest) - var(--first), var(--each)))) * var(--fits));
 }
 

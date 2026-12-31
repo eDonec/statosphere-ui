@@ -42,12 +42,12 @@ function slopes(points: readonly Point[]): number[] {
 function drawn(points: readonly Point[], type: CurveType): string {
   if (type.startsWith("step")) {
     const share = type === "step" ? 0.5 : type === "stepAfter" ? 1 : 0;
-    return points.map(([x, y], i) => {
-      if (!i) return point(x, y);
-      const [before, level] = points[i - 1]!;
+    const turns = points.slice(1).flatMap(([x, y], i) => {
+      const [before, level] = points[i]!;
       const turn = before + (x - before) * share;
-      return `L${point(turn, level)}L${point(turn, y)}L${point(x, y)}`;
-    }).join("");
+      return share ? [point(turn, level), point(turn, y)] : [point(turn, y), point(x, y)];
+    });
+    return [point(...points[0]!), ...turns, ...(share === 0.5 ? [point(...points.at(-1)!)] : [])].join("L");
   }
   if (type === "linear" || points.length < 3) return points.map(([x, y]) => point(x, y)).join("L");
   if (type === "natural") {

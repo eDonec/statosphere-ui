@@ -1,4 +1,4 @@
-import { type Row, along, layout, percent } from "../lib/chart/layout";
+import { type Row, along, amount, layout, percent } from "../lib/chart/layout";
 import { textWidth } from "../lib/chart/text-width";
 import { ChartData, ChartParts, ChartPass, halfOf, keysOf } from "./parts";
 
@@ -32,17 +32,18 @@ export function CartesianGrid({ horizontal = true, vertical = true, stroke = "#c
 }
 
 
-
 function Levels({ stroke, dashes, look }: LineProps) {
-  const { scale } = $use(ChartParts);
+  const { scale, series } = $use(ChartParts);
+  const { data } = $use(ChartData);
+  const known = $derived(data.some((row) => series.some(({ dataKey }) => amount(row, dataKey) !== null)));
   const count = Math.max(2, scale.count ?? 5);
+  const levels = Array.from({ length: count }, (_, at) => ({ at, y: percent(scale.flip ? 1 - at / (count - 1) : at / (count - 1)) }));
   return (
     <div class={`chart-layer recharts-cartesian-grid recharts-cartesian-grid-horizontal ${look ?? ""}`} aria-hidden="true" style={`--gaps:${count - 1};--need:${LINE_HEIGHT + TICK_GAP}px;--push:max(0px, ${LINE_HEIGHT / 2}px - var(${scale.flip ? "--under" : "--over"}))`}>
       <svg class="size-full overflow-visible">
-        {Array.from({ length: count }, (_, at) => {
-          const y = percent(scale.flip ? 1 - at / (count - 1) : at / (count - 1));
-          return <line class={`recharts-cartesian-grid-line ${at === count - 1 ? "" : "chart-spaced-y"}`} stroke={stroke} stroke-dasharray={dashes} x1="0" x2="100%" y1={y} y2={y} style={`--rest:${at}`} />;
-        })}
+        {levels.map(({ at, y }) => (
+          <line hidden={at > 0 && at < count - 1 && !known} class={`recharts-cartesian-grid-line ${at === count - 1 ? "" : "chart-spaced-y"}`} stroke={stroke} stroke-dasharray={dashes} x1="0" x2="100%" y1={y} y2={y} style={`--rest:${at}`} />
+        ))}
       </svg>
     </div>
   );
@@ -64,14 +65,14 @@ const edged = (rules: Rule[]): Rule[] => [
 const bands = (data: readonly Row[], key: string | undefined, half: number, mirrored: boolean): Rule[] =>
   data.map((row, at) => ({ at, rest: data.length - 1 - at, place: along(at, data.length, half, mirrored), text: String((key === undefined ? at : row[key]) ?? ""), edge: false }));
 
-const levels = ({ ticks, marks }: { ticks: number[]; marks: number[] }, turned: boolean): Rule[] => ticks.map((tick, at) => ({ at, rest: ticks.length - 1 - at, place: turned ? 1 - marks[at]! : marks[at]!, text: String(tick), edge: false }));
+const amounts = ({ ticks, marks }: { ticks: number[]; marks: number[] }, turned: boolean): Rule[] => ticks.map((tick, at) => ({ at, rest: ticks.length - 1 - at, place: turned ? 1 - marks[at]! : marks[at]!, text: String(tick), edge: false }));
 
 function Rows({ stroke, dashes, look }: LineProps) {
   const { kind, upright, labelKey, mirrored, scale, series } = $use(ChartParts);
   const { data } = $use(ChartData);
   const half = upright ? halfOf(kind) : 0;
   const keys = keysOf(series);
-  const rules = $derived(edged(upright ? bands(data, labelKey, half, mirrored) : levels(layout(data, keys, scale), false)));
+  const rules = $derived(edged(upright ? bands(data, labelKey, half, mirrored) : amounts(layout(data, keys, scale), false)));
   const gaps = $derived(Math.max(1, (upright ? data.length : (scale.ticks?.length ?? scale.count ?? 5)) - 1 + 2 * half));
   return (
     <div class={`chart-layer recharts-cartesian-grid recharts-cartesian-grid-horizontal ${look ?? ""}`} aria-hidden="true" style={{ "--gaps": gaps, "--need": `${LINE_HEIGHT + TICK_GAP}px`, "--push": `max(0px, ${LINE_HEIGHT / 2}px - var(${upright && !mirrored ? "--under" : "--over"}) - ${half} * 100cqh / ${gaps})` }}>
@@ -89,11 +90,11 @@ function Columns({ stroke, dashes, look }: LineProps) {
   const { data } = $use(ChartData);
   const half = upright ? 0 : halfOf(kind);
   const keys = keysOf(series);
-  const rules = $derived(edged(upright ? levels(layout(data, keys, scale), true) : bands(data, labelKey, half, mirrored)));
+  const rules = $derived(edged(upright ? amounts(layout(data, keys, scale), true) : bands(data, labelKey, half, mirrored)));
   const widths = $derived(rules.filter(({ text }) => text).map(({ text }) => textWidth(text)));
   const gaps = $derived(Math.max(1, widths.length - 1 + 2 * half));
   return (
-    <div class={`chart-layer recharts-cartesian-grid recharts-cartesian-grid-vertical text-base ${look ?? ""}`} aria-hidden="true" style={{ "--gaps": gaps, "--half": half, "--wide": `${Math.max(0, ...widths)}ch`, "--usual": `${widths.reduce((sum, width) => sum + width, 0) / Math.max(1, widths.length)}ch`, "--last": `${widths.at(-1) ?? 0}ch`, "--gap": `${TICK_GAP}px`, "--edge": "var(--till)", "--start": "var(--from)" }}>
+    <div class={`chart-layer recharts-cartesian-grid recharts-cartesian-grid-vertical text-base ${look ?? ""}`} aria-hidden="true" style={{ "--gaps": gaps, "--half": half, "--wide": `${Math.max(0, ...widths)}ch`, "--usual": `${widths.reduce((sum, width) => sum + width, 0) / Math.max(1, widths.length)}ch`, "--head": `${widths[0] ?? 0}ch`, "--last": `${widths.at(-1) ?? 0}ch`, "--gap": `${TICK_GAP}px`, "--edge": "var(--till)" }}>
       {rules.map(({ at, rest, place, edge }, i) => (
         <svg key={i} class={`absolute inset-y-0 h-full w-px overflow-visible ${edge ? "" : "chart-spaced-x"}`} style={{ "--at": at, "--rest": rest, "--x": place, left: percent(place) }}>
           <line class="recharts-cartesian-grid-line" stroke={stroke} stroke-dasharray={dashes} y2="100%" />

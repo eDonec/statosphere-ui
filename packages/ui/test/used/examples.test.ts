@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { basename, join, resolve } from "node:path";
 import { after, before, describe, test } from "node:test";
 import { closure, fileOf } from "../../src/styles/used.js";
 import { classesOfPage, classesOfScript, compile, missing, type Sheet } from "./sheet.ts";
@@ -9,7 +9,7 @@ import { classesOfPage, classesOfScript, compile, missing, type Sheet } from "./
 const root = resolve(import.meta.dirname, "../../../..");
 const site = join(import.meta.dirname, "site");
 const source = join(root, "packages/ui/src");
-const examples = join(root, "apps/www/src/examples");
+const examples = ["examples", "charts"].map((folder) => join(root, "apps/www/src", folder));
 const cases = join(root, "packages/ui/test/site/src/cases");
 const styles = readdirSync(join(source, "styles")).flatMap((name) => /^style-(\w+)\.css$/.exec(name)?.[1] ?? []);
 const text = (path: string) => readFileSync(path, "utf8");
@@ -53,7 +53,8 @@ before(() => {
     const uses = files.flatMap((file) => [...text(file).matchAll(/["']@statosphere\/ui\/([^"']+)["']/g)].map(([, use]) => use!)).filter((use) => !use.startsWith("styles/"));
     pages.push({ name, files, uses: [...new Set(uses)].sort(), tokens: [], texts: [] });
   };
-  for (const file of readdirSync(examples).filter((name) => name.endsWith(".tsx"))) write(file.slice(0, -4), `../../../../../../../apps/www/src/examples/${file.slice(0, -4)}`, "Example", join(examples, file));
+  for (const folder of examples)
+    for (const file of readdirSync(folder).filter((name) => name.endsWith(".tsx"))) write(file.slice(0, -4), `../../../../../../../apps/www/src/${basename(folder)}/${file.slice(0, -4)}`, "Example", join(folder, file));
   mkdirSync(join(site, "src/extra"));
   for (const [name, code] of Object.entries(extra)) {
     writeFileSync(join(site, `src/extra/${name}.tsx`), code);

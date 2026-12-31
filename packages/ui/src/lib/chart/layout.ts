@@ -34,7 +34,7 @@ export const amount = (row: Row | undefined, key: string): number | null => {
 
 export const placeOn = ([low, high]: readonly [number, number], value: number): number => (high === low ? 0.5 : (high - value) / (high - low));
 
-export function layout(data: readonly Row[], keys: readonly Key[], { count = 5, domain: [least, most] = [0, "auto"], ticks: given, expand = false, flip = false }: Scale = {}): Layout {
+export function layout(data: readonly Row[], keys: readonly Key[], { count = 5, ticks: given, domain: [least, most] = given ? [Math.min(...given), Math.max(...given)] : [0, "auto"], expand = false, flip = false }: Scale = {}): Layout {
   const stacks: Record<string, number[]> = {};
   const sums: Record<string, number[]> = {};
   if (expand)
@@ -56,8 +56,9 @@ export function layout(data: readonly Row[], keys: readonly Key[], { count = 5, 
   const low = Math.min(own[0], typeof least === "number" ? least : own[0]);
   const high = Math.max(own[1], typeof most === "number" ? most : own[1]);
   const nice = least === "auto" || most === "auto";
-  const steps = nice ? niceTicks(low, high, count) : fixedTicks(low, high, count);
-  const domain: [number, number] = nice ? [Math.min(low, steps[0]!), Math.max(high, steps.at(-1)!)] : [low, high];
+  const known = all.length > 0 || (typeof least === "number" && typeof most === "number");
+  const steps = !known ? [] : nice ? niceTicks(low, high, count) : fixedTicks(low, high, count);
+  const domain: [number, number] = nice && known ? [Math.min(low, steps[0]!), Math.max(high, steps.at(-1)!)] : [low, high];
   const base = Math.min(Math.max(0, domain[0]), domain[1]);
   const ticks = [...(given ?? steps)];
   const place = (value: number): number => placeOn(flip ? [domain[1], domain[0]] : domain, value);

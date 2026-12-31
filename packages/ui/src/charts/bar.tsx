@@ -51,7 +51,7 @@ export function Bar({ dataKey, name = dataKey, stackId, fill = "#000", fillOpaci
   const at = draws ? parts.drawn++ : parts.series.push({ shape: "bar", dataKey, name, stackId, color: fill, dot: false, cells: [], size: barSize ?? parts.barSize, most: maxBarSize }) - 1;
   return (
     <ChartSeries.Provider value={{ at }}>
-      {draws && <Bars at={at} keys={keysOf(parts.series)} {...bandOf(parts.series, at)} cells={parts.series[at]!.cells} radius={radius} fill={fill} opacity={fillOpacity} stroke={stroke} width={strokeWidth} shape={shape} />}
+      {draws && <Bars at={at} keys={keysOf(parts.series)} {...bandOf(parts.series, at)} cells={parts.series[at]!.cells} radius={radius} fill={fill} opacity={fillOpacity} stroke={stroke} width={strokeWidth} shape={shape} shaped={shape !== undefined} />}
       {children}
     </ChartSeries.Provider>
   );
@@ -65,18 +65,20 @@ const turn = (radius: Radius, less: boolean, upright: boolean): Radius => {
   return upright ? [b, a, d, c] : [d, c, b, a];
 };
 
-function Bars({ at, keys, column, columns, cells, radius, fill, opacity, stroke, width, shape }: { at: number; keys: Key[]; column: number; columns: number; cells: CellLook[]; radius: Radius; fill: string; opacity?: number; stroke?: string; width?: number; shape?: BarProps["shape"] }) {
+function Bars({ at, keys, column, columns, cells, radius, fill, opacity, stroke, width, shape, shaped }: { at: number; keys: Key[]; column: number; columns: number; cells: CellLook[]; radius: Radius; fill: string; opacity?: number; stroke?: string; width?: number; shape?: BarProps["shape"]; shaped: boolean }) {
   const { data } = $use(ChartData);
   const { upright, mirrored, scale, series } = $use(ChartParts);
   const key = keys[at]!.dataKey;
   const points = $derived(data.length);
   const boxes = $derived(
-    layout(data, keys, scale).spans[at]!.map((span, i) => {
-      const [from, till] = span ?? [0, 0];
+    layout(data, keys, scale).spans[at]!.flatMap((span, i) => {
+      if (!span || (span[0] === span[1] && !shaped)) return [];
+      const [from, till] = span;
       const less = till > from;
       const [start, size] = [percent(upright ? 1 - Math.max(from, till) : Math.min(from, till)), percent(Math.abs(from - till))];
       const { fill: own, fillOpacity = opacity, stroke: edge = stroke, strokeWidth = width } = cells[i] ?? {};
-      return {
+      return [{
+        i,
         x: upright ? start : "0",
         y: upright ? "0" : start,
         width: upright ? size : "100%",
@@ -87,28 +89,27 @@ function Bars({ at, keys, column, columns, cells, radius, fill, opacity, stroke,
         stroke: edge,
         strokeWidth,
         class: `${upright ? "chart-grow-x" : "chart-grow-y"}${less ? " chart-less" : ""}`,
-        empty: from === till,
-      };
+      }];
     }),
   );
   return (
     <div class="chart-layer recharts-bar z-3" style={`--points:${points};--columns:${columns};--column:${column};${barStyle(series[at]!)}`} aria-hidden="true">
-      {boxes.map((box, i) => (
+      {boxes.map(({ i, ...box }) => (
         <Slot key={i} box={box} place={mirrored ? points - 1 - i : i} look={`${upright ? "chart-bar-side" : "chart-bar"} ${series[at]!.size === undefined ? "" : "chart-bar-sized"}`} shape={shape} index={i} value={Number(data[i]![key])} row={data[i]!} />
       ))}
     </div>
   );
 }
 
-type Box = Omit<BarShapeProps, "index" | "value" | "payload"> & { empty: boolean };
+type Box = Omit<BarShapeProps, "index" | "value" | "payload">;
 
 function Slot({ box, place, look, shape, index, value, row }: { key?: number; box: Box; place: number; look: string; shape?: BarProps["shape"]; index: number; value: number; row: Row }) {
   return shape ? (
-    <svg class={`recharts-bar-rectangle ${look}`} style={{ "--at": place }} hidden={box.empty}>
+    <svg class={`recharts-bar-rectangle ${look}`} style={{ "--at": place }}>
       {shape({ index, value, payload: row, x: box.x, y: box.y, width: box.width, height: box.height, radius: box.radius, fill: box.fill, fillOpacity: box.fillOpacity, stroke: box.stroke, strokeWidth: box.strokeWidth, class: box.class })}
     </svg>
   ) : (
-    <svg class={`recharts-bar-rectangle ${look}`} style={{ "--at": place }} hidden={box.empty}>
+    <svg class={`recharts-bar-rectangle ${look}`} style={{ "--at": place }}>
       <Rectangle x={box.x} y={box.y} width={box.width} height={box.height} radius={box.radius} fill={box.fill} fillOpacity={box.fillOpacity} stroke={box.stroke} strokeWidth={box.strokeWidth} class={box.class} />
     </svg>
   );

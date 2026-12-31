@@ -1,4 +1,4 @@
-import { TrendingUpIcon } from "@statosphere/ui/icons/lucide"
+import { TrendingUp } from "@statosphere/ui/icons/lucide"
 import { Bar, BarChart, CartesianGrid, XAxis } from "@statosphere/ui/charts"
 
 import {
@@ -65,7 +65,7 @@ export default function ChartBarMultiple() {
       </CardContent>
       <CardFooter class="flex-col items-start gap-2 text-sm">
         <div class="flex gap-2 leading-none font-medium">
-          Trending up by 5.2% this month <TrendingUpIcon class="h-4 w-4" />
+          Trending up by 5.2% this month <TrendingUp class="h-4 w-4" />
         </div>
         <div class="leading-none text-muted-foreground">
           Showing total visitors for the last 6 months

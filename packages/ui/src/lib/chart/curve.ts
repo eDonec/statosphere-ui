@@ -64,10 +64,11 @@ function along(points: readonly Point[], type: CurveType): string {
   }).join("");
 }
 
-export function curve(spans: readonly Span[], type: CurveType, filled: boolean): string {
+export function curve(spans: readonly Span[], type: CurveType, filled: boolean, back = false): string {
   const runs: [Point, Point][][] = [[]];
   spans.forEach((span, i) => {
-    const x = spans.length > 1 ? (i / (spans.length - 1)) * SIZE : SIZE / 2;
+    const share = spans.length > 1 ? i / (spans.length - 1) : 0.5;
+    const x = (back ? 1 - share : share) * SIZE;
     if (span) runs.at(-1)!.push([[x, span[1] * SIZE], [x, span[0] * SIZE]]);
     else runs.push([]);
   });
@@ -75,8 +76,8 @@ export function curve(spans: readonly Span[], type: CurveType, filled: boolean):
     .filter(({ length }) => length)
     .map((run) => {
       const line = `M${along(run.map(([end]) => end), type)}`;
-      const back = type === "stepBefore" ? "stepAfter" : type === "stepAfter" ? "stepBefore" : type;
-      return filled ? `${line}L${along(run.map(([, start]) => start).reverse(), back)}Z` : line;
+      const home = type === "stepBefore" ? "stepAfter" : type === "stepAfter" ? "stepBefore" : type;
+      return filled ? `${line}L${along(run.map(([, start]) => start).reverse(), home)}Z` : line;
     })
     .join("");
 }

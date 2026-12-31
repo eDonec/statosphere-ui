@@ -137,6 +137,18 @@ const probes: Probe[] = [
     see: (on) => on.locator("main").count(),
     closed: 1,
   },
+  {
+    report: "context-beside-a-function",
+    files: ([both = "", page = ""]) => ({ "src/both.ts": both, "src/pages/index.tsx": page }),
+    see: (on) => on.locator("button").click().then(() => on.locator("button").textContent()),
+    closed: "100%",
+  },
+  {
+    report: "fixed-list-refused-for-a-live-one",
+    files: ([list = "", fixed = "", live = ""]) => ({ "src/list.tsx": list, "src/pages/index.tsx": fixed, "src/pages/live.tsx": live }),
+    see: (on) => on.locator("li").allTextContents(),
+    closed: ["other", "second"],
+  },
 ];
 
 const codeOf = (report: string) => [...readFileSync(join(reports, `${report}.md`), "utf8").replaceAll("\r\n", "\n").matchAll(/^```(?:tsx?|css)[^\n]*\n([\s\S]*?)^```/gm)].map(([, code = ""]) => code);

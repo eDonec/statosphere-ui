@@ -1,6 +1,6 @@
 import type { Children } from "statosphere";
-import { layout } from "../lib/chart/layout";
-import { ChartData, ChartNames, ChartParts, ChartPass, keysOf, nameOf } from "./parts";
+import { layout, percent } from "../lib/chart/layout";
+import { ChartData, ChartNames, ChartParts, ChartPass, halfOf, keysOf, nameOf } from "./parts";
 
 export const ChartPoint = $context<{ index: number }>();
 
@@ -25,17 +25,14 @@ export function Tooltip({ content, cursor = true, defaultIndex, offset = 10 }: C
   );
 }
 
-const fit = (at: number, size: number, room: number, offset: number): number => Math.max(at + offset + size > room ? at - size - offset : at + offset, 0);
-
 function Tip({ cursor, defaultIndex, offset, children }: { cursor: boolean; defaultIndex?: number; offset: number; children: Children }) {
   const parts = $use(ChartParts);
   const { names } = $use(ChartNames);
-  const { kind, series, margin } = parts;
+  const { kind, upright, mirrored, series, scale, margin, above, left: beside } = parts;
   const { data } = $use(ChartData);
-  const bar = kind === "bar";
-  const half = bar ? 0.5 : 0;
-  const top = margin.top;
-  const dots = series.flatMap(({ dot, color }, at) => (dot ? { at, color } : []));
+  const half = halfOf(kind);
+  const middle = upright ? `calc((var(--chart-width) - ${margin.left + beside}px) / 2)` : `calc((var(--chart-height) + ${margin.bottom - above}px) / 2)`;
+  const dots = series.flatMap(({ dot, color }, at) => (dot ? { at, size: (dot.r ?? 4) * 2, fill: dot.fill ?? color, opacity: dot.fillOpacity ?? dot.opacity } : []));
   const keys = keysOf(series);
   const label = nameOf(parts, names);
 
@@ -46,33 +43,33 @@ function Tip({ cursor, defaultIndex, offset, children }: { cursor: boolean; defa
   const area = $ref<HTMLDivElement>();
   const pane = $ref<HTMLDivElement>();
   const at = $derived(Math.max(0, Math.min(index, data.length - 1)));
-  const open = $derived(shown && index >= 0 && index < data.length);
+  const open = $derived(shown && index >= 0 && data.length > 0);
   const gaps = $derived(Math.max(1, data.length - 1 + 2 * half));
-  const left = $derived(`${((at + half) / gaps) * 100}%`);
-  const points = $derived(dots.length ? layout(data, keys).spans.map((spans) => spans[at]?.[1]) : []);
+  const share = $derived(data.length === 1 ? 0.5 : mirrored ? 1 - (at + half) / gaps : (at + half) / gaps);
+  const across = $derived(level < 0 ? middle : `calc(${level} * 100${upright ? "cqw" : "cqh"})`);
+  const points = $derived(dots.length ? layout(data, keys, scale).spans.map((spans) => spans[at]?.[1]) : []);
 
   $effect(() => {
     if (!open) {
       pane.style.transitionDuration = "0s";
       return;
     }
-    const x = ((at + half) / gaps) * area.clientWidth;
-    const y = level < 0 ? (area.parentElement!.clientHeight - top) / 2 : level;
-    pane.style.translate = `${fit(x, pane.offsetWidth, area.clientWidth, offset)}px ${fit(y, pane.offsetHeight, area.clientHeight, offset)}px`;
     pane.getBoundingClientRect();
     pane.style.transitionDuration = "";
   });
 
   const point = (event: PointerEvent) => {
     const box = area.getBoundingClientRect();
-    const share = (event.clientX - box.left) / box.width;
-    index = Math.max(0, Math.min(data.length - 1, bar ? Math.floor(share * data.length) : Math.round(share * gaps)));
-    level = event.clientY - box.top;
+    const right = (event.clientX - box.left) / box.width;
+    const down = (event.clientY - box.top) / box.height;
+    const along = mirrored ? 1 - (upright ? down : right) : upright ? down : right;
+    index = Math.max(0, Math.min(data.length - 1, half ? Math.floor(along * data.length) : Math.round(along * gaps)));
+    level = Math.max(0, upright ? right : down);
     shown = true;
   };
 
   const press = (event: KeyboardEvent) => {
-    const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    const step = { ArrowLeft: mirrored ? 1 : -1, ArrowRight: mirrored ? -1 : 1 }[event.key];
     if (event.key === "Escape") shown = false;
     else if (event.key === "Enter") {
       index = row;
@@ -90,13 +87,15 @@ function Tip({ cursor, defaultIndex, offset, children }: { cursor: boolean; defa
   return (
     <div
       ref={area}
-      class="recharts-tooltip-layer relative col-start-1 row-start-2 min-h-0 touch-pan-y outline-none"
+      class="recharts-tooltip-layer chart-tip relative col-start-2 row-start-3 min-h-0 touch-pan-y outline-none"
       role="application"
       tabindex={0}
       aria-label={label}
       onPointerDown={point}
       onPointerMove={point}
-      onPointerLeave={() => (shown = false)}
+      onPointerLeave={(event) => {
+        if (event.pointerType !== "touch") shown = false;
+      }}
       onKeyDown={press}
       onFocus={() => {
         if (!area.matches(":focus-visible")) return;
@@ -106,17 +105,20 @@ function Tip({ cursor, defaultIndex, offset, children }: { cursor: boolean; defa
       }}
       onBlur={() => (shown = false)}
     >
-      {cursor && (bar ? (
-        <span hidden={!open} class="recharts-tooltip-cursor pointer-events-none absolute inset-y-[0.5px] z-2 bg-muted" style={{ left, width: `${100 / gaps}%`, translate: "-50%" }} />
-      ) : (
-        <span hidden={!open} class="recharts-tooltip-cursor pointer-events-none absolute inset-y-0 z-11 w-px -translate-x-1/2 bg-border" style={{ left }} />
-      ))}
-      {dots.map(({ at: line, color }) => (
-        <span hidden={!open || points[line] === undefined} class="recharts-active-dot pointer-events-none absolute z-12 size-2 -translate-1/2 rounded-full" style={{ left, top: `${(points[line] ?? 0) * 100}%`, background: color }} />
+      {cursor && (
+        <span
+          hidden={!open}
+          class={`recharts-tooltip-cursor pointer-events-none absolute forced-colors:bg-[Highlight]! ${half ? "z-2 bg-muted" : "z-11 w-px bg-border"} ${upright ? "inset-x-[0.5px] -translate-y-1/2" : half ? "inset-y-[0.5px] -translate-x-1/2" : "inset-y-0 -translate-x-1/2"}`}
+          style={{ top: upright ? percent(share) : undefined, height: upright ? percent(1 / gaps) : undefined, left: upright ? undefined : percent(share), width: !upright && half ? percent(1 / gaps) : undefined }}
+        />
+      )}
+      {dots.map(({ at: line, size, fill, opacity }) => (
+        <span hidden={!open || points[line] === undefined} class="recharts-active-dot pointer-events-none absolute z-12 -translate-1/2 rounded-full forced-color-adjust-none" style={{ left: percent(share), top: percent(points[line] ?? 0), width: `${size}px`, height: `${size}px`, background: fill, opacity }} />
       ))}
       <div
         ref={pane}
-        class={`recharts-tooltip-wrapper pointer-events-none absolute top-0 left-0 z-20 w-max transition-[translate] duration-400 motion-reduce:transition-none ${open ? "" : "invisible"}`}
+        class={`recharts-tooltip-wrapper chart-pane pointer-events-none absolute top-0 left-0 z-20 w-max transition-[translate] duration-400 motion-reduce:transition-none ${open ? "" : "invisible"}`}
+        style={{ "--off": `${offset}px`, "--x": upright ? across : `calc(${share} * 100cqw)`, "--y": upright ? `calc(${share} * 100cqh)` : across }}
         role="status"
         aria-atomic="true"
         aria-live={level < 0 ? "polite" : "off"}
@@ -126,4 +128,3 @@ function Tip({ cursor, defaultIndex, offset, children }: { cursor: boolean; defa
     </div>
   );
 }
-

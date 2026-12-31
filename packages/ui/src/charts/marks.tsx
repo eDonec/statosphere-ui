@@ -1,4 +1,4 @@
-import type { Children } from "statosphere";
+import { cornersOf } from "./corners";
 import type { Dotted, Radius } from "./parts";
 
 export interface DotProps extends Dotted {
@@ -26,8 +26,6 @@ export interface RectangleProps {
   class?: string;
 }
 
-const clip = ([a, b, c, d]: [number, number, number, number]): string => `clip-path:inset(${a || b ? 0 : "-1px"} ${b || c ? 0 : "-1px"} ${c || d ? 0 : "-1px"} ${d || a ? 0 : "-1px"} round ${a}px ${b}px ${c}px ${d}px)`;
-
 export const Rectangle = ({ x, y, width, height, radius = 0, fill, fillOpacity, stroke, strokeWidth, strokeDasharray, strokeDashoffset, class: look }: RectangleProps) => (
   <rect
     class={`recharts-rectangle ${look ?? ""}`}
@@ -35,8 +33,7 @@ export const Rectangle = ({ x, y, width, height, radius = 0, fill, fillOpacity, 
     y={y}
     width={width}
     height={height}
-    rx={typeof radius === "number" ? radius : undefined}
-    style={typeof radius === "number" ? undefined : clip(radius)}
+    style={cornersOf(radius)}
     fill={fill}
     fill-opacity={fillOpacity}
     stroke={stroke}
@@ -44,10 +41,4 @@ export const Rectangle = ({ x, y, width, height, radius = 0, fill, fillOpacity, 
     stroke-dasharray={strokeDasharray}
     stroke-dashoffset={strokeDashoffset}
   />
-);
-
-export const Spot = ({ left, top, look, children }: { left: string; top: string; look?: string; children: Children }) => (
-  <svg class={`absolute size-px overflow-visible ${look ?? ""}`} style={{ left, top }}>
-    {children}
-  </svg>
 );

@@ -1,4 +1,5 @@
-import { type Row, along, amount, layout, percent } from "../lib/chart/layout";
+import { type Row, layout } from "../lib/chart/layout";
+import { along, amount, percent } from "../lib/chart/place";
 import { textWidth } from "../lib/chart/text-width";
 import { ChartData, ChartParts, ChartPass, halfOf, keysOf } from "./parts";
 

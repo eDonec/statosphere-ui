@@ -1,6 +1,7 @@
 import type { Children } from "statosphere";
-import { type Key, type Row, layout, percent } from "../lib/chart/layout";
-import { Rectangle } from "./marks";
+import { type Key, type Row, layout } from "../lib/chart/layout";
+import { percent } from "../lib/chart/place";
+import { cornersOf } from "./corners";
 import { type CellLook, ChartData, ChartParts, ChartPass, ChartSeries, type Radius, type Series, keysOf } from "./parts";
 
 export interface BarShapeProps {
@@ -110,7 +111,7 @@ function Slot({ box, place, look, shape, index, value, row }: { key?: number; bo
     </svg>
   ) : (
     <svg class={`recharts-bar-rectangle ${look}`} style={{ "--at": place }}>
-      <Rectangle x={box.x} y={box.y} width={box.width} height={box.height} radius={box.radius} fill={box.fill} fillOpacity={box.fillOpacity} stroke={box.stroke} strokeWidth={box.strokeWidth} class={box.class} />
+      <rect class={`recharts-rectangle ${box.class}`} x={box.x} y={box.y} width={box.width} height={box.height} style={cornersOf(box.radius)} fill={box.fill} fill-opacity={box.fillOpacity} stroke={box.stroke} stroke-width={box.strokeWidth} />
     </svg>
   );
 }

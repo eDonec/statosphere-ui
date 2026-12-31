@@ -1,6 +1,6 @@
 # A fixed list is refused because of a live one on another page
 
-Open in 0.12.0.
+Open in 0.12.0 and in the local build 612ddb422. There the code below passes, but the real chart is still refused.
 
 Severity: medium. One page decides whether another one builds. StatoSphere 0.12.0.
 

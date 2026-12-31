@@ -1,6 +1,6 @@
 # A context beside a function leaves `$context` in the browser's script
 
-Open in 0.12.0.
+Open in 0.12.0, closed in the local build 612ddb422. Delete this report with the version that brings it.
 
 Severity: high. The build passes and the page is dead. StatoSphere 0.12.0.
 

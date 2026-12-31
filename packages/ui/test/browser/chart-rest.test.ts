@@ -1,6 +1,8 @@
 import type { Page } from "@playwright/test";
 import { expect, test } from "./support.ts";
 
+test.use({ contextOptions: { reducedMotion: "reduce" } });
+
 const labelled = (page: Page, id: string) =>
   page.getByTestId(id).evaluate((box) => {
     const bars = [...box.querySelectorAll(".recharts-rectangle")].map((bar) => bar.getBoundingClientRect());

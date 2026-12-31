@@ -1,6 +1,8 @@
 import type { Page } from "@playwright/test";
 import { expect, test } from "./support.ts";
 
+test.use({ contextOptions: { reducedMotion: "reduce" } });
+
 const plot = (page: Page) => page.getByRole("application", { name: "Desktop, Mobile" });
 const tip = (page: Page) => page.getByRole("status", { includeHidden: true });
 const labels = (page: Page) => page.locator(".recharts-cartesian-axis-tick").evaluateAll((all) => all.filter((one) => +getComputedStyle(one).opacity > 0.5).map((one) => one.textContent));

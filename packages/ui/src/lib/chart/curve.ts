@@ -1,4 +1,5 @@
-import { type Span, along } from "./layout";
+import type { Span } from "./layout";
+import { along } from "./place";
 
 export type CurveType = "linear" | "natural" | "monotone" | "step" | "stepBefore" | "stepAfter";
 

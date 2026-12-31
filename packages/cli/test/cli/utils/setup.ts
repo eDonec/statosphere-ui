@@ -37,7 +37,7 @@ export default async function setup() {
     await fs.copy(authored, blocks)
   }
   await addMissing(path.join(FIXTURES_DIR, "blocks"), blocks)
-  await buildRegistry({ components, blocks, output })
+  await buildRegistry({ components, blocks, charts: path.join(ROOT_DIR, "apps/www/src/charts"), output })
 
   await fs.copy(path.join(FIXTURES_DIR, "../registry"), path.join(WORK_DIR, "fixtures/registry"))
   const index = path.join(output, "registries.json")

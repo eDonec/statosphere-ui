@@ -117,6 +117,7 @@ export async function makeSites(folder: string) {
   await buildRegistry({
     components: path.join(ROOT, "packages/ui"),
     blocks: path.join(ROOT, "apps/www/src/blocks"),
+    charts: path.join(ROOT, "apps/www/src/charts"),
     output: path.join(folder, "r"),
     styles: Object.values(SITES).map(({ style }) => style),
   });

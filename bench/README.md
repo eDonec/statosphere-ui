@@ -54,7 +54,7 @@ The time from the input until the first frame that shows the result is ready to 
 
 The same code, `src/speed/observer.ts`, watches both sides. A sample in which the result was there before the input, or did not come within 5 seconds, stops the run.
 
-`from` in `speed.json` names the event that starts the clock. It is the same on both sides for each interaction. Where one side acts when the button goes down and the other when it comes up, the clock starts when it goes down. Every press is held for 50 ms, and those 50 ms are then in the number of the side that waits for the release.
+`from` in `speed.json` names the event that starts the clock. It is the same on both sides for each interaction. Lists and menus open when the button goes down, so their clock starts there; other presses count from the click, when it comes up. Every press is held for 50 ms, as a visitor's finger takes its time too.
 
 ### How it is measured
 
@@ -71,7 +71,7 @@ The same code, `src/speed/observer.ts`, watches both sides. A sample in which th
 
 ### The verdict
 
-The file holds the median and the 95th percentile of each side. `difference` is the difference between the medians, with its 99% interval from 10,000 bootstrap rounds. It is a `tie` when the interval contains 0 or the difference is below 1 ms. Otherwise we are `faster` or `slower`, and both are published.
+The file holds the median and the 95th percentile of each side. `difference` is the difference between the medians, with its 99% interval from 10,000 bootstrap rounds. It is a `tie` when the interval contains 0 or the difference is below 1 ms. Otherwise we are `faster` or `slower`, and both are published. There are 180 comparisons, so at 99% one or two of them can be wrong by chance.
 
 ### Checking the clock
 

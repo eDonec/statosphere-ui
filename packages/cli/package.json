@@ -1,6 +1,6 @@
 {
   "name": "@statosphere/ui-cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Adds StatoSphere UI components to a site, and builds, searches and serves component registries.",
   "homepage": "https://github.com/eDonec/statosphere-ui/tree/master/packages/cli#readme",
   "bugs": "https://github.com/eDonec/statosphere-ui/issues",

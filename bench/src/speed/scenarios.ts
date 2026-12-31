@@ -43,7 +43,6 @@ const section = (target: Target, content: string, text: string): Step[] => [
   { id: "close", action: "Close it again", input: "mouse press", from: "click", act: press(target), seen: { kind: "moved", selector: "[data-below]" } },
 ];
 
-const early = "Timed from the moment the button goes down, because the two sides do not react to the same event. The button is held for 50 ms, as in every press.";
 const days = `${slot("calendar")} td:not([data-outside]) button`;
 const toggles = { on: slot("toggle-group-item"), nth: 0 };
 const bookmark = { on: slot("toggle"), nth: 0 };
@@ -60,7 +59,7 @@ export const scenarios: Readonly<Record<string, readonly Step[]>> = {
   checkbox: [{ id: "toggle", action: "Tick the box", input: "mouse press", from: "click", act: press({ on: slot("checkbox"), nth: 0 }), seen: looks("background-color"), after: again({ on: slot("checkbox"), nth: 0 }) }],
   collapsible: section(button("Toggle details"), "collapsible-content", "Shipping address"),
   combobox: [
-    { ...open("list", { on: `${here} input`, nth: 0 }, "combobox-content", "pointerdown"), note: early },
+    open("list", { on: `${here} input`, nth: 0 }, "combobox-content", "pointerdown"),
     { id: "type", action: "Type a letter that filters the list", input: "key", from: "keydown", before: [key("Control+a"), key("Delete")], act: key("g"), seen: { kind: "count", selector: slot("combobox-item"), count: 1 } },
     { id: "choose", action: "Choose an option", input: "mouse press", from: "click", act: press({ on: slot("combobox-item"), name: "Grapes" }), seen: { kind: "value", selector: `${here} input`, text: "Grapes" } },
   ],

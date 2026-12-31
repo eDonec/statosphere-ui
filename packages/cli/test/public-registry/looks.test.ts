@@ -12,13 +12,6 @@ const SAME_IN_SHADCN =
 
 const ACCEPTED: { places: RegExp; expected: RegExp; found: RegExp; reason: string }[] = [
   {
-    places: /line-height$/,
-    expected: /^cn-(?:button|toggle)$/,
-    found: /^undefined$/,
-    reason:
-      "cn() takes text-sm away where the size sets text-[0.8rem], and its line height with it, in shadcn too. It is one line in a box of fixed height, so nothing moves.",
-  },
-  {
     places: /./,
     expected: /^cn-(?:carousel-(?:previous|next)|code-block-copy-button|dialog-close|sheet-close|input-group-button-size-.+|sidebar-input)$/,
     found: /^(?:aria-|dark:|disabled:|focus-visible:|hover:|has-data-\[icon=|in-data-\[slot=button-group\]:)/,

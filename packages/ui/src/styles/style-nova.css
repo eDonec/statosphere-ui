@@ -347,7 +347,7 @@
 @utility cn-button-size-sm {
   @layer components.base.lowest {
     &:where(.style-nova *) {
-      @apply h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&_svg:not([class*='size-'])]:size-3.5;
+      @apply h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] [line-height:inherit] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&_svg:not([class*='size-'])]:size-3.5;
     }
   }
 }
@@ -1283,7 +1283,7 @@
 @utility cn-field-title {
   @layer components {
     &:where(.style-nova *) {
-      @apply gap-2 leading-snug text-sm font-medium group-data-[disabled=true]/field:opacity-50;
+      @apply gap-2 text-sm font-medium group-data-[disabled=true]/field:opacity-50;
     }
   }
 }
@@ -2669,7 +2669,7 @@
 @utility cn-toggle-size-sm {
   @layer components.base {
     &:where(.style-nova *) {
-      @apply h-7 min-w-7 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&_svg:not([class*='size-'])]:size-3.5;
+      @apply h-7 min-w-7 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] [line-height:inherit] has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&_svg:not([class*='size-'])]:size-3.5;
     }
   }
 }

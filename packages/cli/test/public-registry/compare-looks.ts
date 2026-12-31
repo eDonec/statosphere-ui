@@ -74,7 +74,9 @@ function winners(active: Active[], scenario: Set<string>) {
 const MARKERS = new Set(["cn-menu-target", "cn-menu-translucent"])
 
 const settle = (one: Active | undefined, all: Map<string, Active>): string | undefined =>
-  one?.value.replace(/var\((--tw-[\w-]+)(?:,\s*((?:[^()]|\([^()]*\))*))?\)/g, (_, name: string, fallback = "") => all.get(`${one.target} ${name}`)?.value ?? fallback)
+  one?.property === "line-height" && one.value === "inherit"
+    ? undefined
+    : one?.value.replace(/var\((--tw-[\w-]+)(?:,\s*((?:[^()]|\([^()]*\))*))?\)/g, (_, name: string, fallback = "") => all.get(`${one.target} ${name}`)?.value ?? fallback)
 
 const isImpossible = (conditions: string[]) =>
   conditions.some((one) =>

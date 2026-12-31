@@ -1,12 +1,12 @@
-import { expect, type Page, test } from "@playwright/test";
-import { compare, countOpen, settle } from "./look.ts";
+import { type BrowserContext, expect, type Page, test } from "@playwright/test";
+import { isAccepted } from "./accepted.ts";
+import { compare, countOpen, scroll, settle } from "./look.ts";
 import { getExamples, isOpening, SITES, type SiteName } from "./pages.ts";
 
 const MOST = 24;
 const TRIGGERS =
   '[data-slot$="-trigger"]:not([data-slot$="sub-trigger"]), [popovertarget], [commandfor], [aria-haspopup], [role="combobox"]';
 const SUB_TRIGGER = '[data-slot$="-sub-trigger"]:visible';
-const SCROLLED = '[data-slot$="-viewport"], [class*="overflow-"], [class*="scroll-fade"]';
 
 const addressOf = (site: string, example: string) => `${process.env[`LOOK_${site}`]}/look/${example}/`;
 
@@ -30,7 +30,8 @@ const markTriggers = (page: Page, isToast: boolean) =>
         .map((element, index) => {
           element.setAttribute("data-look", String(index));
           const slot = element.dataset.slot ?? "";
-          return slot.startsWith("context-menu") ? "right" : /^(?:hover-card|tooltip)/.test(slot) ? "hover" : "click";
+          const how = slot.startsWith("context-menu") ? "right" : /^(?:hover-card|tooltip)/.test(slot) ? "hover" : "click";
+          return { name: `${slot} ${element.textContent?.trim().slice(0, 20)}`, how };
         }),
     [isToast ? `${TRIGGERS}, button` : TRIGGERS, MOST] as const,
   );
@@ -51,22 +52,27 @@ async function open(page: Page, selector: string, how: string) {
   return (await countOpen(page)) > before;
 }
 
-test.beforeEach(({ context }) =>
+const stayLocal = (context: BrowserContext) =>
   context.route(
     ({ hostname }) => hostname !== "127.0.0.1",
     (route) => route.abort(),
-  ),
-);
+  );
+
+test.beforeEach(({ context }) => stayLocal(context));
 
 for (const name of Object.keys(SITES) as SiteName[]) {
   for (const example of getExamples(name)) {
-    test(`${name} > ${example} looks like the page made with @statosphere/ui`, async ({ context, page: site }) => {
+    test(`${name} > ${example} looks like the page made with @statosphere/ui`, async ({ browser, contextOptions, page: site }) => {
+      const context = await browser.newContext(contextOptions);
+      await stayLocal(context);
       const twin = await context.newPage();
       const both = <T>(run: (page: Page) => Promise<T>) => Promise.all([run(site), run(twin)]);
       const isToast = /^(?:sonner|toast)-/.test(example);
       const differences: string[] = [];
       const check = async (state: string) => {
-        differences.push(...(await compare(site, twin)).map((difference) => `${state}: ${difference}`));
+        differences.push(...(
+            await compare(site, twin, (element, property) => isAccepted(name, element, property))
+          ).map((difference) => `${state}: ${difference}`));
       };
       const load = async () => {
         await both(async (page) => {
@@ -75,7 +81,7 @@ for (const name of Object.keys(SITES) as SiteName[]) {
           await settle(page);
         });
         const [triggers, others] = await both((page) => markTriggers(page, isToast));
-        expect(triggers).toEqual(others);
+        expect(triggers, `triggers at ${site.viewportSize()?.width} px`).toEqual(others);
         return triggers;
       };
 
@@ -87,7 +93,7 @@ for (const name of Object.keys(SITES) as SiteName[]) {
         await both((page) => page.setViewportSize({ width, height }));
         const triggers = await load();
         await check(`${width} wide, closed`);
-        for (const [index, how] of triggers.entries()) {
+        for (const [index, { how }] of triggers.entries()) {
           await load();
           const state = `${width} wide, trigger ${index}`;
           const [isOpen, isOtherOpen] = await both((page) => open(page, `[data-look="${index}"]`, how));
@@ -101,12 +107,8 @@ for (const name of Object.keys(SITES) as SiteName[]) {
         }
         await load();
         await both(async (page) => {
-          await page.evaluate((selector) => {
-            document.documentElement.classList.add("dark");
-            for (const element of document.querySelectorAll(selector)) {
-              element.scrollBy(40, 40);
-            }
-          }, SCROLLED);
+          await page.evaluate(() => document.documentElement.classList.add("dark"));
+          await scroll(page);
           await settle(page);
         });
         await check(`${width} wide, dark and scrolled`);
@@ -115,6 +117,7 @@ for (const name of Object.keys(SITES) as SiteName[]) {
         expect(opened, "popups that were opened").toBeGreaterThan(0);
       }
       expect(differences).toEqual([]);
+      await context.close();
     });
   }
 

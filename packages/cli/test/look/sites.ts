@@ -5,6 +5,7 @@ import path from "node:path";
 import { promisify } from "node:util";
 import { buildRegistry } from "../../scripts/registry/build.ts";
 import { serveNpm, serveRegistry } from "../cli/utils/servers.ts";
+import { SAME_AS_SHADCN } from "./accepted.ts";
 import { getExamples, SITES, type SiteName } from "./pages.ts";
 
 const CLI = path.resolve(import.meta.dirname, "../..");
@@ -72,13 +73,18 @@ export default () => (
   });
 }
 
-async function makeTwin(site: string, twin: string, style: string) {
+async function makeTwin(site: string, twin: string, name: SiteName) {
+  const { rtl, style } = SITES[name];
   const left = ["src/components", "src/lib", "src/hooks", "src/pages/index.tsx", "dist"];
   await cp(site, twin, {
     recursive: true,
     verbatimSymlinks: true,
     filter: (file) => !left.includes(path.relative(site, file).replaceAll("\\", "/")),
   });
+  for (const menu of rtl ? ["context-menu", "dropdown-menu"] : []) {
+    const component = path.join(twin, `node_modules/@statosphere/ui/src/ui/${menu}.tsx`);
+    await writeFile(component, (await readFile(component, "utf8")).replaceAll('side = "right"', 'side = "inline-end"'));
+  }
   const file = path.join(twin, "src/styles.css");
   const css = (await readFile(file, "utf8"))
     .replace(/^@import "tw-animate-css";\n/m, "")
@@ -91,11 +97,15 @@ async function makeTwin(site: string, twin: string, style: string) {
   }
   const fonts = [...css.matchAll(/^\s*(--font-(?:sans|heading): .+;)$/gm)].map(([, font]) => font);
   const mono = "--font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;";
+  const rules = SAME_AS_SHADCN.filter(({ sites }) => sites.includes(name)).map(({ rule }) => rule);
   await writeFile(
     file,
     `${css.replace(/(?:^@import .*\n)+/m, (imports) => `${imports}\n@source "../node_modules/@statosphere/ui/src";\n`)}
 :root {
   ${[...fonts, mono].join("\n  ")}
+}
+@layer utilities {
+  ${rules.join("\n  ")}
 }
 `,
   );
@@ -140,7 +150,7 @@ export async function makeSites(folder: string) {
         throw new Error(`The site did not get ${missing.join(", ")}.`);
       }
       const twin = path.join(folder, `${name}-package`);
-      await makeTwin(site, twin, style);
+      await makeTwin(site, twin, name);
       await writePages(site, name, false);
       await writePages(twin, name, true);
     }

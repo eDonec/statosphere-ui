@@ -75,6 +75,10 @@ describe("the version of StatoSphere", () => {
     expect((await findOldStatosphere(site))?.command).toBe(
       `npm install -D "statosphere@^${NEEDED_STATOSPHERE}"`
     )
+    writeFileSync(path.join(site, "pnpm-lock.yaml"), "")
+    expect((await findOldStatosphere(site))?.command).toBe(
+      `pnpm add -D "statosphere@^${NEEDED_STATOSPHERE}"`
+    )
   })
 
   it.each([
@@ -86,10 +90,6 @@ describe("the version of StatoSphere", () => {
     writeFileSync(path.join(site, lock), "")
     expect((await findOldStatosphere(site))?.command).toBe(
       `${command} "${from}statosphere@^${NEEDED_STATOSPHERE}"`
-    )
-    writeFileSync(path.join(site, "pnpm-lock.yaml"), "")
-    expect((await findOldStatosphere(site))?.command).toBe(
-      `pnpm add -D "statosphere@^${NEEDED_STATOSPHERE}"`
     )
   })
 

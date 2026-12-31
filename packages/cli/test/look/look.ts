@@ -1,6 +1,5 @@
 import type { Page } from "@playwright/test";
 
-const LISTED = 12;
 const OPEN =
   ':popover-open, dialog[open], [data-open]:not([data-open="false"]), [data-state="open"], [aria-expanded="true"], [data-sonner-toast], [data-slot="toast"]';
 
@@ -11,6 +10,16 @@ declare global {
 }
 
 export const countOpen = (page: Page) => page.evaluate((open) => document.querySelectorAll(open).length, OPEN);
+
+export const scroll = (page: Page) =>
+  page.evaluate(() => {
+    for (const element of document.body.querySelectorAll("*")) {
+      const { overflowX, overflowY } = getComputedStyle(element);
+      if (/auto|scroll/.test(`${overflowX} ${overflowY}`)) {
+        element.scrollBy(40, 40);
+      }
+    }
+  });
 
 export async function settle(page: Page) {
   await page.evaluate(async () => {
@@ -93,7 +102,11 @@ const propertyOf = (line: string) => line.slice(0, line.indexOf(": "));
 const readLines = (page: Page, indexes: number[]) =>
   page.evaluate((all) => all.map((index) => window.look[index].split("\n")), indexes);
 
-export async function compare(site: Page, twin: Page): Promise<string[]> {
+export async function compare(
+  site: Page,
+  twin: Page,
+  isAccepted: (element: string, property: string) => boolean,
+): Promise<string[]> {
   const [own, other] = await Promise.all([read(site), read(twin)]);
   const length = Math.max(own.names.length, other.names.length);
   const at = Array.from({ length }, (_, index) => index).find((index) => own.names[index] !== other.names[index]);
@@ -103,21 +116,17 @@ export async function compare(site: Page, twin: Page): Promise<string[]> {
   }
 
   const changed = own.looks.flatMap((look, index) => (look === other.looks[index] ? [] : [index]));
-  const listed = changed.slice(0, LISTED);
-  const [mine, theirs] = await Promise.all([readLines(site, listed), readLines(twin, listed)]);
-  return changed.map((index, order) => {
-    const name = `${own.names[index]} number ${index}`;
-    if (order >= LISTED) {
-      return name;
-    }
+  const [mine, theirs] = await Promise.all([readLines(site, changed), readLines(twin, changed)]);
+  return changed.flatMap((index, order) => {
+    const name = own.names[index];
     const expected = new Map(theirs[order].map((line) => [propertyOf(line), line]));
     const found = new Map(mine[order].map((line) => [propertyOf(line), line]));
     const lines = [...new Set([...found.keys(), ...expected.keys()])]
-      .filter((property) => found.get(property) !== expected.get(property))
+      .filter((property) => found.get(property) !== expected.get(property) && !isAccepted(name, property))
       .map((property) => {
         const value = (lines: Map<string, string>) => lines.get(property)?.slice(property.length + 2) ?? "nothing";
         return `${property} is ${value(found)} in place of ${value(expected)}`;
       });
-    return `${name}: ${lines.join("; ")}`;
+    return lines.length > 0 ? [`${name} number ${index}: ${lines.join("; ")}`] : [];
   });
 }

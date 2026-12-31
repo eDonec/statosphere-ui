@@ -1,0 +1,56 @@
+---
+title: December 2026 - Version 0.1.2
+description: A site of the npm package gets the styles of the components it uses, not of all of them.
+date: 2026-12-31T18:00:00Z
+---
+
+With version 0.1.2 of `@statosphere/ui`, `stato build` puts the styles of the components that you import into your CSS. Before, a site had those of all components, also of the ones on no page.
+
+| A site of `create-stato-site` with | 0.1.1 | 0.1.2 |
+| --- | --- | --- |
+| `Button` and `Dialog` | 38.1 kB | 7.6 kB |
+| `Button`, `Dialog`, `Card`, `Field`, `Input` and `Select` | 38.1 kB | 11.9 kB |
+
+This is all CSS of the site in the style `nova`, with gzip. The same site without the package has 2.7 kB.
+
+### Update a site of the npm package
+
+Update the package, and remove the line with `@source` from your CSS file:
+
+```diff title="src/styles.css"
+  @import "tailwindcss" source("./");
+  @import "@statosphere/ui/styles/ui.css";
+  @import "@statosphere/ui/styles/style-nova.css";
+-
+- @source "../node_modules/@statosphere/ui/src";
+```
+
+If you leave the line, all is as before. There is no list of components to keep: the build reads your imports. When it cannot tell which components you use, it takes the styles of all and names the file. [Styles of the components you use](/docs/installation/manual#styles-of-the-components-you-use) has the details.
+
+### Update a site made with the CLI
+
+These sites had only the styles of their own components already. Add the components again that you use:
+
+```bash
+npx @statosphere/ui-cli@latest add command field input-otp item hover-card tooltip code-block --overwrite
+```
+
+In the style `sera`, add `label` as well.
+
+<Callout icon="warning">
+  `--overwrite` replaces the changes that you made in these files. `add item --diff` shows them first, and writes nothing.
+</Callout>
+
+### Components
+
+- **Item:** in an `ItemGroup` it is an item of the list for a screen reader, also when it is a link. If you wrote a `<div role="listitem">` around it, remove that.
+- **InputOTP:** with a `pattern` that takes letters, a phone shows the keyboard with letters. An `inputmode` of your own wins.
+- **Tooltip, Hover Card:** they open when the pointer came to the trigger before the script of the page had started.
+- **FieldError:** `errors` takes a list that is `readonly`, such as the issues of a schema library.
+- **CodeBlockCopyButton:** it takes `render` and `nativeButton`, as `Button` does.
+- **Command:** the heading of a group has `data-slot="command-group-heading"`. The attribute `cmdk-group-heading` is gone. If your own CSS or classes name it, change them.
+- **Line heights:** `FieldTitle`, `Label` in the style `sera`, and a small `Button` and `Toggle` in `nova` and `mira` have those of shadcn/ui. For the button and the toggle this is in the npm package only, since the files of the CLI had them already.
+
+### CLI
+
+- `init` writes `--destructive-foreground` and the utilities for it, such as `text-destructive-foreground`. In a site you have, add the color yourself, as in [Theming](/docs/theming).

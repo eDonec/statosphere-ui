@@ -1,6 +1,6 @@
 # A fixed list is refused because of a live one on another page
 
-Open in 0.12.0 and in the local build 612ddb422. There the code below passes, but the real chart is still refused.
+Open in 0.12.0, half closed in the local build 612ddb422, where only the smallest code passes, and closed in the local build 70bd9a53c, where the real chart builds too. Delete this report with the version that brings it.
 
 Severity: medium. One page decides whether another one builds. StatoSphere 0.12.0.
 
@@ -62,4 +62,4 @@ SS1900 in the first page: "A root that `Page$shape` chooses by `index` … which
 
 ## What it blocks
 
-`shape` of a bar and `dot` of a line cannot choose between two elements as shadcn/ui's chart-bar-active does it, because another chart of the site has live data. The chart sets the attributes of one `<Rectangle>` by a condition each.
+`shape` of a bar and `dot` of a line could not choose between two elements as shadcn/ui's chart-bar-active does it, because another chart of the site has live data. The chart sets the attributes of one `<Rectangle>` by a condition each.

@@ -1,6 +1,6 @@
 # A fixed part that is given a function ships script when another page gives it state
 
-Open in 0.12.0.
+Open in 0.12.0, closed in the local build 612ddb422. Delete this report with the version that brings it.
 
 Severity: medium. The page is right, but it carries script that never does anything. StatoSphere 0.12.0.
 
@@ -72,4 +72,4 @@ To follow the function through the children of `Card` to this one use of `Axis`,
 
 ## What it blocks
 
-Nothing stops, but every fixed chart with a `tickFormatter` in a Card, which is nearly all of them, ships its axis: 1739 B gzip on the page of a bar chart whose tooltip needs 2336 B.
+Nothing stops. On 0.12.0 every fixed chart with a `tickFormatter` in a Card ships its axis, its rows and its scale beside a live chart: 7008 B gzip, each file by itself. With the local build it is 3102 B, the tooltip alone.

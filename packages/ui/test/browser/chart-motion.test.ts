@@ -64,7 +64,9 @@ test.describe("Chart animation", () => {
     await finish(page);
     const [up, across] = [await rects("negative"), await rects("upright")];
     await visit("chart-geometry/Bars");
-    for (const share of [0, 0.2, 0.6]) {
+    await hold(page, 0);
+    for (const id of ["negative", "upright"]) for (const { top, bottom, left, right } of await rects(id)) expect(Math.min(bottom - top, right - left)).toBeCloseTo(0, 0);
+    for (const share of [0.02, 0.2, 0.6]) {
       await hold(page, 400 * share);
       const [now, side] = [await rects("negative"), await rects("upright")];
       now.forEach((bar, at) => {

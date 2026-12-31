@@ -1,4 +1,5 @@
-import { along, layout, placeOn, percent } from "../lib/chart/layout";
+import { layout } from "../lib/chart/layout";
+import { along, placeOn, percent } from "../lib/chart/place";
 import { Dot } from "./marks";
 import { ChartData, ChartParts, ChartPass, type Dotted, halfOf, keysOf } from "./parts";
 

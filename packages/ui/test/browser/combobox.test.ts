@@ -60,6 +60,76 @@ test.describe("Combobox", () => {
       await expect(button).toHaveAttribute("tabindex", "-1");
     });
 
+    for (const [name, label] of [["Basic", "Fruit"], ["Narrow", "Fruit"], ["Multiple", "Fruits"]] as const)
+      test(`a press on the input opens before its end, and neither the end nor another press closes (${name})`, async ({ page, visit }) => {
+        await visit(`combobox/${name}`);
+        const input = field(page, label);
+        await input.hover();
+        await page.mouse.down();
+        await expect(list(page)).toBeVisible();
+        await expect(input).toBeFocused();
+        await page.mouse.up();
+        await settled(page);
+        await expect(list(page)).toBeVisible();
+        await expect(input).toBeFocused();
+        await page.mouse.down();
+        await page.mouse.up();
+        await settled(page);
+        await expect(list(page)).toBeVisible();
+      });
+
+    test("press the input, drag to an item and release picks it", async ({ page, visit, calls }) => {
+      await visit("combobox/Basic");
+      await field(page).hover();
+      await page.mouse.down();
+      await expect(list(page)).toBeVisible();
+      await settled(page);
+      const box = (await option(page, "Banana").boundingBox())!;
+      await page.mouse.move(box.x + 20, box.y + 5);
+      await page.mouse.move(box.x + 24, box.y + 9);
+      await expect(highlighted(page)).toHaveText("Banana");
+      await page.mouse.up();
+      await expect(list(page)).toBeHidden();
+      expect(await calls("change")).toEqual([["Banana"]]);
+      await page.locator("[data-slot=input-group-button]").click();
+      await expect(list(page)).toBeVisible();
+      await page.locator("[data-slot=input-group-button]").click();
+      await expect(list(page)).toBeHidden();
+    });
+
+    test("a drag in the input selects its text and leaves the list open", async ({ page, visit, calls }) => {
+      await visit("combobox/Default");
+      const box = (await field(page).boundingBox())!;
+      await page.mouse.move(box.x + 14, box.y + box.height / 2);
+      await page.mouse.down();
+      await expect(list(page)).toBeVisible();
+      await page.mouse.move(box.x + 90, box.y + box.height / 2, { steps: 4 });
+      await page.mouse.up();
+      await expect.poll(() => field(page).evaluate((input: HTMLInputElement) => input.selectionEnd! - input.selectionStart!)).toBeGreaterThan(2);
+      await expect(list(page)).toBeVisible();
+      expect(await calls("change")).toEqual([]);
+    });
+
+    test("a press with another button, or on an input that is read-only, disabled or quiet, opens nothing", async ({ page, visit }) => {
+      await visit("combobox/Basic");
+      await field(page).hover();
+      await page.mouse.down({ button: "right" });
+      await page.mouse.up({ button: "right" });
+      await settled(page);
+      await expect(list(page)).toBeHidden();
+      for (const name of ["ReadOnly", "Disabled", "Quiet"]) {
+        await visit(`combobox/${name}`);
+        const box = (await field(page).boundingBox())!;
+        await page.mouse.move(box.x + 20, box.y + box.height / 2);
+        await page.mouse.down();
+        await settled(page);
+        await expect(list(page)).toBeHidden();
+        await page.mouse.up();
+        await settled(page);
+        await expect(list(page)).toBeHidden();
+      }
+    });
+
     test("ArrowUp opens on the last item", async ({ page, visit }) => {
       await visit("combobox/Basic");
       await field(page).press("ArrowUp");
@@ -414,6 +484,8 @@ test.describe("Combobox", () => {
       await visit("combobox/Labelled");
       await page.getByText("Your fruit").click();
       await expect(field(page, "Your fruit")).toBeFocused();
+      await settled(page);
+      await expect(page.locator("[role=listbox]")).toBeHidden();
       await field(page, "Your fruit").press("ArrowDown");
       await expect(page.getByRole("listbox", { name: "Your fruit" })).toBeVisible();
     });
@@ -1383,6 +1455,19 @@ test.describe("Combobox", () => {
         await expect(highlighted(page)).toHaveCount(0);
         await expect(input).not.toHaveAttribute("aria-activedescendant");
       });
+  });
+
+  test("a pen opens at the press, as a mouse does", async ({ page, visit, browserName }) => {
+    test.skip(browserName !== "chromium", "only Chromium lets a test press with a pen");
+    await visit("combobox/Basic");
+    const box = (await field(page).boundingBox())!;
+    const session = await page.context().newCDPSession(page);
+    const at = { x: box.x + 20, y: box.y + box.height / 2, pointerType: "pen", button: "left", clickCount: 1 } as const;
+    await session.send("Input.dispatchMouseEvent", { type: "mousePressed", ...at });
+    await expect(list(page)).toBeVisible();
+    await session.send("Input.dispatchMouseEvent", { type: "mouseReleased", ...at });
+    await settled(page);
+    await expect(list(page)).toBeVisible();
   });
 
   test.describe("by touch", () => {

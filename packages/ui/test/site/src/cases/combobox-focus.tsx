@@ -41,3 +41,15 @@ export const FinalOfInput = () => (
     </button>
   </div>
 );
+
+export const InitialOfInput = () => (
+  <Combobox items={fruits}>
+    <ComboboxInput aria-label="Fruit" />
+    <ComboboxContent initialFocus="inside">
+      <button type="button" id="inside">
+        Inside
+      </button>
+      <ComboboxList children={(fruit: string) => <ComboboxItem value={fruit}>{fruit}</ComboboxItem>} />
+    </ComboboxContent>
+  </Combobox>
+);

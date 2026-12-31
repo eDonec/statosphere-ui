@@ -26,7 +26,7 @@ function swallow(): void {
   setTimeout(() => stop.signal.aborted || document.addEventListener("pointerdown", () => stop.abort(), options));
 }
 
-export function shield(popup: HTMLElement, signal: AbortSignal): (event: Pick<ToggleEvent, "target" | "newState">) => void {
+export function shield(popup: HTMLElement, signal: AbortSignal, field?: () => Element | null | undefined): (event: Pick<ToggleEvent, "target" | "newState">) => void {
   const layers: HTMLElement[] = [];
   let watched: Element | undefined;
   let last: DOMRect | undefined;
@@ -63,7 +63,7 @@ export function shield(popup: HTMLElement, signal: AbortSignal): (event: Pick<To
   const cover = (): void => {
     if (!layers.length) return;
     const trigger = opener(popup);
-    const open = trigger?.hasAttribute("popovertarget") ? (trigger.closest("[role=menubar]") ?? trigger) : undefined;
+    const open = field?.() ?? (trigger?.hasAttribute("popovertarget") ? (trigger.closest("[role=menubar]") ?? trigger) : undefined);
     for (const { style } of layers) style.cssText = `all:unset;position:fixed;inset:0;z-index:2147483647;pointer-events:${blocks() ? "auto" : "none"}`;
     const boxes = layers.map((layer) => layer.getBoundingClientRect());
     const area = open && reach(open);

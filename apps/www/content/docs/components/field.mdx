@@ -346,4 +346,4 @@ Accessible error container that accepts children or an `errors` array (for examp
 
 When the `errors` array contains multiple messages, the component renders a list automatically.
 
-`FieldError` also takes the issues of any validator that implements [Standard Schema](https://standardschema.dev/), such as Zod, Valibot and ArkType. Their `issues` array is read only, so pass a copy: `errors={[...result.issues]}`.
+`FieldError` also takes the issues of any validator that implements [Standard Schema](https://standardschema.dev/), such as Zod, Valibot and ArkType. Pass their `issues` as they are: `errors={result.issues}`.

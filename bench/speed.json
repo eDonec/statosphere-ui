@@ -1,0 +1,4070 @@
+{
+  "shape": 1,
+  "date": "2026-12-31",
+  "conditions": {
+    "machine": {
+      "processor": "Intel(R) Core(TM) i7-10700 CPU @ 2.90GHz",
+      "cores": 8,
+      "threads": 16,
+      "memory": "31 GB",
+      "system": "Omarchy, Linux 7.3.11"
+    },
+    "browser": {
+      "name": "Chromium",
+      "version": "161.0.8219.4",
+      "mode": "headless",
+      "graphics": "NVIDIA GeForce GTX 1650 SUPER"
+    },
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "versions": {
+      "statosphere": "0.12.0",
+      "@statosphere/ui": "0.1.2",
+      "react": "19.3.1",
+      "react-dom": "19.3.1",
+      "@base-ui/react": "1.10.0",
+      "react-day-picker": "10.0.3",
+      "embla-carousel-react": "8.6.0",
+      "cmdk": "1.1.1",
+      "sonner": "2.0.8",
+      "input-otp": "1.5.0",
+      "react-resizable-panels": "4.28.2",
+      "cn": "0.5.2",
+      "tailwindcss": "4.3.5",
+      "vite": "8.4.6"
+    },
+    "shadcn": {
+      "cli": "4.24.1",
+      "registry": "2026-12-31",
+      "commit": "42c55c5e1be513ae0229df1a328816b6bd116e62"
+    },
+    "slowdown": 4,
+    "samples": 26,
+    "confidence": 0.99,
+    "load": {
+      "start": 0.01,
+      "end": 0.04,
+      "highest": 0.95,
+      "repeated": 4
+    }
+  },
+  "components": {
+    "accordion": {
+      "example": "accordion-demo",
+      "interactions": [
+        {
+          "id": "open",
+          "action": "Open a section",
+          "input": "mouse press",
+          "from": "click",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 28.5,
+                  "p95": 37.6,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 28,
+                  "p95": 35.2,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 0.5,
+                  "low": -5.4,
+                  "high": 6.1
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 29.7,
+                  "p95": 37.2,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 26.7,
+                  "p95": 34.1,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 3,
+                  "low": -2.1,
+                  "high": 8.5
+                },
+                "verdict": "tie"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 23.6,
+                  "p95": 33.7,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 24.6,
+                  "p95": 33,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -1,
+                  "low": -7.4,
+                  "high": 4.5
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 27.5,
+                  "p95": 32.9,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 22.9,
+                  "p95": 33.4,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 4.6,
+                  "low": -2.9,
+                  "high": 8.5
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        },
+        {
+          "id": "close",
+          "action": "Close it again",
+          "input": "mouse press",
+          "from": "click",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 27.3,
+                  "p95": 33.7,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 28.8,
+                  "p95": 35,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -1.5,
+                  "low": -7.1,
+                  "high": 4.9
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 22.6,
+                  "p95": 32.2,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 26.3,
+                  "p95": 33.8,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -3.6,
+                  "low": -7.9,
+                  "high": 2.6
+                },
+                "verdict": "tie"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 27.6,
+                  "p95": 33.2,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 25.4,
+                  "p95": 31.6,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 2.2,
+                  "low": -2.9,
+                  "high": 7.1
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 24.6,
+                  "p95": 33.5,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 27.9,
+                  "p95": 33.4,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -3.2,
+                  "low": -8.9,
+                  "high": 4.2
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "alert": {
+      "none": "Nothing in it reacts to the visitor."
+    },
+    "alert-dialog": {
+      "example": "alert-dialog-demo",
+      "interactions": [
+        {
+          "id": "open",
+          "action": "Open the alert dialog",
+          "input": "mouse press",
+          "from": "click",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 37.4,
+                  "p95": 42,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 58.2,
+                  "p95": 63.6,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -20.8,
+                  "low": -25.8,
+                  "high": -16.8
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 27.2,
+                  "p95": 33.9,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 27.4,
+                  "p95": 35.6,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -0.2,
+                  "low": -7.7,
+                  "high": 4.5
+                },
+                "verdict": "tie"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 28.5,
+                  "p95": 33.8,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 24.2,
+                  "p95": 32.1,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 4.3,
+                  "low": -3.7,
+                  "high": 9
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 24.4,
+                  "p95": 32.8,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 24.7,
+                  "p95": 32.7,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -0.3,
+                  "low": -7.3,
+                  "high": 7.4
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        },
+        {
+          "id": "close",
+          "action": "Close the alert dialog",
+          "input": "mouse press",
+          "from": "click",
+          "note": "On our side the browser itself keeps the rest of the page out of use while this is open, and works out the styles of the whole page again when it closes.",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 34,
+                  "p95": 40.5,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 31.1,
+                  "p95": 35.1,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 2.9,
+                  "low": -2.7,
+                  "high": 8.4
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 30.4,
+                  "p95": 38.6,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 29.1,
+                  "p95": 34.6,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 1.4,
+                  "low": -3.7,
+                  "high": 7
+                },
+                "verdict": "tie"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 24.7,
+                  "p95": 32.7,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 26.1,
+                  "p95": 31.7,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -1.5,
+                  "low": -8,
+                  "high": 5.6
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 24,
+                  "p95": 30.6,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 26.3,
+                  "p95": 32.7,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -2.2,
+                  "low": -5.7,
+                  "high": 3.8
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "aspect-ratio": {
+      "none": "Nothing in it reacts to the visitor."
+    },
+    "avatar": {
+      "none": "It changes when its picture has loaded, not when the visitor does something."
+    },
+    "badge": {
+      "none": "Nothing in it reacts to the visitor."
+    },
+    "breadcrumb": {
+      "none": "It is links. The menu in the example is timed under Dropdown Menu."
+    },
+    "button": {
+      "none": "A press does what the page wants. The button itself does nothing more."
+    },
+    "button-group": {
+      "none": "It is buttons beside each other. The menu in the example is timed under Dropdown Menu."
+    },
+    "calendar": {
+      "example": "calendar-demo",
+      "interactions": [
+        {
+          "id": "previous",
+          "action": "Show the month before",
+          "input": "mouse press",
+          "from": "click",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 29.7,
+                  "p95": 30.6,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 35.5,
+                  "p95": 37,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -5.8,
+                  "low": -6.6,
+                  "high": -5.4
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 28.8,
+                  "p95": 29.6,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 28,
+                  "p95": 30.8,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 0.8,
+                  "low": 0.1,
+                  "high": 1.5
+                },
+                "verdict": "tie"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 8,
+                  "p95": 14.5,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 9,
+                  "p95": 15.5,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -1,
+                  "low": -5.7,
+                  "high": 2.1
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 7.6,
+                  "p95": 15,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 8.1,
+                  "p95": 16.3,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -0.6,
+                  "low": -6.3,
+                  "high": 4.7
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        },
+        {
+          "id": "choose",
+          "action": "Choose a day",
+          "input": "mouse press",
+          "from": "click",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 28.9,
+                  "p95": 30.3,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 39.3,
+                  "p95": 43.1,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -10.4,
+                  "low": -10.8,
+                  "high": -9.8
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 25.2,
+                  "p95": 25.8,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 34,
+                  "p95": 35.2,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -8.7,
+                  "low": -9.3,
+                  "high": -8.2
+                },
+                "verdict": "faster"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 10.8,
+                  "p95": 16.5,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 10,
+                  "p95": 16.8,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 0.8,
+                  "low": -4.3,
+                  "high": 3
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 10.1,
+                  "p95": 14.9,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 10.5,
+                  "p95": 15.9,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -0.5,
+                  "low": -4.9,
+                  "high": 3.9
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "card": {
+      "none": "Nothing in it reacts to the visitor."
+    },
+    "carousel": {
+      "example": "carousel-demo",
+      "interactions": [
+        {
+          "id": "next",
+          "action": "Show the next slide",
+          "input": "mouse press",
+          "from": "click",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 9.5,
+                  "p95": 17.1,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 10.4,
+                  "p95": 17.3,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -1,
+                  "low": -5.7,
+                  "high": 3.8
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 11.9,
+                  "p95": 23.6,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 12.8,
+                  "p95": 24.1,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -0.9,
+                  "low": -7.6,
+                  "high": 5.5
+                },
+                "verdict": "tie"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 9.6,
+                  "p95": 16.2,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 5.4,
+                  "p95": 15.1,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 4.1,
+                  "low": -3.6,
+                  "high": 9.2
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 8,
+                  "p95": 21.7,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 12.5,
+                  "p95": 27.9,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -4.5,
+                  "low": -9.9,
+                  "high": 0.5
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "checkbox": {
+      "example": "checkbox-demo",
+      "interactions": [
+        {
+          "id": "toggle",
+          "action": "Tick the box",
+          "input": "mouse press",
+          "from": "click",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 5.8,
+                  "p95": 12.8,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 14.1,
+                  "p95": 16.8,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -8.4,
+                  "low": -10.2,
+                  "high": -5.2
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 11.7,
+                  "p95": 16.2,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 7.3,
+                  "p95": 15.4,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 4.5,
+                  "low": -0.4,
+                  "high": 5.7
+                },
+                "verdict": "tie"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 10.4,
+                  "p95": 15.9,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 9.3,
+                  "p95": 15.9,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 1,
+                  "low": -4.1,
+                  "high": 5.9
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 7.9,
+                  "p95": 14.4,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 7.8,
+                  "p95": 15.4,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 0.1,
+                  "low": -8.9,
+                  "high": 4.1
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "collapsible": {
+      "example": "collapsible-demo",
+      "interactions": [
+        {
+          "id": "open",
+          "action": "Open a section",
+          "input": "mouse press",
+          "from": "click",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 10,
+                  "p95": 17.7,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 23.3,
+                  "p95": 25.6,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -13.4,
+                  "low": -15.3,
+                  "high": -9.8
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 9,
+                  "p95": 17.5,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 10.9,
+                  "p95": 18.2,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -1.8,
+                  "low": -5.7,
+                  "high": 3.7
+                },
+                "verdict": "tie"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 10.4,
+                  "p95": 15.7,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 6.7,
+                  "p95": 12.9,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 3.6,
+                  "low": -5.4,
+                  "high": 7.8
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 7.3,
+                  "p95": 16.1,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 12.7,
+                  "p95": 17.1,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -5.4,
+                  "low": -9.6,
+                  "high": 0.4
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        },
+        {
+          "id": "close",
+          "action": "Close it again",
+          "input": "mouse press",
+          "from": "click",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 8,
+                  "p95": 16.2,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 12.5,
+                  "p95": 16.9,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -4.5,
+                  "low": -7.6,
+                  "high": 0.4
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 6.2,
+                  "p95": 16.8,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 10.1,
+                  "p95": 14.6,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -4,
+                  "low": -7.2,
+                  "high": 3.9
+                },
+                "verdict": "tie"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 9.9,
+                  "p95": 15.5,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 9.1,
+                  "p95": 15.5,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 0.7,
+                  "low": -7.2,
+                  "high": 6.4
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 9.1,
+                  "p95": 13.5,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 10.1,
+                  "p95": 16.1,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -1,
+                  "low": -9.8,
+                  "high": 4
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "combobox": {
+      "example": "combobox-demo",
+      "interactions": [
+        {
+          "id": "open",
+          "action": "Open the list",
+          "input": "mouse press",
+          "from": "pointerdown",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 41.8,
+                  "p95": 47.4,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 91.9,
+                  "p95": 97.3,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -50.1,
+                  "low": -52.9,
+                  "high": -46.7
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 40.1,
+                  "p95": 45,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 42.7,
+                  "p95": 52.8,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -2.6,
+                  "low": -9.9,
+                  "high": -0.2
+                },
+                "verdict": "faster"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 24.8,
+                  "p95": 33.5,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 27.1,
+                  "p95": 34.7,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -2.4,
+                  "low": -8,
+                  "high": 3.2
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 28.3,
+                  "p95": 35.8,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 23.3,
+                  "p95": 32.9,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 5,
+                  "low": 0.3,
+                  "high": 10.5
+                },
+                "verdict": "slower"
+              }
+            }
+          }
+        },
+        {
+          "id": "type",
+          "action": "Type a letter that filters the list",
+          "input": "key",
+          "from": "keydown",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 10.7,
+                  "p95": 15.6,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 14.3,
+                  "p95": 16.8,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -3.6,
+                  "low": -4.2,
+                  "high": -2.5
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 10.6,
+                  "p95": 16.3,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 10.1,
+                  "p95": 16.4,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 0.5,
+                  "low": -2.4,
+                  "high": 5.1
+                },
+                "verdict": "tie"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 8.1,
+                  "p95": 16.5,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 8.4,
+                  "p95": 16.4,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -0.3,
+                  "low": -5.9,
+                  "high": 6.4
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 10.2,
+                  "p95": 15.6,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 7.4,
+                  "p95": 16,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 2.9,
+                  "low": -4.2,
+                  "high": 7.7
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        },
+        {
+          "id": "choose",
+          "action": "Choose an option",
+          "input": "mouse press",
+          "from": "click",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 19.1,
+                  "p95": 20.6,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 25.8,
+                  "p95": 26.9,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -6.7,
+                  "low": -7.2,
+                  "high": -6.2
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 16.4,
+                  "p95": 16.9,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 15.5,
+                  "p95": 17.4,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 0.9,
+                  "low": 0.2,
+                  "high": 1.3
+                },
+                "verdict": "tie"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 11.5,
+                  "p95": 16.6,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 9,
+                  "p95": 16.5,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 2.5,
+                  "low": -1.3,
+                  "high": 7.8
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 10.1,
+                  "p95": 15.9,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 8.4,
+                  "p95": 15.5,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 1.6,
+                  "low": -3.2,
+                  "high": 6.3
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "command": {
+      "example": "command-demo",
+      "interactions": [
+        {
+          "id": "type",
+          "action": "Type a letter that filters the list",
+          "input": "key",
+          "from": "keydown",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 10.8,
+                  "p95": 17.3,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 13.7,
+                  "p95": 16.9,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -2.9,
+                  "low": -3.9,
+                  "high": -0.3
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 12.6,
+                  "p95": 17.5,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 9.2,
+                  "p95": 16.4,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 3.4,
+                  "low": -3.6,
+                  "high": 6.5
+                },
+                "verdict": "tie"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 9.3,
+                  "p95": 15,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 10.6,
+                  "p95": 16.3,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -1.3,
+                  "low": -5.6,
+                  "high": 5
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 10.1,
+                  "p95": 15.5,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 9.5,
+                  "p95": 16.1,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 0.6,
+                  "low": -5.1,
+                  "high": 6
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "context-menu": {
+      "example": "context-menu-demo",
+      "interactions": [
+        {
+          "id": "open",
+          "action": "Open the menu",
+          "input": "right mouse button",
+          "from": "pointerdown",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 63.5,
+                  "p95": 66.4,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 114.6,
+                  "p95": 119.5,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -51.1,
+                  "low": -52.9,
+                  "high": -49.1
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 44.3,
+                  "p95": 45.8,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 46.3,
+                  "p95": 52.9,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -2,
+                  "low": -5.6,
+                  "high": -0.5
+                },
+                "verdict": "faster"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 27.6,
+                  "p95": 34.4,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 36.4,
+                  "p95": 41.5,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -8.7,
+                  "low": -14.1,
+                  "high": -2.9
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 27.4,
+                  "p95": 34.6,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 24.5,
+                  "p95": 28.9,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 2.9,
+                  "low": -3.4,
+                  "high": 10.1
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        },
+        {
+          "id": "close",
+          "action": "Close the menu",
+          "input": "Escape",
+          "from": "keydown",
+          "note": "On our side the browser places the popup, with CSS anchor positioning, and tries its places again while it closes.",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 40.8,
+                  "p95": 44,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 32.1,
+                  "p95": 37.8,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 8.7,
+                  "low": 5.6,
+                  "high": 15.4
+                },
+                "verdict": "slower"
+              },
+              "later": {
+                "ours": {
+                  "median": 35.8,
+                  "p95": 47.5,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 27.5,
+                  "p95": 34.8,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 8.3,
+                  "low": 3.1,
+                  "high": 14.6
+                },
+                "verdict": "slower"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 27.5,
+                  "p95": 32.9,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 27.2,
+                  "p95": 33.5,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 0.3,
+                  "low": -5.1,
+                  "high": 3.1
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 25.4,
+                  "p95": 33.4,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 24.3,
+                  "p95": 33.3,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 1.1,
+                  "low": -4.7,
+                  "high": 7.4
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "dialog": {
+      "example": "dialog-demo",
+      "interactions": [
+        {
+          "id": "open",
+          "action": "Open the dialog",
+          "input": "mouse press",
+          "from": "click",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 42.9,
+                  "p95": 48.3,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 73.6,
+                  "p95": 80.5,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -30.7,
+                  "low": -34.9,
+                  "high": -28.5
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 30.2,
+                  "p95": 36.9,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 35.6,
+                  "p95": 41.1,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -5.4,
+                  "low": -8,
+                  "high": -0.2
+                },
+                "verdict": "faster"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 27.7,
+                  "p95": 33.9,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 27,
+                  "p95": 34,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 0.7,
+                  "low": -9.4,
+                  "high": 6.8
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 24.4,
+                  "p95": 32,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 26.7,
+                  "p95": 33.7,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -2.3,
+                  "low": -7,
+                  "high": 4.2
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        },
+        {
+          "id": "close",
+          "action": "Close the dialog",
+          "input": "mouse press",
+          "from": "click",
+          "note": "On our side the browser itself keeps the rest of the page out of use while this is open, and works out the styles of the whole page again when it closes.",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 33.1,
+                  "p95": 41.4,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 32,
+                  "p95": 37.3,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 1.1,
+                  "low": -3.1,
+                  "high": 7.7
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 32.2,
+                  "p95": 39.3,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 27.9,
+                  "p95": 33.9,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 4.3,
+                  "low": 0.5,
+                  "high": 9.8
+                },
+                "verdict": "slower"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 22.5,
+                  "p95": 31.9,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 27.1,
+                  "p95": 33.7,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -4.6,
+                  "low": -8.8,
+                  "high": 2.4
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 24.1,
+                  "p95": 31.8,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 27.1,
+                  "p95": 32.1,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -3,
+                  "low": -6.2,
+                  "high": 2.5
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "direction": {
+      "none": "It only says in which direction the text runs."
+    },
+    "drawer": {
+      "example": "drawer-demo",
+      "interactions": [
+        {
+          "id": "open",
+          "action": "Open the drawer",
+          "input": "mouse press",
+          "from": "click",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 39.3,
+                  "p95": 48.2,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 128.8,
+                  "p95": 134.8,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -89.5,
+                  "low": -92.6,
+                  "high": -81.9
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 29.9,
+                  "p95": 38.4,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 76,
+                  "p95": 80.6,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -46.1,
+                  "low": -49.9,
+                  "high": -37.1
+                },
+                "verdict": "faster"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 25.9,
+                  "p95": 32.3,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 47.5,
+                  "p95": 72.4,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -21.6,
+                  "low": -44.6,
+                  "high": -16.4
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 27.9,
+                  "p95": 33.3,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 43.1,
+                  "p95": 49,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -15.2,
+                  "low": -19,
+                  "high": -10.5
+                },
+                "verdict": "faster"
+              }
+            }
+          }
+        },
+        {
+          "id": "close",
+          "action": "Close the drawer",
+          "input": "mouse press",
+          "from": "click",
+          "note": "On our side the browser itself keeps the rest of the page out of use while this is open, and works out the styles of the whole page again when it closes.",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 41.5,
+                  "p95": 48,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 43.7,
+                  "p95": 51.7,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -2.1,
+                  "low": -8.1,
+                  "high": 4
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 35.6,
+                  "p95": 42.5,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 30.4,
+                  "p95": 39.5,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 5.2,
+                  "low": 0.9,
+                  "high": 10.5
+                },
+                "verdict": "slower"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 23.3,
+                  "p95": 32.3,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 24.3,
+                  "p95": 33,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -1,
+                  "low": -6.4,
+                  "high": 6.4
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 25.3,
+                  "p95": 32,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 26.5,
+                  "p95": 33.8,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -1.2,
+                  "low": -8.4,
+                  "high": 3.9
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "dropdown-menu": {
+      "example": "dropdown-menu-demo",
+      "interactions": [
+        {
+          "id": "open",
+          "action": "Open the menu",
+          "input": "mouse press",
+          "from": "pointerdown",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 55.7,
+                  "p95": 65.5,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 128.7,
+                  "p95": 136.4,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -73,
+                  "low": -78.3,
+                  "high": -67.9
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 33.3,
+                  "p95": 38.5,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 59,
+                  "p95": 67.6,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -25.7,
+                  "low": -32.5,
+                  "high": -18.9
+                },
+                "verdict": "faster"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 27.1,
+                  "p95": 34.1,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 41.3,
+                  "p95": 47.9,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -14.2,
+                  "low": -23.7,
+                  "high": -9.6
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 27.1,
+                  "p95": 34.3,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 22.9,
+                  "p95": 32.1,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 4.2,
+                  "low": -1.2,
+                  "high": 9.6
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        },
+        {
+          "id": "close",
+          "action": "Close the menu",
+          "input": "Escape",
+          "from": "keydown",
+          "note": "On our side the browser places the popup, with CSS anchor positioning, and tries its places again while it closes.",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 42.5,
+                  "p95": 46.3,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 40,
+                  "p95": 45.3,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 2.4,
+                  "low": -2,
+                  "high": 7
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 37.3,
+                  "p95": 43,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 25,
+                  "p95": 32.2,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 12.3,
+                  "low": 7.9,
+                  "high": 17
+                },
+                "verdict": "slower"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 26.9,
+                  "p95": 35.2,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 28.5,
+                  "p95": 32.8,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -1.6,
+                  "low": -7.7,
+                  "high": 5.9
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 26.7,
+                  "p95": 34.3,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 22.9,
+                  "p95": 29.7,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 3.8,
+                  "low": -2.6,
+                  "high": 8.6
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "empty": {
+      "none": "Nothing in it reacts to the visitor."
+    },
+    "field": {
+      "none": "It places labels and texts around a control. The controls are timed on their own."
+    },
+    "hover-card": {
+      "example": "hover-card-demo",
+      "interactions": [
+        {
+          "id": "open",
+          "action": "Open the card",
+          "input": "pointer enters",
+          "from": "pointerover",
+          "note": "The example waits 10 ms before it opens, on both sides. The number includes them.",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 43.5,
+                  "p95": 53.3,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 92.1,
+                  "p95": 100.5,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -48.7,
+                  "low": -54.4,
+                  "high": -42.9
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 49.2,
+                  "p95": 54.1,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 42.6,
+                  "p95": 50.2,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 6.6,
+                  "low": -1.8,
+                  "high": 11.3
+                },
+                "verdict": "tie"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 40,
+                  "p95": 48.3,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 41.5,
+                  "p95": 47.2,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -1.6,
+                  "low": -6.3,
+                  "high": 4.8
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 42.2,
+                  "p95": 50.2,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 40.7,
+                  "p95": 48.5,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 1.5,
+                  "low": -5.3,
+                  "high": 6.5
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "input": {
+      "none": "The browser does the work on both sides, so there is nothing of either library to time."
+    },
+    "input-group": {
+      "none": "It places icons and texts around a field, and the browser does the typing."
+    },
+    "input-otp": {
+      "example": "input-otp-demo",
+      "interactions": [
+        {
+          "id": "type",
+          "action": "Type a digit",
+          "input": "key",
+          "from": "keydown",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 5.5,
+                  "p95": 16.2,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 9.9,
+                  "p95": 16.6,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -4.3,
+                  "low": -9.2,
+                  "high": 2.7
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 9,
+                  "p95": 14.5,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 7.1,
+                  "p95": 13.4,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 1.9,
+                  "low": -4.2,
+                  "high": 7.1
+                },
+                "verdict": "tie"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 10.4,
+                  "p95": 16.2,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 9.4,
+                  "p95": 15.9,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 1.1,
+                  "low": -3.4,
+                  "high": 5.6
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 7.6,
+                  "p95": 16.5,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 11,
+                  "p95": 16,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -3.3,
+                  "low": -8.6,
+                  "high": 3.3
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "item": {
+      "none": "Nothing in it reacts to the visitor."
+    },
+    "kbd": {
+      "none": "Nothing in it reacts to the visitor."
+    },
+    "label": {
+      "none": "The browser hands a press on a label to its control, on both sides."
+    },
+    "menubar": {
+      "example": "menubar-demo",
+      "interactions": [
+        {
+          "id": "open",
+          "action": "Open a menu",
+          "input": "mouse press",
+          "from": "pointerdown",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 55.4,
+                  "p95": 63.1,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 123.7,
+                  "p95": 129.2,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -68.2,
+                  "low": -73.5,
+                  "high": -64.3
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 33.3,
+                  "p95": 38.3,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 48.6,
+                  "p95": 54.2,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -15.4,
+                  "low": -20.3,
+                  "high": -9.8
+                },
+                "verdict": "faster"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 28.2,
+                  "p95": 34.6,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 43.5,
+                  "p95": 49.8,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -15.3,
+                  "low": -22.7,
+                  "high": -7.1
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 27.6,
+                  "p95": 33.4,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 26.5,
+                  "p95": 30.9,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 1.1,
+                  "low": -3.8,
+                  "high": 5.5
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        },
+        {
+          "id": "next",
+          "action": "Go to the menu beside it",
+          "input": "ArrowRight",
+          "from": "keydown",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 60.7,
+                  "p95": 64.1,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 71.5,
+                  "p95": 79.6,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -10.7,
+                  "low": -14.8,
+                  "high": -8.9
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 55,
+                  "p95": 57.9,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 50.7,
+                  "p95": 58.7,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 4.3,
+                  "low": -0.9,
+                  "high": 7.2
+                },
+                "verdict": "tie"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 25.8,
+                  "p95": 35.2,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 23.4,
+                  "p95": 32.6,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 2.4,
+                  "low": -2.6,
+                  "high": 9.4
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 25.8,
+                  "p95": 34.7,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 23.6,
+                  "p95": 32.3,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 2.2,
+                  "low": -3.4,
+                  "high": 6.4
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "native-select": {
+      "none": "The browser does the work on both sides, so there is nothing of either library to time."
+    },
+    "navigation-menu": {
+      "example": "navigation-menu-demo",
+      "interactions": [
+        {
+          "id": "open",
+          "action": "Open a panel",
+          "input": "pointer enters",
+          "from": "pointerover",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 109.4,
+                  "p95": 116.1,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 160.8,
+                  "p95": 174.3,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -51.4,
+                  "low": -57.6,
+                  "high": -45.6
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 109.9,
+                  "p95": 115.1,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 124.6,
+                  "p95": 132.4,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -14.7,
+                  "low": -19,
+                  "high": -12
+                },
+                "verdict": "faster"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 109.6,
+                  "p95": 115.1,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 127.4,
+                  "p95": 133.4,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -17.8,
+                  "low": -24.4,
+                  "high": -11.6
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 108.5,
+                  "p95": 115.9,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 127.6,
+                  "p95": 133.4,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -19.1,
+                  "low": -27.3,
+                  "high": -13.4
+                },
+                "verdict": "faster"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "pagination": {
+      "none": "It is links, and a press loads another page."
+    },
+    "popover": {
+      "example": "popover-demo",
+      "interactions": [
+        {
+          "id": "open",
+          "action": "Open the popover",
+          "input": "mouse press",
+          "from": "click",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 30.6,
+                  "p95": 39.1,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 87.9,
+                  "p95": 92.5,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -57.2,
+                  "low": -59.8,
+                  "high": -52.3
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 32,
+                  "p95": 37.7,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 42.5,
+                  "p95": 46.7,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -10.5,
+                  "low": -16.1,
+                  "high": -6.5
+                },
+                "verdict": "faster"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 26.1,
+                  "p95": 33.7,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 27.3,
+                  "p95": 35.6,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -1.1,
+                  "low": -7.2,
+                  "high": 3.9
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 23.8,
+                  "p95": 34.2,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 27.8,
+                  "p95": 33.5,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -4,
+                  "low": -11.3,
+                  "high": 2.1
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        },
+        {
+          "id": "close",
+          "action": "Close the popover",
+          "input": "Escape",
+          "from": "keydown",
+          "note": "On our side the browser places the popup, with CSS anchor positioning, and tries its places again while it closes.",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 32.1,
+                  "p95": 38.7,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 29.5,
+                  "p95": 37.2,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 2.6,
+                  "low": -2.9,
+                  "high": 6
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 31,
+                  "p95": 37.5,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 26.8,
+                  "p95": 33.5,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 4.2,
+                  "low": -2.7,
+                  "high": 10.6
+                },
+                "verdict": "tie"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 28,
+                  "p95": 34.6,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 24,
+                  "p95": 33.1,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 4,
+                  "low": -1.2,
+                  "high": 8.3
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 28.1,
+                  "p95": 31.7,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 25.1,
+                  "p95": 30.8,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 3,
+                  "low": -1.4,
+                  "high": 6
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "progress": {
+      "none": "It follows a value of the page, not the visitor."
+    },
+    "radio-group": {
+      "example": "radio-group-demo",
+      "interactions": [
+        {
+          "id": "choose",
+          "action": "Choose an option",
+          "input": "mouse press",
+          "from": "click",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 12.5,
+                  "p95": 16.7,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 16.8,
+                  "p95": 17.7,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -4.4,
+                  "low": -10.3,
+                  "high": -2.5
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 10.4,
+                  "p95": 15.9,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 10.5,
+                  "p95": 17.4,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -0.1,
+                  "low": -7.2,
+                  "high": 5.5
+                },
+                "verdict": "tie"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 8,
+                  "p95": 14.8,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 8.3,
+                  "p95": 16.7,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -0.3,
+                  "low": -6.3,
+                  "high": 3.8
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 10.8,
+                  "p95": 16.2,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 11,
+                  "p95": 15.9,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -0.3,
+                  "low": -7.5,
+                  "high": 7.1
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "resizable": {
+      "example": "resizable-demo",
+      "interactions": [
+        {
+          "id": "drag",
+          "action": "Drag the handle by one step",
+          "input": "mouse move",
+          "from": "pointermove",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 10.9,
+                  "p95": 17,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 16.9,
+                  "p95": 23.1,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -6,
+                  "low": -11.4,
+                  "high": -0.4
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 8.4,
+                  "p95": 16.9,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 12.5,
+                  "p95": 19.4,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -4.1,
+                  "low": -8.9,
+                  "high": 2.7
+                },
+                "verdict": "tie"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 8.6,
+                  "p95": 16.8,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 12.6,
+                  "p95": 17.6,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -4,
+                  "low": -9.2,
+                  "high": -0.1
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 6.9,
+                  "p95": 15.5,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 9.4,
+                  "p95": 17,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -2.5,
+                  "low": -6.4,
+                  "high": 4.8
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "scroll-area": {
+      "none": "The browser scrolls, on both sides, without waiting for a script."
+    },
+    "select": {
+      "example": "select-demo",
+      "interactions": [
+        {
+          "id": "open",
+          "action": "Open the list",
+          "input": "mouse press",
+          "from": "pointerdown",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 21.6,
+                  "p95": 22.5,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 87.2,
+                  "p95": 92.9,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -65.5,
+                  "low": -69.3,
+                  "high": -61.8
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 14,
+                  "p95": 16.5,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 27.3,
+                  "p95": 38.6,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -13.3,
+                  "low": -21.1,
+                  "high": -11.7
+                },
+                "verdict": "faster"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 8.6,
+                  "p95": 15.5,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 25.6,
+                  "p95": 34.7,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -17,
+                  "low": -22.1,
+                  "high": -12
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 8.9,
+                  "p95": 14.9,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 14.6,
+                  "p95": 21.3,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -5.7,
+                  "low": -10.8,
+                  "high": 0.1
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        },
+        {
+          "id": "choose",
+          "action": "Choose an option",
+          "input": "mouse press",
+          "from": "click",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 11.8,
+                  "p95": 16.7,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 35.8,
+                  "p95": 37.8,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -24,
+                  "low": -25.8,
+                  "high": -21.4
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 9.9,
+                  "p95": 16.5,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 22.5,
+                  "p95": 24.6,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -12.6,
+                  "low": -16.1,
+                  "high": -10.7
+                },
+                "verdict": "faster"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 8.7,
+                  "p95": 16.4,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 11.2,
+                  "p95": 19.9,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -2.5,
+                  "low": -8.6,
+                  "high": 4.1
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 8.7,
+                  "p95": 15.9,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 8.7,
+                  "p95": 18.3,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 0,
+                  "low": -6.4,
+                  "high": 4.9
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "separator": {
+      "none": "Nothing in it reacts to the visitor."
+    },
+    "sheet": {
+      "example": "sheet-demo",
+      "interactions": [
+        {
+          "id": "open",
+          "action": "Open the sheet",
+          "input": "mouse press",
+          "from": "click",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 41.6,
+                  "p95": 46.7,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 81.8,
+                  "p95": 88.5,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -40.2,
+                  "low": -45.2,
+                  "high": -36.6
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 26.1,
+                  "p95": 36.3,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 44.6,
+                  "p95": 52.9,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -18.5,
+                  "low": -22.5,
+                  "high": -12.3
+                },
+                "verdict": "faster"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 25.7,
+                  "p95": 32.4,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 39.1,
+                  "p95": 49.2,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -13.4,
+                  "low": -18.9,
+                  "high": -9.4
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 27.5,
+                  "p95": 33.3,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 39.9,
+                  "p95": 48.7,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -12.4,
+                  "low": -17.1,
+                  "high": -6.5
+                },
+                "verdict": "faster"
+              }
+            }
+          }
+        },
+        {
+          "id": "close",
+          "action": "Close the sheet",
+          "input": "mouse press",
+          "from": "click",
+          "note": "On our side the browser itself keeps the rest of the page out of use while this is open, and works out the styles of the whole page again when it closes.",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 33.9,
+                  "p95": 41.1,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 29.9,
+                  "p95": 36.3,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 4,
+                  "low": -2.2,
+                  "high": 10
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 33.6,
+                  "p95": 38.6,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 29.5,
+                  "p95": 34.5,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 4.1,
+                  "low": -2.3,
+                  "high": 10.1
+                },
+                "verdict": "tie"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 24.1,
+                  "p95": 32.7,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 24.2,
+                  "p95": 30.7,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -0.1,
+                  "low": -5.8,
+                  "high": 4.5
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 24.9,
+                  "p95": 32.4,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 25.3,
+                  "p95": 33.3,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -0.4,
+                  "low": -6.8,
+                  "high": 5
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "sidebar": {
+      "example": "sidebar-demo",
+      "interactions": [
+        {
+          "id": "toggle",
+          "action": "Collapse the sidebar",
+          "input": "mouse press",
+          "from": "click",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 31.7,
+                  "p95": 35.7,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 46,
+                  "p95": 53.9,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -14.3,
+                  "low": -18.7,
+                  "high": -9.7
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 27.6,
+                  "p95": 35.3,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 32.1,
+                  "p95": 40.9,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -4.5,
+                  "low": -11.1,
+                  "high": 0.1
+                },
+                "verdict": "tie"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 27.2,
+                  "p95": 31.1,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 27.9,
+                  "p95": 33.7,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -0.7,
+                  "low": -7.7,
+                  "high": 4.9
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 26,
+                  "p95": 33.6,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 25.1,
+                  "p95": 32.2,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 0.9,
+                  "low": -5.7,
+                  "high": 6.1
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "skeleton": {
+      "none": "Nothing in it reacts to the visitor."
+    },
+    "slider": {
+      "example": "slider-demo",
+      "interactions": [
+        {
+          "id": "drag",
+          "action": "Drag the thumb by one step",
+          "input": "mouse move",
+          "from": "pointermove",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 10.8,
+                  "p95": 19.7,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 27.5,
+                  "p95": 31.5,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -16.7,
+                  "low": -20.4,
+                  "high": -10.6
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 12.1,
+                  "p95": 17.1,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 26.7,
+                  "p95": 34.3,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -14.7,
+                  "low": -21.6,
+                  "high": -9.7
+                },
+                "verdict": "faster"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 14,
+                  "p95": 17.1,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 28.1,
+                  "p95": 33.2,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -14.1,
+                  "low": -19.4,
+                  "high": -10
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 9.8,
+                  "p95": 15.7,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 24.1,
+                  "p95": 32.1,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -14.3,
+                  "low": -22.7,
+                  "high": -10.9
+                },
+                "verdict": "faster"
+              }
+            }
+          }
+        },
+        {
+          "id": "key",
+          "action": "Move the thumb with a key",
+          "input": "ArrowRight",
+          "from": "keydown",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 7.5,
+                  "p95": 13.4,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 11.7,
+                  "p95": 16.9,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -4.2,
+                  "low": -8,
+                  "high": -1.5
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 11.1,
+                  "p95": 16.8,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 13.1,
+                  "p95": 16.9,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -2,
+                  "low": -6.2,
+                  "high": 4.6
+                },
+                "verdict": "tie"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 8.1,
+                  "p95": 16.4,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 6.1,
+                  "p95": 15.9,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 2.1,
+                  "low": -4.2,
+                  "high": 9.2
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 7,
+                  "p95": 15.2,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 6.6,
+                  "p95": 15.6,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 0.4,
+                  "low": -6.9,
+                  "high": 5.8
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "sonner": {
+      "example": "sonner-demo",
+      "interactions": [
+        {
+          "id": "show",
+          "action": "Show a toast",
+          "input": "mouse press",
+          "from": "click",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 29.1,
+                  "p95": 34.6,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 42.5,
+                  "p95": 52.3,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -13.4,
+                  "low": -19.8,
+                  "high": -7.1
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 26.8,
+                  "p95": 32.2,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 40.5,
+                  "p95": 48.7,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -13.8,
+                  "low": -19.1,
+                  "high": -10.6
+                },
+                "verdict": "faster"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 27.5,
+                  "p95": 33.1,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 37.8,
+                  "p95": 47.3,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -10.3,
+                  "low": -17.4,
+                  "high": -7.3
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 24.4,
+                  "p95": 32,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 42.5,
+                  "p95": 48.4,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -18.1,
+                  "low": -22.9,
+                  "high": -12.9
+                },
+                "verdict": "faster"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "spinner": {
+      "none": "Nothing in it reacts to the visitor."
+    },
+    "switch": {
+      "example": "switch-demo",
+      "interactions": [
+        {
+          "id": "toggle",
+          "action": "Turn the switch on",
+          "input": "mouse press",
+          "from": "click",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 8,
+                  "p95": 15.5,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 7.4,
+                  "p95": 15.3,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 0.6,
+                  "low": -5.1,
+                  "high": 4.7
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 10.4,
+                  "p95": 15.3,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 10.1,
+                  "p95": 16.1,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 0.3,
+                  "low": -7.9,
+                  "high": 3.4
+                },
+                "verdict": "tie"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 12.1,
+                  "p95": 16.6,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 5.4,
+                  "p95": 14.8,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 6.6,
+                  "low": -2.2,
+                  "high": 10.6
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 5.3,
+                  "p95": 15.8,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 9,
+                  "p95": 15.1,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -3.7,
+                  "low": -7.6,
+                  "high": 4.4
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "table": {
+      "none": "Nothing in it reacts to the visitor."
+    },
+    "tabs": {
+      "example": "tabs-demo",
+      "interactions": [
+        {
+          "id": "choose",
+          "action": "Show another tab",
+          "input": "mouse press",
+          "from": "click",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 8.5,
+                  "p95": 14.9,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 24.7,
+                  "p95": 27.4,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -16.2,
+                  "low": -16.9,
+                  "high": -14.5
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 7.8,
+                  "p95": 13.9,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 16.1,
+                  "p95": 20.4,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -8.2,
+                  "low": -10,
+                  "high": -3.7
+                },
+                "verdict": "faster"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 12,
+                  "p95": 16.1,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 12.4,
+                  "p95": 17.4,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -0.4,
+                  "low": -6.8,
+                  "high": 5.2
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 9,
+                  "p95": 16.3,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 12.5,
+                  "p95": 17.7,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -3.4,
+                  "low": -7.8,
+                  "high": 0.9
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "textarea": {
+      "none": "The browser does the work on both sides, so there is nothing of either library to time."
+    },
+    "toast": {
+      "example": "toast-demo",
+      "interactions": [
+        {
+          "id": "show",
+          "action": "Show a toast",
+          "input": "mouse press",
+          "from": "click",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 45.5,
+                  "p95": 53,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 67.9,
+                  "p95": 73.9,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -22.4,
+                  "low": -28,
+                  "high": -18.5
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 17.7,
+                  "p95": 18.5,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 54.7,
+                  "p95": 60.9,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -37,
+                  "low": -40.2,
+                  "high": -33.5
+                },
+                "verdict": "faster"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 42.6,
+                  "p95": 49.9,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 41.5,
+                  "p95": 48.4,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 1,
+                  "low": -5,
+                  "high": 7.3
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 11.5,
+                  "p95": 16.6,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 43,
+                  "p95": 49.6,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -31.5,
+                  "low": -36.6,
+                  "high": -25.8
+                },
+                "verdict": "faster"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "toggle": {
+      "example": "toggle-demo",
+      "interactions": [
+        {
+          "id": "toggle",
+          "action": "Press the toggle",
+          "input": "mouse press",
+          "from": "click",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 10,
+                  "p95": 16.1,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 8,
+                  "p95": 15.2,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 2,
+                  "low": -1.2,
+                  "high": 4.7
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 9.8,
+                  "p95": 15.4,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 5.5,
+                  "p95": 15.3,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 4.3,
+                  "low": -4.1,
+                  "high": 9.7
+                },
+                "verdict": "tie"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 7.4,
+                  "p95": 15.7,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 7.8,
+                  "p95": 14.2,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -0.4,
+                  "low": -5.4,
+                  "high": 4.6
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 9.4,
+                  "p95": 16.3,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 9.4,
+                  "p95": 15.1,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -0.1,
+                  "low": -4.1,
+                  "high": 5
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "toggle-group": {
+      "example": "toggle-group-demo",
+      "interactions": [
+        {
+          "id": "toggle",
+          "action": "Press one of the toggles",
+          "input": "Enter",
+          "from": "keydown",
+          "note": "With the Enter key, because a toggle under the pointer looks the same pressed and not pressed.",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 7.9,
+                  "p95": 15,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 10.2,
+                  "p95": 16.4,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -2.3,
+                  "low": -6.8,
+                  "high": 1.9
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 10.7,
+                  "p95": 16.6,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 10.2,
+                  "p95": 17.2,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 0.5,
+                  "low": -5.6,
+                  "high": 6.1
+                },
+                "verdict": "tie"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 7.8,
+                  "p95": 16.8,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 7.7,
+                  "p95": 16.3,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 0.1,
+                  "low": -7.4,
+                  "high": 5.8
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 9.2,
+                  "p95": 16.6,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 8.9,
+                  "p95": 16.5,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 0.3,
+                  "low": -6,
+                  "high": 5.5
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "tooltip": {
+      "example": "tooltip-demo",
+      "interactions": [
+        {
+          "id": "open",
+          "action": "Open the tooltip",
+          "input": "pointer enters",
+          "from": "pointerover",
+          "note": "Neither side waits before it opens.",
+          "results": {
+            "slowed": {
+              "first": {
+                "ours": {
+                  "median": 46.3,
+                  "p95": 52.1,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 83,
+                  "p95": 95.2,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -36.7,
+                  "low": -40.7,
+                  "high": -31.2
+                },
+                "verdict": "faster"
+              },
+              "later": {
+                "ours": {
+                  "median": 32.3,
+                  "p95": 36.8,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 43.6,
+                  "p95": 50.6,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -11.3,
+                  "low": -17,
+                  "high": -3.5
+                },
+                "verdict": "faster"
+              }
+            },
+            "full": {
+              "first": {
+                "ours": {
+                  "median": 28.4,
+                  "p95": 31.5,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 26.8,
+                  "p95": 33.9,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": 1.5,
+                  "low": -5.1,
+                  "high": 5.9
+                },
+                "verdict": "tie"
+              },
+              "later": {
+                "ours": {
+                  "median": 27,
+                  "p95": 33.5,
+                  "samples": 26
+                },
+                "theirs": {
+                  "median": 27.7,
+                  "p95": 32.6,
+                  "samples": 26
+                },
+                "difference": {
+                  "median": -0.7,
+                  "low": -5.8,
+                  "high": 6.1
+                },
+                "verdict": "tie"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

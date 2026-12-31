@@ -35,6 +35,7 @@ describe("<Thing />", () => {
   it("twice", () => {});
   it.skip("never", () => {});
   test.todo("later");
+  it.each([[[() => 1, 100]], [[function least() {}, 5]]])("from %s", () => {});
   it("names nothing inside", () => {
     expect(["a"].map((name) => ({ it: name }))).toEqual([]);
   });

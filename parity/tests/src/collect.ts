@@ -35,6 +35,9 @@ class Closure {
     this.node = node;
     this.scope = scope;
   }
+  [inspect.custom](): string {
+    return `[Function ${this.node.id?.name ?? "(anonymous)"}]`;
+  }
 }
 
 class Returned {

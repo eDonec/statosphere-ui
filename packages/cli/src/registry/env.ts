@@ -1,7 +1,12 @@
 import { getRegistryEnvFromContext } from "./context.ts";
+import { rememberSecret } from "./secrets.ts";
 
 export function expandEnvVars(value: string) {
-  return value.replace(/\${(\w+)}/g, (_match, key) => getRegistryEnvFromContext(key) || "");
+  return value.replace(/\${(\w+)}/g, (_match, key) => {
+    const expanded = getRegistryEnvFromContext(key) || "";
+    rememberSecret(expanded, key);
+    return expanded;
+  });
 }
 
 export function extractEnvVars(value: string) {

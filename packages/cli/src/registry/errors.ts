@@ -1,5 +1,6 @@
 import { z } from "../schema/z.ts";
 import { REGISTRY_URL, SITE_URL } from "./constants.ts";
+import { hideSecrets, hideSecretsIn } from "./secrets.ts";
 
 export const RegistryErrorCode = {
   NETWORK_ERROR: "NETWORK_ERROR",
@@ -41,12 +42,12 @@ export class RegistryError extends Error {
       suggestion?: string;
     } = {},
   ) {
-    super(message);
+    super(hideSecrets(message));
     this.name = "RegistryError";
     this.code = options.code || RegistryErrorCode.UNKNOWN_ERROR;
     this.statusCode = options.statusCode;
-    this.cause = options.cause;
-    this.context = options.context;
+    this.cause = hideSecretsIn(options.cause);
+    this.context = hideSecretsIn(options.context);
     this.suggestion = options.suggestion;
     this.timestamp = new Date();
 
@@ -89,7 +90,7 @@ export class RegistryUnreachableError extends RegistryError {
           ].join("\n")
         : "Check your network connection, and the address of the registry in components.json.",
     });
-    this.url = url;
+    this.url = hideSecrets(url);
     this.name = "RegistryUnreachableError";
   }
 }
@@ -107,7 +108,7 @@ export class RegistryNotFoundError extends RegistryError {
       context: { url },
       suggestion: "Check if the item name is correct and the registry URL is accessible.",
     });
-    this.url = url;
+    this.url = hideSecrets(url);
     this.name = "RegistryNotFoundError";
   }
 }
@@ -126,7 +127,7 @@ export class RegistryGoneError extends RegistryError {
       suggestion:
         "This resource was previously available but has been permanently removed. Check if a newer version exists or contact the registry maintainer.",
     });
-    this.url = url;
+    this.url = hideSecrets(url);
     this.name = "RegistryGoneError";
   }
 }
@@ -144,7 +145,7 @@ export class RegistryUnauthorizedError extends RegistryError {
       context: { url },
       suggestion: "Check your authentication credentials and environment variables.",
     });
-    this.url = url;
+    this.url = hideSecrets(url);
     this.name = "RegistryUnauthorizedError";
   }
 }
@@ -162,7 +163,7 @@ export class RegistryForbiddenError extends RegistryError {
       context: { url },
       suggestion: "Check your authentication credentials and environment variables.",
     });
-    this.url = url;
+    this.url = hideSecrets(url);
     this.name = "RegistryForbiddenError";
   }
 }
@@ -194,8 +195,8 @@ export class RegistryFetchError extends RegistryError {
       context: { url, responseBody },
       suggestion,
     });
-    this.url = url;
-    this.responseBody = responseBody;
+    this.url = hideSecrets(url);
+    this.responseBody = hideSecretsIn(responseBody);
     this.name = "RegistryFetchError";
   }
 }
@@ -300,7 +301,7 @@ export class RegistryParseError extends RegistryError {
         options.suggestion ??
         `The registry item may be corrupted or have an invalid format. Please make sure it returns a valid JSON object. See ${SITE_URL}/schema/registry-item.json.`,
     });
-    this.item = item;
+    this.item = hideSecrets(item);
 
     this.parseError = parseError;
     this.name = "RegistryParseError";

@@ -6,6 +6,7 @@ import { BUILTIN_REGISTRIES, REGISTRY_URL } from "./constants.ts";
 import { expandEnvVars } from "./env.ts";
 import { RegistryNotConfiguredError } from "./errors.ts";
 import { parseRegistryAndItemFromString } from "./parser.ts";
+import { rememberSecret } from "./secrets.ts";
 import { isLocalFile, isUrl } from "./utils.ts";
 import { validateRegistryConfig } from "./validator.ts";
 
@@ -93,6 +94,7 @@ function appendQueryParams(baseUrl: string, params: Record<string, string>) {
   for (const [key, value] of Object.entries(params)) {
     const expandedValue = expandEnvVars(value);
     if (expandedValue) {
+      rememberSecret(expandedValue);
       urlParams.append(key, expandedValue);
     }
   }

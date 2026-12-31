@@ -1,6 +1,5 @@
 import { TrendingUp } from "@statosphere/ui/icons/lucide"
-import { Bar, BarChart, CartesianGrid, Rectangle, XAxis } from "@statosphere/ui/charts"
-import type { BarShapeProps } from "recharts/types/cartesian/Bar"
+import { Bar, BarChart, type BarShapeProps, CartesianGrid, Rectangle, XAxis } from "@statosphere/ui/charts"
 
 import {
   Card,
@@ -81,15 +80,19 @@ export default function ChartBarActive() {
               dataKey="visitors"
               strokeWidth={2}
               radius={8}
-              shape={({ index, ...props }) => (
-                <Rectangle
-                  {...props}
-                  fillOpacity={index === ACTIVE_INDEX ? 0.8 : undefined}
-                  stroke={index === ACTIVE_INDEX ? String(props.payload.fill) : undefined}
-                  strokeDasharray={index === ACTIVE_INDEX ? 4 : undefined}
-                  strokeDashoffset={index === ACTIVE_INDEX ? 4 : undefined}
-                />
-              )}
+              shape={({ index, ...props }: BarShapeProps) =>
+                index === ACTIVE_INDEX ? (
+                  <Rectangle
+                    {...props}
+                    fillOpacity={0.8}
+                    stroke={String(props.payload.fill)}
+                    strokeDasharray={4}
+                    strokeDashoffset={4}
+                  />
+                ) : (
+                  <Rectangle {...props} />
+                )
+              }
             />
           </BarChart>
         </ChartContainer>

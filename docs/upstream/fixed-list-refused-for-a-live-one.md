@@ -62,4 +62,4 @@ SS1900 in the first page: "A root that `Page$shape` chooses by `index` … which
 
 ## What it blocks
 
-`shape` of a bar and `dot` of a line could not choose between two elements as shadcn/ui's chart-bar-active does it, because another chart of the site has live data. The chart sets the attributes of one `<Rectangle>` by a condition each.
+`shape` of a bar and `dot` of a line could not choose between two elements as shadcn/ui's chart-bar-active does it, because another chart of the site has live data. It does so since the local build 70bd9a53c.

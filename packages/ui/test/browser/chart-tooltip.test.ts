@@ -410,3 +410,28 @@ test.describe("Legend", () => {
 
   test("should render own content", async ({ page }) => expect(legend(page, "own")).toHaveText("My own legend"));
 });
+
+test.describe("Tooltip of a chart with labels and without names", () => {
+  test.beforeEach(({ visit }) => visit("chart-tooltip/Labelled"));
+
+  test("the open tooltip lies above the labels of the bars", async ({ page }) => {
+    await settled(page);
+    const label = page.locator(".recharts-label-list text", { hasText: "10000" });
+    const own = (await label.boundingBox())!;
+    await page.mouse.move(own.x - 25, own.y - 20);
+    await expect(tip(page)).toBeVisible();
+    await expect.poll(async () => { const box = (await tip(page).boundingBox())!; return box.x < own.x && box.y < own.y && box.x + box.width > own.x + own.width && box.y + box.height > own.y + own.height; }).toBe(true);
+    const above = await label.evaluate((text) => {
+      const chart = text.closest<HTMLElement>("[data-slot=chart]")!;
+      for (const one of chart.querySelectorAll<HTMLElement>("*")) one.style.setProperty("pointer-events", "all", "important");
+      const { left, top, width, height } = text.getBoundingClientRect();
+      return [0.2, 0.5, 0.8].map((share) => document.elementFromPoint(left + width * share, top + height / 2)!.closest("[role=status]") !== null);
+    });
+    expect(above).toEqual([true, true, true]);
+  });
+
+  test("a hidden title that repeats the first series is not read out", async ({ page }) => {
+    await over(page, 0.05, 0.5);
+    await expect(tip(page)).toHaveText(/^\s*Users\s*400\s*Views\s*2,400\s*$/);
+  });
+});

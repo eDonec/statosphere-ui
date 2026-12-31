@@ -1,4 +1,4 @@
-import { Area, AreaChart, Bar, BarChart, Line, LineChart, XAxis, YAxis } from "@statosphere/ui/charts";
+import { Area, AreaChart, Bar, BarChart, LabelList, Line, LineChart, XAxis, YAxis } from "@statosphere/ui/charts";
 import { type ChartConfig, ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, ChartTooltipContent } from "@statosphere/ui/chart";
 
 const pages = [
@@ -40,6 +40,20 @@ export const InBar = () => (
       <YAxis />
       <ChartTooltip content={<ChartTooltipContent />} />
       <Bar dataKey="uv" fill="var(--color-uv)" />
+    </BarChart>
+  </ChartContainer>
+);
+
+export const Labelled = () => (
+  <ChartContainer config={config} class={size}>
+    <BarChart data={rows}>
+      <ChartTooltip content={<ChartTooltipContent hideLabel />} />
+      <Bar dataKey="uv" stackId="a" fill="var(--color-uv)">
+        <LabelList position="center" />
+      </Bar>
+      <Bar dataKey="pv" stackId="a" fill="var(--color-pv)">
+        <LabelList position="center" />
+      </Bar>
     </BarChart>
   </ChartContainer>
 );

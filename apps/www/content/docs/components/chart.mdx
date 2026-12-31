@@ -620,7 +620,7 @@ Take every attribute of a `<div>`, and:
 | Prop | Type | Default |
 | --- | --- | --- |
 | `data` | `Row[]` | - |
-| `dataKey`, `nameKey` | `string` | - |
+| `dataKey`, `nameKey` | `string` | `"value"`, `"name"` |
 | `innerRadius`, `outerRadius` | `number \| string` | `0`, `"80%"` |
 | `startAngle`, `endAngle` | `number` | `0`, `360` |
 | `paddingAngle`, `cornerRadius` | `number` | `0` |
@@ -653,7 +653,8 @@ Take every attribute of a `<div>`, and:
 | `polarRadius`, `polarAngles` | `number[]` | From the data | `PolarGrid` |
 | `dataKey` | `string` | - | The axes |
 | `tick` | `boolean`, or for `PolarAngleAxis` a function that draws it | `true` | The axes |
-| `tickFormatter` | `(value: string) => string` | - | The axes |
+| `type` | `"category" \| "number"`. In a `RadialBarChart` the angle counts and the radius names, in a `RadarChart` the other way round | - | The axes |
+| `tickFormatter` | `(value, index: number) => string`. The value is a number with `type="number"`, or else a string | - | The axes |
 | `tickSize` | `number` | `8` | `PolarAngleAxis` |
 | `angle`, `orientation`, `tickCount`, `axisLine` | `number`, `"left" \| "middle" \| "right"`, `number`, `boolean` | `0`, `"right"`, `5`, `true` | `PolarRadiusAxis` |
 

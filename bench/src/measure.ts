@@ -3,7 +3,7 @@ import { example, ownOnly, ported } from "./examples.ts";
 import { page, siteStyle, sources, style } from "./ours.ts";
 import { fullPackageStyle, packageStyle } from "./package.ts";
 import { buildSite } from "./site.ts";
-import { add, minus, none, type Size, sizeOf } from "./size.ts";
+import { add, minus, none, type Size, sizeOf, withoutScripts, writtenIn } from "./size.ts";
 import { shell, theirs, theirStyle, together } from "./theirs.ts";
 
 export interface Weight {
@@ -46,7 +46,7 @@ export async function measure(): Promise<Report> {
   const chunks = new Map<string, string>();
   const used = { ours: new Set<string>(), theirs: new Set<string>() };
   const rows: Row[] = [];
-  let inline = none;
+  const inline = { ours: none, theirs: none };
   let react = none;
 
   for (const one of list) {
@@ -55,9 +55,11 @@ export async function measure(): Promise<Report> {
     for (const [file, text] of own.chunks) chunks.set(file, text);
     for (const path of sources(one)) used.ours.add(path);
     for (const path of built.sources) used.theirs.add(path);
-    inline = add(inline, sizeOf(own.inline));
+    const written = { ours: sizeOf(own.inline), theirs: sizeOf(writtenIn(built.html)) };
+    inline.ours = add(inline.ours, written.ours);
+    inline.theirs = add(inline.theirs, written.theirs);
     const sheet = { ours: sizeOf(await style(sources(one))), theirs: sizeOf(await theirStyle(built.sources)) };
-    const script = { ours: add(total(own.chunks.values()), sizeOf(own.inline)), theirs: total(built.script) };
+    const script = { ours: add(total(own.chunks.values()), written.ours), theirs: add(total(built.script), written.theirs) };
     const shared = total(built.react);
     if (shared.gzip > react.gzip) react = shared;
     const document = shell(built, "", "/assets/styles-00000000.css");
@@ -65,7 +67,7 @@ export async function measure(): Promise<Report> {
       name: one.name,
       example: one.file,
       ours: { script: script.ours, style: minus(sheet.ours, base.ours), html: sizeOf(own.html), page: [sizeOf(own.document), sheet.ours, total(own.chunks.values())].reduce(add, none) },
-      theirs: { script: script.theirs, style: minus(sheet.theirs, base.theirs), html: sizeOf(built.html), page: [sizeOf(document), sheet.theirs, script.theirs, shared].reduce(add, none) },
+      theirs: { script: script.theirs, style: minus(sheet.theirs, base.theirs), html: sizeOf(withoutScripts(built.html)), page: [sizeOf(document), sheet.theirs, total(built.script), shared].reduce(add, none) },
       merger: [...own.chunks].filter(([, text]) => holdsMerger(text)).map(([file]) => file),
     });
   }
@@ -80,8 +82,8 @@ export async function measure(): Promise<Report> {
     base,
     rows,
     all: {
-      ours: { script: add(total(chunks.values()), inline), style: minus(sizeOf(await style([...used.ours])), base.ours), html: html("ours") },
-      theirs: { script: sizeOf(await together(list)), style: minus(sizeOf(await theirStyle([...used.theirs])), base.theirs), html: html("theirs") },
+      ours: { script: add(total(chunks.values()), inline.ours), style: minus(sizeOf(await style([...used.ours])), base.ours), html: html("ours") },
+      theirs: { script: add(sizeOf(await together(list)), inline.theirs), style: minus(sizeOf(await theirStyle([...used.theirs])), base.theirs), html: html("theirs") },
     },
     everything: { ours: sizeOf(siteStyle()), theirs: sizeOf(await theirStyle("all")) },
     package: { dialog: sizeOf(packageStyle([example("dialog")])), all: sizeOf(packageStyle(list)), full: sizeOf(await fullPackageStyle()) },

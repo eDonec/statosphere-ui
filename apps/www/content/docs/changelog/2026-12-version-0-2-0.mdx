@@ -28,6 +28,7 @@ With the npm package, import from `@statosphere/ui/chart` and `@statosphere/ui/c
 
 - `dataKey` is fixed when the site is built. For a chart where the visitor chooses the series, change the data.
 - The `formatter` of the tooltip gets one object in place of five arguments.
+- The data of a pie go on `PieChart` when they change in the browser.
 - Gradients go into `Defs`, with an `id` from `$id()`.
 
 [The docs](/docs/components/chart#differences-from-shadcnui) show each of them.
@@ -37,3 +38,8 @@ With the npm package, import from `@statosphere/ui/chart` and `@statosphere/ui/c
 - The block `dashboard-01` has its charts. `add dashboard-01 --diff` shows what changes in a copy that you have.
 - The boards of [create](/create) and the page of [Sera](/sera) have theirs.
 - The CLI, the MCP server and the [skill](/docs/skills) find the charts and add them.
+
+### Fixed
+
+- `view` and `search --json` of the CLI print a long answer whole when another program reads it.
+- [The benchmark](/#benchmark) left out the data that the build writes into a page for its script. It counts them now. The Calendar of 0.1.2 loads 507 bytes more script (gzip) than we said. No other component had such data.

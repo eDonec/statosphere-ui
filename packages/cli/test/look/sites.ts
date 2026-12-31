@@ -6,7 +6,7 @@ import { promisify } from "node:util";
 import { buildRegistry } from "../../scripts/registry/build.ts";
 import { serveNpm, serveRegistry } from "../cli/utils/servers.ts";
 import { SAME_AS_SHADCN } from "./accepted.ts";
-import { getExamples, SITES, type SiteName } from "./pages.ts";
+import { CHARTS, getExamples, SITES, type SiteName } from "./pages.ts";
 
 const CLI = path.resolve(import.meta.dirname, "../..");
 const ROOT = path.resolve(CLI, "../..");
@@ -63,10 +63,13 @@ export default () => (
     await writeFile(path.join(site, "src/pages/look", `${example}.tsx`), convert(page));
   }
   if (!isTwin) {
-    await writeFile(
-      path.join(site, "src/pages/look", "installed-chart.tsx"),
-      'import Chart from "@/components/chart-area-interactive";\n\nexport default () => <Chart />;\n',
-    );
+    await mkdir(path.join(site, "src/pages/charts"), { recursive: true });
+    for (const chart of Object.keys(CHARTS)) {
+      await writeFile(
+        path.join(site, "src/pages/charts", `${chart}.tsx`),
+        `import Chart from "@/components/${chart}";\n\nexport default () => <Chart />;\n`,
+      );
+    }
   }
   const config = path.join(site, "stato.config.ts");
   await writeFile(config, (await readFile(config, "utf8")).replace("defineConfig({", '$&\n  links: "warn",'));
@@ -148,7 +151,7 @@ export async function makeSites(folder: string) {
       const site = path.join(folder, name);
       const direction = rtl ? "--rtl" : "--no-rtl";
       await cli(CLI, folder, "init", "--name", name, "--preset", style, direction, "--no-monorepo", "-y");
-      for (const wanted of [["--all"], ["sonner", "data-table", "highlight-code", "natural-date", "chart-area-interactive"]]) {
+      for (const wanted of [["--all"], ["sonner", "data-table", "highlight-code", "natural-date", ...Object.keys(CHARTS)]]) {
         await cli(path.join(site, "node_modules/@statosphere/ui-cli"), site, "add", ...wanted, "-y");
       }
       const added = new Set(readdirSync(path.join(site, "src/components/ui")));

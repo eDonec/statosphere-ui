@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { add, minus, none, type Size, sizeOf } from "./size.ts";
+import { add, minus, none, type Size, sizeOf, writtenIn } from "./size.ts";
 
 export interface Group {
   pages: number;
@@ -45,8 +45,7 @@ export function chunksOf(dist: string): { text: Map<string, string>; pages: Map<
     .sort()
     .map((file) => [file, readFileSync(`${dist}/${file}`, "utf8")] as const)
     .filter(([, html]) => !/http-equiv="refresh"/i.test(html));
-  const written = (html: string): string => [...html.matchAll(/<script(?![^>]*(?:\bsrc=|ld\+json))[^>]*>([\s\S]*?)<\/script>/g)].map(([, code]) => code ?? "").join("\n");
-  return { text, pages: new Map(pages.map(([file, html]) => [file, reached(html)])), inline: new Map(pages.map(([file, html]) => [file, written(html)])) };
+  return { text, pages: new Map(pages.map(([file, html]) => [file, reached(html)])), inline: new Map(pages.map(([file, html]) => [file, writtenIn(html)])) };
 }
 
 export function scriptsOf(dist: string): Map<string, Page> {

@@ -3,6 +3,7 @@ import { dirname, resolve } from "node:path";
 import { stylesheet } from "./css.ts";
 import type { Example } from "./examples.ts";
 import { dist, site, styles } from "./site.ts";
+import { withoutScripts, writtenIn } from "./size.ts";
 
 export interface Page {
   document: string;
@@ -21,8 +22,7 @@ export function page(path: string): Page {
     for (const [, next] of text.matchAll(/["'`]\.?\/?(?:_stato\/)?([\w-]+\.js)["'`]/g)) visit(next!);
   };
   for (const [, file] of html.matchAll(/_stato\/([\w-]+\.js)/g)) visit(file!);
-  const scripts = [...html.matchAll(/<script(?![^>]*(?:\bsrc=|type="application\/))[^>]*>([\s\S]*?)<\/script>/g)].map(([, text]) => text!);
-  return { document: html, html: /<body[^>]*>([\s\S]*)<\/body>/.exec(html)![1]!.replaceAll(/<script[\s\S]*?<\/script>/g, ""), inline: scripts.join("\n"), chunks };
+  return { document: html, html: withoutScripts(/<body[^>]*>([\s\S]*)<\/body>/.exec(html)![1]!), inline: writtenIn(html), chunks };
 }
 
 function closure(path: string, found: Set<string>): Set<string> {

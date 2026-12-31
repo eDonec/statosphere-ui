@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { SITES, type SiteName } from "./pages.ts";
+import { CHARTS, SITES, type SiteName } from "./pages.ts";
 
 const heightOf = (page: Page) => page.locator('[data-slot="chart"]').evaluate((chart) => chart.getBoundingClientRect().height);
 
@@ -13,7 +13,7 @@ for (const name of Object.keys(SITES) as SiteName[]) {
       page.on("console", (message) => message.type() === "error" && faults.push(message.text()));
       page.on("response", (response) => response.status() >= 400 && faults.push(`${response.status()} ${response.url()}`));
       await page.setViewportSize({ width: 1280, height: 720 });
-      await page.goto(`${process.env[`LOOK_${name}`]}/look/installed-chart/`);
+      await page.goto(`${process.env[`LOOK_${name}`]}/charts/chart-area-interactive/`);
       await page.waitForLoadState("networkidle");
     });
 
@@ -74,4 +74,25 @@ for (const name of Object.keys(SITES) as SiteName[]) {
       await expect(page.locator(".recharts-cartesian-axis-tick").first()).toHaveText("Jun 23");
     });
   });
+
+  for (const [chart, marks] of Object.entries(CHARTS))
+    test(`${name} > ${chart} that the CLI installed is drawn whole, answers the pointer and has no error`, async ({ page }) => {
+      const faults: string[] = [];
+      page.on("pageerror", ({ message }) => faults.push(message));
+      page.on("console", (message) => message.type() === "error" && faults.push(message.text()));
+      const answer = await page.goto(`${process.env[`LOOK_${name}`]}/charts/${chart}/`);
+      expect(answer?.status()).toBe(200);
+      await page.waitForLoadState("networkidle");
+      expect(faults).toEqual([]);
+      for (const [mark, count] of Object.entries(marks)) {
+        const drawn = page.locator(`[data-slot="chart"] ${mark}`);
+        await expect(drawn).toHaveCount(count);
+        for (const { width, height } of await drawn.evaluateAll((all) => all.map((one) => one.getBoundingClientRect().toJSON()))) expect(width + height, mark).toBeGreaterThan(1);
+      }
+      const box = (await page.locator('[data-slot="chart"]').boundingBox())!;
+      await page.mouse.move(box.x + box.width * 0.42, box.y + box.height * 0.35);
+      await expect(page.locator(".recharts-tooltip-wrapper")).toBeVisible();
+      await expect(page.locator(".recharts-tooltip-wrapper")).toContainText(/\d/);
+      expect(faults).toEqual([]);
+    });
 }

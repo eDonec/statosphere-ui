@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { measure } from "./measure.ts";
-import { add, type Size, smaller } from "./size.ts";
+import { page } from "./ours.ts";
+import { add, type Size, sizeOf, smaller, writtenIn } from "./size.ts";
 
 const report = await measure();
 const text = ({ raw, gzip, brotli }: Size): string => `${raw} / ${gzip} / ${brotli}`;
@@ -28,6 +29,17 @@ test("a site with the npm package gets the styles of the components it uses", ()
   const { dialog, all, full } = report.package;
   assert.ok(smaller(dialog, all), `the dialog alone: ${text(dialog)}, every component: ${text(all)}`);
   assert.ok(dialog.gzip < full.gzip / 2, `the dialog alone: ${text(dialog)}, the whole package: ${text(full)}`);
+});
+
+test("data that the build captures for a script count as script", () => {
+  const data = '<script type="application/json" data-d>[["2026-01-01"]]</script>';
+  assert.equal(writtenIn(`<script src="/a.js"></script><script type="application/ld+json">{}</script>${data}<script>start()</script>`), '[["2026-01-01"]]\nstart()');
+  const { document, chunks } = page("calendar");
+  const captured = [...document.matchAll(/<script[^>]*type="application\/json"[^>]*>([\s\S]*?)<\/script>/g)].map(([, text]) => text!).join("");
+  assert.ok(captured, "the Calendar has captured data");
+  const files = [...chunks.values()].reduce((bytes, text) => bytes + sizeOf(text).raw, 0);
+  const { ours } = report.rows.find(({ name }) => name === "calendar")!;
+  assert.ok(ours.script.raw >= files + Buffer.byteLength(captured), `script ${ours.script.raw}, files ${files}, data ${Buffer.byteLength(captured)}`);
 });
 
 test("every component is measured", () => assert.deepEqual(report.missing, []));

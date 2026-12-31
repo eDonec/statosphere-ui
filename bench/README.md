@@ -25,7 +25,7 @@ On shadcn's side, `next/link` and `next/image` are a plain link and a plain imag
 
 `npm run bench -w bench` writes `results.json`. Each size is there minified, with gzip and with Brotli.
 
-- **Script**: what the component's page loads, including our small inline script. React and React DOM are left out on shadcn's side and stand on a line of their own, `react`.
+- **Script**: what the component's page loads, including the scripts written into the page and the data that the build writes there for them, on both sides. React and React DOM are left out on shadcn's side and stand on a line of their own, `react`.
 - **Style**: what the component adds to the base stylesheet. The base is a line of its own, `base`.
 - **HTML**: the document.
 - **Page**: all of it together, with React and the base, as a visitor downloads it.

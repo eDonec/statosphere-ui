@@ -61,6 +61,8 @@ export default () => (
 `;
     await writeFile(path.join(site, "src/pages/look", `${example}.tsx`), convert(page));
   }
+  const config = path.join(site, "stato.config.ts");
+  await writeFile(config, (await readFile(config, "utf8")).replace("defineConfig({", '$&\n  links: "warn",'));
   const layout = path.join(site, "src/pages/_layout.tsx");
   const tag = `<html lang="${rtl ? "ar" : "en"}" dir="${rtl ? "rtl" : "ltr"}"${isTwin ? ` class="style-${style}"` : ""}>`;
   await writeFile(layout, (await readFile(layout, "utf8")).replace(/<html [^>]*>/, tag));
@@ -71,7 +73,7 @@ export default () => (
 }
 
 async function makeTwin(site: string, twin: string, style: string) {
-  const left = ["src/components", "src/lib", "src/hooks", "dist"];
+  const left = ["src/components", "src/lib", "src/hooks", "src/pages/index.tsx", "dist"];
   await cp(site, twin, {
     recursive: true,
     verbatimSymlinks: true,
@@ -87,9 +89,15 @@ async function makeTwin(site: string, twin: string, style: string) {
   if (!css.includes("@statosphere/ui/styles/ui.css")) {
     throw new Error("The styles of the site do not import @statosphere/ui-cli/tailwind.css.");
   }
+  const fonts = [...css.matchAll(/^\s*(--font-(?:sans|heading): .+;)$/gm)].map(([, font]) => font);
+  const mono = "--font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;";
   await writeFile(
     file,
-    css.replace(/(?:^@import .*\n)+/m, (imports) => `${imports}\n@source "../node_modules/@statosphere/ui/src";\n`),
+    `${css.replace(/(?:^@import .*\n)+/m, (imports) => `${imports}\n@source "../node_modules/@statosphere/ui/src";\n`)}
+:root {
+  ${[...fonts, mono].join("\n  ")}
+}
+`,
   );
 }
 
@@ -123,11 +131,13 @@ export async function makeSites(folder: string) {
       const site = path.join(folder, name);
       const direction = rtl ? "--rtl" : "--no-rtl";
       await cli(CLI, folder, "init", "--name", name, "--preset", style, direction, "--no-monorepo", "-y");
-      await cli(path.join(site, "node_modules/@statosphere/ui-cli"), site, "add", "--all", "-y");
-      const added = readdirSync(path.join(site, "src/components/ui")).length;
-      const all = readdirSync(path.join(ROOT, "packages/ui/src/ui")).length;
-      if (added !== all) {
-        throw new Error(`add --all gave ${added} components of ${all}.`);
+      for (const wanted of [["--all"], ["sonner", "data-table", "highlight-code", "natural-date"]]) {
+        await cli(path.join(site, "node_modules/@statosphere/ui-cli"), site, "add", ...wanted, "-y");
+      }
+      const added = new Set(readdirSync(path.join(site, "src/components/ui")));
+      const missing = readdirSync(path.join(ROOT, "packages/ui/src/ui")).filter((file) => !added.has(file));
+      if (missing.length > 0) {
+        throw new Error(`The site did not get ${missing.join(", ")}.`);
       }
       const twin = path.join(folder, `${name}-package`);
       await makeTwin(site, twin, style);

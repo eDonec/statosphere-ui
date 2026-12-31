@@ -12,7 +12,7 @@ export default defineConfig({
     ? [["dot"], ["html", { outputFolder: "../../test-results/look/report", open: "never" }]]
     : "list",
   globalSetup: "./test/look/setup.ts",
-  use: { contextOptions: { reducedMotion: "reduce" } },
+  use: { actionTimeout: 5_000, contextOptions: { reducedMotion: "reduce" } },
   projects: [
     { name: "chromium", use: devices["Desktop Chrome"] },
     { name: "firefox", use: devices["Desktop Firefox"] },

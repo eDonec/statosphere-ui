@@ -19,7 +19,7 @@ export default function Corners() {
   return (
     <div>
       {corners.map((corner) => (
-        <div key={corner} class={`fixed flex gap-1 ${corner}`}>
+        <div key={corner} class={`fixed flex max-w-40 flex-wrap gap-1 sm:max-w-none ${corner}`}>
           <Select items={fruits}>
             <SelectTrigger class="w-24">
               <SelectValue placeholder="Fruit" />

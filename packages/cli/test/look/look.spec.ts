@@ -20,6 +20,12 @@ const markTriggers = (page: Page, isToast: boolean) =>
             !element.matches(':disabled, [aria-disabled="true"], [data-disabled]') &&
             !element.closest("[popover]:not(:popover-open), dialog:not([open])"),
         )
+        .filter((element) => {
+          element.scrollIntoView({ block: "center" });
+          const { x, y, width, height } = element.getBoundingClientRect();
+          const top = document.elementFromPoint(x + width / 2, y + height / 2);
+          return top !== null && element.contains(top);
+        })
         .slice(0, most)
         .map((element, index) => {
           element.setAttribute("data-look", String(index));

@@ -51,7 +51,9 @@ async function read(page: Page) {
       const isMissing = /^::(?:before|after)$/.test(part ?? "") && /^(?:none|normal)$/.test(style.content);
       return isMissing
         ? []
-        : Array.from(style, (name) => `${part ?? ""}${name}: ${plain(style.getPropertyValue(name))}`);
+        : Array.from(style)
+            .filter((name) => !name.startsWith("--"))
+            .map((name) => `${part ?? ""}${name}: ${plain(style.getPropertyValue(name))}`);
     };
     const hash = (text: string) => {
       let value = 5381;

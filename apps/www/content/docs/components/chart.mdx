@@ -267,6 +267,36 @@ A `formatter` of the tooltip gets one object, where Recharts gives five argument
 />
 ```
 
+### A pie that follows state
+
+`Pie` takes an `activeIndex`, and tells `shape` with `isActive` which part it is. A text in the middle that follows state is written as children of `Label`. The build runs a function that returns JSX, so such a function cannot read state.
+
+```tsx fragment showLineNumbers {2,8-10,12-16}
+export function Visitors() {
+  let chosen = $state(0)
+
+  return (
+    <ChartContainer config={chartConfig}>
+      <PieChart>
+        <Pie data={chartData} dataKey="visitors" nameKey="browser" innerRadius={60}
+          activeIndex={chosen}
+          shape={({ isActive, outerRadius, ...props }) => (
+            <Sector {...props} outerRadius={isActive ? outerRadius + 10 : outerRadius} />
+          )}>
+          <Label>
+            <text text-anchor="middle" dominant-baseline="middle">
+              {chartData[chosen]!.visitors}
+            </text>
+          </Label>
+        </Pie>
+      </PieChart>
+    </ChartContainer>
+  )
+}
+```
+
+A text that stays the same can come from the `content` function of `Label`, as in Recharts.
+
 ### Dates
 
 `new Date("2024-04-01")` is midnight in UTC. The build writes the labels of the axis, so a build machine west of Greenwich would write the day before. Name the time zone:
@@ -571,6 +601,62 @@ Goes into a series.
 | `offset` | `number` | `5` |
 | `formatter` | `(value: string) => string` | - |
 | `fill`, `fontSize`, `class` | `string`, `number`, `string` | - |
+
+### PieChart, RadarChart, RadialBarChart
+
+Take every attribute of a `<div>`, and:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `data` | `Row[]`. A `Pie` has its own | - |
+| `margin` | `{ top?, right?, bottom?, left? }` | `5` on each side |
+| `innerRadius`, `outerRadius` | `number \| string` | `0`, `"80%"` |
+| `startAngle`, `endAngle` | `number` | A whole turn |
+| `barSize`, `barGap`, for `RadialBarChart` | `number` | -, `4` |
+| `aria-label` | `string` | The names of the series |
+
+### Pie
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `data` | `Row[]` | - |
+| `dataKey`, `nameKey` | `string` | `"value"`, `"name"` |
+| `innerRadius`, `outerRadius` | `number \| string` | `0`, `"80%"` |
+| `startAngle`, `endAngle` | `number` | `0`, `360` |
+| `paddingAngle`, `cornerRadius` | `number` | `0` |
+| `activeIndex` | `number` | - |
+| `shape` | `(props: PieSectorShapeProps) => JSX.Element` | - |
+| `label` | `boolean \| (props: PieLabelProps) => JSX.Element` | `false` |
+| `labelLine` | `boolean` | `true` |
+| `stroke`, `strokeWidth`, `fill` | `string`, `number`, `string` | - |
+
+`Label` in a `Pie` or a `PolarRadiusAxis` writes into the middle. `Sector` is what a `shape` draws with.
+
+### Radar, RadialBar
+
+| Prop | Type | Default | Of |
+| --- | --- | --- | --- |
+| `dataKey` | `string` | - | Both |
+| `fill`, `stroke`, `strokeWidth` | `string`, `string`, `number` | - | Both |
+| `fillOpacity` | `number` | - | `Radar` |
+| `dot`, `activeDot` | `boolean`, or the look of a `Dot` | `false`, `true` | `Radar` |
+| `stackId` | `string \| number` | - | `RadialBar` |
+| `background` | `boolean \| { fill?: string }` | `false` | `RadialBar` |
+| `cornerRadius` | `number` | `0` | `RadialBar` |
+
+### PolarGrid, PolarAngleAxis, PolarRadiusAxis
+
+| Prop | Type | Default | Of |
+| --- | --- | --- | --- |
+| `gridType` | `"polygon" \| "circle"` | `"polygon"` | `PolarGrid` |
+| `radialLines` | `boolean` | `true` | `PolarGrid` |
+| `polarRadius`, `polarAngles` | `number[]` | From the data | `PolarGrid` |
+| `dataKey` | `string` | - | The axes |
+| `tick` | `boolean`, or for `PolarAngleAxis` a function that draws it | `true` | The axes |
+| `type` | `"category" \| "number"`. In a `RadialBarChart` the angle counts and the radius names, in a `RadarChart` the other way round | - | The axes |
+| `tickFormatter` | `(value, index: number) => string`. The value is a number with `type="number"`, or else a string | - | The axes |
+| `tickSize` | `number` | `8` | `PolarAngleAxis` |
+| `angle`, `orientation`, `tickCount`, `axisLine` | `number`, `"left" \| "middle" \| "right"`, `number`, `boolean` | `0`, `"right"`, `5`, `true` | `PolarRadiusAxis` |
 
 ### ReferenceDot
 

@@ -158,7 +158,7 @@
       "excluded": "The width, height and wrapperStyle of the legend, and its measured size in the store. shadcn passes none, and CSS gives the legend its row, which \"should push away Bars to make space\" asserts."
     },
     "<Legend /> > as a child of BarChart > wrapper props > should change width and height based on chart width and height and margin and bounding box size": {
-      "excluded": "The width, height and wrapperStyle of the legend, and its measured size in the store. shadcn passes none, and CSS gives the legend its row, which \"should push away Bars to make space\" asserts."
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartLegend > stands below the plot and takes its room from it"
     },
     "<Legend /> > as a child of BarChart > wrapper props > should change width and height based on explicit Legend props": {
       "excluded": "The width, height and wrapperStyle of the legend, and its measured size in the store. shadcn passes none, and CSS gives the legend its row, which \"should push away Bars to make space\" asserts."
@@ -658,7 +658,9 @@
     "<Legend /> > as a child of RadarChart > should have a default inactive Radar legend color": {
       "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
     },
-    "<Legend /> > as a child of RadarChart > should render one empty legend item if Radar has no dataKey": "open",
+    "<Legend /> > as a child of RadarChart > should render one empty legend item if Radar has no dataKey": {
+      "excluded": "`dataKey` is required, and the types say so."
+    },
     "<Legend /> > as a child of RadarChart > should set legend item from `name` prop on Radar, and update it after rerender": "open",
     "<Legend /> > as a child of RadarChart > should not implicitly read `name` and `fill` properties from the data array": "open",
     "<Legend /> > as a child of RadarChart > should disappear after Radar element is removed": "open",
@@ -817,7 +819,9 @@
       "excluded": "Tests what Recharts' own tooltip or legend content draws (icons, colours, sorting, symbols); shadcn always gives ChartTooltipContent and ChartLegendContent."
     },
     "<Legend /> > as a child of RadialBarChart > should render one legend item for each segment, with no label text, and rect icon with no color, by default": "open",
-    "<Legend /> > as a child of RadialBarChart > should render a legend item even if the dataKey does not match anything from the data": "open",
+    "<Legend /> > as a child of RadialBarChart > should render a legend item even if the dataKey does not match anything from the data": {
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartLegend > shows content of any kind, and a series whose data are not there"
+    },
     "<Legend /> > as a child of RadialBarChart > should use special `name` and `fill` properties from data as legend labels and colors": "open",
     "<Legend /> > as a child of RadialBarChart > should use special `name` and `fill` properties from data as legend labels and colors, even if the dataKey does not match": "open",
     "<Legend /> > as a child of RadialBarChart > should disappear after RadialBar itself is removed": "open",

@@ -91,15 +91,21 @@ for (const file of pages) {
 }
 
 const declared = new Map<string, Map<string, string>>();
-for (const file of [...files(`${ours}ui`, ".tsx"), ...files(`${ours}lib`, ".tsx"), ...files(`${ours}lib`, ".ts")]) {
+for (const file of [...files(`${ours}ui`, ".tsx"), ...files(`${ours}lib`, ".tsx"), ...files(`${ours}lib`, ".ts"), ...files(`${ours}charts`, ".tsx")]) {
   const text = read(file);
   const starts = [...text.matchAll(/^(?:export )?(?:async )?(?:function|const|type|interface) (\w+)/gm)];
   declared.set(file, new Map(starts.map((start, at) => [start[1]!, text.slice(start.index, starts[at + 1]?.index)])));
 }
 const fileOf = (component: string): string => `${ours}ui/${component}.tsx`;
-const has = (part: string): boolean => {
+const homeOf = (part: string): [string, string] => {
   const [component, name] = part.split("/") as [string, string];
-  return declared.get(fileOf(component))?.get(name)?.startsWith("export") ?? false;
+  const file = fileOf(component);
+  const [, own, path] = (declared.has(file) && new RegExp(`export \\{ (\\w+) as ${name} \\} from "\\.\\./([^"]+)"`).exec(read(file))) || [];
+  return own ? [`${ours}${path}.tsx`, own] : [file, name];
+};
+const has = (part: string): boolean => {
+  const [file, name] = homeOf(part);
+  return declared.get(file)?.get(name)?.startsWith("export") ?? false;
 };
 
 function takes(file: string, name: string, prop: string, seen = new Set<string>()): boolean {
@@ -122,8 +128,7 @@ const parts = [...theirs].flatMap(([name, components]) => components.map((compon
 const absent = parts.filter((part) => !has(part));
 const missing = new Map<string, Set<string>>();
 for (const [part, props] of used) {
-  const [component, name] = part.split("/") as [string, string];
-  if (has(part)) for (const [prop, places] of props) if (!native.test(prop) && !takes(fileOf(component), name, prop)) missing.set(`${part}.${prop}`, places);
+  if (has(part)) for (const [prop, places] of props) if (!native.test(prop) && !takes(...homeOf(part), prop)) missing.set(`${part}.${prop}`, places);
 }
 
 const reasons = { ...known.waits, ...known.renamed, ...known.never };

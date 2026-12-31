@@ -3,7 +3,7 @@ import { createRequire } from "node:module";
 import { relative } from "node:path";
 import { pathToFileURL } from "node:url";
 import type { InlineConfig, Plugin, Rollup } from "vite";
-import { bench, type Example } from "./examples.ts";
+import { bench, type Example, rowOf } from "./examples.ts";
 import { needsTips } from "./site.ts";
 
 export const folder = `${bench}/shadcn`;
@@ -50,12 +50,13 @@ const output = (result: Awaited<ReturnType<typeof build>>): Rollup.OutputChunk[]
   return first!.output.filter((file) => file.type === "chunk");
 };
 
-function page({ file, theirs, toasts }: Example, filled: boolean): string {
+function page(example: Example, filled: boolean): string {
+  const { file, theirs, toasts } = example;
   const source = readFileSync(theirs, "utf8");
   const [, named] = /export (?:default )?function (\w+)/.exec(source) ?? [];
   const main = /export default/.test(source) ? "import Example" : `import { ${named} as Example }`;
   const tips = needsTips(source);
-  const shown = `<main${filled ? ' className="flex w-full justify-center"' : ""}>\n      <Example />\n    </main>`;
+  const shown = `<main${filled ? ` className="${rowOf(example)}"` : ""}>\n      <Example />\n    </main>`;
   const inside = `${filled ? `<Above />\n    <div data-example="" className="mx-auto max-w-5xl px-6 py-10">${shown}</div>\n    <Below />` : shown}${toasts ? "\n    <Toaster />" : ""}`;
   return `${main} from "@/examples/${file}"
 ${filled ? `import { Above, Below } from "../filler"\n` : ""}${tips ? 'import { TooltipProvider } from "@/components/ui/tooltip"\n' : ""}${toasts ? `import { Toaster } from "@/components/ui/${toasts}"\n` : ""}

@@ -2,37 +2,40 @@
   "source": "test/component/ResponsiveContainer.spec.tsx",
   "cases": {
     "<ResponsiveContainer /> > Render a wrapper container in ResponsiveContainer": {
-      "ported": "packages/ui/test/browser/chart-rest.test.ts > ResponsiveContainer > should resize when its box changes",
-      "difference": "ChartContainer of shadcn takes the box that its classes give it, by CSS alone. The chart is asserted in two boxes."
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > is 16 to 9 and as wide as its parent without a class"
     },
     "<ResponsiveContainer /> > Renders with minHeight and minWidth when provided": {
-      "excluded": "The props of ResponsiveContainer (aspect, width, height, their limits, id, style, ref, warnings). ChartContainer of shadcn passes none of them: it has the class aspect-video and takes any other by class, and laying those out is the browser's work."
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > is never less than the least width and height"
     },
     "<ResponsiveContainer /> > Renders the component inside": {
-      "ported": "packages/ui/test/browser/chart-rest.test.ts > ResponsiveContainer > should resize when its box changes",
-      "difference": "ChartContainer of shadcn takes the box that its classes give it, by CSS alone. The chart is asserted in two boxes."
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > is 16 to 9 and as wide as its parent without a class"
     },
     "<ResponsiveContainer /> > should ignore height completely if aspect+width are defined": {
-      "excluded": "The props of ResponsiveContainer (aspect, width, height, their limits, id, style, ref, warnings). ChartContainer of shadcn passes none of them: it has the class aspect-video and takes any other by class, and laying those out is the browser's work."
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > is 16 to 9 and as wide as its parent without a class"
     },
     "<ResponsiveContainer /> > should calculate width from aspect+height if width=0": {
       "excluded": "The props of ResponsiveContainer (aspect, width, height, their limits, id, style, ref, warnings). ChartContainer of shadcn passes none of them: it has the class aspect-video and takes any other by class, and laying those out is the browser's work."
     },
     "<ResponsiveContainer /> > Preserves aspect ratio when oversized": {
-      "excluded": "The props of ResponsiveContainer (aspect, width, height, their limits, id, style, ref, warnings). ChartContainer of shadcn passes none of them: it has the class aspect-video and takes any other by class, and laying those out is the browser's work."
+      "covered": [
+        "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > is 16 to 9 and as wide as its parent without a class",
+        "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > follows its parent without a script of its own"
+      ]
     },
     "<ResponsiveContainer /> > Preserves aspect ratio when undersized": {
-      "excluded": "The props of ResponsiveContainer (aspect, width, height, their limits, id, style, ref, warnings). ChartContainer of shadcn passes none of them: it has the class aspect-video and takes any other by class, and laying those out is the browser's work."
+      "covered": [
+        "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > is 16 to 9 and as wide as its parent without a class",
+        "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > follows its parent without a script of its own"
+      ]
     },
     "<ResponsiveContainer /> > Renders without an id attribute when not passed": {
-      "excluded": "The props of ResponsiveContainer (aspect, width, height, their limits, id, style, ref, warnings). ChartContainer of shadcn passes none of them: it has the class aspect-video and takes any other by class, and laying those out is the browser's work."
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > names its colours after the id, or a name of its own, and passes class, style and other attributes on"
     },
     "<ResponsiveContainer /> > Renders with id attribute when passed": {
-      "excluded": "The props of ResponsiveContainer (aspect, width, height, their limits, id, style, ref, warnings). ChartContainer of shadcn passes none of them: it has the class aspect-video and takes any other by class, and laying those out is the browser's work."
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > names its colours after the id, or a name of its own, and passes class, style and other attributes on"
     },
     "<ResponsiveContainer /> > should resize when ResizeObserver notify a change": {
-      "ported": "packages/ui/test/browser/chart-rest.test.ts > ResponsiveContainer > should resize when its box changes",
-      "difference": "ChartContainer of shadcn takes the box that its classes give it, by CSS alone. The chart is asserted in two boxes."
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > follows its parent without a script of its own"
     },
     "<ResponsiveContainer /> > should resize when debounced": {
       "excluded": "debounce, the wait before a measured size is taken. Nothing is measured here."
@@ -44,13 +47,13 @@
       "excluded": "The props of ResponsiveContainer (aspect, width, height, their limits, id, style, ref, warnings). ChartContainer of shadcn passes none of them: it has the class aspect-video and takes any other by class, and laying those out is the browser's work."
     },
     "<ResponsiveContainer /> > should accept and render the style prop if it is set": {
-      "excluded": "The props of ResponsiveContainer (aspect, width, height, their limits, id, style, ref, warnings). ChartContainer of shadcn passes none of them: it has the class aspect-video and takes any other by class, and laying those out is the browser's work."
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > names its colours after the id, or a name of its own, and passes class, style and other attributes on"
     },
     "<ResponsiveContainer /> > should accept and render the style prop and any other specified outside of it": {
-      "excluded": "The props of ResponsiveContainer (aspect, width, height, their limits, id, style, ref, warnings). ChartContainer of shadcn passes none of them: it has the class aspect-video and takes any other by class, and laying those out is the browser's work."
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > names its colours after the id, or a name of its own, and passes class, style and other attributes on"
     },
     "<ResponsiveContainer /> > should have a min-width of 200px when minWidth is 200": {
-      "excluded": "The props of ResponsiveContainer (aspect, width, height, their limits, id, style, ref, warnings). ChartContainer of shadcn passes none of them: it has the class aspect-video and takes any other by class, and laying those out is the browser's work."
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > is never less than the least width and height"
     },
     "<ResponsiveContainer /> > should render multiple children, even when nested": {
       "excluded": "The props of ResponsiveContainer (aspect, width, height, their limits, id, style, ref, warnings). ChartContainer of shadcn passes none of them: it has the class aspect-video and takes any other by class, and laying those out is the browser's work."
@@ -65,7 +68,7 @@
       "excluded": "The props of ResponsiveContainer (aspect, width, height, their limits, id, style, ref, warnings). ChartContainer of shadcn passes none of them: it has the class aspect-video and takes any other by class, and laying those out is the browser's work."
     },
     "<ResponsiveContainer /> > should respect maxHeight when aspect ratio is used": {
-      "excluded": "The props of ResponsiveContainer (aspect, width, height, their limits, id, style, ref, warnings). ChartContainer of shadcn passes none of them: it has the class aspect-video and takes any other by class, and laying those out is the browser's work."
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > stays square under the greatest height"
     },
     "<ResponsiveContainer /> > should not re-render child if container size has not changed": {
       "excluded": "Tests the Redux store, its slices, middleware or how selectors behave without a store; nothing a reader of the page sees."
@@ -80,7 +83,7 @@
       "excluded": "The props of ResponsiveContainer (aspect, width, height, their limits, id, style, ref, warnings). ChartContainer of shadcn passes none of them: it has the class aspect-video and takes any other by class, and laying those out is the browser's work."
     },
     "<ResponsiveContainer /> > should render with custom className": {
-      "excluded": "The props of ResponsiveContainer (aspect, width, height, their limits, id, style, ref, warnings). ChartContainer of shadcn passes none of them: it has the class aspect-video and takes any other by class, and laying those out is the browser's work."
+      "covered": "packages/ui/test/browser/chart-wrapper.test.ts > ChartContainer > names its colours after the id, or a name of its own, and passes class, style and other attributes on"
     }
   }
 }

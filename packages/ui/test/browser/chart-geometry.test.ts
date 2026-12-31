@@ -228,6 +228,8 @@ test.describe("Chart geometry", () => {
     const days = [5, 86.667, 168.333, 250, 331.667, 413.333, 495];
 
     test("renders 2 grid lines in an empty chart", async ({ page }) => expectLines(page, "empty", [5, 495], [5, 495]));
+    test("a chart of zeros alone has all of its grid lines", async ({ page }) => expectLines(page, "only zeros", levels, []));
+    test("a chart whose rows hold no value has the outer lines alone", async ({ page }) => expectLines(page, "no values", [5, 495], []));
     test("renders more grid lines when the chart has data", async ({ page }) => expectLines(page, "lines", levels, days));
     test("renders as many grid lines as the axis has ticks", async ({ page }) => expectLines(page, "as many as ticks", [5, 97, 189, 281, 373, 465], [65, 136.667, 208.333, 280, 351.667, 423.333, 495]));
     test("should not render any lines if horizontal=false", async ({ page }) => expectLines(page, "no rows", [], days));

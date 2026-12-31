@@ -346,6 +346,12 @@
   }
 }
 
+@utility chart-level {
+  .recharts-wrapper:not(:has(.chart-known, .recharts-bar-rectangle, .recharts-curve[d^="M"])) & {
+    display: none;
+  }
+}
+
 @utility chart-tip {
   --chart-width: 100cqw;
   --chart-height: 100cqh;
